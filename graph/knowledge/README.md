@@ -96,3 +96,27 @@ The [frozen questions](../../metrics/lean-search-benchmark/README.md) supplied 4
 | Graph with MiniLM | 24 | 3 | 1 |
 
 A known file can contain only a supporting inequality. Surfacing a near miss can aid review, but accepting it would be an error. These rankings establish no gain in mathematical applicability from the graph. Prefer `lean` for current declaration lookup. Use graph comparisons to inspect premises and dependencies. The next evaluation should independently judge whether the proposed use of a theorem is valid on a new proof obligation, with a separate label for the first missing hypothesis.
+
+## Semantic search over the arXiv snapshot
+
+Use the optional vector environment above. The papers collection has its own
+[MIT-licensed potion-base-8M model](https://huggingface.co/minishlab/potion-base-8M/tree/bf8b056651a2c21b8d2565580b8569da283cab23).
+Only the pinned tokenizer and tensor data are downloaded. No queries or research notes
+are sent to a model service.
+
+~~~sh
+uv pip install --python .research-cache/venv/bin/python safetensors==0.6.2
+python3 -B graph/ontology.py fetch paper-model
+python3 -B graph/ontology.py embed papers
+python3 -B graph/ontology.py search "low degree refutation" --source papers --semantic
+.research-cache/venv/bin/python -B graph/evaluate_literature.py --semantic
+~~~
+
+The encoder averages static token vectors over the title and full abstract, then
+normalizes. Word order and mathematical qualifiers can be lost. Query and paper
+vectors use the same encoder. MiniLM remains separate for local and DOI records.
+The read-only memory map uses about 636 MiB for 646,690 papers. A changed snapshot
+gets a new file. Re-run the embedding command after a rebuild. Missing paper
+vectors leave search lexical. The printed modes show which indexes contributed.
+Use the benchmark with --strict for the baseline. The cases were chosen with
+knowledge of the answers and test retrieval of specific works, not proof validity.

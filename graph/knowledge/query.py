@@ -342,7 +342,7 @@ def search(
             if semantic and query and not type_text and not strict:
                 from knowledge.vectors import nearest, vector_path
 
-                if vector_path(name).exists():
+                if vector_path(name, info).exists():
                     top = nearest(name, info, query, size * 3)
                     if top is not None:
                         for i, (n, sim) in enumerate(top, 1):

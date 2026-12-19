@@ -23,7 +23,7 @@ def parser():
     sub = p.add_subparsers(dest="action", required=True)
     get = sub.add_parser("fetch", help="explicitly download pinned public archives or vector model")
     get.add_argument(
-        "sets", nargs="+", choices=[*LIBRARIES, "libraries", "model", "papers", "updates", "reading"]
+        "sets", nargs="+", choices=[*LIBRARIES, "libraries", "model", "paper-model", "papers", "updates", "reading"]
     )
     refresh = sub.add_parser("discover", help="explicit update of bibliography or local arXiv delta")
     refresh.add_argument("provider", choices=["doi", "arxiv", "citations"])
@@ -36,7 +36,7 @@ def parser():
         default=["local"],
         choices=["local", "libraries", *LIBRARIES, "papers", "doi", "reading", "all"],
     )
-    emb = sub.add_parser("embed", help="encode a local snapshot with pinned MiniLM")
+    emb = sub.add_parser("embed", help="encode a local snapshot with its pinned model")
     emb.add_argument("sets", nargs="*", default=["local", "doi"])
     lean = sub.add_parser("lean", help="current project Lean declarations with catalogue context")
     lean.add_argument("query", nargs="+")

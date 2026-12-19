@@ -14,6 +14,11 @@ from knowledge.store import HERE, SOURCES, CACHE, digest
 LIBRARIES = json.loads((HERE / "libraries.json").read_text())
 ARXIV = "arxiv-316.zip"
 MODEL = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+PAPER_MODEL = "bf8b056651a2c21b8d2565580b8569da283cab23"
+PAPER_HASHES = {
+    "tokenizer.json": "e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50",
+    "model.safetensors": "f65d0f325faadc1e121c319e2faa41170d3fa07d8c89abd48ca5358d9a223de2",
+}
 MODEL_HASHES = {
     "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
     "onnx/model_quint8_avx2.onnx": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
@@ -80,6 +85,14 @@ def fetch(keys):
                 checksum,
             )
     for key in keys:
+        if key == "paper-model":
+            for name, sha in PAPER_HASHES.items():
+                download(
+                    f"https://huggingface.co/minishlab/potion-base-8M/resolve/{PAPER_MODEL}/{name}",
+                    CACHE / key / name,
+                    sha,
+                )
+            continue
         if key == "model":
             continue
         if key == "updates":

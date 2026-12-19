@@ -62,7 +62,11 @@ def embed(texts):
     return values / np.maximum(np.linalg.norm(values, axis=1, keepdims=True), 1e-9)
 
 
-def vector_path(name):
+def vector_path(name, info=None):
+    if name == "papers":
+        from knowledge.paper_vectors import path_for
+
+        return path_for(info)
     return snapshot(name).with_suffix(".npz")
 
 
@@ -72,6 +76,10 @@ def text_for(row):
 
 
 def build_vectors(name="local"):
+    if name == "papers":
+        from knowledge.paper_vectors import build
+
+        return build()
     import numpy as np
 
     path = vector_path(name)
@@ -136,9 +144,13 @@ def nearest(name, info, query, limit):
     """Return None for an unavailable index. Stale vectors are never used for ranking."""
     import numpy as np
 
-    path = vector_path(name)
+    path = vector_path(name, info)
     if not path.is_file():
         return None
+    if name == "papers":
+        from knowledge import paper_vectors
+
+        return paper_vectors.nearest(info, query, limit)
     stat = path.stat()
     source, version, rows, vectors = matrix(path, stat.st_mtime_ns, stat.st_size)
     if source != info["digest"] or version != VERSION:
