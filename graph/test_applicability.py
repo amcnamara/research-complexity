@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from knowledge import annotations as ann, query, store, transfer
+from knowledge import annotations as ann, blind, query, store, transfer
 from knowledge.local import infer
 
 
@@ -82,6 +82,8 @@ class TransferTest(unittest.TestCase):
         self.assertTrue({"access", "uniformity", "model"} <= fields)
         self.assertEqual(infer("non-uniform")["uniformity"], ["nonuniform"])
         self.assertFalse(query.search("absent", receiver="MAKE", strict=True)["hits"])
+        self.assertFalse(query.search("coluor", receiver="MAKE")["hits"])
+        self.assertTrue(query.search("coluor", receiver="MAKE", separate=True)["cautions"])
         self.assertFalse(query.search("color", receiver="MAKE", kinds=["lean"])["hits"])
         self.assertFalse(
             query.search("color", receiver="MAKE", requirements={"uniformity": "no such label"})["hits"]
@@ -139,3 +141,57 @@ class TransferTest(unittest.TestCase):
             self.assertEqual(set(r), {"source", "comparison"})
             self.assertTrue(all(ann.PIN.fullmatch(s) for s in r.values()))
             self.assertNotEqual(r["source"], r["comparison"])
+
+    def test_blind_pool_and_independent_votes(self):
+        key = blind.issue([dict(query="colour", receiver="MAKE", targets=["result:PROBE"])], limit=1)
+        sheet = blind.packet(key)
+        self.assertFalse(sheet["practice"])
+        for case in sheet["cases"]:
+            self.assertEqual(set(case), {"token", "question", "statement", "requirements"})
+        for field in ("reference", "ranks", "source_digest", "location"):
+            self.assertNotIn(field, json.dumps(sheet))
+        self.assertEqual(len({r["source"] for r in key["rows"]}), len(sheet["cases"]))
+        sheet.update(reviewer="first", independent=True)
+        # Synthetic votes exercise counts only.
+        for r in sheet["responses"]:
+            r.update(verdict="direct", reason="test vote")
+        out = blind.score(key, [sheet])
+        self.assertEqual(len(out["receiver"]["missed_direct"]), len(sheet["cases"]) - 1)
+        self.assertEqual(out["receiver"]["direct_precision"], 1)
+        self.assertEqual(out["marked_direct"]["false_endorsements"], 0)
+        second = json.loads(json.dumps(sheet))
+        second["reviewer"] = "second"
+        second["responses"][0]["verdict"] = "near_miss"
+        self.assertEqual(blind.score(key, [sheet, second])["judgments"]["disagreement"], 1)
+        for bad in (
+            {"independent": False},
+            {"batch": "wrong"},
+            {"responses": []},
+            {"responses": sheet["responses"] * 2},
+        ):
+            with self.assertRaises(ValueError):
+                blind.score(key, [{**sheet, **bad}])
+        with self.assertRaises(ValueError):
+            blind.score(key, [sheet, sheet])
+        with self.assertRaises(ValueError):
+            blind.packet({**key, "limit": 500})
+
+    def test_practice_misses_and_leakage(self):
+        controls = [
+            dict(query="old", targets=["result:PROBE"], reference="direct"),
+            dict(query="new", targets=["result:PROBE"], reference="near_miss"),
+        ]
+        with patch.object(blind, "controls", return_value=controls):
+            key = blind.issue()
+        sheet = blind.packet(key)
+        self.assertTrue(sheet["practice"])
+        self.assertNotIn("reference", json.dumps(sheet))
+        sheet.update(reviewer="demonstration", independent=True)
+        for vote in sheet["responses"]:
+            vote.update(verdict="direct", reason="synthetic")
+        out = blind.score(key, [sheet])
+        self.assertEqual(out["practice_only"]["false_direct"], 1)
+        self.assertNotIn("receiver", out)
+        text = blind.excerpt(dict(kind="lean", body="theorem secret (n : Nat) : n = n\nAuthor answer"))
+        self.assertNotIn("secret", text)
+        self.assertNotIn("Author", text)

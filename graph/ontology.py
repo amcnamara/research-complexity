@@ -111,6 +111,16 @@ def parser():
     trace.add_argument("--source", action="append")
     trace.add_argument("--semantic", action="store_true")
     trace.add_argument("--limit", type=int, default=3, help="hits per open operation")
+    issue = sub.add_parser("blind-issue", help="emit private pooled key or practice controls")
+    issue.add_argument("--cases", help="JSONL questions with receiver, query and optional targets")
+    issue.add_argument("--source", action="append")
+    issue.add_argument("--semantic", action="store_true")
+    issue.add_argument("--limit", type=int, default=3)
+    packet = sub.add_parser("blind-packet", help="emit only shuffled review material")
+    packet.add_argument("key")
+    score = sub.add_parser("blind-score", help="compare one or more independent response files")
+    score.add_argument("key")
+    score.add_argument("responses", nargs="+")
     queue = sub.add_parser("review-queue", help="pending historical comparisons")
     queue.add_argument("--limit", type=int, default=8)
     form = sub.add_parser("review-form", help="prepare a blank, version-bound review in JSON")
@@ -434,6 +444,11 @@ def execute(a):
         from knowledge.transfer import trace
 
         result = trace(a.start, limit=a.limit, semantic=a.semantic, sources=a.source)
+    elif cmd.startswith("blind-"):
+        from knowledge import blind
+
+        print(json.dumps(blind.run(a), indent=2, ensure_ascii=False))
+        return
     elif cmd.startswith("review-"):
         from knowledge.annotations import checked, draft, pending
         from knowledge.transfer import resolve

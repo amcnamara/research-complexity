@@ -30,7 +30,65 @@ python3 -B graph/ontology.py show lean:lean/ExtractChecked.lean:82 --full
 python3 -B graph/ontology.py show result:SHIFT --depth 2 --limit 30 --json
 ```
 
-For blind review, use `search --source public` alone before freezing the independent statement. A `brief` opens its local anchor even when public sources are requested. Never send unpublished search text to an external service. The local queries above run offline. Public downloads below use explicit source identifiers, bibliographic topics or citation identifiers.
+For blind review, use `search --source public` alone before freezing the independent statement. `brief`, `trace` and `search --for` consult local evidence even when public sources are requested. Never send unpublished search text to an external service. The local queries above run offline. Public downloads below use explicit source identifiers, bibliographic topics or citation identifiers.
+
+## Searching from an obligation
+
+~~~sh
+python3 -B graph/ontology.py trace NP=RP --limit 2
+python3 -B graph/ontology.py trace P=NP --json
+python3 -B graph/ontology.py trace result:SHIFT --limit 1
+python3 -B graph/ontology.py search "matched address" --for result:SCORE
+python3 -B graph/ontology.py brief EXTRACT "verified search" --kind lean
+python3 -B graph/ontology.py search "non-uniform colouring" --source papers
+~~~
+
+`trace` follows `alternative_for` backwards from a goal. Each route keeps its own list of required claims. An incoming `needs_input` records a use of the input. For example, applying `EXTRACT` requires `BIAS` even after the extraction theorem has been reviewed. The JSON lists open operations and external premises separately. Comparison, evidence and review edges never discharge a dependency. `NP!=RP` has no registered route. An empty list conveys no mathematical conclusion.
+
+With explicit search terms, `search --for` reranks retrieved matches using the receiver's linked comparisons and reviews. Without a query it also retrieves linked records. It preserves source, kind and scope filters. `brief` and `trace` separate linked counterexamples and missing hypotheses from the shortlist. The JSON includes the receiving statement ID, its ordered scope comparisons, evidence, score adjustment and recorded limitations. A reviewed implication can rank highly for the implication itself. Its required input stays open. A warning about nonuniform advice, a supplied layout, a different population or a different constant points to a check in the source. Missing information stays unknown. Label agreement alone cannot establish implication.
+
+Word search uses a [curated spelling list](spelling.py). For example, `colour` matches `color`, `colouring` matches `coloring`, and `nonuniform` matches `non-uniform`, including the nonbreaking hyphen. The query expands to whole tokens and contiguous phrases. The existing FTS5 English stemmer still applies. Spelling expansion adds no edit distance, substring search or trigram index. `--strict` keeps the original token search and disables automated expansion. Lean `--type` fragments, source IDs and locators stay literal. Lean hits group by module, with nearby matching declarations listed below the leading declaration. Use `--ungrouped` to rank each declaration separately.
+
+## Recording a transfer
+
+~~~sh
+python3 -B graph/ontology.py review-queue --limit 5
+python3 -B graph/ontology.py search "colour" --kind candidate
+python3 -B graph/ontology.py review-form lean:lean/ExtractChecked.lean:82 BIAS
+python3 -B graph/ontology.py review-check
+~~~
+
+The [frozen queue](review-pairs.jsonl) contains 268 possible comparisons for 227 distinct original revisions. The importer selected one public file per side of linked, completed assignments with distinct closing owners. It prefers a revision mentioned in the reviewing question. Assignments can cover several results. Confirm the exact pair and independence before judging. `show candidate:ID --full` gives line references to inferred mentions on both sides, including possible counterexamples. Mentions can be negated. A higher reference count affects triage only. The queue can be regenerated for inspection on a host with the board and the local index.
+
+~~~sh
+PYTHONPATH=graph python3 -B -c 'from knowledge.annotations import propose, encode
+for pair in propose(): print(encode(pair))'
+~~~
+
+The six initial [review records](reviews.jsonl) transcribe published project verdicts from the [review ledger](../../metrics/proof-reviews.md). Their basis is `recorded-proof-review`. Author and reviewer labels refer to the original claim and its review. The linked proof can itself be the reviewer's reconstruction. These transcriptions add no independent votes on a new application or on priority.
+
+For a proposed use, pass the exact source and receiving obligation IDs to `review-form`. For a historical pairing, pass both `rev:` IDs to document that comparison. A specific new application to an open claim needs its own record. Have a separate reviewer check the source against the receiving statement, including the strongest counterexample. Preserve any overlap or reliance on the author's work in the pinned review.
+
+1. Fill the emitted JSON line with distinct author and reviewer identifiers, `basis` set to `transfer` and a full Git revision, file and line range such as `REV:metrics/proof-reviews.md#L17-L23` for independent evidence. Keep the generated digests.
+2. Record quantifier order, model, resources, access, uniformity, output, exact contribution and boundary. Use `direct`, `conditional`, `mismatch` or `counterexample`. State an unmet premise or failure case explicitly.
+3. Run `review-check FILE.jsonl`, then check the combined file before accepting an update. Adjudicate conflicting judgments and retain their provenance. The checker validates shape, pins, distinct labels and uniqueness. The supervisor checks independence and mathematical correctness.
+4. Rebuild the local index after staging the evidence. Changed endpoints require renewal or retirement of stale records. The graph binds Lean proofs to module contents, claims to the registered statement and scope, and external results to their indexed record. A required public index must be installed to import an external review.
+
+## Blind applicability comparison
+
+The first command below prepares the six published Lean controls for practice. Use `--cases questions.jsonl` with new questions for an actual comparison. Each line gives a `query` and `receiver`. Optional `targets` lists source IDs selected independently before retrieval, including useful results both rankings might miss. For example, a development question is `{"query":"matched public address","receiver":"result:SCORE"}`. Keep development questions out of a fresh evaluation.
+
+~~~sh
+python3 -B graph/ontology.py blind-issue > .research-cache/practice-key.json
+python3 -B graph/ontology.py blind-packet .research-cache/practice-key.json > .research-cache/practice.json
+python3 -B graph/ontology.py blind-issue --cases questions.jsonl --limit 5 > .research-cache/key.json
+python3 -B graph/ontology.py blind-packet .research-cache/key.json > .research-cache/packet.json
+python3 -B graph/ontology.py blind-score .research-cache/key.json first.json second.json
+~~~
+
+The issuer holds the private key with source fingerprints, snapshot IDs and rankings. Each reviewer receives only the shuffled packet. The pool deduplicates the two top lists per question. The baseline uses graph search without a receiver. The alternate ranking uses the receiving statement and separates scope warnings. The same `--source` and `--semantic` settings apply to both. This comparison measures ranked proposals. It does not test the original taxonomy against the ontology.
+
+Check the packet for identifying material before distribution. Mathematical text can reveal authorship and statement extraction can truncate a binder. Reviewers set `reviewer` and `independent`, fill each token's verdict and reason, and return the JSON. Use `direct` for usable as stated, `conditional` for a remaining premise, `near_miss` for a failed transfer, `irrelevant` for unrelated work and `abstain` for recognition or insufficient context. Record the first failing assumption. The scorer accepts one or more reviews, excludes disagreements and abstentions, and reports direct precision, missed usable candidates, recall within the judged pool, errors among explicit direct endorsements and the number of errors if every judged suggestion were accepted. Review votes never update the graph automatically.
 
 ## What the records mean
 
@@ -84,7 +142,7 @@ python3 -B graph/ontology.py search "algorithm with advice" --semantic --source 
 
 ## Retrieval evidence
 
-The [frozen questions](../../metrics/lean-search-benchmark/README.md) supplied 40 verbatim ticket questions and six Lean controls with unchanged sources. Four further questions need other sources and are excluded. The dedicated Lean and graph searches used the same 12,925 current declarations under `lean/` as eligible results. No target family or answer path was supplied with the query. The graph also uses document frequencies from the larger archive. The [ordered outputs](retrieval.json) are reproducible with `.research-cache/venv/bin/python -B graph/evaluate_ontology.py`.
+The original [frozen questions](../../metrics/lean-search-benchmark/README.md) supplied 40 verbatim ticket questions and six Lean controls with unchanged sources. Four further questions need other sources and are excluded. The dedicated Lean and graph searches used the same 12,925 current declarations under `lean/` as eligible results. No target family or answer path was supplied with the query. The graph also uses document frequencies from the larger archive. The [original ordered outputs](retrieval.json) predate the spelling and grouping changes. Replay the current comparison with `.research-cache/venv/bin/python -B graph/evaluate_ontology.py`.
 
 | Method | Handback file in first five, out of 40 | Direct control in first five, out of 4 | Near miss surfaced, out of 2 |
 | --- | ---: | ---: | ---: |
@@ -94,6 +152,8 @@ The [frozen questions](../../metrics/lean-search-benchmark/README.md) supplied 4
 | Taxonomy with MiniLM | 26 | 3 | 1 |
 | Graph lexical | 24 | 3 | 1 |
 | Graph with MiniLM | 24 | 3 | 1 |
+
+In the subsequent spelling and grouping replay, taxonomy with MiniLM returned 29 of 40 handback files in five distinct modules, up from 26. Counting only the first declaration in each module reduced direct control hits from three to two out of four. Counting the four secondary links shown per module restores three of four direct hits and surfaces one of the two near misses. The historical table above predates grouping.
 
 A known file can contain only a supporting inequality. Surfacing a near miss can aid review, but accepting it would be an error. These rankings establish no gain in mathematical applicability from the graph. Prefer `lean` for current declaration lookup. Use graph comparisons to inspect premises and dependencies. The next evaluation should independently judge whether the proposed use of a theorem is valid on a new proof obligation, with a separate label for the first missing hypothesis.
 

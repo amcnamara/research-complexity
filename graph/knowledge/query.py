@@ -316,6 +316,9 @@ def search(
     from knowledge.transfer import assess, prepare, PROBES
 
     context = prepare(receiver) if receiver else None
+    # A brief asks for a neighborhood. With explicit search terms, boost
+    # only retrieved rows so that an unrelated query can still miss.
+    include_neighbors = separate or not query.strip()
     if context and not query:
         target = context["target"]
         query = PROBES.get(target["id"], target["body"] or target["title"])
@@ -405,7 +408,7 @@ def search(
             if graph_ids:
                 for uid, rel in graph_ids.items():
                     row = db.execute("SELECT n FROM nodes WHERE id=?", (uid,)).fetchone()
-                    if row and (not terms or row[0] in ranks or uid in anchored):
+                    if row and (not terms or row[0] in ranks or (include_neighbors and uid in anchored)):
                         ranks.setdefault(row[0], {})["graph"] = rel
             for n, r in ranks.items():
                 row = db.execute(

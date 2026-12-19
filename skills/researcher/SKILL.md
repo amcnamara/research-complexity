@@ -7,6 +7,8 @@ description: Start or resume a persistent researcher in its assigned project rol
 
 When the project provides `graph/ontology.py`, use its [research graph](../../graph/knowledge/README.md) at the project’s reuse check. For example, run `python3 -B graph/ontology.py brief BIAS "signed correlation" --role researcher` with the actual receiving claim and question. Compare all premises with the primary source. Defer author evidence until any required independent freeze.
 
+After any independent freeze, use `python3 -B graph/ontology.py search "signed correlation" --for BIAS` with the actual receiving claim. Check the required operation and the scope boundaries in `brief`. A blind packet must be judged before opening local evidence.
+
 Use one researcher session for successive bounded investigations toward the final project goal. Follow the current project allocation and admission limits. For P versus NP use the repository helper and prefix each proposed test with its `OBLIGATIONS.md` claim ID in brackets or `[exploration]`. Keep an agreed three-to-six-hour investigation on one lease through ordinary renewals. A routine review needs only a recovery note. At handback state what changed at the original model, the remaining assumption and independent proof, novelty and Lean coverage.
 
 ## Read the assignment and claim one ticket
