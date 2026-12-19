@@ -1,9 +1,5 @@
 # Research frontier
 
-## December 19 UTC · Can the old clauses orient a sampled answer?
-
-[BIAS and EXTRACT](metrics/2026-12-19-rp-sampling.md#opening-assignments) govern this window. Can a public rule produce a signed preference for the actual address after accounting for hit selection, interdependent draws, auxiliary queries and lost trials? Can the common translation work without access to a hidden layout or easy variant solutions? A counterexample to a single sampling claim leaves other methods open.
-
 ## December 17 UTC · When does the actual pair change the score?
 
 Use [the focused comparison](metrics/2026-12-17-rp-gap.md#a-direct-test-for-progress). Can the old clauses, their random reprintings or a new use of the protected measurements produce a uniform signed residual after subtracting the matched synthetic response? Conversely, can we defeat every polynomial sampler even when it tries to recover both real words directly? These are the sole active questions for this window. The earlier routes below are parked.

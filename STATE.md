@@ -1,9 +1,5 @@
 # Research state
 
-## December 19 UTC · Which sampling steps survive?
-
-The [new investigation](metrics/2026-12-19-rp-sampling.md) begins from the [December 17 handback](metrics/2026-12-17-rp-gap.md#final-handback). The constant gap remains open. The signed extraction needs a computable difference on every required source. No claim in the [register](OBLIGATIONS.md) changes at opening. The earlier parked records remain intact.
-
 ## December 17 UTC · Focus on the genuine pair
 
 All eight seats share [one intermediate objective](metrics/2026-12-17-rp-gap.md). The two bounds on the public odd-power family match in scale. No known uniform algorithm crosses the sufficient constant. The signed difference test is a proposed way to use smaller effects, pending independent review. The opening [register](OBLIGATIONS.md) has no change in proved class conclusions. Stop this sprint on a proof in either direction, exhaustion of this path, or eight hours.
