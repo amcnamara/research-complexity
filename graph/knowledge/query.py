@@ -262,7 +262,9 @@ def lexical(
         if not mentions:
             where.append("kind IN ('claim','result')")
         else:
-            where.append("kind IN ('claim','result','note','section','decision','case','passage')")
+            where.append(
+                "kind IN ('claim','result','note','section','decision','case','passage','candidate')"
+            )
         db.create_function(
             "has_scope", 1, lambda raw: int(match_scope(json.loads(raw), requirements, mentions))
         )
@@ -276,7 +278,9 @@ def lexical(
         where.append("status=?")
         params.append(status)
     if not kinds:
-        where.append("kind NOT IN ('event','commit','revision','reference','report')")
+        where.append(
+            "kind NOT IN ('event','commit','revision','reference','report','review','candidate')"
+        )
     if type_text:
         where.append("kind='lean' AND instr(nodes.body,?)>0")
         params.append(type_text)
@@ -298,6 +302,8 @@ def search(
     mentions=False,
     limit=6,
     near=None,
+    receiver=None,
+    separate=False,
     strict=False,
     type_text=None,
     semantic=False,
@@ -307,6 +313,12 @@ def search(
     current=False,
     status=None,
 ):
+    from knowledge.transfer import assess, prepare, PROBES
+
+    context = prepare(receiver) if receiver else None
+    if context and not query:
+        target = context["target"]
+        query = PROBES.get(target["id"], target["body"] or target["title"])
     original = query
     query = query if strict else spelling.normalize(query)
     terms = keywords(query)
@@ -325,10 +337,21 @@ def search(
         graph_ids[near] = "anchor"
         for e in neighbors(near, limit=300):
             graph_ids[e["src"] if e["direction"] == "in" else e["dst"]] = e["rel"]
+    anchored = set()
+    if context and not strict:
+        anchored = set(context["reviews"]) | set(context["edges"])
+        for uid in anchored:
+            graph_ids[uid] = "review" if uid in context["reviews"] else context["edges"][uid][0]["rel"]
     hits = []
     modes = {}
     attempts = {}
     requested = literature.scope(query) if query and not strict else {}
+    if context and not strict:
+        # Public papers rarely have curated scope. Their wording can only warn.
+        scope = context["target"]["meta"].get("scope", {})
+        for key, opts in literature.scope(json.dumps(scope)).items():
+            if len(opts) == 1:
+                requested[key] = opts
     for name in names(sources):
         if filters and name != "local":
             continue
@@ -382,13 +405,15 @@ def search(
             if graph_ids:
                 for uid, rel in graph_ids.items():
                     row = db.execute("SELECT n FROM nodes WHERE id=?", (uid,)).fetchone()
-                    if row and (not terms or row[0] in ranks):
+                    if row and (not terms or row[0] in ranks or uid in anchored):
                         ranks.setdefault(row[0], {})["graph"] = rel
             for n, r in ranks.items():
                 row = db.execute(
                     "SELECT n,id,title,kind,substr(body,1,950) body,locator,status,meta FROM nodes WHERE n=?",
                     (n,),
                 ).fetchone()
+                if context and row["id"] == context["target"]["id"]:
+                    continue
                 if status and row["status"] != status:
                     continue
                 if kinds and row["kind"] not in kinds:
@@ -409,7 +434,15 @@ def search(
                     continue
                 if not match_scope(meta, requirements, mentions):
                     continue
-                if not kinds and row["kind"] in {"event", "commit", "revision", "reference", "report"}:
+                if not kinds and row["kind"] in {
+                    "event",
+                    "commit",
+                    "revision",
+                    "reference",
+                    "report",
+                    "review",
+                    "candidate",
+                }:
                     continue
                 score = 1 / (22 + r["bm25"]) if "bm25" in r else 0
                 if name in literature.COLLECTIONS and not strict:
@@ -430,8 +463,8 @@ def search(
                         score += 0.03
                 if "graph" in r:
                     score += 0.035
-                exact = original.casefold() in {row["title"].casefold(),row["id"].casefold()}
-                if original and (exact or (not strict and query==spelling.normalize(row["title"]))):
+                exact = original.casefold() in {row["title"].casefold(), row["id"].casefold()}
+                if original and (exact or (not strict and query == spelling.normalize(row["title"]))):
                     score += 0.5
                     r["exact" if exact else "equivalent_spelling"] = True
                 if role == "supervisor" and row["kind"] in ("claim", "result", "decision", "route"):
@@ -443,8 +476,23 @@ def search(
                 hit = dict(result, rank=r, score=score)
                 if name in literature.COLLECTIONS and not strict:
                     literature.rerank(hit, requested, terms)
+                if context:
+                    check = assess(hit, context)
+                    hit["assessment"] = check
+                    if not strict:
+                        hit["score"] = hit["score"] * check["multiplier"] + check["bonus"]
                 hits.append(hit)
     hits.sort(key=lambda h: (-h["score"], h["index"], h["id"]))
+    cautions = []
+    if separate and context:
+        # Preserve graph-backed comparisons even when demoted. Avoid filling
+        # the operation shortlist with consumers and known counterexamples.
+        cautions = [
+            dict(id=h["id"], title=h["title"], source=h["locator"], assessment=h["assessment"])
+            for h in hits
+            if h["assessment"]["advisory"] and h["id"] in anchored
+        ]
+        hits = [h for h in hits if not h["assessment"]["advisory"]]
     if grouped and not strict:
         hits = group_modules(literature.group_publications(hits))
     hits = hits[:limit]
@@ -466,6 +514,7 @@ def search(
                     hit["passage"] = snippet[0]
     return {
         "modes": modes,
+        "cautions": cautions,
         "hits": hits,
         "attempts": attempts,
         "spellings": {

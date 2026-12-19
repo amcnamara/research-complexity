@@ -17,6 +17,7 @@ SCHEMA = 1
 DIMENSIONS = ("quantifiers", "model", "resources", "access", "uniformity")
 RELATIONS = {
     "requires",
+    "needs_input",
     "implies",
     "generalizes",
     "specializes",

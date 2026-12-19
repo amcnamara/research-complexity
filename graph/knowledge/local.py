@@ -13,6 +13,8 @@ from urllib.parse import unquote, urlsplit
 import result_catalogue as cat
 import update_research_tree as tree
 from search_archive import board_path
+from knowledge import spelling
+from knowledge.annotations import import_reviews
 from knowledge.store import ROOT, HERE, DIMENSIONS, building, open_readonly
 from knowledge.library import prefix, statements, words, warnings
 from knowledge.papers import ARXIV_REF, DOI_REF
@@ -70,6 +72,8 @@ PATTERNS = {field: {k: re.compile(v, re.I) for k, v in pats.items()} for field, 
 
 def infer(text):
     """Mentions only. In particular a negated hypothesis is not a proved resource bound."""
+    if "non" in text.casefold():
+        text = spelling.normalize(text)
     return {
         field: [k for k, pattern in pats.items() if pattern.search(text)]
         for field, pats in PATTERNS.items()
@@ -110,6 +114,10 @@ def project_inputs():
             HERE / x
             for x in (
                 "local.py",
+                "spelling.py",
+                "annotations.py",
+                "reviews.jsonl",
+                "review-pairs.jsonl",
                 "store.py",
                 "results.json",
                 "scopes.json",
@@ -578,7 +586,7 @@ def lint_local(g):
     sql = """SELECT e.src,e.rel,e.dst FROM edges e
       LEFT JOIN nodes a ON a.id=e.src LEFT JOIN nodes b ON b.id=e.dst
       WHERE (a.id IS NULL AND NOT (e.rel='corrects' AND e.src LIKE 'doi:%'))
-      OR (b.id IS NULL AND e.dst NOT LIKE 'arxiv:%' AND e.dst NOT LIKE 'doi:%' AND e.dst NOT LIKE 'lib:mathlib419:%') LIMIT 10"""
+      OR (b.id IS NULL AND e.dst NOT LIKE 'arxiv:%' AND e.dst NOT LIKE 'doi:%' AND e.dst NOT LIKE 'lib:mathlib419:%' AND NOT (e.rel='reviews' AND (e.dst LIKE 'lib:%' OR e.dst LIKE 'page:%'))) LIMIT 10"""
     failures = list(g.db.execute(sql))
     if failures:
         raise ValueError(f"broken internal links: {failures}")
@@ -649,6 +657,7 @@ def build_local():
                 )
         add_history(g, model, refs, items, moves)
         annotations(g)
+        import_reviews(g, infer)
         lint_local(g)
         if fingerprint != project_inputs():
             raise ValueError("research inputs changed during rebuild, retry")

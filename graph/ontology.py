@@ -23,7 +23,9 @@ def parser():
     sub = p.add_subparsers(dest="action", required=True)
     get = sub.add_parser("fetch", help="explicitly download pinned public archives or vector model")
     get.add_argument(
-        "sets", nargs="+", choices=[*LIBRARIES, "libraries", "model", "paper-model", "papers", "updates", "reading"]
+        "sets",
+        nargs="+",
+        choices=[*LIBRARIES, "libraries", "model", "paper-model", "papers", "updates", "reading"],
     )
     cache = sub.add_parser("cache-pdf", help="download versioned arXiv PDFs and index their pages")
     cache.add_argument("ids", nargs="*", help="up to five indexed arxiv: identifiers")
@@ -34,6 +36,7 @@ def parser():
     refresh.add_argument("--start")
     refresh.add_argument("--end")
     build = sub.add_parser("build", help="publish one or more new local snapshots offline")
+
     # Python 3.12 checks a list default against individual argparse choices.
     # Validate only explicitly supplied values so bare "build" still means local.
     def build_set(value):
@@ -53,7 +56,7 @@ def parser():
     lean = sub.add_parser("lean", help="current project Lean declarations with catalogue context")
     lean.add_argument("query", nargs="+")
     lean.add_argument("--semantic", action="store_true")
-    lean.add_argument("--ungrouped",action="store_true",help="rank individual declarations")
+    lean.add_argument("--ungrouped", action="store_true", help="rank individual declarations")
     lean.add_argument("--limit", type=int, default=5)
     lean.add_argument("--json", action="store_true")
     for cmd in ("search", "brief"):
@@ -63,6 +66,8 @@ def parser():
         )
         if cmd == "brief":
             q.add_argument("claim", help="BIAS, SIZE, result:SCORE, etc.")
+        else:
+            q.add_argument("--for", dest="receiver", help="rerank against a receiving obligation")
         q.add_argument("query", nargs="*")
         q.add_argument(
             "--source",
@@ -73,14 +78,22 @@ def parser():
         q.add_argument("--role", choices=["supervisor", "researcher"], default="researcher")
         q.add_argument("--semantic", action="store_true", help="include vectors where fresh")
         strategy = q.add_mutually_exclusive_group()
-        strategy.add_argument("--strict", action="store_true", help="require all terms and disable expansion and vectors")
-        strategy.add_argument("--expand", action="store_true", help="try related literature queries even for abundant results")
+        strategy.add_argument(
+            "--strict", action="store_true", help="require all terms and disable expansion and vectors"
+        )
+        strategy.add_argument(
+            "--expand",
+            action="store_true",
+            help="try related literature queries even for abundant results",
+        )
         q.add_argument(
             "--mentions",
             action="store_true",
             help="also allow unverified text mentions in facet filters",
         )
-        q.add_argument("--ungrouped", action="store_true", help="show individual pages and publication records")
+        q.add_argument(
+            "--ungrouped", action="store_true", help="show individual pages and publication records"
+        )
         q.add_argument("--near", help="boost directly adjacent graph records")
         q.add_argument("--family")
         q.add_argument("--status", help="exact recorded status, e.g. open or conditional")
@@ -93,6 +106,18 @@ def parser():
     sub.add_parser(
         "routes", help="show all jointly required claims separately by alternative"
     ).add_argument("goal")
+    trace = sub.add_parser("trace", help="search backwards from a goal or obligation")
+    trace.add_argument("start")
+    trace.add_argument("--source", action="append")
+    trace.add_argument("--semantic", action="store_true")
+    trace.add_argument("--limit", type=int, default=3, help="hits per open operation")
+    queue = sub.add_parser("review-queue", help="pending historical comparisons")
+    queue.add_argument("--limit", type=int, default=8)
+    form = sub.add_parser("review-form", help="prepare a blank, version-bound review in JSON")
+    form.add_argument("source")
+    form.add_argument("receiver")
+    verify = sub.add_parser("review-check", help="validate pinned JSONL reviews without writing")
+    verify.add_argument("file", nargs="?", default=HERE / "reviews.jsonl")
     comparison = sub.add_parser(
         "compare", help="display two scopes and direct evidence without inferring implication"
     )
@@ -114,7 +139,19 @@ def parser():
                 action="store_true",
                 help="also require every public library, cited paper and local board",
             )
-    for cmd in ("search", "brief", "routes", "show", "check", "stats", "compare"):
+    for cmd in (
+        "search",
+        "brief",
+        "routes",
+        "show",
+        "check",
+        "stats",
+        "compare",
+        "trace",
+        "review-queue",
+        "review-check",
+        "review-form",
+    ):
         sub.choices[cmd].add_argument("--json", action="store_true")
     return p
 
@@ -164,6 +201,8 @@ def check(requested=None, complete=False, verify=False):
                     through=m["through"],
                     catalogue=m["catalogue"],
                     board=m["board"],
+                    triage=m.get("triage", {}),
+                    review_basis=m.get("review_basis", {}),
                     pinned_sources=m["pinned_tree_sources"],
                     fresh=m["inputs"] == project_inputs(),
                 )
@@ -293,16 +332,55 @@ def display(row, full=False):
         print("  File-level textual warnings", ", ".join(meta["module_warnings"]))
     if meta.get("toolchain"):
         print("  Toolchain", meta["toolchain"])
+    if row["kind"] == "candidate":
+        for side, records in meta["excerpts"].items():
+            print("  Inferred mentions in", meta[side])
+            for label, entry in records.items():
+                print("    ", label, "L" + str(entry["line"]), concise(entry["text"], 170))
+    if row["kind"] == "review":
+        print("  ", meta["source"], "→", meta["receiver"], meta["basis"])
     for warning in row.get("scope_warnings", []):
         print("  Review:", warning)
+    if row.get("assessment"):
+        show_assessment(row["assessment"])
     related = row.get("related_hits", [])
-    preview = 4 if row["kind"]=="lean" else 3
+    preview = 4 if row["kind"] == "lean" else 3
     for other in related[:preview]:
-        print("  Same module" if row["kind"]=="lean" else "  Same work", concise(other["title"], 90), other["locator"])
+        print(
+            "  Same module" if row["kind"] == "lean" else "  Same work",
+            concise(other["title"], 90),
+            other["locator"],
+        )
     if len(related) > preview:
-        print(" ", len(related)-preview, "more matches in --json")
+        print(" ", len(related) - preview, "more matches in --json")
     if row.get("rank"):
         print("  Match", json.dumps(row["rank"]))
+
+
+def show_assessment(check):
+    print("  For", check["receiver"], "·", check["state"])
+    review = check["review"]
+    if review:
+        print("   ", review["basis"], review["evidence"])
+        if not review["stale"]:
+            print("   ", review["contribution"])
+    for e in check["relations"]:
+        if e["rel"] == "addresses" and e["detail"]:
+            print("    Lead", e["detail"])
+    for issue in check["issues"]:
+        if issue["field"] not in ("quantifiers", "resources", "output", "distribution"):
+            print("   ", issue["field"], "·", issue["reason"])
+    compare = [k for k, v in check["checks"].items() if v == "compare"]
+    if compare:
+        print("    Compare", ", ".join(compare), "in the two statements.")
+    if check["state"] == "unassessed":
+        print("    Check the source before reuse.")
+
+
+def show_cautions(result):
+    for hit in result.get("cautions", []):
+        print("  Scope boundary", hit["id"], hit["source"])
+        show_assessment(hit["assessment"])
 
 
 def execute(a):
@@ -352,12 +430,31 @@ def execute(a):
         result = check(a.source, getattr(a, "complete", False), cmd == "check")
     elif cmd == "routes":
         result = routes(a.goal)
+    elif cmd == "trace":
+        from knowledge.transfer import trace
+
+        result = trace(a.start, limit=a.limit, semantic=a.semantic, sources=a.source)
+    elif cmd.startswith("review-"):
+        from knowledge.annotations import checked, draft, pending
+        from knowledge.transfer import resolve
+
+        with closing(open_readonly(snapshot("local"))) as db:
+            if cmd == "review-queue":
+                result = list(pending(a.limit))
+            elif cmd == "review-form":
+                result = draft(db, a.source, resolve(a.receiver))
+            else:
+                result = {
+                    "records": sum(1 for _ in checked(db, a.file)),
+                    "checked": "Structure and source pins only. Human assessment required.",
+                }
+
     elif cmd == "compare":
         result = compare(a.left, a.right)
     elif cmd == "lean":
         from knowledge.lean import lookup
 
-        result = lookup(" ".join(a.query), a.semantic, a.limit,not a.ungrouped)
+        result = lookup(" ".join(a.query), a.semantic, a.limit, not a.ungrouped)
     elif cmd == "show":
         row = record(a.id)
         if not row:
@@ -373,12 +470,13 @@ def execute(a):
         )
     else:
         if cmd == "brief":
-            a.near = a.claim if ":" in a.claim else "claim:" + a.claim
+            from knowledge.transfer import resolve
+
+            a.near = resolve(a.claim)
+            a.receiver = a.near
             anchor = record(a.near)
             if not anchor:
                 raise ValueError("unknown claim " + a.near)
-            if not a.query:
-                a.query = [anchor["title"], anchor["body"]]
         req = {k: getattr(a, k) for k in (*DIMENSIONS, "output", "distribution") if getattr(a, k)}
         if a.function:
             req["role"] = a.function
@@ -391,6 +489,8 @@ def execute(a):
             mentions=a.mentions,
             limit=a.limit,
             near=a.near,
+            receiver=a.receiver,
+            separate=cmd == "brief",
             strict=a.strict,
             expand=a.expand,
             grouped=not a.ungrouped,
@@ -412,8 +512,26 @@ def execute(a):
                 }
         if cmd == "brief":
             result.update(node=anchor, edges=walk(a.near, limit=18))
-    if a.json:
-        print(json.dumps(result, indent=2, ensure_ascii=False))
+    if a.json or cmd in {"review-form", "review-check"}:
+        print(json.dumps(result, indent=2 if cmd != "review-form" else None, ensure_ascii=False))
+    elif cmd == "review-queue":
+        for item in result:
+            print(item["id"], "[pending]", item["title"])
+            print(" ", item["source"], "↔", item["comparison"])
+    elif cmd == "trace":
+        print("Candidate routes and required inputs. Search results do not change proof status.")
+        for uid, n in result["nodes"].items():
+            print(uid, "[" + n["status"] + "]", n["source"])
+            if "any_of" in n:
+                print("  Alternatives", " | ".join(n["any_of"]) or "none recorded")
+            elif n["all_of"]:
+                print("  Requires", " + ".join(n["all_of"]))
+            if "operation" in n:
+                print("  Open operation", n["operation"])
+                for hit in n["candidates"]:
+                    print("   ", hit["id"], concise(hit["title"], 105))
+                    show_assessment(hit["assessment"])
+                show_cautions(n)
     elif cmd == "compare":
         for r in result["records"]:
             print(r["id"], r["title"], "[" + r["status"] + "]", r["locator"])
@@ -461,7 +579,9 @@ def execute(a):
             if result.get("spellings"):
                 print("Spelling matches", json.dumps(result["spellings"]))
             if result.get("attempts"):
-                queries = dict.fromkeys(p["query"] for plans in result["attempts"].values() for p in plans)
+                queries = dict.fromkeys(
+                    p["query"] for plans in result["attempts"].values() for p in plans
+                )
                 print("Additional searches (may relax hypotheses):", " | ".join(queries))
             if getattr(a, "mentions", False):
                 print("Inferred mentions can include negated hypotheses.")
@@ -469,6 +589,7 @@ def execute(a):
                 display(row)
             if not result["hits"]:
                 print("No matches for these filters.")
+            show_cautions(result)
 
 
 if __name__ == "__main__":
