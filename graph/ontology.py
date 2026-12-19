@@ -34,11 +34,19 @@ def parser():
     refresh.add_argument("--start")
     refresh.add_argument("--end")
     build = sub.add_parser("build", help="publish one or more new local snapshots offline")
+    # Python 3.12 checks a list default against individual argparse choices.
+    # Validate only explicitly supplied values so bare "build" still means local.
+    def build_set(value):
+        if value not in {"local", "libraries", *LIBRARIES, "papers", "doi", "reading", "all"}:
+            raise argparse.ArgumentTypeError("unknown collection " + value)
+        return value
+
     build.add_argument(
         "sets",
         nargs="*",
         default=["local"],
-        choices=["local", "libraries", *LIBRARIES, "papers", "doi", "reading", "all"],
+        type=build_set,
+        metavar="collection",
     )
     emb = sub.add_parser("embed", help="encode a local snapshot with its pinned model")
     emb.add_argument("sets", nargs="*", default=["local", "doi"])
