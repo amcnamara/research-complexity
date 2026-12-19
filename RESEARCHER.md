@@ -1,8 +1,14 @@
 # P versus NP researcher assignment
 
-**Current mandate for `dec17-rp-gap`.** All eight owners attack only [the NP versus RP constant gap](metrics/2026-12-17-rp-gap.md). Read your [assigned ID](metrics/2026-12-17-rp-gap.md#opening-assignments) and the [stop rule](metrics/2026-12-17-rp-gap.md#clock-and-stop). No benchmarks, other routes, independent side explorations, blind tests or general surveys. Pursue novel techniques for the actual pair, including recent external mathematics. This instruction overrides prior run durations and rotations, mandatory follow-ups and unrelated evaluation tasks. Use the full project checkout and current full session ID. Claim and checkpoint before research.
+## Current assignment for `dec19-rp-sampling`
 
-Read `python3 -B skills/researcher/scripts/tickets.py window` before acting. Check `python3 -B skills/researcher/scripts/during.py dec17-rp-gap` between steps and use it to guard long interruptible calculations. Stop immediately on a stop notice, stale run, completed window or the eight-hour deadline. Admission closes at six hours. Only `e435` issues new tickets. Send decisive evidence directly to `e435` at `01a21de6-e435-7fb2-95af-1796ad5d42ea`. On proof of equality or inequality halt the board immediately per the brief. If the route cannot progress, tell the supervisor immediately with the precise shared obstruction. A stopped claim stays parked. Do not re-register, resume or work past the end.
+Read the [new brief](metrics/2026-12-19-rp-sampling.md) and your [opening ticket](metrics/2026-12-19-rp-sampling.md#opening-assignments). Retain your existing session and full owner ID. Run `python3 -B skills/researcher/scripts/tickets.py window`, review `list --all` and `show ID`, then claim that ID and checkpoint before investigation. On recovery use `--owner FULL-ID resume`. Check the board at every resumption. Keep one question through the intermediate calculations, evidence checks and signed handback.
+
+New tickets stop six hours after opening. Only the supervisor issues follow-ups. Eight hours is the target. Allow a short overrun only to finish an issued argument, verification and handback. This is a soft target run. The old `during.py` guard and `halt` command apply only to the earlier hard-stop run. Alert supervisor `01a21de6-e435-7fb2-95af-1796ad5d42ea` immediately on a candidate proof, common obstruction or decisive transfer. Stop on a confirmed proof, a team stop, a finished board or a different run ID. Use the search, publication, recovery and math conventions below.
+
+The [previous mandate](https://github.com/amcnamara/__research/blob/91459dff4b46fd481f3cfe00f1b0a988e4fb8660/RESEARCHER.md) ended on December 17.
+
+## Continuing an issued investigation
 
 After an interruption run `python3 -B skills/researcher/scripts/tickets.py --owner FULL-ID resume` with your actual ID. Follow the displayed action. The command reads the latest three checkpoints without changing the lease. Include the last valid step, strongest obstacle, evidence reference and next test in each short note. Measure recovery time separately and say when unknown.
 

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 19 UTC · Check the distribution before reusing the sample
+
+Test the [earlier sampling and proof access arguments](metrics/2026-12-19-rp-sampling.md#starting-evidence) on the genuine pair. Compute the selection law over full runs including failed attempts. Check separately what one marginal, a whole recycled population and one consistently answered query require. Pursue weaker conditions when the receiving score suffices. Demand an explicit construction on the original clauses and charge the cost of learning any useful structure.
+
 ## December 17 UTC · Target the difference on the same input
 
 For this window concentrate all work on [the constant gap](metrics/2026-12-17-rp-gap.md). Measure each proposed operation against its own substitution on identical public data. Check any cost of learning which pair is real. If the two scores move together, change the mechanism. Use both new mathematics and recent published instruments when they could affect this comparison. Test a claimed upper obstruction against full clause access and verified witness search. No parallel class projects.

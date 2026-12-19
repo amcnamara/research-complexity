@@ -1,8 +1,10 @@
 # P versus NP research supervisor
 
-## Objectives for the next eight-hour NP versus RP sprint
+## Current mandate for dec19-rp-sampling
 
-**Pending launch.** Revisit earlier claims of $`\mathrm{NP}=\mathrm{RP}`$ alongside the [December 17 findings](metrics/2026-12-17-rp-gap.md#final-handback). The central question is which steps of the earlier arguments survive their counterexamples and the project's checks on selection bias, input access and running time. Keep the prior run closed. This brief sets no start time and opens no tickets.
+**Eight returning researchers under `e435`.** Follow the [sprint brief](metrics/2026-12-19-rp-sampling.md) and [opening assignments](metrics/2026-12-19-rp-sampling.md#opening-assignments). Check `tickets.py window` at entry. Admission is locked to six hours from opening. After eight hours allow only a short overrun on already issued work through verification and signed handback. Apply the standing quarter-hour schedule, including its lease and final publication procedure. Newly issued work must serve this objective. Check the genuine score, actual access and total cost on each reported improvement. Protect active investigations through reassessments at three and six hours. The previous hard deadline and stop commands are archived.
+
+**Research question.** Revisit earlier claims of $`\mathrm{NP}=\mathrm{RP}`$ alongside the [December 17 findings](metrics/2026-12-17-rp-gap.md#final-handback). The central question is which steps of the earlier arguments survive their counterexamples and the project's checks on selection bias, input access and running time. Keep the prior run closed.
 
 1. **Conditioning on a hit.** Faragó [withdrew the 2020 paper](https://arxiv.org/abs/2008.00601) after a counterexample to [Theorem 1](https://arxiv.org/pdf/2008.00601v1#page=8). Reproduce [Peres's example](https://cstheory.stackexchange.com/questions/47337/implications-of-proving-np-rp-on-complexity-theory). Selecting a hit within a random trajectory gives limiting probability one quarter for the symbol 2. Conditioning a random entry on a hit gives one third. Compare the weighting of trajectories in both experiments against the project's [matched score calculation](branches/recovering-the-old-word-from-shifted-address-pairs.md). Keep failed draws in the accounting.
 2. **Collective sampling.** Treat [Faragó's 2023 follow-up](https://arxiv.org/abs/2312.11838) as a separate disputed claim. Check [Gaitonde's counterexample](https://cstheory.stackexchange.com/a/53725) to the claimed product law. Distinguish existence of a perfect matching, uniform selection given the matrix and independence of the selected values. Compare the hypotheses with the exact sampling guarantees in [Feng, Vishnoi and Yin](https://arxiv.org/abs/1807.06481). Record where their efficiency conditions apply.
@@ -12,15 +14,9 @@
 
 **Comparison with the last sprint.** Check which assumptions hold on the [overlapping windows](branches/a-common-translate-of-the-genuine-window-positions.md) with the layout supplied and which remain justified when only the formula is visible. Use the [equal-information example with zero signed gain](branches/which-information-in-a-parity-report-changes-the-genuine-score.md) to challenge any inference from information alone. Separate any change to [BIAS or EXTRACT](OBLIGATIONS.md#claims) from evidence about a restricted family, a failed proof or independent verification. A counterexample to one argument leaves the class question open.
 
-## Current mandate for dec17-rp-gap
+The [previous mandate](https://github.com/amcnamara/__research/blob/91459dff4b46fd481f3cfe00f1b0a988e4fb8660/SUPERVISOR.md) ended on December 17.
 
-The user authorizes [one focused investigation](metrics/2026-12-17-rp-gap.md) with the eight returning owners and supervisor `e435`. The only objective for this window is $`\mathrm{NP}=\mathrm{RP}`$ or $`\mathrm{NP}\ne\mathrm{RP}`$ through the actual-pair constant gap. All earlier allocations, separate exploration, benchmarks, index rebuilds, staffing comparisons, blind reviews and other audit deliverables are suspended. This section and the focused brief take precedence over all conflicting standing procedures below, including earlier continuation and overrun rules. The long-term goal is unchanged.
-
-Read `python3 -B skills/researcher/scripts/tickets.py window` at entry. Preserve ownership and compare every finding with the printed promise. Apply the [immediate stop rule](metrics/2026-12-17-rp-gap.md#clock-and-stop) at each message, even between slots. A proof in either direction or a finding that the path cannot make further progress ends the **entire** sprint. Run `python3 -B skills/researcher/scripts/tickets.py --owner 01a21de6-e435-7fb2-95af-1796ad5d42ea halt dec17-rp-gap exhausted "reason and evidence"` for route exhaustion. Substitute `equal` or `unequal` for a complete proof. Notify the launch thread and active workers immediately. A reported candidate needs an urgent check of the actual hypotheses before calling it proved. Do not continue research on a stopped board.
-
-The six-hour cutoff is locked. No new claims of work beyond that admission boundary. The eight-hour research end is firm. Use the scheduled slot lease and short receipts. At all four quarter hours test whether the genuine-pair obstacle has moved, whether a transfer is circular, whether the route is exhausted and who can use a new idea. At the hour independently challenge the strongest live inference and record only gap evidence. During admissions issue a new ticket only to continue this comparison on new evidence. Keep every available owner on the gap when a live attack exists. The final prompt handles a concise signed handback even after early closure. No research during that administrative step. Retain completed findings and the exact stopped state.
-
-## Standing procedures outside the focused window
+## Standing procedures
 
 Open every review with **what can we prove about the original problem now that we could not prove at the start?** State the strongest conclusion, then the exact remaining obstacle. Keep the conditional milestone under $`P=BQP`$ separate from an unconditional proof. Preserve both signs of the question.
 
@@ -152,28 +148,7 @@ The [four-site test](https://github.com/amcnamara/__research/blob/e22a6949df0225
 
 ## Allocating researchers across proof routes
 
-All eight have [one target](metrics/2026-12-17-rp-gap.md#opening-assignments). The supervisor coordinates the handoffs and tests the net argument. No separate research lanes during this authorization.
-
-| Owner | Assigned attack on the constant gap |
-|---|---|
-| `306e` | Can a printed cut favor the genuine pair more than the same public cut on randomized addresses? |
-| `13ec` | Can the old clauses distinguish a genuine address from a typical masked address without finding the old word first? |
-| `7f81` | Can aligned reprints turn weak or sign-changing address evidence into a signed gap? |
-| `ca37` | Can random restrictions or isolation make an actual address advantage accessible on every original YES? |
-| `5251` | Can the random measurement chains be converted to a classical planted inference problem that separates the genuine address? |
-| `9a1c` | Can a genuine promised input defeat any proposed uniform gap-crossing sampler even with full preprocessing? |
-| `3033` | Does the signed comparison on true pairs imply uniform one-sided search with all clocks and guesses, and can it require less? |
-| `0321` | Can we replace the worst-case upper constant by a computable baseline for the chosen cut, or obtain a converse on actual pairs? |
-
-The [earlier broad allocation](https://github.com/amcnamara/__research/blob/a9ed066a79284bb1098de6545d4351ed89962c37/SUPERVISOR.md#allocating-researchers-across-proof-routes) is archived.
-
-### Current discovery assignment
-
-All owners may change methods on their assigned gap question. Investigate original ideas and recent results when they could change the genuine signed score or a necessary bound. Keep other objectives parked.
-
-### Research synthesis assignment
-
-The independent check by `3033` is on the randomized search implication. `0321` supplies the control on the selected cut and `306e` coordinates the actual reader. Exchange counterexamples, extraction hypotheses and working subroutines as they become available.
+Use the [current allocation](metrics/2026-12-19-rp-sampling.md#opening-assignments) and its source comparisons. Protect discovery within each investigation. `0321` checks exact dynamic sampling for `13ec` and `7f81`. `3033` independently tests the window result with the previously supplied layout removed. Send changed hypotheses to the receiving owners. The [December 17 allocation](metrics/2026-12-17-rp-gap.md#opening-assignments) is archived.
 
 ## Trying a mathematical connection
 
