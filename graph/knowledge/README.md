@@ -142,3 +142,18 @@ The JSON attempts field lists executed searches. Each extra hit records its
 best alternate query and position. Repeated variants do not accumulate votes.
 Review any dropped assumptions in the primary statement. An adjacent topic
 can be useful even where the theorem does not apply directly.
+
+## Reading ranked matches
+
+Default literature searches collapse multiple pages and matching arXiv/DOI
+records before applying the result limit. Grouping uses explicit identifiers,
+never title similarity. The best hit represents the work. Other retrieved records
+remain in the JSON related_hits array. Use --ungrouped for individual results.
+
+Textual warnings call out contrasts in uniformity, error, distribution, construction,
+prescribed directions, characteristic and randomness. They use only the title and
+returned snippet. Conflicting wording can also occur in a discussion of prior work.
+A single opposing signal reduces the score, while a mixed description gets a
+warning without that penalty. Missing evidence stays unknown. Withdrawal notices
+also lower scores and remain visible on groups. None of these heuristics certifies
+a transfer. Use --strict for the original ungrouped lexical baseline.

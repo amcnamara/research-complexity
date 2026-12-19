@@ -67,6 +67,7 @@ def parser():
             action="store_true",
             help="also allow unverified text mentions in facet filters",
         )
+        q.add_argument("--ungrouped", action="store_true", help="show individual pages and publication records")
         q.add_argument("--near", help="boost directly adjacent graph records")
         q.add_argument("--family")
         q.add_argument("--status", help="exact recorded status, e.g. open or conditional")
@@ -272,6 +273,13 @@ def display(row, full=False):
         print("  File-level textual warnings", ", ".join(meta["module_warnings"]))
     if meta.get("toolchain"):
         print("  Toolchain", meta["toolchain"])
+    for warning in row.get("scope_warnings", []):
+        print("  Review:", warning)
+    related = row.get("related_hits", [])
+    for other in related[:3]:
+        print("  Same work:", concise(other["title"], 90), other["locator"])
+    if len(related) > 3:
+        print(" ", len(related)-3, "more matches for this work in --json")
     if row.get("rank"):
         print("  Match", json.dumps(row["rank"]))
 
@@ -350,6 +358,7 @@ def execute(a):
             near=a.near,
             strict=a.strict,
             expand=a.expand,
+            grouped=not a.ungrouped,
             type_text=a.type,
             semantic=a.semantic,
             family=a.family,

@@ -92,3 +92,61 @@ class LiteratureTests(unittest.TestCase):
         self.assertFalse(
             query.search("matching deterministic selectors", strict=True)["hits"]
         )
+
+    def test_group_by_paper_and_doi_before_cutoff(self):
+        with store.building("papers") as g:
+            g.node(
+                "arxiv:one",
+                "paper",
+                "Matching",
+                locator="S",
+                doi="10.1234/demo",
+                status="disputed",
+            )
+            g.node("arxiv:two", "paper", "Matching", locator="T")
+        with store.building("reading") as g:
+            for i in range(3):
+                g.node(
+                    f"page:{i}", "page", "Matching", paper="arxiv:one", locator=str(i)
+                )
+        with store.building("doi") as g:
+            g.node("doi:10.1234/demo", "paper", "Matching", locator="D")
+        results = query.search("matching", sources=["public"], limit=2)["hits"]
+        self.assertEqual(len(results), 2)
+        grouped = next(row for row in results if row.get("related_hits"))
+        self.assertEqual(len(grouped["related_hits"]), 4)
+        self.assertIn("disputed", grouped["scope_warnings"])
+        self.assertEqual(
+            len(query.search("matching", sources=["public"], grouped=False)["hits"]), 6
+        )
+        self.assertEqual(
+            len(query.search("matching", sources=["public"], strict=True)["hits"]), 6
+        )
+
+    def test_snippet_cautions_are_soft_and_name_the_conflict(self):
+        with store.building("papers") as g:
+            g.node(
+                "arxiv:one",
+                "paper",
+                "Matching algorithms",
+                "A nonuniform randomized algorithm over characteristic other than two",
+                locator="A",
+            )
+            g.node(
+                "arxiv:two",
+                "paper",
+                "Matching algorithms",
+                "A uniform deterministic algorithm over characteristic two",
+                locator="B",
+            )
+        rows = query.search(
+            "uniform deterministic matching algorithms", sources=["papers"]
+        )["hits"]
+        self.assertEqual(rows[0]["id"], "arxiv:two")
+        self.assertNotIn("scope_warnings", rows[0])
+        self.assertIn("nonuniform", " ".join(rows[1]["scope_warnings"]))
+        self.assertIn("randomized", " ".join(rows[1]["scope_warnings"]))
+        rows = query.search(
+            "matching algorithms over characteristic two", sources=["papers"]
+        )["hits"]
+        self.assertIn("field", " ".join(rows[1]["scope_warnings"]))

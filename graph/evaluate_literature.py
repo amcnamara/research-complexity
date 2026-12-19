@@ -62,7 +62,11 @@ def evaluate(**options):
             target = "arxiv:" + uid
 
             def matches(hit):
-                return hit["id"] == target or hit["meta"].get("paper") == target
+                return (
+                    hit["id"] == target
+                    or hit["meta"].get("paper") == target
+                    or any(row["id"] == target for row in hit.get("related_hits", ()))
+                )
 
             rank = next((i for i, h in enumerate(found["hits"], 1) if matches(h)), None)
             rows.append(

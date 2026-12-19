@@ -295,6 +295,7 @@ def search(
     type_text=None,
     semantic=False,
     expand=False,
+    grouped=True,
     family=None,
     current=False,
     status=None,
@@ -318,6 +319,7 @@ def search(
     hits = []
     modes = {}
     attempts = {}
+    requested = literature.scope(query) if query and not strict else {}
     for name in names(sources):
         if filters and name != "local":
             continue
@@ -414,8 +416,13 @@ def search(
                     score += 0.012
                 if meta.get("historical"):
                     score *= 0.88
-                hits.append(dict(result, rank=r, score=score))
+                hit = dict(result, rank=r, score=score)
+                if name in literature.COLLECTIONS and not strict:
+                    literature.rerank(hit, requested, terms)
+                hits.append(hit)
     hits.sort(key=lambda h: (-h["score"], h["index"], h["id"]))
+    if grouped and not strict:
+        hits = literature.group_publications(hits)
     return {"modes": modes, "hits": hits[:limit], "attempts": attempts}
 
 

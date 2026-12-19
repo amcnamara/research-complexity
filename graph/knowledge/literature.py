@@ -111,3 +111,104 @@ def expand(ranks, plans, lookup, terms):
             score = weight * (0.65 + 0.35 * retained) / (22 + position)
             if score > rank.get("alternate", {}).get("score", 0):
                 rank["alternate"] = dict(plan, position=position, score=score)
+
+
+# These pairs flag conflicting wording in a snippet, never a theorem-level verdict.
+SCOPE_PAIRS = (
+    ("uniformity", r"\buniform\b", r"\bnon[ -]?uniform\b"),
+    (
+        "error",
+        r"\b(?:exact|zero[ -]error|error[ -]free)\b",
+        r"\b(?:approximate|bounded[ -]error)\b",
+    ),
+    ("distribution", r"\bworst[ -]case\b", r"\b(?:average[ -]case|on average)\b"),
+    (
+        "construction",
+        r"\b(?:constructive|explicit)\b",
+        r"\bnon[ -]?(?:constructive|explicit)\b",
+    ),
+    (
+        "direction",
+        r"\b(?:prescribed|specified) (?:direction|subspace)",
+        r"\bexists? (?:an? )?(?:affine )?(?:direction|subspace)",
+    ),
+    (
+        "field",
+        r"\bcharacteristic (?:two|2)\b",
+        r"\bcharacteristic (?:different from|other than|not|≠|\\neq?) *(?:2|two)\b",
+    ),
+    ("randomness", r"\bdeterministic\b", r"\brandomi[sz]ed\b"),
+)
+FLAGS = {"withdrawn", "disputed", "withdrawal mentioned"}
+
+
+def scope(text):
+    text = " ".join(text.casefold().replace("$", "").split())
+    result = {}
+    for name, left, right in SCOPE_PAIRS:
+        matches = [m[0] for pattern in (left, right) if (m := re.search(pattern, text))]
+        if matches:
+            result[name] = matches
+    return result
+
+
+def rerank(hit, requested, terms):
+    """Demote explicit contrasts and weak subquery matches. Missing evidence stays unknown."""
+    warnings = []
+    if hit["status"] in FLAGS:
+        warnings.append(hit["status"])
+        hit["score"] *= 0.4
+    text = hit["title"] + " " + hit["body"]
+    if requested:
+        seen = scope(text)
+        for name, left, right in SCOPE_PAIRS:
+            if name not in requested or name not in seen:
+                continue
+            want, found = requested[name], seen[name]
+            if len(want) != 1:
+                continue
+            opposite = right if re.fullmatch(left, want[0]) else left
+            for item in found:
+                if re.fullmatch(opposite, item):
+                    warnings.append(
+                        f"check {name}: requested {want[0]}, snippet mentions {item}"
+                    )
+                    if len(found) == 1:
+                        hit["score"] *= 0.78
+    if "alternate" in hit["rank"]:
+        words = set(re.findall(r"[^\W_]+", text.casefold()))
+        overlap = len(words.intersection(terms)) / len(terms)
+        hit["score"] *= 0.72 + 0.28 * overlap
+    if warnings:
+        hit["scope_warnings"] = warnings
+
+
+def group_publications(hits):
+    """Collapse only identifier-linked hits. The highest ranked record represents the work."""
+    aliases = {}
+    for hit in hits:
+        if hit["index"] != "papers":
+            continue
+        doi = hit["meta"].get("doi", "")
+        if re.fullmatch(r"10\.\d{4,9}/\S+", doi):
+            aliases[hit["id"]] = "doi:" + doi.lower()
+    works = {}
+    output = []
+    for hit in hits:
+        if hit["index"] not in COLLECTIONS:
+            output.append(hit)
+            continue
+        paper = hit["meta"].get("paper", hit["id"])
+        key = aliases.get(paper, paper)
+        if key not in works:
+            works[key] = hit
+            output.append(hit)
+            continue
+        primary = works[key]
+        primary.setdefault("related_hits", []).append(
+            {k: hit[k] for k in ("id", "title", "index", "status", "locator", "rank")}
+        )
+        for warning in hit.get("scope_warnings", []):
+            if warning not in primary.setdefault("scope_warnings", []):
+                primary["scope_warnings"].append(warning)
+    return output
