@@ -183,3 +183,24 @@ A page match includes a passage near matching terms. Check the linked PDF
 for precise formulas. Printed arXiv and DOI identifiers create inferred
 references, including possible incidental mentions. Follow their page links
 in the JSON evidence field. No cited work is downloaded automatically.
+
+## Replaying the literature probes
+
+The 646,690-paper snapshot produced the following known-item counts in the
+first ten results on December 19, 2026. Each column uses the same questions
+from graph/evaluate_literature.py. Run the script in the vector environment
+with --strict, with no options and with --semantic, respectively. Add --json
+to inspect individual ranks, returned identifiers and timings.
+
+| Query set | Strict lexical | Adaptive lexical | Adaptive with vectors |
+| --- | ---: | ---: | ---: |
+| Overall topics | 2/11 | 2/11 | 2/11 |
+| Named techniques | 10/11 | 10/11 | 10/11 |
+| Added qualifiers | 2/8 | 7/8 | 7/8 |
+
+The cases share targets across rows and use terms chosen after reading the
+papers. The vocabulary also reflects those investigations. These are regression
+probes, with no estimate of precision on unseen questions. In the qualified set
+the first five included seven targets with adaptive lexical search and six
+with vectors enabled. Keep semantic retrieval optional. The weak topic scores
+make it important to search the actual intermediate operations.
