@@ -6,6 +6,7 @@ import re
 
 
 from knowledge.library import source_url
+from knowledge import literature
 from knowledge.store import CACHE, DIMENSIONS, manifest, open_readonly, snapshot
 from search_archive import STOP_WORDS
 
@@ -293,6 +294,7 @@ def search(
     strict=False,
     type_text=None,
     semantic=False,
+    expand=False,
     family=None,
     current=False,
     status=None,
@@ -315,6 +317,7 @@ def search(
             graph_ids[e["src"] if e["direction"] == "in" else e["dst"]] = e["rel"]
     hits = []
     modes = {}
+    attempts = {}
     for name in names(sources):
         if filters and name != "local":
             continue
@@ -339,6 +342,12 @@ def search(
                 for i, n in enumerate(lexical(db, phrase_words, *args, phrase=True), 1):
                     ranks.setdefault(n, {})["phrase"] = i
             modes[name] = "lexical"
+            if (not strict and not type_text and name in literature.COLLECTIONS
+                    and terms and (expand or len(ranks) < max(12, limit))):
+                plans = literature.variants(query, terms, keywords)
+                if plans:
+                    attempts[name] = plans
+                    literature.expand(ranks, plans, lambda words: lexical(db, words, *args), terms)
             if semantic and query and not type_text and not strict:
                 from knowledge.vectors import nearest, vector_path
 
@@ -383,7 +392,13 @@ def search(
                 if not kinds and row["kind"] in {"event", "commit", "revision", "reference", "report"}:
                     continue
                 score = 1 / (22 + r["bm25"]) if "bm25" in r else 0
-                score += 0.60 / (22 + r["semantic"]) if "semantic" in r else 0
+                if name in literature.COLLECTIONS and not strict:
+                    score += r.get("alternate", {}).get("score", 0)
+                    # Similarity is a supporting signal, not a reason to bury exact matches.
+                    if "semantic" in r:
+                        score += (0.12 if score else 0.40) / (22 + r["semantic"])
+                elif "semantic" in r:
+                    score += 0.60 / (22 + r["semantic"])
                 if "phrase" in r:
                     score += 1.25 / (22 + r["phrase"])
                     if phrase in " ".join(re.findall(r"[^\W_]+", row["title"].casefold())):
@@ -401,7 +416,7 @@ def search(
                     score *= 0.88
                 hits.append(dict(result, rank=r, score=score))
     hits.sort(key=lambda h: (-h["score"], h["index"], h["id"]))
-    return {"modes": modes, "hits": hits[:limit]}
+    return {"modes": modes, "hits": hits[:limit], "attempts": attempts}
 
 
 def compare(left, right):

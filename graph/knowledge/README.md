@@ -39,7 +39,7 @@ For blind review, use `search --source public` alone before freezing the indepen
 * [Evidence links](links.jsonl) carry direction, relation, grade, source and an explanation. `verified_by` requires the reviewed declaration name and Git blob. Each of the four links states the exact proof boundary. `compares` can connect a failed attempt or a source with stronger assumptions. An import, citation, review assignment or shared family by itself establishes no proof. `show` accepts `--direction in`, `--direction out` or both, and repeatable `--rel`.
 * The graph retains the [catalogue](../../CONTENTS.md), the [research tree](../research-tree.jsonl), their legacy cases and the intermediate Git revisions. It links to original blobs even after renames and deletions. Use `--kind revision`, `--kind commit`, `--kind report`, `--kind event` or `--kind reference` to include records suppressed from ordinary results. The compressed Hall control is indexed by path and provenance. Reproduction still uses its original bytes.
 * The graph records all catalogue entries and their evidence. Only curated records have a reviewed or explicitly transcribed interpretation. Other material stays searchable as sources, sections, code, declarations or inferred mentions. The board and its checkpoints remain in the local cache. Board rows on another host can differ.
-* Use `--json` for source IDs, ranks, normalised metadata and retrieval modes. The default search uses local FTS terms, exact phrases, catalogue labels and relation boosts around `--near`. Public indexes default to all retained terms. `--strict` requests this locally. `--semantic` adds reciprocal-rank fusion where compatible vectors exist. Frozen and current versions can represent the same work. Use `--current` to drop retired Git paths from local results.
+* Use `--json` for source IDs, ranks, normalised metadata and retrieval modes. The default search uses local FTS terms, exact phrases, catalogue labels and relation boosts around `--near`. Public lexical searches begin with all retained terms. Sparse literature searches also try the alternate queries described below. `--strict` requests this locally. `--semantic` adds reciprocal-rank fusion where compatible vectors exist. Frozen and current versions can represent the same work. Use `--current` to drop retired Git paths from local results.
 * Lean statements are extracted textually. A `let` binder can truncate a preview. `show ID --full` adds up to 40 lines of original source at the pinned declaration. It reads public modules directly from the archives. File-level warnings can also occur in comments. Check applications, imports, toolchain and axioms in the receiving environment. The importer never runs code from public archives.
 
 ## Public sources and vectors
@@ -120,3 +120,25 @@ gets a new file. Re-run the embedding command after a rebuild. Missing paper
 vectors leave search lexical. The printed modes show which indexes contributed.
 Use the benchmark with --strict for the baseline. The cases were chosen with
 knowledge of the answers and test retrieval of specific works, not proof validity.
+
+
+## Iterative literature retrieval
+
+Use a complete question with explicit clauses, for example
+~~~sh
+python3 -B graph/ontology.py search "Find a perfect matching using limited negations" --source public
+python3 -B graph/ontology.py search "boundary expansion" --source papers --expand --json
+~~~
+
+For papers, DOI records and reading pages, fewer than 12 direct results (or the
+requested limit if higher) triggers up to ten additional queries per collection.
+The planner separates clauses around words like “using” and “under”, tries a small
+reviewable vocabulary of adjacent techniques, and removes selected qualifiers.
+It cannot infer arbitrary mathematical prerequisites. Use --expand to run it
+even for plentiful results. Use --strict to suppress expansion and vector search.
+Neither local evidence nor library searches use these automatic variants.
+
+The JSON attempts field lists executed searches. Each extra hit records its
+best alternate query and position. Repeated variants do not accumulate votes.
+Review any dropped assumptions in the primary statement. An adjacent topic
+can be useful even where the theorem does not apply directly.

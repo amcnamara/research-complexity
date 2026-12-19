@@ -59,7 +59,9 @@ def parser():
         q.add_argument("--kind", action="append", default=[])
         q.add_argument("--role", choices=["supervisor", "researcher"], default="researcher")
         q.add_argument("--semantic", action="store_true", help="include vectors where fresh")
-        q.add_argument("--strict", action="store_true", help="require all query terms")
+        strategy = q.add_mutually_exclusive_group()
+        strategy.add_argument("--strict", action="store_true", help="require all terms and disable expansion and vectors")
+        strategy.add_argument("--expand", action="store_true", help="try related literature queries even for abundant results")
         q.add_argument(
             "--mentions",
             action="store_true",
@@ -347,6 +349,7 @@ def execute(a):
             limit=a.limit,
             near=a.near,
             strict=a.strict,
+            expand=a.expand,
             type_text=a.type,
             semantic=a.semantic,
             family=a.family,
@@ -411,6 +414,9 @@ def execute(a):
                     print("  " * e["depth"], concise(e["detail"], 230))
         if "hits" in result:
             print("Candidate matches only.", result["modes"])
+            if result.get("attempts"):
+                queries = dict.fromkeys(p["query"] for plans in result["attempts"].values() for p in plans)
+                print("Additional searches (may relax hypotheses):", " | ".join(queries))
             if getattr(a, "mentions", False):
                 print("Inferred mentions can include negated hypotheses.")
             for row in result["hits"]:

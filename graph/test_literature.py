@@ -47,3 +47,48 @@ class LiteratureTests(unittest.TestCase):
             self.assertFalse(
                 query.search("synonym", sources=["papers"], semantic=True)["hits"]
             )
+
+    def test_query_variants_and_strict_mode(self):
+        with store.building("papers") as g:
+            g.node("arxiv:a", "paper", "Low degree proof", locator="A")
+            g.node("arxiv:b", "paper", "Unique neighbor expansion", locator="B")
+            g.node("arxiv:c", "paper", "Boundary expansion", locator="C")
+        question = "Low degree proof using boundary expansion"
+        hits = query.search(question, sources=["papers"])
+        self.assertEqual(
+            {r["id"] for r in hits["hits"]}, {"arxiv:a", "arxiv:b", "arxiv:c"}
+        )
+        self.assertTrue(all("alternate" in r["rank"] for r in hits["hits"]))
+        self.assertLessEqual(len(hits["attempts"]["papers"]), 10)
+        self.assertFalse(
+            query.search(question, sources=["papers"], strict=True)["hits"]
+        )
+        self.assertFalse(
+            query.search(question, sources=["papers"], status="withdrawn")["hits"]
+        )
+        self.assertFalse(
+            query.search(question, sources=["papers"], kinds=["page"])["hits"]
+        )
+        results = query.search("boundary expansion", sources=["papers"])["hits"]
+        self.assertEqual([row["id"] for row in results], ["arxiv:c", "arxiv:b"])
+        self.assertEqual(results[1]["rank"]["alternate"]["kind"], "related terminology")
+
+    def test_interior_qualifier_and_nonpublication_search(self):
+        with store.building("papers") as g:
+            g.node("arxiv:one", "paper", "Matching selectors", locator="X")
+        self.assertEqual(
+            len(
+                query.search("matching deterministic selectors", sources=["papers"])[
+                    "hits"
+                ]
+            ),
+            1,
+        )
+        with store.building("local") as g:
+            g.node("note", "note", "Matching selectors", locator="X")
+        self.assertEqual(
+            query.search("matching deterministic selectors")["attempts"], {}
+        )
+        self.assertFalse(
+            query.search("matching deterministic selectors", strict=True)["hits"]
+        )
