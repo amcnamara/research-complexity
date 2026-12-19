@@ -36,7 +36,7 @@ def checked(path):
     return expected
 
 
-def download(url, path, expected=None):
+def download(url, path, expected=None, *, max_bytes=3_000_000_000):
     path.parent.mkdir(exist_ok=True, parents=True)
     if path.exists():
         if expected and digest(path) != expected:
@@ -59,7 +59,7 @@ def download(url, path, expected=None):
                 "--retry",
                 "2",
                 "--max-filesize",
-                "3000000000",
+                str(max_bytes),
                 "-A",
                 "ResearchOntology/1 (local mathematical bibliography)",
                 url,

@@ -150,3 +150,57 @@ class LiteratureTests(unittest.TestCase):
             "matching algorithms over characteristic two", sources=["papers"]
         )["hits"]
         self.assertIn("field", " ".join(rows[1]["scope_warnings"]))
+
+    def test_fulltext_is_explicit_versioned_and_atomic(self):
+        from knowledge import papers, sources
+        from subprocess import CompletedProcess
+        from unittest.mock import Mock
+
+        with store.building("papers") as g:
+            for uid in ("1810.08668", "2609.05122", "1112.0790"):
+                g.node("arxiv:" + uid, "paper", "Example", locator="ignored", version=2)
+
+        def fetch(url, path, **kwargs):
+            self.assertTrue(url.startswith("https://arxiv.org/pdf/"))
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"%PDF-stub")
+
+        download = Mock(side_effect=fetch)
+        body = (
+            b"preface\f"
+            + b"filler " * 300
+            + b" Lemma 5. Secret attribution arXiv:1204.4619"
+        )
+        with (
+            patch.object(papers, "SOURCES", self.root),
+            patch.object(sources, "download", download),
+            patch("time.sleep"),
+            patch(
+                "subprocess.run", return_value=CompletedProcess([], 0, stdout=body)
+            ) as convert,
+        ):
+            with self.assertRaises(ValueError):
+                papers.cache_papers(["arxiv:../../x"])
+            self.assertFalse(download.called)
+            first = "arxiv:1810.08668"
+            data = papers.cache_papers([first])
+            self.assertEqual(data[first]["url"], "https://arxiv.org/pdf/1810.08668v2")
+            self.assertEqual(data, papers.cache_papers([first]))
+            self.assertEqual(download.call_count, 1)
+            self.assertEqual(convert.call_count, 1)
+            papers.cache_papers(["arxiv:2609.05122"])
+            found = query.search("secret attribution", sources=["fulltext"])
+            self.assertEqual(len(found["hits"]), 2)
+            for hit in found["hits"]:
+                self.assertIn("Secret attribution", hit["passage"])
+                self.assertEqual(query.record(hit["id"])["meta"]["page"], 2)
+            self.assertEqual(
+                list(query.neighbors(first, relations=["references"]))[0]["grade"],
+                "inferred",
+            )
+            convert.return_value = CompletedProcess([], 0, stdout=b"")
+            with self.assertRaises(ValueError):
+                papers.cache_papers(["arxiv:1112.0790"])
+            self.assertEqual(
+                len(query.search("secret attribution", sources=["fulltext"])["hits"]), 2
+            )

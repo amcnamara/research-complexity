@@ -157,3 +157,29 @@ A single opposing signal reduces the score, while a mixed description gets a
 warning without that penalty. Missing evidence stays unknown. Withdrawal notices
 also lower scores and remain visible on groups. None of these heuristics certifies
 a transfer. Use --strict for the original ungrouped lexical baseline.
+
+## On-demand paper pages
+
+Search is offline. To investigate a promising work, explicitly select one to
+five arXiv records, or ask for the highest ranked papers from a local query.
+
+~~~sh
+python3 -B graph/ontology.py cache-pdf arxiv:1810.08668 arxiv:2609.05122
+python3 -B graph/ontology.py cache-pdf --query "parallel sum positive operators" --limit 1
+python3 -B graph/ontology.py search "Alexander Kulikov" --source fulltext --ungrouped
+python3 -B graph/ontology.py show arxiv:2609.05122 --rel references
+python3 -B graph/ontology.py check --source fulltext
+~~~
+
+Only the selected public IDs and versions go to arXiv. The query option
+uses the same local paper ranking, with a default of two works. The CLI pins
+the version in the current metadata snapshot, limits each new download to
+64 MiB and uses pdftotext. Existing pages are reused. Repeating a request
+after a version change replaces that work in the optional fulltext collection.
+Cached results retain the versioned URL, file digest and physical page number.
+The original reading list is separate. Both are included in public searches.
+
+A page match includes a passage near matching terms. Check the linked PDF
+for precise formulas. Printed arXiv and DOI identifiers create inferred
+references, including possible incidental mentions. Follow their page links
+in the JSON evidence field. No cited work is downloaded automatically.

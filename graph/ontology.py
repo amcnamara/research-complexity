@@ -25,6 +25,10 @@ def parser():
     get.add_argument(
         "sets", nargs="+", choices=[*LIBRARIES, "libraries", "model", "paper-model", "papers", "updates", "reading"]
     )
+    cache = sub.add_parser("cache-pdf", help="download versioned arXiv PDFs and index their pages")
+    cache.add_argument("ids", nargs="*", help="up to five indexed arxiv: identifiers")
+    cache.add_argument("--query", help="select top papers using a local query instead of IDs")
+    cache.add_argument("--limit", type=int, default=2, choices=range(1, 6))
     refresh = sub.add_parser("discover", help="explicit update of bibliography or local arXiv delta")
     refresh.add_argument("provider", choices=["doi", "arxiv", "citations"])
     refresh.add_argument("--start")
@@ -135,6 +139,8 @@ def check(requested=None, complete=False, verify=False):
     indexes = names(requested or ["all"])
     if complete:
         expect = {"local", "doi", "papers", "reading"} | {"lib-" + k for k in LIBRARIES}
+        if "fulltext" in indexes:
+            expect.add("fulltext")
         if set(indexes) != expect:
             raise ValueError(
                 "missing or extra indexes: " + str(sorted(expect.symmetric_difference(indexes)))
@@ -226,6 +232,11 @@ def check(requested=None, complete=False, verify=False):
                 summary.update(
                     scanned=m["scanned"], latest_bulk_date=m["latest_bulk_date"], delta=m["delta"]
                 )
+            elif name == "fulltext":
+                docs = m["documents"]
+                summary["documents"] = len(docs)
+                if verify and sum(v["pages"] for v in docs.values()) != m["nodes"].get("page", 0):
+                    raise ValueError("Full-text page count mismatch")
             elif name == "reading":
                 summary["documents"] = len(m["documents"])
                 if verify:
@@ -258,7 +269,7 @@ def display(row, full=False):
     print(f"{row['id']} [{row['status']}] {concise(row['title'], 160)}")
     print("  " + row["locator"])
     if row["body"]:
-        print(row["body"] if full else "  " + concise(row["body"]))
+        print(row["body"] if full else "  " + concise(row.get("passage", row["body"])))
     meta = row["meta"]
     if "source_context" in row:
         print("  Pinned source beginning at the declaration (up to 40 lines)")
@@ -288,6 +299,20 @@ def execute(a):
     if not 0 < getattr(a, "limit", 1) <= 500 or not 0 <= getattr(a, "depth", 0) <= 5:
         raise ValueError("limit must be 1..500 and depth 0..5")
     cmd = a.action
+    if cmd == "cache-pdf":
+        from knowledge.papers import cache_papers
+
+        if bool(a.ids) == bool(a.query):
+            raise ValueError("Provide IDs or one local --query")
+        ids = a.ids
+        if a.query:
+            results = search(a.query, sources=["papers"], limit=a.limit)
+            ids = [r["id"] for r in results["hits"]]
+            if not ids:
+                raise ValueError("No papers found")
+        for uid, doc in cache_papers(ids).items():
+            print(uid, doc["url"], doc["pages"], "pages", doc["sha256"])
+        return
     if cmd == "build":
         return build(a.sets)
     if cmd == "fetch":
@@ -451,6 +476,6 @@ if __name__ == "__main__":
         OSError,
         KeyError,
         ValueError,
-        subprocess.CalledProcessError,
+        subprocess.SubprocessError,
     ) as e:
         cli.exit(1, f"Ontology: {e}\n")

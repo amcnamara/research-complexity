@@ -218,37 +218,141 @@ def build_reading(fetch=False):
                     continue
             if not path.is_file():
                 raise ValueError(f"fetch full text for {paper} first")
-            with path.open("rb") as f:
-                if b"%PDF-" not in f.read(1024):
-                    raise ValueError(f"non-PDF response from {url}")
-            text = subprocess.run(
-                ["pdftotext", "-enc", "UTF-8", str(path), "-"],
-                stdout=subprocess.PIPE,
-                check=True,
-                timeout=90,
-            ).stdout.decode(errors="replace")
-            pages = 0
-            for index, body in enumerate(text.split("\f"), 1):
-                if not body.strip():
-                    continue
-                loc = url + "#page=" + str(index)
-                labels = re.findall(
-                    r"(?mi)^\s*((?:theorem|lemma|corollary|proposition|definition|conjecture) +[\dA-Za-z.]+)",
-                    body,
-                )
-                uid = g.node(
-                    "page:" + key + ":" + str(index),
-                    "page",
-                    paper + f" p. {index} " + " ".join(labels[:8]),
-                    body.strip(),
-                    locator=loc,
-                    status="extracted text",
-                    paper=paper,
-                    page=index,
-                )
-                g.link(uid, "part_of", paper, loc)
-                pages += 1
-            g.info["documents"][paper] = dict(url=url, sha256=digest(path), pages=pages)
+            pages = index_pages(g, paper, url, key, path)
             print(paper, pages, flush=True)
         if g.info["missing"]:
             raise ValueError("missing downloads: " + str(g.info["missing"]))
+
+
+def index_pages(g, paper, url, key, path):
+    import subprocess
+
+    with path.open("rb") as f:
+        if b"%PDF-" not in f.read(1024):
+            raise ValueError(f"non-PDF response from {url}")
+    text = subprocess.run(
+        ["pdftotext", "-enc", "UTF-8", str(path), "-"],
+        stdout=subprocess.PIPE,
+        check=True,
+        timeout=90,
+    ).stdout.decode(errors="replace")
+    pages = 0
+    for index, body in enumerate(text.split("\f"), 1):
+        if not body.strip():
+            continue
+        loc = url + "#page=" + str(index)
+        labels = re.findall(
+            r"(?mi)^\s*((?:theorem|lemma|corollary|proposition|definition|conjecture) +[\dA-Za-z.]+)",
+            body,
+        )
+        uid = g.node(
+            "page:" + key + ":" + str(index),
+            "page",
+            paper + f" p. {index} " + " ".join(labels[:8]),
+            body.strip(),
+            locator=loc,
+            status="extracted text",
+            paper=paper,
+            page=index,
+        )
+        g.link(uid, "part_of", paper, loc)
+        if g.info["name"] == "fulltext":
+            link_references(g, paper, body, loc)
+        pages += 1
+    g.info["documents"][paper] = dict(url=url, sha256=digest(path), pages=pages)
+    return pages
+
+
+def link_references(g, paper, body, loc):
+    """A printed identifier may be a citation or an incidental mention."""
+    targets = {"arxiv:" + m[1] for m in ARXIV_REF.finditer(body)}
+    targets.update("doi:" + m[1].lower().rstrip(".,;") for m in DOI_REF.finditer(body))
+    for target in sorted(targets - {paper}):
+        g.link(
+            paper,
+            "references",
+            target,
+            loc,
+            grade="inferred",
+            detail="Printed identifier",
+        )
+
+
+def cache_papers(ids):
+    """Explicit small batches only. Snapshot replacement leaves concurrent readers intact."""
+    from contextlib import closing
+    import hashlib
+    import time
+    from knowledge.store import manifest, open_readonly
+    from knowledge.sources import download
+
+    if not 1 <= len(ids) <= 5:
+        raise ValueError("Choose one to five arXiv IDs per batch")
+    urls = {}
+    with closing(open_readonly(snapshot("papers"))) as db:
+        for uid in ids:
+            if not re.fullmatch(
+                r"arxiv:(?:\d{4}\.\d{4,5}|[a-z-]+(?:\.[A-Z]{2})?/\d{7})", uid
+            ):
+                raise ValueError("Expected an indexed arXiv ID without version")
+            row = db.execute(
+                "SELECT meta FROM nodes WHERE id=? AND kind='paper'", (uid,)
+            ).fetchone()
+            if not row:
+                raise ValueError("Unknown paper " + uid)
+            version = int(json.loads(row["meta"])["version"])
+            urls[uid] = f"https://arxiv.org/pdf/{uid[6:]}v{version}"
+
+    if snapshot("fulltext").is_file():
+        with closing(open_readonly(snapshot("fulltext"))) as old:
+            docs = manifest(old)["documents"]
+            if all(docs.get(uid, {}).get("url") == url for uid, url in urls.items()):
+                return {uid: docs[uid] for uid in urls}
+
+    # Re-read the old set under the writer lock to avoid losing concurrent additions.
+    with building("fulltext") as g:
+        g.info["documents"] = {}
+        if snapshot("fulltext").exists():
+            with closing(open_readonly(snapshot("fulltext"))) as old:
+                previous = manifest(old)["documents"]
+                changed = {
+                    uid
+                    for uid, url in urls.items()
+                    if previous.get(uid, {}).get("url") != url
+                }
+                for r in old.execute("SELECT * FROM nodes ORDER BY n"):
+                    meta = json.loads(r["meta"])
+                    if meta["paper"] in changed:
+                        continue
+                    g.node(
+                        r["id"],
+                        r["kind"],
+                        r["title"],
+                        r["body"],
+                        locator=r["locator"],
+                        status=r["status"],
+                        tags=r["tags"],
+                        **meta,
+                    )
+                    g.link(r["id"], "part_of", meta["paper"], r["locator"])
+                    link_references(g, meta["paper"], r["body"], r["locator"])
+                g.info["documents"].update(
+                    {k: v for k, v in previous.items() if k not in changed}
+                )
+        for uid, url in urls.items():
+            if uid in g.info["documents"]:
+                continue
+            key = hashlib.sha256(url.encode()).hexdigest()[:24]
+            path = SOURCES / "pdf" / (key + ".pdf")
+            fresh = not path.exists()
+            if fresh:
+                time.sleep(3.5)
+                download(url, path, max_bytes=64 * 1024 * 1024)
+            try:
+                if not index_pages(g, uid, url, key, path):
+                    raise ValueError("No searchable text for " + uid)
+            except Exception:
+                if fresh:
+                    path.unlink(missing_ok=True)
+                raise
+        return {uid: g.info["documents"][uid] for uid in urls}

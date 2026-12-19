@@ -43,7 +43,7 @@ def databases(uid):
     if uid.startswith("doi:"):
         return ["doi"]
     if uid.startswith("page:"):
-        return ["reading"]
+        return ["reading", "fulltext"]
     return ["local"]
 
 
@@ -116,7 +116,7 @@ def source_context(row, lines=40):
 def neighbors(uid, direction="both", relations=(), limit=25):
     keys = set(databases(uid))
     if uid.startswith(("doi:", "arxiv:", "lib:")):
-        keys.update(("local", "papers", "reading", "doi"))
+        keys.update(("local", "papers", "reading", "fulltext", "doi"))
     for source in sorted(keys, key=lambda n: (n != "local", n)):
         if not snapshot(source).exists():
             continue
@@ -423,7 +423,24 @@ def search(
     hits.sort(key=lambda h: (-h["score"], h["index"], h["id"]))
     if grouped and not strict:
         hits = literature.group_publications(hits)
-    return {"modes": modes, "hits": hits[:limit], "attempts": attempts}
+    hits = hits[:limit]
+    # Fetch matched text only for the pages that survived ranking and grouping.
+    for name in {h["index"] for h in hits if h["kind"] == "page"}:
+        with closing(open_readonly(snapshot(name))) as db:
+            for hit in hits:
+                if hit["index"] != name or hit["kind"] != "page" or not terms:
+                    continue
+                other = hit["rank"].get("alternate")
+                words = other["query"].split() if other else terms
+                expression = " OR ".join('"' + t + '"' for t in words)
+                snippet = db.execute(
+                    "SELECT snippet(terms,1,'','','…',42) FROM terms "
+                    "WHERE terms MATCH ? AND rowid=(SELECT n FROM nodes WHERE id=?)",
+                    (expression, hit["id"]),
+                ).fetchone()
+                if snippet and snippet[0]:
+                    hit["passage"] = snippet[0]
+    return {"modes": modes, "hits": hits, "attempts": attempts}
 
 
 def compare(left, right):

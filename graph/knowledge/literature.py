@@ -2,7 +2,7 @@
 
 import re
 
-COLLECTIONS = {"papers", "reading", "doi"}
+COLLECTIONS = {"papers", "reading", "fulltext", "doi"}
 # These are search leads, including adjacent problems and stronger/weaker models.
 # Keep them symmetric and visible to the caller.
 VOCABULARY = (
