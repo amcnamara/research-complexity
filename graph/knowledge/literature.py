@@ -2,6 +2,8 @@
 
 import re
 
+from knowledge.spelling import normalize
+
 COLLECTIONS = {"papers", "reading", "fulltext", "doi"}
 # These are search leads, including adjacent problems and stronger/weaker models.
 # Keep them symmetric and visible to the caller.
@@ -143,7 +145,7 @@ FLAGS = {"withdrawn", "disputed", "withdrawal mentioned"}
 
 
 def scope(text):
-    text = " ".join(text.casefold().replace("$", "").split())
+    text = " ".join(normalize(text.replace("$","")).split())
     result = {}
     for name, left, right in SCOPE_PAIRS:
         matches = [m[0] for pattern in (left, right) if (m := re.search(pattern, text))]
@@ -176,7 +178,7 @@ def rerank(hit, requested, terms):
                     if len(found) == 1:
                         hit["score"] *= 0.78
     if "alternate" in hit["rank"]:
-        words = set(re.findall(r"[^\W_]+", text.casefold()))
+        words = set(re.findall(r"[^\W_]+", normalize(text)))
         overlap = len(words.intersection(terms)) / len(terms)
         hit["score"] *= 0.72 + 0.28 * overlap
     if warnings:

@@ -17,6 +17,45 @@ class LiteratureTests(unittest.TestCase):
         for module in (store, query, paper_vectors, vectors):
             stack.enter_context(patch.object(module, "CACHE", self.root))
 
+    def test_exact_spelling_groups_without_fuzzy_matching(self):
+        from knowledge.spelling import normalize
+        from knowledge.literature import scope
+        import search_archive
+
+        self.assertEqual(normalize("derandomised colouring neighbour fibres"),
+                         "derandomized coloring neighbor fibers")
+        self.assertEqual(normalize("x-y non-abelian"),"x-y non-abelian")
+        self.assertEqual(scope("non‑uniform non-constructive"),scope("nonuniform nonconstructive"))
+        self.assertEqual(search_archive.query_expression("colour non-uniform"),
+                         search_archive.query_expression("color nonuniform"))
+        self.assertTrue(query.match_scope({"scope":{"uniformity":["nonuniform"]}},{"uniformity":"non-uniform"}))
+        self.assertFalse(query.match_scope({"scope":{"uniformity":["non-uniform"]}},{"uniformity":"uniform"}))
+        with store.building("papers") as g:
+            for i,title in enumerate(["Nonuniform coloring","Non-uniform colouring","Uniform coloring",
+                                      "Colouring non adjacent uniform"]):
+                g.node("arxiv:"+str(i),"paper",title,locator=title)
+        def ids(q,**kw):
+            return [r["id"] for r in query.search(q,sources=["papers"],**kw)["hits"]]
+        self.assertEqual(ids("nonuniform coloring"),ids("non-uniform colouring"))
+        self.assertEqual(set(ids("non‑uniform colouring")),{"arxiv:0","arxiv:1"})
+        self.assertEqual(ids("nonuniform coloring",strict=True),["arxiv:0"])
+        self.assertFalse(ids("coluor"))
+        self.assertFalse(ids("nonuniformityy"))
+        with store.building("reading") as g:
+            g.node("page:P:1","page","Paper","a colour argument",locator="P",paper="arxiv:1")
+        hit=query.search("color",sources=["reading"])["hits"][0]
+        self.assertIn("colour",hit["passage"])
+
+    def test_lean_diversity_and_unchanged_types(self):
+        with store.building("local") as g:
+            for name in ("A:1","A:2","B:1"):
+                g.node("lean:"+name,"lean","Colour","∀ x, Colour x",locator=name.replace(":","#L"))
+        results=query.search("color",kinds=["lean"])["hits"]
+        self.assertEqual([r["id"] for r in results],["lean:A:1","lean:B:1"])
+        self.assertEqual(results[0]["related_hits"][0]["id"],"lean:A:2")
+        self.assertEqual(len(query.search("color",kinds=["lean"],grouped=False)["hits"]),3)
+        self.assertFalse(query.search("color",type_text="Color x")["hits"])
+
     def test_paper_vectors_cover_tail_and_expire_with_snapshot(self):
         try:
             import numpy as np

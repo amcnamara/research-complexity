@@ -9,7 +9,8 @@ import search_archive as legacy
 from result_catalogue import CAT, SUBJECTS, table
 from knowledge.store import ROOT, manifest, open_readonly, snapshot
 from knowledge.local import project_inputs
-from knowledge.query import record
+from knowledge.query import record, group_modules
+from knowledge.spelling import normalize
 
 
 @contextmanager
@@ -55,7 +56,7 @@ def rank(taxonomy, indexed, info, q, use_vectors, limit):
     if use_vectors:
         from knowledge.vectors import nearest
 
-        scored = nearest("local", info, q, sum(info["nodes"].values()))
+        scored = nearest("local", info, normalize(q), sum(info["nodes"].values()))
         if scored is None:
             raise ValueError("build or refresh local vectors")
         semantic = list(islice((indexed[n] for n, _ in scored if n in indexed), size))
@@ -69,11 +70,15 @@ def rank(taxonomy, indexed, info, q, use_vectors, limit):
     return scores
 
 
-def lookup(q, use_vectors, limit):
+def lookup(q, use_vectors, limit, grouped=True):
     with corpus() as (taxonomy, indexed, info, _):
-        result = rank(taxonomy, indexed, info, q, use_vectors, limit)
+        result = rank(taxonomy, indexed, info, q, use_vectors, max(80, limit) if grouped else limit)
     method = "taxonomy_vectors" if use_vectors else "taxonomy"
     hits = [record("lean:" + uid) for uid in result[method]]
+    for i, hit in enumerate(hits, 1):
+        hit["rank"] = {method: i}
+    if grouped:
+        hits = group_modules(hits)[:limit]
     return dict(
         modes={"local": method},
         hits=hits,

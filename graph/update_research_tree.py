@@ -42,7 +42,8 @@ def publication_only(paths):
     paths = set(paths)
     # Only allow the companion guides when a knowledge-index change is present.
     ontology = {p for p in paths if p.startswith("graph/knowledge/") or p in
-                {"graph/ontology.py", "graph/evaluate_ontology.py", "graph/test_ontology.py"}}
+                {"graph/ontology.py", "graph/evaluate_ontology.py", "graph/test_ontology.py",
+                 "graph/test_literature.py", "graph/test_applicability.py", "graph/evaluate_literature.py"}}
     if ontology:
         paths -= {".gitignore", "skills/supervisor/SKILL.md", "skills/researcher/SKILL.md"}
         paths = {p for p in paths if not p.startswith("graph/math/")}

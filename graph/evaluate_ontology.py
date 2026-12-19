@@ -28,14 +28,29 @@ def run():
             q = c["query"]
 
             def hits(use_vectors):
-                result = search(q, kinds=["lean"], current=True, semantic=use_vectors, limit=11)
+                result = search(
+                    q, kinds=["lean"], current=True, semantic=use_vectors, limit=11, grouped=False
+                )
                 if use_vectors and result["modes"]["local"] != "lexical + vectors":
                     raise ValueError("build the local vectors")
                 return [r["id"][5:] for r in result["hits"] if r["id"].startswith("lean:lean/")][:5]
 
             old = legacy.ranked_hits(db, legacy.query_expression(q))
+            tax = rank(taxonomy, indexed, info, q, True, 80)
+
+            def diverse(rows):
+                best = {}
+                for t in rows:
+                    best.setdefault(t.rsplit(":", 1)[0], t)
+                return list(best.values())[:5]
+
             rankings = {
-                **rank(taxonomy, indexed, info, q, True, 5),
+                **{method: rows[:5] for method, rows in tax.items()},
+                **{
+                    method + "_files": diverse(rows)
+                    for method, rows in tax.items()
+                    if method != "vectors"
+                },
                 "archive": [r[0] for r in islice(old, 5)],
                 "graph_lexical": hits(False),
                 "graph_hybrid": hits(True),

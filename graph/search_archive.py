@@ -13,6 +13,7 @@ from itertools import islice
 from pathlib import Path
 
 from lean_declarations import lean_declaration_rows
+from knowledge.spelling import archive_expression
 from update_research_tree import HTML, LEDGER, LEGACY_REV, ROOT, decision_names, protect_legacy, read_model
 
 sys.path.insert(0, str(ROOT / "skills/researcher/scripts"))
@@ -28,6 +29,7 @@ DECLARATION = re.compile(r"^(?:def |class |(?:private |protected )?(?:theorem|le
 def passages(path):
     """Keep links on real lines and code snippets near their declarations."""
     block = []
+    start = 1
     with path.open(encoding="utf-8") as stream:
         for line_no, line in enumerate(stream, 1):
             line = line.strip("\n")
@@ -127,8 +129,7 @@ def ticket_rows():
 
 
 def query_expression(text):
-    terms = [t for t in re.findall(r"[^\W_]+", text.casefold()) if t not in STOP_WORDS]
-    return " OR ".join(f'"{word}"' for word in dict.fromkeys(terms))
+    return archive_expression(text, STOP_WORDS)
 
 
 def create_index():
@@ -152,7 +153,7 @@ def ranked_hits(index, query):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, epilog=(
-        "Search words are ranked with English stemming. File locations refer to this checkout. "
+        "Search words are ranked with conventional spelling alternatives and English stemming. File locations refer to this checkout. "
         "To open a ticket and its events run python3 skills/researcher/scripts/tickets.py show ID."
     ))
     parser.add_argument("query", nargs="+")

@@ -56,6 +56,10 @@ def capture(request):
     retrieval = {"entrypoint": entry, "arguments": arguments, "engine": "SQLite FTS5/BM25",
                  "python_version": platform.python_version(), "sqlite_version": sqlite3.sqlite_version,
                  "embedding_model": None}
+    if hasattr(search_archive, "archive_expression"):
+        spellings = "graph/knowledge/spelling.py"
+        retrieval.update(spellings=spellings, spellings_blob=subprocess.check_output(
+            ["git", "rev-parse", "HEAD:" + spellings], text=True).strip())
     if hasattr(search_archive, "lean_declaration_rows"):
         declarations = list(search_archive.file_rows({"lean"}, declarations=True))
         counts.update(declaration_count=len(declarations), ordered_declarations_sha256=row_digest(declarations))

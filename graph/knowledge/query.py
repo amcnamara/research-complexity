@@ -6,7 +6,7 @@ import re
 
 
 from knowledge.library import source_url
-from knowledge import literature
+from knowledge import literature, spelling
 from knowledge.store import CACHE, DIMENSIONS, manifest, open_readonly, snapshot
 from search_archive import STOP_WORDS
 
@@ -204,7 +204,14 @@ def match_scope(meta, requirements, mentions=False):
         if isinstance(entries, str):
             entries = [entries]
         # Match words. "uniform" must not select "nonuniform".
-        if not any(re.search(r"(?<![\w-])" + re.escape(value) + r"(?![\w-])", s, re.I) for s in entries):
+        if not any(
+            re.search(
+                r"(?<![\w-])" + re.escape(spelling.normalize(value)) + r"(?![\w-])",
+                spelling.normalize(s),
+                re.I,
+            )
+            for s in entries
+        ):
             return False
     return True
 
@@ -241,13 +248,13 @@ def lexical(
     current=False,
     status=None,
     phrase=False,
+    literal=False,
 ):
     where = []
     params = []
     if terms:
-        op = " AND " if strict else " OR "
         where.append("terms MATCH ?")
-        params.append('"' + " ".join(terms) + '"' if phrase else op.join('"' + t + '"' for t in terms))
+        params.append(spelling.expression(terms, conjunction=strict, phrase=phrase, literal=literal))
     if kinds:
         where.append("kind IN (" + ",".join("?" for _ in kinds) + ")")
         params.extend(kinds)
@@ -300,6 +307,8 @@ def search(
     current=False,
     status=None,
 ):
+    original = query
+    query = query if strict else spelling.normalize(query)
     terms = keywords(query)
     if not terms and query.strip() and not type_text:
         raise ValueError("no searchable words, try --type for Lean symbols")
@@ -338,14 +347,23 @@ def search(
                 current,
                 status,
             )
-            nums = lexical(db, terms, *args) if terms or kinds or type_text or filters or status else []
+            nums = (
+                lexical(db, terms, *args, literal=strict)
+                if terms or kinds or type_text or filters or status
+                else []
+            )
             ranks = {n: {"bm25": i} for i, n in enumerate(nums, 1)}
             if 2 <= len(phrase_words) <= 10:
-                for i, n in enumerate(lexical(db, phrase_words, *args, phrase=True), 1):
+                for i, n in enumerate(lexical(db, phrase_words, *args, phrase=True, literal=strict), 1):
                     ranks.setdefault(n, {})["phrase"] = i
             modes[name] = "lexical"
-            if (not strict and not type_text and name in literature.COLLECTIONS
-                    and terms and (expand or len(ranks) < max(12, limit))):
+            if (
+                not strict
+                and not type_text
+                and name in literature.COLLECTIONS
+                and terms
+                and (expand or len(ranks) < max(12, limit))
+            ):
                 plans = literature.variants(query, terms, keywords)
                 if plans:
                     attempts[name] = plans
@@ -403,13 +421,19 @@ def search(
                     score += 0.60 / (22 + r["semantic"])
                 if "phrase" in r:
                     score += 1.25 / (22 + r["phrase"])
-                    if phrase in " ".join(re.findall(r"[^\W_]+", row["title"].casefold())):
+                    if phrase in " ".join(
+                        re.findall(
+                            r"[^\W_]+",
+                            (row["title"].casefold() if strict else spelling.normalize(row["title"])),
+                        )
+                    ):
                         score += 0.03
                 if "graph" in r:
                     score += 0.035
-                if query and query.casefold() in {row["title"].casefold(), row["id"].casefold()}:
+                exact = original.casefold() in {row["title"].casefold(),row["id"].casefold()}
+                if original and (exact or (not strict and query==spelling.normalize(row["title"]))):
                     score += 0.5
-                    r["exact"] = True
+                    r["exact" if exact else "equivalent_spelling"] = True
                 if role == "supervisor" and row["kind"] in ("claim", "result", "decision", "route"):
                     score += 0.019
                 if row["kind"] in ("claim", "result"):
@@ -422,7 +446,7 @@ def search(
                 hits.append(hit)
     hits.sort(key=lambda h: (-h["score"], h["index"], h["id"]))
     if grouped and not strict:
-        hits = literature.group_publications(hits)
+        hits = group_modules(literature.group_publications(hits))
     hits = hits[:limit]
     # Fetch matched text only for the pages that survived ranking and grouping.
     for name in {h["index"] for h in hits if h["kind"] == "page"}:
@@ -432,7 +456,7 @@ def search(
                     continue
                 other = hit["rank"].get("alternate")
                 words = other["query"].split() if other else terms
-                expression = " OR ".join('"' + t + '"' for t in words)
+                expression = spelling.expression(words, literal=strict)
                 snippet = db.execute(
                     "SELECT snippet(terms,1,'','','…',42) FROM terms "
                     "WHERE terms MATCH ? AND rowid=(SELECT n FROM nodes WHERE id=?)",
@@ -440,7 +464,35 @@ def search(
                 ).fetchone()
                 if snippet and snippet[0]:
                     hit["passage"] = snippet[0]
-    return {"modes": modes, "hits": hits, "attempts": attempts}
+    return {
+        "modes": modes,
+        "hits": hits,
+        "attempts": attempts,
+        "spellings": {
+            t: spelling.FORMS[t]
+            for t in dict.fromkeys(phrase_words)
+            if not strict and t in spelling.FORMS
+        },
+    }
+
+
+def group_modules(hits):
+    """Represent each module once. Keep every alternate declaration as a traceable candidate."""
+    seen = {}
+    kept = []
+    for hit in hits:
+        if hit["kind"] != "lean":
+            kept.append(hit)
+            continue
+        key = (hit["index"], hit["locator"].rsplit("#L", 1)[0])
+        if key in seen:
+            seen[key].setdefault("related_hits", []).append(
+                {k: hit[k] for k in ("id", "title", "index", "status", "locator", "rank")}
+            )
+            continue
+        seen[key] = hit
+        kept.append(hit)
+    return kept
 
 
 def compare(left, right):

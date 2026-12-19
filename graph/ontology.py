@@ -53,6 +53,7 @@ def parser():
     lean = sub.add_parser("lean", help="current project Lean declarations with catalogue context")
     lean.add_argument("query", nargs="+")
     lean.add_argument("--semantic", action="store_true")
+    lean.add_argument("--ungrouped",action="store_true",help="rank individual declarations")
     lean.add_argument("--limit", type=int, default=5)
     lean.add_argument("--json", action="store_true")
     for cmd in ("search", "brief"):
@@ -295,10 +296,11 @@ def display(row, full=False):
     for warning in row.get("scope_warnings", []):
         print("  Review:", warning)
     related = row.get("related_hits", [])
-    for other in related[:3]:
-        print("  Same work:", concise(other["title"], 90), other["locator"])
-    if len(related) > 3:
-        print(" ", len(related)-3, "more matches for this work in --json")
+    preview = 4 if row["kind"]=="lean" else 3
+    for other in related[:preview]:
+        print("  Same module" if row["kind"]=="lean" else "  Same work", concise(other["title"], 90), other["locator"])
+    if len(related) > preview:
+        print(" ", len(related)-preview, "more matches in --json")
     if row.get("rank"):
         print("  Match", json.dumps(row["rank"]))
 
@@ -355,7 +357,7 @@ def execute(a):
     elif cmd == "lean":
         from knowledge.lean import lookup
 
-        result = lookup(" ".join(a.query), a.semantic, a.limit)
+        result = lookup(" ".join(a.query), a.semantic, a.limit,not a.ungrouped)
     elif cmd == "show":
         row = record(a.id)
         if not row:
@@ -456,6 +458,8 @@ def execute(a):
                     print("  " * e["depth"], concise(e["detail"], 230))
         if "hits" in result:
             print("Candidate matches only.", result["modes"])
+            if result.get("spellings"):
+                print("Spelling matches", json.dumps(result["spellings"]))
             if result.get("attempts"):
                 queries = dict.fromkeys(p["query"] for plans in result["attempts"].values() for p in plans)
                 print("Additional searches (may relax hypotheses):", " | ".join(queries))
