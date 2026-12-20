@@ -2,7 +2,7 @@
 
 This project is an experiment on how to scale up automated research beyond a single agent while coordinating progress towards a [broad research goal](./GOAL.md). A ticket queue is used for prioritizing work and codex messages are used for coordination between the supervisor and researcher agents. Intermediate results are classified into a taxonomy and embedding space that make searching previous lemmas more robust during goal refinement. For more details on how the agents are structured to work together effectively see the `Team` section below.
 
-Explore the [research dashboard](https://amcnamara.github.io/__research/) to follow research decisions, results, and their supporting evidence. If you're navigating GitHub's file viewer some very long files exceed the preview limit and are further broken down [here](graph/math/README.md).
+Explore the [research dashboard](https://amcnamara.github.io/research-p-vs-np/) to follow research decisions, results, and their supporting evidence. If you're navigating GitHub's file viewer some very long files exceed the preview limit and are further broken down [here](graph/math/README.md).
 
 Query the [research graph](graph/knowledge/README.md) by hypothesis, resource budget, accessible information, proof status or source. It links project records with public Lean declarations and literature.
 

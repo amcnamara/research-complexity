@@ -171,6 +171,7 @@ def history(revisions):
             lines = [line[1:] for line in patch.splitlines() if line.startswith((b"+", b"-"))
                      and not line.startswith((b"+++", b"---")) and line[1:].strip()]
             if lines and all(b"graph/research-tree.html" in line or
+                             b"amcnamara.github.io/research-p-vs-np/" in line or
                              b"amcnamara.github.io/__research/" in line for line in lines):
                 continue
         records.append({"rev": sha.decode(), "date": date.decode(), "title": subject.decode(),

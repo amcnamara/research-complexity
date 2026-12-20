@@ -20,7 +20,7 @@ PAUSE = ROOT / "local.pnp.research-audit.plist.paused"
 PUBLICATION = ROOT / "final-publication.json"
 INTERVAL = 900
 REPORT_TYPE = "pnp-window-final"
-ORIGIN = "git@github.com:amcnamara/__research.git"
+ORIGIN = "git@github.com:amcnamara/research-p-vs-np.git"
 
 
 def utc_stamp(seconds):
@@ -493,7 +493,7 @@ def publish_and_read_main(repo):
     # system credentials when the caller has no process token. Never persist the token.
     local = git(repo, "rev-parse", "refs/heads/main")
     args = ["git", "-C", str(repo), "-c", "http.followRedirects=false", "-c",
-            "url.https://github.com/amcnamara/__research.git.insteadOf=" + ORIGIN]
+            "url.https://github.com/amcnamara/research-p-vs-np.git.insteadOf=" + ORIGIN]
     with tempfile.TemporaryDirectory(prefix="pnp-final-publish-") as scratch:
         env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
         if env.get("GITHUB_TOKEN"):

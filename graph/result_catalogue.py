@@ -14,8 +14,8 @@ from update_research_tree import (HTML, LEDGER, LEGACY_REV, ROOT, decision_names
                                   publication_entry, read_model, reviewed_entries, table)
 
 CAT = ROOT / "catalogue"
-REPO = "https://github.com/amcnamara/__research"
-ATLAS = "https://amcnamara.github.io/__research/"
+REPO = "https://github.com/amcnamara/research-p-vs-np"
+ATLAS = "https://amcnamara.github.io/research-p-vs-np/"
 SOURCE = "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/overview.tex"
 # Upstream subject numbers and the display order in the overview.
 SUBJECTS = {

@@ -76,7 +76,7 @@ At publication, run `node graph/github_math.cjs --check-previews`. If a long sou
 
 ## Final funded window on November 30, 2026
 
-The [November 30 instructions](https://github.com/amcnamara/__research/blob/e22a6949df02256a35026a4d724f12d31da5b605/SUPERVISOR.md#final-funded-window-on-november-30-2026) are archived.
+The [November 30 instructions](https://github.com/amcnamara/research-p-vs-np/blob/e22a6949df02256a35026a4d724f12d31da5b605/SUPERVISOR.md#final-funded-window-on-november-30-2026) are archived.
 
 ## Hourly goal prompt
 
@@ -150,7 +150,7 @@ The [signed degree-factor result](branches/signed-degree-factor-prediction-beyon
 
 ### November 29 constructive priority following the 14:00 audit
 
-The [four-site test](https://github.com/amcnamara/__research/blob/e22a6949df02256a35026a4d724f12d31da5b605/SUPERVISOR.md#november-29-constructive-priority-following-the-1400-audit) remains an archived control.
+The [four-site test](https://github.com/amcnamara/research-p-vs-np/blob/e22a6949df02256a35026a4d724f12d31da5b605/SUPERVISOR.md#november-29-constructive-priority-following-the-1400-audit) remains an archived control.
 
 ## Allocating researchers across proof routes
 
@@ -167,7 +167,7 @@ All eight have [one target](metrics/2026-12-17-rp-gap.md#opening-assignments). T
 | `3033` | Does the signed comparison on true pairs imply uniform one-sided search with all clocks and guesses, and can it require less? |
 | `0321` | Can we replace the worst-case upper constant by a computable baseline for the chosen cut, or obtain a converse on actual pairs? |
 
-The [earlier broad allocation](https://github.com/amcnamara/__research/blob/a9ed066a79284bb1098de6545d4351ed89962c37/SUPERVISOR.md#allocating-researchers-across-proof-routes) is archived.
+The [earlier broad allocation](https://github.com/amcnamara/research-p-vs-np/blob/a9ed066a79284bb1098de6545d4351ed89962c37/SUPERVISOR.md#allocating-researchers-across-proof-routes) is archived.
 
 ### Current discovery assignment
 
@@ -203,7 +203,7 @@ Review the active directions in the HTML against the frontier. Feature branches 
 
 Run `python3 -B graph/update_research_tree.py --through <reviewed-commit> --audit-slot <scheduled-UTC>` followed by the same command with `--check`. This rebuilds the Lean search from that Git revision and records the manifest path and SHA-256 in a dated rebuild receipt, including when an earlier manifest can be reused. Commit the printed receipt and any new manifest with the audit, and cite that path and the verified publication commit in the slot handoff. The tree generator indexes intervening commits across all directory layouts, including deleted proofs and notebooks, alongside the curated decisions. Include changes on sidelined branches and explain why an attempt stalled even when it supplied a useful restricted result. Publish the ledger and the single HTML artifact with the audit. Preserve the cumulative record on quiet hours.
 
-Keep `graph/research-tree.html` self-contained so the same file works offline and under the GitHub Pages project path `/__research/`. To enable hosting, select **Settings → Pages → Build and deployment → Source → GitHub Actions** once for this repository. When the checked HTML changes on `main`, the [Pages workflow](.github/workflows/research-graph-pages.yml) publishes that file as the site's `index.html`. For the first deployment after enabling Pages, run **Publish research graph** from the Actions tab on `main`. Check the deployment URL against the [research graph link in the README](README.md).
+Keep `graph/research-tree.html` self-contained so the same file works offline and under the GitHub Pages project path `/research-p-vs-np/`. To enable hosting, select **Settings → Pages → Build and deployment → Source → GitHub Actions** once for this repository. When the checked HTML changes on `main`, the [Pages workflow](.github/workflows/research-graph-pages.yml) publishes that file as the site's `index.html`. For the first deployment after enabling Pages, run **Publish research graph** from the Actions tab on `main`. Check the deployment URL against the [research graph link in the README](README.md).
 
 ## Half-hour alignment
 

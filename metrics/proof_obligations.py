@@ -10,7 +10,7 @@ from typing import NamedTuple
 ROOT = Path(__file__).resolve().parents[1]
 FILE = "OBLIGATIONS.md"
 PIN = re.compile(
-    r"https://github\.com/amcnamara/__research/blob/([0-9a-f]{40})/([^#)\s]+)"
+    r"https://github\.com/amcnamara/(?:research-p-vs-np|__research)/blob/([0-9a-f]{40})/([^#)\s]+)"
 )
 STATES = {"open", "argued", "reviewed", "external", "refuted"}
 

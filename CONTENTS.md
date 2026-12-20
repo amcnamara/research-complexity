@@ -2,7 +2,7 @@
 
 2,245 numbered result families. Each family links its research notes, recorded outcomes and supporting artifacts.
 
-Numbers identify families within this project. Discipline names and ordering follow the [OpenAI Mathematics catalogue](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/overview.tex). The [research map](https://amcnamara.github.io/__research/) records chronology, dependencies and changes in proof status.
+Numbers identify families within this project. Discipline names and ordering follow the [OpenAI Mathematics catalogue](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/overview.tex). The [research map](https://amcnamara.github.io/research-p-vs-np/) records chronology, dependencies and changes in proof status.
 
 ## Disciplines
 
