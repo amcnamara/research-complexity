@@ -4,7 +4,7 @@
 
 The [second sprint](.tasks/information-dec20b/README.md) continues six investigations. Follow the [current evidence](metrics/information-dec20b/README.md) and the [three research priorities](PROGRAM.md#priorities-for-the-remaining-sprint).
 
-The [17:00 UTC review](metrics/information-dec20b/README.md#1700-utc--three-outcomes) identifies a difference between odd and even interactions. At fixed odd degree, many disjoint strong interactions force exponential mixture size under a bound on mean absolute log odds. Even-degree examples can be explained by a single count. The review also gives an exact price for consistent answers on fixed subsets and a way to combine learned models at fixed depth.
+The [18:00 UTC review](metrics/information-dec20b/README.md#1800-utc--representation-and-reuse) shows how learning, sampling and representation can separate on a single count model. Polynomially many words suffice to learn the hidden partition. Given that partition and the prescribed weights, the model generates exact samples in expected polynomial time, even when any pairwise mixture at fixed error below one needs exponentially many labels. The audit also compares sequential learning through logarithmic depth and the price of adaptive access.
 
 - When do small representations at every cut yield an efficient sequential generator?
 - What does it cost to turn answers tailored to a known question into information that can be reused?

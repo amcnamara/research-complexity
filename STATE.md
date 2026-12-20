@@ -4,6 +4,8 @@
 
 **[Reset at 17:49:40 UTC](.tasks/information-dec20b/README.md#board-clock-in-utc).** The [general representation theorem](PROGRAM.md#general-representation-theorem) now guides the third objective. All twelve issued records survived the clock change. The [collective comparison](metrics/information-dec20b/j20-check-matched.md), [entropy obstruction](metrics/information-dec20b/j20-check-summary.md) and [learning separation](metrics/information-dec20b/j20-check-learning.md) are independently checked within their scopes. The general theorem is open.
 
+The [18:00 UTC review](metrics/information-dec20b/README.md#1800-utc--representation-and-reuse) through `267132754` records [logarithmic-depth learning](metrics/information-dec20b/j20-check-balanced.md) under two likelihood conditions and the [three reverse price orders](metrics/information-dec20b/j20-check-endpoint.md) at fixed channel. [Count plus each triple](metrics/information-dec20b/j20-check-matched.md) permits an exponential range of representation costs. Both proposed general comparisons awaited review at this cutoff.
+
 ### Before the reset
 
 The [second sprint](.tasks/information-dec20b/README.md) builds on the first window’s final revision `eaf6e32a5`. The [current evidence](metrics/information-dec20b/README.md) separates established bounds, verification and open implications. The objective and scope in [PROGRAM.md](PROGRAM.md) are unchanged.

@@ -4,6 +4,8 @@
 
 **[Reset at 17:49:40 UTC](.tasks/information-dec20b/README.md#board-clock-in-utc).** The [general representation theorem](PROGRAM.md#general-representation-theorem) now guides the third objective. Compare constructions and lower bounds at matched total variation. Test observation protocols on identical count-and-triple tables with divergent costs. Separate the costs of learning, sampling and representing the same law. Preserve independent work in the other two objectives.
 
+The [18:00 UTC review](metrics/information-dec20b/README.md#1800-utc--representation-and-reuse) keeps the representation comparison tied to one visible model and one error tolerance. Test sharing across levels with alternating weights, price measurement width separately and distinguish Hamming count from access to the hidden block count. For sequential realization test the [weighted argument](metrics/information-dec20b/j20-rank-weighted.md) at tiny likelihood ratios. For reusable information retain adversaries free to redesign the answer.
+
 ### Before the reset
 
 In the [second sprint](.tasks/information-dec20b/README.md), prioritize a general theorem or a counterexample to an implication that several cases depend on. Before tightening a constant or isolating a special case, identify the broader claim it decides. Keep all six questions distinct.

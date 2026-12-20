@@ -4,6 +4,8 @@
 
 **[Reset at 17:49:40 UTC](.tasks/information-dec20b/README.md#board-clock-in-utc).** The [general representation theorem](PROGRAM.md#general-representation-theorem) now guides the third objective. Determine when sharing a component across different levels saves exponential cost. Seek a structural test for the cost of enforcing a level and identify what extra measurements reveal residual dependence. Test proposed characterizations on both the quadratic count and the matched fourth-order laws.
 
+The [18:00 UTC review](metrics/information-dec20b/README.md#1800-utc--representation-and-reuse) asks whether a [single capped response](metrics/information-dec20b/j20-representation-test.md) can be bounded from a short model description. The obstruction is simultaneous control across levels. Other open tests include efficient sibling prediction without a likelihood bound, arbitrary joint decoding with constant observations, feedback under complete symmetry and exact conversion of receiver information to worst-path rates.
+
 ### Before the reset
 
 The [second sprint](.tasks/information-dec20b/README.md) asks whether a single repeated suffix admits efficient training, how positive error and feedback change communication requirements, and when a representation with few branches suffices. For mixtures the questions concern arbitrary supports and dependencies of general order. See [opening evidence](metrics/information-dec20b/README.md#opening-comparison) for the precise limits.
