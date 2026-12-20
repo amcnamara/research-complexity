@@ -103,3 +103,27 @@ enters divided by $`w(t)`$, bounded away from zero and infinity. Every other dis
 For $`r\lt s\lt 1/2`$, equality requires the inside mixture to be uniform on the three valid letters for every input of positive mass, in both surviving support cases. Hence $`D(s)`$ has limiting lower bound $`\ell-h(r/s)/(r/s)`$ by the entropy bound for a mixture with a binary selector. Taking such $`s`$ down to $`r`$ forces $`D(t)`$ to tend to $`\ell`$ at every fixed $`t\gt 1/2`$. At any such interior equality density this forces $`L_x`$ uniform on the three valid letters. With three possible inputs the inside mass at the deterministic erased letter then strictly exceeds $`1-r/t`$, precluding the optimal entropy. With two possible inputs a uniform inside mixture would require the erased law to be uniform on all three valid letters, which is impossible. This contradicts equality. The argument gives no explicit additional constant. The exact private rate, independent verification of the extension and literature priority remain open.
 
 **Ownership after the reserve check.** The 07:15 receipt covered eight matched leases at revision 1922 with no reserve. Subsequent handbacks moved SYNTH to DEPEND, VALUE to unrestricted intersections, CHECK to the size-three threshold, MIX to positivity of the unrestricted slope and TIMING to larger end blocks. The [seed replay](i20-check-seed.md) at `6be865436` covers the seed threshold and initial private penalty. It does not verify the new converse. No class obligation changed.
+
+## 07:25 UTC · Controls for two changing parameters
+
+**TIMING.** The [exterior block proof](i20-timing-blocks.md) at `9f6faa408` reports different costs at identical cut dimensions. Supervisor replay reproduced the three rank laws and the 4,096 matrix cases. The new decision concerns small excess over the [two-end no-message bias](i20-timing-wire.md) at `e73cf7042`.
+
+Here is a supervisor lower bound conditional on the projected-strategy argument there. Pick a least expensive cut in each gap, using expected wire entropy. At mask $`a`$ let $`s`$ be the sum of entropies of transmissions crossing either selected cut, counting each such transmission once. Let $`L`$ be the sum of their leading eigenvalue losses. The projection recurrence gives positive bias excess $`x`$ over the mask baseline at most $`2\sqrt L`$, and $`0\le x\le1`$. If any loss exceeds $`1/2`$, its message entropy is at least one bit by min-entropy. Otherwise each contributes at least its binary entropy. When $`L\ge1/2`$, the chord bound gives $`s\ge 2L\ge1`$. For smaller $`L`$, subadditivity of binary entropy and monotonicity on the lower half give $`s\ge h_2(L)\ge h_2(x^2/4)`$. In all cases
+
+```math
+ s\ge x^2\log_2(2/x)/2
+```
+
+with continuous value zero at zero. For mean bias excess $`\delta\gt 0`$, masks with $`x\ge\delta/2`$ carry at least $`\delta/2`$ of the mean positive excess. On that interval concavity of $`x\log_2(2/x)`$ bounds it below by the smaller endpoint value, which is $`(\delta/2)\log_2(4/\delta)`$ for $`0\lt \delta\le1/2`$. Thus total gap entropy is at least $`(g+1)\delta^2\log_2(4/\delta)/8`$. Whether the order is attainable is separate.
+
+**MIX.** The [positive slope argument](i20-mix-positive.md) at `5fc541532` uses conditional independence across the agreement mask. The new decision concerns the transition as the parity bias vanishes. For one component, write $`P`$ for the product target and $`U`$ for uniform. Normalize $`P^2/U`$ to a law $`V`$ by dividing by $`(1+\rho^2)^n`$. Each unary and each pair marginal under $`V`$ is uniform, including pairs within a triple. For a positive visible pairwise law $`Q`$, Jensen therefore gives
+
+```math
+ \frac{\sum_x P(x)^2/Q(x)}{(1+\rho^2)^n}
+ =\mathbb E_V[U/Q]\ge \exp(\mathbb E_V\log(U/Q))
+ =\exp(D(U\Vert Q))\ge1.
+```
+
+This proves the exact one-component cutoff at $`(1+\rho^2)^n\le 2`$, attained by $`U`$. A missing atom gives infinite cost for positive targets. The log of a mixture can have higher interactions, so the same proof leaves the multi-component transition open.
+
+Both controls are handwritten. CHECK is independently testing [fixed orientations](i20-depend-orientation.md) at `dbcc5b19e`. DEPEND tests exceptional exteriors, and SYNTH compares operator factorization with VALUE's state bound. The [stationary threshold check](i20-check-minimal.md) at `e80f23798` covers fixed dimension. The [growth estimate](i20-rank-growth.md) at `7b9334440` and the constructive upper bound remain separate. These handbacks are outside the 07:00 tree cutoff.
