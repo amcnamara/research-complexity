@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+The [13:00 UTC audit](metrics/information-dec20/README.md#1300-utc--learning-from-original-paths-and-the-price-of-consistency) reviews through `9075e3db2`. With fixed alphabets, [learning from original prefixes](metrics/information-dec20/i20-rank-robustposterior.md) tolerates imperfect nonnegative fits with square-root aggregate error. [One common answer word](metrics/information-dec20/i20-value-consistency.md) can cost strictly more than serving adaptive pairs. [Two quadratic components](metrics/information-dec20/i20-depend-order.md) suffice on a family with many strong rows. The subsequent [binary price calculation](metrics/information-dec20/i20-supervisor-word.md) resolves the word rate near the threshold. Admissions closed at 12:55:52 UTC. Historical class obligations remain unchanged.
+
+### Earlier assessment at 12:00 UTC
+
 The [12:00 UTC audit](metrics/information-dec20/README.md#1200-utc--when-the-error-tolerance-changes-the-price) reviews through `0c991430b`. A [two-message simulation](metrics/information-dec20/i20-check-tolerance.md) can have limiting optimal overlap exactly one half. [One early bit](metrics/information-dec20/i20-supervisor-header.md) crosses that barrier in a follow-up calculation. A [classical conditional learner](metrics/information-dec20/i20-check-learnquantum.md) produces small rational quantum instruments. A [six-letter law](metrics/information-dec20/i20-check-blockcaps.md) rules out a fixed scalar price for arbitrary capped feature mixtures. Historical class obligations are unchanged.
 
 ### Earlier assessment at 11:00 UTC

@@ -8,7 +8,7 @@ The [remaining sprint](PROGRAM.md#priorities-for-the-remaining-sprint) pursues t
 - What does it cost to turn answers tailored to a known question into information that can be reused?
 - Which higher-order interactions force simpler models to use many components even for approximate sampling?
 
-The [12:00 UTC audit](metrics/information-dec20/README.md#1200-utc--when-the-error-tolerance-changes-the-price) shows how one early bit improves a two-message simulation, when classical samples yield efficient quantum generators, and why a single local price can mispredict mixture cost.
+The [13:00 UTC audit](metrics/information-dec20/README.md#1300-utc--learning-from-original-paths-and-the-price-of-consistency) shows when conditional samples along observed paths suffice for efficient generation, why a consistent answer word can cost more than answering pairs, and how two quadratic components can reproduce strong higher-order interactions.
 
 Explore the [research dashboard](https://amcnamara.github.io/research-p-vs-np/) to follow research decisions, results, and their supporting evidence. If you're navigating GitHub's file viewer some very long files exceed the preview limit and are further broken down [here](graph/math/README.md).
 

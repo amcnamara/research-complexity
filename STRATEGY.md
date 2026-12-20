@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+The [13:00 UTC audit](metrics/information-dec20/README.md#1300-utc--learning-from-original-paths-and-the-price-of-consistency) separates estimating conditional overlaps from learning an accurate generator. Preserve the hidden-fit and sampling assumptions when testing access with one sibling. Price common answers separately from question-specific responses. For mixture bounds, check whether a proposed obstruction survives average conditional log odds and the actual cap on interactions. Finish issued work only.
+
+### Earlier assessment at 12:00 UTC
+
 Use the [12:00 UTC audit](metrics/information-dec20/README.md#1200-utc--when-the-error-tolerance-changes-the-price) to distinguish simultaneous success on conflicting input laws from success within a single empirical type. Test when a short early message can select a protocol. For learning, separate estimating a particular overlap from generating an accurate law. For mixtures, track the interaction cap and existence of a finite local completion separately. Continue the sign investigation against unrestricted competitors.
 
 ### Earlier assessment at 11:00 UTC

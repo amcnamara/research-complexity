@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+The [13:00 UTC audit](metrics/information-dec20/README.md#1300-utc--learning-from-original-paths-and-the-price-of-consistency) leaves four active tests at 13:08 UTC. Does one sibling suffice at exact logarithmic nonnegative rank? Does a fixed relative price increase bound shared choices? Can arbitrary sublinear observation feedback be removed? Do bounded mean singleton log odds restore the cubic obstruction beyond population-count laws? Two-message compression and the fixed-cap support criterion await independent review. The general graph determinant criterion remains open. No new admissions.
+
+### Earlier assessment at 12:00 UTC
+
 The [12:00 UTC audit](metrics/information-dec20/README.md#1200-utc--when-the-error-tolerance-changes-the-price) leaves three tests. Can original-trajectory resampling give polynomial learning time at exact logarithmic nonnegative rank? Can several incompatible input laws separate majority overlap from vanishing error even when each pair can be served together? Does logarithmic Gram cost characterize polynomial mixture count on arbitrary pair graphs? The one-message decoder defect, unbounded-rank payoff tests and sign drift without additional restrictions also remain open.
 
 ### Earlier assessment at 11:00 UTC
