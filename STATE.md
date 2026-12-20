@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+The [final comparison](metrics/information-dec20/README.md#1345-utc--final-comparison) reports through `ceed0d1a7`. All eight roles returned by 13:42:45 UTC. The board is finished. At vanishing error, [two-message compression](metrics/information-dec20/i20-timing-compress.md) matches both directional rates. [Single-suffix learning](metrics/information-dec20/i20-rank-oneshot-flow.md) gives polynomial samples and quasipolynomial work at logarithmic nonnegative rank. [Cubic targets](metrics/information-dec20/i20-depend-cubicmean.md) with bounded mean absolute singleton log odds and a linear matching of strong coefficients require exponentially many visible pairwise components. These hand proofs await independent review. Historical class obligations are unchanged.
+
+### Earlier assessment at 13:00 UTC
+
 The [13:00 UTC audit](metrics/information-dec20/README.md#1300-utc--learning-from-original-paths-and-the-price-of-consistency) reviews through `9075e3db2`. With fixed alphabets, [learning from original prefixes](metrics/information-dec20/i20-rank-robustposterior.md) tolerates imperfect nonnegative fits with square-root aggregate error. [One common answer word](metrics/information-dec20/i20-value-consistency.md) can cost strictly more than serving adaptive pairs. [Two quadratic components](metrics/information-dec20/i20-depend-order.md) suffice on a family with many strong rows. The subsequent [binary price calculation](metrics/information-dec20/i20-supervisor-word.md) resolves the word rate near the threshold. Admissions closed at 12:55:52 UTC. Historical class obligations remain unchanged.
 
 ### Earlier assessment at 12:00 UTC

@@ -2,13 +2,13 @@
 
 > Develop a quantitative mathematical theory of the relationship between available information, its representation, the timing of decisions, and the computational resources required to make that information useful.
 
-The [remaining sprint](PROGRAM.md#priorities-for-the-remaining-sprint) pursues three questions across six investigations.
+The [20 December information program](PROGRAM.md#priorities-for-the-remaining-sprint) studied three questions across six investigations.
 
 - When do small representations at every cut yield an efficient sequential generator?
 - What does it cost to turn answers tailored to a known question into information that can be reused?
 - Which higher-order interactions force simpler models to use many components even for approximate sampling?
 
-The [13:00 UTC audit](metrics/information-dec20/README.md#1300-utc--learning-from-original-paths-and-the-price-of-consistency) shows when conditional samples along observed paths suffice for efficient generation, why a consistent answer word can cost more than answering pairs, and how two quadratic components can reproduce strong higher-order interactions.
+The [final comparison](metrics/information-dec20/README.md#1345-utc--final-comparison) shows when receiver information can be converted into two fixed messages, how much can be learned from a single extra suffix, and when dependent cubic interactions force exponentially many pairwise components. All issued work has returned. The comparison distinguishes independently reviewed results from author proofs and open questions.
 
 Explore the [research dashboard](https://amcnamara.github.io/research-p-vs-np/) to follow research decisions, results, and their supporting evidence. If you're navigating GitHub's file viewer some very long files exceed the preview limit and are further broken down [here](graph/math/README.md).
 

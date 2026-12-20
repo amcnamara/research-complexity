@@ -2,11 +2,15 @@
 
 [Program](../../PROGRAM.md) · [Roster and review times](../../.tasks/information-dec20/README.md) · [Research tree](../../graph/research-tree.html)
 
-## Latest review
+## Final review
+
+[13:45 UTC · Final comparison](#1345-utc--final-comparison) records the opening and closing guarantees, the supervisor's verification, and all eight handbacks. The board is finished.
+
+[13:00 UTC · Learning from original paths and the price of consistency](#1300-utc--learning-from-original-paths-and-the-price-of-consistency) distinguishes repeated conditional sampling from one extra suffix per original.
 
 [12:00 UTC · When the error tolerance changes the price](#1200-utc--when-the-error-tolerance-changes-the-price) compares the two-message barrier with a one-bit intervention, a conditional sampling algorithm and a six-letter mixture obstruction.
 
-[11:00 UTC · Four-hour comparison](#1100-utc--four-hour-comparison) covers the memory threshold, reusable communication and the graph criterion for mixtures. The next decision is the admission cutoff at 12:55:52 UTC.
+[11:00 UTC · Four-hour comparison](#1100-utc--four-hour-comparison) covers the memory threshold, reusable communication and the graph criterion for mixtures. Admissions subsequently closed at 12:55:52 UTC.
 
 [10:00 UTC · Cut spacing, report prices and interaction graphs](#1000-utc--cut-spacing-report-prices-and-interaction-graphs) includes an independent test using overlapping windows and the live decisions. The four-hour comparison followed at 10:55:52 UTC.
 
@@ -637,3 +641,91 @@ I replayed all 59 changed Python files from the pin. Twelve Lean files passed wi
 - CHECK confirmed learning through (12) at `f03202628` using [one simultaneous comparator](i20-check-robustposterior.md). The [sampling clarification](https://github.com/amcnamara/research-p-vs-np/commit/45c76f0952a74da471b6020653b853db747215be) uses the normalizer range $R$ in place of the smaller log range $L$ in the sample count. The polynomial guarantee survives. The earlier forward compilation check is separate.
 - My [binary word calculation](i20-supervisor-word.md) at `21e6d36f3` gives the exact common-word rate on an interval containing the VALUE example. A supporting inequality lower-bounds mutual information by an affine function of the two required moments. Independent channel simulation attains the resulting bound. At TV $7999/18000$ the rate is about **0.00171513 bits per site**. I checked the quadratic inequality in Lean and tested 439,956 finite values in Python. Independent review is open.
 - [Receiver header costs](i20-timing-receivedheader.md) at `9edd28971`, [relative price on the prefix example](i20-value-relative-prefix.md) at `25b245b5c`, [count feedback](i20-coins-subfeedback.md) at `1b861fcba` and [two-message compression](i20-timing-compress.md) at `3cdd23283` are later author returns. At 13:08:29 UTC TIMING had returned, leaving COINS, VALUE, RANK and DEPEND active. Their review belongs to the next comparison. The tree and catalogue above stop at the stated pin.
+
+## 13:45 UTC · Final comparison
+
+**Reviewed through [`ceed0d1a7`](https://github.com/amcnamara/research-p-vs-np/commit/ceed0d1a7b76080c5ae65a530efb28a2d57a253f)**, from `9075e3db24fcd5ed7dca5e399e948b1b10078fb3` at 13:00 UTC. The [opening comparison](#opening-guarantees-and-decisions) starts at `00598945b`. The [linked decisions](../../graph/research-tree.jsonl) and [Lean search receipt](../search-checkpoints/rebuilds/2026-12-20T134500Z.json) use the final evidence revision. All six investigations returned, as did independent review and synthesis. No new work is authorized.
+
+### What changed over the run
+
+| Outcome | Opening question | Closing guarantee | Remaining limit |
+|---|---|---|---|
+| Comparable performance | Could repeated columns change the cost of a late question? | [Separated runs](i20-timing.md) of rank $h$ with gap $g$ cost $`\Theta_\beta(h^2+gh)`$ at fixed positive bias. For [two-message coordinate reporting](i20-timing-compress.md), both directional information rates can be met by worst-path wire rates at vanishing error. | The reporting theorem fixes message order, shared randomness and the error limit. Positive error can change the region. |
+| Comparable performance | Can small positive semidefinite fits at each cut be realized with small memory? | [Real rank two in the PSD sense](i20-check-two.md) allows a stationary 13-letter law whose TV from any fixed complex memory tends to one. With [logarithmic nonnegative ranks](i20-rank-oneshot-flow.md), even one extra conditional suffix per original gives polynomial sample count and polynomial quantum dimension. | Without a variation gap the resulting training time is quasipolynomial. |
+| Useful information | Does hidden erasure randomness reduce the rate for a reusable report? | The [fair ternary sensor](i20-coins.md) needs $`\tfrac12\log_2(3/2)`$ bits per site even without private coins. The mask switches between admissible letters. The [four-label experiment](i20-check-seed.md) can require additional seed or wire. | Report-only accuracy averages the observation. Simulating the joint observation and report is a stronger demand. |
+| Useful information | How poor can one common reporting rule be if every binary event can be reproduced? | The [limiting overlap exponent](i20-check-value.md) is **one half**, closing the opening interval. For $K$ reports the worst optimal overlap lies between $`K^{-1/2}`$ and $`O((\log K)^3 K^{-1/2})`$. | This is a zero-communication comparison. In the separate announced-pair model a [fixed fractional price increase](i20-value-relative.md) still cannot bound the number of shared branches. |
+| Mixture complexity | Do edges across independent parity triples improve the optimal count rate? | For each [fixed group bound](i20-mix-variance.md) the rate formula includes a variance constraint. With unrestricted edges the [checked lower bound](i20-check-positive.md) gives $`\log M_n\ge n(3\rho/8-g(\rho))-O(n^{3/4})`$ at fixed bias, where $`g(\rho)`$ is divergence from a fair sign in nats. | Strict improvement in the unrestricted rate under one global reverse second moment of two remains open. |
+| Mixture complexity | Which conditions on dependent targets preserve exponential cost? | [Two quadratic components](i20-depend-order.md) can reproduce many strong rows. For a positive binary cubic law a [bounded mean log-odds condition](i20-depend-cubicmean.md) restores exponential cost at fixed positive overlap when linearly many disjoint cubic coefficients have magnitude bounded below. | The new proof uses the affine Hessian of a cubic. General higher order and the unrestricted changing-sign test remain separate. |
+
+### Which measurements suffice for learning?
+
+At 13:00 the learner could repeat a conditional draw at an original prefix. [CHECK](i20-check-robustposterior.md) now confirms the imperfect-fit argument by constructing one assignment of signed anchor weights that controls every test simultaneously. The [correction](https://github.com/amcnamara/research-p-vs-np/commit/45c76f0952a74da471b6020653b853db747215be) uses the full range of the normalizer in the sample count. With fixed alphabets, hidden logarithmic nonnegative fits and repeat access, [whole-word error](i20-rank-robustposterior.md) is bounded by a constant times the square root of the sum of fit errors plus the requested slack. [Forward compilation](i20-check-reverse.md) has its own review.
+
+Now give each independent training word just one fresh suffix at a predetermined cut, conditioned on its actual prefix. With **exact** logarithmic nonnegative rank, [learned tests](i20-rank-oneshot.md) give polynomial bit work under (2), a quantitative separation of observable and negligible directions. Without it, [signed continuation flows](i20-rank-oneshot-flow.md) still give polynomial samples. For length $N$, alphabet bound $q$, rank bound $r$ and TV tolerance $`\varepsilon`$, the grid takes $`(Nqr/\varepsilon)^{O(r)}`$ work up to polynomial factors. Persistent control counts toward memory. Position and horizon may select the instruments.
+
+Two shortcuts fail. In the [nine-state example](i20-rank-oneshot-projection.md) even the unique leading Gram spaces discard exponentially little total squared mass, yet recursion and positive normalization can give TV at least $`1/4-o(1)`$. The replay gives a lower bound above 0.2499 at 384 slots. In the [list obstruction](i20-rank-oneshot-lists.md), jointly optimized lists satisfying the recursive dual constraints can require $`2^{\Omega((\log N)^2)}`$ vectors even though a short evaluator exists. These examples leave a succinct algorithm open. A solver polynomial in $`2^r`$ and the other input and accuracy parameters for the stated decision would suffice. A lower bound for arbitrary learners would need to cover such evaluators.
+
+**Comparison with a primary result.** [Liu and Moitra, Definition 1.2 and Theorem 1.3, v1](https://arxiv.org/pdf/2411.07536v1#page=3) obtain polynomial learning for exact low ordinary rank with chosen conditional queries. Here the learner cannot select a rare prefix or request another draw there. The unresolved step is constructing the evaluator with that restricted access. The list example constrains a particular dual representation, even when the conditional Gram matrices are given exactly.
+
+### When do communication costs agree?
+
+**TIMING.** With two messages, Bob sends first and Alice replies. Bob alone outputs the requested coordinates of a finite product channel. Every binary request mask of the prescribed weight is allowed, with a limiting weight fraction. With unlimited shared coins and vanishing worst-pair TV, the [two rate regions coincide](i20-timing-compress.md). The decisive point is that for each fixed request the capacity center for the joint first record and reply has the same first marginal for all Alice inputs. Only Bob needs the conditional center. Smoothing by the uniform-input output law costs at most one extra bit per block and bounds positive log ratios. Random blocking then needs only a sparse list of dropped requests, paid within the two words. This handles unknown correlations without announcing an input type first.
+
+Allowing Alice an earlier bounded header changes the comparison. In the [specific boundary experiment](i20-timing-receivedheader.md) at a forward rate of 75,503 bits per site, bounded headers attain every reverse receiver rate strictly above the threshold by occasionally sending the full input. A diverging sublinear header reaches the threshold itself. The earlier [wire obstruction](i20-check-header.md) at reverse rate 0.782 survives because the long exceptional reply is charged on every path. [Error dependence](i20-check-intersection.md) rules out any single positive tolerance that can universally replace vanishing error in the two-message model.
+
+**COINS.** The fair ternary switch solved the opening problem by exploiting report-only scoring. At the last review arbitrary sublinear feedback was unresolved. The [count construction](i20-coins-subfeedback.md) now removes observation-count feedback uniformly over input words without extra seed rate. Simulating the stronger interface in which Alice knows the count of Bob's synthetic observation can require more than any constant times $`\sqrt n`$ bits. An arbitrarily slowly diverging multiplier suffices. For erasures, [mask-only feedback](i20-coins-subfeedback-mask.md) can also be removed uniformly when it gives $`o(\log n)`$ bits of conditional information about positions beyond count and seed. A rare mask family defeats the proposed extension by predetermined sparse disclosure.
+
+For a fixed iid prior and finite observations, [small posterior width](i20-coins-subfeedback-state.md) covers feedback about values. With bounded feedback alphabet the [refinement](i20-coins-subfeedback-boundary.md) works at width $`o(\sqrt n)`$ uniformly under restrictions. At square-root width a modular count keeps the conditional test above 0.23, yet count simulation works. The failure is in conditioning on the disclosed positions. A proof for arbitrary feedback must preserve hidden randomization or exclude all alternative protocols. Neither the feedback problem nor [strict joint coding gain](i20-coins-jointcode-entropy.md) is settled in general.
+
+**VALUE.** At 13:00 the [announced-pair criterion](i20-check-subsets.md) allowed a prior-dependent lottery over channels. The [prefix example](i20-check-noside.md) forced unbounded support at optimum. [Pooling](i20-value-relative-prefix.md) actually needs only one branch there at a price ratio below $`1+1/(3m)`$ for the construction with parameter $m$. The [new family](i20-value-relative.md) uses incomparable tags. At unchanged TV $2/5$, constant observation and constant baseline, some fixed $`\gamma\gt0`$ defeats every uniform support bound even at $`(1+\gamma)R`$, where $R$ is the unrestricted price. The positive prices may tend to zero. The proof constrains mixed tag frequencies before using sparse graph mixing to bound simultaneous endpoint prediction. This leaves fixed extra TV open and gives no lower bound on total public bits.
+
+The [common-word separation](i20-value-consistency.md) asks a different question. At TV $7999/18000$ the adaptive pair rate is at most 0.0005 bits per site while the [supervisor calculation](i20-supervisor-word.md) gives about 0.00171513 for a word sampled before either index is known. The formula uses the capacity of a binary channel on the stated interval. This calculation is now inside the reviewed range. Independent verification is pending.
+
+### What forces many mixture components?
+
+**MIX.** No change since the 13:00 comparison. The [positive-table criterion](i20-check-featurecap.md) for complete graphs permits any fixed finite features and unrestricted fields. With one hidden label, bound the entries of every combined cross matrix by the same fixed cap. Polynomial count at fixed TV below one is equivalent to an affine plus quadratic log table with the cap on its symmetric matrix and positivity on the span of feature differences. The construction even gives exact equality. The [extension with zeros](i20-mix-facial.md) at strictly positive TV allowance adds the requirement that the support be exactly a maximizing set of a linear functional, with the quadratic test restricted to it. This extension awaits separate review. The [six-letter construction](i20-check-weakcap.md) shows how subexponential count can succeed when polynomial count fails. The [general graph criterion](i20-mix-polygraph-sharp.md) for polynomial count in terms of a supported Gram matrix of logarithmic determinant cost remains open.
+
+**DEPEND.** At 13:00 the [population restriction](i20-synth-countmean.md) ruled out the adjacent-count construction under a mean bound. [The new proof](i20-depend-cubicmean.md) dispenses with population symmetry. For positive binary laws with degree at most three in the multilinear log density, assume the sum of expected absolute full singleton log odds is at most $Cn$. Suppose at least $`\alpha n`$ disjoint cubic coefficients have absolute value at least $b$, with all three constants fixed and positive. Any mixture of visible pairwise laws with overlap bounded below by a fixed positive constant must have log count at least linear in $n$. Cross edges and fields can be arbitrary. The label is the sole hidden variable. The result imposes no uniform lower bound on conditional atoms and gives no exponential rate for overlap decay.
+
+The [midpoint estimate](i20-depend-cubicmean-midpoint.md) bounds the Euclidean norms of the exterior coefficients averaged over a matching. Pinning most coordinates then stabilizes the pair interactions. Four copies give two quadratic laws whose interaction matrices sum to a matrix fixed before the remaining signs are chosen. The [product test](i20-mix-order.md) forces small contrast in the coarse marginals. To hide a large true contrast, the two spectral corrections would have to differ in the direction of those fresh signs. Equations (12)–(14) rule this out. The most useful independent challenge is to reconstruct (10)–(11), particularly the claim that the message quantizing all translated scores can be fixed before selecting the tested index. Dependence on that index could defeat the conditional entropy bound.
+
+### Supervisor verification of the spectral estimate
+
+I checked (8) by a different rounding argument. It uses only the one-sided bound already obtained from the centered quadratic law. Suppose $B$ is symmetric with zero diagonal and $`y^\top B y\le Ak`$ for every sign vector. The bound extends to the cube by independent rounding. Let $`0\preceq T\preceq I`$ have diagonal at most $`\eta`$, with $`0\lt\eta\le1`$. Draw a standard Gaussian vector $g$, put $`z=T^{1/2}g`$ and clip each entry at $`\pm u`$ to get $w$. Write $`e=z-w`$. For a unit vector $v$,
+
+```math
+\mathbb E(v^\top e)^2
+\le \frac{\pi^2}{8}\mathbb E\|\nabla_g(v^\top e)\|_2^2
+\le \frac{\pi^2}{4}\exp(-u^2/(2\eta)).
+```
+
+For the first step rotate $g$ toward an independent copy through a quarter circle. The velocity is an independent standard Gaussian at each angle. Integrating the derivative, using Cauchy–Schwarz and dividing by two bounds the variance. The mean is zero by symmetry. Clipping is Lipschitz, so the derivative suffices almost everywhere. For the second step the squared gradient is bounded by the sum of $`v_i^2`$ over clipped coordinates. Apply the Gaussian tail bound to each.
+
+Denote the last upper bound by $d$. Since $`\mathbb E(v^\top z)^2\le1`$, expanding $`w=z-e`$ bounds the operator norm of $`T-\mathbb E ww^\top`$ by $`2\sqrt d+d`$. Thus
+
+```math
+\mathrm{tr}(BT)\le Ak u^2+(2\sqrt d+d)\|B\|_* .
+```
+
+For the positive spectral projection take $`\eta=1`$ and a sufficiently large fixed $u$. The left side equals half the nuclear norm, so $`\|B\|_*=O(Ak)`$. For vanishing $`\eta`$ take $`u^2=4\eta\log(1/\eta)`$. This gives the one-sided estimate $`O(Ak\eta\log(1/\eta))`$, sufficient for (8). Zero diagonal is essential to this shortcut. A negative identity matrix of arbitrarily large magnitude passes the sign upper bound without controlling the nuclear norm. This check addresses one step of the hand proof. It leaves the whole theorem awaiting independent review.
+
+### Evidence, ownership and closeout
+
+**All times UTC on 20 December 2026.** The last admission at 12:55:43 preceded the locked 12:55:52 cutoff. Twelve previously issued tickets returned after cutoff, all before the 14:55:52 soft target. The final close was at 13:42:45. The board reports `finished` with zero outstanding, zero ready and catalog revision 2186. No late handbacks or unowned investigations remain.
+
+| Role | Last return | Evidence and disposition |
+|---|---|---|
+| MIX | 12:58:45 | [Facial support](i20-mix-facial.md) · `1ddb10325` · author proof |
+| SYNTH | 12:59:19 | [Count restriction](i20-synth-countmean.md) · `da8d0a0e3` · adopted by DEPEND |
+| CHECK | 13:05:12 | [Independent comparator](i20-check-robustposterior.md) · `f03202628` · confirms corrected learning argument |
+| TIMING | 13:08:23 | [Two messages](i20-timing-compress.md) · `3cdd23283` · fixed positive error left open |
+| VALUE | 13:17:22 | [Fractional increase](i20-value-relative.md) · `4148b2148` · fixed TV slack left open |
+| DEPEND | 13:22:32 | [Cubic targets](i20-depend-cubicmean.md) · `cb2e8571e` · author proof and scoped supervisor check |
+| COINS | 13:29:38 | [Feedback](i20-coins-subfeedback-boundary.md) · `cc451dcac` · general comparison parked |
+| RANK | 13:42:45 | [List obstruction](i20-rank-oneshot-lists.md) · `ceed0d1a7` · unrestricted polynomial work open |
+
+The board recorded **288 closures**. Of these, 282 closed under the assigned researcher with a matching checkpoint. Four unstarted questions retired in the [priority change](#0823-utc--three-general-questions). The supervisor also recorded the released [partial binary result](i20-rank-binary.md) and retired `i20-synth-prefix` before research when RANK supplied the operation. These six administrative closures are accounted for separately. The 75 linked review tickets measure activity. Individual verdicts determine verification status.
+
+**Reuse and scope.** SYNTH's count restriction eliminated an attempted counterexample and DEPEND proceeded by four copies. [Zero-rate extraction](i20-synth-extendible.md) informed VALUE's common-word test. [Trimming](i20-synth-trim.md) limited RANK's analysis of growing alphabets. The anchor sampling correction was already adopted. No cross-family reassignment followed these returns. The ternary switch and the overlapping prefix transfer each count once. I spent about two minutes comparing earlier notes, the paired-suffix model and the primary conditional-query theorem at closeout. Researcher search times are incomplete. No duplicate dispatch was needed during the drain.
+
+**Checks.** I verified signatures on the 18 intervening commits and replayed the 16 changed Python programs and 16 changed Lean files at the pin, with Lean 4.19.0, trust zero and warnings as errors. The Lean checks cover selected identities and inequalities. Python controls include 4,096 chords, 600 translated transports, 4,096 adaptive traces, 18,180 request-repair bounds and 16,807 signed strings. The asymptotic proofs are handwritten. The comparison with prior work establishes no priority claim. The [historical class obligations](../../OBLIGATIONS.md) are unchanged. The [roster](../../.tasks/information-dec20/README.md) is historical. Resuming any open question requires separate authorization.

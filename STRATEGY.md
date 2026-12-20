@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+The [final comparison](metrics/information-dec20/README.md#1345-utc--final-comparison) separates sample count from training work, prices reusable answers under the specified joint test and isolates a sufficient mean condition for cubic mixture lower bounds. Preserve the [projection counterexample](metrics/information-dec20/i20-rank-oneshot-projection.md) and [conditional simulation limit](metrics/information-dec20/i20-coins-subfeedback-boundary.md) as tests of proposed methods. For any future review, independently reconstruct the translated-score comparison in [the cubic proof](metrics/information-dec20/i20-depend-cubicmean.md). The window is closed.
+
+### Earlier assessment at 13:00 UTC
+
 The [13:00 UTC audit](metrics/information-dec20/README.md#1300-utc--learning-from-original-paths-and-the-price-of-consistency) separates estimating conditional overlaps from learning an accurate generator. Preserve the hidden-fit and sampling assumptions when testing access with one sibling. Price common answers separately from question-specific responses. For mixture bounds, check whether a proposed obstruction survives average conditional log odds and the actual cap on interactions. Finish issued work only.
 
 ### Earlier assessment at 12:00 UTC

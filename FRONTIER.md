@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+The [final comparison](metrics/information-dec20/README.md#1345-utc--final-comparison) leaves no staffed work. The main open tests are a succinct solver beyond [recursive lists](metrics/information-dec20/i20-rank-oneshot-lists.md), [arbitrary feedback removal](metrics/information-dec20/i20-coins-subfeedback-boundary.md), a support bound at fixed extra TV, the dense cross-triple count rate and the higher-order extension of the mean log-odds condition. The [relative price counterexample](metrics/information-dec20/i20-value-relative.md) holds at unchanged tolerance. A new run requires separate authorization.
+
+### Earlier assessment at 13:00 UTC
+
 The [13:00 UTC audit](metrics/information-dec20/README.md#1300-utc--learning-from-original-paths-and-the-price-of-consistency) leaves four active tests at 13:08 UTC. Does one sibling suffice at exact logarithmic nonnegative rank? Does a fixed relative price increase bound shared choices? Can arbitrary sublinear observation feedback be removed? Do bounded mean singleton log odds restore the cubic obstruction beyond population-count laws? Two-message compression and the fixed-cap support criterion await independent review. The general graph determinant criterion remains open. No new admissions.
 
 ### Earlier assessment at 12:00 UTC

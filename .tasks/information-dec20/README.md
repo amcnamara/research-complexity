@@ -35,3 +35,7 @@ The host supervisor runs UTC quarter-hour checks. Record elapsed reviews at the 
 ## Launch receipt
 
 All eight assigned owners posted matching first checkpoints at epoch one by 06:58:53 UTC. The supervisor confirmed the six distinct investigations, independent review and synthesis. No vacancy or unassigned owner remained at launch. The previous window stayed closed. The single host scheduler is bound to this checkout and this supervisor, with the first audit at 07:00 UTC.
+
+## Final receipt · 13:45 UTC
+
+The [signed comparison](../../metrics/information-dec20/README.md#1345-utc--final-comparison) reviews through `ceed0d1a7b76080c5ae65a530efb28a2d57a253f`. The final ticket issued at 12:55:43 UTC. Twelve handbacks followed the 12:55:52 cutoff. RANK returned last at 13:42:45. All 288 records closed before the 14:55:52 soft target, with no late work, open reserve or live claims. The historical roster conveys no authority to restart. [Search rebuild](../../metrics/search-checkpoints/rebuilds/2026-12-20T134500Z.json) · [decision ledger](../../graph/research-tree.jsonl).
