@@ -6,7 +6,7 @@ The [research program](PROGRAM.md#testing-a-structural-prediction) tests each pr
 
 The [second sprint](.tasks/information-dec20b/README.md) continues six investigations. Follow the [current evidence](metrics/information-dec20b/README.md) and the [three research priorities](PROGRAM.md#priorities-for-the-remaining-sprint).
 
-The [18:00 UTC review](metrics/information-dec20b/README.md#1800-utc--representation-and-reuse) shows how learning, sampling and representation can separate on a single count model. Polynomially many words suffice to learn the hidden partition. Given that partition and the prescribed weights, the model generates exact samples in expected polynomial time, even when any pairwise mixture at fixed error below one needs exponentially many labels. The audit also compares sequential learning through logarithmic depth and the price of adaptive access.
+The [19:00 UTC review](metrics/information-dec20b/README.md#1900-utc--what-survives-a-change-of-observations) confirms a prediction about learning from noisy observations. With known pairs and independent symmetric devices, even a single total per fresh word retains the polynomial sample threshold for learning the count distribution, generating a new word and recognizing a gap in representation cost. The review also covers sequential generation from low-rank data and a communication gap for binary reports.
 
 - When do small representations at every cut yield an efficient sequential generator?
 - What does it cost to turn answers tailored to a known question into information that can be reused?

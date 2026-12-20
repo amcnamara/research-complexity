@@ -4,6 +4,8 @@
 
 **[Reset at 17:49:40 UTC](.tasks/information-dec20b/README.md#board-clock-in-utc).** The [general representation theorem](PROGRAM.md#general-representation-theorem) now guides the third objective. Determine when sharing a component across different levels saves exponential cost. Seek a structural test for the cost of enforcing a level and identify what extra measurements reveal residual dependence. Test proposed characterizations on both the quadratic count and the matched fourth-order laws.
 
+The [19:00 UTC review](metrics/information-dec20b/README.md#1900-utc--what-survives-a-change-of-observations) leaves three tests open. Can a learner find the [global test](metrics/information-dec20b/j20-rank-tests.md) on raw approximate data? Does the conversion from receiver information to worst-path messages hold for every channel and overlap? Can the [exact type obstruction](metrics/information-dec20b/j20-check-cycle.md) price broad histograms even without local exchanges?
+
 The [18:00 UTC review](metrics/information-dec20b/README.md#1800-utc--representation-and-reuse) asks whether a [single capped response](metrics/information-dec20b/j20-representation-test.md) can be bounded from a short model description. The obstruction is simultaneous control across levels. Other open tests include efficient sibling prediction without a likelihood bound, arbitrary joint decoding with constant observations, feedback under complete symmetry and exact conversion of receiver information to worst-path rates.
 
 ### Before the reset
