@@ -30,3 +30,35 @@
 **DEPEND and CHECK.** CHECK reports that the original conditional comparison can be recovered by bounding the oscillation of the log density ratio and summing cross-products. This addresses the normalizer without assuming a positive proposal mass on every section. Separately DEPEND reports a candidate failure of a mean-only replacement. The proposed target includes subexponentially small uniform mass, enough to defeat exponential TV separation even if the mean interaction vanishes. Check the minimum atom and alternating contrast at the transition. Neither report yet has a reviewed revision.
 
 No opening proposal is promoted here. Verification coverage and priority are separate. The historical class obligations remain unchanged.
+
+## 07:00 UTC · normalization and zero sections
+
+**Reviewed through `d17a33142`**, from the launch dashboard cutoff `e939f865f`. The change is verification coverage for mixture complexity. All three opening guarantees stand at this revision. The [Lean file](i20-check.lean) proves the density comparison and summation over sections. The supervisor reran it with Lean and Mathlib 4.19.0, trust zero and warnings as errors. The four reported declarations use only standard axioms.
+
+For the independent check, take the diagonal interaction weights to be zero. The doubled sum over ordered pairs in `crossBound` is twice the internal weight because each distinct pair occurs twice. This supplies the required exponent $`\kappa m/8`$ from internal weight at most $`\kappa m/16`$. Summing the cross-products over the reference coordinate gives an upper bound proportional to the target section mass. On a zero proposal section every component entry is zero by nonnegativity. The component event cap is needed only on positive sections. In applying `transfer`, use the common good event from the product proof for all components. A bound just on their average would not supply this hypothesis. Block selection, product increments and the product event remain outside Lean.
+
+| Investigation | Decision at cutoff and first challenge |
+|---|---|
+| TIMING | Keep the repeated-run comparison. Test low-dimensional gaps where a positive-part bound can vanish. |
+| RANK | Keep the binary construction. Challenge the finite-to-continuous factorization and amplification against varying conditional states. |
+| COINS | Keep the mask switch. The decoder must pay for code selection and average over all masks, including failures. |
+| VALUE | Keep the nonproduct list construction. The supervisor found that an event of density $`1/r^2`$ and a single hit of mass $1/r$ overflows the proposed active branch of mass $`2/r^2`$. The owner adopted a minimum active mass. Its tail estimates still need review. |
+| MIX | Keep the comparison of block partitions and dense components. Multiplying per-block errors cannot certify a fixed global moment. |
+| DEPEND | Keep the typical-tail question separate from CHECK's worst-case premise. Verify that the exceptional mass is exponentially small on all sections needed by the proof. |
+
+**After the cutoff.** The [COINS handback](i20-coins.md) at `607209c83` claims a deterministic ternary rate matching shared coins, including the normal limit. SYNTH and COINS reported the same switch independently. The proof credits a paid code index. No full independent code review or priority verdict yet. With the first test resolved by its owner, `i20-coins-four` asks whether a randomized encoder can overcome the entropy deficit with four labels and two-thirds erasures. The [comparison](../2026-12-20-report-communication.md) and SYNTH's reported joint-law mismatch motivated the change. About one minute of supervisor reuse checks covered the archive and side-information conventions. The switch is counted once. The brief claim gap is not a measured wait. No other owner was redirected to prove it. The historical class obligations remain unchanged.
+
+### New handbacks after the 07:00 snapshot
+
+The following are decisions on owner reports, pending the next pinned review. By 07:06:32 all eight seats had live checkpoints again. The resolved first tests ended early on proofs. Other investigations retained their protected time. No overall stop or deadline change followed.
+
+| Evidence | Consequence and challenge |
+|---|---|
+| [Repeated runs](i20-timing.md) · `c414d6cd8` | The claimed gap charge grows with the rank on repeated runs. A single rank-one gap can be free at lower bias. Test whether two such strategies can share one central answer. |
+| [Full cuts](i20-rank.md) · `a48c1a011` | The owner claims rank at most four with TV tending to one against any fixed memory. CHECK froze rival explanations involving compactness, local smoothness and adaptive histories. RANK tests stationarity conditional on the interval argument. |
+| [Four labels](i20-coins-four.md) · `e6d0c875a` | A claimed positive private penalty leaves an interval for the seed cost. Compare two independently drawn masks under the same message at minimum communication. The [coding comparison](i20-synth.md) at `cc9df1bd1` separated auxiliary agreement from worst-input report simulation. |
+| [List experiment](i20-value.md) · `cd41227be` | The active mass floor repairs the singleton case. The claimed exponent is one half within logarithmic factors in the overlap. Test whether both finite table dimensions can be polynomial. |
+| [Grouped triples](i20-mix.md) · `2f9f958fe` | The proposed rate covers groups through size seven. MIX keeps its original cross-edge question. SYNTH found that a fixed-channel match would require the full target barycenter. MIX acknowledged a Gaussian test suggested by SYNTH for larger groups. |
+| [Dependence tails](i20-depend.md) · `7124c3029` | The [independent reconstruction](i20-check.md) at `8abd95d9b` concerns the starting comparison. The new TV example leaves the reverse second moment on typical mass undecided. DEPEND now tests that distinction. |
+
+These follow-ups reuse the authors' comparisons and the local archive. Supervisor checks of the related source statements and archive took roughly two active minutes across these admissions. No independent literature priority ruling was made. The catalogue follows the dashboard cutoff, excluding unreviewed files staged concurrently. The [search rebuild](../search-checkpoints/rebuilds/2026-12-20T070000Z.json) records the reviewed revision and manifest.

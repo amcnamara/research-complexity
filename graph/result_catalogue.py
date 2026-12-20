@@ -52,7 +52,7 @@ def blobs(specs):
 def section(path):
     p = PurePosixPath(path)
     area = p.parts[0]
-    if p.parent == PurePosixPath("metrics/decision-comparison") or path in {
+    if p.parent in {PurePosixPath("metrics/decision-comparison"), PurePosixPath("metrics/information-dec20")} or path in {
         "metrics/2026-12-20-report-communication.md", "metrics/2026-12-20-dependent-triples.md"
     }:
         return {".md": SECTIONS[0], ".lean": SECTIONS[3], ".py": SECTIONS[4]}.get(p.suffix)
@@ -107,7 +107,13 @@ def inventory():
         for status, path in commit["files"]:
             if status != "D" and path not in tracked and section(path):
                 versions[path] = commit["rev"]
-    paths = sorted({p for p in tracked if section(p)} | (versions.keys() - moves.keys()))
+    # Owners may stage new sprint evidence during an audit. Index that evidence
+    # when it reaches the published tree, together with its family assignment.
+    reviewed = {path for commit in model["commits"] for _, path in commit["files"]}
+    def ready(path):
+        return (not path.startswith("metrics/information-dec20/") or
+                (path in reviewed and path != "metrics/information-dec20/README.md"))
+    paths = sorted({p for p in tracked if ready(p) and section(p)} | (versions.keys() - moves.keys()))
     specs = [versions.get(p, "") + ":" + p for p in paths]
     # Verify historical artifacts even when we only need their filenames.
     info = git("cat-file", "--batch-check=%(objecttype)", data=("\n".join(specs) + "\n").encode())

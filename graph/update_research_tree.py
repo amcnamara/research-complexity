@@ -115,14 +115,31 @@ def prefix(old, new, what):
         raise ValueError(f"{what} changed or disappeared. Append a linked correction instead.")
 
 
+def evidence_blobs(refs):
+    """Check every pinned path, without a separate Git process for each one."""
+    refs = list(dict.fromkeys(refs))
+    if not refs:
+        return {}
+    if any("\n" in ref or "\0" in ref for ref in refs):
+        raise ValueError("invalid evidence path")
+    data = subprocess.check_output(
+        ["git", "-C", ROOT, "cat-file", "--batch-check=%(objecttype) %(objectname)"],
+        input=("\n".join(refs) + "\n").encode())
+    blobs = {}
+    for ref, line in zip(refs, data.decode().splitlines(), strict=True):
+        if not re.fullmatch(r"blob [0-9a-f]{40}", line):
+            raise ValueError(f"missing evidence: {ref}")
+        blobs[ref] = line[5:]
+    return blobs
+
+
 def reviewed_entries(rows, through, legacy):
     # Evidence from a concurrently merged branch may be outside the review snapshot.
     # Only a suffix can wait: the offline publication retains the ledger's exact order.
     later = set(git("rev-list", f"{through}..HEAD").decode().splitlines())
     first_pending = len(rows)
     seen = set(legacy)
-    checked = set()
-    checked_commits = set()
+    ancestors = set(git("rev-list", through).decode().splitlines())
     for index, row in enumerate(rows):
         key = row["id"]
         if not re.fullmatch(r"[a-z][a-z0-9-]*", key) or key in seen:
@@ -137,17 +154,12 @@ def reviewed_entries(rows, through, legacy):
             rev, path = evidence.split(":", 1)
             if not re.fullmatch("[a-f0-9]{40}", rev) or not path or path.startswith("/"):
                 raise ValueError(f"expected a commit-pinned file for {key}")
-            if rev not in checked_commits:
-                if rev not in later:
-                    git("merge-base", "--is-ancestor", rev, through)
-                checked_commits.add(rev)
+            if rev not in later and rev not in ancestors:
+                raise ValueError(f"unrelated evidence revision for {key}: {rev}")
             if rev in later:
                 first_pending = min(first_pending, index)
-            if evidence not in checked:
-                if git("cat-file", "-t", evidence).strip() != b"blob":
-                    raise ValueError(f"missing evidence for {key}: {evidence}")
-                checked.add(evidence)
         seen.add(key)
+    evidence_blobs(ref for row in rows for ref in row["evidence"])
     if first_pending < len(rows):
         git("merge-base", "--is-ancestor", through, "HEAD")
     return rows[:first_pending]
@@ -194,9 +206,10 @@ def pinned_sources(rows, model):
     blobs = dict(model.get("blobs", {}))
     for blob, packed in blobs.items():
         verify_blob(blob, packed)
+    resolved = evidence_blobs(ref for row in rows for ref in row["evidence"])
     for row in rows:
         for ref in row["evidence"]:
-            blob = git("rev-parse", "--verify", ref).decode().strip()
+            blob = resolved[ref]
             refs[ref] = blob
             if blob not in blobs:
                 compressed = gzip.compress(git("cat-file", "blob", blob), compresslevel=6, mtime=0)

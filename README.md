@@ -14,7 +14,7 @@ Browse the mathematics [result catalogue](CONTENTS.md). It includes historical p
 
 The [supervisor](SUPERVISOR.md) coordinates eight [researchers](RESEARCHER.md) through the [shared ticket board](skills/researcher/scripts/tickets.py). Six researchers own distinct investigations. Independent verification and mathematical synthesis rotate across branches. A theorem redirects its owner while the other investigations continue.
 
-The [first sensor sprint](metrics/decision-comparison/README.md) established a sharp four-report error of one sixth. Its [interactive example](https://amcnamara.github.io/research-p-vs-np/#sensor) remains available. [Follow-up calculations](metrics/2026-12-20-report-communication.md) and the [mixture extension](metrics/2026-12-20-dependent-triples.md) await independent review.
+The [current evidence log](metrics/information-dec20/README.md) records decisions and verification across all six investigations. The [first sensor sprint](metrics/decision-comparison/README.md) established a sharp four-report error of one sixth. Its [interactive example](https://amcnamara.github.io/research-p-vs-np/#sensor) remains available. [Follow-up calculations](metrics/2026-12-20-report-communication.md) are under review. The [mixture extension](metrics/2026-12-20-dependent-triples.md) now has a [Lean check of the conditional comparison](metrics/information-dec20/i20-check.lean).
 
 The [original project goal](GOAL.md) and [class register](OBLIGATIONS.md) remain on record. Their historical assignments are inactive.
 
