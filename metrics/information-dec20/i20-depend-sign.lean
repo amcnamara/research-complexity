@@ -1,4 +1,5 @@
 import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -54,4 +55,45 @@ theorem telescope (N : ℕ) (D : ℕ → ℝ) (B gap : ℝ)
   linarith [h N le_rfl]
 
 #print axioms telescope
+end SignInformation
+
+namespace SignInformation
+/-- Low-information part of shared mass is bounded by scaled affinity.
+Here u is unconditional overlap at a word, z the conditional likelihood
+ratio, v and b conditional component and marginal densities, A and C
+the exterior marginals. No lower support bound is required. -/
+theorem lowInfo (u z p v b A C W : ℝ)
+    (hu : 0 ≤ u) (hp : 0 ≤ A*p) (hz : 0 ≤ z)
+    (up : u ≤ A*p) (uq : u ≤ C*b) (h : z ≤ W^2)
+    (ratio : b*z = v) :
+    (u*z)^2 ≤ W^2*(A*p)*(C*v) := by
+  rw [← ratio]
+  have hh : u*u ≤ (A*p)*(C*b) :=
+    mul_le_mul up uq hu hp
+  calc
+    _ = u*u*(z*z) := by ring
+    _ ≤ (A*p)*(C*b)*(W^2*z) :=
+      mul_le_mul hh (mul_le_mul_of_nonneg_right h hz)
+        (mul_nonneg hz hz) (mul_nonneg hp (hu.trans uq))
+    _ = _ := by ring
+
+/-- A label-information gap at scale m persists at larger scales up to
+the conditional component entropy increase. -/
+theorem persists (m : ℕ) (U V : ℕ → ℝ) (a b D g : ℝ)
+    (hm : 0 < m)
+    (low : (m : ℝ)*g ≤ ∑ i ∈ Finset.range m, (U i - V i))
+    (more : ∀ i < m, U i ≤ a)
+    (less : ∀ i < m, b - V i ≤ D) :
+    g - D ≤ a - b := by
+  have hh := Finset.sum_le_sum (s:=Finset.range m)
+    (g:=fun _ => a-b+D) (f:=fun i => U i-V i)
+    (fun i hi => by
+      have H := Finset.mem_range.mp hi
+      change U i - V i ≤ a-b+D
+      linarith [more i H, less i H])
+  rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hh
+  linarith [le_of_mul_le_mul_left (low.trans hh) (show (0:ℝ)<m by exact_mod_cast hm)]
+
+#print axioms lowInfo
+#print axioms persists
 end SignInformation

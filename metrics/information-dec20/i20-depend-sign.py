@@ -109,3 +109,63 @@ def count_transport():
 
 if __name__=='__main__':
     print("count shifts, null destinations, threshold crossings",count_transport())
+
+
+def variance_check():
+    from itertools import combinations
+    trials=0
+    for N in range(3,10):
+        for rep in range(11):
+            b=[F((a*17+rep*(a*a+1))%23-11,11) for a in range(N)]
+            total=sum(b)
+            ss=sum(x*x for x in b)
+            for k in range(1,N+1):
+                errors=[sum(sub)*F(N,k)-total for sub in combinations(b,k)]
+                assert sum(errors)==0
+                var=sum(x*x for x in errors)/len(errors)
+                assert var==F(N*(N-k),k*(N-1))*(ss-total**2/N)
+                if N+1-k<=(N+1)/2:
+                    assert var<=F(4*(N+1-k),N+1)*ss
+                trials+=1
+    return trials
+
+
+def shared_mass():
+    # Component 0 is a limiting law with zeros. Compare square roots by
+    # squaring separately at every positive-posterior section.
+    p={x:F(2)**score(x,2) for x in states}
+    groups=[{x:F(int(sum(x)==4)) for x in states},
+            {x:F(2)**(x[1]*x[7]-x[2]*x[8]) for x in states}]
+    def normalize(a):
+        den=sum(a.values())
+        return {x:v/den for x,v in a.items()}
+    p=normalize(p)
+    groups=list(map(normalize,groups))
+    q={x:(groups[0][x]+groups[1][x])/2 for x in states}
+    tested=empty=high=0
+    for cut in (3,6,9):
+        for prefix in product((0,1),repeat=cut):
+            cell=[x for x in states if x[:cut]==prefix]
+            A=sum(p[x] for x in cell)
+            C=sum(q[x] for x in cell)
+            for group in groups:
+                weight=sum(group[x] for x in cell)
+                if not weight:
+                    empty+=1
+                    continue
+                for x in cell:
+                    v=group[x]/weight
+                    b=q[x]/C
+                    z=v/b
+                    for threshold in (F(1),F(3,2),F(3),F(8)):
+                        if z>threshold:
+                            high+=1
+                            continue
+                        assert (min(p[x],q[x])*z)**2<=threshold*A*(p[x]/A)*C*v
+                        tested+=1
+    assert min(tested,empty,high)>0
+    return tested,empty,high
+
+
+if __name__=='__main__':
+    print("pin variance",variance_check(),"low, empty, high",shared_mass())

@@ -186,9 +186,79 @@ Put $`D_k=\tau\sum_{a,b\in\{0,1\}}(-1)^{a+b}F(y_k+a d_1+b d_2)`$. We have $`|D_k
 
 This rules out an obstruction based only on concentrating mass on selected additive fibers with a common bounded-interaction baseline. Component-specific constraints or different dense pairwise energies need not share a low-entropy count that translates under each bit change. The unrestricted mixture question remains open.
 
+## A necessary information jump and a squared interaction bound
+
+No control on target influences is needed here. Label the visible pairwise components by $J$ and compute entropies under the joint law of $`J,X`$ in the proposal. For a uniform set $S$ of $m$ blocks let $`T=S^c`$. Define the information revealed about the label by the final $m$ blocks as
+
+```math
+I_m=I_Q(J;X_S\mid S,X_T).
+```
+
+If $`\eta\to0`$ and $`a\ge a_0`$, there are fixed $m$ and $`\delta\gt 0`$ depending only on the fixed parameters such that $`I_m\ge m\delta`$ for all sufficiently large $r$, even with unrestricted pairwise components. This in turn implies
+
+```math
+\boxed{(1+H_Q(J))(r+W_2)\ge c_2 r^2.}
+```
+
+Here $`W_2`$ is the average over components of the sum over **ordered** distinct block pairs $`i,l`$ of
+
+```math
+\min\{1,b_{il}^2\},\qquad b_{il}=\max_{t,v\in\{0,1\}^3}|\theta_{il}(t,v)| .
+```
+
+The term $`\theta_{il}`$ is the sum of cross products of bits of these two blocks with their log coefficients in the zero-one basis. Within-block energies and all unary fields are free. For limits use the lower limit of the budget along the chosen approximations, by continuity of the entropy inequalities at fixed dimension. In particular $`W_2=O(r)`$ forces $`\log K=\Omega(r)`$ even for dense cross couplings of order $`r^{-1/2}`$ combined with arbitrarily strong edges on $`O(r)`$ block pairs. Compare [random reveal](i20-reveal.md) at `2bf05ad75`, which uses influence budgets on both sides and allows varying signs.
+
+### Price of the final blocks
+
+Use the good sections from the first bound, with bad target mass in expectation at most $`2m\eta s^{-m}`$. At a good pin write $`A,C`$ for target and proposal pin probabilities and $`p,b,v`$ for the conditional target, proposal and one component respectively. Work on common positive pins and with positive posterior component weight. For the component ratio $`z=v/b`$ on the support of $b$, write $`u=\min(Ap,Cb)`$. For $`z\le e^L`$,
+
+```math
+(uz)^2\le e^L(Ap)(Cv).
+```
+
+This follows from $`u^2\le(Ap)(Cb)`$ and $`bz=v`$. Split the shared mass $u$ among components by their posterior at the **whole word**, equivalently by their posterior at the pin times $z$. Summing the low-ratio part over the section costs at most $`e^{L/2}\sqrt{AC}\,C_1 e^{-cm}`$ by the fixed-sign theorem on each component. The geometric marginal weights sum to at most one. The shared joint mass on high ratios is thus at least $`a_0-2m\eta s^{-m}-C_1e^{L/2-cm}`$ and is dominated by the joint proposal mass there. Under the latter the negative contribution to mean log ratio is at worst $`-1/e`$ by $`z\log z\ge-1/e`$ under the conditional product of the proposal marginals of the block set and label. Consequently
+
+```math
+I_m\ge L(a_0-2m\eta s^{-m}-C_1e^{L/2-cm})-1/e.
+```
+
+Choose $`L=cm`$ and $m$ a sufficiently large constant, then let $r$ grow. We can use $`\delta=ca_0/4`$. Proposal-null pins carry no shared mass and never need conditional probabilities.
+
+### How long the gap persists
+
+Write $`h_t`$ for the mean proposal entropy of a single uniform tested block given a uniform set of $`r-t`$ other blocks and their values. Write $`g_t`$ for the same quantity given also $J$. Both profiles are nondecreasing, since enlarging the unobserved set removes conditioning. Revealing in random order gives
+
+```math
+I_n=\sum_{t=1}^n(h_t-g_t)\le H_Q(J).
+```
+
+Thus for $`m\lt t\le n`$ the difference $`h_t-g_t`$ is at least $`\delta-(g_n-g_1)`$, by comparison with the first $m$ differences. Taking $`n=m+1+\lceil2H_Q(J)/\delta\rceil`$, either $`n\gt r/2`$ (already linear label entropy for large $r$) or $`g_n-g_1\ge\delta/2`$. In particular sublinear label entropy requires a positive increase in **component** conditional entropy after hiding only a vanishing fraction of the other blocks.
+
+### Estimating the log weights
+
+For $`n\le r/2`$ and $`r\ge4`$ we have
+
+```math
+g_n-g_1\le 16n W_2/r^2 .
+```
+
+Fix a component and test block $i$. Given the $`k=r-n`$ pinned neighbors, estimate the full conditional. The average divergence from the full row to any such estimator bounds the conditional entropy increase from above, by splitting through the actual conditional row given the pins. Use uniform probabilities if any neighbor with $`b_{il}\gt 1`$ is missing. The expected cost there is at most $`\log(8)(n/r)`$ times the number of these neighbors by a union bound. Otherwise include their contributions exactly. For each test word $t$ keep all within-block terms and estimate the remaining log weight by multiplying the sum of observed weak contributions by $`N/k`$, where $`N=r-1`$. Normalize the resulting weights after exponentiating.
+
+For any fixed whole word, let $`a_l`$ be the weak contribution at $t$ from neighbor $l$, zero for strong neighbors. Before imposing the event about strong neighbors, sampling a uniform $k$-subset gives unbiased error of mean square
+
+```math
+\frac{N(N-k)}{k(N-1)}\left(\sum_l a_l^2-\frac{(\sum_l a_l)^2}{N}\right) \le\frac{4n}{r}\sum_{l:b_{il}\le1} b_{il}^2 .
+```
+
+Expand the square using single and double inclusion probabilities $`k/N`$ and $`k(k-1)/(N(N-1))`$. Bounding the nonnegative squared errors without the event is valid even though conditioning on that event could bias them. Divergence between normalized exponentials is at most half the sum of squared log-weight errors. Indeed along the segment of log weights the second derivative of log normalization is the variance of the errors under the current probabilities, bounded by that sum. Taylor's formula gives the claim. Sum over eight test words and average over $i$ and the label. This proves the profile estimate and hence the boxed bound since $`n=O(1+H_Q(J))`$.
+
+### A limitation of the information test
+
+A large jump alone does not imply any high-order contrast. For $`r=k^2`$ take the uniform law and group the triples into $k$ groups of size $k$. The label records the three column counts separately in every group. Each component is uniform on its slice, realized by quadratic penalties, and $`H(J)\le3k\log(k+1)`$. The last fixed $m$ blocks lie in distinct groups with probability tending to one, in which case the pins and label recover all their bits. Thus $`I_m/m\to\log8`$ and $`g_1=0`$ despite exact uniformity. These labels are excluded as a successful sign-drift example by the additive-count argument. The entropy estimate does not exclude unrelated dense components.
+
 ## Partial verification
 
-[Nayak, Theorem 2.3](https://arxiv.org/pdf/quant-ph/9904093#page=2) gives the entropy bound for random access encodings of bits. The observation here estimates a conditional log odds rather than directly decoding each bit. The one-bit change and the atom floor give the necessary dependence test. [Lean](i20-depend-sign.lean) checks summation of the injected flip bound, the resulting algebraic gap and the final telescoping inequality. Pinned Lean 4.19.0 reports standard axioms only at trust zero. [Exact checks](i20-depend-sign.py) test 24,576 bit comparisons across fixed and changing orientations with intentional reconstruction errors and all masks on the other third bits. In the script log odds are in bits and the positive test is a rational power of the conditional floor. A second test checks 512 modular count shifts including 406 proposal-null destinations and 584 threshold crossings. The projection to sections, information argument, TV estimate and measure transport are handwritten.
+[Nayak, Theorem 2.3](https://arxiv.org/pdf/quant-ph/9904093#page=2) gives the entropy bound for random access encodings of bits. The observation here estimates a conditional log odds rather than directly decoding each bit. The one-bit change and the atom floor give the necessary dependence test. [Lean](i20-depend-sign.lean) checks summation of the injected flip bound, the resulting algebraic gap, the final telescoping inequality, the low-ratio inequality and the profile comparison. Pinned Lean 4.19.0 reports standard axioms only at trust zero. [Exact checks](i20-depend-sign.py) test 24,576 bit comparisons across fixed and changing orientations with intentional reconstruction errors and all masks on the other third bits. In the script log odds are in bits and the positive test is a rational power of the conditional floor. A second test checks 512 modular count shifts including 406 proposal-null destinations and 584 threshold crossings. Additional exact tests check 462 sampling variances and 8,792 low-ratio comparisons, with 394 null sections and 1,696 above-threshold cases. The projection to sections, information argument, TV estimate, measure transport and statistical estimation bounds are handwritten.
 
 Run from the repository root with `MATHLIB` pointing to a built Mathlib v4.19.0 checkout.
 
