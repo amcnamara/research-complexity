@@ -7,8 +7,11 @@ import hashlib
 import json
 import os
 import re
+import sqlite3
 import subprocess
 import tempfile
+import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -262,7 +265,35 @@ def render_navigation(page, rows):
     return head + NAV + js_json(archive_navigation(rows)) + "</script>" + tail.split("</script>", 1)[1]
 
 
-def update(through, check):
+def program_snapshot(db, now):
+    """Publish only family names with a live, owner-matched checkpoint."""
+    active = []
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='information_windows'").fetchone():
+        active = [family for family, in db.execute("""
+            SELECT DISTINCT t.family FROM tickets t
+            JOIN events e ON e.ticket=t.id AND e.epoch=t.epoch AND e.owner=t.owner
+            WHERE t.state='active' AND t.expires_at>? AND e.action='checkpoint'
+            AND EXISTS (SELECT 1 FROM information_windows
+                        WHERE id=(SELECT id FROM research_windows ORDER BY rowid DESC LIMIT 1))
+            ORDER BY t.family""", (now,))
+            if family in {"TIMING", "COINS", "VALUE", "RANK", "MIX", "DEPEND", "CHECK", "SYNTH"}]
+    return dict(at=datetime.fromtimestamp(now, timezone.utc).strftime("%d %b %Y · %H:%M UTC"), active=active)
+
+
+def board_snapshot():
+    first = git("worktree", "list", "--porcelain", "-z").split(b"\0", 1)[0]
+    if not first.startswith(b"worktree "):
+        raise ValueError("cannot locate the shared board")
+    path = Path(os.fsdecode(first[len(b"worktree "):])) / ".tasks/research/tickets.sqlite3"
+    db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)
+    try:
+        db.execute("BEGIN")
+        return program_snapshot(db, int(time.time()))
+    finally:
+        db.close()
+
+
+def update(through, check, refresh_board=False):
     through = git("rev-parse", "--verify", through + "^{commit}").decode().strip()
     page = HTML.read_text()
     cases = protect_legacy(page)
@@ -302,6 +333,10 @@ def update(through, check):
     head, rest = page.split(MARK, 1)
     result = head + MARK + contents + "</script>" + rest.split("</script>", 1)[1]
     result = render_navigation(result, rows)
+    if refresh_board and not check:
+        marker = '<script type="application/json" id="program-board">'
+        head, rest = result.split(marker)
+        result = head + marker + js_json(board_snapshot()) + "</script>" + rest.split("</script>", 1)[1]
     if check and result != page:
         raise ValueError("research-tree.html is stale. Run the same command without --check.")
     if result != page:
@@ -323,6 +358,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--through", required=True, help="reviewed Git revision")
     parser.add_argument("--check", action="store_true", help="validate publication without editing it")
+    parser.add_argument("--program-board", action="store_true", help="embed staffed families at publication time")
     parser.add_argument("--audit-slot", help="rebuild the Lean search at the same revision and log its manifest for this UTC slot")
     args = parser.parse_args()
     common = Path(os.fsdecode(git("rev-parse", "--path-format=absolute", "--git-common-dir")).strip())
@@ -330,9 +366,9 @@ if __name__ == "__main__":
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
         try:
             reviewed = git("rev-parse", "--verify", args.through + "^{commit}").decode().strip()
-            update(reviewed, args.check)
+            update(reviewed, args.check, args.program_board)
             if args.audit_slot:
                 from search_checkpoint import rebuild
                 print("Lean search manifest receipt", rebuild(reviewed, args.audit_slot, args.check))
-        except (ValueError, KeyError, IndexError, OSError, subprocess.CalledProcessError) as error:
+        except (ValueError, KeyError, IndexError, OSError, sqlite3.Error, subprocess.CalledProcessError) as error:
             parser.exit(1, f"Research tree: {error}\n")
