@@ -1,8 +1,10 @@
 # Proof audit of *Polynomial Calculus for Perfect Matching in Characteristic Two*
 
+See the [second review of version 3](2026-12-20-cubic-matching-v3-audit.md) for the revised theorem and verification results.
+
 **Referee report · 20 December 2026**
 
-Alexander Michael McNamara, *Cubic Lower Bounds and Binary Extensions*, [version 2, 19 December 2026, 18 pages](../preprints/CubicMatching.pdf). Reviewed copy at [3f0bcdb63](https://github.com/amcnamara/research-p-vs-np/blob/3f0bcdb63fb5f990c46e25439d2d070c4bd0481d/preprints/CubicMatching.pdf), SHA-256 `8c589025b927ae8245cf31a00d06663da5768409ad26711870bc9a8fbcb8b2db`.
+Alexander Michael McNamara, *Cubic Lower Bounds and Binary Extensions*, [version 2, 19 December 2026, 18 pages](https://github.com/amcnamara/research-p-vs-np/blob/3f0bcdb63fb5f990c46e25439d2d070c4bd0481d/preprints/CubicMatching.pdf). Reviewed copy at [3f0bcdb63](https://github.com/amcnamara/research-p-vs-np/blob/3f0bcdb63fb5f990c46e25439d2d070c4bd0481d/preprints/CubicMatching.pdf), SHA-256 `8c589025b927ae8245cf31a00d06663da5768409ad26711870bc9a8fbcb8b2db`.
 
 ## Decision
 

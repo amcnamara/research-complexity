@@ -1,12 +1,14 @@
 # Has the Austrin–Risse question already been answered?
 
+See the [second review of version 3](2026-12-20-cubic-matching-v3-audit.md) for the revised theorem and verification results.
+
 **Priority assessment · 20 December 2026 · Supplement to the [proof audit](2026-12-20-cubic-matching-audit.md)**
 
-**Finding.** I found no earlier public proof of the requested exponential size lower bound, even allowing graphs of arbitrary degree, connectivity and matching deficiency. I did find earlier work on the same underlying matching obstruction and an additional preprint missed in the first review. The evidence supports saying that [Theorem 1.1](../preprints/CubicMatching.pdf) answers the question. I would keep historical priority qualified.
+**Finding.** I found no earlier public proof of the requested exponential size lower bound, even allowing graphs of arbitrary degree, connectivity and matching deficiency. I did find earlier work on the same underlying matching obstruction and an additional preprint missed in the first review. The evidence supports saying that [Theorem 1.1](https://github.com/amcnamara/research-p-vs-np/blob/3f0bcdb63fb5f990c46e25439d2d070c4bd0481d/preprints/CubicMatching.pdf) answers the question. I would keep historical priority qualified.
 
 **Recommended wording**
 
-> We answer the even-order existence question of Austrin and Risse (§6.3) affirmatively. To our knowledge, this is the first exponential lower bound on polynomial-calculus refutation size over the binary field for their perfect matching equations. The examples can be chosen connected, simple and cubic, with exactly two vertices exposed by a maximum matching.
+> We answer the even-order existence question of Austrin and Risse (§6.3) affirmatively. To the author's knowledge, this is the first exponential lower bound on polynomial-calculus refutation size over the binary field for their perfect matching equations. The examples can be chosen connected, simple and cubic, with exactly two vertices exposed by a maximum matching.
 
 The first sentence makes a mathematical claim independently of priority. Omitting the second sentence is the most conservative option. Avoid claiming the first characteristic-two degree lower bound for matching or the first algebraic lower bound for a bijection principle.
 
