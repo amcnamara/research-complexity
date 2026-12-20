@@ -91,9 +91,104 @@ c_0\le\eta+\frac{8(1+1/s)}{sv}\xi+\sqrt{H_P(Y\mid A,B)/(2pr)}.
 
 This rules out exact or sufficiently small-TV representations of this form with sublinear summary entropy. It includes pinning a few additive counts by strong quadratic penalties. For example if $Y$ is a vector of affine real sums of the bits, a law proportional to $R$ restricted to $`Y=y`$ is the limit of pairwise laws proportional to $`R\exp(-t\|Y-y\|^2)`$ and arbitrary reweightings use at most one such component per attained vector. For a general mixture the label alone does not give all four counterfactual likelihoods. This restricted obstruction does not resolve the arbitrary-mixture question.
 
+## Arbitrary fixed overlap for additive counts
+
+A different argument removes the small-TV restriction for additive counts. Assume $Y$ is a sum of contributions from individual bits valued in an abelian group and $`H_P(Y)=o(r)`$. Let
+
+```math
+Q(x)=R(x) f(Y(x)),
+```
+
+where $R$ is a positive visible pairwise law, with the sum of absolute values of all nonconstant log coefficients incident to each triple uniformly bounded by $`B_0`$ in the zero-one basis. Allow arbitrary $`f\ge0`$ with the stated normalization. Then vanishing sign drift implies $`1-\mathrm{TV}(P,Q)\to0`$. In particular this applies to a mixture of count slices with a common uniform base even when each slice is enforced by unbounded pairwise strengths. The actual mixture may have zero atoms. No multiplicative bound on $f$ is used.
+
+The proof transports a finite amount of reference mass along a fixed number of changes of the count. At each destination the whole triple can be tested again, because under $P$ the count and a fine rounding of the log likelihood reveal little about a typical remaining triple. The sum of shifts for a triple splits into three separate bit shifts. This gives a telescoping contradiction.
+
+### A section and a root count
+
+Suppose along a subsequence the overlap is at least $`a_0`$. Let $V$ round $`\log(P/R)`$ down to the nearest multiple of $`1/r`$. Its range has size $`O(r^2)`$ because each block changes this log ratio by at most $`B-1`$, with $`B=1+\log(1/s)+B_0`$. Thus $`J=(Y,V)`$ has entropy $`o(r)`$ under $P$. Take $`n=\lceil\sqrt{r(1+H_P(J))}\rceil=o(r)`$, so $`H_P(J)/n\to0`$. Reveal a uniform random permutation of the triples up to a uniform number $`m\in[1,n]`$ of remaining triples, and let $i$ be the next triple. With $Z$ denoting the order, position and pinned values, the chain rule averaged over these last $n$ positions gives
+
+```math
+I_P(X_i;J\mid Z)\le H_P(J)/n.
+```
+
+The expected sign prediction error given $Z$ goes to zero by the same mask refinement as before. The total absolute log coefficients of $R$ connecting $i$ to other unpinned triples have expectation at most $`B_0 n/(r-1)`$. Also, writing $`P_*,Q_*`$ for conditional laws on a section, mean conditional overlap under the target stays positive. Indeed affinity dominates overlap and is at most the square root of twice overlap. Disintegrate affinity and apply Cauchy–Schwarz over the pin marginals to get
+
+```math
+a_0^2\le \mathbb E_{P,Z}\mathcal A(P_*,Q_*)^2 \le 2\mathbb E_{P,Z}\big[1-\mathrm{TV}(P_*,Q_*)\big],
+```
+
+where both conditional scores count as zero at a proposal-null pin. We may therefore choose sections and $i$ with overlap at least a constant $`a\gt 0`$, all three errors vanishing, and a fixed predicted sign $`\tau`$ on the section. From now on $`P_*,Q_*,R_*`$ are section laws, $`u(t)=P_*(X_i=t)\ge s`$, and $`Y,V`$ include the fixed pins. For $`t=(t_1,t_2,t_3)`$ let $`d_t=t_1 d_1+t_2 d_2+t_3 d_3`$ denote the count change from the zero triple, where $`d_j`$ is the change of bit $j$ alone. Write $0$ for $`000`$. For any exterior $w$,
+
+```math
+\frac{R_*(t,w)}{R_*(0,w)}=c_t(1+o(1)),\qquad e^{-B_0}\le c_t\le e^{B_0}
+```
+
+uniformly, by evaluating at one fixed exterior and using the small unpinned interaction bound.
+
+Write $`p_y=P_*(Y=y)`$ and $`b_y=R_*(Y=y)`$. For a count $y$ define its overlap contribution by summing $`\min(P_*,Q_*)`$ on that fiber. Counts of contribution at least $`a p_y/2`$ and with $`Q_*(Y=y)\le 4 p_y/a`$ have total target mass at least $`a/4`$. On each such positive count the conditional overlap of $`P_*`$ and $`R_*`$ given $y$ is at least $`a^2/8`$, by dividing the contribution by the larger marginal and using $`Q_*(\,\cdot\mid y)=R_*(\,\cdot\mid y)`$.
+
+### Finite translated measures
+
+Fix an integer $N$ with $`Nd\gt 8B`$. Consider the finite list of translated counts
+
+```math
+y_k=y+k d_3,\qquad z=y_k+d_t,\qquad 0\le k\le N .
+```
+
+Repeated counts cause no problem. Choose the good root $y$ above so that **simultaneously** at each such $z$,
+
+```math
+P_*(Y=z,\sigma_i\ne\tau)+ \sum_{v,t}\left|P_*(Y=z,V=v,X_i=t)-u(t)P_*(Y=z,V=v)\right|=o(p_y).
+```
+
+Indeed the left side summed over all counts is $`o(1)`$ by the sign prediction and Pinsker. Each translation is injective on possible roots, so summing over the finite list and averaging over good roots proves the choice. In particular the translated counts need not carry any proposal mass.
+
+Set $`h=V+\log(R(\text{pins})/P(\text{pins}))-\log(p_y/b_y)`$, so $h$ differs from $`\log(P_*/R_*)-\log(p_y/b_y)`$ by at most $`1/r`$. For each $z$ place masses $`R_*(x)/b_y`$ at $`h(x)`$ for words with $`Y=z`$, obtaining a measure $`M_z`$ on the real line. Denote the part with $`X_i=t`$ by $`M_{z,t}`$. At the root $`M_y`$ has total mass one and some fixed interval $`[-A,A]`$ carries mass bounded below. Indeed on this fiber the unrounded exponential is the conditional density ratio. The overlap from outside that interval is at most $`2e^{1-A}`$, by bounding each tail with the smaller density.
+
+On every fixed compact interval the preceding error estimates imply, in total variation norm,
+
+```math
+M_{z,t}=u(t)M_z+o(1), \qquad M_z\{\text{wrong sign}\}=o(1).
+```
+
+The second expression counts the mass of the underlying wrong words. To see the first estimate, multiply each error at $v$ by $`e^{-h}/p_y`$, bounded on the interval by a constant times $`1/p_y`$. Rounding changes the resulting weights by a relative $`O(1/r)`$. This last error is negligible because $`p_z=O(p_y)`$ along the finite list. Indeed changing the zero triple at $`y_k`$ to $t$ sends mass to the $t$ part of $`y_k+d_t`$ within a factor $`1/s`$ in either direction. The displayed independence estimate before reweighting bounds $`s p_{y_k+d_t}`$ by $`p_{y_k}/s+o(p_y)`$. Induct along $`d_3`$ and then take the final change.
+
+### Transport and the boundary
+
+All compact-interval errors can be taken $`o(1/D)`$ on $`[-D,D]`$ for some $`D\to\infty`$ sufficiently slowly, by a diagonal choice. Replacing $0$ by $t$ is a bijection from the words of $`M_{y_k,0}`$ to those of $`M_{y_k+d_t,t}`$. It moves heights by at most $B$ and multiplies masses by $`c_t(1+o(1))`$, uniformly. Take $D$ slowly enough that this relative error times $D$ also vanishes. Starting from $`M_y`$, the following hold for every listed count.
+
+1. The mass in $`[-D+(N+1)B,D-(N+1)B]`$ is bounded above by a constant.
+2. The mass in $`[-A-(N+1)B,A+(N+1)B]`$ is bounded below by a positive constant.
+
+Indeed, for the upper bound shrink the interval by $B$ at each change. Destination mass there times $`u(t)`$ is bounded by source mass on the preceding interval times $`e^{B_0}(1+o(1))`$ plus $`o(1)`$. For the lower bound enlarge by $B$ at each change. The starting part at $0$ has fraction $`u(0)\ge s`$ up to $`o(1)`$, and the transported mass loses at most a fixed factor. There are at most $`N+1`$ changes.
+
+Choose an integer $T$ between $`\sqrt D`$ and $`D/2`$ with
+
+```math
+T \sum_z M_z\{T-B\le |h|\le T+B\}=o(1).
+```
+
+The unweighted sum over candidate thresholds is bounded by the first bound times a fixed multiplicity, whereas the sum of $`1/T`$ diverges. This choice avoids assuming that the untruncated mean height is finite in a limiting measure.
+
+Let $`F(z)`$ be the mean height under $`M_z`$ restricted to $`[-T,T]`$. Replacing that measure by $`M_{z,t}`$ on the same interval changes the mean by $`o(1)`$, since norms of the errors times $T$ vanish and retained masses are bounded below. At $`y_k`$ draw $w$ with normalized weights of $`M_{y_k,0}`$ restricted to this interval. Then
+
+```math
+F(y_k+d_t)=\mathbb E h(t,w)+o(1).
+```
+
+Indeed the transported weights differ from proportional ones by a relative $`o(1/D)`$, and a discrepancy of the two interval tests can occur only within $B$ of the boundary. Its mass times $`T+B`$ vanishes. In particular $`|F(y_k+d_t)-F(y_k)|\le B+o(1)`$. On this common draw the sign is correct with probability $`1-o(1)`$. The alternating sum of heights is the alternating log contrast up to $`8/r`$ because the pairwise baseline cancels. Even on errors the sum is bounded by $`8B`$ from the height changes. Hence
+
+```math
+\tau\sum_t(-1)^{|t|}F(y_k+d_t)\ge d-o(1).
+```
+
+Put $`D_k=\tau\sum_{a,b\in\{0,1\}}(-1)^{a+b}F(y_k+a d_1+b d_2)`$. We have $`|D_k|\le4B+o(1)`$ and $`D_k-D_{k+1}\ge d-o(1)`$ for $`0\le k\lt N`$. Summing gives $`Nd\le8B`$ in the limit, a contradiction.
+
+This rules out an obstruction based only on concentrating mass on selected additive fibers with a common bounded-interaction baseline. Component-specific constraints or different dense pairwise energies need not share a low-entropy count that translates under each bit change. The unrestricted mixture question remains open.
+
 ## Partial verification
 
-[Nayak, Theorem 2.3](https://arxiv.org/pdf/quant-ph/9904093#page=2) gives the entropy bound for random access encodings of bits. The observation here estimates a conditional log odds rather than directly decoding each bit. The one-bit change and the atom floor give the necessary dependence test. [Lean](i20-depend-sign.lean) checks summation of the injected flip bound and the resulting algebraic gap. Pinned Lean 4.19.0 reports standard axioms only at trust zero. [Exact checks](i20-depend-sign.py) test 24,576 bit comparisons across fixed and changing orientations with intentional reconstruction errors and all masks on the other third bits. In the script log odds are in bits and the positive test is a rational power of the conditional floor. The projection to sections, information argument and TV estimate are handwritten.
+[Nayak, Theorem 2.3](https://arxiv.org/pdf/quant-ph/9904093#page=2) gives the entropy bound for random access encodings of bits. The observation here estimates a conditional log odds rather than directly decoding each bit. The one-bit change and the atom floor give the necessary dependence test. [Lean](i20-depend-sign.lean) checks summation of the injected flip bound, the resulting algebraic gap and the final telescoping inequality. Pinned Lean 4.19.0 reports standard axioms only at trust zero. [Exact checks](i20-depend-sign.py) test 24,576 bit comparisons across fixed and changing orientations with intentional reconstruction errors and all masks on the other third bits. In the script log odds are in bits and the positive test is a rational power of the conditional floor. A second test checks 512 modular count shifts including 406 proposal-null destinations and 584 threshold crossings. The projection to sections, information argument, TV estimate and measure transport are handwritten.
 
 Run from the repository root with `MATHLIB` pointing to a built Mathlib v4.19.0 checkout.
 

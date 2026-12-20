@@ -66,3 +66,46 @@ def check(phase):
 
 if __name__=='__main__':
     print("fixed and changing signs",check(0),check(2))
+
+
+def count_transport():
+    # Binary-log heights. The proposal keeps only count zero modulo five.
+    # Exercise every transport, including those leaving the proposal.
+    words=list(product((0,1),repeat=3))
+    zero=words[0]
+    def delta(t):
+        return 2*t[0]-t[1]+t[2]
+    def count(x):
+        return (delta(x[:3])+sum(x[3:]))%5
+    def ref(x):
+        return F(2)**(x[0]*x[2]-x[1]+x[5]*x[7])
+    heights={x:score(x,2) for x in states}
+    def mean(z):
+        xs=[x for x in states if count(x)==z]
+        return sum(ref(x)*heights[x] for x in xs)/sum(map(ref,xs))
+    potential=[mean(z) for z in range(5)]
+    D=[sum(parity(t)*potential[(z+delta(t))%5] for t in words if t[2]==0)
+       for z in range(5)]
+    changes=null=boundary=0
+    for z in range(5):
+        assert D[z]-D[(z+1)%5]==sum(parity(t)*potential[(z+delta(t))%5] for t in words)
+        for t in words:
+            z1=(z+delta(t))%5
+            source=[x for x in states if x[:3]==zero and count(x)==z]
+            target=[x for x in states if x[:3]==t and count(x)==z1]
+            assert [t+x[3:] for x in source]==target
+            for x,y in zip(source,target):
+                assert ref(y)==ref(x)*F(2)**(t[0]*t[2]-t[1])
+                jump=abs(heights[x]-heights[y])
+                for T in range(1,9):
+                    if (abs(heights[x])<=T)!=(abs(heights[y])<=T):
+                        assert abs(T-abs(heights[x]))<=jump
+                        boundary+=1
+                changes+=1
+                null+=z1!=0
+    assert min(changes,null,boundary)>0
+    return changes,null,boundary
+
+
+if __name__=='__main__':
+    print("count shifts, null destinations, threshold crossings",count_transport())

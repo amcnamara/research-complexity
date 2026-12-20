@@ -35,3 +35,23 @@ theorem gap (s M m low dev err : ℝ)
 #print axioms flip
 #print axioms gap
 end SignInformation
+
+namespace SignInformation
+/-- A sequence of uniformly bounded oriented square contrasts cannot drop
+by a fixed positive amount along a sufficiently long chain of count shifts. -/
+theorem telescope (N : ℕ) (D : ℕ → ℝ) (B gap : ℝ)
+    (first : D 0 ≤ 4*B) (last : -4*B ≤ D N)
+    (steps : ∀ k < N, gap ≤ D k - D (k+1)) :
+    (N : ℝ)*gap ≤ 8*B := by
+  have h : ∀ n ≤ N, (n : ℝ)*gap ≤ D 0 - D n := by
+    intro n
+    induction n with
+    | zero => intro _; simp
+    | succ n ih =>
+      intro le
+      rw [Nat.cast_succ, add_mul, one_mul]
+      linarith [ih (Nat.le_of_succ_le le), steps n le]
+  linarith [h N le_rfl]
+
+#print axioms telescope
+end SignInformation
