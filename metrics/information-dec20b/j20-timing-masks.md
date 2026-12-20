@@ -166,5 +166,5 @@ In particular the two-device worst case has one-sided error $`3/4`$. It need not
 ```sh
 python3.13 -B metrics/information-dec20b/j20-timing-masks.py
 p="$PWD/metrics/information-dec20b/j20-timing-masks.lean"
-(cd "$HOME/Workspace/math" && `/.elan/bin/lake env lean --trust=0 -DwarningAsError=true "$p")
+(cd "$HOME/Workspace/math" && "$HOME/.elan/bin/lake" env lean --trust=0 -DwarningAsError=true "$p")
 ```
