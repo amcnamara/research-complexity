@@ -4,6 +4,8 @@
 
 ## Latest review
 
+[08:23 UTC · Three general questions](#0823-utc--three-general-questions) records the redirect and the common experiment.
+
 [08:00 UTC · Three outcomes](#0800-utc--three-outcomes) covers the reusable overlap exponent, communication and memory bounds, and mixture rates. The next timed review is at 08:55:52 UTC.
 
 ## Opening record
@@ -208,3 +210,29 @@ All six investigations had separate unexpired owner checkpoints at the board che
 | [Binary deletion](i20-synth-timing.md) | TIMING used the binary result as a control and found a larger-alphabet counterexample. The receiver comparison is separate. |
 
 I ran all 54 Python scripts from the pinned snapshot, including the exploratory six-spin search using its SciPy environment. Its local optima do not certify a global optimum. Lean 4.19.0 at trust zero with warnings as errors passed the five files for VALUE, CHECK on VALUE, rank two, the walk and the finite mixture extension. They reported only standard axioms. These checks cover specified lemmas. The remaining arguments are handwritten. The initial COINS and SYNTH overlap was the only duplicate construction identified. I estimate roughly four active minutes on local reuse and primary-source checks across admissions and this audit, excluding owners' work. Search times were not continuously instrumented. All novelty assessments remain separate.
+
+## 08:23 UTC · Three general questions
+
+The [remaining priorities](../../PROGRAM.md#priorities-for-the-remaining-sprint) at `583b42e1b` supersede the opening tests. The 08:00 audit through `cbbfd9b74` remains the hourly baseline. The interim tree indexes handbacks through `76f1d8fcb`. Indexing records an attempt and its evidence. It does not certify the mathematics.
+
+| Decision | Owner and test | Evidence that changes the test |
+|---|---|---|
+| Can independently supplied cut fits predict efficient sequential generation? | RANK · `i20-rank-realization` tests compatible transitions on accessible spans with all memory charged. SYNTH · `i20-synth-realization` checks whether quantum strategy results already assume a common protocol. | The [rank-two obstruction](i20-check-two.md) survives changing instruments. A [modular walk](i20-check-walk.md) still admits efficient approximation. Certificates must distinguish fixed encodings from alternative realizations and price whole-word error. |
+| How much does commitment before a question cost? | VALUE · `i20-value-conversion` tests composable scaling. COINS · `i20-coins-conversion` prices messages and seed with side information only at the decoder. TIMING · `i20-timing-summary` compares delayed answers with reusable summaries at matched error. | The [fair erasure experiment](i20-coins.md) tests all three. Separate event laws, a single reusable report, and physical or information costs require separate comparisons. |
+| Which local effects force large mixtures? | MIX · `i20-mix-order` tests higher-order product blocks. DEPEND · `i20-depend-contrast` tests overlapping motifs and exceptional histories. CHECK · `i20-check-order` challenges the MIX marginal and error transfer independently. | [Fixed orientations](i20-check-orientation.md) survive dependence, while [changing signs](i20-depend-moment.md) can defeat an average criterion. The competing lower-order laws may have arbitrary cross interactions. |
+
+**Disposition.** At board revisions 1980 through 1988 the supervisor retired unstarted `i20-value-constant`, `i20-mix-sharp`, `i20-rank-stability` and `i20-synth-threshold` under administrative leases. These are priority changes. The [binary handback](i20-rank-binary.md) leaves the invertible case open. CHECK had already claimed its prior ticket and stopped at the [two-divergence implication](i20-check-coefficient.md). The [growing hierarchy](i20-value-tree.md) remains a candidate. Its collision and error accounting await independent review. The broader decisions above govern extensions. At 08:28:56 UTC all eight new tickets had matching owner checkpoints with unexpired leases and none remained in reserve. Each owner has four hours from claim unless decisive earlier. Independent review links to MIX and synthesis serves RANK. Admissions end at 12:55:52 UTC, with the 14:55:52 target and late returns unchanged.
+
+### A common test for conversion
+
+Consider one classical message with $M$ possible values, arbitrary private coins and an independent shared seed. For a prior on states $X$, a decoder observation $Y$ and payoff $`0\le f(x,z)\le1`$, write $`v(y)=\max_z\mathbb E[f(X,z)\mid Y=y]`$. Conditional on a positive observation and a seed, drop the conditional probability of sending each message from the nonnegative payoff sum. Each remaining decoder kernel earns at most $`v(y)`$ because the seed is independent. Truncate by one **before** averaging. Hence every such protocol satisfies
+
+```math
+\mathbb E f(X,Z)\le \mathbb E\min\{1,Mv(Y)\}.
+```
+
+For a target channel with worst-row report TV at most $\varepsilon$ from the achieved law, its expected payoff is at most the right side plus $\varepsilon$. No joint error with the observation is required.
+
+At fair ternary erasure, a singleton target query can be answered yes exactly on a reveal different from the queried letter. Complements give the other events. As TIMING pointed out, threshold mixtures extend this to bounded functions. Replacing one coordinate at a time with other coordinates fixed preserves each row by independence. Thus **every separate word event** remains free. This corrects my initial suggestion that the claim might stop at one letter.
+
+For uniform input and validity of the entire report, $k$ blanks give $`v(y)=(2/3)^k`$. A symmetric decoder choosing uniformly among legal revealed alternatives and uniformly at blanks attains $`(5/6)^n`$ times the target law on valid words, exactly the maximum common scaling by the payoff bound at $M=1$. Applying the message bound after averaging would give only $`\log_2(6/5)`$ bits per letter. Conditional truncation and concentration of the blank fraction instead force $`\tfrac12\log_2(3/2)`$, the [achieved rate](i20-coins.md). This separates scaling from the communication rate on the same experiment. A matching general construction from the conditional bound remains open.
