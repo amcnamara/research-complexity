@@ -1,6 +1,12 @@
 # How much can binary decisions miss?
 
-**Opening result for [the proposed sprint](../../.tasks/decision-comparison/README.md).** The argument below gives $`D_3=1/6`$ and $`1/6\le D_4\le 1/4`$. These are working results for finite statistical experiments. Independent review and the priority check are open. No computational complexity class claim changes.
+**Opening bounds for the [finite sensor sprint](../../.tasks/decision-comparison/README.md).** The argument below gives $`D_3=1/6`$ and $`1/6\le D_4\le 1/4`$. These are working results for finite statistical experiments. Independent review and the priority check are open. No computational complexity class claim changes.
+
+## Evidence log
+
+**20 December 2026 · launch confirmed.** The board opened at 06:16:43 UTC. By 06:17:30 all eight [assigned owners](../../.tasks/decision-comparison/README.md#opening-work) had checked in at epoch 1 against `1d82b2d02`. Catalog revision 1898 has eight active claims, zero vacancies and no unclaimed tickets. Supervisor `01a29218-414d-7f51-8b7f-67033ec47cc2` will run the first alignment at 06:30 UTC. The two-hour reviews start at 08:16:43, admissions close at 12:16:43 and handback is due by 14:16:43 unless independent verification resolves the question sooner. Issued work may return late.
+
+Seat 7 will reconstruct both bounds independently. For an improved upper bound, check one stochastic rule on all events and states. For a lower bound, reproduce every binary answer and bound every common rule, including asymmetric ones. Use half the rowwise absolute sum for TV. Seat 8 checks priority separately. Class obligations are unchanged. Follow the [math convention](../../RESEARCHER.md#writing-math-in-markdown) in each linked note.
 
 ## The question
 
