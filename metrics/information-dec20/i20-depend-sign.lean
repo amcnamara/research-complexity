@@ -97,3 +97,23 @@ theorem persists (m : ℕ) (U V : ℕ → ℝ) (a b D g : ℝ)
 #print axioms lowInfo
 #print axioms persists
 end SignInformation
+
+namespace SignInformation
+/-- The total Taylor loss on eight signed entries. Each error has
+already been multiplied by its own orientation. -/
+theorem smoothRow (z u v : Fin 8 → ℝ) (g beta d D : ℝ)
+    (pos : 0 ≤ g)
+    (gap : d ≤ ∑ i, u i)
+    (terms : ∀ i, g*u i - D ≤ z i - v i)
+    (constant : ∑ i, v i = 0)
+    (betaLow : beta ≤ g*d) :
+    beta-8*D ≤ ∑ i, z i := by
+  have a := Finset.sum_le_sum (s:=Finset.univ) fun i _ => terms i
+  rw [Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const,
+      Finset.sum_sub_distrib, constant, Finset.card_univ, Fintype.card_fin] at a
+  rw [nsmul_eq_mul] at a
+  norm_num at a
+  linarith [mul_le_mul_of_nonneg_left gap pos]
+
+#print axioms smoothRow
+end SignInformation

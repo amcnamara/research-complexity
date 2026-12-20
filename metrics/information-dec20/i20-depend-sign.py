@@ -169,3 +169,33 @@ def shared_mass():
 
 if __name__=='__main__':
     print("pin variance",variance_check(),"low, empty, high",shared_mass())
+
+
+def smooth():
+    words=list(product((0,1),repeat=3))
+    count=0
+    for phase in (0,2):
+        for i in (0,3,6):
+            for ext in product((0,1),repeat=6):
+                A=[score(ext[:i]+t+ext[i:],phase) for t in words]
+                gap=sum(parity(t)*x for t,x in zip(words,A))
+                signs=[parity(t)*(1 if gap>0 else -1) for t in words]
+                B=max(A)-min(A)
+                for D in (3,17,1024):
+                    def phi(h):
+                        if h<=-D:
+                            return 0
+                        return F((h+D)**2,2*D) if h<=0 else F(D,2)+h
+                    for offset in (-2,-10,0,7,D-1,D+1):
+                        H=[a-offset for a in A]
+                        c=H[0]
+                        g=min(1,max(0,F(c+D,D)))
+                        assert all(abs(phi(h)-phi(c)-g*(h-c))<=F((h-c)**2,2*D)
+                                   for h in H)
+                        assert sum(s*phi(h) for s,h in zip(signs,H))>=g*abs(gap)-F(4*B**2,D)
+                        count+=1
+    return count
+
+
+if __name__=='__main__':
+    print("smoothed height rows",smooth())

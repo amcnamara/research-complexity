@@ -256,9 +256,71 @@ Expand the square using single and double inclusion probabilities $`k/N`$ and $`
 
 A large jump alone does not imply any high-order contrast. For $`r=k^2`$ take the uniform law and group the triples into $k$ groups of size $k$. The label records the three column counts separately in every group. Each component is uniform on its slice, realized by quadratic penalties, and $`H(J)\le3k\log(k+1)`$. The last fixed $m$ blocks lie in distinct groups with probability tending to one, in which case the pins and label recover all their bits. Thus $`I_m/m\to\log8`$ and $`g_1=0`$ despite exact uniformity. These labels are excluded as a successful sign-drift example by the additive-count argument. The entropy estimate does not exclude unrelated dense components.
 
+## The information in the probabilities after deleting one triple
+
+Here is an unrestricted necessary condition that concerns the **resulting law**, independently of a mixture representation. For any fixed bin width $`b\gt 0`$, let
+
+```math
+B_i(x)=\left\lfloor b^{-1}\log Q_{-i}(x_{-i})\right\rfloor,\qquad B=(B_1,\ldots,B_r)
+```
+
+using a separate symbol for zero, where $`Q_{-i}`$ is the marginal deleting triple $i$. For arbitrary $Q$ with fixed positive overlap and $`\eta\to0`$,
+
+```math
+H_P(B)=\Omega(r).
+```
+
+More strongly, a message from which one can estimate all the bins with mean coordinate error tending to zero under $P$ must have linear entropy. In fact the $r$ exterior laws may be unrelated as long as their mean overlap with the corresponding $`P_{-i}`$ is bounded below by $`a_0`$. A common $Q$ suffices by marginalization.
+
+### A bounded test
+
+Write $`w_i=\exp(b B_i)`$ with zero for the special symbol, so $`\sum_{x_{-i}}w_i\le1`$ and average overlap with $`P_{-i}`$ is at least $`\alpha=e^{-b}a_0`$. Set $`L=\log(1/s)`$. For a large fixed $D$ define
+
+```math
+\phi'(h)=\min(1,\max(0,1+h/D)),\qquad \phi(h)=\int_{-\infty}^h\phi'(v)\,dv,\qquad f(h)=e^{-h}\phi(h).
+```
+
+The function $f$ is bounded and Lipschitz, vanishing below $`-D`$ and equal to $`e^{-h}(h+D/2)`$ above zero. At a word define $`h=\log(P(x)/w_i)`$ and use test value zero wherever $`w_i=0`$.
+
+Take a random reveal order and average over the last $`n=\lfloor pr/3\rfloor`$ positions. At the step for $i$, let $Z$ denote the order, position and previous words. Write $`u(t)=P(X_i=t\mid Z)`$, $`\pi(t)=(-1)^{|t|}`$ and $`\tau`$ for the predicted sign given $Z$. As before, prediction error is at most $`2\eta`$ in this average, and $`u(t)\ge s`$. Put $`\rho=\sum_t u(t)\pi(t)`$. If a sublinear-entropy message recovers the bins up to vanishing mean error, append the log of $`P(x)`$ rounded to precision $`1/r`$. Its range has size $`O(r^2)`$ by the floor. The mean conditional mutual information of this augmented message with the tested block given $Z$ is at most its entropy divided by $n$, hence vanishes. For any fixed bounded Lipschitz test $g$ (zero on a missing bin), and any multiplier $`a(Z)`$ bounded in absolute value by one, we get
+
+```math
+\mathbb E\, a(Z)(\pi(X_i)-\rho)g(h)=o(1).
+```
+
+Indeed the test $`g(h)`$ can be estimated from the message with vanishing mean absolute error. Under conditional independence the estimated expression averages to zero. Pinsker and Jensen give the claim.
+
+### Removing the centering term
+
+It is important to remove $`\rho`$ before applying the contrast inequality. At a positive-weight exterior put $`h_t=\log(P(t,x_{-i})/w_i)`$, whose range over $t$ is at most $L$. For an arbitrarily large fixed $M$, let $`\chi`$ be one above $`-D`$, zero below $`-D-M`$, and linear between. Apply the centered estimate with $`g(h)=e^{-h}\chi(h)`$ and $`a(Z)=\mathrm{sign}(\rho)`$. In the term with $`\pi(X_i)`$, the expectation at fixed order and position is
+
+```math
+\sum_{x_{-i}}w_i\,\mathrm{sign}(\rho)\sum_t\pi(t)\chi(h_t).
+```
+
+Only positive weights enter. The pins omit $i$, so $`\rho`$ is fixed on a row. The absolute value is at most $`8L/M`$ by subtracting a common value of $`\chi`$. Hence $`\mathbb E|\rho| e^{-h}\chi(h)\le8L/M+o(1)`$. For each fixed $`R\gt 0`$ we have $`0\le\phi(h)\le(R+D)\chi(h)`$ for $`h\le R`$. The contribution of $`h\gt R`$ to $`\mathbb E|\rho| f(h)`$ is at most $`\sup_{v\gt R}f(v)`$. Taking limits in order $`r\to\infty`$, $`M\to\infty`$, $`R\to\infty`$ shows $`\mathbb E|\rho| f(h)=o(1)`$. Now apply the centered test with $`g=f`$ and $`a(Z)=\tau`$ to conclude
+
+```math
+\mathbb E\,\tau\pi(X_i) f(h)=o(1).
+```
+
+### The signed lower bound
+
+Again reweighting cancels the density $P$ and leaves weights $`w_i`$. On a row with correct sign prediction, Taylor's theorem with $`1/D`$-Lipschitz derivative gives
+
+```math
+\tau\sum_t\pi(t)\phi(h_t)\ge d\,\phi'(h_{000})-4L^2/D.
+```
+
+The constant term cancels, and the log of the exterior weight also cancels. For rows with $`P_{-i}\ge(\alpha/2)w_i`$ we have $`h_{000}\ge\log(s\alpha/2)`$, so $`\phi'(h_{000})\ge1/2`$ for sufficiently large $D$. These rows carry mean weight at least $`\alpha/2`$ because the complementary rows account for at most $`\alpha/2`$ of the mean overlap. Among them the wrong signs have mean weight at most $`4\eta/\alpha`$. The absolute contribution of **all** wrong signs to the original expectation is at most $`2\eta\sup f`$. Thus for fixed sufficiently large $D$ the lower limit of the signed expectation is at least $`d\alpha/4-4L^2/D\gt 0`$, a contradiction. As usual the absence of even a subsequence with entropy $`o(r)`$ gives the stated linear bound.
+
+### A single component can pass this necessary test
+
+For comparison, let $`P=Q`$ be a product with each first bit of probability $`2/3`$ of being one, the other bits fair. This example lacks the contrast. If $m$ counts the first bits equal to one, the log marginal deleting $i$ is a common constant plus $`(m-X_{i1})\log2`$. Conditional on $m$, the bins reveal all first bits whenever the two possible values fall in different bins. This happens at a positive fraction of counts in the central band $`|m-2r/3|\le\sqrt r`$. Indeed every run of $`\lceil b/\log2\rceil+1`$ consecutive counts there has a bin crossing, and successive binomial masses there have ratios tending uniformly to one by their explicit formula. The band has positive mass by Chebyshev. On those counts the conditional entropy is $`\log\binom{r}{m}=\Omega(r)`$ by the product formula for the binomial coefficient. Thus linear information in the bins can occur for every fixed width even with one component. A general count bound still needs to exploit the contrast beyond this necessary test.
+
 ## Partial verification
 
-[Nayak, Theorem 2.3](https://arxiv.org/pdf/quant-ph/9904093#page=2) gives the entropy bound for random access encodings of bits. The observation here estimates a conditional log odds rather than directly decoding each bit. The one-bit change and the atom floor give the necessary dependence test. [Lean](i20-depend-sign.lean) checks summation of the injected flip bound, the resulting algebraic gap, the final telescoping inequality, the low-ratio inequality and the profile comparison. Pinned Lean 4.19.0 reports standard axioms only at trust zero. [Exact checks](i20-depend-sign.py) test 24,576 bit comparisons across fixed and changing orientations with intentional reconstruction errors and all masks on the other third bits. In the script log odds are in bits and the positive test is a rational power of the conditional floor. A second test checks 512 modular count shifts including 406 proposal-null destinations and 584 threshold crossings. Additional exact tests check 462 sampling variances and 8,792 low-ratio comparisons, with 394 null sections and 1,696 above-threshold cases. The projection to sections, information argument, TV estimate, measure transport and statistical estimation bounds are handwritten.
+[Nayak, Theorem 2.3](https://arxiv.org/pdf/quant-ph/9904093#page=2) gives the entropy bound for random access encodings of bits. The observation here estimates a conditional log odds rather than directly decoding each bit. The one-bit change and the atom floor give the necessary dependence test. [Lean](i20-depend-sign.lean) checks summation of the injected flip bound, the resulting algebraic gap, the final telescoping inequality, the low-ratio inequality, the profile comparison and summation of the eight Taylor bounds. Pinned Lean 4.19.0 reports standard axioms only at trust zero. [Exact checks](i20-depend-sign.py) test 24,576 bit comparisons across fixed and changing orientations with intentional reconstruction errors and all masks on the other third bits. In the script log odds are in bits and the positive test is a rational power of the conditional floor. A second test checks 512 modular count shifts including 406 proposal-null destinations and 584 threshold crossings. Additional exact tests check 462 sampling variances and 8,792 low-ratio comparisons, with 394 null sections and 1,696 above-threshold cases. The smoothing test covers 6,912 exact rows including the endpoint transitions. The projection to sections, information argument, TV estimate, measure transport, statistical estimation bounds and centering argument are handwritten.
 
 Run from the repository root with `MATHLIB` pointing to a built Mathlib v4.19.0 checkout.
 
