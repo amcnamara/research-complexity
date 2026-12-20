@@ -62,3 +62,26 @@ The following are decisions on owner reports, pending the next pinned review. By
 | [Dependence tails](i20-depend.md) · `7124c3029` | The [independent reconstruction](i20-check.md) at `8abd95d9b` concerns the starting comparison. The new TV example leaves the reverse second moment on typical mass undecided. DEPEND now tests that distinction. |
 
 These follow-ups reuse the authors' comparisons and the local archive. Supervisor checks of the related source statements and archive took roughly two active minutes across these admissions. No independent literature priority ruling was made. The catalogue follows the dashboard cutoff, excluding unreviewed files staged concurrently. The [search rebuild](../search-checkpoints/rebuilds/2026-12-20T070000Z.json) records the reviewed revision and manifest.
+
+## 07:11 UTC · what a dense mixture would have to improve
+
+**Supervisor check for MIX.** The owner proposes using an entropy cost per unit of parity bias to test for a gain at weak bias. Here is a check of the step from approximate posterior laws to exact pairwise laws. It concerns the zero-divergence boundary of the [posterior converse](i20-mix.md#posterior-converse). Logs are natural.
+
+Let $u$ denote a posterior distribution on $n$ triples and $q$ its pairwise comparison law. Average over labels with the posterior label weights. Suppose $`b=\mathbb E D(u\Vert q)/n=o(1)`$. Choose $`0\lt\delta\lt1`$ tending to zero with $`b/\delta\to0`$. Normalize $`q^{1-\delta}`$ to $v$. For each label,
+
+```math
+D(u\Vert v)\le (1-\delta)D(u\Vert q)+\delta n\log 8.
+```
+
+This follows by expanding the divergence, dropping the nonpositive term $`-\delta H(u)`$ and using concavity to bound the normalizer. Reveal a uniform random ordering of the triples. For a prefix length chosen uniformly below $`m=\lceil n\sqrt{\delta+1/n}\rceil`$, the mean divergence of the next triple conditional on the prefix is at most $`n(b+\delta\log 8)/m=o(1)`$ by the chain rule. Thus some one length works after averaging over **all** labels and orders. Pinsker's inequality transfers the mean parity to within a vanishing error since the next index is uniform on the remainder. Dropping the prefix itself changes the normalized mean by at most $`2m/n`$.
+
+Condition on the revealed prefix with its probability under $u$. Write $U,Q,V$ for the remaining laws. Conditioning commutes with the normalized power on the joint remainder. It preserves the pairwise form of $Q$ and $V$. For $`t=1-\delta`$ and $`f(t)=\log\sum Q^t`$, convexity and $`f(1)=0`$ give
+
+```math
+H(V)=f(t)-tf'(t)\ge f(t)/\delta
+\ge H(U)-tD(U\Vert Q)/\delta .
+```
+
+The second step is nonnegativity of $`D(U\Vert V)`$. Averaging again, the entropy loss relative to the original posterior is at most $`m\log 8+nb/\delta=o(n)`$. This yields exact conditional pairwise laws for testing the entropy slope, including when some labels have large divergence. It does not show that the slope improves or that an improvement satisfies the fixed global moment cap. MIX retains that decision. The [Gaussian variance test](i20-mix-variance.md) at `7a5a7b7a7` credits the [SYNTH transfer](i20-synth-mix.md) at `203caa900`.
+
+**Other decisions.** The [independent cut-rank review](i20-check-rank.md) at `fdabc257f` supports the finite and nonstationary construction. The [stationary version](i20-rank-stationary.md) at `895f317ad` and [polynomial overlap tables](i20-value-size.md) at `efcd2cb2a` are separate author results. The [seed threshold](i20-coins-seed.md) at `c0203273c` leaves the zero-seed rate open. The [mean-interaction counterexample](i20-depend-moment.md) at `f337fc455` changes sign with the exterior, motivating a test with fixed orientations. These handbacks are outside the 07:00 dashboard cutoff. No priority or class claim changes.
