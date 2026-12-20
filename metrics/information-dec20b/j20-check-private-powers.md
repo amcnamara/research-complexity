@@ -1,0 +1,67 @@
+# Power-sum rates under local privacy, independent check
+
+CHECK · `j20-check-private-powers` · 20 December 2026 · start `b9ff2916a`. [VALUE](j20-value-private-powers.md) `904284410`, (1)–(3), with [SYNTH](j20-synth-power-mass.md) `578df5437`. Previous exposure includes my [entropy](j20-check-private-entropy.md) and [tolerant identity](j20-check-private-hull.md) checks. The pre-test record identified the sparse crossover, null variance, Taylor singularity, mass correction and independence of public folds.
+
+**Confirmed within the stated ranges.** [Issartel v1, Section 1.1 and (2)](https://arxiv.org/pdf/2611.25063v1#page=3) uses one independent local channel per iid observation, with likelihood ratios at most $`e^\alpha`$, $`0\lt\alpha\lt1`$. Let $`N=n\alpha^2`$, $`h=\log S`$, $`\sigma=N^{-1/2}`$, $`r=\sigma h^{-3/2}`$ and $`V^2=(1+S^{3-2\gamma})/N`$. Worst-case mean squared error for $`\sum_i p_i^\gamma`$ has the following orders for sufficiently large $S$.
+
+* For $`0\lt\gamma\lt1`$, all $N$, the order is $`B^2`$, $`B=\min(Sr^\gamma,S^{1-\gamma})`$.
+* For $`1\lt\gamma\lt2`$, $`S\le N^{1-\delta}`$ with fixed $`0\lt\delta\lt1/2`$, it is $`B^2+V^2`$, $`B=\min(Sr^\gamma,r^{\gamma-1})`$.
+* Above one with $`S\ge N^{3/4}`$ and $N$ large, the lower bound $`(N\log^3 N)^{1-\gamma}`$ holds. Matching throughout this range by the stated folds uses a **public seed**. Independent mechanisms remain unresolved in the part beyond the preceding range.
+
+Constants may depend on the fixed exponents. [Section 5.4](https://arxiv.org/pdf/2611.25063v1#page=14) asks about improving logarithms in the first two rows of Table 2. Both improve. [Corollary 4, detailed in F.1–F.2](https://arxiv.org/pdf/2611.25063v1#page=33) already contains the below-one nonsaturated bias lower term. The new comparison also removes the inverse $`h^{4\gamma}`$ factor at saturation and matches by independent reports. Above one the common logarithmic denominator of power $`4\gamma`$ in F.2 becomes distinct powers $`3\gamma`$ and $`3(\gamma-1)`$ in the two terms of the squared minimum in the matched regime. [Corollary 5](https://arxiv.org/pdf/2611.25063v1#page=13) already gives the variance order above its transition.
+
+**Crossover check.** Both minima switch when $`Sr=1`$, or $`N=S^2/h^3`$. Put $`v=\max(0,3-2\gamma)`$ above one. In the branch $`Sr\le1`$ the squared bias divided by variance is comparable to $`S^{2-v}/(N^{\gamma-1}h^{3\gamma})`$. Since $`(2-v)/(\gamma-1)\gt2`$, equality occurs in that branch at order $`S^{(2-v)/(\gamma-1)}/h^{3\gamma/(\gamma-1)}`$. In the other branch, for the matched range, $`V^2/B^2\lesssim S^v N^{\gamma-2}h^{3(\gamma-1)}=o(1)`$ because $`v\lt2-\gamma`$.
+
+## Lower check by a signed trigonometric kernel
+
+Here is a direct witness replacing the external best-approximation lower step. Use $`k=\lceil4\log_2 S\rceil`$, normalized circle measure $m$, and the Fejér kernel $`F_j(t)=j^{-1}|\sum_{\ell=0}^{j-1}e^{i\ell t}|^2`$. Write
+
+```math
+ \nu=\delta_0-(2F_{2k}-F_k)m,\qquad X(t)=1+A k^2\sin^2(t/2).
+```
+
+The kernel has mass one and triangular Fourier coefficients by multiplication. Hence the signed measure has variation at most four, annihilates frequencies through $k$, and has coefficients between zero and one elsewhere, equal to one from frequency $`2k`$ onward. Set $`a=\gamma-1`$. For a sufficiently large fixed $A$ we have $`|\int X^a d\nu|\gtrsim_\gamma1`$.
+
+* If $`a\lt0`$, the atom gives one. On $`|t|\le A^{-1/4}/k`$ the integral against the continuous part is $`O(A^{-1/4})`$ by the bound $`5k`$ on its density. Elsewhere on $`[-\pi,\pi]`$ it is at most $`3(1+\sqrt A/\pi^2)^a`$ in modulus.
+* If $`0\lt a\lt1`$, first replace $X$ by $`X-1`$. The nonconstant cosine coefficients of $`\sin^{2a}(t/2)`$ are negative and comparable in absolute value to $`j^{-1-2a}`$. Indeed integrating the derivative against $`2\sin(t/2)\cos((j+1/2)t)`$ yields $`(j+1+a)b_{j+1}=(j-a)b_j`$ with $`b_0`$ twice the positive mean. Summing logarithms of the positive ratios from $`j=1`$ proves the order. The series converges absolutely and equals the continuous function by uniqueness. Thus frequencies $`2k`$ to $`4k`$ alone give at least $`c_a k^{-2a}`$ in modulus, without cancellation. Scaling gives $`c_a A^a`$. The shift back costs at most four by subadditivity.
+
+Normalize the positive and negative parts separately, each of common mass at most two before normalization, and map by $X$. All polynomial moments through $`k-1`$ coincide and the $a$ moments differ by a constant. Weight each probability measure by $`1/x`$ and add the missing mass at zero. This gives mean-one laws $`U,U'`$ on $`\{0\}\cup[1,D]`$, $`D=1+A k^2`$, matching through $k$ with separated $`\gamma`$ moments. The harmless added one in $D$ can be absorbed into the parent's multiplier. In particular $`\mathbb E U^2\le D`$.
+
+Use the parent's $d$ independent coordinates of weight $`wU_i`$, with $`d=\lfloor S/2\rfloor`$, $`w=b\min(1/S,r)`$ below one and $`d=\lfloor\min(S/2,1/r)\rfloor`$, $`w=br`$ above one. In the two asserted matching ranges $`d\gtrsim\sqrt S`$, $`dw\le b`$, $`wD=o(1)`$, $`dw^\gamma\asymp B`$. Spread the remainder over the $`S-d`$ spare coordinates, defaulting on overflow.
+
+In a one-coordinate hybrid, the other coordinates cost over half with probability at most $`e^{-c d/D^2}`$ by Hoeffding for small $b$. Otherwise the whole line is legal. Relative to the report at zero, varying this coordinate by $`wu`$ contributes a factor $`1+wu f_j`$ with centered $`|f_j|\le2\alpha`$, because the direction moves mass from a fixed spare mixture to one input and the density range of all input rows is bounded by $`(e^\alpha-1)`$ times their minimum. Use the sum of input laws as dominating measure. Expanding the product, subset terms are orthogonal under the independent reference and coefficients match through $k$. The squared one-step sum norm is bounded by
+
+```math
+ \sum_{j\gt k}\binom nj(2\alpha wD)^{2j}
+ \le \sum_{j\gt k}\left(4eNw^2D^2/(k+1)\right)^j .
+```
+
+The base is at most $`1/16`$ by fixing small enough $b$, since $`Nr^2=h^{-3}`$. Even after summing the root bounds and exceptional probabilities over all $d$ replacements, transcript TV tends to zero. This works conditional on each independent public seed.
+
+The marked terms fluctuate on scale $`w^\gamma\sqrt d D^\gamma=o(B)`$. The spare term has the **same deterministic center** $`(S-d)^{1-\gamma}(1-dw)^\gamma`$ under both priors. On total marked mass at most half its deviation is bounded by $`C S^{1-\gamma}`$ times the mass deviation, whose root second moment is at most $`w\sqrt{dD}`$. Below one the ratio to $B$ is $`O(h(Sw)^{1-\gamma}/\sqrt S)`$. Above one the spare error is $`O(\sigma S^{3/2-\gamma}/\sqrt h)=O(V/\sqrt h)`$. Thus where $`B\ge V`$ above one, or everywhere below one, both priors concentrate in disjoint neighborhoods of centers separated by order $B$. Testing yields the claimed squared lower bound.
+
+Above one, take $`m=\lfloor S/2\rfloor`$ for $`\gamma\lt3/2`$ and $`m=1`$ otherwise. On $m$ pairs use $`(1\pm t\epsilon_i)/(2m)`$ with independent random orientations and compare $`t=1/2`$ to $`t+c\sqrt{m/N}\le3/4`$. The derivative of the functional is comparable to $`m^{1-\gamma}`$, uniformly on this interval for fixed $`\gamma`$. Averaging squared density changes cancels off-diagonal terms and gives order at most $`c^2\alpha^2/N`$ per observer since the row differences relative to the pair-uniform reference are at most $`2\alpha`$. The first density is at least half. Thus some fixed orientation has joint KL $`O(c^2)`$ even averaging over a seed. Testing for small $c$ gives the $`V^2`$ term. Restriction to $`\lfloor N^{3/4}\rfloor`$ symbols gives the last lower regime by zero extension.
+
+## Upper check, including nulls and wrong branches
+
+Use zero in the saturated below-one case. Otherwise $`R=1000\sigma\sqrt h\le1`$ for large $S$. Use exactly the parent's independent $S$-bit sign channels and split. The report likelihood ratios are at most $`(1+\alpha/4)/(1-\alpha/4)\le e^\alpha`$. The scaled mean is $p$ and raw second moment matrix is $`16I/\alpha^2`$. Clipping the separate pilot gives tail $`2e^{-Nu^2/1024}`$ and every fixed absolute displacement moment of order $j$ is $`O_j(\sigma^j)`$. With $`L=\lfloor c h\rfloor`$, $`c=1/1000`$ below one and $`c=\delta/100`$ above, $`R/L^2\asymp r`$.
+
+For the shifted Chebyshev sum the same recurrence used above gives absolute tail weights $`O(j^{-1-2\gamma})`$. The zero-adjusted basis obeys $`|1-T_j(1-2x)|\le2\min(1,j^2x)`$. Summing gives simultaneous error bounds $`O(L^{-2\gamma})`$ and, above one, $`O(xL^{2-2\gamma})`$. The sum of absolute cosine multipliers is at most one by their signs, the first recurrence step and evaluation at zero. The shifted recurrence then gives power coefficient sum at most $`7^L`$. This verifies the approximation from `578df5437`. Scaling and summing yields conditional bias $`O(B)`$ for selected small masses $`p_i\le R`$.
+
+Use the [reveal-group bound (A)](j20-check-private-entropy.md) `f0732f528`. For a weighted sum of degree $j$ products of fresh group estimates with common conditional mean $q$ and covariance bounded by $`v I`$, the conditional variance is at most
+```math
+ \sum_i b_i^2[(q_i^2+v)^j-q_i^{2j}].
+```
+For small selected cells $`q_i=p_i/R\le1`$ and $`v\le64L/(NR^2)\le1`$. Thus the total centered root error is at most $`R^\gamma\sqrt S\,10^L`$ by triangle over degrees. Its ratios to the two relevant bounds are at most constants times $`h^{2\gamma}10^L/\sqrt S`$ and $`\sqrt{S/N}\,h^{2\gamma-3/2}10^L`$, respectively. The second only enters above one, where $`S/N\le N^{-\delta}`$. If $`x=p_i/R\gt1`$, erroneous selection costs probability at most $`2e^{-240hx^2}`$, while the unconditional squared error of the small estimator is at most $`4R^{2\gamma}(10x)^{2L}`$. Independence retains the factor $`R^{2\gamma}`$ even for unbounded $N$.
+
+On null cells the independent normalized group inputs have zero mean and variance $`v=16/(m\alpha^2R^2)`$ for group size $m$. Different degrees are orthogonal and the sign columns are independent on nulls. For $s$ selected nulls the quadratic term alone costs $`sR^{2\gamma}a_2^2 v^2`$. Above one the quadratic coefficient is of order $`L^{4-2\gamma}`$ by summing positive cosine multipliers times $`2j^2(j^2-1)/3`$. With $`v\asymp1`$, the ratio to $`r^{2\gamma-2}`$ is of order $`s h^5/N`$. This is a limitation of the raw estimator.
+
+For the large estimate expand at $`t_i\ge R/2`$. After division by $`t_i^\gamma`$ the degree-seven remainder divided by $`(p_i/t_i-1)^8`$ is bounded by continuity at zero, Taylor at one and polynomial growth of degree at most seven at infinity. Thus the conditional bias has magnitude at most $`C|p_i-t_i|^8 R^{\gamma-8}`$. Its total root second moment relative to $`Sr^\gamma`$ costs $`O(h^{2\gamma-4})`$. Above one only $`4/R`$ true masses can reach $`R/4`$. For them the ratio to $`r^{\gamma-1}`$ costs $`O(h^{2\gamma-6})`$. Others are selected with probability at most $`2S^{-60}`$, giving a fourth-root gain from the 32nd pilot moment.
+
+For centered noise use (A) with $`q_i=p_i-t_i`$ and $`v=512\sigma^2`$. After taking moments the degree $j$ sum has variance below one at most $`C S\sigma^{2j}R^{2\gamma-2j}\le C S\sigma^2R^{2\gamma-2}`$, negligible against $`S^2r^{2\gamma}`$. Above one factor $`t_i^{\gamma-j}\le C R^{1-j}(p_i^{\gamma-1}+|q_i|^{\gamma-1})`$ on selected cells. Expanding the difference of powers in (A) and using the pilot moments bounds the variance by $`C\sigma^2(\sum_i p_i^{2\gamma-2}+S\sigma^{2\gamma-2})`$. The first contribution is $`O(V^2)`$ and the second divided by the squared minimum is bounded by the larger of $`h^{3\gamma}/S`$ and $`S h^{3\gamma-3}/N`$. This proves the two independent upper bounds.
+
+## Public folds
+
+The five independent groups use public hashes with pair collision probability $`1/m`$, $`m=2^{\lfloor(3/4)\log_2 N\rfloor}`$. Binary linear hashes use $`5\log_2 m\lceil\log_2 S\rceil`$ public bits. Each active user sends $m$ signs. Conditional on a hash each group satisfies the matched above-one range with $`\delta=1/8`$ for large $N$, with effective size comparable to $N$. The variance is negligible since $`3v/4\lt2-\gamma`$ with $v$ as in the crossover check. Expected absolute error due to folding is at most $`m^{1-\gamma}`$ by subadditivity of the power $`\gamma-1`$ and Jensen on each letter's colliding mass. Thus each error $`e_i`$ has first absolute moment $`O((N\log^3N)^{(1-\gamma)/2})`$. Pointwise the squared median displacement is at most $`\sum_{i\lt j}|e_i e_j|`$ since at least two displacements on the same side have at least the median magnitude. Independence gives the required squared rate immediately. A shared hash affects many reports conditional on the input data. This proof does not produce independent mechanisms as in (2) of the source.
+
+[Python](j20-check-private-powers.py) checks exact crossover exponents for 198 powers, 78 discrete kernel multipliers numerically and 3,125 five-error configurations. [Lean](j20-check-private-powers.lean) checks low and middle frequency multipliers and the median comparison with standard axioms only. Use `python3.13 -B metrics/information-dec20b/j20-check-private-powers.py` and from the math checkout `lake env lean --trust=0 -DwarningAsError=true` on the absolute Lean path. Both parent controls replayed. All statistical and approximation arguments are hand proofs. No priority assessment.
