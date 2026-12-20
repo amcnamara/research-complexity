@@ -1,0 +1,820 @@
+% Requires mark.pdf alongside the source. Run pdfLaTeX twice, or Tectonic once.
+% The bibliography is embedded. Figures are vector graphics made with TikZ.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in,top=1in,bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,tikz}
+\usepackage{cite}
+\usepackage{xcolor}
+\definecolor{linkcol}{rgb}{0.04,0.16,0.41}
+\usepackage[colorlinks=true,allcolors=linkcol,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Polynomial Calculus for Perfect Matching in Characteristic Two: Cubic Lower Bounds and Binary Extensions},pdfauthor={Alexander Michael McNamara}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\K}{\mathbb K}
+\newcommand{\pc}{\mathsf{PC}}
+\newcommand{\pmg}{\mathsf{PM}}
+\newcommand{\fp}{\mathsf{FPHP}}
+\newcommand{\size}{\operatorname{Size}}
+\newcommand{\degree}{\operatorname{Deg}}
+\newcommand{\occ}{\operatorname{odd}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\RP}{\mathsf{RP}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\repo}[2]{\href{https://github.com/amcnamara/research-p-vs-np/blob/ac405a0a7925d9a7919975c4bf2d8479a496f5e4/#1}{#2}}
+\newcommand{\circuit}{\mathcal C}
+\newcommand{\barx}{\bar x}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=8000
+\widowpenalty=8000
+\title{\vspace{-0.46in}Polynomial Calculus for Perfect Matching\\ in Characteristic Two\\[0.24em]
+\large Cubic Lower Bounds and Binary Extensions}
+\author{\protect\hypersetup{urlcolor=black}%
+\href{mailto:alex.mcnamara@gmail.com}{Alexander Michael McNamara}%
+\hspace{.38em}\href{https://orcid.org/0009-0008-4303-8478}{\raisebox{-1.6pt}{\includegraphics[height=11.5pt]{mark.pdf}}}}
+\date{\vspace{-.23em}\normalsize Version 3, December 20, 2026}
+\begin{document}
+\maketitle
+\vspace{-1.65em}
+\begin{abstract}
+We construct an infinite family of connected simple cubic graphs on $N$ vertices with matching number $N/2-1$ for which every polynomial calculus refutation of the exact-one perfect matching equations has degree $\Omega(N)$ and size $\exp(\Omega(N))$ over every field. In characteristic two this answers the even-order existence question of Austrin and Risse (TheoretiCS, 2022). The reduction duplicates a sparse functional pigeonhole instance, encodes unused capacity by edges between the copies, and preserves degree under cubic completion. Over $\F$, every bounded-degree graph without a perfect matching admits a polynomial-time constructible refutation of size $O(N\log N)$ with binary XOR and AND extensions. On cubic graphs the proof has degree three and logarithmic AND depth. We show that bounded-degree refutations on the hard family require $\Omega(N)$ AND gates and AND depth at least $\log_2 N-O(1)$. More generally, we bound the degree cost of eliminating extension variables by the codimension of an affine cover for their joint evaluation map.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The perfect matching principle asserts that a given graph admits a set of edges covering every vertex exactly once. The decision problem has a polynomial-time algorithm \cite{Edmonds}. The cost of refuting the principle depends on the proof system, the field, and the presentation of the vertex constraints. This makes perfect matching a useful test case for understanding which computations a proof can express succinctly.
+
+\looseness=-1 Over $\F$, an odd number of vertices gives an immediate parity obstruction. Each vertex must have odd selected degree, whereas summing selected degrees counts every selected edge twice. For bounded-degree graphs the requisite parity equations follow locally from the exact-one axioms at constant cost. On a connected graph of even order the parity subsystem is always consistent. One can set non-tree edges to zero and fix tree edges from the leaves towards a root. The last equation follows from even order. In particular, selecting \emph{every} edge satisfies all vertex parities on a cubic graph.
+
+Austrin and Risse \cite[Sec.~6.3, p.~38]{AR} asked whether some even-order graphs without a perfect matching require exponential-size polynomial calculus refutations over $\F$. Theorem~\ref{thm:main} answers this question affirmatively. To the author's knowledge, this is the first such size lower bound for their perfect matching equations over $\F$. The same cubic graphs work over every field for the exact-one indicator and have the smallest possible positive matching deficiency at even order.
+
+\begin{theorem}[Cubic lower bound]\label{thm:main}
+There exist arbitrarily large connected simple cubic graphs $G$ on $N$ vertices with matching number $\nu(G)=N/2-1$ such that, for every field $\K$,
+\[
+ \degree_{\pc_{\K}}(\pmg(G)\vdash 1)=\Omega(N),
+ \qquad
+ \size_{\pc_{\K}}(\pmg(G)\vdash 1)=\exp(\Omega(N)).
+\]
+Both bounds hold with formal complement variables and with complements substituted out. The family is independent of the field.
+\end{theorem}
+
+Here $\pmg(G)$ uses the exact-one indicator~\eqref{eq:pm} in every field. Size counts nonzero monomial occurrences with repetitions. The graphs have bridges. Our result is existential and makes no average-case assertion. An intermediate graph in the construction is bipartite with maximum degree three.
+
+The proof starts from the lower bound of Mik\v{s}a and Nordstr\"om \cite[Thm.~5.8]{MN} for the functional pigeonhole principle on boundary expanders. A pigeon must occupy a hole, but a hole may be empty. A direct identification with matching adds a totality constraint at every hole. We preserve the freedom to leave a hole empty by using two copies and one edge between corresponding holes. Both copies use the same affine image for a given source edge. The new edge represents the vacancy at the hole. Two local graph transformations impose regularity without increasing the substitution degree. The resulting graph has only linearly many variables, so the size--degree tradeoff \cite{IPS,MN} yields the size bound on the target.
+
+\subsection{Binary extensions}
+
+Polynomial calculus already permits unrestricted reuse of derived lines. An extension variable permits a different operation. It names an intermediate value and allows subsequent multiplication by that value as a single variable. We use only total, acyclic definitions of binary XOR and AND gates, with constants and signed inputs. AND depth counts AND gates on a longest path in the defining circuit. All gates, including XOR gates, contribute to proof size.
+
+\begin{theorem}[Counting with binary extensions]\label{thm:upper}
+Fix $\Delta$. There is a deterministic polynomial-time algorithm which, given a simple $N$-vertex graph of maximum degree at most $\Delta$, outputs a perfect matching or a refutation of $\pmg(G)$ over $\F$ with binary extensions. The refutation has degree at most $\max\{3,\Delta\}$, AND depth $O_\Delta(\log(N+2))$, and $O_\Delta(N\log(N+2))$ extension variables, lines and monomial occurrences.
+\end{theorem}
+
+The algorithm extracts a Tutte barrier $S$ and marks one selected boundary edge per chosen odd component of $G-S$. These marks require more places than $S$ supplies. A binary count certifies the contradiction. The main cost is proving equality of two differently ordered counts of the same occurrences. We implement this permutation argument in degree three with a recursive two-coloring and an invariant on pairs of carry bits.
+
+\begin{theorem}[Necessary resources]\label{thm:necessary}
+On the graphs of Theorem~\ref{thm:main}, any family of bounded-degree refutations over $\F$ with binary extensions requires $\Omega(N)$ AND gates and AND depth at least $\log_2 N-O(1)$. The minimum attainable degree with these extensions is three.
+\end{theorem}
+
+The depth bounds agree up to a constant factor. The AND count has a logarithmic gap. Neither lower bound limits the number of XOR gates or the fan-out of any wire.
+
+\subsection{Elimination by affine covers}
+
+Fix a Boolean system over $\F$ and an old target. Write $D$ for its minimum ordinary derivation degree and $d$ for the degree of a given extended derivation. Cover the Boolean cube by affine subspaces on each of which \emph{all} additional wires are affine. Let $c$ be the least possible maximum codimension. For ordered circuits with $g$ binary products and arbitrary affine gates,
+\begin{equation}\label{eq:summary}
+ D\le \max\{2,\ d+\min\{g,\max(0,2c-1)\}\}.
+\end{equation}
+For $c\ge1$ the cost $2c-1$ is sharp for affine weights. For simultaneous equations with a unique extension at every input the additive bound is $2c^2+5c$, independent of the output dimension. Both simulations can expand size exponentially.
+
+\subsection{Related work}
+
+Clegg, Edmonds and Impagliazzo introduced polynomial calculus \cite{CEI}. We use the formal presentation and size convention of \cite[Sec.~2]{MN}. For fields of characteristic different from two, Buss, Grigoriev, Impagliazzo and Pitassi \cite{BGIP} obtained linear degree lower bounds on odd-order graphs of maximum degree five, as recorded in \cite[Thm.~A.1]{AR}. Austrin and Risse \cite{AR} proved average-case bounds for odd-order random regular graphs. Biswas and Nenadov \cite[Thm.~1.1]{BN} extended this analysis to odd-order spectral expanders. Theorem~\ref{thm:main} gives a single even-order family in all characteristics, including two.
+
+Razborov \cite{Raz} and de Rezende, Nordstr\"om, Risse and Sokolov \cite{dRNRS} proved resolution lower bounds for matching principles. Itsykson and Riazanov \cite[Thm.~2]{IR} proved exponential size for tree-like resolution over parities on $K_{n+2,n}$. Even at bounded degree the proof system matters. Galesi, Ko{\l}odziejczyk and Thapen \cite[Thm.~7.9]{GKT} exhibit bipartite graphs with one extra pigeon where bijective pigeonhole formulas have constant-degree, polynomial-size refutations in polynomial calculus with resolution (PCR) despite a space lower bound.
+
+\paragraph{Bijections and degree.}
+On bipartite graphs the matching requirement imposes both functionality and coverage of all holes. Mik\v{s}a and Nordstr\"om \cite[Sec.~6]{MN} discuss the case in which the characteristic divides the difference of the two side sizes. For complete bipartite graphs, Beame and Riis \cite[Thm.~8.1]{BR} studied Nullstellensatz degree. Two recent preprints address ordinary polynomial calculus for row and column sums with Boolean and collision axioms. In characteristic two, for $r=2^a$ with $a\ge1$, Riis \cite[Lem.~14.1]{Riis} excludes degree at most $r/2$ on $K_{r,2r}$. Lindheim \cite[Cor.~5.2]{Lindheim} gives an exact degree formula that yields degree $r$ on $K_{2r,3r}$. Both examples have $\Theta(r^2)$ variables, so these degree bounds give only a constant exponent in Theorem~\ref{thm:trade}. The size measure in \cite[Def.~2.6]{Riis} charges full coefficient lists including zeros. Neither preprint is used in the proof.
+
+Garl\'ik, Gryaznov, Ren and Tzameret \cite[Def.~5.8 and Thm.~5.10]{GGRT} prove exponential PCR size over $\F$ for a matching encoding of the weak rank principle. There, products of unknown matrix entries determine which terms require pairing. Here the graph is fixed and the edge variables alone must cover its vertices.
+
+\paragraph{Counting and extensions.}
+Buss \cite{Buss} gave polynomial-size Frege proofs of the pigeonhole principle. Krapivin, Li and Shi \cite[Sec.~4.2 and Lem.~D.6]{KLS} prove in Extended Frege that a fixed permutation preserves a perfectly balanced sum. Their proof uses $O(L\log(L+1))$ short-word blocks for $L$ entries via leaf swaps and subtree reuse. Block cost depends on word width. For bit inputs, Lemma~\ref{lem:perm} instead groups pairs recursively as in Bene\v{s} routing \cite{Benes}. Charging each adder at its own width gives $O(L\log(L+1))$ expanded monomial occurrences for $L$ bits in degree three, with logarithmic AND depth.
+
+Impagliazzo, Mouli and Pitassi \cite{IMP} obtained lower bounds for extensions with local dependence on the original variables over finite fields. In~\eqref{eq:summary} even a single affine operand may depend on every original input. The restriction concerns the joint map computed by all wires.
+
+For a scalar Boolean function, Zhang and Shi \cite[Thm.~1.1]{ZS} bound parity decision tree depth by the product of the two one-sided parity certificate complexities. A codimension-$c$ affine cover gives a monochromatic certificate of codimension at most $c+1$ for each individual coordinate of the extension map. Our simultaneous bound produces a common partition for the vector of outputs, with no factor for its dimension.
+
+\section{Preliminaries}\label{sec:model}
+
+All logarithms are binary. All graphs are finite and simple unless specified otherwise. Write $\nu(G)$ for the size of a maximum matching, $\delta(v)$ for the set of edges incident to $v$, and $\occ(H)$ for the number of components of odd order in $H$.
+
+\paragraph{Formal polynomial calculus.}
+An axiom $p$ means $p=0$. A derivation in $\K[x_1,\ldots,x_m]$ is a sequence of axioms, linear combinations $\alpha p+\beta q$ of earlier lines, and products $x_i p$ of an earlier line by one variable. We include $x_i^2-x_i$ for each variable. The zero polynomial is always available as a line of degree and size zero, even for an empty axiom set. A refutation derives $1$. The zero convention leaves refutations unchanged, since zero lines can be dropped and a combination with one zero parent becomes a scalar multiple of the other parent. Degree is the largest total degree of any line, and size is the sum of support sizes after collecting like terms on each line. We count multiplicities across lines. We use $\degree$ and $\size$ for the respective minima. Products by polynomials abbreviate successive multiplications by variables and linear combinations. All degree estimates charge the intermediate products.
+
+For every edge $e$ introduce $x_e$ and, in the literal presentation, $\barx_e$ together with $\barx_e+x_e-1$ and the Boolean axioms for both variables. The vertex axiom is
+\begin{equation}\label{eq:pm}
+ I_v=1-\sum_{e\in\delta(v)} x_e
+                  \prod_{f\in\delta(v)\setminus\{e\}}\barx_f .
+\end{equation}
+This agrees up to sign with the indicator convention in \cite[p.~13]{AR}. On Boolean inputs satisfying the complement equations the sum is one precisely when a single edge is selected, and zero otherwise. We use this indicator also over the reals, where \cite{AR} uses a linear equation.
+
+In the substituted presentation set $\barx_f=1-x_f$ and collect terms in $\K$. For a nonempty $A\subseteq\delta(v)$ the monomial $\prod_{e\in A}x_e$ has coefficient $(-1)^{|A|}|A|$, since each $e\in A$ can be the distinguished edge. Thus in characteristic two
+\begin{equation}\label{eq:odd}
+ I_v=1+\sum_{\substack{A\subseteq\delta(v)\\ |A|\ {\rm odd}}}\ \prod_{e\in A} x_e ,
+\end{equation}
+where the cubic term at a vertex of degree three excludes load three. In characteristic three that cubic coefficient vanishes, but the quadratic terms remain. The Boolean interpretation of~\eqref{eq:pm} is unchanged.
+
+\paragraph{Extensions.}
+Over $\F$ a binary extension introduces a fresh Boolean variable $z$ with defining equation $z=a+b$ or $z=ab$, where $a,b$ are constants or possibly complemented earlier bits. We include its Boolean axiom and charge the defining equations. All new values are uniquely defined on every Boolean setting of the original variables, even when that setting violates the input equations. With formal bars, one may regard them as independent inputs to the definitions. When passing to the substituted model we compose with $\barx=1+x$. AND depth ignores XOR and complementation. The depth of a proof refers only to its extension circuit, not to the number of sequential inference steps.
+
+The next lemma is the affine case of the polynomial calculus reduction lemma of Buss, Grigoriev, Impagliazzo and Pitassi \cite[Lem.~1]{BGIP}, stated here for arbitrary derived lines. The affine restrictions of Austrin and Risse \cite[Lem.~2.2]{AR} use constants and signed variables. We will also need sums of several variables. We spell out the simulation since the formal degree at each multiplication matters below.
+
+\begin{lemma}[Affine simulation]\label{lem:affine}
+Let $\varphi$ map variables to affine polynomials over $\K$. If the image of each axiom of $P$ has a derivation from $Q$ of degree at most $b$, a degree-$d$ derivation of $p$ from $P$ gives a derivation of $\varphi(p)$ from $Q$ of degree at most $\max\{b,d\}$.
+\end{lemma}
+\begin{proof}
+Simulate the derivation line by line. For a product $x_i q$ with $q\ne0$ the formal degree of $q$ is at most $d-1$. Express $\varphi(x_i)\varphi(q)$ as a linear combination of $\varphi(q)$ and its products by individual variables. All intermediate products have degree at most $d$. Zero parents may be discarded. Linear combinations commute with $\varphi$.
+\end{proof}
+
+\begin{theorem}[Size--degree tradeoff {\cite[Thm.~2.3]{MN}, \cite{IPS}}]\label{thm:trade}
+Let $P$ be a Boolean-inconsistent polynomial system of maximum axiom degree $b$ (including Boolean axioms) on $m\ge1$ variables. If its minimum refutation degree $D$ exceeds $b$, then its minimum refutation size is at least $\exp(\Omega((D-b)^2/m))$.
+\end{theorem}
+
+The cited PCR bound applies by treating each target symbol, including any explicit bar, as an ordinary variable and retaining its equations. Any further complements allowed by PCR can be replaced by one minus the corresponding variable. The extra complement axioms then vanish and the extra Boolean axioms reduce to the original Boolean axioms. Lemma~\ref{lem:affine} preserves a degree lower bound above two. A PCR size lower bound also holds for ordinary proofs, which use a subset of the rules. We apply the tradeoff separately to each target presentation, since expanding complements can increase size exponentially.
+
+
+\section{Hard even-order graphs}\label{sec:cubic}
+
+\subsection{A sparse functional pigeonhole instance}
+
+Let $B=(U,V,E)$ be bipartite, with pigeons in $U$ and holes in $V$. In the convention of \cite[Eqs.~(2.2) and (3.7)]{MN}, $X_e=0$ denotes that edge $e$ is selected. In addition to the Boolean axioms, $\fp(B)$ has the polynomials
+\begin{equation}\label{eq:php}
+ P_u=\prod_{e\ni u}X_e\quad(u\in U),
+ \qquad
+ C_{ef}=(1-X_e)(1-X_f)\quad(e\ne f,\ e\cap f\ne\varnothing).
+\end{equation}
+We need the conflicts at \emph{both} endpoints. We impose no polynomial $P_v$ at a hole. For $T\subseteq U$, let $\partial T$ consist of those vertices in $V$ having exactly one neighbor in $T$.
+
+\begin{theorem}[Mik\v{s}a and Nordstr\"om {\cite[Thm.~5.8]{MN}}]\label{thm:mn}
+Let $b\ge1$. If the left degree of $B$ is at most $b$ and $|\partial T|\ge\delta |T|$ for all $T\subseteq U$ of size at most $s$, then every polynomial calculus refutation of $\fp(B)$ has degree strictly greater than $\delta s/(2b)$.
+\end{theorem}
+
+This bound holds over every field in the multilinear model of \cite[Secs.~2 and~5]{MN}. A formal derivation projects to that model by reducing every line modulo Booleanity. We will use the theorem only after performing our affine substitutions in the formal ring.
+
+\begin{lemma}\label{lem:exist}
+There is an absolute $\eta>0$ such that, for all sufficiently large $h=n+1$, there is a simple bipartite graph $B$ with $|U|=h$, $|V|=n$, maximum degree at most three, and a matching saturating $V$, for which
+\[
+ |\partial T|\ge |T|/2\qquad (T\subseteq U,\ |T|\le\eta h).
+\]
+\end{lemma}
+\begin{proof}
+We use the classical three-permutation model for bipartite expansion \cite[Ex.~20.3.1]{HP}. We check the unique-neighbor bound after deleting a hole and merging parallel edges, since the lower bound requires both this expansion and a matching saturating the remaining holes. Take three independent uniform bijections between two sets of size $h$. Delete one fixed right vertex and merge parallel edges. Each surviving bijection supplies a matching saturating $V$. If $|T|=t$ violates the bound, write $a=|N(T)|$ and $u=|\partial T|$ in the resulting simple graph. Then $2a-u\le 3t$ and $u<t/2$. In particular $a\le k=\lfloor7t/4\rfloor$. The three original images of $T$ lie in a common set of $k$ remaining holes together with the deleted hole. For $1\le t\le\eta h$, choose $\eta$ small enough that $t\le k\le n$. The probability that some such $T$ of size $t$ exists is at most
+\begin{align*}
+ \binom ht\binom nk
+ \left(\frac{\binom{k+1}{t}}{\binom ht}\right)^3
+ &\le (eh/t)^{t+k}(3t/h)^{3t}\\
+ &\le \left[27e^3(t/h)^{1/4}\right]^t .
+\end{align*}
+The first inequality uses $k+1\le3t$ and sampling without replacement. Decrease $\eta$ until the bracket is at most $1/2$. Each fixed-$t$ bound tends to zero and the summands are dominated by $2^{-t}$. Thus the failure probability tends to zero. The singleton condition rules out isolated pigeons.
+\end{proof}
+
+Fix such a graph $B$ and write $m=|E|$, so $h\le m\le3n$. By Theorem~\ref{thm:mn}, its refutation degree exceeds $\lfloor\eta h\rfloor/12$.
+
+\subsection{Doubling, splitting, and cubic completion}
+
+A standard reduction from maximum weight matching to perfect matching doubles the graph and joins corresponding vertices \cite{DPS}. Here only holes may remain vacant in the source principle. We join just those pairs and later give the joining edges affine labels that record vacancies.
+
+Form $D$ from two disjoint copies of $B$ by adding the edge between the two copies of each $v\in V$. Call these edges vertical. Reversing the bipartition in the second copy makes $D$ bipartite. Each component of $B$ contains a hole, so every component of $D$ has even order. The matching in Lemma~\ref{lem:exist} gives a matching in $D$ leaving one pigeon per copy uncovered.
+
+We use the path form of the classical vertex-splitting reduction for perfect matching. See Mucha and Sankowski \cite[Thm.~11]{MS} for successive splits into three vertices. The path form gives one port per original edge and permits the prefix and suffix sums in~\eqref{eq:split}. Replace every vertex of degree $b$ by the path
+\[
+ p_1,s_1,p_2,s_2,\ldots,s_{b-1},p_b
+\]
+and attach external edge $i$ to port $p_i$. The $s_i$ are separators. Denote the resulting graph by $P$. All ports in a given path have the color of the original vertex, so $P$ remains bipartite. In a perfect matching the $b-1$ separators consume all but one port. Conversely, after removing any one port, each of the two remaining subpaths has even order and therefore a unique perfect matching. To lift the matching of $D$, use this rule also at an uncovered pigeon, leaving its first port uncovered.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,thick,
+ v/.style={circle,fill=black,inner sep=1.8pt},
+ s/.style={rectangle,fill=white,draw=black,inner sep=1.6pt},
+ chosen/.style={line width=1.65pt},every node/.style={font=\small}]
+\begin{scope}
+\draw[thin] (0,0)--(5.1,0);
+\foreach \i/\x in {1/0,2/1.7,3/3.4,4/5.1}{
+\draw[thin] (\x,0)--(\x,.75) node[above]{$y_{\i}$};}
+\draw[chosen](0,0)--(.85,0) (1.7,0)--(1.7,.75) (2.55,0)--(3.4,0) (4.25,0)--(5.1,0);
+\foreach \i/\x in {1/0,2/1.7,3/3.4,4/5.1}{
+\node[v,label=below:$p_{\i}$] at (\x,0){};}
+\foreach \x in {.85,2.55,4.25}{\node[s] at (\x,0){};}
+\node at (2.55,-1.05){(a) A split vertex};
+\end{scope}
+\begin{scope}[shift={(9.68,.23)},scale=.82]
+\foreach \k in {-1,1}{
+\begin{scope}[xscale=\k]
+\draw[thin](0,0)--(.65,0)--(.65,-.85);
+\draw[thin](1.6,0)--(2.25,.62)--(3.45,-.62)--(3.45,.62)--(2.25,-.62)--(1.6,0);
+\draw[chosen](.65,0)--(1.6,0) (2.25,.62)--(3.45,.62) (2.25,-.62)--(3.45,-.62);
+\foreach \pos in {(.65,0),(1.6,0),(2.25,.62),(2.25,-.62),(3.45,.62),(3.45,-.62)}{\node[v] at \pos{};}
+\node[s] at (.65,-.85){};
+\end{scope}}
+\node at (0,-1.56){(b) Two completed incidences};
+\end{scope}
+\end{tikzpicture}
+\caption{Local replacements. In (a) the second port is matched externally. In (b) the squares are sites of $P$ with missing incidences. The connector pair lies between two subdivided copies of $K_4$. Thick edges specify selected values. Crossings without dots are not vertices.}
+\label{fig:gadgets}
+\end{figure}
+
+For each unit of degree missing from three at a site of $P$, create a stub. A path replacing a degree-$b$ vertex contributes $b+1$ stubs, counting two at the same site if $b=1$. Each component still has even order since each replacement has odd order. Hence it has an even positive number of stubs. Use two per component to connect the components cyclically, and pair all remaining stubs within components. If there is only one component, pair its two reserved stubs together.
+
+For each pair introduce two adjacent connector vertices, one adjacent to each prescribed site. Attach to each connector a private copy of $K_4$ with one edge subdivided, joining the connector to the subdivision vertex by a bridge. The resulting graph $G$ is simple even for two stubs at one site, since the connectors are distinct. It is connected and cubic. In a perfect matching each five-vertex attachment would force its bridge. Select all attachment bridges, a pairing of the four original vertices avoiding the subdivided edge in each attachment, and no other new edges. These choices extend our matching of $P$.
+
+\begin{lemma}\label{lem:order}
+The graph $G$ has $N=32m+36n+10$ vertices and $\nu(G)=N/2-1$.
+\end{lemma}
+\begin{proof}
+The doubled graph has $4n+2$ vertices and $2m+n$ edges. Summing the path orders and adding the path edges gives
+\[
+ |V(P)|=8m-2,\quad |E(P)|=10m-3n-4,\quad
+ 3|V(P)|-2|E(P)|=4m+6n+2 .
+\]
+The completion contributes six new vertices per stub. This proves the order formula.
+
+Let $S$ consist of every separator at a pigeon, every port at a hole, and all connectors. Every surviving path vertex is isolated in $G-S$. Each connector accounts for one odd component of order five. The excess of surviving sites over deleted sites on each pigeon path is one and on each hole path is minus one. Therefore
+\[
+ \occ(G-S)-|S|=2h-2n=2.
+\]
+At most $|S|$ odd components can send a matching edge to $S$. At least two vertices must remain uncovered. The exhibited matching attains this bound.
+\end{proof}
+
+\subsection{Pulling back the vertex equations}
+
+Set $z_e=1-X_e$. Map the two copies of a source edge to the same $z_e$. For a hole $v$ the vertical edge receives the affine form
+\begin{equation}\label{eq:vacancy}
+ w_v=1-\sum_{e\ni v}z_e .
+\end{equation}
+At a doubled vertex let $y_1,\ldots,y_b$ denote the resulting list of incident forms. Map the two edges incident to separator $s_i$ to
+\begin{equation}\label{eq:split}
+ p_i s_i\ \longmapsto\ \sum_{j>i}y_j,\qquad
+ s_i p_{i+1}\ \longmapsto\ \sum_{j\le i}y_j .
+\end{equation}
+Map new completion edges to the constants in Figure~\ref{fig:gadgets}(b). If an edge has image $f$, its formal complement has image $1-f$. This defines a single affine substitution $\varphi$ for the whole graph.
+
+A legal local choice at a pigeon selects one incidence. At a hole it selects at most one. In both cases exactly one $y_j$ is one, by~\eqref{eq:vacancy}. In~\eqref{eq:split} the separators choose their left port before that position and their right port from that position onwards. Thus every new vertex is covered exactly once on each legal local choice. No globally consistent source assignment is assumed.
+
+\begin{lemma}[Local derivations]\label{lem:local}
+Over every field, the image under $\varphi$ of each vertex, Boolean or complement axiom of $\pmg(G)$ follows from $\fp(B)$ in formal degree at most three.
+\end{lemma}
+\begin{proof}
+Each image $p$ has degree at most three and either vanishes identically or uses only the variables at one source vertex. It vanishes on its legal local choices. At a pigeon $u$, first replace $p$ by $p-p(\mathbf 1)P_u$ to include the empty choice among its zeros. At a hole the empty choice was already legal.
+
+Cancel monomials of degree at least two in decreasing degree. For a repeated factor $X_i^2$ subtract the monomial multiple of $X_i^2-X_i$ scaled by the coefficient of the term being canceled. For two distinct factors $X_iX_j$ subtract the correspondingly scaled multiple of $(1-X_i)(1-X_j)$. Both operations introduce only terms of strictly smaller degree and preserve vanishing at the all-ones vector and at each vector having just one zero. The remaining affine polynomial is zero since these points determine its coefficients. Every subtracted polynomial is derivable by successive variable multiplications within degree three. Adding them back gives $p$. Both reductions are monic and the affine coefficients are determined by differences of values at the indicated points. Thus no step requires division by a field-dependent integer.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemmas~\ref{lem:affine} and~\ref{lem:local}, a degree-$D$ refutation gives a source refutation in degree at most $\max\{3,D\}$. Thus
+\[
+  \max\{3,D\}>\lfloor\eta h\rfloor/12.
+\]
+Since $N\le132n+10$ by Lemma~\ref{lem:order}, $D=\Omega(N)$. The $3N/2$ edges give at most $3N$ variables even with formal complements. In either presentation the maximum axiom degree is at most three. Theorem~\ref{thm:trade} therefore gives size $\exp(\Omega(N))$. The same graph and substitution work over every field. Lemma~\ref{lem:local} uses the Boolean values of~\eqref{eq:pm} and the upper bound on its degree, so cancellation of a leading term after collection causes no loss.
+\end{proof}
+
+\begin{corollary}\label{cor:bip}
+There are bipartite graphs of maximum degree three and deficiency two satisfying the two lower bounds of Theorem~\ref{thm:main}. Maximum degree three is optimal for an exponential-size example over $\F$.
+\end{corollary}
+\begin{proof}
+Stop at $P$. The matching and the deletion argument restrict to $P$, and omitting the completion constants leaves the same local derivations. At maximum degree two, failure of perfect matching implies an odd component. After substituting complements, its vertex equations over $\F$ are the parity equations by~\eqref{eq:odd}. Summing them refutes the system. With explicit bars, first replace them locally in degree at most two.
+\end{proof}
+
+
+\section{Counting with binary extensions}\label{sec:count}
+
+We work over $\F$ for the rest of the paper.
+
+\subsection{Local consequences of an indicator}
+
+\begin{lemma}\label{lem:vertex}
+At a vertex of degree $b$ we can derive
+\[
+        1+\sum_{i=1}^b x_i=0,\qquad x_i x_j=0\quad(1\le i<j\le b)
+\]
+with binary extensions in degree at most $\max\{3,b\}$. The number of terms and the AND depth are bounded in terms of $b$ alone.
+\end{lemma}
+\begin{proof}
+An isolated vertex already gives $1$. In~\eqref{eq:pm} replace each barred factor by $1+x_i$, one at a time. Each change is a multiple of a complement equation of total degree at most $b$. Collect terms as in~\eqref{eq:odd}.
+
+Order the incident bits. Set $m_\varnothing=1$, $m_{\{i\}}=x_i$, and introduce the name $m_A=m_{A\setminus\{i\}}x_i$ for $i=\max A$ and $|A|\ge2$. By multiplying a shorter equality by its last bit and adding the defining equation, derive $m_A=\prod_{i\in A}x_i$ in degree at most $|A|$. Consequently we have the linear equation
+\begin{equation}\label{eq:lift}
+                     1+\sum_{|A|\ {\rm odd}}m_A=0 .
+\end{equation}
+We claim that degree three suffices for
+\begin{equation}\label{eq:product}
+                        m_A m_B=m_{A\cup B}.
+\end{equation}
+First let $B=\{j\}$. Appending a new largest index gives a definition. If $j=\max A$, multiply the defining equation by $1+x_j$ and use the Boolean equation for $x_j$ times the shorter name. For $j< i=\max A$, expand $m_A x_j$ by its definition, apply the shorter identity to $m_{A\setminus\{i\}}x_j$ times $x_i$, and use the definition for $A\cup\{j\}$. The base cases are constants and Boolean equations. For general $B$, remove its largest bit, multiply its definition by $m_A$, and apply the shorter identity times that bit followed by the singleton case.
+
+Multiply~\eqref{eq:lift} by $m_{\{i,j\}}$ and apply~\eqref{eq:product}. The resulting linear expression in the names is precisely $m_{\{i,j\}}$. Indeed, under the formal identification of the names with the squarefree basis of Boolean functions, the product of the violation indicator and $x_ix_j$ is $x_ix_j$. Uniqueness of the multilinear representation establishes the coefficient identity. Thus every named pair vanishes. Equation~\eqref{eq:product} then kills every larger set containing it, so~\eqref{eq:lift} gives the parity equation. Only a bounded number of subsets occur at fixed $b$.
+\end{proof}
+
+\subsection{Carry identities}
+
+Use ripple addition at a fixed width, discarding the final carry when computing modulo the corresponding power of two. We write $\boxplus$ for word addition and $+$ for addition in $\F$. In one column with inputs $a,b$ and incoming carry $p$, write
+\begin{equation}\label{eq:adder}
+                s=a+b+p,\qquad h=d+(a+b)p,\qquad d=ab .
+\end{equation}
+The output bit is $s$ and the outgoing carry is $h$. Each formula abbreviates binary extensions, with the individual products named. Affine helper equations may be expanded inside any displayed identity by multiplying their defining equations by the remaining factors. Thus both equations in~\eqref{eq:adder} have constant-cost derivations of degree at most two. We identify commutative gates with the same operands. Equality of input words implies equality of output words at linear cost in their width, by induction over carries and the identity
+\[
+                 xy+x'y'=(x+x')y+x'(y+y').
+\]
+
+\begin{lemma}[Exchange]\label{lem:exchange}
+For $w$-bit words, the equality
+\[
+      (A\boxplus B)\boxplus C=(A\boxplus C)\boxplus B
+\]
+has a degree-three derivation with $O(w)$ gates, lines and terms.
+\end{lemma}
+\begin{proof}
+For the left expression let $p,q$ be the inner and outer incoming carries and $h,k$ the outgoing carries. Use $u,v$ for the incoming carries on the right. The invariant is
+\begin{equation}\label{eq:inv}
+                         p+q=u+v,\qquad pq=uv .
+\end{equation}
+It expresses equality of the integer sums of the carries, distinguishing zero carries from two. Both identities hold in the lowest column.
+
+Let $a,b,c$ be the current input bits. Use~\eqref{eq:adder} for the inner sum and write
+\[
+        t=s+c+q,\quad k=sc+(s+c)q,\quad e=ac,\quad f=bc .
+\]
+The following identities have derivations of degree at most three.
+\begin{align}
+ t&=a+b+c+p+q, \label{eq:sum}\\
+ h+k&=d+e+f+(a+b+c)(p+q)+pq, \label{eq:carr}\\
+ hk&=dc(p+q)+(d+e+f)pq. \label{eq:both}
+\end{align}
+The first two follow by substituting $s=a+b+p$ in $t$ and in $k$, using multipliers $1,c,q$. For the third we first derive
+\begin{equation}\label{eq:helpers}
+                          hs=dp,\qquad hc=dc+(e+f)p.
+\end{equation}
+For $hs$, multiply the equation for $h$ by $s$ and the equation for $s$ by $d+(a+b)p$. The terms besides $dp$ are $d(a+b)$ and $(a+b)^2p+(a+b)p^2$. The first is zero using $d=ab$ and Booleanity, and the second is zero using the Boolean equations times single bits. For $hc$ use the equation for $h$ times $c$ and the definitions of $e,f$ times $p$. Now multiply the equation for $k$ by $h$ and replace $hs(c+q)$ and $hcq$ using~\eqref{eq:helpers}. This gives~\eqref{eq:both} with no intermediate quartic product.
+
+Interchange $b$ and $c$ on the right. The corresponding term in~\eqref{eq:both} is $eb(u+v)$. First add the two degree-three lines
+\[
+             c(d+ab)+b(e+ac)=dc+eb,
+\]
+where the two copies of $abc$ cancel. Multiply the resulting quadratic line separately by $u$ and by $v$ and add. This replaces $eb(u+v)$ by $dc(u+v)$ within degree three. When applying~\eqref{eq:inv} in~\eqref{eq:both}, the first equation is multiplied by $dc$ and the second by $d+e+f$. Both products have degree at most three because $d,e,f$ are individual variables. Equations~\eqref{eq:sum}--\eqref{eq:both} give equality of the sum bits and both invariants for the next column. Each column uses a constant number of terms.
+\end{proof}
+
+\begin{corollary}\label{cor:four}
+A degree-three derivation with $O(w)$ terms suffices for
+\[
+ (A\boxplus B)\boxplus(C\boxplus D)
+       =(A\boxplus C)\boxplus(B\boxplus D).
+\]
+\end{corollary}
+\begin{proof}
+By commutativity and exchange the first expression equals $((A\boxplus B)\boxplus C)\boxplus D$. Exchange $B$ and $C$ in the inner expression and propagate the equality through the final adder. A third exchange and commutativity give the desired expression.
+\end{proof}
+
+\subsection{Reordering a count}
+
+For a list of length $L=2^j$ use a balanced tree of adders, giving $i+1$ bits to a node of $2^i$ leaves. Operands are zero-padded. Extending a node beyond this width adds only zeros, since at the first column with both inputs zero there can be an incoming carry but no outgoing carry. The corresponding constant identities follow directly from~\eqref{eq:adder}.
+
+\begin{lemma}[Permutation of occurrences]\label{lem:perm}
+Let two lists differ by a permutation of $L\ge1$ specified bit occurrences. Their balanced counts agree by a degree-three derivation with $O(L\log(L+1))$ gates, lines and terms. The additional AND depth is $O(\log(L+1))$. Given the permutation, the proof can be constructed deterministically in polynomial time.
+\end{lemma}
+\begin{proof}
+For $L=1$ there is nothing to prove. Otherwise pad by zeros to a power of two and use $L$ for the padded length, which is less than twice the original length. Assign different identifiers to all occurrences, including copies of the same bit and padding. The two partitions into adjacent pairs define two perfect matchings on identifiers. Their union is a disjoint union of even alternating cycles, allowing doubled edges. Two-color each cycle so that every pair in either order contains one occurrence of each color. This is the recursive pairing step of Bene\v{s} routing \cite{Benes}.
+
+In each order prove that the total equals the sum of the two color subsequence counts, preserving the relative order within each color. At a pair this follows from commutativity. At a higher node use the equalities of its children and Corollary~\ref{cor:four} to group the two counts of each color. The cost at a node of $2^i$ leaves is $O(i+1)$. The work for one tree is therefore
+\[
+                  O\left(L\sum_{i=1}^{\log L}(i+1)2^{-i}\right)=O(L).
+\]
+Each color now gives a permutation on $L/2$ identifiers. Recurse on those permutations and apply adder congruence. The cost satisfies $T(L)\le 2T(L/2)+O(L)$.
+
+For depth, number bit positions from zero. Above the maximum input leaf depth, every arithmetic result bit at position $i$ has depth at most $i$. In fact the carry into column $i$ has the same bound and the two products for its outgoing carry add at most one layer. Sum bits require only XOR gates. Products used only to compare two adders cost at most one additional layer and are not inputs to later arithmetic sums. We use previously derived equalities as proof lines, without gates computing their truth values. This establishes the depth bound through the entire recursion.
+\end{proof}
+
+\subsection{Compiling a Tutte barrier}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Find a maximum matching by Edmonds's algorithm \cite{Edmonds}. If it leaves a vertex uncovered, Tutte's theorem \cite{Tutte} guarantees $S\subseteq V(G)$ with $\occ(G-S)>|S|$. To find such a set, determine which vertices can be exposed by a maximum matching by computing $\nu(G-v)$ for each $v$. The outside neighborhood of these vertices is a barrier by the Edmonds--Gallai decomposition \cite[Thm.~2]{EG}. Choose $U=|S|+1$ odd components of $G-S$.
+
+\paragraph{One mark per chosen component.}
+For each component, sum the vertex parities of Lemma~\ref{lem:vertex}. Internal edges occur twice, so the selected boundary edges have parity one. If the boundary is empty we are done. Otherwise form a balanced parity tree on the boundary bits, padding by zeros. The root parity is one. Use root mark one and propagate marks downwards. At a node of parity $r=a+b$ with mark $m$ satisfying $mr=m$, assign child marks
+\[
+                           x=ma,\qquad y=mb.
+\]
+Then $x+y=m$. Multiplying the definitions by $m,a,b$ as appropriate and using Booleanity gives $xm=xa=x$ and $yb=y$. Multiplication of $x+y=m$ by $x$ gives $xy=0$. This propagates the invariant and shows that a marked leaf implies its edge is selected. Padding leaves get mark zero. By induction from the leaves, the balanced count of leaf marks below any node has that node's mark as low bit and all higher bits zero. Indeed, addition of the two low bits has carry $xy=0$. Thus each chosen component contributes exactly one mark, even when it has several selected boundary edges.
+
+\paragraph{One place per vertex of $S$.}
+For each vertex of $S$, collect the marks on its edges from the chosen components. If two marks $u,v$ have edge bits $X,Y$, we have $uX=u$, $vY=v$ and $XY=0$. Multiply the first equation by $Y$ and the third by $u$ to derive $uY=0$, then multiply the second by $u$ to derive $uv=0$. Add the vacancy bit $1+\sum u$, formed by XOR gates. It conflicts with each mark by multiplying its defining linear equation by that mark. This block counts to exactly one. At any split the parities of the two halves have product zero by all the cross conflicts, so the same carry computation proves the claim. An empty place has constant vacancy one.
+
+\paragraph{The contradiction.}
+Pad each block separately to a power of two. Order blocks by decreasing padded length, so that each starts at a multiple of its length and forms a complete subtree. Choose a power of two $L=2^j$ large enough for the component blocks together, for the place blocks together and for the vacancies alone. One can take $L=O_\Delta(N)$, since each counted boundary edge occurs only once per order. Construct two lists of length $2L$, filling unused positions with zero:
+\begin{enumerate}
+\item The first half contains all component blocks and the second half all vacancy bits.
+\item The list contains all place blocks, already including their vacancies.
+\end{enumerate}
+After identifying or proving zero all padding marks, the two lists have the same multiset of occurrences. The block counts give the constant $U$ in the first half of the first list and the constant $U-1$ in the entire second list. By Lemma~\ref{lem:perm}, the $j+2$ bits of the root counts agree. If $W$ denotes the vacancy count this reads
+\begin{equation}\label{eq:overflow}
+                         U+W\equiv U-1\pmod{4L}.
+\end{equation}
+To implement the last inference formally, start with carry zero. At each column the known sum bit, the known bit of $U$ and the incoming carry determine the corresponding bit of $W$ by~\eqref{eq:adder}. The carry equation then determines the next carry. Since the all-ones word solves~\eqref{eq:overflow}, this induction forces each bit of $W$ to one. Its last bit is the explicit zero extending a $j+1$-bit count to width $j+2$. This derives $1$.
+
+\paragraph{Accounting.}
+All vertex computations have constant cost at fixed $\Delta$. Sum the parity equations in balanced trees. At each level, the total number of terms is $O_\Delta(N)$ before cancellation, and the number of levels is logarithmic. For each boundary, sum the XOR gate equations of its parity tree in balanced batches as well. The internal wires cancel, leaving the root and the boundary bits. Adding the component parity gives the root equation within the same bound. Mark propagation has logarithmic AND depth. All remaining counts and comparisons have the claimed costs by Lemma~\ref{lem:perm}. The largest formal degree is $\max(3,\Delta)$ or smaller. Every monomial has bounded length and each line or variable index uses $O_\Delta(\log(N+2))$ bits. The proof thus admits an encoding in $O_\Delta(N\log^2(N+2))$ bits.
+\end{proof}
+
+
+\section{Eliminating extensions}\label{sec:elim}
+
+Fix a system $P$ over $\F$ on $n$ original Boolean variables $x$ and an old target $p(x)$. Let $D$ be the minimum degree of an ordinary derivation of $p$ from $P$. Let $Q$ consist of additional equations using $x$ and new Boolean variables $y$. The proofs below allow the new equations to hold only on the prescribed graph of an extension map, provided that they hold there for \emph{every} old Boolean input. This includes inputs violating $P$.
+
+\subsection{Weighted substitution}
+
+\begin{lemma}\label{lem:weights}
+Suppose that multilinear weights $w_1,\ldots,w_\ell$ of degree at most $t$ sum to one on $\F^n$. For each $i$ let $\sigma_i$ fix $x$ and map $y$ to affine forms in $x$. Assume every additional axiom holds after $\sigma_i$ wherever $w_i=1$. If $P\cup Q$ derives $p$ in formal degree $d$, then
+\[
+                              D\le\max(2,d+t).
+\]
+\end{lemma}
+\begin{proof}
+Fix $i$, write $w=w_i$ and $\sigma=\sigma_i$, and translate every proof line $q$ as $w\sigma(q)$. An old axiom can be multiplied by $w$ term by term. For a new axiom the translated polynomial vanishes on the whole cube. Reduce powers by monomial multiples of $x_j^2-x_j$ without increasing degree. The multilinear remainder is zero by uniqueness. Reversing the reductions gives the required derivation. This includes the Boolean axioms of the new variables.
+
+The translation respects linear combinations. If a line $q$ is multiplied by a variable $z$ and $q\ne0$, then $\deg q\le d-1$. The translated parent $w\sigma(q)$ is already available and has degree at most $d-1+t$. Multiply it by the affine form $\sigma(z)$ by distributing over its terms. No second copy of the weight is introduced, even if a translated line is used in many later products. Finally sum the translated targets. Since the $w_i$ are multilinear, $\sum_i w_i=1$ as a formal polynomial.
+\end{proof}
+
+A partition of the old cube into affine subspaces of codimension at most $t$ on which all new values are affine supplies such weights. Use the multilinear reductions of the products of the affine answer indicators for each part. A parity decision tree of depth $t$ with jointly affine leaves yields such a partition. There is no constraint on the number of parts in Lemma~\ref{lem:weights}.
+
+\subsection{Ordered circuits}
+
+\begin{definition}
+For $F\colon\F^n\to\F^m$, let $c(F)$ be the least $c$ such that affine subspaces of codimension at most $c$ cover $\F^n$ and $F$ restricts to an affine map on each member of the cover. The members may overlap. For a circuit $\circuit$ take $F$ to be the vector of values of \emph{all} extension wires and write $c(\circuit)=c(F)$.
+\end{definition}
+
+\begin{theorem}\label{thm:ordered}
+Let $\circuit$ be an ordered circuit with arbitrary affine gates and $g$ binary AND gates on original and earlier bits. Suppose all additional equations hold at $y=\circuit(x)$ for every $x$. Put $c=c(\circuit)$. An extended derivation of degree $d$ implies
+\[
+                 D\le\max\{2,d+\min(g,\max(0,2c-1))\}.
+\]
+\end{theorem}
+\begin{proof}
+For the bound in terms of $g$, use the first-AND argument of Kulikov, recorded by Chistopolskaya and Podolskii \cite[Lem.~5]{CP}. We stop once all wires are affine on the current leaf, which saves the final query for a scalar output. Query one affine operand of each AND in circuit order whenever needed. On each branch the gate becomes affine, so this gives a parity decision tree with jointly affine leaves and depth at most $g$.
+
+For the second bound, work inside a current affine space $A$. Intersect the cover with $A$, discarding empty pieces. Suppose all surviving pieces have codimension at most $k$ relative to $A$. At $k=0$ the whole map is affine there. Otherwise, if some wire is nonaffine, the first such wire is a product of two affine functions $a,b$ with linearly independent slopes. On every surviving piece their slopes are dependent. Indeed, if the map to $(a,b)$ were surjective on that piece, an affine section would make the two-bit AND affine, which it is not.
+
+Consequently every surviving piece fixes one of $a,b,a+b$. Query both operands. If $V$ is the normal space of a piece in $A$ and $L$ is the span of the two queried slopes, the codimension of its intersection in any answer slice it meets is
+\[
+                 \dim(V+L)-2=\dim V-\dim(V\cap L)\le k-1 .
+\]
+Thus each two questions reduce the remaining bound by one simultaneously for all pieces.
+
+At $k=1$ we need only one question. Proper pieces are hyperplanes fixing one of the three forms. A complementary pair partitions $A$. Otherwise, to cover the four values of $(a,b)$ requires three different directions. Use coordinates $(a,b,z)$ on $A$. The hyperplanes project to pairwise intersecting lines in the two-bit plane, with $z$ free. For each wire its affine restrictions have the same slope in $z$, as they agree along the common fibers. Consequently it is a fixed linear function of $z$ plus a function of $(a,b)$. Fixing $a$ makes every wire affine. The resulting depth is at most $2c-1$ when $c>0$. Apply Lemma~\ref{lem:weights} to either tree.
+\end{proof}
+
+\begin{proposition}[Sharpness for affine weights]\label{prop:sharp}
+For every $c\ge1$ there is an ordered circuit with $2c-1$ products and joint cover codimension $c$ such that every family of weights as in Lemma~\ref{lem:weights} reproducing its wire values has maximum degree at least $2c-1$.
+\end{proposition}
+\begin{proof}
+On independent pairs $(x_i,y_i)$ take $F_0=1$ and
+\[
+           G_i=F_{i-1}x_i,\qquad F_i=1+G_i y_i\qquad(1\le i\le c).
+\]
+The first $G_i$ is a copy. Include the product preceding each affine complement. Through an arbitrary point construct a coordinate subcube by fixing one further bit at each step. Maintain that all wires so far are affine and either $F_i=1$ throughout or $F_i=1+y_i$ with $y_i$ free and equal to one at the chosen point.
+
+If $x_i=0$ there, fix it to zero. Otherwise, if $F_{i-1}$ vanishes there, fix the preceding free $y_{i-1}$ to one. Both cases make $G_i=0$. In the remaining case $F_{i-1}=1$ throughout and $G_i=x_i$. Fix $y_i=0$ if it is zero at the point, and otherwise fix $x_i=1$. This proves the invariant and gives the cover.
+
+The multilinear polynomial of $F_c$ contains the product of all $2c$ variables with coefficient one. If weights of degree $t$ reproduce the wires, then $F_c$ is a sum of products of the weights with affine representatives. Thus $2c\le t+1$. The covering argument in Theorem~\ref{thm:ordered} also rules out a smaller joint codimension. This proves optimality for the weighting method, without asserting a corresponding lower bound for the shortest derivation of a target.
+\end{proof}
+
+\subsection{Depth and the matching family}
+
+\begin{lemma}\label{lem:depth}
+Suppose the added equations are the definitions and Boolean axioms of a binary extension circuit of AND depth $r$. An extended derivation of degree $d$ implies $D\le \max(2,d)2^r$.
+\end{lemma}
+\begin{proof}
+Each wire at AND depth $i$ has a multilinear representative of degree at most $2^i$ in the old variables. As in the reduction lemma of \cite{BGIP}, substitution of those representatives multiplies degrees by at most $2^r$. Every substituted definition or new Boolean axiom vanishes on the whole cube, so use the Boolean reductions of Lemma~\ref{lem:weights}. At a multiplication step the formal parent degree is at most $d-1$ unless the parent is zero. Multiply its substituted polynomial successively by the bits of each monomial of the substituted multiplier, then combine. Each intermediate degree is at most $d2^r$. Products may have repeated factors and are charged before reduction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:necessary}]
+By Theorem~\ref{thm:main}, $D=\Omega(N)$ for the target $1$. Theorem~\ref{thm:ordered} forces $g=\Omega(N)$ and $c(\circuit)=\Omega(N)$ whenever $d$ is bounded. Lemma~\ref{lem:depth} gives $r\ge\log_2 N-O(1)$. Over $\F$ each cubic vertex axiom has degree three in either presentation, by~\eqref{eq:pm} and~\eqref{eq:odd}. Below degree three a proof can use only Boolean and complement equations and total extension definitions. These have a common Boolean solution. Theorem~\ref{thm:upper} attains degree three.
+\end{proof}
+
+\begin{corollary}\label{cor:size}
+If either $g=o(N)$ or $c(\circuit)=o(N)$, every such refutation has degree $\Omega(N)$. For $M$ added variables and bounded axiom degree its size is at least
+\[
+                       \exp\bigl(\Omega(N^2/(N+M))\bigr).
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:ordered} followed by Theorem~\ref{thm:trade} to the augmented system, including the added variables in the denominator.
+\end{proof}
+
+In particular the conclusion is exponential in $N$ when $M=O(N)$. An arbitrary number of XOR gates is free only for the degree estimate.
+
+\section{Simultaneously defined variables}\label{sec:sim}
+
+We next allow the new equations to specify their values without a supplied evaluation order. Assume that for every $x\in\F^n$ there is exactly one $y=F(x)$ satisfying the additional equations. The hypothesis applies before imposing the old equations. Theorem~\ref{thm:sim} uses only a particular total choice of $F$ together with a cover on which that \emph{same function} is affine. Arbitrary inconsistent local choices on overlapping pieces would not suffice.
+
+\begin{theorem}\label{thm:sim}
+Put $c=c(F)$. If the extended derivation has degree $d$, then
+\[
+                           D\le\max\{2,d+2c^2+5c\}.
+\]
+\end{theorem}
+\begin{proof}
+We produce a parity tree with jointly affine leaves. In the current affine space $A$, suppose that the surviving cover pieces have relative codimension at most $k$. If $F$ is not affine, one coordinate $f$ has points $a_1,a_2,a_3,a_4$ with
+\[
+                  \sum_{i=1}^4 a_i=0,\qquad \sum_{i=1}^4 f(a_i)=1 .
+\]
+Indeed, preservation of all triple sums implies affinity by translation to the origin. Choose a piece $T_i$ through $a_i$ and extend $f|_{T_i}$ affinely to $A$ with linear part $\lambda_i$. Query an independent basis of the span of the four normal spaces and $\lambda_i+\lambda_4$ for $1\le i\le3$. There are at most $4k+3$ queries. Let $K$ be their common kernel in the direction space of $A$.
+
+If some cover piece $S$ attained all answer vectors, we could choose separate $u_1,u_2,u_3\in K$ moving each $a_i$ into $S$ for $i\le3$. Put $u_4=u_1+u_2+u_3$. Since $S$ is affine, $a_4+u_4$ also belongs to $S$. All $a_i+u_i$ remain in their respective $T_i$. The four $\lambda_i$ agree on $K$, so the changes in the four values sum to zero. This leaves an odd sum on a parallelogram inside $S$, a contradiction.
+
+Hence the query rank on every piece is strictly smaller than on $A$. In every nonempty answer slice each surviving piece loses at least one unit of relative codimension, by the dimension calculation in Theorem~\ref{thm:ordered}. Summing the cost over $k=c,\ldots,1$ gives $2c^2+5c$. Apply Lemma~\ref{lem:weights}.
+\end{proof}
+
+The quadratic dependence is necessary up to constants for general affine weights when equation width may grow. On a $b\times b$ array of old bits define one new output
+\[
+                      1+\prod_{i=1}^b\left(1+\prod_{j=1}^b x_{ij}\right).
+\]
+Fixing an entire all-ones row or one zero per row gives constant cells of codimension $b$. The output has multilinear degree $b^2$, requiring weights of degree at least $b^2-1$. This concerns representation by affine pieces and does not exhibit a proof-degree separation.
+
+\begin{proposition}[Bounded-width definitions]\label{prop:width}
+Put $c=c(F)$ and fix $w\ge1$. Assume that the additional equations have a unique solution $y=F(x)$ for every $x$, and that each test depends on at most $w$ bits. After guessing $h$ designated new bits, suppose a fixed ordered circuit is defined on every input and guess and computes all other new bits correctly on the graph of $F$. Each step is affine or depends on at most $w$ earlier bits, and all intermediate nonlinear outputs belong to the covered vector. Then
+\[
+                       D\le\max\{2,d+wc+(w-1)h\}.
+\]
+\end{proposition}
+\begin{proof}
+Work on the $n+h$ free coordinates consisting of the old variables and guessed bits. The graph of the guessed coordinates above each old cell has codimension at most $c+h$. Discard branches meeting none of these graph pieces. On the current affine space consider the first computed bit which is nonaffine. Query independent slopes of its at most $w$ affine arguments. On a surviving graph piece the image of the arguments must be strictly smaller than on the current space. Otherwise the output, affine on that piece and constant on fibers of the argument map, factors through an affine function on the full attainable image. This contradicts nonaffinity.
+
+Once all outputs are affine, if an additional test can fail, query the slopes of its arguments instead. Every surviving piece avoids the failing argument value. In either case the rank drop reduces relative codimension by at least one, so accepting leaves use at most $w(c+h)$ independent queries. All words at such a leaf satisfy every test. Uniqueness makes projection onto the original inputs injective there, and makes projected leaves pairwise disjoint. They cover the original cube. Projection therefore subtracts $h$ from leaf codimension and preserves affinity of the outputs. Apply Lemma~\ref{lem:weights}.
+\end{proof}
+
+On the cubic family, Theorem~\ref{thm:sim} preserves the linear lower bound for $c=o(\sqrt N)$. Proposition~\ref{prop:width} preserves it for $c+h=o(N)$ at fixed width. Neither argument requires an efficient enumeration of the projected pieces.
+
+
+\section{Discussion and open problems}\label{sec:open}
+
+The hard graphs admit a short combinatorial certificate of deficiency, namely the set $S$ in Lemma~\ref{lem:order}. Expressing its consequence in polynomial calculus requires linear degree. Once binary products can be named, the proof uses them for two distinct purposes: choosing a representative of each odd boundary and propagating carries when the representatives are counted in two orders. The lower bounds apply to arbitrary extension circuits, independently of either choice.
+
+\paragraph{How many products are needed?}
+For constant proof degree our bounds leave an interval between $\Omega(N)$ and $O(N\log N)$ AND gates. The count trees individually have linear size. The logarithmic factor in our product budget comes from reordering occurrences in Lemma~\ref{lem:perm}. The compiler can choose both orders subject to the grouping constraints of the barrier. Can this freedom yield a linear product budget? A lower bound for a particular permutation implementation alone would not answer this question.
+
+\paragraph{How much of the graph construction is necessary?}
+The completion uses a linear number of bridges. Petersen's theorem \cite{Petersen} precludes a bridgeless cubic counterexample to perfect matching. It remains interesting to determine whether one can retain the degree bound and deficiency two while reducing the number of bridges. Any proposed replacement must preserve both the matching obstruction and low-degree derivability of the substituted vertex axioms.
+
+\paragraph{From covers to partitions.}
+Is the quadratic cost in Theorem~\ref{thm:sim} reducible to $O_w(c)$ for simultaneous equations of fixed width $w\ge3$, without a small guess set? The array example uses unbounded width. Rewriting it with bounded-width gates requires accounting for all newly introduced coordinates in the cover. A lower bound for the weighting method would still leave open a different way to simulate a derivation.
+
+\paragraph{Scope for randomized search.}
+A positive exact-one instance in which every variable occurs in exactly two distinct constraints is a matching problem. Its constraints are vertices and its variables are edges, allowing parallel edges. A variable occurring three times introduces a consistency condition across three incidences. A concrete algorithmic question is whether one can handle $k$ such exceptions more efficiently than branching on all $2^k$ settings, using barriers to prune partial assignments. This restricted question does not address arbitrary SAT by itself.
+
+For comparison, the isolation reduction of Valiant and Vazirani \cite{VV} would give $\NP=\RP$ from a uniform randomized algorithm that recovers the assignment of every uniquely satisfiable formula with inverse-polynomial probability and runs in polynomial time on all inputs. One would repeat isolation and recovery, rejecting all candidates that fail direct verification. Theorem~\ref{thm:upper} presupposes access to a graph on which a matching algorithm can already find a barrier. It gives no procedure for recognizing useful matching constraints on general formulas, or for preserving a unique witness through a sequence of consistency choices. No complexity class equality or separation follows from our bounds.
+
+\paragraph{Provenance.}
+The mathematical arguments grew out of the research program documented in \cite{Project}. AI agents contributed to the mathematical constructions and proofs, wrote and ran verification code, searched the literature and assisted with drafting and revising the manuscript. The literature comparison draws on searches for perfect matching, bijective and functional pigeonhole principles, and polynomial calculus degree and size bounds, including citations to \cite{AR,MN}.
+
+\appendix
+\section{Verification and reproducibility}\label{sec:verification}
+
+The proofs above are independent of the computational checks. This appendix specifies the extent of the checks accompanying the constructions. Except for the independent replay described below, project links refer to revision \texttt{ac405a0a7} of \cite{Project}.
+
+\paragraph{Source of the arguments.}
+Section~\ref{sec:cubic} combines the
+\repo{branches/why-an-even-matching-graph-can-require-exponential-binary-proofs.md}{two-copy construction},
+\repo{branches/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two.md}{cubic completion} and
+\repo{branches/what-the-cubic-matching-transfer-costs-on-formal-literals.md}{formal-literal audit}.
+The last of these fixes the convention that $X_e=0$ selects an edge in~\eqref{eq:php}. The
+\repo{branches/which-even-matching-bounds-follow-from-the-rectangle-obstruction.md}{comparison with the rectangular system} distinguishes full coefficient lists from sparse proof size. The
+\repo{branches/near-linear-cubic-counting-proofs-for-the-even-matching-graphs.md}{counting construction},
+\repo{branches/how-much-a-joint-affine-cover-costs-in-a-reused-binary-proof.md}{ordered elimination argument} and
+\repo{branches/simultaneous-hidden-names-on-every-even-matching-input.md}{simultaneous elimination argument}
+underlie Sections~\ref{sec:count}--\ref{sec:sim}, respectively.
+
+\paragraph{Local substitutions.}
+An independent implementation reconstructed the edge labels on five deficient and two matchable graphs. The comparison with the constructor checked 5,241 edge addresses and their affine labels modulo two. Separately, the program checked 62,892 local polynomial identities over the integers, using 15,294 monomial multiples of degree at most three. The identities specialize to every field and cover the local violation polynomials, their constituent forbidden assignments, incident conflicts and literal equations. They check the substitution on finite inputs, not the asymptotic expansion argument in Lemma~\ref{lem:exist}.
+
+\paragraph{Counting proofs.}
+The producer charges each successive variable multiplication and each addition in a balanced sum. Table~\ref{tab:counts} reports its expanded line and monomial counts. A separate checker reads the graph and a compressed instruction sequence without the barrier. It reconstructs the indicators and gates, checks each product's degree before cancellation, verifies the resulting polynomials and checks that $1$ occurs. It computes the gate counts and AND depth. This checker does not recount the expanded lines or terms. For example, the first row uses 36,359 instructions for 91,069 charged lines.
+
+A degree-preserving edge switch makes each of the four graphs matchable. The checker rejects the original proof on each repaired graph. Among all 1,099 labeled simple graphs of orders one through five, the matching algorithm classified 38 as having perfect matchings. The test records that classification without exporting their matching witnesses. The remaining graphs yielded 510 immediate odd-component contradictions and 551 refutations using the counter.
+
+\begin{table}[htbp]
+\centering
+\caption{Counting proofs over $\F$ with collected indicators and native gate definitions. The last row is a noncubic control. Depth counts only AND gates.}
+\label{tab:counts}
+\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$N$ & $|E|$ & Degree & Depth & AND & XOR & Lines & Terms\\
+\midrule
+110 & 165 & 3 & 9  & 4,375  & 4,415  & 91,069  & 299,913\\
+178 & 267 & 3 & 9  & 5,010  & 4,867  & 105,225 & 343,231\\
+374 & 561 & 3 & 11 & 26,913 & 28,322 & 557,107 & 1,899,503\\
+78  & 167 & 5 & 10 & 15,219 & 14,996 & 332,813 & 1,082,122\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproduction.}
+The following commands reproduce the finite tests from the \texttt{experiments} directory of \cite{Project}. The draft was checked with CPython 3.12.13 and NetworkX 3.7.
+\begin{small}
+\begin{verbatim}
+python3 -B audit_cubic_matching_substitution_on_formal_literals.py --compare
+python3 -B check_literal_tutte_counter_proofs_and_equal_degree_repairs.py
+\end{verbatim}
+\end{small}
+The first program also runs a local negative control that omits the unit constant in~\eqref{eq:vacancy}. The second checks the carry identities separately. For the two-carry test, 48 bit patterns satisfy the incoming invariant and 16 counterexamples show that parity alone is insufficient.
+
+\paragraph{Independent replay.}
+A \href{https://github.com/amcnamara/research-p-vs-np/blob/338bdced2a815be383c2b662f0c9fcd289c005da/metrics/cubic_matching_v3.py}{separate script at revision \texttt{338bdced2}} reconstructed all four rows of Table~\ref{tab:counts}, including the expanded lines and terms, by replaying successive products and balanced additions. It also checked 1,029 local identities over the integers for the split and completed vertices, including every position of the vacancy in the incident list. To repeat the checks, append \texttt{-{}-out traces} to the second command above and run \texttt{python3 -B cubic\_matching\_v3.py traces} with the downloaded script in the same directory.
+
+\paragraph{Formal statements.}
+The Lean~4.19.0 developments on \repo{lean/DegreeOfAnEditedHallLine.lean}{product degree} and \repo{lean/AffineSubstitutionInPolynomialCalculus.lean}{affine substitution} verify the line-by-line simulation in Lemma~\ref{lem:affine} given derivations of the substituted axioms. A \repo{lean/ReorderingBinaryCountCarries.lean}{third development} verifies the Boolean carry invariant in Lemma~\ref{lem:exchange}, the induction over columns and the insufficiency of carry parity. The three modules were checked with \texttt{-{}-trust=0}. The printed dependencies for the substitution statements use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The checked carry statements report no axioms. The carry module checks Boolean identities and their propagation, leaving the formal degree accounting to the proof of Lemma~\ref{lem:exchange}. The graph family, the asymptotic lower bound, the full proof compiler and the affine-cover bounds are outside these formalizations.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{4pt plus 1pt minus 1pt}
+
+\bibitem{AR}
+Per Austrin and Kilian Risse.
+Perfect matching in random graphs is as hard as Tseitin.
+\emph{TheoretiCS}, 1, article 2, 1--47, 2022.
+\doi{10.46298/theoretics.22.2}.
+
+\bibitem{BR}
+Paul Beame and S{\o}ren Riis.
+\href{https://homes.cs.washington.edu/~beame/papers/riis.pdf}{More on the relative strength of counting principles}.
+In \emph{Proof Complexity and Feasible Arithmetics}, volume 39 of \emph{DIMACS Series in Discrete Mathematics and Theoretical Computer Science}, pages 13--35, 1998.
+
+\bibitem{Benes}
+V.~E. Bene\v{s}.
+Optimal rearrangeable multistage connecting networks.
+\emph{Bell System Technical Journal}, 43(4):1641--1656, 1964.
+\doi{10.1002/j.1538-7305.1964.tb04103.x}.
+
+\bibitem{BN}
+Ari Biswas and Rajko Nenadov.
+Refuting perfect matchings in spectral expanders is hard.
+\emph{SIAM Journal on Discrete Mathematics}, 40(2):905--918, 2026. \doi{10.1137/25M1767200}.
+\href{https://arxiv.org/abs/2506.07700v2}{arXiv:2506.07700v2}.
+
+\bibitem{Buss}
+Samuel R. Buss.
+Polynomial size proofs of the propositional pigeonhole principle.
+\emph{Journal of Symbolic Logic}, 52(4):916--927, 1987.
+\doi{10.2307/2273826}.
+
+\bibitem{BGIP}
+S. R. Buss, D. Grigoriev, R. Impagliazzo and T. Pitassi.
+\href{https://doi.org/10.1006/jcss.2000.1726}{Linear gaps between degrees for the polynomial calculus modulo distinct primes}.
+\emph{Journal of Computer and System Sciences}, 62(2):267--289, 2001.
+
+\bibitem{CP}
+A. Chistopolskaya and V. V. Podolskii.
+\href{https://arxiv.org/abs/1810.08668v2}{Parity decision tree complexity is greater than granularity}.
+Preprint, 2018. Lemma~5 credits A. S. Kulikov.
+
+\bibitem{CEI}
+Matthew Clegg, Jeffery Edmonds, and Russell Impagliazzo.
+Using the Groebner basis algorithm to find proofs of unsatisfiability.
+In \emph{Proceedings of the 28th Annual ACM Symposium on Theory of Computing}, pages 174--183, 1996.
+\doi{10.1145/237814.237860}.
+
+\bibitem{dRNRS}
+Susanna F. de Rezende, Jakob Nordstr\"om, Kilian Risse, and Dmitry Sokolov.
+Exponential resolution lower bounds for weak pigeonhole principle and perfect matching formulas over sparse graphs.
+In \emph{35th Computational Complexity Conference}, volume 169 of \emph{LIPIcs}, pages 28:1--28:24, 2020.
+\doi{10.4230/LIPIcs.CCC.2020.28}.
+
+\bibitem{DPS}
+R. Duan, S. Pettie and H.-H. Su.
+\href{https://arxiv.org/abs/1112.0790v1}{Scaling algorithms for approximate and exact maximum weight matching}.
+Preprint, 2011.
+
+\bibitem{Edmonds}
+Jack Edmonds.
+Paths, trees, and flowers.
+\emph{Canadian Journal of Mathematics}, 17:449--467, 1965.
+\doi{10.4153/CJM-1965-045-4}.
+
+\bibitem{GKT}
+Nicola Galesi, Leszek A. Ko{\l}odziejczyk and Neil Thapen.
+Polynomial calculus space and resolution width.
+\emph{Theory of Computing}, 21, article 6, 1--29, 2025.
+\doi{10.4086/toc.2025.v021a006}.
+
+\bibitem{GGRT}
+Michal Garl\'ik, Svyatoslav Gryaznov, Hanlin Ren and Iddo Tzameret.
+The weak rank principle: Lower bounds and applications.
+In \emph{Proceedings of the 58th Annual ACM Symposium on Theory of Computing}, pages 138--149, 2026.
+\doi{10.1145/3798129.3800735}.
+\href{https://arxiv.org/abs/2608.08760v1}{Full version, arXiv:2608.08760v1}.
+
+\bibitem{EG}
+Michel X. Goemans.
+Edmonds--Gallai decomposition.
+Lecture 3, MIT 18.438, Advanced Combinatorial Optimization, September 17, 2009.
+Notes by Aleksander M\k{a}dry.
+\href{https://math.mit.edu/~goemans/18438F09/lec3.pdf}{Lecture notes}.
+
+\bibitem{HP}
+S. Har-Peled.
+\href{https://sarielhp.org/teach/10/a_rand_alg/lec/20_expanders_III.pdf}{Expanders III --- The zig zag product}.
+Lecture notes, Chapter 20, 2013.
+
+\bibitem{IMP}
+Russell Impagliazzo, Sasank Mouli, and Toniann Pitassi.
+Lower bounds for polynomial calculus with extension variables over finite fields.
+In \emph{38th Computational Complexity Conference}, volume 264 of \emph{LIPIcs}, pages 7:1--7:24, 2023.
+\doi{10.4230/LIPIcs.CCC.2023.7}.
+
+\bibitem{IPS}
+Russell Impagliazzo, Pavel Pudl\'ak, and Ji\v{r}\'i Sgall.
+Lower bounds for the polynomial calculus and the Gr\"obner basis algorithm.
+\emph{Computational Complexity}, 8(2):127--144, 1999.
+\doi{10.1007/s000370050024}.
+
+\bibitem{IR}
+Dmitry Itsykson and Artur Riazanov.
+Proof complexity of natural formulas via communication arguments.
+In \emph{36th Computational Complexity Conference}, volume 200 of \emph{LIPIcs}, pages 3:1--3:34, 2021.
+\doi{10.4230/LIPIcs.CCC.2021.3}.
+
+\bibitem{KLS}
+A. Krapivin, J. Li and E. Shi.
+\href{https://eprint.iacr.org/2026/2758}{Fine-grained proof complexity for elementary arithmetic in Extended Frege}.
+Cryptology ePrint Archive, Paper 2026/2758, 2026.
+
+\bibitem{Lindheim}
+Bj\"orn Lindheim.
+Polynomial calculus degree of the onto functional pigeonhole principle when the characteristic divides the surplus.
+Preprint, version 1, November 9, 2026.
+\doi{10.5281/zenodo.24085724}.
+
+\bibitem{Project}
+Alexander McNamara and contributors.
+\emph{Agentic Investigation of P vs NP}. Research notes, software and formal proof sources, December 2026. Revision
+\href{https://github.com/amcnamara/research-p-vs-np/tree/ac405a0a7925d9a7919975c4bf2d8479a496f5e4}{\texttt{ac405a0a7925d9a7919975c4bf2d8479a496f5e4}}.
+Original project material licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Appendix~\ref{sec:verification} identifies the source arguments adapted here.
+
+\bibitem{MN}
+Mladen Mik\v{s}a and Jakob Nordstr\"om.
+A generalized method for proving polynomial calculus degree lower bounds.
+\emph{Journal of the ACM}, 71(6), article 37, 1--43, 2024.
+\doi{10.1145/3675668}.
+
+\bibitem{MS}
+M. Mucha and P. Sankowski.
+\href{https://doi.org/10.1007/s00453-005-1187-5}{Maximum matchings in planar graphs via Gaussian elimination}.
+\emph{Algorithmica}, 45:3--20, 2006.
+
+\bibitem{Petersen}
+Julius Petersen.
+Die Theorie der regul\"aren graphs.
+\emph{Acta Mathematica}, 15:193--220, 1891.
+\doi{10.1007/BF02392606}.
+
+\bibitem{Raz}
+Alexander A. Razborov.
+\href{https://people.cs.uchicago.edu/~razborov/files/matching.pdf}{Resolution lower bounds for perfect matching principles}.
+\emph{Journal of Computer and System Sciences}, 69(1):3--27, 2004.
+
+\bibitem{Riis}
+S\o ren Riis.
+Degree profiles of uniform polynomial consequences: Linear lower bounds for Nullstellensatz and polynomial calculus.
+Preprint, version 1, 2026.
+\href{https://arxiv.org/abs/2611.07280v1}{arXiv:2611.07280v1}.
+
+\bibitem{Tutte}
+W.~T. Tutte.
+The factorization of linear graphs.
+\emph{Journal of the London Mathematical Society}, s1-22(2):107--111, 1947.
+\doi{10.1112/jlms/s1-22.2.107}.
+
+\bibitem{VV}
+Leslie G. Valiant and Vijay V. Vazirani.
+NP is as easy as detecting unique solutions.
+\emph{Theoretical Computer Science}, 47:85--93, 1986.
+\doi{10.1016/0304-3975(86)90135-0}.
+
+\bibitem{ZS}
+Zhiqiang Zhang and Yaoyun Shi.
+On the parity complexity measures of Boolean functions.
+\emph{Theoretical Computer Science}, 411:2612--2618, 2010.
+\doi{10.1016/j.tcs.2010.03.027}.
+\end{thebibliography}
+\end{document}
