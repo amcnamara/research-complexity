@@ -52,6 +52,8 @@ def blobs(specs):
 def section(path):
     p = PurePosixPath(path)
     area = p.parts[0]
+    if p.parent == PurePosixPath("metrics/decision-comparison"):
+        return {".md": SECTIONS[0], ".lean": SECTIONS[3], ".py": SECTIONS[4]}.get(p.suffix)
     if (area in {"branches", "research", "archive"} and p.suffix == ".md") or path == "INVESTIGATION.md":
         return SECTIONS[0]
     if p.suffix == ".lean" and (area in {"lean", "PhysicalPnp", "scripts", "experiments"} or len(p.parts) == 1):
