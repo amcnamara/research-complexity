@@ -152,3 +152,14 @@ A global parity constraint is another caution. Conditioning a uniform binary str
 This is a sufficiency test for an obstruction to one complex amplitude. It does not preclude efficient generation with locally discarded flags. The source itself uses two classical states. The proof gives no explicit lower growth rate of the approximate width as a function of $N$. The exponential decay in (1) is of the possible overlap at **fixed width**, with nonuniform constants. For exact representation the single-block length in (3) is explicit.
 
 The source is consistent and time dependent. Input order matters for the simple upper bound. The lower bound covers all orders and also any model permitting contraction to a bounded-bond scalar open train with constant overhead at fixed width. No inference about an unbounded external random mixture of such trains is intended. The comparisons rely on [the exact rank definitions and approximation question](https://arxiv.org/pdf/1907.03741v2#page=7), together with the elementary steps above. No assumption about the validity of the earlier geometric candidate or about current priority enters the proof.
+
+### Reproducible controls
+
+[Lean](j20-rank-born-tv.lean) proves the rank-tree selection from its monotonicity and bounds, existence of an equal-dimension step, linear extension from a spanning set, and the contradiction in (6)–(7) for two bijections with the transported positivity and readout identities. The matrix constructions establishing these hypotheses, compactness, affinity bounds and schedule analysis are hand proofs. Lean 4.19.0, Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` and trust zero with warnings as errors report only `propext`, `Classical.choice` and `Quot.sound`.
+
+[Python](j20-rank-born-tv.py) checks 1,020 dyadic probability cells, 127 readout and failed classical inverse controls, 456 exact image-rank tests including singular separators and 64 norm-preserving products. For two three-site copies it checks all 720 permutations, 72 disjoint and 648 crossing. The crossing test uses the maximum split norm as an upper bound, since distinct splits can give different norms. The singular-value and 100 singular-future calculations are numerical controls. None searches over all phases.
+
+```sh
+python3.13 -B metrics/information-dec20b/j20-rank-born-tv.py
+(cd lean && LEAN_PATH="$(find "$HOME/Workspace/math/.lake/packages" -type d -path '*/.lake/build/lib/lean' -prune | paste -sd: -)" ~/.elan/bin/lean --trust=0 -DwarningAsError=true ../metrics/information-dec20b/j20-rank-born-tv.lean)
+```
