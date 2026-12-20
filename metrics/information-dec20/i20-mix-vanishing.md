@@ -121,3 +121,7 @@ If $`\Delta>1/1000`$, use the [archived envelope construction](../../branches/pa
 ## Scope
 
 The agreement proof at zero tilt alone permits an additive error of order $`\sqrt n`$ under a constant posterior divergence, obscuring the critical coefficient. Centering the two-copy identity at the tilted product removes this loss. Formula (2) holds for arbitrary mixtures including limits by continuity whenever the final proposal has full support. The upper construction uses only components that factor by triple. A sharper count inside the remaining transition interval would require an upper construction avoiding the list size proportional to $k$ or a converse beyond the fractional moment bound.
+
+## Formal coverage
+
+[MatchedSigns](i20-mix-vanishing.lean) checks the common-sign residual identity after substitution of its conditional mean, the weighted shift estimate given the residual and binary entropy inputs, and the constants in (4) given the preceding charge. The probability constructions, entropy and conditional mean premises, integration and list construction remain handwritten. Lean 4.19.0 with prebuilt Mathlib at `c44e0c8ee63ca166450922a373c7409c5d26b00b` reported only `propext`, `Classical.choice` and `Quot.sound` for all three declarations. Replay with `lake env lean --trust=0 -DwarningAsError=true` and the absolute file path in that environment.
