@@ -78,3 +78,67 @@ This construction uses neither the [global positivity hypothesis](i20-rank-minim
 python3.13 -B metrics/information-dec20/i20-rank-binary.py
 (cd lean && LEAN_PATH="$(find "$HOME/Workspace/math/.lake/packages" -type d -path '*/.lake/build/lib/lean' -prune | paste -sd: -)" ~/.elan/bin/lean --trust=0 -DwarningAsError=true ../metrics/information-dec20/i20-rank-binary.lean)
 ```
+
+## Parking record for the invertible case
+
+Status at the general-compatibility redirect · 08:23 UTC. The theorem above was published at `8362987d5`. The following tests concern possible counterexamples and leave the binary question open.
+
+### An extension test at many positions
+
+One useful feature of [the joint interpolation argument](i20-rank-two.md#a-missing-parameter-must-admit-a-positive-lift) is that it needs no identity letter. Suppose one unscaled letter is $`A=\mathrm{diag}(R,-1,1/R)`$ with $`R\gt1`$. At a good cut, suppose signed prefix sums prepare the same target triple $`X=(x,y,z)`$ with $`xyz\ne0`$, and their competitor sums are PSD. These are joint sums with identical coefficients on both sides. A fixed positive letter normalization can be undone on both sides.
+
+At cut $t$ take samples $`A^{2l}X`$ for $`0\le l\le m`$ whenever the earlier cut $`t-2l`$ is good. Their competitor images are PSD by positive updates. Write $`J=\mathrm{diag}(1,-1,1)`$. Except at most $`M=5^{3d^2+7}`$ times among gaps with **both** bounding samples present, a signed sum can prepare
+
+```math
+J A^{2l+1}X=(R^{2l+1}x,y,R^{-2l-1}z)
+```
+
+with competitor sum PSD and absolute coefficient sum at most $`d^2+3`$ on the sample list. Indeed the parent equations apply after rescaling the three coordinates. If more than $M$ gaps failed, use the failed parameter hyperplanes in the same minimum count. Every resulting slab still contains at least one sample.
+
+If all required earlier cuts lie in an interval with $b$ bad cuts, across $W$ consecutive choices of $t$ there are at most $`MW+2mb`$ failed pairs, including missing endpoints. Thus **one common** odd index works at all but $`MW/m+2b`$ choices of $t$. Appending a fixed word preserves the joint property, with positions shifted by its length. This transfers a finite list of forced tests across varying instruments. It does not by itself give a negative probability.
+
+### Two unsuccessful return maps
+
+Use $`D(t)=\mathrm{diag}(t,1,1/t)`$, $`t\gt0`$. For $`0\lt a\lt1`$ consider $`F(x,y,z)=(z,ay+bz,x-2by+hz)`$ with $`b=1-a^2`$ and $`h=2ab`$. A dilation and a shifted reflection would generate products proportional to $`FD(t)`$ at arbitrarily large $t$. Its characteristic polynomial is
+
+```math
+p(\lambda)=\lambda^3-(a+h/t)\lambda^2+
+((ah+2b^2)/t-1)\lambda+a.
+```
+
+The three roots approach $`-1,a,1`$. At $`a+h/t`$ the value is $`(ah+2b^2)h/t^2\gt0`$, with limiting derivative $`a^2-1\lt0`$. Thus the middle root is larger than the trace. The negative root strictly dominates in modulus, impossible for a letter product preserving a proper cone. In a minimal representation some prefix and suffix pair would expose a nonzero coefficient of its alternating leading term.
+
+A second attempt used the sign-flipping $A$ above and $`F(x,y,z)=(z,-ay+z,x-2y+4z)`$ with $`a=4/5`$. Conjugating $`F D(t)`$ by long positive powers of $A$ on **both** sides, with the forced $J$ on the input, gives a limit $`L D(t)`$ for $`L(x,y,z)=(z,ay,x)`$. But $`F D(t)L D(t)=FL`$ fixes $x$ and gives $`y'=x-a^2y`$, $`z'=z-2ay+4x`$. The mean drift is positive at $`x\gt0`$. The hoped-for contradiction from the opposite sign of the recurrence fails. Parameter sweeps have no role in either exclusion.
+
+### A different candidate to reopen only on a general extension test
+
+A possible source of a stronger compatibility obstruction would be a bounded representation with two-dimensional limiting images along aperiodic words. Here is an unfinished construction, **not a witness**. Try two invertible matrices $`X_0,X_1`$ and set $`X_{n+1}=X_{n-1}X_n`$, so the long words follow Fibonacci concatenation. Write the Schur blocks as
+
+```math
+X_n=\begin{pmatrix}G_n&G_n u_n\\ v_n G_n&v_nG_nu_n+e_n\end{pmatrix}
+```
+
+with $`G_n`$ invertible of size two, $`u_n`$ a column, $`v_n`$ a row. With $`H=I+u_{n-1}v_n`$, block multiplication and the determinant give, when invertible,
+
+```math
+\begin{aligned}
+G_{n+1}&=G_{n-1}H G_n,\\[0pt]
+u_{n+1}&=u_n+e_n G_n^{-1} H^{-1}u_{n-1},\\[0pt]
+v_{n+1}&=v_{n-1}+e_{n-1}v_n H^{-1}G_{n-1}^{-1},\\[0pt]
+e_{n+1}&=e_n e_{n-1}/(1+v_n u_{n-1}).
+\end{aligned}
+```
+
+Try to tune $`u_\infty=0`$ and $`G_n`$ close to $`\mathrm{diag}(1,g_n)`$, with $`g_n`$ repeating $`-1,-1,1`$ and $`e_n`$ having sign $`g_n`$. This sign choice allows the two coordinates of $`u_n`$ to alternate differently. Without it a common invariant line appears likely. Aim for two parity limits of $`v_n`$ and a small transverse contraction from $`u_n(v_n-v_{n+1})`$ when two lower-level tiles repeat. A word over levels $`n,n+1`$ avoiding repeats of the lower level groups into levels $`n+1,n+2`$ up to a possible initial lower-level tile in time order. A successful invariant-cone estimate would need all higher-level errors smaller than the contraction at each repeat, separately controlling the starts of runs.
+
+The intended obstruction is exact boundary transport along such words. From arbitrarily long exact bounded competitors, compactness would allow taking a shift-invariant law on bi-infinite sequences of instruments and unconditioned states, by averaging the origin away from the ends. At each cut the PSD states giving future laws in the target linear span project to a convex semialgebraic set of bounded complexity. One would need to prove that two-dimensional images persisting along the aperiodic paths force equality on the corresponding intervals at successive cuts, then that swapping adjacent letters in paths with the same length forces incompatible symmetries of the boundary arcs. Neither the tuning, global cone bounds, transport rigidity nor a resulting fixed-TV gap is established. The published singular-letter reduction remains the verified scope of this note.
+
+A separate sign variant also has an explicit larger invariant cone. For $`0\lt a\lt1`$, $`h=2a/(1-a^2)`$, take $`(x,y,z)\mapsto(z,z-ay,x+2y+hz)`$. Write $`y=p-n`$ with $`p,n\ge0`$ and require $`x,z\ge0`$, $`xz\ge ap^2+n^2/a`$. Set $`p'=z+an`$, $`n'=ap`$. Then
+
+```math
+x'z'-a(p')^2-(n')^2/a
+=xz-ap^2-n^2/a+2pz+
+(1/a-a^3)\left(n-\frac{a z}{1-a^2}\right)^2.
+```
+
+This proves invariance, including $`z=0`$ where $`p=n=0`$. Positive dilations preserve the same lifted cone. This identity alone does not assert a normalized quantum realization.
