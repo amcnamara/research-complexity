@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+Use the [12:00 UTC audit](metrics/information-dec20/README.md#1200-utc--when-the-error-tolerance-changes-the-price) to distinguish simultaneous success on conflicting input laws from success within a single empirical type. Test when a short early message can select a protocol. For learning, separate estimating a particular overlap from generating an accurate law. For mixtures, track the interaction cap and existence of a finite local completion separately. Continue the sign investigation against unrestricted competitors.
+
+### Earlier assessment at 11:00 UTC
+
 Use the [11:00 UTC audit](metrics/information-dec20/README.md#1100-utc--four-hour-comparison) to distinguish memory existence, learning from classical samples and error accumulation. Test the measured output of an entire instrument sequence before ruling out efficient simulation. Keep observation timing and the first answer fixed in comparisons of reusable encoders. For graph mixtures separate coefficient caps from edge availability. Preserve the conditional sign investigation for dependent targets.
 
 ### Earlier assessment at 10:00 UTC

@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+The [12:00 UTC audit](metrics/information-dec20/README.md#1200-utc--when-the-error-tolerance-changes-the-price) leaves three tests. Can original-trajectory resampling give polynomial learning time at exact logarithmic nonnegative rank? Can several incompatible input laws separate majority overlap from vanishing error even when each pair can be served together? Does logarithmic Gram cost characterize polynomial mixture count on arbitrary pair graphs? The one-message decoder defect, unbounded-rank payoff tests and sign drift without additional restrictions also remain open.
+
+### Earlier assessment at 11:00 UTC
+
 The [11:00 UTC audit](metrics/information-dec20/README.md#1100-utc--four-hour-comparison) leaves three immediate tests. Can approximate logarithmic nonnegative fits yield error linear in the aggregate allowance? Can exact auxiliary output support and simultaneous count bounds always be recovered at operational coding rates? Does the graph criterion survive general nonfacial zeros? For dependent targets, sharp negative penalties still test whether sign stability alone forces exponential cost.
 
 ### Earlier assessment at 10:00 UTC

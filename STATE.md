@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+The [12:00 UTC audit](metrics/information-dec20/README.md#1200-utc--when-the-error-tolerance-changes-the-price) reviews through `0c991430b`. A [two-message simulation](metrics/information-dec20/i20-check-tolerance.md) can have limiting optimal overlap exactly one half. [One early bit](metrics/information-dec20/i20-supervisor-header.md) crosses that barrier in a follow-up calculation. A [classical conditional learner](metrics/information-dec20/i20-check-learnquantum.md) produces small rational quantum instruments. A [six-letter law](metrics/information-dec20/i20-check-blockcaps.md) rules out a fixed scalar price for arbitrary capped feature mixtures. Historical class obligations are unchanged.
+
+### Earlier assessment at 11:00 UTC
+
 The [11:00 UTC audit](metrics/information-dec20/README.md#1100-utc--four-hour-comparison) reviews through `0e68a4d27`. The [two-path construction](metrics/information-dec20/i20-rank-superlog.md) and [upper bound](metrics/information-dec20/i20-check-nonnegative.md) give a logarithmic threshold for nonnegative cut ranks at fixed whole-word error. [Independent review](metrics/information-dec20/i20-check-superlog.md) followed the pin. [Total traffic](metrics/information-dec20/i20-timing-total.md) can fall with a third message. [Finite positive blocks](metrics/information-dec20/i20-check-blockgram.md) admit subexponential mixtures precisely under a supported Gram condition for the full proper-factor model. Class obligations remain unchanged.
 
 ### Earlier assessment at 10:00 UTC

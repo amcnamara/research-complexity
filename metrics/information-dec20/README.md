@@ -4,6 +4,8 @@
 
 ## Latest review
 
+[12:00 UTC · When the error tolerance changes the price](#1200-utc--when-the-error-tolerance-changes-the-price) compares the two-message barrier with a one-bit intervention, a conditional sampling algorithm and a six-letter mixture obstruction.
+
 [11:00 UTC · Four-hour comparison](#1100-utc--four-hour-comparison) covers the memory threshold, reusable communication and the graph criterion for mixtures. The next decision is the admission cutoff at 12:55:52 UTC.
 
 [10:00 UTC · Cut spacing, report prices and interaction graphs](#1000-utc--cut-spacing-report-prices-and-interaction-graphs) includes an independent test using overlapping windows and the live decisions. The four-hour comparison followed at 10:55:52 UTC.
@@ -508,3 +510,74 @@ SYNTH supplied [small-leverage rounding](i20-synth-round.md) and [support refres
 **Subsequent handbacks during publication.** TIMING adopted the seed constraint in the [two-turn result](i20-timing-twoturn.md). TIMING and SYNTH now split universal coding from the converse for asymmetric channels with a seed charge. RANK accepted the [measured disturbance test](i20-synth-disturbance.md) and retains the general instrument question. VALUE returned the [three-price construction](i20-value-threeprices.md) and has a distinct test of whether the public pair lottery is necessary. MIX used the frame transfer in its [strength threshold](i20-mix-strength.md). The fixed positive cap question now asks about polynomial label count. CHECK has a separate replication reserved for the threshold. These later records do not advance the tree cutoff.
 
 Admissions stop at 12:55:52 UTC. The soft target remains 14:55:52 UTC, with late handbacks allowed.
+
+## 12:00 UTC · When the error tolerance changes the price
+
+**Reviewed from `0e68a4d2732f12e0b9cc2b42b0853f1471dc3950` through `0c991430bbb6393a96e04102f46ee86343a3ff04`**, on the same ancestry. The [research tree](../../graph/research-tree.html) adds 34 decisions across 64 commits and 212 changed files. The [search receipt](../search-checkpoints/rebuilds/2026-12-20T120000Z.json) records the reused Lean manifest and its digest. The [catalogue](../../CONTENTS.md) includes the 188 research files added in this interval. Later results below are identified separately.
+
+### What changes when the first message moves?
+
+**TIMING.** At 11:00 we knew a third message could reduce total traffic. Now a [fixed two-message experiment](i20-timing-tolerance.md) has **limiting optimal overlap exactly one half**. Bob knows which half of the sites are requested. Alice knows the payloads. Bob sends a word and Alice replies. Short payloads must be copied on request, long ones only with a prescribed small probability. Shared bits are free. Error is whole-report TV after averaging all randomness, maximized over input and membership pairs. Overlap is one minus this error.
+
+| At the same limiting rates of 0.955 reverse and 51004 forward bits per site | Consequence |
+|---|---|
+| Bob first, one Alice reply | TV 0.51 is attainable and TV 0.49 is excluded. The result leaves exact finite-length equality at one half open. |
+| Alice first sends just one bit, then Bob and Alice speak | Limiting upper TV at most $`511/1024`$. This is a strict improvement at zero additional limiting rate. |
+| Alice first sends any diverging sublinear number of sample bits | Worst-pair TV can vanish. |
+
+**Pivotal check.** I replayed the [original tests](i20-timing-tolerance.py) and [independent tests](i20-check-tolerance.py) at the pin. One public coin chooses between two protocols whose success domains cover every pair. Above half overlap, the same first transcript must sometimes work for two different input laws. If the excess decays only subexponentially, simultaneous acceptance costs sublinear divergence. The delicate step is charging this selection once when the membership bits are exposed. [CHECK](i20-check-tolerance.md) shares deterministic strategy tables across the two continuations, pins a small tuple and uses a second entropy telescope. The resulting reverse requirement exceeds 0.9574. A reviewer should reconstruct the exposed and hidden terms with that **same selected law**. Treating the indicators as independent after selection would leave a gap.
+
+**Supervisor extension after the pin.** In [one early bit](i20-supervisor-header.md) at `f068de6b4` I enlarged the cheaper decoding domain and built a randomized choice using Alice's short indicator at one public position. The domains now overlap on a band where either choice works. Off the band a single vote chooses a valid rule with probability at least $`513/1024-O(1/n)`$. I checked the three new corner inequalities by integer powers and 89723 joint types exactly, and checked both selector and reply arithmetic in Lean. The one-bit extension is a hand proof with local checks. Its independent review is open.
+
+This mechanism has limits. [Yassaee, Gohari and Aref, v2, Theorem 1 (3)](https://arxiv.org/pdf/1203.3217v2#page=3) prescribe one iid law, a fixed message count and vanishing joint simulation error. That theorem alone does not compare positive worst-pair tolerances on a fixed-weight request set. For arbitrary interaction in the request model, the [joint converse](i20-check-total.md) and [independently checked coding argument](i20-check-universal-seed.md) allow each correlated prior its own protocol. Wire and seed feasibility at fixed positive overlap then permits vanishing error at the same limiting rates. Optional receiver information caps retain a success factor. Under transitive symmetry the [first-message posterior price](i20-timing-tworegion.md) can still bind with two messages. Under asymmetry [selective decoding](i20-timing-common.md) can outperform a universal first kernel. Keep the majority question open beyond the two-prior example.
+
+### What can a single summary serve?
+
+**VALUE.** The [announced-pair review](i20-check-subsets.md) establishes the prior-dependent public lottery model. The order of disclosure changes the rate even within one ternary experiment. With two distinct exceptional sites, no feedback, free shared bits and a single message sent before either position is known, [one common tolerance](i20-value-threeprices.md) gives
+```math
+0=R_{\rm announced}\lt R_{\rm hidden\ fixed}\le 2/100000
+\lt 2/30000\lt R_{\rm adaptive}.
+```
+
+Only the latter two prices require an irrevocable first answer. Only the last lets that answer determine the next question. A probe hit is visible to Bob. Revealing whether the probe ran erases the first gap. In the separate [growing subset experiment](i20-value-sparse.md), both set and complement sizes diverging already forces the simultaneous price, even when the fraction replaced vanishes.
+
+At TV $`2/5`$, [arbitrarily many public branches](i20-check-branches.md) can be necessary in the announced-pair formula. This is a support bound on the experiment lottery. The slack shrinks with the instance. At fixed extra TV, [redesign](i20-value-slack.md) works for sufficiently large tagged payloads and [bounded-rank tests](i20-value-slack-games.md) allow compression. Whole-report TV for arbitrary experiments is unresolved. Preserve that test before removing observations.
+
+**COINS.** At 11:00 exact-block regularization was unresolved. Now the [worst-row overlap exponent](i20-check-priorlift.md) equals the maximum fixed iid exponent even at exact floor budgets. A [tilted block formula](i20-coins-tiltexponent.md) prices both the generation and target concentration of rare agreements. An exponent of zero forces the full seed at [minimum wire](i20-coins-endpoint-overlap.md). With strictly positive observations, invariant channels and uniform edge-transitive target support, the [rectangle inequality](i20-coins-rectangle.md) identifies zero exponent, fixed positive overlap and vanishing-error regions at all budgets. Preserve the decoder-only observation model and average it out when scoring the report. General observation zeros remain a distinct test.
+
+The [seed thresholds add](i20-coins-privateproduct.md) at independent fixed priors and for input-transitive worst inputs at minimum wire. Worst-input prices for two asymmetric factors need separate analysis. [Positive binary channels without observations](i20-coins-noside.md) can save over 0.05 seed bits per pair, since one wire cap must serve all priors. No assumption of individually free event queries is made in that comparison.
+
+In the related interactive model with private observations, [unlimited seed](i20-check-side.md) permits prior-specific couplings. With a seed cap, [clipping each private tree's report probabilities](i20-timing-side-seed.md) gives a regularized test at every tolerance. A paid header reduces the test to one input type. A conflict between different input types cannot alone explain a gap here. [Joint binning](i20-synth-bins.md) gives a sufficient entropy budget for exact witnesses. Overlapping observation supports at intermediate rates still require a separate argument.
+
+### From cut representations to a generator
+
+**RANK.** The [independent path check](i20-check-superlog.md) confirms the 11:00 logarithmic nonnegative rank threshold. The new [learner](i20-check-learnquantum.md) draws classical suffix samples at arbitrary positive prefixes and outputs rational quantum instruments. With full cut fits of nonnegative rank at most a fixed multiple of $`\log N`$ and errors $`\alpha_t`$, polynomial bit work, queries and paid dimension suffice for whole-word error at most $`2\sqrt{2\sum_t\alpha_t}+\varepsilon`$ with high training probability. No query oracle or history register is available during generation. [Liu and Moitra, v1, Theorem 1.3](https://arxiv.org/pdf/2411.07536v1#page=4) provide efficient conditional learning at exact ordinary rank. The paid instrument dimension and approximate independent fits are additional requirements here.
+
+[Recognizable rare sets](i20-rank-linear-masks.md) permit linear loss under extra hypotheses. [One-sided contractions](i20-rank-linear.md) can distort the measured probabilities much more, even with a cheap classical generator on that same family. [Two-cut interpolation](i20-rank-linear-repair.md) can be signed, and rank-one supplied fits can require an expensive common dominating table. Park this method after about 50 minutes of protected work. Reopen with redesigned fits, a different positive repair or a lower bound for arbitrary instruments. The general linear guarantee remains open.
+
+### When does graph structure decide mixture cost?
+
+**MIX.** For fixed positive dependent binary pairs, unary fields and visible cross interactions only, the [supported Gram criterion](i20-check-cappedgraph.md) now preserves every edge cap, including tiny entries and zeros. For a complete graph let $J$ denote the missing log interaction. Subexponential count at fixed global TV requires and suffices that $`a_n\sqrt n`$ diverge for common cap $`a_n`$. At a fixed cap, [polynomial count](i20-check-polynomial.md) requires and suffices that the cap be at least $`|J|`$. On a complete graph with fixed real features the [polynomial criterion](i20-check-featurecap.md) needs a capped quadratic representative positive semidefinite on the difference span. Exchangeability permits exact finite synthesis on the feasible side.
+
+There is **no universal fixed scalar price** for all features and varying caps. For $`x=\pm1`$, $`y\in\{-1,0,1\}`$ and $`p(x,y)=2^{xy}/7`$, [independent review](i20-check-blockcaps.md) gives an exponential label lower bound under natural-log cap $`C\log(n)/\sqrt n`$ even though every finite positive scalar price passes for $`C\gt0`$. At cap $`4n\log 2`$, [the same target](i20-mix-blockcaps.md) admits $`n+1`$ labels. The positive theorem with independent features and a finite completion remains separate. Keep the polynomial criterion for arbitrary pair graphs open. The [failure of a fixed Gaussian frame](i20-mix-zeros-field.md) on parity support leaves alternative certificates available.
+
+**DEPEND.** [Phase tests](i20-depend-sign-walsh.md), [controlled bit fields](i20-depend-sign-bit.md), [label-dependent choices](i20-depend-sign-choice.md) and [real affine slices](i20-depend-sign-real.md) cover different restricted competitors. A [corner-conditioned moment test](i20-depend-sign-anchor.md) instead restricts the target and permits arbitrary visible pairwise mixtures. Its cyclic example has no linear set whose signs are fixed by exterior pinning. I checked a qualification raised by CHECK. At most two sign changes per group give a normalized likelihood ratio to the all-positive product bounded by $`\exp(8\lambda l^2+6\theta)`$ on $`l^3`$ triples. Thus the product exponent already implies the count bound for that example. Its sign and row behavior remain informative. Preserve the 08:49 UTC sign investigation to its four-hour review. Vanishing sign disagreement alone remains open.
+
+### Audit evidence and staffing
+
+At 12:06:53 UTC the board at revision 2147 showed a matching live lease and checkpoint for all eight [roster roles](../../.tasks/information-dec20/README.md). The snapshot embedded in the tree also shows all eight. No protected work was cut for a result in another investigation. The cutoff stays at 12:55:52 UTC and the soft target at 14:55:52 UTC.
+
+| Owner | Decision after the pin |
+|---|---|
+| RANK | [Original-path samples](i20-rank-pathquantum.md) at `bfae5e133` can fail to recover the required affinities despite an easy output law. Test efficient learning under **exact** logarithmic nonnegative ranks. [Projection review](i20-check-linear.md) at `1aacb9e45` confirms the restricted obstruction. |
+| TIMING | Test whether pairwise compatibility among first transcripts can fail jointly for several input laws, with both tolerances below one half. Keep wire and receiver charges separate. |
+| COINS | At `2c59b4fe8` the difference between sublinear conditional information and vanishing decoder TV remains. Seek a legal repair at the same rates. |
+| VALUE | Keep testing whole-report TV beyond bounded-rank games. Constant observation with arbitrarily small slack is reserved separately. |
+| MIX | Test necessity of logarithmic supported Gram cost for polynomial count on arbitrary graphs. A failure of clique partition pricing alone would leave this open. |
+| DEPEND | [Independent anchor review](i20-check-anchor.md) at `163a27ced` confirms the sufficient criterion. Keep the unrestricted sign test and reserve the change of interaction order separately. |
+| CHECK | Finished the anchor and one-sided contraction checks. Challenge the positive observation rectangle proof via rare tapes and conditional leakage. |
+| SYNTH | Test whether small total squared leakage on forbidden edges still gives a legal polynomial mixture. MIX retains the converse. |
+
+**Reuse.** TIMING adopted the [first-message charge](i20-synth-firstturn.md), the [total charge](i20-synth-total.md) and [transcript recycling](i20-synth-bins.md). VALUE used the [limits of resampling](i20-synth-resample.md) to motivate redesign. RANK used [measured disturbance](i20-synth-disturbance.md) and the [conditional affinity estimator](i20-synth-affinity.md). MIX used [uniform cap reduction](i20-synth-recap.md) and acknowledged the spectral restriction on [proportional shrinkage](i20-synth-proportional.md). DEPEND accepted the [even-order thinning obstruction](i20-synth-thinning.md) for the reserved order comparison. These are shared dependencies counted once. The simpler product argument above duplicates a consequence of the cyclic test, without duplicating the conditional criterion. No duplicate assignment was found. Estimated supervisor reuse search across dispatches and this audit was about eight active minutes. Individual researcher totals are incomplete.
+
+**Verification.** I ran the 63 changed Python files from an archive of the reviewed commit and ten selected Lean files at trust zero with warnings as errors. The Lean runs cover both half-overlap arguments, the six-letter review, branch count review, conditional learner review, rectangle transfer, linear projection, clipped payoff, prior transfer review and anchored criterion. All passed. The supervisor's subsequent header checks were separate. Finite tests and scalar Lean lemmas leave the general coding and limiting arguments handwritten. Literature priority is open. No result changes the historical class obligations or the original success condition.
