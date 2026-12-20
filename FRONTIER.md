@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+The [09:00 UTC audit](metrics/information-dec20/README.md#0900-utc--three-general-questions) leaves three decision points. Can a learner recover the offline memory bound when approximate fits are hidden? Which restricted lists still force full communication, and which bounded-seed rates require coding several sites together? Does exponential mixture growth persist when one list in a marginal identity leaves support or when only contrast signs survive resampling?
+
+### At the change in priorities
+
 The [current questions](PROGRAM.md#priorities-for-the-remaining-sprint) supersede the 08:00 follow-ups. Which compatibility constraint separates efficiently realizable processes from the [rank-two obstruction](metrics/information-dec20/i20-check-two.md)? Can one operational cost predict both a coding rate and the penalty for committing before a question? Which local incompatibilities force a growing approximation cost when blocks interact?
 
 ### Earlier assessment at 08:00 UTC

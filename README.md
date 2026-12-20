@@ -8,6 +8,8 @@ The [remaining sprint](PROGRAM.md#priorities-for-the-remaining-sprint) pursues t
 - What does it cost to turn answers tailored to a known question into information that can be reused?
 - Which higher-order interactions force simpler models to use many components even for approximate sampling?
 
+The [09:00 UTC audit](metrics/information-dec20/README.md#0900-utc--three-general-questions) links a constructive memory bound from separate fits, the communication threshold for growing question lists, and exponential mixture lower bounds for higher-order interactions.
+
 Explore the [research dashboard](https://amcnamara.github.io/research-p-vs-np/) to follow research decisions, results, and their supporting evidence. If you're navigating GitHub's file viewer some very long files exceed the preview limit and are further broken down [here](graph/math/README.md).
 
 Query the [research graph](graph/knowledge/README.md) by hypothesis, resource budget, accessible information, proof status or source. It links project records with public Lean declarations and literature.

@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+The [09:00 UTC audit](metrics/information-dec20/README.md#0900-utc--three-general-questions) covers evidence through `7f2cbb385`. Fixed ordinary cut rank admits [polynomial paid memory](metrics/information-dec20/i20-check-realization.md) with explicit error accumulation. For finite independent channels and a single advance message, [any diverging list depth](metrics/information-dec20/i20-timing-depth.md) recovers the common-report wire rate. [Positive repeated blocks](metrics/information-dec20/i20-check-order.md) have an all-order mixture dichotomy. [Adaptive selection](metrics/information-dec20/i20-check-adaptive.md) covers dependent targets with stable conditional rows. The two-site coding separation awaits independent review. Class obligations are unchanged.
+
+### Earlier assessment at 08:00 UTC
+
 The [08:00 UTC audit](metrics/information-dec20/README.md#0800-utc--three-outcomes) covers evidence through `cbbfd9b74`. Under exact advance-event simulation, the worst reusable overlap has [exponent one half](metrics/information-dec20/i20-check-value.md). [Four-letter report simulation](metrics/information-dec20/i20-check-private.md) has a sharp private rate. [Uniformly small prefix fits](metrics/information-dec20/i20-check-rank.md) can require unbounded sequential quantum memory at fixed error. [Fixed conditional signs](metrics/information-dec20/i20-check-orientation.md) give exponential separation with a positive atom floor. General dense mixture rates remain open. Class obligations are unchanged.
 
 ## Earlier windows · Historical record

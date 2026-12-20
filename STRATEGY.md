@@ -2,6 +2,8 @@
 
 ## December 20 UTC · The computational value of information
 
+Following the [09:00 UTC audit](metrics/information-dec20/README.md#0900-utc--three-general-questions), charge bad histories under the actual sampling law when learning transitions. For reusable answers, test the question schedule separately from the seed budget and score the requested marginal. For mixture lower bounds, separate loss of support from loss of stability under conditioning. Keep independent review on one falsifiable transfer at a time.
+
 Use the [remaining sprint priorities](PROGRAM.md#priorities-for-the-remaining-sprint) to select successors. Seek a checkable compatibility test, a common comparison between tailored answers and a reusable summary, and lower bounds across interaction orders and dependent laws. A refinement earns more time only if it decides a stated implication for a broader family.
 
 ### Earlier assessment at 08:00 UTC

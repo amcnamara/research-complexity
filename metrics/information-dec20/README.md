@@ -4,9 +4,11 @@
 
 ## Latest review
 
+[09:00 UTC · Three general questions](#0900-utc--three-general-questions) gives the reviewed bounds, an independent sampling proof and the remaining tests. The next four-hour comparison is due at 10:55:52 UTC.
+
 [08:23 UTC · Three general questions](#0823-utc--three-general-questions) records the redirect and the common experiment.
 
-[08:00 UTC · Three outcomes](#0800-utc--three-outcomes) covers the reusable overlap exponent, communication and memory bounds, and mixture rates. The next timed review is at 08:55:52 UTC.
+[08:00 UTC · Three outcomes](#0800-utc--three-outcomes) covers the reusable overlap exponent, communication and memory bounds, and mixture rates. The two-hour comparison followed at 08:55:52 UTC.
 
 ## Opening record
 
@@ -328,3 +330,61 @@ Here $`(B)_l`$ is the falling factorial. Sum over partitions of the slots. The c
 For the draft partition the difference of the required two halves multiplied by the new bit equals the full column minus its first half duplicated. Both terms belong to the next prefix span. Hence the halves share a cell and each positive-probability pair remains attainable. Conversely the duplicated first half plus any such allowed difference remains in the span. Using one common span across blocks, multilinearity gives cancellation even for a product taking its factors from different blocks.
 
 [Exact controls](i20-supervisor-slots.py) cover 320 three-probe tables on two bits times a ternary six-cycle, including all five partitions of three slots. In a separate six-cycle test, two unrestricted doublings followed by matching the signed one-site margins give 217 cells. The signed log sum divided by $`\log 2`$ equals each of $`\pm3`$ with probability $`7016/105705`$. Simply discarding unmatched pairs would retain only $`24685/1594323`$ of the original mass. The example tests the conditional-copy kernel with this explicit partition. It does not enumerate the full recursive construction. The proof requires a failed marginal identity entirely **inside** the support. Uniform parity with its opposing list outside the support remains a separate obstacle. CHECK will review the committed argument under `i20-check-shuffle`.
+
+## 09:00 UTC · Three general questions
+
+Reviewed `cbbfd9b74dbdec4ef57a21c8432075ebad8e07be` through `7f2cbb385c9c35066fab81626882c8be97bdbbb7`, 63 commits and 171 changed files. The [tree](../../graph/research-tree.html) retains the [change in priorities](#0823-utc--three-general-questions) and adds 22 linked decisions at this rebuild. The [dated receipt](../search-checkpoints/rebuilds/2026-12-20T090000Z.json) identifies the exact Lean search snapshot. Evidence below is frozen at the reviewed commit. Operations after that point are labeled separately.
+
+### From individual fits to one process
+
+At 08:00 even fixed real PSD rank two could require growing quantum memory. The independent [obstruction](i20-check-two.md) and [walk construction](i20-check-walk.md) preserve the distinction between arbitrary time-dependent instruments and exact homogeneous generation. The new [representative construction](i20-rank-realization-cost.md) gives a general upper bound. For a law on $N$ letters, suppose each full prefix versus suffix table has a nonnegative probability fit of ordinary rank at most $r$ with total variation error $`\alpha_t`$. Even inconsistent fits permit global TV at most $`4\sum_t\alpha_t+\varepsilon`$ using $`O_r((N/\varepsilon)^{(r-1)/2})`$ paid classical labels for fixed $`r\ge2`$. Exact fits reduce the exponent to $`(r-2)/2`$. A label records a representative history. Its selection accounts for later errors. The [independent check](i20-check-realization.md) makes the danger concrete. A rare history tied on the current fit can cause almost unit error if chosen without that charge.
+
+Keep three costs separate. [Search](i20-rank-search.md) compiles a valid rational linear presentation in polynomial bit time at fixed ordinary rank. For a unit-mass signed presentation with negative mass $`\mu`$, [repair](i20-rank-repair.md) conditions a signed generator on a positive terminal sign and achieves signed half absolute error at most $`\mu+\varepsilon`$. The [Choi and variation tests](i20-rank-realization.md) instead ask whether a given memory budget works. The [nested-space transfer](i20-synth-realization.md) allows a direct projected-mass test for supplied amplitudes. RANK accepted that comparison. Charging every persistent classical label matters when comparing with a strategy that already has compatible transitions and free classical memory. Efficient search over all alternative encodings at minimum dimension remains open.
+
+### From a known question to a reusable report
+
+The earlier tailored-event overlap exponent and private rates for individual examples did not determine the general conversion price. For finite channels, independent coordinates given each arbitrary input word, unlimited independent shared randomness and decoder-only observations, the [one-way rate](i20-coins-conversion.md) in bits per letter is
+
+```math
+R=\max_\pi\min_F I_\pi(X;F\mid Y).
+```
+
+Here $`Y\mid X=x\sim A_x`$. The encoder draws a random response map $F$ given $X$ alone, with $`F(Y)\mid X=x\sim B_x`$ for every state. Score the report marginal after averaging the observation and coins. The [one-way strong converse](i20-coins-strong-general.md) passed [independent reconstruction](i20-check-conversion.md). [VALUE](i20-value-conversion.md) separates latent scaling from preserving the actual observation. In the [tagged exclusion experiment](i20-coins-conversion-tagged.md) a reveal has probability one half, a blank has probability $`0\lt p\le1/2`$, and the remaining observation is a valid alternative. With $`d=\log_2(3/2)`$, knowing the observation at both ends costs $`pd`$ versus $`pd+(1/2-p)/2`$ for decoder-only knowledge. [Sublinear feedback](i20-value-feedback.md) cannot erase a fixed gap. The [two-message exponent](i20-value-overlap.md) assumes linearly independent observation rows and awaits independent review.
+
+**Pivotal change.** Send one fixed-length message before any questions and allow no updates. Require joint answer TV at most $`\varepsilon`$ for every word and every list, measured against a single target draw within that list. The decoder may use different rules across lists. At fixed depth, [announced and sequential questions](i20-timing-online.md) can have distinct costs. [Fair ternary erasure](i20-timing-fixed.md) admits a strict wire saving at every fixed positive error for fixed depth at least two. Yet [any diverging depth](i20-timing-depth.md) restores the full wire rate $R$ for $`0\lt\varepsilon\lt1`$. Worst-prior received information given observation and seed has rate $`(1-\varepsilon)R`$. Abandoning on an independent fraction of trials gives the latter saving while preserving the wire budget.
+
+**Independent sampling proof.** I checked the change of measure in (8) by averaging exponentials directly. Under the original product prior let $V$ record input, observation, seed and message. Before selecting a uniform independent $`\ell`$-subset $S$, define the bounded prices in bits
+
+```math
+d_i=D_2\!\left(P_0(X_i\mid T,X_{\lt i},Y^n)\,\Vert\,P_0(X_i\mid Y_i)\right)\in[0,L],
+\qquad \bar d=\frac1n\sum_i d_i .
+```
+
+Here $T$ denotes seed and message, and the subscript on divergence indicates logarithms to base two. Use only positive prior posterior entries in choosing $L$. Lift overlap of the selected input and answer laws to the full record and normalize once. Its mass $`\alpha\ge1-\varepsilon`$ gives $`Q\le P_0/\alpha`$, hence divergence at most $`a=\log_2(1/\alpha)`$ bits. Selection can now depend on $V$.
+
+At fixed $V$ the original exponential moment of the centered sum is the normalized elementary symmetric sum of order $`\ell`$ in $`w_i=\exp(\lambda(d_i-\bar d))`$. Replacing the largest and smallest weights by their mean keeps their sum and increases their product. All remaining coefficients are nonnegative. Repetition converges to equal weights since each step drops the squared deviation by half the squared range. Thus the moment is bounded by the mean weight raised to $`\ell`$. The natural log of the mean weight has value and derivative zero at the origin. Its second derivative is a tilted variance bounded by $`L^2/4`$. Average over $V$ first, then apply Jensen to the exponential divided by the likelihood ratio. For $`\lambda\gt0`$ this gives
+
+```math
+\mathbb E_Q\left[\frac1\ell\sum_{i\in S}d_i-\bar d\right]
+\le \frac{a\ln 2}{\lambda\ell}+\frac{\lambda L^2}{8}.
+```
+
+Optimizing gives $`L\sqrt{a\ln 2/(2\ell)}`$, including the zero case by continuity. The chain rule in (6) charges at most $a$ bits for changing the original input posteriors across all sites. Restricting that sum to the sample costs $`O(\sqrt{a/\ell})`$ in mean price. On all sites the changed mean costs at most $`(a+b)/n`$ before the continuity correction for a $b$-bit message. The separate mixed-history telescope in (3) uses past inputs and future observations to keep the decoder constraint. This is where the [Tyagi–Watanabe proof of Theorem 4](https://arxiv.org/pdf/1805.04625v2#page=12) on Wyner–Ziv coding enters. Its excess-distortion test alone does not impose the selected report marginal.
+
+A direct falsifier for a broader timing claim is the identity report on fair independent bits without observations. Announce $S$ first and send its bits. Given the list, the prices are its membership indicators, so the sample average is one and the full average is $`\ell/n`$ at perfect overlap. The proof needs independence at commitment. The next test is which restricted query families still control the sampled mean.
+
+**Bounded seed.** The [two-site construction](i20-coins-seed-region.md) beats the one-letter sufficient region even with all advance events free. On six states and five reports the one-letter combined rate exceeds 0.0271 bits per site, while pairs achieve below 0.0249 with zero seed. I checked the joint wrong-sign entry separately. With $`w=1/4`$, $`\theta=1/5`$, $`\delta=3/50`$ and $`c=-8\delta+16\theta\delta^2`$, its mass is $`w^2+\theta c/16=(w-\theta\delta)^2`$. Dropping the quadratic correction misses by $`\theta^2\delta^2`$ despite the right individual error rates. [Cuff, Theorem II.1](https://arxiv.org/pdf/1208.4415v3#page=3) treats a fixed independent product input without this decoder observation. The most useful remaining falsification is the universal one-letter bound on posterior supports missing an index. The example rules out one proposed characterization and leaves the optimal private rate open.
+
+### From higher-order interactions to mixture size
+
+The fixed-sign triple test now extends to [positive repeated blocks at any fixed order](i20-mix-order.md). Either the log law has the allowed interaction order or fixed TV below one requires exponentially many visible components, even with unrestricted lower-order interactions between blocks. The initial character construction could lose the simultaneous hit event. Conditioning on uniform binary faces while retaining the original log law in the phase avoids that step. [CHECK](i20-check-order.md) reconstructed the complex strip estimate, including null sections. A grouped version needs a common missing color per factor under the chosen coloring. Regrouping can remove the contrast.
+
+For zeros, [matched lists](i20-mix-support.md) entirely within support still force exponential growth if their low-order projections agree and their log totals differ. The [slot test](#0856-utc--two-hour-review-and-internal-support-test) checks repeated entries and conditional copies. It leaves open exponential growth when a required list leaves support. DEPEND moved from [short exterior certificates](i20-check-contrast.md) to [adaptive groups](i20-depend-adaptive.md). On mass exceeding the TV allowance, linearly many distinct fixed-size groups with a positive face floor, absolute log contrast and sufficiently small mean full-row drift under conditional resampling force exponential growth. [Independent review](i20-check-adaptive.md) checks disjointness and the second reveal. A hidden hub can create a misleading contrast at a single reveal scale. The earlier [reveal bound](i20-reveal.md) controls influence in both laws. The adaptive argument imposes no such rival restriction. Stability of the sign alone remains open.
+
+### Coverage and allocation
+
+I replayed 48 Python records from the frozen revision and checked the Lean files for timing depth, order review, signed repair, pair coding and adaptive review under Lean 4.19.0 at trust zero with warnings as errors. These verify local steps. The constructions, probabilistic transfers and general converses include handwritten arguments. Independent checks above apply only to their named premises. No priority or class-obligation change is claimed.
+
+The [two-hour comparison](#0856-utc--two-hour-review-and-internal-support-test) preserved all six investigations. Four unstarted questions retired at the priority change. No active proof was displaced by this audit. The shared tagged example and convergent face-dilution arguments each count once. SYNTH's [restoration test](i20-synth-recovery.md) corrected the return charge used by TIMING. VALUE accepted the [fixed-depth symmetry obstruction](i20-synth-exchange.md) and retained growing depth. Its [tree construction](i20-value-tree.md) remains a candidate. The current shared-prior feedback test supplied a sufficient route to VALUE, with necessity still open. Supervisor reuse searches across this hour took roughly eight active minutes by estimate. Researcher totals are incompletely observed. No duplicate proof assignment was identified.
+
+**Operations after the pin.** The sparse shuffle review and exact-rank sample learner returned after the cutoff for this tree. At 09:06 UTC board revision 2016 had eight live owner-matched checkpoints. TIMING tests restricted query families, COINS finite-seed regularization, VALUE payoff bounds, RANK conditional learning with approximate fits, MIX support leakage and DEPEND sign stability. CHECK rotates to `i20-check-pair` after the shuffle handback. SYNTH retains `i20-synth-feedback`. Its queued prefix comparison now targets unseen outlier costs in the new RANK test. [Liu and Moitra, Theorem 1.3](https://arxiv.org/pdf/2411.07536v1#page=3) assumes exact rank. An efficient learner despite unobserved bad histories would make the offline bound operational. A rare-prefix obstruction would identify the extra access needed. Respect four hours from each claim unless decisive evidence arrives sooner. Admissions end at 12:55:52 UTC. The soft return target is 14:55:52 UTC and late returns remain admissible.
