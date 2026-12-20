@@ -4,6 +4,27 @@
 
 ## Evidence log
 
+**Final handback · 20 December 2026.** All eight [rostered owners](../../.tasks/decision-comparison/README.md#opening-work) closed their original tickets at epoch 1 by 06:21:10 UTC. The board reports `finished` with zero outstanding. The supervisor reviewed through `2bed24b7a`. No mathematical gap remains for the finite question. No further work was issued.
+
+| Seat and evidence | Revision | What the evidence establishes |
+|---|---|---|
+| 1 · [Equal redistribution](dc-common-rule.md) | `81540d0ad` | A second stochastic rule removes the clipping excess equally from marked reports. |
+| 2 · [Deterministic questions](dc-example.md) | `f006f8c9f` | Two blank labels suffice for deterministic event answers. The mean forbidden mass forces the same lower bound. |
+| 3 · [Clipping and vertices](dc-patterns.md) | `56eecbfc1` | Both directions of the finite reduction hold, including zero entries. One rule works for all vertices. |
+| 4 · [Rational certificates](dc-dual.md) | `82a64717e` | Taking the best score at each observation bounds every randomized rule on the erasure and six-pair examples. |
+| 5 · [Payoffs](dc-payoff.md) | `51be22fa3` | Four actions recover the worst-state TV loss when prior and unit-interval payoffs vary. On the four-state exclusion example three actions give only $1/9$. |
+| 6 · [Lean](dc-lean.md) | `2bed24b7a` | The clipping rule is stochastic and its absolute event error is at most $1/6$ for any real pattern law with the seven prescribed means. |
+| 7 · [Independent review](dc-review.md) | `88db29f5c` | Both rules and both matching lower bounds pass a separate proof and [exact replay](dc-review.py). |
+| 8 · [Priority review](dc-priority.md) | `9dc82045b` | The erasure examples and fixed-pair payoff interpretation have prior sources. The checked sources did not establish priority for the sharp universal bound. |
+
+**Verification.** The supervisor reran the six ticket scripts at the reviewed revision. The independent check covered both rules on all 128 patterns and 16 events, plus all 81 and 1,024 deterministic maps on the two erasure examples. The argument for arbitrary randomized maps uses linearity. The [Lean replay](dc-lean.md#replay) passed with trust zero, warnings as errors and only standard axioms. The lift from sensors to patterns, vertex argument, lower bound and payoff equivalence remain handwritten. The class register and project goal are unchanged.
+
+```sh
+for file in metrics/decision-comparison/dc-*.py; do
+  python3.13 -B "$file" || exit 1
+done
+```
+
 **20 December 2026 · 06:18:48 UTC · verified resolution.** Seat 3 supplied the [clipping rule and vertex proof](dc-patterns.md) at `56eecbfc1` with an [exact checker](dc-patterns.py). Seat 7 independently reconstructed its deficit bound, the event estimate and the matching erasure lower bound. The supervisor checked the proof and replayed all 2,048 pattern and event combinations by integer cross multiplication. The upper bound fell from $`1/4`$ to $`1/6`$ without extra hypotheses. No symmetry of the input tables or the competing rules is required. All eight owners received the stop instruction before the first scheduled quarter hour. The early stop supersedes later reviews. The board closed admissions at 06:19:45 UTC and retained outstanding handbacks.
 
 A proposed $`1/5`$ lower bound was withdrawn. In the row for $`\{1,2,3\}`$, a uniform name from that triple is outside $`\{1,2\}`$ with probability $`1/3`$. The binary question needs $`2/3`$, so the proposed rule fails.
@@ -83,7 +104,7 @@ p\ge0,\quad \sum_z p_z=1,\quad
 
 Here $`T`$ ranges only over the retained questions. Set $`b_i(p)=\mathbb E_p z_{\{i\}}`$ for $`i\le3`$ and $`b_4(p)=1-\mathbb E_p z_{\{1,2,3\}}`$. These are nonnegative and sum to one.
 
-A proposed exact formulation of $`D_4`$ is the least $`d`$ for which a row-stochastic $`128\times4`$ matrix $`K`$ satisfies
+An exact formulation of $`D_4`$ is the least $`d`$ for which a row-stochastic $`128\times4`$ matrix $`K`$ satisfies
 
 ```math
 \left\lvert (pK)(T)-b(p)(T)\right\rvert\le d
@@ -99,5 +120,7 @@ Run from the repository root with Python 3.11+ and the Lean version pinned in `l
 python3 -B metrics/decision-comparison/check.py
 (cd lean && lean --trust=0 -DwarningAsError=true ../metrics/decision-comparison/ReportCounts.lean)
 ```
+
+These opening checks retain the original four-report upper bound. For the sharp bound use the [independent replay](dc-review.py) and [Lean certificate](dc-lean.md).
 
 The [exact Python check](check.py) enumerates every subset for three and four reports, tests the binary rules and example errors, and checks the centered residual formula. An initial blank probability $`t/(k-1)`$ failed on singleton questions. The corrected rule above passes. [Lean](ReportCounts.lean) checks the count inequalities and the four-report equality condition for natural counts, with standard axioms only. The real-valued averaging argument, minimax bounds and finite formulation are handwritten. Neither check is a full formalization.
