@@ -1,8 +1,12 @@
 # P versus NP research supervisor
 
-## Objectives for the next eight-hour NP versus RP sprint
+## Proposed sprint on finite decision problems
 
-**Pending launch.** Revisit earlier claims of $`\mathrm{NP}=\mathrm{RP}`$ alongside the [December 17 findings](metrics/2026-12-17-rp-gap.md#final-handback). The central question is which steps of the earlier arguments survive their counterexamples and the project's checks on selection bias, input access and running time. Keep the prior run closed. This brief sets no start time and opens no tickets.
+**Pending launch.** The [decision comparison brief](.tasks/decision-comparison/README.md) is the proposed next assignment. The [opening bounds](metrics/decision-comparison/README.md) concern the error of one reusable four-way report. The earlier windows are closed, including the cancelled December 19 launch. No new clock, staffing or dispatch is authorized by this proposal. On a separate launch of `decision-comparison`, use its own scope, evidence requirements and stop rules exclusively.
+
+## Archived December 19 proposal
+
+**Launch withdrawn.** Revisit earlier claims of $`\mathrm{NP}=\mathrm{RP}`$ alongside the [December 17 findings](metrics/2026-12-17-rp-gap.md#final-handback). The central question is which steps of the earlier arguments survive their counterexamples and the project's checks on selection bias, input access and running time. Keep the prior run closed. This brief sets no start time and opens no tickets.
 
 1. **Conditioning on a hit.** Faragó [withdrew the 2020 paper](https://arxiv.org/abs/2008.00601) after a counterexample to [Theorem 1](https://arxiv.org/pdf/2008.00601v1#page=8). Reproduce [Peres's example](https://cstheory.stackexchange.com/questions/47337/implications-of-proving-np-rp-on-complexity-theory). Selecting a hit within a random trajectory gives limiting probability one quarter for the symbol 2. Conditioning a random entry on a hit gives one third. Compare the weighting of trajectories in both experiments against the project's [matched score calculation](branches/recovering-the-old-word-from-shifted-address-pairs.md). Keep failed draws in the accounting.
 2. **Collective sampling.** Treat [Faragó's 2023 follow-up](https://arxiv.org/abs/2312.11838) as a separate disputed claim. Check [Gaitonde's counterexample](https://cstheory.stackexchange.com/a/53725) to the claimed product law. Distinguish existence of a perfect matching, uniform selection given the matrix and independence of the selected values. Compare the hypotheses with the exact sampling guarantees in [Feng, Vishnoi and Yin](https://arxiv.org/abs/1807.06481). Record where their efficiency conditions apply.
@@ -12,7 +16,7 @@
 
 **Comparison with the last sprint.** Check which assumptions hold on the [overlapping windows](branches/a-common-translate-of-the-genuine-window-positions.md) with the layout supplied and which remain justified when only the formula is visible. Use the [equal-information example with zero signed gain](branches/which-information-in-a-parity-report-changes-the-genuine-score.md) to challenge any inference from information alone. Separate any change to [BIAS or EXTRACT](OBLIGATIONS.md#claims) from evidence about a restricted family, a failed proof or independent verification. A counterexample to one argument leaves the class question open.
 
-## Current mandate for dec17-rp-gap
+## Closed mandate for dec17-rp-gap
 
 The user authorizes [one focused investigation](metrics/2026-12-17-rp-gap.md) with the eight returning owners and supervisor `e435`. The only objective for this window is $`\mathrm{NP}=\mathrm{RP}`$ or $`\mathrm{NP}\ne\mathrm{RP}`$ through the actual-pair constant gap. All earlier allocations, separate exploration, benchmarks, index rebuilds, staffing comparisons, blind reviews and other audit deliverables are suspended. This section and the focused brief take precedence over all conflicting standing procedures below, including earlier continuation and overrun rules. The long-term goal is unchanged.
 

@@ -1,0 +1,38 @@
+# One reusable report or one question at a time?
+
+**Proposed sprint · `decision-comparison` · pending launch.** The December 19 window was cancelled. This proposal opens no tickets and starts no clocks. The suggested budget follows the previous eight-person, eight-hour format. It has no dependency on the previous solver project.
+
+Imagine two sensors. The first can match the second on any yes/no question chosen before the observation. How accurately can the first produce a single four-way report that works for **every** question asked afterward? The only resources varied here are the number of reports and the time at which the question becomes known. Unlimited computation is allowed.
+
+## Success and scope
+
+Determine the exact worst-case simulation error $D_4$ under the [finite model and total variation convention](../../metrics/decision-comparison/README.md#the-question). Supply a universal upper bound, an admissible matching example and an independent check. Opening bounds are $1/6$ and $1/4$. The [three-report argument](../../metrics/decision-comparison/README.md#upper-bound-by-combining-separately-valid-answers) gives $D_3=1/6$ pending independent review.
+
+A strict improvement to either four-report bound counts as partial progress. A counterexample to an opening argument warrants immediate review. A numerical optimum or a result under a symmetry assumption alone does not close the question. If the exact constant is known, verify the correspondence and record it as prior work. Keep mathematical validity and novelty separate.
+
+All inputs are explicitly specified finite probability tables. Use only their observations, event questions, randomized reporting rules and bounded decision payoffs. Exclude SAT, witness search, cryptographic problems and transfers to algorithms for those problems. Do not import the old generator, assignments or stopping conditions. This is an independent question in statistical decision theory. No result here changes [the class obligations](../../OBLIGATIONS.md) or [the project goal](../../GOAL.md).
+
+## Opening work
+
+These are proposed assignments, not live claims. The supervisor records each assignment and its owner only on a separate launch. Keep independent checks with different owners from the arguments they test.
+
+| Seat | Question | Required evidence |
+|---|---|---|
+| 1 · Construction | Can all seven binary questions reduce the upper bound below $1/4$? | A common reporting rule with a proved error on every state |
+| 2 · Construction | Does a four-report experiment force more than $1/6$? | Explicit rows, binary rules for every subset, and a lower bound against every common rule |
+| 3 · Geometry | Is the [128-pattern formulation](../../metrics/decision-comparison/README.md#a-finite-formulation-for-independent-review) exact? | Check both directions, including states with zero entries and the order of quantifiers |
+| 4 · Lower bounds | What obstruction can certify an optimal error? | A rational inequality valid for every stochastic rule, checked on the proposed example |
+| 5 · Decision theory | How much expected payoff can a user lose with payoffs in $[0,1]$? | Prove or refute the equality with the same TV constant when the prior and payoff table can vary. State the action count explicitly |
+| 6 · Formalization | Which step of the universal bound carries the constant? | Extend the count lemmas to the real-valued averaging step, or formalize a new decisive inequality if the upper bound changes |
+| 7 · Independent review | Can the three-report result or either four-report bound fail? | Reconstruct the argument without relying on the supplied checker. Test degenerate rows, mixtures, and state-dependent choices of rules |
+| 8 · Prior work | Is this sharp comparison already known? | Compare the exact quantifiers with Blackwell comparison, zonotope order and Le Cam deficiency for finitely many actions. Record theorem numbers, normalizations and any missing hypotheses |
+
+## Review and stop
+
+- **At launch** confirm a fresh board window and the agreed staffing. Release only the assignments above. The supervisor owns the evidence log. A previous window cannot authorize work.
+- **At two hours** review the three-report proof, literature match and finite formulation. If a premise fails, suspend dependent work and preserve the counterexample.
+- **At four hours** compare certified bounds. Require a reproducible witness or a proof of a universal inequality for each claimed change. A floating-point result is a conjecture.
+- **At six hours** close admissions. Exchange certificates for independent replay. Check the total variation factor of two, the shared rule across states and every event constraint.
+- **By eight hours** close on a verified exact value, established prior resolution, documented obstruction or timeout. Stop early on a verified resolution. Do not automatically expand to five reports or resume any previous programme.
+
+Record each result in [the working record](../../metrics/decision-comparison/README.md) or a linked note with assumptions, owner, revision, verification and nearest prior theorem. The final handback gives the best interval, what remains open, independent verification and novelty status separately. Report class obligations as unchanged.
