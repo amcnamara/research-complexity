@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+The [10:00 UTC audit](metrics/information-dec20/README.md#1000-utc--cut-spacing-report-prices-and-interaction-graphs) leaves three structural questions. Do exact logarithmic cut ranks admit polynomial quantum memory? When do prior-specific interactive descriptions or exact finite-block codes determine the universal operational price? Can unrestricted visible mixtures avoid the graph or conditional sign obstructions? The weaker sampling models and support-only lower bound remain open under the qualifications in that review.
+
+### Earlier assessment at 09:00 UTC
+
 The [09:00 UTC audit](metrics/information-dec20/README.md#0900-utc--three-general-questions) leaves three decision points. Can a learner recover the offline memory bound when approximate fits are hidden? Which restricted lists still force full communication, and which bounded-seed rates require coding several sites together? Does exponential mixture growth persist when one list in a marginal identity leaves support or when only contrast signs survive resampling?
 
 ### At the change in priorities

@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+The [10:00 UTC audit](metrics/information-dec20/README.md#1000-utc--cut-spacing-report-prices-and-interaction-graphs) reviews through `81534c225`. [Boundary spacing](metrics/information-dec20/i20-rank-spacing.md) determines the worst-case polynomial memory guarantee at fixed ordinary rank. [Conditional training](metrics/information-dec20/i20-check-access.md) needs resampling only at original prefixes. Independent checks confirm the [weighted advantage of a third message](metrics/information-dec20/i20-check-asym.md), the [two-site coding gain](metrics/information-dec20/i20-check-pair.md) and [exponential mixture size on graphs with bounded common neighborhoods](metrics/information-dec20/i20-check-graph.md). Class obligations are unchanged.
+
+### Earlier assessment at 09:00 UTC
+
 The [09:00 UTC audit](metrics/information-dec20/README.md#0900-utc--three-general-questions) covers evidence through `7f2cbb385`. Fixed ordinary cut rank admits [polynomial paid memory](metrics/information-dec20/i20-check-realization.md) with explicit error accumulation. For finite independent channels and a single advance message, [any diverging list depth](metrics/information-dec20/i20-timing-depth.md) recovers the common-report wire rate. [Positive repeated blocks](metrics/information-dec20/i20-check-order.md) have an all-order mixture dichotomy. [Adaptive selection](metrics/information-dec20/i20-check-adaptive.md) covers dependent targets with stable conditional rows. The two-site coding separation awaits independent review. Class obligations are unchanged.
 
 ### Earlier assessment at 08:00 UTC
