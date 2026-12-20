@@ -1,12 +1,14 @@
 # How much can binary decisions miss?
 
-**Opening bounds for the [finite sensor sprint](../../.tasks/decision-comparison/README.md).** The argument below gives $`D_3=1/6`$ and $`1/6\le D_4\le 1/4`$. These are working results for finite statistical experiments. Independent review and the priority check are open. No computational complexity class claim changes.
+**Exact result.** For finite sensors, $`D_3=D_4=1/6`$. Seven separately valid binary answers suffice to produce one reusable four-way report within $`1/6`$ total variation in every state. The [erasure example](#lower-bound-from-a-sensor-that-sometimes-says-nothing) attains the bound. The [sprint](../../.tasks/decision-comparison/README.md) stopped early on independent confirmation. Priority of the sharp universal bound remains open. Class obligations are unchanged.
 
 ## Evidence log
 
-**20 December 2026 · launch confirmed.** The board opened at 06:16:43 UTC. By 06:17:30 all eight [assigned owners](../../.tasks/decision-comparison/README.md#opening-work) had checked in at epoch 1 against `1d82b2d02`. Catalog revision 1898 has eight active claims, zero vacancies and no unclaimed tickets. Supervisor `01a29218-414d-7f51-8b7f-67033ec47cc2` will run the first alignment at 06:30 UTC. The two-hour reviews start at 08:16:43, admissions close at 12:16:43 and handback is due by 14:16:43 unless independent verification resolves the question sooner. Issued work may return late.
+**20 December 2026 · 06:18:48 UTC · verified resolution.** Seat 3 supplied the [clipping rule and vertex proof](dc-patterns.md) at `56eecbfc1` with an [exact checker](dc-patterns.py). Seat 7 independently reconstructed its deficit bound, the event estimate and the matching erasure lower bound. The supervisor checked the proof and replayed all 2,048 pattern and event combinations by integer cross multiplication. The upper bound fell from $`1/4`$ to $`1/6`$ without extra hypotheses. No symmetry of the input tables or the competing rules is required. All eight owners received the stop instruction before the first scheduled quarter hour. The early stop supersedes later reviews. The board closed admissions at 06:19:45 UTC and retained outstanding handbacks.
 
-Seat 7 will reconstruct both bounds independently. For an improved upper bound, check one stochastic rule on all events and states. For a lower bound, reproduce every binary answer and bound every common rule, including asymmetric ones. Use half the rowwise absolute sum for TV. Seat 8 checks priority separately. Class obligations are unchanged. Follow the [math convention](../../RESEARCHER.md#writing-math-in-markdown) in each linked note.
+A proposed $`1/5`$ lower bound was withdrawn. In the row for $`\{1,2,3\}`$, a uniform name from that triple is outside $`\{1,2\}`$ with probability $`1/3`$. The binary question needs $`2/3`$, so the proposed rule fails.
+
+**20 December 2026 · launch confirmed.** The board opened at 06:16:43 UTC. By 06:17:30 all eight [assigned owners](../../.tasks/decision-comparison/README.md#opening-work) had checked in at epoch 1 against `1d82b2d02`. Catalog revision 1898 had eight active claims, zero vacancies and no unclaimed tickets. The verified result preceded the 06:30 alignment and the reviews scheduled for 08:16:43, 10:16:43, 12:16:43 and 14:16:43 UTC.
 
 ## The question
 
@@ -26,7 +28,21 @@ D_k=\sup_{A,B}\min_K\max_x \mathrm{TV}(B(x,\cdot),(AK)(x,\cdot)).
 
 The supremum ranges over all finite state and observation sets satisfying the assumption, with $`k`$ possible reports for $`B`$. Total variation (TV) is half the sum of absolute differences, equivalently the maximum absolute event error. There is no selected prior or resource limit. At $`k=2`$ one question and its complement give $`D_2=0`$.
 
-[Bertschinger and Rauh, Proposition 9 and Example 18](https://arxiv.org/pdf/1401.3146#page=8) give the binary comparison framework and the three-state example used below, up to output labels. The qualitative separation is established prior work. The quantitative optimality argument below was derived for this sprint. Its literature priority is unknown.
+[Bertschinger and Rauh, Proposition 9 and Example 18](https://arxiv.org/pdf/1401.3146#page=8) give the binary comparison framework and the three-state example used below, up to output labels. [Chen, Table I and pp. 16–17](https://arxiv.org/pdf/2502.06530v19#page=16) gives the erasure and exclusion family for both sizes. The qualitative separation is established prior work. The quantitative optimality argument below was derived for this sprint. Its literature priority is unknown.
+
+## How to make one reusable report
+
+Generate the four singleton answers and one answer per complementary pair of two-element events, using the promised rules with fresh coins given the observation. For each partition into two pairs, select the side indicated by its answer. Let $`a_i`$ be singleton bit $i$, $`s=\sum_i a_i`$ and $`d_i`$ the number of selected sides containing $i$. Set
+
+```math
+w_i=4a_i+d_i-s,\qquad K_i=\frac{\max(w_i,0)}{\sum_j\max(w_j,0)}.
+```
+
+The signed weights sum to six. For a target row $b$, each pair is selected with its target probability. Thus $`\mathbb E d_i=1+2b_i`$, $`\mathbb E s=1`$ and $`\mathbb E w_i=6b_i`$. The key is how much clipping costs.
+
+Only unmarked reports can have negative weight. Any two degrees sum to at least two because two partitions separate those reports. For $`s=1`$ at most one degree is zero. For $`s=2`$ if both unmarked reports have deficits, those deficits sum to at most $`4-2=2`$. A single deficit never exceeds $s$, which covers $`s=3`$ as well. The other cases have none.
+
+Clipping therefore adds at most $s$ units of mass. Rescaling back to six removes the same amount. On any event $T$ the absolute change is at most $s$, so $`\lvert6\mathbb E K(T)-6b(T)\rvert\le1`$. The simulator uses the same functions in every state. This proves the sharp upper bound directly.
 
 ## Lower bound from a sensor that sometimes says nothing
 
@@ -73,9 +89,9 @@ A proposed exact formulation of $`D_4`$ is the least $`d`$ for which a row-stoch
 \left\lvert (pK)(T)-b(p)(T)\right\rvert\le d
 ```
 
-for every vertex $`p`$ of $`P`$ and every retained question $`T`$. The constraints are affine in $`p`$ for fixed $`K`$, so a feasible rule applies to every state after generating its pattern. Conversely take the vertices themselves as states, with rows $`p`$ for $`A`$ and $`b(p)`$ for $`B`$. Each retained event is answered by its corresponding bit, and complements by flipping the bit. Thus the finite instance belongs to the promised family and realizes the optimization problem. Both directions require one common rule across all rows. The formulation has not yet been solved or independently verified here.
+for every vertex $`p`$ of $`P`$ and every retained question $`T`$. The constraints are affine in $`p`$ for fixed $`K`$, so a feasible rule applies to every state after generating its pattern. Conversely take the vertices themselves as states, with rows $`p`$ for $`A`$ and $`b(p)`$ for $`B`$. Each retained event is answered by its corresponding bit, and complements by flipping the bit. Thus the finite instance belongs to the promised family and realizes the optimization problem. Both directions require one common rule across all rows. The clipping rule above applies in particular to every vertex. The sharp value follows without listing the vertices.
 
-## Verification record
+## Opening verification record
 
 Run from the repository root with Python 3.11+ and the Lean version pinned in `lean/lean-toolchain`.
 
