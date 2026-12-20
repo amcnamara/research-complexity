@@ -82,6 +82,25 @@ def validate_window(expected_id, window):
 
 def build_prompt(schedule, slot, status):
     minute = datetime.fromtimestamp(slot, timezone.utc).minute
+    if schedule.get("program") == "information":
+        task = {0: "Audit all three outcomes, verify a pivotal change and update the linked research tree.",
+                15: "Review reserve and ownership across families.",
+                30: "Route only evidence that changes another investigation.",
+                45: "Review reserve and ownership across families."}[minute]
+        header = (f"Use $supervisor at {utc_stamp(slot)} in {schedule['working_directory']} for "
+                  f"information run {schedule['run_id']!r}. Check tickets.py window and skip stale or paused runs. "
+                  "Read AGENTS.md, SUPERVISOR.md and PROGRAM.md. Claim the scheduled slot. "
+                  "Protect six distinct investigations, independent review and synthesis. "
+                  "A theorem changes one investigation only. "
+                  f"Admission cutoff {schedule['cutoff_at']}, soft target {schedule['target_at']}. ")
+        if status == "finished":
+            helper = shlex.quote(str(ROOT / "audit.py"))
+            return header + ("Require zero outstanding. Publish the signed outcome comparison and tree. "
+                             f"Use /usr/bin/python3 {helper} publish-final "
+                             f"{shlex.quote(schedule['run_id'])} SLOT_TOKEN REPORT_SHA with the real token and SHA.")
+        if status == "draining":
+            return header + "No new tickets. Track issued work, late returns, verification and publication."
+        return header + task + " Record the slot receipt. Never issue past cutoff."
     name, instructions = {
         0: (schedule["name"], schedule["instructions"]),
         15: ("P versus NP ticket reserve check", schedule["refill_instructions"]),
@@ -265,6 +284,10 @@ def tick(schedule, window, state, now, queue, receipt_for):
     """Advance once under the runner lock. Only the caller reads the real board or queues."""
     run_id = schedule["run_id"]
     opens, closes = validate_window(run_id, window)
+    if window.get("program") == "information":
+        if not schedule.get("target_at") or schedule.get("focus_end") or schedule.get("thread_id") != window["supervisor"]:
+            raise ValueError("information program needs its designated supervisor and soft target")
+        schedule["program"] = "information"
     effective_close = focused_close(schedule, window, closes)
     if schedule.get("ends_at"):
         end = seconds(schedule["ends_at"])

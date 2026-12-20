@@ -13,6 +13,7 @@ from pathlib import Path
 
 
 LEASE_SECONDS = 60 * 60
+PROGRAM_FAMILIES = ("TIMING", "COINS", "VALUE", "RANK", "MIX", "DEPEND", "CHECK", "SYNTH")
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS tickets (
     id TEXT PRIMARY KEY, question TEXT NOT NULL, family TEXT NOT NULL,
@@ -34,6 +35,9 @@ CREATE TABLE IF NOT EXISTS fixed_cutoffs (
 CREATE TABLE IF NOT EXISTS supervised_windows (
     id TEXT PRIMARY KEY REFERENCES fixed_cutoffs(id), supervisor TEXT NOT NULL,
     resolved_at INTEGER, evidence TEXT
+);
+CREATE TABLE IF NOT EXISTS information_windows (
+    id TEXT PRIMARY KEY REFERENCES supervised_windows(id)
 );
 CREATE TRIGGER IF NOT EXISTS forbid_tickets_after_resolution
 BEFORE INSERT ON tickets
@@ -90,6 +94,8 @@ def arguments():
     start.add_argument("--fixed-cutoff", action="store_true",
                        help="lock the admission deadline even while issued work is finishing")
     start.add_argument("--focus-hours", type=int, help="supervisor-only admissions, hard research end")
+    start.add_argument("--program", action="store_true",
+                       help="information program with independent assignments and a fixed admission cutoff")
     supervise = commands.add_parser("supervise", help="designate the lead for a fixed cutoff with late returns")
     supervise.add_argument("id", type=nonempty)
     supervise.add_argument("supervisor", type=nonempty)
@@ -192,6 +198,9 @@ def window(db, now):
         lead = db.execute("SELECT * FROM supervised_windows WHERE id=?", (row["id"],)).fetchone()
         if lead:
             result.update(supervisor=lead["supervisor"])
+            if (db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='information_windows'").fetchone()
+                    and db.execute("SELECT 1 FROM information_windows WHERE id=?", (row["id"],)).fetchone()):
+                result.update(program="information", families=list(PROGRAM_FAMILIES))
             if lead["resolved_at"] is not None:
                 result.update(status="draining" if pending else "finished",
                               resolution=dict(at=utc(lead["resolved_at"]), evidence=lead["evidence"]))
@@ -266,6 +275,8 @@ def run(db, args, now):
             if not args.owner or current.get("supervisor") != args.owner:
                 raise ValueError("only the designated supervisor may issue or resolve")
         if action == "resolve":
+            if current.get("program"):
+                raise ValueError("a program milestone closes its ticket only; admissions continue to cutoff")
             db.execute("UPDATE supervised_windows SET resolved_at=?, evidence=? WHERE id=? AND resolved_at IS NULL",
                        (now, args.evidence, args.id))
             for row in db.execute("SELECT * FROM tickets WHERE state='open'").fetchall():
@@ -325,6 +336,9 @@ def run(db, args, now):
         if current.get("id") == args.id:
             return current
         duration = getattr(args, "focus_hours", None)
+        program = getattr(args, "program", False)
+        if program and (not args.owner or not args.fixed_cutoff or duration is not None or current["outstanding"]):
+            raise ValueError("program needs a supervisor, fixed cutoff, no focus deadline and a settled board")
         if duration is not None:
             if not args.owner or not args.fixed_cutoff or duration <= args.hours:
                 raise ValueError("a focused window needs a supervisor and a later end than its fixed cutoff")
@@ -340,6 +354,9 @@ def run(db, args, now):
                    (args.id, now, now + args.hours * 3600))
         if args.fixed_cutoff:
             db.execute("INSERT INTO fixed_cutoffs VALUES (?)", (args.id,))
+        if program:
+            db.execute("INSERT INTO supervised_windows(id, supervisor) VALUES (?,?)", (args.id, args.owner))
+            db.execute("INSERT INTO information_windows VALUES (?)", (args.id,))
         if duration is not None:
             db.execute("INSERT INTO focus_limits(id,supervisor,ends_at) VALUES(?,?,?)",
                        (args.id, args.owner, now + duration * 3600))
@@ -354,6 +371,14 @@ def run(db, args, now):
         result["history"] = [dict(row, at=utc(row["at"])) for row in history]
         return result
     if action == "add":
+        if not focus and current.get("program"):
+            if args.family not in PROGRAM_FAMILIES:
+                raise ValueError("use one program family: " + ", ".join(PROGRAM_FAMILIES))
+            if (args.family == "CHECK") != bool(args.verifies):
+                raise ValueError("only CHECK takes a required --verifies parent")
+            if db.execute("SELECT 1 FROM tickets WHERE state IN ('active','open') AND question=?",
+                          (args.question,)).fetchone():
+                raise ValueError("duplicate live question; give independent review its own falsification test")
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", args.id):
             raise ValueError("use a lowercase hyphenated scope slug")
         if revision != args.seen:
@@ -368,6 +393,9 @@ def run(db, args, now):
     if not args.owner or not args.owner.strip():
         raise ValueError("set --owner to a stable researcher/session ID or set RESEARCHER_ID")
     if action == "claim":
+        program = not focus and current.get("program")
+        if program and not args.id:
+            raise ValueError("claim the assigned program ticket by ID")
         active = db.execute("SELECT * FROM tickets WHERE owner=? AND state='active' AND expires_at>?",
                             (args.owner, now)).fetchone()
         if active:
@@ -387,6 +415,14 @@ def run(db, args, now):
             raise ValueError("parked by a stop; see its handoff")
         if row["state"] == "active" and row["expires_at"] > now:
             raise ValueError(f"claimed by {row['owner']} until {utc(row['expires_at'])}")
+        if program:
+            if db.execute("SELECT 1 FROM tickets WHERE family=? AND state='active' AND id<>?",
+                          (row["family"], row["id"])).fetchone():
+                raise ValueError("program family already assigned; recover the existing ticket first")
+            if db.execute("""SELECT 1 FROM tickets t JOIN events e ON t.id=e.ticket
+                             WHERE (t.id=? OR t.verifies=?) AND e.action='claim' AND e.owner=?""",
+                          (row["verifies"], row["id"], args.owner)).fetchone():
+                raise ValueError("independent review needs a different owner from its parent")
         key = row["id"]
         db.execute("""UPDATE tickets SET state='active', owner=?, epoch=epoch+1,
                       claimed_at=?, expires_at=? WHERE id=?""", (args.owner, now, now + LEASE_SECONDS, key))
