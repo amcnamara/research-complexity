@@ -148,6 +148,33 @@ It follows that
 
 Yet $`Q(D\cap G)\ge\alpha\nu(G)`$ by domination on full paths. This contradiction proves (1).
 
+## Every individual sign cut can still be cheap
+
+Fix **the same** law $P$, order, error $`\epsilon\in(0,1)`$ and sign-by-sign alphabet. For each sign position $t$ separately, permit arbitrary work on either side of the cut after $t$. Sample the prefix with its exact marginal under $P$, pass one classical state and generate the suffix from that state with fresh coins. Write $`M_t`$ for the minimum number of crossing states achieving whole-word TV at most $`\epsilon`$. For $`K=\Theta(m)`$,
+
+```math
+ \log \max_t M_t=(1+o(1))K\log s .\qquad (4)
+```
+
+The same statement holds when each fit can move its prefix marginal. Thus the example after (1) separates a generator from **all** individual cuts, including cuts inside the groups. Taking a maximum of separate fixed-accuracy fits allows different approximants at different positions.
+
+After pinning (1) at `1ee405e17`, I predicted (4) from the two-sided grid construction in `9b1e537e0` and the repair in `6b15f2dd6`. The test case was a one-sign remaining fragment with its mate already completed. A simpler use of the one-sided grid suffices.
+
+The peak group cut supplies the lower bound even for free prefix marginals. For the upper bound write $`T=a+X^\top Y+b`$, with $`a,X`$ local to the prefix and $`Y,b`$ local to the suffix. Across intact pairs use [the previous decomposition](j20-mix-memory.md#local-statistics). For the only split group let $`L,R`$ be its sums on prefix and suffix and $J$ the sum of its intact mate.
+
+* With $J$ already emitted, include $JL$ in $a$ and use $`(X_i,Y_i)=(J,R)`$. The crossing dimension is the unfinished count just before the split group began.
+* With $J$ still to come, include $JR$ in $b$ and use $`(X_i,Y_i)=(L,J)`$. The crossing dimension is the count just after the split group ends.
+
+Indeed in either case $`J(L+R)=JL+JR`$. Pad with zero coordinates to dimension $K$. There is no need to transmit the exact partial sum as a separate field. Even at a single remaining sign the local product can be included in the existing scalar offset. A local coordinate may be correlated with that offset.
+
+For clarity, impose on each side the bound $`Cmr\log s`$ on the sum of squares of its group and fragment sums. Each such sum involves at most $r$ signs on disjoint sites under $U$. The failures cost $`o(p)`$ by the exponential moment argument of [the one-cut proof](j20-mix-memory.md#local-statistics), uniformly in the position. Each offset on the good event is at most $`Cmr\log s`$ in absolute value. When $`w\le\sqrt{mr}`$ transmit $X$ and $a$ exactly on good prefixes. The norm ball gives at most $`(C\sqrt{r\log s})^K`$ integer vectors and the offset has $`O(mr^2)`$ values.
+
+Otherwise round $a$ to the nearest multiple of $`\delta w`$ and round the coordinates of $X$ independently and without bias to mesh $`h=\delta\sqrt r/(s\sqrt{\log s})`$. The vector has at most $`(C_\delta s\log s)^K`$ possible values by the enlarged ball count. The scalar has $`O(1+s\sqrt m\log s)`$ possible values. Conditional on the full word, the cross error has variance at most $`h^2\|Y\|^2\le C\delta^2w^2`$, regardless of correlations with the offsets. Thus the [shell bound](j20-mix-memory.md#upper-bound-with-offsets) gives $`O(\delta p)+o(p)`$ integrated absolute error for replacing the band indicator on the good event by its rounded acceptance probability. The constants are uniform over positions. No union over cuts is required.
+
+As in that proof, multiply by the two good indicators and fair masses, normalize and represent the joint law as a sum of products indexed by advertised tuples. The encoder uses the posterior tuple given the prefix, including each tuple's suffix acceptance mass. Substitute the desired prefix marginal, assigning any existing decoder on a missing row. The resulting law has the exact prefix marginal and at most twice the previous TV error by marginal contraction. Choose $`\delta`$ sufficiently small for the requested $`\epsilon`$. The two counts give the upper bound of (4). This repair is made separately at each $t$. A posterior encoder that can inspect the entire current prefix need not be implementable by updating the previous encoder's state on just the new sign.
+
+[Exact cut controls](j20-mix-stream-cuts.py) with `python3.13 -B metrics/information-dec20b/j20-mix-stream-cuts.py` test both orientations on 192,048 cells in 288 cases. These include 72 cases with a one-sign remaining fragment and the mate in the prefix. All exact grids reconstruct the target. Deliberately coarse grids produce 144 nonzero errors and 544 missing positive-mass rows repaired without new suffix states.
+
 ## What the comparison preserves
 
 The same signs, order and whole-word TV criterion are used throughout. One-step group emission permits all internal sampling to take place locally. When emitting individual signs the state must persist through that sampling. A streaming estimate of a sign sum presupposes access to an incoming stream. The polytope construction is what supplies such an algorithm on near-fair segments, at an exponential increase in state count. Applying a reading lower bound directly to a generator would skip this cost and the endpoint constraint.
