@@ -17,7 +17,9 @@ theorem population {var factor sumSq sum n p d : ℝ}
 theorem smoothing {n d a variance : ℝ}
     (ha : 0 < a) (v : variance * a ≤ d)
     (h : d ≤ n*a^4) :
-    variance * a ≤ (n*a)*a^3 := by linarith
+    variance ≤ (n*a)*a^2 := by
+  apply le_of_mul_le_mul_right _ ha
+  linarith
 
 theorem mass {d p q e w : ℝ} (he : 0 ≤ e)
     (atom : d * p ≤ q) (cap : q ≤ e * w)
