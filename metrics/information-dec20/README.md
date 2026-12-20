@@ -256,3 +256,28 @@ For a positive visible Gibbs law $Q$ of order at most $`d-1`$, fix the selectors
 ```
 
 When all contrasts are bounded below by a positive constant, the floor also bounds them above. A fixed interval of positive frequencies therefore gives a uniform strict contraction after taking the root and averaging the independent selectors. The outstanding review concerns the complete strip argument, limits and target classes. This is one shared argument, separate from the [two-sided influence bound](i20-reveal.md).
+
+## 08:46 UTC · What a reusable summary must decode
+
+For [announced or online questions](i20-timing-online.md) this supervisor test separates fixed wire traffic from receiver information. The [common-report converse](i20-coins-strong-general.md) assumes one report before the questions. Here answers can depend on the questions.
+
+Let a uniform index $J$ on $N$ codewords select a possibly randomized state word. Suppose a function of the ideal report guesses $J$ with error $a$. A summary $T$ including the observation, message and public coins must precede all questions. Require worst-word transcript TV at most $\varepsilon$ for $k$ questions. Color the indices independently and uniformly with $m=2^k$ colors. Ask for the bits of the color of the ideal guess. For every coloring the actual answers recover the color of $J$ with probability at least $1-a-\varepsilon$.
+
+At a posterior $p$ of $J$ given $T$, let $b$ be the sum of its largest $L$ entries. The best answer has probability at most $b$ plus the largest tail color mass. The vector of tail masses has mean $`(1-b)/m`$ per color and expected squared distance from its mean vector $`(1-1/m)\sum_{i\text{ in tail}}p_i^2\le 1/L`$. This uses independence of the coloring from the summary. Cauchy–Schwarz and averaging give
+
+```math
+\Pr[J\text{ is among the first }L\text{ posterior choices}]
+\ge 1-\frac{a+\varepsilon+L^{-1/2}}{1-1/m}.
+```
+
+For any reference observation law $Q$, let $g$ bound the probability that the conditional observation likelihood given $J$ exceeds $2^t$ times $Q$. With $M$ possible messages the list success is at most $`g+ML2^t/N`$. Indeed, off the exceptional set bound the conditional observation law by the reference multiple, drop the message kernel, and count at most $L$ indices per message, observation and seed.
+
+For a finite auxiliary $`U\to X\to(Y,Z)`$ with observation $Y$ and ideal report $Z$, choose independent codewords from the product law of $U$ at rate $`I(U;Z)-\eta`$ when positive. Generate letters from the channel to $X$. Require a unique codeword whose report likelihood ratio to the product report law exceeds $`2^{n(I(U;Z)-\eta/2)}`$. In expectation the true word fails with vanishing probability by concentration, and the union bound for false words costs at most $`2^{-n\eta/2}`$ by their independence. With the product observation reference and $`t=n(I(U;Y)+\eta)`$, the expected $g$ also vanishes by concentration. Fix a code with vanishing sum of the two errors.
+
+Taking $L=n$ and then letting $\eta$ decrease to zero forces wire rate at least $`I(U;Z)-I(U;Y)`$ whenever $`\varepsilon\lt1-1/m`$. For receiver information, let $c$ be the mass of successful lists outside the exceptional set. On this event the normalized law of index, observation and seed is dominated by $`2^t/c`$ times uniform index and independent reference data. Relative entropy and its chain rule give index entropy conditional on observation and seed at least $`\log_2 N-t+\log_2 c`$ under this law, and after the message at most $`\log_2 L`$. Conditioning on this event flag costs at most one bit. Conditional data processing from state word to index therefore forces receiver rate at least
+
+```math
+\left(1-\frac{\varepsilon}{1-1/m}\right)\big(I(U;Z)-I(U;Y)\big).
+```
+
+For uninformative observations take $U=X$ at a maximizing prior. The [report code](i20-coins-conversion.md) achieves the wire threshold asymptotically for positive tolerance. For the receiver bound use a shared switch to answer uniformly on a fraction approaching $`\varepsilon/(1-1/m)`$ of trials, using the code otherwise. Uniform answers on a padded binary tree cost TV at most $`1-1/m`$. In contrast, whenever every word event is free the single-bit wire inequality forces the information difference to be nonpositive for every auxiliary. In that regime a positive multi-question lower bound needs a different test.
