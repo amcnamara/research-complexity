@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+The [current questions](PROGRAM.md#priorities-for-the-remaining-sprint) supersede the 08:00 follow-ups. Which compatibility constraint separates efficiently realizable processes from the [rank-two obstruction](metrics/information-dec20/i20-check-two.md)? Can one operational cost predict both a coding rate and the penalty for committing before a question? Which local incompatibilities force a growing approximation cost when blocks interact?
+
+### Earlier assessment at 08:00 UTC
+
 The [08:00 UTC review](metrics/information-dec20/README.md#0800-utc--three-outcomes) moves beyond the [opening questions](PROGRAM.md#six-investigations-with-different-decisions). The two model comparisons ask about receiver cost near an entangled optimum and a stationary binary process with real Hankel PSD rank two. For report usefulness, test the fixed-error message remainder and highly intersecting nonexchangeable sensors. For mixture complexity, test the shrinking dense transition and the cost of bounded mean interaction with a finite number of components. [Assignments](SUPERVISOR.md#allocating-researchers-across-proof-routes) require a matching owner checkpoint.
 
 ## Earlier windows · Historical record

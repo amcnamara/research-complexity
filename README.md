@@ -2,7 +2,11 @@
 
 > Develop a quantitative mathematical theory of the relationship between available information, its representation, the timing of decisions, and the computational resources required to make that information useful.
 
-The [research program](PROGRAM.md) pursues three outcomes across six investigations. We compare the cost of achieving the same performance in different models, measure the loss when information has to be reused, and bound the number of simple distributions needed to represent a joint law.
+The [remaining sprint](PROGRAM.md#priorities-for-the-remaining-sprint) pursues three questions across six investigations.
+
+- When do small representations at every cut yield an efficient sequential generator?
+- What does it cost to turn answers tailored to a known question into information that can be reused?
+- Which higher-order interactions force simpler models to use many components even for approximate sampling?
 
 Explore the [research dashboard](https://amcnamara.github.io/research-p-vs-np/) to follow research decisions, results, and their supporting evidence. If you're navigating GitHub's file viewer some very long files exceed the preview limit and are further broken down [here](graph/math/README.md).
 

@@ -2,6 +2,10 @@
 
 Read [PROGRAM.md](PROGRAM.md) and the [supervisor allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes). Earlier windows and [assignments](https://github.com/amcnamara/research-p-vs-np/blob/951d16c255b12d8296401c8fd8babc7a2c021714/RESEARCHER.md) are closed. Do not start research without a current authorized window, a roster entry and an addressed board ticket. Do not continue the old class program or import its solver objectives.
 
+## Remaining information sprint
+
+Read the [three current priorities](PROGRAM.md#priorities-for-the-remaining-sprint) before a successor claim. Identify the model family or implication the test would change. For a refinement of a constant, logarithm, alphabet or secondary term, explain why resolving it decides that implication. Otherwise preserve the latest evidence and ask the supervisor to retire the test. Scope changes require an addressed ticket.
+
 ## Choosing a research ticket
 
 Use the repository helper `python3.13 -B skills/researcher/scripts/tickets.py` with your full session ID. Read `window`, `list --all` and `show ID`. Verify the run ID, `program=information`, roster, family and starting scope. Resume with `resume` after interruption. Claim only your assigned ID. Do not issue tickets. If a proposed task duplicates another decision, identify the overlap to the supervisor before starting. The CHECK owner alone attempts independent replication.

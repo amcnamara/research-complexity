@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+Use the [remaining sprint priorities](PROGRAM.md#priorities-for-the-remaining-sprint) to select successors. Seek a checkable compatibility test, a common comparison between tailored answers and a reusable summary, and lower bounds across interaction orders and dependent laws. A refinement earns more time only if it decides a stated implication for a broader family.
+
+### Earlier assessment at 08:00 UTC
+
 Protect the [six investigations](PROGRAM.md#six-investigations-with-different-decisions) through their stated reviews. The [08:00 UTC evidence](metrics/information-dec20/README.md#0800-utc--three-outcomes) makes three distinctions essential. Charge the receiver and the physical wire separately, preserve the report-only error test when conditioning on hidden masks, and distinguish a global moment cap from an asymptotic normalized divergence. Keep the nonexchangeable sensor construction and the dense mixture converse open alongside independent replication and targeted synthesis.
 
 ## Earlier windows · Historical record

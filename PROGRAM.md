@@ -2,9 +2,19 @@
 
 > Develop a quantitative mathematical theory of the relationship between available information, its representation, the timing of decisions, and the computational resources required to make that information useful.
 
-**Standing research program · 20 December 2026.** The [first sensor sprint](metrics/decision-comparison/README.md) is complete. The questions below guide the next authorized window. They have no live leases merely by appearing here. Follow the [research tree](https://amcnamara.github.io/research-p-vs-np/) from an open question to its earlier results, assumptions and evidence.
+**Standing research program · 20 December 2026.** The [first sensor sprint](metrics/decision-comparison/README.md) is complete. The priorities below govern the remainder of the information sprint. The board records live leases. Follow the [research tree](https://amcnamara.github.io/research-p-vs-np/) from an open question to its earlier results, assumptions and evidence.
 
-## What would count as a major advance?
+## Priorities for the remaining sprint
+
+Advance each question independently. Give a theorem with a stated range of models, a construction with a resource bound, or a counterexample that rules out a proposed general criterion. The opening tests below supply evidence and starting points. These priorities govern follow-ups.
+
+1. **When do efficient representations admit efficient sequential realization?** RANK should extract a condition on the representations at successive cuts that can be tested without already knowing a generator. Bound the memory and whole-sequence error it guarantees. Seek a converse or exhibit the missing parameter. Test both [positive transitions](metrics/information-dec20/i20-synth-rank.md) and the [rank-two obstruction](metrics/information-dec20/i20-check-two.md). Allow the competing instrument to change at every time and horizon. Charge persistent classical control.
+2. **What does it cost to convert question-specific information into reusable information?** Fix an experiment, a question family and an error test. Compare choosing an encoder after seeing the question with building a summary before it arrives. State whether answers must come from one common report and whether repeated questions are allowed. VALUE tests an operational measure and its behavior under composition. COINS seeks coding and converse bounds with explicit side information and seed budgets. TIMING tests what changes when communication can be delayed, pricing received information and wire traffic separately. Compare predictions on a common family, starting from [event simulation](metrics/information-dec20/i20-check-value.md) and [report coding](metrics/information-dec20/i20-check-private.md). A translation between their error criteria needs proof.
+3. **When are higher-order distributions expensive to approximate?** MIX should extract a local obstruction that applies across interaction orders or families of simpler models. DEPEND tests its survival under dependence, including exceptional histories or overlapping interactions. State the visible and hidden variables, allowed cross interactions and approximation metric. Seek a resource lower bound at fixed error. Test the [fixed-sign theorem](metrics/information-dec20/i20-check-orientation.md) against the [changing-sign example](metrics/information-dec20/i20-depend-moment.md).
+
+CHECK challenges a consequential implication by a distinct method. SYNTH tests a primary theorem against another owner's missing hypothesis. At each review identify which class of models is newly covered, which proposed implication failed, and what remains open. Preserve an unfinished general argument across routine reviews. Admit a secondary term, logarithmic improvement, smaller example or special constant only when its outcome decides a named structural question. Record that implication before spending another ticket on the refinement.
+
+## Starting evidence for the three outcomes
 
 | Outcome | Strongest starting evidence here | What would change our understanding |
 |---|---|---|

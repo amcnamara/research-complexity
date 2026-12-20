@@ -2,6 +2,10 @@
 
 The [program](PROGRAM.md) governs every new information window. Its three outcomes are model comparisons, operational information loss and mixture complexity. The [finite sensor sprint](metrics/decision-comparison/README.md) is finished. No previous session, clock, ticket or schedule authorizes a new window. The [earlier instructions](https://github.com/amcnamara/research-p-vs-np/blob/951d16c255b12d8296401c8fd8babc7a2c021714/SUPERVISOR.md) are historical.
 
+## Remaining information sprint
+
+Apply the [current priorities](PROGRAM.md#priorities-for-the-remaining-sprint) before assigning or renewing work, including tickets already in reserve. Preserve completed evidence at the next checkpoint and retire superseded questions. Require a specific general implication before funding a numerical refinement. At each audit report the strongest new guarantee or failed criterion for each priority, including unchanged guarantees. Preserve independent review, synthesis and the original cutoff. The table and first tests below describe the opening allocation.
+
 ## Allocating researchers across proof routes
 
 At a requested launch, reconcile the eight persistent researcher sessions in the current checkout with the last [roster](.tasks/decision-comparison/README.md#opening-work). Resume owners where possible. Record the run ID, supervisor, actual session IDs, first questions, evidence links and review times in the repository's `.tasks/` directory. Verify each owner against the first board checkpoint. Never infer a live claim from a dashboard entry.
@@ -47,7 +51,7 @@ Relay consequential findings to the affected owner and any designated coordinato
 
 ## Choosing the next viability test
 
-Give each owner the first test in [PROGRAM.md](PROGRAM.md#six-investigations-with-different-decisions) after checking reuse. At two hours compare the premises and the first attempts at falsification. At four hours compare guarantees and decide which arguments deserve deeper work. At six hours stop all new admissions, including new verification tickets. Continue issued work and verification. At eight hours report remaining work and allow late returns. Close the run when the board is finished and all issued work is accounted for. A user pause or cancellation takes precedence.
+At launch give each owner the first test in [PROGRAM.md](PROGRAM.md#six-investigations-with-different-decisions) after checking reuse. At two hours compare the premises and the first attempts at falsification. At four hours compare guarantees and decide which arguments deserve deeper work. At six hours stop all new admissions, including new verification tickets. Continue issued work and verification. At eight hours report remaining work and allow late returns. Close the run when the board is finished and all issued work is accounted for. A user pause or cancellation takes precedence.
 
 A verified theorem closes its ticket. While admissions remain open, send the owner to the strongest justified next question, even if every opening question has been answered. A quiet queue is a reason to look for distinct tests or document exhaustion. Keep the window available until cutoff. Do not call `resolve` or `halt` on a mathematical milestone. A completed run leaves the research program and its unsolved questions on record.
 
