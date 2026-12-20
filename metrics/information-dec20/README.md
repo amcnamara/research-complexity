@@ -281,3 +281,23 @@ Taking $L=n$ and then letting $\eta$ decrease to zero forces wire rate at least 
 ```
 
 For uninformative observations take $U=X$ at a maximizing prior. The [report code](i20-coins-conversion.md) achieves the wire threshold asymptotically for positive tolerance. For the receiver bound use a shared switch to answer uniformly on a fraction approaching $`\varepsilon/(1-1/m)`$ of trials, using the code otherwise. Uniform answers on a padded binary tree cost TV at most $`1-1/m`$. In contrast, whenever every word event is free the single-bit wire inequality forces the information difference to be nonpositive for every auxiliary. In that regime a positive multi-question lower bound needs a different test.
+
+## 08:45 UTC reserve · A sufficient condition for stability under pinning
+
+This supervisor calculation supplies the bounded case for `i20-depend-order`. Suppose a positive target $P$ on $n$ sites with alphabet sizes at most $q$ has log density equal to a sum of terms on at most $h$ sites each. Every one-site conditional atom is at least $`a\gt 0`$. Both $h$ and $a$ are fixed. There is no degree bound on the interaction graph. Under these hypotheses the drift condition in the [adaptive selection theorem](i20-depend-adaptive.md) at `e3004101e` is automatic at a sufficiently small **constant** free-site density.
+
+**Disjoint changes.** Fix a word $x$ and a function $f$ bounded in absolute value by $L$ and expressed as a sum of terms of order at most $h$. Put
+
+```math
+w(S)=\max_{y:\,y_{S^c}=x_{S^c}} |f(y)-f(x)|.
+```
+
+For disjoint sets $`S_j`$ choose maximizing changes, keeping only those with nonnegative signed difference. Independently apply each retained change with probability $t$. The expected value $g(t)$ of $f$ is a polynomial of degree at most $h$ since each term sees at most $h$ switches. It is bounded by $L$ on the unit interval. Its derivative at zero is the sum of the retained differences. For $`h\ge1`$ interpolate at $`0,1/h,\ldots,1`$ and put $`C_h`$ equal to the sum of the absolute derivatives at zero of those Lagrange basis polynomials. Then $`|g'(0)|\le C_h L`$. Repeat for negative changes using $-f$. This proves $`\sum_j w(S_j)\le 2C_h L`$. Assign each site independently to one of $m$ equally likely bins. Each bin has the Bernoulli mask law with density $1/m$, so $`\mathbb E w(S)\le 2C_h L/m`$.
+
+**Conditional rows.** For a fixed $d$-set $B$ and a reference word $v$ on it, take each log ratio $`f_u(z)=\log P(u,z)-\log P(v,z)`$ on the exterior. It has order at most $h$ and is bounded by $`L=d\log(1/a)`$ by changing one letter at a time. Given $B$ free, the exterior still has independent mask bits. The TV distance between two softmax rows is at most the maximum logit change. Indeed along the straight line of logits with velocity $b$, the derivative of probability $`p_i`$ is $`p_i(b_i-\sum_j p_j b_j)`$, so half the sum of absolute derivatives is at most $`\lVert b\rVert_\infty`$. Thus even the expected worst TV change over completions is at most
+
+```math
+\frac{2q^d C_h d\log(1/a)}{m}.
+```
+
+Choose $`m\ge2`$ to put this below the required drift threshold. Conditional on the adaptive theorem, linearly many distinct strong $d$-sets on mass exceeding the TV tolerance now force exponential mixture size against arbitrary visible order-$`(d-1)`$ components. No bounds on their coefficients enter. A floor on only the sampled strong rows does not bound the interpolation polynomial on all simultaneous changes. The new ticket tests that missing implication. The calculation is handwritten and the adaptive theorem has a separate independent review assignment.
