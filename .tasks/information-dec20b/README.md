@@ -4,6 +4,8 @@ The current board clock is `information-dec20b-r1`. The original sprint opened a
 
 [General representation theorem](../../PROGRAM.md#general-representation-theorem) · [Evidence](../../metrics/information-dec20b/README.md) · [Dashboard](https://amcnamara.github.io/research-p-vs-np/#connections)
 
+**Updated success criteria.** Finish this window as scheduled. Use the [external review](../../metrics/2026-12-20-external-benchmarks.md) for handbacks and deciding whether to continue. Give priority to a recognized external problem, a matched conversion barrier or a material result in another field. Keep all scoped discoveries whatever the decision.
+
 ## Board clock in UTC
 
 | Event | UTC | Pacific on 20 December |

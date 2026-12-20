@@ -4,6 +4,8 @@ The [program](PROGRAM.md) governs every new information window. Its three object
 
 ## Remaining information sprint
 
+Apply the [external standard](PROGRAM.md#external-standard-for-continuation) before routine follow-ups. Finish the current clock without extending it. Preserve active work, relay relevant prior art, and redirect overlapping successors to the precise remaining question. Give an independently stated problem precedence over internally generated refinements. Keep mathematical checking and literature review separate. At closeout name the strongest external case, its closest source, what survives, and the strongest reason against expansion. Follow the [decision table](metrics/2026-12-20-external-benchmarks.md#bounded-next-investigation) and preserve evidence even if the recommendation is to stop.
+
 Use the [structural prediction test](PROGRAM.md#testing-a-structural-prediction) at synthesis. Identify the quantity, its composition law, the predicted regime and the first unsupported step. Separate evidence used to invent a principle from a fresh test in another setting. Where feasible, give a distinct owner a receiving case before disclosing the proof. Preserve the general representation target and the existing admission clock.
 
 At each synthesis, identify the strongest [transfer across models](PROGRAM.md#transfer-across-computational-models) supported by the evidence, or the precise assumption blocking it. Preserve distinct investigations. Use a common task and explicit error and resource comparisons before claiming a transfer.

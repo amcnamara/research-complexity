@@ -4,6 +4,16 @@
 
 **Standing research program · 20 December 2026.** The [first sensor sprint](metrics/decision-comparison/README.md) is complete. The [second sprint](.tasks/information-dec20b/README.md) continues from the [first window’s comparison](metrics/information-dec20/README.md#1345-utc--final-comparison). The [opening questions](metrics/information-dec20b/README.md#opening-comparison) supply baselines for the current priorities. The board records live leases. Follow the [research tree](https://amcnamara.github.io/research-p-vs-np/) from an open question to its earlier results, assumptions and evidence.
 
+## External standard for continuation
+
+The objective above is a hypothesis about what can be unified. The program earns further investment through results of independent importance. Finish the current sprint under its existing clock and preserve promising proofs. The [bounded external review](metrics/2026-12-20-external-benchmarks.md) takes precedence over routine generalizations when selecting successors and is the next substantial investigation. Its first priority is a published question whose resolution or prior solution can be checked.
+
+* **Recognized open problem.** Give a primary source with a precise question, check later resolutions and map the proof to every hypothesis. Lead with the [three starred comparisons in Glasser et al.](metrics/information-dec20b/j20-bertini.md). Count their common mechanism once.
+* **Conversion barrier.** Start from an established resource characterization. Price the same conversion under a natural restriction, including the cost unit, allowed randomness, simulation error and all free operations. Distinguish an exponential label count from the bits needed to select a label.
+* **Consequence for another field.** Name the external task, current best method, available observations and the capability or limitation that changes. Require a match to the receiving field’s assumptions.
+
+At the decision, expand for a significant resolved open problem, continue aggressively for a material strengthening of resource theory, narrow to independently significant results if unification fails, or move elsewhere if established methods explain most claims. Separate mathematical correctness, prior art, importance and verification. Preserve the discoveries under every outcome. The current clock authorizes no additional window.
+
 ## Transfer across computational models
 
 The timing of decisions and the form of available information remain central. Collective variables are the first setting for developing this theory. Sequential generation and reusable reports supply independent tests of its reach.

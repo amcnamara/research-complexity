@@ -2,6 +2,8 @@
 
 > Develop a general mathematical theory of computational representation and information conversion that identifies the structural invariants governing representation, simulation, learning and information costs, establishes quantitative laws for their composition, and predicts the possibilities and limitations of efficient conversion across distinct mathematical settings.
 
+**Current decision.** Finish the sprint and judge the program against [external benchmarks](metrics/2026-12-20-external-benchmarks.md). The lead is a [candidate answer to a published tensor-network conjecture](metrics/information-dec20b/j20-bertini.md). Independent proof review, prior resolution and significance are separate questions.
+
 The [research program](PROGRAM.md#testing-a-structural-prediction) tests each proposed invariant against composition and a second mathematical setting. The [sensor comparison](metrics/information-dec20b/j20-sensors.md) connects collective variables to learning from classical and quantum observations.
 
 The [second sprint](.tasks/information-dec20b/README.md) continues six investigations. Follow the [current evidence](metrics/information-dec20b/README.md) and the [three research priorities](PROGRAM.md#priorities-for-the-remaining-sprint).
