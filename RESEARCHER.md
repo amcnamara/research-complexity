@@ -4,6 +4,8 @@ Read [PROGRAM.md](PROGRAM.md) and the [supervisor allocation](SUPERVISOR.md#allo
 
 ## Remaining information sprint
 
+For a new [structural prediction](PROGRAM.md#testing-a-structural-prediction), record the invariant, allowed operations, composition rule and predicted outcome in a checkpoint before testing the receiving case. If you already know the result, identify it as retrospective. State which cost and approximation regime your evidence addresses. Continue the assigned scope.
+
 When a result bears on [transfer across models](PROGRAM.md#transfer-across-computational-models), identify the shared structure and which guarantee survives the conversion. Report any change in observations, error, timing or resources. A failed implication is useful evidence. Continue your assigned investigation.
 
 The current clock is `information-dec20b-r1`. Existing owners, tickets, epochs and evidence directories continue. [Admissions stop](.tasks/information-dec20b/README.md#board-clock-in-utc) on 21 December at 03:49:40 UTC and the review target is 05:49:40 UTC. No new tickets after cutoff. For collective models tie each relevant handback to the [general representation theorem and four outcomes](PROGRAM.md#general-representation-theorem). Name the information available, paid resources and the comparison the result changes. Keep exact observations distinct from samples. Preserve the other two program objectives.

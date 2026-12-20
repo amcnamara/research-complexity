@@ -4,6 +4,8 @@ The [program](PROGRAM.md) governs every new information window. Its three object
 
 ## Remaining information sprint
 
+Use the [structural prediction test](PROGRAM.md#testing-a-structural-prediction) at synthesis. Identify the quantity, its composition law, the predicted regime and the first unsupported step. Separate evidence used to invent a principle from a fresh test in another setting. Where feasible, give a distinct owner a receiving case before disclosing the proof. Preserve the general representation target and the existing admission clock.
+
 At each synthesis, identify the strongest [transfer across models](PROGRAM.md#transfer-across-computational-models) supported by the evidence, or the precise assumption blocking it. Preserve distinct investigations. Use a common task and explicit error and resource comparisons before claiming a transfer.
 
 Apply the [current priorities](PROGRAM.md#priorities-for-the-remaining-sprint) before assigning or renewing work, including tickets already in reserve. Preserve completed evidence at the next checkpoint and retire superseded questions. Require a specific general implication before funding a numerical refinement. At each audit report the strongest new guarantee or failed criterion for each priority, including unchanged guarantees. Preserve independent review, synthesis and the [current clock](.tasks/information-dec20b/README.md#board-clock-in-utc).

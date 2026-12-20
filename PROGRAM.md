@@ -1,6 +1,6 @@
 # The computational value of information
 
-> Develop a transferable mathematical theory explaining representation, simulation, learning and information costs across multiple computational models. Identify which structures permit efficient conversion, which force exponential increases in resources, and how these costs compose.
+> Develop a general mathematical theory of computational representation and information conversion that identifies the structural invariants governing representation, simulation, learning and information costs, establishes quantitative laws for their composition, and predicts the possibilities and limitations of efficient conversion across distinct mathematical settings.
 
 **Standing research program · 20 December 2026.** The [first sensor sprint](metrics/decision-comparison/README.md) is complete. The [second sprint](.tasks/information-dec20b/README.md) continues from the [first window’s comparison](metrics/information-dec20/README.md#1345-utc--final-comparison). The [opening questions](metrics/information-dec20b/README.md#opening-comparison) supply baselines for the current priorities. The board records live leases. Follow the [research tree](https://amcnamara.github.io/research-p-vs-np/) from an open question to its earlier results, assumptions and evidence.
 
@@ -9,6 +9,17 @@
 The timing of decisions and the form of available information remain central. Collective variables are the first setting for developing this theory. Sequential generation and reusable reports supply independent tests of its reach.
 
 **What counts as transfer.** State a principle once and derive a quantitative prediction in at least two computational models. Identify the common object, the conversion in each direction, and the error and resource losses. Test a boundary where a hypothesis fails. Distinguish a change of notation from a theorem that gives a new construction, converse or separation. A broad theory remains open.
+
+### Testing a structural prediction
+
+1. **Invariant.** Define a quantity from the source, the allowed operations and the target model. Specify the transformations under which it is unchanged or monotone. Separate a formula that optimizes over all solutions from one that can be evaluated independently of the conversion.
+2. **Composition.** Give a rule or bound for combining instances in series or in parallel. Specify independence, shared inputs, reachability, approximation and which resources can be reused. Exhibit a failed converse when a restriction matters.
+3. **Prediction.** For a fresh transfer, record the predicted regime, assumptions and a falsifying example or test before evaluating the receiving family. Then seek a construction and a converse at matched accuracy. Record prior exposure. Label results used to formulate the principle as retrospective evidence.
+4. **Scope.** Report exactly which costs the same quantity controls. Look for tasks with equal invariant and different costs to locate missing hypotheses. The possibility that incompatible local descriptions drive global expense is a conjecture among several. Preserve counterexamples.
+
+The [shared decoder test](metrics/information-dec20b/j20-check-transfer.md) relates several descriptions of one finite channel. The [sensor comparison](metrics/information-dec20b/j20-sensors.md) asks whether a quantity computed from separate observation devices predicts the ability to learn, simulate and recognize a representation obstruction under collective measurements. A further test is to determine what survives when the observations lose their site identities. The general theory remains open.
+
+### Comparing costs
 
 Track four costs on the same task wherever possible.
 
