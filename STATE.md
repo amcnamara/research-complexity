@@ -2,7 +2,7 @@
 
 ## December 20 UTC · Finite decision comparison
 
-The eight assigned questions concern finite sensors. The opening four-report interval is $`1/6\le D_4\le 1/4`$. See the [sprint](.tasks/decision-comparison/README.md) and [working record](metrics/decision-comparison/README.md). Earlier research directions below are archived for this window.
+The sharp finite-sensor error is $`D_3=D_4=1/6`$. The [proof](metrics/decision-comparison/dc-patterns.md) and [independent review](metrics/decision-comparison/dc-review.md) agree. [Lean](metrics/decision-comparison/dc-lean.md) checks the stochastic rule and event bound given the bit means. The lift from observations and the lower example are handwritten. Literature priority remains open.
 
 ## December 17 UTC · Focus on the genuine pair
 

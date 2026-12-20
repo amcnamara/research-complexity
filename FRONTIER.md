@@ -2,7 +2,7 @@
 
 ## December 20 UTC · Finite decision comparison
 
-What is the largest unavoidable total variation error of one reusable four-way report? Check both directions of the finite formulation, the extreme rows and the common rule across states. See the [sprint](.tasks/decision-comparison/README.md) and [working record](metrics/decision-comparison/README.md). Earlier research directions below are archived for this window.
+The [finite decision comparison](metrics/decision-comparison/README.md) closed with matching bounds. No successor was authorized. Earlier research directions below remain archived.
 
 ## December 17 UTC · When does the actual pair change the score?
 

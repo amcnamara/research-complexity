@@ -1,6 +1,6 @@
 # P versus NP researcher assignment
 
-**Finite decision comparison · 20 December 2026.** Check the [roster and stop rules](.tasks/decision-comparison/README.md) and [evidence log](metrics/decision-comparison/README.md). Use only your assigned `decision-comparison` ticket, with your full session ID. Checkpoint at least every 20 minutes. Report evidence directly to the rostered supervisor. The supervisor owns the log. Do not resume any earlier assignment.
+**Closed · 20 December 2026.** The [finite decision sprint](.tasks/decision-comparison/README.md) concluded with [independent confirmation](metrics/decision-comparison/README.md). All eight tickets are back. No further work is assigned.
 
 ## Historical instructions
 

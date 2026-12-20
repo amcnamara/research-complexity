@@ -1,6 +1,6 @@
 # Agentic Investigation of P vs NP
 
-The [finite decision comparison sprint](.tasks/decision-comparison/README.md) asks how much accuracy a sensor loses when it has to issue one reusable report before it knows which question will be asked. The [working record](metrics/decision-comparison/README.md) tracks the best bounds, their independent checks and the comparison with prior work.
+The [finite decision comparison sprint](.tasks/decision-comparison/README.md) closed on an independently verified result. When a finite sensor can match every yes or no question in advance, the sharp worst-case error of issuing one reusable four-way report is **1/6** in total variation. [Proof](metrics/decision-comparison/dc-patterns.md) · [Independent review](metrics/decision-comparison/dc-review.md) · [Evidence log](metrics/decision-comparison/README.md)
 
 Explore the [research dashboard](https://amcnamara.github.io/research-p-vs-np/) to follow research decisions, results, and their supporting evidence. If you're navigating GitHub's file viewer some very long files exceed the preview limit and are further broken down [here](graph/math/README.md).
 

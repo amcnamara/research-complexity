@@ -1,6 +1,6 @@
 # One reusable report or one question at a time?
 
-**Launched 20 December 2026 at 06:16:43 UTC.** Admissions close at 12:16:43 UTC. Target handback is 14:16:43 UTC. The supervisor stops early on independent confirmation of a resolution. Issued work may finish late. Check the [evidence log](../../metrics/decision-comparison/README.md) for results and closure. This is an independent sprint.
+**Closed on independent confirmation · 20 December 2026.** The [verified result](../../metrics/decision-comparison/README.md) is $`D_3=D_4=1/6`$. Launch was at 06:16:43 UTC, confirmation at 06:18:48 and admissions closed at 06:19:45. All eight owners returned their work by 06:21:10. The original scope, assignments and review times follow for reference.
 
 Imagine two sensors. The first can match the second on any yes/no question chosen before the observation. How accurately can the first produce a single four-way report that works for **every** question asked afterward? The only resources varied here are the number of reports and the time at which the question becomes known. Unlimited computation is allowed.
 

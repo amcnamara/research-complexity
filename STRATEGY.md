@@ -2,7 +2,7 @@
 
 ## December 20 UTC · Finite decision comparison
 
-Compare a single randomized reporting rule with seven separately valid binary rules. Require a matching rational obstruction and independent review. See the [sprint](.tasks/decision-comparison/README.md) and [working record](metrics/decision-comparison/README.md). Earlier research directions below are archived for this window.
+Combining singleton and pair answers gave the [sharp four-report guarantee](metrics/decision-comparison/dc-patterns.md). The independent confirmation triggered the early stop. Earlier research directions below remain archived.
 
 ## December 17 UTC · Target the difference on the same input
 

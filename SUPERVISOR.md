@@ -2,7 +2,7 @@
 
 ## Finite decision comparison · 20 December 2026
 
-Use only the [launch roster, scope and review times](.tasks/decision-comparison/README.md) and [working record](metrics/decision-comparison/README.md) for `decision-comparison`. Supervise the eight assigned questions. Record the strongest justified interval, verification, prior work and closing decision separately. Keep the class register unchanged. Stop early on verified resolution. Allow issued work to return late. All prior allocations, clocks, and goals below are historical.
+**Closed.** The [finite decision sprint](.tasks/decision-comparison/README.md) ended on independent confirmation. All eight handbacks are recorded in the [evidence log](metrics/decision-comparison/README.md). No active allocation or scheduled review remains. Earlier instructions are historical.
 
 ## Archived December 19 proposal
 
