@@ -299,3 +299,14 @@ This is a worst-case assertion. A given law of growing cut rank can certainly ha
 ## Verification status
 
 The proof above is handwritten. The main claims requiring independent checks are (1) with singular states, (2) with the simulator-generated rotation marginal, (3) for a varying family of recovery maps, and the cube approximation lower bound. No independent validation is assumed.
+
+### Local checks
+
+[Lean](i20-rank-log.lean) proves the algebraic isometry identity given trace duality and the support-power relations, the small-loss step from endpoint bounds, the determinant identity with cyclic excess $`a^2b+b^2c+c^2a-3abc`$, and the incompatible diagonal Gram entries (`RankLog.recovery`, `step`, `determinant`, `obstruction`). The first reports `propext` and the others `propext`, `Classical.choice`, `Quot.sound`. The trace analytic argument, harmonic bounds, Taylor estimates and full construction are not formalized.
+
+[Python](i20-rank-log.py) checks the strip identity and numerical integration on complex matrices including singular priors and reductions. The mean integrated errors for prior ranks three and six were about 0.2910 and 0.4483, below the respective entropy drops 0.3451 and 0.5833. A three-outcome instrument with a nonuniform simulated rotation marginal on a finite cyclic coordinate gave information levels 0.409691, 0.304332 and 0.113161, with integrated recovery errors 0.071467 and 0.144135. The checks also split a 12-bit angle density times a quartic mode at its middle and test the exponent comparisons by integer arithmetic. These are diagnostics on small instances and parameters. They do not simulate the asymptotic horizon or prove the analytic estimates.
+
+```sh
+python3.13 -B metrics/information-dec20/i20-rank-log.py
+(cd lean && LEAN_PATH="$(find "$HOME/Workspace/math/.lake/packages" -type d -path '*/.lake/build/lib/lean' -prune | paste -sd: -)" ~/.elan/bin/lean --trust=0 -DwarningAsError=true ../metrics/information-dec20/i20-rank-log.lean)
+```
