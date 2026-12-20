@@ -1,10 +1,12 @@
 # Supervising research on the computational value of information
 
-The [program](PROGRAM.md) governs every new information window. Its three outcomes are model comparisons, operational information loss and mixture complexity. The [finite sensor sprint](metrics/decision-comparison/README.md) is finished. No previous session, clock, ticket or schedule authorizes a new window. The [earlier instructions](https://github.com/amcnamara/research-p-vs-np/blob/951d16c255b12d8296401c8fd8babc7a2c021714/SUPERVISOR.md) are historical.
+The [program](PROGRAM.md) governs every new information window. Its three objectives concern sequential realization, reusable information and collective-variable representations. The [finite sensor sprint](metrics/decision-comparison/README.md) is finished. No previous session, clock, ticket or schedule authorizes a new window. The [earlier instructions](https://github.com/amcnamara/research-p-vs-np/blob/951d16c255b12d8296401c8fd8babc7a2c021714/SUPERVISOR.md) are historical.
 
 ## Remaining information sprint
 
-Apply the [current priorities](PROGRAM.md#priorities-for-the-remaining-sprint) before assigning or renewing work, including tickets already in reserve. Preserve completed evidence at the next checkpoint and retire superseded questions. Require a specific general implication before funding a numerical refinement. At each audit report the strongest new guarantee or failed criterion for each priority, including unchanged guarantees. Preserve independent review, synthesis and the original cutoff. The table and first tests below describe the opening allocation.
+Apply the [current priorities](PROGRAM.md#priorities-for-the-remaining-sprint) before assigning or renewing work, including tickets already in reserve. Preserve completed evidence at the next checkpoint and retire superseded questions. Require a specific general implication before funding a numerical refinement. At each audit report the strongest new guarantee or failed criterion for each priority, including unchanged guarantees. Preserve independent review, synthesis and the [current clock](.tasks/information-dec20b/README.md#board-clock-in-utc).
+
+For `information-dec20b-r1`, follow the [general representation theorem](PROGRAM.md#general-representation-theorem). Maintain a separate record for geometry, residual decomposition, computational accessibility and identifiability. Name an owner or handback for each, including any gap in coverage. MIX leads geometry, DEPEND leads the residual test. Protect a comparison of learning and sampling on the same laws and a distinct identifiability test on the next suitable VALUE, RANK or SYNTH rotation. Assign CHECK a concrete competing explanation with a linked parent. Preserve TIMING, COINS and the separate research questions of RANK and VALUE. Do not count an unrelated algorithm as a collective-model result. Give new scopes addressed tickets before cutoff. At each review compare the best construction and lower bound under the same assumptions and name any missing direction. The table and first tests below describe the opening allocation.
 
 ## Allocating researchers across proof routes
 
@@ -25,7 +27,7 @@ Preserve all three outcomes across the window. Each research owner must have a d
 
 ## Coordinating researchers
 
-Use the project helper from the primary checkout. On a separately authorized eight-hour run use a fresh ID and the supervisor's own full session ID. Save the opening and cutoff returned by the board. The target is eight hours after opening, with late handbacks allowed. Match any explicit new timing instructions.
+Use the project helper from the primary checkout. The current clock is already running. No new launch is needed. The command below is an example for a future, separately authorized six-hour admission window. Use the duration and target explicitly authorized for that run.
 
 ```sh
 queue=skills/researcher/scripts/tickets.py
@@ -51,7 +53,7 @@ Relay consequential findings to the affected owner and any designated coordinato
 
 ## Choosing the next viability test
 
-For the [second window](.tasks/information-dec20b/README.md) start from its roster and [opening comparison](metrics/information-dec20b/README.md#opening-comparison) after checking reuse. Apply the generalization test even to a single short probe. Identify the broader theorem and how each possible result changes it. Check for a researcher between claims even when other families have a reserve. At two hours compare the premises and the first attempts at falsification. At four hours compare guarantees and decide which arguments deserve deeper work. At six hours stop all new admissions, including new verification tickets. Continue issued work and verification. At eight hours report remaining work and allow late returns. Close the run when the board is finished and all issued work is accounted for. A user pause or cancellation takes precedence.
+For the [second window](.tasks/information-dec20b/README.md) start from its roster and [opening comparison](metrics/information-dec20b/README.md#opening-comparison) after checking reuse. Apply the generalization test even to a single short probe. Identify the broader theorem and how each possible result changes it. Check for a researcher between claims even when other families have a reserve. At two hours compare the premises and the first attempts at falsification. At four hours compare guarantees and decide which arguments deserve deeper work. Use the six- and eight-hour reviews to test identifiability and challenge the theorem. At ten hours stop all new admissions, including verification tickets. Continue issued work, its verification and the comparison through the twelve-hour target. Report remaining work and allow late returns. Close the run when the board is finished and all issued work is accounted for. A user pause or cancellation takes precedence.
 
 A verified theorem closes its ticket. While admissions remain open, send the owner to the strongest justified next question, even if every opening question has been answered. A quiet queue is a reason to look for distinct tests or document exhaustion. Keep the window available until cutoff. Do not call `resolve` or `halt` on a mathematical milestone. A completed run leaves the research program and its unsolved questions on record.
 

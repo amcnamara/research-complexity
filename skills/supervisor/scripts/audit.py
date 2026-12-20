@@ -83,7 +83,8 @@ def validate_window(expected_id, window):
 def build_prompt(schedule, slot, status):
     minute = datetime.fromtimestamp(slot, timezone.utc).minute
     if schedule.get("program") == "information":
-        task = {0: "Audit all three outcomes, verify a pivotal change and update the linked research tree.",
+        task = {0: "Audit all three objectives, including the four collective-variable outcomes and the "
+                   "general representation theorem. Verify a pivotal change and update the linked research tree.",
                 15: "Review reserve and ownership across families.",
                 30: "Route only evidence that changes another investigation.",
                 45: "Review reserve and ownership across families."}[minute]
@@ -99,7 +100,10 @@ def build_prompt(schedule, slot, status):
                              f"Use /usr/bin/python3 {helper} publish-final "
                              f"{shlex.quote(schedule['run_id'])} SLOT_TOKEN REPORT_SHA with the real token and SHA.")
         if status == "draining":
-            return header + "No new tickets. Track issued work, late returns, verification and publication."
+            review = (" Compare bounds and test converses on issued evidence. Update the theorem record "
+                      "and linked tree at hourly audits." if minute == 0 else "")
+            return (header + "No new tickets. Track issued work, late returns, verification and publication. "
+                    "Leave closeout to the designated final prompt." + review)
         return header + task + " Record the slot receipt. Never issue past cutoff."
     name, instructions = {
         0: (schedule["name"], schedule["instructions"]),
@@ -304,6 +308,11 @@ def tick(schedule, window, state, now, queue, receipt_for):
     if now < opens:
         return False
     status = window["status"]
+    # A requested review period can outlast all researcher handbacks.
+    # Keep the board closed and use the remaining slots for verification.
+    if (status == "finished" and schedule.get("program") == "information"
+            and schedule.get("review_until_target") and now < seconds(schedule["target_at"])):
+        status = "draining"
     if (now < effective_close) != (status == "accepting"):
         return False  # The board read straddled a clock boundary. Re-read before dispatch.
     latest = now - now % INTERVAL
@@ -376,6 +385,8 @@ def bound_schedule():
         if "ends_at" in schedule:
             raise ValueError("cannot combine a soft target with a hard stop")
         schedule.update(target_at=binding["target_at"], cutoff_at=binding["cutoff_at"])
+        if binding.get("review_until_target"):
+            schedule["review_until_target"] = True
     if "focus_end" in binding:
         if "ends_at" in binding or "target_at" in binding:
             raise ValueError("conflicting research deadlines")

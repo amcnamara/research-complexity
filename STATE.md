@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+**[Reset at 17:49:40 UTC](.tasks/information-dec20b/README.md#board-clock-in-utc).** The [general representation theorem](PROGRAM.md#general-representation-theorem) now guides the third objective. All twelve issued records survived the clock change. The [collective comparison](metrics/information-dec20b/j20-check-matched.md), [entropy obstruction](metrics/information-dec20b/j20-check-summary.md) and [learning separation](metrics/information-dec20b/j20-check-learning.md) are independently checked within their scopes. The general theorem is open.
+
+### Before the reset
+
 The [second sprint](.tasks/information-dec20b/README.md) builds on the first window’s final revision `eaf6e32a5`. The [current evidence](metrics/information-dec20b/README.md) separates established bounds, verification and open implications. The objective and scope in [PROGRAM.md](PROGRAM.md) are unchanged.
 
 The [17:00 UTC review](metrics/information-dec20b/README.md#1700-utc--three-outcomes) through `efa666f49` confirms the odd-degree lower bound under bounded mean absolute singleton log odds and a linear matching. It also confirms fixed-depth composition with one extra conditional suffix per original, the consistent-word price at fixed query size and a feedback advantage despite every proper projection being product. That last construction uses a global parity. Exact iid report costs and class obligations remain open.

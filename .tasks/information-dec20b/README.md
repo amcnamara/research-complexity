@@ -1,20 +1,26 @@
 # Information and sequential decisions · Second window on 20 December 2026
 
-The user authorized a fresh eight-hour sprint with six hours of admissions. The board records the opening and fixed cutoff. Existing work may run late. A theorem redirects its owner within the window. [Previous comparison](../../metrics/information-dec20/README.md#1345-utc--final-comparison) · [Program](../../PROGRAM.md) · [Evidence](../../metrics/information-dec20b/README.md) · [Dashboard](https://amcnamara.github.io/research-p-vs-np/#connections)
+The current board clock is `information-dec20b-r1`. The original sprint opened at 15:35:23 UTC on 20 December. At the reset, **2 hours 14 minutes 17 seconds** had elapsed. The user authorized twelve hours from that reset, with ten hours for new tickets. The original clock `information-dec20b` is historical. The team, ticket records, leases, and research history continue on the same board.
+
+[General representation theorem](../../PROGRAM.md#general-representation-theorem) · [Evidence](../../metrics/information-dec20b/README.md) · [Dashboard](https://amcnamara.github.io/research-p-vs-np/#connections)
 
 ## Board clock in UTC
 
-| Event | 20 December 2026 |
-|---|---|
-| Opening | 15:35:23Z |
-| Two-hour comparison | 17:35:23Z |
-| Four-hour comparison | 19:35:23Z |
-| Last admission boundary | 21:35:23Z |
-| Eight-hour review with late returns allowed | 23:35:23Z |
+| Event | UTC | Pacific on 20 December |
+|---|---|---|
+| Reset | Dec 20 17:49:40 | 9:49:40 AM |
+| Test the proposed hypotheses | Dec 20 19:49:40 | 11:49:40 AM |
+| Compare constructive and converse bounds | Dec 20 21:49:40 | 1:49:40 PM |
+| Check what the observations identify | Dec 20 23:49:40 | 3:49:40 PM |
+| Challenge the strongest theorem and check the four outcomes | Dec 21 01:49:40 | 5:49:40 PM |
+| Stop all new tickets, including verification | Dec 21 03:49:40 | 7:49:40 PM |
+| Twelve-hour review, late returns allowed | Dec 21 05:49:40 | 9:49:40 PM |
+
+Use the quarter-hour schedule for reporting these reviews. The cutoff is enforced at the exact second. Finish and verify issued work after cutoff. If handbacks finish early, use the remaining review time for checking and comparing the existing evidence. Record overruns and leave the board available for late returns.
 
 ## Roster
 
-Run `information-dec20b` uses supervisor `01a29218-414d-7f51-8b7f-67033ec47cc2` and the returning researchers below. This is the allocation. The live board determines staffing. Only the supervisor issues tickets. Use `metrics/information-dec20b/` and unique `j20-` names for new work. Preserve the earlier evidence at `eaf6e32a5`. The supervisor owns the shared evidence log, catalogue and scheduled audits.
+The continuing run uses supervisor `01a29218-414d-7f51-8b7f-67033ec47cc2` and the returning researchers below. These are the opening tickets retained for provenance. Current assignments follow the revised program and board. The live board determines staffing. Only the supervisor issues tickets. Use `metrics/information-dec20b/` and unique `j20-` names for new work. Preserve the earlier evidence at `eaf6e32a5`. The supervisor owns the shared evidence log, catalogue and scheduled audits.
 
 | Seat | Family and ticket | Owner | Decision and prior evidence |
 |---|---|---|---|
@@ -29,4 +35,4 @@ Run `information-dec20b` uses supervisor `01a29218-414d-7f51-8b7f-67033ec47cc2` 
 
 ## Reviews and handbacks
 
-Check assumptions and adverse examples at two hours, compare guarantees at four, lock admissions at six and review returns at eight. Protect distinct unresolved arguments. At admission and each successor, state which broader theorem would change if a constant, narrower model or edge case went either way. Park refinements without that implication. Keep independent review, novelty and implementation evidence separate. The earlier class and solver routes stay inactive. Use a single host runner at UTC quarter hours with the existing lease protocol.
+Follow the reset milestones above. Track the four collective-variable outcomes separately under objective three. Protect distinct unresolved arguments. At admission and each successor, state which broader theorem would change if a constant, narrower model or edge case went either way. Park refinements without that implication. Keep independent review, novelty and implementation evidence separate. The earlier class and solver routes stay inactive. Use a single host runner at UTC quarter hours with the existing lease protocol.

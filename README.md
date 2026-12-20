@@ -8,7 +8,9 @@ The [17:00 UTC review](metrics/information-dec20b/README.md#1700-utc--three-outc
 
 - When do small representations at every cut yield an efficient sequential generator?
 - What does it cost to turn answers tailored to a known question into information that can be reused?
-- Which higher-order interactions force simpler models to use many components even for approximate sampling?
+- Which collective variables explain higher-order interactions, and when do microscopic dependencies force exponentially many components?
+
+The [general representation theorem](PROGRAM.md#general-representation-theorem) is a target of this sprint. The four outcomes concern level-set geometry, decomposition, computational accessibility and identifiability. Follow the [updated clock](.tasks/information-dec20b/README.md#board-clock-in-utc) for review times and the ticket cutoff.
 
 The first window’s [final comparison](metrics/information-dec20/README.md#1345-utc--final-comparison) shows when receiver information can be converted into two fixed messages, how much can be learned from a single extra suffix, and when dependent cubic interactions force exponentially many pairwise components. The comparison distinguishes independently reviewed results from author proofs and open questions.
 

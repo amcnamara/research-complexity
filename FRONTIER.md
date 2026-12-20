@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+**[Reset at 17:49:40 UTC](.tasks/information-dec20b/README.md#board-clock-in-utc).** The [general representation theorem](PROGRAM.md#general-representation-theorem) now guides the third objective. Determine when sharing a component across different levels saves exponential cost. Seek a structural test for the cost of enforcing a level and identify what extra measurements reveal residual dependence. Test proposed characterizations on both the quadratic count and the matched fourth-order laws.
+
+### Before the reset
+
 The [second sprint](.tasks/information-dec20b/README.md) asks whether a single repeated suffix admits efficient training, how positive error and feedback change communication requirements, and when a representation with few branches suffices. For mixtures the questions concern arbitrary supports and dependencies of general order. See [opening evidence](metrics/information-dec20b/README.md#opening-comparison) for the precise limits.
 
 The [17:00 UTC comparison](metrics/information-dec20b/README.md#1700-utc--three-outcomes) leaves six tests. Can paired training control growing depth? Can arbitrary joint decoders without observations compress their shared choices? Does symmetry permit feedback removal for degenerate randomized observations? Can several correlated refinements share one reverse message at the exact price? How does widening a quadratic count level change its cost? At even order does linear top coefficient energy suffice for the mixture lower bound?
