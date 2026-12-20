@@ -8,6 +8,8 @@ The [research program](PROGRAM.md#testing-a-structural-prediction) tests each pr
 
 The [second sprint](.tasks/information-dec20b/README.md) continues six investigations. Follow the [current evidence](metrics/information-dec20b/README.md) and the [three research priorities](PROGRAM.md#priorities-for-the-remaining-sprint).
 
+The [20:00 UTC review](metrics/information-dec20b/README.md#2000-utc--what-separate-ranks-miss) tests the three starred comparisons of Glasser et al. The [exact argument](metrics/information-dec20b/j20-check-bertini.md) and a [later fixed-error construction](metrics/information-dec20b/j20-check-born-tv.md) have independent hand checks. The literature review remains open. The same audit compares reusable reports, visible mixture costs and learning under changed observations.
+
 The [19:00 UTC review](metrics/information-dec20b/README.md#1900-utc--what-survives-a-change-of-observations) confirms a prediction about learning from noisy observations. With known pairs and independent symmetric devices, even a single total per fresh word retains the polynomial sample threshold for learning the count distribution, generating a new word and recognizing a gap in representation cost. The review also covers sequential generation from low-rank data and a communication gap for binary reports.
 
 - When do small representations at every cut yield an efficient sequential generator?
