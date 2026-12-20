@@ -6,7 +6,7 @@
 
 **06:55:52 UTC.** The information window opened at `00598945b` with no prior outstanding work. The board moved from revision 1898 to 1906 with eight distinct tickets. The six investigations have a protected first decision at 10:55:52 unless a proof, counterexample or blocking dependency intervenes. Check first tests at 08:55:52. Admissions remain open until 12:55:52 even if a question resolves. Report at 14:55:52 and include later returns before closing. The host runner handles UTC quarter hours.
 
-**Staffing.** By 06:56:50 the first checkpoints matched the roster at epoch 1 in every family except MIX. Its ticket was open at 06:57:07. The original owner received a startup check and the coordinator took launch recovery. CHECK verifies the premise of `i20-depend` with independent normalization and null-section tests. SYNTH serves `i20-coins` with a separate prior-theorem comparison. Use the [math convention](../../RESEARCHER.md#writing-math-in-markdown) for every handback.
+**Staffing.** By 06:56:50 the first checkpoints matched the roster at epoch 1 in every family except MIX. Its ticket was open at 06:57:07. The original owner received a startup check and the coordinator reassigned the unclaimed ticket as recorded in the roster. The new MIX owner claimed at 06:58:43 and checkpointed at 06:58:53 against `06e4998b5`. At that point all eight assignments had matching first checkpoints, with no vacancies, duplicate claims or unassigned reserve. CHECK verifies the premise of `i20-depend` with independent normalization and null-section tests. SYNTH serves `i20-coins` with a separate prior-theorem comparison. Use the [math convention](../../RESEARCHER.md#writing-math-in-markdown) for every handback.
 
 ## Opening guarantees and decisions
 
@@ -26,5 +26,7 @@
 **TIMING.** A proposed bound uses the smaller of the two span dimensions on each cut. For repeated complete runs it predicts an additional term proportional to the gap length times the rank. Check the fresh question average and avoid inferring a positive lower bound on an arbitrarily long low-rank gap from an estimate with a subtractive threshold.
 
 **RANK.** A candidate uses shifted nonnegative biquadratic forms. Test whether bounded finite-grid factors really give an analytic local factorization, and whether the claimed TV amplification survives history-dependent states of the generator. These are separate from the prefix cut upper bounds.
+
+**DEPEND and CHECK.** CHECK reports that the original conditional comparison can be recovered by bounding the oscillation of the log density ratio and summing cross-products. This addresses the normalizer without assuming a positive proposal mass on every section. Separately DEPEND reports a candidate failure of a mean-only replacement. The proposed target includes subexponentially small uniform mass, enough to defeat exponential TV separation even if the mean interaction vanishes. Check the minimum atom and alternating contrast at the transition. Neither report yet has a reviewed revision.
 
 No opening proposal is promoted here. Verification coverage and priority are separate. The historical class obligations remain unchanged.
