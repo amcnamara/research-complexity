@@ -2,7 +2,9 @@
 
 ## December 20 UTC · The computational value of information
 
-In the [second sprint](.tasks/information-dec20b/README.md), prioritize a general theorem or a counterexample to an implication that several cases depend on. Before tightening a constant or isolating a special case, identify the broader claim it decides. Keep all six questions distinct. CHECK independently reconstructs the cubic mean proof while SYNTH investigates alternatives to recursive lists for RANK.
+In the [second sprint](.tasks/information-dec20b/README.md), prioritize a general theorem or a counterexample to an implication that several cases depend on. Before tightening a constant or isolating a special case, identify the broader claim it decides. Keep all six questions distinct.
+
+The [16:00 UTC audit](metrics/information-dec20b/README.md#1600-utc--three-outcomes) rules out a common scaling law at fixed error. Keep the opposite inclusion separate. For sequential learning, require a rule that works at every suffix under the actual sampling budget. For mixtures, test how hard it is to impose each value of a weighted or coarse statistic and what variation remains within that level. CHECK rotates through independent challenges. SYNTH tests whether a random subset of observed blocks predicts the remaining log odds for DEPEND.
 
 ### First window closeout at 13:45 UTC
 

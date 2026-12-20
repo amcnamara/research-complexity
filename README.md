@@ -4,6 +4,8 @@
 
 The [second sprint](.tasks/information-dec20b/README.md) continues six investigations. Follow the [current evidence](metrics/information-dec20b/README.md) and the [three research priorities](PROGRAM.md#priorities-for-the-remaining-sprint).
 
+The [16:00 UTC review](metrics/information-dec20b/README.md#1600-utc--three-outcomes) finds a separation at fixed error. Scaling both message lengths by the probability of success can underestimate the information a receiver needs. The review also identifies where a single collective count makes strong higher-order interactions cheap to reproduce.
+
 - When do small representations at every cut yield an efficient sequential generator?
 - What does it cost to turn answers tailored to a known question into information that can be reused?
 - Which higher-order interactions force simpler models to use many components even for approximate sampling?
