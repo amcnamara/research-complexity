@@ -1,5 +1,11 @@
 # Research state
 
+## December 20 UTC · The computational value of information
+
+The [program](PROGRAM.md) builds on the [late-message bound](branches/information-received-after-a-late-cubic-parity-challenge.md), the [sensor result](metrics/decision-comparison/README.md) and the [pairwise mixture obstruction](branches/four-coupled-words-for-dense-pairwise-mixtures.md). The [communication rates](metrics/2026-12-20-report-communication.md) and [dependent-triple transfer](metrics/2026-12-20-dependent-triples.md) are working derivations awaiting independent checks. Class obligations are unchanged.
+
+## Earlier windows · Historical record
+
 ## December 20 UTC · Finite decision comparison
 
 The sharp finite-sensor error is $`D_3=D_4=1/6`$. The [proof](metrics/decision-comparison/dc-patterns.md) and [independent review](metrics/decision-comparison/dc-review.md) agree. [Lean](metrics/decision-comparison/dc-lean.md) checks the stochastic rule and event bound given the bit means. The lift from observations and the lower example are handwritten. Literature priority remains open.

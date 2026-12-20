@@ -1,5 +1,11 @@
 # Research frontier
 
+## December 20 UTC · The computational value of information
+
+The [six open questions](PROGRAM.md#six-investigations-with-different-decisions) concern repeated columns, private randomness, the overlap exponent, compatible semidefinite fits, the cost of cross-block edges and typical dependence. See the [allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes). Listed questions are distinct from live board claims.
+
+## Earlier windows · Historical record
+
 ## December 20 UTC · Finite decision comparison
 
 The [finite decision comparison](metrics/decision-comparison/README.md) closed with matching bounds. No successor was authorized. Earlier research directions below remain archived.

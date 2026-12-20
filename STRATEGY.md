@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 20 UTC · The computational value of information
+
+Protect [six independent investigations](PROGRAM.md#six-investigations-with-different-decisions) across model comparison, the usefulness of information and mixture complexity. Each local resolution triggers a new decision for that owner. [Reviews](SUPERVISOR.md) compare guarantees across the three outcomes, with separate assessments of verification and novelty.
+
+## Earlier windows · Historical record
+
 ## December 20 UTC · Finite decision comparison
 
 Combining singleton and pair answers gave the [sharp four-report guarantee](metrics/decision-comparison/dc-patterns.md). The independent confirmation triggered the early stop. Earlier research directions below remain archived.

@@ -1,6 +1,8 @@
-# Agentic Investigation of P vs NP
+# The computational value of information
 
-The [finite decision comparison sprint](.tasks/decision-comparison/README.md) closed on an independently verified result. When a finite sensor can match every yes or no question in advance, the sharp worst-case error of issuing one reusable four-way report is **1/6** in total variation. [Proof](metrics/decision-comparison/dc-patterns.md) · [Independent review](metrics/decision-comparison/dc-review.md) · [Evidence log](metrics/decision-comparison/README.md)
+> Develop a quantitative mathematical theory of the relationship between available information, its representation, the timing of decisions, and the computational resources required to make that information useful.
+
+The [research program](PROGRAM.md) pursues three outcomes across six investigations. We compare the cost of achieving the same performance in different models, measure the loss when information has to be reused, and bound the number of simple distributions needed to represent a joint law.
 
 Explore the [research dashboard](https://amcnamara.github.io/research-p-vs-np/) to follow research decisions, results, and their supporting evidence. If you're navigating GitHub's file viewer some very long files exceed the preview limit and are further broken down [here](graph/math/README.md).
 
@@ -10,9 +12,11 @@ Browse the mathematics [result catalogue](CONTENTS.md). It includes historical p
 
 ## Team
 
-The [supervisor](SUPERVISOR.md) coordinates eight [researchers](RESEARCHER.md) through the [shared ticket board](skills/researcher/scripts/tickets.py). Two researchers work on the reporting rule and a matching example. Six others check the geometry, lower certificate, decision payoffs, formal proof, independent reconstruction and prior work.
+The [supervisor](SUPERVISOR.md) coordinates eight [researchers](RESEARCHER.md) through the [shared ticket board](skills/researcher/scripts/tickets.py). Six researchers own distinct investigations. Independent verification and mathematical synthesis rotate across branches. A theorem redirects its owner while the other investigations continue.
 
-The [project goal](GOAL.md), [class obligations](OBLIGATIONS.md) and [earlier reviews](metrics/proof-reviews.md) remain on record. This sprint is independent of those objectives.
+The [first sensor sprint](metrics/decision-comparison/README.md) established a sharp four-report error of one sixth. Its [interactive example](https://amcnamara.github.io/research-p-vs-np/#sensor) remains available. [Follow-up calculations](metrics/2026-12-20-report-communication.md) and the [mixture extension](metrics/2026-12-20-dependent-triples.md) await independent review.
+
+The [original project goal](GOAL.md) and [class register](OBLIGATIONS.md) remain on record. Their historical assignments are inactive.
 
 ## License and attribution
 
