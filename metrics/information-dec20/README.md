@@ -301,3 +301,30 @@ For disjoint sets $`S_j`$ choose maximizing changes, keeping only those with non
 ```
 
 Choose $`m\ge2`$ to put this below the required drift threshold. Conditional on the adaptive theorem, linearly many distinct strong $d$-sets on mass exceeding the TV tolerance now force exponential mixture size against arbitrary visible order-$`(d-1)`$ components. No bounds on their coefficients enter. A floor on only the sampled strong rows does not bound the interpolation polynomial on all simultaneous changes. The new ticket tests that missing implication. The calculation is handwritten and the adaptive theorem has a separate independent review assignment.
+
+## 08:56 UTC · Two-hour review and internal support test
+
+The 08:55:52 review retains six separate tests. The [rank compiler](i20-rank-search.md) needs nonnegative word probabilities. [Signed repair](i20-rank-repair.md) addresses cancellations, leaving sample access separate. [One-way overlap](i20-check-conversion.md) uses a single common report. [Fixed-depth answers](i20-timing-fixed.md) can beat its wire price. TIMING tests growing depth, VALUE tests feedback under overlap, and COINS tests exact block auxiliaries after the one-letter obstruction. [Adaptive pinning](i20-depend-adaptive.md) needs row stability. DEPEND tests replacing this with sign stability, while MIX investigates supports without a positive face. CHECK independently challenges selection, then the shuffle below. SYNTH tests common feedback across priors, then prefix estimation for RANK. Earlier falsifications change only their own obligations.
+
+**Supervisor reconstruction for MIX.** The proposed shuffle in `i20-mix-support` (draft Git blob `c6950a237abb2db03c7ef556d1bfd5666eeaf1f0`) has a finite check independent of its asymptotic application. Let $k$ be the interaction order. Equal moments through $k$ refer to products of physical site indicators at specified leaves. Arbitrary indicators of an entire word can already distinguish the initial lists.
+
+First merge all probes of one slot by multiplication. Write $`H_i`$ for the resulting test at each of $l$ distinct slots and $B$ for the padded list length. For a uniform permutation of the **indices** of the list $w$, the expected product is
+
+```math
+\frac{1}{(B)_l}\sum_{\mathcal P}
+\prod_{C\in\mathcal P}
+\left((-1)^{|C|-1}(|C|-1)!\sum_{j=1}^B\prod_{i\in C}H_i(w_j)\right).
+```
+
+Here $`(B)_l`$ is the falling factorial. Sum over partitions of the slots. The coefficient counts permutations with those cycles, weighted by their signs. For a proposed index assignment the total sign over permutations preserving it vanishes if any index is repeated, by a transposition. Each inner sum therefore requires at most the original $k$ probes, including repetitions. Equal padding preserves those sums. For cancellation on a single shuffled table a folded column stopping before the inner bits leaves one fewer factor to cancel there. At the first level an unused outer bit cancels, or the two list totals agree. When all folds enter the inner bits, fix those bits and use the matched sums over the two outer parity classes. This covers both ways slots can coincide.
+
+**Restricted doubling.** For a current array law $\mu$ and partition cell $C$ of positive mass the joint probability of two arrays $u,v$ in $C$ is $`\mu(u)\mu(v)/\mu(C)`$, zero across cells. Summation recovers each marginal exactly. The operation therefore preserves every leaf law and never visits a word outside support. It also factors over independent blocks for the product partition. For any complex phase $F$ the doubled expectation is
+
+```math
+\sum_C\frac{\left|\sum_{u\in C}\mu(u) F(u)\right|^2}{\mu(C)}
+\ge \left|\sum_u\mu(u)F(u)\right|^2 .
+```
+
+For the draft partition the difference of the required two halves multiplied by the new bit equals the full column minus its first half duplicated. Both terms belong to the next prefix span. Hence the halves share a cell and each positive-probability pair remains attainable. Conversely the duplicated first half plus any such allowed difference remains in the span. Using one common span across blocks, multilinearity gives cancellation even for a product taking its factors from different blocks.
+
+[Exact controls](i20-supervisor-slots.py) cover 320 three-probe tables on two bits times a ternary six-cycle, including all five partitions of three slots. In a separate six-cycle test, two unrestricted doublings followed by matching the signed one-site margins give 217 cells. The signed log sum divided by $`\log 2`$ equals each of $`\pm3`$ with probability $`7016/105705`$. Simply discarding unmatched pairs would retain only $`24685/1594323`$ of the original mass. The example tests the conditional-copy kernel with this explicit partition. It does not enumerate the full recursive construction. The proof requires a failed marginal identity entirely **inside** the support. Uniform parity with its opposing list outside the support remains a separate obstacle. CHECK will review the committed argument under `i20-check-shuffle`.
