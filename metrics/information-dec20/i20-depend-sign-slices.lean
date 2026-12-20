@@ -38,3 +38,19 @@ theorem box {X : Type} (S : Finset X) (U V : Fin 4 → X → ℝ)
 #print axioms cycle
 #print axioms box
 end SliceOrbit
+
+namespace SliceOrbit
+
+/-- Re-evaluation after toggling the first bit and increasing the
+translation index preserves the measurement at arbitrary precision. -/
+theorem translate (k : ℕ) (x d : Fin k → ℝ) (l : ℕ)
+    {T : Type} (record : (Fin k → ℝ) → T) :
+    record (fun j => x j + d j - (↑(l+1:ℕ):ℝ)*d j) =
+      record (fun j => x j - l*d j) := by
+  congr 1
+  funext j
+  rw [Nat.cast_succ, add_mul, one_mul]
+  linarith
+
+#print axioms translate
+end SliceOrbit

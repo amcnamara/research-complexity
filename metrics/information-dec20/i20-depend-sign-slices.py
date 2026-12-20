@@ -99,3 +99,42 @@ def adaptive():
 
 if __name__=='__main__':
     adaptive()
+
+
+def translated_bins():
+    # Base two for exact arithmetic. Test points may be outside the
+    # attained set, even though all actual retained scores are nonpositive.
+    from collections import Counter
+    n=6
+    measurements=(1,2,4,8,16,10**40)
+    wordset=list(product((0,1),repeat=n))
+    seen=Counter()
+    def label(y,i,l):
+        z=y-l*measurements[i]
+        scores=[]
+        for b,c in product((0,1),repeat=2):
+            for j in range(4):
+                if j==3 and (z-b)**2!=0:
+                    seen['absent']+=1
+                    scores.append(None)
+                    continue
+                f=(-F((z-b)**2,9),F(-z-c),F(-36),F(-2))[j]
+                h=None if f<-n*n else min(1,floor(f))
+                seen['low' if h is None else 'overflow' if h==1 else 'kept']+=1
+                scores.append(h)
+        return scores
+    tests=0
+    for a in wordset:
+        for i,xi in enumerate(a):
+            if xi:
+                continue
+            y=sum(t*v for t,v in zip(a,measurements))
+            for l in range(7):
+                assert label(y,i,l)==label(y+measurements[i],i,l+1)
+                tests+=1
+    assert set(seen)=={'low','absent','overflow','kept'}
+    print("translated lists",tests,dict(seen))
+
+
+if __name__=="__main__":
+    translated_bins()

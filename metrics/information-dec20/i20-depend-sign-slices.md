@@ -142,11 +142,45 @@ Taking $k$ from zero through a fixed integer larger than $`8L/d`$ gives the cont
 
 Index $`r=q^2`$ triples by row and column. Use the vector $Y$ of column parities of $`A'`$ as a key, and interpret $`C'`$ as a square bit matrix. Given $Y$, the vector of integer counts $`C'Y`$ costs at most $`q\log(q+1)`$ in entropy. Changing the key in position $j$ changes this vector by the entire $j$-th column up to sign. Thus two short counts, taken at different keys, can expose a queried bit even if the current count does not determine it. A table of $Y$ and $`C'Y`$ alone is a mixture of at most $`(2(q+1))^{2q}`$ uniform affine slices. Indeed condition on all integer column counts of $`A'`$ and then on $`C'Y`$, now an affine function. This is well outside the polynomial regime above. The one-column test still rules out positive overlap because $`H_P(Y\mid B',C')\le q\log2`$. It makes no assertion about selectors depending jointly on all three columns.
 
+## Fixed-dimensional shared measurements force exponential count
+
+Here the measurement vector can encode **every bit exactly**. No entropy or precision hypothesis on its value is needed. Write $`D'=(B',C')`$ and suppose a proposal law is given by
+
+```math
+Q(x)=\sum_{j=1}^K \exp(F_{j,D'}(V A')).
+```
+
+The matrix $V$ has $`k\ge1`$ rows. Each $`F_{j,D'}`$ is a real polynomial of degree at most two. A term may be absent at some side words $`D'`$. The scores include all normalization and mixing constants. The entries of $V$, the polynomial coefficients and the dependence of the coefficients on the side word are arbitrary. One can also restrict each term by a single quadratic equality in $`V A'`$, including vector affine constraints via the sum of squares. These families include visible pairwise mixtures with arbitrary real quadratic scores on the same $k$ affine measurements of the first column together with all raw bits of the other two columns. Affine offsets can be absorbed in the polynomials.
+
+If $`k\log(rK)=o(r)`$, the overlap tends to zero. In particular at fixed $k$ **positive overlap needs exponential count**. This covers dense negative quadratic penalties, including centers arbitrarily far from any attained measurement. Compare [the spectral restriction](i20-depend-sign-rank.md) at `a1db2d0e0`. Small rank after row normalization there does not imply this common factorization. The proof below requires common measurements for the components but does not use any spectral limit.
+
+### Encoding translated comparisons
+
+Discard all individual terms below $`e^{-r^2}`$ at each word, and renormalize the remaining law. This changes TV by at most the discarded mass $`8^r K e^{-r^2}=o(1)`$. At the actual word the retained log terms are in $`[-r^2,0]`$. The auxiliary truncated law need not be a pairwise mixture. For any input to a polynomial, use a special bin for an absent or discarded term, unit-width floor bins for retained scores in this interval, and an overflow bin for positive scores. The last convention is needed only at translated evaluation points.
+
+Let $`v_i`$ be column $i$ of $V$, and fix an integer $M$ with $`Md\gt 8L`$. When the two side columns $`D'`$ have been revealed, record the binned values at all tests
+
+```math
+F_{j,D''}(V A'-l v_i),\qquad 1\le j\le K,\quad 1\le i\le r,\quad 0\le l\le M,\quad D''_{-i}=D'_{-i}.
+```
+
+Include all four values of the side pair at $i$. These tests are known before the random order of first-column reveals is chosen. Each bin is determined by $`O(r^2)`$ quadratic comparisons on a point in $`\mathbb R^k`$. For each fixed $`D'`$ there are $`m=O(Kr^3)`$ comparisons, including any domain equalities. Weak comparisons and equalities can be implemented by strict signs after moving each threshold infinitesimally on the **finite** point set $`V\{0,1\}^r`$, using both directions if needed.
+
+By [Warren's bound as stated in Alon, Moran and Yehudayoff, Theorem 20](https://www.ias.edu/sites/default/files/math/csdm/14-15/AlonMoYe2014.pdf#page=22), at most $`(8 e m/k)^k`$ strict patterns occur for degree two when $`m\ge k`$. For $`m\lt k`$ use $`2^m`$. Thus the whole record has conditional entropy $`O(k\log(rK))=o(r)`$. At fixed $k$ one can instead use just the elementary hyperplane count in the [rank proof](i20-depend-sign-rank.md#estimating-the-sign-at-a-random-position) after lifting to all linear and quadratic monomials. That gives the same exponential conclusion with no polynomial sign theorem. In the scalar case, sorting the at most two roots per nonconstant polynomial suffices.
+
+### Closing the first-column path
+
+Append the rounded target log probability to the record, now calling that value $`V_0`$ to distinguish it from the measurement matrix. Repeat the random reveal and unpinning from the one-column proof, using $`O(k\log(rK))=o(n)`$ and $`n=o(r)`$. For a chosen $i$ and any $l$, take as cell label the list of binned values at that $`i,l`$ for **every** $j$ and all four choices of the side pair. This label is independent of the actual side pair given $`A'`$ and the other side bits. On every actual side pair, conditional independence of the label and $`V_0`$ **jointly from** $`A'_i`$ holds up to the same mean error by data processing. The finite collection of these labels therefore admits simultaneous small error in a section with positive overlap.
+
+At $`l=0`$ and fixed side pair each nonnull cell has truncated proposal density varying by at most a factor $e$ because each component has this property, including the zero terms. Thus the same positive-overlap root selection works. The cell with this label at $l$ and first bit zero maps bijectively to the cell with the same label at $`l+1`$ and first bit one, since the evaluation points agree exactly. The side pair can also be replaced arbitrarily, since all four scores are in the list. Consequently the preceding cell-mass and mean-height argument applies word for word with these labels in place of the translated equality. In particular each destination has at most four possible root side pairs for a given label. The contradiction now follows along $`0\le l\le M`$.
+
+The matrix need not literally be the same at every side word. It suffices that for every fixed $`D'`$ the measurements used by all components at all $`D''`$ differing from $`D'`$ on at most one side pair have joint row span of dimension at most $k$. For the entropy count express all tests in a basis of that span. The test for a given $`D''`$ uses its own measurement matrix on $`A'-l e_i`$, where $`e_i`$ is now the coordinate vector. These tests still agree exactly under the stated replacements.
+
 ## Scope and checks
 
 The argument needs enough entropy budget to read the predicates for all components simultaneously. The number of constraints **inside** a component is unrestricted. No step bounds the entropy of the whole affine image under the target. If a single equality has very many distinct values the dictionary only needs the indicated finite orbit. At larger counts a change of one bit can switch the relevant component and expose unrelated information. The proof gives no unrestricted exponential count bound.
 
-[Lean](i20-depend-sign-slices.lean) checks the telescoping identity and the sum over the four translated increments. Pinned Lean 4.19.0 with trust zero reports standard axioms. [Exact checks](i20-depend-sign-slices.py) test 4,608 translated predicates, 78,336 offset comparisons including 2,448 bin crossings, and 1,944 closed paths and all key changes for two-by-two bit matrices. The entropy, transport, clipping, box boundary estimates and one-column argument are handwritten apart from the [earlier Lean telescoping lemma](i20-depend-sign.lean).
+[Lean](i20-depend-sign-slices.lean) checks the telescoping identity, the sum over the four translated increments and equality of translated measurement records. Pinned Lean 4.19.0 with trust zero reports standard axioms. [Exact checks](i20-depend-sign-slices.py) test 4,608 translated predicates, 78,336 offset comparisons including 2,448 bin crossings, 1,944 closed paths and all key changes for two-by-two bit matrices. Another 1,344 translated lists include absent terms, both clipping cases and a coefficient $`10^{40}`$. The entropy, transport, clipping, box boundary estimates and one-column argument are handwritten apart from the [earlier Lean telescoping lemma](i20-depend-sign.lean).
 
 Replay from the repository root with `MATHLIB` pointing to built Mathlib v4.19.0.
 ```sh
