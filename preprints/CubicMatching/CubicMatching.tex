@@ -28,8 +28,6 @@
 \newcommand{\size}{\operatorname{Size}}
 \newcommand{\degree}{\operatorname{Deg}}
 \newcommand{\occ}{\operatorname{odd}}
-\newcommand{\NP}{\mathsf{NP}}
-\newcommand{\RP}{\mathsf{RP}}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
 \newcommand{\repo}[2]{\href{https://github.com/amcnamara/research-p-vs-np/blob/ac405a0a7925d9a7919975c4bf2d8479a496f5e4/#1}{#2}}
 \newcommand{\circuit}{\mathcal C}
@@ -44,7 +42,7 @@
 \author{\protect\hypersetup{urlcolor=black}%
 \href{mailto:alex.mcnamara@gmail.com}{Alexander Michael McNamara}%
 \hspace{.38em}\href{https://orcid.org/0009-0008-4303-8478}{\raisebox{-1.6pt}{\includegraphics[height=11.5pt]{mark.pdf}}}}
-\date{\vspace{-.23em}\normalsize Version 3, December 20, 2026}
+\date{\vspace{-.23em}\normalsize December 20, 2026}
 \begin{document}
 \maketitle
 \vspace{-1.65em}
@@ -579,10 +577,12 @@ The completion uses a linear number of bridges. Petersen's theorem \cite{Peterse
 \paragraph{From covers to partitions.}
 Is the quadratic cost in Theorem~\ref{thm:sim} reducible to $O_w(c)$ for simultaneous equations of fixed width $w\ge3$, without a small guess set? The array example uses unbounded width. Rewriting it with bounded-width gates requires accounting for all newly introduced coordinates in the cover. A lower bound for the weighting method would still leave open a different way to simulate a derivation.
 
-\paragraph{Scope for randomized search.}
-A positive exact-one instance in which every variable occurs in exactly two distinct constraints is a matching problem. Its constraints are vertices and its variables are edges, allowing parallel edges. A variable occurring three times introduces a consistency condition across three incidences. A concrete algorithmic question is whether one can handle $k$ such exceptions more efficiently than branching on all $2^k$ settings, using barriers to prune partial assignments. This restricted question does not address arbitrary SAT by itself.
+\paragraph{Matching certificates and structural SAT reasoning.}
+Theorem~\ref{thm:upper} turns a Tutte barrier into a short refutation with binary extensions. Which SAT encodings of the exact-one constraints admit comparably short proofs in standard SAT proof systems? How many auxiliary variables are necessary to express the counting argument in those systems? Can one formally verify the translation from a barrier to a proof that an existing SAT proof checker accepts?
 
-For comparison, the isolation reduction of Valiant and Vazirani \cite{VV} would give $\NP=\RP$ from a uniform randomized algorithm that recovers the assignment of every uniquely satisfiable formula with inverse-polynomial probability and runs in polynomial time on all inputs. One would repeat isolation and recovery, rejecting all candidates that fail direct verification. Theorem~\ref{thm:upper} presupposes access to a graph on which a matching algorithm can already find a barrier. It gives no procedure for recognizing useful matching constraints on general formulas, or for preserving a unique witness through a sequence of consistency choices. No complexity class equality or separation follows from our bounds.
+Positive exact-one SAT gives a concrete setting in which to study whether a certificate can be reused. When each variable occurs in exactly two distinct constraints, the constraints are vertices and the variables are edges of a graph, possibly with parallel edges. Now let $k$ variables occur in three distinct constraints each, with all others still occurring twice. Each exceptional variable set to true covers a triple of vertices. A choice extends to a satisfying assignment exactly when the chosen triples are disjoint and the remaining graph has a perfect matching.
+
+Enumerating all $2^k$ choices is an instance of the sparse formula strategy of Byskov, Madsen and Skjernaa \cite[Sec.~2.2.1]{BMS}. When a matching test fails, can its Tutte barrier yield a constraint on the exceptional variables that rules out many choices at once? Can reusing such constraints reduce the running time to $(2-\varepsilon)^k$ times a polynomial in the input length for some fixed $\varepsilon>0$?
 
 \paragraph{Provenance.}
 The mathematical arguments grew out of the research program documented in \cite{Project}. AI agents contributed to the mathematical constructions and proofs, wrote and ran verification code, searched the literature and assisted with drafting and revising the manuscript. The literature comparison draws on searches for perfect matching, bijective and functional pigeonhole principles, and polynomial calculus degree and size bounds, including citations to \cite{AR,MN}.
@@ -640,7 +640,7 @@ python3 -B check_literal_tutte_counter_proofs_and_equal_degree_repairs.py
 The first program also runs a local negative control that omits the unit constant in~\eqref{eq:vacancy}. The second checks the carry identities separately. For the two-carry test, 48 bit patterns satisfy the incoming invariant and 16 counterexamples show that parity alone is insufficient.
 
 \paragraph{Independent replay.}
-A \href{https://github.com/amcnamara/research-p-vs-np/blob/338bdced2a815be383c2b662f0c9fcd289c005da/metrics/cubic_matching_v3.py}{separate script at revision \texttt{338bdced2}} reconstructed all four rows of Table~\ref{tab:counts}, including the expanded lines and terms, by replaying successive products and balanced additions. It also checked 1,029 local identities over the integers for the split and completed vertices, including every position of the vacancy in the incident list. To repeat the checks, append \texttt{-{}-out traces} to the second command above and run \texttt{python3 -B cubic\_matching\_v3.py traces} with the downloaded script in the same directory.
+A \href{https://github.com/amcnamara/research-p-vs-np/blob/338bdced2a815be383c2b662f0c9fcd289c005da/metrics/cubic_matching_v3.py}{separate script at revision \texttt{338bdced2}} reconstructed all four rows of Table~\ref{tab:counts}, including the expanded lines and terms, by replaying successive products and balanced additions. It also checked 1,029 local identities over the integers for the split and completed vertices, including every position of the vacancy in the incident list. To repeat the checks, append \texttt{-{}-out traces} to the second command above. Save the linked script as \texttt{replay.py} in the same directory and run \texttt{python3 -B replay.py traces}.
 
 \paragraph{Formal statements.}
 The Lean~4.19.0 developments on \repo{lean/DegreeOfAnEditedHallLine.lean}{product degree} and \repo{lean/AffineSubstitutionInPolynomialCalculus.lean}{affine substitution} verify the line-by-line simulation in Lemma~\ref{lem:affine} given derivations of the substituted axioms. A \repo{lean/ReorderingBinaryCountCarries.lean}{third development} verifies the Boolean carry invariant in Lemma~\ref{lem:exchange}, the induction over columns and the insufficiency of carry parity. The three modules were checked with \texttt{-{}-trust=0}. The printed dependencies for the substitution statements use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The checked carry statements report no axioms. The carry module checks Boolean identities and their propagation, leaving the formal degree accounting to the proof of Lemma~\ref{lem:exchange}. The graph family, the asymptotic lower bound, the full proof compiler and the affine-cover bounds are outside these formalizations.
@@ -682,6 +682,11 @@ Polynomial size proofs of the propositional pigeonhole principle.
 S. R. Buss, D. Grigoriev, R. Impagliazzo and T. Pitassi.
 \href{https://doi.org/10.1006/jcss.2000.1726}{Linear gaps between degrees for the polynomial calculus modulo distinct primes}.
 \emph{Journal of Computer and System Sciences}, 62(2):267--289, 2001.
+
+\bibitem{BMS}
+Jesper Makholm Byskov, Bolette Ammitzb{\o}ll Madsen and Bjarke Skjernaa.
+\href{https://www.brics.dk/RS/03/30/BRICS-RS-03-30.pdf}{New algorithms for exact satisfiability}.
+BRICS Report Series, RS-03-30, University of Aarhus, 2003.
 
 \bibitem{CP}
 A. Chistopolskaya and V. V. Podolskii.
@@ -804,12 +809,6 @@ W.~T. Tutte.
 The factorization of linear graphs.
 \emph{Journal of the London Mathematical Society}, s1-22(2):107--111, 1947.
 \doi{10.1112/jlms/s1-22.2.107}.
-
-\bibitem{VV}
-Leslie G. Valiant and Vijay V. Vazirani.
-NP is as easy as detecting unique solutions.
-\emph{Theoretical Computer Science}, 47:85--93, 1986.
-\doi{10.1016/0304-3975(86)90135-0}.
 
 \bibitem{ZS}
 Zhiqiang Zhang and Yaoyun Shi.
