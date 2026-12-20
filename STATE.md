@@ -2,7 +2,7 @@
 
 ## December 20 UTC · The computational value of information
 
-The [program](PROGRAM.md) builds on the [late-message bound](branches/information-received-after-a-late-cubic-parity-challenge.md), the [sensor result](metrics/decision-comparison/README.md) and the [pairwise mixture obstruction](branches/four-coupled-words-for-dense-pairwise-mixtures.md). The [communication rates](metrics/2026-12-20-report-communication.md) and [dependent-triple transfer](metrics/2026-12-20-dependent-triples.md) are working derivations awaiting independent checks. Class obligations are unchanged.
+The [08:00 UTC audit](metrics/information-dec20/README.md#0800-utc--three-outcomes) covers evidence through `cbbfd9b74`. Under exact advance-event simulation, the worst reusable overlap has [exponent one half](metrics/information-dec20/i20-check-value.md). [Four-letter report simulation](metrics/information-dec20/i20-check-private.md) has a sharp private rate. [Uniformly small prefix fits](metrics/information-dec20/i20-check-rank.md) can require unbounded sequential quantum memory at fixed error. [Fixed conditional signs](metrics/information-dec20/i20-check-orientation.md) give exponential separation with a positive atom floor. General dense mixture rates remain open. Class obligations are unchanged.
 
 ## Earlier windows · Historical record
 

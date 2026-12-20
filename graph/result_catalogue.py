@@ -55,7 +55,7 @@ def section(path):
     if p.parent in {PurePosixPath("metrics/decision-comparison"), PurePosixPath("metrics/information-dec20")} or path in {
         "metrics/2026-12-20-report-communication.md", "metrics/2026-12-20-dependent-triples.md"
     }:
-        return {".md": SECTIONS[0], ".lean": SECTIONS[3], ".py": SECTIONS[4]}.get(p.suffix)
+        return {".md": SECTIONS[0], ".lean": SECTIONS[3], ".py": SECTIONS[4], ".txt": SECTIONS[4]}.get(p.suffix)
     if (area in {"branches", "research", "archive"} and p.suffix == ".md") or path == "INVESTIGATION.md":
         return SECTIONS[0]
     if p.suffix == ".lean" and (area in {"lean", "PhysicalPnp", "scripts", "experiments"} or len(p.parts) == 1):

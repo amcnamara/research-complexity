@@ -2,7 +2,7 @@
 
 ## December 20 UTC · The computational value of information
 
-Protect [six independent investigations](PROGRAM.md#six-investigations-with-different-decisions) across model comparison, the usefulness of information and mixture complexity. Each local resolution triggers a new decision for that owner. [Reviews](SUPERVISOR.md) compare guarantees across the three outcomes, with separate assessments of verification and novelty.
+Protect the [six investigations](PROGRAM.md#six-investigations-with-different-decisions) through their stated reviews. The [08:00 UTC evidence](metrics/information-dec20/README.md#0800-utc--three-outcomes) makes three distinctions essential. Charge the receiver and the physical wire separately, preserve the report-only error test when conditioning on hidden masks, and distinguish a global moment cap from an asymptotic normalized divergence. Keep the nonexchangeable sensor construction and the dense mixture converse open alongside independent replication and targeted synthesis.
 
 ## Earlier windows · Historical record
 

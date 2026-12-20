@@ -2,6 +2,10 @@
 
 [Program](../../PROGRAM.md) · [Roster and review times](../../.tasks/information-dec20/README.md) · [Research tree](../../graph/research-tree.html)
 
+## Latest review
+
+[08:00 UTC · Three outcomes](#0800-utc--three-outcomes) covers the reusable overlap exponent, communication and memory bounds, and mixture rates. The next timed review is at 08:55:52 UTC.
+
 ## Opening record
 
 **06:55:52 UTC.** The information window opened at `00598945b` with no prior outstanding work. The board moved from revision 1898 to 1906 with eight distinct tickets. The six investigations have a protected first decision at 10:55:52 unless a proof, counterexample or blocking dependency intervenes. Check first tests at 08:55:52. Admissions remain open until 12:55:52 even if a question resolves. Report at 14:55:52 and include later returns before closing. The host runner handles UTC quarter hours.
@@ -137,3 +141,70 @@ Fix the instrument and its initial state for this horizon. The target evolves li
 Let $`V_j`$ span the paired states reached by all words of length at most $j$. Its initial dimension is one. Each next space is the sum of the current space and all its one-letter images. Equality at any step makes the space invariant. The ambient dimension is $`d^2+3`$, so $`V_{d^2+2}`$ contains every reachable vector. If $m$ reaches this index, the trace difference vanishes on this span by exact prefix agreement. Agreement on length $m$ alone suffices by marginalization. Continuing the same instrument would therefore give agreement at every length, contradicting the fixed-dimension obstruction in the parent. This argument applies even when the instrument was chosen for a particular horizon.
 
 The proof gives no quantitative stability. Small trace differences on generating vectors may grow under a poorly conditioned linear combination. The reserved `i20-rank-stability` asks about fixed nonzero TV. The rank-two parent and the modular walk still await independent review. The hourly tree cutoff is unchanged.
+
+## 08:00 UTC · three outcomes
+
+**Reviewed through `cbbfd9b74dbdec4ef57a21c8432075ebad8e07be`**, from `d17a33142761574ce70c1e7dd7b92ad27201382f`. The [decision ledger](../../graph/research-tree.jsonl) adds 35 linked entries over 81 commits. The [search receipt](../search-checkpoints/rebuilds/2026-12-20T080000Z.json) pins the Lean search manifest. Later handbacks belong to the next cutoff.
+
+### What changed
+
+**Availability and usefulness.** At opening the overlap exponent lay between the ternary product example and one half. The [list experiment](i20-value.md) attains the upper exponent. [Independent review](i20-check-value.md) includes exact event repair and a posterior calculation with repeated words. [Polynomial tables](i20-value-size.md) suffice. A [state exponent of three halves](i20-value-intersections.md) is sharp for small intersections. [Product supports](i20-value-boxes.md) and [exchangeable observations](i20-value-exchangeable.md) give further obstructions. The [general bound](i20-value-general.md) leaves highly intersecting, nonexchangeable designs open. Keep this uncertain test even if the present list approach stalls.
+
+For the [ternary model](i20-coins.md) a fair mask supplies all report randomness. Four labels with two-thirds erasures give a different answer. Write $`d=\log_2(4/3)`$ and let $s$ be the rate of independent shared seed bits. The minimum message rate is
+```math
+\max\{2d/3,\ 2d/3+1/3-s\}.
+```
+The [seed](i20-check-seed.md) and [private](i20-check-private.md) endpoints have independent checks. Sending seed bits gives the converse from the private lower bound, and paying for missing index bits gives the construction. These results score only the report after averaging the hidden mask, uniformly over inputs. The [strong converse](i20-coins-strong.md), [sharp coefficient](i20-coins-coefficient.md) and [critical Gaussian curve](i20-coins-critical.md) extend the first-order claim. At this cutoff their new asymptotic steps await independent review. Test finite savings on the face where the combined budget binds. A conditional cap for each input would need extra justification beyond joint domination.
+
+**Comparable performance.** [Repeated basis runs](i20-timing.md) of rank $h$ separated by $g$ empty positions cost $`\Theta_\beta(h^2+gh)`$ in receiver information at fixed positive bias, versus quadratic order when adjacent. Even matching all cut dimensions fails. The [four-column permutation](i20-timing-blocks.md) at bias $`27/64`$ changes quadratic cost to order $g$ when $`g/h^2`$ diverges. At two isolated ends [wire entropy](i20-timing-wire.md) can charge a gap whose receiver information vanishes. Independent tests confirm the [bipartite law](i20-check-bipartite.md) and [failure of whole-setting deletion](i20-check-many.md) with larger alphabets. The proposed [local erasure criterion](i20-timing-erasure.md) goes further. Check receiver cost for a small CHSH gain with both input references retained.
+
+[Separate full prefix fits](i20-check-rank.md) do not yield a common bounded quantum memory. With positive transitions on the whole real PSD cone, [size three is the threshold](i20-check-minimal.md). The [quantitative lower bound](i20-check-growth.md) and [constructive upper bound](i20-rank-upper.md) still differ. Without the transition premise, the [stationary rank-two example](i20-rank-two.md) would separate even time-varying generators at fixed TV. The [walk upper bound](i20-rank-walk.md) gives square-root logarithmic memory. Challenge the signed extension on singular endpoint families before relying on that lower bound. Exact homogeneous agreement is covered by the 07:50 argument. The binary-alphabet question remains distinct.
+
+**Mixture complexity.** One global reverse second moment of two is the budget. The proposed [fixed group formula](i20-mix-variance.md) and [cross-edge exclusions](i20-mix-cross.md) leave unrestricted dense improvement open. The [three-eighths entropy slope](i20-check-positive.md) is independently checked. At small vanishing bias $`\rho`$, one component suffices exactly through $`n\log(1+\rho^2)\le\log 2`$. The [next interval](i20-mix-vanishing.md) requires two. [Bounded groups](i20-mix-vanishing-groups.md) have matching orders throughout. [Dense stability](i20-mix-vanishing-rigidity.md) excludes bounded count for linear excess, with a quantitative [two-component test](i20-mix-vanishing-contrast.md). Seek a bound uniform in the remaining dense interactions. A certified finite ratio below the [single-triple slope](i20-mix-weak.md) would instead demonstrate a strict gain.
+
+With the conditional atom floor and absolute alternating log odds held above positive constants, [interaction tails](i20-depend.md) can ensure exponential separation. A [vanishing mean](i20-depend-moment.md) cannot. [Fixed conditional signs](i20-check-orientation.md) suffice without any interaction bound. [Exceptional signs](i20-depend-typical.md) can change that answer. For linear mean interaction, the [one-component lower bound](i20-check-mean.md) and [smooth construction](i20-depend-smooth.md) give square-root log cost at the construction's stated constants. The [finite mixture extension](i20-depend-menu.md) depends on a new interval bound for each component. Check its adaptive clipping independently. Reducing the mean budget to a constant is a separate test.
+
+### Supervisor check of the overlap exponent
+
+The critical distinction is between answering an event fixed before observation and naming a reusable label. [Chen, version 19, Appendix F, Proposition 6](https://arxiv.org/pdf/2502.06530v19#page=51) preserves linear Blackwell order under conditionally independent products and common mixtures. That closure does not bound the success of a single stochastic reporting rule on a nonproduct list. The sharp power here concerns that second operation. Priority is open.
+
+I replayed the author and independent tests at the pinned revision. The latter covered 16,325 ordered lists, including 1,800 with unequal multiplicities, 3,200 padded event-state checks and 210 decoder rows. A singleton event and one hit in the word would clip at active fraction twice the event density. The repaired floor keeps this answer in range. Under uniform input the hidden position is uniform conditional on the list, so a repeated word has probability proportional to its multiplicity. Both steps matter to the proof.
+
+**Additional supervisor bound, pending independent review.** A longer word and a list-dependent exponential tilt improve the upper estimate for unrestricted finite tables to
+```math
+K^{-1/2}\le 1-D_K\le O\left(\frac{\log K\sqrt{\log\log K}}{\sqrt K}\right).
+```
+Keep the [original construction and notation](i20-value.md#the-list-experiment), including $`\delta=1/r`$, and use natural logs. For $`K=4^n`$ with $n$ sufficiently large set
+```math
+r=2^n n\lceil\sqrt{\log n}\rceil,\qquad
+\tau=\frac{\lceil 1024nK/r\rceil}{K},\qquad
+m=1+\left\lfloor\frac{zr}{4096nK}\right\rfloor.
+```
+For $`p\le\tau`$ every active list has one position because $`2\tau r\lt4096n`$. For $`p\gt\tau`$ on active lists $`m-1\le rp/(2048n)`$. Thus the original exceptional-word and clipping estimates still give error at most $`2r e^{-16n}+2r^2 e^{-128n}\le r^{-4}`$, since $`r\le K`$. The activity fraction times $K$ is integral. The reveal correction has magnitude at most $`r^{-3}\le1/K`$, including the singleton test. This preserves the exact event promise.
+
+Write $`A=K\log K/r`$. At fixed list length $m$, let $`C_i`$ count occurrences of label $i$. Each count has mean $`mr/K`$. With $`t=\log(1+A/m)`$, the binomial moment estimate gives
+```math
+\exp(t\,\mathbb E\max_i C_i)\le\sum_i\mathbb E\exp(t C_i)
+\le K\exp((mr/K)(e^t-1))=K^2.
+```
+Any rule hits the support with conditional probability at most $`\mathbb E\max_i C_i/m`$ after averaging lists of this length. For $`m\ge A/e`$ the bound $`\log(1+x)\ge x/(1+x)`$ gives at most $`2(1+e)r/K`$. For $`m\lt A/e`$, each integer length has probability at most $`4096n/r+1/K`$. The function $`1/(x\log(A/x))`$ decreases up to $`A/e`$. Integrating from one gives
+```math
+\sum_{1\le m\lt A/e}\frac{1}{m\log(A/m)}
+\le \frac1{\log A}+\log\log A.
+```
+Adding the reveal and target floor costs at most $`2/r`$. The total is therefore $`O(r/K+n\log K\log\log K/r+1/r)`$, as claimed. Padding from the preceding power of four changes the bound by a constant factor. The lower estimate is the reviewed sign argument. I checked the threshold, correction and tail inequalities for $`16\le n\le128`$. The new tables may be superpolynomial in size. Recovering a constant multiple of inverse square-root overlap remains open.
+
+### Ownership, reuse and verification
+
+All six investigations had separate unexpired owner checkpoints at the board check. CHECK and SYNTH were independently staffed. The current [roster](../../.tasks/information-dec20/README.md) governs assignments. During review CHECK moved from the strong converse to the rank-two example and then to the finite-mixture lower bound. SYNTH moved from receiver recovery to the exchangeable sensor test. Neither move interrupts a live proof. Continue all three outcomes through the two-hour review at 08:55:52 UTC. Admissions still end at 12:55:52 UTC. No historical class obligation changed.
+
+| Transfer | Decision and remaining test |
+|---|---|
+| [First hit](i20-synth.md) and [critical truncation](i20-synth-critical.md) | COINS independently found the same fair-mask switch. Count it once. COINS used the common cutoff for agreement and covering. Test the converse remainder. |
+| [Gaussian dual](i20-synth-mix.md) and [spectral perturbations](i20-synth-concentration.md) | MIX adopted both. Exact block barycenters are stronger than the fixed cap. Larger interactions remain. |
+| [Map cones](i20-synth-rank.md) | RANK separated a universal quotient from a process-specific lift. The signed endpoint argument still needs checking. |
+| [Sparse pinning](i20-synth-depend.md) | DEPEND used the harmonic profile on the normalized affinity law. Full-conditional factorization fails. |
+| [Payoff geometry](i20-synth-value.md) | VALUE retained dense observations because the sparse correction test can miss them. Test weaker posterior symmetry next. |
+| [Binary deletion](i20-synth-timing.md) | TIMING used the binary result as a control and found a larger-alphabet counterexample. The receiver comparison is separate. |
+
+I ran all 54 Python scripts from the pinned snapshot, including the exploratory six-spin search using its SciPy environment. Its local optima do not certify a global optimum. Lean 4.19.0 at trust zero with warnings as errors passed the five files for VALUE, CHECK on VALUE, rank two, the walk and the finite mixture extension. They reported only standard axioms. These checks cover specified lemmas. The remaining arguments are handwritten. The initial COINS and SYNTH overlap was the only duplicate construction identified. I estimate roughly four active minutes on local reuse and primary-source checks across admissions and this audit, excluding owners' work. Search times were not continuously instrumented. All novelty assessments remain separate.
