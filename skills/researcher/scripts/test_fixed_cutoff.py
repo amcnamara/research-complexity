@@ -39,3 +39,42 @@ class FixedCutoff(unittest.TestCase):
             run(cut + 1200*i, "checkpoint", "last", epoch=1, note="finishing")
         run(cut + 7300, "close", "last", epoch=1, note="verified")
         self.assertEqual(tickets.window(db, cut + 7300)["status"], "finished")
+
+    def test_resolve_keeps_live_returns(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        db.row_factory = sqlite3.Row
+        db.executescript(tickets.SCHEMA)
+        now = int(time.time())
+
+        def run(action, key="run", owner="lead", after=0, **kw):
+            args = SimpleNamespace(owner=owner, id=key, action=action, **kw)
+            return tickets.run(db, args, now + after)
+
+        start = run("start-window", hours=6, fixed_cutoff=True)
+        run("supervise", supervisor="lead")
+        with self.assertRaisesRegex(ValueError, "already designated"):
+            run("supervise", supervisor="other")
+        fields = dict(question="test", family="pilot", test="decisive", verifies=None)
+        for n, key in enumerate(("one", "two", "spare")):
+            run("add", key, seen=n, **fields)
+            if n < 2:
+                run("claim", key, owner=key)
+        with self.assertRaisesRegex(ValueError, "supervisor"):
+            run("resolve", owner="one", evidence="unverified")
+        receipt = run("resolve", evidence="proof")
+        self.assertEqual(receipt["closes_at"], start["closes_at"])
+        self.assertEqual(receipt["status"], "draining")
+        self.assertEqual(receipt, run("resolve", evidence="replay"))
+        self.assertEqual(run("show", "spare")["state"], "parked")
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "resolved"):
+            run("add", "later", seen=3, **fields)
+        with self.assertRaisesRegex(ValueError, "resolved"):
+            run("claim", "one", owner="other", after=4000)
+        run("claim", "one", owner="one", after=4000)
+        run("claim", "two", owner="two", after=4000)
+        run("checkpoint", "one", owner="one", epoch=2, note="proof", after=4100)
+        run("close", "one", owner="one", epoch=2, note="done", after=4200)
+        run("release", "two", owner="two", epoch=2, note="stopped", after=4300)
+        self.assertEqual(run("window", after=4400)["status"], "finished")
+        self.assertEqual(run("show", "two")["state"], "parked")

@@ -31,6 +31,18 @@ CREATE TABLE IF NOT EXISTS research_windows (
 CREATE TABLE IF NOT EXISTS fixed_cutoffs (
     id TEXT PRIMARY KEY REFERENCES research_windows(id)
 );
+CREATE TABLE IF NOT EXISTS supervised_windows (
+    id TEXT PRIMARY KEY REFERENCES fixed_cutoffs(id), supervisor TEXT NOT NULL,
+    resolved_at INTEGER, evidence TEXT
+);
+CREATE TRIGGER IF NOT EXISTS forbid_tickets_after_resolution
+BEFORE INSERT ON tickets
+WHEN EXISTS(SELECT 1 FROM supervised_windows
+            WHERE id=(SELECT id FROM research_windows ORDER BY rowid DESC LIMIT 1)
+            AND resolved_at IS NOT NULL)
+BEGIN
+    SELECT RAISE(ABORT, 'sprint resolved; handbacks only');
+END;
 CREATE TABLE IF NOT EXISTS focus_limits (
     id TEXT PRIMARY KEY REFERENCES fixed_cutoffs(id), supervisor TEXT NOT NULL,
     ends_at INTEGER NOT NULL, stopped_at INTEGER, reason TEXT, evidence TEXT, reporter TEXT
@@ -78,6 +90,12 @@ def arguments():
     start.add_argument("--fixed-cutoff", action="store_true",
                        help="lock the admission deadline even while issued work is finishing")
     start.add_argument("--focus-hours", type=int, help="supervisor-only admissions, hard research end")
+    supervise = commands.add_parser("supervise", help="designate the lead for a fixed cutoff with late returns")
+    supervise.add_argument("id", type=nonempty)
+    supervise.add_argument("supervisor", type=nonempty)
+    resolve = commands.add_parser("resolve", help="end admissions on verification, preserving active leases")
+    resolve.add_argument("id", type=nonempty)
+    resolve.add_argument("evidence", type=nonempty)
     halt = commands.add_parser("halt", help="stop a focused run now and preserve live work as parked")
     halt.add_argument("id", type=nonempty)
     halt.add_argument("reason", choices=["equal", "unequal", "exhausted"])
@@ -169,6 +187,14 @@ def window(db, now):
         status = "draining" if pending else "finished"
     result = {"id": row["id"], "status": status, "opens_at": utc(row["opened_at"]),
               "closes_at": utc(row["closes_at"]), "outstanding": pending}
+    # Read-only clients can still resume from ledgers predating soft deadlines.
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='supervised_windows'").fetchone():
+        lead = db.execute("SELECT * FROM supervised_windows WHERE id=?", (row["id"],)).fetchone()
+        if lead:
+            result.update(supervisor=lead["supervisor"])
+            if lead["resolved_at"] is not None:
+                result.update(status="draining" if pending else "finished",
+                              resolution=dict(at=utc(lead["resolved_at"]), evidence=lead["evidence"]))
     focus = limit(db)
     if focus:
         result.update(focus_end=utc(focus["ends_at"]), supervisor=focus["supervisor"])
@@ -224,6 +250,34 @@ def recovery(db, owner, now):
 def run(db, args, now):
     action = args.action
     focus = limit(db)
+    if action in ("supervise", "resolve", "add", "claim", "release") and not focus:
+        current = window(db, now)
+        if action in ("supervise", "resolve"):
+            if current.get("id") != args.id or not db.execute(
+                    "SELECT 1 FROM fixed_cutoffs WHERE id=?", (args.id,)).fetchone():
+                raise ValueError("expected the current fixed-cutoff window")
+            if action == "supervise":
+                if current.get("supervisor", args.supervisor) != args.supervisor:
+                    raise ValueError("supervisor already designated")
+                db.execute("INSERT OR IGNORE INTO supervised_windows(id, supervisor) VALUES (?,?)",
+                           (args.id, args.supervisor))
+                return window(db, now)
+        if action in ("resolve", "add") and (action == "resolve" or "supervisor" in current):
+            if not args.owner or current.get("supervisor") != args.owner:
+                raise ValueError("only the designated supervisor may issue or resolve")
+        if action == "resolve":
+            db.execute("UPDATE supervised_windows SET resolved_at=?, evidence=? WHERE id=? AND resolved_at IS NULL",
+                       (now, args.evidence, args.id))
+            for row in db.execute("SELECT * FROM tickets WHERE state='open'").fetchall():
+                event(db, row, now, "park", args.owner, args.evidence)
+            db.execute("UPDATE tickets SET state='parked' WHERE state='open'")
+            return window(db, now)
+        if action == "claim" and "resolution" in current:
+            if not db.execute("SELECT 1 FROM tickets WHERE state='active' AND owner=? AND id=?",
+                              (args.owner, args.id)).fetchone():
+                raise ValueError("sprint resolved; existing owners may return their own work only")
+    elif action in ("supervise", "resolve"):
+        raise ValueError("use halt for focused windows")
     if (focus and focus["stopped_at"] is None and now >= focus["ends_at"]
             and db.execute("SELECT 1 FROM tickets WHERE state IN ('open','active') LIMIT 1").fetchone()):
         if action == "resume":
@@ -349,6 +403,8 @@ def run(db, args, now):
                    (now + LEASE_SECONDS, args.note, args.id))
     else:
         state = "done" if action == "close" else "open"
+        if action == "release" and not focus and "resolution" in current:
+            state = "parked"
         db.execute("UPDATE tickets SET state=?, owner=NULL, expires_at=NULL, handoff=? WHERE id=?",
                    (state, args.note, args.id))
     event(db, row, now, action, args.owner, args.note)
