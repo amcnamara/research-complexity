@@ -21,6 +21,16 @@ def cluster(table, cap, eta):
     return group_rows(list(rows.values()), cap, eta)
 
 
+def budgets(n, q, r, eps, failure):
+    eps, failure = F(eps), F(failure)
+    L = ceil(8*r*n/eps)
+    cap = (1+2*L**2)**(r-1)
+    B = q*cap
+    m = (B**4*L**4*log_upper(4*n*B**2/failure)+7)//8
+    m0 = (B**2*L**2*log_upper(4*n*B/failure)+7)//8
+    return L, cap, m, m0
+
+
 def learn(original, n, q, r, eps, failure, diagnostic=None):
     """Each original() returns a path and a sampler sibling(t).
     The sampler may be used once on that path, solely at the designated cut.
@@ -28,13 +38,7 @@ def learn(original, n, q, r, eps, failure, diagnostic=None):
     """
     eps, failure = F(eps), F(failure)
     assert 0 < eps <= 1 and 0 < failure < 1 and min(n, q, r) >= 1
-    L = ceil(8*r*n/eps)
-    cap = (1+2*L**2)**(r-1)
-    B = q*cap
-    m = ceil(B**4*L**4*log_upper(4*n*B**2/failure)/8)
-    m0 = ceil(B**2*L**2*log_upper(4*n*B/failure)/8)
-    if diagnostic:
-        L, cap, m, m0 = diagnostic
+    L, cap, m, m0 = diagnostic or budgets(n, q, r, eps, failure)
     eta = F(1, L**2)
     maps, kernels = [], []
     for t in reversed(range(1, n)):
@@ -119,6 +123,11 @@ def audit(k, delta):
 
 
 def check():
+    # Both counts exceed binary64's integer precision.
+    assert budgets(3, 2, 3, 1, F(1, 20)) == (
+        72, 107516161, 459658135588575252148670380562387147685888,
+        1078661047645914164352)
+    assert budgets(3, 2, 100, 1, F(1, 20))[-1] > 10**308
     for j in [2, 5, 10]:
         audit(8, F(1, 2**j))
     # Approximate-rank law with an independent block repeated twice.

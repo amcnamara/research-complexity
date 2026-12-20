@@ -107,29 +107,36 @@ def compress(y, maps):
     return y[0], label
 
 
+def budgets(n, q, r, eps, failure, robust=False):
+    """Return exact integer counts without materializing the proof grid."""
+    eps, failure = F(eps), F(failure)
+    L = ceil((108 if robust else 16*(r+1))*n/eps)
+    cap = (1+2*L)**(r-1) if robust else (1 if r == 1 else 2*(8*L)**(r-1))
+    D = q*cap
+    root = (D**2*L**2*log_upper(8*n*D/failure)+7)//8
+    if robust:
+        log_bound = (log_upper(8*n/failure)+D*log_upper(cap)
+                     + D*cap*log_upper(D*L+1))
+        m = (L**2*log_bound+1)//2
+        R = (D**2*L**2*log_upper(8*n*m*D/failure)+7)//8
+    else:
+        tau = F(1, L)
+        gamma = tau/(4*D)
+        b = tau**2 * gamma**4/64
+        m = ceil(log_upper(8*n*(D+D**2)/failure)/(2*b*b))
+        R = 1
+    return L, cap, m, R, root
+
+
 def learn(original, n, q, r, eps, failure, robust=False, diagnostic=None):
     """original() gives (path, sibling), where sibling(t) only accepts a cut.
     Diagnostic overrides (L,cap,paths per cut,extra suffixes,root samples).
     """
     eps, failure = F(eps), F(failure)
     assert 0 < eps <= 1 and 0 < failure < 1 and min(n, q, r) >= 1
-    L = ceil((108 if robust else 16*(r+1))*n/eps)
-    cap = (1+2*L)**(r-1) if robust else (1 if r == 1 else 2*(8*L)**(r-1))
-    if diagnostic:
-        L, cap, m, R, root = diagnostic
+    L, cap, m, R, root = diagnostic or budgets(n, q, r, eps, failure, robust)
     tau = F(1, L)
     D = q*cap
-    if not diagnostic:
-        root = ceil(D**2*L**2*log_upper(8*n*D/failure)/8)
-        if robust:
-            grid = cap**D * (D*L+1)**(D*cap)
-            m = ceil(L**2*log_upper(8*n*grid/failure)/2)
-            R = ceil(D**2*L**2*log_upper(8*n*m*D/failure)/8)
-        else:
-            gamma = tau/(4*D)
-            b = tau**2 * gamma**4/64
-            m = ceil(log_upper(8*n*(D+D**2)/failure)/(2*b*b))
-            R = 1
     def batch(t):
         for _ in range(m):
             path, sibling = original()
@@ -158,6 +165,11 @@ def learn(original, n, q, r, eps, failure, robust=False, diagnostic=None):
 
 
 def check():
+    # Integer ceiling regression. The former floating division lost eight
+    # root samples here. Larger alphabets can also exceed float range.
+    assert budgets(3, 2, 3, 1, F(1, 20), True) == (
+        324, 421201, 540091672458893640, 819448159434404544, 270045416177246952)
+    assert budgets(3, 2, 100, 1, F(1, 20), True)[-1] > 10**308
     def distribution(model):
         hist = {((), 0): F(1)}
         for layer in model:
