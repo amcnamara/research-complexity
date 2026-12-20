@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+The [second sprint](.tasks/information-dec20b/README.md) asks whether a single repeated suffix admits efficient training, how positive error and feedback change communication requirements, and when a representation with few branches suffices. For mixtures the questions concern arbitrary supports and dependencies of general order. See [opening evidence](metrics/information-dec20b/README.md#opening-comparison) for the precise limits.
+
+### First window closeout at 13:45 UTC
+
 The [final comparison](metrics/information-dec20/README.md#1345-utc--final-comparison) leaves no staffed work. The main open tests are a succinct solver beyond [recursive lists](metrics/information-dec20/i20-rank-oneshot-lists.md), [arbitrary feedback removal](metrics/information-dec20/i20-coins-subfeedback-boundary.md), a support bound at fixed extra TV, the dense cross-triple count rate and the higher-order extension of the mean log-odds condition. The [relative price counterexample](metrics/information-dec20/i20-value-relative.md) holds at unchanged tolerance. A new run requires separate authorization.
 
 ### Earlier assessment at 13:00 UTC

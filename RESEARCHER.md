@@ -4,7 +4,7 @@ Read [PROGRAM.md](PROGRAM.md) and the [supervisor allocation](SUPERVISOR.md#allo
 
 ## Remaining information sprint
 
-Read the [three current priorities](PROGRAM.md#priorities-for-the-remaining-sprint) before a successor claim. Identify the model family or implication the test would change. For a refinement of a constant, logarithm, alphabet or secondary term, explain why resolving it decides that implication. Otherwise preserve the latest evidence and ask the supervisor to retire the test. Scope changes require an addressed ticket.
+Use the [second window’s roster](.tasks/information-dec20b/README.md#roster) and write new evidence to `metrics/information-dec20b/`. Read the [three current priorities](PROGRAM.md#priorities-for-the-remaining-sprint) before a successor claim. Identify the model family or implication the test would change. For a refinement of a constant, logarithm, alphabet or secondary term, explain why resolving it decides that implication. Otherwise preserve the latest evidence and ask the supervisor to retire the test. Scope changes require an addressed ticket.
 
 ## Choosing a research ticket
 

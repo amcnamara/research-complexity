@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+The [second sprint](.tasks/information-dec20b/README.md) builds on the first window’s final revision `eaf6e32a5`. The [current evidence](metrics/information-dec20b/README.md) separates established bounds, verification and open implications. The objective and scope in [PROGRAM.md](PROGRAM.md) are unchanged.
+
+### First window closeout at 13:45 UTC
+
 The [final comparison](metrics/information-dec20/README.md#1345-utc--final-comparison) reports through `ceed0d1a7`. All eight roles returned by 13:42:45 UTC. The board is finished. At vanishing error, [two-message compression](metrics/information-dec20/i20-timing-compress.md) matches both directional rates. [Single-suffix learning](metrics/information-dec20/i20-rank-oneshot-flow.md) gives polynomial samples and quasipolynomial work at logarithmic nonnegative rank. [Cubic targets](metrics/information-dec20/i20-depend-cubicmean.md) with bounded mean absolute singleton log odds and a linear matching of strong coefficients require exponentially many visible pairwise components. These hand proofs await independent review. Historical class obligations are unchanged.
 
 ### Earlier assessment at 13:00 UTC

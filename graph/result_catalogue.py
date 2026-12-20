@@ -49,10 +49,13 @@ def blobs(specs):
         offset = end + 2 + size
 
 
+INFORMATION_DIRS = frozenset(map(PurePosixPath, ("metrics/information-dec20", "metrics/information-dec20b")))
+
+
 def section(path):
     p = PurePosixPath(path)
     area = p.parts[0]
-    if p.parent in {PurePosixPath("metrics/decision-comparison"), PurePosixPath("metrics/information-dec20")} or path in {
+    if p.parent in INFORMATION_DIRS or p.parent == PurePosixPath("metrics/decision-comparison") or path in {
         "metrics/2026-12-20-report-communication.md", "metrics/2026-12-20-dependent-triples.md"
     }:
         return {".md": SECTIONS[0], ".lean": SECTIONS[3], ".py": SECTIONS[4], ".txt": SECTIONS[4]}.get(p.suffix)
@@ -111,8 +114,8 @@ def inventory():
     # when it reaches the published tree, together with its family assignment.
     reviewed = {path for commit in model["commits"] for _, path in commit["files"]}
     def ready(path):
-        return (not path.startswith("metrics/information-dec20/") or
-                (path in reviewed and path != "metrics/information-dec20/README.md"))
+        p = PurePosixPath(path)
+        return p.parent not in INFORMATION_DIRS or (path in reviewed and p.name != "README.md")
     paths = sorted({p for p in tracked if ready(p) and section(p)} | (versions.keys() - moves.keys()))
     specs = [versions.get(p, "") + ":" + p for p in paths]
     # Verify historical artifacts even when we only need their filenames.

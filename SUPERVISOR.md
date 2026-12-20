@@ -8,7 +8,7 @@ Apply the [current priorities](PROGRAM.md#priorities-for-the-remaining-sprint) b
 
 ## Allocating researchers across proof routes
 
-At a requested launch, reconcile the eight persistent researcher sessions in the current checkout with the last [roster](.tasks/decision-comparison/README.md#opening-work). Resume owners where possible. Record the run ID, supervisor, actual session IDs, first questions, evidence links and review times in the repository's `.tasks/` directory. Verify each owner against the first board checkpoint. Never infer a live claim from a dashboard entry.
+At a requested launch, reconcile the eight persistent researcher sessions in the current checkout with the [returning roster](.tasks/information-dec20b/README.md#roster). Resume owners where possible. Record the run ID, supervisor, actual session IDs, first questions, evidence links and review times in the repository's `.tasks/` directory. Verify each owner against the first board checkpoint. Never infer a live claim from a dashboard entry.
 
 | Seat | Board family | Protected investigation | Initial evidence |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Relay consequential findings to the affected owner and any designated coordinato
 
 ## Choosing the next viability test
 
-At launch give each owner the first test in [PROGRAM.md](PROGRAM.md#six-investigations-with-different-decisions) after checking reuse. At two hours compare the premises and the first attempts at falsification. At four hours compare guarantees and decide which arguments deserve deeper work. At six hours stop all new admissions, including new verification tickets. Continue issued work and verification. At eight hours report remaining work and allow late returns. Close the run when the board is finished and all issued work is accounted for. A user pause or cancellation takes precedence.
+For the [second window](.tasks/information-dec20b/README.md) start from its roster and [opening comparison](metrics/information-dec20b/README.md#opening-comparison) after checking reuse. Apply the generalization test even to a single short probe. Identify the broader theorem and how each possible result changes it. Check for a researcher between claims even when other families have a reserve. At two hours compare the premises and the first attempts at falsification. At four hours compare guarantees and decide which arguments deserve deeper work. At six hours stop all new admissions, including new verification tickets. Continue issued work and verification. At eight hours report remaining work and allow late returns. Close the run when the board is finished and all issued work is accounted for. A user pause or cancellation takes precedence.
 
 A verified theorem closes its ticket. While admissions remain open, send the owner to the strongest justified next question, even if every opening question has been answered. A quiet queue is a reason to look for distinct tests or document exhaustion. Keep the window available until cutoff. Do not call `resolve` or `halt` on a mathematical milestone. A completed run leaves the research program and its unsolved questions on record.
 

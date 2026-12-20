@@ -2,13 +2,13 @@
 
 > Develop a quantitative mathematical theory of the relationship between available information, its representation, the timing of decisions, and the computational resources required to make that information useful.
 
-The [20 December information program](PROGRAM.md#priorities-for-the-remaining-sprint) studied three questions across six investigations.
+The [second sprint](.tasks/information-dec20b/README.md) continues six investigations. Follow the [current evidence](metrics/information-dec20b/README.md) and the [three research priorities](PROGRAM.md#priorities-for-the-remaining-sprint).
 
 - When do small representations at every cut yield an efficient sequential generator?
 - What does it cost to turn answers tailored to a known question into information that can be reused?
 - Which higher-order interactions force simpler models to use many components even for approximate sampling?
 
-The [final comparison](metrics/information-dec20/README.md#1345-utc--final-comparison) shows when receiver information can be converted into two fixed messages, how much can be learned from a single extra suffix, and when dependent cubic interactions force exponentially many pairwise components. All issued work has returned. The comparison distinguishes independently reviewed results from author proofs and open questions.
+The first window’s [final comparison](metrics/information-dec20/README.md#1345-utc--final-comparison) shows when receiver information can be converted into two fixed messages, how much can be learned from a single extra suffix, and when dependent cubic interactions force exponentially many pairwise components. The comparison distinguishes independently reviewed results from author proofs and open questions.
 
 Explore the [research dashboard](https://amcnamara.github.io/research-p-vs-np/) to follow research decisions, results, and their supporting evidence. If you're navigating GitHub's file viewer some very long files exceed the preview limit and are further broken down [here](graph/math/README.md).
 

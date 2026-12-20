@@ -2,7 +2,7 @@
 
 > Develop a quantitative mathematical theory of the relationship between available information, its representation, the timing of decisions, and the computational resources required to make that information useful.
 
-**Standing research program · 20 December 2026.** The [first sensor sprint](metrics/decision-comparison/README.md) is complete. The priorities below govern the remainder of the information sprint. The board records live leases. Follow the [research tree](https://amcnamara.github.io/research-p-vs-np/) from an open question to its earlier results, assumptions and evidence.
+**Standing research program · 20 December 2026.** The [first sensor sprint](metrics/decision-comparison/README.md) is complete. The [second sprint](.tasks/information-dec20b/README.md) continues from the [first window’s comparison](metrics/information-dec20/README.md#1345-utc--final-comparison). Use its [new questions](metrics/information-dec20b/README.md#opening-comparison) for current assignments. The board records live leases. Follow the [research tree](https://amcnamara.github.io/research-p-vs-np/) from an open question to its earlier results, assumptions and evidence.
 
 ## Priorities for the remaining sprint
 
@@ -28,7 +28,7 @@ Study finite probability laws, communication protocols, restricted randomized mo
 
 ## Six investigations with different decisions
 
-Each item has a first test and a reason to keep investigating after the test resolves. The letters in parentheses are board families. Independently validate pending premises before building on them. Use the signed records for precise model definitions.
+These are the original starting tests. The [new allocation](.tasks/information-dec20b/README.md#roster) supersedes them for the second window. The letters in parentheses are board families. Independently validate pending premises before building on them. Use the signed records for precise model definitions.
 
 ### Timing of a late question (TIMING)
 
