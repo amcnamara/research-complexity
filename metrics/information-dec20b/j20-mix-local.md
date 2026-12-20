@@ -90,6 +90,12 @@ Indeed $`m^\kappa\log(2m)=o(t)`$ uniformly in the sum, so the summands are at mo
 
 Finally write $V$ for the matrix of tensor columns. Its normalized Gram $`G=V^\mathsf{T}V/d^t`$ has rank at most $`d^t\le d n^{\beta/2}`$ and trace $n$. Hence $`\log\det(I+G)\le d^t\log(1+n)=O(n^\beta)`$. For every proper indicator vector $a$ the report $Va$ has at most $`(2n+1)^{d^t}`$ values by integrality. It fixes $Ga$ and permits the [exact construction](j20-mix-reports.md#exact-synthesis) with finitely many reports for the fixed alphabet. The graph on any successful draw has both stated properties.
 
+## Reopening the graph implication
+
+The next test needs global arithmetic. Use a seed with $D$ independent rows after removing redundant coordinates from the **report**, keeping the full vectors for the orthogonality graph. One can instead use the 24 directions of [the earlier finite example](../information-dec20/i20-synth-gram.md#bounded-cliques-beyond-the-partition-construction) with $`D=4`$. Sample $`n=\lfloor D^t R_t\rfloor`$ words with $`R_t\to\infty`$ and $`R_t=o(t)`$. A rank bound still gives sublinear normalized Gram cost by concavity, but the direct integer range bound $`D^t\log(2n+1)`$ no longer gives sublinear cost. For the 24 directions take unnormalized integer tensor columns and divide each row of the Gram by its own positive diagonal for the [on-fiber identity](j20-mix-reports.md#exact-synthesis). This normalization preserves the kernel and the standard symmetric Gram can still expose the fibers.
+
+A positive result would require a suitable representation or a different exposed set. For a negative result bound **all** corner scores in [the parent test](j20-mix.md#decision). The linear range obstruction at [equation (3) of the report test](j20-mix-reports.md#a-necessary-test-with-unrestricted-couplings) needs its exact conditional field hypothesis. An arbitrary score may violate that hypothesis even on a clique. Neither the slow redundancy test nor a negative answer for all scores follows from the local separation.
+
 ## Verification boundary
 
 Run `python3.13 -B metrics/information-dec20b/j20-mix-local.py`. The [integer controls](j20-mix-local.py) check 214,669 ordered pairs of sign vectors at primes two and three. On all graphs of order four the controls test 192 intersection estimates and 8,520 palette deletions and reconstructions, including loops in the target graph. These are checks of the finite steps. No random sample is used to infer the asymptotics.
