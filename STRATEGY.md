@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+Use the [11:00 UTC audit](metrics/information-dec20/README.md#1100-utc--four-hour-comparison) to distinguish memory existence, learning from classical samples and error accumulation. Test the measured output of an entire instrument sequence before ruling out efficient simulation. Keep observation timing and the first answer fixed in comparisons of reusable encoders. For graph mixtures separate coefficient caps from edge availability. Preserve the conditional sign investigation for dependent targets.
+
+### Earlier assessment at 10:00 UTC
+
 Use the [10:00 UTC audit](metrics/information-dec20/README.md#1000-utc--cut-spacing-report-prices-and-interaction-graphs) to separate three tests. Charge memory inside grouped letters and challenge increasing ranks against arbitrary time-dependent instruments. For reusable reports, compare all joint input and request priors and distinguish literal error floors from asymptotic tolerances. For mixtures, test whether graph conditions sufficient for Gaussian constructions are necessary for general components. Preserve the dependent-target investigation when a result concerns only independent copies.
 
 ### Earlier assessment at 09:00 UTC

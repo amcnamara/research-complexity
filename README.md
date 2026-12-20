@@ -8,7 +8,7 @@ The [remaining sprint](PROGRAM.md#priorities-for-the-remaining-sprint) pursues t
 - What does it cost to turn answers tailored to a known question into information that can be reused?
 - Which higher-order interactions force simpler models to use many components even for approximate sampling?
 
-The [10:00 UTC audit](metrics/information-dec20/README.md#1000-utc--cut-spacing-report-prices-and-interaction-graphs) explains when low-error cuts guarantee polynomial memory, why a third message can lower weighted communication costs, and which interaction graphs force exponential mixtures.
+The [11:00 UTC audit](metrics/information-dec20/README.md#1100-utc--four-hour-comparison) reports when nonnegative cut ranks guarantee polynomial quantum memory, how a third message can reduce total traffic, and which graphs permit subexponential mixtures of positive blocks.
 
 Explore the [research dashboard](https://amcnamara.github.io/research-p-vs-np/) to follow research decisions, results, and their supporting evidence. If you're navigating GitHub's file viewer some very long files exceed the preview limit and are further broken down [here](graph/math/README.md).
 

@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+The [11:00 UTC audit](metrics/information-dec20/README.md#1100-utc--four-hour-comparison) leaves three immediate tests. Can approximate logarithmic nonnegative fits yield error linear in the aggregate allowance? Can exact auxiliary output support and simultaneous count bounds always be recovered at operational coding rates? Does the graph criterion survive general nonfacial zeros? For dependent targets, sharp negative penalties still test whether sign stability alone forces exponential cost.
+
+### Earlier assessment at 10:00 UTC
+
 The [10:00 UTC audit](metrics/information-dec20/README.md#1000-utc--cut-spacing-report-prices-and-interaction-graphs) leaves three structural questions. Do exact logarithmic cut ranks admit polynomial quantum memory? When do prior-specific interactive descriptions or exact finite-block codes determine the universal operational price? Can unrestricted visible mixtures avoid the graph or conditional sign obstructions? The weaker sampling models and support-only lower bound remain open under the qualifications in that review.
 
 ### Earlier assessment at 09:00 UTC

@@ -2,6 +2,10 @@
 
 ## December 20 UTC · The computational value of information
 
+The [11:00 UTC audit](metrics/information-dec20/README.md#1100-utc--four-hour-comparison) reviews through `0e68a4d27`. The [two-path construction](metrics/information-dec20/i20-rank-superlog.md) and [upper bound](metrics/information-dec20/i20-check-nonnegative.md) give a logarithmic threshold for nonnegative cut ranks at fixed whole-word error. [Independent review](metrics/information-dec20/i20-check-superlog.md) followed the pin. [Total traffic](metrics/information-dec20/i20-timing-total.md) can fall with a third message. [Finite positive blocks](metrics/information-dec20/i20-check-blockgram.md) admit subexponential mixtures precisely under a supported Gram condition for the full proper-factor model. Class obligations remain unchanged.
+
+### Earlier assessment at 10:00 UTC
+
 The [10:00 UTC audit](metrics/information-dec20/README.md#1000-utc--cut-spacing-report-prices-and-interaction-graphs) reviews through `81534c225`. [Boundary spacing](metrics/information-dec20/i20-rank-spacing.md) determines the worst-case polynomial memory guarantee at fixed ordinary rank. [Conditional training](metrics/information-dec20/i20-check-access.md) needs resampling only at original prefixes. Independent checks confirm the [weighted advantage of a third message](metrics/information-dec20/i20-check-asym.md), the [two-site coding gain](metrics/information-dec20/i20-check-pair.md) and [exponential mixture size on graphs with bounded common neighborhoods](metrics/information-dec20/i20-check-graph.md). Class obligations are unchanged.
 
 ### Earlier assessment at 09:00 UTC
