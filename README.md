@@ -1,6 +1,8 @@
 # The computational value of information
 
-> Develop a quantitative mathematical theory of the relationship between available information, its representation, the timing of decisions, and the computational resources required to make that information useful.
+> Develop a transferable mathematical theory explaining representation, simulation, learning and information costs across multiple computational models. Identify which structures permit efficient conversion, which force exponential increases in resources, and how these costs compose.
+
+The [transfer objective](PROGRAM.md#transfer-across-computational-models) asks when the same structural property predicts the cost of converting information between models. Collective variables provide the first test.
 
 The [second sprint](.tasks/information-dec20b/README.md) continues six investigations. Follow the [current evidence](metrics/information-dec20b/README.md) and the [three research priorities](PROGRAM.md#priorities-for-the-remaining-sprint).
 

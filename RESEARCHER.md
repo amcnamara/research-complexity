@@ -4,6 +4,8 @@ Read [PROGRAM.md](PROGRAM.md) and the [supervisor allocation](SUPERVISOR.md#allo
 
 ## Remaining information sprint
 
+When a result bears on [transfer across models](PROGRAM.md#transfer-across-computational-models), identify the shared structure and which guarantee survives the conversion. Report any change in observations, error, timing or resources. A failed implication is useful evidence. Continue your assigned investigation.
+
 The current clock is `information-dec20b-r1`. Existing owners, tickets, epochs and evidence directories continue. [Admissions stop](.tasks/information-dec20b/README.md#board-clock-in-utc) on 21 December at 03:49:40 UTC and the review target is 05:49:40 UTC. No new tickets after cutoff. For collective models tie each relevant handback to the [general representation theorem and four outcomes](PROGRAM.md#general-representation-theorem). Name the information available, paid resources and the comparison the result changes. Keep exact observations distinct from samples. Preserve the other two program objectives.
 
 Use the [second window’s roster](.tasks/information-dec20b/README.md#roster) and write new evidence to `metrics/information-dec20b/`. Read the [three current priorities](PROGRAM.md#priorities-for-the-remaining-sprint) before a successor claim. Identify the model family or implication the test would change. For a refinement of a constant, logarithm, alphabet or secondary term, explain why resolving it decides that implication. Otherwise preserve the latest evidence and ask the supervisor to retire the test. Scope changes require an addressed ticket.
