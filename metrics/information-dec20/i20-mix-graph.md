@@ -1,6 +1,6 @@
 # Linear mixture cost on graphs without four-cycles
 
-MIX · i20-mix-graph · Hand derivation, pending independent review. Parent [the positive product obstruction](i20-mix-order.md). The graph here permits all two-site interactions **between** adjacent blocks and forbids the matched interaction **inside** each block. Independence number alone does not characterize the cost.
+MIX · i20-mix-graph · Hand derivation with partial Lean and numerical checks, pending independent review. Parent [the positive product obstruction](i20-mix-order.md). The graph here permits all two-site interactions **between** adjacent blocks and forbids the matched interaction **inside** each block. Independence number alone does not characterize the cost.
 
 ## Claim
 
@@ -191,3 +191,9 @@ for row $`a_i`$ of $A$ indexed by $`i\in I`$, by (6) and (7). The sum of these l
 All limits are along a hypothetical failing sequence with fixed $p$ and growing $n$. The result needs no bound on interaction strength or graph degree. It also holds if each pair of distinct vertices has at most a fixed $b$ common neighbors, with an exponent depending on $`b,p`$. Use $`b+2`$ for the overlap in the bounded case, $2b$ for $`b_0`$ in the other case and choose $`\delta=10^{-3}/(1+2b)`$. In (5) the symmetric bound becomes $`(2+2b)R_i^2 R^2`$ and the clipped row norm squared is at most $`(1+2b)\delta/(1-2\delta)`$, so the same deletion and rank argument works.
 
 This gives no full graph characterization. Triangle-free graphs with unbounded numbers of common neighbors remain outside the theorem. The [universal representation bound of Montúfar, Theorem 16](https://arxiv.org/pdf/1008.0204) does not address a specified graph or give this fixed-error lower bound. No priority or class claim changes.
+
+## Verification boundary
+
+[GraphRows.fourth](i20-mix-graph.lean) proves (5) with general bounds on the squared row and column norms. It takes a supplied set of at most two exceptional rows, and a supplied support for the entrywise product with each other row. It calls `sparseDot` to charge the overlap of the two supports. Lean 4.19.0 and Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` with prebuilt imports and `lean --trust=0 -DwarningAsError=true` reported only `propext`, `Classical.choice` and `Quot.sound`. Replay with the absolute source path from the pinned Mathlib environment. The graph-to-support implication, spectral calculus, probability, interpolation and asymptotic arguments are handwritten.
+
+The [numerical check](i20-mix-graph.py) uses `python3.13 -B` and NumPy 2.3.4. It checks (4)–(6), monotonicity after deleting rows and the scaled row bounds on 40 signed interaction matrices, then tests (8) against the exact maximum over 4,096 sign configurations in 320 trials. A separate 2,500-leaf star calculation tests clipping a heavy column with unsaturated leaf rows. The finite floating-point checks do not verify the asymptotic conclusion.
