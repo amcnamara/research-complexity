@@ -1,5 +1,9 @@
 # Research state
 
+## December 20 UTC · Finite decision comparison
+
+The eight assigned questions concern finite sensors. The opening four-report interval is $`1/6\le D_4\le 1/4`$. See the [sprint](.tasks/decision-comparison/README.md) and [working record](metrics/decision-comparison/README.md). Earlier research directions below are archived for this window.
+
 ## December 17 UTC · Focus on the genuine pair
 
 All eight seats share [one intermediate objective](metrics/2026-12-17-rp-gap.md). The two bounds on the public odd-power family match in scale. No known uniform algorithm crosses the sufficient constant. The signed difference test is a proposed way to use smaller effects, pending independent review. The opening [register](OBLIGATIONS.md) has no change in proved class conclusions. Stop this sprint on a proof in either direction, exhaustion of this path, or eight hours.

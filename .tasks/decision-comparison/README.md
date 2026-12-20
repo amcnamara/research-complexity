@@ -1,6 +1,6 @@
 # One reusable report or one question at a time?
 
-**Proposed sprint · `decision-comparison` · pending launch.** The December 19 window was cancelled. This proposal opens no tickets and starts no clocks. The suggested budget follows the previous eight-person, eight-hour format. It has no dependency on the previous solver project.
+**Launched 20 December 2026 at 06:16:43 UTC.** Admissions close at 12:16:43 UTC. Target handback is 14:16:43 UTC. The supervisor stops early on independent confirmation of a resolution. Issued work may finish late. Check the [evidence log](../../metrics/decision-comparison/README.md) for results and closure. This is an independent sprint.
 
 Imagine two sensors. The first can match the second on any yes/no question chosen before the observation. How accurately can the first produce a single four-way report that works for **every** question asked afterward? The only resources varied here are the number of reports and the time at which the question becomes known. Unlimited computation is allowed.
 
@@ -14,7 +14,24 @@ All inputs are explicitly specified finite probability tables. Use only their ob
 
 ## Opening work
 
-These are proposed assignments, not live claims. The supervisor records each assignment and its owner only on a separate launch. Keep independent checks with different owners from the arguments they test.
+The board opened at revision 1890 with no outstanding claims. Each seat has one addressed ticket. All eight owners posted matching first checkpoints before 06:18 UTC. No seat was vacant or between tickets. The independent reviewer should reconstruct both bounds separately from the authors.
+
+| Seat | Work | Ticket | Session and board owner |
+|---|---|---|---|
+| 1 | Universal reporting rule | `dc-common-rule` | `01a29218-b147-79b2-8510-9f47fa52cf35` |
+| 2 | Four-report example | `dc-example` | `01a29218-b186-7470-832a-4e1b5a3f8864` |
+| 3 | Pattern geometry | `dc-patterns` | `01a29218-b1db-74e3-b4d3-6e217362c34e` |
+| 4 | Rational lower certificate | `dc-dual` | `01a29218-b241-7d73-adab-024b63bb6317` |
+| 5 | Decision payoffs | `dc-payoff` | `01a29218-b2c1-7b20-b984-35faa4d1cedc` |
+| 6 | Lean averaging | `dc-lean` | `01a29218-b322-7a61-99f3-0557972eb93a` |
+| 7 | Independent review | `dc-review` | `01a29218-b3cd-7410-a77e-f8909e087f99` |
+| 8 | Prior theorems | `dc-priority` | `01a29218-b4ac-7fd2-97a8-c09319b60633` |
+
+Supervisor `01a29218-414d-7f51-8b7f-67033ec47cc2` maintains the evidence log. Use the project ticket helper with the fixed six-hour cutoff. Only the supervisor may register further tests within these assignments. Check the board and log before each checkpoint. No new tickets after cutoff. Close issued work with evidence, including any late returns.
+
+The two-hour review is at 08:16:43 UTC, followed by reviews at 10:16:43, 12:16:43 and 14:16:43. Supervision runs in one persistent session with UTC quarter-hour checks. The earlier sessions belonged to the former checkout.
+
+## Questions
 
 | Seat | Question | Required evidence |
 |---|---|---|

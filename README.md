@@ -1,6 +1,6 @@
 # Agentic Investigation of P vs NP
 
-This project is an experiment on how to scale up automated research beyond a single agent while coordinating progress towards a [broad research goal](./GOAL.md). A ticket queue is used for prioritizing work and codex messages are used for coordination between the supervisor and researcher agents. Intermediate results are classified into a taxonomy and embedding space that make searching previous lemmas more robust during goal refinement. For more details on how the agents are structured to work together effectively see the `Team` section below.
+The [finite decision comparison sprint](.tasks/decision-comparison/README.md) asks how much accuracy a sensor loses when it has to issue one reusable report before it knows which question will be asked. The [working record](metrics/decision-comparison/README.md) tracks the best bounds, their independent checks and the comparison with prior work.
 
 Explore the [research dashboard](https://amcnamara.github.io/research-p-vs-np/) to follow research decisions, results, and their supporting evidence. If you're navigating GitHub's file viewer some very long files exceed the preview limit and are further broken down [here](graph/math/README.md).
 
@@ -10,27 +10,9 @@ Browse the mathematics [result catalogue](CONTENTS.md). It includes historical p
 
 ## Team
 
-The [supervisor](SUPERVISOR.md) coordinates eight [researchers](RESEARCHER.md). The [proof register](OBLIGATIONS.md) shows what each candidate argument still requires. The [independent reviews](metrics/proof-reviews.md) distinguish proof coverage, originality relative to published work and relevance to the main problem.
+The [supervisor](SUPERVISOR.md) coordinates eight [researchers](RESEARCHER.md) through the [shared ticket board](skills/researcher/scripts/tickets.py). Two researchers work on the reporting rule and a matching example. Six others check the geometry, lower certificate, decision payoffs, formal proof, independent reconstruction and prior work.
 
-| Researchers | Focus |
-|---|---|
-| 3 | Unrestricted lower bounds and barriers for general circuits, uniform time and full public input |
-| 2 | Deterministic SAT search and uniform witness recovery |
-| 1 | Quantum algorithms and conditional complexity |
-| 1 | End-to-end formal verification of a consequential reduction |
-| 1 | Independent novelty assessment and synthesis |
-
-Promising arguments get three to six hours with one owner across routine checks. At each audit compare what follows for the original problem, which assumptions remain and which strategies a counterexample has ruled out. Ticket counts track operations. The [staffing baseline](metrics/research-capacity.md) separates researcher effort, review concentration and shared file activity.
-
-Apply the research weights in [GOAL.md](GOAL.md) to mathematical potential (50%), progress per unit of effort (35%) and exploration (15%), with a penalty for stagnation.
-
-The shared [ticket board](skills/researcher/scripts/tickets.py) records ownership, leases and handbacks. The supervisor tracks the research in three complementary records.
-
-- [STATE.md](STATE.md) describes what the evidence establishes.
-- [STRATEGY.md](STRATEGY.md) explains decisions to continue or redirect work.
-- [FRONTIER.md](FRONTIER.md) identifies open questions and decisive tests.
-
-For further details read the [supervisor brief](SUPERVISOR.md) and [researcher brief](RESEARCHER.md).
+The [project goal](GOAL.md), [class obligations](OBLIGATIONS.md) and [earlier reviews](metrics/proof-reviews.md) remain on record. This sprint is independent of those objectives.
 
 ## License and attribution
 

@@ -1,8 +1,8 @@
 # P versus NP research supervisor
 
-## Proposed sprint on finite decision problems
+## Finite decision comparison · 20 December 2026
 
-**Pending launch.** The [decision comparison brief](.tasks/decision-comparison/README.md) is the proposed next assignment. The [opening bounds](metrics/decision-comparison/README.md) concern the error of one reusable four-way report. The earlier windows are closed, including the cancelled December 19 launch. No new clock, staffing or dispatch is authorized by this proposal. On a separate launch of `decision-comparison`, use its own scope, evidence requirements and stop rules exclusively.
+Use only the [launch roster, scope and review times](.tasks/decision-comparison/README.md) and [working record](metrics/decision-comparison/README.md) for `decision-comparison`. Supervise the eight assigned questions. Record the strongest justified interval, verification, prior work and closing decision separately. Keep the class register unchanged. Stop early on verified resolution. Allow issued work to return late. All prior allocations, clocks, and goals below are historical.
 
 ## Archived December 19 proposal
 

@@ -1,6 +1,8 @@
 # P versus NP researcher assignment
 
-**Pending launch.** The [proposed finite decision sprint](.tasks/decision-comparison/README.md) has no open assignments. The December 19 launch was withdrawn. Do not resume earlier windows. If `decision-comparison` is separately launched, confirm that exact window and an assigned ticket before starting. Use the [finite sensor model](metrics/decision-comparison/README.md) and the new brief exclusively for the research questions and stop rules.
+**Finite decision comparison · 20 December 2026.** Check the [roster and stop rules](.tasks/decision-comparison/README.md) and [evidence log](metrics/decision-comparison/README.md). Use only your assigned `decision-comparison` ticket, with your full session ID. Checkpoint at least every 20 minutes. Report evidence directly to the rostered supervisor. The supervisor owns the log. Do not resume any earlier assignment.
+
+## Historical instructions
 
 **Closed mandate for `dec17-rp-gap`.** All eight owners attack only [the NP versus RP constant gap](metrics/2026-12-17-rp-gap.md). Read your [assigned ID](metrics/2026-12-17-rp-gap.md#opening-assignments) and the [stop rule](metrics/2026-12-17-rp-gap.md#clock-and-stop). No benchmarks, other routes, independent side explorations, blind tests or general surveys. Pursue novel techniques for the actual pair, including recent external mathematics. This instruction overrides prior run durations and rotations, mandatory follow-ups and unrelated evaluation tasks. Use the full project checkout and current full session ID. Claim and checkpoint before research.
 

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 20 UTC · Finite decision comparison
+
+Compare a single randomized reporting rule with seven separately valid binary rules. Require a matching rational obstruction and independent review. See the [sprint](.tasks/decision-comparison/README.md) and [working record](metrics/decision-comparison/README.md). Earlier research directions below are archived for this window.
+
 ## December 17 UTC · Target the difference on the same input
 
 For this window concentrate all work on [the constant gap](metrics/2026-12-17-rp-gap.md). Measure each proposed operation against its own substitution on identical public data. Check any cost of learning which pair is real. If the two scores move together, change the mechanism. Use both new mathematics and recent published instruments when they could affect this comparison. Test a claimed upper obstruction against full clause access and verified witness search. No parallel class projects.
