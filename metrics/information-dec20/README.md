@@ -236,3 +236,23 @@ For a target channel with worst-row report TV at most $\varepsilon$ from the ach
 At fair ternary erasure, a singleton target query can be answered yes exactly on a reveal different from the queried letter. Complements give the other events. As TIMING pointed out, threshold mixtures extend this to bounded functions. Replacing one coordinate at a time with other coordinates fixed preserves each row by independence. Thus **every separate word event** remains free. This corrects my initial suggestion that the claim might stop at one letter.
 
 For uniform input and validity of the entire report, $k$ blanks give $`v(y)=(2/3)^k`$. A symmetric decoder choosing uniformly among legal revealed alternatives and uniformly at blanks attains $`(5/6)^n`$ times the target law on valid words, exactly the maximum common scaling by the payoff bound at $M=1$. Applying the message bound after averaging would give only $`\log_2(6/5)`$ bits per letter. Conditional truncation and concentration of the blank fraction instead force $`\tfrac12\log_2(3/2)`$, the [achieved rate](i20-coins.md). This separates scaling from the communication rate on the same experiment. A matching general construction from the conditional bound remains open.
+
+## 08:33 UTC · The higher-order product test
+
+CHECK and MIX found that the fixed character construction can preserve the lower-order marginals while failing the simultaneous-hit test on a singleton. The following supervisor checks delimit that failure and give a reduction for the alternative analytic argument. They are part of `i20-mix-order`, with independent review under `i20-check-order`.
+
+**Support restriction.** CHECK identified a four-column obstruction to iterating adaptive binary doublings. In a common array suppose the slopes $u$, $`u+e`$, $v$ and $`v+e`$ all occur, where $e$ is the new direction. Their four signs have constant product, including any fixed offsets. Preserving that marginal forces the same product on every output row, even for a replacement that does not act by column flips. Divide by any one input row. The two toggle ratios must agree. Equal slopes have equal normalized signs by the two-column constraint. Consequently toggling an even set does not change its normalized parity if the corresponding untoggled columns coexist. Iteration requires the earlier witnesses to coexist too. This restriction uses four-site preservation and does not rule out the order-four target.
+
+**Reduction to uniform faces.** MIX proposed applying a box inequality on the imaginary boundary of an analytic strip. For independent blocks with a chosen binary face of dimension $d$ and minimum mass $s$ on its atoms, split the sampling law on each block into a uniform face with probability $`2^d s`$ and frozen values for the residual. This split is only in the expectation. Keep the original mass function $P$ in the phase of
+
+```math
+A(it)=\mathbb E_P\exp\big(it(\log Q-\log P)\big).
+```
+
+For a positive visible Gibbs law $Q$ of order at most $`d-1`$, fix the selectors and frozen values. Group active bits by their position in the face. Every proposal factor misses at least one of the $d$ groups, even for interactions across blocks. Successive Cauchy–Schwarz inequalities in those groups remove the proposal phases. The remaining box average factors over active blocks. In each block the two draws at every site differ simultaneously with probability $`2^{-d}`$. Only then does the alternating sum of the original log masses survive, with either sign equally likely. For absolute log contrast $\Delta$ the resulting factor before taking the root is
+
+```math
+1-2^{-d}(1-\cos(t\Delta)).
+```
+
+When all contrasts are bounded below by a positive constant, the floor also bounds them above. A fixed interval of positive frequencies therefore gives a uniform strict contraction after taking the root and averaging the independent selectors. The outstanding review concerns the complete strip argument, limits and target classes. This is one shared argument, separate from the [two-sided influence bound](i20-reveal.md).
