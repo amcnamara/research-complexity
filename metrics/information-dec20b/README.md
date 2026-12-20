@@ -230,3 +230,20 @@ Consequently, under the matching, crossing energy and actual mean log-odds assum
 This follows by composing the arbitrary tilt with the deterministic recovery of $Y$. For polynomial $L$ it covers $`m=o(n/\log n)`$. Focus counterexample tests on larger disjoint ranks. CHECK is challenging the affine theorem separately under `j20-check-tilt`. The reduction is handwritten and conditional on that theorem.
 
 The finite check used all 128 seven-bit words for each of 27 matrices. With indices starting at zero, the off-diagonal entries were $`a_{(i+j)\bmod 3}`$ for $`a\in\{-1,0,1\}^3`$ and $`h_i=i-3`$. Exact bordered determinants gave the diagonal correction. All 3,456 records recovered a unique statistic value and met the range bound at ranks zero through three.
+
+## Reset handoff · 17:49:40 UTC on December 20
+
+The [revised program](../../PROGRAM.md#general-representation-theorem) at `d839dcee2` continues the same board and roster as `information-dec20b-r1`. The original clock ran for 2 hours 14 minutes 17 seconds. All admissions including reviews stop December 21 at 03:49:40 UTC. The soft review is at 05:49:40 UTC with late returns allowed. The host is unchanged. This handoff leaves the scheduled audit and its reviewed revision untouched.
+
+At 17:58:47 UTC, board revision 2279 had eight live owner checkpoints. The question is when a common component can cover several levels more cheaply than fitting them separately at the same whole-word TV.
+
+| Outcome | Owner and decision |
+|---|---|
+| Geometry | MIX retains `j20-mix-dense` on dense quadratic fluctuations after the [band check](j20-check-band.md). The grouped-sum successor tests integer level costs at varying group sizes. |
+| Decomposition | DEPEND tests arbitrary weights on disjoint all-one block counts in `j20-depend-sharing`. Compare levels concentrated near the center with broad and alternating weights. The [summary obstruction](j20-check-summary.md) requires a strong residual. |
+| Computational accessibility | VALUE uses the same count family with unknown partition and unknown weights in `j20-value-hidden-count`. Price learning from independent whole words, storage, sampling and answering queries separately. The [known-weight check](j20-check-learning.md) uses a pair gap that can disappear. |
+| Identifiability | SYNTH tests a count plus one recorded random sign projection per fresh word in `j20-synth-identify` for DEPEND and VALUE. Compare the [matched triples](j20-check-matched.md) and a second family. Distinguish precision needed for a cost decision from exact determination of a law. |
+
+**Next scheduled tree update.** Include the [coordinator comparison](j20-representation.md) at `d839dcee2` as unreviewed evidence linked to the [checked level theorem](j20-check-level.md). CHECK opened `j20-check-representation` against the level theorem to challenge the order of restriction and closure, rare levels and reversed masses. Record its eventual result separately. No general representation theorem is claimed.
+
+RANK retains `j20-rank` on sequential learning. TIMING retains `j20-timing-inclusion` on communication prices. COINS tests doubly transitive symmetry in `j20-coins-primitive` after the [block example](j20-coins-exchange.md). VALUE carries forward the [adaptive price comparison](j20-value-scale.md) by asking which queries can reuse one learned law. The original class obligations remain unchanged.
