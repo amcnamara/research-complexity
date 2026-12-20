@@ -4,7 +4,7 @@
 
 The [second sprint](.tasks/information-dec20b/README.md) asks whether a single repeated suffix admits efficient training, how positive error and feedback change communication requirements, and when a representation with few branches suffices. For mixtures the questions concern arbitrary supports and dependencies of general order. See [opening evidence](metrics/information-dec20b/README.md#opening-comparison) for the precise limits.
 
-The [16:00 UTC comparison](metrics/information-dec20b/README.md#1600-utc--three-outcomes) leaves several tests open. Can adaptive predictors give polynomial training with one extra suffix? Does scaling receiver prices back up always suffice for two fixed messages? Can fully independent reports dispense with all sublinear feedback, and does extra error bound shared choices for arbitrary joint decoders? For mixtures, determine when a collective statistic has cheap level sets and whether the remaining interactions force exponential cost beyond the current odd-order assumptions.
+The [17:00 UTC comparison](metrics/information-dec20b/README.md#1700-utc--three-outcomes) leaves six tests. Can paired training control growing depth? Can arbitrary joint decoders without observations compress their shared choices? Does symmetry permit feedback removal for degenerate randomized observations? Can several correlated refinements share one reverse message at the exact price? How does widening a quadratic count level change its cost? At even order does linear top coefficient energy suffice for the mixture lower bound?
 
 ### First window closeout at 13:45 UTC
 

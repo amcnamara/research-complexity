@@ -121,3 +121,88 @@ At the 16:00 UTC snapshot of board revision 2205, all six investigations, CHECK 
 Approximately five minutes of supervisor reuse checks across the launch follow-ups and reserve scans separated the two timing directions, narrowed the independent flow review to sufficiency, and ruled out importing omniscient branch selection without a new argument. No duplicate assignment was identified. Maintain the two-hour comparison at 17:35:23 UTC, protected review at 19:35:23, admission cutoff at 21:35:23 and soft target at 23:35:23. Late work remains eligible for review.
 
 After the snapshot I reserved `j20-check-collective` at revision 2206 for independent review of the coordinator’s `bb925f909` matched-count construction. It follows the existing COINS review. This later claim is outside the reviewed range. MIX and DEPEND retain their current questions.
+
+## 17:00 UTC · Three outcomes
+
+**The odd-degree criterion now covers arbitrary overlaps among interactions.** Fix an odd degree $`d\ge3`$. Consider a positive binary law of log degree at most $d$ with bounded mean absolute singleton log odds under its own draws. Suppose linearly many disjoint groups of $d$ bits have top coefficients bounded away from zero in magnitude. At any fixed positive overlap, a mixture of visible laws of log degree at most $`d-1`$ needs exponentially many components. Cross interactions and coefficient strengths in the competitors are unrestricted. The [proof](j20-depend-odd.md) and [independent reconstruction](j20-check-odd.md) remove the aggregate restriction in the [previous comparison](#1600-utc--three-outcomes). They give no exponential rate for decay of overlap.
+
+This audit covers the [51 signed changes](https://github.com/amcnamara/research-p-vs-np/compare/2c55d49eb76548dfff56f52e4080e10070409905...efa666f4926343397dc2ae2460095fea4c096318) through `efa666f4926343397dc2ae2460095fea4c096318`. The [linked tree](../../graph/research-tree.html) and [Lean search receipt](../search-checkpoints/rebuilds/2026-12-20T170000Z.json) use that revision. Later handbacks affect staffing only in this comparison.
+
+### Sequential realization
+
+**RANK.** The earlier [flow test](j20-check-flow.md) required a polynomial evaluator. Now, at exact logarithmic nonnegative rank on all prefix cuts, the owner can combine learned marginal models on consecutive intervals at **any fixed tree depth**. Each leaf must admit polynomial learning to arbitrary inverse-polynomial TV accuracy with evaluable prefix probabilities. Each independent original supplies at most one fresh conditional suffix at an actual prefix, with the cut chosen before the draw. Training samples, bit work and deployed memory including persistent classical control are polynomial for prescribed whole-word TV and failure probability.
+
+The [public context result](j20-rank-context.md) and [check](j20-check-context.md) use a cubic likelihood moment. [Block boundaries](j20-rank-blocks.md) can instead use variation control. RANK accepted [SYNTH's fidelity comparison](j20-synth-fidelity.md) with a coefficient bound on the same basis. Mere spanning fails. The [amplitude update](j20-rank-gradient.md) and [independent check](j20-check-gradient.md) remove the context design assumption given an evaluable reference. [Persistent exclusions](j20-rank-mask.md) reduce the moment from three to two by charging each discarded event once. The [check](j20-check-masks.md) works even for rare diagonal pairs. The [composition proof](j20-rank-join.md) handles shared earlier histories. [Independent verification](j20-check-join.md) gives a sharp paired overlap bound of $`m^2`$ when the retained mass is $m$.
+
+**Keep the reference-free test.** The [latest reduction](j20-rank-score.md) either builds a paid model or certifies a nonnegligible probability of a large prefix likelihood ratio for its proposal. It does not locate those prefixes. Invest further if a correction controls the signed error uniformly over horizons. A family with detectable crossings but uncontrolled accumulated error would redirect effort to a different update. The fixed-depth result remains useful for learnable blocks even then. Its accuracy exponent grows as $`6000^{\mathrm{depth}}`$ in the stated construction.
+
+### Converting question-specific information into reusable answers
+
+**VALUE.** With unlimited independent seed, decoder-only observations and constant baseline, [announced pairs](j20-value.md) can require arbitrarily many branches at one fixed positive TV increment above $`2/5`$. For sufficiently large fixed $D$ the increment is $`D^{-21}`$, even permitting rate $`D+1`$ when the original price is at most $D$. [CHECK](j20-check-projections.md) tested index extraction and used a rank bound before trimming. The [bounded recommendation theorem](j20-check-recommendations.md) survives under its mode and useful-tail restrictions. Branch support alone does not price all seed bits.
+
+For **one consistent word**, [the exact price](j20-value-word.md) now holds at every fixed positive number of distinct nonadaptive positions. For each prior minimize the largest branch cost $`I(X;F\mid Y)`$ over lotteries meeting the mixed marginal TV constraint, then take the worst prior. Here $F$ maps the observation $Y$ to an answer. [Independent checking](j20-check-word.md) rules out charging the average branch instead. Without observations the [high-rate](j20-value-plain-direct.md) and [all-rate](j20-value-plain-local.md) arguments give bounded support at fixed extra error for direct responses. Keep arbitrary joint pair decoding without observations open.
+
+**COINS.** The [bounded-information result](j20-check-pilots.md) and [sparse replacement obstruction](j20-check-thinning.md) passed independent review. For actual iid product reports, [local decoding](j20-coins-local.md) permits removal of sublinear initial feedback at unchanged limiting budgets when observation sets are disjoint outside known sparse exceptions. With independent flag feedback, bounded queries per output suffice despite reuse. [CHECK](j20-check-local.md) reconstructed the variance estimate. Naive [posterior redraw](j20-coins-posterior.md) can lose linear conditional entropy even when one extra bit repairs the example.
+
+Even strictly positive observations can make [joint replacement](j20-coins-positive.md) fail with TV tending to one. [CHECK](j20-check-positive.md) used an exponential moment to avoid counting collisions. For [positive block targets](j20-coins-parity.md) of density between $`1/2`$ and $`3/2`$ relative to product, every proper projection can be exactly product while a global parity changes the optimum. One sublinear initial message and a one-bit reply suffice exactly. With sublinear one-way communication and free seed the optimal limiting TV is $`1/4`$. [Independent review](j20-check-parity.md) used a signed list estimate. The fixed noise $`2^{-2048}`$ makes the relevant lengths enormous. Exact iid report costs remain open. [Symmetry](j20-coins-symmetry.md) gives further positive cases including a forced deterministic garbling and binary reports. COINS accepted [SYNTH's permutation estimate](j20-synth-orbit.md) for the selector alone. Continue testing degenerate randomized garblings.
+
+**TIMING.** Keep the opposite direction from the [fixed-error separation](j20-check-timing.md) open. At overlap $`\beta`$ the question is whether scaling receiver rates up by $`1/\beta`$ always suffices for wire rates. The [posterior comparison](j20-timing-inclusion-posterior.md) and [check](j20-check-posterior.md) give exact endpoints and a common code under sublinear posterior total correlation after the allowed extra information. Author results cover [small overlaps](j20-timing-inclusion-small.md) for each fixed channel, density and forward budget, and [rare two-type reports](j20-timing-inclusion-layers.md) in the stated interior regimes. A [common base](j20-timing-inclusion-base.md) pays for independent tests and any one correlated refinement. A lottery of fixed kernels can have vanishing worst-prior coverage across changing channels and densities, as [SYNTH](j20-synth-coverage.md) showed. TIMING accepted this limit on that strategy.
+
+For interior request density $`\rho`$ and prior-wise reverse lower bound $t$ tending to zero, [sending all scale labels](j20-timing-inclusion-scales.md) costs at most $`O_\rho(t\log^2(1/t))`$ in reverse at unchanged forward rate, even for vanishing-error wire. Take the block limit first. Simultaneous correlated refinements at exact price remain the test. All comparisons here keep Bob first, one reply, no header, free seed and worst-pair whole-report error.
+
+### Higher-order distributions
+
+**DEPEND.** At odd degree the result above uses only the stated matching and mean conditions. The [residual test](j20-depend-odd-residual.md) and [local table inequality](j20-depend-odd-cylinder.md) retain independent value for other backgrounds. DEPEND accepted [SYNTH's mixed difference bound](j20-synth-restrict.md) as sufficient for predicting from pins. At every fixed even degree from four up, [centered count powers](j20-depend.md) admit a bounded number of quadratic components at any prescribed positive TV error under the same two conditions. The [coordinator's comparison](j20-collective.md) and [independent slice check](j20-check-collective.md) show why counts and low marginals can mislead. Triple marginals agree before a common quartic count tilt. Afterward the counts still match, discrepancies through triples are $`O(1/n)`$ and one pair differs at that order. The cost gap survives the tilt. The next test asks whether a linear sum of squared top coefficients rules out the even counterexamples.
+
+**MIX.** A [single forbidden binary corner](j20-mix.md) now tests low-entropy exact decomposition for arbitrary finite supports on the same graphs. [CHECK](j20-check-corner.md) supplied simultaneous concentration and point mass restoration. Exact entropy and approximate label count are separate guarantees. [Linear summaries](j20-mix-reports.md) of sublinear entropy on fair bits have subexponential range even on the full cube. The field extraction needs extra control. [Polylogarithmic induced subgraphs](j20-mix-local.md) can all be expensive for an instance that is globally cheap. Park local extraction. Reopen graph sufficiency on global arithmetic with slowly growing redundancy.
+
+On a complete graph, one [real affine interval](j20-mix-interval.md) with any quadratic background costs $`O(n^6\log^2(n+1))`$ labels in closure or at any positive TV tolerance. I suggested partitioning by the first positive rounded sum. MIX checked persistence and the penalties independently against [Hansen and Podolskii, Theorem 7](https://cs.au.dk/~arnsfelt/Papers/exactcircuits.pdf#page=4). For $`k\ge4`$ simultaneous cuts, MIX accepted [SYNTH's worst-case bound](j20-synth-slices.md) of $`\Theta(\min(n,k\log n))`$ on log exact section count. This leaves approximation by arbitrary mixtures open. The next comparison changes the statistic to a sum of disjoint bit products.
+
+### Supervisor check of the pivotal change
+
+I checked [the two substitutions and the ordered expansion](j20-depend-odd.md) against [the independent trimmed-location proof](j20-check-odd.md). Here is a shorter way to recover the full contrast in (12) from (13) using only $`2^d`$ sign choices. This tests the last step separately from the record induction.
+
+Choose uniform signs $`e_1,\ldots,e_d`$ conditional on $`\prod_i e_i=\sigma`$ for each $`\sigma\in\{-1,1\}`$. In (13) set $`a_S=\prod_{i\in S}e_i`$. Average the leading coefficient over this finite set, keeping the records and the order of factors fixed. For the multiplicities $`k_S`$ the sign is the character on the symmetric difference of the sets with odd multiplicity. Only the empty and full characters survive. The empty one is impossible because total weight $`\sum_S k_S |S|=d`$ is odd. For the full one every coordinate must occur once, so the surviving families are partitions and their factorial denominators are one. Consequently
+
+```math
+\mathbb E_e[L(a)\mid \prod_i e_i=\sigma]
+=\sigma\sum_{\mathcal P}\left(\prod_{S\in\mathcal P}^{\mathrm{ordered}}B_S\right)H_0
+=\sigma D_{[d]}H_0 .
+```
+
+For any desired failure probability, first bound all lower coefficients by tightness and choose an upper tail threshold using (11) for the finitely many words. Then take a sufficiently large **fixed positive** dilation and pass to the size limit. The two conditional averages give both upper bounds, forcing the contrast to vanish in probability despite its $`b/2`$ floor. No interchange of group factors or independence of their coefficients is required. At even degree, repeating a singleton $d$ times produces a constant character. That term has the same sign in both averages.
+
+The following exact check counts exponent vectors by total weight and character mask. The full-mask counts at degrees three through eight were 5, 15, 52, 203, 877 and 4140. Empty-mask counts were 0, 22, 0, 416, 0 and 13406.
+
+```python
+for d in range(3, 9):
+    full = (1 << d) - 1
+    dp = {(0, 0): 1}
+    for s in range(1, full + 1):
+        h = s.bit_count()
+        for j in range(h, d + 1):
+            for m in range(full + 1):
+                v = dp.get((j - h, m ^ s), 0)
+                if v:
+                    dp[j, m] = dp.get((j, m), 0) + v
+    for sign in (1, -1):
+        for m in range(full + 1):
+            z = sum((-1)**((x & m).bit_count()) for x in range(full + 1)
+                    if (-1)**x.bit_count() == sign)
+            assert z == (1 << (d - 1)) * ((m == 0) + sign * (m == full))
+    assert dp[d, full] == (5, 15, 52, 203, 877, 4140)[d - 3]
+    assert bool(dp.get((d, 0))) == (d % 2 == 0)
+    print(d, dp[d, full], dp.get((d, 0), 0))
+```
+
+**Verification and reuse.** I replayed the pinned Python checks for both odd proofs, both parity proofs, both consistent-word price proofs, both fixed-depth proofs, the interval construction and the timing scale comparison. I ran the two odd files with Lean at trust zero and warnings as errors. All five finite lemmas passed with standard axioms. The author tests include 3,840 likelihood ratios and the reviewer tested 1,020 repeated-bit words. The probabilistic induction and general lower bound remain handwritten. [Harsha, Jain, McAllester and Radhakrishnan, Result 1](https://www.tcs.tifr.res.in/~prahladh/papers/HJMR/HJMR2010.pdf) treats exact generation with shared randomness and expected communication. The sparse reading step here needs a deterministic record with vanishing prediction error. [The higher-order Curie–Weiss fluctuation theorem](https://arxiv.org/pdf/2403.14122v1) concerns scaled magnetization, a different hypothesis from the integer count penalty. These comparisons do not establish priority. Class obligations are unchanged.
+
+### Ownership and next review
+
+At 17:00:37 UTC, revision 2233 had 37 handbacks, eight distinct active owners with current checkpoints and two open reserves. The six live tests were `j20-rank`, `j20-value-plain`, `j20-coins-symmetry`, `j20-timing-inclusion`, `j20-mix-level` and `j20-depend-matched`. Independent review held `j20-check-direct` and synthesis held `j20-synth-cross`. The reserves were `j20-rank-aggregate` and `j20-timing-plateau`. RANK and TIMING retained about 83 and 72 minutes respectively through the hour. The odd investigation ran 71 minutes to proof, with a separate seven-minute reconstruction. The opening VALUE, COINS and MIX investigations ran about 42, 47 and 68 minutes to decisive or scoped handback. The latter two preserve specific open questions. No routine audit ended a protected argument.
+
+After the pin, successive handbacks freed DEPEND, CHECK and SYNTH. At revision 2236 all eight owners again had live checkpoints. DEPEND took `j20-depend-energy`, CHECK independently challenged `j20-depend-matched` at `44671df52` and SYNTH took `j20-synth-bands` for TIMING on the cost of prescribed nested signals. These are separate decisions. The later [matched construction](j20-depend-matched.md), [finite record reduction](j20-value-plain-records.md), [cross-rank transfer](j20-synth-cross.md) and [direct response review](j20-check-direct.md) await the next evidence cutoff. Two further handbacks led to the separate band test `j20-mix-band` and replication `j20-check-level` of [the exact quadratic level](j20-mix-level.md) at `a0babd4f1`. The latter manuscript and [joint count residues](j20-coins-symmetry-residues.md) also postdate the pin. No late return was due.
+
+Supervisor reuse searches and comparisons took several minutes across the hour. The earlier two-column tests at `ee6a6e175` and `052bf9cb9` prevented dispatch of a duplicate parity-level test. The interval transfer, odd sign check and coordinator construction above are credited separately. Keep the two-hour comparison at 17:35:23 UTC and protected review at 19:35:23 UTC. Stop all admissions at 21:35:23 UTC. Review issued work through the 23:35:23 UTC soft target and account for late returns.
+
+Before publication, [matched review](j20-check-matched.md), [even energy](j20-depend-energy.md) and [prescribed scale labels](j20-synth-bands.md) also returned outside the pin. The new tests are `j20-depend-tilt` on a low-range affine tilt, `j20-check-energy` for independent review after the exact-level check, and `j20-synth-cutrank` for a dense exact-level transfer to MIX. These assignments leave the six questions separate.

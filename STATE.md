@@ -4,7 +4,7 @@
 
 The [second sprint](.tasks/information-dec20b/README.md) builds on the first window’s final revision `eaf6e32a5`. The [current evidence](metrics/information-dec20b/README.md) separates established bounds, verification and open implications. The objective and scope in [PROGRAM.md](PROGRAM.md) are unchanged.
 
-At the [16:00 UTC review](metrics/information-dec20b/README.md#1600-utc--three-outcomes) through `2c55d49eb`, independent checks confirmed a fixed-error separation for two messages, the conditional learning reduction with one extra suffix, the obstruction to bounding shared choices by a fractional price increase, and the cubic mixture lower bound. For every even order above two, a centered count gives a counterexample to extending the cubic criterion. The odd-order extension has a proof under additional assumptions on aggregate statistics and the residual. These changes leave historical class obligations unchanged.
+The [17:00 UTC review](metrics/information-dec20b/README.md#1700-utc--three-outcomes) through `efa666f49` confirms the odd-degree lower bound under bounded mean absolute singleton log odds and a linear matching. It also confirms fixed-depth composition with one extra conditional suffix per original, the consistent-word price at fixed query size and a feedback advantage despite every proper projection being product. That last construction uses a global parity. Exact iid report costs and class obligations remain open.
 
 ### First window closeout at 13:45 UTC
 

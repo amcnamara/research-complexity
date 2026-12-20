@@ -4,7 +4,7 @@
 
 The [second sprint](.tasks/information-dec20b/README.md) continues six investigations. Follow the [current evidence](metrics/information-dec20b/README.md) and the [three research priorities](PROGRAM.md#priorities-for-the-remaining-sprint).
 
-The [16:00 UTC review](metrics/information-dec20b/README.md#1600-utc--three-outcomes) finds a separation at fixed error. Scaling both message lengths by the probability of success can underestimate the information a receiver needs. The review also identifies where a single collective count makes strong higher-order interactions cheap to reproduce.
+The [17:00 UTC review](metrics/information-dec20b/README.md#1700-utc--three-outcomes) identifies a difference between odd and even interactions. At fixed odd degree, many disjoint strong interactions force exponential mixture size under a bound on mean absolute log odds. Even-degree examples can be explained by a single count. The review also gives an exact price for consistent answers on fixed subsets and a way to combine learned models at fixed depth.
 
 - When do small representations at every cut yield an efficient sequential generator?
 - What does it cost to turn answers tailored to a known question into information that can be reused?
