@@ -110,11 +110,43 @@ F(g+e_t)=\mathbb E h(t,w)+o(1).
 
 Indeed on transport to the $t$ part, failures in either direction and losses at the interval boundaries have mass $`o(1/T)`$. The transported heights have magnitude at most $`T+L`$. This proves the bounded difference estimate. Summing with signs gives the contrast estimate since the same $w$ is used for all alternatives, sign mistakes have probability $`o(1)`$, rounding costs at most $`8/r`$, and even on mistakes the absolute contrast of heights is at most $`8L`$. The equality of labels after translation by $`\sum_t\pi(t)e_t`$ is exact by the two degree identities, giving the required invariance of $F$. The finite translation calculation completes the proof.
 
+## A low-entropy first column even with adaptive subsequent counts
+
+Write the columns of bits as $`A',B',C'`$ here to avoid confusion with the coefficient budget. Suppose
+
+```math
+Q(x)=f(Y(A'),B',C'),\qquad Y(A')=y_0+\sum_i A'_i v_i
+```
+
+for an abelian group and an arbitrary nonnegative table $f$. If $`H_P(Y\mid B',C')=o(r)`$ then the overlap tends to zero. No range bound on $Y$ is required. This statement allows new counts of $`B',C'`$ chosen after observing $Y$ and even arbitrary interactions on those two columns. There need be no common small summary of them. The claim does require the stated dependence on the first column.
+
+Here is the change to the translated-cell proof. First reveal the second and third columns. Reveal the first column in random order and test $i$ at a uniform position among the last $n$ with $`H_P(Y\mid B',C')+\log r=o(n)`$ and $`n=o(r)`$. The chain rule now gives asymptotic independence of $`A'_i`$ and $`(Y,V)`$ given all columns except the remaining first-column bits, in the same mean TV sense. As before $V$ rounds $`\log P`$. For the actual sections, **unpin** the second and third bits of the test triple, keeping all other observations. The sign predictor ignores those two bits. Its error still vanishes, since the observed exterior refines all the pinned triples in the random-mask comparison. Mean conditional overlap for these sections still satisfies the same affinity estimate.
+
+Choose a section with positive overlap, vanishing sign error and vanishing independence discrepancy **averaged over the four test pairs** $`(b,c)=(B'_i,C'_i)`$ with their conditional probabilities. Each pair has probability at least $`2s`$, and both first-bit values have conditional probability at least $s$ given the pair. Use cells labeled by $`(Y,b,c)`$. At any root the proposal is constant within the cell. Keep the same good roots as before. For each root $`(y,b_0,c_0)`$ and each bounded integer $k$ use the cells
+
+```math
+(Y,b,c)=(y+k v_i,b,c),\qquad b,c\in\{0,1\}.
+```
+
+Each destination has at most four preimages among roots per fixed $`k,b,c`$, so one can choose a root with the same simultaneous relative error bounds as before. The independence estimate used inside each cell now compares its **two** first-bit parts to the corresponding fractions $`P_*(A'_i=a\mid b,c)`$ of the cell. Flipping the first bit from zero to one moves $k$ up by one. The other two bits move freely without changing $k$. These are exact bijections on the specified parts. Thus the cell probabilities, compact height measures, and common threshold bounds follow as before, with the fractions still at least $s$ and paths of bounded length. In particular changes of $`b,c`$ are paid for by the target floor, even if the proposal is zero on the corresponding cells.
+
+Let $`F(k,b,c)`$ be the resulting mean height. Draw an exterior in the zero-first-bit part of $`(k,0,0)`$ with the same cutoff. The mean height of the alternative $`(a,b,c)`$ on this exterior is $`F(k+a,b,c)+o(1)`$, by the direct replacement bijection. Hence
+
+```math
+D_k=\tau\sum_{b,c}(-1)^{b+c}F(k,b,c),\qquad |D_k|\le4L+o(1),\qquad D_k-D_{k+1}\ge d-o(1).
+```
+
+Taking $k$ from zero through a fixed integer larger than $`8L/d`$ gives the contradiction.
+
+### Why this rules out an adaptive matrix attempt
+
+Index $`r=q^2`$ triples by row and column. Use the vector $Y$ of column parities of $`A'`$ as a key, and interpret $`C'`$ as a square bit matrix. Given $Y$, the vector of integer counts $`C'Y`$ costs at most $`q\log(q+1)`$ in entropy. Changing the key in position $j$ changes this vector by the entire $j$-th column up to sign. Thus two short counts, taken at different keys, can expose a queried bit even if the current count does not determine it. A table of $Y$ and $`C'Y`$ alone is a mixture of at most $`(2(q+1))^{2q}`$ uniform affine slices. Indeed condition on all integer column counts of $`A'`$ and then on $`C'Y`$, now an affine function. This is well outside the polynomial regime above. The one-column test still rules out positive overlap because $`H_P(Y\mid B',C')\le q\log2`$. It makes no assertion about selectors depending jointly on all three columns.
+
 ## Scope and checks
 
 The argument needs enough entropy budget to read the predicates for all components simultaneously. The number of constraints **inside** a component is unrestricted. No step bounds the entropy of the whole affine image under the target. If a single equality has very many distinct values the dictionary only needs the indicated finite orbit. At larger counts a change of one bit can switch the relevant component and expose unrelated information. The proof gives no unrestricted exponential count bound.
 
-[Lean](i20-depend-sign-slices.lean) checks the telescoping identity and the sum over the four translated increments. Pinned Lean 4.19.0 with trust zero reports standard axioms. [Exact checks](i20-depend-sign-slices.py) test 4,608 translated predicates, 78,336 offset comparisons including 2,448 bin crossings, and 1,944 closed paths. The entropy, transport, clipping and box boundary estimates are handwritten.
+[Lean](i20-depend-sign-slices.lean) checks the telescoping identity and the sum over the four translated increments. Pinned Lean 4.19.0 with trust zero reports standard axioms. [Exact checks](i20-depend-sign-slices.py) test 4,608 translated predicates, 78,336 offset comparisons including 2,448 bin crossings, and 1,944 closed paths and all key changes for two-by-two bit matrices. The entropy, transport, clipping, box boundary estimates and one-column argument are handwritten apart from the [earlier Lean telescoping lemma](i20-depend-sign.lean).
 
 Replay from the repository root with `MATHLIB` pointing to built Mathlib v4.19.0.
 ```sh

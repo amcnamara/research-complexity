@@ -73,3 +73,29 @@ def test():
 
 if __name__=="__main__":
     test()
+
+
+def adaptive():
+    from collections import defaultdict
+    w=list(product((0,1),repeat=4))
+    data=defaultdict(set)
+    trials=0
+    for a,c in product(w,repeat=2):
+        def key(a):
+            return tuple((a[j]+a[j+2])%2 for j in range(2))
+        def counts(y):
+            return tuple(sum(c[2*i+j]*y[j] for j in range(2)) for i in range(2))
+        y=key(a)
+        old=counts(y)
+        for t in range(4):
+            j=t%2
+            other=key(a[:t]+(1-a[t],)+a[t+1:])
+            new=counts(other)
+            assert tuple((1-2*y[j])*(new[i]-old[i]) for i in range(2))==(c[j],c[2+j])
+            data[(y,old,t)].add(c[t])
+            trials+=1
+    assert any(len(v)==2 for v in data.values())
+    print("adaptive switches",trials,"ambiguous original queries",sum(len(v)==2 for v in data.values()))
+
+if __name__=='__main__':
+    adaptive()
