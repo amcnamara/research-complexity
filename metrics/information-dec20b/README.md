@@ -206,3 +206,27 @@ After the pin, successive handbacks freed DEPEND, CHECK and SYNTH. At revision 2
 Supervisor reuse searches and comparisons took several minutes across the hour. The earlier two-column tests at `ee6a6e175` and `052bf9cb9` prevented dispatch of a duplicate parity-level test. The interval transfer, odd sign check and coordinator construction above are credited separately. Keep the two-hour comparison at 17:35:23 UTC and protected review at 19:35:23 UTC. Stop all admissions at 21:35:23 UTC. Review issued work through the 23:35:23 UTC soft target and account for late returns.
 
 Before publication, [matched review](j20-check-matched.md), [even energy](j20-depend-energy.md) and [prescribed scale labels](j20-synth-bands.md) also returned outside the pin. The new tests are `j20-depend-tilt` on a low-range affine tilt, `j20-check-energy` for independent review after the exact-level check, and `j20-synth-cutrank` for a dense exact-level transfer to MIX. These assignments leave the six questions separate.
+
+## 17:30 UTC · Quadratic summaries of small disjoint rank
+
+**Alignment for DEPEND.** The disjoint minor used by [MIX](j20-mix-minor.md) at `05abac230` also gives a sufficient condition to apply [the affine summary theorem](j20-depend-tilt.md) at `240770bfc`. This supervisor reduction concerns `j20-depend-quadratic` alone. The exact-level theorem assumes concentration on one level and low entropy deficit, neither of which is needed for this reduction. The hourly review cutoff stays at `efa666f49`.
+
+Let $`Y=c+h^\top x+x^\top W x/2`$ on bits have $L$ possible values, with $W$ symmetric and zero on the diagonal. Let $`W_{I,J}`$ be a largest invertible submatrix with disjoint index sets, of size $m$. Put $`S=I\cup J`$ and $`R=[n]\setminus S`$. Then $Y$ is determined by an affine record with at most $`2^{2m}L^{4m+1}`$ values.
+
+Indeed the following matrix is diagonal, since a nonzero off-diagonal entry would give a larger disjoint minor by adjoining the corresponding row and column.
+
+```math
+H=W_{R,R}-W_{R,J}(W_{I,J})^{-1}W_{I,R}.
+```
+
+Record $`x_S`$, $`W_{S,R}x_R`$ and $`(h_R+\mathrm{diag}(H)/2)^\top x_R`$. Symmetry recovers the two factors of the remaining bilinear term from the middle record. The last record absorbs the diagonal because each bit equals its square. Each of the $`2m`$ middle entries has at most $`L^2`$ values by toggling the corresponding pivot bit with all other pivots zero and subtracting its fixed linear coefficient. Given the middle record, evaluating $Y$ with all pivots zero determines the last entry, leaving at most $L$ choices. This proves the count, including the affine case $m=0$ with empty matrices.
+
+Consequently, under the matching, crossing energy and actual mean log-odds assumptions of (3) in the affine theorem, any fixed positive overlap with $K$ lower-order components requires
+
+```math
+\log K+2m\log 2+(4m+1)\log L=\Omega(n).
+```
+
+This follows by composing the arbitrary tilt with the deterministic recovery of $Y$. For polynomial $L$ it covers $`m=o(n/\log n)`$. Focus counterexample tests on larger disjoint ranks. CHECK is challenging the affine theorem separately under `j20-check-tilt`. The reduction is handwritten and conditional on that theorem.
+
+The finite check used all 128 seven-bit words for each of 27 matrices. With indices starting at zero, the off-diagonal entries were $`a_{(i+j)\bmod 3}`$ for $`a\in\{-1,0,1\}^3`$ and $`h_i=i-3`$. Exact bordered determinants gave the diagonal correction. All 3,456 records recovered a unique statistic value and met the range bound at ranks zero through three.
