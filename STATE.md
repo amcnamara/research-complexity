@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 06:00 review
+
+The [06:00 UTC audit](metrics/information-dec20b/README.md#0600-utc--short-duration-threshold) reviewed through `28358e0e3`. The [short-cap comparison](metrics/information-dec20b/j20-supervisor-short-cap.md) gives $`\Theta(n^3/T^2)`$ total exposure for $`3\le T\le\sqrt n`$ with hidden efficiency and damping. Caps one and two fail even with all site labels. Independent review of the new hand argument remains open.
+
 ## December 21 UTC · 05:00 review
 
 The [05:00 UTC audit](metrics/information-dec20b/README.md#0500-utc--short-shots-and-adaptive-selection) reviewed through `cf11a7bba` and incorporated the three late returns. The [swap bound](metrics/information-dec20b/j20-supervisor-duration-swaps.md) gives worst-case expected exposure $`\Omega(n^2/T)`$ at shot cap $T$ with two adaptive pools and hidden efficiency. The result matches linear cost at linear cap. The new hand proof awaits independent review.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 06:00 review
+
+The [06:00 UTC audit](metrics/information-dec20b/README.md#0600-utc--short-duration-threshold) uses a uniform reference to remove selection bias in the [short-cap comparison](metrics/information-dec20b/j20-supervisor-short-cap.md). For larger sublinear caps test whether the rival can match another response term while preserving separation of the target spectra. Keep the other five investigations and their independent checks separate.
+
 ## December 21 UTC · 05:00 review
 
 The [05:00 UTC audit](metrics/information-dec20b/README.md#0500-utc--short-shots-and-adaptive-selection) uses the [swap bound](metrics/information-dec20b/j20-supervisor-duration-swaps.md) to control selection from the whole transcript. Keep duration, number of pools and observed site identities separate in comparisons. A shorter-cap construction must control error uniformly over hidden efficiencies and damping rates. Admissions remain closed.

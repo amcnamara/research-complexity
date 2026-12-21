@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 06:00 review
+
+The [06:00 UTC audit](metrics/information-dec20b/README.md#0600-utc--short-duration-threshold) narrows the remaining duration gap to $`\sqrt n\lt T=o(n)`$. The [short-cap comparison](metrics/information-dec20b/j20-supervisor-short-cap.md) gives an $`O(n^2)`$ fallback there. The [adaptive swap lower bound](metrics/information-dec20b/j20-supervisor-duration-swaps.md) is $`\Omega(n^2/T)`$. No further admissions.
+
 ## December 21 UTC · 05:00 review
 
 The [05:00 UTC audit](metrics/information-dec20b/README.md#0500-utc--short-shots-and-adaptive-selection) leaves a gap for sublinear shot caps between the [swap bound](metrics/information-dec20b/j20-supervisor-duration-swaps.md) and attainable accuracy. The streaming detection converse still leaves within-word adaptive learning open. Keep the unrestricted representation question separate from the product implementation. The board has no live leases.

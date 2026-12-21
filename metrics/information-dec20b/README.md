@@ -906,3 +906,41 @@ The general theorem still needs a computable converse with a bounded summary des
 The three handoffs `d3a5bdc2b`, `5c5b0dba9` and `4a0ecfb0a` are done under their original owners. The earlier audit replayed their finite controls after its pin. The present audit checked handoff identities, signatures and the new selection argument. CHECK independently tested the two-batch and preselected-panel parents. The extensions await review. SYNTH's [round comparison](j20-synth-median-round-prior.md) preserved the protocol and its [pairwise list comparison](j20-synth-implicit-cover-prior.md) supplied the prior for DEPEND's list step. Approximately one minute of this pass went to local reuse and scope checks. No duplicate investigation, new priority verdict or class claim.
 
 At 05:00 UTC board revision 2729 showed zero active leases across six investigations, CHECK and SYNTH. All have handbacks. Four entries remain unclaimed. COINS stability and DEPEND rare events were parked. COINS interval pools and VALUE panel marginal draw never started. None is available for admission after 03:49:40 UTC. The window remains draining to the designated final prompt with soft target 05:49:40 UTC.
+
+## 06:00 UTC · Short duration threshold
+
+The [reviewed interval](https://github.com/amcnamara/research-p-vs-np/compare/cf11a7bba3926621a9b5b836537183b009d41fe3...28358e0e3b56937e796a9d8797d908c21c56e829) contains the swap argument and the preceding audit. The [research tree](../../graph/research-tree.html) now links the swap argument to its paired-population premise. It retains 3,526 decisions through `28358e0e3b56937e796a9d8797d908c21c56e829`. The following check of the issued COINS evidence was published after that pin at `1c7d344cf`.
+
+### What a shorter shot costs
+
+Use two counts from a chosen bipartition, hidden damping and efficiency, integer cap $T$, mass-weighted negative log transmission, Wasserstein error $`0.05`$ and success $`2/3`$. The [short-cap argument](j20-supervisor-short-cap.md) gives the following comparison. Lower bounds allow adaptive designs and worst-case expected cost. Upper bounds cap the cost on every path.
+
+| Longest allowed shot | Total exposure |
+|---|---|
+| $`T=1,2`$ | Impossible even with all labeled bit outcomes. Two different spectra have exactly the same site probabilities. |
+| $`3\le T\le\sqrt n`$ | $`\Theta(n^3/T^2)`$. A uniform reference and randomly permuted rival give the lower bound. The upper bound uses three durations on singleton pools sampled at each log scale. |
+| $`\sqrt n\lt T=o(n)`$ | The [swap bound](j20-supervisor-duration-swaps.md) gives $`\Omega(n^2/T)`$. Using the schedule for $`\lfloor\sqrt n\rfloor`$ gives $`O(n^2)`$. The gap remains open. |
+| $`T=\Theta(n)`$ | $`\Theta(n)`$ by [joint calibration](j20-coins-joint-pool-calibration.md) and the [duration converse](j20-coins-pool-duration-cap.md). |
+
+The new lower bound removes a source of adaptive bias. Under identical reference sites the transcript is independent of the rival permutation. Matching the first response term and averaging out the second leaves a charge $`O(\tau^3+n\tau^5)`$ per shot for $`\tau=t/n`$. The second term stops being controlled by the first above $`t=\sqrt n`$. A rival with another matching term would extend this method only if its target separation also survives. Keep the existing swap bound for that range.
+
+The [continuous damping construction](j20-coins-continuous-pools.md) with perfect detection already works at durations one and two. Hidden efficiency defeats that transfer. The new upper bound uses two response ratios to estimate damping and scaled mass. The weakest step to reconstruct is uniform inverse stability as the third duration changes. [Finite controls](j20-supervisor-short-cap.py) cover 5,451 subsets, six numerical aliases and 165 cases each of the determinant and mean cancellation tests. [Lean](j20-supervisor-short-cap.lean) checks three scalar steps at trust zero. The probability and inversion proofs are by hand. No independent review or priority verdict is claimed.
+
+### Other investigations and the general theorem
+
+The remaining comparisons retain the [05:00 premises](#0500-utc--short-shots-and-adaptive-selection). The duration test changes COINS alone.
+
+* **Sequential realization · RANK.** Two-state classical generators can force unbounded scalar complex width despite rank two after separate choices of phase at each cut. The [checked compilation](j20-check-compile.md) upper bound is $`O(\log^2 N)`$ at fixed positive error for explicitly listed rational two-state trains. The cross-cut compatibility criterion remains open.
+* **Reusable information · TIMING and VALUE.** The [median](j20-timing-median-round-composition.md) costs $`\Theta_R(L^{1+2/(2R-1)})`$ users for fixed batch count $R$ at failure $`1/m`$ with $`L=\lceil\log_2 m\rceil`$ and free instructions. Linear users need and suffice with order $`\log L`$ batches. [Immediate feedback](j20-value-spin-streaming-panel.md) leaves the Gaussian triple fair-null test at $`\Theta(n^{5/4})`$ words. The [reusable fit](j20-value-spin-panel-learning.md) costs $`\Theta(n^{9/2})`$ for preselected panels. Its converse under within-word feedback remains open.
+* **Geometry · MIX.** For the [flat head with diffuse tail](j20-check-spectral-profile-limit.md), one quadratic above the upper TV threshold, $`\exp(\Theta(r))`$ components between thresholds and $`\exp(\Theta(n))`$ below the lower threshold still match. Logarithmic head rank yields polynomial count in the middle regime and growing superlogarithmic sublinear rank yields intermediate count. Equality cases remain open.
+* **Residual decomposition · DEPEND.** At the same Gaussian quartic and TV $`1/8`$, [bounded absolute row sums](j20-depend-quartic-weak-pairs.md) at most one quarter cost $`\Theta(n^{15/16})`$ private bits. [Signed spectral control](j20-check-quartic-spectral-pairs.md) allows a strict power saving. The unrestricted pairwise optimum remains open.
+* **Computational accessibility · MIX and DEPEND.** On the flat unit profile the [quarter-energy hint](j20-mix-profile-partial-hint.md) permits polynomial training at the $`\Theta(nr)`$ sample price. [Sampling from the fit](j20-check-profile-deployment.md) uses $`O(r)`$ fresh bits for the address. Efficient training without a hint is open. The [product sampler](j20-depend-quartic-optimal-implementation.md) on typical rounded quartics still needs independent scrutiny of the stochastic gradient estimate.
+* **Identifiability · MIX and VALUE.** The [full-word inverse](j20-mix-learn-profile.md) identifies flat profiles up to sign. [Count and triple tables](j20-check-matched.md) leave different representation costs compatible. The [composite null](j20-check-spin-composite.md) still prevents using a fair-null comparison as a general quadratic certificate.
+
+A checkable converse that prices the summary, levels and residual jointly while allowing reuse of components across levels is still missing. A common report for all late questions also remains a separate requirement.
+
+### Returns and verification
+
+Board revision 2729 showed all eight roles with handbacks and zero active leases after the 05:49:40 UTC soft target. The three late returns were already included at 05:00. No subsequent handoff or additional admission appeared. Four unowned entries remain at epoch zero, two parked and two never started. The 03:49:40 UTC cutoff still applies. The designated final prompt owns closeout.
+
+CHECK's [two-batch](j20-check-median-batch-price.md) and [panel](j20-check-spin-panel-detection.md) reviews retain their original scope. SYNTH's [single-time obstruction](j20-synth-pool-access-prior.md) motivates checking exact aliases. The new argument uses the two-slope derivative and log-grid fit from COINS and the count approximation from its duration test. Roughly one minute went to local reuse and scope checks. No new dispatch, duplicate assignment, external priority finding or change to class obligations.
