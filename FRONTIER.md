@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 10:00 review
+
+The [10:00 UTC audit](metrics/information-dec20b/README.md#1000-utc--one-inverse-for-all-shot-caps) supplies a uniform inverse for the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md) on retained sites. Independent reconstruction of the full comparison remains open, especially the integration of the adaptive selection estimate in (4). Admissions remain closed.
+
 ## December 21 UTC · 09:00 review
 
 The [09:00 UTC audit](metrics/information-dec20b/README.md#0900-utc--replacing-adaptive-pool-counts) checks the count replacement in the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). The main remaining independent test concerns uniform stability of the inverse at finite durations on the retained sites. Admissions remain closed.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 10:00 review
+
+The [10:00 UTC audit](metrics/information-dec20b/README.md#1000-utc--one-inverse-for-all-shot-caps) uses the first two increments to hold a response ratio fixed and the third to certify a positive slope that persists at longer durations. Keep the retention condition in the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). The simplification applies to COINS alone.
+
 ## December 21 UTC · 09:00 review
 
 The [09:00 UTC audit](metrics/information-dec20b/README.md#0900-utc--replacing-adaptive-pool-counts) preserves the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). Use a separate mean for each selected pool after conditioning on the common history and hidden assignment. Even homogeneous pools can incur large divergence under a shared mean. This check applies to COINS alone.

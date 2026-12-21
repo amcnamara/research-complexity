@@ -1102,3 +1102,122 @@ The [general representation theorem](../../PROGRAM.md#general-representation-the
 At 09:00 UTC revision 2729 had zero live leases. All six investigations, CHECK and SYNTH have returned. The late TIMING, VALUE and COINS returns remain included. Four unowned epoch-zero entries are unavailable after the 03:49:40 UTC cutoff. No new work was issued. Closeout remains with the designated final prompt.
 
 CHECK's [two-batch verdict](j20-check-median-batch-price.md) retains its original scope. DEPEND adopted SYNTH's [pairwise covering result](j20-synth-implicit-cover-prior.md) for the list step. COINS used the [conditional pool comparison](j20-synth-pool-access-prior.md). No new uptake, duplicate dispatch or independent review of the full cap theorem. About one minute went to local comparison of the issued expansion, earlier swap estimate and exact controls. No external search, change of novelty status or class claim.
+
+## 10:00 UTC · One inverse for all shot caps
+
+The [reviewed interval](https://github.com/amcnamara/research-p-vs-np/compare/66f99893785a4bd939aa30afa4558793c2e1b51e...aa090e71e970f545e31df68b62f5fffbbe04fc98) contains the signed 09:00 audit. The [linked tree](../../graph/research-tree.html) retains 3,530 decisions through aa090e71e970f545e31df68b62f5fffbbe04fc98, including the [count approximation](#0900-utc--replacing-adaptive-pool-counts). Only COINS gains a proof simplification.
+
+### The finite-duration test
+
+The [two-pool comparison](j20-supervisor-pool-tradeoff.md) gives $`\Theta(n^3/T^2)`$ exposure for every integer $`3\le T\le n`$ with hidden damping and efficiency, Wasserstein-1 error 0.05 and success at least two thirds. The adaptive lower bound allows worst-case expected cost. The schedule fixed in advance has a pathwise budget. The [short-cap proof](j20-supervisor-short-cap.md#why-two-observations-fail-and-three-work) used either three or the cap as its last duration. The following calculation permits the cap itself throughout. The price is unchanged.
+
+**Claim.** Write $`Q_t=(1-Z(t))/2`$ in the [issued oscillator model](j20-coins-joint-pool-calibration.md). For any fixed $`C\gt0`$, sufficiently small $`p\ge0`$, $`1\le\gamma\le2`$ and integer $`d\ge3`$ with $`dp\le C`$, the ratios $`Q_2/Q_1`$ and $`Q_d/(dQ_1)`$ have a uniformly Lipschitz inverse to $`(\gamma,dp)`$ on their image at each known $`d`$. Extend ratios by continuity at zero. The constant may depend on $`C`$. This is exactly the bounded domain supplied by the [retention test](#0800-utc--testing-adaptive-selection).
+
+Let $`r\lt R`$ be the two decay rates, with $`r+R=\gamma`$ and $`rR=4(\arcsin\sqrt p)^2`$. Set $`a=e^{-r}`$, $`b=e^{-R}`$ and $`L(t)=\int_0^1 t^s\,ds`$. Integrating the difference of exponentials in $`-Z'`$ over successive unit intervals gives the normalized increments
+
+```math
+ I_j=\frac{Q_{j+1}-Q_j}{Q_1}
+ =\frac{a^jL(a)-b^jL(b)}{L(a)-L(b)},\qquad
+ h=I_1=\frac{Q_2}{Q_1}-1\gt a .
+```
+
+For fixed $`h`$, put $`F(t)=(h-t)L(t)`$. Then $`F(a)=F(b)=c`$. Since $`L'\gt0`$ and $`L''\lt0`$, strict concavity between the two nodes gives $`F'(b)\gt0\gt F'(a)`$. Hence $`h_b=F'(b)/(L(a)-L(b))\gt0`$ at fixed $`a`$, and $`b'=F'(a)/F'(b)\lt0`$ along constant $`h`$.
+
+**A strict slope already at three.** We have $`I_2=h(a+b)-ab`$. Its derivative in $`a`$ along constant $`h`$ is $`G=h-b+(h-a)b'`$. To see that $`G\gt0`$, change variable to $`u=1/(h-t)`$ and let $`f(u)=L(h-1/u)`$. At both endpoints $`f(u)=cu`$. On this interval
+
+```math
+ f'''(u)=L'''(t)u^{-6}-6L''(t)u^{-5}+6L'(t)u^{-4}\gt0 .
+```
+
+The signs follow by differentiating the integral for $`L`$. The endpoint average of the strictly convex derivative $`f'`$ exceeds its integral average $`c`$. Equivalently $`(h-b)F'(b)+(h-a)F'(a)\gt0`$, giving the required slope.
+
+**Longer shots preserve that sign.** For $`j\ge2`$, define $`S_j(a,b)=\sum_{i=0}^{j-2}(j-1-i)a^{j-2-i}b^i`$. Differentiating $`I_j=a^j+(h-a)(a^j-b^j)/(a-b)`$ at fixed $`h`$ gives
+
+```math
+ \frac{d I_j}{da}=(h-b)S_j(a,b)+(h-a)b'S_j(b,a)
+ \ge G S_j(a,b)\ge G(j-1)a^{j-2}.
+```
+
+Pairing opposite powers gives $`S_j(a,b)\ge S_j(b,a)`$. Thus for $`U=Q_d/(dQ_1)=d^{-1}\sum_{j=0}^{d-1} I_j`$ we have
+
+```math
+ \left.\partial_a U\right|_h \ge
+ G\frac{(d-1)(d-2)}{2d}a^{d-3}.
+```
+
+**Global comparison.** Work in the compact rectangle $`0.9\le a\le1`$, $`e^{-3}\le b\le e^{-1/2}`$. Here $`G`$ and $`h_b`$ have positive minima. For sufficiently small $`p`$ the true $`b`$ stays strictly inside this interval with a uniform margin and $`a`$ is uniformly close to one. Between any two true points we can therefore hold the first $`h`$ fixed and move to the second $`a`$ without leaving the rectangle. Indeed the available interval of $`h`$ at fixed $`a`$ has endpoints continuous in $`a`$ and a uniform margin at the starting point. Then vary $`h`$ at the new $`a`$. Along the first segment $`a^d`$ stays bounded below since $`dr=O(dp)`$ at both endpoints. Along the second, $`|\partial_h U|`$ is uniformly bounded by the increment formula, bounded $`1/h_b`$, the gap between the nodes and bounded $`j b^{j-1}`$ for $`j\ge1`$. Integration yields
+
+```math
+ d|\Delta a|\le K_C(|\Delta U|+|\Delta h|).
+```
+
+Also $`|\Delta b|\le K(|\Delta h|+|\Delta a|)`$. Recover $`\gamma=r+R`$ and $`p=\sin^2(\sqrt{rR}/2)`$. The latter has bounded derivatives in the rates, with its $`R`$ derivative of order $`r=O_C(1/d)`$. These estimates give the claimed inverse.
+
+At $`d=2`$ the second ratio is $`(1+h)/2`$ and the slope vanishes. The [exact two-duration aliases](j20-supervisor-short-cap.md#why-two-observations-fail-and-three-work) show why no amount of exposure repairs that loss. For $`d\ge3`$ projecting estimated ratios onto the allowed image costs at most twice the ratio error. Dividing the recovered $`dp`$ by $`d`$ gives the required mass accuracy. All other schedule and converse steps retain their original hypotheses.
+
+**Verification.** I checked the slope bound by differentiating the geometric sum directly at 50-digit precision on 968 parameter triples. All 121 two-duration controls had zero slope to tolerance. The [earlier controls](j20-supervisor-short-cap.py) replayed 5,451 subsets, six aliases, 165 determinants and 165 cancellation cases. These numerical and finite checks support the hand derivation. They do not constitute independent review.
+
+<details>
+<summary>Reproduce the finite-duration slope test</summary>
+
+```python
+from decimal import Decimal as D, getcontext
+getcontext().prec = 50
+
+def L(t):
+    if t == 1:
+        return D(1), D("0.5")
+    l = t.ln()
+    return (t-1)/l, (l-1+1/t)/l**2
+
+checks = 0
+for m in (2,3,4,9,32,128,512,1024):
+    for i in range(11):
+        a = (-min(D("0.01")*i,D(i)/m)).exp()
+        for j in range(11):
+            b = (-(D("0.5")+D(j)/4)).exp()
+            A,Ap = L(a)
+            B,Bp = L(b)
+            h = (a*A-b*B)/(A-B)
+            Fa,Fb = (h-a)*Ap-A,(h-b)*Bp-B
+            slope = Fa/Fb
+            gap = h-b+(h-a)*slope
+            assert Fa < 0 < Fb and gap > 0
+            def score(t):
+                return ((t**m-1)/(t-1) if t!=1 else D(m))
+            def deriv(t):
+                if t==1:
+                    return D(m*(m-1))/2
+                return (m*t**(m-1)-score(t))/(t-1)
+            diff = (score(a)-score(b))/(a-b)
+            J = deriv(a)-diff + (h-a)*(deriv(a)-diff+slope*(diff-deriv(b)))/(a-b)
+            lower = gap*D((m-1)*(m-2))/2*a**(m-3)
+            assert J+ D("1e-30") >= lower
+            assert (abs(J)<D("1e-30")) == (m==2)
+            checks += 1
+print(checks)
+```
+
+</details>
+
+### Comparison across the other investigations
+
+The [09:00 comparison](#0900-utc--replacing-adaptive-pool-counts) still applies. These handbacks preserve separate resource and error tests.
+
+| Question and owner | Best matched result or obstruction | Limit |
+|---|---|---|
+| Sequential realization · RANK | [Independent cuts](j20-check-born-tv.md) allow failure of constant scalar width. [Rational two-state trains](j20-check-compile.md) admit $`O(\log^2 N)`$ width. | No general test of simultaneous compatibility. |
+| Reusable information · TIMING | At failure $`1/m`$ with free instructions, [median](j20-timing-median-round-composition.md) takes $`\Theta_R(L^{1+2/(2R-1)})`$ users for fixed batch count $`R`$ and $`L=\lceil\log_2 m\rceil`$. Linear users take order $`\log L`$ batches. | Uniform constants for intermediate batch counts remain open. |
+| Reusable information · VALUE | [Streaming detection](j20-value-spin-streaming-panel.md) costs $`\Theta(n^{5/4})`$ words against uniform. [Learning](j20-value-spin-panel-learning.md) costs $`\Theta(n^{9/2})`$ when the panel is chosen before each word. | No learning converse with immediate feedback. |
+| Geometry · MIX | [Strict thresholds](j20-check-spectral-profile-limit.md) give one, $`\exp(\Theta(r))`$ or $`\exp(\Theta(n))`$ visible quadratic components. The middle regime includes polynomial and intermediate costs. | Threshold equality is open. |
+| Residual dependence · DEPEND | [Absolute row sums at most one quarter](j20-depend-quartic-weak-pairs.md) retain $`\Theta(n^{15/16})`$ address bits at TV one eighth. [Vanishing spectral width](j20-check-quartic-spectral-pairs.md) permits a power saving. | The unrestricted exponent is open. |
+| Accessibility · MIX and DEPEND | A [quarter-energy hint](j20-mix-profile-partial-hint.md) permits polynomial training from $`\Theta(nr)`$ words and [deployment](j20-check-profile-deployment.md) with $`O(r)`$ bits. | Training without the hint remains open. The [quartic implementation](j20-depend-quartic-optimal-implementation.md) uses random rounded data. |
+| Identifiability · MIX and VALUE | The [profile inverse](j20-mix-learn-profile.md) identifies the matrix modulo sign. [Count and triple tables](j20-check-matched.md) can hide representation cost. | [Composite testing](j20-check-spin-composite.md) blocks extending the fair-null threshold to all quadratic rivals. |
+
+The [general representation theorem](../../PROGRAM.md#general-representation-theorem) still needs a computable converse allowing the same component to serve several summary levels. The two-pool inverse prices measurements of one spectrum. It supplies no general rule for sharing components or answering late questions consistently.
+
+### Returns, verification and reuse
+
+At 10:00 UTC board revision 2729 showed no active leases. All six investigations, CHECK and SYNTH have returned. Earlier TIMING, VALUE and COINS late work remains included. Four unowned epoch-zero reservations are unavailable after the 03:49:40 UTC cutoff. No new admissions or transfers. Closeout stays with the designated final prompt.
+
+CHECK's [two-batch review](j20-check-median-batch-price.md) covers the fixed two-batch predecessor. DEPEND adopted SYNTH's [pairwise cover](j20-synth-implicit-cover-prior.md) for the list step and COINS used the [conditional pool law](j20-synth-pool-access-prior.md). About one minute of local comparison covered the two inverse arguments and earlier controls. No duplicate dispatch, external priority finding or change to class obligations. The remaining verification question for COINS is independent reconstruction of the full comparison, in particular the step from adaptive selection to the integrated cost in (4). A failure there would reopen the intermediate-cap lower bound.

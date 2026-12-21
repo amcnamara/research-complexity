@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 10:00 review
+
+The [10:00 UTC audit](metrics/information-dec20b/README.md#1000-utc--one-inverse-for-all-shot-caps) reviewed through `aa090e71e`. A direct slope argument and 968 numerical controls support using the cap as the last singleton duration throughout the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). Independent review of the full comparison remains open.
+
 ## December 21 UTC · 09:00 review
 
 The [09:00 UTC audit](metrics/information-dec20b/README.md#0900-utc--replacing-adaptive-pool-counts) reviewed through `66f998937`. A uniform estimate and 6,171 exact cases support the count approximation in the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). The exposure order remains unchanged. Independent review is open.
