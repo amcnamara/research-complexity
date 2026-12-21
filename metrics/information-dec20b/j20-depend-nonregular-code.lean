@@ -74,6 +74,31 @@ theorem pinned (a b n m D c L v : ℝ)
     a ≤ b+n+(v/2-1)*m+c*D := by
   nlinarith [mul_le_mul_of_nonneg_left hL hc]
 
+/-- In two tests against all ones and against the balanced column, the four
+    selected rows add (4,0), (2,-2), or (0,-4). -/
+theorem anchor (v w : ℤ) :
+    (v + 4 ≠ 0 ∧ w ≠ 0) ∨ (v + 2 ≠ 0 ∧ w - 2 ≠ 0) ∨
+    (v ≠ 0 ∧ w - 4 ≠ 0) := by
+  omega
+
+/-- Average divergence calculation for the two conditional draws with
+    common retained bits. -/
+theorem layoutBudget (L d b c e t : ℝ)
+    (hc : 0 ≤ c) (hb : b ≤ 2*L)
+    (h : e ≤ 2*d+4*L-c-2*b)
+    (h' : 12*L-t ≤ e+3*b) :
+    6*L-2*d ≤ t := by
+  linarith
+
+theorem mixtureBudget (L m c d u e : ℝ)
+    (h : 6*L-2*d-e ≤ u) (hu : u ≤ c)
+    (hd : d ≤ m+c) :
+    6*L ≤ 2*m+3*c+e := by
+  linarith
+
+#print axioms anchor
+#print axioms layoutBudget
+#print axioms mixtureBudget
 #print axioms recoverSwitch
 #print axioms pinned
 #print axioms nearBasis

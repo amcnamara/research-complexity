@@ -188,6 +188,102 @@ def coupled():
     print(checks, "switches, 16 free sets, 24 report pairs and 56 boxes")
 
 
+def barrier():
+    from collections import Counter
+    from fractions import Fraction as Q
+    from itertools import product
+
+    core = (0, 1, 2, 4)
+    tags = (3, 5)
+    assert all([v ^ z for v in core].count(7) == 1 for z in tags)
+    assert all(a ^ b != 7 for a, b in product(tags, repeat=2))
+
+    # All-ordinary candidate first letters given relative differences.
+    ordinary = 0
+    for k in range(2, 7):
+        for sample in product(core, repeat=k):
+            shifts = {v for v in range(8) if all(x ^ v in core for x in sample)}
+            values = set(sample)
+            if len(values) == 1:
+                assert {sample[0] ^ v for v in shifts} == set(core)
+            elif len(values) == 2:
+                x, y = values
+                assert shifts == {0, x ^ y}
+            else:
+                assert shifts == {0}
+            ordinary += 1
+
+    # Two arbitrary outside inner-product offsets. Larger offsets cannot
+    # cancel a sum of four signs.
+    anchors = 0
+    for v, w in product(range(-5, 6), repeat=2):
+        good = False
+        for a, b in [(4, 4), (1, 4), (1, 1)]:
+            assert len({0, 2, a, b}) >= 3
+            s = 2 - 2*((a & 1)+(b & 1))
+            if v+s+2 and w+s-2:
+                good = True
+        assert good
+        anchors += 1
+
+    def report(a, b):
+        return -1 if a == b else (a & 1)
+
+    base = Counter()
+    for a, b in product(core, repeat=2):
+        if a >> 1 == b >> 1:
+            base[report(a, b)] += Q(1, 4*sum(z >> 1 == a >> 1 for z in core))
+    assert base == {-1: Q(3, 4), 0: Q(1, 8), 1: Q(1, 8)}
+
+    # A finite layout analogue on three sites, with one mark per word.
+    # For arbitrary rational reweightings, verify the density identity
+    # before projecting to the report in (14), including the diagonal.
+    laws = {}
+    for i, tag in enumerate([3, 5, 3]):
+        for x, y in product(core, repeat=2):
+            vals = [x, y]
+            vals.insert(i, tag)
+            laws[tuple(vals)] = (i, Q(1, 48))
+    total = sum(range(1, len(laws)+1))
+    tilted = {x: Q(j, total) for j, x in enumerate(laws, 1)}
+
+    def view(x):
+        return tuple(a >> 1 for a in x)
+
+    marg = Counter()
+    for x, mass in tilted.items():
+        marg[view(x)] += mass
+
+    pairs = 0
+    diag = Q(0)
+    for x, y in product(laws, repeat=2):
+        u = view(x)
+        if view(y) != u:
+            continue
+        px, py = tilted[x], tilted[y]
+        i, rx = laws[x]
+        j, ry = laws[y]
+        union = {i, j}
+        pib = Q(1, 2**(3+sum(bool(a) for a in u)))
+        pair = px*py/marg[u]
+        baseline = pib * 4**len(union) / 9 / 4**u.count(0)
+        assert pair/baseline == (px/rx)*(py/ry)*(pib/marg[u])*4**(2-len(union))
+        observed = tuple(report(a, b) for a, b in zip(x, y))
+        for k in union:
+            assert observed[k] == (-1 if i == j else int(k == i))
+        diag += pair*(i == j)
+        pairs += 1
+    assert diag <= sum(max(sum(tilted[x] for x in tilted
+                               if view(x) == u and laws[x][0] == i)
+                           for i in range(3)) for u in marg)
+
+    # The claimed packing and tail exponents at one unit of sixteen groups.
+    assert (2**128) >= 2**16 * 2**(6*16)
+    assert 2**2 * Q(7, 8)**15 < 1  # E 2^(-hits), threshold 2 of 15
+    print("ordinary tuples", ordinary, "anchor offsets", anchors,
+          "tilted pairs", pairs)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise ValueError("Need assertions")
@@ -195,3 +291,4 @@ if __name__ == "__main__":
     witness()
     reduce_indicator()
     coupled()
+    barrier()

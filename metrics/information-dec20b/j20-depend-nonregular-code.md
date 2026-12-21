@@ -16,6 +16,8 @@ The [earlier mask comparison](j20-depend-linear-support.md#a-strict-gap-in-the-c
 
 **Sharp transfer.** One bit suffices even exactly. Any exponential saving requires violating a prediction condition. On each component, after choosing a vertex per copy, try to recover the three incident edges from all remaining edges by affine prediction. Allow coefficients polynomial in $`o(n)`$ arbitrary real summaries of the word. If the degree is bounded and the mean error vanishes with bounded evaluated coefficient norms, then the rate is at least one. The exact version allows unbounded norms. The statement below gives the coverage threshold and permits subexponentially many different predictors per label.
 
+**Global barrier.** At (12)–(16) even exponentially many independent replicas with all relative differences observed can pass separate conditional fits despite requiring exponentially many true labels. The example distinguishes separate fitting from a common quadratic explanation. The sharp rate for the unrestricted uniform request remains open.
+
 ## Entropy with an order cost
 
 Use natural logs, $`h(x)=-x\ln x`$ with $`h(0)=0`$, $`K=\ln2`$. For any law $R$ supported on $`C^n`$ and quadratic component $q$ we prove
@@ -213,6 +215,86 @@ Under $R$ the reports reduce to the locations outside the planes. Condition on t
 
 For the simulation implication, use the normalized overlap and its labels from (1). Either transfer gives the one-bit rate when its hypothesis holds on every resulting conditional, with uniform sublinear losses. For (10) one can use the largest-atom hypothesis directly on the original projections of the proposals. Averaged divergence is bounded, so use Cauchy on $m$ before dividing by $n$. For (11) even a union of $`2^{o(n)}`$ boxes per label suffices. Split the true conditional by a box index and keep the proposal unchanged, charging that index entropy in both the divergence and the word entropy. At fixed $k$ both extra costs are sublinear, so one can take $k$ to infinity after the length limit. As with (7), a fixed positive amount of covered overlap suffices by restricting the normalized overlap to the covered pairs before comparison.
 
+## A global obstruction to fitting separate quadratics after observing differences
+
+There is a barrier stronger than (8). Even with exponentially many independent replicas, fitting separately after each observed mask can suggest a saving of a positive rate while failing the genuine one-component test exponentially. The law below is legal throughout.
+
+For a law $R$ on legal words take $`k\ge2`$ independent replicas and observe their differences from the first, collectively $S$. Define the test value
+
+```math
+T_k(R)=\inf_{(q_s)}  \mathbb E_S D\left(R^{\otimes k}(\cdot\mid S)  \,\Vert\, q_S^{\otimes k}(\cdot\mid S)\right). \qquad (12)
+```
+
+Each $`q_s`$ is a positive visible quadratic on the same $`6n`$ bits. Fit **one** quadratic to all replicas at a given mask. Different masks may have different parameters. If $R$ is a quadratic in closure, then $`T_k(R)=0`$ by the divergence chain rule and approximation. The relaxation controls only the conditional laws, with no charge for mask probabilities. Even the conditional factorization at two replicas used for (2) holds in the comparison at a given mask.
+
+For absolute constants $`c,c' \gt 0`$ there are arbitrarily large lengths and laws $R$ such that
+
+```math
+H(R)=2n+4L,\qquad T_k(R)\le \exp(-c'n)\quad (2\le k\le\exp(cn)), \qquad n=2^{128} L . \qquad (13)
+```
+
+Yet at any fixed positive overlap the log list size of genuine quadratic mixtures for this same $R$ lies between $`3L-o(L)`$ and $`6L`$. Every rate strictly below the former has exponentially small overlap. This is an exponential conversion loss for the relaxation. For the original uniform request, even the proposed one-bit lower rate fails if components are admitted whenever they meet the inequalities in (13) on the test values alone. Indeed $R$ is uniform on its support, translations preserve all the test values, and independent uniform translations achieve any fixed positive tolerance with $`\log_2 M\le n-4L+O(1)`$ by the [empirical mixture bound](j20-depend-linear-support.md#resource-transfer). The tests thus cannot, by themselves, prove the one-bit converse. The construction gives no cheaper genuine decoder for that uniform request.
+
+### Layouts and independent masks
+
+Use rim coordinates indexed by their binary integers $0$ through $7$, least significant bit first. Interpret addition of letters as exclusive or. Take $L$ a positive multiple of $`16`$, and partition the $n$ sites into $L$ groups of size $`m=2^{128}`$. A layout consists of one marked site per group. Choose $`2^{6L}`$ layouts with any two coincident on at most $`L/16`$ sites. This follows by excluding a fraction at most $`2^L m^{-L/16}=2^{-7L}`$ after each choice, a union bound over sets of coincident groups. This is the elementary packing argument of [Gilbert, Theorem 1](https://vtda.org/pubs/BSTJ/vol31-1952/articles/bstj31-3-504.pdf#page=4) for the lower bound there on binary alphabets, applied here to $m$ choices [in the general alphabet form of Lemma 3](https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes2.pdf#page=1).
+
+Predetermine a tag $3$ or $5$ at each marked site of each layout. The argument works with any of these choices. Pick a uniform layout, place its tags and fill the other sites independently and uniformly from $`F=\{0,1,2,4\}`$. This is $R$. The layout is recoverable from the positions outside $F$, so each supported word has probability $`2^{-(2n+4L)}`$. The construction itself is a list of $`2^{6L}`$ genuine components by pinning and the four-point face.
+
+From the full mask of two independent words, mark all sites of local difference $7$. Such a mark occurs only at sites marked by exactly one layout, independently with probability $`1/4`$ there conditional on the two layouts. Any third layout contains at most $`L/8`$ of these marks. For distinct layouts each true layout contains more than $`L/8`$ except with probability exponentially small in $L$, by the binomial lower tail with at least $`15L/16`$ trials per layout. In detail, for a number of marks $N$ on one true layout the probability of $`N\le L/8`$ is at most $`2^{L/8}\mathbb E 2^{-N}\le(4(7/8)^{15})^{L/16}`$, and the base is below one. Thus we recover the unordered pair. The probability of identical layouts is $`2^{-6L}`$. By a union bound for sufficiently small $c$, except with probability exponentially small in $n$, all pairs among $k$ replicas are distinct in layout and correctly recovered. The observed $S$ supplies all pairwise differences. For $`k\ge3`$ intersect the two pairs involving a given replica and two others to identify its individual layout.
+
+### Conditional realization at a mask
+
+At fixed $`S=s`$ the first word determines all others. Use sign coordinates. In the comparison write $`y_j`$ for the first sign of edge position $j$ and $`v_j\in\{1,-1\}^k`$ for its known relative signs with first entry one. If a single visible quadratic is used for every replica, the conditional log score on $y$ is a quadratic with each field multiplied by $`\langle v_j,\mathbf1\rangle`$ and each pair coefficient multiplied by $`\langle v_i,v_j\rangle`$. Every nonzero multiplier is usable by division. The goal is to realize the conditional law given the inferred layouts and mask. We specify it only where these data are possible.
+
+Given ordered layouts and the mask, the law is independent over sites and uniform on the allowed first letters there. At an all-ordinary site the following alternatives exhaust the possibilities.
+
+- One common letter gives the four-point face. All relative columns are constant.
+- Two distinct letters give a fixed unordered pair. Any two distinct letters of $F$ have a unique nonzero difference among unordered pairs of $F$. The constant columns are pinned, and the varying columns equal one another up to fixed signs in the first word. Their relative columns coincide, so these constraints are available. There is one fair orientation.
+- Three or more distinct ordinary letters force the entire site. Indeed, a nonzero translation carries at most two letters of $F$ into $F$.
+
+At any site having at least one tag the ordered layouts and the differences fix everything. When $`k=2`$ only the unordered pair of layouts has been inferred. Both orders are equally likely by exchangeability. Thus pin all agreeing bits at such sites and tie all their differing bits across these sites by fixed relative signs, leaving one fair orientation overall. This works since all differing columns have the same relative pattern. The all-ordinary sites have the same conditional laws under both orders. These rules use only available fields and couplings.
+
+For $`k\ge3`$, a fixed bit with balanced relative column, meaning sum zero, can lack a field. We show that with overwhelmingly high probability each such bit has a fixed bit elsewhere with nonzero field multiplier and nonzero inner product against its column. Call that bit its anchor. The claim is needed only for even $`k\ge4`$.
+
+Condition on all layouts and the letters at the site of the tested bit. In the balanced column select two positive rows and two negative rows. There are at least $`n-4L-1`$ other sites ordinary for all four selected rows. At each, fix also the other rows for this argument. Consider the first rim bit. Put letters $`0,2`$ on the negative rows and choose letters on the positive rows among the three lists $`(4,4),(1,4),(1,1)`$. All three choices use at least three distinct ordinary letters. Hence the site is forced under the ordered layouts and differences, whether or not there are also tags in other rows. As the number of ones on the two positive rows runs from zero through two, the two tested inner products on the actual sign column each decrease by two at every step. At most two choices in total are excluded. Changing from actual to relative signs multiplies the column by one common sign and preserves both tests. This gives success probability at least $`4^{-4}`$ independently at the candidate sites conditionally on the other rows. A union bound over $`6n`$ columns proves the claim. The anchors themselves are observable from the inferred layouts and $s$. We do not condition on successful inference in the probability estimate.
+
+To implement a pin lacking a field, tie its sign to its anchor with the required relative sign. Every anchor has an available direct pin. Together with squared discrepancies for the four-point face, all these requirements are quadratic penalties of bounded integer size on the first word, with joint zero set exactly the desired conditional support. The sum of penalties has range $`O(n)`$ and unit or larger gap. Take log weights equal to minus $`10n`$ times the sum and divide coefficients by the indicated multipliers to specify $`q_s`$. If there is no consistent inference or a needed anchor is missing use the uniform law. The comparison conditional on the mask always has negative log probability $`O(n^2)`$ on each possible first word. With correct layouts and all anchors its divergence from the desired conditional uniform law, in the direction of (12), is at most $`\log_2(1+2^{6n}e^{-10n})`$.
+
+Finally, at each mask upper bound the divergence by its mean after further conditioning the true law on the layouts, unordered for two replicas. This uses convexity in the first argument, leaving the same fitted comparison. The exponential exception estimates absorb the quadratic loss and prove (13).
+
+### A coupled mask detects the cost
+
+Let $`R'`$ be any law supported on the constructed set, $`d=D(R'\Vert R)`$, and $q$ a genuine component. From $X$ drawn under $`R'`$ retain the second and third rim bits at all sites, denoted collectively by $U$. Draw $Y$ conditionally independently with the same $U$ under $`R'`$. Use (9) with all rim bits as the determining set. The only possible nonzero local difference is $1$. The changed rim bit belongs to $B$. Write $`T=(S,B)`$, so locally $T$ reports either no change or a change with the first rim bit of $X$. Write $`E,G`$ for the layouts of $`X,Y`$, $`b=|E\cup G|`$ and $`p=\Pr(E=G)`$.
+
+We first show
+
+```math
+H(E,G\mid T)\ge 6L-2d. \qquad (14)
+```
+
+Under one ordinary site the law $`\pi`$ of the two retained bits assigns $`1/2`$ to $`00`$ and $`1/4`$ to each of $`01,10`$. For one word compare the joint law of layout, retained bits and first rim bits to the following baseline. The layout is uniform independently of the product $`\pi^n`$, the first bit is fair on $`00`$ off the layout, zero on the other ordinary sites and one on the layout. The law for $R$ is this baseline conditioned on the $L$ correct retained tag values, of probability $`4^{-L}`$. Therefore the one-word divergence for $`R'`$ is $`d+2L`$.
+
+Use a joint baseline with common $U$ and two conditionally independent words including their layouts. By the chain rule the two-word divergence is $`2d+4L-D(R'_U\Vert\pi^n)`$. Instead, after drawing the two independent uniform layouts, fix $U$ on their union to the required tag values. In case of incompatible tags define the baseline arbitrarily there, keeping the layouts uniform. These pairs have zero true mass. On compatible pairs this conditioning saves $`2b`$ bits of pointwise log ratio. Hence the new divergence is at most $`2d+4L-2\mathbb E b`$.
+
+At each site in the union the report $T$ is fixed by the two layouts because an ordinary letter matching a tag on $U$ has first bit zero. Everywhere else the baseline reports independently with probabilities $`3/4,1/8,1/8`$. Project to layouts and reports. Replacing the deterministic reports in the union by these same three probabilities costs at most $`3\mathbb E b`$ in divergence. This yields divergence at most $`2d+6L`$ to the uniform layout pair independent of product reports, since $`b\le2L`$. The conditional entropy bound (14) follows.
+
+Given $`T,J`$, read off the sites in $`E\setminus G`$ and $`G\setminus E`$ from the changed letters, oriented by the recorded bit. When nonempty each set has more than $`L/16`$ positions and identifies its layout uniquely by the coincidence bound. The two sets are both empty exactly on the diagonal. Thus $`H(E,G\mid T,J)\le 6Lp`$. By (9) and (14) this gives
+
+```math
+D(R'\Vert q)\ge H(J\mid T)\ge 6L-2d-6Lp . \qquad (15)
+```
+
+If $`R'\le A R`$ pointwise then $`p\le A\,2^{-4L}`$. Indeed $p$ is at most the expected largest posterior layout probability given $U$. The joint mass at any one layout and report $u$ under $`R'`$ is at most $`A\,2^{-6L}4^L\pi^n(u)`$. Sum its maximum over $u$.
+
+For a mixture of $M$ components with overlap $`\omega\gt 0`$ with $R$, use (15) on the normalized overlap conditionals from (1). For a label with positive posterior weight $w$ in this normalized law take $`A=1/(w\omega)`$. The mean of $d$ is at most $`\log_2(M/\omega)`$ by charging label information. The mean divergence to the actual components is at most $`\log_2(1/\omega)`$. We obtain
+
+```math
+6L\le 2\log_2 M+3\log_2(1/\omega)+6L M\,2^{-4L}/\omega. \qquad (16)
+```
+
+This gives the asserted lower bound and exponential overlap decay below it. All budgets here concern the same private label experiment. The test (12) allows separate mathematical fits, with no agreed parameters across masks. The failure of that relaxation does not exclude a proof that uses this missing compatibility or exploits arbitrarily coupled replicas.
+
 ## Comparison with prior results
 
 [Csikvári and Imolay, Theorem 1.1](https://arxiv.org/pdf/1905.06678v5#page=2) give the convolution for Eulerian graphs. Here all four degrees are odd and the resource is a list of arbitrary quadratic laws, including leakage. [Cuff, Corollary VII.2](https://arxiv.org/pdf/1208.4415#page=16) supplies the general empirical channel upper construction. Here disjoint translates attain one bit exactly. For fixed summaries absent and exact prediction, the polynomial reduction is the classical footprint bound as recalled in [Geil and Martínez-Peñas, Corollary 1](https://arxiv.org/pdf/1707.01354#page=6). In total degree order, all same-copy pair products are leading monomials, leaving four squarefree choices per copy. The transfer above keeps arbitrary real summaries as additional variables and controls a vanishing prediction error through truncated indicators. The entropy inequality is unconditional over visible quadratic mixtures. Independent verification and literature priority remain open.
@@ -221,9 +303,9 @@ For the energy cancellation, [Vandenbroucque, Rodríguez Chiacchio and Munro, Le
 
 ## Checks
 
-The same interval program verifies the local barrier at $`\epsilon=2^{-40}`$ by a lower bound on $W$, checks all 70 possible top sets, and evaluates 4,096 indicator reductions using dense affine coefficients depending on one summary. It also verifies 3,456 disagreement replacements with recovery, all 16 local choices of free edges, 24 pin combinations and 56 five-letter boxes. The interval proof of (5) is essential.
+The same interval program verifies the local barrier at $`\epsilon=2^{-40}`$ by a lower bound on $W$, checks all 70 possible top sets, and evaluates 4,096 indicator reductions using dense affine coefficients depending on one summary. It also verifies 3,456 disagreement replacements with recovery, all 16 local choices of free edges, 24 pin combinations and 56 five-letter boxes. For (13)–(16) it checks 5,456 ordinary tuples, 121 anchor offsets, the packing and lower-tail arithmetic and a likelihood identity on 144 conditional pairs in a three-site example. The interval proof of (5) is essential.
 
-The [Lean replay](j20-depend-nonregular-code.lean) verifies the near-identity rank bound in (7), the one-atom entropy charge the final arithmetic of (1) and (2), recovery under a fixed projection and the averaging step of (10). It uses Lean 4.19.0 at trust zero with only propositional extensionality, classical choice and quotient soundness. The mask reduction, variance proof, interval program, polynomial expansion, interpretation of the rank premise, asymptotics and conversion are outside Lean.
+The [Lean replay](j20-depend-nonregular-code.lean) verifies the near-identity rank bound in (7), the one-atom entropy charge, the final arithmetic of (1) and (2), recovery under a fixed projection and the averaging step of (10). For (13)–(16) it checks the anchor choice for arbitrary offsets and two scalar entropy budget implications. It uses Lean 4.19.0 at trust zero with only propositional extensionality, classical choice and quotient soundness. The mask reduction, variance proof, interval program, polynomial expansion, interpretation of the rank premise, exponential estimates, layout construction, divergence chain rules, asymptotics and conversion are outside Lean.
 
 From the repository root with `MATHLIB` pointing to a built Mathlib v4.19.0 checkout.
 
