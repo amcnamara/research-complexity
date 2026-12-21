@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 22:00 review
+
+The [22:00 UTC audit](metrics/information-dec20b/README.md#2200-utc--what-must-the-report-store) tests storage by querying separate bit positions of occupied cells. For higher precision it uses paired weights instead. Clipping each calibration difference before averaging gives one vector that can be compressed at the existing exposure order. Only COINS changes.
+
 ## December 21 UTC · 21:00 review
 
 The [21:00 UTC audit](metrics/information-dec20b/README.md#2100-utc--does-joint-decoding-reduce-exposure) uses a random table of possible inputs and a list separating all row pairs. This tests joint decoding while preserving the prior seen by the experiment. Reuse the same sampled sites at consecutive accuracy levels to control the cost of calibration. Only COINS changes.

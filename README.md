@@ -8,7 +8,7 @@ The [research program](PROGRAM.md#testing-a-structural-prediction) tests each pr
 
 The [second sprint](.tasks/information-dec20b/README.md) continues six investigations. Follow the [current evidence](metrics/information-dec20b/README.md) and the [three research priorities](PROGRAM.md#priorities-for-the-remaining-sprint).
 
-The [21:00 UTC audit](metrics/information-dec20b/README.md#2100-utc--does-joint-decoding-reduce-exposure) tests [decoding a whole list of subset questions](metrics/information-dec20b/j20-supervisor-query-check.md). Exposure scales as the inverse cube of the tolerance times the logarithm of list length, up to full recovery. Seeing the entire list after measurement leaves the order unchanged. Independent review remains open.
+The [22:00 UTC audit](metrics/information-dec20b/README.md#2200-utc--what-must-the-report-store) prices [the bits needed to answer hidden subset questions](metrics/information-dec20b/j20-supervisor-report-bits.md). At fixed accuracy even one question requires a report growing logarithmically with the number of sites. Two batches attain the storage and exposure bounds together using signed weights. Independent review remains open.
 
 The [01:00 UTC audit](metrics/information-dec20b/README.md#0100-utc--when-rank-controls-memory) separates [classical feedback simulation](metrics/information-dec20b/j20-check-controlled-reconstruction.md) from the cost of [generating a quantum state](metrics/information-dec20b/j20-rank-mixed-purification.md). Bounded operator rank across every prefix can still require superpolynomial memory dimension at fixed trace distance. The [independent check](metrics/information-dec20b/j20-check-mixed-purification.md) arrived after the audit pin.
 

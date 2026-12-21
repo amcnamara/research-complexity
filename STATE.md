@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 22:00 review
+
+The [22:00 UTC audit](metrics/information-dec20b/README.md#2200-utc--what-must-the-report-store) reviewed through def9f6249. COINS matches report bits and exposure simultaneously for hidden subset lists. Even a single question needs $`\Theta(\log n)`$ bits at fixed accuracy. The upper bound uses signed estimates and the lower bound allows joint decoding. Independent review remains open.
+
 ## December 21 UTC · 21:00 review
 
 The [21:00 UTC audit](metrics/information-dec20b/README.md#2100-utc--does-joint-decoding-reduce-exposure) reviewed through da0f69f9e. In COINS the exposure for $h$ fixed subset questions hidden during acquisition is $`\Theta((n^3/(T^2\varepsilon^3))\min\{n,\ln(1+h)\})`$ for $`3\le T\le n`$ and $`0\lt\varepsilon\le1/20`$. The lower bound permits joint decoding. Two batches suffice with individual answers. Independent review remains open.

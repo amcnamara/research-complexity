@@ -1991,3 +1991,7 @@ The [December 21 audit and proof](j20-supervisor-subset-report.md) reviewed thro
 ## 21:00 UTC · Does joint decoding reduce exposure?
 
 The [December 21 theorem and proof](j20-supervisor-query-check.md) reviewed through da0f69f9ef82269ba27f03477e08d3374b477ba4. COINS finds the same exposure order when the decoder sees all questions together. The cost scales as the inverse cube of the tolerance, uniformly down to vanishing error. The questions remain hidden during measurement. Independent review is open. The [program comparison](j20-supervisor-query-check.md#program-comparison-at-2100-utc), [tree](../../graph/research-tree.html) and [rebuild receipt](../search-checkpoints/rebuilds/2026-12-21T210000Z.json) preserve the other five baselines and the cutoff. No admissions or closeout.
+
+## 22:00 UTC · What must the report store?
+
+The [December 21 theorem and proof](j20-supervisor-report-bits.md) reviewed through def9f6249009a0bcd3e91254274b0459831917b6. COINS matches fixed report length and exposure together for hidden lists. The report uses signed weights. Independent review remains open. The [comparison](j20-supervisor-report-bits.md#audit-and-comparison-at-2200-utc), [tree](../../graph/research-tree.html) and [dated receipt](../search-checkpoints/rebuilds/2026-12-21T220000Z.json) retain the other baselines. No admissions or closeout.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 22:00 review
+
+The [22:00 UTC audit](metrics/information-dec20b/README.md#2200-utc--what-must-the-report-store) gives a hand proof for fixed-length reports. Check the common report used across different query distributions and the moment estimate before clipping. Requiring a probability vector may change the comparison. The other five investigations retain their tests. Admissions stay closed.
+
 ## December 21 UTC · 21:00 review
 
 The [21:00 UTC audit](metrics/information-dec20b/README.md#2100-utc--does-joint-decoding-reduce-exposure) resolves joint decoding and the dependence on accuracy by hand. Check the block replacement bound, the hidden table and the variance after duration selection. Revealing questions before measurements remains outside the converse. Other investigations retain their own tests. Admissions remain closed.
