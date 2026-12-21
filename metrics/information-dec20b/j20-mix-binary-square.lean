@@ -39,6 +39,31 @@ theorem threshold (u v t p L : ℝ)
   have hs := mul_self_le_mul_self hp.le hpt
   nlinarith [mul_le_mul_of_nonneg_right (show t^2 ≤ u+v by linarith) (sq_nonneg L)]
 
+-- At a first differing position j ≥ 2, 4*u = 2^j.
+theorem oddShift (a u v p : ℤ) (h : v = 2*p+1) :
+    (2*a+1+4*u*v)^2 - (2*a+1)^2 =
+      8*u*(2*(a*v+p+u*v^2)+1) := by
+  rw [h]
+  ring
+
+theorem evenShift (a u v : ℤ) :
+    (2*a+4*u*v)^2 - (2*a)^2 =
+      16*u*(a*v+u*v^2) := by ring
+
+theorem seed (p k : ℤ) :
+    (2*p+1)^2 = 4*p*(p+1)+1 ∧
+    (2*(p+2*k))^2 = 4*p^2 + 16*(k*p+k^2) := by
+  constructor <;> ring
+
+theorem countBound (n : ℚ) (h : 2 ≤ n) :
+    (n^2-1)/3 + 1 ≤ n^2/2 ∧
+    2*(n^2-1)/3 ≥ n^2/2 := by
+  constructor <;> nlinarith
+
+#print axioms oddShift
+#print axioms evenShift
+#print axioms seed
+#print axioms countBound
 #print axioms moment
 #print axioms pins
 #print axioms entropyMargin

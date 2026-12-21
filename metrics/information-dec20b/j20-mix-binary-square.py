@@ -64,7 +64,7 @@ def test(P, d):
 def audit(m):
     n = 1<<m
     hist = Counter()
-    sep = 0
+    sep = distinct = 0
     squares = [i*i for i in range(n)]
     for t in range(1,n):
         # For each full mask, count pairs with each unchanged input assignment.
@@ -73,8 +73,14 @@ def audit(m):
         for (s,_),k in records.items():
             best[s] = max(k,best.get(s,0))
         sep += sum(best.values())
-        hist.update(Counter(squares[x]^squares[x^t] for x in range(n)).values())
-    return m,n*n,hist[2]*2,sep+n
+        counts = Counter(squares[x]^squares[x^t] for x in range(n))
+        hist.update(counts.values())
+        low = t & -t
+        for x in range(0,n,low):
+            assert counts[squares[x]^squares[x^t]] == 2
+            distinct += 1
+    assert distinct == 2*(n*n-1)//3
+    return m,n*n,hist[2]*2,sep+n,distinct
 
 if __name__ == "__main__":
     rnd = Random(2026122102)
@@ -87,6 +93,6 @@ if __name__ == "__main__":
         v = [rnd.randrange(5) for _ in range(1<<d)]
         comparisons += test([F(t,sum(v)) for t in v],d)
     print("coupling entries",comparisons)
-    print("m, ordered pairs, pairs alone up to order, sum largest fibers")
+    print("m, ordered pairs, pairs alone up to order, sum largest fibers, unequal trailing counts")
     for m in range(2,12):
         print(*audit(m))

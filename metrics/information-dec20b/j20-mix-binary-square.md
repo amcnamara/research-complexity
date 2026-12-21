@@ -90,12 +90,38 @@ For the same $`\nu`$, independently refresh every coordinate from its marginal a
 
 since $`d_i\ge0`$ and all off-diagonal covariances shrink by $`(1-s)^2`$. A fixed sufficiently small $s$ therefore forces $`D+D_q=\Omega_C(m)`$, again giving an exponential lower bound. Free diagonal shifts of $W$ would invalidate the hypothesis, which is why its diagonal is fixed to zero.
 
+## The direct difference-mask bound fails on the entire graph
+
+Write $`L_0=2^m`$. Let $`t=x\mathbin{\oplus}x'`$ be the input XOR and $`s=x^2\mathbin{\oplus}(x')^2`$ the output XOR of two graph words, in unsigned representation. Define $`\lambda(x)`$ to count trailing zero bits, taking $`\lambda(0)=m`$.
+
+**If $`\lambda(x)\ne\lambda(x')`$, the pair of masks identifies the unordered pair uniquely, even against competitors with equal trailing counts.** To see this, let $h$ be the first differing input position, starting at zero. Unequal trailing counts force both words divisible by $`2^h`$, with opposite parities after division. Thus the first differing output position is $2h$.
+
+Conversely any alternative with these masks has the same first differing positions. The exponent of two in the input difference is $h$. The difference of the squares shows that the exponent in the sum is also $h$, because the exponent in any nonzero difference is exactly its first differing position. Adding and subtracting two odd multiples of $`2^h`$ gives multiples of $`2^{h+1}`$, so both alternative inputs are divisible by $`2^h`$.
+
+Divide the inputs by $`2^h`$, shifting their squares right by $2h$. The two shortened masks are known. Orient the first input odd. Its square is one modulo eight. Thus bit two of the output mask gives bit one of the even input, and the input mask gives bit one of the odd input, whenever two input bits remain. For a longer alternative let $`j\ge2`$ be the first differing position between the two oriented candidates. The input mask forces the same position for the corresponding even candidates. Changing an odd input $z$ by $`2^j v`$ for $v$ odd changes its square by
+
+```math
+ 2^{j+1}v(z+2^{j-1}v),
+```
+
+an odd multiple of $`2^{j+1}`$. The corresponding change for an even input is divisible by $`2^{j+2}`$. This would toggle bit $`j+1`$ of the output mask, a contradiction. All positions used fit the two registers.
+
+The class sizes for $`\lambda`$ are $`L_0/2,L_0/4,\ldots,1,1`$, so exactly
+
+```math
+ L_0^2-\left(1+\sum_{j=0}^{m-1}4^j\right)=\frac{2(L_0^2-1)}{3} \qquad (5)
+```
+
+ordered pairs have unequal counts. This is slightly less than two thirds of all ordered pairs including repetitions, and more than two thirds among distinct words.
+
+For each such mask the unchanged projection is fixed and the two changed projections differ. Thus the graph of the two projections has two edges sharing a vertex, a constant common value for **every** value recoverable from both sides, and maximum degree product two. Both the largest-fiber sum of [`4508c64c7`, (2)](j20-mix-parabola-extensive.md) and the degree-product sum of [`0286f3fb7`](j20-check-parabola-extensive.md) are at least (5). This blocks an exponential lower from either single application. More generally on any retained set $H$ of size $`u\gt L_0/2`$ at least $`u(u-L_0/2)`$ ordered pairs have unequal trailing counts since no class has more than $`L_0/2`$ elements. Thus keeping any fixed fraction above one half still leaves the same obstruction. One might instead work on a single class, for instance only the odd inputs. A proof there could matter at error $`1/8`$.
+
 ## Why this leaves an unrestricted problem
 
-The result on [five registers `4508c64c7`](j20-mix-parabola-extensive.md) and the [degree check `0286f3fb7`](j20-check-parabola-extensive.md) permit arbitrary cross strengths. The unchanged-input value can still be recovered there as in (3) of the five-register proof. With a single ordinary register, many difference masks already name the entire unordered pair at small sizes. At $`m=11`$, among $`4{,}194{,}304`$ ordered pairs, $`4{,}075{,}834`$ have no other pair with the same mask up to order. The sum of maximum unchanged-input fiber counts, using a constant on the zero mask, is $`4{,}139{,}222`$. This finite test gives no asymptotic bound.
+The result on [five registers `4508c64c7`](j20-mix-parabola-extensive.md) and the [degree check `0286f3fb7`](j20-check-parabola-extensive.md) permit arbitrary cross strengths. The unchanged-input value can still be recovered on nonzero input masks by (3) of the five-register proof. With a single ordinary register, many difference masks already name the entire unordered pair at small sizes. At $`m=11`$, among $`4{,}194{,}304`$ ordered pairs, $`4{,}075{,}834`$ have no other pair with the same mask up to order. The sum of maximum unchanged-input fiber counts, using a constant on the zero mask, is $`4{,}139{,}222`$. This finite test gives no asymptotic bound.
 
 Neither can closeness of covariances to identity by itself remove all large interactions. The [supervisor's sum graph `d263dedda`](j20-supervisor-sum-graph.md) has this closeness even for all retained subsets of entropy deficit $`o(m)`$, yet admits one component with arbitrarily strong affine penalties. It uses full sums in place of a square. This is a counterexample to the suggested covariance implication, with no conclusion about whether the square has such approximants.
 
 [Jain, Koehler and Mossel, Theorem 1](https://proceedings.mlr.press/v75/jain18b/jain18b.pdf#page=3) bounds the mean-field free energy gap in terms of the whole Ising interaction's Frobenius norm. Here the local factors are arbitrary in (1), the trial is coupled, and the cost is visible mixture size at fixed whole-word error. The new comparison uses the inverse conditional channel after fair-bit noise and removes small groups carrying disproportionate price. Archive and primary searches did not identify the same implication. No priority or complexity claim.
 
-[Python](j20-mix-binary-square.py) checks 2,430 row partitions and 6,400 coupling entries with exact marginals, numerical entropy comparisons and all paired masks through $`m=11`$. [Lean](j20-mix-binary-square.lean) checks the scalar moment, deletion, entropy margin and threshold steps with `--trust=0` and only `propext`, `Classical.choice` and `Quot.sound`. The general probability and counting proofs remain handwritten.
+[Python](j20-mix-binary-square.py) checks 2,430 row partitions and 6,400 coupling entries with exact marginals, numerical entropy comparisons and all paired masks through $`m=11`$. [Lean](j20-mix-binary-square.lean) checks the scalar moment, deletion, entropy margin and threshold steps with `--trust=0` and only `propext`, `Classical.choice` and `Quot.sound`. It also checks the parity expansions, the seed residues and scalar estimates for the count. The general probability, digit induction and counting proofs remain handwritten.
