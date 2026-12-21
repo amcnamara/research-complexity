@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 05:00 review
+
+The [05:00 UTC audit](metrics/information-dec20b/README.md#0500-utc--short-shots-and-adaptive-selection) uses the [swap bound](metrics/information-dec20b/j20-supervisor-duration-swaps.md) to control selection from the whole transcript. Keep duration, number of pools and observed site identities separate in comparisons. A shorter-cap construction must control error uniformly over hidden efficiencies and damping rates. Admissions remain closed.
+
 ## December 21 UTC · 04:00 review
 
 The [04:00 UTC audit](metrics/information-dec20b/README.md#0400-utc--what-weak-interactions-can-save) separates fresh sampling, reusable fitting and the cost of a visible mixture. Compare [absolute influence after conditioning](metrics/information-dec20b/j20-supervisor-quartic-converse.md) with signed cancellation before using weak coupling as a criterion. Preserve the external benchmark and the closed admission clock.

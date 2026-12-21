@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 05:00 review
+
+The [05:00 UTC audit](metrics/information-dec20b/README.md#0500-utc--short-shots-and-adaptive-selection) leaves a gap for sublinear shot caps between the [swap bound](metrics/information-dec20b/j20-supervisor-duration-swaps.md) and attainable accuracy. The streaming detection converse still leaves within-word adaptive learning open. Keep the unrestricted representation question separate from the product implementation. The board has no live leases.
+
 ## December 21 UTC · 04:00 review
 
 The [04:00 UTC audit](metrics/information-dec20b/README.md#0400-utc--what-weak-interactions-can-save) leaves the unrestricted pairwise address exponent open. The [polynomial product sampler](metrics/information-dec20b/j20-depend-quartic-optimal-implementation.md) needs independent scrutiny of sampled gradient variance and the supply of input randomness. [Partial subspace training](metrics/information-dec20b/j20-mix-profile-partial-hint.md) leaves efficient training without hints open. No new work admitted.

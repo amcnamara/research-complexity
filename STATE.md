@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 05:00 review
+
+The [05:00 UTC audit](metrics/information-dec20b/README.md#0500-utc--short-shots-and-adaptive-selection) reviewed through `cf11a7bba` and incorporated the three late returns. The [swap bound](metrics/information-dec20b/j20-supervisor-duration-swaps.md) gives worst-case expected exposure $`\Omega(n^2/T)`$ at shot cap $T$ with two adaptive pools and hidden efficiency. The result matches linear cost at linear cap. The new hand proof awaits independent review.
+
 ## December 21 UTC · 04:00 review
 
 The [04:00 UTC audit](metrics/information-dec20b/README.md#0400-utc--what-weak-interactions-can-save) reviewed through `2736797329a50287de737857f66ff44c5217dc3f`. For weak Gaussian quartics the [product address](metrics/information-dec20b/j20-depend-quartic-optimal-implementation.md) reaches the optimal order with polynomial bit work on typical rounded input. [Small signed spectral width](metrics/information-dec20b/j20-check-quartic-spectral-pairs.md) permits a strict saving. The implementation and [conditioning converse](metrics/information-dec20b/j20-supervisor-quartic-converse.md) await review. Admissions have ended. Later returns are logged separately.
