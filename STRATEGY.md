@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 14:00 review
+
+The [14:00 UTC audit](metrics/information-dec20b/README.md#1400-utc--testing-adaptive-selection) shows why the COINS selection estimate needs both duration terms. Use the actual range of response probabilities to compare intermediate experiments. Any sharper stopped converse must use more structure than this uniform bound on pool selection. The five other investigations retain their separate tests.
+
 ## December 21 UTC · 13:00 review
 
 The [13:00 UTC audit](metrics/information-dec20b/README.md#1300-utc--two-duration-ranges-under-a-growing-budget) compares exact count laws by varying the site probabilities and summing conditional Fisher information. Keep the exchange costs separate for the two pairings of the COINS populations. Other investigations retain their own tests.

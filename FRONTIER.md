@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 14:00 review
+
+The [14:00 UTC audit](metrics/information-dec20b/README.md#1400-utc--testing-adaptive-selection) leaves the minimum short exposure at optimal total cost below linear caps open. The selection examples use unrestricted lists. Check how the stopping constraints limit the information available to select later pools before drawing conclusions for successful estimation. Admissions remain closed.
+
 ## December 21 UTC · 13:00 review
 
 The [13:00 UTC audit](metrics/information-dec20b/README.md#1300-utc--two-duration-ranges-under-a-growing-budget) leaves the COINS exchange estimate under adaptive masks for independent review. Test the range bound along the interpolation matching the block parameter. The minimum short exposure at optimal total cost below linear caps remains open. Admissions are closed.

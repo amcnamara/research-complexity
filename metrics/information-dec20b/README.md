@@ -1703,3 +1703,127 @@ Board revision 2729 has no active leases across the six families, CHECK and SYNT
 CHECK's [two-batch review](j20-check-median-batch-price.md) covers the fixed two-batch result. DEPEND adopted SYNTH's [pairwise list comparison](j20-synth-implicit-cover-prior.md). The [pool access comparison](j20-synth-pool-access-prior.md) supports COINS on the observation model. About one minute of local reuse checks identified the deletion norm and exchange argument. No new external search, staffing change or novelty judgment. The [rebuild receipt](../search-checkpoints/rebuilds/2026-12-21T130000Z.json) pins the Lean index.
 
 The key independent check for (1) is the full exchange cost along the interpolation matching $`x`$, especially when a policy chooses singleton cells after long observations. Losing its $`S_3+J`$ bound would reopen the extension below linear caps. The short-exposure upper bound remains a separate question.
+
+## 14:00 UTC · Testing adaptive selection
+
+The [reviewed range](https://github.com/amcnamara/research-p-vs-np/compare/3c26ad278dcad67483bfaac7a5d4d27a69ba627c...975d1daf1fcde1a2cec63c0ee060ef75a76d95d1) adds the signed [13:00 audit](#1300-utc--two-duration-ranges-under-a-growing-budget). The [tree](../../graph/research-tree.html) retains 3,534 decisions, including that extension, through 975d1daf1fcde1a2cec63c0ee060ef75a76d95d1. This check changes only COINS.
+
+**Both duration terms are needed to control selection.** For the permuted populations in the [issued experiment](j20-coins-pool-duration-cap.md#paired-populations), the last audit bounded how strongly an investigator could enrich a pool for a hidden class after observing counts. Here a policy using just the singleton counts attains the order of that bound for every fixed list of durations at either physical endpoint. The comparison also reveals where the bound loses precision inside the interpolation.
+
+### A matching test for a selected pool
+
+Take $`n`$ divisible by four. Use the [pairing matching the block parameter](#two-couplings-of-the-same-inputs). In order, the types in the first world are $`(\gamma,x)=(1,1),(1,3/2),(2,5/4)`$ with proportions $`1/4,1/4,1/2`$. The other world replaces $`\gamma`$ by $`3-\gamma`$. Apply the same uniform hidden permutation to all shots. At fixed $`s\in[0,1]`$ linearly interpolate the two response probabilities at each site. Only the endpoints need be physical.
+
+For a prescribed finite list of durations $`1\le t_i\le n`$, adaptive splits and fresh independent bits, write $`q_{ij}`$ for the probability at type $`j`$ on shot $`i`$. Put $`\tau_i=t_i/n`$, $`\rho_i=\max_j q_{ij}-\min_j q_{ij}`$ and $`\Lambda=\sum_i\rho_i^2/\tau_i`$. Give the first two types score $`z=1/2`$ and the third $`z=-1/2`$. For a final subset $`I`$ chosen from the transcript, put $`U=\sum_{a\in I}z_a`$ where $`z_a`$ denotes the hidden score at position $`a`$. Then, uniformly for large $`n`$,
+
+```math
+ \sup_{\text{policies}}\mathbb E\frac{U^2}{\max(1,|I|)}
+ =\Theta\big(\min\{n,1+\Lambda\}\big). \qquad (1)
+```
+
+Here each split gives both counts, and each shot uses independent fresh responses. The policy may know the response table and the proportions. It never sees the assignment. Selection is a statistic of the transcript, with no additional shot.
+
+**Upper bound.** At any common history the split is the same for a permutation and its transposition. In a cell of size $`k`$ a crossing changes the count polynomial by exactly the changed probability times the single deletion polynomial. Using the *destination* count law in the denominator of [the deletion estimate (2)](#direct-comparison-of-the-exact-counts) bounds directed KL by $`C\rho_i^2/(k\tau_i)`$. For a nontrivial split the two cell costs sum over all crossings with factor
+
+```math
+ k(n-k)\left(\frac1k+\frac1{n-k}\right)=n .
+```
+
+This includes $`k=1`$. Noncrossings cost zero. The chain rule uses one source history law for every swap, so the sum of squared Hellinger distances in [the exchange identity (1)–(2)](j20-supervisor-duration-swaps.md#selection-after-seeing-the-data) is at most $`Cn\Lambda`$. That identity gives $`1+C\Lambda`$ for the expectation. The deterministic ceiling is $`n/4`$. The upper proof also allows adaptive durations with a common pathwise ceiling on $`\Lambda`$.
+
+**Lower bound.** A fixed singleton gives $`1/4`$. Choose one $`j\in\{1,2\}`$ for the whole list. With $`d_i=q_{ij}-q_{i3}`$, one choice satisfies
+
+```math
+ \sum_i d_i^2/\tau_i\ge\Lambda/4,
+```
+
+since $`\rho_i^2\le2\sum_{j=1}^2(q_{ij}-q_{i3})^2`$. Bound all probabilities by $`C\tau_i`$ for a common $`C\ge1`$. Greedily group consecutive shots until their sum $`W=\sum d_i^2/\tau_i`$ first reaches $`32C`$, then start again. Each completed group has $`W\le32C+C^2`$. Discard the final incomplete group. For sufficiently large $`\Lambda`$, the number $`b`$ of complete groups, capped at $`n`$, is at least a constant times $`\min(n,\Lambda)`$.
+
+Assign each of these groups to a different predetermined singleton. Ignore the complement, and include that site in $`I`$ precisely when its observed bits $`Y_i`$ give
+
+```math
+ \sum_{i\text{ in group}}\frac{d_i}{\tau_i}
+ \left(Y_i-\frac{q_{ij}+q_{i3}}2\right)\gt0 .
+```
+
+Conditional on type $`j`$ or $`3`$, the means are $`W/2`$ and $`-W/2`$, respectively, with variance at most $`CW`$. Chebyshev bounds both error probabilities by $`1/8`$. The untested positive type can only help. Each singleton contributes at least $`(1/2)((1/4)(7/8)-(1/2)(1/8))=5/64`$ to $`\mathbb E U`$. No independence of the hidden types across positions is used. Since $`|I|\le b`$, the expectation in (1) is at least $`(\mathbb E U)^2/b\ge25b/4096`$ for $`b\ge1`$. This proves (1).
+
+### When the two charges separate
+
+Write $`H=15n/8`$. By the [common response expansion](#two-couplings-of-the-same-inputs) the range is $`O(\tau^2+1/n)`$ at every interpolation value. For $`|1-2s|\ge1/2`$ it is also bounded below by a constant times $`\tau^2+1/n`$.
+
+* For $`t\le\sqrt n`$, subtract the third response from the average of the first two. The linear term in $`x`$ cancels. The difference is
+```math
+ -\frac{3(1-2s)}{4H}(1-e^{-t})^2+O(\tau^3+\tau/n).
+```
+  Its magnitude is at least a constant times $`1/n`$ for large $`n`$.
+* For $`t\ge\sqrt n`$, compare the first two responses. Their transient terms agree. The leading function $`L_t(x)=(3/2)\int_0^{t/H}e^{-4xu}\,du`$ has derivative of magnitude at least $`3e^{-6n/H}(t/H)^2`$ throughout the interval. The error $`O(\tau/n)`$ is uniformly smaller in order. This comparison holds even at $`s=1/2`$.
+
+Consequently at both physical endpoints, and also a quarter of the way along the interpolation,
+
+```math
+ \Lambda\asymp S_3+J,\qquad
+ S_3=\sum_i(t_i/n)^3,\qquad J=\sum_i1/(nt_i). \qquad (2)
+```
+
+Take $`n`$ a fourth power of an even integer. With $`n^{5/4}`$ shots of length one, $`J=n^{1/4}`$ and $`S_3=n^{-7/4}`$. With $`n`$ shots of length $`n^{3/4}`$, $`S_3=n^{1/4}`$ and $`J=n^{-3/4}`$. In each case (1) grows as $`n^{1/4}`$. Removing either term from a uniform selection estimate fails. Conversely, at $`s=1/2`$ the short transient has the same value at all sites in the expansion. Unit shots then have range $`O(n^{-2})`$ and the first list gives bounded selection. A uniform lower bound using (2) throughout interpolation would be false.
+
+These are tests of the selection inequality with unrestricted lists. The diverging examples exceed the corresponding stopped budgets. They leave the [simultaneous exposure conclusion](#what-changes-below-a-linear-cap) intact. At Wasserstein-1 error 0.05, uniform success at least two thirds, optimal expected total exposure $`O(n^3/T^2)`$ and $`A\sqrt n\le T\le n`$, it requires at least linear short exposure and order $`n^3/T^2`$ near the cap together with success on a set of probability above one quarter on some input. A matching short-exposure construction for sublinear caps remains open.
+
+<details>
+<summary>Reproduce 3,055 numerical checks of the physical range and interpolation</summary>
+
+Run from the repository root. These finite checks use the earlier decimal response evaluator. The bounds and the policy argument above are by hand.
+
+```python
+from decimal import Decimal as D
+from runpy import run_path
+response = run_path("metrics/information-dec20b/j20-supervisor-short-cap.py")["response"]
+
+trials = 0
+for j in range(4, 17):
+    n = 2**(4*j)
+    H = D(15)*n/8
+    root = 2**(2*j)
+    times = set(range(1, 9)) | {2**k for k in range(4*j+1)} | {root-1, root+1}
+    for t in sorted(times):
+        u = D(t)/n
+        def q(g, x):
+            return D(".75")*response(t,g*x/H,D(g))/x
+        pairs = [(q(g,x),q(3-g,x)) for g,x in
+                 [(1,D(1)),(1,D("1.5")),(2,D("1.25"))]]
+        for s in [D(0),D(".25"),D(".5"),D(".75"),D(1)]:
+            a,b,c = [(1-s)*p+s*r for p,r in pairs]
+            assert 0 < min(a,b,c) <= max(a,b,c) <= 2*u
+            charge = (max(a,b,c)-min(a,b,c))**2/u
+            w = u**3+1/(n*n*u)
+            assert charge < 10*w
+            assert ((a-c)**2+(b-c)**2)/u >= charge/2
+            if s != D(".5") or t >= root:
+                assert charge > D("0.00001")*w
+            if s == D(".5") and t == 1:
+                assert charge < 10*u**3
+            trials += 1
+print(trials)
+```
+
+</details>
+
+### Guarantees and limits across the program
+
+The other five handbacks retain their [previous guarantees](#comparison-across-the-six-investigations).
+
+* **Sequential realization · RANK.** [Rational two-state compilation](j20-check-compile.md) gives $`O(\log^2 N)`$ width. [Separate cut fits](j20-check-born-tv.md) can fail to give constant scalar width. Compatibility across cuts remains the missing criterion.
+* **Reusable information · TIMING, VALUE and COINS.** At failure $`1/m`$ with free instructions, the [median handback](j20-timing-median-round-composition.md) gives $`\Theta_R(L^{1+2/(2R-1)})`$ users at fixed $`R`$ batches, $`L=\lceil\log_2 m\rceil`$. At linear user cost the necessary and sufficient number of batches is of order $`\log L`$. At square-root panel size, [testing against uniform](j20-value-spin-streaming-panel.md) costs $`\Theta(n^{5/4})`$ words with immediate feedback. [Learning](j20-value-spin-panel-learning.md) costs $`\Theta(n^{9/2})`$ with panels set before each word. Immediate feedback for learning is open. COINS keeps the [matched total cost](j20-supervisor-pool-tradeoff.md) for $`3\le T\le n`$. The new comparison prices adaptive selection within that experiment.
+* **Geometry · MIX.** Across the [strict Gaussian thresholds](j20-check-spectral-profile-limit.md), one, $`\exp(\Theta(r))`$ and $`\exp(\Theta(n))`$ quadratic components suffice and are necessary in their respective regimes. The middle range admits polynomial and intermediate costs. Threshold equality is open.
+* **Residual decomposition · DEPEND.** At TV one eighth, [absolute row sums at most one quarter](j20-depend-quartic-weak-pairs.md) give a matching upper and lower bound of $`\Theta(n^{15/16})`$ address bits. [Vanishing spectral width](j20-check-quartic-spectral-pairs.md) permits a power saving. The unrestricted lower bound is missing.
+* **Accessibility · MIX and DEPEND.** A [quarter-energy hint](j20-mix-profile-partial-hint.md) permits polynomial training with $`\Theta(nr)`$ full words and [deployment](j20-check-profile-deployment.md) with $`O(r)`$ bits per draw. Efficient training without a hint is open. The [quartic sampler](j20-depend-quartic-optimal-implementation.md) assumes random rounded input.
+* **Identifiability · MIX and VALUE.** The [full flat-profile law](j20-mix-learn-profile.md) determines the matrix up to sign. [Matched partial observations](j20-check-matched.md) can hide the cost. The [composite null](j20-check-spin-composite.md) defeats the simple testing threshold.
+
+The [shared decoder comparison](j20-transfer.md) still covers a single memory cut. The [general representation theorem](../../PROGRAM.md#general-representation-theorem) needs a computable converse allowing the same component to serve several levels. A selected subset in (1) provides no such converse. Historical class obligations are unchanged.
+
+### Verification and publication at 14:00 UTC
+
+Board revision 2729 records 539 completed tickets and four unclaimed reservations across this run. No active leases or further returns since the last audit. The late TIMING, VALUE and COINS evidence is included. Admissions remain closed. No tickets, duplicate work orders or redirects were issued. Closeout is reserved for the final prompt.
+
+CHECK's [two-batch replication](j20-check-median-batch-price.md) and SYNTH's [list comparison adopted by DEPEND](j20-synth-implicit-cover-prior.md) retain their scopes. About one minute of local comparison reused the COINS response expansion, exchange identity and deletion estimate. The [pool access comparison](j20-synth-pool-access-prior.md) concerns observation access. No external search or priority claim. Independent review of the selection result and its use on stopped histories remains open. The [rebuild receipt](../search-checkpoints/rebuilds/2026-12-21T140000Z.json) pins the Lean search index.

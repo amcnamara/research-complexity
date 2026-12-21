@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 14:00 review
+
+The [14:00 UTC audit](metrics/information-dec20b/README.md#1400-utc--testing-adaptive-selection) reviewed through 975d1daf1. For the paired COINS populations, selecting a pool by testing individual sites matches the exchange bound up to constants for every fixed duration list at both endpoints. The lower estimate using both duration terms fails at the midpoint of the interpolation. Independent verification remains open.
+
 ## December 21 UTC · 13:00 review
 
 The [13:00 UTC audit](metrics/information-dec20b/README.md#1300-utc--two-duration-ranges-under-a-growing-budget) reviewed through 3c26ad278. At caps $`T\ge A\sqrt n`$ through $`n`$ for sufficiently large fixed $`A`$, efficient two-pool calibration requires linear or greater exposure at lengths $`O(n/T)`$ and order $`n^3/T^2`$ exposure near the cap on the same successful paths with probability above one quarter on some input. Independent review remains open.
