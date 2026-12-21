@@ -1339,3 +1339,181 @@ The [general theorem](../../PROGRAM.md#general-representation-theorem) needs a c
 At 11:00 UTC revision 2729 showed zero live leases across the six families, CHECK and SYNTH. All late TIMING, VALUE and COINS returns are included. Four unowned epoch-zero reservations remain unavailable after the 03:49:40 UTC cutoff. No new tickets, transfers or changes of ownership. Closeout remains with the designated final prompt.
 
 CHECK's [two-batch review](j20-check-median-batch-price.md) covers the fixed two-batch result. DEPEND adopted SYNTH's [pairwise cover](j20-synth-implicit-cover-prior.md) at the list step. COINS used the [conditional pool comparison](j20-synth-pool-access-prior.md). About one minute of local reuse checks covered both pairs of inputs and the prior selection arguments. No duplicate dispatch, new external search, priority judgment or class claim. The first independent test for the new conclusion is to reconstruct (1) and (2) with the same two stopping ceilings, especially for caps near the square root of the population size. Failure there would reopen the schedule constraint without by itself refuting the total exposure order.
+
+## 12:00 UTC · Short and long shots on one path
+
+The [reviewed range](https://github.com/amcnamara/research-p-vs-np/compare/a03f9a24de85cd05b41985d9e10907415148ee60...f8ce0c1030872d24dedb14bdfd3540467c1af694) contains the signed 11:00 audit. The [tree](../../graph/research-tree.html) retains 3,532 decisions and records its [near-cap converse](#1100-utc--exposure-near-the-shot-cap) through f8ce0c1030872d24dedb14bdfd3540467c1af694. This supervisor argument strengthens COINS alone.
+
+### A necessary mix of durations
+
+Use the [issued experiment](j20-coins-pool-duration-cap.md) with two counts per adaptive bipartition, fresh responses, hidden damping $`\gamma\in[1,2]`$, hidden efficiency $`\eta\in[1/2,3/4]`$ and integer durations $`1\le t\le n`$. The masses sum to one and are at most $`n^{-1/2}`$. Estimate their size-weighted negative log spectrum to Wasserstein-1 error 0.05 with probability at least two thirds on each input. The [joint construction](j20-coins-joint-pool-calibration.md) attains linear exposure.
+
+**Claim.** Fix $`K\ge1`$. For all sufficiently large $`n`$, if worst-case expected exposure is at most $`Kn`$ and success is uniform as above, some legal input has probability greater than $`1/4`$ of **successful estimation** together with all three inequalities
+
+```math
+ \sum_i t_i\le24Kn,\qquad
+ \sum_{i:t_i\le M_K} t_i\ge c_K n,\qquad
+ \sum_{i:t_i\ge a_K n} t_i\ge c_K n .
+```
+
+Here $`M_K`$ is finite and $`a_K,c_K`$ are positive, all independent of $`n`$. In particular concentrating the whole budget at durations comparable to the cap fails even with free adaptive choice of the two pools.
+
+**Checking the previous crossover.** For the [all-cap result](#1100-utc--exposure-near-the-shot-cap), put $`\tau=t/n`$, $`\alpha=T/n`$, $`x=n\alpha^2`$ and $`S_j=\sum_i\tau_i^j`$. On the same stopped tree impose $`S_1\le B=24K/\alpha^2`$ and $`S_3\le\delta\le1`$. In the [uniform-reference argument](j20-supervisor-short-cap.md#uniform-reference-and-reverse-divergence) the two charges are $`S_6\le\delta^2`$ and $`S_3+nS_5\le\delta(1+x)`$. In the [class argument](j20-supervisor-pool-tradeoff.md#selection-at-the-two-scales), the within-class exchange sum divided by class size is $`O(S_3)`$ with the path ceiling understood. The full exchange sum divided by population size is $`O(B)`$. Weighted selection therefore costs at most a constant times
+
+```math
+ \delta(1+\delta)+\alpha^2\delta(1+B)+B/n .
+```
+
+The [replacement cost](#0900-utc--replacing-adaptive-pool-counts) is $`O(\delta^2+B/n)`$. All executed durations satisfy $`\tau\le\delta^{1/3}`$, so both small-duration expansions hold for sufficiently small $`\delta`$. Choose the uniform pair for $`x\le\sqrt{24K/\delta}`$ and the class pair otherwise. The extra term is at most $`\sqrt{24K\delta}`$ on either side, including $`T`$ near $`\sqrt n`$. This checks the two ceilings. Only for the linear budget below do we use two different couplings of **one** pair.
+
+### Two couplings of the same inputs
+
+Take the [four-site blocks and fillers](j20-coins-pool-duration-cap.md#paired-populations) in worlds $`A`$ and $`B'`$, uniformly permuted once. Their targets have distance greater than 0.1. We use $`x`$ henceforth for the site's block parameter as in that construction. Independently of the coupling, the common response expansion is
+
+```math
+ q_t=L_t(x)-\frac{3(1-e^{-\gamma t})}{2\gamma H}+O(\tau/n),
+ \qquad L_t(x)=\frac{3}{8x}(1-e^{-4xt/H}),\qquad H\asymp n .
+```
+
+It holds through $`t=n`$ by [the slow-root estimate (2)](j20-coins-pool-duration-cap.md#paired-populations), since an $`O(n^{-2})`$ rate error contributes $`O(t/n^2)`$. We have $`c\tau\le q_t\le1/2`$ and $`q_t\le C\tau`$. For small $`\tau`$ this follows from the transient bound there. Away from zero use the positive leading term and the exact overdamped response. In either pairing the global mean difference is $`O(\tau/n)`$ because both marginal lists agree.
+
+* Match $`\gamma`$ by keeping the original order. Since $`L_t(x)=3t/(2H)+O(\tau^2)`$, paired differences are $`O(\tau^2)`$.
+* Match $`x`$ by moving the last two entries of each rival block to the front, leaving fillers unchanged. Paired differences are $`O(1/n)`$. This reordering preserves the uniform law of the rival array.
+
+Write $`B=24K`$ for the rest of the proof. Stop before violating $`S_1\le B`$ or a second ceiling, marking truncations explicitly. For the first pairing the second ceiling is $`S_3\le\delta`$. For the second it is
+
+```math
+ J=\sum_i\frac{1}{nt_i}\le\delta .
+```
+
+### Selection with some exact counts
+
+For the first pairing replace each cell count by a binomial at its cell mean. For the second do this only for $`t\le n^{3/4}`$. Use exact count laws for longer shots. By the [count bound](#0900-utc--replacing-adaptive-pool-counts), the conditional KL cost from true to modified observations is $`O(\tau^2)`$ on replaced shots since the response range is $`O(\tau)`$. Its sum is $`O(B\delta^{1/3})`$ in the first experiment and $`O(Bn^{-1/4})`$ in the second.
+
+We need the [selection bound](j20-supervisor-duration-swaps.md#selection-after-seeing-the-data) under the modified first world in each comparison. For an exact cell count of size $`k`$, changing one probability from $`p`$ to $`q`$ costs at most
+
+```math
+ \chi^2(P_p\Vert P_q)\le\frac{4(p-q)^2}{k b(1-b)},\qquad
+ b=c\tau,\quad b\le q_i,p,q\le1/2 .
+```
+
+Indeed each unchanged bit of mean $`u`$ can use an independent Bernoulli of mean $`b`$ with probability $`(1-u)/(1-b)\ge1/2`$, and otherwise output one. Adjoin the choices. Given $`m`$ uses of the common coin, remove the known ones. Relative to $`\mathrm{Bin}(m+1,b)`$ the likelihood at count $`j`$ with the special bit of mean $`p`$ is
+
+```math
+ 1+(p-b)\frac{j/(m+1)-b}{b(1-b)} .
+```
+
+At $`q`$ this is at least one half by its endpoint values. Taking the second moment of the likelihood difference against the reference and dividing by this lower bound costs at most $`2(p-q)^2/((m+1)b(1-b))`$. The random $`m`$ dominates $`\mathrm{Bin}(k-1,1/2)`$, hence $`\mathbb E[1/(m+1)]\le2/k`$ by integrating its generating function. Forget the choices. This gives the stated bound, including singleton cells.
+
+A crossing exchange therefore costs $`O(\tau(1/k+1/(n-k)))`$ in KL for the two counts, with the same bound for the binomial versions by their mean changes. There are $`k(n-k)`$ crossings and none for an empty cell. The sum over exchanges for the full transcript is at most $`CnB`$ by the chain rule. Thus for any selected nonempty cell and centered unit-range label vector, the squared sum divided by cell size has expectation $`O(1+B)`$ by [the exchange identity (2)](j20-supervisor-duration-swaps.md#selection-after-seeing-the-data). Both choices may depend on the transcript.
+
+On replaced shots let $`d`$ denote the paired difference vector, $`r=\tau^2`$ or $`1/n`$ in the respective comparisons. Center $`d`$ and divide by $`Cr`$ to obtain a unit-range vector. Write $`Z`$ for its cell sum divided by $`\sqrt k`$. The binomial mean bound costs
+
+```math
+ C\frac{k}{\tau}\left(\frac{r^2 Z^2}{k}+\frac{\tau^2}{n^2}\right)
+ \le C\left(\frac{r^2}{\tau}Z^2+\frac{\tau}{n}\right).
+```
+
+The weights $`r^2/\tau`$ are exactly $`\tau^3`$ and $`1/(nt)`$. For each cell separately select a replaced shot with probability its weight divided by $`\delta`$, using a zero score for unused probability. The rule given the transcript is identical under all exchanges. The selection bound gives expected total KL at most $`C((1+B)\delta+B/n)`$ on these shots. For the retained exact counts in the second comparison, even revealing all bits for the conditional divergence costs $`O(n(1/n)^2/\tau)=O(1/t)`$ per shot. Their sum is at most $`CB/\sqrt n`$ since $`t^2\gt n^{3/2}`$. This last comparison uses matched $`x`$, while the crossing estimate concerns exchanges *inside* a world.
+
+Apply Pinsker and the triangle inequality to the two true-to-modified comparisons and the modified-to-modified comparison, adjoining the permutation and tape for each bound. Choose $`\delta=\delta(K)\gt0`$ small and then $`n`$ large. In each stopping experiment the observed transcript TV is less than $`1/64`$.
+
+### Getting both requirements on one path
+
+Let $`E`$ be the event that the original procedure outputs a point in the accuracy ball of $`A`$. Its probability difference between the two worlds is at least $`1/3`$. On paths with $`S_1\le B`$ first restrict $`E`$ to $`S_3\le\delta`$, then separately to $`S_3\gt\delta`$ and $`J\le\delta`$. These disjoint subevents are readable on **untruncated** leaves of their respective stopped trees. Each probability difference is bounded by $`1/64`$. The observed marginals of the original paths are the same in the two couplings. We never identify their hidden permutations. The probability in $`A`$ of exceeding the total ceiling is at most $`1/24`$ by Markov. Hence in $`A`$
+
+```math
+ \Pr(E,\ S_1\le B,\ S_3\gt\delta,\ J\gt\delta)
+ \ge 1/3-2/64-1/24\gt1/4 .
+```
+
+Averaging gives a fixed input. Take $`M_K=\lceil\sqrt{2B/\delta}\rceil`$ and $`a_K=\sqrt{\delta/(2B)}`$. Durations above $`M_K`$ contribute at most $`B/M_K^2`$ to $`J`$. Durations below $`a_K n`$ contribute at most $`Ba_K^2`$ to $`S_3`$. Both weights are bounded by $`t/n`$, proving the claim with $`c_K=\delta/2`$. The result is a necessity on a hard input. Sufficiency uses the actual calibration schedule, including informative masks.
+
+**Failure control.** Separate positive probabilities of each type of exposure cannot justify an intersection. Toss a fair coin to choose $`n`$ unit shots or one shot of length $`n`$. The budget is identical in both cases and the two exposure events are disjoint. The testing argument instead compares disjoint pieces of the error event's complement under the same observed laws. If the linear budget is dropped, the [cap-three construction](j20-supervisor-short-cap.md) succeeds using only bounded durations.
+
+**Verification.** The exact checks cover 6,552 single-bit replacements, both block reorderings and 3,900 scalar crossover cases. Another 84 numerical tests cover all filler counts and durations through $`n`$. The physical expansion, adaptive comparison and stopping argument remain hand proofs. The most useful independent check is whether the swap cost for unmodified long counts survives adaptively chosen singletons and whether both stopped comparisons apply to the indicated events. A failure would reopen simultaneous necessity. No new priority claim.
+
+<details>
+<summary>Reproduce from the repository root with Python</summary>
+
+```python
+from fractions import Fraction as F
+from itertools import combinations_with_replacement, permutations
+from collections import Counter
+
+def law(ps):
+    a = [1]
+    for p in ps:
+        a = [x*(1-p)+y*p for x,y in zip(a+[0],[0]+a)]
+    return a
+
+checks = 0
+for b in (F(1,32), F(1,12), F(1,5)):
+    grid = (b, 2*b, F(1,2))
+    for k in range(1, 13):
+        for rest in combinations_with_replacement(grid,k-1):
+            for p,q in permutations(grid,2):
+                x,y = law(rest+(p,)), law(rest+(q,))
+                d = sum((a-c)**2/c for a,c in zip(x,y))
+                assert d <= 4*(p-q)**2/(k*b*(1-b))
+                checks += 1
+
+A = ((1,4),(1,6),(2,5),(2,5))  # gamma, 4x
+B = ((1,5),(1,5),(2,4),(2,6))
+for axis,order in [(0,(0,1,2,3)),(1,(2,3,0,1))]:
+    C = tuple(B[i] for i in order)
+    assert all(a[axis]==c[axis] for a,c in zip(A,C))
+    assert Counter(permutations(B))==Counter(permutations(C))
+
+# A scale-free check of the two ceiling bounds including the crossover.
+cases = 0
+for K in (1,16,256):
+    for j in range(1,21):
+        delta = F(1,2**j)
+        for h in range(-32,33):
+            x = F(2)**h
+            assert min(24*K/x,delta*x)**2 <= 24*K*delta
+            cases += 1
+print(checks, cases)
+from runpy import run_path
+module = run_path("metrics/information-dec20b/j20-supervisor-short-cap.py")
+D, response = module["D"], module["response"]
+runs = 0
+for m in (1000, 100000, 10000000):
+    for l in range(4):
+        n = 4*m+l
+        H = D(15)*m/2 + D(5)*l/4
+        for t in (1,2,3,int(n**.5),int(n**.75),n//4,n):
+            tau = D(t)/n
+            def q(g,v):
+                return D(3)/v * response(t,D(g*v)/(4*H),D(g))
+            p = [q(*a) for a in A]
+            r = [q(*a) for a in B]
+            assert all(tau/20 <= y <= min(D('.5'),2*tau) for y in p+r)
+            assert abs(sum(p)-sum(r)) <= 40*tau/n
+            assert max(abs(p[i]-r[i]) for i in range(4)) <= 20*tau**2
+            assert max(abs(p[i]-r[(i+2)%4]) for i in range(4)) <= D(20)/n
+            runs += 1
+print(runs)
+```
+
+</details>
+
+### Bounds across the program
+
+The [other five comparisons](#other-objectives-and-limits) stand. The new statement concerns exposure in COINS only. At fixed accuracy, total cost remains $`\Theta(n^3/T^2)`$ for $`3\le T\le n`$. The simultaneous necessity above concerns the linear budget. A corresponding assertion with the same two duration ranges at every sublinear cap does not follow.
+
+* **Sequential realization · RANK.** [Rational two-state compilation](j20-check-compile.md) gives width $`O(\log^2 N)`$. [Separate cut fits](j20-check-born-tv.md) do not guarantee fixed scalar width. General compatibility remains open.
+* **Reusable information · TIMING and VALUE.** At failure $`1/m`$ with free instructions, [population median](j20-timing-median-round-composition.md) needs and admits $`\Theta_R(L^{1+2/(2R-1)})`$ users for fixed $`R`$ batches with $`L=\lceil\log_2 m\rceil`$. At linear user count the batch order is $`\log L`$. For panels of $`\lfloor\sqrt n\rfloor`$ signs, [streaming detection](j20-value-spin-streaming-panel.md) against uniform costs $`\Theta(n^{5/4})`$ words. [Reusable learning](j20-value-spin-panel-learning.md) costs $`\Theta(n^{9/2})`$ when each panel is chosen before the word. Its converse with feedback inside the word remains open.
+* **Geometry · MIX.** The [strict Gaussian thresholds](j20-check-spectral-profile-limit.md) give one, $`\exp(\Theta(r))`$ or $`\exp(\Theta(n))`$ quadratic components, including polynomial and intermediate costs as the head rank varies. Equality is unresolved.
+* **Decomposition · DEPEND.** The [quartic comparison](j20-depend-quartic-weak-pairs.md) at TV one eighth gives $`\Theta(n^{15/16})`$ address bits under absolute incident sums at most one quarter. [Vanishing spectral width](j20-check-quartic-spectral-pairs.md) permits a power saving. The unrestricted optimum is open.
+* **Accessibility · MIX and DEPEND.** For flat profiles a [quarter-energy hint](j20-mix-profile-partial-hint.md) suffices for polynomial training from $`\Theta(nr)`$ words with [deployment](j20-check-profile-deployment.md) using $`O(r)`$ address bits. Efficient training without a hint remains open. The [quartic sampler](j20-depend-quartic-optimal-implementation.md) uses random rounded input.
+* **Identifiability · MIX and VALUE.** [Recovery up to sign](j20-mix-learn-profile.md) for flat profiles uses whole words. [Matched tables](j20-check-matched.md) can conceal cost. [Composite quadratic alternatives](j20-check-spin-composite.md) invalidate the direct transfer of the uniform-null threshold.
+
+The [general representation theorem](../../PROGRAM.md#general-representation-theorem) still lacks a computable converse accounting for reuse of components across levels. The [common decoder](j20-transfer.md) transfers a single finite channel to one-way simulation and one memory cut. Simultaneous consistency over cuts remains a separate requirement.
+
+### Noon operations
+
+Revision 2729 has no live leases across the six investigations, CHECK and SYNTH. Four unclaimed reservations remain unavailable after the cutoff. The TIMING, COINS and VALUE late returns are included. No later handoffs, new tickets, changes of ownership or duplicate assignments. CHECK's [independent median review](j20-check-median-batch-price.md) covers two batches. DEPEND adopted SYNTH's [pairwise list comparison](j20-synth-implicit-cover-prior.md) for one step. The [pool access comparison](j20-synth-pool-access-prior.md) concerns the COINS construction. No independent review of the new necessity argument has been assigned.
+
+About one minute of local reuse checks connected the issued response expansion, the count comparison and the earlier exchange identity. No external search or new allocation. The [rebuild receipt](../search-checkpoints/rebuilds/2026-12-21T120000Z.json) records the pinned Lean index. Class obligations remain unchanged. Closeout stays with the designated final prompt.

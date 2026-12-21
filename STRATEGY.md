@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 12:00 review
+
+The [12:00 UTC audit](metrics/information-dec20b/README.md#1200-utc--short-and-long-shots-on-one-path) pairs the same COINS populations twice. Match damping for the long-shot test and the block parameter for the short-shot test. Compare disjoint events on observed paths after discarding the hidden permutation. Keep all other investigations separate.
+
 ## December 21 UTC · 11:00 review
 
 The [11:00 UTC audit](metrics/information-dec20b/README.md#1100-utc--exposure-near-the-shot-cap) keeps the sum of cubed normalized durations separate from total duration in the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). Choose one complete pair of populations before the experiment. The schedule constraint depends on the expected exposure budget and applies to COINS alone.

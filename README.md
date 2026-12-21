@@ -8,7 +8,7 @@ The [research program](PROGRAM.md#testing-a-structural-prediction) tests each pr
 
 The [second sprint](.tasks/information-dec20b/README.md) continues six investigations. Follow the [current evidence](metrics/information-dec20b/README.md) and the [three research priorities](PROGRAM.md#priorities-for-the-remaining-sprint).
 
-The [11:00 UTC audit](metrics/information-dec20b/README.md#1100-utc--exposure-near-the-shot-cap) strengthens the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). A schedule achieving the optimal exposure order must, on some input with probability greater than $`1/24`$, spend $`\Omega(n^3/T^2)`$ exposure on shots of duration $`\Omega(T)`$. The hand proof awaits independent review.
+The [12:00 UTC audit](metrics/information-dec20b/README.md#1200-utc--short-and-long-shots-on-one-path) finds that any uniformly successful [two-pool calibration](metrics/information-dec20b/j20-coins-pool-duration-cap.md) with $`O(n)`$ expected exposure must spend $`\Omega(n)`$ exposure each on bounded and on linear durations. On some input both occur together with success with probability above $`1/4`$. The hand proof awaits independent review.
 
 The [01:00 UTC audit](metrics/information-dec20b/README.md#0100-utc--when-rank-controls-memory) separates [classical feedback simulation](metrics/information-dec20b/j20-check-controlled-reconstruction.md) from the cost of [generating a quantum state](metrics/information-dec20b/j20-rank-mixed-purification.md). Bounded operator rank across every prefix can still require superpolynomial memory dimension at fixed trace distance. The [independent check](metrics/information-dec20b/j20-check-mixed-purification.md) arrived after the audit pin.
 

@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 12:00 review
+
+The [12:00 UTC audit](metrics/information-dec20b/README.md#1200-utc--short-and-long-shots-on-one-path) reviewed through `f8ce0c103`. On a hard input, a successful two-pool procedure with linear expected exposure must sometimes use both bounded and linear durations on the same successful path. Each range costs linear exposure there. Independent review is open.
+
 ## December 21 UTC · 11:00 review
 
 The [11:00 UTC audit](metrics/information-dec20b/README.md#1100-utc--exposure-near-the-shot-cap) reviewed through `a03f9a24d`. The [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md) now constrains how an efficient procedure allocates exposure. Some input requires a positive fraction near the cap with positive probability. The proof uses two stopping ceilings and awaits independent review.

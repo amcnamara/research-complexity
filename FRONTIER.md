@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 12:00 review
+
+The [12:00 UTC audit](metrics/information-dec20b/README.md#1200-utc--short-and-long-shots-on-one-path) leaves a specific independent check for COINS. Test the exact count exchange on adaptive masks and the restriction to untruncated leaves under two different couplings. The uniform cap comparison remains separate. Admissions are closed.
+
 ## December 21 UTC · 11:00 review
 
 The [11:00 UTC audit](metrics/information-dec20b/README.md#1100-utc--exposure-near-the-shot-cap) strengthens the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md) with a necessary condition on shot lengths. The pending independent check is whether both population comparisons hold under the same two stopping ceilings, especially near the square-root cap. No new admissions.
