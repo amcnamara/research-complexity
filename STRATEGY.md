@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 13:00 review
+
+The [13:00 UTC audit](metrics/information-dec20b/README.md#1300-utc--two-duration-ranges-under-a-growing-budget) compares exact count laws by varying the site probabilities and summing conditional Fisher information. Keep the exchange costs separate for the two pairings of the COINS populations. Other investigations retain their own tests.
+
 ## December 21 UTC · 12:00 review
 
 The [12:00 UTC audit](metrics/information-dec20b/README.md#1200-utc--short-and-long-shots-on-one-path) pairs the same COINS populations twice. Match damping for the long-shot test and the block parameter for the short-shot test. Compare disjoint events on observed paths after discarding the hidden permutation. Keep all other investigations separate.

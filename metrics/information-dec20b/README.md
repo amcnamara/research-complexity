@@ -1517,3 +1517,189 @@ The [general representation theorem](../../PROGRAM.md#general-representation-the
 Revision 2729 has no live leases across the six investigations, CHECK and SYNTH. Four unclaimed reservations remain unavailable after the cutoff. The TIMING, COINS and VALUE late returns are included. No later handoffs, new tickets, changes of ownership or duplicate assignments. CHECK's [independent median review](j20-check-median-batch-price.md) covers two batches. DEPEND adopted SYNTH's [pairwise list comparison](j20-synth-implicit-cover-prior.md) for one step. The [pool access comparison](j20-synth-pool-access-prior.md) concerns the COINS construction. No independent review of the new necessity argument has been assigned.
 
 About one minute of local reuse checks connected the issued response expansion, the count comparison and the earlier exchange identity. No external search or new allocation. The [rebuild receipt](../search-checkpoints/rebuilds/2026-12-21T120000Z.json) records the pinned Lean index. Class obligations remain unchanged. Closeout stays with the designated final prompt.
+
+## 13:00 UTC · Two duration ranges under a growing budget
+
+The [reviewed range](https://github.com/amcnamara/research-p-vs-np/compare/f8ce0c1030872d24dedb14bdfd3540467c1af694...3c26ad278dcad67483bfaac7a5d4d27a69ba627c) contains the signed noon audit. The [tree](../../graph/research-tree.html) retains 3,533 decisions through 3c26ad278dcad67483bfaac7a5d4d27a69ba627c, including the [noon result](#1200-utc--short-and-long-shots-on-one-path). This supervisor check concerns COINS alone.
+
+### What changes below a linear cap?
+
+Use the [issued two-pool experiment](j20-coins-pool-duration-cap.md) with hidden damping in $`[1,2]`$, efficiency in $`[1/2,3/4]`$, masses summing to one and bounded by $`n^{-1/2}`$. At each integer duration $`1\le t\le T`$ observe both counts of an adaptive bipartition on fresh independent responses. Estimate the size-weighted negative log mass law to Wasserstein-1 error 0.05 with success at least two thirds on every input.
+
+**Claim.** Fix $`K\ge1`$. Write $`D=n^3/T^2`$. There are positive constants $`A,M,a,c`$ depending only on $`K`$ such that for all sufficiently large $`n`$ and $`A\sqrt n\le T\le n`$, any such procedure with worst-case expected exposure at most $`KD`$ has a legal input where success and the following three bounds hold together with probability greater than $`1/4`$.
+
+```math
+ \sum_i t_i\le24KD,\qquad
+ \sum_{i:t_i\le M n/T}t_i\ge cn,\qquad
+ \sum_{i:t_i\ge aT}t_i\ge cD . \qquad (1)
+```
+
+Choose $`A`$ large enough that the two ranges are disjoint. For example at $`T=\lfloor n^{3/4}\rfloor`$, some successful paths need order $`n^{3/2}`$ exposure near the cap and at least order $`n`$ at lengths at most order $`n^{1/4}`$. The [total exposure](j20-supervisor-pool-tradeoff.md) remains $`\Theta(D)`$ for all $`3\le T\le n`$. We do not have a matching separate upper bound on short exposure throughout (1).
+
+### Direct comparison of the exact counts
+
+The noon proof used a binomial replacement for selected durations. Here we keep the count law exact at every duration. For a cell of size $`k\ge1`$ put $`\tau=t/n`$. Suppose $`b=c_0\tau\le p_i\le\min(C\tau,1/2)`$ with $`c_0\gt0`$. Use the [deletion polynomials](j20-coins-two-rate-exposure.md#a-weighted-difference-bound) with $`X=z-1`$,
+
+```math
+ P=\prod_{i=1}^k(1+p_iX),\qquad
+ F_S=X^{|S|}\prod_{i\notin S}(1+p_i X),\qquad
+ \|F\|_P^2=\sum_{j=0}^k\frac{([z^j]F)^2}{[z^j]P}.
+```
+
+For $`d=|S|\in\{1,2\}`$ we have
+
+```math
+ \|F_S\|_P^2\le\frac{4^d}{\binom kd[b(1-b)]^d}. \qquad (2)
+```
+
+Replacing the $`d`$ designated probabilities in the denominator by $`b`$ loses at most $`2^d`$ by pointwise comparison of each bit. For every remaining bit independently use a fresh coin of mean $`b`$ with probability $`(1-p_i)/(1-b)\ge1/2`$ and output one otherwise. Expand numerator and denominator over the same choices. The squared norm of the mixture is at most the mixture of squared norms by Cauchy–Schwarz. Conditional on $`m`$ fresh coins, remove the deterministic shift. The denominator is binomial of size $`m+d`$ and the numerator is $`X^d(1+bX)^m`$. Averaging the products of $`d`$ distinct centered scores $`(Y_i-b)/(b(1-b))`$ over all subsets gives its density. Orthogonality gives squared norm $`1/(\binom{m+d}d[b(1-b)]^d)`$. Since $`m`$ dominates $`\mathrm{Bin}(k-d,1/2)`$,
+
+```math
+ \mathbb E\binom{m+d}d^{-1}
+ \le d\int_0^1(1-u)^{d-1}((1+u)/2)^{k-d}\,du
+ \le 2^d/\binom kd .
+```
+
+This extends the common-coin calculation to heterogeneous cells, including $`k=d`$.
+
+Interpolate probabilities linearly between the two paired lists at the chosen duration, with parameter $`s\in[0,1]`$ and derivatives $`h_i`$. Only the endpoints need be physical. Write $`R=\max_i|h_i|`$ in the cell. With singletons abbreviated by their indices, $`F_i-F_1=(p_1-p_i)F_{\{1,i\}}`$ for $`i\ne1`$. Thus the count Fisher information satisfies
+
+```math
+ \|\partial_s P\|_P^2
+ =\left\|\left(\sum_i h_i\right) F_1+
+ \sum_{i\ne1}h_i(p_1-p_i)F_{\{1,i\}}\right\|_P^2
+ \le C\left(\frac{(\sum_i h_i)^2}{k\tau}+R^2\right). \qquad (3)
+```
+
+Indeed the second sum has norm at most $`CkR\tau/(k\tau)`$ by (2), and vanishes for a singleton. Empty cells cost zero. **Failure test.** At probabilities $`1/4,1/2`$ and direction $`(1,-1)`$, the mean derivative vanishes but the count derivative is $`X^2/4`$. Dropping the second term would give a false converse.
+
+### Two stopped comparisons
+
+Use the [same block populations and two couplings](#two-couplings-of-the-same-inputs) as at noon. Both target laws are fixed across permutations and their distance exceeds 0.1. Put $`\alpha=T/n`$, $`B=24K/\alpha^2`$, $`S_j=\sum_i\tau_i^j`$ and $`J=\sum_i1/(nt_i)`$. Always stop before $`S_1`$ would exceed $`B`$. Impose a second path ceiling $`\delta\in(0,1)`$ on $`S_3`$ when pairing by damping and on $`J`$ when pairing by the block parameter $`x`$. Each pair of stopped endpoint laws will have TV below $`1/64`$.
+
+For clarity, fix the interpolation parameter. Include the tape and uniform permutation for the comparison, keeping the latter hidden from the policy. A single crossing swap changes one probability in each cell by at most the population range $`\rho`$. By (2) with $`d=1`$ the conditional KL cost is at most $`C\rho^2(1/k+1/(n-k))/\tau`$ since the count difference is exactly a multiple of the deletion polynomial. Summing over $`k(n-k)`$ crossings costs $`Cn\rho^2/\tau`$. If there are no crossings the cost is zero.
+
+By the [swap identity](j20-supervisor-duration-swaps.md#selection-after-seeing-the-data), for any transcript-selected cell and centered vector of range at most one, the expected squared sum of its selected entries divided by cell size is $`O(1+L)`$ when $`\sum_i\rho_i^2/\tau_i\le L`$ pathwise. The same bound holds for a damping class of size comparable to $`n`$ using its own range and cell intersection, conditional on class positions and outside labels. In both cases chain-rule KL bounds the summed squared Hellinger distances. A path sum of such squared scores with nonnegative weights totaling at most $`W`$ has expectation $`O(W(1+L))`$ by [weighted selection](#1100-utc--exposure-near-the-shot-cap), drawing one index with probabilities given by weights divided by the deterministic ceiling $`W`$.
+
+**Match damping.** The [response decomposition (1)](j20-supervisor-pool-tradeoff.md#a-common-leading-response-and-two-kinds-of-fluctuations) writes the slopes as a within-class centered term of size $`O(\tau^2)`$, a globally centered class term of size $`O(\tau^3)`$ and a remainder $`O(\tau/n)`$. Throughout interpolation the within-class range is $`O(\tau^2)`$ and the full range is $`O(\tau)`$. Thus the two selection bounds use $`L=O(\delta)`$ and $`L=O(B)`$ respectively. In the first term of (3) the squared scores carry weights $`\tau^3`$ and $`\tau^5`$ after scaling each vector to unit range. For the two class intersections use Cauchy–Schwarz with factors $`\sqrt{k_g/k}`$, where $`k_g`$ counts members of class $`g`$ in the cell. The remainder costs $`O(\tau/n)`$ and the second term of (3) costs $`O(\tau^4)`$. Summing conditional information gives at most
+
+```math
+ C\big(\delta(1+\delta)+\alpha^2\delta(1+B)+B/n+\delta\big).
+```
+
+**Match the block parameter.** The slopes have size $`O(1/n)`$ and global mean $`O(\tau/n)`$. Here the coarse full range bound would lose a factor growing with $`B`$. In both worlds the [leading response](#two-couplings-of-the-same-inputs) is $`3t/(2H)+O(\tau^2+1/n)`$ with the same normalizer $`H`$. The interpolated range is therefore $`O(\tau^2+1/n)`$. The full exchange estimate uses
+
+```math
+ L\le C(S_3+J)\le C(\alpha^2 B+\delta)=C(24K+\delta).
+```
+
+After centering, the first term of (3) now weights squared scores by $`1/(n^2\tau)=1/(nt)`$. Its global mean contribution costs $`O(\tau/n)`$. The second term costs $`O(1/n^2)`$ per shot. Since at most $`nB`$ shots occur, the total information is at most $`C(\delta(1+24K+\delta)+B/n)`$.
+
+The full score is a sum of conditional scores of mean zero, so the expected conditional informations add, including adaptive masks and stopping. Pad with deterministic symbols. Given a tape and permutation, the finite tree has fixed support since all nontrivial probabilities are interior. Integrating the derivative of the joint law and using Cauchy–Schwarz bounds endpoint TV by $`\frac12\int_0^1\sqrt{I(s)}\,ds`$ with $`I`$ the joint information. Marginalizing gives the same bound on observed paths. Both information bounds are $`O((1+K)\delta+24Kn/T^2)`$. Choose $`\delta`$ small depending on $`K`$, then $`A`$ large, giving the stated TV bounds.
+
+### Combining the two tests
+
+Restrict the event of output in the first target ball to paths satisfying the total ceiling. The portion with $`S_3\le\delta`$ is measurable on untruncated leaves of the first test. The disjoint portion with $`S_3\gt\delta`$ and $`J\le\delta`$ is measurable on untruncated leaves of the second. Each restricted probability changes by at most $`1/64`$ between worlds. This uses equality of the **observed endpoint laws across pairings** for each world before stopping. The hidden joint laws need not agree. As [at noon](#getting-both-requirements-on-one-path), subtract these differences and the Markov tail $`1/24`$ from the original testing gap $`1/3`$. The first world gives probability greater than $`1/4`$ of success with $`S_1\le B`$, $`S_3\gt\delta`$ and $`J\gt\delta`$. Average over the permutation to get a fixed input.
+
+Choose $`a=\sqrt{\delta/(48K)}`$ and $`M=1/a`$. Shots shorter than $`aT`$ contribute at most $`a^2\alpha^2 B=\delta/2`$ to $`S_3`$. Shots longer than $`M n/T`$ contribute at most $`\alpha^2 B/M^2=\delta/2`$ to $`J`$. Since each shot contributes at most $`\alpha^2\tau`$ and $`\tau`$ respectively, (1) follows with $`c=\delta/2`$. Increase $`A`$ so that $`aA^2\gt M`$. At the square-root scale the two duration ranges can overlap and the remainder $`B/n`$ need not be small. This proof gives no separation there.
+
+### Checks and limits
+
+A separate exact calculation checked (2) on 990 single and 2,772 double deletions. A four-site adaptive tree with 499 terminal paths checks score addition at three interpolation values. It compares nine stopped laws on their retained leaves to the corresponding restrictions of the original tree. The toy probabilities exercise the statistical identities only. The [noon controls](#getting-both-requirements-on-one-path) cover the physical responses and block reorderings. Independent verification of the full argument and priority remain open.
+
+<details>
+<summary>Reproduce the exact count and stopping checks</summary>
+
+```python
+from fractions import Fraction as F
+from itertools import combinations_with_replacement, combinations
+from math import comb
+
+def product(factors):
+    p = [F(1)]
+    for x,y in factors:
+        p = [x*u+y*v for u,v in zip(p+[0],[0]+p)]
+    return p
+
+def diff(p,S):
+    return product([(-1,1) if i in S else (1-u,u)
+                    for i,u in enumerate(p)])
+
+def norm2(d,p):
+    return sum(x*x/y for x,y in zip(d,p))
+
+tests = [0,0]
+for k in range(1,9):
+    for p in combinations_with_replacement([F(1,32),F(1,8),F(1,2)],k):
+        P = diff(p,())
+        b = p[0]
+        for d in (1,2):
+            for S in combinations(range(k),d):
+                bound = 4**d/(comb(k,d)*(b*(1-b))**d)
+                assert norm2(diff(p,S),P) <= bound
+                tests[d-1] += 1
+a,b = F(1,4),F(1,2)
+assert [x-y for x,y in zip(diff([a,b],[0]),diff([a,b],[1]))] == [
+    b-a,2*(a-b),b-a]
+
+# Four labeled sites. Durations and pool sizes use the preceding counts.
+def tree(s,h=(),p=F(1),dp=F(0),info=F(0),limits=(999,999)):
+    t = 1+(len(h)+sum(x+y for x,y in h))%4
+    if len(h)==3 or (h and h[-1]==(0,0)):
+        return {h:(p,dp,info)}
+    u,v = limits
+    if t**3>u or 12//t>v:
+        return {}
+    k = 1+(t+sum(x for x,y in h))%3
+    def cell(I):
+        q = [F(t*(i+2),64)+s*F(t*(-1)**i,128) for i in I]
+        D = [diff(q,[j]) for j in range(len(q))]
+        dq = [sum(F(t*(-1)**i,128)*D[j][l] for j,i in enumerate(I))
+              for l in range(len(q)+1)]
+        P = diff(q,())
+        return list(zip(P,dq)),norm2(dq,P)
+    A,c = cell(range(k))
+    B,e = cell(range(k,4))
+    result = {}
+    for x,(r,dr) in enumerate(A):
+        for y,(z,dz) in enumerate(B):
+            result.update(tree(s,h+((x,y),),p*r*z,
+                dp*r*z+p*(dr*z+r*dz),info+c+e,(u-t**3,v-12//t)))
+    return result
+
+for s in (F(0),F(1,2),F(1)):
+    L = tree(s)
+    assert sum(p for p,d,i in L.values())==1
+    assert sum(d*d/p for p,d,i in L.values())==sum(p*i for p,d,i in L.values())
+    for caps in ((64,999),(999,20),(64,20)):
+        def keep(h):
+            t = [1+(j+sum(x+y for x,y in h[:j]))%4 for j in range(len(h))]
+            return sum(a**3 for a in t)<=caps[0] and sum(12//a for a in t)<=caps[1]
+        M = tree(s,limits=caps)
+        assert M == {h:o for h,o in L.items() if keep(h)}
+        assert 0 < len(M) < len(L)
+print(tests,len(L))
+```
+
+</details>
+
+### Comparison across the six investigations
+
+The [noon comparison](#bounds-across-the-program) stands outside COINS. No inference here changes the historical class obligations.
+
+* **Sequential realization · RANK.** [Rational two-state compilation](j20-check-compile.md) still gives $`O(\log^2 N)`$ width. [Separate cut fits](j20-check-born-tv.md) cannot ensure fixed scalar width. A general compatibility criterion remains open.
+* **Reusable information · TIMING, VALUE and COINS.** At failure $`1/m`$ and free instructions, [population median](j20-timing-median-round-composition.md) costs $`\Theta_R(L^{1+2/(2R-1)})`$ users at fixed batch count $`R`$, where $`L=\lceil\log_2 m\rceil`$. Linear users need and suffice with order $`\log L`$ batches. [Detection](j20-value-spin-streaming-panel.md) against uniform costs $`\Theta(n^{5/4})`$ words at square-root panel size even with immediate feedback. [Learning](j20-value-spin-panel-learning.md) costs $`\Theta(n^{9/2})`$ with panels selected before each word. Its immediate-feedback converse remains open. For COINS, (1) constrains the allocation within the matched total cost. The [cap-three schedule](j20-supervisor-short-cap.md) shows why the budget hypothesis matters.
+* **Geometry · MIX.** The [strict Gaussian thresholds](j20-check-spectral-profile-limit.md) give one, $`\exp(\Theta(r))`$ or $`\exp(\Theta(n))`$ quadratic components. The middle case includes polynomial and intermediate growth. Equality remains open.
+* **Residual decomposition · DEPEND.** At TV one eighth the [quartic rate](j20-depend-quartic-weak-pairs.md) is $`\Theta(n^{15/16})`$ bits under absolute row sums at most one quarter. [Vanishing spectral width](j20-check-quartic-spectral-pairs.md) allows a power saving. Unrestricted optimality remains open.
+* **Accessibility · MIX and DEPEND.** The [quarter-energy hint](j20-mix-profile-partial-hint.md) permits polynomial training from $`\Theta(nr)`$ words and [sampling](j20-check-profile-deployment.md) with $`O(r)`$ address bits. Efficient training without a hint remains open. The [quartic implementation](j20-depend-quartic-optimal-implementation.md) uses random rounded input.
+* **Identifiability · MIX and VALUE.** [Flat profiles](j20-mix-learn-profile.md) determine the matrix up to sign from the full law. [Matched observations](j20-check-matched.md) can conceal representation cost. [Composite testing](j20-check-spin-composite.md) blocks direct extension of the fair-null threshold.
+
+The [shared decoder transfer](j20-transfer.md) prices a single channel at one memory cut. The [general representation theorem](../../PROGRAM.md#general-representation-theorem) still needs a computable lower bound allowing a component to serve several levels. The two duration tests transfer no such lower bound.
+
+### Verification and publication at 13:00 UTC
+
+Board revision 2729 has no active leases across the six families, CHECK and SYNTH. The late TIMING, VALUE and COINS returns are included. Four unclaimed reservations are unavailable after cutoff. No new tickets, duplicate dispatches, transfers or later handoffs. Closeout remains with the designated final prompt.
+
+CHECK's [two-batch review](j20-check-median-batch-price.md) covers the fixed two-batch result. DEPEND adopted SYNTH's [pairwise list comparison](j20-synth-implicit-cover-prior.md). The [pool access comparison](j20-synth-pool-access-prior.md) supports COINS on the observation model. About one minute of local reuse checks identified the deletion norm and exchange argument. No new external search, staffing change or novelty judgment. The [rebuild receipt](../search-checkpoints/rebuilds/2026-12-21T130000Z.json) pins the Lean index.
+
+The key independent check for (1) is the full exchange cost along the interpolation matching $`x`$, especially when a policy chooses singleton cells after long observations. Losing its $`S_3+J`$ bound would reopen the extension below linear caps. The short-exposure upper bound remains a separate question.

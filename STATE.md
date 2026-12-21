@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 13:00 review
+
+The [13:00 UTC audit](metrics/information-dec20b/README.md#1300-utc--two-duration-ranges-under-a-growing-budget) reviewed through 3c26ad278. At caps $`T\ge A\sqrt n`$ through $`n`$ for sufficiently large fixed $`A`$, efficient two-pool calibration requires linear or greater exposure at lengths $`O(n/T)`$ and order $`n^3/T^2`$ exposure near the cap on the same successful paths with probability above one quarter on some input. Independent review remains open.
+
 ## December 21 UTC · 12:00 review
 
 The [12:00 UTC audit](metrics/information-dec20b/README.md#1200-utc--short-and-long-shots-on-one-path) reviewed through `f8ce0c103`. On a hard input, a successful two-pool procedure with linear expected exposure must sometimes use both bounded and linear durations on the same successful path. Each range costs linear exposure there. Independent review is open.

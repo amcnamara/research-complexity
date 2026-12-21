@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 13:00 review
+
+The [13:00 UTC audit](metrics/information-dec20b/README.md#1300-utc--two-duration-ranges-under-a-growing-budget) leaves the COINS exchange estimate under adaptive masks for independent review. Test the range bound along the interpolation matching the block parameter. The minimum short exposure at optimal total cost below linear caps remains open. Admissions are closed.
+
 ## December 21 UTC · 12:00 review
 
 The [12:00 UTC audit](metrics/information-dec20b/README.md#1200-utc--short-and-long-shots-on-one-path) leaves a specific independent check for COINS. Test the exact count exchange on adaptive masks and the restriction to untruncated leaves under two different couplings. The uniform cap comparison remains separate. Admissions are closed.
