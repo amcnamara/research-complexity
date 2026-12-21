@@ -46,55 +46,7 @@ The first inequality uses $`\ln u\le u-1`$. Sum over cells and use the chain rul
 
 ## Two positive arrays
 
-Simplify the [three-node construction (4)](j20-coins-two-rate-exposure.md) to two nodes because (2) allows a larger mean error. Put $`N=\lfloor n/16\rfloor`$. For node $x$ and damping # Linear exposure is necessary with two adaptive pools
-
-Supervisor · 03:00 UTC audit · December 21 · hand proof after the reviewed pin. The [two-pool construction](j20-coins-two-pool-exposure.md) at `87712d4cc` supplies the upper bound. This note supplies a converse. Independent review and priority are open.
-
-## Claim
-
-Use [the dephased experiment (1)](j20-coins-two-rate-exposure.md) with hidden damping assignments in $`\{1,2\}`$, $n$ fixed transmissions of sum one and maximum $`n^{-1/2}`$, and fresh independent shots. Before each shot choose an integer duration $`1\le t\le n`$ and any partition into $g$ nonempty cells, then see every cell count. Allow independent coins, adaptive histories, repeated masks and early stopping. To estimate the law putting mass $`p_i`$ at $`-\ln p_i`$ for each positive site to Wasserstein-1 error $`0.05`$ with success at least $`2/3`$ uniformly requires a worst-path budget
-
-```math
- B=\sup_{\text{paths}}\sum_{\text{shots}} gt=\Omega(n). \qquad (1)
-```
-
-In particular the **two-pool duration cost is exactly linear in order**. With one total the stronger cubic lower in `041c7ae21` concerns a different instrument. The general inequality (1) need not be sharp for other cell counts. Site labels persist but the apparatus never supplies the rate vector.
-
-## Comparison before choosing a mask
-
-Consider two arrays with shot probabilities $`q_i(t)`$ on each side, possibly unrelated across sites. Assume for absolute positive constants that at every permitted duration
-
-```math
- c t/n\le q_i(t)\le C t/n,\qquad
- \left|\sum_i q_i^{(0)}(t)-\sum_i q_i^{(1)}(t)\right|\le C t/n . \qquad (2)
-```
-
-Randomly permute all site parameters once, uniformly, and keep this assignment throughout. For either input replace the count in each cell by an independent Poisson variable with its actual conditional mean. The cost in TV is $`O(B/n)`$ by summing the one-cell error $`O(\max_i q_i(t))`$ along matched histories. Extend any protocol to impossible observations by stopping and enforce its budget on all histories.
-
-Here is a short proof of the needed [Poisson approximation bound](https://doi.org/10.1017/S0305004100061806) up to constants. Write $W$ for the Bernoulli sum, $`\lambda`$ for its positive mean, $Z$ for a Poisson variable of that mean, and $h$ for an indicator. Solve $`\lambda f(k+1)-kf(k)=h(k)-\mathbb E h(Z)`$ from $`f(0)=0`$. Multiplying by the Poisson masses and summing below $k$ gives, for $`k\ge1`$,
-
-```math
- \lambda\Pr(Z=k-1)|f(k)|\le\min\{\Pr(Z\lt k),\Pr(Z\ge k)\}.
-```
-
-Both $`\mathbb E[(\lambda-Z)\mathbf1_{Z\lt k}]`$ and $`\mathbb E[(Z-\lambda)\mathbf1_{Z\ge k}]`$ equal $`\lambda\Pr(Z=k-1)`$. Use the first when $`k\le\lambda`$ and the second otherwise. Thus $`|k-\lambda||f(k)|\le1`$, and the recursion gives $`|\Delta f(k)|\le2/\lambda`$. Removing indicator $i$ to form $`W_i`$, the expectation of the left side of the recursion at $W$ equals $`\sum_i q_i^2\,\mathbb E\Delta f(W_i+1)`$. This proves the asserted cell bound.
-
-Now compare both Poisson experiments to the same reference. Include the permutation and tape in each joint experiment, hiding the permutation from the policy. In the reference use mean $`k\bar q_0(t)`$ in every cell of size $k$, where the bar is the full array average. **Take KL from this reference to the permuted experiment.** Only under the reference does the mask selected by a given history remain independent of the permutation. Do not charge an average against uniform permutations after conditioning on an actual data history.
-
-For a fixed cell let $Y$ be its permuted mean in the comparison experiment and $`a=k\bar q_0(t)`$. The population variance $v$ uses denominator $n$. Sampling without replacement gives variance $`k(n-k)v/(n-1)`$ since two distinct draws have covariance $`-v/(n-1)`$. The mean mismatch is at most $`Ckt/n^2`$. Consequently
-
-```math
- \mathbb E D(\mathrm{Pois}(a)\Vert\mathrm{Pois}(Y))
- \le\mathbb E\frac{(Y-a)^2}{Y}
- \le\frac{n}{ckt}\left(k C^2 t^2/n^2+C^2 k^2t^2/n^4\right)
- =O(t/n). \qquad (3)
-```
-
-The first inequality uses $`\ln u\le u-1`$. Sum over cells and use the chain rule with the permutation fixed inside the conditional divergence, then average under the reference. The joint KL is $`O(B/n)`$ on either side. Discard the permutation and use Pinsker and the Poisson replacements. The two real transcript laws have TV at most $`C'(\sqrt{B/n}+B/n)`$. This argument requires no assumption of independence between the masks at different times.
-
-## Two positive arrays
-
-Simplify the [three-node construction (4)](j20-coins-two-rate-exposure.md) to two nodes because (2) allows a larger mean error. Put $`N=\lfloor n/16\rfloor`$. For node $x$ and damping \gamma`$ choose
+Simplify the [three-node construction (4)](j20-coins-two-rate-exposure.md) to two nodes because (2) allows a larger mean error. Put $`N=\lfloor n/16\rfloor`$. For node $x$ and damping $`\gamma`$ choose
 ```math
  r=x/n,\qquad p=\sin^2(\sqrt{r(\gamma-r)}/2).
 ```

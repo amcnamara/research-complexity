@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 03:00 review
+
+The [03:00 UTC audit](metrics/information-dec20b/README.md#0300-utc--when-two-pools-suffice) matches the [two-pool construction](metrics/information-dec20b/j20-coins-two-pool-exposure.md) with an [adaptive lower bound](metrics/information-dec20b/j20-supervisor-pool-bound.md). Fixed-accuracy exposure falls from cubic to linear when the same sites can be grouped across fresh shots. The general representation theorem remains open.
+
 ## December 21 UTC · 02:00 review
 
 The [02:00 UTC audit](metrics/information-dec20b/README.md#0200-utc--what-a-fixed-measurement-can-certify) reviewed through `35bd4e400add7afcfa35344d1e22a03919b74a88`. Fixed Pauli records reveal superpolynomial emitter dimension at bounded prefix operator rank. The [supervisor verification and extension](metrics/information-dec20b/j20-supervisor-fixed-readout.md) covers arbitrary rival inputs. The extension awaits review. [Dense weak cubics](metrics/information-dec20b/j20-check-dense-background.md) have a matched address cost with linear total background strength. The general theorem and class obligations remain open.

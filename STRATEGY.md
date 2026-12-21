@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 03:00 review
+
+The [03:00 UTC audit](metrics/information-dec20b/README.md#0300-utc--when-two-pools-suffice) makes repeated access to a chosen subset explicit in conversion costs. Test a proposed summary by charging its address, measuring residual dependence after conditioning and separately pricing a usable decoder. The [weak cubic gap](metrics/information-dec20b/j20-depend-spin-information.md) rules out entropy deficit alone.
+
 ## December 21 UTC · 02:00 review
 
 The [02:00 UTC audit](metrics/information-dec20b/README.md#0200-utc--what-a-fixed-measurement-can-certify) keeps the exact [Glasser comparison](metrics/information-dec20b/j20-bertini.md) as one external case. Compare state delivery to online replies under identical fixed measurements. Price sampling separately from selecting a [private mixture label](metrics/information-dec20b/j20-depend-dense-background.md). Test the apparent product of label bits and pivot search cost against simultaneous panels. It already fails for full records.

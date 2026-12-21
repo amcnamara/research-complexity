@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 03:00 review
+
+The [03:00 UTC audit](metrics/information-dec20b/README.md#0300-utc--when-two-pools-suffice) identifies two [strict spectral thresholds](metrics/information-dec20b/j20-mix-spectral-profile-limit.md). Test efficient label generation and conditional sampling together. Keep the equality cases open. In the [quartic comparison](metrics/information-dec20b/j20-depend-quartic-address.md), test whether weak pair interactions can improve on product labels.
+
 ## December 21 UTC · 02:00 review
 
 The [02:00 UTC audit](metrics/information-dec20b/README.md#0200-utc--what-a-fixed-measurement-can-certify) isolates a boundary between commuting readout and [informationally complete measurements](metrics/information-dec20b/j20-supervisor-fixed-readout.md). Incomplete noncommuting measurements remain open. Challenge [common quadratic scores](metrics/information-dec20b/j20-depend-nonregular-code.md) across replica sectors and [rare coupled events](metrics/information-dec20b/j20-mix-parabola-threshold.md). Separate pilot instruction cost from reply cost in [private threshold estimation](metrics/information-dec20b/j20-timing-threshold-advice-floor.md).
