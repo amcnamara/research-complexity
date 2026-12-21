@@ -45,6 +45,23 @@ theorem transfer {ι : Type} [Fintype ι] (a b : ι → ℝ)
   exact sum_le_sum_of_subset_of_nonneg (subset_univ s)
     (fun i _ _ => div_nonneg (sq_nonneg _) (h i).le)
 
+theorem restrictedAffinity {ι : Type} [Fintype ι] (a b k : ι → ℝ)
+    (c : ℝ) (hk : ∀ i, 0 ≤ k i) (hc : ∀ i, k i ≤ c)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 ≤ b i)
+    (hp : ∑ i, a i ^ 2 = 1) :
+    (∑ i, k i * (a i * b i)) ^ 2 ≤ c ^ 2 * ∑ i, b i ^ 2 := by
+  have hz : 0 ≤ ∑ i, k i * (a i * b i) := sum_nonneg fun i _ =>
+    mul_nonneg (hk i) (mul_nonneg (ha i) (hb i))
+  have hu : ∑ i, k i * (a i * b i) ≤ c * ∑ i, a i * b i := by
+    rw [mul_sum]
+    exact sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (hc i) (mul_nonneg (ha i) (hb i))
+  apply (pow_le_pow_left₀ hz hu 2).trans
+  rw [mul_pow]
+  have ht := sum_mul_sq_le_sq_mul_sq univ a b
+  rw [hp, one_mul] at ht
+  exact mul_le_mul_of_nonneg_left ht (sq_nonneg _)
+
+#print axioms restrictedAffinity
 #print axioms wideWindow
 #print axioms fitting
 #print axioms varianceShift

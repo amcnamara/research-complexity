@@ -83,7 +83,40 @@ def check_walsh():
     return checks, high
 
 
+def contractions():
+    # Arbitrary weights depend on the whole tensor. Each fixed record retains
+    # only its contractions even if scores are squared before normalization.
+    rng = Random(894334)
+    bits = list(product([-1, 1], repeat=2))
+    g = {idx: rng.randint(-7, 7) for idx in product(range(2), repeat=4)}
+    count = 0
+    laws = []
+    for s, t in product(bits, repeat=2):
+        c = {(i, j): sum(g[i, j, p, q] * s[p] * t[q]
+                         for p, q in product(range(2), repeat=2))
+             for i, j in product(range(2), repeat=2)}
+        weights = []
+        for x, y in product(bits, repeat=2):
+            direct = sum(v*(x[i]*s[p])*(y[j]*t[q]) for (i, j, p, q), v in g.items())
+            reduced = sum(v*x[i]*y[j] for (i, j), v in c.items())
+            assert direct == reduced
+            weights.append(1 + reduced**2)
+            count += 1
+        laws.append([F(w, sum(weights)) for w in weights])
+    from math import sqrt
+    raw = [abs(t) for t in g.values()]
+    mix = [F(t, sum(raw)) for t in raw]
+    law = [sum(w*q for w, q in zip(mix, col)) for col in zip(*laws)]
+    assert sum(law) == 1
+    affinity = lambda a, b: sum(sqrt(u*v) for u, v in zip(a, b))
+    for p in laws:
+        assert affinity(p, law) <= sum(sqrt(w)*affinity(p, q)
+                                        for w, q in zip(mix, laws)) + 1e-12
+    return count
+
+
 if __name__ == "__main__":
     print("hidden sums and sums with hidden edges", *compare_hidden())
     print("three-draw events and tail examples", *check_ratio())
     print("Walsh coefficients and cases with high input terms", *check_walsh())
+    print("fixed record contractions", contractions())

@@ -127,11 +127,60 @@ On the other hand $`\chi_S\chi_T=\chi_{S\triangle T}`$, so each nonzero output t
 
 A marginal over hidden states takes a logarithm of a sum of exponentials. Neither sparse Fourier support of deterministic encodings nor truncation of the log score with small TV cost follows from that operation.
 
+## A barrier for latent variables that select linear measurements
+
+Here is a different test for constructions which keep a small random record and use deterministic copies of visible signs. Unlike (6) it puts **no degree bound** on the conditional visible log score. It limits what that score can see of the disorder.
+
+Before the disorder draw, specify $`J=\exp(o(n))`$ candidate rules. Each may observe at most $`\lfloor d/20\rfloor`$ exact real linear measurements of $G$, then return **any** visible probability law $`Q_j`$ based on its transcript. The direction of each measurement can depend on earlier answers of that rule. Use measurable rules. Independent design coins can be fixed first and counted in the success probability. Sampling from each returned law can use unlimited fresh randomness. A coordinator sees all of $G$ and chooses arbitrary mixture weights $`\lambda_j`$ after the individual fits. Each branch uses its own observations, with any observations shared across branches counted at every receiving branch. One can instead grant every branch the whole disorder **outside** a fixed tripartite block $`I\times J_0\times K`$ of disjoint sets of equal size $`m=\lfloor n/3\rfloor`$ and charge only $`\lfloor m^3/20\rfloor`$ linear measurements inside that block.
+
+In either case, with probability tending to one, simultaneously for all choices of the mixture weights,
+
+```math
+ 1-\mathrm{TV}\left(P_G,\sum_j\lambda_j Q_j\right)  \le \exp(-c_\beta n),\qquad c_\beta\gt 0 .\qquad (7)
+```
+
+In particular a rule for fitting a single law to fixed nontrivial TV needs order $`n^3`$ linear measurements, even with adaptive directions. Reading every coefficient suffices. The resource here is exact measurements before returning a probability law. This does not price a new randomized interrogation of $G$ on each sample.
+
+**Proof.** Let $`D=d`$ or $`m^3`$ be the size of the unrevealed block before the measurements. Write $`u(x)`$ for the restriction of $`\phi(x)`$ to it. For every orthogonal projection $`\Pi`$ of rank at least $`19D/20`$ there,
+
+```math
+ P_G\{\|\Pi u(x)\|\lt \sqrt D/10\}\le e^{-0.0006n}  \qquad (8)
+```
+
+on the **same** typical event used in (5). For the second case, orthogonality and the rank bound give uniform mass at least one half at norm at least $`9\sqrt D/10`$. Changing $s$ bits changes squared distance between feature rows by at most $`4 s m^2`$ in the sense that $`\|u(x)-u(y)\|^2\le4s m^2`$. So high and low sets are separated by at least $`0.16m\ge n/20`$ flips eventually. Distance to the high set has mean at most $`n/100`$ eventually by bounded differences and mass one half at zero. Its upper tail gives uniform mass at most $`e^{-0.0032n}`$ on the low set. The typical second moment comparison $`P_G(E)\le e^{n/1000}\sqrt{U(E)}`$ from `fafcbf478` yields (8). This is uniform even over random final projections.
+
+For a single rule, condition on its transcript $`\mathcal F`$, including any free exterior. The residual disorder is a standard Gaussian on the orthogonal complement of the measurement span. Indeed, conditional on each history subtract the known part of the next direction. Either the remaining direction vanishes or one Gaussian coordinate is revealed independently of the other remaining coordinates in the resulting frame. Induct, padding by zero directions. This is the same Gaussian conditioning used for a [scalar adaptive menu](j20-coins-adaptive-menu.md) at `941e38525`. Write $`\Pi`$ for the residual projection. Before conditioning on any typical event the conditional variance of $`H_G(x)`$ is
+
+```math
+ V_x=(\beta/n)^2\|\Pi u(x)\|^2 .
+```
+
+Use unnormalized masses $`B_x=2^{-n}\exp(H_G(x)-v/2)`$. Their sum converges in probability to one by the proof of (4). By the conditional Gaussian exponential moment,
+
+```math
+ \mathbb E[\sqrt{B_x}\mid\mathcal F]
+ =e^{-V_x/8}\sqrt{\mathbb E[B_x\mid\mathcal F]} .  \qquad (9)
+```
+
+On the transcript-measurable set of words outside the low set in (8), $`V_x\ge\gamma=(\beta/n)^2 D/100=\Omega_\beta(n)`$. Sum (9) against $`\sqrt{Q_j(x)}`$ there. By Cauchy–Schwarz on words and then Jensen on transcripts, the resulting unconditional expected restricted affinity is at most $`e^{-\gamma/8}`$, since $`\sum_x\mathbb E B_x=1`$. Markov and a union bound give at most $`e^{-\gamma/16}`$ per branch simultaneously, with failure probability at most $`J e^{-\gamma/16}`$. Now restrict to typical disorder and $`\sum_x B_x\ge1/2`$. Renormalizing costs at most a factor $`\sqrt2`$. The omitted affinity costs at most $`e^{-0.0003n}`$ per branch by (8) and Cauchy–Schwarz. The mixture affinity is at most $`\sum_j\sqrt{\lambda_j}`$ times the largest branch affinity, hence at most $`\sqrt J`$ times it. Overlap is bounded by affinity, proving (7). In particular the proof allows correlations between different transcripts and does not treat the coordinator's weights as Gaussian observations.
+
+### A concrete attempted saving and its failure
+
+Arrange $K$ in a rectangle padded with zeros, with both sides at most $`a=\lceil\sqrt m\rceil`$. Denote a site there by $`(p,q)`$. Consider guessing a record of $r$ pairs of sign vectors $`(s^b,t^b)`$ of length $a$. Attach copies of $`x_i s_p^b`$ and $`x_j t_q^b`$ to sites $`i\in I,j\in J_0`$. With these products fixed correctly, summing the pair scores
+
+```math
+ \sum_{b,i,j,p,q}G_{ij,(p,q)}(x_i s_p^b)(x_j t_q^b)  =  \sum_{b,i,j}x_i x_j C_{bij},\quad  C_{bij}=\sum_{p,q} G_{ij,(p,q)}s_p^b t_q^b
+```
+
+uses $`O(r n^{3/2})`$ copies. Padding entries of $G$ here are zero. This includes very dense hidden edges. Even granting exact copies for free, any construction whose conditional visible law given the record uses only the exterior and these contractions fails at $`r=o(\sqrt n)`$. There are at most $`2^{2ar}=\exp(o(n))`$ records and $`r m^2=o(m^3)`$ measurements per record. The branch law can use arbitrary further processing of those measurements, including a new partition function or additional latent variables. The distribution of the record can depend on the full tensor. For a purely quadratic branch the [earlier pairwise mixture bound](j20-depend-random-three-spin.md) at `4ca5a0418` already rules out this saving. Equation (7) also rules it out for arbitrary conditional scores with this measurement restriction. Any approximation to such a mixture within $`o(1)`$ TV still has TV tending to one.
+
+An unrestricted joint quadratic model can choose weights by inspecting the entire disorder. A direction chosen after inspecting the entire tensor can itself carry the missing information. Also, a sum over all hidden configurations can have exponentially many distinct records even at linear width. Neither premise of (7) follows from a subquadratic hidden count. The unrestricted question remains open.
+
 ## Current decision and checks
 
-The number of trainable edges rules out narrow sparse hidden graphs even with arbitrary summation. The deterministic lift argument separately excludes a polynomial saving by sparse parity features when the visible score remains cubic. There is a gap between $`n^{3/2-o(1)}`$ and $`O(n^2)`$ for unrestricted hidden couplings. An upper construction must account for the full partition sum. The geometric transfer needed for the second lower bound is missing when higher order visible terms can be large. These are representation statements. They give no efficient fitting, simulation or inference routine.
+The number of trainable edges rules out narrow sparse hidden graphs even with arbitrary summation. The deterministic lift argument separately excludes a polynomial saving by sparse parity features when the visible score remains cubic. There is a gap between $`n^{3/2-o(1)}`$ and $`O(n^2)`$ for unrestricted hidden couplings. An upper construction must account for the full partition sum. The geometric transfer needed for the second lower bound is missing when higher order visible terms can be large. Reopen for a normalized subquadratic construction outside (6)–(7), or a reduction of unrestricted hidden graphs to one of the obstructed families with TV loss tending to zero. These are representation statements. They give no efficient fitting, simulation or inference routine.
 
-[Python](j20-depend-spin-hidden-couplings.py) checks 128 direct sums against hidden elimination, including 112 with hidden edges, 65536 three-draw events for the second moment bound and 1254 cubic coefficients of quadratic scores in parity features. [Lean](j20-depend-spin-hidden-couplings.lean) at trust zero checks the window and fitting arithmetic, variance shift, finite partition identity and likelihood transfer with standard axioms. The Gaussian asymptotics, VC reasoning and external theorem applications are hand proofs. Independent review and priority open.
+[Python](j20-depend-spin-hidden-couplings.py) checks 128 direct sums against hidden elimination, including 112 with hidden edges, 65536 three-draw events for the second moment bound, 1254 cubic coefficients of quadratic scores in parity features and 256 fixed-record contractions with a mixture affinity test. [Lean](j20-depend-spin-hidden-couplings.lean) at trust zero checks the window and fitting arithmetic, variance shift, finite partition identity, likelihood transfer and restricted affinity inequality with standard axioms. The Gaussian asymptotics, VC reasoning and external theorem applications are hand proofs. Independent review and priority open.
 
 From the repository root with `MATHLIB` pointing to a built Mathlib v4.19.0 checkout.
 
