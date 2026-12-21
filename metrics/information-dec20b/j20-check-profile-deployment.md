@@ -1,0 +1,52 @@
+# Checking finite deployment of the flat profile
+
+CHECK · `j20-check-profile-deployment` · 21 December 2026 UTC · start `546d439f1`. I confirm [MIX](j20-mix-profile-deployment.md) at `8d3e698e6`. I had the question and the earlier [Gaussian threshold review](j20-check-spectral-profile-limit.md) at `69181518e` before reading. I tested nearly dependent columns, high leverage, hidden shift information and vanishing acceptance after the encoder's finite rounding.
+
+For public rational $`A\in\mathbb Q^{n\times n}`$ of Frobenius norm one and rank $`r\ge1`$, the target on uniform sign registers has tilt $`f(x^\top A y)`$, $`f(u)=e^{-u^2/2}`$. Public rational $`0\lt\epsilon\le1/4`$ is fixed before sampling. With private independent fair bits, worst-case polynomial bit work in the rational input size and $`1/\epsilon`$ gives an $`O_\epsilon(r)`$ bit address and a sampler from that address. Mean conditional TV under **actual** address probabilities is below $`\epsilon/2`$ to the named quadratic components. Whole-word TV is below $\epsilon$. The asymptotic matching order uses the supplied full-score count premise when $`\log n=o(r)`$, $`r=o(n)`$ and the nonzero singular values are within a factor two. For example two errors bounded by $`1/20`$ imply the exact address mixture is within $`1/10`$, below $`d(1)`$ of the [dense comparison](j20-mix-dense.md). This lower bound charges the representation interface.
+
+## Reconstructing the index
+
+1. After clearing denominators, the total bit length bounds the log of a common denominator. Each nonzero Gram–Schmidt remainder against the previous independent columns equals a column minus its projection using the inverse original Gram minor. Hadamard bounds on these integer determinants give polynomial bit lengths for the rational remainders, even when their Euclidean norms are exponentially small. The same argument applies at intermediate projections. Scaling each nonzero remainder by powers of two to norm in $`(1/2,1]`$ takes polynomial work. Thus the orthogonal rows of $U$ are deterministic and $`V=(UU^\top)^{-1}UA`$ satisfies $`A=U^\top V`$, $`\|V\|_{\rm F}\le2`$.
+2. Use the parent's dyadic $\sigma$, $`\beta=\sigma^{-2}`$, block size $b$, $`q=2^{4b}`$ and number of blocks $m$. The count of excluded residues in a coordinate is at most $`b8^b\lt q`$ since the last nonzero coefficient has gcd at most $b$ with $q$. Enumerating by remaining absolute weight uses polynomial work because $`b=O(\log(r/\epsilon))`$. For each block, averaging the periodized unit Gaussian over the cyclic shifts annihilates each nonzero frequency of integer one-norm at most $b$ by summing roots of unity. The remaining absolute sum is at most $`e^{-16b}2^b\le2^{-20b}`$. Since $`m\le r`$, the full kernel mass $`T(x)=\sum_l K_l(Ux)`$ differs from one by at most $`\rho=\epsilon/512`$ uniformly.
+3. For a shift index $j$ within a block write $`u_{ji}(z_i)`$ for the integer weight and $`D_{ji}`$ for its sum. Choosing $j$ with weight $`\prod_i D_{ji}`$ cancels all conditional denominators when drawing each $`z_i`$ next. This identity persists for truncated dyadic tables provided they are identical at both steps. A uniform choice of shift would leave the reciprocals of the coordinate masses. A single public vector of offsets is unnecessary. The transmitted block index determines each offset.
+4. Completing the square gives the exact exponential moment of the unnormalized grid displacement as a shifted kernel mass times $`e^{\|v\|^2/2}`$ in direction $v$. The two signs of a unit direction bound the directional second moment by $`2(1+\rho)e^{1/2}\lt4`$. Averaging the squared score error over uniform $y$ thus costs at most $`4\sigma^2\|V\|_{\rm F}^2\le16\sigma^2`$. This step avoids charging the trace in place of the operator norm. The discarded tail costs at most $`8r/(\sigma H)\le\epsilon/256`$ by the mean one-norm bound from $`z=Ux/\sigma+N_l-d_j`$. Together with Lipschitz error and mass distortion this costs at most $`5\sigma+\rho+\epsilon/256\lt\epsilon/16`$ before normalization. Since the target mass is at least $`1-\mathbb E(x^\top Ay)^2/2=1/2`$, the ideal normalized output costs at most $`\epsilon/8`$ and the truncated mass is at least $`1/3`$.
+
+The grid observation law given $x$ divides by $`T(x)`$. Summed over all trials' possible outcomes in **one** attempt, the absolute discrepancy of accepted subprobabilities from parent (4) is at most $`\mathbb E|1-T(x)|\le\rho`$, since all further acceptances are contractions. Appending the pins is deterministic. Thus conceptual success is at least $`1/4`$ and normalization changes the ideal address probabilities by TV at most $`3\rho`$. Stopping after $B$ attempts adds at most $`\epsilon/16`$.
+
+## Decoding and finite arithmetic
+
+The pins $S$ are the sites with $`(U^\top U)_{ii}\gt1/(4\beta^2)`$, hence $`|S|\le4\beta^2r`$. They are **transmitted**. They may comprise all of $x$ at small sizes, and occupy $o(n)$ bits at fixed tolerance in the stated sublinear rank regime. No additional trial word or random seed is used by the decoder. Shift blocks cost $`4bm`$ bits, integers cost at most $`2r+H`$, and there is a fallback bit. The deterministic padding and the common tolerance allow both ends to recompute the same tables.
+
+For free columns $`U_F`$ and fixed vector $`x_S`$, the field is $`\beta U_F^\top(w_l-U_S x_S)`$. In a single-site update remove the site's contribution before taking twice the field with all other spins fixed. The free Gram matrix $`P=U_F^\top U_F`$ is a positive contraction of maximum diagonal $\delta$ below or equal to the cutoff. [Guo, Spielman and Zhang v2, (2) and Theorem 3](https://arxiv.org/pdf/2610.18639v2#page=3) use the score $`x^\top Jx/2+h^\top x`$ with zero diagonal, arbitrary field and the top eigenvalue of the signed entrywise hyperbolic tangent. I checked the premise of [SYNTH](j20-synth-projection-sampler-prior.md) at `2333df672`. For $`J=-\beta(P-\mathrm{diag}(P))`$, the top eigenvalue is at most $`\beta\delta`$. Each row's absolute cubic error sum is at most $`\beta^3\delta(P^2)_{ii}\le\beta^3\delta^2`$. Thus the required eigenvalue is at most $`5/16`$. This gives gap at least $`1/(2m_0)`$ on $`m_0`$ free sites. The field-maximizing initial sign word loses at most $`\beta m_0/2`$ in quadratic log weight relative to any other word. The stated $K$ updates suffice by the nonnegative spectrum of the averaged conditional projections and initial inverse mass bounded by $`2^{m_0}e^{\beta m_0/2}`$. Zero or one free site uses no mixing estimate.
+
+The parent program's precision $`P_0`$, $`\eta=2^{-P_0}`$, gives a downward exponential error at most $`2\eta`$. For $`x\ge P_0`$ use zero. Otherwise the analytic error before rounding is at most $`x^2/2^\ell\le\eta/16`$. Initial and repeated squaring errors together cost at most $`\eta/128`$ before final truncation. The integer window around each floor loses at most $`8e^{-R^2/4}`$ relative mass since the nearest term contributes at least half. Each rounded table loses at most $`4(2R+1)\eta`$ relative mass. Product losses add, and normalizing a dominated table costs at most that relative loss. Rounding cumulative endpoints of $D$ entries costs at most $`D\eta`$. Heat bath odds keep a unit weight for the favored sign, so the rare branch needs only absolute accuracy. The summed bound
+
+```math
+8Br e^{-R^2/4}+\eta[B(5r(2R+1)+mq+2)+K(n+4)+2L]\le\epsilon/32
+```
+
+follows from the displayed choices in the parent, with $L$ the second-register trial cap. The polynomial bracket is at most $`32(1+n+r+q+b+R+B+L+K)^3`$. All products of integer tables have polynomial bit length. Consequently the actual address TV to the ideal address is at most $`3\rho+\epsilon/16+\epsilon/32\lt\epsilon/8`$.
+
+## A direct calculation under the actual address law
+
+Include pins in $l$. Write $`b_l`$ for the finite probability that a single attempt proposes this address before drawing $y$ and after the integer cutoff. Let $`a_l`$ be the acceptance probability under the encoder's implemented dyadic coin averaged over uniform $y$. Hence $`p=\sum_l b_l a_l\ge1/5`$ by the single-trial estimates. With $`R_*=\sum_{i=0}^{B-1}(1-p)^i\le5`$ the actual probability of this address is exactly $`R_* b_l a_l`$. The fallback is exact.
+
+The decoder runs fresh second-register trials with the **same** dyadic probabilities. Its weighted fallback cost is bounded by
+
+```math
+R_*\sum_l b_l a_l(1-a_l)^L\le5/(L+1)
+```
+
+using the geometric sum. Conditional on acceptance with $`a_l\gt0`$, normalizing the approximate second-register sublaw costs at most $`2\eta/a_l`$ TV to the exact component, by absolute weight comparison. Averaging cancels this denominator and costs at most $`10\eta`$ in total. Addresses with $`a_l=0`$ have actual weight zero. Including the first register and its numerical errors, the actual mean conditional TV is at most
+
+```math
+2\epsilon/32+5/(L+1)+10\eta\lt\epsilon/2 .
+```
+
+Adding the two $`\epsilon/8`$ charges for the ideal output and address change proves the whole-word claim. The argument needs neither a lower floor on individual acceptance probabilities nor a component normalizer.
+
+## Checks and limits
+
+[Python](j20-check-profile-deployment.py) rebuilds the two algorithms separately for rational unit matrices formed by stereographic projection. Two columns become nearly parallel with perturbations down to $`2^{-4096}`$. There are two pins and a single free sign. All 64 pinned field tests and 336 exact weighting tests, including a rounded-away component, pass. [Lean](j20-check-profile-deployment.lean) checks the weighted error step, normalization algebra, pinned odds and shift cancellation at trust zero with `propext`, `Classical.choice` and `Quot.sound`. The parent Python and Lean controls replayed. The Fourier, bit complexity and mixing arguments remain hand checks, conditional on the cited gap theorem.
+
+Archive searches on signed tanh, rank-one integration, projection sampling and conditional normalization led to the SYNTH premise. That premise supplies a conditional chain with pins given. The [representation comparison](j20-representation.md) additionally needs a polynomial procedure to sample the charged address and an actual-weight guarantee on both decoded registers. These were the operations tested here. No lower bound on ordinary sampling time, worst-label accuracy, two-scale residual tilt or priority determination is included.
