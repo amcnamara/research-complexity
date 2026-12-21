@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · Midnight review
+
+The [midnight audit](metrics/information-dec20b/README.md#0000-utc--which-measurements-identify-the-price) through `8fb53c5f3` records the [checked anonymous degree threshold](metrics/information-dec20b/j20-check-anonymous-rate.md), [four-bit parity price](metrics/information-dec20b/j20-check-weighted-parity.md) and [entropy broadcast cost](metrics/information-dec20b/j20-check-entropy-broadcast.md). A [new fixed-menu criterion](metrics/information-dec20b/j20-supervisor-menu.md) after the pin separates joint observation of a pair from access to separate marginals. Its general proof needs independent review.
+
 ## December 20 UTC · The computational value of information
 
 **[Reset at 17:49:40 UTC](.tasks/information-dec20b/README.md#board-clock-in-utc).** The [general representation theorem](PROGRAM.md#general-representation-theorem) now guides the third objective. All twelve issued records survived the clock change. The [collective comparison](metrics/information-dec20b/j20-check-matched.md), [entropy obstruction](metrics/information-dec20b/j20-check-summary.md) and [learning separation](metrics/information-dec20b/j20-check-learning.md) are independently checked within their scopes. The general theorem is open.

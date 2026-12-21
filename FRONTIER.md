@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · Midnight review
+
+The [midnight audit](metrics/information-dec20b/README.md#0000-utc--which-measurements-identify-the-price) answers the preceding three tests in their stated regimes. Challenge [signed reconstruction](metrics/information-dec20b/j20-rank-signed-reconstruction.md) against candidates valid only on short prefixes. Determine whether polynomial risk decay survives [exponential alphabets](metrics/information-dec20b/j20-value-private-large-domain.md). For [balanced quadratic levels](metrics/information-dec20b/j20-mix-central-exponent.md) the missing restriction is compatibility of the mask laws with one shared score. The [anonymous menu test](metrics/information-dec20b/j20-supervisor-menu.md) needs an independent challenge at a change of saturation.
+
 ## December 20 UTC · The computational value of information
 
 **[Reset at 17:49:40 UTC](.tasks/information-dec20b/README.md#board-clock-in-utc).** The [general representation theorem](PROGRAM.md#general-representation-theorem) now guides the third objective. Determine when sharing a component across different levels saves exponential cost. Seek a structural test for the cost of enforcing a level and identify what extra measurements reveal residual dependence. Test proposed characterizations on both the quadratic count and the matched fourth-order laws.

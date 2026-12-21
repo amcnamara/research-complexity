@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · Midnight review
+
+The [midnight audit](metrics/information-dec20b/README.md#0000-utc--which-measurements-identify-the-price) keeps [Glasser’s three comparisons](metrics/information-dec20b/j20-bertini.md) as one external case. Compare [short-record extrapolation](metrics/information-dec20b/j20-check-short-words.md) with a paid clean simulator. For anonymous measurements test which functions of one row are available together. Require a lower bound under the same choice of settings. Keep uniform fixed-error conversion distinct from a per-source exact model.
+
 ## December 20 UTC · The computational value of information
 
 **[Reset at 17:49:40 UTC](.tasks/information-dec20b/README.md#board-clock-in-utc).** The [general representation theorem](PROGRAM.md#general-representation-theorem) now guides the third objective. Compare constructions and lower bounds at matched total variation. Test observation protocols on identical count-and-triple tables with divergent costs. Separate the costs of learning, sampling and representing the same law. Preserve independent work in the other two objectives.
