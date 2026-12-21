@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 11:00 review
+
+The [11:00 UTC audit](metrics/information-dec20b/README.md#1100-utc--exposure-near-the-shot-cap) reviewed through `a03f9a24d`. The [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md) now constrains how an efficient procedure allocates exposure. Some input requires a positive fraction near the cap with positive probability. The proof uses two stopping ceilings and awaits independent review.
+
 ## December 21 UTC · 10:00 review
 
 The [10:00 UTC audit](metrics/information-dec20b/README.md#1000-utc--one-inverse-for-all-shot-caps) reviewed through `aa090e71e`. A direct slope argument and 968 numerical controls support using the cap as the last singleton duration throughout the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). Independent review of the full comparison remains open.

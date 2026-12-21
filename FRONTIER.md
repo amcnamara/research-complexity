@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 11:00 review
+
+The [11:00 UTC audit](metrics/information-dec20b/README.md#1100-utc--exposure-near-the-shot-cap) strengthens the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md) with a necessary condition on shot lengths. The pending independent check is whether both population comparisons hold under the same two stopping ceilings, especially near the square-root cap. No new admissions.
+
 ## December 21 UTC · 10:00 review
 
 The [10:00 UTC audit](metrics/information-dec20b/README.md#1000-utc--one-inverse-for-all-shot-caps) supplies a uniform inverse for the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md) on retained sites. Independent reconstruction of the full comparison remains open, especially the integration of the adaptive selection estimate in (4). Admissions remain closed.

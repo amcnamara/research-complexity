@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 11:00 review
+
+The [11:00 UTC audit](metrics/information-dec20b/README.md#1100-utc--exposure-near-the-shot-cap) keeps the sum of cubed normalized durations separate from total duration in the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). Choose one complete pair of populations before the experiment. The schedule constraint depends on the expected exposure budget and applies to COINS alone.
+
 ## December 21 UTC · 10:00 review
 
 The [10:00 UTC audit](metrics/information-dec20b/README.md#1000-utc--one-inverse-for-all-shot-caps) uses the first two increments to hold a response ratio fixed and the third to certify a positive slope that persists at longer durations. Keep the retention condition in the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). The simplification applies to COINS alone.

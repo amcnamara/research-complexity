@@ -1221,3 +1221,121 @@ The [general representation theorem](../../PROGRAM.md#general-representation-the
 At 10:00 UTC board revision 2729 showed no active leases. All six investigations, CHECK and SYNTH have returned. Earlier TIMING, VALUE and COINS late work remains included. Four unowned epoch-zero reservations are unavailable after the 03:49:40 UTC cutoff. No new admissions or transfers. Closeout stays with the designated final prompt.
 
 CHECK's [two-batch review](j20-check-median-batch-price.md) covers the fixed two-batch predecessor. DEPEND adopted SYNTH's [pairwise cover](j20-synth-implicit-cover-prior.md) for the list step and COINS used the [conditional pool law](j20-synth-pool-access-prior.md). About one minute of local comparison covered the two inverse arguments and earlier controls. No duplicate dispatch, external priority finding or change to class obligations. The remaining verification question for COINS is independent reconstruction of the full comparison, in particular the step from adaptive selection to the integrated cost in (4). A failure there would reopen the intermediate-cap lower bound.
+
+## 11:00 UTC · Exposure near the shot cap
+
+The [reviewed interval](https://github.com/amcnamara/research-p-vs-np/compare/aa090e71e970f545e31df68b62f5fffbbe04fc98...a03f9a24de85cd05b41985d9e10907415148ee60) contains the signed 10:00 audit. The [linked tree](../../graph/research-tree.html) now includes the [uniform inverse](#1000-utc--one-inverse-for-all-shot-caps) and retains 3,531 decisions through a03f9a24de85cd05b41985d9e10907415148ee60. This audit strengthens the COINS converse alone.
+
+### How much of the schedule must use long shots?
+
+Use the [two-pool experiment](j20-supervisor-pool-tradeoff.md) with hidden damping $`\gamma\in[1,2]`$, hidden efficiency $`\eta\in[1/2,3/4]`$, integer cap $`3\le T\le n`$, fresh independent responses, Wasserstein-1 error 0.05 and success at least two thirds on every input. Write $`D_*=n^3/T^2`$. The existing bound $`\Theta(D_*)`$ pairs a lower bound on worst-case expected exposure with a schedule that meets the upper bound on every path. The [issued cap result](j20-coins-pool-duration-cap.md) tested whether short shots could replace linear durations. We can now also test whether a few long shots suffice.
+
+**Claim.** Fix $`K\ge1`$. For all sufficiently large $`n`$, any successful adaptive procedure with worst-case expected exposure at most $`KD_*`$ has a legal input on which, with probability greater than $`1/24`$,
+
+```math
+ \sum_{i:t_i\ge c_K T} t_i\ge c'_K D_*,
+ \qquad \sum_i t_i\le24KD_* .
+```
+
+Both constants are positive and independent of $`n,T`$. Thus on that event the procedure uses at least $`c'_K(n/T)^3`$ shots of length at least $`c_K T`$. At $`T=n^{3/4}`$ up to integer rounding, this requires order $`n^{3/4}`$ such shots. The input can depend on the procedure.
+
+**Weighted selection.** Put $`\tau_i=t_i/n`$, $`\alpha=T/n`$, $`S_j=\sum_i\tau_i^j`$. First impose deterministic ceilings $`S_1\le B`$ and $`S_3\le\delta`$ on every path. Set $`B=24K/\alpha^2`$ and take $`\delta`$ small. Every executed shot satisfies $`\tau_i\le\delta^{1/3}`$, even when the allowed cap is linear.
+
+Here is a discrete check of [equation (4)](j20-supervisor-pool-tradeoff.md#selection-at-the-two-scales). If nonnegative transcript weights $`w_i`$ have path sum at most a fixed $`L\gt0`$, use an independent uniform draw after observing the transcript to select shot $`i`$ with probability $`w_i/L`$. Assign unused probability to a zero score. At the same transcript the rule and its weights are identical under any exchange of hidden labels. The extra draw leaves the transcript Hellinger cost unchanged. Consequently a uniform second moment bound $`M`$ for one selected score implies $`\mathbb E\sum_i w_i Z_i^2\le LM`$ for the corresponding shot scores. No independence between durations and scores is required.
+
+In the first replacement world, [within-class exchanges](#0800-utc--testing-adaptive-selection) cost at most $`Cn\sum_i\tau_i^3\le Cn\delta`$ in summed transcript Hellinger squares. Full exchanges cost at most $`CnB`$ by the [original swap estimate](j20-supervisor-duration-swaps.md#selection-after-seeing-the-data). Use the normalized within-class and class-mean scores $`U_i,W_i`$ of (4) for each cell. The two selections with weights $`\tau_i^3`$ and $`\tau_i^5`$ give
+
+```math
+ \mathbb E\sum_i\tau_i^3 U_i^2\le C\delta(1+\delta),\qquad
+ \mathbb E\sum_i\tau_i^5 W_i^2\le C\alpha^2\delta(1+B).
+```
+
+Here $`S_5\le\alpha^2 S_3`$. The conditional KL bound in (4) adds only $`CB/n`$ for the uniform response remainder. The [count comparison](#0900-utc--replacing-adaptive-pool-counts) in each world costs at most $`C(S_6+S_1/n)\le C(\delta^2+B/n)`$ along each path before averaging. This yields a common upper bound on each divergence in the comparison chain,
+
+```math
+ C\left((1+K)\delta+\frac{24K}{n\alpha^2}\right). \qquad (1)
+```
+
+The hidden permutation and tape are adjoined for bounding divergence only. Passing to the observed transcript can only decrease total variation.
+
+**Two different pairs of inputs.** When $`n\alpha^2`$ is small, use the [uniform reference and its rival](j20-supervisor-short-cap.md#uniform-reference-and-reverse-divergence) instead. Their convolution expansion uses a geometric remainder with ratio at most a constant times $`t/n`$, so it holds uniformly for the executed shots by reducing $`\delta`$. Keep both terms in that proof before its last use of $`t\le\sqrt n`$. The reference-to-replacement divergence costs at most $`C(S_3+n S_5)`$ after the path bound, and the true rival-to-replacement divergence costs at most $`CS_6`$. Both are bounded by
+
+```math
+ C\delta(1+n\alpha^2). \qquad (2)
+```
+
+Each pair has target distance strictly greater than 0.1 for large $`n`$. Choose the pair giving the smaller bound before running the experiment. The minimum of (1) and (2) is at most $`C'((1+K)\delta+\sqrt{K\delta})`$ by the geometric mean of the two competing terms. This selects one complete testing problem. It never combines divergences from different pairs. Pinsker and the triangle inequality give observed TV below one sixth for sufficiently small $`\delta=\delta(K)\gt0`$.
+
+**Stopping and the converse.** Stop just before the first shot that would violate either ceiling, returning a fixed default on truncation. On one of the two prior worlds the truncated success probability must be strictly below $`7/12`$, since otherwise the disjoint accuracy balls force TV at least one sixth. Couple with the original policy up to truncation. Original success is at least $`2/3`$, so the chance of violating a ceiling on the original path exceeds $`1/12`$. Markov bounds $`\Pr(S_1\gt B)`$ by $`1/24`$. Some fixed input therefore has $`S_3\gt\delta`$ and $`S_1\le B`$ jointly with probability greater than $`1/24`$.
+
+Choose $`c_K=\sqrt{\delta/(48K)}`$. Shots shorter than $`c_K T`$ contribute at most $`c_K^2\alpha^2 B=\delta/2`$ to $`S_3`$. The remaining shots have $`\tau_i^3\le\alpha^2\tau_i`$. Restoring duration units proves the claim with $`c'_K=\delta/2`$.
+
+**Boundary and controls.** The exposure hypothesis matters. With $`T=n`$ the [short-cap construction](j20-supervisor-short-cap.md) at cap three succeeds using only bounded durations at cubic exposure. The weighted argument also needs a deterministic denominator. For two equiprobable histories with one weight and squared score respectively $`(1,1)`$ and $`(0,0)`$, multiplying the two averages gives $`1/4`$ while the expected weighted score is $`1/2`$.
+
+The [existing tests](j20-supervisor-pool-tradeoff.py) replayed 11,160 swap identities and 72 response schedules. The exact control below uses 24 permutations and 33 stopped histories for each weight power. It checks exchange symmetry and the weighted second moment with both a class and the full population. The binary channel is a control for selection only. The physical expansion and the full comparison remain hand arguments awaiting independent review.
+
+<details>
+<summary>Reproduce the weighted swap check</summary>
+
+```python
+from fractions import Fraction as F
+from itertools import combinations, permutations
+
+def paths(h=(), shots=()):
+    if len(h)==6 or h[-2:]==(0,0):
+        yield h, shots
+        return
+    i = (len(h)+sum(h))%4
+    t = 1+(i+sum(h))%3
+    for y in (0,1):
+        yield from paths(h+(y,),shots+((i,t),))
+
+P = list(permutations(range(4)))
+L = list(paths())
+def root(p,h,shots):
+    a = F(1)
+    for y,(i,t) in zip(h,shots):
+        a *= F(4 if y==(p[i]<t) else 3,5)
+    return a
+
+for j,g,z in [(3,(0,1),(1,-1,0,0)),(5,range(4),(1,1,-1,-1))]:
+    N = len(g)
+    cap = max(sum(t**j for i,t in w) for h,w in L)
+    total = X = H = D = 0
+    for h,w in L:
+        a = {p:root(p,h,w) for p in P}
+        for p in P:
+            total += a[p]**2
+            def score(q,i,t):
+                return F(z[q[i]]*(-1)**t,2)
+            X += sum(t**j*score(p,i,t)**2 for i,t in w)*a[p]**2
+            for u,v in combinations(g,2):
+                q = tuple(v if k==u else u if k==v else k for k in p)
+                H += (a[p]-a[q])**2
+                for i,t in w:
+                    s,r = score(p,i,t),score(q,i,t)
+                    D += t**j*(s-r)*(s*a[p]**2-r*a[q]**2)
+    assert total==len(P) and D==2*N*X and N*X<=cap*(N*total+H)
+    print(j,len(L),len(P)*len(L),cap)
+```
+
+</details>
+
+### Other objectives and limits
+
+The [10:00 comparison](#comparison-across-the-other-investigations) stands for the other five investigations.
+
+* **RANK.** [Separate cut fits](j20-check-born-tv.md) can fail at fixed scalar width. [Rational two-state compilation](j20-check-compile.md) gives $`O(\log^2 N)`$ width. General compatibility remains open.
+* **TIMING and VALUE.** [Private median](j20-timing-median-round-composition.md) at failure $`1/m`$ with free instructions costs $`\Theta_R(L^{1+2/(2R-1)})`$ users for fixed $`R`$ batches, $`L=\lceil\log_2 m\rceil`$. Linear users require and suffice with order $`\log L`$ batches. [Streaming detection](j20-value-spin-streaming-panel.md) takes $`\Theta(n^{5/4})`$ words against uniform. [Learning](j20-value-spin-panel-learning.md) takes $`\Theta(n^{9/2})`$ for preselected panels. Its immediate-feedback converse remains open.
+* **Geometry · MIX.** [Strict thresholds](j20-check-spectral-profile-limit.md) give one, $`\exp(\Theta(r))`$ or $`\exp(\Theta(n))`$ components. The middle regime can be polynomial or intermediate. Equality is open.
+* **Residual decomposition · DEPEND.** The quartic price at TV one eighth remains $`\Theta(n^{15/16})`$ bits for [absolute row sums at most one quarter](j20-depend-quartic-weak-pairs.md). [Vanishing spectral width](j20-check-quartic-spectral-pairs.md) permits a power saving. The unrestricted exponent is unknown.
+* **Accessibility · MIX and DEPEND.** A [quarter-energy hint](j20-mix-profile-partial-hint.md) allows polynomial training from $`\Theta(nr)`$ words and [deployment](j20-check-profile-deployment.md) with $`O(r)`$ bits. Training without hints remains open. The [quartic implementation](j20-depend-quartic-optimal-implementation.md) assumes random rounded inputs.
+* **Identifiability · MIX and VALUE.** [Flat profiles](j20-mix-learn-profile.md) identify the matrix up to sign. [Matched tables](j20-check-matched.md) can conceal representation cost. The [composite test](j20-check-spin-composite.md) prevents extending the fair-null threshold to all quadratic rivals.
+
+The [general theorem](../../PROGRAM.md#general-representation-theorem) needs a computable converse allowing components shared across summary levels. A trajectory bound on measurement durations leaves that question open.
+
+### Verification and ownership
+
+At 11:00 UTC revision 2729 showed zero live leases across the six families, CHECK and SYNTH. All late TIMING, VALUE and COINS returns are included. Four unowned epoch-zero reservations remain unavailable after the 03:49:40 UTC cutoff. No new tickets, transfers or changes of ownership. Closeout remains with the designated final prompt.
+
+CHECK's [two-batch review](j20-check-median-batch-price.md) covers the fixed two-batch result. DEPEND adopted SYNTH's [pairwise cover](j20-synth-implicit-cover-prior.md) at the list step. COINS used the [conditional pool comparison](j20-synth-pool-access-prior.md). About one minute of local reuse checks covered both pairs of inputs and the prior selection arguments. No duplicate dispatch, new external search, priority judgment or class claim. The first independent test for the new conclusion is to reconstruct (1) and (2) with the same two stopping ceilings, especially for caps near the square root of the population size. Failure there would reopen the schedule constraint without by itself refuting the total exposure order.
