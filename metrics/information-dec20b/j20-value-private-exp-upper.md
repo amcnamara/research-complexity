@@ -80,3 +80,59 @@ eventually, since $`k\log k\sim(\log N)/20`$. This proves (1).
 [Issartel v1, Section 1.1, (18) and Section 5.4](https://arxiv.org/pdf/2611.25063v1#page=13) specifies independent reports and suppresses logarithms in $S$ and $n$ in the first line of (18). Those logarithms need not be small at this size. The [collision protocol](j20-value-private-folds.md) estimates the second moment on a privately sampled code coordinate. The [polynomial alphabet method](j20-value-private-intermediate.md) uses disjoint user groups per map. Here the number of maps may exceed the number of users, so (4) prices products across independent choices without reserving even one individual per map. Prior searches for private discrete power sums, large alphabets, frequency moments and collision estimation located no direct statement of this rate. Priority and independent verification are open.
 
 [Python](j20-value-private-exp-upper.py) checks 7536 exact report tuples under four source laws with shared buckets, private indices, and zeros. [Lean](j20-value-private-exp-upper.lean) checks the square-root increment, privacy arithmetic, telescoping and quadratic variance scaling with trust zero and only `propext`, `Classical.choice` and `Quot.sound`. Use `python3.13 -B metrics/information-dec20b/j20-value-private-exp-upper.py` and Lean 4.19 with pinned Mathlib, `--trust=0 -DwarningAsError=true`. The bound and model comparison are hand arguments. A failure of the degree choice in (4) to yield a polynomial rate is no general obstruction.
+
+## Why the random table construction cannot deliver a polynomial rate
+
+The following obstruction concerns a specified class of **fixed tables**, including a fraction tending to one of the iid uniform tables above. It applies even if users reveal their exact bucket and its index. It says nothing about unrestricted predetermined private kernels, or about every deterministic table satisfying the pairwise collision condition. In particular lexicographic selection in (1) does not by itself impose the additional condition below.
+
+Set $`L=\lceil 4\log N/\log\log N\rceil`$, $`r=\lceil 20N/L\rceil`$, and suppose $`N\le d\le N^{O(1)}`$ and $`m\le(\log N)^{O(1)}`$. Each user independently chooses one uniform index from the $d$ maps, independently of all letters. It may apply any stochastic response to the index and bucket, including a channel designed after seeing the fixed table. The referee knows the entire table.
+
+Suppose there are $L$ disjoint nonempty blocks of letters such that, on a uniform letter from each block, **every** projection to at most $r$ distinct map coordinates has TV at most $`L^{-2}`$ from independent uniform buckets. Then even allowing any processing of all the raw indices and buckets,
+
+```math
+ \sup_p\mathbb E_p(\widehat F-F(p))^2\gtrsim L^{-9}.
+ \qquad (5)
+```
+
+The assumption holds with probability tending to one for iid uniform tables. Take predetermined equal blocks of size $`\lfloor S/L\rfloor`$, leaving the remainder unused. On each projection, the block gives an empirical distribution from that many independent draws over at most $`m^r=\exp(o(N))`$ outcomes. For a single projected cell the chance of an error exceeding $`L^{-2}m^{-r}`$ is at most
+
+```math
+ 2\exp(-2\lfloor S/L\rfloor L^{-4}m^{-2r}) .
+```
+
+Union over at most $`L(r+1)(dm)^r`$ choices of block, projection and cell. The exponent inside the negative exponential is $`\exp(N-o(N))`$, so this suffices. The simultaneous event can be required in addition to the pairwise collision cap in (2) when choosing the upper table. This argument is direct empirical concentration. Compare [Cuff, Theorem 1](https://arxiv.org/pdf/1605.06396#page=3) for the random codebook approximation principle with fixed memoryless channels.
+
+### Two profiles visible only through many repeats
+
+For $`u=0,1/2`$ set
+
+```math
+ w_j(u)=\frac{1-\cos(2\pi(j+u)/L)}{L},\qquad j=0,\ldots,L-1 .
+```
+
+These are probability vectors of maximum entry at most $`2/L`$. All integer power sums through order $`L-1`$ agree because a power of order $a$ involves only frequencies of magnitude at most $a$, and averaging over the grid removes every nonzero such frequency. But
+
+```math
+ F(w(0))-F(w(1/2))\gtrsim L^{-9/2}.
+ \qquad (6)
+```
+
+In fact $`(1-\cos\theta)^{3/2}=2^{3/2}|\sin(\theta/2)|^3`$. By [the cosine recurrence (2)](j20-synth-power-mass.md) at power $`3/2`$, all its cosine coefficients at indices $`a\ge2`$ are positive and of order $`a^{-4}`$. The series converges absolutely. The difference of grid averages doubles every coefficient at an odd multiple of $L$ and cancels all others. Keep the first such term, then multiply by $`L^{-1/2}`$.
+
+For each profile, select **once** a uniform letter independently from each of the $L$ blocks. Assign it the corresponding mass. The underlying source is now fixed, with power sum exactly that of the profile because the blocks are disjoint. We compare the two mixture laws of the records under these priors.
+
+Condition on all sampled slot numbers $j$ and on the independent indices of the maps. Each slot receives at most $r$ users except with probability $`o(1)`$ altogether. Indeed it has binomial count of mean at most $`8N/L`$, so a multiplicative tail bound and a union over $L$ suffice. On the good event couple the buckets on each slot's inspected coordinates to independent uniform buckets, reusing the same value for repeated inspections of one coordinate of that slot. Independence across slots and the projection hypothesis cost at most $`1/L`$ TV. Thus in each mixture we can replace the random selected columns by an ideal product table with error $`o(1)`$. The learner continues to see the original fixed design. The ideal table used in this comparison is hidden.
+
+In the ideal experiment condition only on the map indices and average over the iid slot choices. Different maps yield independent blocks of observations. If one map is used $a$ times, every ordered bucket string has probability a symmetric homogeneous polynomial of degree $a$ in the slot masses. Indeed condition on that map's independent uniform buckets $`b_j`$ on the slots, multiply the $a$ factors $`\sum_j w_j 1_{\{b_j=b\}}`$ for the requested buckets $b$, then average. For $`a\lt L`$ this depends only on the matched power sums. To see this directly group monomials by the partition of equal slot indices. The sum over distinct slot indices with assigned positive exponents is a product of power sums minus terms with coincident slots, determined recursively by merging their exponents. The total degree never increases.
+
+The probability of any map with at least $L$ uses is bounded by
+
+```math
+ d\binom nL d^{-L}\le N(4e/L)^L=o(1),
+```
+
+using $`n=4N`$ and $`d\ge N`$. The ideal mixture laws therefore agree up to $`o(1)`$ TV. The actual record mixtures are also at TV $`o(1)`$. Testing by the closer value of (6) yields (5) because the average testing error is at least $`(1-o(1))/2`$, and each wrong decision requires at least half the gap in absolute estimation error.
+
+**What must change.** To escape (5) while retaining independent uniform map choices, the stated map counts and bucket sizes and one bucket per user, a design must avoid the block projection property. Merely improving the response channel, the polynomial, or the estimator after observing these buckets cannot help. This does not exclude a deliberately correlated code or a different report structure. The new prediction was recorded after (1), starting from repeated indices and a proposed random codebook comparison. The projection argument makes that comparison hold before applying any response noise.
+
+The additional [exact control](j20-value-private-exp-upper.py) uses $`L=3`$, two map coordinates and three independent uniform bucket choices per coordinate alphabet. It records whether each exact bucket is zero. All six index assignments with four observations and maximum load two have identical laws. All ten remaining assignments distinguish these particular mixtures. For two uniform buckets the order-three difference can cancel by reflection, so exceeding the load cutoff is only a possible source of information. Equation (5) is by hand and has no independent review.

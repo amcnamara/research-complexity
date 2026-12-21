@@ -42,3 +42,36 @@ def check(p):
 if __name__ == "__main__":
     print("records", sum(check([F(x, sum(weights)) for x in weights]) for weights in
                          [(1,0,0,0), (1,1,1,1), (3,4,5,7), (0,1,1,3)]))
+
+
+def grid_control():
+    # L=3. Each atom has its own block with exactly uniform projections
+    # onto two coordinates. Arbitrary occupation up to two per map.
+    profiles = [[F(0), F(1,2), F(1,2)], [F(1,6), F(2,3), F(1,6)]]
+    assert [sum(x**2 for x in q) for q in profiles] == [F(1,2)]*2
+    assert abs(sum(x*sqrt(x) for x in profiles[0]) -
+               sum(x*sqrt(x) for x in profiles[1])) > 0.02
+
+    def law(p, indices):
+        answer = [F() for _ in range(2**len(indices))]
+        for columns in product(product(range(3), repeat=2), repeat=3):
+            q = [sum(w*(c[j] == 0) for w,c in zip(p, columns)) for j in indices]
+            for pos, bits in enumerate(product([0,1], repeat=len(indices))):
+                answer[pos] += prod(z if b else 1-z for z,b in zip(q, bits))/729
+        return answer
+
+    matched = mismatched = 0
+    for indices in product(range(2), repeat=4):
+        a, b = [law(p, indices) for p in profiles]
+        assert sum(a) == sum(b) == 1
+        if sum(indices) == 2:
+            assert a == b
+            matched += 1
+        else:
+            assert a != b
+            mismatched += 1
+    print("ideal assignments and overloads", matched, mismatched)
+
+
+if __name__ == "__main__":
+    grid_control()
