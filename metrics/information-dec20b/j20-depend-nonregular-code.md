@@ -149,15 +149,81 @@ where $`D[T]`$ denotes words vanishing outside the indicated edge set. Indeed th
 
 The first update of the [mask recursion](j20-depend-linear-support.md#entropy-with-a-divergence-penalty) now gives $`H(R)\le nK+O(1)+D(R\Vert q)`$ inside one coset. But splitting a general legal law by its coset charges that label entropy once in the word entropy and once more in the divergence to the unchanged proposal. Conditioning the proposal on arbitrary linear equations modulo two may destroy independence across the two sectors of a mask. Thus the kernel count supplies no one-bit converse.
 
+## Coupled tests using global realizability
+
+For this section all logs, entropies and divergences are in bits. Write $`D=D(R\Vert q)`$. The marginal $R$ is still any law on legal words. It need not be uniform on its support. We give a witness valid for adversarially chosen joint laws and two transfers that attain the full one-bit lower bound. These tests do not assume the affine prediction condition.
+
+### Resampling an arbitrarily rare switch
+
+Choose any $`3n`$ visible bits $F$ that determine the legal word, for instance the three rim bits per site. Couple two copies $`X,Y`$ of $R$ in any exchangeable way. With $`S=X\oplus Y`$ let $B$ record the values of $X$ on $`F\cap S`$. Then
+
+```math
+H(J\mid S,B)\le D. \qquad (9)
+```
+
+These switches need not have appreciable probability under independent draws. In particular, if the only possible nonzero mask at site $i$ is a prescribed difference $`d_i`$, choose $F$ to read only one designated edge per changed site. Indeed remove a designated edge from $`d_i`$, then extend the remaining forest to a spanning tree. Its complement determines the legal letter since no nonzero even subgraph lies in a tree. More generally a single tree permits all three cycles obtained by adding one of its missing edges. Even with arbitrary differences we have (9), paying however for all the recorded edges in $B$.
+
+To prove this take $q$ positive. Given $`S,B`$, draw an independent second pair by the same conditional law. Replace the bits in the disagreement sector of the first pair with those of the second pair. Call the new pair $`Z,W`$. The expected sum of log proposal weights is unchanged by the additive split at fixed mask. Exchangeability of the original coupling also gives exchangeability of the output pair after averaging, since swapping both input pairs complements the recorded bits.
+
+Now $Z$ agrees with $X$ on $F$, so $X$ is a function of $Z$ alone even if $Z$ is illegal. In fact $`H(Z\mid X,S,B)=H(J\mid S,B)`$ since at fixed mask each recorded edge orients its changed pair, and the substituted bits determine the second list. If $F$ jointly determines the legal word, it must meet each nonempty local mask, by applying injectivity to the difference supported on that site. Therefore
+
+```math
+H(R)+H(J\mid S,B)\le H(Z)  \le -\mathbb E\log_2 q(Z) = H(R)+D.
+```
+
+Pass to positive approximants as before. This controls even a coupling tailored to a rare difference. It does not remove the cost of observing $B$.
+
+### Coupling projections of the two words
+
+Pick one visible edge per copy and write $U$ for its vector of bits. Let $m$ be the smallest expected number of equal coordinates in any coupling of the law of $U$ with itself. Set $`v_0=4`$ and $`v_{k+1}=\sqrt{6+v_k}`$, so $`v_k`$ decreases to three. For every nonnegative integer $k$,
+
+```math
+H(R)\le H(U)+n+  \left(\tfrac12\log_2(6+v_k)-1\right)m+2^k D . \qquad (10)
+```
+
+In particular $`H(U)=n-o(n)`$ and $`D=o(n)`$ give $`H(R)\le 2n+o(n)`$. The hypothesis concerns just one projection, chosen separately for each component.
+
+Take an optimal coupling of reports $`u,v`$ and then independent words from the two respective conditionals of $R$. Work at fixed reports, with reference the product of the respective conditionals of the same $q$. Its divergence cost is $`L=D_u+D_v`$ with mean at most $`2D`$ by the chain rule. Given the full mask the reference sectors remain independent since both reports pin individual edges. Each pin merely fixes an edge in one of the sectors. Write $`L_s`$ for the divergence at mask $s$ under this comparison. Its mean at fixed reports is at most $L$.
+
+As before $`H(J\mid S=s)\le L_s`$. Given $`s,J`$, the agreement bits at changed sites are fixed. The remaining agreement bits form a word on the unchanged sites. In the reference agreement sector condition on the same fixed bits. This leaves a quadratic law with pins. The mean over $J$ of the divergence for the remaining agreement bits is at most $`L_s`$, by the divergence chain rule inside the agreement sector. No mixture over the pinned values is taken before applying the quadratic bound.
+
+Each unchanged copy has four possible legal letters in an affine plane, specified by the pinned bit. For any such plane its difference subspace has three nonzero masks and each contributes two in the [entropy recursion](j20-depend-linear-support.md#entropy-with-a-divergence-penalty), by the support property of $C$. Thus the bound after $k$ steps on the remaining agreement entropy is the number of unchanged sites times $`\log_2 v_k`$, plus $`(2^k-1)L_s`$ after averaging. At a changed site with distinct reports the orientation is known. A changed site with equal reports costs at most one more bit. Combining the two charges uses $`2^k L_s`$.
+
+Add the entropy of the mask and use the log-sum inequality. A site with distinct reports permits four changes of weight one. A site with equal reports permits the zero mask of weight $`v_k`$ and three changes of weight two. With $b$ equal reports this proves
+
+```math
+H(R_u)+H(R_v)\le 2(n-b)+b\log_2(6+v_k)+2^k L.
+```
+
+Average and add back the report entropies. This gives (10). For an adaptive version, choose the next site and edge from both report histories, then couple the two next bits with their correct marginal probabilities given their own pins. Update each conditional law by its own pins alone. The last display still applies at the leaves. Replace $`H(U)`$ in (10) by half the expected sum of the two lists of conditional bit entropies and $m$ by the actual expected equal count. This follows by telescoping entropy and divergence separately for the two branches at each step.
+
+For fixed edges let $`a=n-H(U)`$. A sequential maximal coupling to a vector of independent fair bits has expected distance at most $`\sqrt{n a(\ln 2)/2}`$ by conditional Pinsker and Cauchy. Glue two such couplings along complementary fair reports. Hence $`m\le\sqrt{2n a\ln 2}`$. In particular the near-full entropy condition holds if the projection of $q$ has largest atom at most $`2^{-n+o(n)}`$ and $`D=o(n)`$, by data processing and cross entropy. Fair individual bits alone would not guarantee $`m=o(n)`$. For independent triples of bits uniform on even parity, each triple must agree somewhere with any other even triple.
+
+### Five letters per site
+
+Suppose $R$ is confined to a product of arbitrary sets of at most five letters. Then
+
+```math
+H(R)\le n\log_2(1+v_k)+2^k D. \qquad (11)
+```
+
+Indeed enlarge each set to five letters. The three excluded letters determine an affine plane of four in the three-dimensional binary space. Its complementary plane lies within the five, leaving one extra letter. Report just plane membership per copy, pinning the full word on the copies outside the retained planes. In the ambient experiment use the same plane test, reporting the entire local letter whenever the test fails. This test on legal words is a nonzero linear form in the rim bits modulo two. In signs it is one visible sign or a product of two, because all three rim signs and all pair products are visible. Conditioning on either test result therefore preserves quadratic closure by adding an arbitrarily large signed multiple of that monomial. The pin also preserves closure.
+
+Under $R$ the reports reduce to the locations outside the planes. Condition on the reports, apply the preceding plane entropy bound to the surviving copies and average, at divergence cost at most $`(2^k-1)D`$ for $`k\ge 1`$. Adding the report entropy by log-sum proves (11), with slack in the divergence coefficient. At depth zero the cardinality bound suffices. This proof uses the same projection test for the proposal, including on illegal outputs.
+
+For the simulation implication, use the normalized overlap and its labels from (1). Either transfer gives the one-bit rate when its hypothesis holds on every resulting conditional, with uniform sublinear losses. For (10) one can use the largest-atom hypothesis directly on the original projections of the proposals. Averaged divergence is bounded, so use Cauchy on $m$ before dividing by $n$. For (11) even a union of $`2^{o(n)}`$ boxes per label suffices. Split the true conditional by a box index and keep the proposal unchanged, charging that index entropy in both the divergence and the word entropy. At fixed $k$ both extra costs are sublinear, so one can take $k$ to infinity after the length limit. As with (7), a fixed positive amount of covered overlap suffices by restricting the normalized overlap to the covered pairs before comparison.
+
 ## Comparison with prior results
 
 [Csikvári and Imolay, Theorem 1.1](https://arxiv.org/pdf/1905.06678v5#page=2) give the convolution for Eulerian graphs. Here all four degrees are odd and the resource is a list of arbitrary quadratic laws, including leakage. [Cuff, Corollary VII.2](https://arxiv.org/pdf/1208.4415#page=16) supplies the general empirical channel upper construction. Here disjoint translates attain one bit exactly. For fixed summaries absent and exact prediction, the polynomial reduction is the classical footprint bound as recalled in [Geil and Martínez-Peñas, Corollary 1](https://arxiv.org/pdf/1707.01354#page=6). In total degree order, all same-copy pair products are leading monomials, leaving four squarefree choices per copy. The transfer above keeps arbitrary real summaries as additional variables and controls a vanishing prediction error through truncated indicators. The entropy inequality is unconditional over visible quadratic mixtures. Independent verification and literature priority remain open.
 
+For the energy cancellation, [Vandenbroucque, Rodríguez Chiacchio and Munro, Lemma IV.1](https://arxiv.org/pdf/2211.11556#page=5) preserves the summed Ising score by exchanging entire disagreement clusters within a pair. Equation (9) uses two conditionally independent pairs, preserves the expected score and recovers the starting word from a projection even on illegal outputs. The extra entropy of those outputs gives the divergence charge. Equation (10) compares two different conditioned laws under arbitrary coupling of their reports. Neither test presently gives the sharp rate for every component.
+
 ## Checks
 
-The same interval program verifies the local barrier at $`\epsilon=2^{-40}`$ by a lower bound on $W$, checks all 70 possible top sets, and evaluates 4,096 indicator reductions using dense affine coefficients depending on one summary. These checks illustrate the rank premise. The interval proof of (5) is essential.
+The same interval program verifies the local barrier at $`\epsilon=2^{-40}`$ by a lower bound on $W$, checks all 70 possible top sets, and evaluates 4,096 indicator reductions using dense affine coefficients depending on one summary. It also verifies 3,456 disagreement replacements with recovery, all 16 local choices of free edges, 24 pin combinations and 56 five-letter boxes. The interval proof of (5) is essential.
 
-The [Lean replay](j20-depend-nonregular-code.lean) verifies the near-identity rank bound in (7), the one-atom entropy charge and the final arithmetic of (1) and (2). It uses Lean 4.19.0 at trust zero with only propositional extensionality, classical choice and quotient soundness. The mask reduction, variance proof, interval program, polynomial expansion, interpretation of the rank premise, asymptotics and conversion are outside Lean.
+The [Lean replay](j20-depend-nonregular-code.lean) verifies the near-identity rank bound in (7), the one-atom entropy charge the final arithmetic of (1) and (2), recovery under a fixed projection and the averaging step of (10). It uses Lean 4.19.0 at trust zero with only propositional extensionality, classical choice and quotient soundness. The mask reduction, variance proof, interval program, polynomial expansion, interpretation of the rank premise, asymptotics and conversion are outside Lean.
 
 From the repository root with `MATHLIB` pointing to a built Mathlib v4.19.0 checkout.
 

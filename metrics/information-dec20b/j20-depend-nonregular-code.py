@@ -133,9 +133,65 @@ def reduce_indicator():
     print("dense reductions", count)
 
 
+def coupled():
+    from itertools import combinations, product
+
+    def letter(i):
+        a, b, c = [i >> k & 1 for k in range(3)]
+        return i + 8*(a ^ b) + 16*(b ^ c) + 32*(a ^ c)
+
+    legal = set(map(letter, range(8)))
+    bits = [1 << k for k in range(6)]
+    free = [sum(t) for t in combinations(bits, 3)
+            if len({x & sum(t) for x in legal}) == 8]
+    assert len(free) == 16
+    checks = 0
+    for f in free:
+        decode = {x & f: x for x in legal}
+        assert sum((s & f).bit_count() == 1 for s in legal) == 3
+        for x, x1, s in product(legal, repeat=3):
+            if (x ^ x1) & f & s:
+                continue
+            z = (x & ~s) | (x1 & s)
+            assert decode[z & f] == x
+            if s:
+                assert z & s == x1 & s
+                assert {w for w in legal if w & s == z & s} == {x1}
+            # Integral identity on every cross or internal score.
+            for i, j in combinations([0] + bits, 2):
+                def term(w):
+                    return (1-2*bool(w & i))*(1-2*bool(w & j))
+                old = x1 if (i & s) and (j & s) else x
+                assert term(z) + term(z ^ s) == term(old) + term(old ^ s)
+            checks += 1
+    for s in legal - {0}:
+        for b in bits:
+            if s & b:
+                assert any(f & s == b for f in free)
+
+    for b in bits:
+        for u, v in product([0, b], repeat=2):
+            masks = {x ^ y for x, y in product(legal, repeat=2)
+                     if x & b == u and y & b == v}
+            assert len(masks) == 4
+            assert (0 in masks) == (u == v)
+            for s in masks - {0}:
+                assert len({x & s for x in legal if x & b == u}) == 4
+    for box in combinations(legal, 5):
+        out = legal - set(box)
+        a, b, c = out
+        plane = legal - (out | {a ^ b ^ c})
+        assert plane <= set(box) and len(plane) == 4
+        assert any({x for x in legal if ((x & w).bit_count() & 1) == k} == plane
+                   for i, j in combinations([0] + bits, 2)
+                   for w in [i | j] for k in range(2))
+    print(checks, "switches, 16 free sets, 24 report pairs and 56 boxes")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise ValueError("Need assertions")
     verify()
     witness()
     reduce_indicator()
+    coupled()

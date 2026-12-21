@@ -54,6 +54,28 @@ theorem message (n H D J : ℝ)
     11/12*n ≤ J + (93/43)*D := by
   linarith
 
+/-- A designated edge and agreement bits suffice to recover the original
+    local state even when the switch location is not recorded. -/
+theorem recoverSwitch {α β : Type} (legal : α → Prop)
+    (projection : α → β) (recov : β → α)
+    (recover : ∀ x, legal x → recov (projection x) = x)
+    (x w : α) (hx : legal x)
+    (h : projection w = projection x) [DecidablePred legal] :
+    (if legal w then w else recov (projection w)) = x := by
+  have hw : recov (projection w) = x := (congrArg recov h).trans (recover x hx)
+  split
+  · exact (recover w ‹legal w›).symm.trans hw
+  · exact hw
+
+/-- Average the two pinned entropies, paying the divergence after projection. -/
+theorem pinned (a b n m D c L v : ℝ)
+    (hc : 0 ≤ c) (hL : L ≤ 2*D)
+    (h : 2*(a-b) ≤ 2*(n-m)+m*v+c*L) :
+    a ≤ b+n+(v/2-1)*m+c*D := by
+  nlinarith [mul_le_mul_of_nonneg_left hL hc]
+
+#print axioms recoverSwitch
+#print axioms pinned
 #print axioms nearBasis
 #print axioms siteCharge
 #print axioms entropy
