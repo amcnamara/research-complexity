@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 01:00 review
+
+The [01:00 UTC audit](metrics/information-dec20b/README.md#0100-utc--when-rank-controls-memory) leaves three immediate tests. Check whether [block recovery](metrics/information-dec20b/j20-rank-noisy-purification.md) preserves rival memory. Locate the density threshold between [flat sampling](metrics/information-dec20b/j20-value-flat-sampling.md) and the [large-cap obstruction](metrics/information-dec20b/j20-value-unbounded-draw.md). For [cycle-space mixtures](metrics/information-dec20b/j20-depend-nonregular-code.md) use one common score across masks. The general representation theorem remains open.
+
 ## December 21 UTC · Midnight review
 
 The [midnight audit](metrics/information-dec20b/README.md#0000-utc--which-measurements-identify-the-price) answers the preceding three tests in their stated regimes. Challenge [signed reconstruction](metrics/information-dec20b/j20-rank-signed-reconstruction.md) against candidates valid only on short prefixes. Determine whether polynomial risk decay survives [exponential alphabets](metrics/information-dec20b/j20-value-private-large-domain.md). For [balanced quadratic levels](metrics/information-dec20b/j20-mix-central-exponent.md) the missing restriction is compatibility of the mask laws with one shared score. The [anonymous menu test](metrics/information-dec20b/j20-supervisor-menu.md) needs an independent challenge at a change of saturation.

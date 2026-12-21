@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 01:00 review
+
+The [01:00 UTC audit](metrics/information-dec20b/README.md#0100-utc--when-rank-controls-memory) reviewed through `e613701251b664d19600231066d41d59a4c8ecf0`. [Controlled reconstruction](metrics/information-dec20b/j20-check-controlled-reconstruction.md) supports later rewards at fixed global rank. [Independent review](metrics/information-dec20b/j20-check-mixed-purification.md) after the pin confirms a fixed-error quantum memory obstruction. The [stronger exponent](metrics/information-dec20b/j20-supervisor-purification.md) still needs review.
+
 ## December 21 UTC · Midnight review
 
 The [midnight audit](metrics/information-dec20b/README.md#0000-utc--which-measurements-identify-the-price) through `8fb53c5f3` records the [checked anonymous degree threshold](metrics/information-dec20b/j20-check-anonymous-rate.md), [four-bit parity price](metrics/information-dec20b/j20-check-weighted-parity.md) and [entropy broadcast cost](metrics/information-dec20b/j20-check-entropy-broadcast.md). A [new fixed-menu criterion](metrics/information-dec20b/j20-supervisor-menu.md) after the pin separates joint observation of a pair from access to separate marginals. Its general proof needs independent review.

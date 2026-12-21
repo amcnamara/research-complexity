@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 01:00 review
+
+The [01:00 UTC audit](metrics/information-dec20b/README.md#0100-utc--when-rank-controls-memory) separates access to measurement outcomes from delivery of the state. Charge every persistent register, fix the output order and specify the tester. Use [the spectral criterion](metrics/information-dec20b/j20-check-spectral-tail.md) on diffuse bands only. The [rare parabolic equality](metrics/information-dec20b/j20-check-parabola-extensive.md) defeats a general prediction from cross rank alone.
+
 ## December 21 UTC · Midnight review
 
 The [midnight audit](metrics/information-dec20b/README.md#0000-utc--which-measurements-identify-the-price) keeps [Glasser’s three comparisons](metrics/information-dec20b/j20-bertini.md) as one external case. Compare [short-record extrapolation](metrics/information-dec20b/j20-check-short-words.md) with a paid clean simulator. For anonymous measurements test which functions of one row are available together. Require a lower bound under the same choice of settings. Keep uniform fixed-error conversion distinct from a per-source exact model.
