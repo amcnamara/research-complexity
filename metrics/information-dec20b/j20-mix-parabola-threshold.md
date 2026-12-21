@@ -73,3 +73,43 @@ In particular the [five-register equality obstruction `4508c64c7`](j20-mix-parab
 [Python](j20-mix-parabola-threshold.py) checks the prefix bounds, interval tests and separated subset sums using integer comparisons. The 476 nonempty tests have 101 zero radii, 4,063 prefix splits and 165,684 words. Separate rank tests use 2,388 buckets in 256 examples. [Lean](j20-mix-parabola-threshold.lean) with `--trust=0` checks the four-corner implication, chord, split multiplication and rank loss using only `propext`, `Classical.choice` and `Quot.sound`. The probabilistic and counting steps remain handwritten.
 
 The cited decoupling and affine partition are existing results. The transfer here is from one unconditional slack quantile through the prefix split and interval cover to the conditional mixture. The archive and primary searches on small balls, threshold partitions and mixtures did not identify a direct count for this metric. Priority remains unresolved. At exponential rarity (1) may cost exponentially many labels, and for linearly many shared coordinates the independent completion count in (2) may fail.
+
+## Which difference masks can certify a lower bound?
+
+For a nonempty retained subset $`H\subseteq F`$ let $`k_s`$ count ordered pairs of words from $H$ with XOR $s$, and $`n_s`$ the analogous count for $F$. At fixed $s$ draw the bipartite graph of the $`k_s`$ possible first words, on their two projections to the unchanged bits and changed bits. Let $`D_s`$ be the product of its two maximum degrees, zero for an empty graph. Then
+
+```math
+ \sum_s k_s^2\le 6\sum_s\min\{k_s^2,D_s n_s\},\qquad \sum_s D_s\ge\frac{(\sum_s k_s^2)^2}{36\sum_s k_s^2 n_s} . \qquad (5)
+```
+
+The second follows by bounding each minimum by its geometric mean and applying Cauchy–Schwarz. The [degree-product estimate of CHECK, `0286f3fb7`](j20-check-parabola-extensive.md) bounds overlap for uniform $H$ by $`\sqrt M(\sum_s D_s/|H|^2)^{1/4}`$. For that argument to certify exponential cost, the right-hand side of the second inequality in (5) must be exponentially smaller than $`|H|^2`$. At $`H=F`$, writing $`p_s=n_s/|F|^2`$, this requires the ratio
+
+```math
+ \frac{\sum_s p_s^3}{(\sum_s p_s^2)^2}
+```
+
+to be exponentially large. Thus near-uniform mask probabilities in this moment sense obstruct the degree-product argument. A claim about this proof method alone gives no mixture upper bound.
+
+To prove (5), take four words in $H$ with XOR zero. Each column has zero, two or four ones. Reflect the column through its mean, so balanced columns flip and the others stay put. All resulting words are binary. Write $`X_i,S_i`$ for the original measurements and slacks, $`d_i=X_i-\overline X`$ and $`V=\sum_i d_i^2/4`$. Affineness makes the reflected slack
+
+```math
+ S'_i=2\overline S+2V-S_i-2d_i^2.
+```
+
+At least **two** reflected words lie in $F$. Indeed if $`i,j`$ both fail, adding their two strict inequalities and using nonnegative original slacks gives $`d_i^2+d_j^2\gt d_k^2+d_l^2`$ for the complementary indices $`k,l`$. Since $`\sum d_i=0`$, this is $`(d_i+d_l)(d_j+d_l)\lt0`$. Three failing indices would give three real numbers with every pairwise product negative. An initial attempt to prove three valid reflections double-counted the variance. With zero slacks and deviations $`(1,-1,0,0)`$, two reflected slacks are negative. These data occur on the four words $`000,011,101,110`$ since affine functions can interpolate both measurements on those words.
+
+The ordered quartets number $`\sum_s k_s^2`$ by pairing the first two against the last two. Among the twelve ordered choices of a pair of distinct reflected indices, at least two choices are legal. By permutation symmetry a fixed ordered pair is legal on at least one sixth of the quartets. In the given pairing at mask $s$ write the original first and third words as $`(a,b),(c,d)`$, unchanged coordinates first. Their partners complement only the second part. The reflection sends the third word to $`(a,\overline d)`$ and its partner to $`(a,d)`$, where the bar denotes bit complementation. Thus counting quartets with this reflected pair legal amounts to counting ordered edges $`(a,b),(c,d)`$ with $`(a,d)`$ in the larger graph for $F$. Each of the $`n_s`$ possible new edges has at most $`D_s`$ preimages.
+
+### An exponential failure on a prescribed mask
+
+The supervisor supplied the following counterexample to any per-mask version, including one with subexponential losses. Put $`B=2^m`$, $`L=B^2`$, let $a$ be a sign, and take $`b,c`$ to be independent $m$-bit encodings of the odd integers $`1-B,3-B,\ldots,B-1`$. Use the forms
+
+```math
+ X=aL+c,\qquad Y=L^2+B^2+2Lb .
+```
+
+Take the mask flipping $a$ and all bits of $b$. Both words are legal exactly when $`2L|b-ac|\le B^2-c^2`$, equivalent by spacing to $`b=ac`$. At $`H=F`$ this mask gives $B$ disjoint stars, each with two leaves. There are $2B$ edges, maximum-degree product two and squared operator norm two. Cross recombinations between different stars cannot be legal pairs. Meanwhile $`p=(B+1)/(2B)`$, consistent with (1). Exponential rarity alone does not repair the per-mask implication. To charge $h$ further independent pins at zero, add $`4L\sum_{i=1}^h z_i`$ to $X$ on fresh bits $`z_i`$. Any nonzero sum makes the inequality impossible by the triangle inequality, and the same mask with zero extension still exhibits the gap.
+
+[Python](j20-mix-parabola-threshold.py) checks all 699,048 words of the unpadded examples up to $`m=9`$. Separately it checks 64,122 ordered quartets with a retained subset in 77 nonempty instances. Exactly 408 have only two legal reflections. [Lean](j20-mix-parabola-threshold.lean) checks the reflection identity, the strict sign constraint from two failed indices and the impossibility of three such signs. Counting and mask averaging remain handwritten.
+
+The rare coupled question would reopen here with a uniform mixture construction preserving the relative mass of the near-boundary words, or an example exploiting sharply nonuniform mask probabilities or a different lower-bound argument. Neither the per-mask obstruction nor the second-moment comparison in (5) decides this case.

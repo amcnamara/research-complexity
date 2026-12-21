@@ -88,3 +88,62 @@ if __name__ == "__main__":
     print("rank buckets",sum(ranks([rng.randrange(-10,11) for _ in range(9)],
                                   [rng.randrange(-50,51) for _ in range(10)])
                               for _ in range(256)))
+
+def reflected_test(a, b, c, e):
+    from collections import Counter
+    x, y = sums(a), sums(b)
+    f = {i for i in range(len(x)) if y[i]+e >= (x[i]+c)**2}
+    if not f:
+        return (0,)*4
+    h = {i for i in f if (31*i+5)%7 >= 2}
+    both = two = three = 0
+    for s in range(len(x)):
+        l = [w for w in h if (w^s) in h]
+        r = [w for w in f if (w^s) in f]
+        if not l:
+            continue
+        left = Counter(w&~s for w in l)
+        right = Counter(w&s for w in l)
+        valid = 0
+        for u,v in ((u,v) for u in l for v in l):
+            words = (u,u^s,v,v^s)
+            fixed = u & (u^s) & v & (v^s)
+            changes = (u | (u^s) | v | (v^s)) ^ fixed
+            flipped = [w^changes for w in words]
+            count = sum(w in f for w in flipped)
+            assert count >= 2
+            two += count == 2
+            three += count == 3
+            both += 1
+            t = (u&~s) | (v&s)
+            valid += t in f and (t^s) in f
+        assert valid <= max(left.values())*max(right.values())*len(r)
+        assert valid == sum(left[w&~s]*right[w&s] for w in r)
+    return 1, both, two, three
+
+def matching(m):
+    B, L = 1<<m, 1<<(2*m)
+    legal = degree = 0
+    values = range(1-B,B,2)
+    for a in (-1,1):
+        for b in values:
+            neighbors = []
+            for c in values:
+                t = (a*L+c)**2 <= L*L+B*B+2*L*b
+                v = (-a*L+c)**2 <= L*L+B*B-2*L*b
+                legal += t
+                if t and v:
+                    neighbors.append(c)
+                assert t or v
+            assert neighbors == [a*b]
+            degree += len(neighbors)
+    assert degree == 2*B and legal == B*B+B
+    return 2*B**2
+
+if __name__ == "__main__":
+    out = [reflected_test([rng.randrange(-3,4) for _ in range(5)],
+                          [rng.randrange(-8,9) for _ in range(5)],
+                          rng.randrange(-5,6),rng.randrange(-6,13))
+           for _ in range(100)]
+    print("nonempty, quartets, two legal, three legal", *map(sum,zip(*out)))
+    print("matching words",sum(matching(m) for m in range(1,10)))

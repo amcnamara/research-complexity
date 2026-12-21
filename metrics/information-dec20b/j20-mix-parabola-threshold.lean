@@ -39,6 +39,27 @@ theorem rankLoss (kept accepted eps : ℝ) (he : 0 ≤ eps)
     accepted-kept ≤ eps*accepted := by
   nlinarith
 
+theorem reflected (t s x v d : ℝ) :
+    (2*(t+v+x^2)- (s+(x+d)^2))-(x-d)^2 = 2*t+2*v-s-2*d^2 := by ring
+
+theorem badPair (a b c d i j k l : ℝ) (h : d= -(a+b+c))
+    (hk : 0 ≤ k) (hl : 0 ≤ l)
+    (hi : i+j+k+l+a^2+b^2+c^2+d^2 < 2*i+4*a^2)
+    (hj : i+j+k+l+a^2+b^2+c^2+d^2 < 2*j+4*b^2) :
+    (a+d)*(b+d) < 0 := by
+  subst d
+  linarith
+
+theorem noBadTriple (x y z : ℝ)
+    (h : x*y < 0) (i : y*z < 0) (j : z*x < 0) : False := by
+  have H := mul_neg_of_pos_of_neg (mul_pos_of_neg_of_neg h i) j
+  have G : x*y*(y*z)*(z*x) = (x*y*z)^2 := by ring
+  rw [G] at H
+  exact (not_lt.mpr (sq_nonneg _)) H
+
+#print axioms reflected
+#print axioms badPair
+#print axioms noBadTriple
 #print axioms corner
 #print axioms chord
 #print axioms split
