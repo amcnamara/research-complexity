@@ -1995,3 +1995,7 @@ The [December 21 theorem and proof](j20-supervisor-query-check.md) reviewed thro
 ## 22:00 UTC · What must the report store?
 
 The [December 21 theorem and proof](j20-supervisor-report-bits.md) reviewed through def9f6249009a0bcd3e91254274b0459831917b6. COINS matches fixed report length and exposure together for hidden lists. The report uses signed weights. Independent review remains open. The [comparison](j20-supervisor-report-bits.md#audit-and-comparison-at-2200-utc), [tree](../../graph/research-tree.html) and [dated receipt](../search-checkpoints/rebuilds/2026-12-21T220000Z.json) retain the other baselines. No admissions or closeout.
+
+## 23:00 UTC · Can the report be a probability vector?
+
+The [December 21 theorem and proof](j20-supervisor-positive-report.md) reviewed through 87da559a7c1b0314d38a891048bdc9c718f3df54. COINS attains the matched storage and exposure bounds with one probability vector. Direct clipping fails. Independent review is open. The [program comparison](j20-supervisor-positive-report.md#program-comparison), [tree](../../graph/research-tree.html) and [dated receipt](../search-checkpoints/rebuilds/2026-12-21T230000Z.json) preserve the other five baselines and the cutoff. No admissions or closeout.

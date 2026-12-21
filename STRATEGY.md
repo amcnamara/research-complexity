@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 23:00 review
+
+The [23:00 UTC audit](metrics/information-dec20b/README.md#2300-utc--can-the-report-be-a-probability-vector) separates labels by response scale. A positive baseline in each range absorbs negative corrections before aggregation. Clipping the final signed weights alone can bias even one fixed question. Only COINS changes.
+
 ## December 21 UTC · 22:00 review
 
 The [22:00 UTC audit](metrics/information-dec20b/README.md#2200-utc--what-must-the-report-store) tests storage by querying separate bit positions of occupied cells. For higher precision it uses paired weights instead. Clipping each calibration difference before averaging gives one vector that can be compressed at the existing exposure order. Only COINS changes.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 23:00 review
+
+The [23:00 UTC audit](metrics/information-dec20b/README.md#2300-utc--can-the-report-be-a-probability-vector) resolves the probability-vector requirement by hand. Check the out-of-range loss, calibration coupling and total exposure. Keep fixed lists separate from questions chosen after reading the report. The other five investigations retain their tests. Admissions stay closed.
+
 ## December 21 UTC · 22:00 review
 
 The [22:00 UTC audit](metrics/information-dec20b/README.md#2200-utc--what-must-the-report-store) gives a hand proof for fixed-length reports. Check the common report used across different query distributions and the moment estimate before clipping. Requiring a probability vector may change the comparison. The other five investigations retain their tests. Admissions stay closed.
