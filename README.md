@@ -8,7 +8,7 @@ The [research program](PROGRAM.md#testing-a-structural-prediction) tests each pr
 
 The [second sprint](.tasks/information-dec20b/README.md) continues six investigations. Follow the [current evidence](metrics/information-dec20b/README.md) and the [three research priorities](PROGRAM.md#priorities-for-the-remaining-sprint).
 
-The [14:00 UTC audit](metrics/information-dec20b/README.md#1400-utc--testing-adaptive-selection) tests how much earlier counts can guide the choice of a pool in the [two-pool experiment](metrics/information-dec20b/j20-coins-pool-duration-cap.md). For every fixed duration list, observing single sites attains the order of the selection bound on both hidden populations. Both short and long shots matter. Independent review remains open.
+The [15:00 UTC audit](metrics/information-dec20b/README.md#1500-utc--matching-the-short-exposure-bound) matches the cost of short shots in [two-pool calibration](metrics/information-dec20b/j20-coins-pool-duration-cap.md). For $`A\sqrt n\le T\le n`$ and sufficiently large fixed $`A`$, two batches achieve optimal total exposure $`O(n^3/T^2)`$ while spending only $`O(n)`$ below duration $`T/3`$. Independent review remains open.
 
 The [01:00 UTC audit](metrics/information-dec20b/README.md#0100-utc--when-rank-controls-memory) separates [classical feedback simulation](metrics/information-dec20b/j20-check-controlled-reconstruction.md) from the cost of [generating a quantum state](metrics/information-dec20b/j20-rank-mixed-purification.md). Bounded operator rank across every prefix can still require superpolynomial memory dimension at fixed trace distance. The [independent check](metrics/information-dec20b/j20-check-mixed-purification.md) arrived after the audit pin.
 

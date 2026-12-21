@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 15:00 review
+
+The [15:00 UTC audit](metrics/information-dec20b/README.md#1500-utc--matching-the-short-exposure-bound) reviewed through c51a672af. COINS now has a two-batch construction with total exposure $`O(n^3/T^2)`$ and $`O(n)`$ outside the two longest tested scales, for $`\sqrt n\le T\le n`$. With sufficiently large fixed total budget factor and $`T\ge A\sqrt n`$ for sufficiently large $`A`$ depending on that factor, the 13:00 converse matches the linear cost below $`T/3`$. Both hand arguments await independent review.
+
 ## December 21 UTC · 14:00 review
 
 The [14:00 UTC audit](metrics/information-dec20b/README.md#1400-utc--testing-adaptive-selection) reviewed through 975d1daf1. For the paired COINS populations, selecting a pool by testing individual sites matches the exchange bound up to constants for every fixed duration list at both endpoints. The lower estimate using both duration terms fails at the midpoint of the interpolation. Independent verification remains open.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 15:00 review
+
+The [15:00 UTC audit](metrics/information-dec20b/README.md#1500-utc--matching-the-short-exposure-bound) matches short exposure with two batches above the square-root scale. The remaining timing question within COINS is whether a schedule fixed in advance can also meet both budgets. The existing converse charges duration ranges and permits adaptation. It cannot by itself show a benefit from feedback. Admissions remain closed.
+
 ## December 21 UTC · 14:00 review
 
 The [14:00 UTC audit](metrics/information-dec20b/README.md#1400-utc--testing-adaptive-selection) leaves the minimum short exposure at optimal total cost below linear caps open. The selection examples use unrestricted lists. Check how the stopping constraints limit the information available to select later pools before drawing conclusions for successful estimation. Admissions remain closed.

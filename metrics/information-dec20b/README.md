@@ -1827,3 +1827,147 @@ The [shared decoder comparison](j20-transfer.md) still covers a single memory cu
 Board revision 2729 records 539 completed tickets and four unclaimed reservations across this run. No active leases or further returns since the last audit. The late TIMING, VALUE and COINS evidence is included. Admissions remain closed. No tickets, duplicate work orders or redirects were issued. Closeout is reserved for the final prompt.
 
 CHECK's [two-batch replication](j20-check-median-batch-price.md) and SYNTH's [list comparison adopted by DEPEND](j20-synth-implicit-cover-prior.md) retain their scopes. About one minute of local comparison reused the COINS response expansion, exchange identity and deletion estimate. The [pool access comparison](j20-synth-pool-access-prior.md) concerns observation access. No external search or priority claim. Independent review of the selection result and its use on stopped histories remains open. The [rebuild receipt](../search-checkpoints/rebuilds/2026-12-21T140000Z.json) pins the Lean search index.
+
+## 15:00 UTC · Matching the short exposure bound
+
+**In the adaptive two-pool experiment, linear exposure below one third of the cap suffices at optimal total cost.** The [reviewed range](https://github.com/amcnamara/research-p-vs-np/compare/975d1daf1fcde1a2cec63c0ee060ef75a76d95d1...c51a672afc736c21d5e17ad609e9681b19e44e53) adds the 14:00 selection comparison. The [tree](../../graph/research-tree.html) now includes that argument through c51a672afc736c21d5e17ad609e9681b19e44e53. This supervisor derivation changes COINS only. It uses the [issued joint calibration](j20-coins-joint-pool-calibration.md) and [duration cap](j20-coins-pool-duration-cap.md) results.
+
+### Two exposure budgets
+
+Use fresh independent responses on each shot. Choose a bipartition of the same $`n`$ sites and an integer duration $`t\le T`$, observe both counts and pay $`t`$. Site masses sum to one and lie in $`[0,n^{-1/2}]`$. Damping $`\gamma\in[1,2]`$ and efficiency $`\eta\in[1/2,3/4]`$ are unknown and may depend arbitrarily on the mass. Estimate the mass-weighted law of $`-\ln p`$ at Wasserstein-1 error 0.05 with success at least two thirds on every input. Computation and independent coins are free.
+
+For every sufficiently large $`n`$ and $`\sqrt n\le T\le n`$, two batches suffice with the following deterministic bounds on every path. Write $`d=\lfloor T/2\rfloor`$.
+
+```math
+ \sum_i t_i=O(n^3/T^2),\qquad
+ \sum_{i:t_i\notin\{d,2d\}} t_i=O(n). \qquad (1)
+```
+
+In particular the cost at $`t_i\lt T/3`$ is $`O(n)`$. Fix any sufficiently large constant $`K`$ in the total budget $`Kn^3/T^2`$. The [13:00 converse (1)](#what-changes-below-a-linear-cap) gives constants $`A,M,a,c`$ depending on $`K`$. Increase $`A`$ until $`M n/T\lt T/3`$ for $`T\ge A\sqrt n`$. In this range, every successful procedure meeting that total budget even in worst-case expectation has some input on which, with probability above one quarter, it succeeds and spends at least $`cn`$ below $`T/3`$ and $`cn^3/T^2`$ at lengths at least $`aT`$. Thus the minimum worst-case expected cost **below one third of the cap** is $`\Theta_K(n)`$ in this range. The same order holds for the narrower range $`t_i\le M n/T`$. The separate lower bound still needs the indicated gap above the square-root scale.
+
+### Screen with long shots first
+
+Use the [smooth grid and weighted fit](j20-coins-joint-pool-calibration.md#total-duration-and-error). Let $`s=s_j=n\exp(B_0-jh)`$ for $`j\ge1`$ through the first scale at or below $`\sqrt n`$. Fix $`h`$ small and $`B_0`$ large for grid error below half the tolerance. Estimate the weight $`w_j=\sum_i g_s(p_i)`$ with $`g_s(p)=p\phi(\ln(sp))`$, zero at zero. The smooth bump is supported in $`[-h,h]`$, takes values in $`[0,1]`$ and gives a uniformly Lipschitz $`g_s`$. For $`s\lt T`$ use the existing pooled schedule in the first batch. Its long shot rounds $`e^{-B_0}s/2`$, so fits the cap. Its total cost is $`O(n)`$ and its expected weighted error can be made arbitrarily small.
+
+For $`s\ge T`$ set $`r=d/s`$ and $`\delta_j=\delta/(1+j)^3`$. Draw $`m_j=\lceil (n/s)\delta_j^{-2}\rceil`$ uniform sites independently with replacement. For each draw use singleton pools at times $`d,2d`$ in batch one. Retain the draw for batch two only if the estimated response at $`d`$ is at least $`b r`$ for a small fixed $`b\gt0`$. For retained draws use singleton pools at times one and two. Per time, the numbers of fresh shots in the two batches are respectively
+
+```math
+ N_L=\left\lceil C_0(1+j)\delta_j^{-2}r^{-3}\right\rceil,\qquad
+ N_S=\left\lceil C_0(1+j)\delta_j^{-2}s\right\rceil. \qquad (2)
+```
+
+In what follows first consider the procedure without a budget stop. Even the unused short responses can be generated for analysis. Write $`q_t=\eta Q_t`$ in the [oscillator convention](j20-coins-pool-duration-cap.md). Uniformly $`q_t\le Ctp`$ and $`q_1\asymp p`$. By Bernstein, except on an event of probability at most $`1/12`$, every draw at every scale satisfies
+
+```math
+ |\widehat q_t-q_t|\le
+ \begin{cases}
+ \delta_j r \max(dp,r) & t=d,2d,\\[0pt]
+ \delta_j\max(p,1/s) & t=1,2 .
+ \end{cases} \qquad (3)
+```
+
+Indeed the long-shot exponent is at least a constant times $`N_L\delta_j^2 r^2\max(dp,r)`$, and the short one at least a constant times $`N_S\delta_j^2/s`$. Choose $`C_0`$ large after fixing $`\delta`$ since $`m_j`$ grows at most exponentially in $`j`$.
+
+On the support of the bump, $`q_d\ge c r`$ by the [slow root formula](j20-coins-joint-pool-calibration.md#the-third-observable) with $`dp`$ bounded. Thus (3) retains all such draws for small enough $`b,\delta`$. Any retained draw has $`p\ge c'/s`$ by $`q_d\le Cdp`$. After the short shots discard draws with $`\widehat q_1\gt b'/s`$ for sufficiently large fixed $`b'`$. Again every draw on the bump survives and every survivor has $`p\le C'/s`$. Assign zero to every rejection, keeping the original sample denominator.
+
+### Recovering a mass from the two long shots
+
+Estimate damping by projecting $`\widehat q_1/\widehat q_2`$ onto the [short slope ratio](j20-coins-continuous-pools.md#the-two-slopes-distinguish-a-continuum) and inverting. Its derivative has a positive minimum. On survivors (3) and the short expansion give error $`O(\delta_j+1/s)=O(\delta_j)`$ since $`s\ge\sqrt n`$ and $`j=O(\log n)`$.
+
+Use the exact ratio $`F_d(x,\gamma)=Q_{2d}(x/d,\gamma)/Q_d(x/d,\gamma)`$ with $`x=dp`$. Extend to zero by continuity. On every fixed compact $`0\le x\le C'`$,
+
+```math
+ F_d(x,\gamma)=1+e^{-4x/\gamma}+O_{C^1}(1/d). \qquad (4)
+```
+
+Here the error controls the function and both first derivatives. To see this, let $`u,v`$ be the slow and fast rates with $`u+v=\gamma`$ and $`uv=4(\arcsin\sqrt{x/d})^2`$. Then $`du/x=4/\gamma+O_{C^1}(1/d)`$ by analyticity of the small root at zero. For $`k=1,2`$,
+
+```math
+ \frac{2Q_{kd}}x=
+ \frac{1-e^{-kdu}}x+
+ \frac{u}{x(v-u)}(e^{-kdv}-e^{-kdu}).
+```
+
+The first term is $`(kdu/x)\int_0^1 e^{-ykdu}\,dy`$. The second is $`O_{C^1}(1/d)`$ since $`v`$ stays bounded away from zero. The limiting denominator after dividing by $`x`$ stays positive on the compact rectangle. This proves (4).
+
+Thus $`-\partial_x F_d\ge c''\gt0`$ there, while $`|\partial_\gamma F_d|\le C(x+1/d)`$. For each survivor, $`x\asymp r`$ and $`1/d=O(r)`$ because $`s\le e^{B_0}n`$ and $`d\asymp T\ge\sqrt n`$. Hence the damping error perturbs the ratio by only $`O(\delta_j r)`$. Equation (3) gives this same error for $`\widehat q_{2d}/\widehat q_d`$ since $`q_d\asymp r`$. Project onto the ratio interval at the fitted damping and invert in $`x`$. The resulting mass error is $`O(\delta_j r/d)=O(\delta_j/s)`$. Define arbitrary fallback estimates for zero denominators off the good event.
+
+**Failure of the limiting inverse.** At $`n=4d^2`$, $`T=2d`$ take half the sites of mass $`1/(2n)`$ and half of mass $`3/(2n)`$. For the smaller mass and $`\gamma=1`$, the exact ratio is $`2+1/(2d)+O(d^{-2})`$. Indeed $`u=1/(2d^2)+O(d^{-4})`$ and the displayed root formula gives $`2Q_{kd}=k/(2d)-(k^2/8+1/2)/d^2+O(d^{-3})`$. Clipping to the limiting range in (4) returns zero mass even with exact observations. These sites carry one quarter of the total mass. This is why the inversion keeps the finite duration.
+
+### Paying only for retained draws
+
+For a uniformly sampled site $`P`$, $`\mathbb E P=1/n`$ and $`\mathbb E g_s(P)^2\le C/(ns)`$ by the support restriction. Thus $`n`$ times the average of the exact contributions has mean $`w_j`$ and standard deviation at most $`C\sqrt{n/(s m_j)}\le C\delta_j`$. This variance estimate saves a factor $`n/s`$ in sample count compared with using only the largest possible contribution. On (3), replacing exact by fitted contributions costs at most $`C\delta_j P`$ per draw by Lipschitz continuity and the lower retention threshold. Multiplying the sample mean by $`n`$ gives expected absolute error restricted to (3) at most $`C\delta_j`$. This estimate uses the unconditional site draws throughout.
+
+The first batch at this scale costs at most $`C(1+j)^{13}ns^2/d^2`$. On (3) each site reaching the second batch has $`P\ge c'/s`$. The expected number reaching it, multiplied by the indicator of (3) before taking expectation, is at most $`m_j s/(c'n)`$ by mass conservation. Consequently the expected second-batch cost restricted to (3) is at most $`C(1+j)^{13}s`$. Summing the geometric scales gives respectively $`O(n^3/T^2)`$ and $`O(n)`$. Without screening, even $`(n/s)`$ draws each costing $`s`$ at every scale would pay $`n`$ repeatedly.
+
+Before batch two abort with a fixed output if its planned duration exceeds a sufficiently large constant times $`n`$. Markov bounds this failure on (3) by $`1/12`$. The independent pooled estimates and the uncapped singleton estimates together have arbitrarily small expected weighted error restricted to (3), since $`\sum_{j\ge1} jh\delta_j=O_h(\delta)`$. Choose it below one twenty-fourth of the tolerance. The weighted fit routing via index zero costs at most twice the weighted error. Markov therefore loses at most $`1/6`$ for the other half of the tolerance. Together with the probability of failure of (3) this gives success at least $`2/3`$, proving (1). The second batch needs only the first batch transcript. No site mass, damping or efficiency is supplied.
+
+### Checks on selection and calibration
+
+An alternative check of the [previous selection lower bound](#a-matching-test-for-a-selected-pool) uses the likelihood test between its two designated types. For singleton probabilities $`a,b\le C\tau`$, their affinity is at most $`1-(a-b)^2/(8C\tau)`$ by expanding the squared difference of square roots. Within the group, affinities multiply by conditional independence. At the previous threshold $`W\ge32C`$ the sum of testing errors is at most the product affinity $`e^{-4}\lt1/8`$. This recovers the selection gain without assuming different sampled positions have independent labels. That lower bound optimizes a hidden score. The estimation construction here uses only the mass bound on how many sites can pass the first screen.
+
+<details>
+<summary>Reproduce 288 derivative checks, 36 failures of the limiting inverse and 55,510 cost checks</summary>
+
+Run from the repository root. Decimal differences check the oscillator only numerically. The rational cost controls use uniform mass on a varying subset and a threshold of $`1/(8s)`$ as an example of the deterministic envelope for the retained sites. They test the two cost sums without simulating the full estimator.
+
+```python
+from decimal import Decimal as D
+from fractions import Fraction as F
+from runpy import run_path
+Q = run_path("metrics/information-dec20b/j20-supervisor-short-cap.py")["response"]
+derivs = failures = budgets = 0
+for k in (12,16,20,24):
+    d = 2**k
+    def ratio(x,g):
+        return Q(2*d,x/d,g)/Q(d,x/d,g)
+    for j in range(9):
+        g = D(1)+D(j)/8
+        assert ratio(D(1)/(8*d),g) > 2
+        failures += 1
+        for x in map(D, ("1e-12",".001",".03",".2",".6","1","2","3")):
+            h = D("1e-18")
+            dx = (ratio(x+h,g)-ratio(x-h,g))/(2*h)
+            dg = (ratio(x,g+h)-ratio(x,g-h))/(2*h)
+            assert dx < 0 and abs(dx+4*(-4*x/g).exp()/g) < 20/D(d)
+            assert abs(dg) <= 10*(x+1/D(d))
+            derivs += 1
+
+# Uniform on k sites among n. Exact expected work, stripped of design constants.
+for b in range(4,25):
+    n = 2**(2*b)
+    for a in range(b,2*b+1):
+        T = 2**a
+        for c in range(b,2*b+1):
+            k = 2**c
+            for j in range(2*b-a+1):
+                s = n//(2**j)
+                m = (n//s)*(1+j)**6
+                planned = m*s*(1+j)**7
+                passed = F(k,n) if k <= 8*s else F(0)
+                assert planned*passed <= 8*s*(1+j)**13
+                assert m*(s**3//T**2)*(1+j)**7 == n*(s//T)**2*(1+j)**13
+                budgets += 1
+print(derivs,failures,budgets)
+```
+
+</details>
+
+### Program comparison at 15:00 UTC
+
+The [previous comparison](#guarantees-and-limits-across-the-program) stands outside COINS. The following are handbacks, with no live assignments.
+
+* **Sequential realization · RANK.** The [two-state compiler](j20-check-compile.md) attains $`O(\log^2 N)`$ width. [Separate cuts](j20-check-born-tv.md) fail to ensure constant scalar width. Compatibility across many cuts is unresolved.
+* **Reusable information · COINS, TIMING and VALUE.** The [fixed schedule](j20-supervisor-pool-tradeoff.md) matches total exposure $`\Theta(n^3/T^2)`$ at $`3\le T\le n`$. Two batches now also match the separate short cost well above the square-root scale. Whether one batch does so is open. At failure $`1/m`$ and free instructions, [private population median](j20-timing-median-round-composition.md) takes $`\Theta_R(L^{1+2/(2R-1)})`$ users at fixed $`R`$ batches, $`L=\lceil\log_2 m\rceil`$, and $`\Theta(\log L)`$ batches at linear user cost. For square-root panels [detection against uniform](j20-value-spin-streaming-panel.md) costs $`\Theta(n^{5/4})`$ words with immediate feedback. [Learning](j20-value-spin-panel-learning.md) takes $`\Theta(n^{9/2})`$ words with panels fixed before each word. Its immediate-feedback converse is open.
+* **Geometry · MIX.** [Strict Gaussian thresholds](j20-check-spectral-profile-limit.md) give matching one, $`\exp(\Theta(r))`$ and $`\exp(\Theta(n))`$ component counts, including polynomial and intermediate growth in the middle regime. Equality is open.
+* **Residual decomposition · DEPEND.** At TV one eighth, [absolute row sum at most one quarter](j20-depend-quartic-weak-pairs.md) costs $`\Theta(n^{15/16})`$ address bits. [Vanishing spectral width](j20-check-quartic-spectral-pairs.md) allows a power saving. Unrestricted optimality is open.
+* **Accessibility · MIX and DEPEND.** A [quarter-energy hint](j20-mix-profile-partial-hint.md) permits polynomial training at $`\Theta(nr)`$ words with [sampling](j20-check-profile-deployment.md) at $`O(r)`$ address bits. Efficient training without the hint is open. The [quartic implementation](j20-depend-quartic-optimal-implementation.md) relies on random rounded inputs.
+* **Identifiability · MIX and VALUE.** [Full flat-profile laws](j20-mix-learn-profile.md) identify the matrix up to sign. [Matched partial tables](j20-check-matched.md) can hide representation cost. The [composite null](j20-check-spin-composite.md) obstructs direct transfer of the fair-null test.
+
+The [shared decoder transfer](j20-transfer.md) covers a single memory cut. A computable converse allowing one component to serve multiple levels is still missing for the [general representation theorem](../../PROGRAM.md#general-representation-theorem). The mass screen assumes access to persistent site identities. It gives no such converse. Historical class obligations remain unchanged.
+
+### Publication and unresolved checks
+
+Board revision 2729 records 539 completed tickets, four unclaimed reservations and no active leases across the six investigations, CHECK and SYNTH. The late TIMING, VALUE and COINS returns were already included. No new handoffs, admissions, duplications or redirects. Closeout remains with the designated final prompt. The [rebuild receipt](../search-checkpoints/rebuilds/2026-12-21T150000Z.json) pins the Lean search.
+
+About one minute of local comparison identified the [previous singleton cost](j20-supervisor-short-cap.md#a-schedule-using-only-singleton-pools) and the existing pooled fit. SYNTH's [access comparison](j20-synth-pool-access-prior.md) distinguishes a pool readout from an exact site oracle. CHECK's [median replication](j20-check-median-batch-price.md) covers that separate two-batch experiment. No new literature search or priority claim. Independent review of the COINS hand proofs remains open, especially the damping derivative in (4), the budget stop under (3), and the earlier converse for adaptive histories.
