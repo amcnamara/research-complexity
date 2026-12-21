@@ -78,10 +78,10 @@ First use a uniform string of length $B$ defined below. Put $m$ equal to the lea
  Z_{r+1}=Z_r-h\nabla V(Z_r)+g_r/\sqrt m,\qquad 0\le r\lt K .
 ```
 
-[Dalalyan, Theorem 1(a), p. 3](https://proceedings.mlr.press/v65/dalalyan17a/dalalyan17a.pdf#page=3) applies with curvature $`1/2`$, smoothness $2$, $`h\le2/(1/2+2)`$ and noise scale $`\sqrt{2h}`$. In Euclidean Wasserstein distance,
+[Dalalyan and Karagulyan, Theorem 1(a), pp. 4–5](https://arxiv.org/pdf/1710.00095#page=5) corrects the earlier Dalalyan bound used in the initial version of this note. We use their coefficient $`1.65`$ in place of $`\sqrt{5/3}`$, leaving the order unchanged. The theorem applies with curvature $`1/2`$, smoothness $2$, $`h\le2/(1/2+2)`$ and noise scale $`\sqrt{2h}`$. In Euclidean Wasserstein distance,
 
 ```math
- W_2(\mathcal L(Z_K),\pi)\le(1-h/2)^K\sqrt{2n}+4\sqrt{5hn/3}=O(1).
+ W_2(\mathcal L(Z_K),\pi)\le(1-h/2)^K\sqrt{2n}+6.6\sqrt{hn}=O(1).
 ```
 
 Constant error in this norm suffices. The Hessian of $`\sum_i\log\cosh(tz_i)`$ is bounded above by $`t^2 I`$. The product divergence is its first-order Taylor remainder and Pinsker gives
