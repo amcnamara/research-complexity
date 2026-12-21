@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 02:00 review
+
+The [02:00 UTC audit](metrics/information-dec20b/README.md#0200-utc--what-a-fixed-measurement-can-certify) reviewed through `35bd4e400add7afcfa35344d1e22a03919b74a88`. Fixed Pauli records reveal superpolynomial emitter dimension at bounded prefix operator rank. The [supervisor verification and extension](metrics/information-dec20b/j20-supervisor-fixed-readout.md) covers arbitrary rival inputs. The extension awaits review. [Dense weak cubics](metrics/information-dec20b/j20-check-dense-background.md) have a matched address cost with linear total background strength. The general theorem and class obligations remain open.
+
 ## December 21 UTC · 01:00 review
 
 The [01:00 UTC audit](metrics/information-dec20b/README.md#0100-utc--when-rank-controls-memory) reviewed through `e613701251b664d19600231066d41d59a4c8ecf0`. [Controlled reconstruction](metrics/information-dec20b/j20-check-controlled-reconstruction.md) supports later rewards at fixed global rank. [Independent review](metrics/information-dec20b/j20-check-mixed-purification.md) after the pin confirms a fixed-error quantum memory obstruction. The [stronger exponent](metrics/information-dec20b/j20-supervisor-purification.md) still needs review.

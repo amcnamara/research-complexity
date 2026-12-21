@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 02:00 review
+
+The [02:00 UTC audit](metrics/information-dec20b/README.md#0200-utc--what-a-fixed-measurement-can-certify) keeps the exact [Glasser comparison](metrics/information-dec20b/j20-bertini.md) as one external case. Compare state delivery to online replies under identical fixed measurements. Price sampling separately from selecting a [private mixture label](metrics/information-dec20b/j20-depend-dense-background.md). Test the apparent product of label bits and pivot search cost against simultaneous panels. It already fails for full records.
+
 ## December 21 UTC · 01:00 review
 
 The [01:00 UTC audit](metrics/information-dec20b/README.md#0100-utc--when-rank-controls-memory) separates access to measurement outcomes from delivery of the state. Charge every persistent register, fix the output order and specify the tester. Use [the spectral criterion](metrics/information-dec20b/j20-check-spectral-tail.md) on diffuse bands only. The [rare parabolic equality](metrics/information-dec20b/j20-check-parabola-extensive.md) defeats a general prediction from cross rank alone.

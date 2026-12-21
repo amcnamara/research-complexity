@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 02:00 review
+
+The [02:00 UTC audit](metrics/information-dec20b/README.md#0200-utc--what-a-fixed-measurement-can-certify) isolates a boundary between commuting readout and [informationally complete measurements](metrics/information-dec20b/j20-supervisor-fixed-readout.md). Incomplete noncommuting measurements remain open. Challenge [common quadratic scores](metrics/information-dec20b/j20-depend-nonregular-code.md) across replica sectors and [rare coupled events](metrics/information-dec20b/j20-mix-parabola-threshold.md). Separate pilot instruction cost from reply cost in [private threshold estimation](metrics/information-dec20b/j20-timing-threshold-advice-floor.md).
+
 ## December 21 UTC · 01:00 review
 
 The [01:00 UTC audit](metrics/information-dec20b/README.md#0100-utc--when-rank-controls-memory) leaves three immediate tests. Check whether [block recovery](metrics/information-dec20b/j20-rank-noisy-purification.md) preserves rival memory. Locate the density threshold between [flat sampling](metrics/information-dec20b/j20-value-flat-sampling.md) and the [large-cap obstruction](metrics/information-dec20b/j20-value-unbounded-draw.md). For [cycle-space mixtures](metrics/information-dec20b/j20-depend-nonregular-code.md) use one common score across masks. The general representation theorem remains open.
