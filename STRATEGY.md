@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 21:00 review
+
+The [21:00 UTC audit](metrics/information-dec20b/README.md#2100-utc--does-joint-decoding-reduce-exposure) uses a random table of possible inputs and a list separating all row pairs. This tests joint decoding while preserving the prior seen by the experiment. Reuse the same sampled sites at consecutive accuracy levels to control the cost of calibration. Only COINS changes.
+
 ## December 21 UTC · 19:00 review
 
 The [19:00 UTC audit](metrics/information-dec20b/README.md#1900-utc--how-many-subset-answers-can-share-one-report) uses fresh measurements to correct the sampling bias of successful singleton sites. Test the converse with noisy questions. A single parity bit defeats the perfect-flip test, while noise lets the common answer function bound posterior information. This changes COINS alone.

@@ -1987,3 +1987,7 @@ The [December 21 audit and proof](j20-supervisor-local-risk.md) reviewed through
 ## 19:00 UTC · How many subset answers can share one report?
 
 The [December 21 audit and proof](j20-supervisor-subset-report.md) reviewed through aa5b8adfd703f7def1c6d11a973d308dbdb03ea2. COINS matches exposure for fixed lists hidden from the experiment. The cost grows logarithmically in the number of questions up to full labeled recovery. Independent review remains open. The [program comparison](j20-supervisor-subset-report.md#program-comparison-at-1900-utc) retains the other five baselines. The [tree](../../graph/research-tree.html) and [rebuild receipt](../search-checkpoints/rebuilds/2026-12-21T190000Z.json) preserve the cutoff. No admissions or closeout.
+
+## 21:00 UTC · Does joint decoding reduce exposure?
+
+The [December 21 theorem and proof](j20-supervisor-query-check.md) reviewed through da0f69f9ef82269ba27f03477e08d3374b477ba4. COINS finds the same exposure order when the decoder sees all questions together. The cost scales as the inverse cube of the tolerance, uniformly down to vanishing error. The questions remain hidden during measurement. Independent review is open. The [program comparison](j20-supervisor-query-check.md#program-comparison-at-2100-utc), [tree](../../graph/research-tree.html) and [rebuild receipt](../search-checkpoints/rebuilds/2026-12-21T210000Z.json) preserve the other five baselines and the cutoff. No admissions or closeout.

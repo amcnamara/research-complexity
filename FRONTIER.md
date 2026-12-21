@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 21:00 review
+
+The [21:00 UTC audit](metrics/information-dec20b/README.md#2100-utc--does-joint-decoding-reduce-exposure) resolves joint decoding and the dependence on accuracy by hand. Check the block replacement bound, the hidden table and the variance after duration selection. Revealing questions before measurements remains outside the converse. Other investigations retain their own tests. Admissions remain closed.
+
 ## December 21 UTC · 19:00 review
 
 The [19:00 UTC audit](metrics/information-dec20b/README.md#1900-utc--how-many-subset-answers-can-share-one-report) closes the fixed-accuracy list comparison by hand. Check the conditioning on list success and the single-site calibration estimate independently. Full-list decoding and choosing measurements after seeing questions remain separate problems. Other investigations retain their tests. Admissions stay closed.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 21:00 review
+
+The [21:00 UTC audit](metrics/information-dec20b/README.md#2100-utc--does-joint-decoding-reduce-exposure) reviewed through da0f69f9e. In COINS the exposure for $h$ fixed subset questions hidden during acquisition is $`\Theta((n^3/(T^2\varepsilon^3))\min\{n,\ln(1+h)\})`$ for $`3\le T\le n`$ and $`0\lt\varepsilon\le1/20`$. The lower bound permits joint decoding. Two batches suffice with individual answers. Independent review remains open.
+
 ## December 21 UTC · 19:00 review
 
 The [19:00 UTC audit](metrics/information-dec20b/README.md#1900-utc--how-many-subset-answers-can-share-one-report) reviewed through aa5b8adfd. COINS gives $`\Theta_\varepsilon((n^3/T^2)\min\{n,\ln(1+h)\})`$ exposure for a single report answering each fixed list of $h$ subset questions at fixed accuracy, hidden during acquisition. Two batches match the adaptive converse, which also allows nonadditive answers. Independent review is open.
