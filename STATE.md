@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 04:00 review
+
+The [04:00 UTC audit](metrics/information-dec20b/README.md#0400-utc--what-weak-interactions-can-save) reviewed through `2736797329a50287de737857f66ff44c5217dc3f`. For weak Gaussian quartics the [product address](metrics/information-dec20b/j20-depend-quartic-optimal-implementation.md) reaches the optimal order with polynomial bit work on typical rounded input. [Small signed spectral width](metrics/information-dec20b/j20-check-quartic-spectral-pairs.md) permits a strict saving. The implementation and [conditioning converse](metrics/information-dec20b/j20-supervisor-quartic-converse.md) await review. Admissions have ended. Later returns are logged separately.
+
 ## December 21 UTC · 03:00 review
 
 The [03:00 UTC audit](metrics/information-dec20b/README.md#0300-utc--when-two-pools-suffice) matches the [two-pool construction](metrics/information-dec20b/j20-coins-two-pool-exposure.md) with an [adaptive lower bound](metrics/information-dec20b/j20-supervisor-pool-bound.md). Fixed-accuracy exposure falls from cubic to linear when the same sites can be grouped across fresh shots. The general representation theorem remains open.

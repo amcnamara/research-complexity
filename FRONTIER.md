@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 04:00 review
+
+The [04:00 UTC audit](metrics/information-dec20b/README.md#0400-utc--what-weak-interactions-can-save) leaves the unrestricted pairwise address exponent open. The [polynomial product sampler](metrics/information-dec20b/j20-depend-quartic-optimal-implementation.md) needs independent scrutiny of sampled gradient variance and the supply of input randomness. [Partial subspace training](metrics/information-dec20b/j20-mix-profile-partial-hint.md) leaves efficient training without hints open. No new work admitted.
+
 ## December 21 UTC · 03:00 review
 
 The [03:00 UTC audit](metrics/information-dec20b/README.md#0300-utc--when-two-pools-suffice) identifies two [strict spectral thresholds](metrics/information-dec20b/j20-mix-spectral-profile-limit.md). Test efficient label generation and conditional sampling together. Keep the equality cases open. In the [quartic comparison](metrics/information-dec20b/j20-depend-quartic-address.md), test whether weak pair interactions can improve on product labels.

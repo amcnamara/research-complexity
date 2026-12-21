@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 04:00 review
+
+The [04:00 UTC audit](metrics/information-dec20b/README.md#0400-utc--what-weak-interactions-can-save) separates fresh sampling, reusable fitting and the cost of a visible mixture. Compare [absolute influence after conditioning](metrics/information-dec20b/j20-supervisor-quartic-converse.md) with signed cancellation before using weak coupling as a criterion. Preserve the external benchmark and the closed admission clock.
+
 ## December 21 UTC · 03:00 review
 
 The [03:00 UTC audit](metrics/information-dec20b/README.md#0300-utc--when-two-pools-suffice) makes repeated access to a chosen subset explicit in conversion costs. Test a proposed summary by charging its address, measuring residual dependence after conditioning and separately pricing a usable decoder. The [weak cubic gap](metrics/information-dec20b/j20-depend-spin-information.md) rules out entropy deficit alone.
