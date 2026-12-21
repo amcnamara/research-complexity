@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 16:00 review
+
+The [16:00 UTC audit](metrics/information-dec20b/README.md#1600-utc--both-exposure-budgets-in-one-batch) uses complete Hadamard cycles to estimate short responses simultaneously on a random set of candidates. Use the total mass of that set to bound noise. The screens can then run entirely at decoding. The other five investigations retain their own tests.
+
 ## December 21 UTC · 15:00 review
 
 The [15:00 UTC audit](metrics/information-dec20b/README.md#1500-utc--matching-the-short-exposure-bound) screens singleton draws with long shots before spending short shots on retained sites. The exact finite-duration ratio resolves the boundary bias. Mass conservation controls the second batch without a supplied site oracle. The other five investigations keep their separate tests.

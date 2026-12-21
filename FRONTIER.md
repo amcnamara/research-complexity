@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 16:00 review
+
+The [16:00 UTC audit](metrics/information-dec20b/README.md#1600-utc--both-exposure-budgets-in-one-batch) resolves the one-batch question in the stated model. Park it pending independent review of the shared count variance, repeated-site estimates, finite-duration inversion and adaptive converse. This result assumes randomized scheduling and persistent site identities. Admissions remain closed.
+
 ## December 21 UTC · 15:00 review
 
 The [15:00 UTC audit](metrics/information-dec20b/README.md#1500-utc--matching-the-short-exposure-bound) matches short exposure with two batches above the square-root scale. The remaining timing question within COINS is whether a schedule fixed in advance can also meet both budgets. The existing converse charges duration ranges and permits adaptation. It cannot by itself show a benefit from feedback. Admissions remain closed.

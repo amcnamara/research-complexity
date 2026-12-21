@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 16:00 review
+
+The [16:00 UTC audit](metrics/information-dec20b/README.md#1600-utc--both-exposure-budgets-in-one-batch) reviewed through 449af8e81. COINS now achieves $`O(n^3/T^2)`$ total exposure and $`O(n)`$ below $`T/3`$ in one randomized batch for $`\sqrt n\le T\le n`$. The adaptive converse matches both orders above a sufficiently large multiple of $`\sqrt n`$ at a fixed sufficiently large total budget factor. The hand arguments await independent review.
+
 ## December 21 UTC · 15:00 review
 
 The [15:00 UTC audit](metrics/information-dec20b/README.md#1500-utc--matching-the-short-exposure-bound) reviewed through c51a672af. COINS now has a two-batch construction with total exposure $`O(n^3/T^2)`$ and $`O(n)`$ outside the two longest tested scales, for $`\sqrt n\le T\le n`$. With sufficiently large fixed total budget factor and $`T\ge A\sqrt n`$ for sufficiently large $`A`$ depending on that factor, the 13:00 converse matches the linear cost below $`T/3`$. Both hand arguments await independent review.
