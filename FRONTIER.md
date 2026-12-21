@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 19:00 review
+
+The [19:00 UTC audit](metrics/information-dec20b/README.md#1900-utc--how-many-subset-answers-can-share-one-report) closes the fixed-accuracy list comparison by hand. Check the conditioning on list success and the single-site calibration estimate independently. Full-list decoding and choosing measurements after seeing questions remain separate problems. Other investigations retain their tests. Admissions stay closed.
+
 ## December 21 UTC · 18:00 review
 
 The [18:00 UTC audit](metrics/information-dec20b/README.md#1800-utc--what-does-retaining-site-identity-cost) removes local unbiasedness for the labeled mass question. The proof needs independent review of the uniform count comparison with fillers, adaptive reversal sum and data-dependent duration selection. Keep other investigations separate. No admissions or closeout.

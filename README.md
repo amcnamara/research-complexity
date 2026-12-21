@@ -8,7 +8,7 @@ The [research program](PROGRAM.md#testing-a-structural-prediction) tests each pr
 
 The [second sprint](.tasks/information-dec20b/README.md) continues six investigations. Follow the [current evidence](metrics/information-dec20b/README.md) and the [three research priorities](PROGRAM.md#priorities-for-the-remaining-sprint).
 
-The [18:00 UTC audit](metrics/information-dec20b/README.md#1800-utc--what-does-retaining-site-identity-cost) compares [estimating labeled masses](metrics/information-dec20b/j20-supervisor-local-risk.md) with estimating their log spectrum from the same two counts. At fixed accuracy the labeled task costs a factor of $n$ more exposure for caps $`3\le T\le n`$. The hand proof awaits independent review.
+The [19:00 UTC audit](metrics/information-dec20b/README.md#1900-utc--how-many-subset-answers-can-share-one-report) prices [subset answers from one report](metrics/information-dec20b/j20-supervisor-subset-report.md). At fixed accuracy, exposure grows with the logarithm of the number of questions until it reaches the cost of estimating every site mass. The report is prepared without seeing the list. Independent review remains open.
 
 The [01:00 UTC audit](metrics/information-dec20b/README.md#0100-utc--when-rank-controls-memory) separates [classical feedback simulation](metrics/information-dec20b/j20-check-controlled-reconstruction.md) from the cost of [generating a quantum state](metrics/information-dec20b/j20-rank-mixed-purification.md). Bounded operator rank across every prefix can still require superpolynomial memory dimension at fixed trace distance. The [independent check](metrics/information-dec20b/j20-check-mixed-purification.md) arrived after the audit pin.
 

@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 19:00 review
+
+The [19:00 UTC audit](metrics/information-dec20b/README.md#1900-utc--how-many-subset-answers-can-share-one-report) reviewed through aa5b8adfd. COINS gives $`\Theta_\varepsilon((n^3/T^2)\min\{n,\ln(1+h)\})`$ exposure for a single report answering each fixed list of $h$ subset questions at fixed accuracy, hidden during acquisition. Two batches match the adaptive converse, which also allows nonadditive answers. Independent review is open.
+
 ## December 21 UTC · 18:00 review
 
 The [18:00 UTC audit](metrics/information-dec20b/README.md#1800-utc--what-does-retaining-site-identity-cost) reviewed through aa1a1e1e1. COINS gives $`\Theta(n^4/(T^2\varepsilon^3))`$ exposure for a single labeled vector answering all subset masses to error $`0\lt\varepsilon\le 1/20`$ with success at least two thirds, $`3\le T\le n`$. A fixed schedule matches the adaptive lower bound. The log spectrum costs $`\Theta(n^3/T^2)`$ at fixed error. Independent review is open.
