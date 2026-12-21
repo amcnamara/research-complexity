@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 07:00 review
+
+The [07:00 UTC audit](metrics/information-dec20b/README.md#0700-utc--exposure-across-duration-caps) closes the intermediate cap gap in the [two-pool comparison](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md) subject to independent review. The vulnerable steps are the conditional selection bound (3) and the inverse used on retained sites. Sharp dependence on accuracy remains open. No further admissions.
+
 ## December 21 UTC · 06:00 review
 
 The [06:00 UTC audit](metrics/information-dec20b/README.md#0600-utc--short-duration-threshold) narrows the remaining duration gap to $`\sqrt n\lt T=o(n)`$. The [short-cap comparison](metrics/information-dec20b/j20-supervisor-short-cap.md) gives an $`O(n^2)`$ fallback there. The [adaptive swap lower bound](metrics/information-dec20b/j20-supervisor-duration-swaps.md) is $`\Omega(n^2/T)`$. No further admissions.

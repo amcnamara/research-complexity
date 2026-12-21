@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 07:00 review
+
+The [07:00 UTC audit](metrics/information-dec20b/README.md#0700-utc--exposure-across-duration-caps) separates selection within and between damping classes in the [two-pool comparison](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). Retain this distinction when assessing adaptive measurement costs. Keep the general question of representation across summary levels separate.
+
 ## December 21 UTC · 06:00 review
 
 The [06:00 UTC audit](metrics/information-dec20b/README.md#0600-utc--short-duration-threshold) uses a uniform reference to remove selection bias in the [short-cap comparison](metrics/information-dec20b/j20-supervisor-short-cap.md). For larger sublinear caps test whether the rival can match another response term while preserving separation of the target spectra. Keep the other five investigations and their independent checks separate.

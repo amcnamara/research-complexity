@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 07:00 review
+
+The [07:00 UTC audit](metrics/information-dec20b/README.md#0700-utc--exposure-across-duration-caps) reviewed through `efb1acdc8`. The [two-pool comparison](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md) gives $`\Theta(n^3/T^2)`$ exposure for every cap $`3\le T\le n`$ with unknown damping and efficiency at fixed error. Caps one and two remain impossible. The new hand argument awaits independent review.
+
 ## December 21 UTC · 06:00 review
 
 The [06:00 UTC audit](metrics/information-dec20b/README.md#0600-utc--short-duration-threshold) reviewed through `28358e0e3`. The [short-cap comparison](metrics/information-dec20b/j20-supervisor-short-cap.md) gives $`\Theta(n^3/T^2)`$ total exposure for $`3\le T\le\sqrt n`$ with hidden efficiency and damping. Caps one and two fail even with all site labels. Independent review of the new hand argument remains open.
