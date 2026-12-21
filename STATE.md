@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 09:00 review
+
+The [09:00 UTC audit](metrics/information-dec20b/README.md#0900-utc--replacing-adaptive-pool-counts) reviewed through `66f998937`. A uniform estimate and 6,171 exact cases support the count approximation in the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). The exposure order remains unchanged. Independent review is open.
+
 ## December 21 UTC · 08:00 review
 
 The [08:00 UTC audit](metrics/information-dec20b/README.md#0800-utc--testing-adaptive-selection) reviewed through `c10c44901`. A second calculation and 3,840 exact cases support the adaptive selection step of the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). The guarantee is unchanged and independent review remains open.

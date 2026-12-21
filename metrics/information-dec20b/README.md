@@ -1020,3 +1020,85 @@ The [general theorem](../../PROGRAM.md#general-representation-theorem) still nee
 At 08:02 UTC revision 2729 showed zero active leases across six families, CHECK and SYNTH. All late returns from TIMING, VALUE and COINS remain accounted for. Four unclaimed epoch-zero reservations remain unavailable. No new tickets, transfers or changes of ownership after the cutoff. The run stays draining pending the designated final prompt.
 
 CHECK's [two-batch review](j20-check-median-batch-price.md) covers the fixed two-batch result. DEPEND adopted SYNTH's [pairwise covering comparison](j20-synth-implicit-cover-prior.md) for the list step only. The [empty-pool comparison](j20-synth-pool-access-prior.md) remains the source boundary for COINS. About a minute of local reuse checks covered the selection argument, gate and prior receipts. No duplicate dispatch, fresh external search, priority finding or change in class obligations.
+
+## 09:00 UTC · Replacing adaptive pool counts
+
+The [reviewed interval](https://github.com/amcnamara/research-p-vs-np/compare/c10c449015527a3aa2fbf7bdb77963ad931c907e...66f99893785a4bd939aa30afa4558793c2e1b51e) contains the single signed 08:00 audit. The [linked tree](../../graph/research-tree.html) retains the [class selection test](#0800-utc--testing-adaptive-selection) and 3,529 decisions through 66f99893785a4bd939aa30afa4558793c2e1b51e. The following supervisor check concerns COINS alone.
+
+### How much does replacing a count cost?
+
+The [two-pool theorem](j20-supervisor-pool-tradeoff.md) still gives $`\Theta(n^3/T^2)`$ total exposure at integer caps $`3\le T\le n`$, with hidden damping and efficiency, Wasserstein-1 error 0.05 and success at least two thirds. The lower bound allows adaptive choices and worst-case expected cost. The fixed randomized schedule attains the order with a pathwise ceiling. Caps one and two give exact aliases. I checked the approximation behind (2) separately from selection.
+
+In a cell of size $`k\ge2`$, let $`P`$ be the count law of fresh independent bits of probabilities $`q_i`$ and $`Q`$ the binomial with the same number of trials and their average probability $`u`$. Set $`a_i=(q_i-u)/\sqrt{u(1-u)}`$ and $`v=k^{-1}\sum_i a_i^2`$. Exclude deterministic means, for which replacement is exact. Uniformly for $`v\le1/2`$,
+
+```math
+ \frac{k}{2(k-1)}v^2\le\chi^2(P\Vert Q)\le4v^2 .
+```
+
+To see this, average the labeled likelihood over permutations given the count. Each product of $`j`$ distinct standardized bits gets coefficient $`e_j(a)/\binom{k}{j}`$, where $`e_j`$ is the elementary symmetric polynomial. Orthogonality gives the [issued expansion](j20-coins-pool-duration-cap.md#comparing-cell-laws-at-the-needed-precision). The first term is zero and $`e_2(a)=-kv/2`$ gives the lower bound.
+
+For the upper bound take $`v\gt0`$ and put $`b_i=a_i/\sqrt{2v}`$. For uniform $`y`$ on the unit interval and an independent uniform angle $`\theta`$, the arithmetic and geometric mean inequality gives
+
+```math
+ \prod_i\left|\sqrt{1-y}+b_i e^{i\theta}\sqrt y\right|^2
+ \le (1-y/2)^k .
+```
+
+The cross term in the arithmetic mean vanishes by centering. Integrating over the angle kills unequal degrees. Integrating $`y^j(1-y)^{k-j}`$ gives $`1/((k+1)\binom{k}{j})`$. Thus $`\sum_{j=0}^k e_j(b)^2/\binom{k}{j}\le 2(1-2^{-k-1})`$. Remove the constant term. Restoring the original scale multiplies each remaining nonzero term by $`(2v)^j\le4v^2`$. Equal probabilities and singleton cells cost zero.
+
+For the paired populations, $`\tau=t/n`$ and the response range give $`v\le C\tau(\tau+1/t)^2`$. This is small uniformly for large $`n`$ and sufficiently small $`\alpha=T/n`$. At each common history condition on the permutation and tape, then add the two cell bounds. Relative entropy from the actual experiment to its replacement is at most the sum of these conditional chi-squared costs in expectation. Since $`\tau^2(\tau+1/t)^4\le8\tau(\alpha^5+1/n)`$, every path costing at most $`Bn`$ gives $`O(B(\alpha^5+1/n))`$ as required. At $`B=b/\alpha^2`$ and $`T\ge\sqrt n`$ this is $`O(b)`$. The lower estimate here concerns a single count in chi-squared divergence. The exposure converse also needs the [between-world comparison](j20-supervisor-pool-tradeoff.md#selection-at-the-two-scales).
+
+**Failure test.** Replacing each cell by a binomial at the overall mean can cost information even with zero variation inside each cell. Take two equal cells of size 64 with respective constant probabilities $`7/16`$ and $`9/16`$. Using $`1/2`$ gives chi-squared divergence $`(65/64)^{64}-1\gt1`$ per count. This is a control on the approximation only. No physical realization of those two cells is needed.
+
+**Reproduction.** Direct convolution verified both inequalities on 6,171 rational multisets. The [issued controls](j20-coins-pool-duration-cap.py) also passed 48 physical cases, 1,092 identities and 569 adaptive leaves. The proof remains by hand. The parent credits Zacharovas for the approximation order. This calculation makes no priority claim.
+
+<details>
+<summary>Exact convolution test</summary>
+
+```python
+from fractions import Fraction as F
+from itertools import combinations_with_replacement
+from math import comb
+
+def divergence(q, u):
+    law = [1]
+    for p in q:
+        law = [a*(1-p)+b*p for a,b in zip(law+[0],[0]+law)]
+    k = len(q)
+    return sum(x*x/(comb(k,j)*u**j*(1-u)**(k-j))
+               for j,x in enumerate(law))-1
+
+checks = 0
+for k in range(2, 13):
+    for q in combinations_with_replacement([F(a,16) for a in (0,1,3,5,8)], k):
+        u = sum(q)/k
+        if not u:
+            continue
+        v = sum((x-u)**2 for x in q)/(k*u*(1-u))
+        d = divergence(q,u)
+        assert v <= F(1,2)
+        assert F(k,2*(k-1))*v*v <= d <= 4*v*v
+        checks += 1
+for a in (7,9):
+    assert divergence([F(a,16)]*64,F(1,2)) == F(65,64)**64-1 > 1
+print(checks)
+```
+
+</details>
+
+### Other guarantees and remaining tests
+
+* **RANK.** [Separate cuts](j20-check-born-tv.md) fail to guarantee constant scalar width. [Compilation](j20-check-compile.md) attains $`O(\log^2 N)`$ width for rational two-state trains. General compatibility across cuts remains open.
+* **TIMING and VALUE.** [Private median](j20-timing-median-round-composition.md) at failure $`1/m`$ and free instructions costs $`\Theta_R(L^{1+2/(2R-1)})`$ users for fixed $`R`$ batches and $`L=\lceil\log_2 m\rceil`$. The linear-user endpoint takes order $`\log L`$ batches. [Streaming detection](j20-value-spin-streaming-panel.md) needs $`\Theta(n^{5/4})`$ words against uniform. [Learning](j20-value-spin-panel-learning.md) needs $`\Theta(n^{9/2})`$ with panels fixed before each word. The immediate-feedback learning converse remains open.
+* **Geometry · MIX.** [Strict thresholds](j20-check-spectral-profile-limit.md) give one, $`\exp(\Theta(r))`$ or $`\exp(\Theta(n))`$ unrestricted visible quadratic components. Logarithmic and larger sublinear head ranks distinguish polynomial and intermediate prices. Equality cases remain open.
+* **Residual dependence · DEPEND.** At TV one eighth [absolute row sums capped at one quarter](j20-depend-quartic-weak-pairs.md) retain the quartic product price $`\Theta(n^{15/16})`$ bits. [Vanishing spectral width](j20-check-quartic-spectral-pairs.md) allows a strict saving. The unrestricted exponent is unknown.
+* **Accessibility · MIX and DEPEND.** A [quarter-energy hint](j20-mix-profile-partial-hint.md) permits polynomial training with $`\Theta(nr)`$ words and [deployment](j20-check-profile-deployment.md) with $`O(r)`$ address bits. Efficient training without hints remains open. The [quartic implementation](j20-depend-quartic-optimal-implementation.md) assumes random rounded inputs.
+* **Identifiability · MIX and VALUE.** [Flat profiles](j20-mix-learn-profile.md) identify the matrix up to sign. [Matched tables](j20-check-matched.md) can conceal representation cost, and [arbitrary quadratic competitors](j20-check-spin-composite.md) invalidate the fair-null sample threshold.
+
+The [general representation theorem](../../PROGRAM.md#general-representation-theorem) still lacks a checkable converse allowing shared components across levels. Estimating a spectrum from two pools does not establish such a transfer. For COINS the most useful independent challenge is whether the finite-duration inverse stays uniformly stable on all retained sites. A counterexample there could reopen the upper bound at intermediate caps.
+
+### Ownership and publication
+
+At 09:00 UTC revision 2729 had zero live leases. All six investigations, CHECK and SYNTH have returned. The late TIMING, VALUE and COINS returns remain included. Four unowned epoch-zero entries are unavailable after the 03:49:40 UTC cutoff. No new work was issued. Closeout remains with the designated final prompt.
+
+CHECK's [two-batch verdict](j20-check-median-batch-price.md) retains its original scope. DEPEND adopted SYNTH's [pairwise covering result](j20-synth-implicit-cover-prior.md) for the list step. COINS used the [conditional pool comparison](j20-synth-pool-access-prior.md). No new uptake, duplicate dispatch or independent review of the full cap theorem. About one minute went to local comparison of the issued expansion, earlier swap estimate and exact controls. No external search, change of novelty status or class claim.

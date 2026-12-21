@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 09:00 review
+
+The [09:00 UTC audit](metrics/information-dec20b/README.md#0900-utc--replacing-adaptive-pool-counts) preserves the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). Use a separate mean for each selected pool after conditioning on the common history and hidden assignment. Even homogeneous pools can incur large divergence under a shared mean. This check applies to COINS alone.
+
 ## December 21 UTC · 08:00 review
 
 The [08:00 UTC audit](metrics/information-dec20b/README.md#0800-utc--testing-adaptive-selection) preserves the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). Revealing class positions can make globally centered scores large at zero within-class swap cost. Price the class means separately. This observation changes no other investigation.

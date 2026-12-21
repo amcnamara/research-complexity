@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 09:00 review
+
+The [09:00 UTC audit](metrics/information-dec20b/README.md#0900-utc--replacing-adaptive-pool-counts) checks the count replacement in the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). The main remaining independent test concerns uniform stability of the inverse at finite durations on the retained sites. Admissions remain closed.
+
 ## December 21 UTC · 08:00 review
 
 The [08:00 UTC audit](metrics/information-dec20b/README.md#0800-utc--testing-adaptive-selection) checks the retained domain and selection inequality for the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). The next independent tests are the uniform count replacement and finite-duration inverse. No new admissions.
