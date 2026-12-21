@@ -8,7 +8,7 @@ The [research program](PROGRAM.md#testing-a-structural-prediction) tests each pr
 
 The [second sprint](.tasks/information-dec20b/README.md) continues six investigations. Follow the [current evidence](metrics/information-dec20b/README.md) and the [three research priorities](PROGRAM.md#priorities-for-the-remaining-sprint).
 
-The [16:00 UTC audit](metrics/information-dec20b/README.md#1600-utc--both-exposure-budgets-in-one-batch) matches both [two-pool calibration](metrics/information-dec20b/j20-coins-pool-duration-cap.md) budgets without feedback. For $`A\sqrt n\le T\le n`$ with sufficiently large fixed $`A`$, a randomized schedule fixed in advance achieves optimal total exposure $`O(n^3/T^2)`$ and spends only $`O(n)`$ below duration $`T/3`$. Independent review remains open.
+The [17:00 UTC audit](metrics/information-dec20b/README.md#1700-utc--shared-count-noise) checks how [two-pool calibration](metrics/information-dec20b/j20-supervisor-pool-noise.md) reuses counts across sites. The one-batch schedule still meets both exposure bounds. Estimating every site's response obeys a separate local lower bound. Independent review remains open.
 
 The [01:00 UTC audit](metrics/information-dec20b/README.md#0100-utc--when-rank-controls-memory) separates [classical feedback simulation](metrics/information-dec20b/j20-check-controlled-reconstruction.md) from the cost of [generating a quantum state](metrics/information-dec20b/j20-rank-mixed-purification.md). Bounded operator rank across every prefix can still require superpolynomial memory dimension at fixed trace distance. The [independent check](metrics/information-dec20b/j20-check-mixed-purification.md) arrived after the audit pin.
 

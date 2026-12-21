@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 17:00 review
+
+The [17:00 UTC audit](metrics/information-dec20b/README.md#1700-utc--shared-count-noise) checks candidate estimates before selection and keeps repeated sites at their original weights. Extending the sign labels can remove cross-covariance at the same asymptotic cost. Efficiency perturbations leave the mass law fixed, so the vector estimation bound cannot certify the distribution lower bound.
+
 ## December 21 UTC · 16:00 review
 
 The [16:00 UTC audit](metrics/information-dec20b/README.md#1600-utc--both-exposure-budgets-in-one-batch) uses complete Hadamard cycles to estimate short responses simultaneously on a random set of candidates. Use the total mass of that set to bound noise. The screens can then run entirely at decoding. The other five investigations retain their own tests.

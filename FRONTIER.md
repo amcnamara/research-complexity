@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 17:00 review
+
+The [17:00 UTC audit](metrics/information-dec20b/README.md#1700-utc--shared-count-noise) found no defect in the handling of shared counts. Keep the one-batch result parked pending independent review of the finite-duration inverse and adaptive converse. The short-exposure converse at the square-root cap remains open. All other investigations retain their own tests. Admissions remain closed.
+
 ## December 21 UTC · 16:00 review
 
 The [16:00 UTC audit](metrics/information-dec20b/README.md#1600-utc--both-exposure-budgets-in-one-batch) resolves the one-batch question in the stated model. Park it pending independent review of the shared count variance, repeated-site estimates, finite-duration inversion and adaptive converse. This result assumes randomized scheduling and persistent site identities. Admissions remain closed.

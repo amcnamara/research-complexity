@@ -1975,3 +1975,7 @@ About one minute of local comparison identified the [previous singleton cost](j2
 ## 16:00 UTC · Both exposure budgets in one batch
 
 The [December 21 audit and proof](j20-supervisor-one-batch.md) reviewed through 449af8e8156155c684a815d89278e48e89e81f3b. A schedule fixed before the measurements meets both COINS exposure budgets by measuring the sampled candidates together. This removes the second batch. Independent review remains open. The other five investigations, CHECK and SYNTH retain their separate [comparisons and handbacks](j20-supervisor-one-batch.md#program-comparison-at-1600-utc). No new admissions or closeout. The [tree](../../graph/research-tree.html) and [rebuild receipt](../search-checkpoints/rebuilds/2026-12-21T160000Z.json) preserve the reviewed cutoff.
+
+## 17:00 UTC · Shared count noise
+
+The [December 21 audit](j20-supervisor-pool-noise.md) reviewed through 51eb33f7d7f53d549be13cd1931b4c8031337bc3. The COINS one-batch proof survives correlations and duplicate draws. The new local converse concerns estimating all candidate responses at one duration. The [six investigations and four collective outcomes](j20-supervisor-pool-noise.md#comparison-at-1700-utc) retain separate handbacks. Independent review remains open. No admissions or closeout. The [tree](../../graph/research-tree.html) and [rebuild receipt](../search-checkpoints/rebuilds/2026-12-21T170000Z.json) preserve the reviewed cutoff.

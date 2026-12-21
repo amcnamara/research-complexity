@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 17:00 review
+
+The [17:00 UTC audit](metrics/information-dec20b/README.md#1700-utc--shared-count-noise) reviewed through 51eb33f7d. The COINS calculation gives the full covariance of the signed estimates and a matching order of squared risk for locally unbiased estimation at equal responses. Shared counts and duplicate draws preserve both one-batch exposure guarantees. Independent verification is open.
+
 ## December 21 UTC · 16:00 review
 
 The [16:00 UTC audit](metrics/information-dec20b/README.md#1600-utc--both-exposure-budgets-in-one-batch) reviewed through 449af8e81. COINS now achieves $`O(n^3/T^2)`$ total exposure and $`O(n)`$ below $`T/3`$ in one randomized batch for $`\sqrt n\le T\le n`$. The adaptive converse matches both orders above a sufficiently large multiple of $`\sqrt n`$ at a fixed sufficiently large total budget factor. The hand arguments await independent review.
