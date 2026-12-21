@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 08:00 review
+
+The [08:00 UTC audit](metrics/information-dec20b/README.md#0800-utc--testing-adaptive-selection) preserves the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). Revealing class positions can make globally centered scores large at zero within-class swap cost. Price the class means separately. This observation changes no other investigation.
+
 ## December 21 UTC · 07:00 review
 
 The [07:00 UTC audit](metrics/information-dec20b/README.md#0700-utc--exposure-across-duration-caps) separates selection within and between damping classes in the [two-pool comparison](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). Retain this distinction when assessing adaptive measurement costs. Keep the general question of representation across summary levels separate.

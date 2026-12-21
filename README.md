@@ -8,7 +8,7 @@ The [research program](PROGRAM.md#testing-a-structural-prediction) tests each pr
 
 The [second sprint](.tasks/information-dec20b/README.md) continues six investigations. Follow the [current evidence](metrics/information-dec20b/README.md) and the [three research priorities](PROGRAM.md#priorities-for-the-remaining-sprint).
 
-The [07:00 UTC audit](metrics/information-dec20b/README.md#0700-utc--exposure-across-duration-caps) reports a [matched two-pool exposure cost](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md) of $`\Theta(n^3/T^2)`$ for every integer shot cap $`3\le T\le n`$ at fixed accuracy. With hidden damping and efficiency, caps one and two leave distinct spectra observationally identical. Independent review remains open.
+The [08:00 UTC audit](metrics/information-dec20b/README.md#0800-utc--testing-adaptive-selection) checks why the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md) of $`\Theta(n^3/T^2)`$ for $`3\le T\le n`$ requires separate control of selection within and between damping classes. With hidden damping and efficiency at fixed error, caps one and two leave exact aliases. Independent review remains open.
 
 The [01:00 UTC audit](metrics/information-dec20b/README.md#0100-utc--when-rank-controls-memory) separates [classical feedback simulation](metrics/information-dec20b/j20-check-controlled-reconstruction.md) from the cost of [generating a quantum state](metrics/information-dec20b/j20-rank-mixed-purification.md). Bounded operator rank across every prefix can still require superpolynomial memory dimension at fixed trace distance. The [independent check](metrics/information-dec20b/j20-check-mixed-purification.md) arrived after the audit pin.
 

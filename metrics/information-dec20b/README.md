@@ -975,3 +975,48 @@ The general representation theorem still lacks a computable converse allowing a 
 At 07:05 UTC revision 2729 showed no live leases. All six investigations, CHECK and SYNTH have returned. The three late handoffs are accounted for. Four unowned epoch-zero entries remain unavailable after the 03:49:40 UTC cutoff. No later returns, new assignments or changes in ownership. The soft target passed at 05:49:40 UTC. Closeout belongs to the designated final prompt.
 
 CHECK's [panel review](j20-check-spin-panel-detection.md) covers the preselected parent. SYNTH's [pool comparison](j20-synth-pool-access-prior.md) covers the conditional empty-pool law used by COINS. Neither reviews the new tradeoff. About one minute went to local reuse checks on the swap argument, count expansion and pooled estimator. No duplicate dispatch, change of priority verdict or class obligation.
+
+## 08:00 UTC · Testing adaptive selection
+
+The [reviewed interval](https://github.com/amcnamara/research-p-vs-np/compare/efb1acdc85c8dbd3bedd878651aa33fab7038611...c10c449015527a3aa2fbf7bdb77963ad931c907e) contains two signed commits. The [linked tree](../../graph/research-tree.html) preserves 3,528 decisions through c10c449015527a3aa2fbf7bdb77963ad931c907e. It adds the [full two-pool comparison](j20-supervisor-pool-tradeoff.md) under COINS alone.
+
+### COINS · Why centering within each class matters
+
+The exposure bound remains $`\Theta(n^3/T^2)`$ for integer shot caps $`3\le T\le n`$ with hidden damping and efficiency, Wasserstein-1 error 0.05 and success at least two thirds. Caps one and two permit exact aliases. The converse allows adaptive partitions and worst-case expected exposure. The upper schedule has a deterministic exposure ceiling. Here is a second derivation of the selection step in (3) using the full experiment.
+
+Let $`f`$ be transcript density at a uniform permutation, including the tape. Write $`E`$ for uniform permutation averaging and integration against the common transcript reference. At fixed transcript choose the cell and fix the score vector of range at most one centered on class $`g`$ of size $`N`$. Let $`s`$ be the sum of its selected class scores divided by the square root of the whole cell size, zero for the empty cell. Sum only over transpositions of two labels in $`g`$. This set is invariant under each indicated exchange. Use primes for swapped values. Summing over crossing pairs gives $`\sum(s-s')=Ns`$ by centering and $`\sum(s-s')^2\le N`$ by the range bound. Both identities also hold with the square root of the selected class size in the denominator, since that size is invariant at fixed transcript.
+
+Put $`X=E(fs^2)`$ and $`H=E\sum(\sqrt f-\sqrt{f'})^2`$. Exchange symmetry gives
+
+```math
+ 2NX=E\sum(s-s')(sf-s'f')\le N+2\sqrt{NXH}.
+```
+
+Indeed split the second factor into $`(s-s')\sqrt{ff'}`$ and $`(s\sqrt f+s'\sqrt{f'})(\sqrt f-\sqrt{f'})`$. Use the arithmetic mean on the first term and Cauchy–Schwarz on the second. Thus $`X\le1+H/N`$. The [crossing cost](j20-supervisor-pool-tradeoff.md#selection-at-the-two-scales) gives $`H=O(nB\alpha^2)`$ at exposure $`Bn`$ with $`\alpha=T/n`$. Since $`N\asymp n`$, this recovers (3) without disclosing the outside labels. Global centering alone cannot justify this step. For balanced classes with scores $`\pm1/2`$, reveal just the class positions and select the positive class. Every within-class swap has zero cost but $`X=n/8`$. The proof must charge the separate class means at the full permutation price.
+
+**Exact control.** I enumerated all 120 permutations of five labels and 32 binary transcripts. Give label zero true bit one and all others zero, independently reporting correctly with probability $`16/25`$. Select the reported ones. Use class $`\{0,1,4\}`$ with scores $`(2,-1,-1)/3`$ in that order. With whole-cell normalization all 3,840 cases satisfy the crossing identities, including 120 empty cells. The integrated equality gives $`6X`$ on both sides before the inequality, with $`X=9940489/87890625`$ and $`H=196/625`$. Replaying the [parent code](j20-supervisor-pool-tradeoff.py) also passed 11,160 swap checks and 72 numerical schedules.
+
+**Upper control.** On the [singleton good event](j20-supervisor-short-cap.md#a-schedule-using-only-singleton-pools), $`q_1\ge cp`$ and the estimation error is at most $`\delta\max(p,1/s)`$ for scale $`s\ge T`$. Retention below $`a_1/s`$ forces $`x=Tp\le C=\max(1,a_1/(c-\delta))`$ for $`\delta\lt c`$. The limiting second ratio has derivative in $`x`$ equal to
+
+```math
+ -\frac{8}{\gamma^2 c_1(\gamma)}\int_0^1 u e^{-4ux/\gamma}\,du .
+```
+
+Its magnitude is at least $`4e^{-4C}/(\gamma^2c_1(\gamma))`$ on the retained rectangle and tends to zero on an unbounded interval. This checks the domain needed for the inverse. These are supervisor checks of an existing hand proof. Independent reconstruction of the count replacement and the uniform finite-duration inverse remains valuable. Accuracy dependence and priority remain open.
+
+### Unchanged bounds and missing converses
+
+* **RANK.** [Separate cut fits](j20-check-born-tv.md) still cannot ensure constant scalar width. [Rational two-state compilation](j20-check-compile.md) gives $`O(\log^2 N)`$ width. A general compatibility test for all cuts is missing.
+* **TIMING and VALUE.** At failure $`1/m`$ and free instructions, [private median](j20-timing-median-round-composition.md) has matched cost $`\Theta_R(L^{1+2/(2R-1)})`$ at fixed batch count $`R`$, $`L=\lceil\log_2 m\rceil`$. Linear users need and suffice with order $`\log L`$ batches. [Streaming detection](j20-value-spin-streaming-panel.md) costs $`\Theta(n^{5/4})`$ words against uniform. The $`\Theta(n^{9/2})`$ [learning comparison](j20-value-spin-panel-learning.md) chooses panels before each word. Its lower bound with immediate feedback is open.
+* **Geometry · MIX.** [Strict thresholds](j20-check-spectral-profile-limit.md) distinguish one, $`\exp(\Theta(r))`$ and $`\exp(\Theta(n))`$ visible quadratic components. The middle includes polynomial and intermediate growth. Equality remains open.
+* **Decomposition · DEPEND.** [Absolute row sums at most one quarter](j20-depend-quartic-weak-pairs.md) retain $`\Theta(n^{15/16})`$ address bits for the quartic at TV one eighth. [Vanishing signed spectral width](j20-check-quartic-spectral-pairs.md) permits a power saving. The unrestricted optimum remains open.
+* **Accessibility · MIX and DEPEND.** A [quarter-energy hint](j20-mix-profile-partial-hint.md) suffices for polynomial training from $`\Theta(nr)`$ flat-profile words and [deployment](j20-check-profile-deployment.md) with $`O(r)`$ address bits. Training without the hint remains open. The [quartic implementation](j20-depend-quartic-optimal-implementation.md) relies on random rounded input.
+* **Identifiability · MIX and VALUE.** The [profile inverse](j20-mix-learn-profile.md) recovers the matrix modulo sign. [Count and triple tables](j20-check-matched.md) can hide the representation cost. The [composite test](j20-check-spin-composite.md) blocks extending detection against uniform to all quadratic laws at the same sample count.
+
+The [general theorem](../../PROGRAM.md#general-representation-theorem) still needs a checkable lower bound allowing sharing of a component across levels. The selection argument concerns a measurement protocol and supplies no such bound. Consistency across late questions also remains open.
+
+### Returns and verification
+
+At 08:02 UTC revision 2729 showed zero active leases across six families, CHECK and SYNTH. All late returns from TIMING, VALUE and COINS remain accounted for. Four unclaimed epoch-zero reservations remain unavailable. No new tickets, transfers or changes of ownership after the cutoff. The run stays draining pending the designated final prompt.
+
+CHECK's [two-batch review](j20-check-median-batch-price.md) covers the fixed two-batch result. DEPEND adopted SYNTH's [pairwise covering comparison](j20-synth-implicit-cover-prior.md) for the list step only. The [empty-pool comparison](j20-synth-pool-access-prior.md) remains the source boundary for COINS. About a minute of local reuse checks covered the selection argument, gate and prior receipts. No duplicate dispatch, fresh external search, priority finding or change in class obligations.

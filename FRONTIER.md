@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 08:00 review
+
+The [08:00 UTC audit](metrics/information-dec20b/README.md#0800-utc--testing-adaptive-selection) checks the retained domain and selection inequality for the [two-pool bound](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md). The next independent tests are the uniform count replacement and finite-duration inverse. No new admissions.
+
 ## December 21 UTC · 07:00 review
 
 The [07:00 UTC audit](metrics/information-dec20b/README.md#0700-utc--exposure-across-duration-caps) closes the intermediate cap gap in the [two-pool comparison](metrics/information-dec20b/j20-supervisor-pool-tradeoff.md) subject to independent review. The vulnerable steps are the conditional selection bound (3) and the inverse used on retained sites. Sharp dependence on accuracy remains open. No further admissions.
