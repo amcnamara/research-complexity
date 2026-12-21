@@ -1,5 +1,9 @@
 # Research state
 
+## December 21 UTC · 18:00 review
+
+The [18:00 UTC audit](metrics/information-dec20b/README.md#1800-utc--what-does-retaining-site-identity-cost) reviewed through aa1a1e1e1. COINS gives $`\Theta(n^4/(T^2\varepsilon^3))`$ exposure for a single labeled vector answering all subset masses to error $`0\lt\varepsilon\le 1/20`$ with success at least two thirds, $`3\le T\le n`$. A fixed schedule matches the adaptive lower bound. The log spectrum costs $`\Theta(n^3/T^2)`$ at fixed error. Independent review is open.
+
 ## December 21 UTC · 17:00 review
 
 The [17:00 UTC audit](metrics/information-dec20b/README.md#1700-utc--shared-count-noise) reviewed through 51eb33f7d. The COINS calculation gives the full covariance of the signed estimates and a matching order of squared risk for locally unbiased estimation at equal responses. Shared counts and duplicate draws preserve both one-batch exposure guarantees. Independent verification is open.

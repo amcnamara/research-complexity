@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 21 UTC · 18:00 review
+
+The [18:00 UTC audit](metrics/information-dec20b/README.md#1800-utc--what-does-retaining-site-identity-cost) uses paired swaps that preserve the entire spectrum while changing subset answers. Sum conditional divergence over reversals on a common history to price adaptive selection. For the upper bound choose the duration at decoding from a fixed list, using an independent short measurement. This changes COINS alone.
+
 ## December 21 UTC · 17:00 review
 
 The [17:00 UTC audit](metrics/information-dec20b/README.md#1700-utc--shared-count-noise) checks candidate estimates before selection and keeps repeated sites at their original weights. Extending the sign labels can remove cross-covariance at the same asymptotic cost. Efficiency perturbations leave the mass law fixed, so the vector estimation bound cannot certify the distribution lower bound.

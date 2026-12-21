@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 21 UTC · 18:00 review
+
+The [18:00 UTC audit](metrics/information-dec20b/README.md#1800-utc--what-does-retaining-site-identity-cost) removes local unbiasedness for the labeled mass question. The proof needs independent review of the uniform count comparison with fillers, adaptive reversal sum and data-dependent duration selection. Keep other investigations separate. No admissions or closeout.
+
 ## December 21 UTC · 17:00 review
 
 The [17:00 UTC audit](metrics/information-dec20b/README.md#1700-utc--shared-count-noise) found no defect in the handling of shared counts. Keep the one-batch result parked pending independent review of the finite-duration inverse and adaptive converse. The short-exposure converse at the square-root cap remains open. All other investigations retain their own tests. Admissions remain closed.

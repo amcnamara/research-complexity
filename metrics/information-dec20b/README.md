@@ -1979,3 +1979,7 @@ The [December 21 audit and proof](j20-supervisor-one-batch.md) reviewed through 
 ## 17:00 UTC · Shared count noise
 
 The [December 21 audit](j20-supervisor-pool-noise.md) reviewed through 51eb33f7d7f53d549be13cd1931b4c8031337bc3. The COINS one-batch proof survives correlations and duplicate draws. The new local converse concerns estimating all candidate responses at one duration. The [six investigations and four collective outcomes](j20-supervisor-pool-noise.md#comparison-at-1700-utc) retain separate handbacks. Independent review remains open. No admissions or closeout. The [tree](../../graph/research-tree.html) and [rebuild receipt](../search-checkpoints/rebuilds/2026-12-21T170000Z.json) preserve the reviewed cutoff.
+
+## 18:00 UTC · What does retaining site identity cost?
+
+The [December 21 audit and proof](j20-supervisor-local-risk.md) reviewed through aa1a1e1e1b9c1c49376332f53f0e7cc9adee9037. Labeled mass recovery costs a factor of population size more than the log spectrum at fixed accuracy in the same two-pool experiment. A fixed schedule matches the adaptive converse. Independent review remains open. See the [six investigations and four collective outcomes](j20-supervisor-local-risk.md#comparison-of-the-six-investigations), [first-day handoffs](j20-supervisor-local-risk.md#first-day-of-supervision), [tree](../../graph/research-tree.html) and [rebuild receipt](../search-checkpoints/rebuilds/2026-12-21T180000Z.json). No admissions or closeout.
