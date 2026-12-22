@@ -1999,3 +1999,7 @@ The [December 21 theorem and proof](j20-supervisor-report-bits.md) reviewed thro
 ## 23:00 UTC · Can the report be a probability vector?
 
 The [December 21 theorem and proof](j20-supervisor-positive-report.md) reviewed through 87da559a7c1b0314d38a891048bdc9c718f3df54. COINS attains the matched storage and exposure bounds with one probability vector. Direct clipping fails. Independent review is open. The [program comparison](j20-supervisor-positive-report.md#program-comparison), [tree](../../graph/research-tree.html) and [dated receipt](../search-checkpoints/rebuilds/2026-12-21T230000Z.json) preserve the other five baselines and the cutoff. No admissions or closeout.
+
+## 00:00 UTC · How much does a hidden partition cost?
+
+The [December 22 theorem and proof](j20-supervisor-report-check.md) reviewed through d02449f56b042bafd7560d98c90820dc4ac0b832. COINS matches both prices for hidden classes of bounded VC dimension. A single balanced partition forces both lower bounds. Early disclosure saves storage. Independent review and optimal exposure with early disclosure are open. The [program comparison](j20-supervisor-report-check.md#program-comparison), [tree](../../graph/research-tree.html) and [dated receipt](../search-checkpoints/rebuilds/2026-12-22T000000Z.json) preserve the other five investigations and the cutoff. No admissions or closeout.

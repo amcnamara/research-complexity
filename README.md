@@ -8,7 +8,7 @@ The [research program](PROGRAM.md#testing-a-structural-prediction) tests each pr
 
 The [second sprint](.tasks/information-dec20b/README.md) continues six investigations. Follow the [current evidence](metrics/information-dec20b/README.md) and the [three research priorities](PROGRAM.md#priorities-for-the-remaining-sprint).
 
-The [23:00 UTC audit](metrics/information-dec20b/README.md#2300-utc--can-the-report-be-a-probability-vector) shows how to [store one probability vector](metrics/information-dec20b/j20-supervisor-positive-report.md) at the same exposure and bit costs as a signed report. The questions must be fixed independently of the measurements. Independent review remains open.
+The [December 22 midnight audit](metrics/information-dec20b/README.md#0000-utc--how-much-does-a-hidden-partition-cost) finds that [one hidden balanced partition](metrics/information-dec20b/j20-supervisor-report-check.md) forces both costs of an exponential list of questions. At fixed cell count and tolerance, disclosing the partition before encoding reduces logarithmic storage to constant storage. Independent review remains open.
 
 The [01:00 UTC audit](metrics/information-dec20b/README.md#0100-utc--when-rank-controls-memory) separates [classical feedback simulation](metrics/information-dec20b/j20-check-controlled-reconstruction.md) from the cost of [generating a quantum state](metrics/information-dec20b/j20-rank-mixed-purification.md). Bounded operator rank across every prefix can still require superpolynomial memory dimension at fixed trace distance. The [independent check](metrics/information-dec20b/j20-check-mixed-purification.md) arrived after the audit pin.
 

@@ -1,5 +1,9 @@
 # Research state
 
+## December 22 UTC · 00:00 review
+
+The [December 22 midnight audit](metrics/information-dec20b/README.md#0000-utc--how-much-does-a-hidden-partition-cost) reviewed through d02449f56. COINS matches measurement and storage bounds for hidden classes of bounded VC dimension. One balanced partition suffices for the converse. The hand proof awaits independent review.
+
 ## December 21 UTC · 23:00 review
 
 The [23:00 UTC audit](metrics/information-dec20b/README.md#2300-utc--can-the-report-be-a-probability-vector) reviewed through 87da559a7. COINS attains the same report length and exposure with one probability vector for fixed lists hidden during acquisition. Independent review is open. Short lists do not guarantee whole-law TV.

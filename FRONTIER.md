@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 22 UTC · 00:00 review
+
+The [December 22 midnight audit](metrics/information-dec20b/README.md#0000-utc--how-much-does-a-hidden-partition-cost) leaves early-disclosure exposure open. Check that the information bound precedes disclosure of the permutation and that padding keeps the bit-column experiment independent of other columns. The other five investigations retain their tests. Admissions remain closed.
+
 ## December 21 UTC · 23:00 review
 
 The [23:00 UTC audit](metrics/information-dec20b/README.md#2300-utc--can-the-report-be-a-probability-vector) resolves the probability-vector requirement by hand. Check the out-of-range loss, calibration coupling and total exposure. Keep fixed lists separate from questions chosen after reading the report. The other five investigations retain their tests. Admissions stay closed.

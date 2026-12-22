@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 22 UTC · 00:00 review
+
+The [December 22 midnight audit](metrics/information-dec20b/README.md#0000-utc--how-much-does-a-hidden-partition-cost) uses hidden permutations within blocks to keep the acquisition prior independent while aligning masses for later comparison. Paired cells test how much information a common report retains. Only COINS changes.
+
 ## December 21 UTC · 23:00 review
 
 The [23:00 UTC audit](metrics/information-dec20b/README.md#2300-utc--can-the-report-be-a-probability-vector) separates labels by response scale. A positive baseline in each range absorbs negative corrections before aggregation. Clipping the final signed weights alone can bias even one fixed question. Only COINS changes.
