@@ -2,11 +2,11 @@
 
 > Develop a general mathematical theory of computational representation and information conversion that identifies the structural invariants governing representation, simulation, learning and information costs, establishes quantitative laws for their composition, and predicts the possibilities and limitations of efficient conversion across distinct mathematical settings.
 
-**Current decision.** Finish the sprint and judge the program against [external benchmarks](metrics/2026-12-20-external-benchmarks.md). The lead is a [candidate answer to a published tensor-network conjecture](metrics/information-dec20b/j20-bertini.md). Independent proof review, prior resolution and significance are separate questions.
+**Next sprint planned, awaiting authorization.** [The complexity of consistent representations](.tasks/consistent-representations/README.md) asks whether every efficient monotone structured probabilistic circuit has an efficient exact representation as a sum of compatible squares. The plan reserves eight hours, with new tickets ending at hour six. No research window is active.
 
 The [research program](PROGRAM.md#testing-a-structural-prediction) tests each proposed invariant against composition and a second mathematical setting. The [sensor comparison](metrics/information-dec20b/j20-sensors.md) connects collective variables to learning from classical and quantum observations.
 
-The [second sprint](.tasks/information-dec20b/README.md) continues six investigations. Follow the [current evidence](metrics/information-dec20b/README.md) and the [three research priorities](PROGRAM.md#priorities-for-the-remaining-sprint).
+The [previous sprint](.tasks/information-dec20b/README.md) left [six investigations on record](metrics/information-dec20b/README.md). The [Glasser draft](preprints/Glasser.pdf) stands as the starting comparison. The next test allows multiple amplitudes and a common tree chosen by the competing model.
 
 The [December 22 midnight audit](metrics/information-dec20b/README.md#0000-utc--how-much-does-a-hidden-partition-cost) finds that [one hidden balanced partition](metrics/information-dec20b/j20-supervisor-report-check.md) forces both costs of an exponential list of questions. At fixed cell count and tolerance, disclosing the partition before encoding reduces logarithmic storage to constant storage. Independent review remains open.
 

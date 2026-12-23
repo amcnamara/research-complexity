@@ -2,38 +2,40 @@
 
 The [program](PROGRAM.md) governs every new information window. Its three objectives concern sequential realization, reusable information and collective-variable representations. The [finite sensor sprint](metrics/decision-comparison/README.md) is finished. No previous session, clock, ticket or schedule authorizes a new window. The [earlier instructions](https://github.com/amcnamara/research-p-vs-np/blob/951d16c255b12d8296401c8fd8babc7a2c021714/SUPERVISOR.md) are historical.
 
-## Remaining information sprint
+## Next information sprint
 
-Apply the [external standard](PROGRAM.md#external-standard-for-continuation) before routine follow-ups. Finish the current clock without extending it. Preserve active work, relay relevant prior art, and redirect overlapping successors to the precise remaining question. Give an independently stated problem precedence over internally generated refinements. Keep mathematical checking and literature review separate. At closeout name the strongest external case, its closest source, what survives, and the strongest reason against expansion. Follow the [decision table](metrics/2026-12-20-external-benchmarks.md#bounded-next-investigation) and preserve evidence even if the recommendation is to stop.
+Apply the [external standard](PROGRAM.md#external-standard-for-continuation) before routine follow-ups. Preserve active work, relay relevant prior art, and redirect overlapping successors to the precise remaining question. Give an independently stated problem precedence over internally generated refinements. Keep mathematical checking and literature review separate. At closeout name the strongest external case, its closest source, what survives, and the strongest reason against expansion. Follow the [decision table](metrics/2026-12-20-external-benchmarks.md#bounded-next-investigation) and preserve evidence even if the recommendation is to stop.
 
-Use the [structural prediction test](PROGRAM.md#testing-a-structural-prediction) at synthesis. Identify the quantity, its composition law, the predicted regime and the first unsupported step. Separate evidence used to invent a principle from a fresh test in another setting. Where feasible, give a distinct owner a receiving case before disclosing the proof. Preserve the general representation target and the existing admission clock.
+Use the [structural prediction test](PROGRAM.md#testing-a-structural-prediction) at synthesis. Identify the quantity, its composition law, the predicted regime and the first unsupported step. Separate evidence used to invent a principle from a fresh test in another setting. Where feasible, give a distinct owner a receiving case before disclosing the proof. Use the collective representation target as an independent test.
 
 At each synthesis, identify the strongest [transfer across models](PROGRAM.md#transfer-across-computational-models) supported by the evidence, or the precise assumption blocking it. Preserve distinct investigations. Use a common task and explicit error and resource comparisons before claiming a transfer.
 
-Apply the [current priorities](PROGRAM.md#priorities-for-the-remaining-sprint) before assigning or renewing work, including tickets already in reserve. Preserve completed evidence at the next checkpoint and retire superseded questions. Require a specific general implication before funding a numerical refinement. At each audit report the strongest new guarantee or failed criterion for each priority, including unchanged guarantees. Preserve independent review, synthesis and the [current clock](.tasks/information-dec20b/README.md#board-clock-in-utc).
+The [next plan](.tasks/consistent-representations/README.md) is dormant. It supersedes the expired `information-dec20b-r1` allocation. Do not create a run, schedule, tickets, staffing records or audits until the user separately requests launch. Leave historical reservations outside the new allocation.
 
-For `information-dec20b-r1`, follow the [general representation theorem](PROGRAM.md#general-representation-theorem). Maintain a separate record for geometry, residual decomposition, computational accessibility and identifiability. Name an owner or handback for each, including any gap in coverage. MIX leads geometry, DEPEND leads the residual test. Protect a comparison of learning and sampling on the same laws and a distinct identifiability test on the next suitable VALUE, RANK or SYNTH rotation. Assign CHECK a concrete competing explanation with a linked parent. Preserve TIMING, COINS and the separate research questions of RANK and VALUE. Do not count an unrelated algorithm as a collective-model result. Give new scopes addressed tickets before cutoff. At each review compare the best construction and lower bound under the same assumptions and name any missing direction. The table and first tests below describe the opening allocation.
+After authorization, apply the [lead question and controls](.tasks/consistent-representations/README.md#lead-question) before assigning or renewing work. Preserve the Glasser draft. Require a specific general implication before funding a numerical refinement. Report the strongest guarantee or failed criterion for each priority, including unchanged guarantees.
 
 ## Allocating researchers across proof routes
 
-At a requested launch, reconcile the eight persistent researcher sessions in the current checkout with the [returning roster](.tasks/information-dec20b/README.md#roster). Resume owners where possible. Record the run ID, supervisor, actual session IDs, first questions, evidence links and review times in the repository's `.tasks/` directory. Verify each owner against the first board checkpoint. Never infer a live claim from a dashboard entry.
+At a requested launch, reconcile the available researcher sessions in the current checkout with the [historical roster](.tasks/information-dec20b/README.md#roster). Verify availability and prior exposure afresh. Record the run ID, supervisor, actual session IDs, first questions, evidence links and review times in the repository's `.tasks/` directory. Verify each owner against the first board checkpoint. Never infer a live claim from a dashboard entry.
 
-| Seat | Board family | Protected investigation | Initial evidence |
-|---|---|---|---|
-| 1 | TIMING | Match costs on repeated columns across distant sites | [Receiver cost](branches/information-received-after-a-late-cubic-parity-challenge.md) |
-| 2 | COINS | Price private randomness with only the output scored | [Joint versus marginal accuracy](metrics/2026-12-20-report-communication.md#a-private-randomness-comparison-with-a-stronger-test) |
-| 3 | VALUE | Bound the asymptotic overlap exponent for arbitrary experiments | [Sign bound and products](metrics/2026-12-20-report-communication.md#a-general-bound-in-the-opposite-direction) |
-| 4 | RANK | Decide whether separate real PSD fits give one memory-efficient generator | [Independent fits](branches/approximate-psd-ranks-of-the-two-cubic-totals.md) |
-| 5 | MIX | Compare optimal mixture rates with and without edges across triples | [Envelope](branches/pairwise-menus-for-positive-triples.md) |
-| 6 | DEPEND | Find a condition on typical dependence that preserves the obstruction | [Mixed differences](metrics/2026-12-20-dependent-triples.md) |
-| 7 | CHECK | Independently reconstruct the DEPEND starting estimate, then rotate | [Transfer argument](metrics/2026-12-20-dependent-triples.md#proof) |
-| 8 | SYNTH | Test a source-coding theorem for COINS, then serve another outcome | [Transfer question](PROGRAM.md#two-independent-roles) |
+Use the [eight independent assignments](.tasks/consistent-representations/README.md#eight-independent-assignments) for each family’s decision, baseline and first test. After launch use fresh ticket IDs prefixed `cr-` and evidence under `metrics/consistent-representations/`. The prior family names identify seats only.
+
+| Seat | Board family | Protected investigation |
+|---|---|---|
+| 1 | TIMING | Exact polynomial construction for monotone sources |
+| 2 | COINS | Lower bound allowing unrestricted redesign |
+| 3 | VALUE | Simultaneous witnesses on a common tree |
+| 4 | RANK | Sequential realization with multiple amplitudes |
+| 5 | MIX | Early versus late partition disclosure during acquisition |
+| 6 | DEPEND | Reuse of quadratic components across collective levels |
+| 7 | CHECK | Independent late-disclosure proof review linked to MIX, then rotation |
+| 8 | SYNTH | Published circuit comparisons, then external measurement transfer |
 
 Preserve all three outcomes across the window. Each research owner must have a distinct mathematical decision, even when using common definitions or code. Compare the input family, resource model, theorem, first failure test and downstream consequence before admission. Reject synonymous versions. Do not assign extra owners to an exciting claim. One independent challenge is appropriate. Keep synthesis on a different question from that challenge. If a direction exhausts its good tests, substitute a genuinely different question serving its outcome or record a vacancy. Never fill capacity by duplicating a proof.
 
 ## Coordinating researchers
 
-Use the project helper from the primary checkout. The current clock is already running. No new launch is needed. The command below is an example for a future, separately authorized six-hour admission window. Use the duration and target explicitly authorized for that run.
+Only after explicit launch authorization, use the project helper from the primary checkout with a fresh run ID. The example below opens six hours of admissions. Record the separate soft target eight hours from the same start.
 
 ```sh
 queue=skills/researcher/scripts/tickets.py
@@ -44,7 +46,7 @@ python3.13 -B "$queue" list --all
 
 Require the exact ID, `program=information` and the correct supervisor. Only the supervisor issues tickets. Use `add` with the reviewed `--seen` revision, a unique ID, `--family` from the table, `--question` and `--test`. Name the intended owner and baseline in the test. CHECK alone needs `--verifies`. Add its parent first. Read `show` before dispatch. The board limits each family to one active lease and blocks closing a program window on one result. Recover expired seats before claiming another in that family. The supervisor checks semantic overlap that a family label cannot detect.
 
-Use one UTC scheduler or one persistent supervisor session. For the [host runner](skills/supervisor/scripts/audit.py), bind the current program-aware runner and supervisor to the actual run ID, `cutoff_at` and `target_at`. Do not use a focused window or hard end. With no scheduler use timed waits and the same [slot helper](skills/supervisor/scripts/audit_slot.py). Check ownership and vacancies every quarter hour. Audit on the hour, align at half past and check the reserve at 15 and 45 minutes past. Route a verified invalidation immediately. Skip obsolete prompts and duplicate slots.
+Use one UTC scheduler or one persistent supervisor session. For the [host runner](skills/supervisor/scripts/audit.py), bind the current program-aware runner and supervisor to the actual run ID, `cutoff_at` and `target_at`. Do not use a focused window or hard end. With no scheduler use timed waits and the same [slot helper](skills/supervisor/scripts/audit_slot.py). Check ownership and vacancies every quarter hour. Audit on the hour, align at half past and check the reserve at 15 and 45 minutes past. Route a verified invalidation immediately. Skip obsolete prompts and duplicate slots. At launch, assign responsibility for stopping the recurring runner at the eight-hour target and verifying that it stopped. A late handback can trigger a single closeout update.
 
 ## Protected investigations
 
@@ -59,7 +61,7 @@ Relay consequential findings to the affected owner and any designated coordinato
 
 ## Choosing the next viability test
 
-For the [second window](.tasks/information-dec20b/README.md) start from its roster and [opening comparison](metrics/information-dec20b/README.md#opening-comparison) after checking reuse. Apply the generalization test even to a single short probe. Identify the broader theorem and how each possible result changes it. Check for a researcher between claims even when other families have a reserve. At two hours compare the premises and the first attempts at falsification. At four hours compare guarantees and decide which arguments deserve deeper work. Use the six- and eight-hour reviews to test identifiability and challenge the theorem. At ten hours stop all new admissions, including verification tickets. Continue issued work, its verification and the comparison through the twelve-hour target. Report remaining work and allow late returns. Close the run when the board is finished and all issued work is accounted for. A user pause or cancellation takes precedence.
+Follow the [elapsed-time decisions](.tasks/consistent-representations/README.md#clock-and-decisions). Check premises and prior art in hour one, test falsification at two hours and reassess against counterexamples at four. Assign checks before the fixed six-hour cutoff. At cutoff stop new tickets and claims, including verification. Use the remaining two hours for existing work and synthesis. At the eight-hour review report any missing handbacks and end the recurring schedule. Permit late evidence on existing assignments and a final closeout when all returns are accounted for. No further supervisor research or periodic publication. A user pause or cancellation takes precedence.
 
 A verified theorem closes its ticket. While admissions remain open, send the owner to the strongest justified next question, even if every opening question has been answered. A quiet queue is a reason to look for distinct tests or document exhaustion. Keep the window available until cutoff. Do not call `resolve` or `halt` on a mathematical milestone. A completed run leaves the research program and its unsolved questions on record.
 
@@ -69,7 +71,7 @@ Continue while the argument tests a genuinely missing operation. After two subst
 
 ## Reuse checks before assigning work
 
-Search related local proofs, failed attempts, implementations and formal declarations. Read the closest primary theorem and compare its quantifiers, conventions and cost before substantial investment. Reuse verified comparisons. Record the first missing hypothesis. Search time and duplication belong in the operational receipt.
+Search related local proofs, failed attempts, implementations and formal declarations. Read the closest primary theorem and compare its quantifiers, conventions and cost before substantial investment. Reuse verified comparisons. Record the first missing hypothesis. Add relevant new sources and available versioned texts to the local literature index, check retrieval and flag coverage gaps. Search time and duplication belong in the operational receipt.
 
 ### Current discovery assignment
 

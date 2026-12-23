@@ -1,6 +1,6 @@
 # Information and sequential decisions · Second window on 20 December 2026
 
-The current board clock is `information-dec20b-r1`. The original sprint opened at 15:35:23 UTC on 20 December. At the reset, **2 hours 14 minutes 17 seconds** had elapsed. The user authorized twelve hours from that reset, with ten hours for new tickets. The original clock `information-dec20b` is historical. The team, ticket records, leases, and research history continue on the same board.
+**Historical window · expired.** The [next plan](../consistent-representations/README.md) requires separate authorization. The final clock was `information-dec20b-r1`. The original sprint opened at 15:35:23 UTC on 20 December. At the reset, **2 hours 14 minutes 17 seconds** had elapsed. The user authorized twelve hours from that reset, with ten hours for new tickets. The original clock `information-dec20b` is historical. The team, ticket records, leases, and research history are preserved for reference.
 
 [General representation theorem](../../PROGRAM.md#general-representation-theorem) · [Evidence](../../metrics/information-dec20b/README.md) · [Dashboard](https://amcnamara.github.io/research-p-vs-np/#connections)
 
@@ -22,7 +22,7 @@ Use the quarter-hour schedule for reporting these reviews. The cutoff is enforce
 
 ## Roster
 
-The continuing run uses supervisor `01a29218-414d-7f51-8b7f-67033ec47cc2` and the returning researchers below. These are the opening tickets retained for provenance. Current assignments follow the revised program and board. The live board determines staffing. Only the supervisor issues tickets. Use `metrics/information-dec20b/` and unique `j20-` names for new work. Preserve the earlier evidence at `eaf6e32a5`. The supervisor owns the shared evidence log, catalogue and scheduled audits.
+The run used supervisor `01a29218-414d-7f51-8b7f-67033ec47cc2` and the returning researchers below. These are the opening tickets retained for provenance. The supervisor kept the shared log, catalogue and scheduled audits under the original allocation. The evidence uses the `j20-` prefix in [the evidence directory](../../metrics/information-dec20b/README.md) and preserves the earlier record at `eaf6e32a5`.
 
 | Seat | Family and ticket | Owner | Decision and prior evidence |
 |---|---|---|---|
