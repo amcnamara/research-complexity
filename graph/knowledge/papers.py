@@ -285,6 +285,7 @@ def cache_papers(ids):
     import time
     from knowledge.store import manifest, open_readonly
     from knowledge.sources import download
+    from knowledge import scholar_arxiv
 
     if not 1 <= len(ids) <= 5:
         raise ValueError("Choose one to five arXiv IDs per batch")
@@ -298,9 +299,10 @@ def cache_papers(ids):
             row = db.execute(
                 "SELECT meta FROM nodes WHERE id=? AND kind='paper'", (uid,)
             ).fetchone()
-            if not row:
+            prior = int(json.loads(row["meta"])["version"]) if row else None
+            version = scholar_arxiv.version(uid[6:], prior)
+            if version is None:
                 raise ValueError("Unknown paper " + uid)
-            version = int(json.loads(row["meta"])["version"])
             urls[uid] = f"https://arxiv.org/pdf/{uid[6:]}v{version}"
 
     if snapshot("fulltext").is_file():

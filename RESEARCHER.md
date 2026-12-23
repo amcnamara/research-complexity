@@ -6,6 +6,8 @@ Read [PROGRAM.md](PROGRAM.md) and the [supervisor allocation](SUPERVISOR.md#allo
 
 Apply the [external standard](PROGRAM.md#external-standard-for-continuation) at handback. Give the closest primary source and locator where available, the hypothesis or resource accounting that changes the answer, and the external consequence. Report any known implication immediately to the supervisor. If priority is unresolved, say so. Preserve the proof and distinguish deductions from published statements. Use the [baseline comparisons](metrics/2026-12-20-external-benchmarks.md) before proposing a follow-up.
 
+For prior art, use the [offline academic graph](graph/knowledge/README.md#academic-graph) alongside semantic search. Search key terminology, check references and citing papers under both preprint and published identifiers, and inspect primary statements. Record the snapshot dates, unresolved editions and material coverage gaps. A local miss leaves priority open. Use current external sources for recent or missing work.
+
 For a new [structural prediction](PROGRAM.md#testing-a-structural-prediction), record the invariant, allowed operations, composition rule and predicted outcome in a checkpoint before testing the receiving case. If you already know the result, identify it as retrospective. State which cost and approximation regime your evidence addresses. Continue the assigned scope.
 
 When a result bears on [transfer across models](PROGRAM.md#transfer-across-computational-models), identify the shared structure and which guarantee survives the conversion. Report any change in observations, error, timing or resources. A failed implication is useful evidence. Continue your assigned investigation.

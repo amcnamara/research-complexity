@@ -191,7 +191,7 @@ class LiteratureTests(unittest.TestCase):
         self.assertIn("field", " ".join(rows[1]["scope_warnings"]))
 
     def test_fulltext_is_explicit_versioned_and_atomic(self):
-        from knowledge import papers, sources
+        from knowledge import papers, sources, scholar_cache
         from subprocess import CompletedProcess
         from unittest.mock import Mock
 
@@ -212,6 +212,7 @@ class LiteratureTests(unittest.TestCase):
         )
         with (
             patch.object(papers, "SOURCES", self.root),
+            patch.object(scholar_cache, "BASE", self.root / "scholar"),
             patch.object(sources, "download", download),
             patch("time.sleep"),
             patch(

@@ -279,3 +279,52 @@ python3 -B graph/ontology.py search "compatible squares" --source artifacts
 With the local vector model installed, run `.research-cache/venv/bin/python -B graph/ontology.py embed artifacts` after a rebuild and add `--semantic` to search. Use `--source public` to include papers and other public collections. The first passage of each file carries curated `related` edges when a publication is known. Code or review text can suggest a comparison. A search match or an edge certifies neither correctness nor priority.
 
 When extending the collection, check the upstream revision and authorship, pin only useful text files and verify their digests against the selected revision. Review what the code actually checks and keep author implementations distinct from third-party reproductions. Rebuild explicitly after changing pins. The default build remains offline and independent of these optional files.
+
+## Academic graph
+
+Use this offline search for attribution alongside the focused semantic index. No researcher or scheduler is started. The default `search --source public` uses the SQLite collections. The distinct `scholar` commands also search compressed tables that cover far more titles. No search sends a query to a provider.
+
+```sh
+python3.13 -B graph/ontology.py scholar status
+python3.13 -B graph/ontology.py scholar find "compatible squares"
+python3.13 -B graph/ontology.py scholar find "sum squares circuits" --author Loconte --titles
+python3.13 -B graph/ontology.py scholar show arxiv:2408.11778
+python3.13 -B graph/ontology.py scholar cite arxiv:2408.11778 --all
+python3.13 -B graph/ontology.py scholar cite doi:10.1609/aaai.v39i18.34100 --direction citations --all
+python3.13 -B graph/ontology.py search "shared decomposition tree" --source papers --semantic
+```
+
+* **Find.** The default checks available local page text, repository artifacts, DOI and focused paper records using stemmed full-text search. It also scans the bulk titles, available abstracts and titles in the saved citation updates. Bulk terms are case-insensitive substrings, all required, with exact phrases preferred. A match can span a title and its abstract. Repeat with synonyms, alternate punctuation, older names and the authors. Use `--titles` for a quicker title scan. The author filter is a substring match on the bulk author fields and excludes sources without that field. Each group reports its total before truncation. Use `--all` for a narrow query, since wide result sets may be very large.
+* **Identify.** Inspect versions, corrections, comments and venue identities. Use `arxiv:`, `doi:`, `s2:` (paper hash) or `cid:` (integer corpus ID). The lookup follows identifiers attached to records. It keeps different editions visible. Shared identifiers can still be erroneous. Search for the publication DOI separately when the preprint's record omits it.
+* **Trace.** Read references and later citations. Counts in the source paper metadata describe a broader graph. The local counts describe matches within each source and can overlap. A missing endpoint or a zero on one provider leaves the question open. The Crossref output gives the citing DOI, cited arXiv ID and match provenance. Check mined matches in the bibliography.
+* **Read.** Use `cache-pdf` with up to five explicit arXiv IDs to acquire selected primary texts. IDs outside the focused paper snapshot are resolved against the all-field archive. Inspect the version, theorem, assumptions, appendices and subsequent work. Follow current external citations before relying on an absence. Document any gaps.
+
+### Coverage and attribution
+
+| Source | Scope of this cache | Important omissions |
+|---|---|---|
+| [Semantic Scholar Academic Graph](https://arxiv.org/abs/2301.10140), Kinney et al., via [zhongshsh's CS v2 snapshot of 10 November 2026](https://huggingface.co/datasets/zhongshsh/s2ag-2026-11-10-cs-v2/tree/57683bfa8264e21d6f31f921295603c1a6e94347), [ODC-BY 1.0](https://opendatacommons.org/licenses/by/1-0/) | 21,834,116 paper records, 5,780,932 abstracts and 248,263,912 source rows representing 124,528,189 distinct directed links. Repeated pairs are grouped after checking their labels agree. Each link keeps both endpoints, influence and intent labels and its original multiplicity in `copies`. | The public derivative filters by subject and content. Abstracts start in 2018. Citations require both endpoints in the subset and a citing paper from 2020 onwards. No general historical, mathematical or retraction coverage is implied. |
+| [Cornell arXiv metadata, release 316](https://www.kaggle.com/datasets/Cornell-University/arxiv/versions/316) with [arXiv OAI-PMH](https://info.arxiv.org/help/oa/index.html) | 3,294,281 base records across all fields. The local dated supplement replaces changed records by ID and adds new ones. | No general coverage of work outside arXiv. Changes can lag publication. |
+| [CoMeta, Crossref arXiv Citations](https://huggingface.co/datasets/cometadata/crossref-arxiv-citations/tree/417e40a7e2d4e0ea1517769a0c27ca97a65d794f), CC0 | 5,999,691 citing DOI to arXiv pairs from July 2026 Crossref and DataCite data. | Limited to references matched to preprints. |
+| [OpenAlex](https://developers.openalex.org/) and [Semantic Scholar Graph API](https://api.semanticscholar.org/api-docs/graph) | Optional per-paper updates. Each result records provider, direction, seed and retrieval time. | Live coverage differs between providers. Queries can be throttled. |
+
+One example from 23 December 2026 illustrates the need for overlapping sources. The Semantic Scholar response for [arXiv 2612.18359](https://arxiv.org/abs/2612.18359) had zero incoming citations. OpenAlex returned [a Zenodo record](https://openalex.org/W7252996631). Reference 7 in the [versioned PDF](https://zenodo.org/api/records/25428124/files/Seori_Ngahyeul.pdf/content) indeed cites the preprint. The local full-text copy is indexed under DOI 10.5281/zenodo.25428124. Its claims about approximating distances between models on different trees have not been independently checked. This is evidence about citation coverage alone.
+
+### Installation and refresh
+
+The existing research virtual environment uses DuckDB 2.0.1 for the compact tables. With the environment installed, run from the project root. Only explicit fetch, sync, update, refresh and PDF caching operations use the network.
+
+```sh
+uv pip install --python .research-cache/venv/bin/python --only-binary=:all: duckdb==2.0.1
+python3.13 -B graph/ontology.py scholar sync
+python3.13 -B graph/ontology.py scholar check
+python3.13 -B graph/ontology.py scholar update-arxiv
+python3.13 -B graph/ontology.py scholar refresh arxiv:2408.11778 --provider openalex
+python3.13 -B graph/ontology.py scholar refresh arxiv:2408.11778 --direction both
+```
+
+The initial transfer is about 26.4 GB plus the pinned arXiv archive if absent. Only compressed projections and source receipts remain under the ignored `.research-cache/scholar` directory. The importer verifies the revision, partition catalogue and SHA-256 hashes, limits concurrent downloads, checks row counts, and publishes completed collections via manifests. It pauses below 20 GiB of free space. Repeating sync resumes from verified partitions. Check validates the stored digests and physical counts. The small queries run without a second copy of the bulk abstracts in a vector index. Source PDFs, excerpt text, training data and model embeddings are excluded from the bulk transfer.
+
+The arXiv update overlaps the last harvested day to catch late changes. It publishes only after the last page. Use `--until YYYY-MM-DD` to bound a catch-up. Each citation refresh replaces only that provider's entry for the requested public ID and direction after a complete response. OpenAlex handles incoming citations for arXiv and DOI seeds. Semantic Scholar supports either direction and optionally reads `S2_API_KEY` from the environment. Never commit a key. Failed responses preserve the previous result and report an error. These operations are manual. No background polling runs.
+
+Sync reproduces a pinned release. The [official S2AG bulk diffs](https://api.semanticscholar.org/api-docs/datasets/) assume a corresponding full snapshot. Applying them directly to the field-filtered derivative would silently change its coverage. A new bulk release needs a separately verified catalogue, schema, row counts and cache generation. Review those pins in [scholar_cache.py](scholar_cache.py) before switching.

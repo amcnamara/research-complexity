@@ -21,6 +21,8 @@ from knowledge.query import names, record, search, routes, walk, compare
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="action", required=True)
+    from knowledge import scholar
+    scholar.register(sub)
     get = sub.add_parser("fetch", help="explicitly download pinned public archives or vector model")
     get.add_argument(
         "sets",
@@ -404,6 +406,9 @@ def execute(a):
     if not 0 < getattr(a, "limit", 1) <= 500 or not 0 <= getattr(a, "depth", 0) <= 5:
         raise ValueError("limit must be 1..500 and depth 0..5")
     cmd = a.action
+    if cmd == "scholar":
+        from knowledge import scholar
+        return scholar.run(a)
     if cmd == "cache-pdf":
         from knowledge.papers import cache_papers
 
@@ -602,6 +607,9 @@ def execute(a):
                     print("  " * e["depth"], concise(e["detail"], 230))
         if "hits" in result:
             print("Candidate matches only.", result["modes"])
+            if ({"papers", "doi"} & result["modes"].keys()
+                    and (CACHE / "scholar").is_dir()):
+                print("For broader coverage use scholar find and scholar cite separately.")
             if result.get("spellings"):
                 print("Spelling matches", json.dumps(result["spellings"]))
             if result.get("attempts"):
@@ -621,7 +629,7 @@ def execute(a):
 if __name__ == "__main__":
     cli = parser()
     args = cli.parse_args()
-    if (args.action == "embed" or getattr(args, "semantic", False)) and Path(
+    if (args.action in ("embed", "scholar", "cache-pdf") or getattr(args, "semantic", False)) and Path(
         sys.prefix
     ) != CACHE / "venv":
         python = CACHE / "venv/bin/python"
