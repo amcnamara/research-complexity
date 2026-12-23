@@ -25,7 +25,7 @@ def parser():
     get.add_argument(
         "sets",
         nargs="+",
-        choices=[*LIBRARIES, "libraries", "model", "paper-model", "papers", "updates", "reading"],
+        choices=[*LIBRARIES, "libraries", "model", "paper-model", "papers", "updates", "reading", "artifacts"],
     )
     cache = sub.add_parser("cache-pdf", help="download versioned arXiv PDFs and index their pages")
     cache.add_argument("ids", nargs="*", help="up to five indexed arxiv: identifiers")
@@ -40,7 +40,7 @@ def parser():
     # Python 3.12 checks a list default against individual argparse choices.
     # Validate only explicitly supplied values so bare "build" still means local.
     def build_set(value):
-        if value not in {"local", "libraries", *LIBRARIES, "papers", "doi", "reading", "all"}:
+        if value not in {"local", "libraries", *LIBRARIES, "papers", "doi", "reading", "artifacts", "all"}:
             raise argparse.ArgumentTypeError("unknown collection " + value)
         return value
 
@@ -72,7 +72,7 @@ def parser():
         q.add_argument(
             "--source",
             action="append",
-            help="repeat local, libraries, public, all, papers, reading, doi or any library key",
+            help="repeat local, libraries, public, all, papers, reading, doi, artifacts or any library key",
         )
         q.add_argument("--kind", action="append", default=[])
         q.add_argument("--role", choices=["supervisor", "researcher"], default="researcher")
@@ -177,11 +177,13 @@ def groups(sets):
 
 
 def build(keys):
+    from knowledge import artifacts
     from knowledge.local import build_local
     from knowledge.library import build_library
     from knowledge.papers import build_doi, build_papers, build_reading
 
     choices = {"local": build_local, "doi": build_doi, "papers": build_papers, "reading": build_reading}
+    choices["artifacts"] = artifacts.build
     for key in dict.fromkeys(groups(keys)):
         if key in choices:
             choices[key]()
@@ -195,8 +197,7 @@ def check(requested=None, complete=False, verify=False):
     indexes = names(requested or ["all"])
     if complete:
         expect = {"local", "doi", "papers", "reading"} | {"lib-" + k for k in LIBRARIES}
-        if "fulltext" in indexes:
-            expect.add("fulltext")
+        expect.update({"fulltext", "artifacts"}.intersection(indexes))
         if set(indexes) != expect:
             raise ValueError(
                 "missing or extra indexes: " + str(sorted(expect.symmetric_difference(indexes)))
@@ -290,6 +291,12 @@ def check(requested=None, complete=False, verify=False):
                 summary.update(
                     scanned=m["scanned"], latest_bulk_date=m["latest_bulk_date"], delta=m["delta"]
                 )
+            elif name == "artifacts":
+                from knowledge import artifacts
+
+                summary["files"] = m["files"]
+                if verify and m["pins"] != digest(artifacts.PINS):
+                    raise ValueError("Artifact pins changed")
             elif name == "fulltext":
                 docs = m["documents"]
                 summary["documents"] = len(docs)
@@ -417,7 +424,11 @@ def execute(a):
         from knowledge.sources import fetch
         from knowledge.papers import build_reading
 
-        fetch([s for s in groups(a.sets) if s != "reading"])
+        if "artifacts" in a.sets:
+            from knowledge import artifacts
+
+            artifacts.fetch()
+        fetch([s for s in groups(a.sets) if s not in ("reading", "artifacts")])
         if "reading" in a.sets:
             build_reading(True)
         return

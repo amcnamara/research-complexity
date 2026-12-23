@@ -42,6 +42,8 @@ def databases(uid):
         return ["papers"]
     if uid.startswith("doi:"):
         return ["doi"]
+    if uid.startswith("artifact:"):
+        return ["artifacts"]
     if uid.startswith("page:"):
         return ["reading", "fulltext"]
     return ["local"]
@@ -116,7 +118,7 @@ def source_context(row, lines=40):
 def neighbors(uid, direction="both", relations=(), limit=25):
     keys = set(databases(uid))
     if uid.startswith(("doi:", "arxiv:", "lib:")):
-        keys.update(("local", "papers", "reading", "fulltext", "doi"))
+        keys.update(("local", "papers", "reading", "fulltext", "doi", "artifacts"))
     for source in sorted(keys, key=lambda n: (n != "local", n)):
         if not snapshot(source).exists():
             continue

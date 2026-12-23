@@ -264,3 +264,18 @@ probes, with no estimate of precision on unseen questions. In the qualified set
 the first five included seven targets with adaptive lexical search and six
 with vectors enabled. Keep semantic retrieval optional. The weak topic scores
 make it important to search the actual intermediate operations.
+
+## Public code, working drafts and dataset descriptions
+
+The optional [artifact collection](artifacts.jsonl) covers public GitHub source, tests, research notes and data documentation. It stores a commit and a SHA-256 digest for each selected file. Only the explicit fetch command contacts GitHub. The offline builder checks those bytes, treats files as text and indexes 60-line passages. It never imports code from the cache. Numerical datasets are represented by their documentation. Use the upstream citation, license and original data source for each application.
+
+```sh
+python3 -B graph/ontology.py fetch artifacts
+python3 -B graph/ontology.py build artifacts
+python3 -B graph/ontology.py check --source artifacts
+python3 -B graph/ontology.py search "compatible squares" --source artifacts
+```
+
+With the local vector model installed, run `.research-cache/venv/bin/python -B graph/ontology.py embed artifacts` after a rebuild and add `--semantic` to search. Use `--source public` to include papers and other public collections. The first passage of each file carries curated `related` edges when a publication is known. Code or review text can suggest a comparison. A search match or an edge certifies neither correctness nor priority.
+
+When extending the collection, check the upstream revision and authorship, pin only useful text files and verify their digests against the selected revision. Review what the code actually checks and keep author implementations distinct from third-party reproductions. Rebuild explicitly after changing pins. The default build remains offline and independent of these optional files.
