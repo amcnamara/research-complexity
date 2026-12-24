@@ -22,6 +22,9 @@ class Portfolio(Fixture):
             folder / "results/same.json",
             {"summary": "</script>", "links": ["uses=two/original"]},
         )
+        self.assertNotIn("uses=two/original", str(dashboard.collect(self.root)))
+        live["tickets"][0]["state"] = "done"
+        board.save(folder / "status.json", live)
         dashboard.render(self.root, path, repo="https://example.org/repo/blob/hash")
         page = path.read_text()
         self.assertIn("uses=two/original", page)

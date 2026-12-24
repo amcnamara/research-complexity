@@ -10,6 +10,8 @@ from contextlib import closing, contextmanager
 
 from skills.researcher.scripts import tickets
 
+CLOSEOUT_GRACE = 15 * 60
+
 
 def slug(value):
     if not re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", value):
@@ -87,6 +89,13 @@ def snapshot(db, config, now):
     rows = []
     for item in db.execute("SELECT * FROM tickets ORDER BY rowid"):
         row = tickets.report(item, now)
+        if item["state"] == "active":
+            last = db.execute(
+                """SELECT max(at) FROM events WHERE ticket=? AND epoch=?
+                        AND owner=? AND action='checkpoint'""",
+                (item["id"], item["epoch"], item["owner"]),
+            ).fetchone()[0]
+            row["checkpoint_at"] = tickets.utc(last) if last is not None else None
         row.pop("owner")
         row.pop("handoff")
         if status != "accepting" and row["state"] == "open":
@@ -163,6 +172,15 @@ def launch(root, program, sprint, run, roster, now=None):
                         )
                     }
                 )
+                if (
+                    phase(db, previous, start) == "ended"
+                    and start < previous["review"] + CLOSEOUT_GRACE
+                    and not db.execute(
+                        "SELECT 1 FROM slots WHERE slot=? AND state='done'",
+                        (previous["review"],),
+                    ).fetchone()
+                ):
+                    owners.add(previous["roster"]["supervisor"])
                 if owners.intersection(roster.values()):
                     raise ValueError(f"session already assigned in {other}")
         temp = state(root) / f".{run}.tmp"
@@ -256,6 +274,14 @@ def operate(root, run, owner, argv, now=None):
             ):
                 raise ValueError("admissions closed, existing owners only")
         result = tickets.run(db, args, now, config["roles"])
+        if args.action == "resume":
+            result["window"] = {
+                k: v for k, v in snapshot(db, config, now).items() if k != "tickets"
+            }
+            if result["state"] == "expired":
+                result["instruction"] = (
+                    "Stop edits. Reclaim this exact ticket and use its new epoch."
+                )
         if not accepting:
             for row in result.get("tickets", [result]):
                 if row.get("state") == "open":

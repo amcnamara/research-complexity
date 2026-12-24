@@ -72,6 +72,7 @@ function render(){
    const a=make(grid,'article');a.id=t.key;const h=make(a,'div','','row');
    make(h,'div',t.family+(r.run?' / '+t.id:''),'label');tag(h,t.outcome||t.state);
    make(a,'h3',t.question);
+   if(t.state==='active')make(a,'small',t.checkpoint_at?'Checkpoint · '+t.checkpoint_at:'Awaiting first checkpoint');
    if(t.summary)make(a,'div',t.summary);
    if(t.test)make(a,'small',t.test);
    if(t.prior)make(a,'small','Prior work · '+t.prior);

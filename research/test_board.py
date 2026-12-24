@@ -119,6 +119,49 @@ class BoardTests(Fixture):
             board.status(self.root, "one", self.start + 7500)["status"], "ended"
         )
 
+    def test_same_brief_and_recovery(self):
+        roster = {"supervisor": "third", "A": "thirda", "CHECK": "thirdcheck"}
+        board.launch(self.root, "one", "test", "three", roster, self.start)
+        self.issue("one")
+        self.op("one", "onea", "claim", "same")
+        self.op(
+            "three",
+            "third",
+            "add",
+            "same",
+            "--family",
+            "A",
+            "--seen",
+            "0",
+            "--question",
+            "same",
+            "--test",
+            "distinct",
+        )
+        self.op("three", "thirda", "claim", "same")
+        self.op("three", "thirda", "checkpoint", "same", "1", "saved")
+        recovered = self.op("three", "thirda", "resume", offset=3601)
+        self.assertEqual(recovered["window"]["program"], "one")
+        self.assertEqual(recovered["window"]["run"], "three")
+        self.assertEqual(recovered["window"]["roles"], ["A", "CHECK"])
+        self.assertEqual(recovered["window"]["status"], "draining")
+        self.assertEqual(recovered["state"], "expired")
+        self.assertIsNone(
+            board.status(self.root, "one", self.start)["tickets"][0]["checkpoint_at"]
+        )
+        self.assertIsNotNone(
+            board.status(self.root, "three", self.start)["tickets"][0]["checkpoint_at"]
+        )
+        with self.assertRaises(ValueError):
+            board.launch(
+                self.root,
+                "one",
+                "test",
+                "four",
+                dict(roster, supervisor="onelead", A="four", CHECK="fourcheck"),
+                self.start + 7201,
+            )
+
     def test_registry(self):
         with self.assertRaises(ValueError):
             self.make("one")

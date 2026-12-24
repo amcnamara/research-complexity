@@ -16,7 +16,7 @@ def due(db, config, now):
     if board.phase(db, config, now) == "stopped":
         return None
     elapsed = min(now, config["review"]) - config["start"]
-    if elapsed < 0 or now >= config["review"] + STEP:
+    if elapsed < 0 or now >= config["review"] + board.CLOSEOUT_GRACE:
         return None
     slot = config["start"] + elapsed // STEP * STEP
     if slot == config["review"]:

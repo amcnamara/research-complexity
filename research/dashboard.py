@@ -66,7 +66,7 @@ def collect(root, live=None):
                 for t in snapshot["tickets"]:
                     t["basis"] = spec.get("starting_points", {}).get(t["family"], {})
                     source = base / "results" / (t["id"] + ".json")
-                    if key and source.is_file():
+                    if key and t["state"] == "done" and source.is_file():
                         result = read(source)
                         t.update(result)
                     t["key"] = (key or program["id"] + "/" + path.name) + "/" + t["id"]
