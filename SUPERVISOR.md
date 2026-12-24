@@ -10,15 +10,15 @@ Use the [structural prediction test](PROGRAM.md#testing-a-structural-prediction)
 
 At each synthesis, identify the strongest [transfer across models](PROGRAM.md#transfer-across-computational-models) supported by the evidence, or the precise assumption blocking it. Preserve distinct investigations. Use a common task and explicit error and resource comparisons before claiming a transfer.
 
-The [next plan](.tasks/consistent-representations/README.md) is dormant. It supersedes the expired `information-dec20b-r1` allocation. Do not create a run, schedule, tickets, staffing records or audits until the user separately requests launch. Leave historical reservations outside the new allocation.
+The [next plan](programs/representation-complexity/sprints/consistent-representations/SPRINT.md) is dormant. It supersedes the expired `information-dec20b-r1` allocation. Do not create a run, schedule, tickets, staffing records or audits until the user separately requests launch. Leave historical reservations outside the new allocation.
 
-After authorization, apply the [lead question and controls](.tasks/consistent-representations/README.md#lead-question) before assigning or renewing work. Preserve the Glasser draft. Require a specific general implication before funding a numerical refinement. Report the strongest guarantee or failed criterion for each priority, including unchanged guarantees.
+After authorization, apply the [lead question and controls](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#lead-question) before assigning or renewing work. Preserve the Glasser draft. Require a specific general implication before funding a numerical refinement. Report the strongest guarantee or failed criterion for each priority, including unchanged guarantees.
 
 ## Allocating researchers across proof routes
 
 At a requested launch, reconcile the available researcher sessions in the current checkout with the [historical roster](.tasks/information-dec20b/README.md#roster). Verify availability and prior exposure afresh. Record the run ID, supervisor, actual session IDs, first questions, evidence links and review times in the repository's `.tasks/` directory. Verify each owner against the first board checkpoint. Never infer a live claim from a dashboard entry.
 
-Use the [eight independent assignments](.tasks/consistent-representations/README.md#eight-independent-assignments) for each family’s decision, baseline and first test. After launch use fresh ticket IDs prefixed `cr-` and evidence under `metrics/consistent-representations/`. The prior family names identify seats only.
+Use the [eight independent assignments](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#eight-independent-assignments) for each family’s decision, baseline and first test. After launch use fresh ticket IDs prefixed `cr-` and evidence under `metrics/consistent-representations/`. The prior family names identify seats only.
 
 | Seat | Board family | Protected investigation |
 |---|---|---|
@@ -61,7 +61,7 @@ Relay consequential findings to the affected owner and any designated coordinato
 
 ## Choosing the next viability test
 
-Follow the [elapsed-time decisions](.tasks/consistent-representations/README.md#clock-and-decisions). Check premises and prior art in hour one, test falsification at two hours and reassess against counterexamples at four. Assign checks before the fixed six-hour cutoff. At cutoff stop new tickets and claims, including verification. Use the remaining two hours for existing work and synthesis. At the eight-hour review report any missing handbacks and end the recurring schedule. Permit late evidence on existing assignments and a final closeout when all returns are accounted for. No further supervisor research or periodic publication. A user pause or cancellation takes precedence.
+Follow the [elapsed-time decisions](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#clock-and-decisions). Check premises and prior art in hour one, test falsification at two hours and reassess against counterexamples at four. Assign checks before the fixed six-hour cutoff. At cutoff stop new tickets and claims, including verification. Use the remaining two hours for existing work and synthesis. At the eight-hour review report any missing handbacks and end the recurring schedule. Permit late evidence on existing assignments and a final closeout when all returns are accounted for. No further supervisor research or periodic publication. A user pause or cancellation takes precedence.
 
 A verified theorem closes its ticket. While admissions remain open, send the owner to the strongest justified next question, even if every opening question has been answered. A quiet queue is a reason to look for distinct tests or document exhaustion. Keep the window available until cutoff. Do not call `resolve` or `halt` on a mathematical milestone. A completed run leaves the research program and its unsolved questions on record.
 

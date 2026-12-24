@@ -2,11 +2,11 @@
 
 > Develop a general mathematical theory of computational representation and information conversion that identifies the structural invariants governing representation, simulation, learning and information costs, establishes quantitative laws for their composition, and predicts the possibilities and limitations of efficient conversion across distinct mathematical settings.
 
-**Next window · planned, awaiting authorization.** [The complexity of consistent representations](.tasks/consistent-representations/README.md) tests when inexpensive local descriptions can coexist in one efficient computation. The [previous window](.tasks/information-dec20b/README.md) and its [subsequent supervisor findings](metrics/information-dec20b/j20-supervisor-report-check.md) are evidence only. The next sprint requires a separate launch request.
+**Next window · planned, awaiting authorization.** [The complexity of consistent representations](programs/representation-complexity/sprints/consistent-representations/SPRINT.md) tests when inexpensive local descriptions can coexist in one efficient computation. The [previous window](.tasks/information-dec20b/README.md) and its [subsequent supervisor findings](metrics/information-dec20b/j20-supervisor-report-check.md) are evidence only. The next sprint requires a separate launch request.
 
 ## External standard for continuation
 
-The program earns further investment through results of independent importance. Apply the [external decision rule](metrics/2026-12-20-external-benchmarks.md#bounded-next-investigation) to the [lead circuit question](.tasks/consistent-representations/README.md#lead-question) and its independent controls. Check for prior resolutions before investing in a new proof.
+The program earns further investment through results of independent importance. Apply the [external decision rule](metrics/2026-12-20-external-benchmarks.md#bounded-next-investigation) to the [lead circuit question](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#lead-question) and its independent controls. Check for prior resolutions before investing in a new proof.
 
 * **Recognized open problem.** Compare every hypothesis with [Loconte, Mengel and Vergari, §6, Question 1](https://arxiv.org/pdf/2408.11778v3#page=6). Keep the [signed-source comparison](metrics/information-dec20b/j20-check-socs.md) separate. Count the [three Glasser comparisons](preprints/Glasser.pdf) once and preserve the draft without further refinement.
 * **Conversion barrier.** Start from an established resource characterization. Price the same conversion under a natural restriction, including the cost unit, allowed randomness, simulation error and all free operations. Distinguish an exponential label count from the bits needed to select a label.
@@ -44,7 +44,7 @@ Start with the [shared decoder comparison](metrics/information-dec20b/j20-transf
 
 ## Priorities for the remaining sprint
 
-The questions below preserve the previous window’s priorities and original owners for reference. The [eight planned assignments](.tasks/consistent-representations/README.md#eight-independent-assignments) supersede that allocation for the next authorized window.
+The questions below preserve the previous window’s priorities and original owners for reference. The [eight planned assignments](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#eight-independent-assignments) supersede that allocation for the next authorized window.
 
 1. **When do efficient representations admit efficient sequential realization?** RANK should extract a condition on the representations at successive cuts that can be tested without already knowing a generator. Bound the memory and whole-sequence error it guarantees. Seek a converse or exhibit the missing parameter. Test both [positive transitions](metrics/information-dec20/i20-synth-rank.md) and the [rank-two obstruction](metrics/information-dec20/i20-check-two.md). Allow the competing instrument to change at every time and horizon. Charge persistent classical control.
 2. **What does it cost to convert question-specific information into reusable information?** Fix an experiment, a question family and an error test. Compare choosing an encoder after seeing the question with building a summary before it arrives. State whether answers must come from one common report and whether repeated questions are allowed. VALUE tests an operational measure and its behavior under composition. COINS seeks coding and converse bounds with explicit side information and seed budgets. TIMING tests what changes when communication can be delayed, pricing received information and wire traffic separately. Compare predictions on a common family, starting from [event simulation](metrics/information-dec20/i20-check-value.md) and [report coding](metrics/information-dec20/i20-check-private.md). A translation between their error criteria needs proof.
@@ -83,7 +83,7 @@ Study finite probability laws, communication protocols, restricted randomized mo
 
 ## Six investigations with different decisions
 
-These are the original starting tests. The [second window](.tasks/information-dec20b/README.md#roster) and [planned assignments](.tasks/consistent-representations/README.md#eight-independent-assignments) use the same board families for different decisions.
+These are the original starting tests. The [second window](.tasks/information-dec20b/README.md#roster) and [planned assignments](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#eight-independent-assignments) use the same board families for different decisions.
 
 ### Timing of a late question (TIMING)
 

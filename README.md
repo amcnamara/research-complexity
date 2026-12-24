@@ -2,7 +2,7 @@
 
 > Develop a general mathematical theory of computational representation and information conversion that identifies the structural invariants governing representation, simulation, learning and information costs, establishes quantitative laws for their composition, and predicts the possibilities and limitations of efficient conversion across distinct mathematical settings.
 
-**Next sprint planned, awaiting authorization.** [The complexity of consistent representations](.tasks/consistent-representations/README.md) asks whether every efficient monotone structured probabilistic circuit has an efficient exact representation as a sum of compatible squares. The plan reserves eight hours, with new tickets ending at hour six. No research window is active.
+**Next sprint planned, awaiting authorization.** [The complexity of consistent representations](programs/representation-complexity/sprints/consistent-representations/SPRINT.md) asks whether every efficient monotone structured probabilistic circuit has an efficient exact representation as a sum of compatible squares. The plan reserves eight hours, with new tickets ending at hour six. No research window is active.
 
 The [research program](PROGRAM.md#testing-a-structural-prediction) tests each proposed invariant against composition and a second mathematical setting. The [sensor comparison](metrics/information-dec20b/j20-sensors.md) connects collective variables to learning from classical and quantum observations.
 

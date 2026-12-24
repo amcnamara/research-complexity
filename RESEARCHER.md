@@ -12,9 +12,9 @@ For a new [structural prediction](PROGRAM.md#testing-a-structural-prediction), r
 
 When a result bears on [transfer across models](PROGRAM.md#transfer-across-computational-models), identify the shared structure and which guarantee survives the conversion. Report any change in observations, error, timing or resources. A failed implication is useful evidence. Continue your assigned investigation.
 
-The [planned window](.tasks/consistent-representations/README.md) awaits separate authorization. The previous `information-dec20b-r1` window has expired. No old ticket, session or reservation is a current assignment. After launch, match the new roster and [family decision](.tasks/consistent-representations/README.md#eight-independent-assignments) to your addressed ticket. Use `metrics/consistent-representations/` for new evidence.
+The [planned window](programs/representation-complexity/sprints/consistent-representations/SPRINT.md) awaits separate authorization. The previous `information-dec20b-r1` window has expired. No old ticket, session or reservation is a current assignment. After launch, match the new roster and [family decision](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#eight-independent-assignments) to your addressed ticket. Use `metrics/consistent-representations/` for new evidence.
 
-At six hours stop new claims. Finish issued work and its checks, with a soft review at eight hours and late returns allowed. Follow the [decision criteria](.tasks/consistent-representations/README.md#what-earns-another-investment). Preserve the Glasser draft. A refinement of a constant, logarithm, alphabet or example needs a named structural implication. Scope changes require an addressed ticket before cutoff.
+At six hours stop new claims. Finish issued work and its checks, with a soft review at eight hours and late returns allowed. Follow the [decision criteria](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#what-earns-another-investment). Preserve the Glasser draft. A refinement of a constant, logarithm, alphabet or example needs a named structural implication. Scope changes require an addressed ticket before cutoff.
 
 ## Choosing a research ticket
 
