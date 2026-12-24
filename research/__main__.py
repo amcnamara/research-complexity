@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import board, publish
+from . import board, dispatch, publish
 
 
 def main():
@@ -32,6 +32,17 @@ def main():
     ticket = commands.add_parser("ticket")
     ticket.add_argument("run")
     ticket.add_argument("args", nargs=argparse.REMAINDER)
+    commands.add_parser("tick")
+    commands.add_parser("serve")
+    for name in ("accept", "receipt", "slots", "assign"):
+        cmd = commands.add_parser(name)
+        cmd.add_argument("run")
+        if name in ("accept", "receipt"):
+            cmd.add_argument("token")
+        if name == "receipt":
+            cmd.add_argument("summary", type=board.tickets.nonempty)
+        if name == "assign":
+            cmd.add_argument("key")
     commands.add_parser("recover")
     for name in ("publish", "finish", "report"):
         cmd = commands.add_parser(name)
@@ -62,6 +73,18 @@ def main():
     root = Path.cwd().resolve()
     if board.tickets.board_path(root).parents[2].resolve() != root:
         raise ValueError("run from the primary checkout root")
+    if args.action == "tick":
+        return dispatch.tick(root)
+    if args.action == "serve":
+        return dispatch.serve(root)
+    if args.action == "slots":
+        return dispatch.slots(root, args.run)
+    if args.action == "assign":
+        return dispatch.assign(root, args.run, args.owner, args.key)
+    if args.action in ("accept", "receipt"):
+        return dispatch.acknowledge(
+            root, args.run, args.owner, args.token, getattr(args, "summary", None)
+        )
     if args.action == "recover":
         return publish.recover(root)
     if args.action in ("publish", "finish", "report"):
