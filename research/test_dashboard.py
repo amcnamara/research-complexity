@@ -38,6 +38,49 @@ class Portfolio(Fixture):
                 self.root, [{"tickets": [{"basis": {"Unsafe": "../outside.md"}}]}]
             )
 
+    def test_claim_paths_and_review_changes(self):
+        from hashlib import sha256
+
+        program = self.root / "programs/one"
+        (program / "OBLIGATIONS.md").write_text(
+            "| ID | Question | Standing | Inputs | Scope | Remaining test | Evidence |\n"
+            "|---|---|---|---|---|---|---|\n"
+            "| cut | One cut? | Local | — | Exact | Compose | [Note](STATE.md) |\n"
+        )
+        source = program / "STATE.md"
+        source.write_text("Original statement")
+        self.issue("one")
+        status = board.status(self.root, "one", self.start)
+        status["tickets"][0]["state"] = "done"
+        folder = program / "sprints/test/runs/one"
+        board.save(folder / "status.json", status)
+        record = {
+            "obligation": "cut",
+            "outcome": "confirmed",
+            "review": {
+                "freeze": {"exposure": "none", "test": "contrast"},
+                "pin": {
+                    "revision": "a" * 40,
+                    "files": {
+                        "programs/one/STATE.md": sha256(source.read_bytes()).hexdigest()
+                    },
+                },
+            },
+        }
+        board.save(folder / "results/same.json", record)
+
+        def ticket():
+            data = dashboard.collect(self.root)
+            self.assertEqual(data["programs"][0]["claims"]["cut"]["gap"], "Compose")
+            return data["runs"][0]["tickets"][0]
+
+        self.assertIsNone(ticket()["warning"])
+        source.write_text("Changed assumptions")
+        self.assertEqual(ticket()["warning"], "stale")
+        self.assertEqual(ticket()["outcome"], "confirmed")
+        source.unlink()
+        self.assertEqual(ticket()["warning"], "stale")
+
     def test_scope_and_privacy(self):
         metrics = self.root / "metrics"
         metrics.mkdir()

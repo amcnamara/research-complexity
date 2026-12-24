@@ -29,17 +29,17 @@ def parse(program, text):
         path = posixpath.normpath(posixpath.join("programs", program, path))
         if not path.startswith(("programs/", "metrics/")) or not path.endswith(".md"):
             raise ValueError(f"expected a program or metrics Markdown source for {key}")
-        rows[key] = dict(
-            id=key,
-            question=question,
-            status=status,
-            scope=scope,
-            inputs=[] if inputs == "—" else inputs.split(", "),
-            gap=gap,
-            evidence=path,
-            label=label,
-            section=section,
-        )
+        rows[key] = {
+            "id": key,
+            "question": question,
+            "status": status,
+            "scope": scope,
+            "inputs": [] if inputs == "—" else inputs.split(", "),
+            "gap": gap,
+            "evidence": path,
+            "label": label,
+            "section": section,
+        }
     if not rows or any(set(row["inputs"]) - rows.keys() for row in rows.values()):
         raise ValueError(f"empty register or unknown input in {program}")
     TopologicalSorter({k: r["inputs"] for k, r in rows.items()}).prepare()

@@ -6,13 +6,13 @@ function measureNavigation(){
 measureNavigation();
 new ResizeObserver(measureNavigation).observe(atlasNav);
 
-// The program selection belongs only to the two graph views. The full ledger
+// The program selection belongs to the graph and proof paths. The full ledger
 // remains available to archive searches, bookmarks and cross-program citations.
 const programsById=new Map(library.programs.map(p=>[p.id,p]));
 const workByKey=new Map();
 const branchById=new Map();
-const outcomeStyles={confirmed:'proved',refuted:'failure',blocked:'barrier',inconclusive:'park',known:'record',candidate:'record'};
-const outcomeNames={confirmed:'Independent confirmation',refuted:'Refuted',blocked:'Blocked',inconclusive:'Inconclusive',known:'Known result',candidate:'Candidate',active:'In progress',expired:'Lease expired',open:'Assigned question',parked:'Parked',planned:'Planned',done:'Returned'};
+const outcomeStyles={stale:'barrier',unpinned:'park',mismatch:'failure',conditional:'barrier',confirmed:'proved',refuted:'failure',blocked:'barrier',inconclusive:'park',known:'record',candidate:'record'};
+const outcomeNames={stale:'Source changed · reassess',unpinned:'Revision unavailable',mismatch:'Scope mismatch',conditional:'Conditional',confirmed:'Independent confirmation',refuted:'Refuted',blocked:'Blocked',inconclusive:'Inconclusive',known:'Known result',candidate:'Candidate',active:'In progress',expired:'Lease expired',open:'Assigned question',parked:'Parked',planned:'Planned',done:'Returned'};
 const sourceUrl=path=>library.prefix+path.split('/').map(encodeURIComponent).join('/');
 const fileUrl=path=>Object.hasOwn(library.earlier,path)?'#earlier/'+encodeURIComponent(path):sourceUrl(path);
 for(const path of Object.keys(library.earlier)){
@@ -32,7 +32,7 @@ function earlierUI(id,part){
  markdownUI(library.earlier[path],{path,revision,route:fileUrl(path)},reference,crumb,path);
 }
 const workHref=t=>'#work/'+t.key;
-const statusOf=t=>outcomeNames[t.outcome||t.state]||t.outcome||t.state;
+const statusOf=t=>outcomeNames[t.warning||t.outcome||t.state]||t.outcome||t.state;
 const labelOf=t=>t.summary||t.question;
 const scopeOf=r=>r.run||r.program+'/'+r.sprint;
 const workRows=library.runs.flatMap(r=>r.tickets.map(t=>{
@@ -46,7 +46,7 @@ const relationPairs=t=>t.edges.map(edge=>{
 }).filter(([,target])=>target);
 function workNode(t,side='right'){
  return {id:side+'-'+t.key,title:labelOf(t),label:t.family+' · '+statusOf(t),href:workHref(t),
-         status:outcomeStyles[t.outcome]||(t.state==='parked'?'park':'open')};
+         status:outcomeStyles[t.warning||t.outcome]||(t.state==='parked'?'park':'open')};
 }
 function graphNode(e){
  if(!e.href)return programRecord(e);
@@ -102,14 +102,60 @@ function graphSets(){
  }
  return result;
 }
+function programPicker(selected){
+ return '<label class="program-pick">Program<select id="research-program"><option value="">All programs</option>'+
+  library.programs.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===selected?' selected':'')+'>'+esc(p.title)+'</option>').join('')+
+  '</select></label>';
+}
+const claimHref=(program,id)=>'#proof-paths/'+program+'/'+id;
+function programPaths(program,id){
+ const selected=programsById.has(program)?program:selectedProgram();
+ const programs=library.programs.filter(p=>!selected||p.id===selected);
+ function row(p,c){
+  const related=workRows.filter(t=>t.scope.program===p.id&&t.obligation===c.id);
+  const inputs=c.inputs.map(k=>link(k,claimHref(p.id,k)));
+  const href=fileUrl(c.evidence)+(c.section?'/'+encodeURIComponent(c.section):'');
+  const current=p.id===program&&c.id===id;
+  return '<article'+(current?' class="focused"':'')+'><div><div class="proof-standing">'+esc(c.status)+'</div>'+
+   '<h3>'+link(c.question,claimHref(p.id,c.id))+'</h3>'+
+   '<small>'+esc(c.id)+(inputs.length?' · Proposed inputs '+inputs.join(', '):' · Starting test')+'</small></div>'+
+   '<div><p>'+esc(c.scope)+'</p><p><strong>Remaining test</strong> · '+esc(c.gap)+'</p>'+
+   '<p>'+link(c.label,href)+'</p>'+
+   (related.length?'<details><summary>Investigations and findings ('+related.length+')</summary>'+
+     [...related].reverse().map(t=>'<p>'+esc((t.scope.run||'Planned')+' · '+t.family+' · '+statusOf(t))+
+      ' · '+link(labelOf(t),workHref(t))+(t.gap?'<br>Remaining test · '+esc(t.gap):'')+'</p>').join('')+'</details>':'')+
+   '</div></article>';
+ }
+ const intro='<div class="proof-register"><div class="program-intro"><h1>Proof paths</h1>'+programPicker(selected)+'</div>'+
+  '<p>Follow a claim to its proposed inputs, evidence and remaining test. A completed review applies only to the version it examined.</p>'+
+  programs.map(p=>'<section class="program-set"><h2>'+esc(p.title)+'</h2><p>'+
+   Object.entries(p.notes).map(([name,path])=>link(name,fileUrl(path))).join(' · ')+'</p>'+
+   (Object.values(p.claims).map(c=>row(p,c)).join('')||'<p>No proof register published yet.</p>')+'</section>').join('')+
+  '<p>'+link('Archived P versus NP proof paths','#proof-history')+'</p></div>';
+ if(!selected){
+  proofPathsUI();
+  area.insertAdjacentHTML('afterbegin',intro);
+ }else area.innerHTML=intro;
+ wirePicker();
+ const focus=area.querySelector('.proof-register article.focused');
+ if(focus)focus.scrollIntoView();
+}
+function reviewDetail(t){
+ const review=t.review, pin=review?.pin;
+ const warning=t.warning?'<p class="review-warning">'+esc(statusOf(t))+' · Original verdict · '+esc(outcomeNames[t.outcome]||t.outcome)+'</p>':'';
+ if(!review)return warning;
+ const freeze=review.freeze;
+ return '<h2>Independent review</h2>'+warning+
+  '<p>First test · '+esc(freeze.test)+' · '+esc(freeze.at)+'</p><p>Prior exposure · '+esc(freeze.exposure)+'</p>'+
+  (pin?'<p>Reviewed at '+link(pin.revision.slice(0,12),gitUrl(pin.revision))+'</p><ul>'+
+    Object.keys(pin.files).map(path=>'<li>'+link(path,gitUrl(pin.revision,path))+'</li>').join('')+'</ul>':'');
+}
 function graphHeader(view){
  const selected=selectedProgram(),p=programsById.get(selected);
  const title=p?p.title:'Research graph';
  const tabs=[['tree','Investigations'],['connections','Linked results']];
  return '<div class="program-intro"><div><h1>'+esc(title)+'</h1></div>'+
-  '<label class="program-pick">Program<select id="research-program"><option value="">All programs</option>'+
-  library.programs.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===selected?' selected':'')+'>'+esc(p.title)+'</option>').join('')+
-  '</select></label></div><div class="program-tools"><div class="program-tabs">'+tabs.map(([key,name])=>
+  programPicker(selected)+'</div><div class="program-tools"><div class="program-tabs">'+tabs.map(([key,name])=>
   '<a href="#'+key+'" '+(view===key?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</div>'+
   '<span class="program-status">'+library.runs.filter(r=>!selected||r.program===selected).flatMap(r=>r.tickets).filter(t=>t.state==='active').length+' active investigations</span></div>';
 }
@@ -118,6 +164,7 @@ function wirePicker(){
   const url=new URL(location.href);
   if(event.target.value)url.searchParams.set('program',event.target.value);
   else url.searchParams.delete('program');
+  if(url.hash.startsWith('#proof-paths/'))url.hash='proof-paths';
   history.replaceState(null,'',url);
   route();
  };
@@ -156,6 +203,9 @@ function workDetail(key){
  area.innerHTML='<div class="work-item"><p class="crumb">'+link('Research graph','#tree')+' '+link('Research archive','#archive')+' '+
   link(t.scope.title+' · '+t.family,'#investigation/'+scopeOf(t.scope)+'/'+t.family)+'</p><span class="badge">'+esc(statusOf(t))+'</span>'+
   '<h1>'+esc(t.question)+'</h1>'+[t.summary,t.test,t.prior,t.significance].filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join('')+
+  (t.obligation?'<p>Proof obligation · '+link(t.obligation,claimHref(t.scope.program,t.obligation))+'</p>':'')+
+  (t.premises?'<p>Assumptions · '+esc(t.premises)+'</p>':'')+
+  (t.gap?'<p>Remaining test · '+esc(t.gap)+'</p>':'')+reviewDetail(t)+
   (t.published?'<p>Published '+esc(t.published)+'</p>':'')+
   '<h2>Evidence</h2><p>'+[link('Sprint brief',fileUrl(t.scope.brief)),...paths].join(' · ')+'</p>'+
   (related.length?'<h2>Related work</h2>'+related.join(''):'')+
@@ -173,8 +223,8 @@ function archiveIndex(decisionRows){
  }
  const returned=workRows.filter(t=>t.state==='done'||t.outcome||t.state==='parked');
  for(const t of returned.sort((a,b)=>(b.published||'').localeCompare(a.published||''))){
-  add(labelOf(t),workHref(t),statusOf(t)+' · '+t.scope.run+' · '+t.family,outcomeStyles[t.outcome]||'park',
-   [t.key,t.question,t.summary,t.test,t.outcome,t.prior,t.significance,t.subjects,t.evidence,t.edges,t.scope.program,t.scope.title]);
+  add(labelOf(t),workHref(t),statusOf(t)+' · '+t.scope.run+' · '+t.family,outcomeStyles[t.warning||t.outcome]||'park',
+   [t.key,t.question,t.summary,t.test,t.outcome,t.obligation,t.premises,t.gap,t.review?.pin?.revision,t.prior,t.significance,t.subjects,t.evidence,t.edges,t.scope.program,t.scope.title]);
  }
  add('What does it cost to learn the question later?','#sensor','Interactive sensor example','record',
   ['four reports','one sixth','finite decision comparison']);

@@ -7,6 +7,11 @@ import os
 import re
 from pathlib import Path
 
+if __package__:
+    from . import register
+else:
+    import register
+
 
 def read(path):
     return json.loads(path.read_text())
@@ -19,6 +24,17 @@ def collect(root, live=None):
     for manifest in sorted(root.glob("programs/*/program.json")):
         program = read(manifest)
         program["id"] = manifest.parent.name
+        program["claims"] = register.load(manifest.parent)
+        program["notes"] = {
+            label: str((manifest.parent / name).relative_to(root))
+            for label, name in (
+                ("Current evidence", "STATE.md"),
+                ("Frontier", "FRONTIER.md"),
+                ("Strategy", "STRATEGY.md"),
+                ("Proof register", "OBLIGATIONS.md"),
+            )
+            if (manifest.parent / name).is_file()
+        }
         programs.append(program)
         for brief in sorted(manifest.parent.glob("sprints/*/sprint.json")):
             spec = read(brief)
@@ -68,10 +84,14 @@ def collect(root, live=None):
                 )
                 for t in snapshot["tickets"]:
                     t["basis"] = spec.get("starting_points", {}).get(t["family"], {})
+                    t["obligation"] = spec.get("obligations", {}).get(t["family"])
                     source = base / "results" / (t["id"] + ".json")
                     if key and t["state"] == "done" and source.is_file():
                         result = read(source)
                         t.update(result)
+                        t["warning"] = register.review_status(
+                            result, lambda path: register.file_digest(root, path)
+                        )
                     t["key"] = (key or program["id"] + "/" + path.name) + "/" + t["id"]
                     t["edges"] = list(t.get("links", []))
                     if t.get("verifies"):
@@ -135,9 +155,15 @@ def atlas_script(script, data):
         script,
         "if(h==='tree')treeHome();",
         """if(h==='tree')researchTree();
+ else if(view==='proof-paths')programPaths(id,suffix[0]);
  else if(view==='earlier')earlierUI(id,suffix[0]);
  else if(view==='work')workDetail(h.slice(5));
  else if(view==='investigation')investigation(h.slice(14));""",
+    )
+    script = replace_once(
+        script,
+        "if(h==='proof-paths')proofPathsUI();",
+        "if(h==='proof-history')proofPathsUI();",
     )
     script = replace_once(
         script,
@@ -191,6 +217,15 @@ def render(root, target, *, repo=None, live=None):
     data = collect(root, live)
     data["catalogue"] = catalogue(root)
     data["earlier"] = earlier_work(root, data["runs"])
+    for program in data["programs"]:
+        paths = list(program["notes"].values()) + [
+            row["evidence"] for row in program["claims"].values()
+        ]
+        for path in paths:
+            source = root / path
+            if not source.resolve().is_relative_to(root.resolve()):
+                raise ValueError("proof path outside the checkout")
+            data["earlier"][path] = source.read_text(encoding="utf-8")
     data["revision"] = repo.rstrip("/").rsplit("/", 1)[-1] if repo else "main"
     # Some handbacks and null results arrived after the last catalogue freeze.
     data["reports"] = []
@@ -229,6 +264,18 @@ body>nav[aria-label="Atlas navigation"]{position:sticky;top:0;z-index:20}
 .program-pick select{max-width:100%;font-weight:400}
 .program-tools,.program-tabs{flex-wrap:wrap}
 .program-set{margin:24px 0 36px}
+.proof-register{max-width:1100px;margin:auto}
+.proof-register h1{margin-bottom:0}
+.proof-register h2{margin-bottom:6px}
+.proof-register article{border:0;border-radius:0;border-top:1px solid #c9d6d6;padding:18px 12px;display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:24px;overflow-wrap:anywhere}
+.proof-register article h3{font-size:18px;margin:6px 0}
+.proof-register article p{margin:0 0 6px;line-height:1.5}
+.proof-register article:target,.proof-register article.focused{background:#f0f7f6}
+.proof-register .proof-standing{font-size:14px;font-weight:600;color:#305f5d}
+.proof-register article small{color:#436564}
+.proof-register summary{cursor:pointer}
+.review-warning{color:#89351b;font-weight:600}
+@media(max-width:720px){.proof-register article{grid-template-columns:1fr;gap:4px}}
 .program-context{font-size:14px;color:#476462;margin-bottom:4px}
 .program-context span{color:#799792;margin:0 6px}
 .program-set>h2{font-size:23px;margin:0 0 4px}
