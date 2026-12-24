@@ -131,20 +131,24 @@ def drain(root, limit=5, worker=update):
 def reindex(root):
     if not (root / "graph/ontology.py").exists():
         return None
-    result = subprocess.run(
-        [sys.executable, "-B", "graph/ontology.py", "build", "programs"],
-        cwd=root,
-        check=False,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        timeout=180,
-    )
-    return (
-        "updated"
-        if result.returncode == 0
-        else "rebuild needed: " + result.stdout[-500:]
-    )
+    tasks = ["build"]
+    if (root / ".research-cache/model").is_dir() and (
+        root / ".research-cache/venv/bin/python"
+    ).exists():
+        tasks.append("embed")
+    for task in tasks:
+        result = subprocess.run(
+            [sys.executable, "-B", "graph/ontology.py", task, "programs"],
+            cwd=root,
+            check=False,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            timeout=180,
+        )
+        if result.returncode:
+            return task + " needed: " + result.stdout[-500:]
+    return "updated"
 
 
 def leads(root, run):
