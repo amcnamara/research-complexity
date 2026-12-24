@@ -109,3 +109,75 @@ class Publication(Fixture):
         reports.mkdir()
         (reports / "audit.md").write_text("summary\n")
         publish.publish(self.root, "two", "twolead", "Report", files=["audit.md"])
+
+    def test_review(self):
+        from . import dispatch, reviews
+
+        pin = self.finish("one")["commit"]
+        self.op(
+            "one",
+            "onelead",
+            "add",
+            "check",
+            "--family",
+            "CHECK",
+            "--seen",
+            "1",
+            "--question",
+            "Exact claim",
+            "--test",
+            "suggested method",
+            "--verifies",
+            "same",
+        )
+        prompt = dispatch.assign(
+            self.root, "one", "onelead", "check", lambda r, t, p: p
+        )
+        self.assertIn("Statement-only CHECK", prompt)
+        args = (self.root, "one", "onecheck", "check", 1)
+        for command in ("show", "claim"):
+            brief = self.op("one", "onecheck", command, "check")
+            self.assertEqual(brief["question"], "Exact claim")
+            self.assertNotIn("test", brief)
+            self.assertNotIn("verifies", brief)
+            self.assertNotIn("history", brief)
+        with self.assertRaisesRegex(ValueError, "freeze"):
+            reviews.checkpoint(*args, "pin", revision=pin)
+        with self.assertRaisesRegex(ValueError, "freeze"):
+            self.op("one", "onecheck", "checkpoint", "check", "1", "skip")
+        reviews.checkpoint(*args, "freeze", exposure="none", test="opposite instance")
+        with self.assertRaisesRegex(ValueError, "already"):
+            reviews.checkpoint(*args, "freeze", exposure="none", test="overwrite")
+        self.assertEqual(
+            self.op("one", "onecheck", "show", "check")["verifies"], "same"
+        )
+        folder = self.path("one") / "tickets/check"
+        folder.mkdir()
+        (folder / "check.md").write_text("counter-test")
+
+        def verdict():
+            return publish.publish(
+                self.root,
+                "one",
+                "onecheck",
+                "Checked",
+                key="check",
+                epoch=1,
+                finish=True,
+                outcome="confirmed",
+                files=["check.md"],
+            )
+
+        with self.assertRaisesRegex(ValueError, "pin"):
+            verdict()
+        with self.assertRaisesRegex(ValueError, "historical source"):
+            reviews.checkpoint(*args, "pin", revision=pin, source="unrelated.md")
+        reviews.checkpoint(*args, "pin", revision=pin)
+        with self.assertRaisesRegex(ValueError, "already"):
+            reviews.checkpoint(*args, "pin", revision=pin)
+        self.assertTrue(verdict()["closed"])
+        record = board.read(self.path("one") / "results/check.json")
+        self.assertEqual(record["review"]["freeze"]["test"], "opposite instance")
+        self.assertEqual(len(record["review"]["pin"]["files"]), 2)
+        self.assertEqual(record["review"]["pin"]["revision"], pin)
+        self.assertNotIn("onecheck", str(record))

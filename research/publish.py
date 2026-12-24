@@ -7,7 +7,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from . import board, corpus
+from . import board, corpus, reviews
 from .board import tickets
 
 
@@ -219,6 +219,16 @@ def publish(
                     or item["expires_at"] <= now
                 ):
                     raise ValueError("current ticket owner and epoch required")
+                review = reviews.record(db, key)
+                if item["verifies"]:
+                    if "freeze" not in review:
+                        raise ValueError(
+                            "freeze the independent test before publication"
+                        )
+                    if "pin" not in review and (
+                        not finish or outcome not in ("blocked", "inconclusive")
+                    ):
+                        raise ValueError("pin the reviewed revision before a verdict")
                 folder = directory / "tickets" / key
                 paths = evidence_files(root, folder, files)
                 if not paths:
@@ -260,6 +270,8 @@ def publish(
                         evidence=paths,
                         published=tickets.utc(now),
                     )
+                    if review:
+                        record["review"] = review
                     board.save(result, record)
                     paths = paths + [str(result.relative_to(root))]
                     next(t for t in data["tickets"] if t["id"] == key).update(

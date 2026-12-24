@@ -228,7 +228,7 @@ def stop(root, run, owner, reason):
         return snapshot(db, config, now)
 
 
-def operate(root, run, owner, argv, now=None):
+def operate(root, run, owner, argv, now=None, *, capture=None):
     if not argv or argv[0] not in {
         "list",
         "show",
@@ -273,7 +273,39 @@ def operate(root, run, owner, argv, now=None):
                 and (item["state"] != "active" or item["owner"] != owner)
             ):
                 raise ValueError("admissions closed, existing owners only")
+        from . import reviews
+
+        if (
+            args.action == "checkpoint"
+            and item["verifies"]
+            and not capture
+            and "freeze" not in reviews.record(db, item["id"])
+        ):
+            raise ValueError(
+                "CHECK must freeze its first test before a normal checkpoint"
+            )
         result = tickets.run(db, args, now, config["roles"])
+        if capture:
+            result["review"] = capture(db, config, item, now)
+        if args.action in ("show", "claim") and owner == config["roster"].get("CHECK"):
+            review = reviews.record(db, args.id)
+            if result.get("verifies") and not review:
+                result = {
+                    k: result[k]
+                    for k in (
+                        "id",
+                        "family",
+                        "state",
+                        "question",
+                        "epoch",
+                        "expires_at",
+                    )
+                }
+                result["instruction"] = (
+                    "Freeze prior exposure and first falsification test."
+                )
+            elif review:
+                result["review"] = review
         if args.action == "resume":
             result["window"] = {
                 k: v for k, v in snapshot(db, config, now).items() if k != "tickets"

@@ -5,6 +5,8 @@ description: Work on an addressed ticket in a named research run. Preserve indep
 
 # Researcher
 
+**CHECK starts here.** For a new review, read GOAL.md, this skill and the [workflow](../../research/README.md#independent-review). Use only the addressed show and claim commands. Record your own adverse test and prior exposure using `freeze` before opening the remaining documents, parent, history, leads or local index. Use public-only literature search until then. Recover an existing freeze with show. After freezing, pin the exact revision with `pin` and review those bytes. Declare previous exposure even when it came from an earlier session.
+
 Read the repository instructions, [workflow](../../research/README.md), [research standards](../../RESEARCHER.md), your program README and assigned SPRINT.md. An assignment requires an explicit run, role and ticket. An old session name or the most recent board confers no assignment. Use your own session ID.
 
 1. Check `python3 -m research status RUN`, then `python3 -m research ticket RUN show ID`. Match program, sprint, role, decision and cutoff. Claim only that ID. For recovery read `ticket RUN resume` and confirm the current epoch before editing.

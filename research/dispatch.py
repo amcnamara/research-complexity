@@ -70,10 +70,17 @@ def assign(root, run, owner, key, send=queue):
         ):
             raise ValueError("only dispatch an open ticket before cutoff")
         role = item["family"]
+        reading = (
+            "Statement-only CHECK. Read GOAL.md and the scoped skill and workflow only. "
+            "Use show and claim, then freeze your test and prior exposure before reading "
+            "SPRINT.md, program state, evidence or broader search results. "
+            if role == "CHECK"
+            else "Read the assigned SPRINT.md. "
+        )
         prompt = (
             f"Use $researcher and skills/researcher/SKILL.md in this checkout. "
             f"Program {c['program']}, sprint {c['sprint']}, run {run}, role {role}, ticket {key}. "
-            f"Read the assigned SPRINT.md. Check ownership with python3 -m research ticket {run} show {key}. "
+            f"{reading}Check ownership with python3 -m research ticket {run} show {key}. "
             f"Claim only this ticket before {tickets.utc(c['cutoff'])}. If stale, stop. "
             "Use the scoped workflow through publication. No legacy board."
         )

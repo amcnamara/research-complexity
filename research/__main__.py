@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import board, corpus, dashboard, dispatch, publish
+from . import board, corpus, dashboard, dispatch, publish, reviews
 
 
 def main():
@@ -33,6 +33,17 @@ def main():
     ticket = commands.add_parser("ticket")
     ticket.add_argument("run")
     ticket.add_argument("args", nargs=argparse.REMAINDER)
+    for name in ("freeze", "pin"):
+        cmd = commands.add_parser(name)
+        cmd.add_argument("run")
+        cmd.add_argument("key")
+        cmd.add_argument("epoch", type=int)
+        if name == "freeze":
+            cmd.add_argument("--exposure", required=True)
+            cmd.add_argument("--test", required=True)
+        else:
+            cmd.add_argument("revision")
+            cmd.add_argument("--source")
     commands.add_parser("leads").add_argument("run")
     commands.add_parser("requests")
     commands.add_parser("drain").add_argument("--limit", type=int, default=5)
@@ -65,6 +76,8 @@ def main():
                 choices=[
                     "candidate",
                     "confirmed",
+                    "conditional",
+                    "mismatch",
                     "refuted",
                     "blocked",
                     "known",
@@ -82,6 +95,8 @@ def main():
     root = Path.cwd().resolve()
     if board.tickets.board_path(root).parents[2].resolve() != root:
         raise ValueError("run from the primary checkout root")
+    if args.action in ("freeze", "pin"):
+        return reviews.checkpoint(root, **vars(args))
     if args.action == "leads":
         return corpus.leads(root, args.run)
     if args.action == "request":

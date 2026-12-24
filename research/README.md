@@ -43,6 +43,20 @@ python3 -m research ticket RUN resume
 
 Claims last an hour. Checkpoint within 20 minutes, at meaningful steps and before publication. Resume is read-only. Reclaim an expired ticket with the original session, check the new epoch and resume from its handoff. To return unfinished work use `ticket RUN release ID EPOCH NOTE`. At cutoff open reservations are parked and new claims, tickets and reassignments stop. Existing owners may finish late. Checkpoints are private. Do not inspect another team's unpublished work for reuse.
 
+## Independent review
+
+Use a fresh CHECK session where possible. The supervisor puts only the mathematical claim and its scope in the question, with no verdict, proof, links or hints. Show and claim with the roster identity hide the parent, history and supervisor test until freeze. Before freezing use only those commands and public literature (`--source public`). Defer the broader startup reading in AGENTS.md. These are workflow safeguards in a trusted checkout. Record any previous knowledge honestly.
+
+```sh
+python3 -m research freeze RUN ID EPOCH --exposure "Prior exposure or none" --test "Competing explanation and independent falsification test"
+python3 -m research ticket RUN show ID
+python3 -m research pin RUN ID EPOCH FULL_COMMIT
+```
+
+Freeze and pin renew the lease and survive recovery. Each is immutable for this review. Both records become public with the handback. Omit private identifiers. After freeze obtain the exact revision from the supervisor. The default pin covers the linked parent's published ticket directory and its result record if present. For a historical proof use `--source REPO_PATH` with a path allowed in the brief's `review_sources` for the parent family. For the opening partition replication pin the historical proof separately this way. A review of that file conveys no verdict on the new parent's later findings. Inspect the pinned sources with `git show FULL_COMMIT:REPO_PATH`. Complete deferred reading after freeze. A revised claim needs a fresh review.
+
+Use confirmed for the named claim under the stated assumptions, conditional for a remaining premise, mismatch for an inapplicable transfer and refuted for a demonstrated failure. Unavailable evidence may be returned as blocked or inconclusive after freeze. Describe the first failed premise, independent check, remaining limitations and any formal coverage. Never infer novelty from correctness.
+
 ## Publish immediately to main
 
 Keep evidence under `programs/PROGRAM/sprints/SPRINT/runs/RUN/tickets/ID/` and supervisor reports under the sibling `runs/RUN/reports/`. Pass file names relative to the appropriate directory. Use stable simple names. Run applicable tests, including `node graph/github_math.cjs PATH` for math. Give one factual commit summary. Name all supporting files needed for replay at finish, including already published files.
