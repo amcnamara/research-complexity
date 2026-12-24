@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import board, dispatch, publish
+from . import board, corpus, dispatch, publish
 
 
 def main():
@@ -32,6 +32,14 @@ def main():
     ticket = commands.add_parser("ticket")
     ticket.add_argument("run")
     ticket.add_argument("args", nargs=argparse.REMAINDER)
+    commands.add_parser("leads").add_argument("run")
+    commands.add_parser("requests")
+    commands.add_parser("drain").add_argument("--limit", type=int, default=5)
+    request = commands.add_parser("request")
+    request.add_argument("run")
+    request.add_argument("source", choices=["pdf", "openalex", "s2"])
+    request.add_argument("uid")
+    request.add_argument("--refresh", action="store_true")
     commands.add_parser("tick")
     commands.add_parser("serve")
     for name in ("accept", "receipt", "slots", "assign"):
@@ -73,6 +81,16 @@ def main():
     root = Path.cwd().resolve()
     if board.tickets.board_path(root).parents[2].resolve() != root:
         raise ValueError("run from the primary checkout root")
+    if args.action == "leads":
+        return corpus.leads(root, args.run)
+    if args.action == "request":
+        return corpus.request(
+            root, args.run, args.owner, args.source, args.uid, args.refresh
+        )
+    if args.action == "requests":
+        return corpus.jobs(root)
+    if args.action == "drain":
+        return corpus.drain(root, args.limit)
     if args.action == "tick":
         return dispatch.tick(root)
     if args.action == "serve":

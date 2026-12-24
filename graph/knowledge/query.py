@@ -15,11 +15,11 @@ def names(requested):
     present = {p.stem for p in CACHE.glob("*.sqlite")}
     groups = {
         "all": present,
-        "public": present - {"local"},
+        "public": present - {"local", "programs"},
         "libraries": {k for k in present if k.startswith("lib-")},
     }
     result = set()
-    for name in requested or ["local"]:
+    for name in requested or (["local", "programs"] if "programs" in present else ["local"]):
         if name in groups:
             if not groups[name]:
                 raise ValueError("no built indexes for " + name)
@@ -36,6 +36,8 @@ def names(requested):
 
 
 def databases(uid):
+    if uid.startswith(("program:", "plan:", "run:", "sprint:", "evidence:")):
+        return ["programs"]
     if uid.startswith("lib:"):
         return ["lib-" + uid.split(":")[1]]
     if uid.startswith("arxiv:"):

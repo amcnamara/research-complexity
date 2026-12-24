@@ -116,6 +116,7 @@ def dispatch(root, run, send=queue, now=None):
             f"First run python3 -m research accept {run} {token}. If refused, stop. "
             f"Cutoff {tickets.utc(c['cutoff'])}, soft review {tickets.utc(c['review'])}. "
             f"Use only this run and its roster. No legacy board, new host, or clock adjustment. "
+            f"Inspect cross-team suggestions with python3 -m research leads {run} after blind freezes. "
             f"Finish with python3 -m research receipt {run} {token} 'summary or published SHA'."
         )
     try:

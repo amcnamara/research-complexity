@@ -42,7 +42,7 @@ def parser():
     # Python 3.12 checks a list default against individual argparse choices.
     # Validate only explicitly supplied values so bare "build" still means local.
     def build_set(value):
-        if value not in {"local", "libraries", *LIBRARIES, "papers", "doi", "reading", "artifacts", "all"}:
+        if value not in {"local", "libraries", *LIBRARIES, "papers", "doi", "reading", "artifacts", "programs", "all"}:
             raise argparse.ArgumentTypeError("unknown collection " + value)
         return value
 
@@ -74,7 +74,7 @@ def parser():
         q.add_argument(
             "--source",
             action="append",
-            help="repeat local, libraries, public, all, papers, reading, doi, artifacts or any library key",
+            help="repeat local, programs, libraries, public, all, papers, reading, doi, artifacts or any library key",
         )
         q.add_argument("--kind", action="append", default=[])
         q.add_argument("--role", choices=["supervisor", "researcher"], default="researcher")
@@ -171,7 +171,7 @@ def parser():
 def groups(sets):
     for key in sets:
         if key == "all":
-            yield from ("local", "papers", "doi", "reading", *LIBRARIES)
+            yield from ("local", "programs", "papers", "doi", "reading", *LIBRARIES)
         elif key == "libraries":
             yield from LIBRARIES
         else:
@@ -185,6 +185,9 @@ def build(keys):
     from knowledge.papers import build_doi, build_papers, build_reading
 
     choices = {"local": build_local, "doi": build_doi, "papers": build_papers, "reading": build_reading}
+    from knowledge import programs
+
+    choices["programs"] = programs.build
     choices["artifacts"] = artifacts.build
     for key in dict.fromkeys(groups(keys)):
         if key in choices:
@@ -199,7 +202,7 @@ def check(requested=None, complete=False, verify=False):
     indexes = names(requested or ["all"])
     if complete:
         expect = {"local", "doi", "papers", "reading"} | {"lib-" + k for k in LIBRARIES}
-        expect.update({"fulltext", "artifacts"}.intersection(indexes))
+        expect.update({"fulltext", "artifacts", "programs"}.intersection(indexes))
         if set(indexes) != expect:
             raise ValueError(
                 "missing or extra indexes: " + str(sorted(expect.symmetric_difference(indexes)))
@@ -293,6 +296,12 @@ def check(requested=None, complete=False, verify=False):
                 summary.update(
                     scanned=m["scanned"], latest_bulk_date=m["latest_bulk_date"], delta=m["delta"]
                 )
+            elif name == "programs":
+                from knowledge import programs
+
+                summary["fresh"] = m["program_tree"] == programs.version()
+                if verify and not summary["fresh"]:
+                    raise ValueError("Published runs changed. Rebuild programs")
             elif name == "artifacts":
                 from knowledge import artifacts
 

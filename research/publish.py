@@ -7,7 +7,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from . import board
+from . import board, corpus
 from .board import tickets
 
 
@@ -91,7 +91,17 @@ def deliver(root):
                 )
                 tickets.run(db, args, now, config["roles"])
     file.unlink()
-    return {"run": run, "ticket": key, "commit": head, "closed": pending["finish"]}
+    try:
+        index = corpus.reindex(root)
+    except (OSError, subprocess.SubprocessError) as exc:
+        index = "rebuild needed: " + str(exc)
+    return {
+        "index": index,
+        "run": run,
+        "ticket": key,
+        "commit": head,
+        "closed": pending["finish"],
+    }
 
 
 def recover(root):

@@ -1,0 +1,90 @@
+import json
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from . import corpus
+from .test_board import Fixture
+
+
+class SharedCorpus(Fixture):
+    def test_queue(self):
+        def add(run):
+            return corpus.request(
+                self.root, run, run + "a", "openalex", "arXiv:1234.56789v2"
+            )
+
+        with ThreadPoolExecutor(2) as pool:
+            self.assertEqual(list(pool.map(add, ["one", "two"])), [1, 1])
+        self.assertEqual(
+            set(corpus.jobs(self.root)[0]["requested_by"].split(",")),
+            {"one/A", "two/A"},
+        )
+
+        def fail(*args):
+            raise ValueError("429")
+
+        corpus.drain(self.root, worker=fail)
+        self.assertEqual(corpus.jobs(self.root)[0]["status"], "failed")
+        calls = []
+        corpus.request(self.root, "two", "twoa", "openalex", "arxiv:1234.56789", True)
+        with ThreadPoolExecutor(2) as pool:
+            list(
+                pool.map(
+                    lambda _: corpus.drain(
+                        self.root, worker=lambda r, j: calls.append(j["uid"])
+                    ),
+                    [1, 2],
+                )
+            )
+        self.assertEqual(calls, ["arxiv:1234.56789"])
+        self.assertEqual(corpus.jobs(self.root)[0]["status"], "done")
+
+    def test_leads(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "graph"))
+        self.addCleanup(sys.path.pop, 0)
+        from knowledge import programs, store
+
+        self.issue("one")
+        prefix = "two/sprints/test/runs/two/"
+        files = {
+            prefix + "status.json": json.dumps(
+                {
+                    "status": "accepting",
+                    "tickets": [
+                        {
+                            "id": "same",
+                            "question": "similar question",
+                            "test": "test",
+                            "state": "done",
+                            "family": "A",
+                            "verifies": None,
+                        }
+                    ],
+                }
+            ),
+            prefix + "results/same.json": json.dumps(
+                {
+                    "program": "two",
+                    "sprint": "test",
+                    "run": "two",
+                    "id": "same",
+                    "outcome": "candidate",
+                    "evidence": ["proof.md"],
+                    "links": ["uses=one/other"],
+                }
+            ),
+        }
+        with store.building(
+            "programs", self.root / ".research-cache/programs.sqlite"
+        ) as graph:
+            programs.index(graph, files)
+            self.assertEqual(
+                graph.db.execute("SELECT dst FROM edges WHERE rel='uses'").fetchone()[
+                    0
+                ],
+                "sprint:one:other",
+            )
+        self.assertEqual(
+            corpus.leads(self.root, "one")[0]["candidate"], "sprint:two:same"
+        )
