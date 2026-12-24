@@ -229,6 +229,16 @@ def operate(root, run, owner, argv, now=None):
     with board(root, run, write) as (db, config):
         now = int(time.time()) if now is None else now
         accepting = phase(db, config, now) == "accepting"
+        pending = state(root) / "delivery.json"
+        if write and pending.is_file():
+            try:
+                delivery = read(pending)
+            except FileNotFoundError:
+                delivery = {}
+            if delivery.get("run") == run and delivery.get("ticket") == getattr(
+                args, "id", None
+            ):
+                raise ValueError("pending delivery, run recover first")
         if write and not owner:
             raise ValueError("session ID required")
         if args.action == "add":

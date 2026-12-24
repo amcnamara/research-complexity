@@ -9,7 +9,7 @@ class Fixture(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name)
+        self.root = Path(temp.name).resolve()
         self.start = 1_800_000_000
         for run in ["one", "two"]:
             self.make(run)

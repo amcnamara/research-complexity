@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import board
+from . import board, publish
 
 
 def main():
@@ -32,10 +32,42 @@ def main():
     ticket = commands.add_parser("ticket")
     ticket.add_argument("run")
     ticket.add_argument("args", nargs=argparse.REMAINDER)
+    commands.add_parser("recover")
+    for name in ("publish", "finish", "report"):
+        cmd = commands.add_parser(name)
+        cmd.add_argument("run")
+        if name != "report":
+            cmd.add_argument("key")
+            cmd.add_argument("epoch", type=int)
+        if name == "finish":
+            cmd.add_argument(
+                "--outcome",
+                choices=[
+                    "candidate",
+                    "confirmed",
+                    "refuted",
+                    "blocked",
+                    "known",
+                    "inconclusive",
+                ],
+                required=True,
+            )
+            cmd.add_argument("--prior", required=True)
+            cmd.add_argument("--link", dest="links", action="append", default=[])
+            cmd.add_argument("--subject", dest="subjects", action="append", default=[])
+            cmd.add_argument("--significance", default="unassessed")
+        cmd.add_argument("summary")
+        cmd.add_argument("files", nargs="+")
     args = parser.parse_args()
     root = Path.cwd().resolve()
     if board.tickets.board_path(root).parents[2].resolve() != root:
         raise ValueError("run from the primary checkout root")
+    if args.action == "recover":
+        return publish.recover(root)
+    if args.action in ("publish", "finish", "report"):
+        options = vars(args).copy()
+        options["finish"] = options.pop("action") == "finish"
+        return publish.publish(root, **options)
     if args.action == "list":
         return [board.status(root, run) for run in board.runs(root)]
     if args.action == "status":

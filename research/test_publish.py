@@ -1,0 +1,111 @@
+import subprocess
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+from . import board, publish
+from .test_board import Fixture
+
+
+class Publication(Fixture):
+    def setUp(self):
+        super().setUp()
+        self.start = int(time.time())
+        self.remote = self.root / ".bare"
+
+        def git(*args):
+            return publish.git(self.root, *args)
+
+        self.git = git
+        git("init", "-q", "-b", "main")
+        git("init", "-q", "--bare", "-b", "main", str(self.remote))
+        for k, v in [
+            ("user.email", "test@example.org"),
+            ("user.name", "Test"),
+            ("commit.gpgsign", "false"),
+            ("core.hooksPath", str(self.remote / "hooks")),
+        ]:
+            git("config", "--local", k, v)
+        git("add", "programs")
+        git("commit", "-qm", "Initial.")
+        git("remote", "add", "origin", str(self.remote))
+        git("push", "-qu", "origin", "main")
+        (self.root / "outsider").write_text("staged")
+        git("add", "outsider")
+        for run in ["one", "two"]:
+            self.issue(run)
+            self.op(run, run + "a", "claim", "same")
+            folder = self.path(run) / "tickets/same"
+            folder.mkdir(parents=True)
+            (folder / "proof.md").write_text(run + " proof\n")
+
+    def path(self, run):
+        return board.plan(self.root, run, "test") / "runs" / run
+
+    def finish(self, run, **kwargs):
+        return publish.publish(
+            self.root,
+            run,
+            run + "a",
+            "Test " + run,
+            key="same",
+            epoch=1,
+            finish=True,
+            files=["proof.md"],
+            **kwargs,
+        )
+
+    def test_parallel(self):
+        with ThreadPoolExecutor(2) as pool:
+            results = list(pool.map(self.finish, ["one", "two"]))
+        self.assertEqual(len({x["commit"] for x in results}), 2)
+        self.assertEqual(self.git("rev-parse", "HEAD"), publish.remote(self.root))
+        self.assertEqual(self.git("diff", "--cached", "--name-only"), "outsider")
+        for result in results:
+            run = result["run"]
+            self.assertTrue(result["closed"])
+            history = self.op(run, run + "a", "show", "same")["history"]
+            self.assertIn(result["commit"], history[-1]["note"])
+            changed = self.git(
+                "diff-tree", "--no-commit-id", "-r", "--name-only", result["commit"]
+            ).splitlines()
+            self.assertEqual(len(changed), 3)
+            self.assertTrue(all(f"/runs/{run}/" in p for p in changed))
+
+    def test_retry(self):
+        hook = self.remote / "hooks/pre-receive"
+        hook.write_text("#!/bin/sh\nexit 1\n")
+        hook.chmod(0o755)
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.finish("one")
+        self.assertEqual(self.op("one", "onea", "show", "same")["state"], "active")
+        with self.assertRaises(ValueError):
+            self.op("one", "onea", "release", "same", "1", "oops")
+        hook.unlink()
+        self.assertTrue(publish.recover(self.root)["closed"])
+        self.assertIsNone(publish.recover(self.root))
+        self.assertEqual(self.op("one", "onea", "show", "same")["state"], "done")
+
+    def test_boundaries(self):
+        for path in ("../../elsewhere", "/tmp", "missing", "link"):
+            if path == "link":
+                (self.path("one") / "tickets/same/link").symlink_to(
+                    self.root / "outsider"
+                )
+            with self.assertRaises(ValueError):
+                publish.publish(
+                    self.root, "one", "onea", "Try", key="same", epoch=1, files=[path]
+                )
+        with self.assertRaises(ValueError):
+            publish.publish(
+                self.root, "two", "onea", "Try", key="same", epoch=1, files=["proof.md"]
+            )
+        publish.publish(
+            self.root, "one", "onea", "First", key="same", epoch=1, files=["proof.md"]
+        )
+        self.assertEqual(self.op("one", "onea", "show", "same")["state"], "active")
+        self.finish("one")
+        self.finish("two", links=["uses=one/same"])
+        reports = self.path("two") / "reports"
+        reports.mkdir()
+        (reports / "audit.md").write_text("summary\n")
+        publish.publish(self.root, "two", "twolead", "Report", files=["audit.md"])
