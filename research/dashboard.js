@@ -13,7 +13,24 @@ const workByKey=new Map();
 const branchById=new Map();
 const outcomeStyles={confirmed:'proved',refuted:'failure',blocked:'barrier',inconclusive:'park',known:'record',candidate:'record'};
 const outcomeNames={confirmed:'Independent confirmation',refuted:'Refuted',blocked:'Blocked',inconclusive:'Inconclusive',known:'Known result',candidate:'Candidate',active:'In progress',expired:'Lease expired',open:'Assigned question',parked:'Parked',planned:'Planned',done:'Returned'};
-const fileUrl=path=>library.prefix+path.split('/').map(encodeURIComponent).join('/');
+const sourceUrl=path=>library.prefix+path.split('/').map(encodeURIComponent).join('/');
+const fileUrl=path=>Object.hasOwn(library.earlier,path)?'#earlier/'+encodeURIComponent(path):sourceUrl(path);
+for(const path of Object.keys(library.earlier)){
+ evidenceRoutes.set(library.revision+':'+path,fileUrl(path));
+}
+function earlierUI(id,part){
+ let path,reference;
+ try{
+  path=decodeURIComponent(id);
+  reference=part&&decodeURIComponent(part);
+ }catch{area.textContent='Invalid earlier work link.';return}
+ if(!Object.hasOwn(library.earlier,path)){area.textContent='Earlier work unavailable in this snapshot.';return}
+ const revision=library.revision;
+ const github=library.local?gitUrl(revision,path):sourceUrl(path);
+ const crumb='<p class="crumb">'+link('Research graph','#tree')+' '+link('Linked results','#connections')+' '+
+  link('View on GitHub',github)+'</p>';
+ markdownUI(library.earlier[path],{path,revision,route:fileUrl(path)},reference,crumb,path);
+}
 const workHref=t=>'#work/'+t.key;
 const statusOf=t=>outcomeNames[t.outcome||t.state]||t.outcome||t.state;
 const labelOf=t=>t.summary||t.question;

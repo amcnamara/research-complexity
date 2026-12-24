@@ -80,6 +80,28 @@ def collect(root, live=None):
     return {"programs": programs, "runs": runs}
 
 
+def earlier_work(root, runs):
+    """Bundle each Markdown starting point once, including for offline reading."""
+    sources = {}
+    for run in runs:
+        for ticket in run["tickets"]:
+            for path in ticket["basis"].values():
+                if path in sources or Path(path).suffix.lower() not in (
+                    ".md",
+                    ".markdown",
+                ):
+                    continue
+                source = root / path
+                if Path(path).is_absolute() or not source.resolve().is_relative_to(
+                    root.resolve()
+                ):
+                    raise ValueError(
+                        f"Invalid starting point outside the checkout: {path}"
+                    )
+                sources[path] = source.read_text(encoding="utf-8")
+    return sources
+
+
 def catalogue(root):
     """Include every family, even when a note never became a tree decision."""
     directory = root / "catalogue"
@@ -113,6 +135,7 @@ def atlas_script(script, data):
         script,
         "if(h==='tree')treeHome();",
         """if(h==='tree')researchTree();
+ else if(view==='earlier')earlierUI(id,suffix[0]);
  else if(view==='work')workDetail(h.slice(5));
  else if(view==='investigation')investigation(h.slice(14));""",
     )
@@ -167,6 +190,8 @@ def atlas_script(script, data):
 def render(root, target, *, repo=None, live=None):
     data = collect(root, live)
     data["catalogue"] = catalogue(root)
+    data["earlier"] = earlier_work(root, data["runs"])
+    data["revision"] = repo.rstrip("/").rsplit("/", 1)[-1] if repo else "main"
     # Some handbacks and null results arrived after the last catalogue freeze.
     data["reports"] = []
     for path in sorted((root / "metrics").rglob("*.md")):
@@ -177,7 +202,7 @@ def render(root, target, *, repo=None, live=None):
     data["prefix"] = (
         repo.rstrip("/") if repo else os.path.relpath(root, target.parent)
     ) + "/"
-    data["local"] = live is not None
+    data["local"] = repo is None
     # The historical artifact is large. Only modify its small navigation and JS
     # sections, leaving all packed evidence, pinned snapshots and notices intact.
     template = Path(__file__).resolve().parents[1] / "graph/research-tree.html"

@@ -3,6 +3,41 @@ from .test_board import Fixture
 
 
 class Portfolio(Fixture):
+    def test_earlier_work(self):
+        path = "metrics/source file.md"
+        (self.root / "metrics").mkdir()
+        markdown = "# Earlier work\n\n$E=mc^2$\n\n```python\nprint('</script>')\n```"
+        (self.root / path).write_text(markdown)
+        spec = board.plan(self.root, "one", "test") / "sprint.json"
+        board.save(
+            spec,
+            {
+                **board.read(spec),
+                "starting_points": {
+                    "A": {"Source": path},
+                    "CHECK": {"Same": path, "PDF": "test.pdf"},
+                },
+            },
+        )
+        data = dashboard.collect(self.root)
+        self.assertEqual(
+            dashboard.earlier_work(self.root, data["runs"]), {path: markdown}
+        )
+        page = self.root / "site.html"
+        dashboard.render(
+            self.root, page, repo="https://github.com/example/project/blob/abc123"
+        )
+        script = page.read_bytes().rsplit(b'<script>\n"use strict";', 1)[-1].decode()
+        self.assertIn('"revision":"abc123"', script)
+        self.assertIn("markdownUI(library.earlier[path]", script)
+        self.assertIn("View on GitHub", script)
+        self.assertEqual(script.count("</script>"), 1)
+        self.assertEqual(script.count("$E=mc^2$"), 1)
+        with self.assertRaises(ValueError):
+            dashboard.earlier_work(
+                self.root, [{"tickets": [{"basis": {"Unsafe": "../outside.md"}}]}]
+            )
+
     def test_scope_and_privacy(self):
         metrics = self.root / "metrics"
         metrics.mkdir()
