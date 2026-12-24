@@ -7,7 +7,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from . import board, corpus, reviews
+from . import board, corpus, register, reviews
 from .board import tickets
 
 
@@ -184,6 +184,9 @@ def publish(
     subjects=(),
     significance="unassessed",
     prior="unassessed",
+    obligation=None,
+    premises=None,
+    gap=None,
 ):
     summary = summary.strip()
     if not summary or "\n" in summary or len(summary) > 500:
@@ -270,6 +273,16 @@ def publish(
                         evidence=paths,
                         published=tickets.utc(now),
                     )
+                    brief = directory.parents[1]
+                    defaults = board.read(brief / "sprint.json").get("obligations", {})
+                    obligation = obligation or defaults.get(item["family"])
+                    rows = register.load(brief.parents[1])
+                    if rows or obligation:
+                        if obligation not in rows:
+                            raise ValueError("name a registered --obligation")
+                        if not (premises and premises.strip() and gap and gap.strip()):
+                            raise ValueError("state --premises and the remaining --gap")
+                        record.update(obligation=obligation, premises=premises, gap=gap)
                     if review:
                         record["review"] = review
                     board.save(result, record)

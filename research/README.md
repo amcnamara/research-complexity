@@ -12,6 +12,10 @@ Use [Representation complexity](../programs/representation-complexity/README.md)
 
 Use Python 3.12 or newer from the repository root. The CLI uses the standard library. On a new machine, inspect `python3 -m research.wire`, then use `--apply` to route existing installed skills to this checkout. It retains a backup under the Codex home. The repository [supervisor](../skills/supervisor/SKILL.md) and [researcher](../skills/researcher/SKILL.md) files are authoritative. The previous board, host, rebuild receipts and research graph are historical.
 
+### Proof obligations
+
+For a program with a proof register, use the [representation table](../programs/representation-complexity/OBLIGATIONS.md) format. Each row has a stable lowercase ID, a claim, standing, proposed inputs separated by comma and space (or —), scope, remaining test and one relative Markdown evidence link in programs or metrics. Cycles and missing inputs are errors. Use the optional `obligations` map in sprint.json for role defaults. On handback name the actual obligation if it differs. Include `--premises` for the model, quantifiers, witness, costs and assumptions, and `--gap` for the first unmet implication or precise scope boundary. These two fields are required for all registered programs, including reviews and null results. Completed work is evidence for reassessment. It never automatically discharges an obligation.
+
 ## Launch only on explicit authorization
 
 1. Confirm main is current with its configured upstream origin/main. Verify available session capacity and actual supervision and researcher thread IDs. When authorized, create or resume separate sessions for this run. Register them before dispatch. The CLI addresses existing sessions with `codex queue`. It does not allocate threads or expand the host's capacity.
@@ -63,7 +67,7 @@ Keep evidence under `programs/PROGRAM/sprints/SPRINT/runs/RUN/tickets/ID/` and s
 
 ```sh
 python3 -m research publish RUN ID EPOCH "Record the first comparison" proof.md
-python3 -m research finish RUN ID EPOCH --outcome candidate --subject geometry --prior "Paper and theorem, difference, priority open" --significance "External question addressed" --link uses=OTHER-RUN/OTHER-ID "Establish the restricted bound" proof.md check.py
+python3 -m research finish RUN ID EPOCH --obligation witness --premises "Boolean, fixed tree, exact, one vector" --gap "Tree redesign remains open" --outcome candidate --subject geometry --prior "Paper and theorem, difference, priority open" --significance "External question addressed" --link uses=OTHER-RUN/OTHER-ID "Establish the restricted bound" proof.md check.py
 python3 -m research report RUN "Compare the independent attempts" hour-02.md
 ```
 
@@ -71,7 +75,7 @@ Omit optional links when there is no dependency. Repeat `--link` for uses, exten
 
 Publication takes a short checkout-wide lock, creates a temporary Git index, commits the named files plus generated records, pushes to main and verifies the remote before closing. Keep manual Git operations out of that critical section. No branches or separate worktrees. If delivery fails, inspect the error, fix connectivity and run `python3 -m research recover`. Every publisher first retries a pending delivery. If the remote or checkout diverged, inspect the private delivery journal and reconcile explicitly. Never force push. A search rebuild warning after verified delivery calls for `python3 -B graph/ontology.py build programs`, not another commit.
 
-At launch, hourly and final reviews use a new dated report. Include the pinned revision, scientific decisions by role, strongest claim, contrary evidence, prior art and attribution, replication status, transferred dependencies, remaining gaps, active owners by role and recommendation. Include actual late findings only. Keep immutable source paths and avoid editing another team's summaries. Status snapshots reflect the last publication. Use the local board for live status.
+At launch, hourly and final reviews use a new dated report following the [decision template](REPORT.md). Include the pinned revision, scientific decisions by role, strongest claim, contrary evidence, prior art and attribution, replication status, transferred dependencies, remaining gaps, active owners by role and recommendation. Include actual late findings only. Keep immutable source paths and avoid editing another team's summaries. Status snapshots reflect the last publication. Use the local board for live status.
 
 ## Shared evidence and articles
 

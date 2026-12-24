@@ -181,3 +181,31 @@ class Publication(Fixture):
         self.assertEqual(len(record["review"]["pin"]["files"]), 2)
         self.assertEqual(record["review"]["pin"]["revision"], pin)
         self.assertNotIn("onecheck", str(record))
+
+    def test_registered_handback(self):
+        from . import register
+
+        brief = board.plan(self.root, "one", "test")
+        path = brief.parents[1] / "OBLIGATIONS.md"
+        path.write_text(
+            "| ID | Question | Standing | Inputs | Scope | Remaining test | Evidence |\n"
+            "|---|---|---|---|---|---|---|\n"
+            "| cut | One cut? | Local | — | Exact | Compose | [Note](STATE.md) |\n"
+            "| all | All cuts? | Open | cut | Fixed tree | Redesign | [Note](STATE.md) |\n"
+        )
+        spec = brief / "sprint.json"
+        board.save(
+            spec, {**board.read(spec), "obligations": {"A": "cut", "CHECK": "all"}}
+        )
+        with self.assertRaisesRegex(ValueError, "premises"):
+            self.finish("one")
+        with self.assertRaisesRegex(ValueError, "registered"):
+            self.finish("one", obligation="missing", premises="x", gap="y")
+        self.finish("one", obligation="all", premises="Exact", gap="Only one tree")
+        result = board.read(self.path("one") / "results/same.json")
+        self.assertEqual(result["obligation"], "all")
+        self.assertEqual(result["gap"], "Only one tree")
+        text = path.read_text()
+        for bad in ("all", "missing"):
+            with self.assertRaises(ValueError):
+                register.parse("one", text.replace("| — |", f"| {bad} |"))

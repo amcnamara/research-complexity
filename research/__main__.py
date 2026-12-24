@@ -85,6 +85,8 @@ def main():
                 ],
                 required=True,
             )
+            for field in ("obligation", "premises", "gap"):
+                cmd.add_argument("--" + field, type=board.tickets.nonempty)
             cmd.add_argument("--prior", required=True)
             cmd.add_argument("--link", dest="links", action="append", default=[])
             cmd.add_argument("--subject", dest="subjects", action="append", default=[])

@@ -10,6 +10,8 @@ from contextlib import closing, contextmanager
 
 from skills.researcher.scripts import tickets
 
+from . import register
+
 CLOSEOUT_GRACE = 15 * 60
 
 
@@ -123,6 +125,12 @@ def launch(root, program, sprint, run, roster, now=None):
     if not (directory / "SPRINT.md").is_file():
         raise ValueError("missing sprint brief")
     roles = spec["roles"]
+    defaults = spec.get("obligations", {})
+    if defaults and (
+        set(defaults) != set(roles)
+        or set(defaults.values()) - register.load(directory.parents[1]).keys()
+    ):
+        raise ValueError("expected one registered obligation per role")
     if (
         not roles
         or len(set(roles)) != len(roles)
