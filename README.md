@@ -16,6 +16,24 @@ We study the cost of converting information from one representation to another. 
 
 The project grew out of work on P versus NP. We test proposed answers across settings including probabilistic circuits, sequential models and statistical inference. The repository contains mathematical arguments, executable experiments and formal proofs in Lean.
 
+## How the research harness works
+
+A research program defines a long-term question. For each authorized run, a supervisor assigns smaller questions to AI research agents and selects claims for independent review. The reviewer records how they would try to disprove a claim before reading the proposed proof.
+
+```mermaid
+flowchart TD
+    accTitle: From research questions to shared evidence
+    accDescr: A supervisor assigns investigations and independent checks. Both publish to the same Git history, which feeds the dashboard and search index.
+    S[Supervisor] -->|Questions| R[Researchers]
+    S -->|Claims to check| C[Independent reviewer]
+    R -->|Arguments and tests| M[Evidence on main]
+    C -->|Verdict on a revision| M
+    M --> D[Research dashboard]
+    M --> I[Shared search index]
+```
+
+Teams can run in parallel with separate schedules and task boards. They share a searchable record of proofs, counterexamples and failed attempts, so one team can build on another’s work. The [harness guide](research/README.md#how-the-harness-works) follows a claim from assignment through review and publication.
+
 ## License and attribution
 
 Alexander McNamara licenses the original material in this repository under the Creative Commons Attribution 4.0 International license (CC BY 4.0). This includes research notes, proofs, Lean files, and experimental code. Third-party material retains its own terms. [Full license](LICENSE)

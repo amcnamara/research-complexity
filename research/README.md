@@ -1,6 +1,52 @@
 # Concurrent research runs
 
-Every team works in the primary checkout on `main`. A program owns a scientific question and its history. A sprint is a reusable brief. A run is one authorized execution with a globally unique slug, roster and clock. Multiple programs, sprints and runs of the same brief can coexist. Never choose a run by recency.
+A **program** owns a scientific question and its history. A **sprint** is a reusable brief. A **run** is one authorized execution of that brief, with a unique ID, roster and clock. Multiple runs can share the primary checkout on `main`, even when they use the same brief. Always address a run by ID.
+
+## How the harness works
+
+One [scheduler](dispatch.py) serves the checkout. It prompts each run’s supervisor at scheduled intervals. The [supervisor](../skills/supervisor/SKILL.md) decides which questions to assign, and each [researcher](../skills/researcher/SKILL.md) claims a ticket on that run’s [board](board.py). The board tracks ownership, lease renewals and handoffs. Only the supervisor can issue new tickets.
+
+### Following one claim
+
+Suppose a researcher claims that a construction stays small for every choice of tree. The supervisor assigns a second agent to test that claim on a separate ticket linked to the first by `--verifies`. The harness records the reviewer’s test on the local board and publishes the verdict alongside the original evidence.
+
+```mermaid
+sequenceDiagram
+    accTitle: Publication and independent review of a claim
+    accDescr: A researcher publishes evidence. A reviewer records a test before seeing the proof, checks the exact revision and publishes a separate verdict. The supervisor records the remaining gap.
+    participant S as Supervisor
+    participant A as Researcher
+    participant R as Reviewer
+    participant H as Harness
+    S->>A: Assign a question
+    A->>H: Submit evidence and scope
+    H-->>A: Confirm delivery to main
+    A-->>S: Return the claim and revision
+    S->>R: Give the statement and assumptions
+    R->>H: Record prior exposure and test
+    S->>R: Disclose the source and revision
+    R->>H: Pin the exact evidence
+    R->>H: Publish a separate verdict
+    R-->>S: Report the first unsupported step
+    S->>H: Publish the decision and remaining gap
+```
+
+The reviewer might find that the size bound relies on a balanced tree. The supervisor can then record the narrower result in the [proof register](../programs/representation-complexity/OBLIGATIONS.md) and leave the arbitrary-tree question open. If a pinned file changes, the [dashboard and index](register.py) flag the review for reassessment.
+
+### What teams share
+
+| Component | Scope | What it records |
+|---|---|---|
+| [Run board](board.py) | One run, local SQLite | Roster, clock, tickets, checkpoints and scheduler receipts. Session IDs stay local. |
+| [Publication helper](publish.py) | All teams, one checkout | Serializes Git delivery. For a finished ticket it verifies the commit on `origin/main` before closing the local claim. |
+| [Review records](reviews.py) | One linked claim | The reviewer’s first test, prior exposure, exact source revision and file hashes accompany the published verdict. |
+| [Literature queue](corpus.py) | All teams, local | Combines duplicate requests, retains requesting roles and updates the shared academic index when drained. |
+| [Program index](../graph/knowledge/programs.py) | All programs, local | Makes published work searchable across runs. A match is a lead until someone checks the hypotheses. |
+| [Dashboard](dashboard.py) | All programs, public | Builds the research graph, proof paths and archive from published records. The hosted view reflects the last deployment. |
+
+A second team can find the tree construction in the index and cite its run and ticket with `--link uses=RUN/ID`. Its own supervisor decides whether the assumptions apply. That citation changes neither team’s clock nor the original verdict.
+
+## Reading the dashboard
 
 The [research graph](https://amcnamara.github.io/research-p-vs-np/#tree) opens on all programs. The program selector applies to Investigations, Linked results and [Proof paths](https://amcnamara.github.io/research-p-vs-np/#proof-paths). Each program’s register links proposed inputs, remaining tests, evidence and ticket returns. Selecting all programs includes the [archived proof paths](https://amcnamara.github.io/research-p-vs-np/#proof-history). The [research archive](https://amcnamara.github.io/research-p-vs-np/#archive) always spans all programs, including null results and unverified returns. Search by question, result, ticket ID, outcome or evidence path.
 
@@ -71,7 +117,7 @@ python3 -m research finish RUN ID EPOCH --obligation witness --premises "Boolean
 python3 -m research report RUN "Compare the independent attempts" hour-02.md
 ```
 
-Omit optional links when there is no dependency. Repeat `--link` for uses, extends, reproduces or challenges. A review assignment is not a verification. Only linked CHECK can return confirmed. Other outcomes include candidate, refuted, blocked, known and inconclusive. Record the exact scope, checks and limitations in the evidence. Pin older sources by path and SHA.
+Omit optional links when there is no dependency. Repeat `--link` for uses, extends, reproduces or challenges. Only a linked CHECK ticket can return confirmed. Other outcomes include candidate, conditional, mismatch, refuted, blocked, known and inconclusive. Record the exact scope, checks and limitations in the evidence. Pin older sources by path and SHA.
 
 Publication takes a short checkout-wide lock, creates a temporary Git index, commits the named files plus generated records, pushes to main and verifies the remote before closing. Keep manual Git operations out of that critical section. No branches or separate worktrees. If delivery fails, inspect the error, fix connectivity and run `python3 -m research recover`. Every publisher first retries a pending delivery. If the remote or checkout diverged, inspect the private delivery journal and reconcile explicitly. Never force push. A search rebuild warning after verified delivery calls for `python3 -B graph/ontology.py build programs`, not another commit.
 
