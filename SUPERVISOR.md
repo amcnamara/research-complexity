@@ -1,5 +1,7 @@
 # Supervising research on the computational value of information
 
+**Run scope.** Follow the repository [supervisor skill](skills/supervisor/SKILL.md) and [shared workflow](research/README.md) for every run. The scientific assignments and hours below apply to the opening representation sprint only. Other programs supply their own brief, roster and clocks. No assignment defaults to the latest window.
+
 The [program](PROGRAM.md) governs every new information window. Its three objectives concern sequential realization, reusable information and collective-variable representations. The [finite sensor sprint](metrics/decision-comparison/README.md) is finished. No previous session, clock, ticket or schedule authorizes a new window. The [earlier instructions](https://github.com/amcnamara/research-p-vs-np/blob/951d16c255b12d8296401c8fd8babc7a2c021714/SUPERVISOR.md) are historical.
 
 ## Next information sprint
@@ -16,9 +18,9 @@ After authorization, apply the [lead question and controls](programs/representat
 
 ## Allocating researchers across proof routes
 
-At a requested launch, reconcile the available researcher sessions in the current checkout with the [historical roster](.tasks/information-dec20b/README.md#roster). Verify availability and prior exposure afresh. Record the run ID, supervisor, actual session IDs, first questions, evidence links and review times in the repository's `.tasks/` directory. Verify each owner against the first board checkpoint. Never infer a live claim from a dashboard entry.
+At a requested launch, reconcile the available researcher sessions in the current checkout with the [historical roster](.tasks/information-dec20b/README.md#roster). Verify availability and prior exposure afresh. Record the run ID, supervisor, actual session IDs, first questions, evidence links and review times in the private run registry and keep session IDs out of published reports. Verify each owner against the first board checkpoint. Never infer a live claim from a dashboard entry.
 
-Use the [eight independent assignments](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#eight-independent-assignments) for each family’s decision, baseline and first test. After launch use fresh ticket IDs prefixed `cr-` and evidence under `metrics/consistent-representations/`. The prior family names identify seats only.
+Use the [eight independent assignments](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#eight-independent-assignments) for each family’s decision, baseline and first test. After launch use fresh ticket IDs prefixed `cr-` and separate evidence paths under the run. The prior family names identify seats only.
 
 | Seat | Board family | Protected investigation |
 |---|---|---|
@@ -35,18 +37,7 @@ Preserve all three outcomes across the window. Each research owner must have a d
 
 ## Coordinating researchers
 
-Only after explicit launch authorization, use the project helper from the primary checkout with a fresh run ID. The example below opens six hours of admissions. Record the separate soft target eight hours from the same start.
-
-```sh
-queue=skills/researcher/scripts/tickets.py
-python3.13 -B "$queue" --owner "$supervisor" start-window "$run" --program --hours 6 --fixed-cutoff
-python3.13 -B "$queue" window
-python3.13 -B "$queue" list --all
-```
-
-Require the exact ID, `program=information` and the correct supervisor. Only the supervisor issues tickets. Use `add` with the reviewed `--seen` revision, a unique ID, `--family` from the table, `--question` and `--test`. Name the intended owner and baseline in the test. CHECK alone needs `--verifies`. Add its parent first. Read `show` before dispatch. The board limits each family to one active lease and blocks closing a program window on one result. Recover expired seats before claiming another in that family. The supervisor checks semantic overlap that a family label cannot detect.
-
-Use one UTC scheduler or one persistent supervisor session. For the [host runner](skills/supervisor/scripts/audit.py), bind the current program-aware runner and supervisor to the actual run ID, `cutoff_at` and `target_at`. Do not use a focused window or hard end. With no scheduler use timed waits and the same [slot helper](skills/supervisor/scripts/audit_slot.py). Check ownership and vacancies every quarter hour. Audit on the hour, align at half past and check the reserve at 15 and 45 minutes past. Route a verified invalidation immediately. Skip obsolete prompts and duplicate slots. At launch, assign responsibility for stopping the recurring runner at the eight-hour target and verifying that it stopped. A late handback can trigger a single closeout update.
+Use the [run workflow](research/README.md) for scoped admission, addressed assignments, reservations, audit receipts, and delivery to main. Verify each lease against its first checkpoint. Only the assigned supervisor issues tickets. Preserve the original owner for late returns. Consult other programs through their published evidence. Their clocks and queues are independent.
 
 ## Protected investigations
 
@@ -91,12 +82,7 @@ Use the [researcher convention](RESEARCHER.md#writing-math-in-markdown) for all 
 
 ## Cumulative research tree
 
-Every hourly review should compare all six branches with the evidence at a pinned revision. Update the [graph](graph/research-tree.html) when results, premises, status or priorities change. Append decisions under their `information-` direction in `graph/research-tree.jsonl`. Link dependencies with `relates` and include immutable evidence. Distinguish open questions, working derivations, scoped proofs, failed approaches and independent checks. Preserve older records. Keep the front page and [catalogue](catalogue/README.md) aligned. Do not label a question staffed without an owner checkpoint.
-
-At launch, reviews and closeout capture the board with `--program-board`. Only unexpired leases with a matching first checkpoint appear as staffed. The snapshot records no session IDs. Run `python3.13 -B graph/update_research_tree.py --through <reviewed-commit> --program-board --audit-slot <scheduled-UTC>` followed by the same command with `--check`. This rebuilds the Lean search from that Git revision and records the manifest path and SHA-256 in a dated rebuild receipt, including when an earlier manifest can be reused. Commit the printed receipt and any new manifest with the audit, and cite that path and the verified publication commit in the slot handoff. The tree generator indexes intervening commits across all directory layouts, including deleted proofs and notebooks, alongside the curated decisions. Include changes on sidelined branches and explain why an attempt stalled even when it supplied a useful restricted result. Publish the ledger and the single HTML artifact with the audit. Preserve the cumulative record on quiet hours.
-
-Keep `graph/research-tree.html` self-contained so the same file works offline and under the GitHub Pages project path `/research-p-vs-np/`. To enable hosting, select **Settings → Pages → Build and deployment → Source → GitHub Actions** once for this repository. When the checked HTML changes on `main`, the [Pages workflow](.github/workflows/research-graph-pages.yml) publishes that file as the site's `index.html`. For the first deployment after enabling Pages, run **Publish research graph** from the Actions tab on `main`. Check the deployment URL against the [research graph link in the README](README.md).
-
+At launch, at each hourly audit and at review, pin the revision and publish a separate dated report in this run. Compare every investigation with prior results. Record matching owner checkpoints, open reviews, competing explanations and independently checked changes. Reference related runs by stable result ID and link older evidence at its original path. Publication refreshes the shared index. The dashboard derives its views from these records. Keep the [historical graph](graph/research-tree.html) intact.
 
 ## Publication
 

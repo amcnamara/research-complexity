@@ -450,6 +450,8 @@ def run(db, args, now, families=PROGRAM_FAMILIES):
 def main():
     args = arguments()
     path = board_path(args.repo)
+    if (path.parents[2] / "research/board.py").exists() and args.action not in ("list", "show", "window", "resume"):
+        raise ValueError("archived board is read-only. Use python3 -m research ticket RUN ...")
     if args.action == "resume":
         with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=15) as db:
             db.row_factory = sqlite3.Row

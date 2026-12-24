@@ -2,6 +2,8 @@ Before beginning any work, read GOAL.md, STATE.md, STRATEGY.md and FRONTIER.md. 
 
 Commit each completed piece of work and push it to `origin/main` as you go. Other agents share this repository, and their work may be included in a push when needed.
 
+Each authorized research window uses its explicit program, sprint and run ID. Read the scoped [workflow](research/README.md), program README, sprint brief and checkout's [supervisor](skills/supervisor/SKILL.md) or [researcher](skills/researcher/SKILL.md) instructions. Those files govern new runs over any installed single-window defaults. Keep private rosters local. Publish ticket work through the shared main delivery helper. Never infer a run from recency or revive historical automation.
+
 For the current information program, [PROGRAM.md](PROGRAM.md) sets the research objective. Follow its scope and the independent assignments in SUPERVISOR.md. Preserve the original project success condition without resuming its inactive routes. A ticket result prompts reassessment within its investigation. Only a separately authorized window starts researchers.
 
 The following stopping conditions apply to the original class program when active. Keep that program active until a rigorous unconditional proof establishes P = NP or P ≠ NP, as specified in GOAL.md. A rigorous proof that P = BQP implies either conclusion immediately completes the conditional objective. Publish that milestone through the normal repository checkpoint, identify P = BQP as the external premise, and reassess the remaining routes to an unconditional proof. Researchers continue across this milestone.

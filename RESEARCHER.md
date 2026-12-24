@@ -1,5 +1,7 @@
 # Researcher assignment · The computational value of information
 
+**Run scope.** Follow the repository [researcher skill](skills/researcher/SKILL.md) and [shared workflow](research/README.md) for every run. The scientific assignments and hours below apply to the opening representation sprint only. Other programs supply their own brief, roster and clocks. No assignment defaults to the latest window.
+
 Read [PROGRAM.md](PROGRAM.md) and the [supervisor allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes). Earlier windows and [assignments](https://github.com/amcnamara/research-p-vs-np/blob/951d16c255b12d8296401c8fd8babc7a2c021714/RESEARCHER.md) are closed. Do not start research without a current authorized window, a roster entry and an addressed board ticket. Do not continue the old class program or import its solver objectives.
 
 ## Next information sprint
@@ -12,13 +14,13 @@ For a new [structural prediction](PROGRAM.md#testing-a-structural-prediction), r
 
 When a result bears on [transfer across models](PROGRAM.md#transfer-across-computational-models), identify the shared structure and which guarantee survives the conversion. Report any change in observations, error, timing or resources. A failed implication is useful evidence. Continue your assigned investigation.
 
-The [planned window](programs/representation-complexity/sprints/consistent-representations/SPRINT.md) awaits separate authorization. The previous `information-dec20b-r1` window has expired. No old ticket, session or reservation is a current assignment. After launch, match the new roster and [family decision](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#eight-independent-assignments) to your addressed ticket. Use `metrics/consistent-representations/` for new evidence.
+The [planned window](programs/representation-complexity/sprints/consistent-representations/SPRINT.md) awaits separate authorization. The previous `information-dec20b-r1` window has expired. No old ticket, session or reservation is a current assignment. After launch, match the new roster and [family decision](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#eight-independent-assignments) to your addressed ticket. Use the run’s own ticket directory for evidence.
 
 At six hours stop new claims. Finish issued work and its checks, with a soft review at eight hours and late returns allowed. Follow the [decision criteria](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#what-earns-another-investment). Preserve the Glasser draft. A refinement of a constant, logarithm, alphabet or example needs a named structural implication. Scope changes require an addressed ticket before cutoff.
 
 ## Choosing a research ticket
 
-Use the repository helper `python3.13 -B skills/researcher/scripts/tickets.py` with your full session ID. Read `window`, `list --all` and `show ID`. Verify the run ID, `program=information`, roster, family and starting scope. Resume with `resume` after interruption. Claim only your assigned ID. Do not issue tickets. If a proposed task duplicates another decision, identify the overlap to the supervisor before starting. The CHECK owner alone attempts independent replication.
+Use `python3 -m research status RUN` and `python3 -m research ticket RUN show ID` with the assigned run. Verify program, sprint, roster, family and scope. Read `ticket RUN resume` after interruption. Claim only your assigned ID. If a proposed task duplicates another decision, identify the overlap to the supervisor before starting. The CHECK owner alone attempts independent replication.
 
 At your first checkpoint include the lease epoch, checkout, starting revision, precise claim, assumptions, strongest failure test and protected budget. Share with your supervisor. Renew at each substantive step, before shared edits or publication and within 20 minutes of the last renewal. Leases last 60 minutes. On expiry stop edits and recheck the board. Keep one question through changes of approach. Use the original epoch while valid.
 
@@ -32,7 +34,7 @@ For CHECK name the linked parent, prior exposure and a distinct falsification me
 
 Put proofs and reproducible checks in dedicated files with stable paths. Record the precise statement, earlier guarantee, actual improvement or obstruction and the condition for reopening it. Distinguish derivation, numerical experiment, independent proof and formal coverage. Use the pinned Lean toolchain for a consequential lemma, report `#print axioms`, and identify all remaining premises. Follow [catalogue practice](catalogue/README.md). Send the supervisor your parent, related results and graph evidence.
 
-Stage only your files. Commit each completed result, push to `origin/main` and check the remote revision. Close the ticket with the evidence and remaining gap, or release genuinely unfinished work with a resumable record. Report immediately to the supervisor. Before cutoff propose a distinct successor on evidence. A local success never ends other investigations. After cutoff finish issued work only. Late handbacks are permitted. A user stop takes precedence.
+Use `publish` for intermediate work and `finish` for each completed result. The helper verifies delivery to `origin/main` before closure. Release genuinely unfinished work with a resumable record. Report immediately to the supervisor. Before cutoff propose a distinct successor on evidence. A local success never ends other investigations. After cutoff finish issued work only. Late handbacks are permitted. A user stop takes precedence.
 
 ## Writing math in Markdown
 

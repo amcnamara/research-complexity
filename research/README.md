@@ -1,0 +1,74 @@
+# Concurrent research runs
+
+Every team works in the primary checkout on `main`. A program owns a scientific question and its history. A sprint is a reusable brief. A run is one authorized execution with a globally unique slug, roster and clock. Multiple programs, sprints and runs of the same brief can coexist. Never choose a run by recency.
+
+## Prepare a sprint
+
+Use [Representation complexity](../programs/representation-complexity/README.md) and its [first sprint](../programs/representation-complexity/sprints/consistent-representations/SPRINT.md) as examples. A new program needs a README and `program.json` with a title and repository-relative history paths. Under `programs/PROGRAM/sprints/SPRINT/` write the scientific brief in `SPRINT.md` and supply `sprint.json` with a title, positive integer `admission_hours`, later `review_hours` and distinct uppercase roles. Define one independent decision per role. Reserve CHECK for independent verification of a named ticket. Preserve earlier evidence at its original paths.
+
+Use Python 3.12 or newer from the repository root. The CLI uses the standard library. On a new machine, inspect `python3 -m research.wire`, then use `--apply` to route existing installed skills to this checkout. It retains a backup under the Codex home. The repository [supervisor](../skills/supervisor/SKILL.md) and [researcher](../skills/researcher/SKILL.md) files are authoritative. The previous board, host, rebuild receipts and research graph are historical.
+
+## Launch only on explicit authorization
+
+1. Confirm main is current with its configured upstream origin/main. Verify available session capacity and actual supervision and researcher thread IDs. When authorized, create or resume separate sessions for this run. Register them before dispatch. The CLI addresses existing sessions with `codex queue`. It does not allocate threads or expand the host's capacity.
+2. In ignored `.tasks/research/runs/` keep a private JSON roster such as `{"supervisor":"SESSION1","A":"SESSION2","CHECK":"SESSION3"}` with exactly the configured roles. Use real session IDs. One session belongs to one live roster. No user IDs, session IDs or credentials in reports.
+3. Execute the following commands with the chosen slugs and roster file. Run the foreground host once for the checkout. An existing host picks up additional runs automatically. A service manager may instead invoke `tick` every minute. Do not run the historical host.
+
+```sh
+python3 -m research launch PROGRAM SPRINT RUN .tasks/research/runs/ROSTER.json
+python3 -m research status RUN
+python3 -m research serve
+```
+
+Launch fixes start, cutoff and review in UTC. The host uses elapsed quarter hours, with staffing, alignment and hourly review. The cutoff prompts handback only. There is one closeout slot, no recurring work after review and a 15-minute delivery grace for that slot. It skips missed slots. Restarting the host preserves the clock. Duplicate deliveries have one usable token. Check `slots RUN` for missed receipts. A silent queue gets a replacement token after five minutes. A running slot holds ordinary dispatch for up to 20 minutes. Closeout and cutoff take precedence. Resolve failed deliveries by verifying session state. Use `stop RUN REASON` as supervisor on an explicit stop. Stop disables dispatch and admissions immediately. Owners may preserve existing work.
+
+## Issue, claim and recover
+
+Use `python3 -m research list` to inspect all local runs. Each command uses CODEX_THREAD_ID or RESEARCHER_ID. Where unavailable, pass your own `--owner SESSION` before the subcommand. These identity checks prevent accidental routing errors in a trusted shared checkout. Everyone with filesystem access can read the private state.
+
+The supervisor accepts the scheduled token, reads `ticket RUN list --all`, uses its current revision, and assigns an addressed question. A CHECK ticket additionally requires `--verifies PARENT` in the same run. For cross-team replication keep the receiving question local and cite the published source. Assign only when the recipient is ready. Check its first checkpoint. Use `receipt RUN TOKEN SUMMARY` after the action.
+
+```sh
+python3 -m research ticket RUN add ID --seen REVISION --family ROLE --question QUESTION --test TEST
+python3 -m research assign RUN ID
+python3 -m research ticket RUN show ID
+python3 -m research ticket RUN claim ID
+python3 -m research ticket RUN checkpoint ID EPOCH NOTE
+python3 -m research ticket RUN resume
+```
+
+Claims last an hour. Checkpoint within 20 minutes, at meaningful steps and before publication. Resume is read-only. Reclaim an expired ticket with the original session, check the new epoch and resume from its handoff. To return unfinished work use `ticket RUN release ID EPOCH NOTE`. At cutoff open reservations are parked and new claims, tickets and reassignments stop. Existing owners may finish late. Checkpoints are private. Do not inspect another team's unpublished work for reuse.
+
+## Publish immediately to main
+
+Keep evidence under `programs/PROGRAM/sprints/SPRINT/runs/RUN/tickets/ID/` and supervisor reports under the sibling `runs/RUN/reports/`. Pass file names relative to the appropriate directory. Use stable simple names. Run applicable tests, including `node graph/github_math.cjs PATH` for math. Give one factual commit summary. Name all supporting files needed for replay at finish, including already published files.
+
+```sh
+python3 -m research publish RUN ID EPOCH "Record the first comparison" proof.md
+python3 -m research finish RUN ID EPOCH --outcome candidate --subject geometry --prior "Paper and theorem, difference, priority open" --significance "External question addressed" --link uses=OTHER-RUN/OTHER-ID "Establish the restricted bound" proof.md check.py
+python3 -m research report RUN "Compare the independent attempts" hour-02.md
+```
+
+Omit optional links when there is no dependency. Repeat `--link` for uses, extends, reproduces or challenges. A review assignment is not a verification. Only linked CHECK can return confirmed. Other outcomes include candidate, refuted, blocked, known and inconclusive. Record the exact scope, checks and limitations in the evidence. Pin older sources by path and SHA.
+
+Publication takes a short checkout-wide lock, creates a temporary Git index, commits the named files plus generated records, pushes to main and verifies the remote before closing. Keep manual Git operations out of that critical section. No branches or separate worktrees. If delivery fails, inspect the error, fix connectivity and run `python3 -m research recover`. Every publisher first retries a pending delivery. If the remote or checkout diverged, inspect the private delivery journal and reconcile explicitly. Never force push. A search rebuild warning after verified delivery calls for `python3 -B graph/ontology.py build programs`, not another commit.
+
+At launch, hourly and final reviews use a new dated report. Include the pinned revision, scientific decisions by role, strongest claim, contrary evidence, prior art and attribution, replication status, transferred dependencies, remaining gaps, active owners by role and recommendation. Include actual late findings only. Keep immutable source paths and avoid editing another team's summaries. Status snapshots reflect the last publication. Use the local board for live status.
+
+## Shared evidence and articles
+
+After blind freezes, supervisors use `python3 -m research leads RUN` for cross-run candidate matches. Read the linked evidence before relying on it. The programs shard indexes published briefs, assignments, proof files, reports and results from origin/main. It refreshes after publication and can be rebuilt after pulling. The older graph remains searchable separately. Default search includes both local collections when available. Use [the academic index](../graph/knowledge/README.md) for the wider literature.
+
+```sh
+python3 -B graph/ontology.py search "representation conversion" --source programs
+python3 -B graph/ontology.py search "representation conversion" --source all --semantic
+python3 -B graph/ontology.py scholar find "representation conversion"
+python3 -m research request RUN pdf arxiv:1907.03741
+python3 -m research request RUN openalex doi:10.1000/example
+python3 -m research requests
+python3 -m research drain --limit 5
+```
+
+Only request actual public identifiers. Use pdf for indexed arXiv papers or openalex and s2 for references and citations. Any team can drain the shared queue. Drain serializes updates, coalesces identical jobs and attributes all requesters. It stops on throttling. Inspect failures and request again with `--refresh` to retry or update a completed item. Queries stay available on the last complete snapshots. A missing search match cannot establish novelty.
+
+Run the isolated suite with `python3 -Bm unittest discover -s research -t .`. Tests use simulated sessions and temporary local Git remotes.
