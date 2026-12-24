@@ -6,6 +6,8 @@
 
 Spend one eight-hour window testing this question against a published circuit problem, an independent measurement problem and a collective model. Keep the Glasser draft as it stands. The original class program remains inactive. Report changes to representation size separately from simulation time, learning cost and information cost.
 
+Use the [program register](../../OBLIGATIONS.md) for every handback. Name the precise claim, premises, evidence and outstanding implication. For a chain of conversions follow the [same-witness test](../../STRATEGY.md#comparing-conversions) on one instance throughout. Report separately the costs of changing the witness, composing errors and computing the conversion. A local fit at every step does not certify the chain.
+
 ## What the search changed
 
 Start with the [23 December comparison](../../../../metrics/2026-12-23-literature.md) and [citation ledger](../../../../.tasks/consistent-representations/screen.tsv). The [full-text additions](../../../../.tasks/consistent-representations/documents.tsv) list the 39 newly indexed documents by URL, digest and page count. The screen found no matching solution to Question 1. Confirm recent changes before relying on that assessment. Credit the fixed-tensor construction and deterministic power rules to the cited authors. Preserve the distinction between exact conversion and inference on a given model. Use the [pinned implementation examples](../../../../graph/knowledge/artifacts.jsonl) to test conventions.
@@ -62,6 +64,8 @@ For $n$ sites, $d$ balanced cells in the lower-bound range and tolerance $`\vare
 | After the report is fixed | Both acquisition and encoding are blind. The argument claims logarithmic storage in $n$ at fixed admissible $d$ and fixed tolerance, compared with constant storage when known at encoding. |
 
 CHECK should challenge the independence of physical blocks **before** revealing permutations, the conditional information inequality, balanced padding, interference between bit columns and the positive report construction. Verify exposure and storage separately. MIX should use calibrated direct observations as a control, compare exposure with storage unrestricted first, then state any simultaneous guarantee. A storage saving alone leaves the acquisition question open. For an application, name an external observation protocol and prove what changes under its actual assumptions.
+
+MIX should run the [observation loss comparison](observation-loss.md) on the same inputs, distinguishing acquisition, representation, computation and timing. Use posterior disagreement on all unions to test the actual tolerance. Treat Bayes squared error as a diagnostic. Preserve the worst-case guarantee and keep CHECK independent of this analysis until its first test is frozen.
 
 ## Clock and decisions
 
