@@ -1,3 +1,11 @@
+// Wrapped navigation changes height with the viewport and browser zoom.
+const atlasNav=document.querySelector('body>nav[aria-label="Atlas navigation"]');
+function measureNavigation(){
+ document.documentElement.style.setProperty('--atlas-nav-height',atlasNav.offsetHeight+'px');
+}
+measureNavigation();
+new ResizeObserver(measureNavigation).observe(atlasNav);
+
 // The program selection belongs only to the two graph views. The full ledger
 // remains available to archive searches, bookmarks and cross-program citations.
 const programsById=new Map(library.programs.map(p=>[p.id,p]));

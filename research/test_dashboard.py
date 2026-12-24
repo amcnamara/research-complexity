@@ -20,7 +20,16 @@ class Portfolio(Fixture):
             .decode()
         )
         with path.open("rb") as source:
-            nav = next(line for line in source if line.startswith(b"<nav"))
+            head = bytearray()
+            for line in source:
+                if line.startswith(b"<nav"):
+                    nav = line
+                    break
+                head.extend(line)
+            else:
+                self.fail("missing atlas navigation")
+        self.assertIn(b"scroll-padding-top:calc(var(--atlas-nav-height", head)
+        self.assertIn(b'nav[aria-label="Atlas navigation"]{position:sticky;top:0', head)
         self.assertIn(b'href="#tree"', nav)
         self.assertNotIn(b'href="#sensor"', nav)
         self.assertIn("one/same", content)
@@ -47,6 +56,7 @@ class Portfolio(Fixture):
         self.assertIn("function proofPathsUI()", page)
         self.assertIn('id="research-program"', page)
         self.assertIn("graphObserver.observe(graph)", page)
+        self.assertIn("new ResizeObserver(measureNavigation).observe(atlasNav)", page)
         self.assertIn("All programs", page)
         self.assertIn("Planned sprint", page)
         self.assertIn("Earlier research", page)

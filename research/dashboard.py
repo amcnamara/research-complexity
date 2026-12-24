@@ -195,7 +195,12 @@ def render(root, target, *, repo=None, live=None):
     header = replace_once(
         header,
         "</style>\n<nav",
-        """.program-pick{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-weight:600}
+        """html{scroll-padding-top:calc(var(--atlas-nav-height,0px) + 12px)}
+body>nav[aria-label="Atlas navigation"]{position:sticky;top:0;z-index:20}
+@media(max-width:720px){
+ body>nav[aria-label="Atlas navigation"]{padding:8px 12px;gap:5px 14px;font-size:14px}
+}
+.program-pick{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-weight:600}
 .program-pick select{max-width:100%;font-weight:400}
 .program-tools,.program-tabs{flex-wrap:wrap}
 .program-set{margin:24px 0 36px}
