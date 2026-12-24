@@ -84,7 +84,6 @@ def collect(root, live=None):
                 )
                 for t in snapshot["tickets"]:
                     t["basis"] = spec.get("starting_points", {}).get(t["family"], {})
-                    t["obligation"] = spec.get("obligations", {}).get(t["family"])
                     source = base / "results" / (t["id"] + ".json")
                     if key and t["state"] == "done" and source.is_file():
                         result = read(source)
@@ -96,6 +95,14 @@ def collect(root, live=None):
                     t["edges"] = list(t.get("links", []))
                     if t.get("verifies"):
                         t["edges"].append(f"reviews={key}/{t['verifies']}")
+                by_id = {t["id"]: t for t in snapshot["tickets"]}
+                for t in snapshot["tickets"]:
+                    t.setdefault(
+                        "obligation",
+                        register.default_obligation(
+                            spec.get("obligations", {}), t, by_id
+                        ),
+                    )
                 runs.append(snapshot)
     return {"programs": programs, "runs": runs}
 

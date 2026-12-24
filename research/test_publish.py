@@ -209,3 +209,67 @@ class Publication(Fixture):
         for bad in ("all", "missing"):
             with self.assertRaises(ValueError):
                 register.parse("one", text.replace("| — |", f"| {bad} |"))
+
+    def test_rotating_historical_review(self):
+        from . import dashboard, reviews
+
+        brief = board.plan(self.root, "one", "test")
+        source = str((brief / "SPRINT.md").relative_to(self.root))
+        spec = brief / "sprint.json"
+        board.save(
+            spec,
+            {
+                **board.read(spec),
+                "obligations": {"A": "robust", "CHECK": "partition"},
+                "review_sources": {"A": [source]},
+            },
+        )
+        (brief.parents[1] / "OBLIGATIONS.md").write_text(
+            "| ID | Question | Standing | Inputs | Scope | Remaining test | Evidence |\n"
+            "|---|---|---|---|---|---|---|\n"
+            "| partition | Which partition? | Open | — | TV | Cost | [Note](STATE.md) |\n"
+            "| robust | All trees? | Open | — | Fixed width | Growth | [Note](STATE.md) |\n"
+        )
+        self.op(
+            "one",
+            "onelead",
+            "add",
+            "followup",
+            "--family",
+            "CHECK",
+            "--seen",
+            "1",
+            "--question",
+            "All trees?",
+            "--test",
+            "adverse",
+            "--verifies",
+            "same",
+        )
+        self.op("one", "onecheck", "claim", "followup")
+        args = (self.root, "one", "onecheck", "followup", 1)
+        reviews.checkpoint(*args, "freeze", exposure="none", test="redesign")
+        reviews.checkpoint(
+            *args, "pin", revision=self.git("rev-parse", "HEAD"), source=source
+        )
+        data = dashboard.collect(self.root, {"one": board.status(self.root, "one")})
+        self.assertEqual(data["runs"][0]["tickets"][1]["obligation"], "robust")
+        path = self.path("one") / "tickets/followup"
+        path.mkdir()
+        (path / "review.md").write_text("one condition remains")
+        publish.publish(
+            self.root,
+            "one",
+            "onecheck",
+            "Scoped result",
+            key="followup",
+            epoch=1,
+            finish=True,
+            outcome="conditional",
+            files=["review.md"],
+            premises="fixed width",
+            gap="growing width",
+        )
+        record = board.read(self.path("one") / "results/followup.json")
+        self.assertEqual(record["obligation"], "robust")
+        self.assertEqual(list(record["review"]["pin"]["files"]), [source])

@@ -275,7 +275,15 @@ def publish(
                     )
                     brief = directory.parents[1]
                     defaults = board.read(brief / "sprint.json").get("obligations", {})
-                    obligation = obligation or defaults.get(item["family"])
+                    by_id = {t["id"]: t for t in data["tickets"]}
+                    if item["verifies"]:
+                        parent = item["verifies"]
+                        path = directory / "results" / (parent + ".json")
+                        if by_id[parent]["state"] == "done" and path.is_file():
+                            by_id[parent] = board.read(path)
+                    obligation = obligation or register.default_obligation(
+                        defaults, item, by_id
+                    )
                     rows = register.load(brief.parents[1])
                     if rows or obligation:
                         if obligation not in rows:

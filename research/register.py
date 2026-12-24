@@ -51,6 +51,15 @@ def load(directory):
     return parse(directory.name, path.read_text()) if path.exists() else {}
 
 
+def default_obligation(defaults, ticket, by_id):
+    """A rotating review follows the assigned parent, even before publication."""
+    own = defaults.get(ticket["family"])
+    parent = by_id.get(ticket.get("verifies"))
+    if parent:
+        return parent.get("obligation") or defaults.get(parent["family"], own)
+    return own
+
+
 def review_status(record, digest):
     """A changed file warrants reassessment. Retain the original verdict."""
     pin = record.get("review", {}).get("pin")

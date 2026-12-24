@@ -45,6 +45,17 @@ These are proposed responsibilities. Board families identify seats. Use fresh ID
 | 7 · CHECK | Does the hidden-partition argument hold? | Independently reconstruct the late-disclosure bounds below. Link to MIX's opening ticket and pin the supervisor proof separately. Record prior exposure and a falsification test before reading the derivation. Then challenge the branching-tree argument if still consequential and admissions permit. |
 | 8 · SYNTH | Which claims survive comparison with external results? | Check new citations, corrections and target conventions since the screen. Send material changes to TIMING and COINS. Then test a named sketching or measurement problem against MIX's observation model. Record the recipient's decision. Keep literature findings separate from CHECK's verdict. |
 
+### Independent review handoff
+
+The supervisor gives CHECK only the mathematical statement before the [first test is frozen](../../../../research/README.md#independent-review). After freeze, supply the matching source and revision below. Use a separate ticket, freeze and pin for each review. The parent identifies the receiving investigation. The verdict covers the pinned source alone.
+
+| Review | Parent | Obligation | Historical source | Full commit on main |
+|---|---|---|---|---|
+| Opening replication | MIX | partition | [Late disclosure](../../../../metrics/information-dec20b/j20-supervisor-report-check.md) | `ec3e5c735b2a3507d1492bb5439ccd2f860403d2` |
+| Follow-up if justified before cutoff | RANK | robust | [Branching trees](../../../../metrics/2026-12-23-tree-comparison.md) | `c662bba31cd8ee07de7cf95ef6b61984d015932c` |
+
+Use `pin` with `--source` for these historical comparisons. Check for later corrections. If the target changes, state the new claim and revision explicitly. At each review distinguish an accepted premise from its application to the larger question. Use the [decision report](../../../../research/REPORT.md) at closeout.
+
 ### A concrete consistency test
 
 For a trial representation let $v(x)$ collect its real amplitudes, with $`\lVert v(x)\rVert^2=P(x)`$. Across a split $A,B$, make the matrix with row $a$ and column $(b,j)$ equal to $`v_j(a,b)`$. On a single split a nonnegative factorization $`P(a,b)=\sum_j u_j(a)w_j(b)`$ gives a witness $`v_j(a,b)=\sqrt{u_j(a)w_j(b)}`$ with rank at most the number of terms, since each column is a multiple of one vector.
