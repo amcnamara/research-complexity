@@ -2,7 +2,7 @@
 
 > Develop a general mathematical theory of computational representation and information conversion that identifies the structural invariants governing representation, simulation, learning and information costs, establishes quantitative laws for their composition, and predicts the possibilities and limitations of efficient conversion across distinct mathematical settings.
 
-[Programs and sprint dashboard](https://amcnamara.github.io/research-p-vs-np/programs.html) · [Concurrent team workflow](research/README.md) · [Representation complexity and its history](programs/representation-complexity/README.md)
+[Research graph](https://amcnamara.github.io/research-p-vs-np/#tree) · [Proof paths](https://amcnamara.github.io/research-p-vs-np/#proof-paths) · [Research archive](https://amcnamara.github.io/research-p-vs-np/#archive) · [Concurrent team workflow](research/README.md) · [Representation complexity and its history](programs/representation-complexity/README.md)
 
 **Next sprint planned, awaiting authorization.** [The complexity of consistent representations](programs/representation-complexity/sprints/consistent-representations/SPRINT.md) asks whether every efficient monotone structured probabilistic circuit has an efficient exact representation as a sum of compatible squares. The plan reserves eight hours, with new tickets ending at hour six. No research window is active.
 

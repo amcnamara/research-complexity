@@ -142,7 +142,8 @@ function archiveIndex(decisionRows){
  const rows=[];
  const normal=x=>String(x).toLowerCase().replace(/[-‐‑–_]/g,' ');
  function add(title,href,label,status,fields){
-  rows.push({title,href,label,status,text:normal([title,label,status,...fields].join(' '))});
+  const nullResult=status==='failure'||label.startsWith('Inconclusive')?'null results':'';
+  rows.push({title,href,label,status,text:normal([title,label,status,nullResult,...fields].join(' '))});
  }
  const returned=workRows.filter(t=>t.state==='done'||t.outcome||t.state==='parked');
  for(const t of returned.sort((a,b)=>(b.published||'').localeCompare(a.published||''))){
@@ -161,6 +162,9 @@ function archiveIndex(decisionRows){
  }
  for(const r of library.runs)for(const path of r.reports){
   add(path.split('/').pop(),fileUrl(path),'Sprint report · '+r.run,'record',[path,r.title]);
+ }
+ for(const [path,title] of library.reports){
+  if(!archiveNav.reports[path])add(title,fileUrl(path),'Research note','record',[path]);
  }
  for(const [path,report] of Object.entries(archiveNav.reports)){
   add(report.title,reportUrl(path),'Research report','record',[report.topic,path,report.date]);
@@ -212,3 +216,4 @@ function connectionsHome(){
  '</div></div></div>';
  wirePicker();
  /* SVG renderer */
+}

@@ -1,4 +1,4 @@
-"""Render an offline portfolio from public snapshots or a local view of live boards."""
+"""Build the program-aware research atlas from the preserved historical graph."""
 
 import argparse
 import csv
@@ -131,16 +131,21 @@ def atlas_script(script, data):
         "Search '+meta.entries.length+' historical cases by keyword, research direction, or outcome.",
         "Search '+meta.entries.length+' historical cases by keyword.",
     )
-    for label in ("Research direction", "Outcome"):
+    for label, control, collection, default in (
+        ("Research direction", "case-family", "directions", "All directions"),
+        ("Outcome", "kind", "Object.entries(names)", "All outcomes"),
+    ):
         script = replace_once(
-            script, "<label>" + label + "<select", "<label hidden>" + label + "<select"
+            script,
+            f"""<label>{label}<select id="{control}"><option value="">{default}</option>'+options({collection})+'</select></label>""",
+            f'<input type="hidden" id="{control}">',
         )
     script = replace_once(script, "function programHeader(view){", "/* atlas start */")
     before, rest = script.split("/* atlas start */")
     draw = " const graph=$('links-graph'),svg=graph.querySelector('svg');"
     if rest.count(draw) != 1:
         raise ValueError("Missing historical graph renderer")
-    renderer = rest[rest.index(draw) :]
+    renderer, tail = rest[rest.index(draw) :].split("\n}\n\nfunction sensorHome(){")
     renderer = replace_once(
         renderer, "filter(key=>activeDirections.has(key))", "filter(key=>hubs.has(key))"
     )
@@ -154,12 +159,21 @@ def atlas_script(script, data):
         + payload
         + ";\n"
         + replace_once(extension, "/* SVG renderer */", renderer)
+        + "\nfunction sensorHome(){"
+        + tail
     )
 
 
 def render(root, target, *, repo=None, live=None):
     data = collect(root, live)
     data["catalogue"] = catalogue(root)
+    # Some handbacks and null results arrived after the last catalogue freeze.
+    data["reports"] = []
+    for path in sorted((root / "metrics").rglob("*.md")):
+        with path.open(encoding="utf-8") as source:
+            first = next((line.strip() for line in source if line.strip()), "")
+        title = first.lstrip("# ").strip() if first.startswith("#") else path.stem
+        data["reports"].append([str(path.relative_to(root)), title])
     data["prefix"] = (
         repo.rstrip("/") if repo else os.path.relpath(root, target.parent)
     ) + "/"

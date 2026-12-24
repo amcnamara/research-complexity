@@ -2,7 +2,9 @@
 
 Every team works in the primary checkout on `main`. A program owns a scientific question and its history. A sprint is a reusable brief. A run is one authorized execution with a globally unique slug, roster and clock. Multiple programs, sprints and runs of the same brief can coexist. Never choose a run by recency.
 
-Use `python3 -m research dashboard` for a local snapshot of current boards and published results in `.research-cache/programs.html`. The [hosted dashboard](https://amcnamara.github.io/research-p-vs-np/programs.html) uses published snapshots only. Its report and proof links are pinned to the deployed commit. The original graph remains at the site root.
+The [research graph](https://amcnamara.github.io/research-p-vs-np/#tree) opens on all programs. The program selector applies to Investigations and Linked results. The [proof paths](https://amcnamara.github.io/research-p-vs-np/#proof-paths) retain their historical scope. The [research archive](https://amcnamara.github.io/research-p-vs-np/#archive) always spans all programs, including null results and unverified returns. Search by question, result, ticket ID, outcome or evidence path.
+
+Use `python3 -m research dashboard` for a local copy in `.research-cache/programs.html`. Pages builds the same atlas from published snapshots, preserving the original evidence viewer and bookmarks. Run reports and result links point to the deployed revision. Optional `groups`, `directions` and `starting_points` in a sprint brief's JSON supply graph headings and links to earlier work. The representation program owns the historical information graph.
 
 ## Prepare a sprint
 

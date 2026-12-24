@@ -4,6 +4,9 @@ from .test_board import Fixture
 
 class Portfolio(Fixture):
     def test_scope_and_privacy(self):
+        metrics = self.root / "metrics"
+        metrics.mkdir()
+        (metrics / "late.md").write_text("# Late null result\n")
         self.issue("one")
         self.op("one", "onea", "claim", "same")
         self.op("one", "onea", "checkpoint", "same", "1", "private-notes")
@@ -41,3 +44,5 @@ class Portfolio(Fixture):
         self.assertIn('id="research-program"', page)
         self.assertIn("graphObserver.observe(graph)", page)
         self.assertIn("All programs", page)
+        self.assertIn("Late null result", page)
+        self.assertEqual(page.count("<select"), 1)
