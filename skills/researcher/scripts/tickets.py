@@ -81,7 +81,7 @@ def nonempty(value):
     return value.strip()
 
 
-def arguments():
+def arguments(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", default=".", help="project checkout or linked Git worktree (default: current directory)")
     parser.add_argument("--owner", default=os.getenv("RESEARCHER_ID") or os.getenv("CODEX_THREAD_ID"))
@@ -124,7 +124,7 @@ def arguments():
         command.add_argument("id")
         command.add_argument("epoch", type=int, help="claim generation returned to this worker")
         command.add_argument("note", type=nonempty, help="result, evidence location, and next step or disposition")
-    return parser.parse_args()
+    return parser.parse_args(argv)
 
 
 def board_path(repo):
@@ -256,7 +256,7 @@ def recovery(db, owner, now):
     return current
 
 
-def run(db, args, now):
+def run(db, args, now, families=PROGRAM_FAMILIES):
     action = args.action
     focus = limit(db)
     if action in ("supervise", "resolve", "add", "claim", "release") and not focus:
@@ -372,8 +372,8 @@ def run(db, args, now):
         return result
     if action == "add":
         if not focus and current.get("program"):
-            if args.family not in PROGRAM_FAMILIES:
-                raise ValueError("use one program family: " + ", ".join(PROGRAM_FAMILIES))
+            if args.family not in families:
+                raise ValueError("use one program family: " + ", ".join(families))
             if (args.family == "CHECK") != bool(args.verifies):
                 raise ValueError("only CHECK takes a required --verifies parent")
             if db.execute("SELECT 1 FROM tickets WHERE state IN ('active','open') AND question=?",

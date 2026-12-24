@@ -1,0 +1,255 @@
+"""One private SQLite board per authorized run, using the existing ticket protocol."""
+
+import fcntl
+import json
+import os
+import re
+import sqlite3
+import time
+from contextlib import closing, contextmanager
+
+from skills.researcher.scripts import tickets
+
+
+def slug(value):
+    if not re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", value):
+        raise ValueError("expected lowercase hyphenated identifier")
+    return value
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    tmp.replace(path)
+
+
+@contextmanager
+def locked(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        yield
+
+
+def state(root):
+    return root / ".tasks/research/runs"
+
+
+def plan(root, program, sprint):
+    return root / "programs" / slug(program) / "sprints" / slug(sprint)
+
+
+def output(root, config):
+    return (
+        plan(root, config["program"], config["sprint"]) / "runs" / slug(config["run"])
+    )
+
+
+def runs(root):
+    return sorted(
+        p.stem for p in state(root).glob("*.sqlite3") if not p.name.startswith(".")
+    )
+
+
+@contextmanager
+def board(root, run, write=False):
+    path = state(root) / (slug(run) + ".sqlite3")
+    if not path.is_file():
+        raise ValueError(f"unknown run {run}")
+    uri = path.resolve().as_uri() + ("?mode=rw" if write else "?mode=ro")
+    with closing(sqlite3.connect(uri, uri=True, timeout=120)) as db, db:
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA foreign_keys=ON")
+        db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+        config = json.loads(db.execute("SELECT config FROM manifest").fetchone()[0])
+        if config["run"] != run:
+            raise ValueError("board name mismatch")
+        yield db, config
+
+
+def phase(db, config, now):
+    if db.execute("SELECT stopped FROM manifest").fetchone()[0] is not None:
+        return "stopped"
+    if now >= config["review"]:
+        return "ended"
+    return "draining" if now >= config["cutoff"] else "accepting"
+
+
+def snapshot(db, config, now):
+    status = phase(db, config, now)
+    result = {k: config[k] for k in ("program", "sprint", "run", "roles")}
+    result.update({k: tickets.utc(config[k]) for k in ("start", "cutoff", "review")})
+    rows = []
+    for item in db.execute("SELECT * FROM tickets ORDER BY rowid"):
+        row = tickets.report(item, now)
+        row.pop("owner")
+        row.pop("handoff")
+        if status != "accepting" and row["state"] == "open":
+            row["state"] = "parked"
+        rows.append(row)
+    return dict(
+        result,
+        status=status,
+        as_of=tickets.utc(now),
+        catalog_revision=len(rows),
+        tickets=rows,
+    )
+
+
+def status(root, run, now=None):
+    with board(root, run) as (db, config):
+        return snapshot(db, config, int(time.time()) if now is None else now)
+
+
+def launch(root, program, sprint, run, roster, now=None):
+    directory = plan(root, program, sprint)
+    slug(run)
+    spec = read(directory / "sprint.json")
+    read(root / "programs" / program / "program.json")
+    if not (directory / "SPRINT.md").is_file():
+        raise ValueError("missing sprint brief")
+    roles = spec["roles"]
+    if (
+        not roles
+        or len(set(roles)) != len(roles)
+        or "supervisor" in roles
+        or not all(re.fullmatch("[A-Z][A-Z0-9_]*", x) for x in roles)
+    ):
+        raise ValueError("invalid roles")
+    if (
+        set(roster) != {"supervisor", *roles}
+        or len(set(roster.values())) != len(roster)
+        or not all(re.fullmatch("[a-zA-Z0-9_-]+", v) for v in roster.values())
+    ):
+        raise ValueError(
+            "supply a distinct session ID for the supervisor and every role"
+        )
+    hours, review = spec["admission_hours"], spec["review_hours"]
+    if type(hours) is not int or type(review) is not int or not 0 < hours < review:
+        raise ValueError(
+            "expected positive integer hours with admissions before review"
+        )
+    with locked(state(root) / "registry.lock"):
+        start = int(time.time()) if now is None else now
+        config = {
+            "program": program,
+            "sprint": sprint,
+            "run": run,
+            "roles": roles,
+            "roster": roster,
+            "start": start,
+            "cutoff": start + hours * 3600,
+            "review": start + review * 3600,
+        }
+        if run in runs(root) or any(
+            (root / "programs").glob(f"*/sprints/*/runs/{run}")
+        ):
+            raise ValueError("run ID already exists")
+        for other in runs(root):
+            with board(root, other) as (db, previous):
+                busy = phase(db, previous, start) in ("accepting", "draining")
+                owners = (
+                    set(previous["roster"].values())
+                    if busy
+                    else {
+                        row[0]
+                        for row in db.execute(
+                            "SELECT owner FROM tickets WHERE state='active'"
+                        )
+                    }
+                )
+                if owners.intersection(roster.values()):
+                    raise ValueError(f"session already assigned in {other}")
+        temp = state(root) / f".{run}.tmp"
+        temp.unlink(missing_ok=True)
+        with closing(sqlite3.connect(temp)) as db, db:
+            db.row_factory = sqlite3.Row
+            db.executescript(
+                tickets.SCHEMA
+                + """
+                CREATE TABLE manifest(config TEXT NOT NULL, stopped INTEGER, reason TEXT);
+                CREATE TABLE slots(slot INTEGER PRIMARY KEY, token TEXT, state TEXT, at INTEGER, detail TEXT);
+            """
+            )
+            db.execute("INSERT INTO manifest(config) VALUES (?)", (json.dumps(config),))
+            args = tickets.arguments(
+                [
+                    "--owner",
+                    roster["supervisor"],
+                    "start-window",
+                    run,
+                    "--program",
+                    "--fixed-cutoff",
+                    "--hours",
+                    str(hours),
+                ]
+            )
+            tickets.run(db, args, start)
+        temp.replace(state(root) / f"{run}.sqlite3")
+    return status(root, run, start)
+
+
+def supervisor(config, owner):
+    if config["roster"]["supervisor"] != owner:
+        raise ValueError("wrong supervisor for this run")
+
+
+def stop(root, run, owner, reason):
+    with board(root, run, True) as (db, config):
+        supervisor(config, owner)
+        now = int(time.time())
+        db.execute(
+            "UPDATE manifest SET stopped=?,reason=? WHERE stopped IS NULL",
+            (now, reason),
+        )
+        return snapshot(db, config, now)
+
+
+def operate(root, run, owner, argv, now=None):
+    if not argv or argv[0] not in {
+        "list",
+        "show",
+        "resume",
+        "add",
+        "claim",
+        "checkpoint",
+        "release",
+    }:
+        raise ValueError(
+            "use list, show, resume, add, claim, checkpoint or release. Use finish to publish and close."
+        )
+    args = tickets.arguments(argv)
+    args.owner = owner
+    write = args.action not in ("list", "show", "resume")
+    with board(root, run, write) as (db, config):
+        now = int(time.time()) if now is None else now
+        accepting = phase(db, config, now) == "accepting"
+        if write and not owner:
+            raise ValueError("session ID required")
+        if args.action == "add":
+            supervisor(config, owner)
+            if not accepting:
+                raise ValueError("admissions closed")
+        elif write:
+            item = tickets.ticket(db, args.id)
+            if config["roster"][item["family"]] != owner:
+                raise ValueError("wrong assigned session")
+            if (
+                args.action == "claim"
+                and not accepting
+                and (item["state"] != "active" or item["owner"] != owner)
+            ):
+                raise ValueError("admissions closed, existing owners only")
+        result = tickets.run(db, args, now, config["roles"])
+        if not accepting:
+            for row in result.get("tickets", [result]):
+                if row.get("state") == "open":
+                    row["state"] = "parked"
+            if args.action == "release":
+                db.execute("UPDATE tickets SET state='parked' WHERE id=?", (args.id,))
+        return dict(result, run=run, program=config["program"], sprint=config["sprint"])
