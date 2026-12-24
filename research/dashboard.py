@@ -189,7 +189,7 @@ def render(root, target, *, repo=None, live=None):
         start.decode().replace(
             "The computational value of information · Research atlas", "Research atlas"
         ),
-        '<a href="#tree">Research tree</a>',
+        '<a href="#tree">Research tree</a><a href="#sensor">Sensor example</a>',
         '<a href="#tree">Research graph</a><a href="#proof-paths">Proof paths</a>',
     )
     header = replace_once(
@@ -199,7 +199,9 @@ def render(root, target, *, repo=None, live=None):
 .program-pick select{max-width:100%;font-weight:400}
 .program-tools,.program-tabs{flex-wrap:wrap}
 .program-set{margin:24px 0 36px}
-.program-set>h2{font-size:23px;margin-bottom:4px}
+.program-context{font-size:14px;color:#476462;margin-bottom:4px}
+.program-context span{color:#799792;margin:0 6px}
+.program-set>h2{font-size:23px;margin:0 0 4px}
 .program-set .program-columns{margin-top:14px}
 .program-set .map-node,.graph-hub,.work-item{overflow-wrap:anywhere}
 #treehits .map-nodes{max-width:none;margin-bottom:18px}

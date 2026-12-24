@@ -63,12 +63,12 @@ function graphSets(){
   const runs=library.runs.filter(r=>r.program===p.id);
   for(const r of runs){
    const reports=r.reports.map(path=>link(path.split('/').pop(),fileUrl(path)));
-   const timing=r.run?r.run+' · '+r.status+' · '+r.as_of:'Planned · '+r.hours[1]+' hours · '+r.hours[0]+' hours for new tickets';
-   result.push({program:p,title:r.title,run:r,groups:groupsByRun.get(r),
+   const timing=r.run?r.run+' · '+r.status+' · '+r.as_of:r.hours[1]+' hours · '+r.hours[0]+' hours for new tickets';
+   result.push({program:p,title:r.title,kind:r.run?'Sprint run':'Planned sprint',run:r,groups:groupsByRun.get(r),
      notes:[esc(timing),link('Sprint brief',fileUrl(r.brief)),...reports].join(' · ')});
   }
   if(p.historical_graph){
-   result.push({program:p,title:'The computational value of information',history:true,
+   result.push({program:p,title:'The computational value of information',kind:'Earlier research',
     notes:link('Evidence log',fileUrl('metrics/information-dec20b/README.md'))+' · '+link('Evidence through '+latestRev(),gitUrl(treeModel.through)),
     groups:portfolio().map(g=>({title:g.title,branches:g.branches.map(b=>({...b,
      href:directionHref(b.key),title:programObjectives[b.key]?.[0]||b.root.title,
@@ -106,8 +106,9 @@ function researchTree(){
    [...b.sources,...recent].map(e=>'<li>'+graphNode(e)+'</li>').join('')+'</ul></section>';
  }
  area.innerHTML='<div class="portfolio">'+graphHeader('tree')+graphSets().map(s=>
-  '<section class="program-set"><h2>'+esc(s.title)+'</h2><p class="sub">'+link(s.program.title,fileUrl('programs/'+s.program.id+'/README.md'))+
-  ' · '+s.notes+'</p><div class="program-columns">'+s.groups.map(({title,branches},i)=>
+  '<section class="program-set"><div class="program-context">Program · '+link(s.program.title,fileUrl('programs/'+s.program.id+'/README.md'))+
+  '<span aria-hidden="true"> / </span><strong>'+esc(s.kind)+'</strong></div>'+
+  '<h2>'+esc(s.title)+'</h2><p class="sub">'+s.notes+'</p><div class="program-columns">'+s.groups.map(({title,branches},i)=>
   '<section><h2><span>'+String(i+1).padStart(2,'0')+'</span>'+esc(title)+'</h2>'+
   branches.map(branch).join('')+'</section>').join('')+'</div></section>').join('')+'</div>';
  wirePicker();
@@ -150,6 +151,8 @@ function archiveIndex(decisionRows){
   add(labelOf(t),workHref(t),statusOf(t)+' · '+t.scope.run+' · '+t.family,outcomeStyles[t.outcome]||'park',
    [t.key,t.question,t.summary,t.test,t.outcome,t.prior,t.significance,t.subjects,t.evidence,t.edges,t.scope.program,t.scope.title]);
  }
+ add('What does it cost to learn the question later?','#sensor','Interactive sensor example','record',
+  ['four reports','one sixth','finite decision comparison']);
  for(const e of [...decisionRows].reverse()){
   add(e.title,'#decision/'+e.id,recordLabel(e),e.status,[e.id,e.reason,e.evidence,e.relates]);
  }
@@ -201,7 +204,7 @@ function archiveIndex(decisionRows){
 let graphObserver;
 function connectionsHome(){
  const sets=graphSets();
- const branches=sets.flatMap(s=>s.groups.flatMap(g=>g.branches.map(b=>({...b,program:s.program}))));
+ const branches=sets.flatMap(s=>s.groups.flatMap(g=>g.branches.map(b=>({...b,program:s.program,kind:s.kind}))));
  const hubs=new Set(branches.map(b=>b.key));
  const sources=[...new Map(branches.flatMap(b=>b.sources.map(x=>[x.id,x]))).values()];
  const nodes=[sources,branches,branches.flatMap(b=>b.rows.slice(-3))];
@@ -212,7 +215,7 @@ function connectionsHome(){
  '<div class="graph-window" tabindex="0" aria-label="Linked results, scroll horizontally on small screens"><div id="links-graph"><svg aria-hidden="true"></svg>'+
  nodes.map((col,i)=>'<section><h2>'+labels[i]+'</h2><div>'+col.map(e=>i===1?
  '<a class="graph-hub" data-node="'+esc(e.key)+'" href="'+esc(e.href)+'">'+
- (e.run?'<small>'+esc(e.run.run||e.program.title)+'</small><br>':'')+esc(e.title)+'</a>':graphNode(e)).join('')+'</div></section>').join('')+
+ '<small>'+esc(e.program.title)+' · '+esc(e.run?.run||e.kind)+'</small><br>'+esc(e.title)+'</a>':graphNode(e)).join('')+'</div></section>').join('')+
  '</div></div></div>';
  wirePicker();
  /* SVG renderer */

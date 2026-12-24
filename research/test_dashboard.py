@@ -19,6 +19,10 @@ class Portfolio(Fixture):
             .split(b";\n", 1)[0]
             .decode()
         )
+        with path.open("rb") as source:
+            nav = next(line for line in source if line.startswith(b"<nav"))
+        self.assertIn(b'href="#tree"', nav)
+        self.assertNotIn(b'href="#sensor"', nav)
         self.assertIn("one/same", content)
         self.assertNotIn("onelead", content)
         self.assertNotIn("private-notes", content)
@@ -44,5 +48,9 @@ class Portfolio(Fixture):
         self.assertIn('id="research-program"', page)
         self.assertIn("graphObserver.observe(graph)", page)
         self.assertIn("All programs", page)
+        self.assertIn("Planned sprint", page)
+        self.assertIn("Earlier research", page)
+        self.assertIn("Interactive sensor example", page)
+        self.assertIn("sensorHome()", page)
         self.assertIn("Late null result", page)
         self.assertEqual(page.count("<select"), 1)
