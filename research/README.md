@@ -79,9 +79,10 @@ At launch, hourly and final reviews use a new dated report following the [decisi
 
 ## Shared evidence and articles
 
-After blind freezes, supervisors use `python3 -m research leads RUN` for cross-run candidate matches. Read the linked evidence before relying on it. The programs shard indexes published briefs, assignments, proof files, reports and results from origin/main. It refreshes after publication and can be rebuilt after pulling. The older graph remains searchable separately. Default search includes both local collections when available. Use [the academic index](../graph/knowledge/README.md) for the wider literature.
+After blind freezes, supervisors use `python3 -m research leads RUN` for cross-run candidate matches. Read the linked evidence before relying on it. The programs shard indexes published briefs, proof obligations, compact program notes, assignments, proof files, reports and results from origin/main. Proposed dependencies use `needs_input`. A ticket `addresses` its obligation. Neither edge is proof of completion. Rebuild the shard after corrections to reviewed sources, including historical metrics. Changed or missing source files mark a pinned review stale until reassessed. It refreshes after publication and can be rebuilt after pulling. The older graph remains searchable separately. Default search includes both local collections when available. Use [the academic index](../graph/knowledge/README.md) for the wider literature.
 
 ```sh
+python3 -B graph/ontology.py search "common tree" --kind obligation --source programs
 python3 -B graph/ontology.py search "representation conversion" --source programs
 python3 -B graph/ontology.py search "representation conversion" --source all --semantic
 python3 -B graph/ontology.py scholar find "representation conversion"

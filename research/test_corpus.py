@@ -48,6 +48,12 @@ class SharedCorpus(Fixture):
         self.issue("one")
         prefix = "two/sprints/test/runs/two/"
         files = {
+            "two/OBLIGATIONS.md": (
+                "| ID | Question | Standing | Inputs | Scope | Remaining test | Evidence |\n"
+                "|---|---|---|---|---|---|---|\n"
+                "| cut | One cut? | Local | — | Exact | Compose | [Note](STATE.md) |\n"
+                "| all | All cuts? | Open | cut | Fixed tree | Redesign | [Note](STATE.md) |\n"
+            ),
             prefix + "status.json": json.dumps(
                 {
                     "status": "accepting",
@@ -69,7 +75,9 @@ class SharedCorpus(Fixture):
                     "sprint": "test",
                     "run": "two",
                     "id": "same",
-                    "outcome": "candidate",
+                    "outcome": "confirmed",
+                    "obligation": "all",
+                    "review": {"pin": {"files": {"proof.md": "outdated"}}},
                     "evidence": ["proof.md"],
                     "links": ["uses=one/other"],
                 }
@@ -79,6 +87,22 @@ class SharedCorpus(Fixture):
             "programs", self.root / ".research-cache/programs.sqlite"
         ) as graph:
             programs.index(graph, files)
+            self.assertEqual(
+                graph.db.execute(
+                    "SELECT status FROM nodes WHERE id='sprint:two:same'"
+                ).fetchone()[0],
+                "stale",
+            )
+            edges = graph.db.execute(
+                "SELECT rel,dst FROM edges WHERE rel IN ('addresses','needs_input','discharges')"
+            ).fetchall()
+            self.assertEqual(
+                set(map(tuple, edges)),
+                {
+                    ("addresses", "program:two:claim:all"),
+                    ("needs_input", "program:two:claim:cut"),
+                },
+            )
             self.assertEqual(
                 graph.db.execute("SELECT dst FROM edges WHERE rel='uses'").fetchone()[
                     0

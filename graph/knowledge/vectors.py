@@ -92,7 +92,7 @@ def build_vectors(name="local"):
         source = manifest(db)["digest"]
         kinds = ("paper",) if name in ("papers", "doi") else CANDIDATES
         if name == "programs":
-            kinds = ("program", "plan", "run", "assignment", "finding", "evidence")
+            kinds = ("program", "plan", "run", "assignment", "finding", "evidence", "obligation")
         params = ",".join("?" for _ in kinds)
         rows = db.execute(
             f"SELECT n,title,substr(body,1,650) body FROM nodes WHERE kind IN ({params}) ORDER BY n",

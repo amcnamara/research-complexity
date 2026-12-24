@@ -1,17 +1,31 @@
 """A small, replaceable search shard of published research across all programs."""
 
+import hashlib
 import json
+import sys
 from pathlib import PurePosixPath
 
 import result_catalogue as cat
-from knowledge.store import building
+from knowledge.store import ROOT, building
+
+# graph/ontology.py is also run directly from outside the root package.
+sys.path.insert(0, str(ROOT))
+try:
+    from research import register
+finally:
+    sys.path.pop(0)
 
 
-def version():
-    return cat.git("rev-parse", "origin/main:programs").decode().strip()
+def version(revision="origin/main"):
+    # Historical reviews can depend on metric notes outside the programs tree.
+    return (
+        cat.git("rev-parse", revision + ":programs", revision + ":metrics")
+        .decode()
+        .splitlines()
+    )
 
 
-def index(graph, files):
+def index(graph, files, digest=lambda path: None):
     relations = {
         "uses": "uses",
         "extends": "generalizes",
@@ -33,6 +47,40 @@ def index(graph, files):
                 status="charter",
                 history=data.get("history", []),
             )
+        elif len(p) == 2 and p[1] == "OBLIGATIONS.md":
+            prefix = f"program:{p[0]}:claim:"
+            for claim in register.parse(p[0], text).values():
+                key = graph.node(
+                    prefix + claim["id"],
+                    "obligation",
+                    claim["question"],
+                    claim["scope"] + "\nRemaining test: " + claim["gap"],
+                    locator=locator,
+                    status=claim["status"],
+                    program=p[0],
+                    evidence=claim["evidence"],
+                    inputs=claim["inputs"],
+                )
+                graph.link(key, "part_of", "program:" + p[0], locator)
+                for dep in claim["inputs"]:
+                    graph.link(
+                        key, "needs_input", prefix + dep, locator, grade="proposed"
+                    )
+        elif (
+            len(p) in (2, 4)
+            and path.suffix == ".md"
+            and path.name not in ("SPRINT.md", "README.md")
+        ):
+            uid = graph.node(
+                "evidence:" + name,
+                "evidence",
+                path.stem,
+                text,
+                locator=locator,
+                status="program note",
+                program=p[0],
+            )
+            graph.link(uid, "part_of", "program:" + p[0], locator)
         elif len(p) == 4 and p[3] == "sprint.json":
             brief = str(path.with_name("SPRINT.md"))
             uid = graph.node(
@@ -70,13 +118,22 @@ def index(graph, files):
                         [*p[:5], item["family"], *record.get("subjects", [])]
                     ),
                     locator=record["evidence"][0] if result else locator,
-                    status=record.get("outcome", item["state"]),
+                    status=register.review_status(record, digest)
+                    or record.get("outcome", item["state"]),
+                    obligation=record.get("obligation"),
                     run=p[4],
                     family=item["family"],
                     program=p[0],
                     sprint=p[2],
                 )
                 graph.link(key, "part_of", uid, locator)
+                if record.get("obligation"):
+                    graph.link(
+                        key,
+                        "addresses",
+                        f"program:{p[0]}:claim:{record['obligation']}",
+                        locator,
+                    )
                 if item["verifies"]:
                     graph.link(
                         key,
@@ -107,7 +164,9 @@ def index(graph, files):
 
 def build():
     with building("programs") as g:
-        tree = version()
+        revision = cat.git("rev-parse", "origin/main").decode().strip()
+        trees = version(revision)
+        tree = trees[0]
         names = cat.git("ls-tree", "--name-only", "-r", tree).decode().splitlines()
         paths = [
             p
@@ -119,5 +178,11 @@ def build():
             and p.endswith(".json")
         ]
         files = dict(zip(paths, cat.blobs(tree + ":" + p for p in paths), strict=True))
-        g.info["program_tree"] = tree
-        index(g, files)
+        g.info["program_tree"] = trees
+
+        def digest(path):
+            if not cat.git("ls-tree", revision, "--", path):
+                return None
+            return hashlib.sha256(cat.git("show", revision + ":" + path)).hexdigest()
+
+        index(g, files, digest)
