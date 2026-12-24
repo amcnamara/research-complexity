@@ -28,7 +28,7 @@ At your first checkpoint include the lease epoch, checkout, starting revision, p
 
 ## Compare the problem across fields
 
-Record the exact observations and their timing, permissible representation, free and paid randomness, message or component cost, error metric and order of quantifiers. State the family and the scale at which success would matter. Test the simplest adverse case. Search earlier work with `python3.13 -B graph/search_archive.py` and primary papers by operation and aliases. Check theorem numbers, versions, guarantees and missing hypotheses. Give the recipient of any proposed transfer a reproducible test. Preserve literature priority separately from validity.
+Record the exact observations and their timing, permissible representation, free and paid randomness, message or component cost, error metric and order of quantifiers. State the family and the scale at which success would matter. Test the simplest adverse case. After any required review freeze, search the [program records and cumulative history](graph/knowledge/README.md#research-history) by operation and aliases. Check original proofs, later corrections and primary papers. Check theorem numbers, versions, guarantees and missing hypotheses. Give the recipient of any proposed transfer a reproducible test. Preserve literature priority separately from validity.
 
 For CHECK name the linked parent, prior exposure and a distinct falsification method. For SYNTH record the other owner's planned test before the transfer, and their decision afterward. Neither role should silently become another coauthor of the same argument.
 

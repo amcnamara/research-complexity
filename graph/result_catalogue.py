@@ -55,6 +55,9 @@ INFORMATION_DIRS = frozenset(map(PurePosixPath, ("metrics/information-dec20", "m
 def section(path):
     p = PurePosixPath(path)
     area = p.parts[0]
+    # The current workflow shares a directory name with historical manuscripts.
+    if p.as_posix() in {"research/README.md", "research/REPORT.md"}:
+        return None
     if p.parent in INFORMATION_DIRS or p.parent == PurePosixPath("metrics/decision-comparison") or path in {
         "metrics/2026-12-20-report-communication.md", "metrics/2026-12-20-dependent-triples.md"
     }:

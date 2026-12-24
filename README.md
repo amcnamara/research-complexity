@@ -1,4 +1,4 @@
-# The computational value of information
+# Representation complexity
 
 > Develop a general mathematical theory of computational representation and information conversion that identifies the structural invariants governing representation, simulation, learning and information costs, establishes quantitative laws for their composition, and predicts the possibilities and limitations of efficient conversion across distinct mathematical settings.
 
@@ -7,6 +7,10 @@
 **Next sprint planned, awaiting authorization.** [The complexity of consistent representations](programs/representation-complexity/sprints/consistent-representations/SPRINT.md) asks whether every efficient monotone structured probabilistic circuit has an efficient exact representation as a sum of compatible squares. The plan reserves eight hours, with new tickets ending at hour six. No research window is active.
 
 The [research program](PROGRAM.md#testing-a-structural-prediction) tests each proposed invariant against composition and a second mathematical setting. The [sensor comparison](metrics/information-dec20b/j20-sensors.md) connects collective variables to learning from classical and quantum observations.
+
+[Current evidence](programs/representation-complexity/STATE.md) · [Proof obligations](programs/representation-complexity/OBLIGATIONS.md) · [Open decisions](programs/representation-complexity/FRONTIER.md) · [Strategy](programs/representation-complexity/STRATEGY.md)
+
+## Research history
 
 The [previous sprint](.tasks/information-dec20b/README.md) left [six investigations on record](metrics/information-dec20b/README.md). The [Glasser draft](preprints/Glasser.pdf) stands as the starting comparison. The next test allows multiple amplitudes and a common tree chosen by the competing model.
 
@@ -28,11 +32,13 @@ The [19:00 UTC review](metrics/information-dec20b/README.md#1900-utc--what-survi
 - What does it cost to turn answers tailored to a known question into information that can be reused?
 - Which collective variables explain higher-order interactions, and when do microscopic dependencies force exponentially many components?
 
-The [general representation theorem](PROGRAM.md#general-representation-theorem) is a target of this sprint. The four outcomes concern level-set geometry, decomposition, computational accessibility and identifiability. Follow the [updated clock](.tasks/information-dec20b/README.md#board-clock-in-utc) for review times and the ticket cutoff.
+The earlier [general representation theorem](PROGRAM.md#general-representation-theorem) target motivated the work on level-set geometry, decomposition, computational accessibility and identifiability. The [upcoming sprint](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#clock-and-decisions) has a separate clock.
 
 The first window’s [final comparison](metrics/information-dec20/README.md#1345-utc--final-comparison) shows when receiver information can be converted into two fixed messages, how much can be learned from a single extra suffix, and when dependent cubic interactions force exponentially many pairwise components. The comparison distinguishes independently reviewed results from author proofs and open questions.
 
 Explore the [research dashboard](https://amcnamara.github.io/research-p-vs-np/) to follow research decisions, results, and their supporting evidence. If you're navigating GitHub's file viewer some very long files exceed the preview limit and are further broken down [here](graph/math/README.md).
+
+The cumulative [state](STATE.md), [strategy](STRATEGY.md) and [frontier](FRONTIER.md) remain at their original paths. [Search prior decisions](graph/knowledge/README.md#research-history) by section, then read the cited proof and any corrections.
 
 Query the [research graph](graph/knowledge/README.md) by hypothesis, resource budget, accessible information, proof status or source. It links project records with public Lean declarations and literature.
 
@@ -40,7 +46,7 @@ Browse the mathematics [result catalogue](CONTENTS.md). It includes historical p
 
 ## Team
 
-The [supervisor](SUPERVISOR.md) coordinates eight [researchers](RESEARCHER.md) through the [shared ticket board](skills/researcher/scripts/tickets.py). Six researchers own distinct investigations. Independent verification and mathematical synthesis rotate across branches. A theorem redirects its owner while the other investigations continue.
+The [supervisor](SUPERVISOR.md) coordinates eight [researchers](RESEARCHER.md) through the [run-specific ticket board](research/README.md#issue-claim-and-recover). Six researchers own distinct investigations. Independent verification and mathematical synthesis rotate across branches. A theorem redirects its owner while the other investigations continue.
 
 The [08:00 UTC review](metrics/information-dec20/README.md#0800-utc--three-outcomes) records the [one-half overlap exponent](metrics/information-dec20/i20-check-value.md), the [separation between prefix fits and quantum memory](metrics/information-dec20/i20-check-rank.md) and [limits of visible mixtures](metrics/information-dec20/i20-check-orientation.md). The [first sensor sprint](metrics/decision-comparison/README.md) established a sharp four-report error of one sixth. Its [interactive example](https://amcnamara.github.io/research-p-vs-np/#sensor) remains available.
 

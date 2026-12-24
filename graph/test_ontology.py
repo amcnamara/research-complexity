@@ -9,11 +9,27 @@ import unittest
 from unittest.mock import patch
 
 import ontology
+import result_catalogue
 from knowledge import query, store
-from knowledge.local import infer, lint_local, parse_scopes
+from knowledge.local import infer, lint_local, local_sections, parse_scopes
 from knowledge.library import prefix
 from knowledge.sources import LIBRARIES
 from knowledge.store import DIMENSIONS, HERE, building, manifest, open_readonly
+
+
+class HistoryTests(unittest.TestCase):
+    def test_workflow_is_not_a_manuscript(self):
+        for name in ("README", "REPORT"):
+            self.assertIsNone(result_catalogue.section(f"research/{name}.md"))
+        self.assertEqual(result_catalogue.section("research/INDEX.md"), result_catalogue.SECTIONS[0])
+
+    def test_legacy_sections_keep_source_and_line(self):
+        with tempfile.TemporaryDirectory() as home, building("local", Path(home) / "sample.sqlite") as g:
+            for path in ("STATE.md", "FRONTIER.md", "STRATEGY.md", "metrics/other.md"):
+                local_sections(g, path, "# Note\n\n## Decision\n" + "A complete supporting sentence. " * 3, path, "")
+            items = dict(g.db.execute("SELECT locator,status FROM nodes WHERE kind='section'"))
+            self.assertEqual(items.pop("metrics/other.md#L3"), "unreviewed")
+            self.assertEqual(items, {p + ".md#L3": "legacy" for p in ("STATE", "FRONTIER", "STRATEGY")})
 
 
 class SnapshotTests(unittest.TestCase):

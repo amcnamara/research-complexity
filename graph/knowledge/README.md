@@ -1,6 +1,20 @@
 # Research graph
 
-Use `lean` to find a current project declaration, `search` to discover connections and `compare` to inspect what a proposed transfer would require. The [obligation register](../../OBLIGATIONS.md) owns the status of the main claims. Only a review of the argument can change that status.
+Use `lean` to find a current project declaration, `search` to discover connections and `compare` to inspect what a proposed transfer would require. The [program register](../../programs/representation-complexity/OBLIGATIONS.md) tracks current claims. The [original register](../../OBLIGATIONS.md) preserves the earlier class questions. Only a review of the argument can change that status.
+
+## Research history
+
+Start with the assigned program’s short state, strategy, frontier and proof register. For CHECK defer those files and internal search until the [review freeze](../../research/README.md#independent-review).
+
+The local index retains the complete root [state](../../STATE.md), [strategy](../../STRATEGY.md) and [frontier](../../FRONTIER.md) as reports. It also indexes individual passages with source line numbers. These remain in ordinary search. Restrict to `--status legacy` to trace an old decision across those three files, or use `--source programs` for scoped research. An old plan, stopping rule or conjecture has no current authority. Check the linked evidence and later corrections.
+
+```sh
+python3 -B graph/ontology.py search "common tree" --source programs --kind obligation
+python3 -B graph/ontology.py search "hidden partition" --source local --kind section --status legacy --limit 5
+rg -n -i 'hidden partition' STATE.md STRATEGY.md FRONTIER.md
+```
+
+Use `--semantic` for related terminology when vectors are available. Vectors summarize the beginning of each section. Literal search covers the original text, including short entries without separate sections. Keep one tracked copy of the history. Generated math previews and local caches are derivatives. After changes to the historical inputs, refresh with `python3 -B graph/ontology.py build local` and `python3 -B graph/ontology.py embed local` where configured.
 
 ## First use
 

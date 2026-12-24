@@ -118,4 +118,4 @@ Starting with the [conditional comparison](metrics/2026-12-20-dependent-triples.
 
 A proof, counterexample or prior resolution closes one question. Record the change, follow its strongest implication and protect unrelated investigations. Keep a construction, an obstruction and a possible failure of the model under consideration across the program. Distinguish a better constant, a new range of inputs, a change of exponent and a theorem equating models. A proposed connection earns sustained work when its success or failure would change a named decision. No arbitrary number of small lemmas constitutes program completion.
 
-[Operating rules](SUPERVISOR.md) · [Researcher brief](RESEARCHER.md) · [Evidence](STATE.md) · [Strategy](STRATEGY.md) · [Frontier](FRONTIER.md)
+[Operating rules](SUPERVISOR.md) · [Researcher brief](RESEARCHER.md) · [Current evidence](programs/representation-complexity/STATE.md) · [Strategy](programs/representation-complexity/STRATEGY.md) · [Frontier](programs/representation-complexity/FRONTIER.md) · [Proof obligations](programs/representation-complexity/OBLIGATIONS.md)

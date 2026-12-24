@@ -18,7 +18,7 @@ After authorization, apply the [lead question and controls](programs/representat
 
 ## Allocating researchers across proof routes
 
-At a requested launch, reconcile the available researcher sessions in the current checkout with the [historical roster](.tasks/information-dec20b/README.md#roster). Verify availability and prior exposure afresh. Record the run ID, supervisor, actual session IDs, first questions, evidence links and review times in the private run registry and keep session IDs out of published reports. Verify each owner against the first board checkpoint. Never infer a live claim from a dashboard entry.
+At a requested launch, use the [current program register](programs/representation-complexity/OBLIGATIONS.md) and the [new roster procedure](research/README.md#launch-only-on-explicit-authorization). Treat earlier staffing records as history. Verify availability and prior exposure afresh. Record the run ID, supervisor, actual session IDs, first questions, evidence links and review times in the private run registry and keep session IDs out of published reports. Verify each owner against the first board checkpoint. Never infer a live claim from a dashboard entry.
 
 Use the [eight independent assignments](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#eight-independent-assignments) for each family’s decision, baseline and first test. After launch use fresh ticket IDs prefixed `cr-` and separate evidence paths under the run. The prior family names identify seats only.
 

@@ -84,6 +84,9 @@ def uid_hash(text):
     return hashlib.sha256(text.encode()).hexdigest()[:24]
 
 
+LEGACY_RECORDS = {"STATE.md", "STRATEGY.md", "FRONTIER.md"}
+
+
 def project_inputs():
     """A cache fingerprint excludes implementation-only commits and generated pages."""
     raw = cat.git(
@@ -100,13 +103,8 @@ def project_inputs():
         "graph/research-tree.jsonl",
         "graph/research-tree.html",
         "catalogue/*.tsv",
-        "OBLIGATIONS.md",
-        "STATE.md",
-        "STRATEGY.md",
-        "FRONTIER.md",
-        "GOAL.md",
-        "SUPERVISOR.md",
-        "RESEARCHER.md",
+        ":(top,glob)*.md",
+        ":(top,exclude)CONTENTS.md",
     )
     h = hashlib.sha256(raw)
     for path in sorted(
@@ -315,6 +313,7 @@ def local_sections(g, path, text, ref, tag, family=None, historical=False):
             chunk,
             tags=tag,
             locator=loc,
+            status="legacy" if path in LEGACY_RECORDS else "unreviewed",
             mentions=infer(chunk[:1300]),
             basis="inferred",
             family=family,
@@ -633,7 +632,7 @@ def build_local():
             if "/" in p and not p.startswith(("metrics/", "graph/index.md")):
                 continue
             body = next(cat.blobs([":" + p]))
-            g.node(p, "report", p, body, locator=p, status="record")
+            g.node(p, "report", p, body, locator=p, status="legacy" if p in LEGACY_RECORDS else "record")
             document_links(g, p, p, body, p, items, board, codes, pointers)
             if p not in ("graph/index.md", "OBLIGATIONS.md"):
                 local_sections(g, p, body, p, "")
