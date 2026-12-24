@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - graph/research-tree.html
+      - 'programs/**'
+      - 'research/dashboard.*'
       - .github/workflows/research-graph-pages.yml
   workflow_dispatch:
 
@@ -26,7 +28,11 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          sparse-checkout: graph/research-tree.html
+          sparse-checkout: |
+            graph/research-tree.html
+            /programs/
+            research/dashboard.py
+            research/dashboard.html
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - uses: actions/configure-pages@v5
@@ -34,6 +40,7 @@ jobs:
         run: |
           mkdir -p _site
           cp graph/research-tree.html _site/index.html
+          python3 research/dashboard.py _site/programs.html --repo "https://github.com/${{ github.repository }}/blob/${{ github.sha }}"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

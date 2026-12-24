@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import board, corpus, dispatch, publish
+from . import board, corpus, dashboard, dispatch, publish
 
 
 def main():
@@ -18,6 +18,7 @@ def main():
     )
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("list")
+    commands.add_parser("dashboard")
     launch = commands.add_parser(
         "launch", help="register an authorized run with existing session IDs"
     )
@@ -109,6 +110,12 @@ def main():
         options = vars(args).copy()
         options["finish"] = options.pop("action") == "finish"
         return publish.publish(root, **options)
+    if args.action == "dashboard":
+        return dashboard.render(
+            root,
+            root / ".research-cache/programs.html",
+            live={run: board.status(root, run) for run in board.runs(root)},
+        )
     if args.action == "list":
         return [board.status(root, run) for run in board.runs(root)]
     if args.action == "status":

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research programs</title>
+<style>
+:root{--ink:#142e30;--teal:#00695c;--line:#d4dfdb;--muted:#516667;--green:#d8f3df}
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f4f6f2;color:var(--ink)}
+header{background:#103836;color:#f9fbf3;padding:2rem 0 2.6rem}main,.wrap{width:min(1250px,92%);margin:auto}
+nav,.bar,.chips,.row{display:flex;flex-wrap:wrap;gap:.65rem 1rem;align-items:center}nav,.row{justify-content:space-between}
+nav{letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}header a{color:#adf4d6}h1,h2,h3,p{margin:0}
+h1{font:clamp(2.3rem,5vw,4.4rem)/1.1 Georgia,serif;letter-spacing:-.03em;margin:1.6rem 0 .8rem}
+h2{font:1.65rem/1.25 Georgia,serif}h3{font-size:1rem}a{color:var(--teal);text-underline-offset:3px}
+main{padding:1.4rem 0 4rem}input,select,button{font:inherit;color:inherit;background:white;border:1px solid #bdceca;padding:.52rem .7rem;border-radius:.4rem;min-width:0;max-width:100%}
+button{cursor:pointer}input{flex:1;min-width:min(100%,14rem)}button:hover,button:focus{border-color:var(--teal);background:#e5f4e9}
+section{margin:1.6rem 0}article,.panel{background:white;border:1px solid var(--line);border-radius:.7rem;padding:1.2rem}
+.panel{margin:.7rem 0}article{display:flex;flex-direction:column;gap:.75rem;scroll-margin:2rem;overflow-wrap:anywhere}
+article:target{outline:3px solid #0e8d76}.grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));margin-top:1rem}
+.label,.tag{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.label{color:var(--teal)}.tag{background:#edf1ef;border-radius:.35rem;padding:.23rem .52rem}
+.active,.confirmed,.accepting{background:var(--green);color:#115536}.refuted,.expired,.blocked{background:#ffe6dd;color:#8c3823}
+small,.secondary{color:var(--muted);font-size:.9rem}.run p,.run .chips,details{margin-top:.65rem}
+.chips{font-size:.9rem}.linkrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.8rem;padding:.55rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.linkrow:last-child{border:none}.linkrow a:last-child{text-align:right}.linkrow span{font-size:.85rem;color:var(--muted)}
+summary{cursor:pointer}#note{font-size:.91rem;color:#c1ded8}#total{margin:1rem 0 .6rem}#empty{margin:2rem 0}
+</style></head><body>
+<header><div class="wrap"><nav><strong>Research library</strong><a id="archive">Historical research graph ↗</a></nav>
+<h1>Research programs</h1><div id="stats"></div><p id="note"></p></div></header>
+<main><div class="bar" id="bar"><input id="query" type="search" placeholder="Find a question or result" aria-label="Find a question or result"></div>
+<p id="total" aria-live="polite"></p><div id="runs"></div><div id="links"></div><div id="history"></div></main>
+<script>
+const D=__DATA__;
+const by=id=>document.getElementById(id),runs=D.runs,all=runs.flatMap(r=>r.tickets);
+const unique=xs=>[...new Set(xs.filter(Boolean))].sort();
+const make=(parent,tag,text='',cls='')=>{let el=document.createElement(tag); el.textContent=text;el.className=cls;parent.append(el);return el};
+const link=(parent,path,text)=>{let a=make(parent,'a',text);a.href=D.prefix+path.split('/').map(encodeURIComponent).join('/');return a};
+const tag=(parent,text)=>make(parent,'span',text,'tag '+text);
+by('archive').href=D.archive;
+const count=(n,label)=>n+' '+label+(n===1?'':'s');
+by('stats').textContent=[count(D.programs.length,'program'),count(unique(runs.map(r=>r.run)).length,'run'),count(all.filter(t=>t.state==='active').length,'active ticket'),count(all.filter(t=>t.summary).length,'result')].join('   ·   ');
+by('note').textContent=D.local?'Local board snapshot. Refresh by rebuilding this page.':'Status at last publication. Ticket closure and independent verification are tracked separately.';
+const selectors={};
+function picker(name,values){
+ let s=make(by('bar'),'select');s.setAttribute('aria-label',name);s.add(new Option('All '+name,''));
+ unique(values).forEach(v=>s.add(new Option(v,v)));s.onchange=render;selectors[name]=s;
+}
+picker('programs',runs.map(r=>r.program));picker('sprints',runs.map(r=>r.sprint));picker('runs',runs.map(r=>r.run));
+picker('roles',all.map(t=>t.family));picker('outcomes',all.map(t=>t.outcome||t.state));picker('subjects',all.flatMap(t=>t.subjects||[]));picker('significance',all.map(t=>t.significance));
+const matches=(name,value)=>!selectors[name].value||selectors[name].value===value;
+function reset(){Object.values(selectors).forEach(s=>s.value='');by('query').value='';render()}
+make(by('bar'),'button','Reset').onclick=reset;by('query').oninput=render;
+function go(parent,key){
+ let a=make(parent,'a',key);a.href='#'+key;
+ a.onclick=()=>{if(!by(key))reset()};
+}
+function render(){
+ for(const name of ['runs','links','history'])by(name).replaceChildren();
+ const chosen=new Set(),edges=[];
+ for(const r of runs){
+  if(!matches('programs',r.program)||!matches('sprints',r.sprint)||!matches('runs',r.run))continue;
+  const rows=r.tickets.filter(t=>matches('roles',t.family)&&matches('significance',t.significance)&&matches('outcomes',t.outcome||t.state)&&
+   (!selectors.subjects.value||(t.subjects||[]).includes(selectors.subjects.value))&&JSON.stringify([t,r.title]).toLowerCase().includes(by('query').value.trim().toLowerCase()));
+  if(!rows.length&&r.tickets.length)continue;
+  const section=make(by('runs'),'section','','run');
+  make(section,'div',D.programs.find(p=>p.id===r.program).title+(r.run?' / '+r.run:''),'label');
+  const top=make(section,'div','','row');make(top,'h2',r.title);tag(top,r.status);
+  make(section,'p',r.run?'As of '+r.as_of+'   ·   Admissions close '+r.cutoff+'   ·   Review '+r.review:
+   r.hours[1]+' hours planned   ·   '+r.hours[0]+' hours for new tickets   ·   No start time set','secondary');
+  const refs=make(section,'div','','chips');link(refs,r.brief,'Sprint brief');r.reports.forEach(p=>link(refs,p,p.split('/').pop()));
+  const grid=make(section,'div','','grid');
+  for(const t of rows){
+   chosen.add(t.key);
+   const a=make(grid,'article');a.id=t.key;const h=make(a,'div','','row');
+   make(h,'div',t.family+(r.run?' / '+t.id:''),'label');tag(h,t.outcome||t.state);
+   make(a,'h3',t.question);
+   if(t.summary)make(a,'div',t.summary);
+   if(t.test)make(a,'small',t.test);
+   if(t.prior)make(a,'small','Prior work · '+t.prior);
+   if(t.significance)make(a,'small','Significance · '+t.significance);
+   if(t.subjects?.length)make(a,'small',t.subjects.join('  /  '));
+   for (const [title,path] of Object.entries(t.basis||{}))link(make(a,'div','','chips'),path,'Earlier work · '+title);
+   if(t.evidence?.length){const list=make(a,'div','','chips');t.evidence.forEach(p=>link(list,p,p.split('/').pop()))}
+   const reviews=all.filter(x=>x.edges.includes('reviews='+t.key));
+   for(const v of reviews){const box=make(a,'div','','chips');tag(box,v.outcome||'review '+v.state);go(box,v.key)}
+  }
+ }
+ by('total').textContent=chosen.size?count(chosen.size,'matching investigation'):'No matching investigations';
+ for(const t of all)for(const edge of t.edges){
+  const [rel,target]=edge.split('=');
+  if(chosen.has(t.key)||chosen.has(target))edges.push([t.key,rel,target])
+ }
+ if(edges.length){
+  make(by('links'),'h2','Connections between results');const panel=make(by('links'),'div','','panel');
+  for(const [left,rel,right] of edges){const line=make(panel,'div','','linkrow');go(line,left);make(line,'span','─ '+rel+' →');go(line,right)}
+ }
+ for(const p of D.programs.filter(p=>matches('programs',p.id))){
+  const panel=make(by('history'),'section','','panel');link(panel,'programs/'+p.id+'/README.md',p.title+' · Research history');
+  if(p.history?.length){let h=make(panel,'div','','chips');for(const path of p.history)link(h,path.endsWith('.md')?path:path+'/README.md',path.split('/').pop().replace('.md',''))}
+ }
+}
+render();
+</script></body></html>

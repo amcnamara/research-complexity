@@ -2,6 +2,8 @@
 
 Every team works in the primary checkout on `main`. A program owns a scientific question and its history. A sprint is a reusable brief. A run is one authorized execution with a globally unique slug, roster and clock. Multiple programs, sprints and runs of the same brief can coexist. Never choose a run by recency.
 
+Use `python3 -m research dashboard` for a local snapshot of current boards and published results in `.research-cache/programs.html`. The [hosted dashboard](https://amcnamara.github.io/research-p-vs-np/programs.html) uses published snapshots only. Its report and proof links are pinned to the deployed commit. The original graph remains at the site root.
+
 ## Prepare a sprint
 
 Use [Representation complexity](../programs/representation-complexity/README.md) and its [first sprint](../programs/representation-complexity/sprints/consistent-representations/SPRINT.md) as examples. A new program needs a README and `program.json` with a title and repository-relative history paths. Under `programs/PROGRAM/sprints/SPRINT/` write the scientific brief in `SPRINT.md` and supply `sprint.json` with a title, positive integer `admission_hours`, later `review_hours` and distinct uppercase roles. Define one independent decision per role. Reserve CHECK for independent verification of a named ticket. Preserve earlier evidence at its original paths.
