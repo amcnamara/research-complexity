@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - graph/research-tree.html
+      - catalogue/families.tsv
+      - catalogue/members.tsv
       - 'programs/**'
       - 'research/dashboard.*'
       - .github/workflows/research-graph-pages.yml
@@ -32,15 +34,18 @@ jobs:
             graph/research-tree.html
             /programs/
             research/dashboard.py
+            research/dashboard.js
             research/dashboard.html
+            catalogue/families.tsv
+            catalogue/members.tsv
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - uses: actions/configure-pages@v5
       - name: Stage the checked graph
         run: |
           mkdir -p _site
-          cp graph/research-tree.html _site/index.html
-          python3 research/dashboard.py _site/programs.html --repo "https://github.com/${{ github.repository }}/blob/${{ github.sha }}"
+          cp research/dashboard.html _site/programs.html
+          python3 research/dashboard.py _site/index.html --repo "https://github.com/${{ github.repository }}/blob/${{ github.sha }}"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

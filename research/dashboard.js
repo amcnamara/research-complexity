@@ -1,0 +1,214 @@
+// The program selection belongs only to the two graph views. The full ledger
+// remains available to archive searches, bookmarks and cross-program citations.
+const programsById=new Map(library.programs.map(p=>[p.id,p]));
+const workByKey=new Map();
+const branchById=new Map();
+const outcomeStyles={confirmed:'proved',refuted:'failure',blocked:'barrier',inconclusive:'park',known:'record',candidate:'record'};
+const outcomeNames={confirmed:'Independent confirmation',refuted:'Refuted',blocked:'Blocked',inconclusive:'Inconclusive',known:'Known result',candidate:'Candidate',active:'In progress',expired:'Lease expired',open:'Assigned question',parked:'Parked',planned:'Planned',done:'Returned'};
+const fileUrl=path=>library.prefix+path.split('/').map(encodeURIComponent).join('/');
+const workHref=t=>'#work/'+t.key;
+const statusOf=t=>outcomeNames[t.outcome||t.state]||t.outcome||t.state;
+const labelOf=t=>t.summary||t.question;
+const scopeOf=r=>r.run||r.program+'/'+r.sprint;
+const workRows=library.runs.flatMap(r=>r.tickets.map(t=>{
+ workByKey.set(t.key,t);
+ t.scope=r;
+ return t;
+}));
+const relationPairs=t=>t.edges.map(edge=>{
+ const i=edge.indexOf('=');
+ return [edge.slice(0,i),workByKey.get(edge.slice(i+1))];
+}).filter(([,target])=>target);
+function workNode(t,side='right'){
+ return {id:side+'-'+t.key,title:labelOf(t),label:t.family+' · '+statusOf(t),href:workHref(t),
+         status:outcomeStyles[t.outcome]||(t.state==='parked'?'park':'open')};
+}
+function graphNode(e){
+ if(!e.href)return programRecord(e);
+ return '<a class="map-node '+e.status+'" data-node="'+esc(e.id)+'" href="'+esc(e.href)+'"><small>'+esc(e.label)+'</small>'+esc(e.title)+'</a>';
+}
+function runGroups(run){
+ const groups=new Map();
+ for(const role of run.roles){
+  const tickets=run.tickets.filter(t=>t.family===role);
+  if(!tickets.length)continue;
+  const title=Object.keys(run.groups).find(k=>run.groups[k].includes(role))||'Investigations';
+  const key=scopeOf(run)+'/'+role;
+  const current=tickets.find(t=>t.state==='active')||tickets.at(-1);
+  const sources=new Map();
+  for(const t of tickets){
+   for(const [name,path] of Object.entries(t.basis)){
+    sources.set(path,{id:'source-'+path,title:name,href:fileUrl(path),label:'Earlier work',status:'record'});
+   }
+   for(const [,other] of relationPairs(t))sources.set(other.key,workNode(other,'left'));
+  }
+  const branch={key,role,run,tickets,title:run.directions[role]||role,question:current.question,active:current.state==='active',
+   href:'#investigation/'+key,sources:[...sources.values()],rows:tickets.map(t=>workNode(t))};
+  branchById.set(key,branch);
+  if(!groups.has(title))groups.set(title,[]);
+  groups.get(title).push(branch);
+ }
+ return [...groups].map(([title,branches])=>({title,branches}));
+}
+const groupsByRun=new Map(library.runs.map(r=>[r,runGroups(r)]));
+function selectedProgram(){
+ const id=new URLSearchParams(location.search).get('program');
+ return programsById.has(id)?id:'';
+}
+function graphSets(){
+ const selected=selectedProgram();
+ const result=[];
+ for(const p of library.programs){
+  if(selected&&p.id!==selected)continue;
+  const runs=library.runs.filter(r=>r.program===p.id);
+  for(const r of runs){
+   const reports=r.reports.map(path=>link(path.split('/').pop(),fileUrl(path)));
+   const timing=r.run?r.run+' · '+r.status+' · '+r.as_of:'Planned · '+r.hours[1]+' hours · '+r.hours[0]+' hours for new tickets';
+   result.push({program:p,title:r.title,run:r,groups:groupsByRun.get(r),
+     notes:[esc(timing),link('Sprint brief',fileUrl(r.brief)),...reports].join(' · ')});
+  }
+  if(p.historical_graph){
+   result.push({program:p,title:'The computational value of information',history:true,
+    notes:link('Evidence log',fileUrl('metrics/information-dec20b/README.md'))+' · '+link('Evidence through '+latestRev(),gitUrl(treeModel.through)),
+    groups:portfolio().map(g=>({title:g.title,branches:g.branches.map(b=>({...b,
+     href:directionHref(b.key),title:programObjectives[b.key]?.[0]||b.root.title,
+     question:programObjectives[b.key]?.[1]||b.root.reason}))}))});
+  }
+ }
+ return result;
+}
+function graphHeader(view){
+ const selected=selectedProgram(),p=programsById.get(selected);
+ const title=p?p.title:'Research graph';
+ const tabs=[['tree','Investigations'],['connections','Linked results']];
+ return '<div class="program-intro"><div><h1>'+esc(title)+'</h1></div>'+
+  '<label class="program-pick">Program<select id="research-program"><option value="">All programs</option>'+
+  library.programs.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===selected?' selected':'')+'>'+esc(p.title)+'</option>').join('')+
+  '</select></label></div><div class="program-tools"><div class="program-tabs">'+tabs.map(([key,name])=>
+  '<a href="#'+key+'" '+(view===key?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</div>'+
+  '<span class="program-status">'+library.runs.filter(r=>!selected||r.program===selected).flatMap(r=>r.tickets).filter(t=>t.state==='active').length+' active investigations</span></div>';
+}
+function wirePicker(){
+ $('research-program').onchange=event=>{
+  const url=new URL(location.href);
+  if(event.target.value)url.searchParams.set('program',event.target.value);
+  else url.searchParams.delete('program');
+  history.replaceState(null,'',url);
+  route();
+ };
+}
+function researchTree(){
+ function branch(b){
+  const recent=b.rows.filter(e=>e.title!==b.question||!b.sources.length).slice(-3);
+  return '<section class="map-group"><a class="map-heading" href="'+esc(b.href)+'"><h3>'+esc(b.title)+
+   (b.run?' <small class="staffed">'+esc(b.role)+(b.active?' · In progress':'')+'</small>':'')+'</h3><span aria-hidden="true" class="map-arrow">→</span>'+
+   '<p class="map-objective">'+esc(b.question)+'</p></a><ul class="map-nodes">'+
+   [...b.sources,...recent].map(e=>'<li>'+graphNode(e)+'</li>').join('')+'</ul></section>';
+ }
+ area.innerHTML='<div class="portfolio">'+graphHeader('tree')+graphSets().map(s=>
+  '<section class="program-set"><h2>'+esc(s.title)+'</h2><p class="sub">'+link(s.program.title,fileUrl('programs/'+s.program.id+'/README.md'))+
+  ' · '+s.notes+'</p><div class="program-columns">'+s.groups.map(({title,branches},i)=>
+  '<section><h2><span>'+String(i+1).padStart(2,'0')+'</span>'+esc(title)+'</h2>'+
+  branches.map(branch).join('')+'</section>').join('')+'</div></section>').join('')+'</div>';
+ wirePicker();
+}
+function investigation(key){
+ const b=branchById.get(key);
+ if(!b){area.textContent='Unknown investigation.';return}
+ area.innerHTML='<p class="crumb">'+link('Research graph','#tree')+' '+link('Sprint brief',fileUrl(b.run.brief))+'</p>'+
+  '<h1>'+esc(b.run.title)+' · '+esc(b.role)+'</h1><p>'+esc(b.question)+'</p>'+
+  '<h2>Investigations and findings</h2><ul class="map-nodes">'+[...b.rows].reverse().map(e=>'<li>'+graphNode(e)+'</li>').join('')+'</ul>'+
+  (b.sources.length?'<h2>Earlier work</h2>'+b.sources.map(graphNode).join(''):'');
+}
+function workDetail(key){
+ const t=workByKey.get(key);
+ if(!t){area.textContent='Unknown result.';return}
+ const related=relationPairs(t).map(([rel,x])=>'<p>'+esc(rel)+' · '+link(labelOf(x),workHref(x))+'</p>');
+ const later=workRows.filter(x=>relationPairs(x).some(([,target])=>target===t));
+ const paths=Object.entries(t.basis).map(([title,path])=>link(title,fileUrl(path)));
+ for(const path of t.evidence||[])paths.push(link(path,fileUrl(path)));
+ area.innerHTML='<div class="work-item"><p class="crumb">'+link('Research graph','#tree')+' '+link('Research archive','#archive')+' '+
+  link(t.scope.title+' · '+t.family,'#investigation/'+scopeOf(t.scope)+'/'+t.family)+'</p><span class="badge">'+esc(statusOf(t))+'</span>'+
+  '<h1>'+esc(t.question)+'</h1>'+[t.summary,t.test,t.prior,t.significance].filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join('')+
+  (t.published?'<p>Published '+esc(t.published)+'</p>':'')+
+  '<h2>Evidence</h2><p>'+[link('Sprint brief',fileUrl(t.scope.brief)),...paths].join(' · ')+'</p>'+
+  (related.length?'<h2>Related work</h2>'+related.join(''):'')+
+  (later.length?'<h2>Later investigations and reviews</h2>'+later.map(x=>graphNode(workNode(x))).join(''):'')+'</div>';
+}
+
+// This index deliberately takes no program argument. Retain null outcomes,
+// corrections and unverified returns with their own labels and source links.
+function archiveIndex(decisionRows){
+ const rows=[];
+ const normal=x=>String(x).toLowerCase().replace(/[-‐‑–_]/g,' ');
+ function add(title,href,label,status,fields){
+  rows.push({title,href,label,status,text:normal([title,label,status,...fields].join(' '))});
+ }
+ const returned=workRows.filter(t=>t.state==='done'||t.outcome||t.state==='parked');
+ for(const t of returned.sort((a,b)=>(b.published||'').localeCompare(a.published||''))){
+  add(labelOf(t),workHref(t),statusOf(t)+' · '+t.scope.run+' · '+t.family,outcomeStyles[t.outcome]||'park',
+   [t.key,t.question,t.summary,t.test,t.outcome,t.prior,t.significance,t.subjects,t.evidence,t.edges,t.scope.program,t.scope.title]);
+ }
+ for(const e of [...decisionRows].reverse()){
+  add(e.title,'#decision/'+e.id,recordLabel(e),e.status,[e.id,e.reason,e.evidence,e.relates]);
+ }
+ for(const e of meta.entries){
+  add(e.short||e.title,'#case/'+e.id,names[e.status],e.status,[e.id,e.title,e.caption,e.note,e.origin,e.src,e.proofs]);
+ }
+ for(const [name,path,members] of library.catalogue){
+  const [page,fragment]=path.split('#');
+  add(name,fileUrl(page)+'#'+fragment,'Result catalogue · '+fragment.slice(7),'record',members);
+ }
+ for(const r of library.runs)for(const path of r.reports){
+  add(path.split('/').pop(),fileUrl(path),'Sprint report · '+r.run,'record',[path,r.title]);
+ }
+ for(const [path,report] of Object.entries(archiveNav.reports)){
+  add(report.title,reportUrl(path),'Research report','record',[report.topic,path,report.date]);
+ }
+ const input=$('treeq'),hits=$('treehits');
+ input.placeholder='Search all results, null results and evidence';
+ hits.innerHTML='<p class="sub">All programs · '+decisionRows.length+' decisions · '+meta.entries.length+
+  ' historical cases · '+library.catalogue.length+' catalogue families · '+returned.length+' ticket returns and parked investigations</p>'+
+  '<details id="archive-index"><summary>Browse all records</summary><ul id="archive-rows" class="map-nodes"></ul><button id="archive-more">Show more</button></details>';
+ const box=$('archive-index'),list=$('archive-rows'),more=$('archive-more');
+ let matches=rows,offset=0;
+ function append(){
+  const next=matches.slice(offset,offset+60);
+  for(const e of next){
+   const li=document.createElement('li');
+   li.innerHTML='<a class="map-node '+esc(e.status)+'" href="'+esc(e.href)+'"><small>'+esc(e.label)+'</small>'+esc(e.title)+'</a>';
+   list.append(li);
+  }
+  offset+=next.length;more.hidden=offset>=matches.length;
+  typesetProse(list);
+ }
+ function refresh(){
+  const q=normal(input.value.trim());
+  matches=q?rows.filter(e=>e.text.includes(q)):rows;
+  offset=0;list.replaceChildren();
+  box.querySelector('summary').textContent=q?matches.length+' matching records':'Browse all '+rows.length+' records';
+  box.open=Boolean(q);
+  if(box.open)append();
+ }
+ more.onclick=append;
+ box.ontoggle=()=>{if(box.open&&!offset)append()};
+ input.oninput=refresh;refresh();
+}
+let graphObserver;
+function connectionsHome(){
+ const sets=graphSets();
+ const branches=sets.flatMap(s=>s.groups.flatMap(g=>g.branches.map(b=>({...b,program:s.program}))));
+ const hubs=new Set(branches.map(b=>b.key));
+ const sources=[...new Map(branches.flatMap(b=>b.sources.map(x=>[x.id,x]))).values()];
+ const nodes=[sources,branches,branches.flatMap(b=>b.rows.slice(-3))];
+ const edges=branches.flatMap(b=>[...b.sources.map(s=>[s.id,b.key]),...b.rows.slice(-3).map(r=>[b.key,r.id])]);
+ const labels=['Earlier results and arguments','Research directions','Questions and latest findings'];
+ area.innerHTML='<div class="portfolio">'+graphHeader('connections')+
+ '<p class="sub">Follow an earlier result through an investigation to its latest findings. Lines include unverified leads.</p>'+
+ '<div class="graph-window" tabindex="0" aria-label="Linked results, scroll horizontally on small screens"><div id="links-graph"><svg aria-hidden="true"></svg>'+
+ nodes.map((col,i)=>'<section><h2>'+labels[i]+'</h2><div>'+col.map(e=>i===1?
+ '<a class="graph-hub" data-node="'+esc(e.key)+'" href="'+esc(e.href)+'">'+
+ (e.run?'<small>'+esc(e.run.run||e.program.title)+'</small><br>':'')+esc(e.title)+'</a>':graphNode(e)).join('')+'</div></section>').join('')+
+ '</div></div></div>';
+ wirePicker();
+ /* SVG renderer */

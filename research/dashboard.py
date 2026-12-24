@@ -1,6 +1,7 @@
 """Render an offline portfolio from public snapshots or a local view of live boards."""
 
 import argparse
+import csv
 import json
 import os
 import re
@@ -57,6 +58,8 @@ def collect(root, live=None):
                     sprint=path.name,
                     title=spec["title"],
                     brief=str((path / "SPRINT.md").relative_to(root)),
+                    groups=spec.get("groups", {}),
+                    directions=spec.get("directions", {}),
                     hours=[spec["admission_hours"], spec["review_hours"]],
                     reports=[
                         str(p.relative_to(root))
@@ -77,19 +80,128 @@ def collect(root, live=None):
     return {"programs": programs, "runs": runs}
 
 
+def catalogue(root):
+    """Include every family, even when a note never became a tree decision."""
+    directory = root / "catalogue"
+    if not directory.exists():
+        return []
+    rows = {}
+    with (directory / "families.tsv").open() as source:
+        for row in csv.DictReader(source, delimiter="\t"):
+            number = row["family"]
+            page = (int(number) - 1) // 10 * 10 + 1
+            rows[number] = [
+                row["title"],
+                f"catalogue/results/{page:03d}.md#result-{number}",
+                [],
+            ]
+    with (directory / "members.tsv").open() as source:
+        for row in csv.DictReader(source, delimiter="\t"):
+            rows[row["family"]][2].append(row["record"])
+    return list(rows.values())
+
+
+def replace_once(text, marker, replacement):
+    if text.count(marker) != 1:
+        raise ValueError("Unexpected atlas template at " + marker[:70])
+    return text.replace(marker, replacement, 1)
+
+
+def atlas_script(script, data):
+    # Keep the original evidence viewer, route names, old proof paths and SVG layout.
+    script = replace_once(
+        script,
+        "if(h==='tree')treeHome();",
+        """if(h==='tree')researchTree();
+ else if(view==='work')workDetail(h.slice(5));
+ else if(view==='investigation')investigation(h.slice(14));""",
+    )
+    script = replace_once(
+        script,
+        "const archived=treeModel.entries.filter(e=>!activeDirections.has(directionOf(e)));",
+        "const archived=treeModel.entries;",
+    )
+    script = replace_once(
+        script, "searchRecords('treeq','treehits',archived);", "archiveIndex(archived);"
+    )
+    # Keep historical case bookmarks, including their original query parameters.
+    # The case browser only needs its text search and clear button.
+    script = replace_once(
+        script,
+        "Search '+meta.entries.length+' historical cases by keyword, research direction, or outcome.",
+        "Search '+meta.entries.length+' historical cases by keyword.",
+    )
+    for label in ("Research direction", "Outcome"):
+        script = replace_once(
+            script, "<label>" + label + "<select", "<label hidden>" + label + "<select"
+        )
+    script = replace_once(script, "function programHeader(view){", "/* atlas start */")
+    before, rest = script.split("/* atlas start */")
+    draw = " const graph=$('links-graph'),svg=graph.querySelector('svg');"
+    if rest.count(draw) != 1:
+        raise ValueError("Missing historical graph renderer")
+    renderer = rest[rest.index(draw) :]
+    renderer = replace_once(
+        renderer, "filter(key=>activeDirections.has(key))", "filter(key=>hubs.has(key))"
+    )
+    extension = Path(__file__).with_name("dashboard.js").read_text()
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace(
+        "<", "\\u003c"
+    )
+    return (
+        before
+        + "const library="
+        + payload
+        + ";\n"
+        + replace_once(extension, "/* SVG renderer */", renderer)
+    )
+
+
 def render(root, target, *, repo=None, live=None):
     data = collect(root, live)
-    if repo:
-        data.update(prefix=repo.rstrip("/") + "/", archive="index.html")
-    else:
-        prefix = os.path.relpath(root, target.parent) + "/"
-        data.update(prefix=prefix, archive=prefix + "graph/research-tree.html")
+    data["catalogue"] = catalogue(root)
+    data["prefix"] = (
+        repo.rstrip("/") if repo else os.path.relpath(root, target.parent)
+    ) + "/"
     data["local"] = live is not None
-    template = Path(__file__).with_name("dashboard.html").read_text()
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(
-        template.replace("__DATA__", json.dumps(data).replace("<", "\\u003c"))
+    # The historical artifact is large. Only modify its small navigation and JS
+    # sections, leaving all packed evidence, pinned snapshots and notices intact.
+    template = Path(__file__).resolve().parents[1] / "graph/research-tree.html"
+    start, packed = template.read_bytes().split(
+        b'<script type="text/plain" id="metapack">', 1
     )
+    packed, script = packed.rsplit(b'<script>\n"use strict";', 1)
+    header = replace_once(
+        start.decode().replace(
+            "The computational value of information · Research atlas", "Research atlas"
+        ),
+        '<a href="#tree">Research tree</a>',
+        '<a href="#tree">Research graph</a><a href="#proof-paths">Proof paths</a>',
+    )
+    header = replace_once(
+        header,
+        "</style>\n<nav",
+        """.program-pick{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-weight:600}
+.program-pick select{max-width:100%;font-weight:400}
+.program-tools,.program-tabs{flex-wrap:wrap}
+.program-set{margin:24px 0 36px}
+.program-set>h2{font-size:23px;margin-bottom:4px}
+.program-set .program-columns{margin-top:14px}
+.program-set .map-node,.graph-hub,.work-item{overflow-wrap:anywhere}
+#treehits .map-nodes{max-width:none;margin-bottom:18px}
+#archive-index summary{cursor:pointer;font-weight:600;margin-top:12px}
+@media(max-width:600px){.program-tools{align-items:flex-start}.program-pick{width:100%}}
+</style>
+<nav""",
+    )
+    target.parent.mkdir(parents=True, exist_ok=True)
+    body = atlas_script(script.decode(), data)
+    with target.open("wb") as out:
+        out.write(header.encode())
+        out.write(b'<script type="text/plain" id="metapack">')
+        out.write(packed)
+        out.write(b'<script>\n"use strict";')
+        out.write(body.encode())
     return str(target)
 
 
