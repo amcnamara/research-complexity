@@ -4,24 +4,26 @@
 
 The first success criterion is a theorem that changes the range of efficient simulation or explains why an entire extraction method fails. Use total Boolean functions, unrestricted depth and sharing, binary AND and OR and charged NOTs. Separate the deterministic model from a distribution over circuits. Keep the [known thresholds](../../STATE.md) visible. No algorithmic search campaign is authorized.
 
+**External target.** [Fathi, p. 240](https://zenodo.org/records/25582128) asks about logarithmically many middle layers. Read [the comparison](../../../../metrics/2026-12-25-circuits/README.md#the-middle-layer-question-already-appears-in-the-literature) before attempting it. Hold CHECK to the statement-first protocol. A growing smaller width is an intermediate milestone. A superlogarithmic universal conjecture would collide with the sparse-host premise.
+
 ## Independent opening decisions
 
 | Seat | Question | First test and evidence to return |
 |---|---|---|
-| 1 · BAND | Can a single circuit cover a growing central band at a fixed polynomial cost? | Start with the first width growing slower than log log n. Track the number of missing-literal patterns that remain distinct after sharing. Supply a uniform cost bound or a barrier for the recipe. |
-| 2 · CHAIN | What survives when an alternating chain is padded to an exceptional length? | Track chain decreases and actual gate charge separately at adjacent powers of two. Test both starting bits and constants. Return a padding lemma with its exact loss or a smallest counterexample. |
-| 3 · SHARE | When can an output selector preserve a joint negation lower bound? | Compare a shared vector circuit with copies of a selector fixed at different indices. Count which NOTs can be identified. Check forest parity before asserting a converse. |
+| 1 · BAND | Can a single circuit cover a growing central band at a fixed polynomial cost? | Try log log log n layers first, then identify what limits the width. Track the number of missing-literal patterns that remain distinct after sharing. Supply a uniform cost bound or a barrier for the recipe. |
+| 2 · CHAIN | What survives when an alternating chain is padded to an exceptional length? | Distinguish Kardeş’s rank from Fathi’s transcript rank. Track chain decreases and actual gate charge separately at adjacent powers of two. Test both starting bits and constants. Return a padding lemma with its exact loss or a smallest counterexample. |
+| 3 · SHARE | When can an output selector preserve a joint negation lower bound? | Apply Fathi’s Corollary 74 as a rounding control. Compare a shared vector circuit with copies of a selector fixed at different indices. Count which NOTs can be identified. Check forest parity before asserting a converse. |
 | 4 · HOST | Which parts of the sparse matching comparison require a nonuniform host? | Audit the pinned Lean theorem statement and dependency chain. Trace host selection, local witnesses and input encoding through the randomized transfer. Separate inspecting source from a reproducible build. |
-| 5 · RESIDUAL | Can overlapping panels preserve a hard residual after a shared gate is fixed? | Compare two panels with shared vertices against two sharing edge bits. Prove a residual invariant for arbitrary monotone first signals or give a signal breaking it. Price the surviving bits. |
+| 5 · RESIDUAL | Can overlapping panels preserve a hard residual after a shared gate is fixed? | Check Fathi’s Theorem 9 on private blocks and the repeated-ballot failure. Compare two panels with shared vertices against two sharing edge bits. Prove a residual invariant for arbitrary monotone first signals or give a signal breaking it. Price the surviving bits. |
 | 6 · SIGN | Does a representation bound survive one shared complemented signal? | Specify an encoding of a gate and its two consumers. Require the same signal on both branches. Test reconvergence against a formula expansion and return a bound in DAG size or a failed inequality. |
 | 7 · CHECK | Does the precise middle-interval statement survive independent reconstruction? | Freeze first. Derive the bounds independently and state exactly which external inputs the conclusion requires. |
-| 8 · SYNTH | Which proposed improvement would actually cross a published boundary? | Reconcile the latest versions with Kardeş ``5–6. Compare a named candidate to its closest theorem under identical quantifiers. Supply a recipient and the decision changed. No parallel proof review. |
+| 8 · SYNTH | Which proposed improvement would actually cross a published boundary? | Reconcile the latest versions with Kardeş §§5–6. Compare a named candidate to its closest theorem under identical quantifiers. Supply a recipient and the decision changed. No parallel proof review. |
 
 ## Statement for the reviewer
 
 For $1\le D\le n$, a polynomial-size monotone simulator on the $D$ middle layers starting at weight $2n$ for every monotone function on $4n$ bits with unrestricted circuit size $(4n)^A$ implies polynomial-size circuits using at most $\lceil\log_2\lceil n/D\rceil\rceil$ NOTs for the corresponding functions on $n$ bits of size at most $n^A$. The size exponent must be fixed for each $A$. If a monotone family on $3r$ bits has polynomial unrestricted size and monotone size exponential in $r$ at all large lengths of this form, a universal guarantee for every $A$ requires $D=O(\log n)$.
 
-The supervisor first gives CHECK only this statement on a ticket verifying the BAND parent. Record prior exposure and a falsifier before disclosing the source. After freeze pin [metrics/2026-12-25-circuits/central-bands.md](../../../../metrics/2026-12-25-circuits/central-bands.md) at `9521b69d1df7541a54b6b40c2c24f0967f8b06d4`. Require an independent derivation or a counterexample. Separate the external premises, hand argument and finite tests. A new claim needs its own freeze and pin.
+The supervisor first gives CHECK only this statement on a ticket verifying the BAND parent. Record prior exposure and a falsifier before disclosing the source. After freeze pin [metrics/2026-12-25-circuits/central-bands.md](../../../../metrics/2026-12-25-circuits/central-bands.md) at `0973310e48aeda02d2b3d6c5df159930118f523f`. Require an independent derivation or a counterexample. Separate the external premises, hand argument and finite tests. A new claim needs its own freeze and pin.
 
 ## Decisions on the clock
 
