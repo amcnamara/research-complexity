@@ -2,6 +2,8 @@
 
 A **program** owns a scientific question and its history. A **sprint** is a reusable brief. A **run** is one authorized execution of that brief, with a unique ID, roster and clock. Multiple runs can share the primary checkout on `main`, even when they use the same brief. Always address a run by ID.
 
+The [program map](../programs/README.md) describes the scientific relationships. The three opening briefs are [consistent representations](../programs/representation-complexity/sprints/consistent-representations/SPRINT.md), [negation budgets](../programs/nonmonotone-computation/sprints/negation-budgets/SPRINT.md) and [proofs and total search](../programs/guaranteed-existence/sprints/proofs-and-total-search/SPRINT.md). Preflight the checked-in manifests with `python3 -B -m unittest research.test_portfolio`. This creates no runs.
+
 ## How the harness works
 
 One [scheduler](dispatch.py) serves the checkout. It prompts each run’s supervisor at scheduled intervals. The [supervisor](../skills/supervisor/SKILL.md) decides which questions to assign, and each [researcher](../skills/researcher/SKILL.md) claims a ticket on that run’s [board](board.py). The board tracks ownership, lease renewals and handoffs. Only the supervisor can issue new tickets.

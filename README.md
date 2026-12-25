@@ -1,20 +1,22 @@
-# Representation complexity
+# Computational complexity
 
-How does the way we represent information change what we can do with it?
+When can one small description, circuit or proof do the work of many?
 
 Suppose you want to know how many neurons in a particular group fired during an experiment. If you know the group in advance, you can keep a single count. How much information must you save if you learn which group matters only after the experiment ends?
 
-We study the cost of converting information from one representation to another. Our goal is to identify which mathematical properties make conversion efficient and which force exponential increases in time, memory or data.
+The same question arises when several parts of a circuit need a shared answer, or a proof has to certify a guarantee for every possible input. We study which mathematical properties make reuse efficient and which force large increases in time, memory or size.
 
 **[Explore the research dashboard](https://amcnamara.github.io/research-complexity/#tree)** for current investigations and how they connect. [Research highlights](https://amcnamara.github.io/research-complexity/#highlights) pair selected findings with draft preprints and proof records. [Proof paths](https://amcnamara.github.io/research-complexity/#proof-paths) show what each argument still needs. The [research archive](https://amcnamara.github.io/research-complexity/#archive) includes results, counterexamples and unsuccessful approaches.
 
-## Research questions
+## Research programs
 
-- When can one compact representation answer many questions as efficiently as a separate representation for each?
-- What makes a probability distribution easy to describe, sample from or learn from observations? When do those costs diverge?
-- When a computation converts information through several stages, which guarantees survive and how do the costs add up?
+| Program | Central question |
+|---|---|
+| [Representation complexity](programs/representation-complexity/README.md) | When can one compact representation answer many questions, generate samples or support learning? |
+| [Nonmonotone computation](programs/nonmonotone-computation/README.md) | How much circuit size can a shared negation save? |
+| [Guaranteed existence](programs/guaranteed-existence/README.md) | How expensive is it to certify a guarantee or find a witness through queries? |
 
-The project grew out of work on P versus NP. We test proposed answers across settings including probabilistic circuits, sequential models and statistical inference. The repository contains mathematical arguments, executable experiments and formal proofs in Lean.
+The [program map](programs/README.md) shows how the teams can test each other’s results and what a circuit lower bound would have to establish to settle P versus NP. The repository contains mathematical arguments, executable experiments and formal proofs in Lean.
 
 ## How the research harness works
 
@@ -78,7 +80,7 @@ sequenceDiagram
     end
 ```
 
-The [proof register](programs/representation-complexity/OBLIGATIONS.md) separates each claim from the evidence for it and the next test it needs. In a [decision report](research/REPORT.md), the supervisor weighs the evidence and explains which questions to pursue, narrow or set aside. If a reviewed file changes, the dashboard and index flag the verdict for reassessment.
+Each program’s [proof register](https://amcnamara.github.io/research-complexity/#proof-paths) separates each claim from the evidence for it and the next test it needs. In a [decision report](research/REPORT.md), the supervisor weighs the evidence and explains which questions to pursue, narrow or set aside. If a reviewed file changes, the dashboard and index flag the verdict for reassessment.
 
 The [harness guide](research/README.md#how-the-harness-works) covers the full workflow, including independent review, publication and recovery.
 
