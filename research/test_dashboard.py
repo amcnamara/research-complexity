@@ -1,8 +1,52 @@
+import json
+from pathlib import Path
+
 from . import board, dashboard
 from .test_board import Fixture
 
 
 class Portfolio(Fixture):
+    def test_published_highlights(self):
+        from graph.update_research_tree import read_model
+
+        root = Path(dashboard.__file__).resolve().parents[1]
+        notes = {}
+        rows = dashboard.highlights(root, notes)
+        self.assertTrue(rows)
+        model = read_model((root / "graph/research-tree.html").read_text())
+        decisions = {e["id"] for e in model["entries"]}
+        for row in rows:
+            with self.subTest(result=row["id"]):
+                self.assertIn(row["decision"], decisions)
+                for path in row["files"].values():
+                    if path.endswith(".md"):
+                        self.assertTrue(notes[path].strip())
+                if "paper" in row:
+                    with (root / row["paper"]).open("rb") as paper:
+                        self.assertEqual(paper.read(5), b"%PDF-")
+
+    def test_highlight_validation(self):
+        path = self.root / "research/dashboard.highlights.json"
+        path.parent.mkdir(exist_ok=True)
+        template = Path(dashboard.__file__).with_name(path.name)
+        row = json.loads(template.read_text())[0]
+        row.pop("paper", None)
+        row["files"] = {"Proof": "note.md"}
+        (self.root / "note.md").write_text("# Proof")
+        path.write_text(json.dumps([row]))
+        notes = {}
+        self.assertEqual(dashboard.highlights(self.root, notes), [row])
+        self.assertEqual(notes, {"note.md": "# Proof"})
+        for rows in (
+            [row, row],
+            [{**row, "files": {"Proof": "missing.md"}}],
+            [{**row, "paper": "preprints/local.tex"}],
+            [{**row, "question": ["Source", "javascript:void(0)"]}],
+        ):
+            path.write_text(json.dumps(rows))
+            with self.assertRaises(ValueError):
+                dashboard.highlights(self.root, {})
+
     def test_earlier_work(self):
         path = "metrics/source file.md"
         (self.root / "metrics").mkdir()
@@ -109,6 +153,7 @@ class Portfolio(Fixture):
         self.assertIn(b"scroll-padding-top:calc(var(--atlas-nav-height", head)
         self.assertIn(b'nav[aria-label="Atlas navigation"]{position:sticky;top:0', head)
         self.assertIn(b'href="#tree"', nav)
+        self.assertIn(b'href="#highlights"', nav)
         self.assertNotIn(b'href="#sensor"', nav)
         self.assertIn("one/same", content)
         self.assertNotIn("onelead", content)

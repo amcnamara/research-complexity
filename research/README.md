@@ -42,13 +42,15 @@ The reviewer might find that the size bound relies on a balanced tree. The super
 | [Review records](reviews.py) | One linked claim | The reviewer’s first test, prior exposure, exact source revision and file hashes accompany the published verdict. |
 | [Literature queue](corpus.py) | All teams, local | Combines duplicate requests, retains requesting roles and updates the shared academic index when drained. |
 | [Program index](../graph/knowledge/programs.py) | All programs, local | Makes published work searchable across runs. A match is a lead until someone checks the hypotheses. |
-| [Dashboard](dashboard.py) | All programs, public | Builds the research graph, proof paths and archive from published records. The hosted view reflects the last deployment. |
+| [Dashboard](dashboard.py) | All programs, public | Builds the research graph, highlights, proof paths and archive from published records. The hosted view reflects the last deployment. |
 
 A second team can find the tree construction in the index and cite its run and ticket with `--link uses=RUN/ID`. Its own supervisor decides whether the assumptions apply. That citation changes neither team’s clock nor the original verdict.
 
 ## Reading the dashboard
 
 The [research graph](https://amcnamara.github.io/research-complexity/#tree) opens on all programs. The program selector applies to Investigations, Linked results and [Proof paths](https://amcnamara.github.io/research-complexity/#proof-paths). Each program’s register links proposed inputs, remaining tests, evidence and ticket returns. Selecting all programs includes the [archived proof paths](https://amcnamara.github.io/research-complexity/#proof-history). The [research archive](https://amcnamara.github.io/research-complexity/#archive) always spans all programs, including null results and unverified returns. Search by question, result, ticket ID, outcome or evidence path.
+
+[Research highlights](https://amcnamara.github.io/research-complexity/#highlights) are selected by hand across programs. Each entry connects a graph decision to its evidence, scope, prior work and next publication decision. A completed ticket does not automatically qualify. To feature a result, add an entry to [dashboard.highlights.json](dashboard.highlights.json) with a stable ID for `#highlights/ID`. Link proof notes and checks under `files`. If a draft is ready, link its PDF under `paper`. Only PDFs belong in the tracked `preprints/` directory.
 
 Use `python3 -m research dashboard` for a local copy in `.research-cache/programs.html`. Pages builds the same atlas from published snapshots, preserving the original evidence viewer and bookmarks. Run reports and result links point to the deployed revision. Optional `groups`, `directions` and `starting_points` in a sprint brief's JSON supply graph headings and links to earlier work. The representation program owns the historical information graph.
 

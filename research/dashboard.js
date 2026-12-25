@@ -27,7 +27,9 @@ function earlierUI(id,part){
  if(!Object.hasOwn(library.earlier,path)){area.textContent='Earlier work unavailable in this snapshot.';return}
  const revision=library.revision;
  const github=library.local?gitUrl(revision,path):sourceUrl(path);
- const crumb='<p class="crumb">'+link('Research graph','#tree')+' '+link('Linked results','#connections')+' '+
+ const highlight=library.highlights.find(item=>Object.values(item.files).includes(path));
+ const crumb='<p class="crumb">'+(highlight?link(highlight.title,'#highlights/'+highlight.id)+' ':'')+
+  link('Research graph','#tree')+' '+link('Linked results','#connections')+' '+
   link('View on GitHub',github)+'</p>';
  markdownUI(library.earlier[path],{path,revision,route:fileUrl(path)},reference,crumb,path);
 }
@@ -294,4 +296,54 @@ function connectionsHome(){
  '</div></div></div>';
  wirePicker();
  /* SVG renderer */
+}
+
+function researchHighlights(id){
+ const all=library.highlights;
+ const featured=all.filter(h=>h.featured), other=all.filter(h=>!h.featured);
+ const href=h=>'#highlights/'+h.id;
+ const paper=h=>h.paper?'<a class="hl-paper" href="'+esc(library.local?sourceUrl(h.paper):h.paper)+
+  '" target="_blank" rel="noopener" aria-label="'+esc('Open PDF of '+h.title)+'">Preprint PDF ↗</a>':'';
+ const status=h=>paper(h)||'<span class="hl-status">Preprint candidate</span>';
+ const title=h=>'<h3>'+link(h.title,href(h))+'</h3>';
+ const field=h=>'<span class="hl-field">'+esc(h.field)+'</span>';
+ const summary=h=>'<p>'+esc(h.result)+'</p>';
+ const intro='<p class="crumb">'+link('All research highlights','#highlights')+'</p>';
+ function feature(h){
+  return '<article class="hl-feature">'+field(h)+title(h)+summary(h)+
+   '<div class="hl-actions">'+link('Evidence and scope →',href(h))+status(h)+'</div></article>';
+ }
+ function row(h){
+  return '<article class="hl-row"><div>'+field(h)+title(h)+'</div>'+summary(h)+
+   '<div class="hl-actions">'+link('Evidence and scope →',href(h))+status(h)+'</div></article>';
+ }
+ if(!id){
+  area.innerHTML='<div class="highlights"><header><h1>Research highlights</h1>'+
+   '<p>Selected findings from across the project. Each entry links the claim to its evidence, limits and closest prior work. Reviews are internal. Publication priority remains open.</p>'+
+   '<div class="hl-counts">'+all.length+' findings <span>·</span> '+all.filter(h=>h.paper).length+
+   ' draft preprints <span>·</span> '+all.filter(h=>!h.paper).length+' preprint candidates</div></header>'+
+   '<h2>Answers to published questions</h2><div class="hl-grid">'+featured.map(feature).join('')+'</div>'+
+   '<h2>Further results</h2>'+other.map(row).join('')+'</div>';
+  return;
+ }
+ const h=all.find(item=>item.id===id);
+ if(!h){area.innerHTML=intro+'<h1>Highlight unavailable in this snapshot</h1>';return}
+ const files=Object.entries(h.files);
+ const notes=files.filter(([,path])=>path.endsWith('.md'));
+ const code=files.filter(([,path])=>!path.endsWith('.md'));
+ function list(items){
+  return '<ul>'+items.map(([name,path])=>'<li>'+link(name,fileUrl(path))+'</li>').join('')+'</ul>';
+ }
+ function section(label,body){
+  return '<section><h2>'+esc(label)+'</h2><p>'+esc(body)+'</p></section>';
+ }
+ area.innerHTML='<div class="highlights hl-detail">'+intro+
+  '<header>'+field(h)+'<h1>'+esc(h.title)+'</h1>'+summary(h)+'</header>'+
+  '<div class="hl-columns"><div>'+section('Why it matters',h.importance)+section('Scope and limits',h.scope)+
+  section('What was checked',h.review)+section('Prior work',h.priority)+
+  section(h.paper?'Before circulation':'Before drafting',h.next)+'</div>'+
+  '<aside><article><div class="hl-actions">'+status(h)+'</div>'+
+  (h.question?'<h2>Published question</h2>'+link(...h.question):'')+
+  '<h2>Research record</h2>'+list(notes)+link('Trace in the research graph →','#decision/'+h.decision)+
+  (code.length?'<h2>Supporting code</h2>'+list(code):'')+'</article></aside></div></div>';
 }

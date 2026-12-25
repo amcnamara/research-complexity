@@ -129,6 +129,41 @@ def earlier_work(root, runs):
     return sources
 
 
+def highlights(root, sources):
+    """Validate the editorial selection and reuse the offline Markdown reader."""
+    manifest = root / "research/dashboard.highlights.json"
+    if not manifest.exists():
+        return []
+    rows = read(manifest)
+    ids = set()
+    for row in rows:
+        key = row["id"]
+        if key in ids or not re.fullmatch(r"[a-z0-9-]+", key):
+            raise ValueError(f"Invalid or duplicate highlight: {key}")
+        ids.add(key)
+        for field in ("field", "title", "result", "importance", "scope", "review",
+                      "priority", "next", "decision", "files"):
+            if not row.get(field):
+                raise ValueError(f"Missing {field} in highlight {key}")
+        if "question" in row:
+            label, url = row["question"]
+            if not label or not url.startswith("https://"):
+                raise ValueError(f"Invalid question in highlight {key}")
+        paths = list(row["files"].values())
+        if "paper" in row:
+            if not re.fullmatch(r"preprints/[A-Za-z0-9_-]+\.pdf", row["paper"]):
+                raise ValueError(f"Invalid preprint in highlight {key}")
+            paths.append(row["paper"])
+        for path in paths:
+            source = root / path
+            if (Path(path).is_absolute() or not source.resolve().is_relative_to(root.resolve())
+                    or not source.is_file()):
+                raise ValueError(f"Invalid highlight artifact: {path}")
+            if source.suffix == ".md" and path not in sources:
+                sources[path] = source.read_text(encoding="utf-8")
+    return rows
+
+
 def catalogue(root):
     """Include every family, even when a note never became a tree decision."""
     directory = root / "catalogue"
@@ -162,6 +197,7 @@ def atlas_script(script, data):
         script,
         "if(h==='tree')treeHome();",
         """if(h==='tree')researchTree();
+ else if(view==='highlights')researchHighlights(id);
  else if(view==='proof-paths')programPaths(id,suffix[0]);
  else if(view==='earlier')earlierUI(id,suffix[0]);
  else if(view==='work')workDetail(h.slice(5));
@@ -224,6 +260,7 @@ def render(root, target, *, repo=None, live=None):
     data = collect(root, live)
     data["catalogue"] = catalogue(root)
     data["earlier"] = earlier_work(root, data["runs"])
+    data["highlights"] = highlights(root, data["earlier"])
     for program in data["programs"]:
         paths = list(program["notes"].values()) + [
             row["evidence"] for row in program["claims"].values()
@@ -257,7 +294,8 @@ def render(root, target, *, repo=None, live=None):
             "The computational value of information · Research atlas", "Research atlas"
         ),
         '<a href="#tree">Research tree</a><a href="#sensor">Sensor example</a>',
-        '<a href="#tree">Research graph</a><a href="#proof-paths">Proof paths</a>',
+        '<a href="#tree">Research graph</a><a href="#highlights">Research highlights</a>'
+        '<a href="#proof-paths">Proof paths</a>',
     )
     header = replace_once(
         header,
@@ -293,6 +331,10 @@ body>nav[aria-label="Atlas navigation"]{position:sticky;top:0;z-index:20}
 @media(max-width:600px){.program-tools{align-items:flex-start}.program-pick{width:100%}}
 </style>
 <nav""",
+    )
+    header = replace_once(
+        header, "</style>\n<nav",
+        Path(__file__).with_name("dashboard.css").read_text() + "</style>\n<nav",
     )
     target.parent.mkdir(parents=True, exist_ok=True)
     body = atlas_script(script.decode(), data)

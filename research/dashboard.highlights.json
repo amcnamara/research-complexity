@@ -1,0 +1,245 @@
+[
+  {
+    "id": "born-machines",
+    "featured": true,
+    "field": "Tensor networks",
+    "title": "A two-state source beyond fixed-width Born machines",
+    "result": "Even after reordering the bits, a complex Born machine of any fixed width has total variation error tending to one on a particular two-state source.",
+    "importance": "Each cut separately admits a small amplitude. The difficulty is choosing phases that work across all cuts at once. One construction addresses the three starred comparisons in Glasser et al.",
+    "scope": "The width is fixed as the sequence grows. The result gives no exponential width lower bound and makes no comparison with general quantum computers.",
+    "review": "Separate internal checks cover the arbitrary-order obstruction and a stationary example in chronological order. The geometric proof of the exact separation has a separate review.",
+    "priority": "The original supplement already gives the reduction. The literature screen found no matching arbitrary-phase separation under the same rules.",
+    "next": "Check the exact and approximate statements together before circulation. Keep the three comparisons in one paper.",
+    "question": ["Glasser et al. · Table 3", "https://arxiv.org/pdf/1907.03741v2#page=7"],
+    "decision": "j20-21-fixed",
+    "paper": "preprints/BornMachines.pdf",
+    "files": {
+      "Two-state construction": "metrics/information-dec20b/j20-rank-born-tv.md",
+      "Independent check": "metrics/information-dec20b/j20-check-born-tv.md",
+      "Stationary case": "metrics/information-dec20b/j20-check-ratio.md",
+      "Exact separation": "metrics/information-dec20b/j20-check-bertini.md",
+      "Prior art": "metrics/2026-12-21-glasser-priority.md",
+      "Finite checks": "metrics/information-dec20b/j20-check-born-tv.py",
+      "Lean lemmas": "metrics/information-dec20b/j20-check-born-tv.lean"
+    }
+  },
+  {
+    "id": "cubic-matching",
+    "featured": true,
+    "field": "Proof complexity",
+    "title": "When ruling out a perfect matching takes exponential size",
+    "result": "Some connected cubic graphs fall just one edge short of a perfect matching. Over the binary field, polynomial calculus needs exponentially large proofs of that failure.",
+    "importance": "Odd vertex counts admit a short parity argument. These even-order examples address the existence question of Austrin and Risse and expose how much adding auxiliary variables can change proof size.",
+    "scope": "The lower bound uses the exact-one matching equations. It concerns a specified proof system. The same graphs admit efficient matching algorithms.",
+    "review": "Two internal audits examine the reduction, degree and size bounds, and the role of binary extensions. Finite tests and Lean lemmas cover parts of the argument.",
+    "priority": "The search distinguished earlier degree bounds and other encodings from the binary size question. It found no earlier proof of the latter in the sources examined.",
+    "next": "Keep the binary size theorem central. Have a proof-complexity reader check the encoding and extension conventions.",
+    "question": ["Austrin and Risse · §6.3", "https://theoretics.episciences.org/9848/pdf#page=38"],
+    "decision": "cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two",
+    "paper": "preprints/CubicMatching.pdf",
+    "files": {
+      "Cubic construction": "branches/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two.md",
+      "Proof audit": "metrics/2026-12-20-cubic-matching-audit.md",
+      "Revised proof audit": "metrics/2026-12-20-cubic-matching-v3-audit.md",
+      "Prior art": "metrics/2026-12-20-cubic-matching-priority.md",
+      "Finite checks": "metrics/cubic_matching_v3.py"
+    }
+  },
+  {
+    "id": "compatible-squares",
+    "featured": true,
+    "field": "Probabilistic circuits",
+    "title": "The cost of removing one subtraction",
+    "result": "A positive probability table has a small signed circuit on every variable tree. Writing it exactly as a sum of compatible squares requires superpolynomial size, even on the best common tree.",
+    "importance": "This addresses Question 2 of Loconte, Mengel and Vergari. Every balanced partition contains a hard matrix, so redesigning the common tree cannot avoid the obstruction.",
+    "scope": "The source uses signed weights. The monotone-source question and approximation guarantees remain open.",
+    "review": "An internal reviewer reconstructed the common-cut argument and checked the deductions from the cited matrix bounds. The stronger exponent uses a separate preprint.",
+    "priority": "The comparison found no matching signed-source result. It distinguishes prior separations with continuous inputs or a different source model.",
+    "next": "Prioritize an external check of the compatibility convention and the rank bound that uses only the earlier published theorem.",
+    "question": ["Loconte, Mengel and Vergari · Question 2", "https://arxiv.org/pdf/2408.11778v3#page=6"],
+    "decision": "j20-22-signed",
+    "paper": "preprints/CompatibleSquares.pdf",
+    "files": {
+      "Construction": "metrics/information-dec20b/j20-coins-socs.md",
+      "Independent check": "metrics/information-dec20b/j20-check-socs.md",
+      "Prior art": "metrics/information-dec20b/j20-timing-socs-status.md",
+      "Finite checks": "metrics/information-dec20b/j20-check-socs.py",
+      "Lean lemmas": "metrics/information-dec20b/j20-check-socs.lean"
+    }
+  },
+  {
+    "id": "private-entropy",
+    "featured": true,
+    "field": "Statistical inference",
+    "title": "Optimal entropy estimation under local privacy",
+    "result": "A single noninteractive reporting rule lets an estimator match both terms of Issartel’s lower bound for Shannon entropy, up to universal constants in the large-sample regime.",
+    "importance": "Users can randomize independently. The estimator handles rare symbols and zero probabilities without seeing the raw counts or asking anyone a follow-up question.",
+    "scope": "For sufficiently large alphabet size S and privacy parameter 0 < α < 1, the result assumes nα² ≥ S² log S. Each user sends S bits. Optimal communication remains open.",
+    "review": "An independent internal derivation checked the risk over the simplex, including dependence within reports and arbitrarily large sample sizes.",
+    "priority": "Unary encoding and polynomial approximation have precedents. The search found no earlier guarantee matching both risk terms in this model.",
+    "next": "Prioritize a statistical review of the uniform risk argument and check for concurrent answers to the recent preprint.",
+    "question": ["Issartel · §4.5", "https://arxiv.org/pdf/2611.25063v1#page=12"],
+    "decision": "j20-23-entropy",
+    "paper": "preprints/PrivateEntropy.pdf",
+    "files": {
+      "Estimator and proof": "metrics/information-dec20b/j20-value-private-entropy.md",
+      "Polynomial estimates": "metrics/information-dec20b/j20-synth-entropy-polynomial.md",
+      "Independent check": "metrics/information-dec20b/j20-check-private-entropy.md",
+      "Prior art": "metrics/information-dec20b/j20-timing-entropy-status.md",
+      "Finite checks": "metrics/information-dec20b/j20-check-private-entropy.py",
+      "Lean lemmas": "metrics/information-dec20b/j20-check-private-entropy.lean"
+    }
+  },
+  {
+    "id": "noisy-realization",
+    "field": "Stochastic processes",
+    "title": "When noise permits a finite hidden Markov model",
+    "result": "Every stationary finite-alphabet process of finite Hankel rank has an exact finite-state realization after strictly positive memoryless observation noise.",
+    "importance": "One model generates the noisy law at every length. When the observation channel is injective, finite rank is also necessary.",
+    "scope": "The state bound depends on the source. Even binary rank three allows arbitrarily large minimum state counts at a fixed replacement rate.",
+    "review": "An independent internal reconstruction checked tail phases, the invariant polytope, stationarity and the binary state lower bound.",
+    "priority": "Invariant-cone criteria and spectral obstructions have a long history. The source search found no direct equivalent of the positive-channel implication.",
+    "next": "Seek a realization theorist’s comparison with classical positive realization criteria.",
+    "decision": "j20-23-stationary",
+    "paper": "preprints/NoisyRealization.pdf",
+    "files": {
+      "Realization theorem": "metrics/information-dec20b/j20-rank-stationary-noise.md",
+      "Independent check": "metrics/information-dec20b/j20-check-stationary-noise.md",
+      "Finite checks": "metrics/information-dec20b/j20-check-stationary-noise.py",
+      "Lean lemmas": "metrics/information-dec20b/j20-check-stationary-noise.lean"
+    }
+  },
+  {
+    "id": "graph-mixtures",
+    "field": "Graphical models",
+    "title": "Which graphs allow small mixtures?",
+    "result": "A determinant condition on a graph decides whether subexponentially many simpler distributions can approximate repeated blocks. When it holds, even uniform relative error can vanish.",
+    "importance": "The same geometric test works across fixed block orders and positive tables with a genuine full interaction. It connects a probability approximation question to vectors orthogonal across nonedges.",
+    "scope": "Components share a prescribed graph and can couple proper subsets across an edge. The theorem leaves the sharp exponential rate and general target zeros open.",
+    "review": "Internal checks cover the Gaussian construction, the unrestricted pair converse and the transfer to larger blocks. The multiscale proof is handwritten.",
+    "priority": "The notes compare hidden-variable constructions and orthogonal representations. A dedicated novelty audit of the full equivalence remains worthwhile.",
+    "next": "Arrange a separate read of the covariance perturbation and the unbounded interaction argument before circulation.",
+    "decision": "i20-11-blocks",
+    "paper": "preprints/GraphMixtures.pdf",
+    "files": {
+      "Block theorem": "metrics/information-dec20/i20-mix-blockgram.md",
+      "Block review": "metrics/information-dec20/i20-check-blockgram.md",
+      "Converse review": "metrics/information-dec20/i20-check-completion.md",
+      "Gaussian construction": "metrics/information-dec20/i20-synth-gram.md",
+      "Finite checks": "metrics/information-dec20/i20-check-blockgram.py",
+      "Lean lemmas": "metrics/information-dec20/i20-check-blockgram.lean"
+    }
+  },
+  {
+    "id": "anonymous-observations",
+    "field": "Statistical inference",
+    "title": "The sample cost of losing identities",
+    "result": "When repeated observations retain only a histogram, polynomial approximation predicts how accurately one can estimate an average across the hidden individual distributions.",
+    "importance": "Two rounds with identities have the same limiting accuracy as a growing number of anonymous rounds when that number grows more slowly than the population.",
+    "scope": "Each row draws independently from its fixed four-letter law. The limits hold between consecutive sample-size powers at fixed degree, with unrestricted computation.",
+    "review": "An internal check reconstructs the lower bound using random placements in uniform noise and examines exact row counts and zero cells.",
+    "priority": "The search identified precedents for the component methods. It found no direct statement of the full minimax threshold.",
+    "next": "Compare the threshold with recent work on anonymous data and verify the observation model with a concrete application.",
+    "decision": "j20-00-degree",
+    "files": {
+      "Minimax theorem": "metrics/information-dec20b/j20-coins-anonymous-rate.md",
+      "Independent check": "metrics/information-dec20b/j20-check-anonymous-rate.md",
+      "Prior art": "metrics/information-dec20b/j20-timing-anonymous-status.md",
+      "Finite checks": "metrics/information-dec20b/j20-check-anonymous-rate.py",
+      "Lean lemmas": "metrics/information-dec20b/j20-check-anonymous-rate.lean"
+    }
+  },
+  {
+    "id": "quantum-output",
+    "field": "Generative models",
+    "title": "Classical networks for quantum output laws",
+    "result": "One classical restricted Boltzmann machine with subexponentially many hidden units can approximate the binary outputs of a fixed-dimensional sequential quantum source.",
+    "importance": "The construction applies more generally to the normalized absolute values of real arrays with bounded rank across all prefix cuts.",
+    "scope": "The error tolerance is fixed for the full distribution. The size bound allows unrestricted design and gives no efficient training or sampling guarantee.",
+    "review": "The internal check covers the reduction to real ranks, signed products, and the bounds on the network parameters.",
+    "priority": "A prior construction covers a restricted measured tensor family. The literature comparison found no matching general result.",
+    "next": "Compare the hidden-unit bound with direct tensor-network conversions using the same approximation criterion.",
+    "decision": "j20-00-quantum",
+    "files": {
+      "Conversion theorem": "metrics/information-dec20b/j20-mix-quantum-output.md",
+      "Independent check": "metrics/information-dec20b/j20-check-quantum-output.md",
+      "Prior art": "metrics/information-dec20b/j20-timing-quantum-status.md",
+      "Finite checks": "metrics/information-dec20b/j20-check-quantum-output.py",
+      "Lean lemmas": "metrics/information-dec20b/j20-check-quantum-output.lean"
+    }
+  },
+  {
+    "id": "collective-learning",
+    "field": "Collective variables",
+    "title": "Easy to learn, expensive to represent",
+    "result": "In two count models the hidden partition is learnable and exact sampling takes expected polynomial time. Approximating the same laws by visible pairwise mixtures requires exponentially many components.",
+    "importance": "A single statistic can encode a distribution with a low sampling cost and a high cost in a familiar statistical model.",
+    "scope": "The block size is fixed, the weight family is known and the partition is unknown. The models are mathematical examples with no empirical claim about neural recordings.",
+    "review": "An independent internal check covers the partition recovery and sampling claims using the separately checked level-set lower bound.",
+    "priority": "Population counts have established uses in maximum-entropy modeling. The combined separation needs a dedicated prior-art comparison.",
+    "next": "Audit the three costs on the same family and identify which assumptions a statistical user could satisfy.",
+    "decision": "j20-18-learning",
+    "files": {
+      "Learning and sampling": "metrics/information-dec20b/j20-collective-learning.md",
+      "Independent check": "metrics/information-dec20b/j20-check-learning.md",
+      "Mixture lower bound": "metrics/information-dec20b/j20-check-level.md",
+      "Finite checks": "metrics/information-dec20b/j20-check-learning.py",
+      "Lean lemmas": "metrics/information-dec20b/j20-check-learning.lean"
+    }
+  },
+  {
+    "id": "odd-interactions",
+    "field": "Statistical mechanics",
+    "title": "When odd-order interactions resist compression",
+    "result": "Many disjoint strong interactions of fixed odd order can force exponentially many lower-order mixture components, even with arbitrary other interactions up to that order.",
+    "importance": "This isolates a structural obstruction that can fail at even orders, where a collective count may explain many strong coefficients.",
+    "scope": "The positive binary law has fixed odd log degree at least three, a linear matching of strong top coefficients and a linear bound on summed mean absolute single-site log odds.",
+    "review": "The internal check reconstructs the substitution and dilation arguments. The contrasting even-order construction has different behavior.",
+    "priority": "The project compared related assumptions in the literature on learning graphical models. An independent search for equivalent mixture lower bounds is still due.",
+    "next": "Check the sharp boundary of the assumptions against earlier higher-order model results before deciding on a separate paper.",
+    "decision": "j20-17-odd",
+    "files": {
+      "Odd-order theorem": "metrics/information-dec20b/j20-depend-odd.md",
+      "Independent check": "metrics/information-dec20b/j20-check-odd.md",
+      "Even-order example": "metrics/information-dec20b/j20-depend.md",
+      "Finite checks": "metrics/information-dec20b/j20-check-odd.py",
+      "Lean lemmas": "metrics/information-dec20b/j20-check-odd.lean"
+    }
+  },
+  {
+    "id": "matching-inversions",
+    "field": "Circuit complexity",
+    "title": "Finding a perfect matching with the fewest negations",
+    "result": "A uniform polynomial-size circuit finds a bipartite perfect matching using exactly the minimum possible number of shared NOT gates.",
+    "importance": "The construction uses forest parity to attain the inversion bound efficiently and can return a decision bit for infeasible inputs.",
+    "scope": "The input is a square bipartite adjacency table of positive bits. The output may name any perfect matching when one exists.",
+    "review": "The project includes a construction and a separate exhaustive checker for graphs through side four. The asymptotic proof is analytic.",
+    "priority": "Brualdi and Markov supply the lower bound. The contribution to assess is attaining the optimum at polynomial size.",
+    "next": "Audit the construction against prior uniform selector circuits and the gate-count convention.",
+    "decision": "optimal-shared-inversions-for-matching-by-forest-parity",
+    "paper": "preprints/MatchingInversions.pdf",
+    "files": {
+      "Forest parity proof": "branches/optimal-shared-inversions-for-matching-by-forest-parity.md",
+      "Construction code": "experiments/optimal_shared_inversions_for_matching_by_forest_parity.py",
+      "Exhaustive checker": "experiments/check_optimal_shared_inversions_for_matching_by_forest_parity.py"
+    }
+  },
+  {
+    "id": "quantum-equality",
+    "field": "Quantum communication",
+    "title": "Which way the qubits travel matters",
+    "result": "Two qubits sent to Bob allow exact equality testing on sixteen labels. With one qubit each way, the maximum is twelve if Bob starts and four if Alice starts.",
+    "importance": "The general bound tracks the budget in each direction. This distinguishes schedules that spend the same total communication.",
+    "scope": "Bob must answer exactly on a known list, with fixed message schedules and arbitrary finite input-independent entanglement.",
+    "review": "An internal review covers the two-qubit comparison. The draft gives the general capacity argument. The linked formal lemmas address specific steps.",
+    "priority": "The direction-free ceiling and codes have precedents. The sharper converse excludes the last label left by the earlier inequality.",
+    "next": "Check attribution and arrange a separate review of the general directional formula.",
+    "decision": "checking-whether-earlier-interactive-equality-bounds-exclude-thirteen",
+    "paper": "preprints/QuantumEquality.pdf",
+    "files": {
+      "Two-qubit review": "branches/which-equality-bounds-use-the-direction-of-each-qubit.md",
+      "Dimension lemma": "lean/InteractiveEquality.lean",
+      "Two-message lemma": "lean/TwoRepliesAtThirteen.lean"
+    }
+  }
+]
