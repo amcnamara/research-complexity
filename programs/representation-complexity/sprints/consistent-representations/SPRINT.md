@@ -52,7 +52,7 @@ The supervisor gives CHECK only the mathematical statement before the [first tes
 | Review | Parent | Obligation | Historical source | Full commit on main |
 |---|---|---|---|---|
 | Opening replication | MIX | partition | [Late disclosure](../../../../metrics/information-dec20b/j20-supervisor-report-check.md) | `d27f426d35af5163930612aee2e0b325535e9bec` |
-| Follow-up if justified before cutoff | RANK | robust | [Branching trees](../../../../metrics/2026-12-23-tree-comparison.md) | `c662bba31cd8ee07de7cf95ef6b61984d015932c` |
+| Follow-up if justified before cutoff | RANK | robust | [Branching trees](../../../../metrics/2026-12-23-tree-comparison.md) | `3b73557dcd0525ad70d0f40f9d61cf5d6ac6f06f` |
 
 Use `pin` with `--source` for these historical comparisons. Check for later corrections. If the target changes, state the new claim and revision explicitly. At each review distinguish an accepted premise from its application to the larger question. Use the [decision report](../../../../research/REPORT.md) at closeout.
 
