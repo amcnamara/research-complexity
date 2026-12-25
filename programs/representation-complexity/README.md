@@ -15,7 +15,7 @@ Which structural properties predict the cost of converting between representatio
 | [Decision comparison](../../metrics/decision-comparison/README.md) | The four-state bound and its verification limits motivated the shift from constants to general mechanisms. |
 | [Information and timing](../../metrics/information-dec20/README.md) | Sequential realization, reusable information and lower bounds for mixtures became parallel investigations. |
 | [Conversion costs](../../metrics/information-dec20b/README.md) | The original window and its reset share one evidence log. Keep review status and error conventions attached to each result. |
-| [External benchmarks](../../metrics/2026-12-20-external-benchmarks.md) | Use published questions as benchmarks. Treat the [Glasser draft](../../preprints/Glasser.pdf) as one contribution. |
+| [External benchmarks](../../metrics/2026-12-20-external-benchmarks.md) | Use published questions as benchmarks. Treat the [Born machine draft](../../preprints/BornMachines.pdf) as one contribution. |
 | [Subsequent partition analysis](../../metrics/information-dec20b/j20-supervisor-report-check.md) | The post-window work motivates a separate replication and an operational comparison. |
 | [Pre-launch search](../../metrics/2026-12-23-literature.md) and [tree comparison](../../metrics/2026-12-23-tree-comparison.md) | Check the published conventions before investing in the lead question. The [search ledger](../../.tasks/consistent-representations/README.md) records coverage. |
 

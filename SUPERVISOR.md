@@ -14,7 +14,7 @@ At each synthesis, identify the strongest [transfer across models](PROGRAM.md#tr
 
 The [next plan](programs/representation-complexity/sprints/consistent-representations/SPRINT.md) is dormant. It supersedes the expired `information-dec20b-r1` allocation. Do not create a run, schedule, tickets, staffing records or audits until the user separately requests launch. Leave historical reservations outside the new allocation.
 
-After authorization, apply the [lead question and controls](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#lead-question) before assigning or renewing work. Preserve the Glasser draft. Require a specific general implication before funding a numerical refinement. Report the strongest guarantee or failed criterion for each priority, including unchanged guarantees.
+After authorization, apply the [lead question and controls](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#lead-question) before assigning or renewing work. Preserve the Born machine draft. Require a specific general implication before funding a numerical refinement. Report the strongest guarantee or failed criterion for each priority, including unchanged guarantees.
 
 ## Allocating researchers across proof routes
 

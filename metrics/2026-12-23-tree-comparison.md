@@ -4,7 +4,7 @@
 
 ## What the comparison would give
 
-Take the same scheduled two-state process as in [the Glasser draft](../preprints/Glasser.pdf), Theorem 1.1. Let $P_N$ be its law on $N$ bits. Consider a convex mixture $Q$ of $M$ normalized squared moduli of complex tree tensors. Each tensor has one bit per leaf, an arbitrary binary tree of its own and edge dimensions at most a fixed integer $W$. Internal vertices have degree at most three. Only the final scalar is squared. For all sufficiently large $N$, the proposed bound is
+Take the same scheduled two-state process as in [the Born machine draft](../preprints/BornMachines.pdf), Theorem 1.1. Let $P_N$ be its law on $N$ bits. Consider a convex mixture $Q$ of $M$ normalized squared moduli of complex tree tensors. Each tensor has one bit per leaf, an arbitrary binary tree of its own and edge dimensions at most a fixed integer $W$. Internal vertices have degree at most three. Only the final scalar is squared. For all sufficiently large $N$, the proposed bound is
 
 ```math
 1-\mathrm{TV}(P_N,Q)

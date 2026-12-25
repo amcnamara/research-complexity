@@ -4,7 +4,7 @@
 
 > When can a computation use one efficient representation that works across every part of a problem? When does enforcing that consistency make conversion expensive?
 
-Spend one eight-hour window testing this question against a published circuit problem, an independent measurement problem and a collective model. Keep the Glasser draft as it stands. The original class program remains inactive. Report changes to representation size separately from simulation time, learning cost and information cost.
+Spend one eight-hour window testing this question against a published circuit problem, an independent measurement problem and a collective model. Keep the Born machine draft as it stands. The original class program remains inactive. Report changes to representation size separately from simulation time, learning cost and information cost.
 
 Use the [program register](../../OBLIGATIONS.md) for every handback. Name the precise claim, premises, evidence and outstanding implication. For a chain of conversions follow the [same-witness test](../../STRATEGY.md#comparing-conversions) on one instance throughout. Report separately the costs of changing the witness, composing errors and computing the conversion. A local fit at every step does not certify the chain.
 
@@ -28,7 +28,7 @@ Allow signed real amplitudes, arbitrary univariate input tables, complete redesi
 
 * The [Boolean construction](../../../../metrics/information-dec20b/j20-coins-monotone.md) costs $`2^{O(\sqrt{d\log(S+2)})}`$ edges. Its lower bound restricts degree by layer. A higher-degree square passes the sparse controls. Require a new argument about unrestricted circuits before returning to that test.
 * The [signed-source result](../../../../metrics/information-dec20b/j20-coins-socs.md) and its [independent check](../../../../metrics/information-dec20b/j20-check-socs.md) address Question 2. The subtraction in that source prevents a direct transfer. [Relative approximation](../../../../metrics/information-dec20b/j20-coins-inception.md) also leaves exact equality open.
-* The [Glasser draft](../../../../preprints/Glasser.pdf) and [independent checks](../../../../metrics/information-dec20b/j20-check-born-tv.md) distinguish one complex amplitude from a two-state classical source. At fixed whole-word error, the [compiler](../../../../metrics/information-dec20b/j20-check-compile.md) gives squared-logarithmic width for explicit two-state trains. Exponential decay of overlap at fixed width gives no exponential width lower bound. Reopen Glasser only if the mechanism reaches a richer model. Count the three starred comparisons once.
+* The [Born machine draft](../../../../preprints/BornMachines.pdf) and [independent checks](../../../../metrics/information-dec20b/j20-check-born-tv.md) distinguish one complex amplitude from a two-state classical source. At fixed whole-word error, the [compiler](../../../../metrics/information-dec20b/j20-check-compile.md) gives squared-logarithmic width for explicit two-state trains. Exponential decay of overlap at fixed width gives no exponential width lower bound. Reopen the Born machine investigation only if the mechanism reaches a richer model. Count the three starred comparisons once.
 
 ## Eight independent assignments
 

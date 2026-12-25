@@ -8,7 +8,7 @@
 
 The program earns further investment through results of independent importance. Apply the [external decision rule](metrics/2026-12-20-external-benchmarks.md#bounded-next-investigation) to the [lead circuit question](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#lead-question) and its independent controls. Check for prior resolutions before investing in a new proof.
 
-* **Recognized open problem.** Compare every hypothesis with [Loconte, Mengel and Vergari, §6, Question 1](https://arxiv.org/pdf/2408.11778v3#page=6). Keep the [signed-source comparison](metrics/information-dec20b/j20-check-socs.md) separate. Count the [three Glasser comparisons](preprints/Glasser.pdf) once and preserve the draft without further refinement.
+* **Recognized open problem.** Compare every hypothesis with [Loconte, Mengel and Vergari, §6, Question 1](https://arxiv.org/pdf/2408.11778v3#page=6). Keep the [signed-source comparison](metrics/information-dec20b/j20-check-socs.md) separate. Count the [three comparisons conjectured by Glasser et al.](preprints/BornMachines.pdf) once and preserve the draft without further refinement.
 * **Conversion barrier.** Start from an established resource characterization. Price the same conversion under a natural restriction, including the cost unit, allowed randomness, simulation error and all free operations. Distinguish an exponential label count from the bits needed to select a label.
 * **Consequence for another field.** Name the external task, current best method, available observations and the capability or limitation that changes. Require a match to the receiving field’s assumptions.
 

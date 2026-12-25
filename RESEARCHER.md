@@ -18,7 +18,7 @@ When a result bears on [transfer across models](PROGRAM.md#transfer-across-compu
 
 The [planned window](programs/representation-complexity/sprints/consistent-representations/SPRINT.md) awaits separate authorization. The previous `information-dec20b-r1` window has expired. No old ticket, session or reservation is a current assignment. After launch, match the new roster and [family decision](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#eight-independent-assignments) to your addressed ticket. Use the run’s own ticket directory for evidence.
 
-At six hours stop new claims. Finish issued work and its checks, with a soft review at eight hours and late returns allowed. Follow the [decision criteria](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#what-earns-another-investment). Preserve the Glasser draft. A refinement of a constant, logarithm, alphabet or example needs a named structural implication. Scope changes require an addressed ticket before cutoff.
+At six hours stop new claims. Finish issued work and its checks, with a soft review at eight hours and late returns allowed. Follow the [decision criteria](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#what-earns-another-investment). Preserve the Born machine draft. A refinement of a constant, logarithm, alphabet or example needs a named structural implication. Scope changes require an addressed ticket before cutoff.
 
 ## Choosing a research ticket
 
