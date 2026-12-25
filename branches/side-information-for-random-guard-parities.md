@@ -1,6 +1,6 @@
 # How much side information helps a random guard parity test?
 
-For the random-parity native readout, an average acceptance advantage implies a quantitative bound on guessing the hidden word from the side state alone. If the available information specifies an affine flat with $h$ free bits, one can calculate the optimal comparison, including cases in which several mask rows coincide. With $`k\ll 2^h`$ addresses and a proper flat, its average advantage is asymptotic to $`(k-1)(2^{-h}-2^{-n})/2`$. [Readout theorem at commit 07be3cf](https://github.com/amcnamara/__research/blob/07be3cf17882a658d90000f9d55b450df5a6e7a8/branches/reading-witnesses-from-random-guard-parity-tests.md)
+For the random-parity native readout, an average acceptance advantage implies a quantitative bound on guessing the hidden word from the side state alone. If the available information specifies an affine flat with $h$ free bits, one can calculate the optimal comparison, including cases in which several mask rows coincide. With $`k\ll 2^h`$ addresses and a proper flat, its average advantage is asymptotic to $`(k-1)(2^{-h}-2^{-n})/2`$. [Readout theorem at commit 07be3cf](https://github.com/amcnamara/research-complexity/blob/07be3cf17882a658d90000f9d55b450df5a6e7a8/branches/reading-witnesses-from-random-guard-parity-tests.md)
 
 ## A quantum side register
 

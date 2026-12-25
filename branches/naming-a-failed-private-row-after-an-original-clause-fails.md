@@ -1,6 +1,6 @@
 # Naming a failed printed row after an original clause fails
 
-[Signed version 1.0](https://github.com/amcnamara/__research/blob/927766f4dcd9fc61b07f5e208df4f37863c148a5/branches/naming-a-failed-private-row-after-an-original-clause-fails.md), 29 November 2026 UTC. P versus NP research collaboration.
+[Signed version 1.0](https://github.com/amcnamara/research-complexity/blob/927766f4dcd9fc61b07f5e208df4f37863c148a5/branches/naming-a-failed-private-row-after-an-original-clause-fails.md), 29 November 2026 UTC. P versus NP research collaboration.
 
 Suppose a particular original signed ternary clause is false on a supplied word. Its physical block and site addresses are public. What is the best chance of naming an actually false row of this block after reading at most $q$ additional bits of the word? The following result covers both the 19-row bare and the 25-row decorated printer. It allows every private bit to be queried adaptively, and accepts any failed row. [Literal printer](../experiments/check_sat_loss_at_five_row_junctions.py) · [Pointwise loss identity](lean-pointwise-loss-for-both-five-row-printers.md)
 

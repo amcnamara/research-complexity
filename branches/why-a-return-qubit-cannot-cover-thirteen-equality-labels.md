@@ -1,6 +1,6 @@
 # Why a return qubit cannot cover thirteen equality labels
 
-**Independent reconstruction for NAMES, 15 December 2026.** I fixed the proposition from the [opening register](https://github.com/amcnamara/__research/blob/df536a6d2da14dc9ac2c28aa903eecd51ea779b5/OBLIGATIONS.md#claims) and the [specified control problems](../metrics/proof-reviews.md#does-the-two-way-converse-improve-published-mathematics) before reading the parent proof or its priority discussion. The target is [the claim at b7bf3bd11](https://github.com/amcnamara/__research/blob/b7bf3bd11dc01856ef799a4900055daf215f80b0/branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md). This note records the independent argument. A correct argument alone would leave priority undecided.
+**Independent reconstruction for NAMES, 15 December 2026.** I fixed the proposition from the [opening register](https://github.com/amcnamara/research-complexity/blob/df536a6d2da14dc9ac2c28aa903eecd51ea779b5/OBLIGATIONS.md#claims) and the [specified control problems](../metrics/proof-reviews.md#does-the-two-way-converse-improve-published-mathematics) before reading the parent proof or its priority discussion. The target is [the claim at b7bf3bd11](https://github.com/amcnamara/research-complexity/blob/b7bf3bd11dc01856ef799a4900055daf215f80b0/branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md). This note records the independent argument. A correct argument alone would leave priority undecided.
 
 ## Quantifiers
 

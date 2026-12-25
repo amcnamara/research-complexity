@@ -27,7 +27,7 @@ TICKET = re.compile(r"\br([1-9]\d{0,5})\b")
 RAW_PATH = re.compile(
     r"(?:^|[\s\[(\x60])((?:experiments|branches|lean|metrics|archive)/[A-Za-z0-9_./-]+\.(?:py|lean|md|cpp|tsv|json|gz))\b"
 )
-GIT_LINK = re.compile(r"https://github\.com/amcnamara/(?:research-p-vs-np|__research)/blob/([a-f0-9]{40})/([^#?\s)]+)")
+GIT_LINK = re.compile(r"https://github\.com/amcnamara/(?:research-complexity|research-p-vs-np|__research)/blob/([a-f0-9]{40})/([^#?\s)]+)")
 HINTS = {
     "uniformity": {
         "nonuniform": r"\bnon[- ]?uniform\b|\badvice\b",

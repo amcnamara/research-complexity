@@ -195,9 +195,17 @@ def rebuild(through, slot, check):
     prior = prior_receipt(revision, slot)
     (counts, retrieval, results, scores), old, delta, basis = snapshots(revision, revision, prior, queries)
     source = {**baseline["source"], **counts, "commit": revision, "lean_git_tree": git_ref(revision + ":lean")}
+    log = DIRECTORY / "rebuilds" / (slot.replace(":", "") + ".json")
+    # Preserve the repository identity recorded in hash-pinned historical receipts.
+    source["repository"] = "https://github.com/amcnamara/research-complexity"
+    recorded = json.loads(log.read_bytes())["manifest"] if log.exists() else None
     search_blob = git_ref(revision + ":" + retrieval["entrypoint"])
     for path in sorted(DIRECTORY.glob("*-lean-bm25.json")):
         previous = json.loads(path.read_bytes())
+        if recorded:
+            if str(path.relative_to(ROOT)) != recorded:
+                continue
+            source["repository"] = previous["source"]["repository"]
         prev = previous["source"]["commit"]
         if ({**previous["source"], "commit": revision} == source and previous["retrieval"] == retrieval
                 and previous["queries"] == results and git_ref(prev + ":" + retrieval["entrypoint"]) == search_blob):
@@ -214,7 +222,6 @@ def rebuild(through, slot, check):
                "manifest_sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
     if scores:
         receipt["accuracy"] = accuracy_entry(scores, old, prior["reviewed_commit"] if prior else None, delta, basis, check)
-    log = DIRECTORY / "rebuilds" / (slot.replace(":", "") + ".json")
     save(log, receipt, check)
     return log.relative_to(ROOT)
 

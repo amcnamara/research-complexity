@@ -6,7 +6,7 @@ Suppose you want to know how many neurons in a particular group fired during an 
 
 We study the cost of converting information from one representation to another. Our goal is to identify which mathematical properties make conversion efficient and which force exponential increases in time, memory or data.
 
-**[Explore the research dashboard](https://amcnamara.github.io/research-p-vs-np/#tree)** for current investigations and how they connect. [Proof paths](https://amcnamara.github.io/research-p-vs-np/#proof-paths) show what each argument still needs. The [research archive](https://amcnamara.github.io/research-p-vs-np/#archive) includes results, counterexamples and unsuccessful approaches.
+**[Explore the research dashboard](https://amcnamara.github.io/research-complexity/#tree)** for current investigations and how they connect. [Proof paths](https://amcnamara.github.io/research-complexity/#proof-paths) show what each argument still needs. The [research archive](https://amcnamara.github.io/research-complexity/#archive) includes results, counterexamples and unsuccessful approaches.
 
 ## Research questions
 

@@ -1,6 +1,6 @@
 # 19:00 UTC · How many subset answers can share one report?
 
-**At fixed accuracy, the exposure grows with the logarithm of the list size until it reaches the cost of estimating the whole vector.** This December 21 supervisor audit tests the [labeled recovery converse](j20-supervisor-local-risk.md) in the [reviewed range](https://github.com/amcnamara/research-p-vs-np/compare/aa1a1e1e1b9c1c49376332f53f0e7cc9adee9037...aa5b8adfd703f7def1c6d11a973d308dbdb03ea2). It changes COINS alone. The proof is by hand and awaits independent review.
+**At fixed accuracy, the exposure grows with the logarithm of the list size until it reaches the cost of estimating the whole vector.** This December 21 supervisor audit tests the [labeled recovery converse](j20-supervisor-local-risk.md) in the [reviewed range](https://github.com/amcnamara/research-complexity/compare/aa1a1e1e1b9c1c49376332f53f0e7cc9adee9037...aa5b8adfd703f7def1c6d11a973d308dbdb03ea2). It changes COINS alone. The proof is by hand and awaits independent review.
 
 ## Experiment and claim
 

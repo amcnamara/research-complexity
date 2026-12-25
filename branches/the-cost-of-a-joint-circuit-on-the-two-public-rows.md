@@ -34,7 +34,7 @@ Use the [overlapping views rule](when-the-printed-address-reader-combines-overla
                  p=\lfloor q^2/2048\rfloor,
              \qquad \log_2|\mathcal L|\le pB/8 ,
 ```
-the lower bound below applies. A union over all allowed circuits gives a deterministic common menu. Marginal independence of separate menu items would fail. As the supervisor noted when comparing the [minor calculation](https://github.com/amcnamara/__research/commit/52668c4f0), a fair independent sign array $R$ and $`T R`$ are each independent of $T$ but their product gives $T$. Such a coupling can cancel a challenge when two responses are compared.
+the lower bound below applies. A union over all allowed circuits gives a deterministic common menu. Marginal independence of separate menu items would fail. As the supervisor noted when comparing the [minor calculation](https://github.com/amcnamara/research-complexity/commit/52668c4f0), a fair independent sign array $R$ and $`T R`$ are each independent of $T$ but their product gives $T$. Such a coupling can cancel a challenge when two responses are compared.
 
 Consider all joint circuits on the actual pin bits, of size $s$, with arbitrary fan-in-two Boolean gates. There is no depth or uniformity restriction. The wiring and constants can be chosen afresh with the public data, even using all of $U$ and the tables. Allow unlimited affine output combinations of input bits and gate values, including arbitrarily many mask outputs. A parity of outputs is one more affine combination. Counting gate descriptions in topological order gives log menu size at most
 

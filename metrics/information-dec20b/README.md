@@ -65,7 +65,7 @@ At 15:43:38 DEPEND took `j20-depend-odd` to test odd parity outside the fixed-po
 
 ## 16:00 UTC · Three outcomes
 
-**Reviewed** from the [launch revision](https://github.com/amcnamara/research-p-vs-np/commit/e27decdfbda3a60d375da76c2a717ed9b0822969) through [`2c55d49eb76548dfff56f52e4080e10070409905`](https://github.com/amcnamara/research-p-vs-np/commit/2c55d49eb76548dfff56f52e4080e10070409905). This range contains 17 signed commits. Later returns go into the next review. The [tree](../../graph/research-tree.html) and [Lean search receipt](../search-checkpoints/rebuilds/2026-12-20T160000Z.json) use this cutoff.
+**Reviewed** from the [launch revision](https://github.com/amcnamara/research-complexity/commit/e27decdfbda3a60d375da76c2a717ed9b0822969) through [`2c55d49eb76548dfff56f52e4080e10070409905`](https://github.com/amcnamara/research-complexity/commit/2c55d49eb76548dfff56f52e4080e10070409905). This range contains 17 signed commits. Later returns go into the next review. The [tree](../../graph/research-tree.html) and [Lean search receipt](../search-checkpoints/rebuilds/2026-12-20T160000Z.json) use this cutoff.
 
 **The two communication prices separate at fixed error.** At vanishing error [two messages suffice](../information-dec20/i20-timing-compress.md) to convert both receiver information budgets to worst-path wire lengths. At each fixed overlap $`0\lt\beta\lt1`$, [TIMING](j20-timing.md) now gives a finite channel where multiplying both feasible wire rates by $`\beta`$ yields infeasible receiver rates. The channel can depend on $`\beta`$. This holds for Bob first, one Alice reply, no header, unlimited independent seed, fixed-weight requests and whole-report overlap after averaging coins, worst over word pairs. [Independent review](j20-check-timing.md) confirms this direction. Whether the same scaling gives the opposite inclusion remains open.
 
@@ -126,7 +126,7 @@ After the snapshot I reserved `j20-check-collective` at revision 2206 for indepe
 
 **The odd-degree criterion now covers arbitrary overlaps among interactions.** Fix an odd degree $`d\ge3`$. Consider a positive binary law of log degree at most $d$ with bounded mean absolute singleton log odds under its own draws. Suppose linearly many disjoint groups of $d$ bits have top coefficients bounded away from zero in magnitude. At any fixed positive overlap, a mixture of visible laws of log degree at most $`d-1`$ needs exponentially many components. Cross interactions and coefficient strengths in the competitors are unrestricted. The [proof](j20-depend-odd.md) and [independent reconstruction](j20-check-odd.md) remove the aggregate restriction in the [previous comparison](#1600-utc--three-outcomes). They give no exponential rate for decay of overlap.
 
-This audit covers the [51 signed changes](https://github.com/amcnamara/research-p-vs-np/compare/2c55d49eb76548dfff56f52e4080e10070409905...efa666f4926343397dc2ae2460095fea4c096318) through `efa666f4926343397dc2ae2460095fea4c096318`. The [linked tree](../../graph/research-tree.html) and [Lean search receipt](../search-checkpoints/rebuilds/2026-12-20T170000Z.json) use that revision. Later handbacks affect staffing only in this comparison.
+This audit covers the [51 signed changes](https://github.com/amcnamara/research-complexity/compare/2c55d49eb76548dfff56f52e4080e10070409905...efa666f4926343397dc2ae2460095fea4c096318) through `efa666f4926343397dc2ae2460095fea4c096318`. The [linked tree](../../graph/research-tree.html) and [Lean search receipt](../search-checkpoints/rebuilds/2026-12-20T170000Z.json) use that revision. Later handbacks affect staffing only in this comparison.
 
 ### Sequential realization
 
@@ -250,7 +250,7 @@ RANK retains `j20-rank` on sequential learning. TIMING retains `j20-timing-inclu
 
 ## 18:00 UTC · Representation and reuse
 
-**Reviewed through [2671327545573f63a57149a6c2e25c2804ba3232](https://github.com/amcnamara/research-p-vs-np/commit/2671327545573f63a57149a6c2e25c2804ba3232).** The [68 signed commits since 17:00](https://github.com/amcnamara/research-p-vs-np/compare/efa666f4926343397dc2ae2460095fea4c096318...2671327545573f63a57149a6c2e25c2804ba3232) extend the previous revision directly. The [tree](../../graph/research-tree.html) and [search rebuild](../search-checkpoints/rebuilds/2026-12-20T180000Z.json) share this cutoff. Verification below means independent reconstruction within the stated scope. The general arguments are handwritten. Lean covers specified lemmas, and finite checks exercise examples. No priority claim or change to class obligations.
+**Reviewed through [2671327545573f63a57149a6c2e25c2804ba3232](https://github.com/amcnamara/research-complexity/commit/2671327545573f63a57149a6c2e25c2804ba3232).** The [68 signed commits since 17:00](https://github.com/amcnamara/research-complexity/compare/efa666f4926343397dc2ae2460095fea4c096318...2671327545573f63a57149a6c2e25c2804ba3232) extend the previous revision directly. The [tree](../../graph/research-tree.html) and [search rebuild](../search-checkpoints/rebuilds/2026-12-20T180000Z.json) share this cutoff. Verification below means independent reconstruction within the stated scope. The general arguments are handwritten. Lean covers specified lemmas, and finite checks exercise examples. No priority claim or change to class obligations.
 
 **The main distinction is now demonstrable on the same laws.** A count on unknown blocks can give a succinct model that is efficiently learned and sampled, even though any mixture of visible pairwise Gibbs laws with fixed positive overlap needs exponentially many labels. A separate matched example rules out estimating that cost from count and triple tables alone.
 
@@ -307,7 +307,7 @@ The reset window `information-dec20b-r1` retains the 19:49:40 UTC premise review
 
 ## 19:00 UTC · What survives a change of observations
 
-**Reviewed through [03654920b313600c5d12bb4d55d2f3bb2b013f50](https://github.com/amcnamara/research-p-vs-np/commit/03654920b313600c5d12bb4d55d2f3bb2b013f50).** The [62 signed commits](https://github.com/amcnamara/research-p-vs-np/compare/2671327545573f63a57149a6c2e25c2804ba3232...03654920b313600c5d12bb4d55d2f3bb2b013f50) since 18:00 extend the reviewed history directly. The [tree](../../graph/research-tree.html) and [Lean search receipt](../search-checkpoints/rebuilds/2026-12-20T190000Z.json) share that endpoint. The change in [program](../../PROGRAM.md) asks which quantities predict the cost of conversion in a new setting. Independent checks below cover the stated implications. The main proofs remain handwritten. Priority and the historical class obligations are unchanged.
+**Reviewed through [03654920b313600c5d12bb4d55d2f3bb2b013f50](https://github.com/amcnamara/research-complexity/commit/03654920b313600c5d12bb4d55d2f3bb2b013f50).** The [62 signed commits](https://github.com/amcnamara/research-complexity/compare/2671327545573f63a57149a6c2e25c2804ba3232...03654920b313600c5d12bb4d55d2f3bb2b013f50) since 18:00 extend the reviewed history directly. The [tree](../../graph/research-tree.html) and [Lean search receipt](../search-checkpoints/rebuilds/2026-12-20T190000Z.json) share that endpoint. The change in [program](../../PROGRAM.md) asks which quantities predict the cost of conversion in a new setting. Independent checks below cover the stated implications. The main proofs remain handwritten. Priority and the historical class obligations are unchanged.
 
 ### A prediction that survived
 
@@ -364,7 +364,7 @@ The current clock is `information-dec20b-r1`. Keep the 19:49:40 UTC premise comp
 
 ## 20:00 UTC · What separate ranks miss
 
-**Reviewed through [8bc56f821b6a37252b4c660b7ba0d4c81d9124bf](https://github.com/amcnamara/research-p-vs-np/commit/8bc56f821b6a37252b4c660b7ba0d4c81d9124bf).** The [54 signed commits](https://github.com/amcnamara/research-p-vs-np/compare/03654920b313600c5d12bb4d55d2f3bb2b013f50...8bc56f821b6a37252b4c660b7ba0d4c81d9124bf) directly extend the previous endpoint. The [research tree](../../graph/research-tree.html) and [search receipt](../search-checkpoints/rebuilds/2026-12-20T200000Z.json) stop there. The strongest external case is one proposed separation answering three exact comparisons. The strongest reason for caution is that its entire probability law approaches an easy product in total variation. Later proof review and resource tests are dated separately below.
+**Reviewed through [8bc56f821b6a37252b4c660b7ba0d4c81d9124bf](https://github.com/amcnamara/research-complexity/commit/8bc56f821b6a37252b4c660b7ba0d4c81d9124bf).** The [54 signed commits](https://github.com/amcnamara/research-complexity/compare/03654920b313600c5d12bb4d55d2f3bb2b013f50...8bc56f821b6a37252b4c660b7ba0d4c81d9124bf) directly extend the previous endpoint. The [research tree](../../graph/research-tree.html) and [search receipt](../search-checkpoints/rebuilds/2026-12-20T200000Z.json) stop there. The strongest external case is one proposed separation answering three exact comparisons. The strongest reason for caution is that its entire probability law approaches an easy product in total variation. Later proof review and resource tests are dated separately below.
 
 ### Exact representation and a hostile control
 
@@ -433,7 +433,7 @@ I estimate about five minutes of active reuse and scope checks across the hour a
 
 ## 21:00 UTC · What survives aggregation
 
-**Reviewed through [68ea1ea683835e135afe85d373c84e9dffaa5fc1](https://github.com/amcnamara/research-p-vs-np/commit/68ea1ea683835e135afe85d373c84e9dffaa5fc1).** The [45 signed commits](https://github.com/amcnamara/research-p-vs-np/compare/8bc56f821b6a37252b4c660b7ba0d4c81d9124bf...68ea1ea683835e135afe85d373c84e9dffaa5fc1) since 20:00 changed 153 files. The [tree](../../graph/research-tree.html) and [Lean search receipt](../search-checkpoints/rebuilds/2026-12-20T210000Z.json) use this endpoint. The dashboard records ownership at rebuild time. Later confirmations are identified below.
+**Reviewed through [68ea1ea683835e135afe85d373c84e9dffaa5fc1](https://github.com/amcnamara/research-complexity/commit/68ea1ea683835e135afe85d373c84e9dffaa5fc1).** The [45 signed commits](https://github.com/amcnamara/research-complexity/compare/8bc56f821b6a37252b4c660b7ba0d4c81d9124bf...68ea1ea683835e135afe85d373c84e9dffaa5fc1) since 20:00 changed 153 files. The [tree](../../graph/research-tree.html) and [Lean search receipt](../search-checkpoints/rebuilds/2026-12-20T210000Z.json) use this endpoint. The dashboard records ownership at rebuild time. Later confirmations are identified below.
 
 **Decision.** Keep the tensor conversion as the lead external test. At fixed error, independent nonnegative cut descriptions of bounded rank admit one real amplitude of polylogarithmic width. A bounded local purification can require more than every polylogarithmic width, even allowing complex amplitudes. For collective variables, the previous hour's main missing step now has a hand proof for one balanced support. A finite linear program determines the limiting error there. These results leave the [general theorem](../../PROGRAM.md#general-representation-theorem) open.
 
@@ -501,7 +501,7 @@ Keep the 21:49:40 guarantee review, 23:49:40 identification test and 01:49:40 th
 
 ## 22:00 UTC · What a histogram can decide
 
-**Reviewed through [9295267ca02e31d709e702bbd84176aa59f96b24](https://github.com/amcnamara/research-p-vs-np/commit/9295267ca02e31d709e702bbd84176aa59f96b24).** The [range from 21:00](https://github.com/amcnamara/research-p-vs-np/compare/68ea1ea683835e135afe85d373c84e9dffaa5fc1...9295267ca02e31d709e702bbd84176aa59f96b24) has 35 signed commits and 117 changed files. The [tree](../../graph/research-tree.html) and [Lean search receipt](../search-checkpoints/rebuilds/2026-12-20T220000Z.json) use this cutoff. The previous hour's publication and unrelated matching records are included in the history. Class obligations are unchanged.
+**Reviewed through [9295267ca02e31d709e702bbd84176aa59f96b24](https://github.com/amcnamara/research-complexity/commit/9295267ca02e31d709e702bbd84176aa59f96b24).** The [range from 21:00](https://github.com/amcnamara/research-complexity/compare/68ea1ea683835e135afe85d373c84e9dffaa5fc1...9295267ca02e31d709e702bbd84176aa59f96b24) has 35 signed commits and 117 changed files. The [tree](../../graph/research-tree.html) and [Lean search receipt](../search-checkpoints/rebuilds/2026-12-20T220000Z.json) use this cutoff. The previous hour's publication and unrelated matching records are included in the history. Class obligations are unchanged.
 
 **Four-hour decision.** A computable test previously available on one interior cycle now reaches every fixed binary block alphabet when the input is uniform given its histogram. It decides whether sublinear private messages suffice up to vanishing error slack. It leaves a real pricing question. How many components are needed inside the subexponential regime, and how many bits per block above it? Keep the exact tensor comparisons as the lead external benchmark. The new signed circuit result is a second independently stated problem. Both deserve scrutiny of model definitions and priority before any expansion. Neither warrants changing another investigation's clock.
 
@@ -567,7 +567,7 @@ Revision 2423 at 22:11 had COINS, MIX, DEPEND and CHECK active. RANK, VALUE, TIM
 
 ## 23:00 UTC · The price of coupled decoders
 
-**Reviewed through [2b179d767fd33071320ae495f53dc5eb1515fb18](https://github.com/amcnamara/research-p-vs-np/commit/2b179d767fd33071320ae495f53dc5eb1515fb18).** The [interval from 22:00](https://github.com/amcnamara/research-p-vs-np/compare/9295267ca02e31d709e702bbd84176aa59f96b24...2b179d767fd33071320ae495f53dc5eb1515fb18) contains 39 commits with verified signatures and 124 changed paths. The [tree](../../graph/research-tree.html) adds 22 linked decisions. Its [Lean search receipt](../search-checkpoints/rebuilds/2026-12-20T230000Z.json) reuses the [verified manifest](../search-checkpoints/e3d46cd2ae4300bcd2cce7341acf42ee72f7bcca715db8e21b803d77a736dd69-lean-bm25.json) with SHA-256 `1fecd7cf56f787918e1e015019344b560f83165f364aef486889aa441130be7b`. The history includes the last audit and three separate matching records. Class obligations remain unchanged.
+**Reviewed through [2b179d767fd33071320ae495f53dc5eb1515fb18](https://github.com/amcnamara/research-complexity/commit/2b179d767fd33071320ae495f53dc5eb1515fb18).** The [interval from 22:00](https://github.com/amcnamara/research-complexity/compare/9295267ca02e31d709e702bbd84176aa59f96b24...2b179d767fd33071320ae495f53dc5eb1515fb18) contains 39 commits with verified signatures and 124 changed paths. The [tree](../../graph/research-tree.html) adds 22 linked decisions. Its [Lean search receipt](../search-checkpoints/rebuilds/2026-12-20T230000Z.json) reuses the [verified manifest](../search-checkpoints/e3d46cd2ae4300bcd2cce7341acf42ee72f7bcca715db8e21b803d77a736dd69-lean-bm25.json) with SHA-256 `1fecd7cf56f787918e1e015019344b560f83165f364aef486889aa441130be7b`. The history includes the last audit and three separate matching records. Class obligations remain unchanged.
 
 **Decision.** Keep the [three starred tensor comparisons](j20-check-bertini.md) as one external case under [Glasser et al., Table 3](https://arxiv.org/pdf/1907.03741v2#page=7). The new independently checked answer to [Issartel’s entropy question](https://arxiv.org/pdf/2611.25063v1#page=12) stands on its own. The [separate literature screen](j20-timing-entropy-status.md) found no previous guarantee matching both terms. Priority remains open. A verified earlier theorem with the same hypotheses would retire that case without affecting the other investigations. A matching explicit external problem and sustained independent checks justify deeper work on that result. Keep the current clock. A common theory still lacks an argument pricing components shared across levels.
 
@@ -602,7 +602,7 @@ At 22:00 the positive noisy construction assumed a bounded dependence gap. [RANK
 1. For independent uniform words in a fixed binary linear space $C$, the [matched-mask entropy bound](j20-depend-linear-support.md) and [dyadic check](j20-check-linear-support.md) give $`\log_2(|C|/U)`$ bits per copy at any fixed TV strictly between zero and one when the augmented check has a totally unimodular lift. The mask recursion limit $U$ equals the balanced signing count there. Direct sums multiply the iterates. Crucially the true conditional shares a coset label while the two proposed sectors remain unconditioned on that label. A growing square torus costs $`1-\tfrac32\log_2(4/3)`$ bits per vertex by pinning seams before taking the cell limit. [Csikvári and Imolay, Theorem 1.1](https://arxiv.org/pdf/1905.06678) give a counting identity. The new comparison permits leakage. Length-ten parity disproves the general sharp affinity rule, since $`256>252`$. The complete four-vertex graph leaves the mask bound above the best face count.
 2. [Uniform even triples](j20-check-parity-rate.md) cost $`n\log_2(4/3)+O_\epsilon(1)`$ bits even with all cross edges. This supersedes the [bounded-group calculation](j20-synth-face-rate.md) for that price. For [arbitrary iid biases](j20-depend-weighted-face.md), minimize $`\sum_y p_y\log_2(1/x_y)`$ over four inclusion probabilities in the unit cube with sum at most three, ignoring zero masses. This [corner entropy](https://www.renyi.hu/~simonyi/perfhgp.pdf#page=4) is the proposed leading rate. The product upper draws a missing letter per site. The converse must allow a label to correlate every triple.
 
-**Pivotal verification and supervisor supplement.** I reconstructed the weighting argument at `264ff6fc9` from the checked uniform bound. Giving odd letters the geometric mean blank probability makes the cubic coefficient of the log likelihood zero. Unreported odd letters remain in the conditional normalization. Splitting both affinity factors by the same mark charges each mass once. My [overlap argument](j20-supervisor-overlap.md) at [d5f63a461](https://github.com/amcnamara/research-p-vs-np/commit/d5f63a4619c1d734725b9ce0ceee4c6f67fe2857) after the pin retains the common submass of target and proposal in a direct variance estimate. For a dense list of size $M$ at error $`\epsilon`$, some list of $L$ product components has error at most
+**Pivotal verification and supervisor supplement.** I reconstructed the weighting argument at `264ff6fc9` from the checked uniform bound. Giving odd letters the geometric mean blank probability makes the cubic coefficient of the log likelihood zero. Unreported odd letters remain in the conditional normalization. Splitting both affinity factors by the same mark charges each mass once. My [overlap argument](j20-supervisor-overlap.md) at [d5f63a461](https://github.com/amcnamara/research-complexity/commit/d5f63a4619c1d734725b9ce0ceee4c6f67fe2857) after the pin retains the common submass of target and proposal in a direct variance estimate. For a dense list of size $M$ at error $`\epsilon`$, some list of $L$ product components has error at most
 
 ```math
  \epsilon+\frac{\sqrt{M-(1-\epsilon)^2}}{2\sqrt L}.
@@ -628,7 +628,7 @@ At 23:12:32 all eight current leases had matching owner checkpoints at revision 
 
 ## 00:00 UTC · Which measurements identify the price
 
-**Reviewed through [8fb53c5f339757f84f64c5a9222bd5756bc630bb](https://github.com/amcnamara/research-p-vs-np/commit/8fb53c5f339757f84f64c5a9222bd5756bc630bb) on 21 December.** The [interval since 23:00](https://github.com/amcnamara/research-p-vs-np/compare/2b179d767fd33071320ae495f53dc5eb1515fb18...8fb53c5f339757f84f64c5a9222bd5756bc630bb) contains 63 commits with good signatures and 197 changed paths. The [tree](../../graph/research-tree.html) links 34 decisions to all 61 changed working notes. The [Lean rebuild](../search-checkpoints/rebuilds/2026-12-21T000000Z.json) reused the [manifest](../search-checkpoints/e3d46cd2ae4300bcd2cce7341acf42ee72f7bcca715db8e21b803d77a736dd69-lean-bm25.json) with SHA-256 `1fecd7cf56f787918e1e015019344b560f83165f364aef486889aa441130be7b`. The historical class obligations are unchanged.
+**Reviewed through [8fb53c5f339757f84f64c5a9222bd5756bc630bb](https://github.com/amcnamara/research-complexity/commit/8fb53c5f339757f84f64c5a9222bd5756bc630bb) on 21 December.** The [interval since 23:00](https://github.com/amcnamara/research-complexity/compare/2b179d767fd33071320ae495f53dc5eb1515fb18...8fb53c5f339757f84f64c5a9222bd5756bc630bb) contains 63 commits with good signatures and 197 changed paths. The [tree](../../graph/research-tree.html) links 34 decisions to all 61 changed working notes. The [Lean rebuild](../search-checkpoints/rebuilds/2026-12-21T000000Z.json) reused the [manifest](../search-checkpoints/e3d46cd2ae4300bcd2cce7341acf42ee72f7bcca715db8e21b803d77a736dd69-lean-bm25.json) with SHA-256 `1fecd7cf56f787918e1e015019344b560f83165f364aef486889aa441130be7b`. The historical class obligations are unchanged.
 
 **Six-hour decision.** Keep the three investigations of conversion costs distinct. On the same independent even-triple laws we can now price a private generator, distinguish drawing one word from learning a reusable law, and quantify the records needed to estimate the private price when site identities are discarded. The strongest matched transfer uses the degree visible to the observer. A failure of single-site identifiability can persist even when the pooled outputs look jointly informative.
 
@@ -690,7 +690,7 @@ The six active directions or addressed handoffs are TIMING on a single trajector
 
 ## 01:00 UTC · When rank controls memory
 
-**Reviewed through [e613701251b664d19600231066d41d59a4c8ecf0](https://github.com/amcnamara/research-p-vs-np/commit/e613701251b664d19600231066d41d59a4c8ecf0) on 21 December.** The [range since midnight](https://github.com/amcnamara/research-p-vs-np/compare/8fb53c5f339757f84f64c5a9222bd5756bc630bb...e613701251b664d19600231066d41d59a4c8ecf0) directly extends the reviewed ancestor. All 67 signatures passed. There are 192 changed paths. The [tree](../../graph/research-tree.html) adds 36 decisions covering all 64 changed working notes. The [Lean rebuild receipt](../search-checkpoints/rebuilds/2026-12-21T010000Z.json) reuses the [manifest](../search-checkpoints/e3d46cd2ae4300bcd2cce7341acf42ee72f7bcca715db8e21b803d77a736dd69-lean-bm25.json) with SHA-256 `1fecd7cf56f787918e1e015019344b560f83165f364aef486889aa441130be7b`. Historical class obligations remain unchanged.
+**Reviewed through [e613701251b664d19600231066d41d59a4c8ecf0](https://github.com/amcnamara/research-complexity/commit/e613701251b664d19600231066d41d59a4c8ecf0) on 21 December.** The [range since midnight](https://github.com/amcnamara/research-complexity/compare/8fb53c5f339757f84f64c5a9222bd5756bc630bb...e613701251b664d19600231066d41d59a4c8ecf0) directly extends the reviewed ancestor. All 67 signatures passed. There are 192 changed paths. The [tree](../../graph/research-tree.html) adds 36 decisions covering all 64 changed working notes. The [Lean rebuild receipt](../search-checkpoints/rebuilds/2026-12-21T010000Z.json) reuses the [manifest](../search-checkpoints/e3d46cd2ae4300bcd2cce7341acf42ee72f7bcca715db8e21b803d77a736dd69-lean-bm25.json) with SHA-256 `1fecd7cf56f787918e1e015019344b560f83165f364aef486889aa441130be7b`. Historical class obligations remain unchanged.
 
 ### Sequential realization
 
@@ -725,7 +725,7 @@ Use one private label and arbitrary visible quadratic couplings in each componen
 | Outcome | Guarantee and remaining decision |
 |---|---|
 | Geometry · MIX | [Weighted intervals](j20-mix-interval.md) cost polynomially many labels even on arbitrary quadratic backgrounds. [Harmonic bands](j20-mix-harmonic-band.md) have intermediate cost at TV $1/8$ on the uniform background. [One parabolic equality](j20-check-parabola-extensive.md) on five redundant output registers needs exponentially many at the same TV and has an exponential exact upper. Rank one of the cross term cannot price a rare level. The ordinary single-register graph remains open. |
-| Decomposition · DEPEND | [Positive parity triples](j20-check-parity-interior.md) with odd mass $1/8$ have checked rate between 0.36260687094 and 0.36260687095 bits per triple at any fixed TV strictly between zero and one. On the [four-vertex cycle space at the pin](https://github.com/amcnamara/research-p-vs-np/blob/e613701251b664d19600231066d41d59a4c8ecf0/metrics/information-dec20b/j20-depend-nonregular-code.md) the lower rate is $11/12$ against one sufficient bit. Prediction assumptions close restricted cases. A common score across different masks is the missing implication. |
+| Decomposition · DEPEND | [Positive parity triples](j20-check-parity-interior.md) with odd mass $1/8$ have checked rate between 0.36260687094 and 0.36260687095 bits per triple at any fixed TV strictly between zero and one. On the [four-vertex cycle space at the pin](https://github.com/amcnamara/research-complexity/blob/e613701251b664d19600231066d41d59a4c8ecf0/metrics/information-dec20b/j20-depend-nonregular-code.md) the lower rate is $11/12$ against one sufficient bit. Prediction assumptions close restricted cases. A common score across different masks is the missing implication. |
 | Computational accessibility · VALUE | On the same [bounded tilt](j20-value-count-linear.md) a linear-time exact sampler coexists with exponential label cost. For [independent sites](j20-value-rare-corruption.md) at replacement rate $100/n$, drawing and learning both cost order $n$. With only [uniform small marginals](j20-value-dependent-sampling.md) a draw can require exponentially many records and learning costs order $4^n$. These latter sample bounds allow unlimited computation. The [post-pin flat comparison](j20-value-flat-sampling.md) reports an exponential saving in records for densities between one half and three halves relative to uniform. [Widening the range](j20-value-unbounded-draw.md) to $[4/25,16]$ restores linear cost in the domain size even for one draw according to a later handback. |
 | Identifiability · VALUE and COINS | [Total plus a linear number of sites](j20-check-count-linear.md) agrees exactly for the bounded tilt and the fair law. Subexponential lists incur limiting error one quarter on the tilt. [Near-full marginals](j20-value-near-full.md) give a square-root boundary under fixed block symmetry, still open generally. For independent four-letter rows, [published pools](j20-check-designed-pools.md) need order $`n^{2/3}`$ records on the stated promise. [Causal pooling](j20-coins-causal-pools.md) uses constant records. [Adaptive binary settings](j20-check-adaptive-menu.md) cannot have a fixed pathwise count for every accuracy. Even [six pair merges](j20-coins-anonymous-functional.md) miss dispersion while identifying the mean. |
 
@@ -741,7 +741,7 @@ At revision 2577 all eight checkpoints matched at 01:00:32 UTC. COINS and CHECK 
 
 ## 02:00 UTC · What a fixed measurement can certify
 
-**Reviewed through [35bd4e400add7afcfa35344d1e22a03919b74a88](https://github.com/amcnamara/research-p-vs-np/commit/35bd4e400add7afcfa35344d1e22a03919b74a88) on December 21.** The [68 intervening commits](https://github.com/amcnamara/research-p-vs-np/compare/e613701251b664d19600231066d41d59a4c8ecf0...35bd4e400add7afcfa35344d1e22a03919b74a88) descend directly from the 01:00 pin and have valid signatures. The [research tree](../../graph/research-tree.html) links 39 new decisions across 65 changed working notes, within 201 changed paths. The [catalogue](../../catalogue/README.md) groups these by question. Further evidence below is dated separately.
+**Reviewed through [35bd4e400add7afcfa35344d1e22a03919b74a88](https://github.com/amcnamara/research-complexity/commit/35bd4e400add7afcfa35344d1e22a03919b74a88) on December 21.** The [68 intervening commits](https://github.com/amcnamara/research-complexity/compare/e613701251b664d19600231066d41d59a4c8ecf0...35bd4e400add7afcfa35344d1e22a03919b74a88) descend directly from the 01:00 pin and have valid signatures. The [research tree](../../graph/research-tree.html) links 39 new decisions across 65 changed working notes, within 201 changed paths. The [catalogue](../../catalogue/README.md) groups these by question. Further evidence below is dated separately.
 
 ### Sequential realization
 
@@ -786,7 +786,7 @@ At 02:10:30 UTC revision 2647 all eight owner checkpoints matched. TIMING tests 
 
 ## 03:00 UTC · When two pools suffice
 
-**December 21.** The [reviewed interval](https://github.com/amcnamara/research-p-vs-np/compare/35bd4e400add7afcfa35344d1e22a03919b74a88...d5a84531929e00f6210a3e0c4f9cd513157d0a89) ends at `d5a845319`. The [tree](../../graph/research-tree.html) links 38 decisions across 54 signed commits and the [catalogue](../../catalogue/README.md) groups their evidence by result. Later handbacks are identified separately.
+**December 21.** The [reviewed interval](https://github.com/amcnamara/research-complexity/compare/35bd4e400add7afcfa35344d1e22a03919b74a88...d5a84531929e00f6210a3e0c4f9cd513157d0a89) ends at `d5a845319`. The [tree](../../graph/research-tree.html) links 38 decisions across 54 signed commits and the [catalogue](../../catalogue/README.md) groups their evidence by result. Later handbacks are identified separately.
 
 ### Sequential representation
 
@@ -825,7 +825,7 @@ At 03:12:22 UTC board revision 2696 had eight distinct matching owner checkpoint
 
 ## 04:00 UTC · What weak interactions can save
 
-**December 21.** The [reviewed interval](https://github.com/amcnamara/research-p-vs-np/compare/d5a84531929e00f6210a3e0c4f9cd513157d0a89...2736797329a50287de737857f66ff44c5217dc3f) ends at `273679732`. The [tree](../../graph/research-tree.html) adds 40 linked decisions across 48 signed commits. The [Lean search receipt](../search-checkpoints/rebuilds/2026-12-21T040000Z.json) fixes the same revision. Later evidence is separated below.
+**December 21.** The [reviewed interval](https://github.com/amcnamara/research-complexity/compare/d5a84531929e00f6210a3e0c4f9cd513157d0a89...2736797329a50287de737857f66ff44c5217dc3f) ends at `273679732`. The [tree](../../graph/research-tree.html) adds 40 linked decisions across 48 signed commits. The [Lean search receipt](../search-checkpoints/rebuilds/2026-12-21T040000Z.json) fixes the same revision. Later evidence is separated below.
 
 ### General representation theorem
 
@@ -876,7 +876,7 @@ At 04:09:51 UTC revision 2729 showed no live leases. Four open entries were uncl
 
 ## 05:00 UTC · Short shots and adaptive selection
 
-The [reviewed interval](https://github.com/amcnamara/research-p-vs-np/compare/2736797329a50287de737857f66ff44c5217dc3f...cf11a7bba3926621a9b5b836537183b009d41fe3) includes all three late returns and the separate source comparison. All six commits have verified signatures. The [linked tree](../../graph/research-tree.html) retains 3,525 decisions through `cf11a7bba`. The [new swap bound](j20-supervisor-duration-swaps.md) was derived during this audit and published after the pin at `a5c2298cd`.
+The [reviewed interval](https://github.com/amcnamara/research-complexity/compare/2736797329a50287de737857f66ff44c5217dc3f...cf11a7bba3926621a9b5b836537183b009d41fe3) includes all three late returns and the separate source comparison. All six commits have verified signatures. The [linked tree](../../graph/research-tree.html) retains 3,525 decisions through `cf11a7bba`. The [new swap bound](j20-supervisor-duration-swaps.md) was derived during this audit and published after the pin at `a5c2298cd`.
 
 ### Reusable information and the cost of observations
 
@@ -909,7 +909,7 @@ At 05:00 UTC board revision 2729 showed zero active leases across six investigat
 
 ## 06:00 UTC · Short duration threshold
 
-The [reviewed interval](https://github.com/amcnamara/research-p-vs-np/compare/cf11a7bba3926621a9b5b836537183b009d41fe3...28358e0e3b56937e796a9d8797d908c21c56e829) contains the swap argument and the preceding audit. The [research tree](../../graph/research-tree.html) now links the swap argument to its paired-population premise. It retains 3,526 decisions through `28358e0e3b56937e796a9d8797d908c21c56e829`. The following check of the issued COINS evidence was published after that pin at `1c7d344cf`.
+The [reviewed interval](https://github.com/amcnamara/research-complexity/compare/cf11a7bba3926621a9b5b836537183b009d41fe3...28358e0e3b56937e796a9d8797d908c21c56e829) contains the swap argument and the preceding audit. The [research tree](../../graph/research-tree.html) now links the swap argument to its paired-population premise. It retains 3,526 decisions through `28358e0e3b56937e796a9d8797d908c21c56e829`. The following check of the issued COINS evidence was published after that pin at `1c7d344cf`.
 
 ### What a shorter shot costs
 
@@ -947,7 +947,7 @@ CHECK's [two-batch](j20-check-median-batch-price.md) and [panel](j20-check-spin-
 
 ## 07:00 UTC · Exposure across duration caps
 
-The [reviewed interval](https://github.com/amcnamara/research-p-vs-np/compare/28358e0e3b56937e796a9d8797d908c21c56e829...efb1acdc85c8dbd3bedd878651aa33fab7038611) has two signed commits. The [research tree](../../graph/research-tree.html) now includes the [short-cap theorem](j20-supervisor-short-cap.md) and retains 3,527 decisions through `efb1acdc85c8dbd3bedd878651aa33fab7038611`. The [full comparison](j20-supervisor-pool-tradeoff.md) was derived in this audit and published after that pin at `320bbf517`.
+The [reviewed interval](https://github.com/amcnamara/research-complexity/compare/28358e0e3b56937e796a9d8797d908c21c56e829...efb1acdc85c8dbd3bedd878651aa33fab7038611) has two signed commits. The [research tree](../../graph/research-tree.html) now includes the [short-cap theorem](j20-supervisor-short-cap.md) and retains 3,527 decisions through `efb1acdc85c8dbd3bedd878651aa33fab7038611`. The [full comparison](j20-supervisor-pool-tradeoff.md) was derived in this audit and published after that pin at `320bbf517`.
 
 ### COINS · What the extra duration buys
 
@@ -978,7 +978,7 @@ CHECK's [panel review](j20-check-spin-panel-detection.md) covers the preselected
 
 ## 08:00 UTC · Testing adaptive selection
 
-The [reviewed interval](https://github.com/amcnamara/research-p-vs-np/compare/efb1acdc85c8dbd3bedd878651aa33fab7038611...c10c449015527a3aa2fbf7bdb77963ad931c907e) contains two signed commits. The [linked tree](../../graph/research-tree.html) preserves 3,528 decisions through c10c449015527a3aa2fbf7bdb77963ad931c907e. It adds the [full two-pool comparison](j20-supervisor-pool-tradeoff.md) under COINS alone.
+The [reviewed interval](https://github.com/amcnamara/research-complexity/compare/efb1acdc85c8dbd3bedd878651aa33fab7038611...c10c449015527a3aa2fbf7bdb77963ad931c907e) contains two signed commits. The [linked tree](../../graph/research-tree.html) preserves 3,528 decisions through c10c449015527a3aa2fbf7bdb77963ad931c907e. It adds the [full two-pool comparison](j20-supervisor-pool-tradeoff.md) under COINS alone.
 
 ### COINS · Why centering within each class matters
 
@@ -1023,7 +1023,7 @@ CHECK's [two-batch review](j20-check-median-batch-price.md) covers the fixed two
 
 ## 09:00 UTC · Replacing adaptive pool counts
 
-The [reviewed interval](https://github.com/amcnamara/research-p-vs-np/compare/c10c449015527a3aa2fbf7bdb77963ad931c907e...66f99893785a4bd939aa30afa4558793c2e1b51e) contains the single signed 08:00 audit. The [linked tree](../../graph/research-tree.html) retains the [class selection test](#0800-utc--testing-adaptive-selection) and 3,529 decisions through 66f99893785a4bd939aa30afa4558793c2e1b51e. The following supervisor check concerns COINS alone.
+The [reviewed interval](https://github.com/amcnamara/research-complexity/compare/c10c449015527a3aa2fbf7bdb77963ad931c907e...66f99893785a4bd939aa30afa4558793c2e1b51e) contains the single signed 08:00 audit. The [linked tree](../../graph/research-tree.html) retains the [class selection test](#0800-utc--testing-adaptive-selection) and 3,529 decisions through 66f99893785a4bd939aa30afa4558793c2e1b51e. The following supervisor check concerns COINS alone.
 
 ### How much does replacing a count cost?
 
@@ -1105,7 +1105,7 @@ CHECK's [two-batch verdict](j20-check-median-batch-price.md) retains its origina
 
 ## 10:00 UTC · One inverse for all shot caps
 
-The [reviewed interval](https://github.com/amcnamara/research-p-vs-np/compare/66f99893785a4bd939aa30afa4558793c2e1b51e...aa090e71e970f545e31df68b62f5fffbbe04fc98) contains the signed 09:00 audit. The [linked tree](../../graph/research-tree.html) retains 3,530 decisions through aa090e71e970f545e31df68b62f5fffbbe04fc98, including the [count approximation](#0900-utc--replacing-adaptive-pool-counts). Only COINS gains a proof simplification.
+The [reviewed interval](https://github.com/amcnamara/research-complexity/compare/66f99893785a4bd939aa30afa4558793c2e1b51e...aa090e71e970f545e31df68b62f5fffbbe04fc98) contains the signed 09:00 audit. The [linked tree](../../graph/research-tree.html) retains 3,530 decisions through aa090e71e970f545e31df68b62f5fffbbe04fc98, including the [count approximation](#0900-utc--replacing-adaptive-pool-counts). Only COINS gains a proof simplification.
 
 ### The finite-duration test
 
@@ -1224,7 +1224,7 @@ CHECK's [two-batch review](j20-check-median-batch-price.md) covers the fixed two
 
 ## 11:00 UTC · Exposure near the shot cap
 
-The [reviewed interval](https://github.com/amcnamara/research-p-vs-np/compare/aa090e71e970f545e31df68b62f5fffbbe04fc98...a03f9a24de85cd05b41985d9e10907415148ee60) contains the signed 10:00 audit. The [linked tree](../../graph/research-tree.html) now includes the [uniform inverse](#1000-utc--one-inverse-for-all-shot-caps) and retains 3,531 decisions through a03f9a24de85cd05b41985d9e10907415148ee60. This audit strengthens the COINS converse alone.
+The [reviewed interval](https://github.com/amcnamara/research-complexity/compare/aa090e71e970f545e31df68b62f5fffbbe04fc98...a03f9a24de85cd05b41985d9e10907415148ee60) contains the signed 10:00 audit. The [linked tree](../../graph/research-tree.html) now includes the [uniform inverse](#1000-utc--one-inverse-for-all-shot-caps) and retains 3,531 decisions through a03f9a24de85cd05b41985d9e10907415148ee60. This audit strengthens the COINS converse alone.
 
 ### How much of the schedule must use long shots?
 
@@ -1342,7 +1342,7 @@ CHECK's [two-batch review](j20-check-median-batch-price.md) covers the fixed two
 
 ## 12:00 UTC · Short and long shots on one path
 
-The [reviewed range](https://github.com/amcnamara/research-p-vs-np/compare/a03f9a24de85cd05b41985d9e10907415148ee60...f8ce0c1030872d24dedb14bdfd3540467c1af694) contains the signed 11:00 audit. The [tree](../../graph/research-tree.html) retains 3,532 decisions and records its [near-cap converse](#1100-utc--exposure-near-the-shot-cap) through f8ce0c1030872d24dedb14bdfd3540467c1af694. This supervisor argument strengthens COINS alone.
+The [reviewed range](https://github.com/amcnamara/research-complexity/compare/a03f9a24de85cd05b41985d9e10907415148ee60...f8ce0c1030872d24dedb14bdfd3540467c1af694) contains the signed 11:00 audit. The [tree](../../graph/research-tree.html) retains 3,532 decisions and records its [near-cap converse](#1100-utc--exposure-near-the-shot-cap) through f8ce0c1030872d24dedb14bdfd3540467c1af694. This supervisor argument strengthens COINS alone.
 
 ### A necessary mix of durations
 
@@ -1520,7 +1520,7 @@ About one minute of local reuse checks connected the issued response expansion, 
 
 ## 13:00 UTC · Two duration ranges under a growing budget
 
-The [reviewed range](https://github.com/amcnamara/research-p-vs-np/compare/f8ce0c1030872d24dedb14bdfd3540467c1af694...3c26ad278dcad67483bfaac7a5d4d27a69ba627c) contains the signed noon audit. The [tree](../../graph/research-tree.html) retains 3,533 decisions through 3c26ad278dcad67483bfaac7a5d4d27a69ba627c, including the [noon result](#1200-utc--short-and-long-shots-on-one-path). This supervisor check concerns COINS alone.
+The [reviewed range](https://github.com/amcnamara/research-complexity/compare/f8ce0c1030872d24dedb14bdfd3540467c1af694...3c26ad278dcad67483bfaac7a5d4d27a69ba627c) contains the signed noon audit. The [tree](../../graph/research-tree.html) retains 3,533 decisions through 3c26ad278dcad67483bfaac7a5d4d27a69ba627c, including the [noon result](#1200-utc--short-and-long-shots-on-one-path). This supervisor check concerns COINS alone.
 
 ### What changes below a linear cap?
 
@@ -1706,7 +1706,7 @@ The key independent check for (1) is the full exchange cost along the interpolat
 
 ## 14:00 UTC · Testing adaptive selection
 
-The [reviewed range](https://github.com/amcnamara/research-p-vs-np/compare/3c26ad278dcad67483bfaac7a5d4d27a69ba627c...975d1daf1fcde1a2cec63c0ee060ef75a76d95d1) adds the signed [13:00 audit](#1300-utc--two-duration-ranges-under-a-growing-budget). The [tree](../../graph/research-tree.html) retains 3,534 decisions, including that extension, through 975d1daf1fcde1a2cec63c0ee060ef75a76d95d1. This check changes only COINS.
+The [reviewed range](https://github.com/amcnamara/research-complexity/compare/3c26ad278dcad67483bfaac7a5d4d27a69ba627c...975d1daf1fcde1a2cec63c0ee060ef75a76d95d1) adds the signed [13:00 audit](#1300-utc--two-duration-ranges-under-a-growing-budget). The [tree](../../graph/research-tree.html) retains 3,534 decisions, including that extension, through 975d1daf1fcde1a2cec63c0ee060ef75a76d95d1. This check changes only COINS.
 
 **Both duration terms are needed to control selection.** For the permuted populations in the [issued experiment](j20-coins-pool-duration-cap.md#paired-populations), the last audit bounded how strongly an investigator could enrich a pool for a hidden class after observing counts. Here a policy using just the singleton counts attains the order of that bound for every fixed list of durations at either physical endpoint. The comparison also reveals where the bound loses precision inside the interpolation.
 
@@ -1830,7 +1830,7 @@ CHECK's [two-batch replication](j20-check-median-batch-price.md) and SYNTH's [li
 
 ## 15:00 UTC · Matching the short exposure bound
 
-**In the adaptive two-pool experiment, linear exposure below one third of the cap suffices at optimal total cost.** The [reviewed range](https://github.com/amcnamara/research-p-vs-np/compare/975d1daf1fcde1a2cec63c0ee060ef75a76d95d1...c51a672afc736c21d5e17ad609e9681b19e44e53) adds the 14:00 selection comparison. The [tree](../../graph/research-tree.html) now includes that argument through c51a672afc736c21d5e17ad609e9681b19e44e53. This supervisor derivation changes COINS only. It uses the [issued joint calibration](j20-coins-joint-pool-calibration.md) and [duration cap](j20-coins-pool-duration-cap.md) results.
+**In the adaptive two-pool experiment, linear exposure below one third of the cap suffices at optimal total cost.** The [reviewed range](https://github.com/amcnamara/research-complexity/compare/975d1daf1fcde1a2cec63c0ee060ef75a76d95d1...c51a672afc736c21d5e17ad609e9681b19e44e53) adds the 14:00 selection comparison. The [tree](../../graph/research-tree.html) now includes that argument through c51a672afc736c21d5e17ad609e9681b19e44e53. This supervisor derivation changes COINS only. It uses the [issued joint calibration](j20-coins-joint-pool-calibration.md) and [duration cap](j20-coins-pool-duration-cap.md) results.
 
 ### Two exposure budgets
 

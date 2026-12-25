@@ -107,7 +107,7 @@ This proves (2) with no round factor. A forward disturbance estimate alone, such
 
 ## Entropy conversion and finite mask resolution
 
-Write $`v=(B-u_a)_+`$, at most $`1/2`$. Apply the [supervisor's entropy calculation at 93ff0f71c](https://github.com/amcnamara/research-p-vs-np/blob/93ff0f71c/metrics/information-dec20/README.md#0725-utc--controls-for-two-changing-parameters). If any leading loss exceeds a half its message costs at least one bit. Otherwise each entropy is at least the binary entropy of its loss and thus at least twice that loss. For $`L\le1/2`$ the sum is also at least $`H_2(L)`$ by concavity and $`H_2(0)=0`$. Consequently
+Write $`v=(B-u_a)_+`$, at most $`1/2`$. Apply the [supervisor's entropy calculation at 93ff0f71c](https://github.com/amcnamara/research-complexity/blob/93ff0f71c/metrics/information-dec20/README.md#0725-utc--controls-for-two-changing-parameters). If any leading loss exceeds a half its message costs at least one bit. Otherwise each entropy is at least the binary entropy of its loss and thus at least twice that loss. For $`L\le1/2`$ the sum is also at least $`H_2(L)`$ by concavity and $`H_2(0)=0`$. Consequently
 
 ```math
 s\ge

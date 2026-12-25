@@ -2,7 +2,7 @@
 
 **One balanced partition, disclosed after the report is fixed, can force the full cost of an exponential list of questions.** Ask for the mass of every union of cells. Both measurement and storage have matching upper bounds even for arbitrary hidden classes of the same VC dimension. If the partition is known to the encoder, the storage price drops to the price of coding its cell masses.
 
-December 22 UTC audit of the [positive report](j20-supervisor-positive-report.md) in the [reviewed range](https://github.com/amcnamara/research-p-vs-np/compare/87da559a7c1b0314d38a891048bdc9c718f3df54...d02449f56b042bafd7560d98c90820dc4ac0b832). This changes COINS alone. The proofs are by hand and await independent review.
+December 22 UTC audit of the [positive report](j20-supervisor-positive-report.md) in the [reviewed range](https://github.com/amcnamara/research-complexity/compare/87da559a7c1b0314d38a891048bdc9c718f3df54...d02449f56b042bafd7560d98c90820dc4ac0b832). This changes COINS alone. The proofs are by hand and await independent review.
 
 ## Model and bounds
 

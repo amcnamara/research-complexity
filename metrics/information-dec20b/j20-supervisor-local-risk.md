@@ -1,6 +1,6 @@
 # 18:00 UTC · What does retaining site identity cost?
 
-**At fixed accuracy, estimating the labeled mass vector costs a factor of $n$ more exposure than estimating its mass-weighted log spectrum.** This December 21 supervisor analysis tests the [local converse](j20-supervisor-pool-noise.md) in the [reviewed change](https://github.com/amcnamara/research-p-vs-np/compare/51eb33f7d7f53d549be13cd1931b4c8031337bc3...aa1a1e1e1b9c1c49376332f53f0e7cc9adee9037). It changes COINS alone. The result is a hand argument with finite checks, pending independent review.
+**At fixed accuracy, estimating the labeled mass vector costs a factor of $n$ more exposure than estimating its mass-weighted log spectrum.** This December 21 supervisor analysis tests the [local converse](j20-supervisor-pool-noise.md) in the [reviewed change](https://github.com/amcnamara/research-complexity/compare/51eb33f7d7f53d549be13cd1931b4c8031337bc3...aa1a1e1e1b9c1c49376332f53f0e7cc9adee9037). It changes COINS alone. The result is a hand argument with finite checks, pending independent review.
 
 ## Same observations, different questions
 

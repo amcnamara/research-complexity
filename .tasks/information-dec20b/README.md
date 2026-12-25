@@ -2,7 +2,7 @@
 
 **Historical window · expired.** The [next plan](../consistent-representations/README.md) requires separate authorization. The final clock was `information-dec20b-r1`. The original sprint opened at 15:35:23 UTC on 20 December. At the reset, **2 hours 14 minutes 17 seconds** had elapsed. The user authorized twelve hours from that reset, with ten hours for new tickets. The original clock `information-dec20b` is historical. The team, ticket records, leases, and research history are preserved for reference.
 
-[General representation theorem](../../PROGRAM.md#general-representation-theorem) · [Evidence](../../metrics/information-dec20b/README.md) · [Dashboard](https://amcnamara.github.io/research-p-vs-np/#connections)
+[General representation theorem](../../PROGRAM.md#general-representation-theorem) · [Evidence](../../metrics/information-dec20b/README.md) · [Dashboard](https://amcnamara.github.io/research-complexity/#connections)
 
 **Updated success criteria.** Finish this window as scheduled. Use the [external review](../../metrics/2026-12-20-external-benchmarks.md) for handbacks and deciding whether to continue. Give priority to a recognized external problem, a matched conversion barrier or a material result in another field. Keep all scoped discoveries whatever the decision.
 

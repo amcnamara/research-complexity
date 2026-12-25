@@ -1,6 +1,6 @@
 # A Schmidt tail test for sequential mixed-state generation
 
-Supervisor · 21 December 2026 · after the 01:00 UTC pin `e61370125`. This is an alternative perturbation proof for [the clock construction](j20-rank-mixed-purification.md) at [`d614482fb`](https://github.com/amcnamara/research-p-vs-np/blob/d614482fb6cd7954ec77b5601368ddcb5ca45edb/metrics/information-dec20b/j20-rank-mixed-purification.md). I use its block, phase estimate and geometry of the two projections. The new step is to truncate **inside each restricted vector of an exact purification**. It gives a stronger error scale and avoids an assumption about joint probabilities after Schmidt truncation. Hand argument, separate review open.
+Supervisor · 21 December 2026 · after the 01:00 UTC pin `e61370125`. This is an alternative perturbation proof for [the clock construction](j20-rank-mixed-purification.md) at [`d614482fb`](https://github.com/amcnamara/research-complexity/blob/d614482fb6cd7954ec77b5601368ddcb5ca45edb/metrics/information-dec20b/j20-rank-mixed-purification.md). I use its block, phase estimate and geometry of the two projections. The new step is to truncate **inside each restricted vector of an exact purification**. It gives a stronger error scale and avoids an assumption about joint probabilities after Schmidt truncation. Hand argument, separate review open.
 
 ## The bound and why it matters
 

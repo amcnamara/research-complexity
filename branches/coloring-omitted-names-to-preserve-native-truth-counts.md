@@ -6,7 +6,7 @@
  u=\max\!\left(3,\ r+\left\lfloor\frac{1+\sqrt{1+8r}}2\right\rfloor\right)
 ```
 
-named bits with an explicit uniform-fiber map preserving the numbers of clauses having each possible number of true literals. This preserves the actual junction weights of both native five-row printers at every positive temperature, using their ordinary local weights directly on the reduced clauses. The bound improves the support-union construction, which could use $3r$ coordinates. [Theorem 6, tagged rank-optimal loss reprint, signed 8780f29a](https://github.com/amcnamara/__research/blob/8780f29a/branches/reprinting-ordinary-clauses-at-the-rank-of-their-actual-loss.md)
+named bits with an explicit uniform-fiber map preserving the numbers of clauses having each possible number of true literals. This preserves the actual junction weights of both native five-row printers at every positive temperature, using their ordinary local weights directly on the reduced clauses. The bound improves the support-union construction, which could use $3r$ coordinates. [Theorem 6, tagged rank-optimal loss reprint, signed 8780f29a](https://github.com/amcnamara/research-complexity/blob/8780f29a/branches/reprinting-ordinary-clauses-at-the-rank-of-their-actual-loss.md)
 
 ## Coloring only pairs that survive signed cancellation
 

@@ -4,7 +4,7 @@ See the [second review of version 3](2026-12-20-cubic-matching-v3-audit.md) for 
 
 **Priority assessment · 20 December 2026 · Supplement to the [proof audit](2026-12-20-cubic-matching-audit.md)**
 
-**Finding.** I found no earlier public proof of the requested exponential size lower bound, even allowing graphs of arbitrary degree, connectivity and matching deficiency. I did find earlier work on the same underlying matching obstruction and an additional preprint missed in the first review. The evidence supports saying that [Theorem 1.1](https://github.com/amcnamara/research-p-vs-np/blob/3f0bcdb63fb5f990c46e25439d2d070c4bd0481d/preprints/CubicMatching.pdf) answers the question. I would keep historical priority qualified.
+**Finding.** I found no earlier public proof of the requested exponential size lower bound, even allowing graphs of arbitrary degree, connectivity and matching deficiency. I did find earlier work on the same underlying matching obstruction and an additional preprint missed in the first review. The evidence supports saying that [Theorem 1.1](https://github.com/amcnamara/research-complexity/blob/3f0bcdb63fb5f990c46e25439d2d070c4bd0481d/preprints/CubicMatching.pdf) answers the question. I would keep historical priority qualified.
 
 **Recommended wording**
 
@@ -20,7 +20,7 @@ I tested both direct statements and consequences obtainable by existing translat
 
 The question does not fix an exponent or an input parameter precisely. The search also considered weaker stretched-exponential results. Theorem 1.1 gives $`\exp(\Omega(N))`$ with $N$ vertices and only $`3N/2`$ edges, so it avoids that ambiguity.
 
-The local history records the [cubic construction](https://github.com/amcnamara/research-p-vs-np/commit/f002ff0b887cb3dda5452e7bf4b6840176a41f5e) and [even-order construction](https://github.com/amcnamara/research-p-vs-np/commit/415e3dea6461bd2bea58a31f9b0016acefa6e8d1) on December 14 and the [first PDF](https://github.com/amcnamara/research-p-vs-np/commit/8d4e990b94c2356675669b9e20d71c4d7c5eb6c4) on December 19. Git dates alone do not establish when independent readers could access the work. I screened through December 20, including potentially concurrent papers.
+The local history records the [cubic construction](https://github.com/amcnamara/research-complexity/commit/f002ff0b887cb3dda5452e7bf4b6840176a41f5e) and [even-order construction](https://github.com/amcnamara/research-complexity/commit/415e3dea6461bd2bea58a31f9b0016acefa6e8d1) on December 14 and the [first PDF](https://github.com/amcnamara/research-complexity/commit/8d4e990b94c2356675669b9e20d71c4d7c5eb6c4) on December 19. Git dates alone do not establish when independent readers could access the work. I screened through December 20, including potentially concurrent papers.
 
 ## The closest candidates
 

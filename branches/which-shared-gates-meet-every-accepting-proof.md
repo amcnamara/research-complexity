@@ -102,7 +102,7 @@ For clarity, the weak version leaves the following exact question on full signed
 
 The forward reduction from SIZE uses the $`2s+1`$ bound with the exponent increased by one for large $n$. Conversely a correct circuit has no such proof, so the requested property implies SIZE. On the affine promise, shared elimination already makes it false for large exponents. Requiring one common negative for every name would fail even for an expansion of the constant one computed as the conjunction, over all input bits, of that bit OR its complement. Every accepting proof then fixes all input bits. The individual negative choices are part of the open question.
 
-The following commands replay the eight Lean files and seven finite programs on the [signed research snapshot](https://github.com/amcnamara/__research/commit/f86f476e2600f56da78ef47186bcf1fa9fb4301c). They assume the pinned mathlib checkout and compiled dependencies in the sibling `math` workspace, Lean 4.19.0 on the path and Python with Z3 4.15.4. The 35 printed axiom reports use only the standard axioms listed above. A clean project build of these modules still leaves the surrounding asymptotic arguments to review.
+The following commands replay the eight Lean files and seven finite programs on the [signed research snapshot](https://github.com/amcnamara/research-complexity/commit/f86f476e2600f56da78ef47186bcf1fa9fb4301c). They assume the pinned mathlib checkout and compiled dependencies in the sibling `math` workspace, Lean 4.19.0 on the path and Python with Z3 4.15.4. The 35 printed axiom reports use only the standard axioms listed above. A clean project build of these modules still leaves the surrounding asymptotic arguments to review.
 
 ```sh
 python3 -B - <<'PY'

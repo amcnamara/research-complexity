@@ -1,6 +1,6 @@
 # What all four replies cost at thirteen names
 
-December 15, 2026. This part of the [NAMES review](../metrics/proof-reviews.md#does-the-two-way-converse-improve-published-mathematics) follows reconciliation with [the original proof, equations (3), (6) and (7)](https://github.com/amcnamara/__research/blob/b7bf3bd11dc01856ef799a4900055daf215f80b0/branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md#an-order-bound-and-a-sharper-scalar-test). The starting point is that proof's harmonic bound. The extra constraint is normalization over **all** Alice reply strings. The [earlier independent check](the-cost-of-two-distinct-replies-at-thirteen-labels.md) used two of them and required no false positives. Both sorts of errors are allowed here.
+December 15, 2026. This part of the [NAMES review](../metrics/proof-reviews.md#does-the-two-way-converse-improve-published-mathematics) follows reconciliation with [the original proof, equations (3), (6) and (7)](https://github.com/amcnamara/research-complexity/blob/b7bf3bd11dc01856ef799a4900055daf215f80b0/branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md#an-order-bound-and-a-sharper-scalar-test). The starting point is that proof's harmonic bound. The extra constraint is normalization over **all** Alice reply strings. The [earlier independent check](the-cost-of-two-distinct-replies-at-thirteen-labels.md) used two of them and required no false positives. Both sorts of errors are allowed here.
 
 ## Result
 

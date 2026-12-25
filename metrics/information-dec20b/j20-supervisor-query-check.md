@@ -1,6 +1,6 @@
 # 21:00 UTC · Does joint decoding reduce exposure?
 
-**Seeing the whole list at decoding gives no improvement in the order of exposure.** For the [two-pool experiment](j20-coins-pool-duration-cap.md), the cost of accuracy multiplies the cost of reuse even when the tolerance tends to zero. This December 21 audit tests the [19:00 converse](j20-supervisor-subset-report.md) in the [reviewed range](https://github.com/amcnamara/research-p-vs-np/compare/aa5b8adfd703f7def1c6d11a973d308dbdb03ea2...da0f69f9ef82269ba27f03477e08d3374b477ba4). Only COINS changes. This is a hand proof with finite controls, pending independent review.
+**Seeing the whole list at decoding gives no improvement in the order of exposure.** For the [two-pool experiment](j20-coins-pool-duration-cap.md), the cost of accuracy multiplies the cost of reuse even when the tolerance tends to zero. This December 21 audit tests the [19:00 converse](j20-supervisor-subset-report.md) in the [reviewed range](https://github.com/amcnamara/research-complexity/compare/aa5b8adfd703f7def1c6d11a973d308dbdb03ea2...da0f69f9ef82269ba27f03477e08d3374b477ba4). Only COINS changes. This is a hand proof with finite controls, pending independent review.
 
 ## Statement
 

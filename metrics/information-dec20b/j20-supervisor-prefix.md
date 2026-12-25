@@ -1,6 +1,6 @@
 # Two tests of what survives aggregation
 
-Supervisor · 21:00 UTC · 20 December 2026 · [reviewed revision](https://github.com/amcnamara/research-p-vs-np/commit/68ea1ea683835e135afe85d373c84e9dffaa5fc1)
+Supervisor · 21:00 UTC · 20 December 2026 · [reviewed revision](https://github.com/amcnamara/research-complexity/commit/68ea1ea683835e135afe85d373c84e9dffaa5fc1)
 
 These are retrospective hand deductions. The first tests the last step of the [fixed-error construction](j20-rank-fixed-puri.md#binary-block-tolerance-and-repetition). The second gives an explicit optimal histogram test for the [six-cycle comparison](j20-depend-cycle-law-final.md). [Reproduce the finite controls](j20-supervisor-prefix.py) with `python3.13 -B metrics/information-dec20b/j20-supervisor-prefix.py`.
 

@@ -2,7 +2,7 @@
 
 **Yes. A single probability vector attains both previous price bounds.** Simply discarding negative weights can fail even for one fixed question. Instead, separate sites by response scale before constructing the calibration corrections. Each scale has a positive lower bound on the weight to be estimated, which pays for the negative part of its corrections.
 
-December 21 supervisor audit of [the 22:00 report theorem](j20-supervisor-report-bits.md) in the [reviewed range](https://github.com/amcnamara/research-p-vs-np/compare/def9f6249009a0bcd3e91254274b0459831917b6...87da559a7c1b0314d38a891048bdc9c718f3df54). This changes COINS alone. The proof is by hand, pending independent review.
+December 21 supervisor audit of [the 22:00 report theorem](j20-supervisor-report-bits.md) in the [reviewed range](https://github.com/amcnamara/research-complexity/compare/def9f6249009a0bcd3e91254274b0459831917b6...87da559a7c1b0314d38a891048bdc9c718f3df54). This changes COINS alone. The proof is by hand, pending independent review.
 
 ## Statement and comparison
 

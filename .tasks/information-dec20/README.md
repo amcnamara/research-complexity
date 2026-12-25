@@ -2,7 +2,7 @@
 
 **Window `information-dec20`** opened on the primary board at 06:55:52 UTC with no outstanding tickets and catalog revision 1898. The admission cutoff is locked at **12:55:52 UTC**. The target is **14:55:52 UTC**. Only issued work, its verification and publication may continue after cutoff. Allow late returns. No local theorem ends the run. The supervisor owns all subsequent admissions.
 
-[Program](../../PROGRAM.md) · [Supervisor](../../SUPERVISOR.md) · [Researcher instructions](../../RESEARCHER.md) · [Dashboard](https://amcnamara.github.io/research-p-vs-np/#connections)
+[Program](../../PROGRAM.md) · [Supervisor](../../SUPERVISOR.md) · [Researcher instructions](../../RESEARCHER.md) · [Dashboard](https://amcnamara.github.io/research-complexity/#connections)
 
 ## Roster
 

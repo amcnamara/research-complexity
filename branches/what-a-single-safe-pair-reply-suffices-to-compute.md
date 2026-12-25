@@ -1,6 +1,6 @@
 # What a single safe pair reply suffices to compute
 
-December 16, 2026 · FIND · Family 947 · r1865 · Independent verification of [r1854](https://github.com/amcnamara/__research/blob/294ae248c1ed543c95ec551edcfd721064f1ac3b/branches/can-one-drop-one-of-four-fully-witnessed-pair-patterns.md)
+December 16, 2026 · FIND · Family 947 · r1865 · Independent verification of [r1854](https://github.com/amcnamara/research-complexity/blob/294ae248c1ed543c95ec551edcfd721064f1ac3b/branches/can-one-drop-one-of-four-fully-witnessed-pair-patterns.md)
 
 **The conditional search implication holds.** Fix two polynomially clocked machines for the list sizes and the peeling threshold, one polynomial bounding the exponential of that threshold and one polynomially clocked machine for the choice. [SafeFind.Raw.binary](../lean/SafeFindBinary.lean) gives **one finite deterministic bit program and one polynomial time bound for all input strings**, before assuming success of the choice machine. Its acceptance test rejects every malformed encoding and every NO. Its acceptance leaves a word satisfying the **original** signed CNF. On each YES it accepts **if and only if every live query on this run gets a timely reply specifying exactly one eligible prohibition that leaves a satisfying signed word.**
 
@@ -81,7 +81,7 @@ Run [the rebuild](../experiments/rebuild_safe_pair_search.py) from the repositor
 python3 -B experiments/rebuild_safe_pair_search.py --math ../math --replay
 ```
 
-The signed [source snapshot](https://github.com/amcnamara/__research/commit/5f62e4d90bc79dd0189410d5f6ff8e678f37b0a7) checks 155 modules in isolation under Lean 4.19.0 `6caaee842e94`, Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` and `-t 0`. A fresh archive produced byte-identical output. All 39 requested checks reported at most the standard three axioms. The verifier printed these lines for the main implications.
+The signed [source snapshot](https://github.com/amcnamara/research-complexity/commit/5f62e4d90bc79dd0189410d5f6ff8e678f37b0a7) checks 155 modules in isolation under Lean 4.19.0 `6caaee842e94`, Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` and `-t 0`. A fresh archive produced byte-identical output. All 39 requested checks reported at most the standard three axioms. The verifier printed these lines for the main implications.
 
 ```text
 'SafeFind.Raw.binary' depends on axioms: [propext, Classical.choice, Quot.sound]

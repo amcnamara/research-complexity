@@ -1,6 +1,6 @@
 # What the split communication bound buys on public circuits
 
-December 15, 2026. [NAMES review](../metrics/proof-reviews.md). The finite capacity proof neither computes a hidden label nor promises an efficient state preparation. The **quantitative** calculation does lower the success hypothesis in [the original sampling transfer](https://github.com/amcnamara/__research/blob/b7bf3bd11dc01856ef799a4900055daf215f80b0/branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md#what-an-improvement-on-public-circuits-would-give) when the split is prescribed. The general two-qubit threshold stays unchanged.
+December 15, 2026. [NAMES review](../metrics/proof-reviews.md). The finite capacity proof neither computes a hidden label nor promises an efficient state preparation. The **quantitative** calculation does lower the success hypothesis in [the original sampling transfer](https://github.com/amcnamara/research-complexity/blob/b7bf3bd11dc01856ef799a4900055daf215f80b0/branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md#what-an-improvement-on-public-circuits-would-give) when the split is prescribed. The general two-qubit threshold stays unchanged.
 
 ## The changed hypothesis
 

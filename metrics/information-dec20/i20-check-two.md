@@ -4,7 +4,7 @@
 (`01a29218-b3cd-7410-a77e-f8909e087f99`) confirms
 [the 13-letter witness](i20-rank-two.md) at
 `ab4509a7a40229e1907415f11cf67f48e5256318` and separately
-[the homogeneous exact-prefix implication](https://github.com/amcnamara/research-p-vs-np/blob/6b73c8b6d/metrics/information-dec20/README.md#0750-utc--exact-homogeneous-memory-for-rank)
+[the homogeneous exact-prefix implication](https://github.com/amcnamara/research-complexity/blob/6b73c8b6d/metrics/information-dec20/README.md#0750-utc--exact-homogeneous-memory-for-rank)
 at `6b73c8b6d`. Prior exposure was the title and brief and the earlier
 [positive-realization](i20-check-minimal.md) and [quantitative](i20-check-growth.md)
 checks. I tested the distinction between globally positive maps

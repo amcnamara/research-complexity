@@ -4,7 +4,7 @@
 
 **Run scope.** Follow the repository [researcher skill](skills/researcher/SKILL.md) and [shared workflow](research/README.md) for every run. The scientific assignments and hours below apply to the opening representation sprint only. Other programs supply their own brief, roster and clocks. No assignment defaults to the latest window.
 
-Read [PROGRAM.md](PROGRAM.md) and the [supervisor allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes). Earlier windows and [assignments](https://github.com/amcnamara/research-p-vs-np/blob/951d16c255b12d8296401c8fd8babc7a2c021714/RESEARCHER.md) are closed. Do not start research without a current authorized window, a roster entry and an addressed board ticket. Do not continue the old class program or import its solver objectives.
+Read [PROGRAM.md](PROGRAM.md) and the [supervisor allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes). Earlier windows and [assignments](https://github.com/amcnamara/research-complexity/blob/951d16c255b12d8296401c8fd8babc7a2c021714/RESEARCHER.md) are closed. Do not start research without a current authorized window, a roster entry and an addressed board ticket. Do not continue the old class program or import its solver objectives.
 
 ## Next information sprint
 

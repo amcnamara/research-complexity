@@ -1,6 +1,6 @@
 # 17:00 UTC · Shared count noise
 
-**The one-batch calibration bound survives shared measurements.** This December 21 supervisor check of the [reviewed change](https://github.com/amcnamara/research-p-vs-np/compare/449af8e8156155c684a815d89278e48e89e81f3b...51eb33f7d7f53d549be13cd1931b4c8031337bc3) concerns COINS alone. The [previous construction](j20-supervisor-one-batch.md) observes both counts of a chosen bipartition on each fresh shot. Several estimates use the same count. Ignoring covariance can nearly halve the predicted variance of an average over distinct sites. Counting repeated draws as fresh estimates can do much worse.
+**The one-batch calibration bound survives shared measurements.** This December 21 supervisor check of the [reviewed change](https://github.com/amcnamara/research-complexity/compare/449af8e8156155c684a815d89278e48e89e81f3b...51eb33f7d7f53d549be13cd1931b4c8031337bc3) concerns COINS alone. The [previous construction](j20-supervisor-one-batch.md) observes both counts of a chosen bipartition on each fresh shot. Several estimates use the same count. Ignoring covariance can nearly halve the predicted variance of an average over distinct sites. Counting repeated draws as fresh estimates can do much worse.
 
 ## Which columns share noise?
 

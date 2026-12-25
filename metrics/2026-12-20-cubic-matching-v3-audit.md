@@ -2,7 +2,7 @@
 
 **20 December 2026 · Version 3 · Recommendation to submit for peer review**
 
-Alexander Michael McNamara, *Polynomial Calculus for Perfect Matching in Characteristic Two: Cubic Lower Bounds and Binary Extensions*. I audited the [20-page PDF](https://github.com/amcnamara/research-p-vs-np/blob/f995f37d036481b7915cb3c56c6dccb5090f4412/preprints/CubicMatching.pdf) and [source](https://github.com/amcnamara/research-p-vs-np/tree/f995f37d036481b7915cb3c56c6dccb5090f4412/preprints/CubicMatching) at revision `f995f37d0`. PDF SHA-256 `a2ed6c551ee215f8f468efe128647dec081af4025977289c36ff92ec8d09cec9`.
+Alexander Michael McNamara, *Polynomial Calculus for Perfect Matching in Characteristic Two: Cubic Lower Bounds and Binary Extensions*. I audited the [20-page PDF](https://github.com/amcnamara/research-complexity/blob/f995f37d036481b7915cb3c56c6dccb5090f4412/preprints/CubicMatching.pdf) and [source](https://github.com/amcnamara/research-complexity/tree/f995f37d036481b7915cb3c56c6dccb5090f4412/preprints/CubicMatching) at revision `f995f37d0`. PDF SHA-256 `a2ed6c551ee215f8f468efe128647dec081af4025977289c36ff92ec8d09cec9`.
 
 ## Decision
 
@@ -87,7 +87,7 @@ The [first review's external theorem table](2026-12-20-cubic-matching-audit.md#e
 
 ## Independent verification and limitations
 
-I extracted the cited [project revision](https://github.com/amcnamara/research-p-vs-np/tree/ac405a0a7925d9a7919975c4bf2d8479a496f5e4) into a fresh directory. Both Python commands reproduced the prior logs byte for byte with CPython 3.12.13 and NetworkX 3.7. The label comparison was modulo two on 5,241 edges. The separate integer calculation gave 62,892 identities with 15,294 monomial multiples of maximum degree three. The four modified graphs rejected the original traces. Of the 1,099 small labeled graphs, 38 were classified as matchable, 510 had immediate odd-component contradictions and 551 used the counter. The classification test does not export the 38 matching witnesses.
+I extracted the cited [project revision](https://github.com/amcnamara/research-complexity/tree/ac405a0a7925d9a7919975c4bf2d8479a496f5e4) into a fresh directory. Both Python commands reproduced the prior logs byte for byte with CPython 3.12.13 and NetworkX 3.7. The label comparison was modulo two on 5,241 edges. The separate integer calculation gave 62,892 identities with 15,294 monomial multiples of maximum degree three. The four modified graphs rejected the original traces. Of the 1,099 small labeled graphs, 38 were classified as matchable, 510 had immediate odd-component contradictions and 551 used the counter. The classification test does not export the 38 matching witnesses.
 
 The [new independent program](cubic_matching_v3.py) imports neither proof producer nor reader. It constructs ports, separators, completion constants and all vacancy positions directly. For 117 local rows, including repeated and padded cases, it reconstructs 1,029 formal targets over the integers, checks the two expansions of the indicator, and tests all eight cubic Boolean assignments after reduction modulo three. It also reads the archived instructions, expands multiplications sequentially, combines adjacent pairs in rounds and charges collected supports. The results agree with Table 1 in every column.
 

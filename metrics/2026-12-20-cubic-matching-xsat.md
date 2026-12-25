@@ -1,6 +1,6 @@
 # Learning constraints from matching failures in positive exact-one SAT
 
-**20 December 2026.** Follow-up to [§7 of the cubic matching preprint, version 3](https://github.com/amcnamara/research-p-vs-np/blob/f995f37d036481b7915cb3c56c6dccb5090f4412/preprints/CubicMatching.pdf#page=17). This note concerns the projection onto the exceptional variables. It leaves the preprint, its theorems and the class objectives unchanged.
+**20 December 2026.** Follow-up to [§7 of the cubic matching preprint, version 3](https://github.com/amcnamara/research-complexity/blob/f995f37d036481b7915cb3c56c6dccb5090f4412/preprints/CubicMatching.pdf#page=17). This note concerns the projection onto the exceptional variables. It leaves the preprint, its theorems and the class objectives unchanged.
 
 **Question.** When a matching check fails after a solver sets the exceptional variables, what constraint on those variables can the solver retain? Two families of constraints below have the same maximum violation on integral choices. One family can be exponentially more succinct on some inputs. This suggests comparing propositional, linear and parity reasoning on the *same* exact-one instances.
 

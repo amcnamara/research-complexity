@@ -1,6 +1,6 @@
 # 22:00 UTC · How many bits must cross the gap before the questions arrive?
 
-**The same experiment can attain the minimum orders of exposure and report length together.** Even for one hidden question at fixed tolerance, a constant number of bits fails as the number of sites grows. This December 21 audit tests the storage consequence of the [21:00 theorem](j20-supervisor-query-check.md) in the [reviewed range](https://github.com/amcnamara/research-p-vs-np/compare/da0f69f9ef82269ba27f03477e08d3374b477ba4...def9f6249009a0bcd3e91254274b0459831917b6). Only COINS changes. Hand proof pending independent review.
+**The same experiment can attain the minimum orders of exposure and report length together.** Even for one hidden question at fixed tolerance, a constant number of bits fails as the number of sites grows. This December 21 audit tests the storage consequence of the [21:00 theorem](j20-supervisor-query-check.md) in the [reviewed range](https://github.com/amcnamara/research-complexity/compare/da0f69f9ef82269ba27f03477e08d3374b477ba4...def9f6249009a0bcd3e91254274b0459831917b6). Only COINS changes. Hand proof pending independent review.
 
 ## The two prices
 

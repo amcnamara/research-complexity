@@ -2,7 +2,7 @@ import unittest
 
 from proof_obligations import changes, parse, report
 
-PROOF = "https://github.com/amcnamara/research-p-vs-np/blob/" + "a" * 40 + "/proof.md"
+PROOF = "https://github.com/amcnamara/research-complexity/blob/" + "a" * 40 + "/proof.md"
 REVIEW = PROOF.replace("a" * 40, "b" * 40)
 TEXT = f"""
 ## Routes
