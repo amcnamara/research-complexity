@@ -28,6 +28,7 @@ def collect(root, live=None):
         program["notes"] = {
             label: str((manifest.parent / name).relative_to(root))
             for label, name in (
+                ("Program overview", "README.md"),
                 ("Current evidence", "STATE.md"),
                 ("Frontier", "FRONTIER.md"),
                 ("Strategy", "STRATEGY.md"),
@@ -104,6 +105,7 @@ def collect(root, live=None):
                         ),
                     )
                 runs.append(snapshot)
+    programs.sort(key=lambda program: program.get("order", 100))
     return {"programs": programs, "runs": runs}
 
 
@@ -260,6 +262,13 @@ def render(root, target, *, repo=None, live=None):
     data = collect(root, live)
     data["catalogue"] = catalogue(root)
     data["earlier"] = earlier_work(root, data["runs"])
+    for run in data["runs"]:
+        brief = run["brief"]
+        source = (root / brief).resolve()
+        if not source.is_relative_to(root.resolve()):
+            raise ValueError("brief outside the checkout")
+        data["earlier"][brief] = source.read_text(encoding="utf-8")
+    data["programMap"] = (root / "programs/README.md").is_file()
     data["highlights"] = highlights(root, data["earlier"])
     for program in data["programs"]:
         paths = list(program["notes"].values()) + [

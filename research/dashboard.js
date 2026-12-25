@@ -159,7 +159,8 @@ function graphHeader(view){
  return '<div class="program-intro"><div><h1>'+esc(title)+'</h1></div>'+
   programPicker(selected)+'</div><div class="program-tools"><div class="program-tabs">'+tabs.map(([key,name])=>
   '<a href="#'+key+'" '+(view===key?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</div>'+
-  '<span class="program-status">'+library.runs.filter(r=>!selected||r.program===selected).flatMap(r=>r.tickets).filter(t=>t.state==='active').length+' active investigations</span></div>';
+  '<span class="program-status">'+(library.programMap?link('How the programs connect',library.local?gitUrl(library.revision,'programs/README.md'):sourceUrl('programs/README.md'))+' · ':'')+
+  library.runs.filter(r=>!selected||r.program===selected).flatMap(r=>r.tickets).filter(t=>t.state==='active').length+' active investigations</span></div>';
 }
 function wirePicker(){
  $('research-program').onchange=event=>{
