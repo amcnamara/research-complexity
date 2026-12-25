@@ -1,0 +1,9 @@
+# Strategy
+
+1. Normalize the gate basis and count the original input bits, including padding. Record output count, pointwise error, allowed advice, arbitrary fan-out, gate sharing and any promised domain. Give the asymptotic size exponent before optimizing the inversion budget.
+2. Start at the first NOT. Identify the monotone signal entering it, two completions preserving the target, and a restriction on which one completion makes the gate constant. Recompute the number of independent variables and the size of the residual target. A proof about one signal must allow all later signals to depend on it.
+3. Compare against the positive direction. On one layer the other bits can certify a missing literal. Across layers demand one monotone extension. Track where a circuit would have to decide that it has crossed a boundary. Try restrictions tied to the middle interval and to an asymmetric tail on the same instance.
+4. In a proposed transfer from representations, label each circuit gate once. Unfolding a DAG into a formula can turn polynomial size into exponential size. In a proof transfer give both the cost of encoding a circuit as a proof and the parameter on which a lower bound holds. Require a receiving owner to replay these inequalities.
+5. Report the first losing parameter. For upper bounds supply an exponent independent of length. For lower bounds quantify over every polynomial budget with a single fixed target family. For an exact-budget claim give a separate feasibility proof at exceptional lengths.
+
+Use [matching deficiency](../../branches/first-inversion-restrictions-preserve-the-matching-deficiency.md) as a positive extraction test and the [restricted complement](../../branches/half-clique-on-the-complement-of-a-bipartite-matching-input.md) as an easy case. Preserve results for restricted formulas, shared outputs or selected host families under their original names. Treat the [external threshold](STATE.md) as a separate obligation.

@@ -1,0 +1,32 @@
+# How much can one more negation save?
+
+**Planned. Separate authorization required.** [Program](../../README.md) · [Register](../../OBLIGATIONS.md) · [Roster template](sprint.json) · [Run workflow](../../../../research/README.md)
+
+The first success criterion is a theorem that changes the range of efficient simulation or explains why an entire extraction method fails. Use total Boolean functions, unrestricted depth and sharing, binary AND and OR and charged NOTs. Separate the deterministic model from a distribution over circuits. Keep the [known thresholds](../../STATE.md) visible. No algorithmic search campaign is authorized.
+
+## Independent opening decisions
+
+| Seat | Question | First test and evidence to return |
+|---|---|---|
+| 1 · BAND | Can a single circuit cover a growing central band at a fixed polynomial cost? | Start with the first width growing slower than log log n. Track the number of missing-literal patterns that remain distinct after sharing. Supply a uniform cost bound or a barrier for the recipe. |
+| 2 · CHAIN | What survives when an alternating chain is padded to an exceptional length? | Track chain decreases and actual gate charge separately at adjacent powers of two. Test both starting bits and constants. Return a padding lemma with its exact loss or a smallest counterexample. |
+| 3 · SHARE | When can an output selector preserve a joint negation lower bound? | Compare a shared vector circuit with copies of a selector fixed at different indices. Count which NOTs can be identified. Check forest parity before asserting a converse. |
+| 4 · HOST | Which parts of the sparse matching comparison require a nonuniform host? | Audit the pinned Lean theorem statement and dependency chain. Trace host selection, local witnesses and input encoding through the randomized transfer. Separate inspecting source from a reproducible build. |
+| 5 · RESIDUAL | Can overlapping panels preserve a hard residual after a shared gate is fixed? | Compare two panels with shared vertices against two sharing edge bits. Prove a residual invariant for arbitrary monotone first signals or give a signal breaking it. Price the surviving bits. |
+| 6 · SIGN | Does a representation bound survive one shared complemented signal? | Specify an encoding of a gate and its two consumers. Require the same signal on both branches. Test reconvergence against a formula expansion and return a bound in DAG size or a failed inequality. |
+| 7 · CHECK | Does the precise middle-interval statement survive independent reconstruction? | Freeze first. Derive the bounds independently and state exactly which external inputs the conclusion requires. |
+| 8 · SYNTH | Which proposed improvement would actually cross a published boundary? | Reconcile the latest versions with Kardeş ``5–6. Compare a named candidate to its closest theorem under identical quantifiers. Supply a recipient and the decision changed. No parallel proof review. |
+
+## Statement for the reviewer
+
+For $1\le D\le n$, a polynomial-size monotone simulator on the $D$ middle layers starting at weight $2n$ for every monotone function on $4n$ bits with unrestricted circuit size $(4n)^A$ implies polynomial-size circuits using at most $\lceil\log_2\lceil n/D\rceil\rceil$ NOTs for the corresponding functions on $n$ bits of size at most $n^A$. The size exponent must be fixed for each $A$. If a monotone family on $3r$ bits has polynomial unrestricted size and monotone size exponential in $r$ at all large lengths of this form, a universal guarantee for every $A$ requires $D=O(\log n)$.
+
+The supervisor first gives CHECK only this statement on a ticket verifying the BAND parent. Record prior exposure and a falsifier before disclosing the source. After freeze pin [metrics/2026-12-25-circuits/central-bands.md](../../../../metrics/2026-12-25-circuits/central-bands.md) at `9521b69d1df7541a54b6b40c2c24f0967f8b06d4`. Require an independent derivation or a counterexample. Separate the external premises, hand argument and finite tests. A new claim needs its own freeze and pin.
+
+## Decisions on the clock
+
+On a separately authorized start use one supervisor and eight distinct owners for this run. Check staffing and review queues every quarter hour. At hours two and four compare the strongest surviving claims to their closest published results. Publish hourly reports with exact revisions, contrary evidence and unresolved assumptions. Rotate work only when a decision changes. A blocked ticket should return the failed implication and a reproducible control.
+
+Stop issuing and claiming at hour six. Use the remaining two hours for work already claimed, review and synthesis. At hour eight give a recommendation, list outstanding owners and stop recurring work. Accept late evidence without reopening.
+
+Continue for a growing simulation, a structural obstruction beyond a disjoint copy argument, or a verified cross-model conversion with a sharper scope. Record improved constants without further allocation unless they change an implication. A claim at the class threshold needs a separate quantifier audit and review.
