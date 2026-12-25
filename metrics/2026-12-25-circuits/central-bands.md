@@ -1,6 +1,6 @@
 # One middle interval controls all intervals
 
-Working deduction for the negation program. Hand argument, finite controls only, independent review and priority open. See the [source map](README.md) for the fixed-width argument of Kardeş, `5, and Fischer's simultaneous inverter.
+Working comparison for [Fathi’s middle-layer question, p. 240](https://zenodo.org/records/25582128). Compare Theorem 82 on prescribed ranks. The argument below uses direct padding and the shared inverter, without a supplied decrease-count circuit. Hand argument, finite controls only, independent review and priority open. See the [source map](README.md) for the fixed-width argument of Kardeş, §5, and Fischer's simultaneous inverter.
 
 ## Translation
 

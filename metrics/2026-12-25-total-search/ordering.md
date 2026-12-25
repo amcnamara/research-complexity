@@ -25,6 +25,6 @@ Averaging a feasible real dual over relabelings preserves all constraints and th
 | 5 | 25 | 27 |
 | 6 | 46 | 52 |
 
-The last column is from the [authors’ full version, `4](https://arxiv.org/pdf/2205.03577#page=15). Their six-label value already rules out extrapolating $2^n-n$ for the real optimum. At five and six labels the signed budget must pay at least two and six units respectively in the weighted correction. It remains open here whether cancellation on a restricted set of orbit types can be sufficient asymptotically.
+The last column is from the [authors’ full version, §4](https://arxiv.org/pdf/2205.03577#page=15). Their six-label value already rules out extrapolating $2^n-n$ for the real optimum. At five and six labels the signed budget must pay at least two and six units respectively in the weighted correction. It remains open here whether cancellation on a restricted set of orbit types can be sufficient asymptotically.
 
 Run `python3 metrics/2026-12-25-total-search/ordering.py`. The enumeration independently checks coverage, private events and triangle counts through six labels. It does not solve the signed LP. A candidate dual must be supplied with a verifier for all refined constraints or a proof reducing them to the ones tested.
