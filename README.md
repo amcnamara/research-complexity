@@ -18,21 +18,69 @@ The project grew out of work on P versus NP. We test proposed answers across set
 
 ## How the research harness works
 
-A research program defines a long-term question. For each authorized run, a supervisor assigns smaller questions to AI research agents and selects claims for independent review. The reviewer records how they would try to disprove a claim before reading the proposed proof.
+A **program** defines a long-term question and tracks what remains to be proved. A **sprint** is a reusable brief that divides the question into parallel investigations. A **run** is one authorized execution of the sprint, with its own team of AI agents, ticket board and deadlines.
+
+### How teams work in parallel
+
+One [scheduler](research/dispatch.py) prompts each [supervisor](skills/supervisor/SKILL.md) according to the schedule for that run. The supervisor decides which questions to pursue. [Researchers](skills/researcher/SKILL.md) claim tickets and record progress on their [local board](research/board.py). At the cutoff, new assignments stop and researchers can finish work already in progress.
 
 ```mermaid
 flowchart TD
-    accTitle: From research questions to shared evidence
-    accDescr: A supervisor assigns investigations and independent checks. Both publish to the same Git history, which feeds the dashboard and search index.
-    S[Supervisor] -->|Questions| R[Researchers]
-    S -->|Claims to check| C[Independent reviewer]
-    R -->|Arguments and tests| M[Evidence on main]
-    C -->|Verdict on a revision| M
-    M --> D[Research dashboard]
-    M --> I[Shared search index]
+    accTitle: Two independent runs share evidence and literature
+    accDescr: One scheduler prompts two supervisors. Each team has its own board. Both publish to main and request papers through a shared queue. The dashboard shows published work and teams can search both project evidence and external literature.
+    Clock([One scheduler]) --> A & B
+    subgraph A["Run A · local board"]
+        direction TB
+        SA[Supervisor] -->|Tickets| RA[Researchers and reviewer]
+    end
+    subgraph B["Run B · local board"]
+        direction TB
+        SB[Supervisor] -->|Tickets| RB[Researchers and reviewer]
+    end
+    A & B --> Pub[Shared publisher]
+    A & B -.-> Queue[Literature queue]
+    Pub --> Git[(Verified commits on main)]
+    Git --> Dash([Public dashboard])
+    Git --> Index[Project index]
+    Queue --> Papers[Academic index]
+    Index & Papers --> Search([Search across teams])
 ```
 
-Teams can run in parallel with separate schedules and task boards. They share a searchable record of proofs, counterexamples and failed attempts, so one team can build on another’s work. The [harness guide](research/README.md#how-the-harness-works) follows a claim from assignment through review and publication.
+The [publisher](research/publish.py) handles one delivery at a time so teams can work directly on `main`. It verifies the remote commit before closing a ticket. The dashboard shows published snapshots. Live assignments and checkpoints stay on the local board.
+
+Teams can [search](graph/knowledge/README.md) earlier proofs, failed attempts and external papers. A [shared queue](research/corpus.py) combines duplicate requests for literature. If one team finds a useful result from another run, it can cite the original ticket and test whether the assumptions hold in the new setting.
+
+### How a claim changes the research direction
+
+Suppose a researcher claims that one compact summary of neuron activity can give the count for **any** group. Before seeing the proof, an independent reviewer records a way to test that claim. What happens if the experimenter chooses the group only after recording ends?
+
+```mermaid
+sequenceDiagram
+    accTitle: Testing a proposed summary of neuron activity
+    accDescr: A researcher publishes a proposed summary. The reviewer records a test before seeing the proof. If the construction needs advance notice, the supervisor preserves the restricted result and keeps the original question open.
+    participant S as Supervisor
+    participant A as Researcher
+    participant R as Reviewer
+    participant H as Harness
+    S->>A: One summary for any group?
+    A->>H: Publish the construction and tests
+    A-->>S: Return claim and revision
+    S->>R: Share only the claim and assumptions
+    R->>H: Plan a test with a delayed choice
+    S->>R: Reveal the proof and exact revision
+    R->>H: Pin the revision and test it
+    R->>H: Publish a separate verdict
+    R-->>S: Report the verdict and its limits
+    alt The group can be chosen afterward
+        S->>H: Record the guarantee and its cost
+    else The group must be known in advance
+        S->>H: Record the restriction and leave delayed choice open
+    end
+```
+
+The [proof register](programs/representation-complexity/OBLIGATIONS.md) separates each claim from the evidence for it and the next test it needs. In a [decision report](research/REPORT.md), the supervisor weighs the evidence and explains which questions to pursue, narrow or set aside. If a reviewed file changes, the dashboard and index flag the verdict for reassessment.
+
+The [harness guide](research/README.md#how-the-harness-works) covers the full workflow, including independent review, publication and recovery.
 
 ## License and attribution
 
