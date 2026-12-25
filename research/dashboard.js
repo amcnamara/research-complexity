@@ -318,16 +318,19 @@ function researchHighlights(id){
    '<div class="hl-actions">'+link('Evidence and scope →',href(h))+status(h)+'</div></article>';
  }
  if(!id){
+  const drafts=new Set(all.filter(h=>h.paper).map(h=>h.paper)).size;
+  const candidates=all.filter(h=>!h.paper).length;
   area.innerHTML='<div class="highlights"><header><h1>Research highlights</h1>'+
    '<p>Selected findings from across the project. Each entry links the claim to its evidence, limits and closest prior work. Reviews are internal. Publication priority remains open.</p>'+
-   '<div class="hl-counts">'+all.length+' findings <span>·</span> '+all.filter(h=>h.paper).length+
-   ' draft preprints <span>·</span> '+all.filter(h=>!h.paper).length+' preprint candidates</div></header>'+
+   '<div class="hl-counts">'+all.length+' findings <span>·</span> '+drafts+' draft preprints'+
+   (candidates?' <span>·</span> '+candidates+' preprint candidate'+(candidates===1?'':'s'):'')+'</div></header>'+
    '<h2>Answers to published questions</h2><div class="hl-grid">'+featured.map(feature).join('')+'</div>'+
    '<h2>Further results</h2>'+other.map(row).join('')+'</div>';
   return;
  }
  const h=all.find(item=>item.id===id);
  if(!h){area.innerHTML=intro+'<h1>Highlight unavailable in this snapshot</h1>';return}
+ const related=all.filter(item=>h.paper&&item.paper===h.paper&&item!==h);
  const files=Object.entries(h.files);
  const notes=files.filter(([,path])=>path.endsWith('.md'));
  const code=files.filter(([,path])=>!path.endsWith('.md'));
@@ -343,6 +346,7 @@ function researchHighlights(id){
   section('What was checked',h.review)+section('Prior work',h.priority)+
   section(h.paper?'Before circulation':'Before drafting',h.next)+'</div>'+
   '<aside><article><div class="hl-actions">'+status(h)+'</div>'+
+  (related.length?'<h2>In the same paper</h2><ul>'+related.map(item=>'<li>'+link(item.title,href(item))+'</li>').join('')+'</ul>':'')+
   (h.question?'<h2>Published question</h2>'+link(...h.question):'')+
   '<h2>Research record</h2>'+list(notes)+link('Trace in the research graph →','#decision/'+h.decision)+
   (code.length?'<h2>Supporting code</h2>'+list(code):'')+'</article></aside></div></div>';
