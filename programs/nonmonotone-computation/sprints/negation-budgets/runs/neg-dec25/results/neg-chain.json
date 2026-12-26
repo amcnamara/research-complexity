@@ -1,0 +1,32 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-chain",
+  "question": "When padding an alternating chain across an exceptional input length, what is the exact loss in feasible and efficiently realized NOT budget for one total Boolean output?",
+  "family": "CHAIN",
+  "test": "budget. Distinguish Kardeş’s chain rank from Fathi’s circuit transcript. Test both starting bits, constants and adjacent lengths around powers of two. Give a padding lemma with exact loss, or a smallest counterexample. Count actual gates separately from decreases. Structural only. No solver development or cryptanalysis. Protect through 08:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Establish the exact padding charge and characterize critical negation budgets with arbitrary exterior layers",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "negation budgets",
+    "alternating chains"
+  ],
+  "significance": "Fixed tails spend exactly one transcript slot per fall before gate rounding. Even arbitrary exteriors preserving the full interval around the Kardeş example cannot yield a hard critical budget while ordinary size stays polynomial.",
+  "prior": "Markov 1958. Kardeş v1 Lemma 6.2 and Theorems 6.1, 6.3. Fathi v1 Lemma 7, Proposition 11, Theorems 46, 55, 67. Two-sided numerical transfer and the minimum of two label costs are deductions for this padding. Priority unresolved.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain/padding.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain/Exterior.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain/controls.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain/padding.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain/slab.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain/Slab.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain/slab.py"
+  ],
+  "published": "2026-12-26T04:42:08Z",
+  "obligation": "budget",
+  "premises": "Exact total one-output Boolean DAGs with free constants and fan-out, charged binary AND, OR and unary NOT. Arbitrary data core between fixed tails by control or total weight. One rank for all monotone cuts. Polynomial conversions for polynomial numeric capacity. Arbitrary exteriors allowed around a full total-weight interval at the exceptional budget.",
+  "gap": "Independent review pending. The full interval condition cannot be replaced by a single face. Core label extraction is nonuniform. Lean covers ordered walks and the label implications, with the gate conversions proved by hand. No unrestricted lower bound."
+}
