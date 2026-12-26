@@ -16,8 +16,8 @@
   "cutoff": "2026-12-26T10:20:58Z",
   "review": "2026-12-26T12:20:58Z",
   "status": "accepting",
-  "as_of": "2026-12-26T09:04:19Z",
-  "catalog_revision": 73,
+  "as_of": "2026-12-26T09:04:48Z",
+  "catalog_revision": 74,
   "tickets": [
     {
       "id": "neg-band",
@@ -754,8 +754,8 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T08:28:24Z",
-      "expires_at": "2026-12-26T10:01:29Z",
-      "checkpoint_at": "2026-12-26T09:01:29Z"
+      "expires_at": "2026-12-26T10:04:28Z",
+      "checkpoint_at": "2026-12-26T09:04:28Z"
     },
     {
       "id": "neg-share-error",
@@ -802,8 +802,8 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T08:43:33Z",
-      "expires_at": "2026-12-26T10:01:52Z",
-      "checkpoint_at": "2026-12-26T09:01:52Z"
+      "expires_at": "2026-12-26T10:04:46Z",
+      "checkpoint_at": "2026-12-26T09:04:46Z"
     },
     {
       "id": "neg-check-tournament",
@@ -814,14 +814,25 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T08:47:35Z",
-      "expires_at": "2026-12-26T10:00:44Z",
-      "checkpoint_at": "2026-12-26T09:00:44Z"
+      "expires_at": "2026-12-26T10:04:27Z",
+      "checkpoint_at": "2026-12-26T09:04:27Z"
     },
     {
       "id": "neg-band-internal",
       "question": "On the fixed balanced alternating guard, when can a source-specific construction using the internal gates of both positive branches remove the shared NOT at polynomial cost?",
       "family": "BAND",
       "test": "Use --obligation reuse. Move beyond menus in neg-band-readonce at e23916a23cecb8b0796afe7f01c464d26b33e0fb. Take A≤B, total increasing A OR (B AND NOT G), G the fixed balanced alternating guard on independent ports. Seek a small common positive separator between B=1,G=0 and A=0,G=1, using actual shared branch gates. Test a structural condition on pairs of cofactor subcircuits and guard subtrees that handles the linear-source menu obstruction and a new hard control. Price partial separators and repeated uses once per global DAG. No assumption of decomposable proofs or identical oracle wiring. A failure should isolate which branch information is still missing. Avoid refinements of selection-bit counts or a repeat of the DAG-to-guard lift. Structural only. No cryptanalysis or solver development. Protect to 10:10:58Z unless settled or blocked.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null
+    },
+    {
+      "id": "neg-chain-separator",
+      "question": "Can every easy one-NOT output get a small cross-case separator by recombining the existing internal branch gates at bounded extra depth, or does a source force genuinely deep new positive work?",
+      "family": "CHAIN",
+      "test": "Use --obligation reuse. Adversarial test of neg-band-internal. For A≤B, G positive, f=A OR (B AND NOT G) total increasing, separate B=1,G=0 from A=0,G=1 by a new positive circuit. Allow source-specific selection of arbitrary raw bits and arbitrary internal gates of both frozen cofactors and G as free leaves. Test polynomial size and fixed additional depth with unbounded fan-in (including both orientations). Aim beyond a DNF count, preferably an obstruction at every fixed depth with linear or polynomial unrestricted redesign. Use a tractable control, and price conversion to binary gates including every precomputed gate. Test sensitivity to repairing an artificially bad gate presentation, e.g. by allowing positive restrictions of branch gates or both duals. Distinguish a separator library lower bound from a lower bound against arbitrary positive DAGs. Avoid reviving decomposable proof-count refinements. Structural only. No cryptanalysis or solver development. Protect to 10:10:58Z unless settled or blocked.",
       "verifies": null,
       "state": "open",
       "epoch": 0,
