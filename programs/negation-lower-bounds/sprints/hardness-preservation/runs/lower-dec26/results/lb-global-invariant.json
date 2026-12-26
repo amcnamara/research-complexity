@@ -1,0 +1,40 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-global-invariant",
+  "question": "For native HALF-CLIQUE, does existence of a cheap rank with K values imply a vertex-permutation invariant rank with comparable width and polynomial positive cut price, or can the symmetrization step itself be ruled out for a class of methods?",
+  "family": "GLOBAL",
+  "test": "Move from the cost of reading one adverse witness to a redesigned rank. Focus on K=O(N/log N) with all cuts of 2R+F at one polynomial price and full-cube correctness. Test averaging or order statistics on orbits, including the precision needed to make one answer work on every graph. Separate a symmetric law for a directed-gap game from a symmetric deterministic rank. The published lb-synth-ranks/alternation.md offers a test if its hypotheses fit. Diagnose what passes to a redesigned witness and what only applies to supplied columns. A cheap counterexample should invalidate a whole transformation, not only show that one prior rank is bad. Structural nonuniform circuit size only, no cryptanalysis or solver development. Protected through 15:52:17 UTC or decisive return.",
+  "verifies": null,
+  "summary": "Exclude orbit distribution symmetrization of HALF-CLIQUE ranks and isolate the test for arbitrary redesign",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-global-orbits",
+    "extends=lower-dec26/lb-global-degrees",
+    "uses=lower-dec26/lb-synth-ranks"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "invariant rank",
+    "directed gaps",
+    "vertex permutations"
+  ],
+  "significance": "No deterministic orbit distribution transformation works on all cheap witnesses even with a polynomial list of relabelled scores and arbitrary output capacity. A common sampled order statistic works on any polynomial set of specified orbits with whole-cube correctness, while all-orbit invariance can require exponentially many columns. A directed pair test survives unrestricted redesign.",
+  "prior": "Alon and Boppana section 3 for clique versus colouring, Turan with equality, Anderson and Dawar on functional versus gate symmetry, SYNTH alternating laws at 01c32161b, earlier GLOBAL orbit and degree results. The same-capacity wrapper, combined distribution and column obstruction, and quantile coverage comparison are proposed deductions. Independent review and priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-invariant/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-invariant/law.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-invariant/separator.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-invariant/Law.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-invariant/law.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-invariant/game.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-invariant/Quantile.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-invariant/quantile.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-invariant/occupied.py"
+  ],
+  "published": "2026-12-26T12:19:39Z",
+  "obligation": "global",
+  "premises": "Native HALF-CLIQUE on every sufficiently large labelled order, N unordered edge bits. Given one rank with capacity K at least two and O(N/log N) and whole-cube positive score cuts at price s, construct one with all K values at price s+O(v^8). Binary AND or OR with unlimited depth and sharing. The output invariant rank on no inputs depends on the full orbit score law plus polynomially many fixed individual scores. Its comparison circuits may use raw edges. No orientation of the rule or output capacity bound is imposed.",
+  "gap": "The obstruction concerns symmetrization determined by the observations, even when the selected rank is implemented from scratch. It does not exclude another cheap invariant design using further graph information. Arbitrary redesign requires one orbit assignment satisfying all weak directed pairs simultaneously. Averaging the adversary laws alone does not provide invariant tests. No new native lower budget."
+}
