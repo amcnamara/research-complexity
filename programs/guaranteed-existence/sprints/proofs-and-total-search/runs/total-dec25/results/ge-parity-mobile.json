@@ -1,0 +1,52 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-parity-mobile",
+  "question": "In the same exact tagged endpoint model, suppose each pointer as well as the decoder may interleave adaptive full residual queries with row probes before naming its output. If the two pointers have separate budgets q rows and a additional residuals each, and the decoder gets r rows and ℓ extra residuals, must q+a+r+ℓ+1 be Ω(t)?",
+  "family": "PARITY",
+  "test": "The joint test at 14ce11cb8 allows extra residuals only in decoding. Test the invalid-span argument with new tags chosen inside pointer transcripts and with both signs of imbalance. Price every observation, label and answer under the same mutual edge rule. Start with a growing a at zero rows. A genuine extension, a tight range or a provable failure of this signed method changes the direction. Compare Göös et al. v3 §3.2 without changing access models. Structural lower bounds only. No construction for search, solver development or cryptanalysis. Protected to 09:30:58Z or decisive evidence. Follow RESEARCHER.md math checks.",
+  "verifies": null,
+  "summary": "Prove linear combined access with adaptive residuals in both endpoint pointers and the decoder",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-parity-joint",
+    "uses=total-dec25/ge-parity-extra",
+    "uses=total-dec25/ge-parity-decoding"
+  ],
+  "subjects": [
+    "Directed endpoints",
+    "Parity certificates"
+  ],
+  "significance": "Lean verifies t < 64(4q+4a+r+ℓ+3), t < 256(q+a+r+ℓ+1) and a reporting transcript with no valid span member under small actual ranks and row unions. A real signed cover would contradict Parseval. The earlier group test can need 2^(2a+1) groups even on one unsliced label.",
+  "prior": "Göös et al. v3 §3.2 and §6.1 Lemma 4 use mutual edges and signed balance on common bit trees. Sun et al. v2 §1 study adaptive matrix-vector queries. Ellis, Kindler and Lifshitz v2 Lemma 3.6 restrict characters of linear maps. Here projection tests handle frequency-dependent intersections of punctured spans. The joint parent keeps extra residuals in decoding only. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/README.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/proof.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/controls.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/check.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/verify.sh",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/Uniform.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/RankTest.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/Fibers.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/Overlap.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/Spectrum.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/Threshold.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/Puncture.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/Independent.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/Tuples.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/Rare.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/Walsh.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/Spaces.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/Certificate.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/Logs.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/Mutual.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/Model.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/Adaptive.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-mobile/Defect.lean"
+  ],
+  "published": "2026-12-26T07:13:40Z",
+  "obligation": "parity",
+  "premises": "All t-site binary inputs, fixed finite tagged labels, mutually chosen edges, always a proper distinguished source. On the same input every other proper source and sink must decode any valid tag. Each deterministic call gets its own residual, each pointer adds q rows and a residuals and the decoder adds r rows and ℓ residuals in arbitrary adaptive order. Four pointer calls plus decoding cost at most 3+4a+ℓ distinct residuals and 4q+r rows. Arbitrarily large fixed nonuniform data. No cross-call advice or error.",
+  "gap": "Does 3q+r ≥ t−o(t) persist when a+ℓ=o(t) with growing pointer access? Counting row sets and punctures jointly loses the leading constant. Independent review and priority open. The bound is specific to these observations and exact endpoints."
+}
