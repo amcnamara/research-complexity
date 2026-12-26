@@ -1,0 +1,58 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-check-eight",
+  "question": "For each fixed A≥0 and integers n→∞ and |m−2n|≤A√n let d=m−n and C=n binom(m,2)∫₀¹u^(d−1)(2−u)^(n−1)du. A column on an m by n Boolean board fixes one all-zero row, two ones in one hole in distinct rows, or two ones in one row in distinct holes, with arbitrary further literals of either polarity. Let T be the infimum of the sum of absolute coefficients of a finite real linear combination of columns equal to one pointwise on a specified domain, with no auxiliary variables, degree bound or error. On maps (one mark per row) is T=(1+o(1))C, and on all boards is T=(3/2+o(1))C, uniformly in the stated range? Does the latter conclusion already hold on the union of maps with boards where one row has exactly two marks and all other rows have one mark each and avoid those two holes?",
+  "family": "CHECK",
+  "test": "Check the sharp comparison independently, including the restricted domain and all asymptotic uniformity. Record prior exposure on earlier reviews and a serious falsifier before disclosure. The source-by-source refinement is outside this verdict. No solver development or cryptanalysis. Protected until 09:20:58Z or decisive verdict. Follow RESEARCHER.md math checks.",
+  "verifies": "ge-surplus-cube",
+  "summary": "Confirm the sharp real coefficient costs on maps, isolated double rows and the full cube",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "pigeonhole",
+    "nullstellensatz",
+    "total-search"
+  ],
+  "significance": "Confirm costs asymptotic to C for maps and 3C/2 for both the restricted union and all boards. The extra half is necessary even for isolated double rows. Independent verification uses a fixed cutoff, pairing by swaps and an explicit repeated-exclusion test where omitting the perturbation leaves normalized peak at least 3/4 instead of 1/2.",
+  "prior": "Potechin and Zhang ICALP 2024 Definitions 5–9 and 13, Proposition 12 and section 4 question 1. Tripodo Hexagon 2611.01187v1 Proposition 14 gives the upper construction. Lemma 15 and Corollary 16 provide earlier comparisons. Carlen, Lieb and Loss math/0508096v1 Theorem 1.1 and Roos 1906.06176v2 Theorem 1.2 (19) give permanent bounds. The earlier constant-factor review gives the scale.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-eight/review.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-eight/verify.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-eight/stress.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-eight/Pairs.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-eight/Gaussian.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-eight/Trace.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-eight/Deletion.lean"
+  ],
+  "published": "2026-12-26T06:33:09Z",
+  "obligation": "surplus",
+  "premises": "For each fixed A≥0, uniformly over integers with |m−2n|≤A√n as n tends to infinity. Empty-row, same-hole and within-row pair violations with arbitrary extra literals, exact finite real identities, no auxiliaries or degree bound. Charge total absolute coefficient sum. The map witness and the corrected measure on maps plus isolated double rows each control every refinement on their domain. The smaller board avoids both exceptional holes.",
+  "gap": "No missing step found in the three assigned asymptotic comparisons. Lean checks pair and Gaussian inequalities, all row conjunction discrepancies, center shifts and finite error arithmetic given the minor estimates. The construction, permutation coupling, asymptotics and assembly are hand proofs. No verdict on individual sources, integer upper bounds, plain variants, priority or other windows.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T06:15:10Z",
+      "test": "First recompute the unmerged absolute cost from counting last marks and inverting the number of empty holes. Compare adjacent integrals uniformly on both sides of 2n. Try to beat the factor 3/2 by using cross-row pairs plus corrections shared between different double-row boards. Subtract or average identities obtained by resolving the double row to each singleton and to neither, tracking how every refined cross-row column changes. Stress the lower certificate on products near the full set, repeated exclusions, and literals that identify or rule out the exceptional row. Use exact small counts and audit all normalization and uniform error terms, especially where pointwise small errors could add over many row and hole choices.",
+      "exposure": "I previously reviewed the uniform constant-factor functional pigeonhole bound on maps and boards in ge-check-six. I know its signed partial matching weights, permanent estimates, skew-box obstruction, empty-hole inverse and separate unmerged costs for cross-row and within-row pairs. I also reviewed ordering, degree and communication statements in this run. I have seen sprint and program notes, shared names and literature including Potechin and Zhang and Tripodo. I do not recall reading a proof of the sharp asymptotic constants or of the restricted double-row claim."
+    },
+    "pin": {
+      "at": "2026-12-26T06:15:52Z",
+      "revision": "1f8e9beb7eb49563fc90a5f8b2ceae552a44a402",
+      "files": {
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/Cube.lean": "496f15879c6b6c82ded351784106076347e50c1a618fc4fb80aeaca29ea56bbb",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/Split.lean": "c24a2b08f963b59d0ffcb74f5e44d8e7f20cc4be2728c6d9520b050dfbaa07af",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/boxes.md": "11f40b0ca6d5f6ec60a24d9ac495411d48102dc1cc380013bda5327055078c45",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/cube.md": "3fff9d22f65ce77e9658d20f67b8fbb411a8f2ba6b9dad28a236d5414a244447",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/exact.py": "f189abc43d7ed703779a93b95c035756ab5d5b78ca1fb18f66be1d5dca1857cb",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/price.md": "2b0a73928f28fc12f9c39b4b44d8f76d11c5d4ce13eb2a9ea317f48f7cd27375",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/price.py": "53e9f1f0f141934e5afbab2d7a2d85e5f334f33952723468659ba0b51af36d70",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/sources.md": "5c9bb715c15e6d9f9055fb904f773fec0eb726a808b0dbac8e5b816d04de10d3",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/split.py": "8950aa3a6c877a33ca7593a020787afd12755e07ffcfa6361815366a46a574fc",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/verification.md": "0a1113c47cb198b13a940eac404bc15d126372721b2eee2029ef25bf28bbcf4d",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/window.py": "71c4cfceda0f673f29ecaf998b3074cbf14e9981737711fc4d7a51e2737c6e88",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/results/ge-surplus-cube.json": "fe8845e47c9b016558c0ee2b323a7486e0e49b80a08d0e7eee8c19bc56327aa4"
+      }
+    }
+  }
+}
