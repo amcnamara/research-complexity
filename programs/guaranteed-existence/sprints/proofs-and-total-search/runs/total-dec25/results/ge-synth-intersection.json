@@ -1,0 +1,44 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-synth-intersection",
+  "question": "Does the communication intersection on one unrefined relation follow from existing decision-tree intersection results by a cost-preserving transfer? What does it imply for the proof-system simulation benchmark, if anything?",
+  "family": "SYNTH",
+  "test": "Freeze a receiving prediction before inspecting ge-lift. Test an explicit transfer of the strongest published query separation (including the exact DAG/endpoint convention) against published communication results, costs and field quantifiers. Seek a proof or a concrete first failure. Compare to the exact ge-lift claim after that test. Record priority separately from verification, with sources and a receiving decision. Protected through 08:20:58Z or decision. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Separate acyclic lines with parity from PPAD and bound acyclic cost on dense prefix matching",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-lift",
+    "uses=total-dec25/ge-check-four",
+    "uses=total-dec25/ge-lift-alphabet",
+    "uses=total-dec25/ge-synth"
+  ],
+  "subjects": [
+    "communication",
+    "total-search",
+    "nullstellensatz"
+  ],
+  "significance": "The exact dense matching relation excludes cheap acyclic lines. A new relation keeps the varying-field obstruction with cheap SoML and PPA, and another achieves logarithmic costs versus PPAD at least order L/log L on L bits. Dropping parity gives the survey communication separation.",
+  "prior": "Li–Pires–Robere ITCS 2024 Theorem 39 and Lemma 45, Hubáček–Khaniki–Thapen Theorems 18 and 32, Göös et al. Further Collapses Lemmas 2–3, GKRS Definitions 13–17, Pitassi–Robere and de Rezende et al. for rank lifting. Survey Q4 supplies the SoML versus PPA question. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-intersection/decision.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-intersection/transfer.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-intersection/endpoints.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-intersection/rank.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-intersection/Endpoint.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-intersection/intersection.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-intersection/compose.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-intersection/Rows.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-intersection/prefix.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-intersection/blocks.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-intersection/matching.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-intersection/scale.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-intersection/factors.py"
+  ],
+  "published": "2026-12-26T05:37:45Z",
+  "obligation": "lift",
+  "premises": "Exact GKRS two-party relations with fixed labels, all legal sinks and exceptional roots, public deterministic local protocols and log vertex count. Field multiplier degree and gadget rank on whole validity predicates. GGKS Theorem 3.1 on a smaller input for the dense obstruction. Hard pebbling and bounded-degree functional pigeonhole lower bounds for the near-linear example.",
+  "gap": "New arguments require independent review, especially the dense embedding, all-sink composition and rank transfer. The sparse fixed alphabet lacks the same embedding guarantee. The degree obstruction also charges binary identities. No unary simulation decision, ordinary class separation or priority claim."
+}
