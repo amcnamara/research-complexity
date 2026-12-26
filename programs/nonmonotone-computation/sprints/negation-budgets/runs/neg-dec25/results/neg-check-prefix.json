@@ -1,0 +1,51 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-check-prefix",
+  "question": "Is there one fixed bipartite graph on two copies of the nonnegative integers, maximum degree three, containing the diagonal, with adjacency and slot table for the first $r$ vertices per shore generable in space $O(\\log(r+2))$, satisfying the following? On $N$ bits select a subgraph of its induced prefix of side $\\lfloor N/3\\rfloor$ by three slots per left vertex, ignoring empty slots and remaining bits. Consider separately the existence of a perfect matching and every component having even order, counting isolates. The first language is in P. The second is in deterministic logspace and has a logspace-uniform binary monotone span program with at most $N$ vectors for $N\\ge3$. For each language, at all sufficiently large lengths, consider an input-independent finite distribution of one-output Boolean DAGs with pointwise success at least $2/3$, binary AND and OR, unary NOT charged everywhere, charged constants, free wires, unrestricted depth and fan-out, every outcome obeying both budgets. With zero NOTs, size is $2^{\\Omega(N)}$ or more. For each fixed $A$ some $D_A$ independent of $N$ suffices so size at most $N^A$ requires at least $L-\\lfloor\\log_2 L\\rfloor-D_A$ NOTs for $L=\\lfloor\\log_2 N\\rfloor$, with onset allowed to depend on $A$.",
+  "family": "CHECK",
+  "test": "host. New independent review on the existing roster. Freeze an independent adverse test and disclose any prior exposure before receiving the pin. Distinguish formal coverage and external assumptions. Structural only, no solver work or cryptanalysis.",
+  "verifies": "neg-host",
+  "summary": "Confirm the prefix host bounds for matching and even components",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "host",
+    "extract"
+  ],
+  "significance": "One host serves both predicates, all lengths and all polynomial budgets. The review verifies the padded block transfer for EVEN and gives a direct common restriction for an AND of copies.",
+  "prior": "Note 000153 Theorem 4.1, Proposition 4.9 and Corollary 5.2 already supply finite hosts and the span argument. CF PackedNegations supplies randomized packing. Priority for the combined prefix result is open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-prefix/review.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-prefix/OneBlock.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-prefix/EvenSlots.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-prefix/controls.py"
+  ],
+  "published": "2026-12-26T05:04:07Z",
+  "obligation": "host",
+  "premises": "One fixed logspace-generated degree-three diagonal host with three slots per left vertex. For each of PM and EVEN, all large lengths, finite input-independent randomness, pointwise success at least two thirds, binary AND and OR, charged constants and unary NOTs and per-outcome budgets. CF 377e003c supplies one hard split blueprint. A common sample and restriction to complete blocks give exponential zero-NOT and near-logarithmic NOT bounds for each fixed size exponent.",
+  "gap": "Verified for this prefix construction with complete disjoint blocks. No extraction for overlapping blocks, arbitrary hosts or unrestricted circuit bound. The finite external table is existential. Layout, logspace generation, sampling and asymptotics are hand arguments.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T04:46:52Z",
+      "test": "Try to break simultaneous all-length hardness at the prefix immediately before a block completes and at floor(N/3) changes. Seek a restriction to one finished hard block, pricing every edge, both degrees and the diagonal. Test both predicates separately on isolates, split gadgets, and matchless even components. Audit how one graph is generated in logspace without hardwired per-length advice. For randomized bounds test a mixture whose first NOTs require incompatible restrictions: does the proof use one input distribution or restriction independent of the tape, keep every outcome within budget and retain the 2/3 guarantee? Recompute the floor loss at powers of two and the dependence of the onset and constant on A. Verify the binary span witness and the precise external hypotheses for the available hard instances.",
+      "exposure": "Earlier reviews neg-check and neg-check-calls in this run. I saw the program and sprint, the source ledger on selected degree-three matching hosts, external Lean references, Kardeş and Fathi comparisons, the HOST and RESIDUAL opening assignments, early supervisor reports and the historical conditional width proof. I know the distinction between nonuniform host selection and logspace generation, and basic matching, connectivity and binary incidence arguments. No prior inspection of the present prefix proof, construction or verdict."
+    },
+    "pin": {
+      "at": "2026-12-26T04:50:17Z",
+      "revision": "8a38be06a53dfe79cdd0849087f42779dbc6d9fc",
+      "files": {
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host/AndTransfer.lean": "f2b735f271f2211a5b103324a98e7e50425a83b2955ea859b8443834a6514deb",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host/Blocks.lean": "4a8a7660f5ce559b7a416185540e5c08fa818cb89f2f811da4aa31a8919e0284",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host/Slots.lean": "b34b0abaa98db03823de47cbaab38e2eaf1c9fb3dd3642cfe44c8d65f0c291df",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host/audit.md": "7367165d000ce17b9aee3f0ad82f7c291b9f90c7f640e30ee73c98730bb33336",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host/bands.md": "82966343cbbcf9158f75d5cb98c136d7d354d3b3fc199212bf4d2378e13d9ea5",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host/build.md": "6208cadd6f8ce35f4dfe44b4d111b272272f503c80111857504042700a82070f",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host/check_layout.py": "482d11afddcaeff39773a62ba9549e0cadb460896564374e37f482a9816a06e1",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host/prefix.md": "5c450eac4b3f624be856c74f340165f5acaba991b8c878709a3e39ba63a61ae7",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host/replay.py": "67cce91d265421df773e3f17d725a1e68d97eb836d2d59793a9bb9ef2411dd15"
+      }
+    }
+  }
+}
