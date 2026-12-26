@@ -1,0 +1,47 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-surplus-degree",
+  "question": "Test the ordering degree-versus-mass principle on an independent pigeonhole family. On all Boolean 2n by n boards with empty rows, same-hole collisions and full within-row functionality, does any fixed linear degree cap Cn admit an exact signed real identity of polynomial mass? Equivalently, does reducing from unrestricted degree to O(n) retain polynomial real mass on this family? Determine a sufficient transfer condition shared with the ordering argument or the first obstruction, with a control when one premise is dropped. One vector, all literal refinements of either polarity, no proof extensions or approximation. Keep degree, support, real and integer mass separate. Structural only, no cryptanalysis or solver development.",
+  "family": "SURPLUS",
+  "test": "Before testing, checkpoint an independent prediction and exposure. Compare the ordering conversion at 9318f471a171c8acfdc23f81676d5007264b76a6 with the full-board functional benchmark ge-surplus-cube at 1f8e9beb7eb49563fc90a5f8b2ceae552a44a402. The unrestricted polynomial real cost does not price the dense masks. Test legal low-degree refinements on the entire cube. A useful negative is a degree-sensitive dual beating every polynomial at each fixed multiple, or a precise obstruction to the proposed conversion with a reproducible control. Include an explicit receiving verdict. Retire further graph cases without a changed mechanism. Protect through decision or cutoff, GitHub math checks.",
+  "verifies": null,
+  "summary": "Prove a quadratic degree requirement for polynomial real mass on the full functional pigeonhole cube",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-surplus-cube",
+    "uses=total-dec25/ge-primal-degree",
+    "uses=total-dec25/ge-surplus-cover",
+    "uses=total-dec25/ge-check-eight"
+  ],
+  "subjects": [
+    "pigeonhole",
+    "Nullstellensatz",
+    "literal degree",
+    "coefficient mass",
+    "rectangular permanent"
+  ],
+  "significance": "The ordering degree conversion fails here. Minimum feasible degree is 2n but polynomial real mass needs quadratic degree. At any fixed cap Cn with C at least two, even the empty terms cost at least n!/(C−1)^n. Integer lists match the leading log for subquadratic caps. The unrestricted leading real price survives at degree n²+3n.",
+  "prior": "Potechin and Zhang ICALP 2024 section 4 and Appendix B Theorem 29. Tripodo Hexagon 2611.01187v1 Proposition 14, Lemma 15, Corollary 16. CslibFrontier functional assignment design. Sra Hexagon 2610.00731v1 Theorem 5.1 already gives rectangular padding. Compare ordering at 9318f471a and the square-mask report at a94ac4a2a. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-degree/verification.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-degree/width.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-degree/width.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-degree/Degree.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-degree/groups.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-degree/groups.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-degree/support.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-degree/support.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-degree/windows.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-degree/windows.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-degree/Layers.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-degree/padding.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-degree/padding.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-degree/Padding.lean"
+  ],
+  "published": "2026-12-26T08:17:59Z",
+  "obligation": "surplus",
+  "premises": "One exact real vector on every Boolean 2n by n board. Empty rows, same-hole collisions and all within-row pairs with arbitrary literal refinements of either sign. Charge all distinct fixed cells including the source, and absolute coefficients after merging. A single signed partial-matching measure tests every column. The rational upper uses cyclic windows and local collision corrections without extensions.",
+  "gap": "Independent review pending. At degree floor(n²/2) the matching functional gives at most O(sqrt n). Feasibility of polynomial mass between the necessary n²/2−O(n log n) and sufficient n²+3n remains unresolved, as does polynomial integer cost there. Lean checks alternating response, layer algebra and padding count. Global reductions, entropy and asymptotics are hand proofs."
+}
