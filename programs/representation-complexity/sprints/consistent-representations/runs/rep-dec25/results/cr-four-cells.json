@@ -1,0 +1,52 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-four-cells",
+  "question": "Take three disjoint blocks of n visible signs each, n>=1. Record the three negative-count parities in F_2^3. For any four-element support D let the target be uniform on all words with parity vector in D. One prechosen probability list of K labels mixes normalized exponentials of real quadratics on the visible signs, with arbitrary fields and interactions across and within blocks, changing by label. Allow limits. No auxiliary sites, observations or free shared randomness. Count K at whole-word TV (half the probability one-norm) at most epsilon. For D={000,001,010,100}, is the optimum Theta(sqrt(n)+n(1/4−epsilon)) uniformly for 1/100<=epsilon<=1/4 including varying tolerances? For D={000,011,101,110} is it Theta(sqrt(n)) at epsilon=1/100? Do the upper orders hold with finite real coefficients?",
+  "family": "CHECK",
+  "test": "Statement-only independent review. Freeze test and prior exposure before any broader reading. Receive exact revision after freeze. Protect from claim to 10:15:58 UTC or decisive evidence. Structural only.",
+  "verifies": "cr-simplex",
+  "summary": "Confirm the simplex transition and four-cell affine comparison",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "quadratic Gibbs mixtures",
+    "parity cells"
+  ],
+  "significance": "Equal cell masses permit different orders at TV 1/100. D costs Theta(sqrt(n)+n(1/4-epsilon)) uniformly from 1/100 through 1/4. A costs Theta(sqrt(n)) at 1/100. Both upper orders use finite coefficients without a free translation or unpriced random index.",
+  "prior": "The row bound of cr-pairing and the four-mark scale enter the pinned argument. Chayes, Machta and Redner (13) give the doubled energy. Montufar and Morton v5 Theorem 3.7 assumes products. Montufar v4 Lemma 4 concerns family inclusion. I used deletion per class, opposite pairs and a single translation per plane. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-four-cells/review.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-four-cells/lower.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-four-cells/upper.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-four-cells/SimplexCheck.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-four-cells/comparison.py",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-four-cells/windows.py"
+  ],
+  "published": "2026-12-26T08:06:03Z",
+  "obligation": "reuse",
+  "premises": "Three disjoint blocks of n>=1 visible signs. Target uniform on the words with negative-count parities in D={000,001,010,100} or A={000,011,101,110}. One prechosen list of K weighted normalized quadratic exponentials with arbitrary fields and all interactions by label, allowing limits. No hidden sites, observations or free shared seed. Charge K at whole-word TV, half the probability one-norm.",
+  "gap": "No gap found for the two frozen supports and specified tolerances. The general inequalities and constructions are hand proofs with partial Lean coverage. Unequal profiles without a conditional excess still need a criterion. Other parent statements are outside this review.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T07:44:48Z",
+      "test": "First attack the moving tolerance. For the nonplane support test a symmetric mixture of planes meeting it in three points, then interpolate by placing small mass on selected high-probability fibers of a line. Verify where the gain saturates, the number of paid tuples, and whether vanishing truncation error introduces a logarithm at epsilon=1/4 or at deficit 1/sqrt(n). Try to defeat a linear-in-deficit converse with uneven components, arbitrary cross terms, and spikes removed by the whole-word TV cap. Independently analyze the paired-word disagreement parity: two distinct points of this support have a unique unordered difference, whereas the affine control has repeated differences. Test whether cap losses or squaring only give a squared deficit. For the baseline test a restriction retaining a one-block parity obstruction, including epsilon=1/4, and price all finite replacements. Check small n and limits.",
+      "exposure": "Continuing CHECK reviewer. In prior reviews I saw the four-cell question posed in the dyadic summary, the observation that any affine plane misses at least one of the four specified points, and the proposed sqrt(n) benchmark at TV 1/100. I checked cr-pairing, the dyadic heavy-cell threshold and six-mark application, then cr-equality including a one-tuple repair and affine costs. I know the doubling, trimming and count constructions from those tickets. Prior searches and program updates may have exposed incidental leads. I do not recall a proof of the current uniform interpolation. No new evidence for this assignment before freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T07:47:57Z",
+      "revision": "77dfa8d7162dc0c30661dc85a6c04cb8dccb935a",
+      "files": {
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-simplex/Simplex.lean": "b41b2f9a8183ced043345f7eeb889ba2aee94f469e49a9492d80113a3d454984",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-simplex/check_lean.sh": "2bba5bb22547289963edc91a7d7734ab5dca2d27227f61f592e1100fe2cb8d00",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-simplex/result.md": "14f0d18c2a3e5ca8a4da710fbff636d2ecbb88513a39b05e9d069635d035c14e",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-simplex/simplex.md": "9c3c8dae261d53c761a12f1994b63a6307b28efe24873ea97adb4977fae4ef70",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-simplex/simplex_check.py": "05c0562613f018c92e66c6afe555e00891d812c462132a4682f311d5c88bb43c",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-simplex/transition.md": "ae218fc750f68b399337a77579bfb1c40a5184015183be67dee030a5e2440a26",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-simplex/transition_check.py": "51839952526b733c13ddc22ad842c43b607d706afc06d4ad6ef1a9bca31e863f",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/results/cr-simplex.json": "3d52c34276d56885aa1710296cdf9393af52bfd445b157c53d9a085db7f5c841"
+      }
+    }
+  }
+}
