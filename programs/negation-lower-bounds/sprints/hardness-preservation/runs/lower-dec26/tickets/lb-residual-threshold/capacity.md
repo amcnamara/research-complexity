@@ -8,7 +8,7 @@ bm\le Q/4+o(Q). \qquad (8)
 
 Orders may differ by edge, with arbitrary overlaps, dummy positions and ties broken once. For a threshold of any subset put the subset first. For arbitrary nonnegative weights use decreasing order, including zero weights at the end. Thus (8) has no support bound. These are conditions on the realized edge functions. All positive circuit costs in (1) still apply.
 
-For a nonconstant increasing function the property is completeness of the desirability relation in the terminology of [complete simple games](https://www.sciencedirect.com/science/article/pii/0165489696008153). It includes, for example, acceptance on both of two privileged bits or on any four of six bits. Put the two first. The winning pair and the winning set of the other four can be repartitioned into two losing triples with one privileged bit each. Summing weights would give a contradiction for any threshold representation.
+For a nonconstant increasing function the property is completeness of the desirability relation in the terminology of [complete simple games](https://www.sciencedirect.com/science/article/pii/0165489696008153), also given in [equation (1) and Definition 4](https://arxiv.org/pdf/1605.05114#page=5). It includes, for example, acceptance on both of two privileged bits or on any four of six bits. Put the two first. The winning pair and the winning set of the other four can be repartitioned into two losing triples with one privileged bit each. Summing weights would give a contradiction for any threshold representation.
 
 ## Which physical edges can matter?
 
