@@ -1,0 +1,41 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-band-local",
+  "question": "For fixed K3 assuming eventual ordinary size n^A, if a circuit of fixed polynomial degree with q NOTs agrees only on d consecutive central total weights, can one force an exact positive circuit on a growing band for a smaller target whenever d/2^q grows? Conversely what is the exact full-cube NOT cost of assembling such local circuits?",
+  "family": "BAND",
+  "test": "Start at q=1. Compare inserting several disjoint smaller increasing ballots under a majority tree in the native root with the interval extraction of lower-dec26 lb-global/sum.md at e2cb008. Track every promised weight and which extreme yes and no inputs must be comparable. Test the price of compensating weights by ignored positions without a negative wire. Return a conversion or an explicit obstruction for this restriction argument, and price the separate gluing direction via all local transcript cuts for unequal blocks. Distinguish it from the known positive-block selector and from fixed q thresholds on whole inputs. Use the partition obligation. Structural nonuniform size only, no solvers or cryptanalysis. Protect to 15:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Extract positive K3 windows of width up to floor(d/2^q) when ballots fit and price ordered assembly by answer drops",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-band-profile",
+    "uses=sim-dec26/sim-check-intervals",
+    "extends=sim-dec26/sim-limit-padding",
+    "uses=lower-dec26/lb-global",
+    "uses=sim-dec26/sim-check-layers"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "negation complexity"
+  ],
+  "significance": "With one fixed polynomial degree, a sublinear signed profile with a power cap on local run counts on a retained fraction of central weights is equivalent to a growing positive K3 window. Signed windows with growing d/2^q already yield a growing full-cube saving. No new budget follows here from ordinary size alone.",
+  "prior": "Kardeş v1 Theorems 3.2 and 5.2, Sheshadri v2 Theorem 17 and Lemma 18, Fathi v1 Lemmas 7 and 12, Theorem 13 and separation, GLOBAL interval and address arguments, CHECK pair decoder, Markov on ordered comparisons. Adds enabled ballots inside the promise, two-index placement, unequal-block accounting and regrouping. Hand proofs with selected Lean lemmas and finite tests. Priority and independent review open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/windows.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/windows.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/Windows.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/glue.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/glue.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/Glue.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/check-lean.sh",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/groups.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/groups.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/Groups.lean"
+  ],
+  "published": "2026-12-26T11:51:20Z",
+  "obligation": "partition",
+  "premises": "Fixed Kardeş v1 K3 with epsilon one, original seeds and ignored positions, eventual ordinary size n^A. Extraction assumes one additional size n^B circuit with q NOTs correct on d whole central weights. Use 2^q disjoint enabled smaller ballots satisfying (1). Assembly takes one circuit per block of positive weights. Binary AND/OR and unary NOT including input negations, arbitrary-depth nonuniform DAGs, free fan-out, wires and constants. Exact decoder price assumes only the live bit and clipped score comparisons.",
+  "gap": "Ordinary size alone supplies no growing d/2^q. Disjoint insertion requires 2^q m <= Q. Near-linear 2^q can leave only a bound polynomial in n and superpolynomial in the smaller length m. The unrestricted fixed-degree positive-window implication remains open. The decoder lower bound does not extend to raw inputs."
+}
