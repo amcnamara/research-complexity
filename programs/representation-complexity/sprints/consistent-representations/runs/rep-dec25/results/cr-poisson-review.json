@@ -1,0 +1,56 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-poisson-review",
+  "question": "For n sites with nonnegative masses p_i<=n^(-1/2) summing to one, unknown gamma_i in [1,2], eta_i in [1/2,3/4], define q_i(t)=eta_i(1-Z_i(t))/2, Z_i''+gamma_i Z_i'+4(arcsin sqrt(p_i))^2 Z_i=0, Z_i(0)=1, Z_i'(0)=0. Choose any bipartition and integer t in [1,T], paying t once. Receive fresh independent Poisson counts of means equal to sums of q_i(t) over the two pools. Allow arbitrary feedback, stopping, free independent randomness, storage and joint decoding. A d-cell partition with cell sizes differing by at most one may depend on the input but is conditionally independent of experimental randomness. For each input and partition answer the mass of every union simultaneously within fixed absolute epsilon in (0,1/4096] with probability at least 2/3. For sufficiently large n, integer 3<=T<=n, d=10j, integer 1<=j<=n/40960, let E and B be infimal worst expected total duration for disclosure before the first or after the last shot respectively. Is B=Theta_epsilon(d n^3/T^2), with E/B=Omega_epsilon(max(d,T)/n), E/B=O_epsilon(max(d,T)/n) for T>=24 ln n, and E/B=O_epsilon(d/n+sqrt(T/n)) for T<24 ln n? In particular is E=o(B) equivalent to d=o(n) and T=o(n)?",
+  "family": "CHECK",
+  "test": "Independent statement review. Freeze test and prior exposure before receiving the revision. Check both directions and the complete resource guarantee. Bound review to the named claim, preserve exposures and limitations. Protect through 10:15:58 UTC or decisive evidence, with handback of issued work by soft review if necessary. Structural only, no cryptanalysis or solver work.",
+  "verifies": "cr-poisson",
+  "summary": "Confirm the adaptive Poisson duration bounds and disclosure criterion",
+  "outcome": "confirmed",
+  "links": [
+    "uses=rep-dec25/cr-late",
+    "uses=rep-dec25/cr-timing"
+  ],
+  "subjects": [
+    "Poisson pooled measurements",
+    "adaptive disclosure"
+  ],
+  "significance": "Blind acquisition costs order d n^3/T^2. The early to blind ratio is at least order max(d,T)/n and has that order for T >= 24 ln n. The short upper ratio is O(d/n + sqrt(T/n)). Early acquisition saves an order exactly for sublinear d and T. Independent checks use two-site swaps, a stopped likelihood comparison and screening by Poisson detection probabilities.",
+  "prior": "Uses cr-late and cr-timing on physical inversion and hidden layouts. Jiang, Raskutti and Willett v1, Lemma 4.2 gives the Poisson divergence estimate. Russo and Zou v3, Proposition 2 treats selection and information. Weighted LASSO v2, equation (1.1) uses a linear Poisson mean. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-poisson-review/review.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-poisson-review/lower.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-poisson-review/upper.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-poisson-review/Adaptive.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-poisson-review/check.py"
+  ],
+  "published": "2026-12-26T08:54:44Z",
+  "obligation": "partition",
+  "premises": "For sufficiently large n, balanced d=10j with 1 <= j <= n/40960, integer 3 <= T <= n and fixed epsilon in (0,1/4096]. Masses sum to one and are at most n^(-1/2). Fixed unknown damping and efficiency in the stated ranges. Two fresh independent Poisson counts with the oscillator pool means per adaptive bipartition, paying t once. Arbitrary feedback, stopping, independent coins, storage and joint decoding. One input-dependent partition conditionally independent of experiment randomness. Simultaneous accuracy on all its unions with probability at least 2/3 on every input and partition. Worst expected total duration, with disclosure before the first or after the last shot.",
+  "gap": "No missing implication for the assigned endpoints. The exact early order when T < 24 ln n and d = o(sqrt(nT)) remains open. This review excludes intermediate disclosure, shrinking tolerance, storage, different count laws and support recovery. Partial Lean coverage.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T08:32:11Z",
+      "test": "Try to defeat a uniform cost bound with isolated rare cells, a huge unequal pool and many sites at the cap. For the lower bounds construct pairs with matched leading response and compare the sum of neighbor log likelihood costs per unit duration for arbitrary pools, including empty intensity, adaptive isolation and unbounded stopping. Test whether delayed recovery on balanced partitions really forces the d factor by random signed aggregation or a posterior pair, without requiring joint success on multiple partitions. For early disclosure try to break inversion of heterogeneous cells with weak sites near 1/n mixed with isolated heavy sites. Track squared error and bias of a rescaled single-site or random restriction estimate, including collisions and zero observations. Check T=3, around 24 ln n and T=n, rounding of d and both directions of the little-o claim.",
+      "exposure": "Continuing CHECK reviewer. This session previously handled cr-late, cr-amplify, cr-timing, cr-segments, cr-counts and cr-observations in this run, as well as unrelated parity and tree reviews. I have seen the damped response model, nuisance parameters, partition timing and related lower bounds and estimation arguments. Previous program reading or searches could include incidental statements or leads about pooled counts. I do not recall a proof of these joint Poisson rates. No new evidence or program search for this review before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T08:37:30Z",
+      "revision": "57265b31e5be1441cafcf31bd556e8f6b2b4fe0f",
+      "files": {
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-poisson/Check.lean": "4ad9bf3b52a3a0ab84f0e78200b6a269fad45a7fdc247e717e5b88fa509eacca",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-poisson/README.md": "c4f28f693f1a5c25573617edef2be8934670fdd9176d21ad56fa4aadfe2263a3",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-poisson/checks.py": "9a243180913326240a9a548e02ed7654bf314b49df972ef67adbd09c0b6f8f78",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-poisson/control.md": "8c17049a4a4ece0fd6d490dcddf808dc5b15719f7fdefd1ebfd1c81924f17738",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-poisson/converse.md": "7d06e93c3b9765c892920457cd4359bbfeb15bdfb339f7ab289a01b4c207c32e",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-poisson/design.md": "178b3d5e9484cb6a816d32beacbfb0756bc70b8f8265f228802a3a63d1f44adf",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-poisson/early.md": "6a05382c2ff8c94b7327ae1047d5136d207e7c58489dad4ff30bb01d84436c49",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-poisson/menu.md": "e33c688071461dae2cb75ff2b3f54c41ca173c5816bd3012158c3be4e4b05b59",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-poisson/screen.md": "581a3d252e59055c9daefbf5bad6bbe1fc88964b8b5197469bc878cbd5c11437",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/results/cr-poisson.json": "4db35cf69430e21138aff06f5560d91e10f0559753d2df9e5c1e627eab280123"
+      }
+    }
+  }
+}
