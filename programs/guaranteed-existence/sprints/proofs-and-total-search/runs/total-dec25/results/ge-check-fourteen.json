@@ -1,0 +1,61 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-check-fourteen",
+  "question": "For each n≥32 construct a CNF from three disjoint blocks. A link has left and right lists of ports with bit or constant-one activities. Every port has a private sequence of cuts from its activity to zero, one step for each opposite port in list order. Forbid each 0 to 1 step. For each pair of opposite ports forbid every complete pattern on both steps in which exactly one step descends from 1 to 0. Simplify constants and conflicts. In the first block let C0 be n+1 ones and C1 through Cn be disjoint lists of 2n bits. Use the links (C_{i−1} concatenated with n ones, C_i concatenated with itself) for i=1,...,n, and (C_n,n ones), with fresh internal cuts throughout. The second block links n+1 ones to n distinct new activity bits. The third has a bit at each nonempty interval of [n]. Require singleton bits true, both immediate subinterval bits true to imply the interval bit true for each longer interval, and [1,n] false. Replace each raw bit by XOR of two fresh bits and forbid every complete preimage of each violation separately. A column is any input-clause violation with arbitrary additional literals of either sign on any inputs. No extension variables or errors. For one finite signed real list summing pointwise to one on every Boolean assignment with no support or degree restriction, must the sum of absolute coefficients be at least 2^n?",
+  "family": "CHECK",
+  "test": "Review the unrestricted real three-block mass inequality only. Record exposure and an adverse test before pin. Reconstruct a single proof working for the full refinement family, challenge mixed masks of unbounded size and separate the available formal coverage from the hand proof. Report a precise verdict, no priority assumption.",
+  "verifies": "ge-unary-real",
+  "summary": "Confirm unrestricted real mass for the three lifted blocks and document the disclosed finite sign error",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "nullstellensatz",
+    "total-search"
+  ],
+  "significance": "Every stipulated real identity has mass at least 2^n. One signed product prices all refinements, including lists with unboundedly many tiny coefficients. Direct atom, last-hit and mixed parity checks agree. At n=32 the corrected mismatch panel gives 2^(-41) while the generic two-descent mask gives 1/512. Lean verifies scalar discrepancy, group charges, cancellation and the final inequality given local budgets.",
+  "prior": "Returning reviewer with material exposure recorded at freeze. Potechin and Zhang ICALP 2024 Proposition 12 gives the dual criterion. Göös et al. 2205.02168v3 §2.5(3) ask the unary simulation question. Braulov, Filmus and Smal 2612.37676v1 Theorems 3.4 and 4.1 report the qualitative strictness with credit to Cavalar and coauthors by personal communication. Priority unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fourteen/review.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fourteen/boundary.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fourteen/panel.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fourteen/optional.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fourteen/pyramid.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fourteen/mixed.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fourteen/sign.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fourteen/Discrepancy.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fourteen/Cells.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fourteen/Fibers.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fourteen/Mass.lean"
+  ],
+  "published": "2026-12-26T09:01:01Z",
+  "obligation": "simulation",
+  "premises": "Every integer n≥32. The specified disjoint count chain, optional link and interval block, with duplicated activities, private internal cuts and separate complete two-bit XOR preimages of the raw violations. One finite real list on all assignments, any additional positive or negative literals in any block, exact constant one, no extensions, unrestricted support and degree. Charge absolute coefficient sum.",
+  "gap": "No unsupported implication in the pinned unrestricted mass proof. UNARY and the supervisor disclosed after freeze that count.py lines 96–120 fix two descents. In-memory and independent corrected peaks are 11/512, 53/12288 and 1/1024. This invalidates the designated finite example only. Signed measures, port branching, interval geometry and identification of the parity observations remain hand proofs. No upper proof or priority verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T08:33:31Z",
+      "test": "First try to evade 2^n by taking the cheapest one-block identity or mixing local corrections of the link imbalances with a short interval derivation. Trace the factor two at every link, including the first and last and duplicated activity variables. For a lower witness I will average independently over the two preimages of each raw bit and separate untouched, singly fixed and doubly fixed pairs. Test whether an uncharged column factor on either other block can amplify the signed response. Check arbitrary positive and negative cut literals, a full row of cuts, interleaved copies, a long interval path and a column meeting several blocks. Derive the exact loss by raw support size and try the boundary n=32, allowing unrestricted real cancellation. A degree bound alone or a tensor product with an unbounded response on innocent factors would not suffice.",
+      "exposure": "Returning CHECK with substantial prior exposure. I previously checked the mixed refinements and simultaneous width-eight separation, the regular family, and earlier parity, lifting, pigeonhole, matching and tournament results in this run. I know related arguments about XOR preimages, signed moments and proof costs, and have read the sprint, program state, index, ticket titles and related literature in prior assignments. I have not opened the linked proof or refreshed those records on this assignment and have no settled verdict on the precise 2^n inequality for these three blocks. This is not a fresh session."
+    },
+    "pin": {
+      "at": "2026-12-26T08:33:57Z",
+      "revision": "fbc855ab75ebca642c8c15cd997e08b90a68e724",
+      "files": {
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-real/Ceiling.lean": "057b6659ae4c88a3dcea50843e2203db5afdc7fe87b0944e9d5fbb72fefb9aee",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-real/Count.lean": "9f027b6ccfdecdf136a5b265b514c1bd00895371cfd7ed9946c27a589060eebd",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-real/Joint.lean": "81ac1cfd7cde04932992e29cd0bf49a13d2837913ac0e0a7227768199a9949f6",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-real/Paths.lean": "e4b3ba7e626fefcfe453ffabf9e7f7b08988f881120df04c05218f379e0cb7ca",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-real/ceiling.md": "a4d21900abec90ee943701fddbdcff2f3b96239d0f7bcb21506b9efbb653bb3e",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-real/ceiling.py": "0e5b9dd2f7df7e25f1cc3b3a3eaa2beb61f1f67575202623480502bc5ee4edbc",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-real/count.md": "98486d005060f527348a452e76dc7eb78ea0b381c5788deab1d1fceddfc67d10",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-real/count.py": "c6b1dd0a36477382de46bc80d93bcdb3cd7c869ed0bbe36c2e87fe654ec1915c",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-real/joint.md": "2e890e00a3b616ebd7c740f356a8344b1a26dfbc534b50f44bca0b3d392f529a",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-real/joint.py": "5e203973a48bf59f5f216a859be7cfac105dc5344440140480e114266e98681e",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-real/result.md": "4b5b547e1af6b0ad144055be6523303e549d510882a015423b3258dcfdaab582",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/results/ge-unary-real.json": "080727e4b10fa4568030f383796ae8b22fdbac0cd09f3079c49015e91a5fc697"
+      }
+    }
+  }
+}
