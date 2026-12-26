@@ -1,0 +1,35 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-synth-oracles",
+  "question": "For RESIDUAL, does the local-oracle model of Krajíček and Oliveira transfer to positive matching repairs with changing subgraph queries, and which locality and overlap costs survive?",
+  "family": "SYNTH",
+  "test": "Use --obligation reuse. Compare their section 2 and Theorem 1.2 (author PDF https://www.karlin.mff.cuni.cz/~krajicek/monotone.pdf) with e2f10ad7c and a94ac4a2a for uniform permutation positives and uniform fixed-shape Hall negatives. Their clique theorem needs a different promise. On these matching tests one majority reply equals z AND the bit for retaining the full permutation on positives or z AND the query threshold on negatives. Test the resulting oracle rectangles for fixed masks, then adaptive calls. Track union locality, bounded incidence, directed soundness for every admissible oracle interpretation, and costs after sharing. The supervisor handles a lower bound directly in the local-oracle model. Your distinct decision is whether translating between access models offers RESIDUAL an alternative to its current closure analysis. Compare published work, give a reduction or a concrete mismatch, record the recipient decision or pending transfer. No parallel review. Structural only, no solver development or cryptanalysis. Protect through 09:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Return the directed local-oracle comparison and the limit on shared query guards",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-residual-subgraphs",
+    "uses=neg-dec25/neg-residual-repair"
+  ],
+  "subjects": [
+    "local oracles",
+    "adaptive matching subgraphs",
+    "shared positive guards"
+  ],
+  "significance": "Fixed masks collapse to one exceptional source. Changing subgraphs can force the full union. A block example sharply prices the number of distinct positive CNF guards for simultaneous substitution. Added inputs still permit a directed vote comparison.",
+  "prior": "Krajicek and Oliveira section 2 and Theorem 1.2, the archived clamp criterion at 956d99050, fixed masks at a94ac4a2a, adaptive calls at e2f10ad7c and the list bound at 5855da740. The conversion cost is a separate premise. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-oracles/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-oracles/transfer.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-oracles/guards.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-oracles/interfaces.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-oracles/Oracles.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-oracles/controls.py"
+  ],
+  "published": "2026-12-26T06:43:56Z",
+  "obligation": "reuse",
+  "premises": "One shared majority continuation on labelled subgraphs. Compare uniform permutations and independent fixed-shape Hall negatives on the same boards. Pay A external gates plus q calls. A directed translation against every admissible oracle interpretation costs at most n squared plus 2 plus A plus 2q nodes. For the guard tradeoff use positive CNFs on the query and original board bits with fixed labels with polynomially many clauses, common oracle inputs and a simultaneous certificate list of size exp(o(sqrt n)).",
+  "gap": "The raw translation can have locality one. No conversion with both small locality and short positive certificates follows for arbitrary adaptive queries when the original data may be used. The reverse adaptive marker obstruction alone assumes the bound at cef875226. The clique result has different inputs."
+}
