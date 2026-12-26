@@ -1,0 +1,48 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-check-nine",
+  "question": "For every integer n≥128 let q=floor(n/32). Does there exist an explicit family of CNFs on Θ(n⁴) Boolean variables with O(n⁴) clauses of width at most eight, admitting a polynomial-time printable integer Nullstellensatz proof with twin literals, degree at most eight and O(n⁶) binary bits, such that every exact real identity for one on all assignments using violations of those clauses times arbitrary further literals of either polarity, without auxiliary variables, satisfies S≥(4/3)^q or L≥2^(n²/2)? The competing proof has unrestricted degree and zero error. Here S counts distinct nonzero cubes after merging, and L is total absolute coefficient mass. In particular does every unary integer proof, including formal Boolean and complement side terms, cost at least (4/3)^q?",
+  "family": "CHECK",
+  "test": "Independently test the quantitative core tradeoff, including the signed count model, repeated ports with one activity, support accounting, arbitrary degree and formal twin-literal costs. Freeze prior exposure and a serious competing explanation before receiving the source. No review of later diagonal, supervisor or slack variants. Protected until 09:40:58Z or decisive verdict. Follow RESEARCHER.md math checks. Structural proof only. No cryptanalysis or solver development.",
+  "verifies": "ge-unary-diagonal",
+  "summary": "Confirm the unrestricted real support or mass bound and the degree-eight binary comparison",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "nullstellensatz",
+    "total-search",
+    "hitting"
+  ],
+  "significance": "Confirm S≥(4/3)^q or L≥2^(n²/2) against unrestricted exact real identities. Every unary proof costs at least (4/3)^q despite the printable degree-eight integer proof with O(n⁶) binary bits. Independent fixed-size matching averages detect errors of 3/512 from ignoring shared activities and 1/32 from removing a second port.",
+  "prior": "Göös et al. 2205.02168v3 section 2.5 question 3. Filmus et al. 2302.06241v2 Lemma 5.3 lifts a degree obstruction. Lee et al. 1601.02311v2 Appendix C (30) gives the layer calculation. Braulov, Filmus and Smal 2612.37676v1 Theorems 3.4 and 4.1 already report the qualitative separation, crediting Cavalar, Göös, Riazanov, Sofronova and Sokolov by personal communication. Overlap and quantitative priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-nine/review.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-nine/rank.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-nine/mixed.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-nine/formal.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-nine/Rank.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-nine/Restriction.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-nine/Bounds.lean"
+  ],
+  "published": "2026-12-26T06:54:24Z",
+  "obligation": "simulation",
+  "premises": "Every integer n≥128 with q=floor(n/32). The lifted width-eight CNF has Θ(n⁴) input bits and O(n⁴) clauses. Exact identities for one on all Boolean inputs, real coefficients, arbitrary extra literals, no auxiliary variables or degree limit. Count merged support S and absolute mass L. Compare formal integer proofs with twins, charging binary bit length or unary copies including sides.",
+  "gap": "No missing step found for the original claim. Lean checks signed rank interpolation, affine layer substitution, the marked port identity, restriction counting and numerical implications under the stated local bounds. The encoding, product construction, combinatorial interpretation and assembly are hand arguments. No verdict on later variants, approximation or added proof variables.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T06:36:50Z",
+      "test": "A few arbitrarily deep signed cubes could correct a low-degree obstruction cheaply, especially negative literals or cubes which become short under a substitution. First collapse Boolean and twin side terms pointwise, merge by partial assignment and try to defeat a dual witness using just the cubes in a putative small support. Seek a restriction or distribution of signed functionals chosen after that support which normalizes one, simultaneously excludes the dangerous cubes at cost at most (3/4)^q per cube, and bounds every survivor by 2^(-n²/2) in absolute value. Test both polarities, inconsistent and repeated factors, arbitrary intersections and dependence under conditioning by exhaustive small instances or sharp extremal counts. Independently expand the proposed integer upper certificate in the formal ring, charge every bit and degree including side terms, and audit all floor and threshold inequalities starting at n=128. A surviving large dual moment, a formal residual, or an uncontrolled union bound would challenge the proposed proof.",
+      "exposure": "Returning CHECK. I have seen the program, sprint, related index entries, ticket titles and earlier literature on unary Nullstellensatz, including Potechin and Zhang. I reviewed the earlier unary degree boundary, ordering controls, constructions and lower bounds, prefix matching communication, and functional pigeonhole estimates including the three-domain comparison. In the latter I also saw a suggestion about source selections and the full pin included refinement files outside that review. Prior work and shared records may expose related ideas, especially the distinction between arbitrary-width cubes and low degree. I have no earlier verdict on this precise pair of thresholds. This test is set from the statement before reopening program state, the linked parent or broader search for this ticket."
+    },
+    "pin": {
+      "at": "2026-12-26T06:37:07Z",
+      "revision": "604a353e62029a5818e4719f4b43290ac5fbd43d",
+      "files": {
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-diagonal/core.md": "23a0b6d484bddc7c99703f9448fe88532f98eab077c2619f9b16d23c46be375f",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-diagonal/moments.py": "129c0c73557794e6afb06914c91342d83f36bcd147eadc2924dc301f3a342be6"
+      }
+    }
+  }
+}
