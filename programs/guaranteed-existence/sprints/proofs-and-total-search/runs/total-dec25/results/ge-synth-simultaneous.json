@@ -1,0 +1,40 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-synth-simultaneous",
+  "question": "Can a single explicit CNF have polynomial-size Resolution, unary Sherali–Adams and binary integer Nullstellensatz proofs simultaneously, while every unary Nullstellensatz proof at any degree requires superpolynomial size? Which corresponding reversible or query comparison follows at the actual costs?",
+  "family": "SYNTH",
+  "test": "Test the ge-synth/modular.md degree escape against the unrestricted count candidate at 604a353e6. Before opening the latter freeze a prediction for UNARY. Test independent PLS-easy and PPADS-easy blocks using pebbling and a near-balanced matching formula. Measure mixed tests on both blocks after restriction. A sparse small rational witness would trigger the two-list rounding obstruction. Verify hypotheses of Göös et al. v3 Theorems 3,6,7, Alekseev–Gaevoy ITCS 2026 and closest published separations. Distinguish all-degree proof size from query cost. Route the transfer to UNARY through the supervisor. Use RESEARCHER.md math checks. Structural proof systems only. No cryptanalysis or solver development. Protected until 09:35:58Z or decisive outcome.",
+  "verifies": null,
+  "summary": "Record simultaneous refutation bounds and distinguish the two endpoint cost conventions",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-unary-diagonal",
+    "extends=total-dec25/ge-synth",
+    "uses=total-dec25/ge-synth-intersection",
+    "uses=total-dec25/ge-unary-ratio"
+  ],
+  "subjects": [
+    "nullstellensatz",
+    "reversible-resolution",
+    "total-search"
+  ],
+  "significance": "The count obstruction survives both independent easy blocks and all mixed refinements. Polynomial Resolution, unary SA and binary integer NS coexist with 2^Θ(n) unary NS and exact terminal costs. Deletion of r copies has log cost Θ(log n + min(n, log r)).",
+  "prior": "Göös et al. v3 Theorems 2, 3, 6, 7. Li–Pires–Robere ITCS 2024 Theorems 34 and 39. Alekseev–Gaevoy ITCS 2026 Theorems 21, 24–25 and §5. Braulov–Filmus–Smal v1 Theorem 4.1 already reports the qualitative Signed versus Weighted Hitting edge by personal communication. Priority of the simultaneous result is open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-simultaneous/decision.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-simultaneous/product.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-simultaneous/blocks.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-simultaneous/Product.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-simultaneous/transfer.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-simultaneous/transfers.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-simultaneous/Residues.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-simultaneous/pointers.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-simultaneous/pointers.py"
+  ],
+  "published": "2026-12-26T07:12:47Z",
+  "obligation": "simulation",
+  "premises": "One width-eight CNF on N=Θ(n³) Boolean input bits with three independent blocks and two-bit XOR. One vector equals one on all assignments, with arbitrary refinements of either polarity and no degree limit. Unary NS pays every integer copy, binary NS pays for every bit. Separately charge SA slack, lifted Resolution, terminal leftovers and each copy deleted. Search returns any violated lifted clause.",
+  "gap": "Hand proof pending independent review. All-degree proof costs are separated on this family. PPAD and EOPL cost Θ(n) with whole-pointer trees. With one tree per bit the bounds are Ω(√n) and O(n). The control separates conventions on a different family. No ordinary class separation or verification of the recipient’s occurrence reduction follows."
+}
