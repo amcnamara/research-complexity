@@ -1,0 +1,36 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-native-promises",
+  "question": "For native HALF-CLIQUE at a fixed polynomial degree, what negative edge support in a signed source correct only on a growing central band still forces positive interval circuits on smaller native graphs?",
+  "family": "NATIVE",
+  "test": "Go beyond the V/8 negative-label count in padding.md. Test dense supports with a small vertex cover against much sparser distributed supports. Permit fixed positive and negative constants and pay for adjustable weight offsets, clique threshold, length blowup, and selectors on all large lengths. Find a structural sufficient condition or a sharp failure of that projection class. Keep arbitrary redesign open. Structural nonuniform size only, no solvers or cryptanalysis. Protect to 14:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Transfer signed HALF-CLIQUE bands with polynomially many eligible edges to positive intervals",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-native-orbits",
+    "uses=sim-dec26/sim-limit-padding"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "projections"
+  ],
+  "significance": "At some fixed degree the positive central band question is equivalent to omitting negatives on any polynomial number of edges throughout a signed band. Quadratically many concentrated negatives permit linear enlargement, while distributed O(V^2/log^2 V) negatives can require order v sqrt(log v/loglog v) in the one-use rule. No change to the upper budget from ordinary size alone.",
+  "prior": "Extends sim-native-orbits padding and uses the compatibility and offset ideas of sim-limit-padding. Compare Koroth and Sarma v2 Theorems 6–7, Kardeş v1 Lemma 4.1, Meddaugh et al. on pseudocomplete coloring, Fountoulakis et al. Section 2 and Kostochka–Thomason as in Alon et al. v2 Theorem 1. Here a private site can supply both endpoints. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-promises/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-promises/placement.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-promises/counts.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-promises/bipartite.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-promises/Incidence.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-promises/Bipartite.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-promises/checks.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-promises/sides.py"
+  ],
+  "published": "2026-12-26T11:10:38Z",
+  "obligation": "native",
+  "premises": "Native HALF-CLIQUE on n=binom(v,2) labelled bits with threshold ceil(v/2), zero elsewhere, exact nonuniform binary AND/OR and charged unary NOT. In addition to ordinary n^A size, assume one signed N^B DAG per large V correct throughout D(V) consecutive central weights, D(V) tending to infinity, omitting negatives on at least c V^delta edges for fixed c,delta>0. Fix all negative positions, one eligible link per old bit. For V polynomial in v, m=ceil(n/D), q=ceil(log2 m), size at most m N^B + 2n^2 + 4(2^q-1) + q + 2m + 1 and at most q NOTs.",
+  "gap": "Ordinary polynomial size alone does not yet yield polynomially many eligible edges in a single growing-band source. The lower examples obstruct the one-use projection class. They leave slack for repeated raw wires, positive preprocessing and arbitrary redesign open. Test two occurrences and a source width of 2d-1 for d old weights. Asymptotics and full embedding are hand proofs pending independent review."
+}
