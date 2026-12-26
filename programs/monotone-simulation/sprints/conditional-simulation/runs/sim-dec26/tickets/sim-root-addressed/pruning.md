@@ -106,7 +106,7 @@ has probability at most $`2^{-D-1}`$. Here $`D=O_\gamma(L\tau)=o(k)`$. Fix such 
 
 Call a prefix frequent if its positive test has probability at least $`2^{-D}`$ on $`Z_F`$. At **each length**, the number of frequent prefixes summed over ports is at most $`2^{D+H+3}`$. Each contributes at least $`2^{-D-1}`$ to the expected count outside the exception. The latter is at most $`4\cdot2^H`$ in either version. One can also assume the mean bound just for each length separately on the original distribution, at a cost of one further factor $`P_*+1`$ for summing before fixing $F$.
 
-Walk each binary prefix tree starting at the empty string, exploring children only at frequent nodes. Store the frequent full descriptions reached. Test the first infrequent nodes, including possibly the roots. The entire collection of such boundary tests and stored descriptions has size at most
+Walk each binary prefix tree starting at the empty string, exploring children only at frequent nodes. Store the frequent full descriptions reached. Test all infrequent roots and all infrequent children of frequent nodes, even below a previously stopped path. This covers every first infrequent node. The entire collection of such boundary tests and stored descriptions has size at most
 
 ```math
 P_*+3(P_*+1)2^{D+H+3}\le 2^{D+2H+O(1)} .

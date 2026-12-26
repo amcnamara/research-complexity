@@ -4,7 +4,7 @@ A fixed positive parent can request a different subset of its children on every 
 
 ## Statement
 
-Use the [same seed and parameters](cap.md#the-claim). Put $`\rho=\lambda^{1/8}`$, where $`\lambda=\log m`$, $`\tau=\log\lambda`$. Use the [unary comparison](slots.md#unary-address-and-shared-wiring) at any span $`1\le r\le k`$. A parent receives the data $x$ and $M$ scalar child outputs. Write the positive head as $P(x,b)$ with $`b\in\{0,1\}^M`$. It may use a child many times, with different positive guards. A single physical output always has just one value. The head has no other access to the unary address $u$ in the interval. For each $j$ let
+Use the [same seed and parameters](cap.md#the-claim). Put $`\rho=\lambda^{1/8}`$, where $`\lambda=\log m`$, $`\tau=\log\lambda`$. Use the [unary comparison](slots.md#unary-address-and-shared-wiring) at any span $`1\le r\le k`$. A parent receives the data $x$ and $M$ scalar child outputs. Write the positive head as $P(x,b)$ with $`b\in\{0,1\}^M`$. It may use a child many times, with different positive guards. Each physical output has one value per input. In this test each has one fixed pair of data and address functions across all occurrences. Treating an output as a different residual according to the path would need a separate justification. The head has no other access to the unary address $u$ in the interval. For each $j$ let
 
 ```math
 b_j(x,u)=B_{r_j}(Z_j(x),a_j(x,u)),\qquad

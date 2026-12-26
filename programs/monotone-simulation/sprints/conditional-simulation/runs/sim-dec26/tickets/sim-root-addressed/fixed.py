@@ -57,8 +57,8 @@ def jump_two():
 
 
 def retain(x, m):
-    # Monotone deletion chain. An incomplete run of ones loses its
-    # right endpoint until a retained pair or the first coordinate.
+    # Monotone deletion chain. Retain the bottom two and top bits.
+    # Each other bit survives only if its higher neighbor is present.
     return x & (((x >> 1) | (1 << (m-1)) | 3))
 
 

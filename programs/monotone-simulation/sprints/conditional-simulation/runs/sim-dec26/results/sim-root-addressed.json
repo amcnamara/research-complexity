@@ -1,0 +1,50 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-root-addressed",
+  "question": "Can a single positive circuit receiving an address for a residual on the K3 seed bypass the explicit cumulative-set lower test at rank width O(m/log n) under eventual ordinary n^A?",
+  "family": "ROOT",
+  "test": "Compare 2b8bef113 and sim-synth-address/splice.md. Charge actual uses when requests branch and share a gate. Test bounded simultaneous addresses versus path-dependent choices, including inconsistent negative signals. Give an upper transfer or a concrete method barrier distinct from explicit enumeration. Structural nonuniform circuit size only, no solvers or cryptanalysis. Protect to 16:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Bound simultaneous child outputs and address shifts in positive seed transfers",
+  "outcome": "conditional",
+  "links": [
+    "extends=sim-dec26/sim-root-requests",
+    "uses=sim-dec26/sim-synth-address",
+    "uses=lower-dec26/lb-residual",
+    "uses=lower-dec26/lb-host-scalar",
+    "uses=lower-dec26/lb-synth-ranks"
+  ],
+  "subjects": [
+    "K3 seed ranks",
+    "positive circuits on Hamming intervals",
+    "shared residual addresses"
+  ],
+  "significance": "In the uniform one-level method a fixed subset of outputs suffices on a random seed image with probability below 2^(-c tau/32). At polynomial price some minimal yes needs Omega(sqrt(log m) loglog m) distinct child outputs simultaneously even with arbitrary proof choices. Bounded paired variation or controlled support on heavier negatives also obstruct target width with cumulative explanations. A complete-pairs control shares one child at every depth. Six replays and twenty local Lean lemmas support the hand arguments.",
+  "prior": "Kardeş v1 Section 3 and Lemma 5.1, Cavalar Kumar Rossman v2 Theorem 1.3 and Section 2. ROOT 2b8bef113 used explicit lists. SYNTH 7cd90a96 exploits an ordered first disagreement. Lower HOST and SYNTH supply the maximizing core argument for selected terms, RESIDUAL the seed estimates. Here conditioning on a sufficient child group and iterating to a common fixed point forces simultaneous outputs. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/branches.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/Branches.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/branches.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/fixed.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/Fixed.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/fixed.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/slots.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/Slots.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/slots.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/cap.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/cap.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/variation.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/Variation.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/variation.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/pruning.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/Pruning.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-addressed/pruning.py"
+  ],
+  "published": "2026-12-26T13:12:41Z",
+  "obligation": "family",
+  "premises": "Exact nonuniform binary positive gates with free fan-out. Eventual ordinary K3 n^A supplies signed sources. One fixed seed rank uses all score cuts at a common polynomial price. The one-level obstruction assumes a positive head and retained data independent of unary start, scalar shorter-span children with nonincreasing [a>=u] at fixed points, true residual proofs on minimal yes and upper diagonal rejection. Charge each binding, supplier and routed use. The paired-address and heavier negative layer bounds instead assume the stated cumulative explanations. The upper criterion charges all jointly compatible data and address slots.",
+  "gap": "The ordinary premise has not supplied compatible joint routing through span Theta(log n). The group count is for specified child bindings and counts sufficient subsets separately from simultaneous physical outputs. Arbitrary upward address jumps, routing dependent on the start, inconsistent signs outside the tested rules and unrestricted ranks remain open."
+}

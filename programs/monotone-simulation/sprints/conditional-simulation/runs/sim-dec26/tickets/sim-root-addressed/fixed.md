@@ -119,7 +119,7 @@ Here $`B_1`$ is the positive two-weight comparator itself. It has a polynomial i
 
 At a low yes this keeps the address, and at an upper no it subtracts one. The zero-span child is queried exactly at sum $m$ on both diagonals. Increments are at most two. They attain two, for example at the entry into a yes interval whose low address is at least two. This control deliberately pays for the two-weight comparison. It establishes sharpness of the slope restriction for a single step, without giving a construction for growing $r$. In particular one cannot prohibit an arbitrary positive unary address by the fixed-point argument.
 
-The [complete-pairs control](slots.md#control-with-one-evaluation-at-each-depth) has increments at most one. Its retained word can be very small on false inputs, and its predicate is already positive at low cost. It does not satisfy the seed hardness input (4). The obstruction here uses the fixed seed, in contrast to the purely syntactic error of feeding two unrelated queries from one gate.
+The [complete-pairs control](slots.md#control-with-one-evaluation-at-each-depth) has increments at most one. Its retained word can be very small on false inputs, and its predicate is already positive at low cost. It does not satisfy the seed hardness input (4). The obstruction here uses the approximation bounds for the fixed seed.
 
 ## Verification
 
