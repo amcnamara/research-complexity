@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 
 /-! Count surviving substitutions without a probability or independence axiom.
@@ -100,6 +101,53 @@ theorem simultaneous [Nonempty Ω] {T : Type*} (terms : Finset T)
       _ ≤ ∑ _t ∈ terms, 3^k * Fintype.card Ω := by rw [mul_sum]; exact sum_le_sum each
       _ = _ := by simp [mul_assoc]
   exact (not_lt_of_ge bound) (Nat.mul_lt_mul_of_pos_right small Fintype.card_pos)
+
+/-- A narrow term under a fixed seed expands to a table of admissible
+raw rows. A killed term has the empty table. -/
+theorem tableCost {X : Type*} (Q : (X → ℝ) →ₗ[ℝ] ℝ)
+    (p : X → ℝ) (m q : ℕ)
+    (table : ∃ A : Finset (X → ℝ), A.card ≤ 2^q ∧ (∑ f ∈ A, f) = p ∧
+      ∀ f ∈ A, 2^m * |Q f| ≤ 1) :
+    2^m * |Q p| ≤ 2^q := by
+  obtain ⟨A, ha, rfl, hb⟩ := table
+  rw [map_sum]
+  calc
+    _ ≤ 2^m * ∑ f ∈ A, |Q f| :=
+      mul_le_mul_of_nonneg_left (abs_sum_le_sum_abs _ _) (by positivity)
+    _ ≤ ∑ _f ∈ A, (1 : ℝ) := by rw [mul_sum]; exact sum_le_sum hb
+    _ = (A.card : ℝ) := by simp
+    _ ≤ 2^q := by exact_mod_cast ha
+
+/-- No signs or integrality restrictions on the weights. Here k is
+the number of selected disjoint tests for a wide term. -/
+theorem tradeoff [Nonempty Ω] {X T : Type*}
+    (terms : Finset T) (w : T → ℝ) (p : T → Ω → X → ℝ)
+    (bad : T → Finset Ω) (Q : (X → ℝ) →ₗ[ℝ] ℝ) (m q k : ℕ)
+    (unitQ : Q 1 = 1) (exactOn : ∀ y, ∑ t ∈ terms, w t • p t y = 1)
+    (few : ∀ t ∈ terms, 4^k * (bad t).card ≤ 3^k * Fintype.card Ω)
+    (table : ∀ t ∈ terms, ∀ y ∉ bad t, ∃ A : Finset (X → ℝ),
+      A.card ≤ 2^q ∧ (∑ f ∈ A, f) = p t y ∧ ∀ f ∈ A, 2^m * |Q f| ≤ 1) :
+    4^k ≤ terms.card * 3^k ∨ (2:ℝ)^m ≤ 2^q * ∑ t ∈ terms, |w t| := by
+  classical
+  by_cases high : 4^k ≤ terms.card * 3^k
+  · exact Or.inl high
+  right
+  obtain ⟨y, hy⟩ := simultaneous terms bad k (lt_of_not_ge high) few
+  have norm : ∑ t ∈ terms, w t * Q (p t y) = 1 := by
+    simpa [map_sum] using (congrArg Q (exactOn y)).trans unitQ
+  calc
+    _ = 2^m * |∑ t ∈ terms, w t * Q (p t y)| := by rw [norm, abs_one, mul_one]
+    _ ≤ 2^m * ∑ t ∈ terms, |w t * Q (p t y)| :=
+      mul_le_mul_of_nonneg_left (abs_sum_le_sum_abs _ _) (by positivity)
+    _ ≤ _ := by
+      rw [mul_sum, mul_sum]
+      refine sum_le_sum fun t ht => ?_
+      rw [abs_mul, mul_left_comm, mul_comm (2^q : ℝ)]
+      exact mul_le_mul_of_nonneg_left
+        (tableCost Q _ m q (table t ht y (hy t ht))) (abs_nonneg _)
+
+#print axioms tableCost
+#print axioms tradeoff
 
 #print axioms oneStep
 #print axioms pack
