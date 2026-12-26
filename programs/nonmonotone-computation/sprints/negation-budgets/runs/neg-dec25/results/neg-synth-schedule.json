@@ -1,0 +1,39 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-synth-schedule",
+  "question": "For the growing-deletion claim at 1b208c62bafb4f0e6928cb2deaccb54d3192f7d1, what do published rank and negation bounds already imply at the same fixed initial exponent, prescribed length-dependent budgets and total scalar inputs?",
+  "family": "SYNTH",
+  "test": "Use --obligation reuse. Follow the 0e2df1530 mid-sprint comparison. Separate the sparse-host and Hall inputs and determine whether prior work supplies either claim with the same quantifier order. Receiver HOST and RESIDUAL. Fix initial exponent 2 before length, exact source and exact target, target NOT cap floor(log₂ log₂ N), deletion floor(log₂ log₂ N). Compare that schedule first, including essential inputs, unrestricted DAG redesign, and infinitely many versus all large lengths, then isolate what changes for other formats. No parallel proof review. Structural only. No solver development or cryptanalysis. Protect through 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Compare the prescribed quadratic NOT hierarchy with prior ranks and separate the Hall and sparse premises.",
+  "outcome": "candidate",
+  "links": [
+    "uses=neg-dec25/neg-host",
+    "uses=neg-dec25/neg-check-hall",
+    "uses=neg-dec25/neg-check-price",
+    "extends=neg-dec25/neg-share-eliminate"
+  ],
+  "subjects": [
+    "negation hierarchy",
+    "shared inversions",
+    "monotone circuit size"
+  ],
+  "significance": "Combining prior rank and layer tools gives a coarser separation at every large length, even with a randomized target. The support-free guard costs N gates and zero NOTs. The fixed-loss argument already gives qualitative subsequences for growing allowances. HOST took up the uniformity question.",
+  "prior": "Kardeş v1 Lemma 5.1 and Fathi v1 Lemmas 7 and 29, Theorem 9 and Propositions 11 and 31 supply the methods. Fathi Theorem 30 fixes voter count and selects a size cap. Sheshadri v2 Theorem 17 gives the randomized extraction. No same-premise sharp schedule theorem located, priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-schedule/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-schedule/schedule.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-schedule/inputs.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-schedule/quantifiers.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-schedule/Allocation.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-schedule/Guard.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-schedule/Quantifiers.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-schedule/allocation.py"
+  ],
+  "published": "2026-12-26T07:53:30Z",
+  "obligation": "reuse",
+  "premises": "Fix a=2 and p=d=floor(log2 log2 N), K=2^p. One total increasing bit essential in all N inputs, charged binary AND and OR and unary NOT, free wires and constants, arbitrary DAG redesign. Exact N²-gate source at 2p NOTs versus p-NOT targets. Every-length positive result uses ordinary polynomial size and linear log monotone hardness at all large seed lengths. Separate Hall-only calculation.",
+  "gap": "The direct layer charge gives power Ω(K/log log N) and cannot reach the pinned linear power. Dense matching at its ballot lengths is positively cheap. For Hall alone a different choice of parent with cheap children is needed to force an eventual separation at this same loss. Independent review of the sharper subsequence candidate and priority remain separate."
+}
