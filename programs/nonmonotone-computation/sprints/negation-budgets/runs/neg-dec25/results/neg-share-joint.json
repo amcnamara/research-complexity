@@ -1,0 +1,42 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-share-joint",
+  "question": "Let two increasing total Boolean outputs share all NOTs of a nonuniform DAG. Does a finite input-independent external law of size s and q NOTs per draw with pointwise probability at least 2/3 of both outputs correct on each input have a single internal DAG of size poly(n)(s+1) with the same NOT cap and joint success using polynomially many independent positive fair inputs?",
+  "family": "SHARE",
+  "test": "Use --obligation reuse. Begin with q=1. At b2d5b517c scalar success transfers, and 7d27e718b uses ordered scalar score prefixes. Earlier neg-share-coins changes marginal to joint correctness and permits an extra gate. Here joint success is given already. Test whether averaging the two columns keeps the same good rows at a mixed output. Distinguish pointwise marginals, simultaneous answer and reproduction of the complete distribution. A barrier to common threshold rounding or a conversion with explicit gate loss is useful if the full claim stalls. No cryptanalysis or solver development. Structural only. Protect through 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Show that joint correctness of two increasing outputs can require one additional NOT for internal fair coins",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-share-internal",
+    "uses=neg-dec25/neg-share-coins",
+    "uses=neg-dec25/neg-share-eliminate",
+    "extends=neg-dec25/neg-share-dyadic"
+  ],
+  "subjects": [
+    "joint correctness",
+    "internal fair coins",
+    "shared inversions",
+    "positive association"
+  ],
+  "significance": "The same-cap conversion fails at size poly(n)(s+1) for each fixed positive q, even with unlimited finite positive coins, and even from bounded external fair sampling. One extra shared NOT suffices at that size with O(log(n+2)) coins. For q=1 two NOTs suffice deterministically. For the hard one-NOT family, a fixed external law with further positive coins works efficiently exactly when a subset has mass one third. Lean checks key counting, rounding and moment inequalities.",
+  "prior": "Morizumi Theorem 2 concerns scalar chain drops. Fathi v1 Lemma 7 and Theorems 17, 30, 47 give cuts, directed changes, intervals and external scalar tables. Sheshadri v2 (35) prices private OR. The scalar transfers at b2d5b517c and 7d27e718b preserve a different guarantee. Here mixed columns force a violation of Harris association unless small positive tests distinguish the block laws. The sharper complement rate uses the interval estimate at 394af06e7. See checks.md for pins and open priority.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-joint/checks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-joint/obstruction.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-joint/upper.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-joint/prices.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-joint/branches.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-joint/Joint.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-joint/Round.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-joint/Moments.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-joint/replay.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-joint/profiles.py"
+  ],
+  "published": "2026-12-26T07:51:07Z",
+  "obligation": "reuse",
+  "premises": "Two increasing total bits on the same n inputs. Nonuniform DAGs with binary AND and OR, paid unary NOT including input complements and all choices, free constants, wires and fan-out. External finite law independent of data, at most s gates and q shared NOTs per draw, both answers jointly correct with probability at least 2/3 on each input. Receiver uses a single DAG with independent positive fair inputs. The two zero-rank rejection events are downsets on the same coin word. Hard replacements use the established Tardos gap. Only the stronger near-square and linear complement prices use sparse matching.",
+  "gap": "Independent review pending, especially the averaging order in (2)-(5) and two kinds of product tests in (16)-(18). For fixed q≥1, polynomial overhead in both size and length at the same NOT cap is equivalent to exact deterministic last-NOT elimination on increasing bits, still open. The one-third subset characterization is for the one-NOT examples. No general criterion for higher caps or joint replay of a random function is claimed."
+}
