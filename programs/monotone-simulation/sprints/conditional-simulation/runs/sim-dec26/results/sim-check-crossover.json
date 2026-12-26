@@ -1,0 +1,60 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-crossover",
+  "question": "For every sufficiently large labelled graph order V let N=binom(V,2), L=log₂ N and fix an arbitrary integer cap schedule 1≤q(N)≤K L for a fixed K>0. Let a=min(q,floor(log₂ L)) and C=2^a−1+L sqrt(q−a). Consider exact structural nonuniform size for HALF-CLIQUE with ceiling half threshold. At each order suppose one finite input-independent law on single-output DAGs with polynomial mean binary size has at most q NOTs on each draw, including input negations. Charge binary AND, OR and unary NOT once, free constants, wires and fan-out. In some topological order of NOTs per draw, the next NOT input at every fixed earlier output prefix has a positive unbounded-fan-in depth-at-most-two description with polynomial mean total size over all prefixes including unreachable ones. No depth bound on the final positive continuation. Suppose every word of weight in [ceil(N/3),floor(2N/3)] has success at least (1+γ_N)/2. If Nγ_N/C tends to infinity, there is a common width d_n tending to infinity such that for every sufficiently large order v, n=binom(v,2), each band of d_n consecutive weights in [0,n] admits a positive binary circuit of size ≤n^B exact throughout that band. If instead Nγ_N/C=Ω(L^α) for fixed α≥0, width max(1,floor(c(log₂ n)^α)) suffices for some c>0. One fixed degree B for each assertion, circuit may depend on order and start, no off-band obligation or ordinary-size premise.",
+  "family": "CHECK",
+  "test": "Independently decide the stated forward implications only. Freeze prior exposure and a first adverse test before disclosure.",
+  "verifies": "sim-limit-crossover",
+  "summary": "Confirm both forward implications at 98cc42ecb3592a90f81931b20ead186a476a6ac0. Diverging Nγ_N/C gives diverging exact positive band width. A lower bound Ω((log₂ N)^α) gives width max(1,floor(c(log₂ n)^α)) for fixed α≥0. Each conclusion uses a common polynomial degree at every sufficiently large target order and start, even when the NOT cap fluctuates.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sim-dec26/sim-limit-raw",
+    "uses=sim-dec26/sim-limit-adaptive",
+    "uses=sim-dec26/sim-limit-shallow",
+    "uses=sim-dec26/sim-limit-advantage"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "adaptive shallow guards",
+    "positive bands"
+  ],
+  "significance": "Even if previous answers bias which live bits are read, the integrated signed estimate pays the square root of the number of suffix tests. The resulting drift bound allows a fixed positive vote on every required band, including for oscillating caps.",
+  "prior": "Amireddy–Jayasurya–Sarma v1 Theorem 4.3 gives monotone queries. Rossman Lemmas 4.1–4.3 and Chen–Flum v1 Lemmas 4.4–4.5 give switching background. The check covers same-input prefix selection and merged marks. The freeze records the prior raw review and other exposure. Priority remains open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-crossover/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-crossover/Fiber.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-crossover/Steps.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-crossover/stress.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-crossover/check-lean.sh"
+  ],
+  "published": "2026-12-26T14:21:00Z",
+  "obligation": "obstruction",
+  "premises": "For all large labelled orders V, N=binom(V,2), L=log₂ N and arbitrary 1≤q(N)≤K L, assume one finite input-independent law per order for ceiling-half HALF-CLIQUE with success ≥(1+γ_N)/2 at every middle-third word. Charge binary AND/OR and unary NOT, including input NOTs, once each, with free constants, wires and sharing. At most q NOTs per draw, positive depth-two descriptions at every frozen prefix including unreachable ones, unrestricted positive continuation. Mean binary size and mean total descriptions are polynomial. With a=min(q,floor(log₂ L)) and C=2^a−1+L sqrt(q−a), assume Nγ_N/C tends to infinity or is Ω(L^α) for fixed α≥0.",
+  "gap": "The existence of the assumed laws and whether ordinary polynomial size alone gives growing bands remain open here. The verdict excludes clipped bounds, converses and subsequent extensions. The general decoding, integration, asymptotics, restriction and positive selection are hand arguments.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T14:03:57Z",
+      "test": "Try to break the bound at q=floor(log₂ L)+r for r=0,1 and r→∞ with r=o(log L). Let adaptive prefix tests locate an unusually biased region for the remaining tests, reusing their variables. The unconditional square-root read argument can cost L sqrt(q), while enumeration can cost 2^q. Neither alone suffices in the transition. Test whether an integrated monotone prefix charge and a signed estimate for the suffix can be combined without pretending that the conditional input is product, ignoring earlier reads of the same edge or selecting an input-dependent law. Include unreachable prefixes, opposite signs, nonconstant raw continuations and rare costly draws. Check q=1, q near K L, wildly oscillating schedules across the embedding, rounding, α=0, arbitrarily slow divergence, all starts and a single polynomial degree.",
+      "exposure": "Substantial prior exposure in this session. I reviewed sim-check-intervals, transfer, layers, masks, splice, pool, runs, adaptive, faces, three, and most recently sim-check-raw. I know the raw continuation proof for the log-squared margin, signed adaptive read, anchoring, switching and embedding arguments, and have seen related reports, citations, search results and a crossover assignment snippet mentioning the disputed regime around log log N. I may have seen hints. I have not deliberately verified the precise crossover schedule and both width implications before this freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T14:04:24Z",
+      "revision": "98cc42ecb3592a90f81931b20ead186a476a6ac0",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/Clips.lean": "4bf26b0406ef0660f80354372a3e41cd8fa27d4033149a0737f1344b4f4a5a83",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/Marked.lean": "c78248c0ef216009f37c1db49195eeddd1a2e7bafc1bf5da2540b1516d77db27",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/Range.lean": "6692a20913fdd74e208b501caa414240158f999176b583b043c350e30fcfb257",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/clips.md": "2c6d5a421370f6bbf30701891d0ce956d7a32fb5c939bdebcc74232a3c8eb08b",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/clips.py": "13d3d275f1bbdd310f489f7e6d1fd03350ff71b17a929f998394d4e0ab0c8374",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/marked.md": "62b2b7005413f2663fbc57d1ecc6fd399a36e4ea21591eb83611b1c59d430120",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/marked.py": "18c2b4a8331403c09afc192bdf1a020c3a56e94412d4fe93d4feef4bd79be1ef",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/range.md": "38278e0785b2a5f6b609e1e9093a6d36f2348d1038f359a676a788a14b296df1",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/ranges.py": "f21c3e6835fd4ea7832897a7fadd8de4e9ef666eac8088afcfcb897be05c382b",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/result.md": "4c2ce715b4c602503e64b4c4a9f7fd76d3c0e3381c039b475834bbea8377dae9",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-limit-crossover.json": "2a130432c00f022f1906e974df54686f7a8b791ce2a0e29cd175dfabdb67136e"
+      }
+    }
+  }
+}
