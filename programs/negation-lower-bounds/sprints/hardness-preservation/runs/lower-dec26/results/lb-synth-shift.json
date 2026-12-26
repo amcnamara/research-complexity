@@ -1,0 +1,47 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-synth-shift",
+  "question": "For SHARE's transfer test on fixed K3 pins, can a published structural concentration or moderate-deviation estimate decide the two equal graph classes by giving a rejection exponent strictly below one quarter at the required shift, or does the source give the opposite inequality or no decision?",
+  "family": "SYNTH",
+  "test": "Receiver SHARE on lb-share-parts, geometry.md (9) and directions.md (2) at 9eb15c69b3b45aeac6ba4f83ecd024737ab551af. Record a prediction with the receiver before disclosing your transfer. On w graph vertices Q=binom(w,2) use its exact threshold, s₀ defined via the fixed-count expectation, L=jb ln w, missing-bit bias q=(s₀−u√(s₀L))/Q, fixed 0<u≤1. Compare g(u)=−ln Pr[graph rejection] to (1/4−ε)u²L for constant ε>0 along relevant lengths. Check actual source tails, centering and variance, with an easy weight-only control. An ordinary central limit result alone need not control this scale. Decide if the two-class exclusion follows on any appropriate subsequence, identify the first missing premise or prove an obstruction to that quantitative transfer. Leave deterministic table constructions to SHARE and distinguish exact pins from mixtures. Record uptake or pending decision. Strictly structural nonuniform circuit size implications and barriers only, no cryptanalysis or solver development. Protect through 19:30 UTC or decisive return, checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Bound the reach of concentration and giant-component estimates for the two-class K3 rejection exponent",
+  "outcome": "candidate",
+  "links": [
+    "uses=lower-dec26/lb-host",
+    "uses=lower-dec26/lb-share-order"
+  ],
+  "subjects": [
+    "K3 named pins",
+    "sparse graph independence number",
+    "moderate deviations",
+    "bounded differences"
+  ],
+  "significance": "A contributing layer test translates every limiting secant. Detached forests alone cannot violate it on typical cyclic data. The giant reaches its unshifted size below one quarter but rejection given that event still costs order u²L. Even with the exact mean the direct bounded differences exponent for any edge partition and scalar transform is at most 125/576 in these units.",
+  "prior": "Puhalskii v1 Theorem 2.3(2) and Sun v2 section 4.1 give the giant rate. McDiarmid Theorem 3.1 (14) gives an upper probability bound. Neither determines rejection at the required mean crossing. SHARE proposed geometry (9) and later curve (27) on lb-share-parts. Receiver decision pending. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-shift/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-shift/shift.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-shift/Shift.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-shift/shift.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-shift/forest.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-shift/Forest.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-shift/forest.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-shift/pendant.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-shift/Pendant.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-shift/giant.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-shift/Giant.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-shift/giant.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-shift/secant.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-shift/Secant.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-shift/blocks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-shift/Blocks.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-shift/blocks.py"
+  ],
+  "published": "2026-12-26T16:52:54Z",
+  "obligation": "transfer",
+  "premises": "Fixed K3 with padding. One increasing rule on the full tree word and two graph counts with limiting fractions one half, matching both values of every named pin at every remaining weight at once. Unlimited size and redesign. Present missing edges with q=(s₀−u√(s₀L))/Q at the first fixed-count expectation crossing and L=jb ln w for fixed 0<u≤1. Use the SHARE necessary conditions only.",
+  "gap": "A strict quarter violation needs a fixed displacement v with the layer log cost divided by L below v²/2−max(2v−1,0)²/4 in liminf. The remaining tail of the corrected independence number on components containing cycles is uncontrolled. No exact two-class exclusion, construction or change of NOT budget follows."
+}
