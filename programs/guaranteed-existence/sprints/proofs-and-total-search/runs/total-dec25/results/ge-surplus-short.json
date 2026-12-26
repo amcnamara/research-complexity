@@ -1,0 +1,41 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-surplus-short",
+  "question": "Can polynomial real mass coexist with exponential minimum integer mass and exponential unrestricted real support on a family of width-three CNFs under all literal refinements, with one exact list on the full Boolean cube? Starting from the functional 2n by n board, price the decrease of the empty-row width and all extra input bits. Preserve a quantitative dependence on n and the actual number of inputs. Keep mass, support, degree and bit costs distinct. No proof extensions, approximations, cryptanalysis or solver development.",
+  "family": "SURPLUS",
+  "test": "Freeze your prediction, exposure and a dropped-premise control before testing. Compare 8efb2165427260a5199ea0a8a669903801bc1ce9. A possible test is a binary OR tree per row with unconstrained input gates and all gate-consistency clauses. For the upper price the false leaf and internal patterns. For the lower check how many distinct auxiliary bits remain on bounded-degree graph restrictions, which substitutions PCR preserves, and the precise published hypotheses. Account for arbitrary joint helper masks. Claim any regularity separately. This tests a new encoding, not a refinement of exponential constants. Protected to decision or cutoff, use GitHub math checks.",
+  "verifies": null,
+  "summary": "Give three-literal functional formulas with constant real mass and exponential minimum integer mass and support",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-surplus-unrestricted",
+    "uses=total-dec25/ge-surplus-cube",
+    "uses=total-dec25/ge-check-eight",
+    "uses=total-dec25/ge-lift-alphabet"
+  ],
+  "subjects": [
+    "pigeonhole",
+    "nullstellensatz",
+    "integer mass",
+    "unrestricted support",
+    "polynomial calculus",
+    "bounded occurrence"
+  ],
+  "significance": "With exactly three distinct literals per clause, 42n inputs, 69n clauses and occurrence at most 18, rational mass below 88 coexists with exponential minimum integer mass and unrestricted real support in the actual input count. Counting arbitrary occupancy reports reduces optimal dense real mass by a factor of order square root n while preserving the support obstruction.",
+  "prior": "Potechin and Zhang ICALP 2024 section 4 questions 1 and 4. Tripodo v1 Proposition 14. Graph support follows from Mikša and Nordström JACM 2024 Theorems 2.3 and 5.8 and Braulov, Filmus and Smal v1 Lemma 3.1(a). Compare long clauses at 8efb2165427260a5199ea0a8a669903801bc1ce9. Priority open for the gate transfers and simultaneous costs.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-short/verification.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-short/projection.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-short/projection.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-short/Projection.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-short/prices.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-short/prices.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-short/Price.lean"
+  ],
+  "published": "2026-12-26T09:28:55Z",
+  "obligation": "surplus",
+  "premises": "One fixed weighted list of violated clauses with arbitrary literal refinements equals one on every assignment, including all independently supplied gates and pads. Charge distinct masks after merging, total absolute coefficient sum, total fixed bits and binary length separately. No symmetry, degree, precision, promise, proof extension or error allowance. Nonuniform simple three-by-six boundary expanders on twice as many rows as holes. The support proof works over every field.",
+  "gap": "Candidate hand proof pending independent review of the projections, degree and size transfer, exact corrections and joint bounds. Ten Lean declarations cover local identities and literal transport. No sharp real optimum for the ungated sparse formula or binary-to-unary simulation follows. The graph existence proof is nonuniform."
+}
