@@ -1,0 +1,34 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-chain-nullity",
+  "question": "Can one polynomial-size monotone circuit separate feasible from infeasible bipartite graphs on two adjacent levels of graphic nullity, uniformly in the choice of levels? If yes, does this permit polynomial realization of the scalar mask budget for a fixed total matching word with zero on infeasible graphs?",
+  "family": "CHAIN",
+  "test": "Use --obligation budget. Change of premise from fixed tails to a data-dependent rank. The forest-parity construction at bda3f83ca9c30216f2b64e944a9e7ac628b9d8b1 gives both signs at one nullity on feasible graphs. Stress the upper infeasible slice when the NOTs are frozen at the lower level. The supervisor is recording the unrestricted-size bound separately. For a positive query of k bits accessing only the word and containing all its coordinate projections, try rank levels of nullity + mask weight + feasibility indicator, reserving bottom and top. Target at most floor(((n-1)^2+k-1)/2) falls in a polynomial cut representation, for side n. A priced two-level lemma or a concrete obstruction to the stitching method changes whether one can drop a NOT at small k. No duplication of SHARE's output-conversion tests. Structural only, no solver development or cryptanalysis. Protect through 08:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Realize the scalar matching mask budget with monotone cuts on adjacent nullity levels",
+  "outcome": "candidate",
+  "links": [
+    "uses=neg-dec25/neg-chain"
+  ],
+  "subjects": [
+    "graphic nullity",
+    "negation budgets",
+    "matching witnesses"
+  ],
+  "significance": "A uniform O(n^7) monotone separator for adjacent nullities yields polynomial scalar circuits with at most ceil(log2(ceil((D+k)/2))) NOTs, D=(n-1)^2, n>=2. This saves a NOT whenever D+k<=2^ceil(log2(D+1)).",
+  "prior": "Forest parity at bda3f83ca, Kardeş v1 Lemma 5.1, Fathi v1 Proposition 11 and §23, supervisor address calculation 501e9852f. Dualization on cycle certificates extends the feasibility interval, making the scalar comparison cuts efficient. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nullity/nullity.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nullity/Deletion.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nullity/nullity.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nullity/mask.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nullity/Mask.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nullity/mask.py"
+  ],
+  "published": "2026-12-26T04:55:06Z",
+  "obligation": "budget",
+  "premises": "One monotone circuit per adjacent pair of nullities on ordinary bipartite adjacency bits. Deterministic binary AND and OR, free constants and fan-out. Scalar query is positive on k mask bits and one fixed zero-extended forest matching word, accesses only these inputs and realizes all projections. One numerical rank for every cut. Polynomial in n, k and supplied query size.",
+  "gap": "Independent review pending. Lean covers the conditional deletion argument and scalar arithmetic. The graph hypotheses, forest totalization and gate counts are hand proofs with finite tests. The interval exponent grows with width. Arbitrary named matchers and nonpositive addresses are outside the transfer."
+}

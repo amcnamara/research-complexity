@@ -56,6 +56,16 @@ L_{a,b+1}=[B\ge b+2]\lor\bigl([B\ge a]\land A(x,v)\bigr).
 
 This pays for $`n^2`$ copies of the shorter interval, one dual reachability computation and $O(C)$ more gates. It proves the bound by induction. The argument extends to any monotone decision with a positive implementation given the complements of positive signals, provided every true signal can be certified by coordinates whose deletion strictly decreases the integer rank. The rank thresholds and single-level signs must also be priced. Mere monotonicity of the rank does not guarantee that support property.
 
+## If the pair is selected at evaluation time
+
+For $D\ge1$ one can even use a single output with a binary **reverse** index $u=D-1-a$ supplied as ordinary positive bits. Take the OR over $`0\le i\lt D`$ of
+
+```math
+[u\ge D-1-i]\land L_{i,i+1}.
+```
+
+A comparison to a constant is monotone in the bits of $u$. Recursively at a constant zero digit OR the input digit with the remaining comparison, and at a constant one digit AND them. Exactly $`i\ge a`$ are enabled, and these clipped functions decrease pointwise with $i$, giving the requested answer. This uses $`O(n^9)`$ gates with all the pairs. The reverse encoding matters for this stronger parameterized version. The original per-pair result needs no index wires.
+
 ## Scope, prior comparison and checks
 
 This is an adaptation of the pseudo-complement argument in [Kardeş, v1, Lemma 5.1](https://arxiv.org/pdf/2612.00464v1#page=10), also stated in [Fathi, v1, Lemma 29](https://zenodo.org/records/25582128). On weight layers deletion of any present coordinate works. Graphic nullity can stay fixed on a deletion. The change here is to dualize exactly the predicates with rank-decreasing certificates after making the forest decision total. The older forest code supplies the necessary restricted representation. Neither tractability of ordinary matching nor the promise-only witness gives the interval lemma by itself. This does not contradict the [monotone matching lower bound](https://arxiv.org/abs/2507.16105). The interval width is fixed.
