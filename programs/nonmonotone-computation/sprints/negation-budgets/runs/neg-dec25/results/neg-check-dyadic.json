@@ -1,0 +1,55 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-check-dyadic",
+  "question": "On n independent inputs, consider total increasing bits with arbitrary-depth, unrestricted-sharing nonuniform Boolean DAGs, free inputs, wires and constants, charged binary AND and OR and unary NOT everywhere. Is every size-s exact two-NOT bit simulable with pointwise success at least 2/3 by three equiprobable one-NOT circuits of size O(s+1) each? Is there also a sequence with n→∞, s→∞, n=s^o(1), exact size ≤s with at most two NOTs, such that for each member and every external input-independent sampler using at most h independent fair bits and at most one NOT per circuit, with pointwise success at least 2/3 and mean gate count u, one has 2^h(u+1)≥s^(2−o(1)) uniformly in h? On the same sequence, if such a fair sampler may instead read an unbounded tape but terminates almost surely, with mean gate count ≤s^(1+o(1)), must it have mean bit count at least 8/3−o(1)?",
+  "family": "CHECK",
+  "test": "Use --obligation reuse. Freeze first test and disclose prior exposure before any source. Determine scope and list external assumptions separately. Structural only. No cryptanalysis or solver development. Protect through 09:40:58Z unless settled or blocked.",
+  "verifies": "neg-share-dyadic",
+  "summary": "Confirm the fair-bit bounds for removing one of two NOT gates",
+  "outcome": "confirmed",
+  "links": [
+    "uses=neg-dec25/neg-host",
+    "uses=neg-dec25/neg-check-price"
+  ],
+  "subjects": [
+    "fair random bits",
+    "monotone circuit size",
+    "stopping time"
+  ],
+  "significance": "Three equal one-NOT choices suffice at linear cost. For the same increasing examples with n=s^o(1), a worst-case cap of h fair bits forces 2^h(u+1) at least s^(2-o(1)) uniformly in h for mean gates u. Unbounded almost-sure stopping with near-linear mean gates needs at least 8/3-o(1) mean bits. Confirmed via completed prefixes and independently checked the mean bound by finding one chain for all outcomes.",
+  "prior": "Prior exposure frozen before pin, including my earlier phase and rank arguments. Morizumi Theorem 2 counts falls. Fathi v1 Lemma 7 and Theorems 9, 17, 30 and 47 cover related cuts, voting, intervals and layers. Lumbroso equation (3) gives the Knuth–Yao mean for a prescribed uniform law. Here a circuit bound forces the shallow tails under arbitrary successful external fair samplers. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-dyadic/review.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-dyadic/Stopped.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-dyadic/replay.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-dyadic/controls.py"
+  ],
+  "published": "2026-12-26T06:50:17Z",
+  "obligation": "reuse",
+  "premises": "Total increasing bit, unrestricted nonuniform Boolean DAGs with free wires, inputs, constants and reuse, paid binary AND and OR and unary NOT. Exact source uses at most two NOTs. The entire input-independent trial has at most one NOT and pointwise success is at least 2/3. Only independent fair bits drive the sampler in the lower bounds. One sequence of three disjoint clipped matching blocks works for both bounds. The deterministic sparse matching input is external, Cslib Frontier degreeThree_lower_bound at 377e003c2f0a2316cacab66131eab604dc40ad76 and ordinary polynomial-size matching.",
+  "gap": "No failed premise in the assigned claims. The Lean checks cover finite counts and truncated read cost under the stated rank, error and non-extraction conditions. Gate costs, the hard family, the probabilistic interpretation and limits are hand deductions. HOST built the external library. I did not rebuild it. A bound on mean gates leaves the largest rare fallback uncontrolled. Uniform compilation, internal decoding, other parent claims and priority are outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T06:34:02Z",
+      "test": "Reconstruct the three circuit tables by the locations of their descents on the 8 transcript scores, testing end and inter-pair transitions and the linear gate charge. Try to save fair bits using unequal leaf masses, rare very large circuits, overlapping successes and early stopping. Independently try OR of three disjoint costly increasing blocks with width one, summing transcript ranks at negative prefixes. Check the strict integer margin for 2^h trials and obtain counting overhead nearly linear in the total gates for every h. For unbounded tapes, test whether saturation really induces three nearly equal classes of leaves or permits random splitting of a large leaf. Derive lower bounds on the residual probability at each fixed depth without assuming finite support, independence from the other coins after conditioning, or a uniform per-circuit size cap. Check both lower bounds use exactly the same unpadded sequence.",
+      "exposure": "I have reviewed eight earlier claims in this run including neg-check-price and neg-check-subgraphs. In my price review I already wrote down a three-phase cyclic parity table and a direct summed-rank extraction, and I inspected the earlier rank and pairing arguments, matching host premise and some supervisor reports. This is direct exposure to the machinery of the first assertion and likely part of the lower bound. I know the classical exact uniform ternary coin problem. I do not recall reading the assigned dyadic or unbounded-tape proof itself."
+    },
+    "pin": {
+      "at": "2026-12-26T06:37:15Z",
+      "revision": "beb89e357aac099794c7f572a173fb3024c848a6",
+      "files": {
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/Dyadic.lean": "d469726030b3df4cf8b1909f467d5ebc19af107e177e3820391fa044757b7e70",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/Schedule.lean": "c008086456295b76c9b966249ede521816c36242ab591ba79ca61653733ac280",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/capacity.md": "1db751aee1950f1416ad3bc5f3b8768fc854dbd49a522d2e2f4957507c84f005",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/checks.md": "6ac67925a70a48ee2d682874e376997bd4e8e4c2d6f8824c85f9dd29478ed91e",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/coins.md": "b81fa5f252f7b52d37a52389bf9cfe5184e7ccb99ec7875f66ce0270c5fe6542",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/comparisons.md": "7612963eef8d68ead519a6f81b9b2993810935291a2fe0cefd86c5897ab89680",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/price.md": "be0426ee5eb4bc1ac635941a669e030161462f3610b8e5969bae3ba1c46d91c4",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/replay.py": "3971b21b96cf1af33acff7b6551be840a0bd3e276a4ec816beda0fcc38e4899b",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/results/neg-share-dyadic.json": "b055bbd96537c1f1168c69b113a4a51fca2c314de7fd7614f9e28d75ba940de6"
+      }
+    }
+  }
+}
