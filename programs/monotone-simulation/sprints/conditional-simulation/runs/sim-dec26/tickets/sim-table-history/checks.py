@@ -160,7 +160,30 @@ def all_mask_lists():
     print("mask families", cases, "false positives without guard at full list", omitted)
 
 
+def interval_gate():
+    """Check the two retained gates and the compatibility split for the interval."""
+    cases = 0
+    for n in range(1, 32):
+        for w in range(1, n + 1):
+            for stop in range(w + 1, n + 2):
+                prior = None
+                for t in range(n+1):
+                    u1 = t < w
+                    u2 = not (u1 or t >= stop)
+                    assert u2 == (w <= t < stop)
+                    if t == w:
+                        assert prior == (True, False) and (u1, u2) == (False, True)
+                    if prior is not None:
+                        assert prior >= (u1, u2)
+                    prior = u1, u2
+                    # The ordinary branch needs the negative of the second output.
+                    assert (not u2) == (t < w or t >= stop)
+                    cases += 1
+    print("two-gate interval words", cases)
+
+
 if __name__ == "__main__":
     slices()
     history_list()
     all_mask_lists()
+    interval_gate()

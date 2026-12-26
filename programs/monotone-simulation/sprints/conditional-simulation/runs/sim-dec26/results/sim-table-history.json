@@ -1,0 +1,40 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-table-history",
+  "question": "In the signed suffix construction for native HALF-CLIQUE with an eventual ordinary n^A source, when can polynomially many signatures at the cut between retained history and signed answer suffice for a diverging NOT saving?",
+  "family": "TABLE",
+  "test": "Fix the one physical history conjunction in boundaries.md (5)–(6). First test a retained transcript depending on weight with a jump in the central third. Vary the optional edges around a fixed yes clique at that jump. Count the distinct projections onto raw labels appearing negatively in the signed answer even after dropping proofs never used on true inputs. Test how far this constrains successful tables for more general prefixes or when identical restrictions are merged. Separate a barrier for that cut from arbitrary redesign, and distinguish a bound on signatures from a bound on requests. Coordinate only via supervisor. Structural nonuniform size only, no solvers or cryptanalysis. Protect to 14:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Characterize positive continuation for small history lists and reduce weight-only savings to one jump cover",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-table-sharing",
+    "uses=sim-dec26/sim-native-orbits",
+    "uses=sim-dec26/sim-limit-padding",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "circuit sharing",
+    "HALF-CLIQUE",
+    "negation complexity"
+  ],
+  "significance": "Characterizes positive continuation at a fixed prefix given small raw lists, separates restriction mergers, and localizes weight-only growing savings to one compatible cover on one layer.",
+  "prior": "Jukna and Lingas STACS 2019 Section 2 and Lemma 3.1 supply the raw masking operation. NATIVE supplies the forest and padding. Here a high-pin restriction tests projected history lists, and the guarded mask circuit uses compatible rectangles at a plateau start. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-history/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-history/history.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-history/merged.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-history/evidence.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-history/History.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-history/Patterns.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-history/Skip.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-history/checks.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-history/restriction.py"
+  ],
+  "published": "2026-12-26T11:18:58Z",
+  "obligation": "reuse",
+  "premises": "Exact native HALF-CLIQUE, eventual ordinary size n^A, one ordered prefix and one physical history conjunction. Polynomial true-input history list for the endpoint characterization. Sparse degree-three matching lower bound for necessity. Two-gate interval criterion concerns weight-only NOT outputs. One shared prefix, binary cost per mask at most 2B+2q+1.",
+  "gap": "Ordinary size alone gives no known polynomial cover at a jump starting an interval of diverging length at one fixed degree. Arbitrary nonsymmetric redesign and full table costs remain separate."
+}

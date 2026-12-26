@@ -10,7 +10,7 @@ For a realized word $u$, call $z$ minimal if $`F(z)=1`$, $`u(z)=u`$ and no prope
 K(B)\subseteq T,\qquad z\cap T=\varnothing . \qquad (6)
 ```
 
-For every $T$ use $`y=x\setminus T`$ in a branch. Write $`H^*(y,T,u)`$ for the positive raw leaves set to $y$, negative raw leaves set to the indicator of $T$, and formal literals read with their true signs. Negative formal signs use the shared positive inputs of the retained NOTs at the **outer** input. Compute
+For every $T$ use $`y=x\setminus T`$ in a branch. Write $`H^*(y,T,u)`$ for the positive raw leaves set to $y$, negative raw leaves set to the indicator of $T$, and formal literals read with their true signs. This raw substitution is the monotone subcircuit of [Jukna and Lingas, Section 2 and Lemma 2.2](https://drops.dagstuhl.de/storage/00lipics/lipics-vol126-stacs2019/LIPIcs.STACS.2019.41/LIPIcs.STACS.2019.41.pdf#page=5). We apply it with a retained word whose correctness after deletion must itself be checked. Negative formal signs use the shared positive inputs of the retained NOTs at the **outer** input. Compute
 
 ```math
 P(x,u(x))=\bigvee_T\Big(G(x\setminus T,u(x))\land
@@ -22,7 +22,7 @@ P(x,u(x))=\bigvee_T\Big(G(x\setminus T,u(x))\land
 * If a branch holds at $x$, its guard recovers $`u(y)=u(x)`$ by (1) in [the history proof](history.md). The supplied negative raw vector is bounded above by the true negative vector at $y$. Restoring all signs can only increase the answer. Thus $`F(y)=1`$ and $`F(x)=1`$. At a minimal $`x=z`$ this forces $`y=z`$. Every enabled proof of the masked answer then gives (6).
 * Conversely take $z$ below a true $x$ with the same word. At $z$ the branch from (6) holds, since its guard sees $z$ and all proof literals hold with the supplied signs. Moving to $x$ preserves the formal values and their complements. Increasing just the raw positives preserves the branch. No assumptions about contradictory terms of $H$ are required.
 
-Equivalently, one mask gives one rectangle of minimal inputs versus answer proofs with **no raw conflict across the rectangle**. Use rows $z$ avoiding the mask and columns $B$ with $`K(B)\subseteq T`$. Only the witness pair for each row has to be literally true there. Conversely for such a rectangle take the union of the negative sets of its columns. This equivalence concerns the minimum number of masks in (7). Other positive continuations can be much smaller.
+Equivalently, one mask gives one rectangle of minimal inputs versus answer proofs with **no raw conflict across the rectangle**. Use rows $z$ avoiding the mask and columns $B$ with $`K(B)\subseteq T`$. Only the witness pair for each row has to be literally true there. Conversely for such a rectangle take the union of the negative sets of its columns. This equivalence concerns the minimum number of masks in (7), using all proofs of the signed DAG actually evaluated there. A pruned list can still supply a sufficient cover. Other positive continuations can be much smaller.
 
 ## When the history rows themselves suffice
 
