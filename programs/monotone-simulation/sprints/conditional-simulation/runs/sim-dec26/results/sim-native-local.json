@@ -1,0 +1,38 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-native-local",
+  "question": "For arbitrary positive preprocessing of native HALF-CLIQUE that doubles weight up to a fixed offset, does a distributed negative support still obstruct linear enlargement when only the number of inputs to each output function is bounded, with no limit on fan-out or depth?",
+  "family": "NATIVE",
+  "test": "Compare 20b54e2aa and (4) of distribution.md. Permit non-comparator DAGs and unrestricted raw reuse. For a planted clique reserve slack in exterior degrees and test deleting a core edge while adding all labels that could compensate for it. Decide whether conservation itself bounds incidence for fixed local arity, and whether a useful bound survives growing arity or a single central layer when the add-back must be paid for. Price the actual mapping and needed promise width. A structural obstruction or escape beyond one-layer exchanges is the decision. Keep the extra signed-band premise explicit. Structural nonuniform size only, no solver development or cryptanalysis. Protect to 16:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Prove a distributed obstruction for local weight-doubling maps of HALF-CLIQUE at every sublinear arity",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-native-comparators"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "projections",
+    "locality"
+  ],
+  "significance": "At every sublinear arity, distributed forbidden links preclude guaranteed linear enlargement even with arbitrary reuse and one central layer. The fixed-arity worst-case order is Θ(v√(ln v/ln ln v)). An arity v−1 example breaks raw certification while preserving the native bit.",
+  "prior": "Extends 20b54e2aa distribution (4) by the top deletion test, a covering count of spare fillers and a bound on designations per link. Compare Cook, Filmus and Lê v3 §2.4, Gurumukhani et al. v3 Theorem 1.4 for minimum-weight width-three counts and Fountoulakis, Kühn and Osthus v1 §2 for disjoint sets. No priority claim.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-local/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-local/force.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-local/Local.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-local/local.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-local/support.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-local/mapping.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-local/blocks.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-local/replacement.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-local/Replace.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-local/replace.py"
+  ],
+  "published": "2026-12-26T12:53:48Z",
+  "obligation": "native",
+  "premises": "Labelled native HALF-CLIQUE, exact on a block starting at a central old weight, even one layer. A fixed increasing map with at most a essential inputs per output and total weight c+2|x| on the cube places nonconstant data only outside the negative support. No depth, size or fan-out bound for necessity. A common physical clique certifies all tested interior pairs. The circuit implication keeps ordinary n^A and adds one signed N^B source at each chosen V on a growing central band. Charge preprocessing once when shared, every shifted copy and the selector. d weights span 2d−1.",
+  "gap": "The argument does not derive signed bands from ordinary circuit size. At linear arity raw necessity can fail. Linear enlargement on every sparse forbidden support in that range and unrestricted positive preprocessing remain open. Priority and independent review are pending."
+}
