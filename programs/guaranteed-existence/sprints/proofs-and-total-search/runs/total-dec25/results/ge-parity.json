@@ -1,0 +1,30 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-parity",
+  "question": "In one fixed parity control, can a field-specific certificate support a directed endpoint guarantee under an explicitly restricted decoder?",
+  "family": "PARITY",
+  "test": "Specify the field, encoding, auxiliaries, allowable observations, costs and decoder before testing any output. Check every valid endpoint, including extra sources. Locate the first step needing orientation beyond oddness. Keep the conclusion within the fixed model. Structural only. No cryptanalysis or solver development. Protected through 08:20:58Z unless decided earlier. Follow RESEARCHER.md math checks.",
+  "verifies": null,
+  "summary": "Show that directed balance needs all but at most one block row beyond the normal residual",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "Directed endpoints",
+    "Parity certificates"
+  ],
+  "significance": "Parity needs zero additional rows. Directed balance requires some nonzero transcript reading at least t minus one rows, tight on two sites. Lean verifies the integer identity obstruction. The graph translation and restrictions on omissions are hand proofs.",
+  "prior": "NS-WEIGHT at bda3f83ca treats matrix-independent weights. Göös et al., arXiv 2205.02168v3, Lemma 4 gives signed endpoint accounting for CNF query reductions. The row obstruction uses a different observation budget. Priority unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity/README.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity/proof.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity/boundary.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity/Parity.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity/check.py"
+  ],
+  "published": "2026-12-26T04:42:21Z",
+  "obligation": "parity",
+  "premises": "Binary normal witnesses on t sites with arbitrary target and zero diagonal blocks. Every vertex except the distinguished proper source returns its fixed tag at either kind of endpoint. Its signed imbalance sees the full residual at that tag and adaptive matrix block rows. Arbitrary label multiplicity, unrestricted global edges, exact deterministic correctness.",
+  "gap": "With three or more sites no single row can always be skipped. Whether varying the omission saves one row remains open. The proof requires locality of the actual imbalance and a fixed decoder. Ordinary pointer and CNF reductions need not obey these assumptions."
+}
