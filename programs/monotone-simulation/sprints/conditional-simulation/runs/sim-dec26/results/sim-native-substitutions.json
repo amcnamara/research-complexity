@@ -1,0 +1,37 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-native-substitutions",
+  "question": "Can positive weight-doubling maps of linear arity preserve native HALF-CLIQUE at linear enlargement on every distributed forbidden support by replacing many vertices or dropping simultaneous certificates?",
+  "family": "NATIVE",
+  "test": "Use the arity v−1 escape in 56bfa3ef5. Test several substitutions sharing one star under the exact two-copy conservation budget. Bound the number of failed certifications tolerable in the distributed count or exhibit a placement beating the sublinear-arity barrier. State the exact map, promise and arity class, any extra signed-band premise and all costs. Structural nonuniform size only, no cryptanalysis or solver development. Protect to 17:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Bound missing certifications and rule out linear enlargement for linear-arity HALF-CLIQUE maps on superpolylogarithmic blocks",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-native-local"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "projections",
+    "locality"
+  ],
+  "significance": "At linear enlargement the distributed test tolerates any O(v^(2−ε)) mean misses for fixed ε>0. Linear arity needs superlinear enlargement on every superpolylogarithmic width in the worst case. The sharp order v√(ln v/ln ln v) holds on polynomial widths and on one weight with shallow preprocessing or short zero certificates.",
+  "prior": "Extends 56bfa3ef5 by restricted group choices, a sparse loss bound and a common reservoir. Compare Fountoulakis, Kühn and Osthus v1 §2 on disjoint sets. The label count uses Paturi, Pudlák and Zane Lemmas 2–3, the circuit restriction uses Thapen v1 Lemma 1. No priority claim.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-substitutions/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-substitutions/groups.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-substitutions/Groups.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-substitutions/groups.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-substitutions/robust.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-substitutions/thin.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-substitutions/single.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-substitutions/counts.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-substitutions/depth.md"
+  ],
+  "published": "2026-12-26T13:43:06Z",
+  "obligation": "native",
+  "premises": "Labelled HALF-CLIQUE. Fixed increasing map of essential arity ≤Cv per output, full-cube mass c+2|x|, variables only outside a forbidden support of size ≤C₀V²/(ln V)². Exact on all graphs for w consecutive weights starting in the middle third. One physical clique per word certifies all internal tests at a common restricted top. One-weight conclusions require additional conditions in the proof. The conditional conversion keeps ordinary n^A and adds one signed N^B source per chosen V on D growing consecutive central weights. Count the positive DAG once when shared, all shifted copies and the ordered selector. Physical span 2d−1.",
+  "gap": "Arbitrary linear arity on one weight or narrow blocks remains open. At linear enlargement a remaining escape needs one conjunction accepting an exp(−O(v)) fraction of reservoir words with many pivotal present labels. No signed band follows here from ordinary size. Independent review and priority remain open."
+}
