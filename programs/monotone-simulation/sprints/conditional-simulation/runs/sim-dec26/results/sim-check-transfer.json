@@ -1,0 +1,52 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-transfer",
+  "question": "Use exact single-output nonuniform circuits of unrestricted depth with binary AND/OR, unary NOT, free constants, wires and fan-out, charging each gate once including input negations. Let F_n be Kardeş K3 (Theorem 3.2, ε=1, fixed admissible seed choices, including ignored bits), H_v native HALF-CLIQUE on N=binom(v,2) labelled edge bits with threshold ceil(v/2). Assume ordinary size C(F_n) ≤ n^A eventually for fixed A. Write w=floor(sqrt(n/8)), Q=binom(w,2), m the least prime at least (log₂ n)^2 (log₂ log₂ n)^3, j=floor(log₂(Q/m)), b=m(2^j−1), D=floor(log₂ n/log₂ m). For all sufficiently large n, given H_w size S with q NOTs and 2^q=O(n), F_n has size O(n^3+2^q(S+1)) with at most ceil(log₂(2^q+ceil(2b/D)−1)) NOTs. Under the same source assumption, F has eventual polynomial size with a diverging saving below ceil(log₂ n) NOTs iff H does below ceil(log₂ N) for all sufficiently large v, with one polynomial degree per family.",
+  "family": "CHECK",
+  "test": "Independently decide the stated claim. Freeze prior exposure and your first adverse test before disclosure.",
+  "verifies": "sim-root-restrictions",
+  "summary": "Confirm the fixed-degree transfer of diverging NOT savings between K3 and native HALF-CLIQUE",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sim-dec26/sim-check-intervals"
+  ],
+  "subjects": [
+    "K3 restrictions",
+    "HALF-CLIQUE",
+    "shared negation budget"
+  ],
+  "significance": "Under the stated ordinary-size assumption the fixed-degree eventual saving transfers in both directions, including every large graph order via n=8v^2. Lean verifies the graph table gate cost, simultaneous inverter, slot count and local replacement step. The remaining argument is by hand.",
+  "prior": "Kardeş v1 (1), (6), Lemma 5.1 and Theorem 5.2. Fathi v1 Lemma 7 and Propositions 11 and 31. Separate local bands, positive frozen candidate tests and a common count independently verify the bound. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-transfer/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-transfer/Transfer.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-transfer/check-lean.sh",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-transfer/replay.py"
+  ],
+  "published": "2026-12-26T10:53:07Z",
+  "obligation": "family",
+  "premises": "Eventual ordinary size at most n^A for fixed Kardeş (6) with epsilon one, same seed in each copy, labelled native HALF-CLIQUE with ceiling threshold. Exact single-output nonuniform DAGs, binary AND/OR and unary NOT charged including on inputs, constants, wires and fan-out free. R=2^q=O(n) and native size S at w vertices. Joint inversion of (2b/m)(ceil(m/D)-1)+R-1 cuts gives at most ceil(log2(R+ceil(2b/D)-1)) NOTs and O(n^3+R(S+1)) gates.",
+  "gap": "No diverging saving follows here from ordinary size alone. Need polynomial native size at 2^q=o(N) on every large v, with one degree. Only the quantitative transfer and eventual equivalence are reviewed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T10:37:28Z",
+      "test": "Try to break additive rather than multiplicative slot usage. Regard the HC transcript and the two off-root portions as independent axes, with extreme and tied ranks and arbitrary off-slice outputs. Test whether a positive diagonal rule can distinguish each pair without copying the HC circuit once per pair or omitting an endpoint. Independently derive a local simulation using the actual seed inputs, track cost at D and total reuse, and test minimal nontrivial and truncated cases. Check both directions on an explicit inverse length subsequence and the worst square/prime/log boundaries. Reject if fixed polynomial degree, every v, the minus one slot, or the n cubed charge requires an extra premise.",
+      "exposure": "Same CHECK session as sim-check-intervals. I already read the program, sprint, shared K3 and HC benchmark and related starting notes, checked unequal weight selection, and saw material on middle layers, shared inversion, NOT transcripts and Kardeş v1 including section 5. I knew about the root restriction and the seed/majority structure at a high level. I have not read a proof or verdict for this transfer or checked Theorem 3.2 in detail."
+    },
+    "pin": {
+      "at": "2026-12-26T10:37:54Z",
+      "revision": "40ee8b94d0988157f75059c3344fc976b24ac424",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-restrictions/Bands.lean": "3ef6329c3ebdd521de010f7c97c6e3c7a995da057a6297860fcba3b17e74cc95",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-restrictions/check.py": "fb85c6802ae18d049fa9e57a0abed092e3b3eae4249d8a65d2dbab69c5c5d15d",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-restrictions/middle.md": "36b18d32682fd6e0303c62e62865138aac9ba5ea3dbbd80b525a502d1e4b4b1a",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-restrictions/restrictions.md": "91cbfae6efae769e6723ea3bac08f40d9fd49d0164b79dd123d285665490538a",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-restrictions/result.md": "5bed0faa3798a148268329c65a5080f0c737698c4fca886466d1333ec73090cc",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-restrictions/transfer.md": "24c2a115ff165b833965afb04aabf33621f624c81dfc96040e3761a4bd230808",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-root-restrictions.json": "c8df763b65a3bd8ad8011fba5af66b48623744589e45c49b1f1204a70351d314"
+      }
+    }
+  }
+}
