@@ -1,6 +1,15 @@
 # The cost of certifying guaranteed answers
 
-**Planned. Separate authorization required.** [Program](../../README.md) · [Register](../../OBLIGATIONS.md) · [Roster template](sprint.json) · [Run workflow](../../../../research/README.md)
+**Opening brief and run-specific priorities.** [Program](../../README.md) · [Register](../../OBLIGATIONS.md) · [Roster template](sprint.json) · [Run workflow](../../../../research/README.md)
+
+## total-dec25 priorities
+
+The [mid-sprint allocation](../../../README.md#december-26-mid-sprint-priorities) puts attribution and two independent verification efforts alongside the theorem work.
+
+* **SYNTH** compares the [reviewed separation](runs/total-dec25/tickets/ge-check-nine/review.md) and [joint regularity candidate](runs/total-dec25/reports/2026-12-26-065058-alignment.md) against the earliest cited proof and later versions. The qualitative separation has prior attribution. Compare degree, support, coefficient encoding, auxiliary variables, clause width, occurrence count and simultaneous upper bounds on the same formula. Record what is known, new or unresolved for each claim.
+* **CHECK** retains statement-first review of the strongest unverified separation. **PARITY** is the temporary second replication role after its current handback, starting with the [real degree reduction](runs/total-dec25/tickets/ge-primal-degree/record.md) if unexposed. Record exposure and an adverse test before inspecting the proof, reconstruct independently against a fixed revision, and report a discrepancy or replication separately. Prior exposure or authorship requires a different claim for independent credit. This work cannot close a CHECK obligation.
+* **ORDER and PRIMAL** seek conditions under which the ordering argument extends to a second class of combinatorial principles. **SURPLUS and UNARY** test those conditions on pigeonhole and count identities. A common explanation should predict a lower bound on an independent family and explain a failure when a premise is dropped. Keep degree, support, real mass and integer mass distinct.
+* **LIFT** tests the [transfer to mixtures](../../../README.md#cross-program-challenge). A tighter leading constant or another surplus case merits more time only if it changes the mechanism or the comparison with published work.
 
 Primary benchmark · Göös et al. §2.5 question 3. Independent benchmark · Potechin and Zhang §4 question 2. Work on the stated proof systems and query models. Use [the certificate ledger](../../STRATEGY.md) for every conversion. Reviewers receive a statement without derivation. Assignments are independent even if a control fails.
 

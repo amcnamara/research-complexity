@@ -24,6 +24,39 @@ flowchart TB
 
 The arrows between programs are **proposed tests**. The last two implications use [Kardeş, Corollary 6.4](https://arxiv.org/pdf/2612.00464v1), where $F=\lceil\log_2(n+1)\rceil$ for $n$ input bits, and the inclusion of P in P/poly. No program has established the premise. A restricted lower bound can be valuable even when the transfer fails.
 
+## December 26 mid-sprint priorities
+
+The three December 25 Pacific runs share a decision rule for the rest of this window. A follow-up earns time if it can change the theorem's scope, settle attribution, independently test a consequential premise or establish a quantitative transfer. Preserve productive work through handback. A closer constant, another small instance or a cosmetic change of encoding needs a specific consequence to justify another ticket.
+
+The following is a **target allocation at ordinary handoffs**, not a staffing report. Each role appears once. The opening briefs retain their original questions for comparison.
+
+| Run | Structural theorems | Verification | Cross-program test | Attribution | Exploration |
+|---|---|---|---|---|---|
+| [neg-dec25](nonmonotone-computation/sprints/negation-budgets/SPRINT.md#neg-dec25-priorities) | BAND, SIGN, HOST, RESIDUAL | CHECK | SHARE | SYNTH | CHAIN |
+| [total-dec25](guaranteed-existence/sprints/proofs-and-total-search/SPRINT.md#total-dec25-priorities) | ORDER, PRIMAL, SURPLUS, UNARY | CHECK, PARITY | LIFT | SYNTH | — |
+| [rep-dec25](representation-complexity/sprints/consistent-representations/SPRINT.md#rep-dec25-priorities) | TIMING, COINS, DEPEND, MIX | CHECK | VALUE | SYNTH | RANK |
+| Total | 12 | 4 | 3 | 3 | 2 |
+
+PARITY is a second replication effort within the existing roster. Only CHECK can issue a formal pinned review. The cutoff remains 10:20:58 UTC and review remains 12:20:58 UTC on December 26. The priorities replace lower-value follow-ups within those hours. These dates confer no new launch authority.
+
+### Cross-program challenge
+
+Can a lower bound on the cost of signed cancellation in one model predict the cost of removing a resource in another? The three tests below can proceed independently on published evidence.
+
+* **LIFT** tests whether an ordering or pigeonhole functional can bound the cost of representing a parity-cell distribution. The test must cover arbitrary allowed quadratic components, including cross interactions.
+* **VALUE** tests whether compatibility of local representations predicts a bound for removing one shared complemented signal. The receiving circuit may redesign all gates and reuse wires.
+* **SHARE** tests whether an inexpensive circuit for a specified comparison would yield a cheap identity for the same relation. Count distinct proof terms, coefficient mass and any increase from expanding shared subcircuits separately.
+
+One elementary test for a proposed translation is worth applying first. Suppose a target representation costing $K$ translates to a signed sum of source terms of total absolute weight at most $BK$, within error $\epsilon$ of the source target $f$ in a specified norm. If a linear functional $y$ has absolute value at most one on every permitted source term, the triangle inequality gives
+
+```math
+BK \ge \lvert y(f)\rvert-\epsilon\lVert y\rVert_* .
+```
+
+Here the dual norm uses the same error convention. In particular, the weights of a normalized mixture always sum to one. Bounding only that sum cannot distinguish one label from a million. A label lower bound needs a charge that depends on the list, or a separate argument about individual components.
+
+Success requires a new quantitative theorem in the receiving model. Record a prediction before the test, the exact source revision, a cost inequality in the required direction, a control dropping one premise and the receiving verdict. A failed transfer should identify the specific loss or counterexample. Keep proof status, attribution and independent replication separate.
+
 ## Where to begin
 
 | Program and dashboard | Opening investigation | First independent challenge |

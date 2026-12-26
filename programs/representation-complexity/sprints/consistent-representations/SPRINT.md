@@ -1,6 +1,18 @@
 # The complexity of consistent representations
 
-**Planned · awaiting separate authorization.** No start time, run, staffing or tickets are assigned. The previous [information window](../../../../.tasks/information-dec20b/README.md) has expired. This document authorizes no execution. The [program](../../../../PROGRAM.md) governs scope and the [supervisor brief](../../../../SUPERVISOR.md) governs operations.
+**Opening brief and run-specific priorities.** The previous [information window](../../../../.tasks/information-dec20b/README.md) has expired. This document authorizes no execution. The [program](../../../../PROGRAM.md) governs scope and the [supervisor brief](../../../../SUPERVISOR.md) governs operations.
+
+## rep-dec25 priorities
+
+The [mid-sprint allocation](../../../README.md#december-26-mid-sprint-priorities) concentrates follow-ups on three questions.
+
+1. **Compatible squares.** TIMING and COINS test the assumptions of the [reviewed tree simulation](runs/rep-dec25/tickets/cr-joins/review.md) independently. Hold bond dimension fixed while removing the log-range restriction, then allow growing bond at controlled range. A negative result must permit redesign of the common tree wherever the original question permits it.
+2. **Collective variables.** DEPEND seeks a rule predicting the list-size exponent from the geometry and dependence of the constraints. Compare equal peak cell mass with different support geometry, and redundant constraints with independent ones. CHECK prioritizes the [general hierarchy](runs/rep-dec25/tickets/cr-dyadic/hierarchy.md) after the current review. Further block counts need to discriminate between competing rules.
+3. **Information timing.** MIX tests whether the [early-disclosure criterion](runs/rep-dec25/tickets/cr-timing/review.md) survives a second observation channel. Match task, tolerance, expected duration, information available at each decision and feedback. Separate cost after disclosure from total cost. RANK retains an independent exploration of changing channel support.
+
+VALUE tests the [shared-gate prediction](../../../README.md#cross-program-challenge). SYNTH checks the strongest claimed extension in each area against the closest result under matching assumptions. Defer isolated tolerance, rate and constant improvements unless they distinguish structural hypotheses.
+
+## Opening objective
 
 > When can a computation use one efficient representation that works across every part of a problem? When does enforcing that consistency make conversion expensive?
 

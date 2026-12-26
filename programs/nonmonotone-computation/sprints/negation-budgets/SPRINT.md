@@ -1,6 +1,16 @@
 # How much can one more negation save?
 
-**Planned. Separate authorization required.** [Program](../../README.md) · [Register](../../OBLIGATIONS.md) · [Roster template](sprint.json) · [Run workflow](../../../../research/README.md)
+**Opening brief and run-specific priorities.** [Program](../../README.md) · [Register](../../OBLIGATIONS.md) · [Roster template](sprint.json) · [Run workflow](../../../../research/README.md)
+
+## neg-dec25 priorities
+
+The [mid-sprint allocation](../../../README.md#december-26-mid-sprint-priorities) gives four of eight roles to a resource hierarchy for single-output circuits of arbitrary depth and fan-out. The next decisive comparison is between [fixed deletion](runs/neg-dec25/tickets/neg-check-price/review.md) and the [growing-deletion candidate](runs/neg-dec25/reports/2026-12-26-062058-growing.md).
+
+* **HOST and RESIDUAL** take separate routes through the external sparse hosts and the [reviewed Hall separator](runs/neg-dec25/tickets/neg-check-hall/review.md). For one prescribed growing deletion schedule, fix the initial polynomial exponent before choosing length. Price every padding step and show which bounds survive arbitrary redesign on the same input bits. Separate infinitely many lengths from all large lengths.
+* **BAND and SIGN** seek a criterion predicting when one shared NOT can be removed cheaply. Test the same proposed quantity on a tractable guard and a hard family. A bound for one frozen template leaves arbitrary rewrites open.
+* **CHECK** prioritizes the growing-deletion argument after the current review, with separate verdicts for the two hardness premises. **SYNTH** compares the resulting quantifiers with existing rank and negation bounds. **SHARE** owns the [proof transfer](../../../README.md#cross-program-challenge). **CHAIN** retains an independent attempt to break the proposed criterion.
+
+Park selector refinements, special input masks and exponent improvements unless they remove a hypothesis or decide a transfer. A growing loss does not settle a fixed one-NOT loss or the unrestricted class question.
 
 The first success criterion is a theorem that changes the range of efficient simulation or explains why an entire extraction method fails. Use total Boolean functions, unrestricted depth and sharing, binary AND and OR and charged NOTs. Separate the deterministic model from a distribution over circuits. Keep the [known thresholds](../../STATE.md) visible. No algorithmic search campaign is authorized.
 
