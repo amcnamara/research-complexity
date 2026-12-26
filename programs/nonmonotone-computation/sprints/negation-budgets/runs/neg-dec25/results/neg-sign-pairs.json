@@ -1,0 +1,37 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-sign-pairs",
+  "question": "When the only NOT complements the OR of pairwise disjoint two-bit ANDs of independent input variables, does an increasing total output admit polynomial-size positive simulation in n+s after arbitrary rewriting? Auxiliary independent data are legal. Can this elementary guard already realize a large saving?",
+  "family": "SIGN",
+  "test": "Use --obligation reuse. Park fixed attachment exchange after edcebf2d57. Its switch guard motivates this restriction. Convert to A OR (B AND NOT G) with positive A≤B, and require correctness on inconsistent pair settings too. Can a general switch or a costly clipped weight split from c42c36dba be embedded by positive substitutions at small cost while preserving total monotonicity? Contrast a single conflict or a bounded number of pairs. Hazard-free complexity (Ikenmeyer et al., arXiv:1711.01904 Thm 1.3) assumes stronger correctness. Distinguish a restricted representation barrier from the unrestricted simulation. SHARE handles general deletion and restrictions, do not duplicate. Structural only, no solver development or cryptanalysis. Protect through 09:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Prove polynomial elimination and a sparse-seed power saving for a single complemented matching of input pairs",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-share-eliminate",
+    "uses=neg-dec25/neg-host",
+    "uses=neg-dec25/neg-band"
+  ],
+  "subjects": [
+    "one-NOT elimination",
+    "monotone circuit size",
+    "disjoint pairs"
+  ],
+  "significance": "Polynomial simulation and a power saving can coexist for the same fully paired guard class. Review the colored block step at 0509fc275, especially the unique live support, path multiplicities and original-input rounding. The separate transcript argument gives a sharp order of adaptive calls including pointwise error.",
+  "prior": "SHARE masks at cff622e60 gives the upper identity. Fathi Theorem 30 and SHARE price at c42c36dba compare clipped weight intervals. The new colored block lift retains a power saving for a disjoint pair guard. HOST at bf6b13225 supplies the external slot audit. Ikenmeyer et al. Theorem 1.3 requires hazard freedom. BAND at 4ea374e78 motivates the separate first-drop argument. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pairs/proof.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pairs/saving.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pairs/Lift.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pairs/Pairs.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pairs/calls.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pairs/check.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pairs/checks.md"
+  ],
+  "published": "2026-12-26T06:39:04Z",
+  "obligation": "reuse",
+  "premises": "Nonuniform binary AND/OR DAGs, free constants and sharing, one counted NOT of the OR of m disjoint input pairs, arbitrary other data and an increasing output on the full cube. Forced extensions give exact positive size at most (m+1)(s-1)+m. Under the external degreeThree_lower_bound sparse seed, some fixed delta>0 and infinitely many even N admit linear exact sources with all N bits essential and paired but require positive cap above N^(1+delta) even for pointwise two-thirds success. Each block split shares one upper child and pays for a lower child per color. A path pays that multiplicity only once per block.",
+  "gap": "The separation imports the sparse matching premise. Lean checks total monotonicity, recovery, elimination and the guard width argument. Coloring, the gate ledger, the tree and rounding are hand proofs pending independent review. The sharp exponent and arbitrary-guard polynomial elimination remain open. The adaptive query bound alone does not bound rewritten gates."
+}
