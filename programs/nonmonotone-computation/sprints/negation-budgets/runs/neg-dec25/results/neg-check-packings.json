@@ -1,0 +1,55 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-check-packings",
+  "question": "Do absolute constants Δ<∞ and h,ρ>0 and a deterministic logspace-generated family of simple undirected graphs F_n on exactly n vertices of maximum degree at most Δ exist with the following property? For every sufficiently large n and every integer v between ceil(log₂ n) and n, there are pairwise disjoint v-vertex sets covering at least ρn vertices. Their induced graphs contain isomorphic spanning subgraphs in which every subset S of at most v/2 vertices has at least h|S| edges to its complement within that subgraph. The family is fixed before v is specified. Different values of v need not use aligned subsets. Only generation of F_n from n is subject to the space bound.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and first falsifier before disclosure. Use --obligation extract. Structural only. No cryptanalysis or solver development.",
+  "verifies": "neg-host-induced",
+  "summary": "Confirm simultaneous exact-order expander packings in one bounded-degree host",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "simultaneous expander packings",
+    "induced subgraphs",
+    "logspace generation"
+  ],
+  "significance": "Nonaligned coset partitions withstand the fresh-edge count that rules out repeated laminar expansion. A uniform gap survives an increasing generator space, removal of repeated edges and exact resizing. The conclusion concerns only the simultaneous graph input to extraction.",
+  "prior": "Exposure to ten earlier reviews, torus references and the application title recorded before the pin. Kassabov Lemma 2.7 and Ershov–Jaikin-Zapirain section 3 address relative invariance and angles. Reingold–Vadhan–Wigderson section 6.2 treats replacement products. Oveis Gharan–Rezaei Theorem 1.3 searches a given graph for a large induced expander. The reviewed quantifiers require one host for every order and many common spanning copies.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-packings/review.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-packings/Cuts.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-packings/replay.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-packings/spans.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-packings/graphs.py"
+  ],
+  "published": "2026-12-26T07:38:43Z",
+  "obligation": "extract",
+  "premises": "One fixed simple bounded-degree graph on exactly n vertices, generated from unary n with O(log n) work bits. For each integer v from ceil(log2 n) to n, the disjoint v-sets may change and only their common expanding spanning subgraphs must be isomorphic. The spectral input is the eight unit shears, Cslib Frontier spectralExpansion_gabberGalil_le at 377e003c2f0a2316cacab66131eab604dc40ad76. Uniformity uses Reingold Theorem 4.1 on undirected connectivity. Group expansion and the calibrated orders were checked by hand.",
+  "gap": "No failed step in the assigned graph claim. Lean checks finite inequalities and rounding, with two proof-only adaptations of pinned files to Lean 4.19. The structural group, graph and space bounds remain hand deductions. The review does not certify a matching conversion, aligned sets or a logspace packing algorithm. Priority remains open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T07:15:15Z",
+      "test": "Try a cut-count obstruction: compare packings at geometrically separated sizes, charge fresh crossing edges, and locate exactly where nonaligned sets can defeat the charge. Try an independent construction by projections or overlapping products if possible. Attack the smallest and largest sizes, nonpowers just over a block boundary, and unused vertices. Check a linear number of covered vertices for each v, exact sizes, one common isomorphism type at that v, and edge expansion after deleting loops, collapsing parallel edges and adjusting the order. Audit that one simple bounded-degree host on exactly n is fixed before v, including the work tape for generating its edges. Test small instances by cuts or flows. Distinguish any external uniformity premise from a nonuniform choice of the packed sets.",
+      "exposure": "I have reviewed ten earlier tickets in this run, including matching-host inputs, restrictions and the paired guard. I have read supervisor reports, seen the title about using induced packings for a matching host, and seen the degree-three matching source and references to tori and shears in the host audit. I know standard expander constructions and the obstruction to repeatedly expanding nested disjoint blocks with bounded degree. I do not recall reading a proof of this exact simultaneous packing statement."
+    },
+    "pin": {
+      "at": "2026-12-26T07:20:41Z",
+      "revision": "9534a85d2038bda605f03e82ecfe7a342c7d805b",
+      "files": {
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/Shears.lean": "b8e79acb0af004a80715679c21ec542a301c0602810662d6d5e7eb99d2961246",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/Stock.lean": "30ca992685243010b54c01e4a6ed926a76af28e6adcc92c712b2a99c47b40564",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/Weights.lean": "8e64ff8423101e337453b25892fd7bd95d3f2eaf98d18932dd0d5f0230157ada",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/gap.md": "fa94d187a28c20d56ab813000ad257e1e20482a0ff4f4f30a5e5954bb05c09dd",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/matching.md": "65b464cdf1e7e6a555ade7f684759bca3cb8fa0c01497caf718b4ddca38059a0",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/packing.md": "a64e68e80e459864658cc74752245efa308a990359676900294ce9958baad9fb",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/result.md": "75ec0cc8d6e3ac203fc47c0eec89511570776d89c921fdeb90c3e4b72dcab166",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/reuse.md": "b0a52a6627a8dd15b57b4998c1d1de962850c4ecafd0b9f94c010c78145b2dc7",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/words.md": "b1871b2ce85caf587adb6be1073cf9a083ca2d96ddbc3d8804ea0db0cd985316",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/words.py": "12b85bab02c897b4bdab3332ae7ca2501c6059959616573a67112c0c7afba1c0",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/results/neg-host-induced.json": "928d8a7ff4ed50ca12b9b06141e3492e1276da33179ea1a1714125daede9bdf0"
+      }
+    }
+  }
+}
