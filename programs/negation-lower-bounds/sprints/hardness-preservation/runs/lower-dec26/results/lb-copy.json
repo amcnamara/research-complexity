@@ -1,0 +1,39 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-copy",
+  "question": "For a single residual monotone block in the K3 comparison, which overlap regimes can evade the disjoint-copy counting ceiling at near-logarithmic NOT budgets?",
+  "family": "COPY",
+  "test": "Price private and shared independent coordinates, bounded versus growing multiplicity and surviving truth-table cost. Test complete reuse against a compatible projection. Distinguish incidence capacity from an actual extraction, giving a family of excluded methods or the first escaping hypothesis. Structural size only. Protect through 13:52:17 UTC or decisive proof or counterexample, checkpoint within 20 min.",
+  "verifies": null,
+  "summary": "Bound overlap and recovery of the K3 seed by shared multislice circuits",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-residual",
+    "uses=lower-dec26/lb-residual"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "negation budgets",
+    "multislices"
+  ],
+  "significance": "Exact overlap capacity. Even complete reuse cannot guarantee polynomial recovery from shared nested cuts above log n minus log log n minus 3 log log log n plus a degree-dependent constant. Direct projections and disjunctions on short common lists require q <= j+O(1). No increase in the K3 lower budget.",
+  "prior": "Kardeş v1 section 3, Fathi Lemmas 7–8, CKR v2 sections 2.3–2.7, Nunley v1 section 3 and the prior face obstruction. Beimel and Nir report a formula bound. Nistal Theorem 2 bounds fan-in for a binary span family. Here the fixed seed uses value sets and unbounded fan-in multislice DAGs. RESIDUAL supplies avoidance and control interpolation for two corollaries. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/copies.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/sampling.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/gates.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/tradeoff.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/lists.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/Accounting.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/Lists.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/check.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/lists.py"
+  ],
+  "published": "2026-12-26T10:53:25Z",
+  "obligation": "copies",
+  "premises": "Fixed K3 with epsilon one. A table of 2^q residuals counts distinct surviving input representatives per row. Universal extraction must compute the seed on the full cube for every ordered rank with that range. The same weight rank is used for all calls. Charge positive binary wiring and each comparison once in a shared DAG, allowing repeated positions and nesting. No small joint completion of the adverse rank is assumed.",
+  "gap": "The rank obstruction does not cover extra constraints from simultaneous small implementations, another residual target or a HALF-CLIQUE root restriction. Independent review of the multislice proof, especially (12) and (17), remains open."
+}
