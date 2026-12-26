@@ -1,0 +1,59 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-check-sixteen",
+  "question": "For every integer n≥512, can the same explicit regular three-block CNF as in your earlier regular family review attain minimum real and integer absolute coefficient sums both 2^Θ(n)? In particular let R=6728, q=⌊n/(32·13312·R)⌋. Is real mass at least 1/max{54·2^(−n/2),432·64R·exp(−q/(64R))} with no support, degree or precision cap? One finite real vector sums to one on every Boolean assignment. Each term fixes a clause violation with arbitrary further literals of either polarity on any formula bits including all helpers. Discard conflicts, merge equal cubes and sum absolute coefficients. No proof extensions, no error. The same polynomial-time explicit formula must have N=Θ(n³) variables, 4N/3 distinct clauses with three distinct variables each and four uses per variable, Resolution width ≤6 and O(n²) steps, unary Sherali–Adams degree ≤15 and O(n²) units including nonnegative slack, binary integer Nullstellensatz with twins degree ≤15, O(n³) terms and O(n⁴) bits including names. Count formal side terms. Input length charged separately. The new assertion to check is the unrestricted real lower bound for this family.",
+  "family": "CHECK",
+  "test": "Record exposure and an adverse test before disclosure. Test the unrestricted lower bound on the very same formula and report exactly which earlier statements you rely on.",
+  "verifies": "ge-unary-regular-mass",
+  "summary": "Confirm the unrestricted real mass bound on the same regular three-block formula",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "nullstellensatz",
+    "total-search"
+  ],
+  "significance": "With R=6728 and q=floor(n/(32·13312·R)), every real identity has mass at least 1/max{54·2^(−n/2),432·64R·exp(−q/(64R))}. This removes dependence on support for the same regular CNF. An independent pairing estimate controls all wide refinements. The first strict improvement over one is at n=23498644167065600. The earlier integer upper bound puts both minima at 2^Θ(n).",
+  "prior": "Returning CHECK with material exposure to the regular construction and the two-bit result. Potechin and Zhang ICALP 2024 Proposition 12 gives weak duality. Göös et al. 2205.02168v3 §2.5(3) ask the simulation question. Braulov, Filmus and Smal 2612.37676v1 credit the qualitative separation to Cavalar and coauthors by personal communication. Overlap remains unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-sixteen/review.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-sixteen/pairs.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-sixteen/helpers.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-sixteen/ports.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-sixteen/mixed.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-sixteen/routes.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-sixteen/Pairs.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-sixteen/Paths.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-sixteen/Rates.lean"
+  ],
+  "published": "2026-12-26T09:51:35Z",
+  "obligation": "simulation",
+  "premises": "Every n≥512 on the exact regular three-block construction at d4337517778b933262517898188bfa71777b55a6. A single finite real list equals one pointwise on all formula inputs. Each cube specifies a clause violation, with arbitrary extra literals including every helper. Merge equal consistent cubes and charge absolute coefficients. No support, precision or degree cap, error or proof extensions. Use one common signed law completed before consistent copies and constants.",
+  "gap": "No missing implication found in the pinned unrestricted real bound (16). The matching laws, placement and labeling, split channel, conditional sampling and projection to the actual clauses remain hand arguments. Formula counts and all upper proofs, including the integer upper mass, are inherited from ge-check-twelve at b013d5cfb2037c12dfa4676bfb46210b08a179e0. No priority verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T09:28:59Z",
+      "test": "Try to defeat the unrestricted bound by fixing many cheap helper and occurrence literals to learn a long raw pattern, especially repeated variables and overlapping neighborhoods on a chain, while forcing just one clause failure. Enumerate complete local preimages on small masks and derive a worst-case contraction after collapsing equal copies. Test whether a shared signed measure is normalized and survives arbitrary mixed helper signs, with violations in one block and many tests on both other blocks. Compare unconditional versus conditional attenuation, constant or redundant observations, and full assignments. Derive the two losses separately with floors, testing n=512, q=0, the first positive q and the transition to a nontrivial bound. Track absolute mass directly without a support or coefficient cap and verify identity of the regular formula and the premise used for the integer upper bound.",
+      "exposure": "Returning reviewer with substantial exposure. I reviewed the earlier simultaneous regular family in this run and the subsequent unrestricted real lower bound for the three unregularized blocks, including an alert on a finite sign example. I also checked parity preimages, ordering and matching, and have seen the sprint, program records, ticket titles and related literature during previous assignments. This is not a fresh session. I have not opened the new evidence or refreshed program records on this assignment and have no settled verdict on the stated regular unrestricted bound."
+    },
+    "pin": {
+      "at": "2026-12-26T09:29:19Z",
+      "revision": "0ae1ab01ce111df557488fa171a840027eccaefa",
+      "files": {
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-regular-mass/Cost.lean": "e1fe301ba8429d7724133f4c0264c21fa37b1ff2fe11b9120b359246c51ad474",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-regular-mass/Pyramid.lean": "bec42b5d76ce7405a96903b75ef855c6628db731c010331abec9ca9772159790",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-regular-mass/Window.lean": "389588c70fe29988f39755480cd43e5272c152f0e27fef6fbc9f8e1f78da4527",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-regular-mass/masks.py": "087cab254b94bcb5238aea56ba14d37f7574de040c3e361b6db5aeb597091e01",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-regular-mass/panel.py": "84fd64e4885fb55dd338f27abd7d54a59ace61e236f39dde5799018bb2d678c0",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-regular-mass/panels.md": "7133b6d98bc1ef3a38836ad8043b80c5817f6d796bd4ad8a441245183da619b2",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-regular-mass/pyramid.md": "1896e8966140bec697ed66640c6fd2cae3b4790ebab17e1450c29f2a72786ca6",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-regular-mass/pyramid.py": "fa8e45e53d85ac68d9309be2c6c6bff383b88015370688c30039798229da7213",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-regular-mass/result.md": "1de39d03afd9bcd5ccad12f1081cff13f1e0d962cf728d28dfb420ed3d702629",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-regular-mass/window.md": "87950d03cf9f797347d9bc1a174763b0db858680a3d75f40c37d865c57ec3696",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-regular-mass/window.py": "3dc534b9a9c7bb646c2bdc194a70a552e5da3adf375227e459f63555325afc6a",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/results/ge-unary-regular-mass.json": "b27f161cf2ebbbc4ae82a3c11bbdebac927c020d9d4512cdfe30bf39f7c281e0"
+      }
+    }
+  }
+}
