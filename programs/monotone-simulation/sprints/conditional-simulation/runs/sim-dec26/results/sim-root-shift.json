@@ -1,0 +1,44 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-root-shift",
+  "question": "At span r=Θ(log n), s=r−1, can the two fixed-seed laws forced by an unbounded address-dependent positive deletion in move.md at 1457328a3 remain jointly hard after the same large shift on both answers?",
+  "family": "ROOT",
+  "test": "Use the exact K3 seed with the ordinary premise and all local supplier tests. Test inverse-polynomial directed separation for the joint trace in (1)–(4), charging any joint conditioning and all comparison wires. A separation at one fixed polynomial degree would remove the large-shift escape. If that fails, isolate a necessary condition or a counterexample to a specific separation mechanism. Use the coordinate-bit example as a control and distinguish feasibility for the actual seed from arbitrary increasing bits. Structural nonuniform circuit size only, no cryptanalysis or solver development. Protect through 18:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Localize hard K3 shifts to common deletions and densely packed minimal images",
+  "outcome": "conditional",
+  "links": [
+    "extends=sim-dec26/sim-root-jumps",
+    "uses=sim-dec26/sim-root-restrictions",
+    "uses=sim-dec26/sim-root-margin",
+    "uses=sim-dec26/sim-synth-laws"
+  ],
+  "subjects": [
+    "K3 seed ranks",
+    "positive unary address shifts",
+    "monotone separation on fixed weight profiles"
+  ],
+  "significance": "Failure forces one joint pair with almost the entire large deletion fixed at actual positions on both sides and a common core of almost a whole minimal image. One context must admit more than 2^(P t) separated images at a shared distance t for arbitrarily large fixed P. Coordinate and threshold controls distinguish the structural conditions from hardness. Four finite replays and 20 local Lean lemmas support the hand proofs.",
+  "prior": "ROOT 1457328a3 required large losses on both classes, with earlier ordinary graph restrictions and short bands. SYNTH supplies finite voting and splitting. Kardeş v1 Section 3 gives K3, Fathi v1 (6) the rank convention and Artsemyeu Hexagon v1 Theorem 1.6(ii) the colour recursion. Here a common pattern is selected at a paid polynomial price and forces growth on exact distance spheres. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-shift/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-shift/blocks.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-shift/Blocks.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-shift/blocks.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-shift/near.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-shift/Near.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-shift/near.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-shift/shift.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-shift/Shift.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-shift/shift.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-shift/sphere.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-shift/Sphere.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-shift/sphere.py"
+  ],
+  "published": "2026-12-26T14:59:14Z",
+  "obligation": "family",
+  "premises": "Exact K3 at epsilon one. Binary positive AND and OR with free fan-out, ordinary unary NOT charged, eventual ordinary K3 size n^A at every length. One additional polynomial positive supplier with an address-dependent deletion, unary address and head on one ideal clipped child, s=r-1 for r of order log n, accepts every low true and rejects every upper false. All weight comparisons, bindings, partition labels, common description selectors and vote gates are charged. Failure concerns one rank of width O(m/log n) with all score cuts at one fixed polynomial price.",
+  "gap": "General directed separation remains open. To obtain the rank under the supplier premise it suffices to bound local packing of same-size minimal seed images by 2^(P t) at distance t above D log n and separation greater than t/4 for fixed P,D. No such upper bound or hard laws for K3 have been proved. Ordinary size alone has not given the positive supplier. The native graph budget remains separate."
+}
