@@ -1,0 +1,43 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-limit-raw",
+  "question": "Can one extra positive predicate of unrestricted depth on the raw edges per reached transcript evade the single-layer advantage bound on native HALF-CLIQUE under the same shallow-guard assumptions?",
+  "family": "LIMIT",
+  "test": "Use the planted discrepancy test of 28671e5f1. Count a common polynomial mean cost and retain the same pointwise guarantee. Seek an actual redesign or identify an exact positive band or structural necessity forced by useful discrepancy of a continuation. Keep all assumptions additional to ordinary polynomial size explicit. Structural nonuniform size only, no cryptanalysis or solver development. Protect to 17:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Relate the depth-two guard law on native HALF-CLIQUE to exact positive bands. Pointwise signed advantage of order log² N/N or better is possible with an unrestricted positive predicate per transcript if and only if every start admits a band of at least order sqrt(log N) at one polynomial degree. The equal-weight discrepancy localizes to constant transcripts. Ordinary size alone remains open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-limit-advantage",
+    "uses=sim-dec26/sim-limit-adaptive",
+    "uses=sim-dec26/sim-limit-shallow",
+    "uses=sim-dec26/sim-limit-padding"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "adaptive shallow guards",
+    "positive bands"
+  ],
+  "significance": "The pointwise advantage gain over the single-layer scale forces proportional exact positive width at a fixed power of the source order. The converse works for every fixed logarithmic power. This identifies an extra universal band premise at the requested advantage.",
+  "prior": "Rossman Theorem 1.4 and Cavalar, Kumar and Rossman v2 Section 3 compare monotone clique tests. Chen and Flum v1 Lemmas 4.4 and 4.5 give clique switching. The earlier product score and paired placements left unrestricted continuations open. Priority of the signed conversion is unresolved.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/anchor.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/Anchor.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/anchor.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/reads.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/Read.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/reads.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/bands.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/Raw.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/raw.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/placement.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/placement.py"
+  ],
+  "published": "2026-12-26T13:25:22Z",
+  "obligation": "obstruction",
+  "premises": "Native HALF-CLIQUE at all sufficiently large orders. One finite input-independent law per order with polynomial mean binary cost and pointwise middle-third success, at most floor(log2 N) charged NOTs per draw, depth-two positive descriptions after every frozen prefix of polynomial mean total size. Arbitrary positive continuations. One common degree in each direction. The separate ceiling uses sparse matching hardness.",
+  "gap": "Ordinary polynomial HC size supplies single layers. Whether it yields a positive band growing at one fixed polynomial degree, or the equivalent improved guard law, is open. Independent review of the adaptive comparison and signed correction remains."
+}
