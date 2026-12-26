@@ -1,0 +1,33 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-native-pivots",
+  "question": "At one middle weight for the native HALF-CLIQUE projection with linear enlargement, can a conjunction of coordinates from one increasing vector F on P=Θ(v²) independent reservoir bits have probability exp(−O(v)) of being high with at least P/8 present bits pivotal, if |F(x)|=c+2|x| everywhere, there are O(v²) coordinates and each depends on at most Cv labels?",
+  "family": "NATIVE",
+  "test": "Decide the necessary condition (14) in single.md at 549e5a48a. Test heavy overlap of essential sets against the exact two output changes per insertion, and the control with disjoint sorted blocks. An exp(−ω(v)) bound removes an extra hypothesis at one weight. A matching example rules out this counting argument alone. Keep full conservation and charge common choices. No claim that the example implements HC. Structural nonuniform size only, no cryptanalysis or solver development. Protect through 18:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Exclude linear enlargement for linear-arity conservative HALF-CLIQUE projections at one central weight",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-native-substitutions"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "projections",
+    "locality"
+  ],
+  "significance": "The probability is exp(−Ω(v ln ln v)), excluding exp(−O(v)) even under arbitrary overlap. The distributed obstruction for positive weight-doubling maps of linear arity now holds at one central weight without the earlier zero-certificate, block or shallow-description hypotheses.",
+  "prior": "Uses the necessary condition in 549e5a48a single.md (14). Compare Paturi, Pudlák and Zane Lemma 2 and Fact 3 for the exponent P/k and Göös, Pitassi and Watson Lemma 3.5 for density restoration. The argument combines cumulative pattern fixing, a two-bias influence comparison and repeated exposure of a large subset. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-pivots/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-pivots/entropy.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-pivots/checks.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-pivots/Pivots.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-pivots/controls.py"
+  ],
+  "published": "2026-12-26T14:16:02Z",
+  "obligation": "native",
+  "premises": "P=Θ(v²) independent fair bits. One fixed conjunction from an increasing vector of essential arity ≤Cv per output, with |F(x)|=c+2|x| everywhere. Count high words with ≥P/8 pivotal present bits. Transfer through 549e5a48a (14) charges all physical witnesses and reservoir extensions on one central old weight, using the distributed supports. No depth or fan-out bound. Circuit accounting retains ordinary polynomial size and additionally assumes a signed polynomial source on a growing central band. Charge shared preprocessing, every shifted copy and the selector.",
+  "gap": "The precise pivotal exponent and worst one-weight enlargement between Ω(v ln ln v) and O(v√(ln v/ln ln v)) are open. The argument uses full conservation and does not derive the signed-band premise from ordinary size. Independent review and priority are pending."
+}
