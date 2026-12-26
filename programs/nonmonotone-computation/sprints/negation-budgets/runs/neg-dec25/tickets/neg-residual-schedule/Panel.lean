@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Max
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -82,6 +83,51 @@ theorem filler (c₀ c₁ low high u v : ℕ) (base : c₀ ≤ c₁)
     ∃ c, c₀ ≤ c ∧ c ≤ c₁ ∧ u ≤ c + low ∧ c + high ≤ v := by
   exact ⟨max c₀ (u-low), by omega⟩
 
+/-- Greedy extraction for (16). The first element covers at most g positions. -/
+theorem greedy (W : Finset ℕ) (g t : ℕ) (large : t*g < W.card) :
+    ∃ l : List ℕ, l.length = t+1 ∧ (∀ x ∈ l, x ∈ W) ∧
+      l.Pairwise (fun x y => y + g ≤ x) := by
+  induction t generalizing W with
+  | zero =>
+    obtain ⟨x, hx⟩ := card_pos.mp (show 0 < W.card by simpa using large)
+    exact ⟨[x], by simp, by simpa using hx, by simp⟩
+  | succ t ih =>
+    have hw : W.Nonempty := card_pos.mp (by omega)
+    let x := W.max' hw
+    let J := W.filter (fun y => y + g ≤ x)
+    have sub : J ⊆ W := filter_subset _ _
+    have few : (W \ J).card ≤ g := by
+      rw [← card_range g]
+      apply card_le_card_of_injOn (fun y => x-y)
+      · intro y hy
+        obtain ⟨hw', hj⟩ := mem_sdiff.mp hy
+        have upper : y ≤ x := W.le_max' y hw'
+        have no : ¬ y + g ≤ x := fun eq => hj (mem_filter.mpr ⟨hw', eq⟩)
+        exact mem_range.mpr (by omega)
+      · intro y hy z hz eq
+        have a : y ≤ x := W.le_max' y (mem_sdiff.mp hy).1
+        have b : z ≤ x := W.le_max' z (mem_sdiff.mp hz).1
+        change x-y = x-z at eq
+        omega
+    have total := card_sdiff_add_card_eq_card sub
+    rw [Nat.succ_mul] at large
+    obtain ⟨l, len, members, pairs⟩ := ih J (by omega)
+    refine ⟨x :: l, by simp [len], ?_, List.pairwise_cons.mpr ⟨?_, pairs⟩⟩
+    · intro y hy
+      rcases List.mem_cons.mp hy with rfl | tail
+      · exact W.max'_mem hw
+      · exact sub (members y tail)
+    · intro y hy
+      exact (mem_filter.mp (members y hy)).2
+
+/-- Exteriors for two successive assigned weights in (17) can only shrink. -/
+theorem nested (lo hi A B g u v : ℕ) (lb : lo + A ≤ v) (ub : u ≤ hi + B)
+    (ord : B ≤ A) (step : A ≤ B + g) (gap : v + g ≤ u) :
+    lo ≤ v - B ∧ v - B ≤ u - A ∧ u - A ≤ hi ∧ v - B + B = v ∧ u - A + A = u := by
+  omega
+
+#print axioms greedy
+#print axioms nested
 #print axioms productBound
 #print axioms iterate
 #print axioms filler

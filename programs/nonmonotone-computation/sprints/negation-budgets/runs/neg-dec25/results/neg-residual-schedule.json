@@ -1,0 +1,42 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-residual-schedule",
+  "question": "Can the reviewed one-shape Hall separator alone give a growing-deletion gap at the fixed quadratic source bound at all sufficiently large lengths, or is there a structural obstruction to such a transfer?",
+  "family": "RESIDUAL",
+  "test": "Use --obligation reuse. 0e2df1530 handoff. Fix exponent two before length, exact total increasing bit essential in all N variables, p=d=floor(log₂ log₂ N), arbitrary depth and redesign at p NOTs. Only the reviewed Hall input as hardness. Record prior expectation then compare the published neg-synth-schedule at 88669ced286aac6a23b2c091ee96bd7111f123de and the supervisor's ab2962fe672f5ee2fd5f305389c277c4a36ca3fb. Direct equal full-weight intervals leave dense matching positively cheap. Test a different way of placing or selecting Hall-critical layers or a provable obstruction extending that failure. Keep the earlier infinitely-often power and the larger 31-log-log loss distinct. Price padding and input size. No parallel verification of the earlier schedule. No solver development or cryptanalysis. Structural only. Protect through 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Obstruct Hall recovery by positive decoding and free selection of circuits by weight",
+  "outcome": "candidate",
+  "links": [
+    "uses=neg-dec25/neg-check-hall",
+    "extends=neg-dec25/neg-residual-hall",
+    "uses=neg-dec25/neg-check-subgraphs",
+    "uses=neg-dec25/neg-synth-schedule",
+    "uses=neg-dec25/neg-check-growing"
+  ],
+  "subjects": [
+    "matching",
+    "negations",
+    "restrictions"
+  ],
+  "significance": "A positive polynomial decoder on the raw board and polynomially many separately budgeted increasing source bits cannot recover both Hall layers, even on a hard subsequence. Free selection by edge count among 2^p whole quadratic circuits with 2p NOTs each still covers only o(z²) dense matching weights at the stated scale. This constrains actual prices without assuming equal consecutive intervals.",
+  "prior": "SYNTH 88669ced2 rules out the direct whole-ballot price. The reviewed growing result b565d7efe is infinitely often and ab2962fe6 gives every length with a larger Hall deletion. Fathi, Computational Analogue of Arrow, Lemma 7, Theorems 9 and 90, Lemma 106 through Theorem 108, and Sheshadri v2 Theorem 17 are the closest transcript and selection comparisons. Here successive panels share columns and the selected tests may be arbitrary off their own weights. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-schedule/schedule.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-schedule/panels.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-schedule/covers.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-schedule/spread.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-schedule/decoder.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-schedule/intervals.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-schedule/selection.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-schedule/Panel.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-schedule/replay.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-schedule/checks.md"
+  ],
+  "published": "2026-12-26T09:15:07Z",
+  "obligation": "reuse",
+  "premises": "Fix p=d=floor(log2 log2 N) before length. One exact increasing bit essential in all N inputs. Source size at most N² with 2p NOTs. Allow arbitrary redesign at p NOTs, charging all binary AND and OR and unary NOT gates with free constants, inputs and fan-out. Use only the reviewed one-shape Hall proof as hardness. For k growing through n^(1/16) and log(nN)=o(k log n), test recovery of every permutation versus every shape (k,k−1) negative on the same board. Separately test weight selection for dense matching at side z≥n=k^16 with k=ceil(10^5 L/log2 L) or L, L=floor(log2 N).",
+  "gap": "An obstruction to two transfers. No all-large gap at this schedule is proved. The positive decoder requires total increasing extra inputs and budgets on their full circuits. The weight selector chooses by weight alone. A parent selected by numerical costs could avoid both tests. Its positive hardness and full source price including essential padding would have to hold at each prescribed length. New hand proofs need independent review."
+}
