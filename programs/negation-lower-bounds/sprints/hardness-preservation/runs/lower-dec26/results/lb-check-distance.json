@@ -1,0 +1,55 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-distance",
+  "question": "Let h,m≥1 be integers. A finite simple bipartite graph has h vertices per shore and maximum degree at most three. Each edge is either constant high or bears exactly one of 2m distinct Boolean labels x_i,y_i with 1≤i≤m. Labels may occur arbitrarily often. Each word on the 2m labels keeps exactly the high edges and those whose labels are true. Suppose existence of a perfect matching in the retained graph agrees exactly on the whole cube with AND over i of (x_i OR y_i). In the original graph take ordinary undirected distance between the union of both endpoints of all x_i edges and the union of both endpoints of all y_i edges, zero for shared vertices and infinity between components. For every positive integer D no larger than any of these m distances, does D≤C(h/m)(log₂(2+h/m))² hold for one absolute constant C independent of the graph, occurrences, h and m? No consistency between matchings on different settings is assumed.",
+  "family": "CHECK",
+  "test": "Independent statement-only review of this finite combinatorial implication. Freeze prior exposure and an adverse test before disclosure. Keep other consequences separate. Structural nonuniform size only. No solver development or cryptanalysis. Checkpoint within 20 minutes.",
+  "verifies": "lb-copy-rate",
+  "summary": "Confirm the binary matching distance bound with unrestricted label repetitions",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lower-dec26/lb-synth-exchanges"
+  ],
+  "subjects": [
+    "matching projections",
+    "repeated labels",
+    "Hall cuts"
+  ],
+  "significance": "The available-graph distance is bounded by 131072(h/m) log₂²(2+h/m), independent of repetition and witness consistency. A charge for physical crossings suffices even at bounded h/m.",
+  "prior": "Prior bundle CHECK and cycle exposure disclosed. Variable-length version of the two-lane example at e943af2ca6c07ad03144c3f62a8c663ca797d3dc tests extreme witnesses. Independent live-block and weighted branch checks of the pinned argument. Hall and matching exchange comparisons in review.md. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-distance/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-distance/Splice.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-distance/controls.py"
+  ],
+  "published": "2026-12-26T15:18:33Z",
+  "obligation": "copies",
+  "premises": "Finite simple bipartite graph of h vertices per shore and maximum degree three. High pins and single labels per edge with arbitrary repetitions. Exact AND of m two-name disjunctions on the whole cube. Positive integer D lower bounds all undirected distances between paired sets of endpoints in the full graph. Arbitrary witnesses. Charge each physical edge and vertex independently of the matching count.",
+  "gap": "Only (3) of layers.md. A minimum distance in the full graph supplies no simultaneous paths or distance estimate inside two chosen witnesses. Further transfer and rate consequences require separate review.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T15:06:51Z",
+      "test": "Compare all-x and all-y witnesses whose symmetric difference is one long alternating cycle. A cycle can pay for many pairs at once. Try a bounded-degree switching core with repeated labels and many incompatible choices of witnesses, designed so no local cut separates many pairs in an expander. Check what the mixed minimal words and words missing a single pair force using splicing across a fixed boundary. Test hub congestion, disconnected occurrences, very unequal multiplicities and the case h/m constant as m tends to infinity. Track any loss from charging actual paths or cuts to h rather than to the numbers of matchings or to log m.",
+      "exposure": "Returning CHECK with substantial related exposure. I reviewed the local bounded-bundle simultaneous path lemma of lb-copy-repeated at 4e3b175ca9bd794f9f4a49f1002688edbad9650e, read bounded.md including its global space discussion, rank.md, thinning.md and clean.md, and knew the names of other files. I know matching rank, terminal pinning, geometric cuts, congestion, repeated occurrences and area arguments from earlier reviews, plus native slack, the Hall one-output and the recent cubic expansion reviews. This prior work could overlap the assertion closely. No new proof, state or wider search opened for this assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T15:07:15Z",
+      "revision": "98ac821476a2e1ad3c602bb1266d63fc5047cba1",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/Layers.lean": "06bb606bf18612282517cc7543dd2d9710b612f5680b894a1a55eaa822dd048f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/Record.lean": "0e5354603084a78b4ee0ba6bc4b3467b81b604ecf38fa24c6f6594638ced585d",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/assembly.md": "81bed929a01e39b625b925fda38d81be5b518ab68570571dec5b7e3a44b639d9",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/audit.py": "88fc2e0d1e385f10f9ea67d8af7ebf4eb61a4dabaf38f76df832d685dc843362",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/comparison.md": "0f1dc81e4f27c7dd2edbd1ce26cc18fddc3f5af19dc95e32c1088d480aca233c",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/distance.md": "ba7f8ab5b452f30137a93a2f95a721f0127d5286f8dbe0cde99bdbc3b8c6f6a2",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/layers.md": "ed46710bf093461a6aa756bbfdb04d42d9290e2eafb7429d95051a5f32023559",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/limit.md": "640eeb71c428649179933d68377a18968f9d8641ce1b3e4bf91faa11ef408b30",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/result.md": "7bf3e8d48a3de69eda1f0d09eb3f3ee01c7ac82f9a5141e0c2619d9a81f64706",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/verification.md": "fe3e710a8d29de4b3067c02885d3ca1fd46619ddace6f9a42b0257cfc1fbf16f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-copy-rate.json": "e7ad18793b42656c7c45829cdde7acde25e4cc56aea726a0d8acea73d478ea9e"
+      }
+    }
+  }
+}
