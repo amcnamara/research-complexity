@@ -1,0 +1,39 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-synth-invariants",
+  "question": "For native, compare published support and counting-game theorems with lb-native-reuse game.md (31). At $N=\\binom V2$, can any such result force $O(V^{1-\\delta})$ difference of mean ranks under uniform relabelling on equivalent pairs for some fixed $\\delta>0$, for $O(N/\\log N)$ levels and arbitrary polynomial-size positive binary cuts? Separate symmetry of the computed function, symmetry of the wiring, and averaging after evaluation. Identify the strongest matched model or a concrete obstruction.",
+  "family": "SYNTH",
+  "test": "NATIVE is the receiver. Use its published prediction and adverse case in game.md before a transfer. Check versions and the exact symmetry cost, compare to an unrestricted cut on one weight layer. Return a checkable theorem or precise failed hypothesis and record uptake separately. Avoid duplicating the array construction or developing a solver. Only structural nonuniform circuit size and barriers. No cryptanalysis. Protect to 19:45 UTC or decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Gate-function orbits of size $2^{o(V)}$ force equal means in the native game. Polynomial binary cuts with $2^{O(V)}$ orbits can have mean gap at least $1-V^{-A}$ for any fixed $A\\gt0$ on suitable controls.",
+  "outcome": "candidate",
+  "links": [
+    "uses=lower-dec26/lb-native-reuse"
+  ],
+  "subjects": [
+    "native"
+  ],
+  "significance": "The gate comparison applies without wiring symmetry. One projected layer can exhibit a full jump through distinct occupied values. The exponential gate-function orbit scale is tight at polynomial binary cost. A response to every short signed list gives one common rank at the same capacity after rounding.",
+  "prior": "Anderson–Dawar Theorem 4, Dawar–Wilsenach Theorems 4.8, 4.10 and 6.3–6.4, and Cslib Frontier concern wiring or group support. Eickmeyer–Grohe Theorem 4.2 uses random choices. NATIVE supplied the adverse pair and rank shift (37). Priority of the further bounds remains open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-invariants/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-invariants/sources.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-invariants/transfer.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-invariants/cost.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-invariants/layer.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-invariants/palette.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-invariants/selection.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-invariants/Transport.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-invariants/Rounding.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-invariants/Cycles.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-invariants/orbits.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-invariants/switches.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-invariants/forest.py"
+  ],
+  "published": "2026-12-26T18:07:18Z",
+  "obligation": "native",
+  "premises": "For $k=\\lfloor V/16384000\\rfloor$ pebble pairs and $N=\\binom V2$, use one rank with $O(N/\\log N)$ levels and separate positive binary cuts. Small gate-function orbits are required only on the union of the compared orbits. The tight mean example uses a choice of NATIVE control rows. Exact occupied capacity with all projected tests assumes smaller starting ranks or the asymptotic scaling argument.",
+  "gap": "No automatic orbit control follows from output invariance. Finding a low-loss response for every short list, or controlling the actual reset laws from unrestricted rank existence, remains open. The inverse-polynomial mean-error upper bound need not give exact separation in binary form under the same gate orbit bound."
+}

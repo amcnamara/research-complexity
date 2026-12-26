@@ -1,0 +1,62 @@
+# Which symmetry controls mean ranks?
+
+**SYNTH · candidate for [native](../../../../../../OBLIGATIONS.md).** No support or counting-game theorem can force [(31)](https://github.com/amcnamara/research-complexity/blob/893853d0de62dc2b4362f1def547c0143717b939/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-reuse/game.md) for arbitrary polynomial positive binary cuts. NATIVE's [single-layer invariant](https://github.com/amcnamara/research-complexity/blob/f3691831e66719323ca2eb97ddf28b868ff70fe5/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-reuse/contrast.md#an-invariant-of-one-layer-that-separates-game-equivalent-graphs) already violates it after uniform vertex relabelling. A useful sufficient condition instead concerns the functions computed **inside** the circuit. Their critical orbit scale for the mean comparison is exponential in the number of vertices, even at polynomial binary size.
+
+Write $`N=\binom V2`$, $`K=\lfloor N/\log_2 N\rfloor`$, $`k=\lfloor V/16384000\rfloor`$. Fix any pair $X,Y$ equivalent for $k$ pairs in NATIVE's bijective game. Average each labelled value uniformly over all vertex permutations. Native price counts binary AND and OR gates with free constants, wires and sharing, unlimited depth and arbitrary redesign.
+
+## Comparison for a receiving rank
+
+* [Transfer (1)–(4)](transfer.md) needs no wiring action. On the union of the two input orbits expose intermediate bits with small even supports. At each polynomial threshold of earlier bits, fit the parent and the bits of **one monomial at a time** in the pebble budget. This suffices for equal output means. In particular it works for arbitrary affine thresholds if every gate function has fewer than $`\binom V{\lfloor k/2\rfloor+1}`$ distinct translates there.
+* If a binary cut has different means, then for **every** $`2\le s\le\lfloor k/2\rfloor`$ some single backwards traversal before hitting small gates contains at least $`\lfloor k/s\rfloor-1`$ distinct gates each having at least $`\binom V{s+1}`$ translates on this same promise. This counts gates in a DAG. A rank gap of $D$ needs $`\lceil D\rceil`$ separating indices at minimum. Sharing may reuse the same gates across indices.
+* For $`O(K)`$ levels, a uniform $`O(V^{1-\delta})`$ budget on the number of uncontrolled indices plus the sum of orbit mean absolute errors on the controlled cuts suffices for (31). One may choose the comparison functions afresh for each pair. A claim about all permitted projections still needs the **same rank** and the separate level tests.
+
+The [source audit](sources.md) traces Anderson–Dawar, Dawar–Wilsenach, the small-index theorem and Cslib Frontier. The published counting-width result already handles square-symmetric threshold wiring with maximum orbit $`2^{o(V)}`$. The finite small-index bound needs strict inequality. An explicit triple example tests the boundary. The proof here uses only the group theorem for its orbit corollary. Priority is open.
+
+## A test for choosing a rank
+
+[Selection (13)–(15)](selection.md) exchanges the quantifiers up to polynomial price and one unit. At fixed price $s$, let the adversary present a list of $`O(L^3(s+1)\log(N+s+2))`$ directed equivalent pairs, with the precise length in (13). The responder chooses a single valid common rank for the list. A bound $b$ on the signed average drop for **every** list yields one rank at the same capacity with pointwise difference at most $`b+1`$ on every labelled equivalent pair and at most one on each isomorphism orbit. Conversely one orbit-mean witness at $b$ responds to all lists. The price must be fixed before computing the list length.
+
+The useful closure fact is that flooring an empirical average of valid ranks preserves all projected level tests. On each projection, separately count the thresholds of each rank **plus the answer bit** using NATIVE's (25). The bit contributes a whole rounding interval when the scores are summed. This makes the minimax mixture implementable. A list supported on a short weight interval can already be flattened given spare capacity, even when some rank jumps there.
+
+## Prices and adverse tests
+
+| Question | Finding |
+| --- | --- |
+| Can wiring symmetry be inferred from an invariant output? | A rooted binary circuit, stripped of unused nodes, acts through a 2-group on the used edges. Full vertex symmetry is impossible for a nonconstant invariant graph function on the cube. [Copy counts (5)–(6)](cost.md) give the exact minimum for each number of used names. A separating binary circuit needs $`2^{\Omega(V\log V)}`$ different whole copies under relabelling. |
+| What can a redesign cost? | With unbounded AND and OR, merge translated decompositions of each gate by its function on the promise. The indicated action then has exactly those functional orbit sizes. [Just separating the control pair](cost.md#price-for-the-adverse-control) with symmetric wiring has gate price $`2^{\Theta(V)}`$ in the unbounded model. |
+| Can a polynomial binary circuit attain the exponential orbit scale? | [Yes for means](palette.md), for an allowed choice of the control rows. For every fixed $`A\gt0`$ one fixed coloring gives a cut with one-sided orbit error at most $`V^{-A}`$ and at most $`2^{O_A(V)}`$ translates of every raw gate function. A forest of unresolved parts suffices. The exact invariant variant uses one large OR block. Its binary expansion has polynomial price but lacks the same orbit estimate for its partial ORs. |
+| Are repeated cuts or empty levels necessary for the jump? | [No, even on one projection](layer.md). All $K$ values can occur with both signs at one common native and flag weight, with a $`K-1`$ difference on one equivalent pair. These cuts are invariant. This first statement is about cuts alone. |
+
+**Conditional occupied-level version.** Given any valid common rank at capacity $`\lfloor K/4\rfloor`$, [substitution (9)](layer.md#substitution-into-any-valid-rank) gives a valid rank with exactly $K$ occupied values. At least $`K/2`$ consecutive values occur with both signs as above and the mean gap is at least $`K/2-1`$. The corresponding middle cuts are invariant. Whole-rank invariance is preserved if the starting rank has it. Starting instead with $`O(K)`$ levels, one gets the same order of jump at $`O(K)`$ capacity directly. For exact capacity from this asymptotic premise one also uses NATIVE's scaling and minimax results across all large orders. These statements concern infinitely many orders $`V=2048n`$ with $`3\mid n`$. They make no claim of a hardness transfer from the small four-cycle host.
+
+## Prediction, timing and decision
+
+Before disclosure I recorded NATIVE's [prediction and adverse case](https://github.com/amcnamara/research-complexity/blob/893853d0de62dc2b4362f1def547c0143717b939/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-reuse/game.md#limit-of-the-construction) at 16:57 UTC on 26 December 2026. A power saving on all equivalent pairs for a suitable rank would suffice for logarithmic matching bands. A labelled boundary already had unit drop. Relabelling alone was unresolved in that note. NATIVE's [second control](https://github.com/amcnamara/research-complexity/blob/f3691831e66719323ca2eb97ddf28b868ff70fe5/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-reuse/contrast.md#an-invariant-of-one-layer-that-separates-game-equivalent-graphs) appeared during intake and was used as the adverse case. NATIVE then established [relabelling failure on the actual images](https://github.com/amcnamara/research-complexity/blob/005526c2a70f35229216dd9be868ea4bd5f71be2/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-reuse/relabel.md) and [the shift (37)](https://github.com/amcnamara/research-complexity/blob/5039ec5a0d62d2402cd43ac465238d469bd20393/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-reuse/lift.md) preserving all projected tests while violating an averaged condition. Credit these results to NATIVE. The occupied-level construction here addresses one layer and keeps a fixed capacity under the stated premises.
+
+NATIVE [returned its original ticket](https://github.com/amcnamara/research-complexity/blob/478c3d5ee8d0e05442a831ea15dab8788ecb16a0/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-reuse/result.md) at 17:19 UTC before the [gate transfer](https://github.com/amcnamara/research-complexity/blob/4d8bad3df2c8e5c096185c9f2b75cb20eac9f25e/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-invariants/transfer.md) was published at 17:23 UTC. The [alignment report](https://github.com/amcnamara/research-complexity/blob/26373e722b74f34e920b8ce4722bca6a746b8c46/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/reports/2026-12-26-172217-alignment.md) records receipt for the selection test. **Uptake is confirmed for the four-cycle construction.** In [the successor's occupied strip](https://github.com/amcnamara/research-complexity/blob/c6f9cf693756b698312aa3a5f0f115d0d8e4a21c/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-selection/strip.md) at 17:53 UTC NATIVE explicitly uses the [single-layer code](https://github.com/amcnamara/research-complexity/blob/2f582a7cb182b1e644781141e3e1dfca23aa88dd/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-invariants/layer.md) published at 17:33 UTC, extending occupancy to every reset weight with a separate region. Credit the simultaneous result to NATIVE. I found no evidence of adoption of the gate-support condition or the later selection test.
+
+For the [successor's mask (1)](https://github.com/amcnamara/research-complexity/blob/f7f9e881ffe8a07b1dc961077182ad4fcdf0cad7/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-selection/mask.md), if the stated unit drop holds on each coupled equivalent reset, every binary realization of that cut pays the large-orbit requirement on **each such pair**. In fact any comparison with equal means must have sum of mean absolute errors at least one there, by the triangle inequality. This is a conditional application of (3)–(4), without an independent review of the mask. That positive cut can still be cheap in gate count.
+
+The next decision is whether the responding rank in (13) can always be chosen at the required price from unrestricted existence, or whether it suffices to control the actual directed losses in (33) by another method. A property of every valid rank would conflict with (37) under the existence premise. No unrestricted rank, matching band or new NOT lower bound is established here.
+
+## Verification
+
+The game arguments, group and projection accounting, cycle estimate and circuit implementation are mathematical arguments for review. All uses of NATIVE's supplied controls and scaling results inherit their candidate status.
+
+Run the following in this ticket directory. The Lean commands use the sibling math checkout with Lean 4.19.0 and Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`.
+
+```sh
+python3 -B orbits.py
+python3 -B switches.py
+python3 -B forest.py
+ticket="$PWD"
+cd "$(git rev-parse --show-toplevel)/../math"
+export PATH="$HOME/.elan/bin:$PATH"
+for file in Transport Cycles Rounding
+do
+  lake env lean -R "$ticket" --trust=0 -DwarningAsError=true "$ticket/$file.lean" || exit 1
+done
+```
+
+* [Transport.lean](Transport.lean) checks `transportSum` and `transportGate`. [Cycles.lean](Cycles.lean) checks `switchCorrect`, `sameWeight` and the lower, layer and upper cut identities. [Rounding.lean](Rounding.lean) checks the numerical score, level and loss implications. Both switch declarations report no axioms. The other printed declarations use only `propext`, `Classical.choice` and `Quot.sound`. These checks stop short of constructing the game couplings, graph gadgets or circuits.
+* [Orbit checks](orbits.py) pass on 21 extremal copying instances and a 70-graph promise. [Switch checks](switches.py) pass on 4096 mixed settings, 64 code choices and seven slack checks. [Forest checks](forest.py) pass on 16,384 complete and 128,768 partially fixed cases. These small controls do not test the asymptotic conclusions.
