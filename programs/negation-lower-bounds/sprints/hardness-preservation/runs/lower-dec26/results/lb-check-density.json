@@ -1,0 +1,54 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-density",
+  "question": "All logarithms binary. Let v≥12 be an integer, n=binom(v,2), and let F be the bit on the n labelled undirected edges that tests for a clique of size at least ceil(v/2). For each integer 1≤h≤floor(v/12) and simple bipartite graph on h vertices per shore with maximum degree three admitting a perfect matching, let E consist of the edges lying in some perfect matching. Its function on one flag per edge of E asks whether the flagged set contains a perfect matching. There is a substitution of constants and distinct positive variables into the n inputs of F yielding exactly the OR of B=floor(v/4)floor(v/(12h)) independent copies of this function throughout the product cube. Every flag occurs once and is essential, and the edges carrying the flags of each one copy have a common endpoint. Additionally suppose for some fixed positive integer c and every sufficiently large h there exists such a host whose matching function in 3h slots, one per neighbor per left vertex with unused slots ignored, requires more than 2^floor(3h/c) gates without NOT. Then uniformly over all sufficiently large v and integers q≥0, log(s+2)=Ω(max{log n,min{v,n/2^q}}) both for exact circuits for F and for finite input-independent distributions with success at least 2/3 separately on every input. The size cap s and cap q on NOTs apply to each draw. Use single-output nonuniform Boolean DAGs, each binary AND/OR and unary NOT including input complements charged once, constants, wires and fan-out free, unrestricted depth, sharing and redesign.",
+  "family": "CHECK",
+  "test": "Review the finite statement and the two size consequences separately. Freeze prior exposure and your independent adverse test before source disclosure. Record exact scope and external premises. Structural nonuniform size only.",
+  "verifies": "lb-native-density",
+  "summary": "Confirm the native star projection and both conditional size bounds",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "native HALF-CLIQUE",
+    "bipartite perfect matching",
+    "limited negations"
+  ],
+  "significance": "Each retained flag is essential and occurs once in the star for its block. The exact block count gives log2(s+2) at least a constant times max(log2 n, min(v,n/2^q)) uniformly for exact and pointwise randomized circuits under the specified seed assumption.",
+  "prior": "Checked the cross-composition selector of Bodlaender, Jansen and Kratsch, the compatible matching construction in note 000153, Cruz as reproduced by Thompson, Sheshadri v2, Nunley v1 and Artsemyeu at Cslib Frontier 377e003c. The direct vote uses a fixed losing prefix and a threshold of seven twelfths to check the sixfold randomized capacity.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-density/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-density/Stars.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-density/Replay.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-density/stress.py"
+  ],
+  "published": "2026-12-26T12:22:23Z",
+  "obligation": "native",
+  "premises": "Ceiling half on v labelled vertices and n=binom(v,2) edge bits. Every allowed h and matchable simple bipartite host of maximum degree three for the finite projection. For size assume a fixed positive integer c and a host of monotone gate cost above 2^floor(3h/c) on 3h slots at every sufficiently large h. Charge binary AND/OR and unary NOT once, including input complements, with free constants, wires and unrestricted sharing. Exact nonuniform single-output DAGs or finite input-independent mixtures with pointwise two-thirds success and per-draw s and q caps.",
+  "gap": "No missing step found in the finite projection or the two implications from the slot premise. The existence of the hard hosts remains an explicit external premise for this verdict. No verdict on other parent results, priority or a transfer to other targets. Lean covers the projection on vertex lists and the transcript test, with further accounting by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T12:08:56Z",
+      "test": "Try to force a false positive by combining different stars or different panels while every copy lacks a matching. Independently budget a layer of mutually incompatible selectors and separate cliques of compatible matching edges, with a common padding clique. Check the exact count, h=1, odd v, tight floors and essentiality after pruning edges. For the conditional claim try to break the bound when a different circuit draw ignores each edge. Test each edge via a sensitive pair, then check a single rank-based block extraction before sampling, including rounding h near v and n/2^q, cost of free inputs, and absorption of all logarithmic overhead uniformly in q.",
+      "exposure": "Earlier CHECKs in this run covered lb-check, lb-check-native, lb-check-large, lb-check-width, lb-check-orbits, lb-check-matching and lb-check-rise. I have seen the sparse matching host premise, the selector idea, previous native and large-block tradeoffs, and the signed rank and finite vote arguments in the matching material. I have not separately checked this exact density statement or its current proof."
+    },
+    "pin": {
+      "at": "2026-12-26T12:12:59Z",
+      "revision": "4843c98aff0e557a4c2ce10afea5cb360da6ee4e",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/Counts.lean": "8f311fa9e83fcfb4c11d05905eff3529427ecbb5004e71e66dcd69b4094b310d",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/Isolation.lean": "896d4f764f2c5d35cb1eb1f9967b8056e5914d876f55c132c908d8d47f80667a",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/Star.lean": "6621e485bc5a96da5917527f5e76da871f7aab3798f44203ffec8304195aa85a",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/bridges.md": "e6e45bcf1f725c99db24dec178b7b0d8bfef1eed3ec4260151f1fd3a28d059b6",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/bridges.py": "f8a8871409157b64d9c5e545684c0a5cc41b1cce4b1a3a7d076a79cd4bc4c786",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/checks.py": "930e0ac22b68560c9efa432d44ee878e92d2e729eb4f6a540e8b4d400e253ea9",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/obstruction.md": "dc031e7b0fcc18ef01f7cc80b8f9d418d5a31541d07822063ec9429fddf87646",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/repetitions.py": "42b8aea03dfc557c43bc5a8f56205001ce4654f89266c85ef0045cfe18b5e748",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/result.md": "1c034a6dd7443dfe55c5db483c6397e4742652a1edebbe7829d9c63746020c24",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/stars.md": "2582b580767d3fa27b4160f3ba646e267e8b5d972a83464599d4feb129acaac3",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-native-density.json": "4f5063952a0ede6e4910e127aac8a15c54f3f5af4e7cacb92b76cda84581a982"
+      }
+    }
+  }
+}
