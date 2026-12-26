@@ -1,0 +1,43 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-limit-crossover",
+  "question": "On native HALF-CLIQUE with positive depth-two frozen guards and unrestricted positive continuations, which advantage factor characterizes growing exact positive bands as the per-draw NOT cap q varies through log₂ log₂ N?",
+  "family": "LIMIT",
+  "test": "Use 4dfaefff9, 28671e5f1 and dc9018452 at the same pointwise middle weights, polynomial mean binary and total guard descriptions. Test the disputed range q=floor(log₂ log₂ N)+r with 0≤r=o(log log N). Does the sharp factor follow min(2^q,log N sqrt(q)) or does locating the density cost enough that the second term becomes log N sqrt(1+r)? Separate a transition count from a signed gain. Check what conditioning on an earlier frozen prefix does to the signed read estimate. Seek matching implications at one size degree, or identify exactly where one direction fails. Keep the ordinary premise separate. Structural nonuniform circuit size only, no solver development or cryptanalysis. Protect to 18:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Determine the depth-two guard crossover on native HALF-CLIQUE. For a=min(q,floor(log₂ log₂ N)), put C=2^a−1+(log₂ N)√(q−a). Laws with Nγ/C tending to infinity exist exactly when growing positive bands exist at one polynomial degree. Clipped width D gives optimal order DC/N when those bands are available. The ordinary-size implication remains open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-limit-raw",
+    "extends=sim-dec26/sim-limit-advantage",
+    "uses=sim-dec26/sim-limit-adaptive",
+    "uses=sim-dec26/sim-limit-padding",
+    "uses=sim-dec26/sim-synth-quantiles"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "adaptive shallow guards",
+    "signed advantage",
+    "positive bands"
+  ],
+  "significance": "Determines the signed scale through log log N. Beyond this threshold only the remaining guards yield a square-root gain. The larger transition charge counts rises as well as drops. A weighted response survives averaging across the density interval.",
+  "prior": "Amireddy, Jayasurya and Sarma v1 Theorem 4.3, Rossman Lemmas 4.1–4.3, Cohen, Ganor and Raz Theorem 13, Limaye et al. v2 Theorem 3. Pinned predecessors give transition counts and the large-cap signed transfer. The range offset and marking handle input-dependent prefixes. Priority remains open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/range.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/Range.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/ranges.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/marked.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/Marked.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/marked.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/clips.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/Clips.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-crossover/clips.py"
+  ],
+  "published": "2026-12-26T13:47:28Z",
+  "obligation": "obstruction",
+  "premises": "Native HALF-CLIQUE at every large order. A prescribed cap 1≤q=O(log N) per draw, one finite input-independent law, pointwise signed middle-third guarantee, polynomial mean binary cost and polynomial mean total depth-two positive guard descriptions over all frozen prefixes. Unrestricted positive continuations for the band equivalence. The clipped bound assumes ordered responses with shallow fixed-weight descriptions. Its matching construction requires the indicated exact positive bands. Ordinary size supplies singleton bands.",
+  "gap": "Ordinary polynomial HC size alone has not supplied any law with Nγ/C tending to infinity. The unrestricted implication uses a larger native order of fixed polynomial cost. Independent review of the offset decoder, selected moment estimate and clipped path bound is open."
+}
