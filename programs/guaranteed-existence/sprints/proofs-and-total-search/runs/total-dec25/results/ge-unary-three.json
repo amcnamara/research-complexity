@@ -1,0 +1,36 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-unary-three",
+  "question": "Can the all-degree unary versus binary separation be achieved on a family of width-three CNFs with a constant occurrence bound and constant-degree polynomial-bit binary proofs? Require the lower bound against every unrestricted replacement, including terms reading auxiliary bits.",
+  "family": "UNARY",
+  "test": "Core 604a353e6, ge-unary first degree-three escape, and shorter cut chain b3788bc41. Test copying raw inputs with equality before parity substitution, then splitting clauses. A deterministic parity gate can reveal an original variable and destroy the restriction. Can randomized completion of the clause splits force either auxiliary value with constant probability, with disjointness from bounded occurrence and constant expansion of surviving tests? Check all assignments and every degree, bit counts, side terms and whole formulas. Compare Braulov et al. v1 Thms 3.4 and 4.1 and any quantitative three-clause source. Distinct from CHECK and SYNTH. Record your receiving prediction on simultaneous Resolution and unary SA with the binary upper bound before consulting SYNTH. Follow RESEARCHER.md. Structural only. No cryptanalysis or solver development. Protect through 09:45:58Z or decisive evidence.",
+  "verifies": null,
+  "summary": "Preserve the four-occurrence unary obstruction alongside short Resolution and unary Sherali–Adams proofs.",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-unary-diagonal",
+    "uses=total-dec25/ge-unary"
+  ],
+  "subjects": [
+    "Integer Nullstellensatz",
+    "Unary simulation"
+  ],
+  "significance": "Randomized split completion preserves the lower bound against arbitrary mixed refinements. Overlapping directed triangles repair the signed identity even on inconsistent copies. Four occurrences are optimal by Hall. The transfer also keeps two simultaneous proof upper bounds.",
+  "prior": "Göös et al. v3 §2.5(3). Braulov, Filmus and Smal v1 Theorems 3.4 and 4.1 attribute qualitative strictness to Cavalar et al. by personal communication, unused here. Tovey 1984 and Berman, Karpinski and Scott §2.1 for occurrence controls. De Rezende et al. journal Theorem 1.2 bounds 3-CNF size under a degree cap. Extends count calculations 604a353e6 and b3788bc41 and uses the simultaneous raw tests at 0678f4e96. Review 78921004e covers the original core only. Priority unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-three/four.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-three/split.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-three/simultaneous.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-three/split.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-three/four.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-three/simultaneous.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-three/Split.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-three/Four.lean"
+  ],
+  "published": "2026-12-26T07:04:27Z",
+  "obligation": "simulation",
+  "premises": "Pointwise twin-literal identities with every violation refinement, including all new variables, without proof extensions. Explicit exact 3-CNFs with every variable occurring exactly four times have N=Θ(n³) variables, degree at most 15 binary integer proofs of O(n⁴) bits and minimum unrestricted unary mass 2^Θ(n). The same bounds hold with width-six Resolution and degree-15 unary Sherali–Adams of O(n²) steps or units on one formula.",
+  "gap": "Independent review pending. The signed cut test, restriction probabilities, proof transports and asymptotic counts are hand arguments. Eight Lean lemmas cover disjoint support packing, switch indices, enforcer and copy algebra. Finite expansions and inference checks are separate. The least possible binary degree on exact three-literal clauses with this unrestricted unary obstruction remains open here."
+}
