@@ -1,0 +1,64 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-product",
+  "question": "Let $U$ have $r\\ge1$ elements. Let $T_p$ retain each element independently with probability $p$. Take a decreasing $F:2^U\\to[0,1]$, $0\\lt \\alpha,\\delta\\le1$ and integer $h\\ge1$. Suppose $\\mathbb E F(I\\cup T_\\alpha)\\ge\\delta$ for every $I\\subseteq U$ with $|I|\\lt h$. Write $\\kappa=256(\\lceil\\log_2(r+1)\\rceil+\\lceil\\log_2(4/\\delta)\\rceil)/\\alpha$. Is $\\Pr[F(T_\\lambda)\\lt \\delta/2]\\le(\\kappa\\lambda)^h$ for every $0\\le\\lambda\\le1$? In addition, let $h=g+t$ with integers $g,t\\ge1$, $B=\\lceil g\\kappa(2e\\kappa)^{g/t}\\rceil$ and $e$ the base of natural logarithms. For a map $c:U\\to[B]$ with independent uniform values, is the probability of any $J\\subseteq[B]$ with $|J|\\le g$ and $F(c^{-1}(J))\\lt \\delta/2$ at most $2^{-g}$? For up to $2^r$ such functions with the same parameters, do $r+1$ fixed maps suffice so that for each function at least one map has no such $J$? Only these finite statements. Structural review only, no solver development or cryptanalysis.",
+  "family": "CHECK",
+  "test": "Freeze your own test and prior exposure before disclosure. Return an independent verdict on the exact statements and scope.",
+  "verifies": "sim-table-random",
+  "summary": "Under the mean hypothesis for every forced set, confirmed failure bounds $(\\kappa\\lambda)^h$ for product sampling and $2^{-g}$ for any choice of at most $g$ colors, with $r+1$ fixed maps for up to $2^r$ functions.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "spread measures",
+    "product sampling",
+    "common colorings"
+  ],
+  "significance": "The probability estimate covers even color sets chosen after seeing the map. A single list works for the whole family, with a successful entry chosen for each function before the color set.",
+  "prior": "Park and Pham v2, Lemma 2.1 gives the fragment encoding. Bell (2023), Theorem 3 also yields the bound by recursively covering residual failures. The Lean proof imports three pinned parent modules and derives containment directly. Related prior exposure is recorded in the freeze. Priority remains open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-product/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-product/Loss.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-product/Containment.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-product/Product.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-product/Failure.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-product/ColourLaw.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-product/check.sh",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-product/adverse.py"
+  ],
+  "published": "2026-12-26T23:14:25Z",
+  "obligation": "reuse",
+  "premises": "Fix a decreasing $F:2^U\\to[0,1]$ on $r\\ge1$ labels. For $0\\lt\\alpha,\\delta\\le1$ and integer $h\\ge1$, require $\\mathbb E F(I\\cup T_\\alpha)\\ge\\delta$ for every $|I|\\lt h$ under independent product sampling. Use $\\kappa=256(\\lceil\\log_2(r+1)\\rceil+\\lceil\\log_2(4/\\delta)\\rceil)/\\alpha$. For $h=g+t$ with integers $g,t\\ge1$, color each label independently and uniformly from $B=\\lceil g\\kappa(2e\\kappa)^{g/t}\\rceil$ colors. The family is fixed in advance with common parameters.",
+  "gap": "Lean verifies all three finite statements. Any proposed representation still has to supply the simultaneous mean hypothesis. The circuit interpretation, asymptotic choices and lower example are outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T18:20:52Z",
+      "test": "Replace F on its bad up-set by a constant just below the strict threshold and elsewhere by one. Try to maximize the small-bias mass of this up-set subject to every forced link of size below h having enough avoiding probability. Attack with many overlapping minimal sets, shared cores of size h minus one, disjoint blocks, nonbinary near ties and tiny delta. Check the exponent h and the logarithmic constants against the strongest link, including lambda zero, vacuous ranges, h above the universe size and alpha one. For the coloring claim test whether a choice made after seeing the map invalidates a fixed-set estimate. Count all necessary choices, check the ceiling and extreme ratios g/t, and check the order of the quantifiers and the union bound for the fixed maps.",
+      "exposure": "Substantial related exposure through sim-check-recounts in this run. I have seen sampling, entropy, threshold, band and restriction arguments, related papers and local search results. I may have seen statements or hints about this bound. I have not deliberately verified this exact finite product-law and coloring claim. For this ticket only the permitted startup material and statement preceded the freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T18:21:17Z",
+      "revision": "3015df3b7da373bc6068a767b588d880c5a05840",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/Colour.lean": "3be7064d2a5d6cb9f044e5dad5d8d34a8b42852c486b84539e489377f8339769",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/Core.lean": "c005b9ea8108c3b0be3cc4a3bce220192a5916f2f88f7a02d908c6d9f130f049",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/Fragment.lean": "d6340c0829d33169088e02b979d75940f651f58ad9d1083890b0d567a6ae57b0",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/Menu.lean": "0132768b23f7144da4614fecf55aa539d95860213b2086ee83d338c14eaaf870",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/Simultaneous.lean": "9aa1090a8470cdc1dd971d53a8eda0c84e567ae239ac7d03df329045e009aace",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/colour.py": "0953e79495fbe899c8b35f50f5e6dd4ee026d79572f07b72e5297af6f502400a",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/controls.md": "71144969f0343978cfe340767d96953afbe80ba356f7e845774ce6519d24b3d8",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/evidence.md": "47749584389bd9ce82df46a3c56321ea8dc46f74b2f976469d0f82750b529a57",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/menu.md": "a9a1a95920d0ae326e3f3dd086edd4ddc3d3a16ac220bad2d58de8d8e6fbc6d1",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/menu.py": "5a638c799fb2aa3cb24ad6b4ac4dcc0eab024ffed2131f6db915b93df1562620",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/obstruction.md": "c12ccbf4b862a9d63381e971dadbed47a9a12cbb8d3993f9692fca1b0c6c260e",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/result.md": "f5e13ac8c7f30ece596401f13b1d64cc1c3ed37d2c3e47a383ff511af48cf77f",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/spread.md": "7744a3073a61998c8922c1ecc53d9fc1afc9a30b81cf130f4ae9cdab7bac24ec",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/spread.py": "e6fc41546468e3b8e6fc7a06b1b3a83c80e88dc7a4938f6914c5317fa4e8c4f1",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/transfer.md": "3d126e33b0a284f62c838035df99ffaa1d24e630c0ff527ccdceb8908bf23c82",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/transfer.py": "05302acb28e8e2e19d5aa6ec120ec35a929c1bccc407d4139899081d2c8dc14d",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-table-random.json": "ab1c4d3814203f1e2ddc8b36de3762e2849ff8242e00f75c71ba4fe42f18d7d7"
+      }
+    }
+  }
+}
