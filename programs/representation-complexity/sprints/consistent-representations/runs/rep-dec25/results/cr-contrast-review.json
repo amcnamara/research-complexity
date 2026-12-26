@@ -1,0 +1,64 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-contrast-review",
+  "question": "Let n>=2 and r>=1 be integers. On any rooted full binary tree with n Boolean leaves, place hidden edge indices of dimension at most r, arbitrary nonnegative real leaf tables on the local bit and incident index, and strictly positive real internal tensors on incident indices, root included. Within each individual internal tensor the largest entry is at most (1+2^(-32)) times the smallest. Let P(x) sum the products of entries over hidden indices. Is there always exact pointwise equality P(x)=sum_j f_j(x)^2 with smooth signed real scalar circuits on arbitrary univariate tables, structured decomposable products and a single common binary target tree that may be redesigned? Charge every edge of the explicit compatible self-products and final sum, including every output, allowing sharing. The claimed bound is (1+r)^O(1) times 2^O(log^2(n+1)) total expanded edges with absolute constants. No restriction on coefficient precision, no construction time bound, no approximation or extra visible inputs.",
+  "family": "CHECK",
+  "test": "Independent review of the stated size guarantee for simulation. Freeze prior exposure and first test before disclosure. Check the full conversion and identify the first unsupported step if any. Bounded review from admission until decisive evidence or 12:10:58 UTC, aiming for handback before soft review. Keep the exact source and test distinct. Structural only, no cryptanalysis or solver development.",
+  "verifies": "cr-fixed-contrast",
+  "summary": "Confirm the exact compatible square bound for fixed internal contrast",
+  "outcome": "confirmed",
+  "links": [
+    "uses=rep-dec25/cr-growing-bond",
+    "uses=rep-dec25/cr-branch",
+    "uses=rep-dec25/cr-scope"
+  ],
+  "subjects": [
+    "compatible squares",
+    "tree tensor networks",
+    "cluster expansion"
+  ],
+  "significance": "Confirmed (1+r)^O(1) times 2^O(log^2(n+1)) expanded edges with absolute constants. Independent coefficient norm and state mass proofs avoid a depth-dependent power of r. Six Lean checks, exact compilation including all 16704 slots per example, and 18 full-rank two-boundary transfers support the audit.",
+  "prior": "Loconte, Mengel and Vergari Definitions 1-4 and Section 6 Question 1 ask for general polynomial simulation. Molnar et al. (43)-(44) keep small connected supports for operator approximation. Quist et al. Theorems 3-4 translate given functions. Prior fixed-bond and bounded-range reviews disclosed. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-contrast-review/review.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-contrast-review/proof.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-contrast-review/Contrast.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-contrast-review/pair.py",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-contrast-review/states.py"
+  ],
+  "published": "2026-12-26T10:35:24Z",
+  "obligation": "simulation",
+  "premises": "All integers n at least two and r at least one. Full binary tree on n bits of arbitrary depth, hidden edge dimensions at most r, arbitrary nonnegative leaf rows including zeros, positive internal entries with ratio at most 1 + 2^-32 within each tensor including the root. Exact pointwise sum of real scalar squares on one possibly redesigned binary tree. Smooth sums, structured disjoint products and unary tables with all outputs, explicit self-products and final links charged, allowing sharing.",
+  "gap": "No gap found in the frozen (15). The polynomial question for growing bond remains open. No verdict on other contrasts, approximation or lower bounds. Structural size only. The general series, quadrature, tensor construction and asymptotic costs remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T09:49:21Z",
+      "test": "Try to break uniformity in r with full-rank perturbations around the constant tensor, large and unequal edge dimensions, maximally sparse leaf supports, all-zero letters and wildly skewed scales. Normalize leaf factors exactly and test whether successive nearly constant joins really keep errors or signed corrections small on a comb, a balanced tree and a cut exposing two indices. Expand a short example in independent perturbation variables. Test high-order terms that any truncation would miss and any assumption of low rank for a small residual. Reconstruct the exact norm identity, including signs and zeros, and check the gate counts after all scopes, substitutions, copies, output terms and compiled self-products, looking especially for r to the log n or n to the log r instead of an absolute polynomial in r.",
+      "exposure": "Continuing CHECK reviewer. I checked cr-joins on bounded range and cr-range-review on unrestricted fixed bond. I know the earlier rounding and list identities, cut and matrix constructions, formal circuit conventions and need to charge all compiled squares. I read earlier sprint, state, frontier and index material mentioning directed estimates at growing bond, and may have seen incidental summaries. I do not recall a proof of this precise small internal contrast bound for unrestricted r. No new program state, parent evidence or broader search for this assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T09:53:03Z",
+      "revision": "4e603a4985f1aa52eb56efe98ee18d2c50711bac",
+      "files": {
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-fixed-contrast/Local.lean": "4d9701a0b5bda179cab7773ccaf61f627808667c99648745560da67548dad39e",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-fixed-contrast/Packed.lean": "424d6c4143f9a6335291d8b695a487c4389b25f6e33b1466edc2918f7d421c24",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-fixed-contrast/Pairing.lean": "b3c74381284ab2e634c27a089628150ded73538042aa3e23d780101ca9734290",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-fixed-contrast/Power.lean": "bded00e89988f858224665b6307c48642f72bebf2d4dd88c7c088b4d09bbac63",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-fixed-contrast/local.md": "f4cab212f4bbb59fda0e4b4085353186d31343fc041d24056d3b120867e7b714",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-fixed-contrast/local.py": "edd1a2911845bed561c2e015c8ac70aa73d33c5f072eb950a40c6e75a4bb09a6",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-fixed-contrast/packed.md": "763a579ca6ee5f1071fcfd67b2d2b05c39d99940bf3ebd4091df5c252a1f584b",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-fixed-contrast/packed.py": "2bcc4d4ee467715fabcfbd28ab91304dbbc8338168d3188b630f760a693bfd73",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-fixed-contrast/pairing.md": "8725c60cf13782e442b01302d616bd666b204f523301c16912f4964c28a03cd8",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-fixed-contrast/pairing.py": "c97eb98cc1900b61794fd7a049a6e65caac506fb19d8753690dfaac7c876eaaf",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-fixed-contrast/power.md": "1adf22a3e3e81f6e2ddf37c8766170f6901f7d2bd807fdc78e34ebfdf82eff7b",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-fixed-contrast/power.py": "df362c2efff88b1144dce677141975407246dd5877902672cba10270ebba59c2",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-fixed-contrast/return.md": "4eab9f9ce239f75ba8fad43f217412c71bff220ffcfea8e65259b9e1703ef30f",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-fixed-contrast/slice.md": "bde7d1737fd48cecb58a8800dd18256f7f64ed54d61017d5f80a438907d96796",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-fixed-contrast/slice.py": "8ad8c0497abde39be5d2ba5cc4586b690cea8fc7e8284eb1b2aa8b916444a539",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/results/cr-fixed-contrast.json": "865b3c49aa9b85434a7a22c17e383864e7770d692edc8b146e8d47134e629e33"
+      }
+    }
+  }
+}
