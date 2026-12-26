@@ -1,0 +1,43 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-sign-unfold",
+  "question": "Can the single balanced guard criterion be made universal for arbitrary polynomial DAG guards without a formula expansion?",
+  "family": "SIGN",
+  "test": "Use --obligation reuse. BAND's neg-band-readonce/balanced.md tests a fixed read-once family for formula guards. Own the remaining DAG-to-formula-guard implication. Allow polynomially many fresh ports with a positive DAG substitution back to the original inputs, e.g. ports representing reused gate values. Demand a total increasing lifted output on inconsistent assignments too, exactly one shared NOT with polynomial positive formula guard and polynomial positive branches, and full redesign on return. Test the retraction construction against a shared guard and a tractable control. Pin down a sufficient criterion or a precise barrier for the reduction if it fails. Do not revisit matched price exponents, bounded reads or the formula-guard equivalence itself. Structural only. No cryptanalysis or solver development. Protect to 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Prove a source-selection lower bound for independent-port lifts and give a branch-sensitive sufficient condition.",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-band-readonce",
+    "extends=neg-dec25/neg-sign-tribes",
+    "uses=neg-dec25/neg-band-advice",
+    "uses=neg-dec25/neg-sign-pairs"
+  ],
+  "subjects": [
+    "one-NOT elimination",
+    "formula guards",
+    "positive branch queries",
+    "monotone formula size"
+  ],
+  "significance": "The generation example forces a positive power of input length in bits selecting a lift even with randomized choices. Review ports.md (2), barrier.md (7) and menu.md (16)-(17) first. A new universal route would need further branch information or a different simulation. Test the live condition with masks derived from internal branch gates.",
+  "prior": "BAND balanced.md at 3b4f6568519e8c4dbeac6cf641c254ea595445f4 supplies the destination. BAND menus.md at a21397785651eaa9907c38ac3f40d869965dd6b7 uses the same role tests for an entirely positive simulator. SIGN previously characterized full retractions by projection. Port interpolation and conditional resampling handle the remaining formula negation here. See checks.md for the primary sources. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-unfold/proof.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-unfold/barrier.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-unfold/ports.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-unfold/menu.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-unfold/lift.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-unfold/checks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-unfold/Order.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-unfold/Lift.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-unfold/Condition.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-unfold/check.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-unfold/interpolate.py"
+  ],
+  "published": "2026-12-26T09:26:48Z",
+  "obligation": "reuse",
+  "premises": "One increasing output on all independent bits, one charged NOT on a shared positive DAG. The lift has one positive formula at the NOT and must be increasing on every port assignment. For H on d bits in monotone P, build an array guard on 4d^9 data bits. With d extra addresses, R choices, p ports, T formula leaves and at most (3/2)^(d/3) adaptive branch queries per encoder or frozen computation, pointwise two-thirds recovery implies Formula+(H) at most (2dRpT)^O(1). The menu is common before source inspection but its choice may use the full description and a random seed. Published connectivity and generation depth lower bounds supply the examples.",
+  "gap": "Arbitrary source-specific rewiring outside the template menu remains open. All lower-bound tests have easy positive outputs on inspection. The source-dependent live tests suffice, with polynomial positive substitution and unrestricted redesign on return, but universal feasibility of those tests is unknown. No general elimination lower bound follows."
+}

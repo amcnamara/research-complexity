@@ -35,6 +35,8 @@ A_s&=G\land f_s,\qquad B_s=G\lor f_s .
 \qquad (15)
 ```
 
+These two roles and the corresponding branch pair already occur in [BAND's menu test, (15)](../neg-band-readonce/menus.md#a-general-bound) at `a21397785651eaa9907c38ac3f40d869965dd6b7`. There the target is a positive simulator. Here an entire formula guard can still be negated at the independent ports, and we allow the choice to depend on the random seed. To handle these changes we interpolate between the two encodings before comparing the frozen computations.
+
 All addresses are legal, including words with several positions on. The one-NOT source computes $`f_s`$ everywhere. Use one shared copy of $G$, the indicated positive tests and address gates costing $`O(d(N+1))`$, two gates for the branches, the NOT and two combining gates. This common cap can be chosen before $K$. The description of each source can be fixed from the selected tests alone. The $i$-th anchor has address the singleton $i$ and data $`X_i`$ for sign plus or $`Y_i`$ for sign minus. Its answer is one or zero respectively.
 
 For any two sign strings, changing minus to plus gives pointwise ordered tests on ordered data because $`f_i^-\le G\le f_i^+`$. Only changes from plus below to minus above can cause a drop. This is why (15) includes $G$ in the tests themselves.
@@ -102,7 +104,7 @@ Choose the seed from its original law conditioned on $`\mathcal D`$. This law is
 \qquad (17)
 ```
 
-Simply conditioning the individual guessing bounds on a correct choice could reveal the letters they need to hide. Equation (16) prices the joint event first. Equation (17) is the step that produces one distribution of formulas working on all inputs.
+[Condition.lean](Condition.lean) verifies the counting inequality for equal-size fibers. All fibers here have $`(q-1)^{M'}`$ seeds. Simply conditioning the individual guessing bounds on a correct choice could reveal the letters they need to hide. Equation (16) prices the joint event first. Equation (17) is the step that produces one distribution of formulas working on all inputs.
 
 There are $`O(T(1+wV))=2^{O(K)}`$ leaves per draw. Amplify as in [the proof of (8)](barrier.md#turning-the-lifted-formula-into-a-formula-for-the-outer-function) at polynomial cost in $d$, obtaining (14).
 
@@ -113,3 +115,16 @@ Use the classical generation function on $l$ elements, with $`d=l^3`$ independen
 [Raz and McKenzie, FOCS 1997, §3.1 and Corollary 3.5](https://courses.cs.washington.edu/courses/cse599i/24sp/papers/RazMcKenzie_1999_focs.pdf#page=5) give a monotone binary circuit depth lower bound $`\Omega(l^\epsilon)`$ for some absolute $`\epsilon\gt0`$. A positive formula of $L$ leaves can be balanced to depth $`O(\log(L+1))`$ by splitting off a subtree between one and two thirds of the leaves and using the two constant cofactors of its positive context. Thus the positive formula size is at least $`2^{d^{\Omega(1)}}`$.
 
 For this choice of $H$, (14) gives $`\log_2(RpT)\ge d^{\Omega(1)}`$. With polynomial ports and lifted formula size, naming a choice in a fixed-length binary representation requires a positive power of the original length $`N+d`$ in the worst case. This also covers a bounded binary decision tree inspecting the source to choose among fixed templates. There is no charge for the seed itself. The conclusion does not exclude a transformation using the full circuit descriptions to build new wiring. The sources (15) themselves have small positive DAGs, so this theorem is solely a barrier to lifting with limited branch access.
+
+## The selection cost on the tests themselves
+
+One can vary the number $m$ of address bits from one through $d$, using all $m$ positions in (15) with arbitrary ordered pairs. This gives a comparison in both directions. Write $`L=\mathrm{Formula}_+(H)`$.
+
+* Every menu for this test family with the call cap above satisfies $`\min(2^m,L)\le(2dRpT)^{O(1)}`$.
+* There is such an exact deterministic menu with $`RpT\le d^{O(1)}\min(2^m,L)`$.
+
+Indeed use the same $K$ as before. If $`m\lt K`$, the lower bound already holds by its first alternative. Otherwise run the argument on $K$ addresses, fixing all other signs and letter pairs identically in every string. Terms at those other addresses cannot cause a drop on ordered words. This gives the bound by the second alternative, including the earlier trivial large-$K$ case.
+
+For the upper bound, using the formula for $H$ in (4) gives one template with the identity encoding. Alternatively select by the $m$ signs alone. For address $i$ feed the original data and the constant singleton address to the supplied pair. Keep the $B$ answer at plus and the $A$ answer at minus. This recovers exactly the corresponding term function since the plus test dominates $G$ and the minus test lies below $G$. Conjoin each with its actual address bit and take their OR. The result $f$ is valid even with multiple addresses selected. One redundant NOT on a fresh port $y$ suffices for the required syntax, using $`f\lor(f\land\neg y)`$ and fixing $y$ to zero upon return. This costs $m$ branch calls and $`O(m)`$ additional gates. Copying the charged sources for these calls is polynomial. The cap allows $m$ calls for large $d$.
+
+Consequently for polynomial $p,T$, the selection bits have order $m$ whenever $`m/\log d\to\infty`$ and $`m=O(\log L)`$. This concerns (15) alone. No corresponding upper bound is asserted for all sources at that guard.
