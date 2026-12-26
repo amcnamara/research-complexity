@@ -1,0 +1,42 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-native-scores",
+  "question": "Can the simultaneous prediction condition hold without cyclic order for a system of unrelated matchings in the native restriction?",
+  "family": "NATIVE",
+  "test": "Test the total score after all required small restrictions and quantify fixed losses. Distinguish a bound against particular observations from one against the full criterion, and test what conservation alone gives. Structural nonuniform size only. No cryptanalysis or solver development. Protect through 19:22:18 UTC unless decisive earlier.",
+  "verifies": null,
+  "summary": "Prove total scores for independent random rank matchings and refute their automatic availability from conservation",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-native-prediction",
+    "uses=sim-dec26/sim-native-substitutions"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "locality",
+    "projections"
+  ],
+  "significance": "With high probability unrelated permutations give two-count score ratio O((ln k)/√k). One left block per path fails even with adaptive right observations. Conservation alone permits a positive polynomial-size vector with many pivotal labels and bounded local density, ruling out the full total score condition for every noise rate and the target cutoffs.",
+  "prior": "Extends 484875f2e aggregate and cyclic comparisons. Uses 549e5a48a (12) and (14). Compare Hoory, Linial and Wigderson Lemma 2.5, Kaniewski, Lee and de Wolf Theorem 9 and Kothari, Mori, O’Donnell and Witmer Theorem 5.12. The likelihood estimate concerns all small raw patterns under one distribution on simultaneous successes.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-scores/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-scores/partners.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-scores/one.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-scores/construction.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-scores/patterns.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-scores/scope.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-scores/middle.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-scores/checks.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-scores/Partners.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-scores/Phases.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-scores/scores.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-scores/phases.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-scores/middle.py"
+  ],
+  "published": "2026-12-26T16:56:34Z",
+  "obligation": "native",
+  "premises": "One increasing map with full-cube mass offset plus twice the input weight and arity k per output on P=Θ(k²) bits. One fixed conjunction. Every passing noisy test is charged on the fair cube with dk queries and uk combined support. The matched-OR proof is uniform after arbitrary fixes. The larger obstruction already holds at no fixes, even on half-full hard words. Structural nonuniform size only. Native conversion still assumes small ordinary circuits plus a signed central-band source, charging the positive union, shifts, selector and inversions.",
+  "gap": "The full obstruction uses extra comparisons. Arbitrary deterministic single-OR schedules remain open. The obstruction still has the desired actual deficit, and its exact middle-weight witness admits a three-partite false positive. It cannot refute a bound requiring correctness on every old graph of one weight. Independent review and priority pending."
+}
