@@ -1,0 +1,37 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-surplus-precision",
+  "question": "For the same deletion-minimal three-literal, four-occurrence family on N actual inputs, how small can the uniform additive error to one be at polynomial real support? Test log S(ε) = Θ(log N + min{N,log(1/ε)}) for 0<ε≤1/3, or find a decisive obstruction to this scale. S counts merged nonzero clause-violation refinements with arbitrary literals, both signs, unrestricted degree, coefficients and joint readings of the actual helpers, no extensions. Separate the mass and coefficient-bit costs of any upper construction from the unrestricted support lower. Remain structural.",
+  "family": "SURPLUS",
+  "test": "Check 1c1132198 on the same graph and formula. Freeze prior prediction and a dropped-premise control. Compare uniform sampling of the cheap exact real list against the first failure of the exact support proof under nonzero error. Test a quantitative signed functional after restriction or give a verified obstruction to that step. Preserve fixed-error and exact endpoints separately. No solver development or cryptanalysis. Keep through decision or cutoff.",
+  "verifies": null,
+  "summary": "Determine uniform error versus real support on deletion-minimal four-occurrence triples",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-surplus-minimal",
+    "uses=total-dec25/ge-surplus-short"
+  ],
+  "subjects": [
+    "pigeonhole",
+    "approximate Nullstellensatz",
+    "uniform error",
+    "bounded occurrence",
+    "minimal unsatisfiability",
+    "unrestricted support"
+  ],
+  "significance": "For positive errors up to one third the log minimum support has order log N plus min(N,log(1/epsilon)). Thus inverse-polynomial precision admits polynomial support, every fixed positive error in range costs linear support and zero error costs exponential support. Upper lists simultaneously have linear mass, peak one and O(min(N,log N + log(1/epsilon))) coefficient bits. The lower bound charges support alone.",
+  "prior": "Göös et al. FOCS 2022 IV-A and IV-B give the approximation model, error squaring and a SoPL degree bound. Potechin and Zhang ICALP 2024 section 4 questions 1 and 4, Tripodo v1 Proposition 14, Mikša and Nordström JACM 2024 Definition 4.22 and Theorem 5.8, Braulov, Filmus and Smal v1 Lemma 3.1(a) for exact vanishing, Stanley order reciprocity, Hoeffding 1963 Theorem 2. Priority open for quantitative signed matching weights and the uniform support tradeoff.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-precision/verification.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-precision/precision.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-precision/marginal.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-precision/Marginal.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-precision/sampling.py"
+  ],
+  "published": "2026-12-26T10:35:10Z",
+  "obligation": "surplus",
+  "premises": "Same nonuniform sparse functional graphs, same deletion-minimal triples with exactly four occurrences on N actual inputs. One list approximates one within additive error epsilon at every input. Count distinct merged nonzero refinements of clause violations with arbitrary literals and joint helper tests, real coefficients of both signs and unrestricted degree. No extensions. Price mass, peak and coefficient encoding separately.",
+  "gap": "Author proof awaiting independent review of separated restrictions, private deletion and the alternating comparison classes for the norm in (7). Lean covers three local cancellations and Python covers finite controls and the two samplers. Optimal dependence beyond logarithmic order for decreasing error and efficient deterministic list construction remain open."
+}
