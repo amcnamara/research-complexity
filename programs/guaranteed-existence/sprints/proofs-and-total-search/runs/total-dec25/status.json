@@ -16,8 +16,8 @@
   "cutoff": "2026-12-26T10:20:58Z",
   "review": "2026-12-26T12:20:58Z",
   "status": "accepting",
-  "as_of": "2026-12-26T04:54:59Z",
-  "catalog_revision": 14,
+  "as_of": "2026-12-26T04:55:33Z",
+  "catalog_revision": 15,
   "tickets": [
     {
       "id": "ge-order",
@@ -174,8 +174,19 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T04:43:51Z",
-      "expires_at": "2026-12-26T05:54:36Z",
-      "checkpoint_at": "2026-12-26T04:54:36Z"
+      "expires_at": "2026-12-26T05:55:30Z",
+      "checkpoint_at": "2026-12-26T04:55:30Z"
+    },
+    {
+      "id": "ge-check-four",
+      "question": "For each odd prime p set m=64p and E=(p−1)(2p−1). Use K_{p−1,2p−1} with arbitrary fixed incidence orders and N=3E Boolean variables, one bit per edge and a separate bit s_i for each prefix i at each vertex. At each vertex write x_i for its i-th incident edge bit. Require s_1=x_1 (two implications). For i≥2 require s_i=s_{i−1} OR x_i (two forward implications and the reverse) and forbid s_{i−1}=x_i=1. Require s_degree=1. Alice has N addresses in [m], Bob N Boolean tables of length m, and the corresponding table entries are the variables. Output any one violated clause, with no addresses. Use deterministic zero-error local communication at each vertex v of a finite set V, fixed answer labels, distinguished vertex r and cost log2 |V| plus maximum local worst-case bits. In PPAD and PPADS a directed edge requires mutual successor/predecessor proposals (one of each per vertex). The label at r must work if a sink or non-source, and away from r at every sink and also for PPAD every source. In PPA use mutual undirected proposals of at most two neighbors each, with correctness required when r has degree other than one or another vertex degree other than two. For this same relation, is max(PPA cost,PPADS cost) ≤ log2(11(2E+3p−2)+p)+3(1+ceil(log2 m)) while PPAD cost > p/3?",
+      "family": "CHECK",
+      "test": "Independent structural verification. Test both upper bounds and the universal lower bound with the stated costs and all valid outputs. Record exposure and verdict scope, including encoding. No solver development or cryptanalysis.",
+      "verifies": "ge-lift",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null
     }
   ]
 }
