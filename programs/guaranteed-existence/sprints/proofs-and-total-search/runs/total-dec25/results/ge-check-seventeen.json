@@ -1,0 +1,60 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-check-seventeen",
+  "question": "For each integer n≥2^24 put D=⌊n/(64·4097)⌋, q=⌊D/8⌋. Does there exist one polynomial-time explicit unsatisfiable CNF of width at most eight and at most 320 occurrences per variable with Θ(n² log n) variables and Θ(n² log n) clauses having both of the following properties? Its minimum real and integer Nullstellensatz masses satisfy 2^(q/2) ≤ L_R ≤ L_Z ≤ O(n log n · 2^n). It has an integer proof in twin literals of degree at most eight, O(n² log n) terms, coefficient magnitudes at most 2^(n+1) on clause terms, and O(n³ log n) binary bits including names and formal side terms. Charge input length separately. For either mass minimize the sum of absolute coefficients of one finite list equalling one pointwise on the entire Boolean cube. Each term fixes one clause false and can further fix any formula bits, including all helpers, in either polarity. Drop conflicts and merge equal cubes. No proof extensions, approximation, degree, precision or support cap in the lower bound.",
+  "family": "CHECK",
+  "test": "Freeze exposure and an independently chosen adverse test before disclosure. Check the common input and both prices. Distinguish a verification of the estimates from any claim of novelty.",
+  "verifies": "ge-unary-sparse-cost",
+  "summary": "Verify both mass bounds and the binary proof costs on the switched count chain",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "nullstellensatz",
+    "total-search"
+  ],
+  "significance": "On the switched input, arbitrary tests of intermediate wires preserve an exponential real coefficient lower bound alongside a short binary integer proof. The two bounds apply to the very same clauses. The independent check allows permutation-dependent observations and shared activities.",
+  "prior": "Göös et al. v3 §2.5(3) ask about unary simulation. Braulov, Filmus and Smal v1 p. 3 credit Cavalar et al. for the qualitative separation. Compare Filmus Theorems 3.1–3.2, Filmus and Mossel Theorem 6.1, and Potechin and Zhang ICALP 2024 Proposition 12. Priority for these joint costs remains open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-seventeen/review.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-seventeen/tables.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-seventeen/harmonic.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-seventeen/endpoint.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-seventeen/stress.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-seventeen/Observation.lean"
+  ],
+  "published": "2026-12-26T10:32:27Z",
+  "obligation": "simulation",
+  "premises": "For every n≥2^24 use the same width-eight, occurrence-320 parity CNF with 512 Beneš networks per link and Θ(n² log n) variables and clauses. All helpers are inputs. Exact finite clause refinements on the full cube allow either literal, arbitrary degree, real precision and support, with no proof extensions. For D=floor(n/(64·4097)), q=floor(D/8), one normalized test gives 2^(q/2) ≤ L_R ≤ L_Z. A degree-eight integer list has mass O(n log n · 2^n), Θ(n² log n) terms, maximum clause weight 2^(n+1) and O(n³ log n) bits with twins and names. Indexed input costs Θ(n² log² n) separately.",
+  "gap": "No missing premise found for result (1) and the stated costs at the pin. The general proof is by hand with two Lean estimates and finite stress tests. Prior related reviews disclosed. Priority, digit ceilings and other transformations are outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T09:54:25Z",
+      "test": "Try to break compression from cubic to quadratic times logarithmic by probing helpers that encode a global count, bottleneck or repeated route. Look for a short alternative identity on a small restriction, or a local Hall obstruction if links are sparse. Independently trace a complete unit of imbalance through all intermediate bits, including duplicate names and terminal defects. Derive an absolute bound on mixed-sign cells and wide observations under one normalized test, trying whole pairs, one coordinate per pair, and many tests on a single level. Check n=2^24, rounding transitions and loss constants exactly. Count occurrences by variable type, expand a tiny upper certificate on every assignment, and check degree, merging, twins and bit costs.",
+      "exposure": "Returning CHECK with substantial prior exposure. I reviewed the shrinking chain, mixed and simultaneous width-eight families, the regular three-block construction, the unrestricted lifted and regular real mass arguments, matching and ordering in this run. I know the port calculations, sign completions, parity and helper tests and an earlier finite sign correction. I have seen related ticket titles, literature, sprint and program records on prior assignments. This is not a fresh reviewer. I have not opened the evidence or refreshed those records for this assignment, and have no settled verdict on this specific smaller-size family and constants."
+    },
+    "pin": {
+      "at": "2026-12-26T09:54:50Z",
+      "revision": "ab31d097a0f201e4a3538f630ba4c8fdc12df86e",
+      "files": {
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-sparse-cost/Cost.lean": "c28392fcefa94118cee64b240938f73159b85788c9c5ed9ef18439b005a18c84",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-sparse-cost/Digits.lean": "eca71298013dc4f12082bb879f4d63008660b22d84b7d2ac344b5d121f93f95c",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-sparse-cost/Slice.lean": "c61cef42c0b72af484f8866ec2cfeacb1704fb3f617588de549ac552847361fb",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-sparse-cost/Star.lean": "cef60e0c3cdfdc8b08fac8cbfe76d015578e808ade1f7216d52fb98be241a86b",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-sparse-cost/Transfer.lean": "b32d815e2ee15232bc35933083befb835b4ace90f0d3319c9c7d4d131a639c0f",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-sparse-cost/cost.py": "b7ad374c740e39d625ba1c0242dd864151f02a4dbca814df653591d59c975164",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-sparse-cost/digits.md": "e52def02b22f6b04d3a4145bb07bacb4ffcc705d3121f51594240339809c57e7",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-sparse-cost/digits.py": "7d3935d2f024a6b7da7eec9306fd3b40ceee7c392552f322cdf3280844e16227",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-sparse-cost/result.md": "a646d61f91f82c23a7f1bcbf45751433f693267b4a03d20f38394f2332367e92",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-sparse-cost/slice.md": "7025d166bb97d44834f4dfdfb7261c3c5670a9064b90b78f02fd615349d3e7b6",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-sparse-cost/slice.py": "df5d0b17b95ae7a981fb5601be4b6963daad2dcaf30c86ad0d003b251ab580bd",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-sparse-cost/star.md": "6eccebe9ae4aa42bd368c3fafead14958f2dfec5d0d661ce732748c6b70f5ad1",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-sparse-cost/star.py": "60135a3c95fc55201f331174ff46887dd2b2fa6f77e7a4d5ad56e17e34145420",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-sparse-cost/transfer.md": "aee7b7f82364a5b67033c853e27f89a8ee6ce4a8efd8492708dd7830d98838b9",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-sparse-cost/transfer.py": "5012b3c15b81e751bdd91fb2e73b777cd1982c53a9290914e570e95e4e798b6e",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/results/ge-unary-sparse-cost.json": "fbf06d3af9d84d3dcd0de78359651565077b43762376217001f3ff7c7c5b25f0"
+      }
+    }
+  }
+}
