@@ -1,0 +1,52 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-area",
+  "question": "Take the designated Cslib Frontier degree-at-most-three bipartite matching sequence G_h used for the preceding signed matching review, including its fixed split graph, slot numbering and padding at every side. Each shore has h vertices. On all 3h-bit words F_h is one iff the chosen edges contain a perfect matching. There is one independent slot per neighbor in each left row, simultaneous flags are allowed and unused positions ignored. For all sufficiently large integers b and integers h≥b, t≥1, consider any restriction of the 3h slots by constants and an injective placement of 3bt free variables, one physical slot per variable and no preprocessing. Suppose the single resulting output equals the AND of t copies of F_b on disjoint full 3b-bit words, exactly on every assignment. Is there an absolute C, independent of b,h,t and of the restriction, for which t b min{log₂ b, (log₂ h)/log₂ b} ≤ C h always holds? This is a structural statement about pins, with no restriction on how to realize the matching test and no error.",
+  "family": "CHECK",
+  "test": "Independent review only of the necessary equal-side bound under arbitrary slot pins. Freeze prior exposure and an adverse test before source disclosure. Separate the verdict from upper constructions and signed circuit implications. Structural nonuniform size only. No cryptanalysis or solver development. Checkpoint within 20 minutes.",
+  "verifies": "lb-copy-area",
+  "summary": "Confirm the area bound for equal-side injective matching restrictions",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lower-dec26/lb-copy-matching"
+  ],
+  "subjects": [
+    "Injective matching restrictions",
+    "Disjoint expander minors"
+  ],
+  "significance": "An arbitrary injective restriction forces disjoint expander models after at most one vertex loss per copy. Their total charge yields t b min{log₂ b, (log₂ h)/log₂ b} = O(h), excluding constant density when b grows and log b is little-o of log h. Lean checks the exchange principle and the general geometry was checked by hand.",
+  "prior": "The specified blueprint is from lb-copy-matching. Earlier signed placement supplied a construction. Compare Whitney rigidity as in Wagner (2.2), alternating cycle spaces and the projective free product. The independent check uses a fixed optimum and binary parity to reconstruct the minor obstruction. Priority open. Prior exposure recorded separately.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-area/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-area/Exchange.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-area/controls.py"
+  ],
+  "published": "2026-12-26T13:42:12Z",
+  "obligation": "copies",
+  "premises": "Same fixed Cslib Frontier split graph, numbering, padding and three slots per left row. For all sufficiently large b, h at least b and t positive, use only constants and one distinct slot per variable, no preprocessing. Exact conjunction of t full independent F_b words. No computational restriction. Imports the unit-shear spectral bound 23/24 at 377e003c.",
+  "gap": "Equal-side necessity (7) only at d0844388b76c965fd8654604b007261564e5fed5. On main, pins.md and pins.py differ from the original pin by the separate repeated-variable example added at 7327bb689e9611ea74c2668b9948950bc38f0336. No verdict on that control, repeated variables, the upper construction or other extensions. The original pin is unchanged.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T13:29:28Z",
+      "test": "Try restrictions with no syntactic paths implementing logical rows. Compare two minimal winning assignments via alternating cycles of arbitrarily chosen physical matchings. Test whether constant edges can hide a logical exchange, pool several copies through one region, or pay repeatedly for one vertex as exchanges vary. A lower bound for a specified routing alone would not cover arbitrary injective pins. Check disjointness or congestion on one common witness and try exceptional torus points and short closed walks, including padding and composite sides. Stress h polynomial in b, the transition near log h = (log b)^2, and much larger h.",
+      "exposure": "Returning reviewer of the earlier partition, native, large-block, width, orbit, matching, odd-cut, density, arity, redesign, signed matching and graph DAG claims. In particular I reviewed (8) at the previous signed pin, including the concrete torus, split paths, smaller copies and their placement, and know earlier packing comparisons. I have seen program records, literature and related search results in past assignments. I have not reviewed this precise bound and opened no new state, evidence, history or broader search for this ticket before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T13:30:03Z",
+      "revision": "d0844388b76c965fd8654604b007261564e5fed5",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/Face.lean": "e41258bef6742807b3e57f7922e2d5197d8ecc1bfcf42547f69ea51250260d2c",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/local.md": "5d095477ac921767a6f98bbedffde677f6c2f8a119342cfe9429f7ebd471679d",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/lower.md": "07430ff04ad443587e23e8abb2bb330e8fe2d5a2c60dc2c38f48fd208e1ae3e7",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/pins.md": "cd9065cecf9f4c77e9d4bd332bf0441ce6cea2fb0d93a33a6dc7cbbaf10a57f2",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/pins.py": "2cace6edd025acef32018d26da5a0188a6f55252c6090762370063e5a5f114fe",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/test.md": "a317f6fa0a9f476bfa9794bfb853dcc0e87b9bbb13518246741752302a701bbe",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/towers.md": "33c45e864de71c6c1fa4214b93bc10a705abe33f6247827e01655c9d308b9e55",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/transfer.md": "de3448e152cc5f1b1619f2d353bfe0975af922557e6b8d9bf5feb596be550a61",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/upper.md": "d588161f86231c0d27a88a615c48edb37cb672da566531bb8dbd45abff01ad09"
+      }
+    }
+  }
+}
