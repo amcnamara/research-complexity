@@ -12,6 +12,10 @@ open Finset
 
 variable {I J : Type} [Fintype I] [Fintype J]
 
+/-- Count leaf edges together with consecutive pairs of degree-two vertices. -/
+theorem eligible (s a b pairs : ℕ) (degrees : s = 2*a+2+b)
+    (chains : b ≤ pairs+(2*a+1)) : s ≤ 4*(pairs+a+2) := by omega
+
 theorem capped (K a b : ℕ) :
     min K (a+b) ≤ min K a + min K b := by omega
 
@@ -45,6 +49,7 @@ theorem fourth (p a b : I → ℝ) (h z : ℝ) (w : J → ℝ)
 theorem readout (s : ℝ) :
     2*(1+s)^2 + (1-s^2)^2 + (1-s^4) = 4*(1+s) := by ring
 
+#print axioms eligible
 #print axioms capped
 #print axioms close
 #print axioms localGap
