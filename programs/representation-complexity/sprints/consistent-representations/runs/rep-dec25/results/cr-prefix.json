@@ -1,0 +1,39 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-prefix",
+  "question": "partition. What is the minimum expected additional duration after disclosure with a worst expected blind prefix budget x in the original unknown-parameter two-pool model when tolerance shrinks? Keep the cr-tolerance range, per-input simultaneous union guarantee, partition independent of randomness conditional on input, adaptive stopping and unlimited storage. Decide when partial disclosure saves an order against both endpoint scales, at least on a regime of shrinking tolerance.",
+  "family": "MIX",
+  "test": "Protect from claim to 09:55:58 UTC or decisive evidence. Freeze distinct predictions. Challenge the fixed-error tradeoff in reports/2026-12-26-043558-disclosure.md before extrapolating its two constraints. Test the cap T=n and a shorter cap as epsilon tends to zero. Separate two worst expectations and price screening and normalization against one common prefix. Preserve physical assumptions and structural scope.",
+  "verifies": null,
+  "summary": "Price the duration after disclosure under a separate blind budget at shrinking tolerance",
+  "outcome": "candidate",
+  "links": [
+    "extends=rep-dec25/cr-tolerance",
+    "uses=rep-dec25/cr-early",
+    "uses=rep-dec25/cr-timing",
+    "uses=rep-dec25/cr-late"
+  ],
+  "subjects": [
+    "adaptive pooled measurements",
+    "partition disclosure",
+    "unknown calibration",
+    "unbiased multilevel Monte Carlo"
+  ],
+  "significance": "For x below a small multiple of B=d n^3/(T^2 epsilon^3), the minimum additional duration has order max(L,H^2/(H+x)) with L=Bd/n and H=B T epsilon/n. This also gives the sharp early order. As tolerance vanishes, both stages save an order against their respective endpoints exactly when d=o(T epsilon). Calibrated controls lack this joint gain.",
+  "prior": "Supervisor disclosure report ff7efeac1650a2ff5dcf333f3ad51e184febea98 treats fixed tolerance. cr-timing verifies cr-early at f811b73867047803d167a13f3fec04392fc4fefd for fixed tolerance. cr-late e5bcd2f8108c159c16ca6eefec19f525bdfbf503 gives blind duration. cr-tolerance 99afeba443294d34dc34bfcc07d6c536cbbfe5c1 leaves a uniform early rate gap. Blanchet and Glynn WSC 2015 Theorem 1 and Wang and Wang JMLR 2023 Algorithm 1 give the randomization principle. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-prefix/README.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-prefix/decision.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-prefix/lower.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-prefix/calibration.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-prefix/upper.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-prefix/Check.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-prefix/checks.py"
+  ],
+  "published": "2026-12-26T06:30:48Z",
+  "obligation": "partition",
+  "premises": "The original two fresh counts, unknown damping and efficiency, n^(-1/2) site cap, d=10j with 1<=j<=n/40960, 24 ln n<=T<=n, 0<epsilon<=1/4096. One balanced partition independent of experiment randomness given input, disclosed at a blind stopping time. Feedback, unlimited computation and storage. Separate worst expectations before and after disclosure. Same prefix and one list for all unions with probability at least 2/3 per input and partition.",
+  "gap": "Independent review needed for the saturated inverse chart, unconditional duration of calibration after a hit, clipping repeated hits, and the full-record suffix bound. The pointwise transition within constant factors of B and finite adaptive stage restrictions remain open. Lean verifies four subclaims. No external protocol theorem."
+}
