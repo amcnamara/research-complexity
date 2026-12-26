@@ -1,0 +1,36 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-directions",
+  "question": "Let $H(x,z)$ be a positive DAG with $h$ binary AND or OR gates and $n$ raw bits. Put $W=\\{x:H(x,0)=0,\\ H(x,1)=1\\}$ and identify words with sets. For each $x\\in W$ suppose a minimal pivot $\\tau(x)\\subseteq x$ and a maximal pivot $\\sigma(x)\\supseteq x$ can be chosen with $\\tau(y)\\subseteq\\sigma(x)$ for all comparable $x\\subseteq y$ in $W$. Does some positive vector $T$ on the raw cube of joint binary size polynomial in $n+h$ have zero set $Z(x)$ among its output coordinates satisfying $x\\cap Z(x),x\\cup Z(x)\\in W$ at every pivot? Allow arbitrary choices of witnesses and arbitrary shared DAG redesign with free wires, fan-out and constants. Aim to remove exponential enumeration or give an obstruction surviving all choices.",
+  "family": "ELIMINATION",
+  "test": "Reuse. Start with sn-shared-wire/directions.md (19). The new decision is efficient joint computation given existence. Contrast exponentially many disjoint components with connected sets having many equivalent local choices. Test a family outside the constant-direction condition. Price all outputs jointly. Distinguish any vector lower bound from positive size for the original decision and any actual one-NOT consequence. Protect through 20:30 UTC or decisive handback. Structural work only, no cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Feasible directions can require superpolynomial joint size even on a connected pivotal set.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-shared-wire"
+  ],
+  "subjects": [
+    "monotone interpolation",
+    "shared negation"
+  ],
+  "significance": "A fixed projection of any valid direction vector yields a monotone separator. For one given guard, ten two-coordinate tests already encode the general last-NOT price up to a constant factor and additive constant.",
+  "prior": "The earlier incidence proof gave existence by enumeration. Alon and Boppana (1987), Theorem 3.9 and p. 21, supply the classical clique versus coloring separation. The two-way reduction and the fixed-guard ten-pair equivalence are candidate deductions. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-directions/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-directions/transfer.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-directions/lower.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-directions/pairs.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-directions/guard.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-directions/Transfer.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-directions/Guard.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-directions/check.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-directions/guard.py"
+  ],
+  "published": "2026-12-26T18:17:58Z",
+  "obligation": "reuse",
+  "premises": "Exact positive binary DAGs on the full raw cube with free inputs, constants, wires and unrestricted fan-out. Charge all vector outputs jointly. On pivots both the intersection and union with the zero positions must remain pivotal. The witnesses in (19) exist. A connected example of size $h=O(n\\log n)$ forces $\\exp(\\Omega(n^{1/14}\\log n))$ gates even on fifteen designated coordinate pairs for the two cofactor guards. The separate ten-pair equivalence uses only one actual guard and one total increasing bit.",
+  "gap": "Every compatible guard is constant on the connected hard family. The lower bound for common directions therefore leaves last-NOT deletion open. For a single actual guard a general polynomial bound or superpolynomial obstruction on the ten-pair construction would resolve that comparison."
+}

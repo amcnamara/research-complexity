@@ -16,8 +16,8 @@
   "cutoff": "2026-12-26T22:13:46Z",
   "review": "2026-12-27T00:13:46Z",
   "status": "accepting",
-  "as_of": "2026-12-26T18:15:10Z",
-  "catalog_revision": 20,
+  "as_of": "2026-12-26T18:17:58Z",
+  "catalog_revision": 24,
   "tickets": [
     {
       "id": "sn-pairs",
@@ -209,10 +209,10 @@
       "family": "ELIMINATION",
       "test": "Reuse. Start with sn-shared-wire/directions.md (19). The new decision is efficient joint computation given existence. Contrast exponentially many disjoint components with connected sets having many equivalent local choices. Test a family outside the constant-direction condition. Price all outputs jointly. Distinguish any vector lower bound from positive size for the original decision and any actual one-NOT consequence. Protect through 20:30 UTC or decisive handback. Structural work only, no cryptanalysis or solver development.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-26T17:23:27Z",
-      "expires_at": "2026-12-26T19:06:18Z",
+      "expires_at": null,
       "description": "When one choice of positive wires works on every restriction, must some such choice have polynomial joint gate cost?",
       "checkpoint_at": "2026-12-26T18:06:18Z"
     },
@@ -225,9 +225,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T17:50:39Z",
-      "expires_at": "2026-12-26T19:13:29Z",
+      "expires_at": "2026-12-26T19:15:43Z",
       "description": "Can positive size for a single block be bounded with only linear loss in the inverse success improvement beyond $2/3$ on three copies?",
-      "checkpoint_at": "2026-12-26T18:13:29Z"
+      "checkpoint_at": "2026-12-26T18:15:43Z"
     },
     {
       "id": "sn-check-three",
@@ -238,9 +238,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T17:50:43Z",
-      "expires_at": "2026-12-26T19:11:00Z",
+      "expires_at": "2026-12-26T19:15:51Z",
       "description": "How do worst-input success, support and mean or maximum size compare for one NOT on a three-block OR and zero NOTs on one block?",
-      "checkpoint_at": "2026-12-26T18:11:00Z"
+      "checkpoint_at": "2026-12-26T18:15:51Z"
     },
     {
       "id": "sn-pattern-rank",
@@ -251,9 +251,61 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T17:51:38Z",
-      "expires_at": "2026-12-26T19:13:07Z",
+      "expires_at": "2026-12-26T19:16:43Z",
       "description": "Can every bipartite pattern use polynomially many positive gates for a rank that rises whenever an edge apart from all marked edges is added, within the given NOT budget?",
-      "checkpoint_at": "2026-12-26T18:13:07Z"
+      "checkpoint_at": "2026-12-26T18:16:43Z"
+    },
+    {
+      "id": "sn-read-once",
+      "question": "Use the exact one-output model and default high-cofactor matrices of the sprint, at most one NOT, $B$ charged binary gates and consistent prime choices of width $w$ with at most one missed prime product query. For $N=B+w+1$ take two raw inputs with just one outgoing wire each in the entire source. After identifying them, is there always a one-NOT redesign with polynomial binary size and at most $2^{o(N)}$ all-one rectangles per new default matrix, uniformly? Allow unrestricted new guards, producers and reuse. Seek the actual stability bound or a substantial obstruction to a proposed general construction.",
+      "family": "REDESIGN",
+      "test": "Reuse. Move from the implication in sn-exterior (11) to the stability premise. Test arbitrary reuse below the two single wires including the case with one reaching the guard. Try repairs depending on the full circuit after the tie and preserve one total increasing output. Compare the prior disjoint-pair lift and the marked exterior, with the latter still a candidate. A bound for a subclass should handle an exterior the old local test misses. Protect to 21:30 UTC or decisive handback. Structural only, no solver development or cryptanalysis.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T18:16:07Z",
+      "expires_at": "2026-12-26T19:16:17Z",
+      "description": "Can tying two inputs read once each preserve subexponential rectangle covers after arbitrary one-NOT redesign of a source with at most one missed prime product?",
+      "checkpoint_at": "2026-12-26T18:16:17Z"
+    },
+    {
+      "id": "sn-sandwich",
+      "question": "Use the exact single increasing bit model of sn-sound. Given a one-NOT circuit for $f$ of size $s$, let $A$ be the output with all uses of that NOT replaced by zero, or $f$ if positive. For a positive producer with $b$ binary gates let $J_K$ mean existence of an enabled complete proof from one fixed arbitrary language $K$. Suppose $A\\lor J_K=f$ and all one-hole matrices of $K$ have total all-one rectangle count $R$. Does there always exist a positive DAG $J$ of size polynomial in $1+s+b+R$ satisfying $J\\le J_K$ and $A\\lor J=f$? Charge each physical binary AND, OR or unary NOT once, free wires, constants and reuse. Allow arbitrary suppression on the $A$ region and any redesign of $J$.",
+      "family": "TRANSFER",
+      "test": "Reuse. Try the sandwich test from sn-sound/result.md. No obligation to select proofs, preserve tags, compute the exact enabled bit or keep high-guard entries. The previous selector counterexample can discard optional witnesses. Test hard required minima and comparable supersets. Separate a failure for one supplied language from a claim about all witnesses or the decision. Protect to 21:30 UTC or decisive handback. Structural comparisons only, no solver development or cryptanalysis.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T18:16:11Z",
+      "expires_at": "2026-12-26T19:16:21Z",
+      "description": "Does every sound proof cover yield a small positive circuit that retains all required answers while freely discarding optional ones?",
+      "checkpoint_at": "2026-12-26T18:16:21Z"
+    },
+    {
+      "id": "sn-cells",
+      "question": "In the exact total increasing single-output model write $f=A\\lor(B\\land\\neg G)$ with positive $A\\le B,G$, from a size-$s$ one-NOT DAG. On $S=\\{A=0,B=1\\}$ require every true word to pass some positive mask $P_i$ and every false word to fail some positive mask $Q_j$. On each cell $S\\cap\\{P_i=1,Q_j=0\\}$ use a nonnegative integer threshold $T_{ij}$ on raw bits. Cover every $G=1,T_{ij}=0$ word by containment of a listed high word of $G$ and every $G=0,T_{ij}=1$ word by containment in a listed low word of $G$. Are both mask counts, their joint positive size, total weights and list lengths always bounded by one polynomial in $s+1$? Allow full source inspection, arbitrary sharing and redesign, charging every binary AND, OR and unary NOT once.",
+      "family": "COMPOSITION",
+      "test": "Saving. Advance from the access obstruction to the existence premise in sn-majority (13) and (17) using sn-guard-prior (3). The previous counterexamples have cheap direct rewrites. A new obstruction must specify which freedoms remain and rule out a substantial class permitting internal wires. Compare the disjoint selectors, large-weight guard and support padding. Give the implication for unrestricted majority cost or the first failed premise. Protect to 21:30 UTC or decisive handback. Structural only, no solver development or cryptanalysis.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T18:16:34Z",
+      "expires_at": "2026-12-26T19:16:45Z",
+      "description": "Can the full source description always supply cheap positive masks and corrected threshold tests on the points where the two branches disagree?",
+      "checkpoint_at": "2026-12-26T18:16:45Z"
+    },
+    {
+      "id": "sn-margin-prior",
+      "question": "Support RANDOM on sn-slack. For a total increasing $h$ on $m$ bits write $M=S_0(h)$ and $s=S_1(h)$ for exact minimum size. Compare published amplification or distributional lower bounds to the proposed $\\epsilon M\\le \\mathrm{poly}(m)(s+u+1)$ for an input-independent law of mean cost $u$, one NOT per draw and pointwise success at least $2/3+\\epsilon$ on the OR of three disjoint copies. Which result changes the dependence on $\\epsilon$ under unrestricted positive redesign, or where does the transfer fail? Price the gates and the effect of varying the law.",
+      "family": "SYNTH",
+      "test": "Saving. RANDOM predicted at 17:50:39 that fractional positive agreement controls the margin, rare exact draws fit linear loss and dense weak draws obstruct sampling. At 17:57:56 the owner distinguished observing supplied votes from redesigning the positive circuit. Use those as recorded receiving predictions. Compare exact published hypotheses, margin normalization, support, costs and error against sn-strict-success and earlier calibrated advantage. Test a dropped premise. Return a pinned comparison and obtain the receiving decision via supervisor. Avoid duplicating the local construction or the ongoing CHECK. Protect to 21:30 UTC or decisive handback. Structural only, no solver development or cryptanalysis.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T18:16:51Z",
+      "expires_at": "2026-12-26T19:16:51Z",
+      "description": "Can a published result improve the cost of turning a weak positive advantage into exact positive size when all circuit gates may be redesigned?",
+      "checkpoint_at": "2026-12-26T18:16:51Z"
     }
   ]
 }
