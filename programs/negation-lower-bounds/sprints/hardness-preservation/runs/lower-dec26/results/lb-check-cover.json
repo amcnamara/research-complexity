@@ -1,0 +1,48 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-cover",
+  "question": "All logs are binary. Let n tend through integers, L=log n, ell=log L, m the least prime ≥L²ell³. Fix integer sequences k=Θ(√m) and c=Θ(k/log m) with c log m≤(1/2−γ)k eventually for some fixed 0<γ<1/2. On subsets of the prime field of order m define a witness as an image of {1,…,k} under a polynomial of degree below c over that field, with at least ceil(k/2) distinct values. Let h be the predicate of containing a witness. For each fixed 0<ε<1, at every sufficiently large n and every integer p in [m/32,m/16], consider a nonuniform OR of signed CNFs on the m membership bits. Both signs of each bit may be used. Require acceptance of every p-set X with h(X)=1 and h(X minus {x})=0 for some x in X. Require rejection of every false p-set missing at most one element of some witness. Other values are unconstrained. The CNFs are conjunctions of disjunctions of literals with no additional tests. Is the total number of literal occurrences across the entire OR, counting all repetitions, strictly greater than 2^((1−ε)c log log m) for every such formula?",
+  "family": "CHECK",
+  "test": "Independent statement-only review of the deterministic size assertion. Freeze exposure and an adverse test before disclosure. Keep other regimes and applications separate. Structural nonuniform size only. No cryptanalysis or solver development. Checkpoint within 20 minutes.",
+  "verifies": "lb-host-cover",
+  "summary": "Confirm the signed CNF literal bound on the assigned weight interval",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "signed CNFs",
+    "Harnik-Raz seed"
+  ],
+  "significance": "For every fixed epsilon in (0,1) even the one-missing-point rejection promise forces strictly more than 2^((1-epsilon)c log log m) paid literals at every assigned weight eventually. The switching and exact count estimates were checked by hand. Lean and exhaustive finite controls cover parts of the argument.",
+  "prior": "Kardeş v1 section 3 defines the seed. Cavalar, Kumar and Rossman v2 Lemma 2.5 gives the inclusion bound. Lyu section 5 Lemma 5 uses different background and width hypotheses. The earlier local exchange uses a larger insertion set. See review.md for comparisons, exposure and search limits. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-cover/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-cover/Swaps.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-cover/controls.py"
+  ],
+  "published": "2026-12-26T15:33:54Z",
+  "obligation": "family",
+  "premises": "Prime m and k,c,gamma as assigned. At each integer p in [m/32,m/16] separately, a deterministic OR of signed CNFs sees only raw bits. Count every literal occurrence. One winner has an essential deletion and all its chosen same-weight exchanges are false and miss just one witness point. No external circuit lower bound is used.",
+  "gap": "No gap found for (1) on this interval at the pin. Extending the accepting path argument to inputs other than raw literals or to unrestricted shared circuits needs a separate reduction. Other weights, randomized correctness and free selections have no verdict here.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T15:19:47Z",
+      "test": "Plant a random polynomial image in a uniform completion of weight p and swap out one planted point for an absent point. Try to defeat the boundary promise by a second witness in the punctured set or after the swap, including repeated values and different polynomials with the same image. Stress a signed CNF whose rejecting clauses can blame distinct newly inserted points by negative literals and whose widths vary with the planted sample. Check that any simultaneous covering bound handles such adaptive clauses without conditioning away the useful polynomial marginals. Track total literal cost, fixed-slice losses, both endpoints of p, and the leading constant as epsilon tends to zero with fixed gamma.",
+      "exposure": "Returning CHECK reviewer of earlier partition and K3 work including nested width, arity and signed restrictions, plus matching, geometric pinning, Hall density, expansion and distance tickets. I know the K3 parameter scale, the polynomial-image seed and the general use of restrictions, planted sets, essential bits, slice counting and signed gate costs from prior program work. Prior related exposure is possible in this reused session. No new proof, state, evidence or wider search opened for this assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T15:20:09Z",
+      "revision": "027946218bea41ea295ef06e6b09fa66cc97e091",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-cover/Exchange.lean": "7f040a6fb07dbbc70dc25e47647218247991c6a8c796be19c1fab7b4728489e9",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-cover/Replay.lean": "8597a8bc5a972485f60268f623733c5f6493599b3d587573e0ce3cf595788319",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-cover/choices.md": "2fed0e3605c795bd9bc896d9e996ff5bd42f81bd7ee1fb21b718cf511430a62c",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-cover/cover.md": "985e3363d626aecad88c76472d29b82195077e6176ebbbd23b48dae005396f14",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-cover/exchange.py": "de17a8fe8285eddac098664feaf121e0e1e7bab2cc6be6f75cf6bbddcd59aa21",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-cover/replay.py": "a0daaf51030f2e5ad790bbd535d1cb7d6c12a3970e502ab918245627eaeadd5e",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-cover/switching.md": "086fa2ec6845d9bc37c629c956582f04ff7cde3db7a0dcc4227d2bee1fc724aa"
+      }
+    }
+  }
+}
