@@ -1,0 +1,33 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-unary-slack",
+  "question": "Can an integrality obstruction to small unary mass survive a growing additive degree allowance, on a single CNF admitting both small binary integer and small rational mass identities at the base degree?",
+  "family": "UNARY",
+  "test": "Use ge-unary (687def1de) and compare ge-synth/modular.md (ed26680a2). Its all-real lower bound lacks the cheap rational premise. Test a projection preserving an odd-denominator obstruction against every allowed replacement after extra literals. Record the first cheap integer escape, bit lengths, degrees and all costs. A family or an explicit barrier to this transfer changes the binary decision. No reliance on the unverified separation. Structural only, no cryptanalysis or solver development. Protect to 08:20:58Z or decision. Use RESEARCHER.md math checks.",
+  "verifies": null,
+  "summary": "Locate the first polynomial unary degree at five thirds of the binary and rational degree",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-unary",
+    "uses=total-dec25/ge-synth"
+  ],
+  "subjects": [
+    "Integer Nullstellensatz",
+    "Unary simulation"
+  ],
+  "significance": "Exponential integer mass persists under growing additive degree slack despite cheap rational and binary proofs. At the first polynomial degree, Θ(t/log t) exposed indices need refinements fixing two additional full blocks for every pad value. A local version has bounded occurrence and bounded pathwidth at block length one.",
+  "prior": "Göös et al. v3 §2.5 question 3 and Appendix A Theorem 16. Compare Braulov, Filmus and Smal v1 Definition 2.4 and Lemma 2.5. No reliance on the personal communication cited in their Theorem 4.1. Extends the ge-unary incidence obstruction using two-sign encodings and compares the all-real projection in ge-synth. Priority unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-slack/slack.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-slack/boundary.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-slack/Slack.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-slack/check.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-slack/boundary.py"
+  ],
+  "published": "2026-12-26T05:01:06Z",
+  "obligation": "binary",
+  "premises": "On one CNF with t stages, b=ceil(log2 t) and B=2^b, all twin-literal violation refinements count their full degree. At 3b a binary integer proof uses O(t²B³) coefficient bits and a rational identity has mass Θ(tB³). For every integer replacement of degree 3b+s with 0≤s<2b, three times 2^s times its mass is at least B(2^t−2^(2b−1+s)). The explicit degree 5b escape costs O(tB^5) copies.",
+  "gap": "Polynomial unary mass at 5b leaves unrestricted simulation open. Row distributions, clause assembly and resource accounting need independent review. Lean checks local identities and the scaled growth and sparse recurrence inequalities. Exact Python checks cover finite instances."
+}
