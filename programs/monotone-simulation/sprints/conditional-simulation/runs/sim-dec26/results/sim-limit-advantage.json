@@ -1,0 +1,39 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-limit-advantage",
+  "question": "Assume eventual ordinary polynomial size of native HALF-CLIQUE. For fixed frozen guard depth two and q=floor(log₂ N), can a law of polynomial mean size and pointwise central signed advantage Ω((log₂ N)²/N) be obtained from the single-layer positive circuits?",
+  "family": "LIMIT",
+  "test": "Compare dc9018452 calibration.md and levels.md on the same ordered lengths. Test matching a synthetic count to several groups of density-adapted guard tests at their actual success intervals. Derive the net yes and no advantage including ties and the loss from conditioning on earlier tests, with charged binary costs. Seek a construction matching the transition scale or a precise obstruction to that calibration, distinguishing arbitrary redesign. A fair mixture producing drops alone is already known. Keep the growing-width implication separate. Structural nonuniform circuit size only, no cryptanalysis or solver development. Protect until 16:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Calibrating clipped single layers under depth-two guards and floor(log2 N) NOTs achieves order log^(3/2) N/N under ordinary polynomial HC size. The signed score and equal-weight hiding bound rule out log^2 N/N for this method, even with correlated adaptive tests.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-limit-adaptive",
+    "uses=sim-dec26/sim-limit-shallow"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "adaptive calibration",
+    "signed advantage"
+  ],
+  "significance": "Determines the optimal advantage of calibrating single-layer answers under depth-two guards. It gains a square root of log N over the earlier search and loses a square root relative to the transition count. A separate argument transfers the product bound to both HC labels at equal weight.",
+  "prior": "Cohen, Ganor and Raz 2014 Theorem 13, Limaye et al. v2 Theorem 3, Chen and Flum v1 Lemmas 4.4 and 4.5. The adaptive parent supplies switching and the nested density grid. The new argument separates signed gain from total transitions. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-advantage/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-advantage/groups.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-advantage/Compare.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-advantage/groups.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-advantage/bias.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-advantage/Bias.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-advantage/bias.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-advantage/hidden.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-advantage/Hidden.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-advantage/hidden.py"
+  ],
+  "published": "2026-12-26T13:01:43Z",
+  "obligation": "obstruction",
+  "premises": "Native HC on all large orders. Finite input-independent law, pointwise signed central guarantee, polynomial mean binary size, floor(log2 N) NOTs and depth-two positive frozen tests of polynomial mean total description size. Preselected transcript and ordered clipped layer answers. Lower construction assumes ordinary polynomial HC size. Upper allows provisional raw responses with constant-depth descriptions at fixed weight.",
+  "gap": "An arbitrary redesign may use unrestricted-depth raw predicates or off-layer internal values. A law retaining the order condition must overcome equal-weight hiding for a provisional response. No growing exact width follows at the requested transition scale alone."
+}
