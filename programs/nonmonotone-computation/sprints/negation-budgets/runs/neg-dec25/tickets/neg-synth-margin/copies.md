@@ -29,7 +29,7 @@ For every increasing $g$ on $m$ bits with $`C_q(g)\le m^A`$,
 C_{q'}(g)\ \le\ H m\,(V(N)+1) . \qquad (1)
 ```
 
-Here $`H`$ is an absolute constant. In particular, $b$ can depend on $a,A,c,c'$ but need not depend on a proposed exponent for $V$.
+Here $H$ is an absolute constant. In particular, $b$ can depend on $a,A,c,c'$ but need not depend on a proposed exponent for $V$.
 
 **Copy count.** Put $`p=p_c(N)`$. Eventually $`p\ge F(m)`$ since $`b\ge2`$. Take
 

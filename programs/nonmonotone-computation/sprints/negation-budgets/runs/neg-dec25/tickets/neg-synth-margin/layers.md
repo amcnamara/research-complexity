@@ -72,7 +72,7 @@ Choose the run from the test. Set the guard low and tie enough of the $N-m-1$ fr
 
 **Converse.** Under (M), partition $[1,N]$ into consecutive blocks of thickness $`D_*`$ and a possibly shorter last block. Assign each word the index of its block, starting at zero, assigning zero weight to the first block too. For $f(0)=0$ the score's even cuts are weight thresholds and the odd cuts are precisely the clipped answers on the blocks. The padding argument for (3) gives polynomial positive cost for all cuts. Constant targets are immediate. This rank depends only on the weight, so $`a_j\lt b_j`$ whenever both exist. In particular, even allowing the weight partition to be chosen after seeing the function is equivalent to (M) if it has at most $K$ rank values and polynomial-size cuts.
 
-**What the free-rank question leaves out.** The rank supplied by an arbitrary redesign can change within every weight in $I$. A bound on its range alone gives no count of uncovered weights for that rank. [The example below](#a-minimum-rank-can-reverse-every-middle-layer-at-its-cut-budget) forces such changes even at minimum width for a given cut cost. Ruling out the test at all polynomial costs or proving a general conversion from unrestricted low-rank designs remains open.
+**What the rank count leaves out.** The rank supplied by an arbitrary redesign can change within every weight in $I$. A bound on its range alone gives no count of uncovered weights for that rank. [The example below](#a-minimum-rank-can-reverse-every-middle-layer-at-its-cut-budget) forces such changes even at minimum width for a given cut cost. Ruling out the test at all polynomial costs or proving a general conversion from unrestricted low-rank designs remains open.
 
 ## A minimum rank can reverse every middle layer at its cut budget
 
@@ -115,4 +115,4 @@ Take any $`T\le m^h`$ private copies, for fixed $h$, and a polynomial-size posit
 \frac{TD}{2^{p_c(N)}} = O_{c,h}\left(\frac{(\log m)^2}{m}\right) \longrightarrow 0 .
 ```
 
-Consequently even a hypothetical hard confined bit in this construction already gives a polynomial receiver comfortably within the free-rank budget. [The exact copy transfer](copies.md) can move a lower bound at the margin. It cannot generate one from a claim of positive hardness on a logarithmic interval by this private-copy argument alone.
+Consequently even a hypothetical hard confined bit in this construction already gives a polynomial receiver comfortably within the allowed NOT count. [The exact copy transfer](copies.md) can move a lower bound at the margin. It cannot generate one from a claim of positive hardness on a logarithmic interval by this private-copy argument alone.
