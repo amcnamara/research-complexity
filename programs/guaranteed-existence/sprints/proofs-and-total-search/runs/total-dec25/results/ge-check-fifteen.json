@@ -1,0 +1,53 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-check-fifteen",
+  "question": "On all n by n Boolean matrices with n≥1 and independent cell bits, consider a single finite signed real list summing identically to one pointwise without error or added variables. A term requires an all-one row, an all-zero column, or a two-by-two submatrix with either alternating pattern, and may fix arbitrary further cell literals of either polarity. Merge equal consistent cubes and discard zero coefficients. For the sublist fixing at least one all-one row, is there always a term with at least 2n−1 distinct fixed cells? For every integer m with 1≤m≤n/5, must that sublist have absolute coefficient sum at least (n/(80m))^m and support size at least (n/(5m))^m? Do the same three conclusions hold separately for the sublist fixing at least one all-zero column? No degree, support or precision cap.",
+  "family": "CHECK",
+  "test": "Independently test the unrestricted finite bounds of the alternating rectangle claim only. Freeze prior exposure and a concrete adverse test before opening any proof. Compare arbitrary mixed literal masks, normalization, and the geometric step against a separate derivation. Keep correctness separate from novelty, generalizations and finite verification.",
+  "verifies": "ge-order-rectangles",
+  "summary": "Confirm the square alternating rectangle bounds and degree with an independent projected lattice count",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "nullstellensatz",
+    "ordering"
+  ],
+  "significance": "Each selected sublist separately needs a term of degree at least 2n−1. For every integer 1≤m≤n/5 its support is at least (n/(5m))^m and its absolute real mass at least (n/(80m))^m. The row-constant OR test gives degree. Counting distinct projected lattice vectors recovers (17). Mixed masks agree through side four up to relabelling. A placement with response −2 illustrates why support and absolute mass need separate estimates.",
+  "prior": "Returning reviewer with material exposure recorded before opening this proof. Beniamini and Nisan arXiv 2001.07642v2 Theorem 1 identifies the ordinary matching coefficients. Beniamini CCC 2022 Theorem 2 and Lemma 25 address the dual. These are boundary cases of the mixed differences. Beck and Sanyal §5.3 and Theorem 5.2.3 give the half-open method and lattice reciprocity. Priority unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fifteen/review.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fifteen/geometry.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fifteen/dilate.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fifteen/placement.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fifteen/controls.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fifteen/Cells.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fifteen/Costs.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fifteen/Rows.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-fifteen/Heights.lean"
+  ],
+  "published": "2026-12-26T09:27:45Z",
+  "obligation": "order",
+  "premises": "For each n≥1, one finite signed real list equals one pointwise on the entire square of independent cell bits. Every cube fixes an all-one row, an all-zero column or either alternating rectangle, with arbitrary extra literals. No error, new variables, degree, support or precision cap. Merge consistent cubes, discard zero weights, and charge each selected cube once. The normalized signed block evaluation for each placement is common to the list.",
+  "gap": "No missing implication found in the pinned square bounds (12) or degree. Exchange, projection, volume, geometric partitions, actual sampling probabilities and correspondence to the cube model remain hand proofs. The verdict excludes upper bounds, other shapes, extensions, later revisions and priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T09:03:16Z",
+      "test": "Restrict first to row-constant matrices. The row sublist must compute OR of n free bits even at the all-zero matrix. Compare its top multilinear coefficient with the cost after one full row is fixed. A short signed decision list for OR threatens any mass or support inference from just that restriction. Next try nested rows with a random set of unresolved rows and columns, comparing the OR coefficient with survival of a fixed cube, including many positives on one row, sparse negatives in a shared column, and several complete rows. Try to lift the cheap list or bound individual contributions, tracking loss from conditioning and signs. Derive support separately with no coefficient cap. Test small n, m=1, n=5m, and give the explicit transformation for the column conclusion including overlap with alternating patterns.",
+      "exposure": "Returning CHECK with material prior exposure. I reviewed the ordering control and later tournament bounds, including the leading real mass exponent, plus matching, parity, lifting, and mixed real and integer coefficient problems in this run. I have seen the program and sprint, ticket titles, literature and related restriction and signed-moment arguments, including support versus mass distinctions. I have not refreshed program records or evidence on this assignment. I have no settled verdict for the precise three separate sublist bounds on these matrices. This is not a fresh reviewer."
+    },
+    "pin": {
+      "at": "2026-12-26T09:03:40Z",
+      "revision": "427c3b6714f62c72dacd44e6f152653f9920966c",
+      "files": {
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-rectangles/Matching.lean": "b421309ce4f3f0c909b09fa831e70826a9796d882197085323eb131b7509e83f",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-rectangles/bounds.md": "28e07c6676097429d4c511ddc67eb389391111205f8fc7580d29a1e6f9bed242",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-rectangles/matching.md": "a2bf5b36092f9c7d224fbf33408eb5f8716e51d272dbd638d4b8c02a796c472c",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-rectangles/matching.py": "76808130df603d91db42f355af418650673195b04e638b567bc4792d730c2d62",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-rectangles/words.md": "51cb608bfd61f4aebf3d49cbc7da5e9ec67ffbe3456192a5b088f103189a60fe",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-rectangles/words.py": "59b2c17c8f5474d88ab9ded01177e413d09adcd0fb1f3809cd22337acc6359c2"
+      }
+    }
+  }
+}
