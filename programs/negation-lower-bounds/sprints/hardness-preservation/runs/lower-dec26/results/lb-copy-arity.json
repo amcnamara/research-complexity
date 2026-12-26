@@ -1,0 +1,45 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-copy-arity",
+  "question": "At logarithmic multislice span with unrestricted arity, which superlogarithmic sides through squared-logarithmic side still permit polynomial positive cost for the fixed three-slot matching seed?",
+  "family": "COPY",
+  "test": "Resolve the remaining regime in your matching comparison. Distinguish a true unrestricted-arity lower bound from a restriction on wiring or a loss from gate simulation. Include arbitrary depth, multiplicities and shared DAGs on the full cube. Test whether encoding many flags in a high-arity gate can be made correct across all input weights, including inputs with several flags per row, or identify an obstruction independent of the distinct-signal cap. Track size in the ambient edge length and separate this from a NOT budget for redesigned HC. Work only on structural nonuniform circuit size, no cryptanalysis or solver development. Protected through 15:37:17Z or a decisive return.",
+  "verifies": null,
+  "summary": "Bound unrestricted multislice circuits on every superlogarithmic matching side",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-copy-matching",
+    "uses=lower-dec26/lb-synth-tradeoff",
+    "uses=lower-dec26/lb-copy"
+  ],
+  "subjects": [
+    "multislices",
+    "bipartite perfect matching",
+    "monotone real circuits",
+    "negation budgets"
+  ],
+  "significance": "Candidate exponential size on the same sparse matching seed for span up to a small constant fraction of h, with no distinct-signal cap. Thus at span O(log N) polynomial size is possible exactly for h=O(log N). For superlogarithmic h the order-only recovery threshold is log(N/h)+O(1).",
+  "prior": "The parent and its independent review give (d+1) log(s+h+2) at least a constant times h. Beimel and Nir report a formula bound and peeling. Here the CF host contains a permutation test with two parallel colors. A movable unmatched pigeon, decorrelation, two filters and disjoint density estimates control the gate directly. External estimates and priority limits in verification.md.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/descent.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/ball.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/coupling.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/concentration.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/host.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/certificates.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/transfers.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/verification.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/Slack.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/Gluing.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/ball.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/coupling.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/bounds.py"
+  ],
+  "published": "2026-12-26T12:21:17Z",
+  "obligation": "copies",
+  "premises": "One fixed concrete CF degree-three host sequence as in lb-copy-matching, three flags per row, h per shore, all subsets including multiple flags per row. Positive multislice DAGs of span d with arbitrary finite arity, multiplicity and sharing, charged once per gate. Whole-cube exact or finite pointwise 2/3 mixtures with caps per draw. Uses CF graph and hiding estimates and the ordered removal proof.",
+  "gap": "Candidate hand proof needs independent review of the defect coupling, disjoint certificates and density return. Covers the fixed construction, not every opaque Boolean-hard witness. Order and range do not ensure a cheap joint completion of the adverse transcript. No increase in the ordinary HC or K3 NOT budget."
+}
