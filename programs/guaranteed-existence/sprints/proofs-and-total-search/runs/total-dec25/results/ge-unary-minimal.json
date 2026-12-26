@@ -1,0 +1,41 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-unary-minimal",
+  "question": "Can one make every input clause indispensable while preserving a polynomial binary integer proof and a superpolynomial unary lower bound against every replacement? Can the same minimally unsatisfiable CNF also retain the short Resolution and unary Sherali–Adams proofs?",
+  "family": "UNARY",
+  "test": "A deletion-minimal formula has an assignment violating just each designated clause. A proof using only bare violations must therefore give weight one to every clause, forcing a partition. Characterize what changes with extra literals. The simultaneous formula at 0678f4e96 has disjoint contradictory blocks. Test a guarded construction whose restriction recovers the hard instance and whose private witnesses certify every clause, charging every inconsistency on all inputs. Compare Filmus et al. 2302.06241v2 and 3196cb25c. Prioritize minimality over regularity. A construction, conversion, or obstruction covering a whole approach is useful. Distinct from independent review. Follow RESEARCHER.md. Structural proofs only. No solver development or cryptanalysis. Protected to 10:05:58Z or decision.",
+  "verifies": null,
+  "summary": "Preserve the unrestricted unary obstruction and three short proofs on deletion-minimal CNFs",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-unary-three",
+    "extends=total-dec25/ge-synth-simultaneous",
+    "uses=total-dec25/ge-check-ten"
+  ],
+  "subjects": [
+    "Integer Nullstellensatz",
+    "Unary simulation",
+    "Minimal unsatisfiability"
+  ],
+  "significance": "On a minimal input a bare exact identity forces a partition. Paired walks show a single extra literal can restore an exponential gap against all replacement proofs. A separate tree construction lets every clause remain indispensable even under the optimal occurrence cap for three-literal clauses, while preserving the simultaneous upper bounds.",
+  "prior": "Göös et al. v3 §2.5(3). Filmus et al. v2 Definitions 2.1 and 2.3 on Hitting. Braulov, Filmus and Smal v1 Theorems 3.4 and 4.1 attribute qualitative strictness to Cavalar et al. by personal communication. Berman, Karpinski and Scott §2.1 for the enforcer. Uses the simultaneous width-eight construction 0678f4e96 reviewed at 89ab9a7ee and extends the three-literal transfer d43375177 and four-occurrence argument 3196cb25c. Priority for the extra restrictions unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-minimal/result.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-minimal/guard.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-minimal/Guard.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-minimal/guard.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-minimal/one.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-minimal/Pair.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-minimal/pair.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-minimal/regular.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-minimal/Regular.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-minimal/regular.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-minimal/resolution.py"
+  ],
+  "published": "2026-12-26T07:46:05Z",
+  "obligation": "simulation",
+  "premises": "One identity on all Boolean inputs with twin literals and any violation refinements, no proof extensions. Explicit deletion-minimal families with N=Θ(n³) bits retain 2^Θ(n) minimum integer unit mass at unrestricted degree. At every fixed uniform width K≥15 degree K+1 is optimal and one extra literal suffices with O_K(n⁴) binary bits. A separate exact-three family with every variable occurring four times has degree at most 63, O(n⁴ log n) binary bits, O(n³ log n) unary Sherali–Adams units and O(n³) Resolution steps. All three upper bounds concern each single formula.",
+  "gap": "Independent review of these transfers remains pending. The width-eight review confirms the seed for the two-switch and one-extra constructions only. The exact-three case additionally uses the previous three-literal simultaneous transfer. General private assignments, proof translations, lower-bound projections and costs are hand arguments. Four Python checks and 17 printed Lean dependency checks cover particular cases and local identities. Degree four with the same exact-three and four-occurrence guarantees remains open here."
+}
