@@ -110,14 +110,14 @@ def proof_cuts(x, n, arcs, gates, vals):
     def touched(i):
         if i < N:
             row = 1 << arcs[i][0]
-            return row, row if bit(i) else 0
+            return row, row if bit(i) else 0, 0 if bit(i) else row
         sub = [touched(j) for j in pieces(i)]
-        return tuple(reduce(or_, (v[k] for v in sub), 0) for k in (0, 1))
+        return tuple(reduce(or_, (v[k] for v in sub), 0) for k in (0, 1, 2))
 
     def walk(i, outside):
-        inside, positive = touched(i)
+        inside, positive, _ = touched(i)
         if n <= 3 * (positive & core).bit_count() <= 2 * n:
-            shared = outside & inside
+            shared = (outside & inside) | touched(len(vals) - 1)[2]
             keep = sum(1 << j for j, (r, _) in enumerate(arcs) if shared >> r & 1)
             yield (i, bit(i), shared, x & keep), inside & ~shared
         children = pieces(i)
@@ -219,7 +219,27 @@ def law(n, edges):
     print(f'markings={len(profiles)} largest mean discount={worst}/{denominator}')
 
 
+def clash():
+    """A single complemented test can prevent both incompatible exchanges."""
+    loops = (1, 0) * 4
+    swaps = (0, 1) * 4
+
+    def evaluate(bits):
+        a, b, c, d, e, f, g, h = bits
+        z = not ((b and e) or (c and f))
+        inside = (a and e and z) or (d and f and z)
+        outside = (c and g) or (b and h)
+        return sum(bits) > 4 or (inside and outside)
+
+    for word in product((0, 1), repeat=8):
+        assert evaluate(word) == (sum(word) > 4 or word in (loops, swaps))
+    for mix in ((1, 1, 0, 0, 1, 0, 0, 1), (0, 0, 1, 1, 0, 1, 1, 0)):
+        assert not evaluate(mix)
+    print('one-sided clash: 256 words, both exchanges rejected')
+
+
 if __name__ == '__main__':
+    clash()
     check(2, [(0, 1)])
     check(3, [(0, 1), (1, 2)])
     check(4, [(0, 1), (2, 3)])
