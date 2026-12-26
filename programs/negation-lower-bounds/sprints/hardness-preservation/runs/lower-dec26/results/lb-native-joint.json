@@ -1,0 +1,37 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-native-joint",
+  "question": "At linear density, can the hard specializations near sublinear vertex sets be imposed simultaneously in the same HALF-CLIQUE graph while retaining an exact OR of linearly many exponentially hard outputs?",
+  "family": "NATIVE",
+  "test": "Obligation native. The single-block conclusion in obstruction.md leaves this precise joint step open. Distinguish literal restrictions shared by all occurrences, where disjoint blocks allow direct composition, from fixing individual physical edges so every remaining occurrence meets its designated small set. Account for the other blocks' newly fixed ones, guards, alphabet of surviving bits and all mixed successes. Seek a structural normal form for this class of projections or a counterexample retaining actual hardness under the stated premise, not a better constant for the star. Keep the ceiling and original edge count. Structural nonuniform size only, no cryptanalysis or solver development. Protect through 14:52:17 UTC or decisive proof or counterexample. Checkpoint within 20 min.",
+  "verifies": null,
+  "summary": "Bound the cost of joint physical specialization in native half-clique",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-native-density",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "native",
+    "copies"
+  ],
+  "significance": "Consistent literal restrictions compose. A hard matching family with one exceptional physical read per isolated clique needs Omega(v^2) additional incident fixes for linearly many hard OR outputs, even after repartition. A matching repair keeps every bit essential. Preserving even two prescribed individual functions instead forces linear dispersed matchings.",
+  "prior": "Extends lb-native-density equation (4) and its essential bridge example. Compare Bioch section 5 on minimal true vectors, Bodlaender, Jansen and Kratsch Theorem 7 on selectors, Walsh–Hadamard distance and the Cslib Frontier degree-three seed. Priority of the joint obstruction is open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-joint/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-joint/literal.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-joint/construction.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-joint/cost.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-joint/alphabet.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-joint/Conflict.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-joint/Supports.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-joint/joint.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-joint/alphabet.py"
+  ],
+  "published": "2026-12-26T11:37:51Z",
+  "obligation": "native",
+  "premises": "Positive physical projections at n=binom(v,2) and k=ceil(v/2) for every large v. Original exact OR of d=Theta(v) independent sparse matching tests with at most two reads per essential bit. Use the audited degree-three exponential monotone lower bound at each large side. Fix individual variable edges to constants, keeping the original constant graph and surviving label identities. All tests use the full cube. Cost counts binary AND/OR gates with free constants, wires, arbitrary sharing and redesign.",
+  "gap": "This excludes imposing the isolated physical specializations or repairing them by subquadratic incident fixes. The example does admit a quadratic repair with different hard outputs. Whether every such projection admits a joint hard OR under arbitrary additional bank fixes and changed outputs remains open. Independent review of the productive-owner and mixed-input arguments is pending. No near-log budget improvement or K3 transfer."
+}

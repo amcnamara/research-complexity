@@ -49,13 +49,11 @@ section Groups
 variable {B L G : Type}
 
 structure Table (B L : Type) where
-  owner : L → B
   sees : B → L → Prop
   required : B → L → Prop
   wins : B → (L → Prop) → Prop
   necessary : ∀ b X, wins b X → ∀ u, required b u → X u
   enough : ∀ b X Y, wins b X → (∀ u, sees b u → X u → Y u) → wins b Y
-  foreign : ∀ c u, sees c u → owner u ≠ c → required (owner u) u
 
 variable (t : Table B L)
 
@@ -79,9 +77,11 @@ theorem fromOr (color : L → G) (f : G → (L → Prop) → Prop)
   exact ⟨fun hx => ⟨hx,hu⟩, And.left⟩
 
 /-- A background of arbitrary fixed ones is already included in t.
-The helper is seen only by its owner a and the intended recipient b. -/
+The helper is seen only by its owner a and the intended recipient b.
+Only the true labels in X have the stated visibility property. The two
+bank reads of a different mandatory label can be pinned asymmetrically. -/
 theorem twoOwners (color : L → G) (a b : B) (u r s : L) (X : L → Prop)
-    (privateX : ∀ v, X v → t.owner v = b)
+    (privateX : ∀ c v, c ≠ b → X v → t.sees c v → t.required b v)
     (safe : ¬ accepts t (t.required b))
     (usesR : t.required b r) (different : color r ≠ color u)
     (usesS : t.required a s) (missing : ¬add X u s)
@@ -109,10 +109,7 @@ theorem twoOwners (color : L → G) (a b : B) (u r s : L) (X : L → Prop)
   refine ⟨c,t.enough c _ _ hc ?_⟩
   intro v read hv
   rcases hv.1 with h | h
-  · have own := privateX v h
-    have req := t.foreign c v read (fun eq => cb (eq.symm.trans own))
-    rw [own] at req
-    exact req
+  · exact privateX c v cb h read
   · subst v
     exact False.elim ((audience c read).elim ca cb)
 end Groups
