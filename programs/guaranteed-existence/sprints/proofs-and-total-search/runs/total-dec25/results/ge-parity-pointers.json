@@ -1,0 +1,35 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-parity-pointers",
+  "question": "On ge-parity’s fixed normal relation, does the row-observation obstruction survive when the budget applies separately to each predecessor or successor pointer, with an edge retained only on mutual agreement?",
+  "family": "PARITY",
+  "test": "Preserve the same input and fixed tag at each endpoint including extra sources. Charge each pointer its own tag residual and q additional rows. Test whether seeing a different tag’s residual for consistency can be eliminated or bounded, starting at zero extra rows. Specify the distinguished source access and graph size. Compare Göös et al. v3 §3.2 and Lemma 4. A genuine failure of the signed transfer identifying the missing observation is useful. Structural proof only, no solver development or cryptanalysis. Protect to 08:20:58Z or decision. Use RESEARCHER.md math checks.",
+  "verifies": null,
+  "summary": "Prove linear row bounds for mutual pointers and exhibit the cost of checking a different tag",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-parity"
+  ],
+  "subjects": [
+    "Directed endpoints",
+    "Parity certificates"
+  ],
+  "significance": "At least one paid row is necessary from two sites onward and t ≤ 4q + 5. Half the rows rounded up suffice, refuting transfer of the earlier t minus one threshold. A zero-row component needs every row to reconstruct status locally. Lean verifies the pointer bounds given the stated assumptions.",
+  "prior": "Göös et al. v3, §3.2 and Lemma 4 use signed flow with a common query alphabet. The parent ge-parity bounds imbalance observations. Here one edge sees two different residuals and requires a new signed test. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-pointers/README.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-pointers/proof.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-pointers/Pointers.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-pointers/Agreement.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-pointers/Zero.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-pointers/Split.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-pointers/verify.sh",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-pointers/check.py"
+  ],
+  "published": "2026-12-26T04:59:30Z",
+  "obligation": "parity",
+  "premises": "Binary zero-diagonal normal relation on t sites. Each successor and predecessor sees its own fixed tag residual and q adaptive block rows. Mutual agreement, distinguished proper source on the same budget, fixed tag returned at every other sink or source, exact deterministic correctness. Arbitrary finite graph size and nonuniform tables.",
+  "gap": "The bound is linear with constants between one quarter and one half asymptotically. The upper construction uses exponential label count and table size. No conversion for input-dependent decoding, common raw bit-query complexity or unrestricted PPAD follows."
+}
