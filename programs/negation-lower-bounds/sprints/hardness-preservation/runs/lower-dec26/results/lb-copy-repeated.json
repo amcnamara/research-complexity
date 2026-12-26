@@ -1,0 +1,44 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-copy-repeated",
+  "question": "Does the necessary area loss tb min{log₂ b,(log₂ h)/log₂ b}=O(h) for exact simultaneous AND restrictions on the designated matching sequence survive when every smaller input flag can occupy up to two physical slots?",
+  "family": "COPY",
+  "test": "Copies obligation. At d27e2651e3d7db751f03dacee85a8d8081a2fddd the three-edge subdivision loses a variable on the minimum face. Test positive wire projections with arbitrary constants, repetitions across a linear fraction of names in each seed and full simultaneous flag cubes. First allow a cost-one lift of every logical matching without a duplicate use on that lift, but multiple available occurrences per name. Then test unavoidable double uses. A necessity theorem or asymptotic escape for dense repeated names would decide if that barrier depends on injectivity. Separate a failed face lemma from a genuine packing. I am covering sparse repeated names via deleting damaged grid points, no need to duplicate that calculation. Keep all pinned parent files intact, support the live review on its original revision. No changes to prior signed verdict. Structural nonuniform circuit size only. No cryptanalysis or solver development. Protected through 17:42:17 UTC or a decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Bound the area required for matching projections with repeated input flags",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-copy-area",
+    "uses=lower-dec26/lb-check-area",
+    "uses=lower-dec26/lb-copy-matching"
+  ],
+  "subjects": [
+    "bipartite perfect matching",
+    "monotone projections",
+    "expander minors",
+    "modular flows"
+  ],
+  "significance": "The necessary inequality tb min(log b,log h/log b) = O(h) survives two occurrences per flag, including dense repetitions and unavoidable double uses. The argument extends to any fixed cap. Even unrestricted repetition fails to sustain constant density for growing b with log b = o(log h).",
+  "prior": "CHECK fcb3ba7cc covered injective necessity at d0844388b only. Grochow Lemma 3.1 treats formal polynomials. The Natarajan count and Tutte lifting theorem are standard. Here local disjunctions, simultaneous thinning and a small list of physical witnesses force common incidence rank despite mixed matchings. Priority unresolved.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/switches.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/clean.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/thinning.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/rank.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/assembly.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/bounded.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/comparison.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/verification.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/Deficit.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/Averages.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/switches.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/lifts.py"
+  ],
+  "published": "2026-12-26T14:24:44Z",
+  "obligation": "copies",
+  "premises": "The same designated three-slot bipartite matching sequence throughout. One physical host, arbitrary pins and positive wires from t whole independent smaller words. Each name may occur on up to two physical slots. Require exact AND on all simultaneous flags. The proof allows forced double use, mixed witnesses and unrestricted shared pins. It uses the 23/24 unit-shear estimate and the earlier local partition with boundedly many clones solely for counting. No circuit hardness premise.",
+  "gap": "Independent review remains necessary for the all-matchings thinning, bounded list and modular rank steps and the assembly across tests. No quantitative rate of the same form for growing multiplicity is established. The method does not cover general positive preprocessing, approximation or collective lower bounds. Prior signed and ordinary HC and K3 budgets are unchanged."
+}
