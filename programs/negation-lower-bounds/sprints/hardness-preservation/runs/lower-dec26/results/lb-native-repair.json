@@ -1,0 +1,42 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-native-repair",
+  "question": "Can arbitrary extra physical pins and changed independent outputs always recover a linear number of exponentially hard blocks whose remaining edge occurrences each meet a sublinear vertex set, or can a repeated-label HALF-CLIQUE projection prevent every such repair?",
+  "family": "NATIVE",
+  "test": "At v vertices keep k=ceil(v/2), positive projections, the original constants and live labels, and the same hard-OR density and gate conventions of lb-native-joint. Permit arbitrary constants on any variable edges, including incident ones, and arbitrary repartition of surviving labels. Test the minterm-component criterion against this flexibility. Distinguish an obstruction for specified selector sets from one robust to choosing the small sets after the repair. A useful first control is whether the previous all-ones second-bank repair can be defeated without leaving an easy way to select a different set of hard outputs. Aim for a class-level decision. Structural nonuniform size only, no cryptanalysis or solver development. Protected through 15:37:17Z or a decisive return.",
+  "verifies": null,
+  "summary": "Bound essential label loss and give a conditional obstruction to arbitrary half-clique repair",
+  "outcome": "conditional",
+  "links": [
+    "extends=lower-dec26/lb-native-joint",
+    "uses=lower-dec26/lb-native-density",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "native",
+    "copies"
+  ],
+  "significance": "Small trace families allow simultaneous repair. At multiplicity two, arbitrary regrouping and adaptive covers can require loss of quadratically many essential labels. Under an ordinary exponential circuit size gap over linear existential size, even unlimited additional pins fail to recover a linear number of covered hard OR outputs.",
+  "prior": "Extends the physical cost and minterm criterion in lb-native-joint and the isolated witness estimate in lb-native-density. Uses the degree-three matching audit for the loss example and Spielman Theorem 19 for addresses. Compared Sauer and Cavalar, Kumar and Rossman Theorem 2.19. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-repair/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-repair/intervals.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-repair/Intervals.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-repair/thinning.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-repair/access.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-repair/access_test.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-repair/loss.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-repair/color.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-repair/criterion.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-repair/Conflict.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-repair/controls.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-repair/comparison.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-repair/checks.py"
+  ],
+  "published": "2026-12-26T12:51:46Z",
+  "obligation": "native",
+  "premises": "Positive exact OR on the full cube of ceil(v/2)-CLIQUE, all binom(v,2) coordinates counted. Any independent pins with original constants and labels preserved, new disjoint outputs and covers allowed. Monotone binary gate count in arbitrary DAGs. The loss example uses sparse matching hardness. The full obstruction requires a separated hard seed, supplied conditionally by an exponential ordinary size gap over linear existential verification.",
+  "gap": "No unconditional hardness proof for a linear verifier with the stated one-missing-flag isolation outside an easy region. Multiple completions can defeat witness colors. The trace theorem does not cover all heavily borrowed positions. Unrestricted repair remains open."
+}
