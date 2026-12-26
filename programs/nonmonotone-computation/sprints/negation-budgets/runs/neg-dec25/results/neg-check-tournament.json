@@ -1,0 +1,59 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-check-tournament",
+  "question": "Let n vertices carry all orientations of the complete graph with one independent bit per unordered pair. Valid answers are a vertex beating all others or an oriented directed triangle. Count binary AND and OR and every unary NOT, including literal NOTs, once per gate with free sharing and arbitrary depth. There are exact deterministic selectors with Θ(n²) gates for an injective binary answer and Θ(n³) gates for one bit per answer with exactly one true. The latter map also has a Θ(n⁵) unfolded formula implementation. An exact static list has finitely many arbitrary real coefficients on cubes fixing a valid answer and any additional comparison literals. Their weighted indicators sum to one on every tournament, with no auxiliaries, no promise, no error and no obligation to reproduce the selector's particular answer. After merging duplicates write T for nonzero support, M for absolute coefficient sum and L=log₂ n. Every such list has log₂ T ≥ L²/4−O(L^(3/2)) and log₂ M ≥ L²/4−10L^(3/2)log₂ L for sufficiently large n. Hence even a guarantee min(T,M) ≤ BK for K gates of any of the three displayed implementations requires log₂ B ≥ (1/4−o(1))L².",
+  "family": "CHECK",
+  "test": "Use --obligation reuse. Independently review exactly the assigned comparison and the matching of hypotheses. Separate imported estimates, circuit and support arguments, including degree, premise scope and DAG reuse. No outside extensions or priority audit. Structural only. No cryptanalysis or solver development. Protect until 10:10:58Z unless settled or blocked.",
+  "verifies": "neg-share-proof",
+  "summary": "Confirm the tournament selector costs and the exact signed list obstruction",
+  "outcome": "confirmed",
+  "links": [
+    "uses=total-dec25/ge-check-seven"
+  ],
+  "subjects": [
+    "Tournament selection",
+    "Exact signed subcube identities",
+    "Circuit sharing"
+  ],
+  "significance": "Both lower bounds hold for every exact list, so even a guarantee on the cheaper of support and absolute mass costs a factor with log2 at least (1/4-o(1)) L^2 for all three implementations. Paying for every unfolded occurrence leaves the leading obstruction unchanged.",
+  "prior": "The reviewed input is total-dec25/ge-check-seven. The earlier restriction argument at 2f928da38e59c1289fb452411836b2be567077dc uses a different row threshold. Here the survival estimate uses the pinned block size, one row of slack and separate factors for the four placements of a matched pair. Prior exposure disclosed. No priority audit.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-tournament/review.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-tournament/Choice.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-tournament/Signed.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-tournament/Matching.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-tournament/gates.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-tournament/lists.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-tournament/check.py"
+  ],
+  "published": "2026-12-26T09:10:36Z",
+  "obligation": "reuse",
+  "premises": "On all tournaments on n labels, one independent bit per unordered pair, select a winner or one oriented directed triangle deterministically and exactly. Binary AND and OR, every unary NOT including input complements charged, unrestricted depth and fan-out, free wires and constants. The same selector uses Theta(n^2) gates for an injective binary answer, Theta(n^3) for one-hot answers, and Theta(n^5) after unfolding the displayed one-hot DAG. Require a finite real sum of cubes fixing any valid answer plus any extra comparison literals to equal one pointwise. No auxiliary inputs, degree or coefficient caps, promises, error or obligation to match the circuit choice. With L=log2 n and duplicates merged, log2 support is at least L^2/4-O(L^(3/2)) and log2 absolute mass at least L^2/4-10 L^(3/2) log2 L for sufficiently large n. Uses the reviewed ordering mass estimate and the fixed-block cancellation law at 499b4c7c01a23efe920cc08283def77f3d4a9c78.",
+  "gap": "No failed implication in scope. The construction and consistency of the imported signed laws and the full column cap include hand proofs. Local Lean checks the selector, deletion, signed evaluation and the support price under the stated hypotheses. Physical gate counts, restriction semantics and exterior-order swaps include hand deductions. The formula count is for this unfolding. The one-output decision obligation remains open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T08:47:55Z",
+      "test": "I will try to defeat the static bounds by cancelling winner stars against triangle cubes with redundant literals, first on small tournaments and then under a restriction leaving a smaller tournament. I will test whether a signed linear functional obtained from a random linear order on partially exposed comparisons can annihilate triangle cubes and attenuate every winner cube, and whether large coefficient cancellations can defeat the support estimate independently of the mass estimate. Track both exponents and the loss at rounding. Independently build a selector using a maximum-outdegree or elimination witness, check multiple triangles, both orientations and no-winner inputs, and price literal inversions, binary encoding, one-hot decoding and the actual unfolding including any repeated fan-out. Test the last min inequality with each charge.",
+      "exposure": "I have reviewed fourteen earlier tickets in this run and seen surrounding reports, allocation titles and a reference to a conditional proof-table transfer. I know circuit sharing and formula accounting, signed sums, restrictions and general proof-complexity ideas. I do not recall a full proof of these tournament estimates. Prior context may include related observations, so this is a statement-first test in a continuing session."
+    },
+    "pin": {
+      "at": "2026-12-26T08:49:06Z",
+      "revision": "3767d3bd71a56ef941ee8c1496e8b82d7b61fbb5",
+      "files": {
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/Restriction.lean": "d4a7a9d284d9c4f97b291e7af2d5b8ed39896ead3a20a3d79e81a36556339702",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/Tensor.lean": "11f3d813046f70692e0435bdbdaf5299a8ff1aa1133b232a9afe956343379218",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/checks.md": "4004f7e5fe30d9a8a6ab9d9a56544aee6041cf901db055449412a4c8131df783",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/choices.md": "00ae7803f8406119fa799d56f08cafd2295f8733b4b5a20b0805f6f231444f67",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/gates.md": "baef87fa83cf5dd6099b2d4960b8d958b96d2e4fd85f7fb174ab8cd213648921",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/priority.md": "69dec1bf93b641fd0c117d9c86c15792cbc9a3c18501720ec9b6796bd93a83e7",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/priority.py": "907fdea6310566b665c9ac0e74b3763ec9ddfc7766d06e318e03ba0a18997f65",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/replay.py": "aec23789c0d68092ce76c54b8daf81b9ef54d4f3e528a47937c31d97429ecafa",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/selector.md": "134cd03ccc894a1033b03e011aa18e3d3517a974fe031f52944020a5af035b24",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/transfer.md": "a89e872c7a0182bf14965085b398d3ff0fb993ede74779b7337b8e19624b6e7a",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/results/neg-share-proof.json": "f2f609dc8b36b160bfc4d76796c89216c35c9047718f1628908c5770a8378190"
+      }
+    }
+  }
+}
