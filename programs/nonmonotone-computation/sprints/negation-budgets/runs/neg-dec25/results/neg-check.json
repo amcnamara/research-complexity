@@ -1,0 +1,42 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-check",
+  "question": "For $1\\le D\\le n$, a polynomial-size monotone simulator on the $D$ middle layers starting at weight $2n$ for every monotone function on $4n$ bits with unrestricted circuit size $(4n)^A$ implies polynomial-size circuits using at most $\\lceil\\log_2\\lceil n/D\\rceil\\rceil$ NOTs for the corresponding functions on $n$ bits of size at most $n^A$. The size exponent must be fixed for each $A$. If a monotone family on $3r$ bits has polynomial unrestricted size and monotone size exponential in $r$ at all large lengths of this form, a universal guarantee for every $A$ requires $D=O(\\log n)$. Circuits are exact nonuniform Boolean DAGs with binary AND and OR, constants, unrestricted depth and fan-out, one output and every NOT charged. The guarantee is uniform over all targets for each fixed exponent and each length, with D allowed to depend on n. The corresponding n-bit targets are monotone.",
+  "family": "CHECK",
+  "test": "Independently determine the scope of the stated implication. Freeze exposure and first test before any disclosure. Claim covers only the historical statement, with a review at 08:20:58Z or on earlier resolution.",
+  "verifies": "neg-band",
+  "summary": "Confirm the historical middle-band translation and its conditional width bound",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "middle",
+    "saving"
+  ],
+  "significance": "Independent threshold construction verifies the historical translation at the exact NOT budget. A growing width would yield unbounded additive savings. The ceiling is conditional on the stated family.",
+  "prior": "Kardeş v1, Lemma 5.1 and Theorem 5.2 use fixed-width simulation and joint inversion. Fathi, Zenodo 25582128 p. 240 asks about logarithmic middle layers. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check/review.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check/Selector.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check/replay.py"
+  ],
+  "published": "2026-12-26T04:32:10Z",
+  "obligation": "middle",
+  "premises": "Exact nonuniform single-output DAGs with binary AND and OR, constants, free sharing and every NOT counted. For each A one exponent B and a single monotone simulator per eligible 4n-bit target on all D consecutive layers from 2n. K = ceil(n/D) copies of one padded template cost K(4n)^B plus O(n^3) gates and at most ceil(log2 K) NOTs. The logarithmic ceiling assumes a polynomial ordinary, exponentially monotone-hard family on 3r inputs at every sufficiently large r.",
+  "gap": "No growing-width simulator or hard family is established here. The historical implication leaves open one fixed polynomial bound across a diverging band, even below logarithmic width. No verdict on new BAND work.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T04:22:31Z",
+      "test": "Try to force one extra NOT: n+1 weights versus ceil(n/D) blocks, especially n/D a power of two, D=n, and a short last block. Treat off-band outputs as adversarial subject to monotonicity. Independently derive and test a block lookup using positive thresholds plus a shared code of complemented block bits, checking for any wrong block that leaks a 1 and charging every gate. For necessity, try to kill NOTs one at a time by fixing a smallest certificate on the remaining cube and count genuinely free variables. Test sparse bad lengths and rounding by fitting a 3r-bit hard restriction at each such n with the same polynomial exponent. A failure of that fit or of the endpoint/selection argument would require a repair or narrower statement.",
+      "exposure": "Only the supplied assignment, repository instructions, GOAL, researcher skill and workflow, and the blind show/claim statement. No prior exposure to the parent evidence or program records. General familiarity with monotonicity, weight thresholds, inversion complexity and restrictions."
+    },
+    "pin": {
+      "at": "2026-12-26T04:22:47Z",
+      "revision": "0973310e48aeda02d2b3d6c5df159930118f523f",
+      "files": {
+        "metrics/2026-12-25-circuits/central-bands.md": "2d9f024ae9996a361822891e0c5d09423d1b4c6fb4849c46b111665ac14f9cea"
+      }
+    }
+  }
+}
