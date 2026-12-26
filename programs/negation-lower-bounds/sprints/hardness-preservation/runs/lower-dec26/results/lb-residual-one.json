@@ -1,0 +1,43 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-residual-one",
+  "question": "After cutting the first two NOTs, can one positive call on changed data keep more than the independent-branch guarantee in the original K3 gate budget, or can a different cheap prefix obstruct that whole method?",
+  "family": "RESIDUAL",
+  "test": "Obligation residual. Your movement upper bounds duplicate the remaining NOTs. Allow arbitrary consistent changes to all data by positive preprocessing, but a single invocation and no extra NOT. Test whether a face with D−1+Ω(D) bottom seeds in the OR can be recovered with the true q−2 suffix count and polynomial gate overhead. In particular check whether the graph coordinates omitted by the adverse score can carry extra seeds using the published native projection, preserving the fixed ceiling, edge count and all pins. Separate a counterexample for this specific score from a result for every cheap prefix. Test a prefix which counts the graph as well. Keep all models structural nonuniform, no cryptanalysis or solver development. Protect through 14:52:17 UTC or decisive proof or counterexample. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Recover extra K3 seeds in one suffix call and bound positive corrections for a tree-dependent prefix",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-residual",
+    "uses=lower-dec26/lb-native",
+    "uses=lower-dec26/lb-native-density",
+    "uses=lower-dec26/lb-check-native",
+    "uses=lower-dec26/lb-copy",
+    "uses=sim-dec26/sim-root-restrictions"
+  ],
+  "subjects": [
+    "negation elimination",
+    "K3",
+    "monotone projections"
+  ],
+  "significance": "One legal query recovers D+floor(D/8192) bottom seeds for the old score. Aggregate tree counts allow arbitrary graph edges. A tree-dependent prefix limits whole-word placements to D+o(D) on infinitely many lengths even with arbitrary AND or OR edge labels. Every positively corrected single-bit response for the seed must see every coordinate.",
+  "prior": "Kardeş v1 §3, Cruz via Thompson Lemma 5, Sheshadri v2 Lemma 18, CKR §§2.3–2.7 and Bollobás set pairs. Extend the movement test using the native selector and one shared existential seed verifier. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-one/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-one/graph.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-one/ordered.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-one/essential.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-one/tree.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-one/pooling.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-one/checks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-one/Ascend.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-one/Charge.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-one/check.py"
+  ],
+  "published": "2026-12-26T11:30:59Z",
+  "obligation": "residual",
+  "premises": "Fixed K3 and one OR face, polynomial positive decoder with a single consistent query to the suffix after two dependent NOTs. Upper constructions keep q−2 and add at most two binary gates. Obstruction uses a legal wrapper costing eight binary gates and no NOTs. Its strongest graph bound assumes whole words in the trees.",
+  "gap": "General positive maps may mix words inside each seed and use high-support functions beyond one conjunction or disjunction per graph edge. The isolated tree charge and the low-density change argument need new proofs there. The recovered OR has no new HC input for iteration."
+}
