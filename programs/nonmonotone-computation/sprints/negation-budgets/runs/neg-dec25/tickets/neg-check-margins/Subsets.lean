@@ -66,6 +66,26 @@ theorem count (q h w : ℕ) (hq : 0 < q) (hw : q*w ≤ h) :
     _ ≤ 2^h * (2^h * (2*q)^(q*h-w)) := by gcongr
     _ = 2^(2*h) * (2*q)^(q*h-w) := by rw [two_mul h, pow_add, mul_assoc]
 
+/-- Apply the same count to b bands of width d on b*d - 1 bits,
+    including the unit-width case of the pinned family. -/
+theorem pinned (b d : ℕ) (hb : 0 < b) :
+    (∑ i ∈ range (d+1), (b*d-1).choose i) ≤ (4*b)^d := by
+  have hd : d ≤ b*d := Nat.le_mul_of_pos_left d hb
+  have x : 0 < 2*b := by omega
+  have enlarged : (∑ i ∈ range (d+1), (b*d-1).choose i) ≤
+      ∑ i ∈ range (d+1), (b*d).choose i :=
+    sum_le_sum fun i _ => Nat.choose_le_choose i (Nat.sub_le _ _)
+  refine enlarged.trans ?_
+  apply Nat.le_of_mul_le_mul_right _ (Nat.pow_pos (n := b*d-d) x)
+  calc
+    _ ≤ (1+2*b)^(b*d) := weighted _ _ _ hd x
+    _ = ((1+2*b)^b)^d := pow_mul _ _ _
+    _ ≤ (2*(2*b)^b)^d := Nat.pow_le_pow_left (power b hb) d
+    _ = (4*b)^d * (2*b)^(b*d-d) := by
+      rw [mul_pow, ← pow_mul, show 4*b = 2*(2*b) by ring, mul_pow 2 (2*b) d,
+        mul_assoc, ← pow_add, Nat.add_sub_of_le hd]
+
+#print axioms pinned
 #print axioms power
 #print axioms weighted
 #print axioms count
