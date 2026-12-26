@@ -32,7 +32,7 @@ This derivation prices the fixed intervals explicitly. Substitution of $`c=c(n)\
 
 ## An integer lower comparison in edge bits
 
-For $`N\ge2`$ set $`r(N)=\lfloor\log N\rfloor`$ and $`h(N)=r(N)-\lfloor\log r(N)\rfloor`$. Use [Artsemyeu, `halfClique_negations`](https://github.com/cslib-community/cslib-frontier/blob/377e003c2f0a2316cacab66131eab604dc40ad76/CslibFrontier/Computability/Circuit/Boolean/HalfCliqueMatching.lean#L201-L221). For each fixed natural $E$ there is a constant $`D_E`$ such that eventually, at **every** vertex count with $N$ edge bits, the NOT cap $q$ must satisfy
+For $`N\ge2`$ set $`r(N)=\lfloor\log N\rfloor`$ and $`h(N)=r(N)-\lfloor\log r(N)\rfloor`$. Use [Artsemyeu, `halfClique_negations`](https://github.com/cslib-community/cslib-frontier/blob/377e003c2f0a2316cacab66131eab604dc40ad76/CslibFrontier/Computability/Circuit/Boolean/HalfCliqueMatching.lean#L221-L232). For each fixed natural $E$ there is a constant $`D_E`$ such that eventually, at **every** vertex count with $N$ edge bits, the NOT cap $q$ must satisfy
 
 ```math
 q\ge h(N)-D_E.
