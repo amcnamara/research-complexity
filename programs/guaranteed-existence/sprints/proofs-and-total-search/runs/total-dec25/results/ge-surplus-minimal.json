@@ -1,0 +1,41 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-surplus-minimal",
+  "question": "Can a deletion-minimal unsatisfiable CNF of bounded occurrence and width three on N actual inputs have polynomial real mass and 2^Ω(N) minimum unrestricted real support at once? Prefer exact triples. Use one identity for one on all inputs, clause-violation refinements of either polarity, no extensions, error or degree cap. Pay all helper bits. Distinguish the integer consequence and the role of nonuniformity. A structural obstruction to retaining the gap under minimalization is useful.",
+  "family": "SURPLUS",
+  "test": "Start from the sparse comparison or another family. Exhibit a private witness per clause, account separately for survival of the support test and transport of the real vector under deletion. Test how the cheapest omitted-clause repair handles malformed assignments. Avoid solver development.",
+  "verifies": null,
+  "summary": "Obtain linear real mass and exponential unrestricted support on deletion-minimal triples of occurrence four",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-surplus-short",
+    "uses=total-dec25/ge-unary-minimal",
+    "uses=total-dec25/ge-synth-attribution"
+  ],
+  "subjects": [
+    "pigeonhole",
+    "minimal unsatisfiability",
+    "bounded occurrence",
+    "unrestricted support",
+    "integer mass",
+    "nullstellensatz"
+  ],
+  "significance": "Deletion-minimal triples with four occurrences per input attain optimal linear real mass with merged peak one while every real support and every integer mass is exponential in actual input count. A separate sparse-board calculation repairs any single omitted source at constant mass but needs exponential support even for that indicator.",
+  "prior": "Potechin and Zhang ICALP 2024 section 4 questions 1 and 4. Tripodo Proposition 14. Mikša and Nordström JACM 2024 Theorems 2.3 and 5.8 and Braulov, Filmus and Smal v1 Lemma 3.1(a). Berman, Karpinski and Scott section 2.1. Earlier project switches, splitting, sign representatives and sparse support imply polynomial mass on minimal triples. Priority open for the linear transfer, unit peak and deletion costs.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-minimal/verification.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-minimal/minimal.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-minimal/minimal.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-minimal/Chain.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-minimal/peak.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-minimal/repair.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-minimal/repair.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-minimal/Repair.lean"
+  ],
+  "published": "2026-12-26T09:56:55Z",
+  "obligation": "surplus",
+  "premises": "Nonuniform expanding sparse functional board on twice as many rows as holes. All variables including switches, chain positions and padding are independently supplied and counted. One signed list of arbitrary literal refinements of clause violations must equal one on the full Boolean cube. Charge absolute mass, merged support, degree and coefficient bits separately. No symmetry, error, degree cap or proof extensions. Support lower bound holds over every field.",
+  "gap": "Candidate hand arguments pending independent review of the private witnesses, common first-failure partition, signed projection and residual graph test. Ten Lean declarations cover local algebra and arithmetic. Efficient deterministic choice of expanders, real price of literal minimal cores and a binary-to-unary simulation remain unresolved here."
+}
