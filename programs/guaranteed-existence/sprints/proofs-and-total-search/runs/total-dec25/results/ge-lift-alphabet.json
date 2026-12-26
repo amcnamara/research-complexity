@@ -1,0 +1,36 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-lift-alphabet",
+  "question": "Can an exact same-relation PPA and PPADS versus PPAD communication gap persist with fixed Index alphabet or a linear-size lifted input, eliminating the growing address cost?",
+  "family": "LIFT",
+  "test": "Benchmark the full Index prefix family against the rank loss in ge-lift (1). Test either a small-alphabet restriction or a sparse family with a verified degree premise and compatible endpoint labels. Prove a new input-length regime or a precise obstruction to that transfer. Preserve all outputs and worst-case cost. Distinguish from checking the existing proof. Protected through 08:20:58Z or decision. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Give a fixed-alphabet matching relation with logarithmic PPA and PPADS communication and linear PPAD communication",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-lift"
+  ],
+  "subjects": [
+    "communication",
+    "nullstellensatz",
+    "total-search"
+  ],
+  "significance": "A connected odd matching instance with a deficient independent set gives tight communication costs on a linear-size input. The dense scalar rank estimate has a transition near six times the prime even at the true degree.",
+  "prior": "GKRS ITCS 2019 Remark 9 and Definitions 15–17, de Rezende et al. arXiv:2001.02144v1 Theorem A.8, Hubáček–Khaniki–Thapen ITCS 2024 Theorems 18 and 32, Mikša–Nordström JACM 2024 Theorem 5.8, Austrin–Risse TheoretiCS 2022 Appendix A. The query separation and lifting regime have antecedents. Priority open for the graph and precise bounds.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-alphabet/handoff.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-alphabet/protocols.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-alphabet/sparse.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-alphabet/alphabet.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-alphabet/comparison.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-alphabet/checks.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-alphabet/protocols.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-alphabet/Pullback.lean"
+  ],
+  "published": "2026-12-26T05:22:57Z",
+  "obligation": "lift",
+  "premises": "GKRS Definitions 15–17 with public nonuniform graphs, exact worst-case communication and all failed prefix clauses on one logical word. Use full Index at 2^66 addresses or 66 binary Index reads per logical parity. Mikša–Nordström Theorem 5.8, the product witness on the sparse graph and the parent rank inequality give the lower bound over F3.",
+  "gap": "Independent review of the graph, support pullback and communication protocols remains open. The true cost on the dense fixed-alphabet family and on the unchanged sparse clauses with plain binary Index is unresolved. The sparse family loses eventual ease over each fixed field."
+}
