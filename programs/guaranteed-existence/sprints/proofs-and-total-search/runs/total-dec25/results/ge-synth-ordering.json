@@ -1,0 +1,51 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-synth-ordering",
+  "question": "For the reviewed ordering mass bounds, what is already in primary sources and what remains unresolved claim by claim? Distinguish unrestricted real lower mass, integer degree and support upper costs, leading asymptotics and projected graph variants from known degree and size results on other encodings.",
+  "family": "SYNTH",
+  "test": "Follow the earliest versions and later citations of Potechin and Zhang section 4 question 2. Compare exact conventions and prior quantitative statements with the reviewed ordering texts at 3ea46ef2d1480e6d754ac92f6c79df35fd3e2c9f and 56464b631f16faf61c752bee85b0ce4d15356ea7. Track missing primary evidence, whether costs transfer, and any earlier match without inferring novelty from silence. No CHECK credit. Structural only. No cryptanalysis or solver development. Protected to decision or cutoff.",
+  "verifies": null,
+  "summary": "Trace the ordering coefficient estimates to the published question and separate the graph and degree comparisons.",
+  "outcome": "candidate",
+  "links": [
+    "uses=total-dec25/ge-check-thirteen",
+    "uses=total-dec25/ge-check-two",
+    "extends=total-dec25/ge-primal",
+    "uses=total-dec25/ge-order-local",
+    "uses=total-dec25/ge-primal-intervals",
+    "uses=total-dec25/ge-primal-sharing",
+    "uses=total-dec25/ge-primal-integral",
+    "uses=total-dec25/ge-order-rectangles"
+  ],
+  "subjects": [
+    "ordering",
+    "nullstellensatz",
+    "proof-complexity"
+  ],
+  "significance": "The reviewed estimates answer both directions of the published ordering question. The additional signed construction has log2 mass and support (L²−L)/2+O(1) for L=log2 n at degree at most 2n. At six labels a 52-unit partition reaches the reported real minimum at the least possible optimal degree eight.",
+  "prior": "Potechin and Zhang v1 (2022) Sections 4 and 6 and ICALP (2024) Section 4 Q2 and Appendix C already give a positive degree-n list of mass 2^n−n. Zhang MS Sections 5.1 and 5.2 give the six-label dual and the exact symmetrized triangle portion of the unit partition. No earlier primary match for the two general estimates located in the incomplete search. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-ordering/decision.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-ordering/graphs.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-ordering/sources.tsv",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-ordering/pairs.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-ordering/pairs.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-ordering/Pairs.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-ordering/formal.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-ordering/formal.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-ordering/six.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-ordering/six.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-ordering/blocks.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-ordering/chunks.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-ordering/Blocks.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-ordering/complete.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-ordering/complete.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-ordering/orbits.py"
+  ],
+  "published": "2026-12-26T09:29:26Z",
+  "obligation": "order",
+  "premises": "One fixed exact signed list on the full tournament cube, one comparison bit per unordered pair and both literal polarities. Count every occurrence after merging, including its violation in the degree. Real absolute mass is unrestricted in degree and support. Integer units, formal side multiples, independent directed inputs and edge-only graph projections have separate charges.",
+  "gap": "The two existing reviews settle the leading mass exponent. Priority, the optimal subleading term and the leading support constant remain open. Independently test the sequential count at degree at most 2n, the six-label saturation table, formal costs and the directed degree shift. A negative linear term at degree n would require another argument."
+}
