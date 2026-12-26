@@ -1,0 +1,23 @@
+# Width and number of squares after tree redesign
+
+RANK · `cr-width` · 26 December 2026 UTC · [robust obligation](../../../../../../OBLIGATIONS.md)
+
+**Decision.** At fixed whole-word TV below one, both sources below require exponentially many terms at every fixed width. For these same sources a subexponential list suffices even exactly as soon as the allowed width tends to infinity. How fast the label cost falls with width depends on the source. The sharper quantitative claims below are candidates.
+
+Use a globally normalized sum of $M$ squared moduli of scalar complex amplitudes on $N$ binary leaves. Give each term its own tree of maximum degree three with arbitrary order, phases and entries. Charge maximum edge dimension $W$. The topology of a term stays fixed across observations. There are no internal discarded indices on the target side.
+
+| Source and evidence | Lower bound | Constructive control |
+|---|---|---|
+| [Scheduled nonnegative two-state train](scheduled.md) · `2565a3529107fca11be5826d8d7c819d60a803e0` | An explicit positive rate in (7) multiplies $N$ in the lower bound on $`\log M`$, up to an additive constant at fixed error. Even $`M\le\exp(N^{1-\eta})`$ for fixed $`0\lt\eta\lt1`$ requires $`W\log(2W)=\Omega(\log\log\log N)`$. | At fixed positive error $`\log M\le CN e^{-c W^2}`$. One chronological amplitude of width $`O(\sqrt{\log(2N)})`$ suffices. The general two-state compiler gives squared-logarithmic width and additional bit guarantees. |
+| [One scheduled constant real local purification](purification.md) · `548454e95ed7c739433969a462b05383568405b3` | With the same list budget $`W\ge\exp(\Omega_\eta((\log N)^{1/6}))`$. At polylogarithmic width $`\log M=N^{1-o(1)}`$. The quantitative input is the earlier checked rotation block in its terminal-vector span form. | Exact chronological lists satisfy $`\log M\le CN\exp(-c\log^{6/7}(2W))`$ using a tape for selected slots and point masses for the tail. Constants can be large. |
+
+Here $c,C$ denote positive constants specific to the bound. The local purification discards flags inside the source. The lower bound excludes uniformly bounded nonnegative source widths by comparison with the earlier nonnegative-cut bound. Neither source is the stationary chronological example. These results concern representation costs. They leave optimal growth rates, general polynomial simulation and literature priority open.
+
+## What has been checked
+
+* **Independent confirmation.** [Amplification (1)](amplification.md) at `b3668b1cb35d9da71248c3bd95af031a2cac651c` upgrades the square-root repetition exponent to linear under the two stated tests. [CHECK](../cr-amplify/review.md) at `cb0cde52ac49f258a5e3d82db2fc85009f388d48` confirmed that implication alone. The [matching control](../cr-amplify/controls.md) explains why a topology chosen after seeing a control would change the answer.
+* **Applications awaiting independent review.** In [the purification test](purification.md#why-a-rooted-competitor-loses) the main issue is preserving every nested rotation segment while keeping the terminal leg. Disjoint slot hulls alone fail. The branch-vertex bound supplies the extra condition. In [the two-state test](scheduled.md#a-quantitative-substitute-for-compactness) the positive polynomial minimum supplies a very small uniform gap. Its size is a limitation of this proof.
+* **Prediction received.** [The reserved alternating-product case](receiver.md) at `615d90896bead67ad36221eeeba9ce1c1e8aa025` passes [VALUE's frozen tag rule](../cr-joint/train.md#the-prediction-for-a-second-investigation). Two real outputs have joint width two on a block tree, whereas one real output requires linear exact width in the block length even on a redesigned tree. At four sites one real width-two term also fails TV $`1/20000`$ uniformly in the number of blocks. Long blocks admit a one-real-output approximation. Omitting multi-site excursions gives a false prediction. This is one receiving test within sequential laws.
+* **Coverage.** [Lean](ForestCut.lean) checks the half-cut coloring lemma with trust zero under 4.19.0. The [forest](forest.py), [slot](slots.py), [scheduled](scheduled.py) and [receiving](receiver.py) controls run with `python3.13 -B` and NumPy. The notes state the finite cases, imported results, comparison sources and remaining hand proofs.
+
+**Next decision.** Prioritize independent checking of the rotation application at growing width, particularly the branch estimate with the output included and the use of the earlier analytic span hypothesis. A sharper rate would require an improved block gap or a cheaper simulation at the same width and whole-law error. No new ticket or review is assumed.
