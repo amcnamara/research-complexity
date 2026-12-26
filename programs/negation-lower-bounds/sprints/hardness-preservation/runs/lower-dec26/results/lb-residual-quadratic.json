@@ -1,0 +1,44 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-residual-quadratic",
+  "question": "For residual keep the fixed K3 seed $h$ on $m$ positions, the fixed full subtree with $B=2^\\ell$ bottom words, high and low words and the score of lb-residual-triples/result.md at 164066a6f4476ae4c0beee22177d8315e4620adf. Each high position can now be a constant or any threshold $[\\sum_i a_i x_i+\\sum_{i\\lt j}b_{ij}x_ix_j\\ge u]$ using its own nonnegative real coefficients and arbitrary real threshold. Low words may be arbitrary positive outputs. Require a single joint nonuniform positive binary AND and OR circuit of at most $n^A$ gates for fixed $A$ to supply all words, charging each physical gate once with arbitrary sharing, depth, free constants, fan-out and wires. Can the root compute $h$ everywhere with its score constant on every loser at arbitrarily large lengths?",
+  "family": "RESIDUAL",
+  "test": "Decide whether the vertex comparison and the induced-set comparison survive within one threshold. Allow a few very heavy pairs and an arbitrarily long tail of small vertex and pair weights. The count estimate in the parent already fails for one heavy term. A useful obstruction must go beyond repeating that failure. Keep order of the final Boolean answers separate from order of all supplied bits. Return a proof, construction or sharp partial barrier. Checkpoint on claim and within 20 minutes. Aim for a decisive return or handback by 23:45 UTC. Structural nonuniform size only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Nonnegative quadratic thresholds on high words rule out a fixed exact K3 subtree with constant losing score",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-residual-triples",
+    "extends=lower-dec26/lb-residual-weighted",
+    "uses=lower-dec26/lb-residual-induced",
+    "uses=lower-dec26/lb-residual-thresholds",
+    "uses=lower-dec26/lb-residual-full",
+    "uses=lower-dec26/lb-residual-local"
+  ],
+  "subjects": [
+    "K3",
+    "nonnegative polynomial thresholds",
+    "fractional matching",
+    "negation elimination"
+  ],
+  "significance": "A fractional matching with scaled edge requests bounds vertex degrees in one part and covers the rest with few vertices. This yields one answer comparison for a fixed number of increasing readers of at most $m-\\sigma k$ nonnegative polynomial thresholds each, up to any fixed degree. Two heavy pairs and an essential tail violate the separate prefix and simple count hypotheses.",
+  "prior": "Kardeş v1 gives the seed. Stevens and de Zeeuw v4 Theorem 4 gives the grid bound. We use private rows, affine embedding, positive transfer and witness coloring. CHECK separately covered subset, independent-order and simple graph answer comparisons. None of those verdicts covers the new split, mixed comparison or physical application. Independent review and priority remain open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-quadratic/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-quadratic/comparison.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-quadratic/deletion.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-quadratic/split.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-quadratic/checks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-quadratic/Cap.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-quadratic/Levels.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-quadratic/Common.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-quadratic/replay.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-quadratic/audit.py"
+  ],
+  "published": "2026-12-26T23:40:38Z",
+  "obligation": "residual",
+  "premises": "Every sufficiently large fixed-seed K3 length, fixed $B=2^\\ell$ bottom and $B-1$ fresh words on a single raw word. High positions are constants or thresholds combining nonnegative real singleton and pair weights. Low positions are unrestricted positive outputs. Count each physical AND or OR once in one nonuniform positive binary DAG of size at most $n^A$ with fixed $A$, unlimited depth, sharing and redesign, free constants, wires and fan-out. Constant losing score gives one minimal winner and one maximal loser at base score with all actual high answers ordered.",
+  "gap": "The proof requires nonnegative monomial weights, a fixed degree bound and a fixed subtree. Boolean monotonicity alone gives no residual score inequality under cancellation in (15). No general recurrence for arbitrary positive supplies or larger negation lower bound follows."
+}
