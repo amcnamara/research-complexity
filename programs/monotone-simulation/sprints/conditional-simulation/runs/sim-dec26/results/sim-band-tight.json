@@ -1,0 +1,46 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-band-tight",
+  "question": "At zero padding slack, do full-width mixed graph blocks from one signed K3 window necessarily miss occupied runs, or can all of them saturate the original ordered list at a fixed polynomial price?",
+  "family": "BAND",
+  "test": "Begin with ff6f9aaa5 equations (11)–(15). Test simultaneous saturation on full blocks with different pinned fillings, distinguishing actual occupied keys from a positive redesign. Check a weight transcript and deliberately redundant gates, then impose only motivated extra conditions if needed. Seek an improvement in the leading tiling charge or a sharp method obstruction. Keep the smaller native interval and all original graph edges separate and state ordinary size and every extra premise. Structural nonuniform size only, no solver development or cryptanalysis. Protect to 17:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Show exact simultaneous saturation of mixed graph blocks at zero slack",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-band-faces",
+    "extends=sim-dec26/sim-band-local",
+    "uses=sim-dec26/sim-check-runs",
+    "uses=sim-dec26/sim-check-splice",
+    "uses=sim-dec26/sim-band-profile"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "negation complexity"
+  ],
+  "significance": "One source can occupy both labels at every rank on every full mixed block of both standard layouts. Every join drops, so J full blocks actually cost JM before the remainder. Even any attainable polynomial M can be preserved by a polynomial redesign. Fixed trimming alone also cannot guarantee a discount.",
+  "prior": "Kardeş v1 Lemma 5.1, Theorems 3.2 and 5.2, Fathi v1 Lemmas 7 and 29 and Theorem 52, parent tiling (11)-(15) at ff6f9aaa5, the earlier redundant projection, reviewed rank readout, and single-read at 391e00304. Adds simultaneous mixed-block saturation at a supplied M, endpoint programming, graph guards and trimming limits. Hand proofs with partial Lean and finite checks. Independent review and priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-tight/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-tight/weight.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-tight/Weight.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-tight/weight.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-tight/endpoints.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-tight/Endpoints.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-tight/endpoints.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-tight/palette.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-tight/Palette.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-tight/palette.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-tight/trim.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-tight/Trim.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-tight/trim.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-tight/menus.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-tight/menus.py"
+  ],
+  "published": "2026-12-26T13:49:57Z",
+  "obligation": "partition",
+  "premises": "Fixed Kardeş v1 K3 with epsilon one, exact nonuniform signed window on all inputs of d middle-third weights. Count attained NOT-input and answer keys only. Eventual ordinary size suffices for fixed cell width. Preservation of a supplied polynomial M uses fixed qualified layouts with enough native vertices for p disjoint switches. Positive end bands are extra for growing trims. Shared assembly price uses the stated fixed wires and pin prefixes.",
+  "gap": "No conclusion that every source saturates. No growing saving from ordinary size, no necessity under arbitrary positive redesign, and no promise to keep the exact old gate cap. A favorable choice of representation or a charged simplification after restriction would require another argument."
+}
