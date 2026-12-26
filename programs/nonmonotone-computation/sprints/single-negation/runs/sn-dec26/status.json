@@ -16,8 +16,8 @@
   "cutoff": "2026-12-26T22:13:46Z",
   "review": "2026-12-27T00:13:46Z",
   "status": "accepting",
-  "as_of": "2026-12-26T18:25:59Z",
-  "catalog_revision": 25,
+  "as_of": "2026-12-26T18:27:34Z",
+  "catalog_revision": 26,
   "tickets": [
     {
       "id": "sn-pairs",
@@ -238,8 +238,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-26T17:50:43Z",
       "expires_at": null,
-      "description": "How do worst-input success, support and mean or maximum size compare for one NOT on a three-block OR and zero NOTs on one block?",
-      "checkpoint_at": "2026-12-26T18:15:51Z"
+      "description": "How do worst-input success, support and mean or maximum size compare for one NOT on a three-block OR and zero NOTs on one block?"
     },
     {
       "id": "sn-pattern-rank",
@@ -247,10 +246,10 @@
       "family": "SEPARATION",
       "test": "Extract. Replace the matching enumeration in sn-four-corners/patterns.md (7)–(8) on growing patterns. Test the full rank freedom including unused words, not only the particular maximum matching rank. Control with disjoint edges and a pattern having many crosses. Check the paid term for both lists of cuts and whether hard mark sets can occur on actual ballots. Compare the literature on monotone separation under positive substitutions. Charge physical binary AND, OR and unary NOT gates, free constants and reuse. Structural comparisons only, no solver development or cryptanalysis. Protect to 21:00 UTC or decisive handback.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-26T17:51:38Z",
-      "expires_at": "2026-12-26T19:16:43Z",
+      "expires_at": null,
       "description": "Can every bipartite pattern use polynomially many positive gates for a rank that rises whenever an edge apart from all marked edges is added, within the given NOT budget?",
       "checkpoint_at": "2026-12-26T18:16:43Z"
     },
@@ -263,9 +262,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T18:16:07Z",
-      "expires_at": "2026-12-26T19:24:06Z",
+      "expires_at": "2026-12-26T19:26:57Z",
       "description": "Can tying two inputs read once each preserve subexponential rectangle covers after arbitrary one-NOT redesign of a source with at most one missed prime product?",
-      "checkpoint_at": "2026-12-26T18:24:06Z"
+      "checkpoint_at": "2026-12-26T18:26:57Z"
     },
     {
       "id": "sn-sandwich",
@@ -302,9 +301,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T18:16:51Z",
-      "expires_at": "2026-12-26T19:21:17Z",
+      "expires_at": "2026-12-26T19:26:52Z",
       "description": "Can a published result improve the cost of turning a weak positive advantage into exact positive size when all circuit gates may be redesigned?",
-      "checkpoint_at": "2026-12-26T18:21:17Z"
+      "checkpoint_at": "2026-12-26T18:26:52Z"
     },
     {
       "id": "sn-bipartite",
@@ -318,6 +317,18 @@
       "expires_at": "2026-12-26T19:25:34Z",
       "description": "Does a bipartite pattern of free coordinate pairs always admit cheap common positive signals for the actual guard of one increasing bit?",
       "checkpoint_at": "2026-12-26T18:25:34Z"
+    },
+    {
+      "id": "sn-check-one-pair",
+      "question": "A binary AND/OR circuit with $B$ binary gates and at most one unary NOT computes one increasing bit exactly on all raw inputs. Write the NOT as $\\neg G$, using a dummy zero guard if no NOT is needed. Inputs, constants, wires, fan-out and depth are unrestricted and free. Form the positive output circuit by replacing the NOT output everywhere by one. An unfolded proof chooses one tagged child of each OR and both ordered children of each AND, ending at input bits or one. Zero has no proof. Accept a complete proof when $G$ vanishes on the indicator vector of the raw labels in that proof. At each physical gate or leaf form a Boolean matrix of subproofs versus complete contexts with one hole there. All other occurrences may be filled independently. An entry is one if the filled proof is accepted. Deduplicate rows and columns as sets of one positions. A nonempty row or column is prime if it is not a union of strictly smaller ones of the same kind. Choose rows or columns once per gate for all consumers. The number of distinct primes of the chosen kind must be at most $w$, with $w\\ge1$. Row gates require row children. At an AND using columns with both children using columns, count one miss for each prime parent column whose accepted pairs are not a union of products of prime child columns. Let $N=B+w+1$. Compare the following universal statements over all such sources admitting choices with at most one miss in total. (A) Their answer has positive size bounded by one fixed polynomial in $N$. (B) For every pair of distinct raw input bits each with just one outgoing wire in the entire source, replace both bits by one fresh input. The resulting answer has some exact redesign on the new inputs with at most one NOT and binary size bounded by one fixed polynomial in $N$. Each of the default one-hole matrices of this redesign has its ones covered by at most $2^{g(N)}$ all-one rectangles for a common $g(N)=o(N)$. Allow a new guard, producer, arbitrary reuse and separate covers with arbitrary sides per matrix. Are (A) and (B) equivalent? Neither assertion is assumed.",
+      "family": "CHECK",
+      "test": "Reuse. Check only the universal implication in both directions after freezing prior exposure and method. Separate proof scope, formal coverage and decision implications. Structural only. No cryptanalysis or solver development. Protect until review or decisive handback.",
+      "verifies": "sn-exterior",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Does stability under one identification of two single-use inputs with subexponential default covers characterize polynomial positive size with one missed product?"
     }
   ]
 }

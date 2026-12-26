@@ -1,0 +1,52 @@
+# Some patterns force an expensive threshold in every rank
+
+**SEPARATION · [Extract](../../../../../../OBLIGATIONS.md) · candidate.** No uniform polynomial in the edge count $t$ suffices. On a family of bounded-degree bipartite patterns, a fixed threshold of **every** admissible rank computes bipartite perfect matching after substituting constants and uncomplemented input bits. The same substitution and threshold work even if the rank is chosen nonuniformly after the pattern is known. One cut alone requires $`2^{t^{1/6-o(1)}}`$ positive gates by [Cavalar et al., Theorem 1](https://arxiv.org/pdf/2507.16105v2#page=1). The separate [degree-three matching theorem](https://github.com/cslib-community/cslib-frontier/blob/377e003c2f0a2316cacab66131eab604dc40ad76/CslibFrontier/Computability/Circuit/Monotone/MatchingExponential/LowerBound.lean#L82-L107) gives the tight worst-case order $`2^{\Theta(t)}`$.
+
+The same patterns give a one-deletion separation for circuits whose only inputs are the three **attainable summaries** of a fixed ballot. On **all raw inputs** that ballot has a linear positive circuit. The unrestricted adjacent question stays open.
+
+## Why all ranks face the same cut
+
+Let $r$ be the induced matching number, $`q=\lceil\log_2(r+1)\rceil`$ and $`M=2^q-1`$. An increasing integer rank on marked edges lies in $`[0,M]`$ and must rise on adding any edge apart from all marks. Two edges are apart when disjoint and neither cross is present in the original pattern.
+
+[The proof](forcing.md) embeds any two sets with short Boolean verifiers and no yes word below a no word. Two compatible systems of local assignments cannot both be complete. For the yes side, the marks contain a large induced matching. For the no side, one can **still add** a large induced matching apart from every mark. These certify opposite answers at the same threshold by the rank cap. A coloring argument accounts for all the cross edges created by the construction. The final pattern has linear size in the verifier descriptions for constant copy count.
+
+For matching, use a permutation witness versus a small vertex cover. The dense theorem alone rules out a polynomial bound. The sparse theorem improves the rate. The argument permits jumps and unused words. [Repeating the unpadded pattern](ballots.md#many-spare-values-at-bounded-degree) gives superpolynomial cost even with $`\Theta(\sqrt t)`$ spare values under the dense theorem, or $`\Theta(t/(\log t\log\log t))`$ under the sparse theorem, still at bounded degree.
+
+## What one deletion costs
+
+The [earlier ballot](https://github.com/amcnamara/research-complexity/blob/954653de3735552acba24b24df26657d4e188391/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-four-corners/patterns.md#a-common-rank-for-overlapping-edges) tests a positive override $U$, the edges $D$ with high guard at the meet and the edges $C$ with high upper cofactor there. Let $P$ be the least joint positive size of all thresholds of any admissible rank. [The charged construction (6)](ballots.md#both-lists-and-their-cost) pays $2P$ for two lists, besides the summary computation and $`O(2^q)`$ selection gates. It can be inexpensive on disjoint edges or complete bipartite components.
+
+In the [control ballot](ballots.md#realizing-the-marks-with-a-fixed-ballot), independent marks really occur. With $U=0$, all $`(D,D)`$ reject and $`(D,D\cup\{e\})`$ accepts whenever $e$ is apart from the marks. Let $`J_k`$ minimize total size over **every** circuit on attainable $`(U,D,C)`$ with at most $k$ NOTs. Read the inputs to its NOTs as an integer on the rejecting diagonal. They must rise on each apart addition because of the intermediate acceptance. Every threshold costs at most the circuit size by freezing one path. Thus the obstruction includes circuits that never explicitly compute either list.
+
+| Inputs and allowed redesign | At $q+1$ NOTs | At $q$ NOTs | At $q-1$ NOTs |
+|---|---|---|---|
+| Attainable summaries of the control | $`J_{q+1}=O(t^2)`$ by counting | Superpolynomial, with $`P\le M J_q`$ | Infeasible |
+| All original inputs of the same control | $O(t)$ | $O(t)$ | $O(t)$ |
+
+Here the padding ensures $`t\lt2^{q+1}`$. Each physical binary AND, binary OR and unary NOT costs one, and wires, constants, fan-out and inputs are free. The [summary lower bound](ballots.md#every-circuit-on-the-summaries) survives revealing the individual color bits and all guards and cofactors at vertices, meets and joins. The raw $a$ bits break the order comparison. The [positive formula on the raw cube](ballots.md#one-deletion-and-the-full-input) uses them directly. There is a decrease on comparable summaries, so the first row has no increasing extension on the summary coordinates.
+
+An [arbitrary increasing one-NOT seed](ballots.md#including-an-arbitrary-seed-in-the-same-test) can also be retained on the diagonal. This gives a raw upper bound at $q+1$ and a raw lower bound by the seed's positive size at $q-1$. The first missing implication is a bound at $q$ that survives unrestricted access to the original inputs. In particular, lower-bounding the cheapest summary computation alone cannot force such a lower bound. A useful next test is whether raw circuits for this extended ballot can always use $q$ NOTs at cost polynomial in the pattern size, block length and supplied one-NOT seed size. Any positive answer has to use information beyond the summaries in (8).
+
+## Prior comparisons
+
+* [Krajíček, pp. 2–3](https://arxiv.org/pdf/1611.08680#page=2) discusses monotone separation of disjoint sets and its role in interpolation. [Li, Razborov and Rossman, Definition 2.1](https://users.cs.duke.edu/~br148/patterns.pdf#page=4) gives the monotone projection convention. Here the projection forces one separator in **every** rank. There is no assumption about proof length, random errors or local oracles.
+* [Chalermsook, Laekhanukit and Nanongkai, Section 5](https://arxiv.org/pdf/1308.2617#page=24) describe the FGLSS graph of consistent local choices. Their [graph products paper, (4) and Lemmas 5.3–5.5](https://arxiv.org/pdf/1212.4129#page=2) compares independence with induced matchings in an extended bipartite double cover, allowing a contribution from the ordinary double cover. Here a bounded number of independent copies permits an exact packing calculation by labeling the cross edges. Without enough copies, two triangles joined by a perfect matching give independence number two and three apart cross edges in the cover. There is no graph approximation conjecture involved.
+* [Fathi, Lemma 7 and Proposition 11, pp. 8–11](https://zenodo.org/records/25582128/files/Computational_Arrow.pdf#page=8) provides the transcript cuts and an upper bound by summing ranks. I used the [indexed copy](https://github.com/amcnamara/research-complexity/blob/a0c085a892990f78055937572ae33cc6a1eea0d3/metrics/2026-12-25-circuits/documents.tsv). Here a fall between attainable summaries forces strict increase even under a redesigned circuit. [Cruz, Lemma 1 and Theorem 2](https://eccc.weizmann.ac.il/report/2026/361/download/#page=2) applies to disjoint copies on raw inputs as in [the parent restriction](https://github.com/amcnamara/research-complexity/blob/954653de3735552acba24b24df26657d4e188391/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-four-corners/patterns.md#restricting-an-arbitrary-redesigned-circuit). It leaves a gap of two budgets in the extended example.
+* I use [the matching preprint, v2](https://arxiv.org/pdf/2507.16105v2) for the dense exponent, with [STOC publication](https://doi.org/10.1145/3798129.3800824). The separate sparse input is the nonuniform statement at the pinned Cslib revision, also used by [the previous price review](https://github.com/amcnamara/research-complexity/blob/05f3ab61e48a1b7f2d13c730c6dfb838bf67d134/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-price/review.md#where-the-exponent-comes-from). I inspected the theorem statement and host convention. I did not rebuild that library. No sparse claim is needed for the negative answer.
+
+I searched the shared program, history and paper indexes for monotone separators, positive projections, induced matching and ranks. Local vectors were stale. Academic discovery used the November 10, 2026 S2AG CS snapshot, arXiv updates through December 25, Crossref through July and selected recent updates. I checked available citations and references under both preprint and publication identifiers for matching, the two induced matching papers and randomized feasible interpolation, plus the subgraph projection and transcript records. Some reference lists were empty, including the transcript record. The ECCC endpoint returned a maintenance page during direct checks, so the Cruz comparison also uses indexed text and the parent proof. I did not rely on sharper recent dense estimates. These searches leave priority open.
+
+## Verification
+
+From the repository root run
+
+```sh
+d=programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-pattern-rank
+python3 -B "$d/checks.py"
+node graph/github_math.cjs "$d"/*.md
+(cd lean && "$HOME/.elan/bin/lean" --trust=0 -DwarningAsError=true "../$d/Packing.lean" &&
+ "$HOME/.elan/bin/lean" --trust=0 -DwarningAsError=true "../$d/Rank.lean")
+```
+
+* [Packing.lean](Packing.lean) proves the exact unpadded maximum from a symmetric properly colored conflict relation and a maximum independent set. [Rank.lean](Rank.lean) proves the frozen path test, word order, the rank induced by comparable observations, packing bounds on a common cut, and the seed identity. Lean 4.19.0 reports only `propext`, `Classical.choice` and `Quot.sound` across the printed declarations. The tree stands for frozen guards. The physical shared-gate charge, graph of the verifiers, projection, padding, ballot realizations and cited hardness inputs remain hand arguments or external premises.
+* [checks.py](checks.py) verifies 64 conflict graphs on four atoms, 1,152 replica and padding cases, and 8,100 partial choices for two small verifiers. It tests all 70 rank tables across eight distinct apart relations obtained from up to three edges, including 66 tables with one spare value. It checks 19,682 rejecting projections and 3,897 three-point chains across all 511 nonempty subpatterns of the three-by-three grid. These are finite controls. Independent review remains open.

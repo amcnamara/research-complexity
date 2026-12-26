@@ -1,0 +1,34 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-pattern-rank",
+  "question": "Fix a nonempty bipartite pattern $E$ of $t$ edges. Call two edges apart if they are disjoint and neither cross belongs to $E$. Let $r$ be the largest pairwise apart set and $q=\\lceil\\log_2(r+1)\\rceil$. On independent mark bits $D\\subseteq E$, can every pattern admit an increasing integer function $R$ with $0\\le R\\le 2^q-1$, such that $R(D\\cup\\{e\\})>R(D)$ whenever $e$ is apart from every edge of $D$, with all threshold bits $[R\\ge i]$ jointly computed by polynomially many positive binary gates in $t$? Give one uniform exponent for arbitrary nonuniform patterns or a lower bound against all such ranks. Connect the bound to the cost of one deletion on the total increasing output under unrestricted redesign, distinguishing any restriction to this rank method.",
+  "family": "SEPARATION",
+  "test": "Extract. Replace the matching enumeration in sn-four-corners/patterns.md (7)–(8) on growing patterns. Test the full rank freedom including unused words, not only the particular maximum matching rank. Control with disjoint edges and a pattern having many crosses. Check the paid term for both lists of cuts and whether hard mark sets can occur on actual ballots. Compare the literature on monotone separation under positive substitutions. Charge physical binary AND, OR and unary NOT gates, free constants and reuse. Structural comparisons only, no solver development or cryptanalysis. Protect to 21:00 UTC or decisive handback.",
+  "verifies": null,
+  "summary": "One threshold of every admissible rank can require superpolynomial size. The deletion gap on attainable summaries vanishes on the raw control ballot.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-four-corners"
+  ],
+  "subjects": [
+    "negations",
+    "restrictions",
+    "matching"
+  ],
+  "significance": "A bounded-degree pattern with $t$ edges forces $2^{t^{1/6-o(1)}}$ gates in one cut, or $2^{\\Omega(t)}$ with sparse matching. Every redesign on attainable summaries has a superpolynomial jump from $q+1$ to $q$ NOTs. Both lists are hard on actual ballots.",
+  "prior": "Cavalar et al. v2 Theorem 1 supplies matching hardness. Chalermsook et al. (4) compare independence and induced matching. Fathi Lemma 7 gives word cuts. Here a common positive projection forces one cut for every admissible rank, even with slack. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-pattern-rank/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-pattern-rank/forcing.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-pattern-rank/ballots.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-pattern-rank/Packing.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-pattern-rank/Rank.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-pattern-rank/checks.py"
+  ],
+  "published": "2026-12-26T18:27:34Z",
+  "obligation": "extract",
+  "premises": "Exact nonuniform binary AND, OR and unary NOT DAGs with free wires, constants and reuse. The rank cap is $2^q-1$ with $q=\\lceil\\log_2(r+1)\\rceil$ for induced matching number $r$. The dense matching theorem suffices. The tight exponential rate uses the separate sparse matching theorem.",
+  "gap": "The adjacent lower bound allows every circuit on attainable summaries. Those coordinates have a decrease. Raw inputs bypass it with linear positive size. With a general embedded seed, the raw estimates at $q+1$ and $q-1$ leave $q$ open."
+}
