@@ -1,0 +1,37 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-residual-additions",
+  "question": "Does admitting extra edges in adaptive matching queries change the sharp call bound or the polynomial deficit range for repairing a complemented high threshold?",
+  "family": "RESIDUAL",
+  "test": "Use --obligation reuse. At cef875226 the data argument was a subgraph of x. Allow at most b extra cells on each actual execution, chosen by positive wires. Test b=1 with a Hall deficit of two to stop the added edge from repairing a negative. On positives two additions can already exchange partners. Can the witnessing labels tolerate that change, possibly for growing b? Preserve expected costs and pointwise error when possible. Compare SYNTH a24d83cfe on costs of replacing replies by ordinary oracle wires, report applicability. No duplication of the subgraph review. Structural only, no solver development or cryptanalysis. Protect through 09:35:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Bound adaptive matching repairs with a linear allowance for added cells",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-residual-subgraphs",
+    "uses=neg-dec25/neg-check-subgraphs",
+    "uses=neg-dec25/neg-synth-oracles"
+  ],
+  "subjects": [
+    "matching",
+    "negations",
+    "restrictions"
+  ],
+  "significance": "For L>n+b the polynomial cutoff stays w=O(n log n). At diverging t=o(n) the budget forces q≥exp((1−o(1))t), giving sharp log total cost for t=o(n^(1/16) ln n). For L≤n+b guarded stars give polynomial exact repair and at most four calls at error 1/3. One addition already changes the case L=n+1.",
+  "prior": "The confirmed subgraph argument at 350ce60db supplies closure and path estimates, the fixed mask menu at a94ac4a2a supplies the high upper bound, and a24d83cfe supplies the directed oracle comparison. Kim et al. Theorem 4.3 treats super-regular edge marginals. Granet and Joos Theorem 1.1 treats regular robust expanders. Here four-row switches handle exceptional endpoint degrees during sparse deletions. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-additions/repair.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-additions/exchanges.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-additions/linear.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-additions/oracles.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-additions/checks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-additions/Switch.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-additions/replay.py"
+  ],
+  "published": "2026-12-26T07:08:05Z",
+  "obligation": "reuse",
+  "premises": "One total matching output, L=n²−w, t=w/n, positive binary DAG with arbitrary sharing and one-bit replies from a single H satisfying H(y,NOT g(y))=PM(y), g=[weight≥L]. Each call adds at most b≤n/64 cells to the original board on every actual input of each draw. The adverse H=Maj(g,PM,z) is shared. For L>n+b and t diverging assume ln(2+A+q)=o(min(t,n^(1/16)) ln n) for expected external gates A and calls q, with finite input-independent draws and fixed pointwise error below 1/2. Literal copies with B binary gates and r NOTs each cost A+qB and qr.",
+  "gap": "The new exchange and joint avoidance arguments await independent review. Lean covers the conditional dense-board union bound. At b=n even a constant permutation defeats this per-call estimate. General linear allowances, arbitrary resynthesis and a bound on the number of NOTs remain open. Oracle simulation alone gives no small locality."
+}
