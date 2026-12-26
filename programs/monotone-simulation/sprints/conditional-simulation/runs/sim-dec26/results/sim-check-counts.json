@@ -1,0 +1,59 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-counts",
+  "question": "For every fixed 0<β≤1, all large N and integers N^β≤m≤N set g=ceil(sqrt(log₂ N)). Claim there is one family of O(m/log₂ m) subsets of [m] independent of a. For each subset S give all unary thresholds [Σ_{i∈S} X_i≥k] for k=1,…,|S|. For every integer 0≤a≤m a nonuniform positive circuit taking only these thresholds recovers all m original bits simultaneously on all binary X satisfying a≤|X|≤a+g. Outside this band no accuracy is required. Every output is increasing on all assignments of its threshold inputs. The counts from the original input and all the decoders together cost one polynomial in N, uniformly over m and a. Use arbitrary depth binary AND and OR, free constants, wires, fan-out and sharing, no NOTs and no ordinary circuit hypothesis.",
+  "family": "CHECK",
+  "test": "Independently decide only the stated implication. Freeze prior exposure and a first adverse test before disclosure. Structural nonuniform size only. No solver development or cryptanalysis.",
+  "verifies": "sim-table-terminal",
+  "summary": "Confirm sim-table-terminal decoder.md (6)–(8) at f317360fbcbf746bfb0ccd82abd9e96da436311c, including the positive construction and unary threshold costs. All bits on every stated band can be recovered with one polynomial budget. Independent gates passed 32,017,395 in-band and 547,456 ordered comparisons.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "unary thresholds",
+    "positive decoding",
+    "detecting matrices"
+  ],
+  "significance": "A single set of measurements works at every start. Disjoint neighboring rows control both the loss from incorrect subtotal guesses and the sum of candidate ranges. An independent implementation wires equality flags directly into positive gates.",
+  "prior": "Cantor (1964), opening definition, and Cantor and Mills (1966), Section 4, Lemma 3, address determination and parity recovery. Row injectivity alone allows domination with a deletion. The line counts and guarded guesses give positive recovery on a band. Priority open. Prior review exposure is recorded separately in the freeze.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-counts/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-counts/Domination.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-counts/circuit.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-counts/check-lean.sh"
+  ],
+  "published": "2026-12-26T16:28:25Z",
+  "obligation": "reuse",
+  "premises": "Fix 0<β≤1, large N, N^β≤m≤N and g=ceil(sqrt(log₂ N)). One family of O_β(m/log₂ m) subsets at N,m gives every unary count threshold. For each integer 0≤a≤m recover all m bits on a≤|X|≤a+g, using only these thresholds. Outputs are increasing even on inconsistent threshold assignments. Binary AND and OR, arbitrary depth, free constants, sharing and fan-out. No ordinary circuit hypothesis. O_β(m³) gates acquire the counts, O_β(m⁶) total suffice with sharing across all starts.",
+  "gap": "No missing step in the assigned implication. Any use must supply the measured thresholds and justify its band promise. Converse, signed applications and later extensions excluded. Lean covers arithmetic, scoring, geometry and the conditional order test. Circuit construction and global size are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T16:02:24Z",
+      "test": "Try to dominate all reported counts of X by those of Y in the same band while deleting one or more true coordinates. Start with one deletion and g+1 insertions, then balanced trades on many coordinates, clustered changes and the last partial group. A collision-free family may still allow such domination, and absence of domination alone may require an exponential positive extension. Test the proposed decoder on these cases, including weight drift, hidden uses of subtraction, negations or promise checks, all outputs on inconsistent unary rails, and the cost of one family across all band starts. Audit β small, m at its extremes, endpoint bands and every rounding loss.",
+      "exposure": "Substantial related exposure in this run through sim-check-degrees, including prior checks on positive band constructions, thresholds, mask and placement arguments and size accounting. I may have seen statements, leads or hints about count measurements or decoding in earlier program reading, reports or searches. I have not deliberately verified this exact unary-count family and positive simultaneous decoding claim. On this ticket only the statement and permitted startup documents preceded this freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T16:04:16Z",
+      "revision": "f317360fbcbf746bfb0ccd82abd9e96da436311c",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-terminal/Cross.lean": "42ed1f4a2d364a0b57835ae61654dd437109e80cf1a2dfd401fd170f148e6ba2",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-terminal/Mass.lean": "26e016eda5b01d75435922c8e12495955f8204f2cce07444022764aca57153eb",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-terminal/Score.lean": "cc9e4d2cbde2e2f601030b5119478f056d2f4b6eab2c8f9e78161f5450cba6cd",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-terminal/counts.md": "595c2315042beca220f9e554adf49c201c95de676b82db869d81f4c97bc923a5",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-terminal/cross.py": "38eeb1b1fb02401acca285d67c128b5627d5b10e40f21b9cd0faac0d2fa1c083",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-terminal/decoder.md": "731ded818fbcda3d9d0aa791b3776e8ab512e2a37f5daa6c689be159739cd7e4",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-terminal/decoder.py": "92a8fdf5cd67f929e4389fe17d667fa1a3abce16398ffe6d465bf13bfeadffff",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-terminal/evidence.md": "c9be259c408c833bc205ac4304b8551c606de4252be7023ec2cfdfb8de64a54a",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-terminal/fiber.md": "381d5bfdac767c22a067b1da1792df22fc652fc0972cbae39f527a609a73d4f9",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-terminal/fiber.py": "f3ff72bd23e2a60f37b0dbe001554417c4d3734dea78517ff1ab670c52de99ae",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-terminal/outside.md": "5e3b86f2d2e83d8cf378f57eb4d7ff9f55ba2e18c30d2b95f115fb3c874ea7cf",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-terminal/outside.py": "21c8e466944e165c2be7f9f3deb9f34c5727a8b0cff417f46668d4550bab1de9",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-terminal/result.md": "ef87dbe7e8968423edc86ac8ca79733d36deb65bb67f819481fdd045878f2bc5",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-terminal/subsets.md": "5d625863f867f7834483fa4b38695e3c14b4751ed8b0bb446229e886a78e4b9f",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-terminal/subsets.py": "89ecd40008b9ac9bab2f0a9a195774285fc11a8be9b12f4b0a6653a1f6571a63",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-table-terminal.json": "215443fdc2cf33f624ef68f82b089cdd3e28c36aa8166e880b750cacb8497ce7"
+      }
+    }
+  }
+}
