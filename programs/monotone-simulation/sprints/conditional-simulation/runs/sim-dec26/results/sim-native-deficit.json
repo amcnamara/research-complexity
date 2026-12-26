@@ -1,0 +1,46 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-native-deficit",
+  "question": "Does the single-weight enlargement obstruction reach order v sqrt(log v / log log v) for arbitrary overlapping outputs of linear arity?",
+  "family": "NATIVE",
+  "test": "Test the full pivotal deficit at the scale needed for (14) after sim-native-pivots. Keep the full-cube conservation law and arbitrary conjunction. Compare the sorted example and quantify any obstruction to reducing losses from fixing patterns, including what the improved exponent would imply for placement. Structural nonuniform circuit size only. No solver development or cryptanalysis. Protect through 18:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Bound pivotal concentration and identify the cost of density restoration for one-weight placement",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-native-pivots",
+    "uses=sim-dec26/sim-native-substitutions"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "projections",
+    "locality"
+  ],
+  "significance": "Any escape must concentrate many pivots on positions with nearly linear simultaneous counts. The target placement order follows under the stated criteria even with extensive overlap. Central bands attain exponential comparison loss at asymptotically maximal influence and force almost all bits to be fixed when lowering the projection parameter.",
+  "prior": "Extends fb40f758a using a geometric sum of entropy increments and a three-bias deletion estimate. Compare Göös, Pitassi and Watson Lemma 3.5 for density restoration, Gavinsky et al. Corollary 2.8 for marginal deficits and Gurumukhani, Künnemann and Paturi Conjecture 2 for minimum-weight counting. Uses 549e5a48a (14) and its block predictor. Priority unresolved.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-deficit/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-deficit/checks.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-deficit/deletions.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-deficit/overlap.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-deficit/prediction.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-deficit/pairs.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-deficit/bands.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-deficit/spike.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-deficit/Deficit.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-deficit/Deletions.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-deficit/Overlap.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-deficit/pairs.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-deficit/deletions.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-deficit/overlap.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-deficit/prediction.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-deficit/bands.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-deficit/spike.py"
+  ],
+  "published": "2026-12-26T15:29:21Z",
+  "obligation": "native",
+  "premises": "One fixed conjunction from an increasing vector with essential arity at most k=ceil(Cv), mass c+2|x| on the whole cube and P=Θ(v²) fair reservoir labels. At least P/8 present pivots. The target under a cover, local prediction, dispersed pivot or pair incidence criterion transfers through 549e5a48a (14) on one central weight counting every physical witness and reservoir extension. The ordinary polynomial size premise is retained. The separate conditional conversion assumes a polynomial signed source on a growing central band and charges the preprocessing union, shifted sources, thresholds and ordered selector.",
+  "gap": "Conservation alone has not been shown to give the requisite predictions for nearly linear simultaneous pivot groups with dense overlapping supports. The sharp failure of a local derivative comparison at the target parameter does not exhibit a counterexample with enough simultaneous pivots. General one-weight enlargement remains between Ω(v ln ln v) and O(v√(ln v/ln ln v)). No signed-band source follows here. Independent review and priority open."
+}
