@@ -13,7 +13,7 @@ L=\log n,\quad m=\Theta(L^2(\log L)^3),\quad
 
 The seed $h$ accepts supersets of images of at least $k/2$ distinct points from evaluating a polynomial of degree below $c$ on $`1,\ldots,k`$ over the prime field of order $m$. Use $`k=\Theta(\sqrt m)`$, $`c=\Theta(k/\lambda)=\Theta(L\sqrt\lambda)`$ and $`k/2-c\lambda=\Omega(k)`$. The random image $Y$ uses independent uniform coefficients.
 
-Take any sufficiently small fixed $`a\gt0`$, weight $`2am\le p\le3am`$, and depth $`1\le d\le K L`$ for any fixed $`K\gt0`$. Take $`\omega\to\infty`$ with $`\omega\le\lambda^{1/2-\nu}`$ for some fixed $`0\lt\nu\lt1/2`$. Put
+Take any sufficiently small fixed $`a\gt0`$, weight $`2am\le p\le3am`$, and depth $`1\le d\le K L`$ for any fixed $`K\gt0`$. Take $`\omega\to\infty`$ with $`\omega\le\sqrt\lambda`$. Put
 
 ```math
 t=\lfloor m2^{-\omega}\rfloor,\quad
@@ -28,7 +28,7 @@ For a $`1-o(1)`$ fraction of such $F$ the following statement holds for **any** 
 \qquad (1)
 ```
 
-At $`H\le CL`$ this requires $`H/d\ge\tau/2-\log\omega-O_C(1)`$. In particular the depth remains $`O_{C,\nu}(L/\tau)`$. At depth $`\Theta(L)`$ we need $`H=\Omega_{\nu,K}(L\tau)`$ with the constant also depending on the lower bound for $d/L$. These statements do not assume an ordinary size upper bound.
+At $`H\le CL`$ this requires $`H/d\ge\tau/2-\log\omega-O_C(1)`$. In particular for $`\omega\le\lambda^{1/2-\nu}`$ with fixed $`0\lt\nu\lt1/2`$, the depth remains $`O_{C,\nu}(L/\tau)`$. In that smaller range, at depth $`\Theta(L)`$ we need $`H=\Omega_{\nu,K}(L\tau)`$ with the constant also depending on the lower bound for $d/L$. These statements do not assume an ordinary size upper bound.
 
 ## What counts as a step
 
