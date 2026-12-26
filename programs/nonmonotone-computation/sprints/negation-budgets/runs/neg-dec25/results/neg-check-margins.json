@@ -1,0 +1,57 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-check-margins",
+  "question": "For every real a>1 assume that there are fixed A,λ>0 and for each sufficiently large m a total increasing m-bit function with ordinary Boolean circuit size at most m^A and exact monotone size at least 2^(λm). Let L=floor(log₂ N), r=floor(log₂ L), p_c(N)=L−r−c. Write C_j for minimum exact nonuniform DAG size using at most j NOTs, one total output, binary AND and OR, charged unary NOTs including on inputs, free inputs, wires and constants, unrestricted depth, fan-out and redesign. Does there exist ONE increasing family f_N, essential on all N bits and independent of c, such that C_{p_0(N)}(f_N)≤N^a eventually, for each fixed integer c some fixed B_c satisfies C_{p_c(N)}(f_N)≤N^{B_c} eventually, and for every fixed B some fixed c_B satisfies C_{p_{c_B}(N)}(f_N)>N^B eventually? In particular, on this same family, for each divergent integer c(N)→∞ with p_{c(N)}(N)≥0 eventually, does the size at p_{c(N)}(N) exceed each fixed power at all sufficiently large lengths?",
+  "family": "CHECK",
+  "test": "Use --obligation reuse. Record prior exposure and freeze the first independent test before disclosure. Structural only. No cryptanalysis or solver development. Protect to 10:10:58Z unless settled or blocked.",
+  "verifies": "neg-synth-margin",
+  "summary": "Confirm fixed and divergent negation margins on one increasing family",
+  "outcome": "confirmed",
+  "links": [
+    "uses=neg-dec25/neg-synth-schedule"
+  ],
+  "subjects": [
+    "Simultaneous negation margins",
+    "Shared inversion",
+    "Disjoint replication"
+  ],
+  "significance": "One common family separates the order of the margin and exponent choices. Independently verified by grouping different seed lengths and using one inverter on all remaining band boundaries. The pinned unequal groups also satisfy the direct subset bound, including single-weight bands.",
+  "prior": "Fathi v1 Lemma 7, Theorem 9 and Proposition 11 give rank and disjoint vote facts. Artsemyeu v1 Theorem 1.6(ii) gives band costs. Kardeş v1 Theorem 5.2 concerns fixed savings from full inversion. The earlier program comparison uses subset sharing and two sorts. Exposure disclosed and priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-margins/review.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-margins/Clearing.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-margins/Subsets.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-margins/Tail.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-margins/Ranks.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-margins/controls.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-margins/pinned.py"
+  ],
+  "published": "2026-12-26T08:46:26Z",
+  "obligation": "reuse",
+  "premises": "Fix a>1. Assume fixed A,lambda>0 and, at every sufficiently large m, an increasing total m-bit seed of ordinary size at most m^A and monotone size at least 2^(lambda m). Use exact nonuniform one-output DAGs, charged binary AND and OR and every unary NOT including input negations, free wires, inputs and constants, unrestricted depth, fan-out and redesign. For L=floor(log2 N), r=floor(log2 L), p_c=L-r-c, one increasing family essential on all N inputs is fixed before c or B. Eventually size at p_0 is at most N^a. Each fixed integer c permits some fixed polynomial at p_c eventually. For each fixed B some fixed c_B forces size above N^B at p_{c_B} eventually. Every integer margin tending to infinity while leaving a nonnegative budget eventually beats each fixed power on that same family.",
+  "gap": "No failed implication in the conditional statement. Seed existence at every sufficiently large length is external. Lean checks the shared clip recurrence, both binomial bounds, tail capacity and abstract one-cut recovery. Circuit implementations, support, asymptotic prices and quantifier deductions include hand proofs. No single fixed margin excludes all powers here.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T08:22:50Z",
+      "test": "I will stress the order of quantifiers by trying to force the witness or its length threshold to change with the desired exponent. For L near a power of two and N at both ends of its dyadic interval, budget the total live variables, the joint inversion capacity 2^(L-r), and gate cost when a approaches one. Test whether finitely many easy portions can be paid monotonically at each fixed offset without the cost of the remaining portions depending on N through the number of portions. Independently try to build one family with disjoint replicated clips at several scales, and test the projection back to one hard piece against arbitrary shared DAGs. Check support padding, signed integer offsets, and whether very slowly divergent offsets with jumps actually imply eventual rather than subsequential lower bounds.",
+      "exposure": "I reviewed thirteen earlier tickets here, including fixed and growing deletion, the uniform EVEN schedule and the central-band comparison. I know clipping, hard split selection, disjoint-copy extraction, shared inversion and padding methods and have seen supervisor reports and neighboring allocation titles. I do not recall a complete derivation of the particular simultaneous family in this assignment. This is a new statement-first test with prior exposure to the surrounding methods."
+    },
+    "pin": {
+      "at": "2026-12-26T08:35:01Z",
+      "revision": "c57e8ecd89d21cdb7e7681a17c0ed6bd29b9e0f9",
+      "files": {
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-margin/Copies.lean": "6fd5a4d43c6bbcf04e0fabd48a293c8d7db9af70a4987443216d958cdb33b541",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-margin/Groups.lean": "e9d80a93e37742f3964c22d67aa9188d70c4b0f3b11058531ae5fc8f4b74a36b",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-margin/Span.lean": "00bb1358c0f68d755dfc71cbee0e9254970c1a8c07fc6614f29283785f983a13",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-margin/check.py": "8404a9abccd85fec24abd24796e89a35481656456ed3ae29a5d3f28673de3952",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-margin/copies.md": "2d6e8578fe32869e51998db082e1fab694540734556145a0b4ffde6d8bdffe82",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-margin/family.md": "2627ac6bd2e0458abc37bec59e988062809fb2494426f54129a97ea22d8c6d48",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-margin/layers.md": "411eff60746a46cbee3bf647ab8c56b881c375c1752b7f2331d5155c224ced4d",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-margin/result.md": "d8a121786e2784173f7d7e86220b588d355968f766da7ae5f133f9e1a6926726",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/results/neg-synth-margin.json": "559975fd9ad5483ee4116f3a510ae9d89d945246f28251913148f095afa86309"
+      }
+    }
+  }
+}
