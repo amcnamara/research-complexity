@@ -25,7 +25,7 @@ Fix any set $N$ of $m$ raw edges. Write $`p=x\setminus N`$. Suppose a frozen ans
 
 agrees with HC on that interval. Thus the count indices and the threshold in (2)–(3) of [the compiler](implicit.md) may be dropped for this purpose. One still needs each chosen high bit to be permitted by the actual input and all occurrences to agree. Combine the two child entries by AND at the common bag assignment and OR over its extensions. The same induction gives size $`P+O(2^{t+1}(B+L+m))`$. For the one-sided variant it suffices that each accepted graph in the interval is true and all true first-weight graphs are accepted. Use positivity of (10) for completeness in that case.
 
-The threshold is sharp **over sets of the specified size and signed answers**, already for a two-weight interval under the ordinary size hypothesis. It is not a necessity for a particular source. Also, (10) need not equal (1) below the interval. For instance an extra unguarded term may fire on a true graph well below $w$.
+The threshold is sharp **over sets of the specified size and signed answers**, already for a two-weight interval under the ordinary size hypothesis. It is not a necessity for a particular source. The [proof-by-proof version](proofs.md) can apply even when the union of negative labels is much larger. Also, (10) need not equal (1) below the interval. For instance one can OR a fixed clique conjunction into a correct answer. The unguarded test accepts that bare clique, whereas (1) vanishes below $w$.
 
 For any $w$ in the central third, $`\ell(w-1)\le (5/12+o(1))v`$. Hence $`m_*/n\ge 23/144-o(1)`$. In the strict interface of [the endpoint bound](endpoints.md), polynomial size after (4) forces $`m=O(\log^2 n)`$. So the threshold is automatically met there. This conclusion need not apply after allowing unrestricted outside reads of the chosen labels.
 
@@ -49,12 +49,13 @@ a-R\le \binom{\ell(R)}2 . \qquad (12)
 
 Deleting a vertex of degree $g$ drops rank by at least $`\min(g,d)`$, by projection to that vertex's block. This uses independence of any at most $d$ differences to distinct neighbors. The drop is at most $g$. Induct on vertex count, starting with the empty graph. Delete a vertex of **minimum** degree $g$, leaving rank $`R'`$.
 
-* If $`g\lt d`$, the excess of edges over rank is unchanged and $`\ell(R')\le\ell(R)`$.
-* If $`g\ge d`$, delete vertices successively for $g$ steps to lower bound the original rank. After $i$ deletions all remaining degrees are at least $`g-i`$. Consequently
+If $`g\lt d`$, the excess of edges over rank is unchanged and $`\ell(R')\le\ell(R)`$. If $`g\ge d`$, delete vertices successively for $g$ steps to lower bound the original rank. After $i$ deletions all remaining degrees are at least $`g-i`$. Consequently
+
 ```math
 R\ge\sum_{i=0}^{g-1}\min(d,g-i)=dg-b=b+d(g-d+1).
 ```
-  So $`g-d\le\ell(R)-1`$. After just the first deletion, $`R'\le R-d`$ and $`\ell(R')\le\ell(R)-1`$. Adding the vertex back increases the excess by at most $`g-d`$. Use Pascal's identity to get (12).
+
+So $`g-d\le\ell(R)-1`$. After just the first deletion, $`R'\le R-d`$ and $`\ell(R')\le\ell(R)-1`$. Adding the vertex back increases the excess by at most $`g-d`$. Use Pascal's identity to get (12).
 
 Apply (12) to the graph after adding the saturating edges. Its rank is at most $e$, so the number added is at most $`\binom{\ell(e)}2`$.
 

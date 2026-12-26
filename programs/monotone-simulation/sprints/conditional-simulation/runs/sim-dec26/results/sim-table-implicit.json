@@ -1,0 +1,50 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-table-implicit",
+  "question": "At a native HALF-CLIQUE central jump, can a small positive continuation combine exponentially many masks of merged.md (7) implicitly when only interactions among choices of raw signs have bounded width?",
+  "family": "TABLE",
+  "test": "Test the jump of a weight-only transcript under eventual ordinary size n^A. Replace the explicit compatible rectangles from 1d4fb8bd by independent local mask choices with shared boundary values. Can one charge logarithmic treewidth only for their dependence through the signed answer, leaving positive components of unrestricted fan-out and the weight guard outside that bound? Account for the exact number of retained ones and shared occurrences at every merge. Test (8) and a contradictory shared choice, and separate a genuinely cheaper case from a premise already implying small full positive HC. Compare neg-dec25 neg-synth-isolation/comparison.md. State a sufficient structural implication at one polynomial degree or an obstruction for the proposed interface. Structural nonuniform size only, no solvers or cryptanalysis. Protect to 15:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Compile implicit sign choices and bound their endpoint spread and guard requirements on native half-clique",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-table-history",
+    "extends=sim-dec26/sim-table-sharing",
+    "uses=sim-dec26/sim-native-orbits",
+    "uses=sim-dec26/sim-limit-padding",
+    "uses=neg-dec25/neg-synth-isolation"
+  ],
+  "subjects": [
+    "circuit sharing",
+    "HALF-CLIQUE",
+    "negation complexity"
+  ],
+  "significance": "Separates explicit and implicit mask costs, bounds endpoints even for several decompositions, and removes the history guard under a sharp condition on each signed proof.",
+  "prior": "neg-synth-isolation assigns each edge once. Amarilli et al. Thm 4.2 and Bova et al. Thms 1 and 6 supply compilation and rectangle precedents. Kalai supplied the rigidity method. This ticket treats a relative choice set at one layer, derives the paired link bound and gives a sharp native guard cutoff. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/evidence.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/implicit.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/endpoints.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/controls.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/sharp.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/guard.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/proofs.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/Bags.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/Masks.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/Crossing.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/Average.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/Guard.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/Overlap.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/circuits.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/pairings.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/saturation.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-implicit/filters.py"
+  ],
+  "published": "2026-12-26T12:05:59Z",
+  "obligation": "reuse",
+  "premises": "Exact nonuniform native HALF-CLIQUE on a central weight interval after a weight-only transcript jump. Eventual ordinary n^A for the constructions. Fixed labelled Boolean factors, a common sign choice per selected edge paid once and positive outside ports. A tree of B bags of size at most t+1 for m choices and L tests with total outside cost P gives P+2n^2+2(m+1)+2^(t+1)(L+m+4B(m+1)^2) positive gates. Classical monotone clique lower bound only for the wide-interval obstruction.",
+  "gap": "Ordinary size alone supplies no known joint low-width description or proof table for a growing width with one degree. Decomposability on the choices already restricts their endpoint count. Ignoring positive reads of chosen bits is unsound without an extra condition."
+}
