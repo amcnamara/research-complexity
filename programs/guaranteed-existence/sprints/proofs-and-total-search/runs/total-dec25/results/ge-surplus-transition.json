@@ -1,0 +1,40 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-surplus-transition",
+  "question": "Does the functional pigeonhole mass stay comparable to the integral upper bound above d²=3n log n, or is the first loss intrinsic to all measures on maps with tight marginals?",
+  "family": "SURPLUS",
+  "test": "Compare ge-surplus-flexible (5), (6), (10), (12) and Tripodo Proposition 14 and Lemma 15. Test whether higher order corrections remove the slot exchange error for some fixed c>3 at d²~cn log n. Seek a new regime or a uniform obstruction for a specified class. Keep map-only and all-board optima and the plain case separate. Protected until 08:30:58Z or decisive evidence. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Determine the order of functional pigeonhole coefficient mass for all surpluses and preserve tight projections through a linear range",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-surplus-flexible",
+    "uses=total-dec25/ge-surplus-range"
+  ],
+  "subjects": [
+    "pigeonhole",
+    "Nullstellensatz",
+    "coefficient mass",
+    "permanents"
+  ],
+  "significance": "Functional real coefficient mass is within absolute factors of n² m I(d,n) at all pigeon counts, including order n^(5/2) at m=2n. Every fixed c above three at d² asymptotic to c n log n admits the tight projections.",
+  "prior": "Potechin and Zhang ICALP 2024 §4 Q1. Tripodo Hexagon 2611.01187v1 Proposition 14, Lemma 15 and Corollary 16 give the functional transition with a polynomial gap near two. Carlen, Lieb and Loss Theorem 1.1 and Roos Theorem 1.2 provide permanent estimates. Priority unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-transition/boundary.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-transition/boundary.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-transition/tight.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-transition/projection.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-transition/maps.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-transition/blocks.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-transition/evaluation.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-transition/window.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-transition/Boundary.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-transition/verification.md"
+  ],
+  "published": "2026-12-26T05:42:40Z",
+  "obligation": "surplus",
+  "premises": "Complete unary board with m=n+d pigeons, n holes, real twin literals, pointwise equality and all refinements. One signed measure on maps gives both full-cube lower bounds. A rational polynomial correction preserves every tight marginal from sqrt(n log n) through d=n/300. Averaging endpoints sharpens the map comparison up to m=2n+O(sqrt n).",
+  "gap": "Sharp map asymptotics leave a full functional leading-constant gap of at most 5/4+o(1) at m=2n. Tight preservation beyond n/300 and a matching plain upper remain open. Partial Lean coverage. Independent review pending."
+}
