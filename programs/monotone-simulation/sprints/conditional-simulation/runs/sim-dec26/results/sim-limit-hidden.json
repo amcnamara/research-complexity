@@ -1,0 +1,45 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-limit-hidden",
+  "question": "For LIMIT and family, resolve the hidden-information gap in the direct linear placement of sim-limit-support (13)–(15). At $b=\\Theta(\\sqrt N)$ and $R=(\\log_2 N)^{3/2}$, only weights are disclosed. Does divergence of $b^2H_m/R$ force divergence of $b^2H/R$ for $m=\\Theta(b^2/R)$, or can a small-support advantage persist above that scale? Keep a single law, all prefix and ordinary costs, and common source populations. Distinguish actual HC laws from abstract tables and any conditional band supply from ordinary size. Structural nonuniform size only. No cryptanalysis or solver development.",
+  "family": "LIMIT",
+  "test": "The missing intermediate support range decides whether hiding the draw makes the population test useful. Stress the marker mixtures close to full support. Preserve the same source order, or isolate the exact missing transfer. Bounded probe through 19:42:18 UTC or decisive answer.",
+  "verifies": null,
+  "summary": "With only weight visible, $b^2/\\sqrt R$ is the sharp support scale for forcing common-score divergence whenever the restricted premise is attainable.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-limit-support",
+    "uses=sim-dec26/sim-limit-averages",
+    "uses=sim-dec26/sim-limit-scattered",
+    "uses=sim-dec26/sim-check-scattered",
+    "uses=sim-dec26/sim-limit-crossover",
+    "uses=sim-dec26/sim-limit-adaptive"
+  ],
+  "subjects": [
+    "native HALF-CLIQUE",
+    "common selector",
+    "bounded variation",
+    "small support",
+    "positive bands"
+  ],
+  "significance": "Compression costs $O(\\sqrt R/m)$ at the same source order. Under growing positive bands a single hidden law attains $H=0$ and normalized support score of order $\\min(D,\\sqrt R)$ at $m=\\Theta(b^2/R)$.",
+  "prior": "The parent support test left a gap from $b^2/R$ to $b^2$ for hidden draws. Compare Reis and Rothvoss Theorem 2, Carrell et al. Theorem 1, Hayakawa et al. Theorem 1 and Hayakawa Theorem 6 on mixture approximation. The sign estimate is classical. Priority is open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-hidden/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-hidden/compression.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-hidden/Compression.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-hidden/compression.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-hidden/phases.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-hidden/Phases.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-hidden/phases.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-hidden/groups.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-hidden/Groups.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-hidden/groups.py"
+  ],
+  "published": "2026-12-26T17:35:10Z",
+  "obligation": "obstruction",
+  "premises": "Direct native HC at order $V$ with $N=\\binom V2$, $b=\\lfloor\\delta V\\rfloor$ for small fixed $\\delta$ and $R=(\\log_2 N)^{3/2}$. One finite input-independent law per order, binary AND and OR, at most $\\lfloor\\log_2 N\\rfloor$ unary NOTs per draw including input inversions, polynomial mean actual size and polynomial mean sum of depth-two positive guard descriptions over every prefix including unreachable ones. Only weight is visible. Use one pair of source populations across all safe middle fillings and data relabellings, arbitrary atom weights, support at most $m$ on each side for $H_m$. The explicit HC construction assumes every-start positive ambient width $D\\le(\\log_2 N)^{O(1)}$ with one polynomial degree.",
+  "gap": "At $m=o(b^2/\\sqrt R)$ the universal divergence implication can hold only vacuously using the earlier common-score transfer. Existence of any law with the premise remains open. Ordinary polynomial HC size supplies $D=1$ here. The construction gives no growing width from ordinary size and does not exclude another reduction from the restricted score. The stronger compression bound uses unequal masses. Full asymptotics and circuit arguments are hand proofs."
+}
