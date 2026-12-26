@@ -1,0 +1,54 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-width",
+  "question": "For primes m tending to infinity, fix integers k=Θ(√m), c=Θ(k/log₂ m) with c log₂ m ≤ (1/2−ε)k eventually for some fixed ε>0. Index m input bits by the prime field. An input is accepted iff its support contains the value set of some polynomial over this field of degree < c on the points 1,…,k, and that value set has at least k/2 distinct elements. A width-d gate on an ordered list of bits is any increasing Boolean function which for some integer a is zero at weights below a and one at weights above a+d. Positions count with multiplicity. Allow arbitrary finite fan-in, binary AND/OR, free constants, wires and fan-out, arbitrary depth, sharing and redesign, and arbitrary nesting of these width-d gates, charging every gate one with no description cost. There are no NOT gates. For any integer sequence d=d(m)≥0 for which min{√m/log₂ m, m/(d+1)} tends to infinity, every such nonuniform single-output circuit computing the stated function exactly on the full cube has size at least 2^Ω(min{√m/log₂ m, m/(d+1)}). The same lower bound on the per-outcome size cap holds for every finite input-independent distribution of such circuits with success probability at least 2/3 separately on each input.",
+  "family": "CHECK",
+  "test": "Review only the stated width and size claim for the specified seed. Freeze exposure and an adverse test before receiving the revision. Treat deterministic and pointwise success separately. No verdict on a different gate class.",
+  "verifies": "lb-copy",
+  "summary": "Confirm the nested multislice size bound for the polynomial value-set test",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "multislices",
+    "monotone circuits",
+    "Harnik–Raz"
+  ],
+  "significance": "Confirmed equation (12) for nested multislices. When R=min{sqrt(m)/log m,m/(d+1)} diverges, size is at least 2^Omega(R) both exactly and for pointwise success with a per-draw cap. Conditioning an independent mask on avoiding a fixed rejection gives a first-moment verification without independence of incoming wires.",
+  "prior": "Cavalar, Kumar and Rossman v2 section 2 gives the closure framework. Kardeş v1 page 6 uses the value-set test. Nunley v1 section 3 supplies mask sampling. Beimel and Nir give a formula bound. Priority open for shared DAGs.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-width/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-width/Avoid.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-width/Scales.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-width/stress.py"
+  ],
+  "published": "2026-12-26T11:13:55Z",
+  "obligation": "copies",
+  "premises": "Prime m, k of order sqrt(m), c of order k/log m with c log m at most (1/2−epsilon)k eventually. Acceptance requires a degree-below-c polynomial with at least k/2 distinct values on 1 through k, all in the support. Count each nested increasing width-d gate once regardless of description and finite fan-in. Weight counts occurrences including repeats. Binary AND/OR, free constants, wires and fan-out, arbitrary positive DAG and redesign. One exact full-cube output or an input-independent finite mixture with a per-outcome cap and at least two-thirds success at every input.",
+  "gap": "Verdict confined to the stated seed and width inequality at the pin. The same input laws work for all circuits. The common core, sampling, closure and DAG argument are hand proofs with finite counting and parameter lemmas checked in Lean. Wider classes, negation budgets and priority remain separate.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T11:01:54Z",
+      "test": "Try to break the width bound by hiding a hard monotone truth table on a fixed-weight slice, padding with constants, repeating an input arbitrarily and recursively feeding gates with highly correlated outputs. Challenge d=0, the crossover near sqrt(m) log m and d just below linear. Independently seek a distributional argument by coupling sparse polynomial images against dense product inputs. Track the number of distinct changing wires rather than total fan-in, bound the mass of accepting patterns inside a narrow band that can evade a positive approximation, and require one hard distribution for every circuit before averaging finite coins. Check repeated-value conditioning and the exact two-thirds endpoint.",
+      "exposure": "I reviewed lb-check, lb-check-native and lb-check-large in this run and saw the program records while doing so. I know monotone approximation with a sparse polynomial image and a dense random test, previous negation and half-clique arguments, and the Sheshadri, Thompson and Nunley comparisons from those reviews. I have seen summaries and related bounds in the shared records. I have not inspected a parent source for this assignment since receiving its statement."
+    },
+    "pin": {
+      "at": "2026-12-26T11:02:09Z",
+      "revision": "fb7aa3d63777f89809b4401c09ad84d33b91a18e",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/Accounting.lean": "e9dc2dc1130f4f2d645ce67fcfae1ff3d8d9d585463ced6e94acf5ef78c2c6e6",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/Lists.lean": "417e39d80e4f77c119c5caed7169884de3a0678f69fec0a8f7d4f6e293315f09",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/check.py": "a6194d2b73a74f739b5ab97bab3110935e7cbcc060d9a8ff214a9d9ce785a061",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/copies.md": "22ec0f4037dc7395d3ab6ca76ce796e9e0c7227a7f150ddfea99322871458d2a",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/gates.md": "1f7a02c5ff06846ee9ad1b4e80b1e4fa26ffc44ae1d2d33394f4737668d46f04",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/lists.md": "d89b2da1d77babaa65e497cee59f0c8e4eb34705e884c16efe056cd88326792d",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/lists.py": "56f57c193e448539df3ebfbe0f9d43a7751d48aa317073b3ef9c6ce27b838ea0",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/result.md": "9a7e0706bb70d49776d95cf4adde21afe2886b4adb474e6311ca90174904c4cf",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/sampling.md": "5031818883ed4d64be1d23006dba751a43c969e09752000c006e6de4feb96164",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy/tradeoff.md": "3e51bf3ac7ed79eced1ed88fdc74c4d7718020a0ae838add19ead7aab46c797f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-copy.json": "f302167687d92406829bdb0729e61eb3f92917ff93570060a1012fb11a24e47a"
+      }
+    }
+  }
+}
