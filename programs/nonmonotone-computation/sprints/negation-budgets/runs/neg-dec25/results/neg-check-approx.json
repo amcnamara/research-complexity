@@ -1,0 +1,64 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-check-approx",
+  "question": "On n labeled vertices use one independent comparison bit per unordered pair. A column is the indicator of a conjunction fixing a full outward star or a directed triangle, plus arbitrary extra comparison literals, with no other variables. For every fixed integer k≥1 and real η>0 there is an integer m≥3 such that both statements hold. (i) On m vertices a signed measure of total mass one, sum of absolute atom weights at most 1+η, supported on tournaments with no vertex beating all others, evaluates to zero on each triangle column whose specified edges, including extras, admit a vertex cover of size at most k. (ii) For all n≥8m and 0≤ε<1/(1+η), any finite real list of the columns with weighted sum within ε of one pointwise on all winnerless tournaments has at least (n/(8m))^(k+1) nonzero distinct columns after merging and absolute coefficient sum at least (1/(1+η)−ε)(n/(8m))^(k+1). No restrictions on coefficient precision, degree or behavior on tournaments with a winner.",
+  "family": "CHECK",
+  "test": "Use --obligation reuse. Return separate verdicts on existence of the small-norm law with simultaneous exact zeros, and the two resource conclusions. Record the exact fixed parameters versus asymptotic ranges, exposure, weakest premise and hand versus formal coverage. No extension to a different model. Structural only. No cryptanalysis or solver development. Protect to 10:10:58Z unless settled or blocked.",
+  "verifies": "neg-share-error",
+  "summary": "Confirm the small-norm tournament law and both approximate list bounds",
+  "outcome": "confirmed",
+  "links": [
+    "uses=neg-dec25/neg-check-tournament",
+    "uses=total-dec25/ge-order-peak",
+    "uses=total-dec25/ge-check-seven"
+  ],
+  "subjects": [
+    "Approximate signed tournament identities",
+    "Row marginals",
+    "Circuit sharing"
+  ],
+  "significance": "The same law cancels all covered refinements exactly while keeping the loss from pointwise error at most (1+eta) times that error. This forces both support and absolute coefficient mass for approximate lists on just the winnerless domain, even with unrestricted real coefficients.",
+  "prior": "Potechin and Zhang, ICALP 2024, Theorem 4 and Appendix C give an exact ordering upper bound. Prior exposure included the exact tournament comparison, signed laws and matching argument. I checked the gap consistency inputs from total-dec25/ge-order-peak and ge-check-seven and rederived the sample comparison by a separate series expansion. Priority remains open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-approx/review.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-approx/Loss.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-approx/Gaps.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-approx/Series.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-approx/Views.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-approx/Budget.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-approx/edges.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-approx/prefix.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-approx/check.py"
+  ],
+  "published": "2026-12-26T09:43:10Z",
+  "obligation": "reuse",
+  "premises": "One independent comparison bit per unordered pair. A column fixes a full winner star or a directed triangle and any extra comparison literals, with no other variables. For each fixed integer k at least one and real eta positive, one fixed m at least three admits a winnerless signed law of mass one and absolute norm at most 1+eta killing every triangle column covered on all its fixed edges by at most k vertices. For every n at least 8m and 0 <= epsilon < 1/(1+eta), a finite real list approximating one pointwise within epsilon on all winnerless inputs has merged nonzero support at least Z=(n/(8m))^(k+1) and absolute coefficient sum at least (1/(1+eta)-epsilon)Z. No degree, coefficient precision or winner-input constraints. The resource proof needs only the common law with these zeros and norm, and the survival estimate for the restriction.",
+  "gap": "No failed implication in the assigned comparison. Hand proofs include the concentration and sampling construction, actual gap equations, order counts, realization by character filters and restriction semantics. Lean checks selected implications, including degree, compatibility, correction cost and resource accounting. No practical threshold for m, uniform growing-k estimate or decision lower bound follows.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T09:11:41Z",
+      "test": "Challenge (i) by exposing whole rows, especially the top three-cycle over a transitive tail. Test the score and neighborhood constraints imposed by two simultaneous rows, whether cancellation of bare triangles can survive arbitrary additional comparisons on k rows, and whether a correction can keep the negative mass arbitrarily small. Try constructing a correction from several different top block sizes or restrictions and check all small row signatures with rational weights. For (ii), fix the block and tail separately, concentrate the error on atoms of adverse sign, and bound the surviving contribution of each column by a moment over a matching chosen before restriction. Check winnerlessness, merged duplicates, both constants, the strict error threshold and the endpoint n=8m.",
+      "exposure": "Fifteen earlier reviews in this continuing run include the exact tournament comparison just completed, its signed ordering-law inputs, deletion of winners, sampling and a disjoint-pair support proof. I have seen reports and allocation titles mentioning the change to approximation. I know how to use exact local cancellation for support. I do not recall a proof of the near-unit total variation assertion. This is a fresh statement-first test with substantial exposure to the exact case."
+    },
+    "pin": {
+      "at": "2026-12-26T09:17:29Z",
+      "revision": "ff4c10ef61be9061fe3755c5c7d41008264ddc27",
+      "files": {
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/Correction.lean": "6f8be911de62ad0882900c40656b7187247d994498dd2471b515e24b6d8a757f",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/Filter.lean": "bbfd686417f20aee59804f03cac0c69645bc910128b3dc1813a9e734eb929bb2",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/Price.lean": "6989289e5b343a7b741444bc385cdc8256c7fa1721bbadb3be01d2dd6f79ab8f",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/blocks.md": "59e2ce113f1188fda818a57c4c9a72b68091613a8de1a0445a7428dcf8f62705",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/bounds.md": "407d0f968ddd1f678c16e202b44a8c4a363e0a21e8924fbb5b696fceed3d3e4b",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/repair.md": "f00805db22c8326dc70a5d13f81501c7c3febf0b6f236857c3e804c032c8aef6",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/repair.py": "94ac1a8ea04256141166793c4891accf85b1a7435764aa5882a0517d929d49fe",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/result.md": "3554c54522fbc822fe431148c17628e5f97b98f59da657da1d9834dac3a6906c",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/sampling.md": "780b172b7a08e587a5a2244b54bcae7ebb61cf1789717744669b5eef7d7a1771",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/sampling.py": "90c3773fcb249589e11f9a0d4573f6c866c18ece34b0883cfcbe66069a50689c",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/tolerance.md": "aa6351e75d0f299313de9d4c2dbac5c3c44ec6db3118a9d3251dc2286919a9c7",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/updated.md": "a1db6e2a190858d47a358e96a6dc319fa2342df5f15617355e14e4953a1b2343"
+      }
+    }
+  }
+}
