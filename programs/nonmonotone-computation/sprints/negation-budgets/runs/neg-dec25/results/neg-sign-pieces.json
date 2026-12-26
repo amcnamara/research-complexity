@@ -1,0 +1,32 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-sign-pieces",
+  "question": "Can exchanging a small collection of disjoint proof subtrees across both positive factors remove the exponential obstruction for one marked occurrence? For a fixed one-NOT matching circuit, require the union to cover between a third and two thirds of the positive core rows. Allow both proof and occurrences to depend on the word. Determine the cost when pieces are grouped by original attachment labels and may be substituted simultaneously.",
+  "family": "SIGN",
+  "test": "Use --obligation reuse. At neg-sign-marks 399eb3bca9 test two synchronized pieces on the disjoint switches as a positive control. Can misaligned binary product orders force exponentially many conflict classes even with a growing number of pieces? Price repeated labels, shape choices and blocking explicitly. A general escape or separation changes the exchange method. Keep the circuit fixed and separate redesign. Protect through 08:20:58Z unless settled or blocked. Structural only, no solver development or cryptanalysis.",
+  "verifies": null,
+  "summary": "Show that misaligned product orders force exponential conflict even with many simultaneous proof pieces",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-sign-marks"
+  ],
+  "subjects": [
+    "simultaneous proof exchange",
+    "product orders",
+    "shared negation"
+  ],
+  "significance": "The optimal full-cube class count is two to the minimum number of switches moved on exactly one side. Two synchronized pieces can suffice. A single pair of orders forces exponential cost at one attachment record through k/1024 cuts even with holes. Lean checks the blockers, class count and opposite comb inequality. The ordering and extraction arguments are hand proofs.",
+  "prior": "Extends neg-sign-marks 399eb3bca from one occurrence to simultaneous cuts. Kadri v1.1 Lemma 2.1 uses ordered component substitution. Enright et al. EJC 2025 Theorem 1.1 supplies a qualitative two-path expansion comparison. The switch projection and leading exponent are derived here. Priority and independent review open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pieces/exchange.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pieces/orders.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pieces/Pieces.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pieces/controls.py"
+  ],
+  "published": "2026-12-26T05:51:13Z",
+  "obligation": "reuse",
+  "premises": "One exact total matching output on k disjoint switches, 8k inputs and 32k+1 gates with one shared NOT. Fix the two product trees first. For each permutation choose a proof and up to r disjoint occurrences covering one third to two thirds of positive core rows in total. Keep original signed attachment labels and one common guard. Price both fresh justification and literal transport.",
+  "gap": "The lower bound applies to exchange in the specified representation. Reordering into alignment or implementing the ordinary monotone product changes the circuit. The argument gives no obstruction to efficient redesign and no lower bound on NOTs. The random order is an existence proof."
+}
