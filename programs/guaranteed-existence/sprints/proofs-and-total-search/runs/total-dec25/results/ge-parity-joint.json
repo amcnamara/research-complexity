@@ -1,0 +1,42 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-parity-joint",
+  "question": "In the same exact endpoint model, with q adaptive rows for each pointer and r adaptive rows interleaved with up to ℓ transcript-selected residuals at the decoder, must 2q+r+ℓ+1 grow linearly with the number of sites for every correct graph?",
+  "family": "PARITY",
+  "test": "Combine or distinguish the zero-row result e5261a426 and the single extra residual result 36e1f09bb. Test grouped signed counts against transcript-dependent row sets. Quantify the simultaneous tradeoff or first precise failure and compare 2q+r≥t on the same inputs. Charge every answer and each information source. No broader class inference. Follow RESEARCHER.md. Protected through 09:00:58Z or decisive evidence. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Prove linear combined access and match the leading row cost for few extra residuals",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-parity-groups",
+    "extends=total-dec25/ge-parity-extra",
+    "uses=total-dec25/ge-parity-decoding"
+  ],
+  "subjects": [
+    "Directed endpoints",
+    "Parity certificates"
+  ],
+  "significance": "Lean verifies 2t≤12q+2r+7ℓ+46 for arbitrary interleaving and t<(a+ℓ+2)(b+2^(ℓ+1)−1) whenever ab>2q+r on the same tree. Hence combined access is linear and the leading row bound matches the table at 2q+r≥t when (ℓ+3)2^(ℓ+1)=o(t). At 1024 sites with one extra residual the necessary row budget rises from 253 to 841.",
+  "prior": "Göös et al. v3 §6.1 Lemma 4 tests signed balance and the solution tree on common bits. Sun et al. v2 §1 study adaptive matrix-vector queries. The zero-row parent could fix the imbalance by three views. Here each signed term pays three pointer logs, and a separate per-answer count amortizes the two edge logs plus decoder rows across disjoint groups. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-joint/README.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-joint/proof.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-joint/comparison.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-joint/controls.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-joint/Restricted.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-joint/Differences.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-joint/Interleaved.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-joint/Amortized.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-joint/Proposals.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-joint/Joint.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-joint/Comparison.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-joint/check.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-joint/verify.sh"
+  ],
+  "published": "2026-12-26T06:23:03Z",
+  "obligation": "parity",
+  "premises": "Binary zero-diagonal residual relation on t sites with 2+6(t−1) bits per site. Arbitrary finite L, fixed tags, mutual pointers, proper distinguished source. Pointer at each label gets its own 2t-bit view, q adaptive block rows and returns a label or null. At each other proper source and sink a deterministic decoder uses its own view, r adaptive rows and ℓ interleaved 3t-bit tag requests with 2t-bit replies, no sign or logs. Each row returns 6(t−1) bits. Any valid 3t-bit output on that input is allowed.",
+  "gap": "When ℓ=o(t) and the exceptional span is large the proof only forces 3q+r≥t−o(t). Getting 2q+r there requires eliminating the cost of fixing the other proposal or another argument. Independent review, priority and optimal constants remain open. No broader simulation or class inference."
+}
