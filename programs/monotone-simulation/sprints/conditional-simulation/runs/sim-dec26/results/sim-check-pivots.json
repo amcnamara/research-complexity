@@ -1,0 +1,54 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-pivots",
+  "question": "For positive integers k tending to infinity and P with k²=Θ(P), let F be any finite vector of increasing Boolean functions of P independent fair bits. Each coordinate has at most k essential inputs. Repetitions count separately. Assume |F(x)|=c+2|x| on every word for some fixed offset per vector. For any fixed set of required coordinates let B mean they all equal one and at least P/8 present bits are pivotal for their conjunction, meaning that deleting any single one of those bits makes some required coordinate zero. Claim for all sufficiently large k that Pr(B)<exp(−P ln ln k/(4096 k)), uniformly in the vector and required set at fixed comparison constants for k² versus P. All support overlaps are allowed. No circuit size or depth hypothesis.",
+  "family": "CHECK",
+  "test": "Independently decide only the stated claim. Freeze prior exposure and a first adverse test before disclosure. Structural mathematics only. No solver development or cryptanalysis.",
+  "verifies": "sim-native-pivots",
+  "summary": "Confirm entropy.md (1)–(2) at f9795736e442d2361ec0815ded7a59bc8586b841. For all sufficiently large k, Pr(B) < exp(−P ln ln k/(4096 k)) uniformly over the stated vectors and required sets. Independent checks use mixed product biases and a count of live completions.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sim-dec26/sim-native-local"
+  ],
+  "subjects": [
+    "pivotal set",
+    "bounded differences",
+    "density restoration",
+    "monotone Boolean functions"
+  ],
+  "significance": "A shared control can influence every output. Nevertheless the two changes per insertion bound the missing requirements, and one marking controls all supports while keeping the required pivots on at least half the family. This yields the iterated logarithm in the exponent for a fixed conjunction.",
+  "prior": "Compare Cerf v1 Proposition 5.1 on Margulis–Russo and Göös, Pitassi and Watson journal Lemma 3.5 on density restoration. The global slope limits changes in each context, allowing another density gain at every support scale. Earlier review exposure is recorded separately in the freeze. Priority remains open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-pivots/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-pivots/Hybrid.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-pivots/Slices.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-pivots/Marking.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-pivots/stress.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-pivots/check-lean.sh"
+  ],
+  "published": "2026-12-26T15:18:55Z",
+  "obligation": "native",
+  "premises": "P independent fair bits, k→∞ and k²=Θ(P) with fixed comparison constants. One finite increasing Boolean output vector F has at most k essential inputs per coordinate and |F(x)|=c+2|x| on every word. Count repetitions separately. Fix one set of required coordinates before sampling. B requires all of them high and at least P/8 distinct present bits whose individual deletion breaks the conjunction. Arbitrary support overlaps, no circuit size or depth hypothesis.",
+  "gap": "This confirms the probability claim only. No downstream application, subsequent extension or optimal rate is assessed. The interpretation of the sums and exposure trees, entropy and differentiation arguments, binomial tails, asymptotics and full induction are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T14:59:41Z",
+      "test": "First try near-majority tests on blocks completed by all the ordered thresholds, twice or on overlapping partitions, so the exact slope holds. Try sharing control bits or common slack among many blocks so their tight levels synchronize, with repeated coordinates and highly overlapping essential supports. Can a probability of order exp(−O(P/k)) still have P/8 distinct downward pivots? Track that along one increasing edge exactly two coordinates switch but the two identities can depend on the other bits. Check distinctness, conditioning costs, entropy or counting losses for high read multiplicity, constants including 4096 and strictness, empty requirements and uniformity in the number of coordinates.",
+      "exposure": "I reviewed earlier CHECK tickets in this session through sim-check-forest, including layers, masks, adaptive, faces, raw, crossover and mixtures. I have substantial exposure to embeddings, prefix and integrated influence bounds, signed reads, thresholds, restrictions, program reports and search leads. I may have seen related hints. I have not deliberately checked this precise fair-bit, slope-two, bounded-essential-support pivotal tail."
+    },
+    "pin": {
+      "at": "2026-12-26T15:00:01Z",
+      "revision": "f9795736e442d2361ec0815ded7a59bc8586b841",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-pivots/Pivots.lean": "c39718504fef9b2beff0767d367d31e1c6183a64b34bb15e7224db45a3927524",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-pivots/checks.md": "9b7fbaaab95ed2ec4ece3ef36ac0716158822dc26401ac91c28f8d5ac497e431",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-pivots/controls.py": "fe2a79dd1e834d115dd04aa5e4cb4c2d545c101b12f0b0aa4180bc158f687b7b",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-pivots/entropy.md": "e191f0c33f0879b32d102827ea36ac1257f24741f34625ef1a9408d1c4cc7756",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-pivots/result.md": "112eabde8fd9131cc29612fde924845578a118f921fe70b46dfdd22f9e23d63e",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-native-pivots.json": "90f467fab8bd041f8500c1a75a297d54778f28525c33a8aa0695ef83c30554ad"
+      }
+    }
+  }
+}
