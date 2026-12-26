@@ -16,8 +16,8 @@
   "cutoff": "2026-12-26T22:13:46Z",
   "review": "2026-12-27T00:13:46Z",
   "status": "accepting",
-  "as_of": "2026-12-26T17:51:10Z",
-  "catalog_revision": 19,
+  "as_of": "2026-12-26T17:56:15Z",
+  "catalog_revision": 20,
   "tickets": [
     {
       "id": "sn-pairs",
@@ -128,9 +128,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T17:04:01Z",
-      "expires_at": "2026-12-26T18:46:47Z",
+      "expires_at": "2026-12-26T18:51:13Z",
       "description": "Does a polynomial bound for removing a NOT on raw majority imply one for every increasing output with a single NOT?",
-      "checkpoint_at": "2026-12-26T17:46:47Z"
+      "checkpoint_at": "2026-12-26T17:51:13Z"
     },
     {
       "id": "sn-guard-prior",
@@ -216,9 +216,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T17:23:27Z",
-      "expires_at": "2026-12-26T18:50:58Z",
+      "expires_at": "2026-12-26T18:55:07Z",
       "description": "When one choice of positive wires works on every restriction, must some such choice have polynomial joint gate cost?",
-      "checkpoint_at": "2026-12-26T17:50:58Z"
+      "checkpoint_at": "2026-12-26T17:55:07Z"
     },
     {
       "id": "sn-slack",
@@ -242,9 +242,22 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T17:50:43Z",
-      "expires_at": "2026-12-26T18:51:07Z",
+      "expires_at": "2026-12-26T18:52:41Z",
       "description": "How do worst-input success, support and mean or maximum size compare for one NOT on a three-block OR and zero NOTs on one block?",
-      "checkpoint_at": "2026-12-26T17:51:07Z"
+      "checkpoint_at": "2026-12-26T17:52:41Z"
+    },
+    {
+      "id": "sn-pattern-rank",
+      "question": "Fix a nonempty bipartite pattern $E$ of $t$ edges. Call two edges apart if they are disjoint and neither cross belongs to $E$. Let $r$ be the largest pairwise apart set and $q=\\lceil\\log_2(r+1)\\rceil$. On independent mark bits $D\\subseteq E$, can every pattern admit an increasing integer function $R$ with $0\\le R\\le 2^q-1$, such that $R(D\\cup\\{e\\})>R(D)$ whenever $e$ is apart from every edge of $D$, with all threshold bits $[R\\ge i]$ jointly computed by polynomially many positive binary gates in $t$? Give one uniform exponent for arbitrary nonuniform patterns or a lower bound against all such ranks. Connect the bound to the cost of one deletion on the total increasing output under unrestricted redesign, distinguishing any restriction to this rank method.",
+      "family": "SEPARATION",
+      "test": "Extract. Replace the matching enumeration in sn-four-corners/patterns.md (7)–(8) on growing patterns. Test the full rank freedom including unused words, not only the particular maximum matching rank. Control with disjoint edges and a pattern having many crosses. Check the paid term for both lists of cuts and whether hard mark sets can occur on actual ballots. Compare the literature on monotone separation under positive substitutions. Charge physical binary AND, OR and unary NOT gates, free constants and reuse. Structural comparisons only, no solver development or cryptanalysis. Protect to 21:00 UTC or decisive handback.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T17:51:38Z",
+      "expires_at": "2026-12-26T18:55:37Z",
+      "description": "Can every bipartite pattern use polynomially many positive gates for a rank that rises whenever an edge apart from all marked edges is added, within the given NOT budget?",
+      "checkpoint_at": "2026-12-26T17:55:37Z"
     }
   ]
 }
