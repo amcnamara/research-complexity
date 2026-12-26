@@ -18,7 +18,7 @@ EXPECTED = {
     "Blocks": {"exists_hard_graph", "degreeThree_lower_bound", "clique_negations",
                "halfClique_negations", "paired", "common_blueprint"},
     "Slots": {"round_trip", "slot_cost", "randomized_slot_cost"},
-    "AndTransfer": {"dual_pack", "bound_of_and"},
+    "AndTransfer": {"dual_pack", "bound_of_and", "bound_in_band"},
 }
 
 

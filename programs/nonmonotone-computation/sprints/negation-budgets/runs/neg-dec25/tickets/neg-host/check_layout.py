@@ -63,12 +63,19 @@ def toy_block(h):
         return (z << 3) + kind
 
     pairs, edges = {}, set()
+    coverings = [set() for _ in range(3)]
     for x in range(q):
         for y in range(q):
             row = [label(x, y, k) for k in range(8)]
             moves = [((x + y + 1) % q, y), (x, (y - x) % q), (x, y)]
             for k, (a, b) in enumerate(moves):
-                edges.add((row[k], label(a, b, k)))
+                external = (row[k], label(a, b, k))
+                edges.add(external)
+                coverings[k].add(external)
+                for link in range(2):
+                    port = row[link if link < k else link + 1]
+                    side = row[3 + link]
+                    coverings[k].update([(port, side), (side, port)])
             # On the right, put the mate of each left vertex at that vertex's index.
             pairs[row[0]] = label(*moves[0], 0)
             for k in range(2):
@@ -80,6 +87,13 @@ def toy_block(h):
             for v in row[5:]:
                 pairs[v] = v
                 edges.add((v, v))
+                for cover in coverings:
+                    cover.add((v, v))
+    assert set.union(*coverings) == edges
+    for cover in coverings:
+        assert len(cover) == block
+        for side in range(2):
+            assert {e[side] for e in cover} == set(range(block))
     if q > 1:
         # The first unswapped row cannot match within the one-row prefix.
         assert (0, 0) not in edges and (0, label(1, 0, 0)) in edges
@@ -119,6 +133,30 @@ def check_prefix():
     return total
 
 
+def check_band():
+    # Check every possible core edge count and both extreme counts outside
+    # the free blocks. Extra K3,3 edges supply all intermediate weights.
+    total = 0
+    for n in range(12, 513):
+        rows = n // 6
+        for core in range(rows, 3 * rows + 1):
+            a, b = divmod(4 * n - core, 9)
+            for outside in (0, rows):
+                add = 2 * n - outside - 3 * a - b
+                assert 0 <= add <= 6 * a
+                assert outside + 3 * a + b + add == 2 * n
+                total += 1
+    # Largest legal band ends before weight 3n. Check the last free slot.
+    for width in range(2, 1025):
+        for size in (1, 2, 4, 8, 16, 64):
+            for available in (1, 5, 13, 56):
+                free = min(available, (width - 1) // (3 * size))
+                assert 3 * size * free < width
+                assert free == available or width <= 3 * size * (free + 1)
+    return total
+
+
 if __name__ == "__main__":
     print("nonempty size checks", check_sizes())
     print("induced toy prefixes", check_prefix())
+    print("band padding endpoints", check_band())

@@ -1,5 +1,6 @@
 import CslibFrontier.Computability.Circuit.Boolean.PackedNegations
 import CslibFrontier.Computability.Circuit.MapOp
+import CslibFrontier.Computability.Circuit.Boolean.Substitution
 
 /-!
 The dual of an AND packing in CF's actual Boolean DAG model.
@@ -108,6 +109,37 @@ theorem bound_of_and {F : BooleanFunction n} {g : BooleanFunction l}
   · intro x
     simpa [swap_eval, dual] using good (complement x)
 
+open Cslib.BitString
+
+/-- A promise on the target is enough if one fixed projection lands inside the
+band on the entire block cube. We charge both constant gates. -/
+theorem bound_in_band {F : BooleanFunction n} {g : BooleanFunction l} {lo D : ℕ}
+    (ρ : Fin n → Fin (b * l) ⊕ Bool)
+    (inside : ∀ x, lo ≤ weight (substitute ρ x) ∧ weight (substitute ρ x) < lo + D)
+    (blocks : ∀ x, F (substitute ρ x) = true ↔
+      ∀ j : Fin b, g (fun k => x (finProdFinEquiv (j, k))) = true)
+    (one : g (fun _ => true) = true)
+    (hard : ¬ IsTest (voteCost (b * l) (s + 2) q) g)
+    {ι : Type*} [Fintype ι] (p : StdSimplex ℝ ι) (C : ι → Circuit signature n 1)
+    (size : ∀ i, (C i).size ≤ s) (neg : ∀ i, (C i).program.cost notCost ≤ q)
+    (good : ∀ x, lo ≤ weight x → weight x < lo + D →
+      (2 : ℝ) / 3 ≤ ∑ j, p.weights j *
+      ((decide ((C j).eval interpretation x 0 = F x)).toNat : ℝ)) :
+    b ≤ 6 * (2^q - 1) := by
+  have packs : PacksAnd (fun x => F (substitute ρ x)) b g := by
+    refine ⟨fun i => .inl (finProdFinEquiv.symm i), fun x => ?_⟩
+    rw [blocks]
+    simp
+  refine bound_of_and packs one hard p (fun i => (C i).comp (substituteCircuit ρ))
+    (fun i => ?_) (fun i => ?_) (fun x => ?_)
+  · simpa only [Circuit.size_comp, size_substituteCircuit, add_comm] using
+      Nat.add_le_add_right (size i) 2
+  · simpa only [Circuit.cost_program_comp, cost_program_substituteCircuit, notCost_const,
+      zero_add, add_zero] using neg i
+  · simpa only [Circuit.eval_comp, eval_substituteCircuit] using
+      good (substitute ρ x) (inside x).1 (inside x).2
+
+#print axioms bound_in_band
 #print axioms dual_pack
 #print axioms bound_of_and
 end Cslib.Circuits.Boolean.Host
