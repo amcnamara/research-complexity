@@ -1,0 +1,45 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-band-guard",
+  "question": "Is there a polynomial exact monotone simulation throughout a growing middle band for every total increasing function with a polynomial source having one NOT on an arbitrary positive signal?",
+  "family": "BAND",
+  "test": "Use --obligation middle. Change from local reconstruction of words to exploiting the one switch and total order constraints on its two frozen branches. Try the first growing width, including guards with dense minimal and maximal boundary families. Compare the full-cube mask and majority results and the earlier BAND lower bounds. If blocked, isolate a sharp obstruction or a genuinely broader positive case. Structural arguments only. No cryptanalysis or solver development. Protect through 09:50:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Replace a single guard at bounded disagreement height and match the mixed branch cost on growing central bands",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-share-eliminate",
+    "extends=neg-dec25/neg-sign-pairs",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "one-NOT elimination",
+    "middle layers"
+  ],
+  "significance": "A single polynomial circuit handles dense boundaries beyond either mask direction. Even relative to a projection the worst universal site exponent grows with disagreement height. This limits common substitution and leaves unrestricted rewriting open.",
+  "prior": "SHARE supplied masks, majority comparison and deletion recursion. SIGN supplied ordered first drops and threshold counts. Kardeş Lemma 5.1 pays a width-dependent degree for unrestricted sources. Fathi p. 240 asks about logarithmic width. Here guard replacement and mixed calls give exact growing-band simulations for restricted guards. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-guard/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-guard/height.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-guard/prices.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-guard/core.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-guard/dense.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-guard/interval.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-guard/weighted.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-guard/witness.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-guard/comparison.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-guard/Height.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-guard/Sites.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-guard/check.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-guard/gates.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-guard/prefix.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-guard/witness.py"
+  ],
+  "published": "2026-12-26T07:36:17Z",
+  "obligation": "middle",
+  "premises": "One shared NOT, ordered frozen branches and a total increasing output. On one weight interval a positive representative of size h at disagreement height t costs O(h+(s+n^2+1) times the binomial sum through t) before eliminating the representative. Site bounds require one positive construction for all compatible branches and allow raw inputs, adaptive calls and fixed pointwise advantage. Only the auxiliary witness lower bound assumes the pinned sparse matching theorem.",
+  "gap": "No common polynomial degree is established for arbitrary guards with access to both branch descriptions. The two-target lower bounds concern common wiring. The witness lower bound encodes the hard bit where both branches already accept. Test whether polynomial positive separation on ambiguous replies follows from the unit-radius crossing condition."
+}
