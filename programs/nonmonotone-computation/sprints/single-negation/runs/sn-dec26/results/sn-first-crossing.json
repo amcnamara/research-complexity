@@ -1,0 +1,41 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-first-crossing",
+  "question": "On the same total increasing language at each length, can the first deletion crossing a fixed power in minimum size be forced to exceed every polynomial from one fixed polynomial source?",
+  "family": "COMPOSITION",
+  "test": "Saving. Compare the full optimal budget sequence for EVEN using the 2r to r estimates. Account for changing all wires at each step. Test repeated squaring and varying the exponent at the crossing. Return a uniform one-step inequality, a witness, or a precise insufficiency argument for those endpoint bounds. Protected to 20:13:46 UTC or decisive proof or counterexample. Structural work only, no solver development or cryptanalysis.",
+  "verifies": null,
+  "summary": "Any single deletion reduces to the last NOT with linear overhead. Even the stronger EVEN bounds permit every first crossing of a fixed power to stay polynomial.",
+  "outcome": "candidate",
+  "links": [
+    "uses=neg-dec25/neg-check-uniform",
+    "uses=neg-dec25/neg-host-schedule",
+    "extends=neg-dec25/neg-synth-iteration",
+    "extends=neg-dec25/neg-residual-repair",
+    "extends=neg-dec25/neg-share-eliminate"
+  ],
+  "subjects": [
+    "adjacent NOT budgets",
+    "EVEN",
+    "transcript ranks"
+  ],
+  "significance": "Worst single deletion $A(s)$ at size $s$ satisfies $W(s)\\le A(s)\\le s+W(4s)$ for the last-NOT price $W$. The first three EVEN deletions stay linear. Under the graph premises every growing terminal interval contains a step with exponent at least $2-o(1)$ in the preceding size. A polynomial source at $r+o(r)$ would separate the last NOT after padding.",
+  "prior": "Fathi v1 Lemmas 7–8, Theorem 9 and Proposition 11 on cuts and copies. Kardeş v1 Lemma 5.1 on clips. Prior iteration, repair and extraction give narrower comparisons. Parallel prefix reductions in this sprint count once. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-first-crossing/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-first-crossing/reduction.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-first-crossing/Lift.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-first-crossing/formal.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-first-crossing/check.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-first-crossing/profile.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-first-crossing/crossing.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-first-crossing/Cuts.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-first-crossing/profiles.py"
+  ],
+  "published": "2026-12-26T16:57:16Z",
+  "obligation": "saving",
+  "premises": "Exact nonuniform total increasing bit on the full cube. Count binary AND, binary OR and unary NOT, with free fan-out and constants. Each budget optimizes the entire DAG. The prefix reduction and seed comparison are unconditional. The EVEN lower bounds and consequences assume the reviewed finite torus, separation and split inputs on the same graphs at length $N$, with $r=\\lfloor\\log_2\\log_2 N\\rfloor$.",
+  "gap": "The worst one-NOT price remains open. Numerical profiles need not be realizable. There is no proof here of a polynomial source at $r+o(r)$ NOTs, a superpolynomial first crossing of a fixed power on EVEN or an unbounded universal saving."
+}

@@ -98,6 +98,11 @@ def check(n, gates, stats):
         assert leaves == [f]
         if k >= 2:
             bad, _ = evaluate(RAW[n+k], lift(n, gates, k, backward=False))
+            # Different tie-breaking on invalid histories is still legal.
+            assert increasing(bad, n+k)
+            for x, u in enumerate(histories):
+                idx = sum(b << i for i, b in enumerate(u))
+                assert bad >> ((idx << n) + x) & 1 == f >> x & 1
             stats["forward changes"] += bad != h
         bare, _ = evaluate(RAW[n+k], lift(n, gates, k, sweep=False))
         stats["unmasked falls"] += not increasing(bare, n+k)
