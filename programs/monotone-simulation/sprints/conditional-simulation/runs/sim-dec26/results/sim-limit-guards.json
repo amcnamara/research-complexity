@@ -1,0 +1,41 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-limit-guards",
+  "question": "For conditional positive bands on native HALF-CLIQUE, which input distributions over negated small internal guards admit the same conversion as a single negative literal at a fixed polynomial degree?",
+  "family": "LIMIT",
+  "test": "Test first a single negated two-edge AND per draw. Compare adjacent and disjoint edge pairs under vertex relabelling with uniform sampling of all distinct pairs. Charge exact variation on equal weights and across the proposed width against pointwise inverse-polynomial bias, allowing a change of scoring weights if justified. Seek a larger convertible class or a robust obstruction to this correction after cancelling redundant guards. Separate failure of the score from arbitrary redesign. Structural nonuniform size only, no solvers or cryptanalysis. Protect to 14:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Convert every two-edge guard distribution on HC and reverse the implication for prescribed pair orbits. Correlated vertex restrictions extend the conversion to guards with short certificates. Prove a scoring failure after cancellation and a necessary residual support bound under sparse matching hardness.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-limit-padding"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "positive bands",
+    "one-NOT laws"
+  ],
+  "significance": "Prescribed pair orbits characterize the growing and logarithmic widths on HC. Short one-sided certificates suffice despite unbounded guard support. A triangle law defeats the raw score without any removable constant submixture containing negative votes.",
+  "prior": "Extends the literal criterion and compares prior universal guard routing. Ábrego et al. for degree extrema, Chen–Flum 4.4 for clique switching, Cavalar–Kumar–Rossman 3.1–3.2 for clique sunflowers, Cslib Frontier 377e003c for sparse hardness. The restriction bounds the second moment under incident constants. Priority and independent review open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-guards/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-guards/pairs.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-guards/Pairs.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-guards/pairs.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-guards/sliding.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-guards/Sliding.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-guards/sliding.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-guards/restriction.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-guards/Trace.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-guards/trace_check.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-guards/triangle.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-guards/Triangle.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-guards/triangle.py"
+  ],
+  "published": "2026-12-26T11:11:43Z",
+  "obligation": "obstruction",
+  "premises": "Native labelled HC at triangular lengths. Finite input-independent one-NOT laws of polynomial mean size, pointwise signed advantage and inverse-polynomial slack. One sampled list works for the whole band. Bounded-vertex DNF or CNF guards use a law at triple vertex count. The converse assumes exact positive bands. Only the support necessity uses sparse monotone matching hardness.",
+  "gap": "Ordinary polynomial HC size gives width one. It has not supplied a full-cube law with growing N times advantage and bounded mean residual support. The triangle failure does not preclude a different scoring method or arbitrary redesign."
+}

@@ -9,7 +9,7 @@ Use the [native gate model](pairs.md). Put $`V=3v`$, $`N=\binom V2`$, $`n=\binom
 
 Here $`b\ge2`$ is constant. It suffices that one description exists. There is no bound on the number of terms or clauses and no cost-free access to such a description in the final circuit. Equivalently one side of the guard has short certificates, measured by the total number of distinct endpoints in an individual certificate. Gates of the supplied guard are counted in the original size.
 
-There is a constant $C_b$ such that every band of $d$ weights at $v$ vertices with $`C_b(d-1)/n\le\gamma-\varepsilon`$ admits an **exact positive** circuit of one polynomial size degree for inverse-polynomial $`\varepsilon\gt0`$. For this statement a full-cube guarantee at $V$ suffices. In fact a promise on the translated band alone is enough, with either of the following translations.
+There is a constant $`C_b`$ such that every band of $d$ weights at $v$ vertices with $`C_b(d-1)/n\le\gamma-\varepsilon`$ admits an **exact positive** circuit of one polynomial size degree for inverse-polynomial $`\varepsilon\gt0`$. For this statement a full-cube guarantee at $V$ suffices. In fact a promise on the translated band alone is enough, with either of the following translations.
 
 | Source weights at $v$ | Required weights at $V$ |
 |---|---|
@@ -54,14 +54,14 @@ The constant is deliberately loose. The law of erasure is correlated on edges an
 
 **Cost of branching.** Put $`c=18^{-b}`$. If vertices were erased independently with probability $`1/18`$, the probability that no chosen petal was entirely erased would be at most $`(1-c)^L\le\exp(-cL)`$ by disjointness. This event decreases as the erased set grows. Conditional on the independent sample size the set is uniform, and its size is at most $h$ with probability at least $`1/2`$ by Markov. Thus at fixed size $h$ the event has probability at most $`2\exp(-cL)`$.
 
-For a fixed nonroot node at depth $j$, let $`L_i`$ be the branching parameters of its ancestors. Reaching it requires **all** those events. Bound by the individual probability at the largest $`L_i`$. The $L^2$ norm of its reach indicator is at most
+For a fixed nonroot node at depth $j$, let $`L_i`$ be the branching parameters of its ancestors. Reaching it requires **all** those events. Bound by the individual probability at the largest $`L_i`$. The $`L^2`$ norm of its reach indicator is at most
 
 ```math
 \sqrt 2\exp(-c\max_i L_i/2)
 \le\sqrt 2\prod_{i=1}^j\exp(-cL_i/(2b)).
 ```
 
-This also gives a valid bound for the root using the empty product. Summing the products down one level multiplies their total by at most $`\sup_{L\ge1} b2^b L\exp(-cL/(2b))\le 2b^2 36^b`$. Apply the triangle inequality in $L^2$ to the sum of reach indicators. This proves (5). In particular it would be unnecessary and generally unjustified to multiply conditional avoidance probabilities using fresh independence at each node.
+This also gives a valid bound for the root using the empty product. Summing the products down one level multiplies their total by at most $`\sup_{L\ge1} b2^b L\exp(-cL/(2b))\le 2b^2 36^b`$. Apply the triangle inequality in $`L^2`$ to the sum of reach indicators. This proves (5). In particular it would be unnecessary and generally unjustified to multiply conditional avoidance probabilities using fresh independence at each node.
 
 ## Applying the lemma to the NOT wire
 
