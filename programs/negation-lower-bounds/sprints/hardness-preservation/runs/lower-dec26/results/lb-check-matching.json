@@ -1,0 +1,55 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-matching",
+  "question": "There is a sequence of simple bipartite graphs G_h of maximum degree at most three, with h vertices in each shore, and an absolute constant c>0, such that for all sufficiently large integers h the following bounds hold. Fix the graph and its slot order before any circuits or coins. There are m=3h Boolean inputs, three slots for each left vertex, one flag per neighbor with unused slots ignored. The output is one exactly when the selected edges have a perfect matching. A nonuniform DAG of unary or binary real gates computing arbitrary coordinatewise nondecreasing functions with a final test that its real output is at least a fixed threshold needs at least 2^(c h) gates to decide this bit exactly on the full cube. Also let d≥0 be any integer. Consider nonuniform Boolean DAGs of increasing gates on arbitrary finite ordered lists of bits, each gate zero at list weights below some integer a and one above a+d, arbitrary increasing behavior in between. List positions count with multiplicity. Include binary AND/OR and no NOT. For every such DAG of size s computing the same bit exactly, and every input-independent finite distribution of such DAGs of size at most s with success probability at least 2/3 separately on each input, (d+1) log₂(s+h+2) ≥ c h. In both models count one per gate, with arbitrary depth and sharing, free descriptions, constants, wires and fan-out and one output. No uniformity requirement on the graphs.",
+  "family": "CHECK",
+  "test": "Independent statement review of the two size bounds only. Freeze prior exposure and an adverse test before disclosure. Separate verified and conditional claims. Structural nonuniform size only.",
+  "verifies": "lb-copy-matching",
+  "summary": "Confirm the two matching size bounds for the fixed sparse host",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "monotone real circuits",
+    "multislices",
+    "bipartite perfect matching"
+  ],
+  "significance": "The same host needs exponential exact real size and satisfies (d+1) log2(s+h+2) at least a constant times h for both exact and pointwise randomized positive multislice DAGs. The independent check uses a finite minimization, simultaneous prefix counting and a top-slice vote.",
+  "prior": "Claude, December matching Theorem 1.1 and Lovász–Schrijver Theorem 7.2 address Boolean matching and real separation for vertex equations respectively. Checked Cslib Frontier 377e003c for the intermediate estimates. Beimel and Nir report multislice peeling and real simulation. The review tracks the cost in distinct sources.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-matching/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-matching/Intervals.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-matching/adverse.py"
+  ],
+  "published": "2026-12-26T11:53:48Z",
+  "obligation": "copies",
+  "premises": "One nonuniform simple bipartite host of maximum degree three and one slot order per sufficiently large h, fixed before circuits or coins. Full cube of 3h slots. Count gates with free constants, descriptions, sharing and wires. Exact unary or binary monotone real gates with a fixed final threshold, or increasing Boolean multislices of span at most d on finite lists counting repetitions, no NOT, exact or finite input-independent mixtures with per-draw size s and at least two-thirds success on each input. Uses the specified external construction, strategy, kernel contractions and table estimates.",
+  "gap": "No missing implication found for the two stated bounds at this pin. Other hosts, extra free gates and applications of the inequalities require separate checks. External lemmas are used as published. Lean covers selected finite steps only. Priority remains open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T11:40:38Z",
+      "test": "Challenge the first bound by checking whether the cited hardness actually covers arbitrary binary increasing real DAGs on one fixed sparse host at every length, including thresholding, constants and the slot encoding. Independently simulate a width-zero gate by two real sums with opposite tie orders. For general width peel at most d distinct input wires and try to break the cost with unbounded multiplicity, repeated gate outputs, ignored slots, negative thresholds and d=0. For finite coins first amplify on the entire cube using one fixed host and monotone majority, tracking the exponent and additive logarithmic costs. Test small truth tables and separate every external premise.",
+      "exposure": "I reviewed lb-check, lb-check-native, lb-check-large, lb-check-width and lb-check-orbits in this run. I have seen the sparse host hardness input attributed to Artsemyeu, the native Boolean matching application, the Harnik–Raz multislice proof, Nunley mask arguments and the Beimel–Nir abstract on formulas, peeling and real simulation. I have not reviewed the present parent proof for the matching claim."
+    },
+    "pin": {
+      "at": "2026-12-26T11:41:05Z",
+      "revision": "74d685c58e31624a46f45dc356dffe8ad86e27b7",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/Peel.lean": "a950595df69e359936b8184763ee04d5f847f052c0110823287345a9ca95984c",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/Walk.lean": "30af49bbabb9235707e47044de5c6fce466f14e43da78b4fff8141a770378643",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/adaptive.md": "40681f9e6e61612b041aeb1de32b96bebf80bd0d46c56456b4a2f51d3cf5f9d6",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/matching.md": "83a254a983f7df24537ea955db98825a9397eabb4c6290a31749fe88d155be6a",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/orders.py": "bd64734522e041248331b2a52b3bc385f34cae9e461ae6d46ff246f5659c8193",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/peel.py": "e6a5d8c374988c4419b44359cf0299deea35f982d82ea4a8ff1a7fcb4c2fe20a",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/peeling.md": "abf68c65909231c9bbc5ca29e38a1c7956d0074bd3c85fdb358bb85f18d1415f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/prefix.md": "47ad94d48bd7457390f145beef18f470c6f8f73b0fec1e1820c140b1f6d081fa",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/result.md": "87cdb447efc2801b4095c3d2d3a9e75ff64b7afc780e229b30cd276d28251032",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/signed.md": "809f2d4a42ff005b749e0a77ec5f6455334e9d77a761ea5dd9db2f394edb3b10",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/tables.md": "15ce61d0691488b8cfb7196317012e7fbdbf56cd60b9c8610ba45843a5920813",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/verification.md": "64da36e8ae8726fa9c17b9f8569e41d6b4e7e053d6ce2e89a679cc5942b5946e",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-copy-matching.json": "7f2e529a5b872496819b48a2b3d1cfacecc98e8536f87ee65dbe370b6e03832b"
+      }
+    }
+  }
+}
