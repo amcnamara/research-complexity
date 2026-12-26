@@ -1,0 +1,37 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-host-forbidden",
+  "question": "On one all-budget cubic host family, can the restriction avoid every prescribed set of at most εN edge coordinates as free variables, for some absolute ε>0, and still force the same central-interval bound using one fewer charged NOT whenever the first gate reads only that set?",
+  "family": "HOST",
+  "test": "Use --obligation extract. At 9534a85d2038bda605f03e82ecfe7a342c7d805b induced copies suffice before any exclusion. Fixed values on forbidden coordinates may be chosen by the restriction. Requiring them all zero can isolate a vertex and is a separate adverse control. Try pruning a small lost fraction in many blocks and test whether the vote argument survives different residual seeds. Account for cubic routing and centering. For distributions require a common excluded set. Distinguish sparse first signals, or a prefix of them, from arbitrary dependence. No duplicated CHECK review. Structural only. No cryptanalysis or solver development. Protect through 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Preserve hard matching residuals when a common sparse set determines shared negations",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-host-induced",
+    "uses=neg-dec25/neg-host",
+    "uses=neg-dec25/neg-host-connected"
+  ],
+  "subjects": [
+    "extract",
+    "host"
+  ],
+  "significance": "A common linear set of edge positions can be fixed while preserving a hard residual. The central width bound charges only the remaining NOT gates, saving an entire supported prefix uniformly over gate budgets and draws.",
+  "prior": "The induced host at 9534a85d2 charged all NOTs. The cslib-frontier packed vote theorem at 377e003c2 and Sheshadri Theorem 17 use repeated OR seeds. The new physical exclusion and mixed AND preserve one common restriction. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-forbidden/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-forbidden/avoidance.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-forbidden/finite.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-forbidden/controls.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-forbidden/Cofactor.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-forbidden/Descending.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-forbidden/Freeze.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-forbidden/Reserve.lean"
+  ],
+  "published": "2026-12-26T07:35:39Z",
+  "obligation": "extract",
+  "premises": "One logspace cubic host family for PM or EVEN with the induced packing and exact seed separation. A single edge set of sufficiently small linear size and a single input restriction with chosen constants for every draw. Pointwise two-thirds success on consecutive layers containing a center. Binary AND and OR, constants, unrestricted sharing. Frozen NOT outputs depend only on the common set on this band. Two added constants, exact charge for all other NOTs.",
+  "gap": "The packing, routing and centering premises are hand arguments. A dense first signal need not be fixed by a sparse support, and separate choices per outcome can lose the pointwise guarantee. The remaining charge still requires independent factors."
+}
