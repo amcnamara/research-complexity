@@ -1,0 +1,48 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-table-diffuse",
+  "question": "Can the low-layer condition for native HALF-CLIQUE use one diffuse law on negative positions instead of one eligible edge set after a common redesign?",
+  "family": "TABLE",
+  "test": "Starting from 74f22e67f, determine whether a common diffuse law on edges giving small request mass for one proof per low yes is genuinely weaker than a uniform set witness. Quantify losses under thresholding and test mixed laws over allowed proofs on each input. Keep the upper rejection layers, length changes, circuit costs and dependence on the original ordinary assumption explicit. Structural nonuniform size only, no cryptanalysis or solver development. Protect to 17:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Quantify diffuse negative requests and recover positive HC bands under one common law",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-table-negative",
+    "uses=sim-dec26/sim-limit-padding",
+    "uses=sim-dec26/sim-native-orbits",
+    "uses=sim-dec26/sim-limit-raw"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "negation width",
+    "circuit sharing",
+    "positive bands"
+  ],
+  "significance": "A single common law preserves the conditional power test even at full minimum support. Native examples attain the threshold losses before redesign. One upper rejection weight suffices for a direct weighted transfer and, under sparse matching, forces large mass at sufficiently large logarithmic gaps.",
+  "prior": "TABLE 74f22e67f already gives dyadic power equivalence. Jukna and Lingas STACS 2019 Lemma 3.1 covers restrictions for negation width. Here a capped head and tail quantify the loss, direct weighted wiring avoids it, and adaptive proof tests distinguish the minimax orders. LIMIT 4dfaefff9 supplies a separate comparison of band widths. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-diffuse/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-diffuse/evidence.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-diffuse/threshold.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-diffuse/sharp.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-diffuse/mixed.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-diffuse/weighted.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-diffuse/challenges.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-diffuse/obstruction.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-diffuse/redesign.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-diffuse/Prefix.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-diffuse/Reserve.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-diffuse/Clip.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-diffuse/prefix.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-diffuse/examples.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-diffuse/weighted.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-diffuse/challenges.py"
+  ],
+  "published": "2026-12-26T13:32:19Z",
+  "obligation": "reuse",
+  "premises": "Exact nonuniform native HALF-CLIQUE, eventual ordinary N^A assumed. One paid signed DAG and one capped edge law per order. Each low true graph has a proof of inverse-power distinct request mass. Genuine false graphs are rejected on the interval or at one specified gap under (11)-(16). All masks, copies and selectors are charged at polynomially enlarged lengths. The converse obstruction uses external sparse matching hardness.",
+  "gap": "Ordinary size has not supplied the extra common witness at a slowly growing width. Fixed-syntax losses disappear on the exhibited redesigns. Exact-span recovery at a changed degree uses (23). A mixture that reveals its sampled set before proof selection can fail."
+}
