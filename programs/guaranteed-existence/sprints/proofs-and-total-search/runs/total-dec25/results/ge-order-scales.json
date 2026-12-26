@@ -1,0 +1,40 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-order-scales",
+  "question": "Can the real coefficient exponent for unrestricted ordering proofs exceed (1/4+o(1))(log₂ n)² using interacting block sizes, or is 1/4 a genuine ceiling for a specified family of signed witnesses?",
+  "family": "ORDER",
+  "test": "Start from ge-order-peak at 86bdb0850. A single placement pays k(log₂ n−log₂ m) with m≥2^k. Test compatibility across nested exposures, signed differences of placements or a concrete barrier on actual refined columns. PRIMAL's f1a032d51 bounds what is possible on bounded leading intervals. Supervisor separately handles clipping large coefficients via normalized gap tensors at one scale. Do not duplicate that or independent review. Retain unrestricted degree and real mass, record any new parameter range and a falsifier. Protect to 08:50:58Z or decisive evidence. Structural only, no cryptanalysis or solver development. Use RESEARCHER.md math checks.",
+  "verifies": null,
+  "summary": "Identify a candidate quarter ceiling on signed ordering mixtures across block sizes and row budgets",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-order-peak"
+  ],
+  "subjects": [
+    "Ordering principle",
+    "Total coefficient size"
+  ],
+  "significance": "The actual peak is at least 2^(−L²/4−O_r(L log L)) times the absolute sum of aggregate mixing coefficients. Any leading-constant gain within this model requires unboundedly many sign changes on windows of width 1/sqrt(k) in ln m. The general upper coefficient exponent remains 1/2.",
+  "prior": "Potechin and Zhang, ICALP 2024, Definitions 5–9 and 30, §4 question 2 and Appendix C. CHECK at 15c281545 confirms the first quarter lower exponent only. The exact refinement at 23815365f and the new ceiling need separate review. The fixed-profile estimate uses the normalized difference argument at b121d45f6. Priority remains open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-scales/verification.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-scales/local.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-scales/smooth.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-scales/changes.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-scales/slope.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-scales/sizes.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-scales/grid.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-scales/response.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-scales/Scales.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-scales/Local.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-scales/stars.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-scales/sampling.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-scales/alternation.py"
+  ],
+  "published": "2026-12-26T06:20:16Z",
+  "obligation": "order",
+  "premises": "One exact character cutoff rank law per pair, with gap moments, normalized coefficient bound, source deletion and uniform placement above a transitive tail. For L=log_2 n, ceil((log_2 L)^2)≤k and (2k+1)2^k≤m≤n/L^10, signed mixtures have at most a fixed r sign changes per unit interval of sqrt(k) ln m at each budget. Actual triangle refinements test arbitrary real mass without a degree restriction. Label weights may be aggregated by symmetry.",
+  "gap": "Candidate pending review. Check the dyadic grid first, then the smooth sampling extension and fixed-order interpolation. Unbounded local sign changes, distinct completions at one pair and changes above the character cutoff remain open. This ceiling is for the specified dual family only."
+}
