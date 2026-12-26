@@ -1,0 +1,56 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-counts",
+  "question": "On n sites in d known nonempty cells, d>=2k, an unknown k-subset puts mass 1/k at each marked site. Fix m nonadaptive binary masks, possibly random given the partition independently of the support. Each row returns an independent Binomial(S,theta) count conditional on support and masks, S the number of selected marks, theta=1-p known, 0<p<1. With unrestricted storage and computation, for every partition and support require simultaneous answers for all cell unions within additive error epsilon with probability at least 2/3. As k tends to infinity uniformly in all parameters with 0<=epsilon<=1/20, is optimal m of order k ln(d/k)/ln(1+k/v) + v ln(k/u), v=1+kp/theta, u=max(1,epsilon k)? Does an independent fair choice per cell per row attain this with vanishing worst-case failure, and does the lower bound persist for average error over a uniform support for singleton cells and zero tolerance?",
+  "family": "CHECK",
+  "test": "Freeze exposure and independent test before seeing source. Then pin the named parent at the supplied revision. Include any necessary input lemmas in the review with their own exact scope. No wider adaptive verdict. Structural only.",
+  "verifies": "cr-channel",
+  "summary": "Confirm the uniform row cost of answering all unions under independent misses",
+  "outcome": "confirmed",
+  "links": [
+    "uses=rep-dec25/cr-early"
+  ],
+  "subjects": [
+    "quantitative group testing",
+    "nonadaptive estimation"
+  ],
+  "significance": "At d=2k and fixed miss probability, a fixed positive tolerance costs order k rows. Exact cell totals alone cost order k ln k even with known cells. The lower bound permits sparse masks and inconsistent answers.",
+  "prior": "Li, Sangwan, Li and Mazumdar arXiv:2601.11797v2 (3), Theorem 3, same count for sites with a reciprocal occupancy premise in their converse. Scarlett and Cevher arXiv:1710.06766v1 Theorems 2 and 4 and Appendix C.4 use partial label revelation. See review.md for the density and affinity bounds and coverage gaps. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-counts/review.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-counts/converse.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-counts/fair.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-counts/Affinity.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-counts/check.py"
+  ],
+  "published": "2026-12-26T05:53:48Z",
+  "obligation": "partition",
+  "premises": "Known d >= 2k nonempty cells on n sites, k marked with mass 1/k each. A fixed budget of nonadaptive binary masks can depend on the partition but is independent of support given that partition. Each costs one independent Bin(S,theta) observation conditional on masks and support, S included marks and known theta=1-p in (0,1). Free randomness, storage and decoding. With probability >= 2/3 for every input one list must answer all unions within epsilon in [0,1/20] simultaneously. Uniform as k grows, m has order k ln(d/k)/ln(1+k/v) + v ln(k/u), v=1+kp/theta, u=max(1,epsilon k). Fair bits by cell and row with histogram likelihood give vanishing worst-input failure. For singleton cells and zero tolerance the lower bound holds for uniform-support average error.",
+  "gap": "No missing step found for General statement (1) and its two thinning inequalities. The asymptotic proof is by hand. Lean checks finite affinity and deletion algebra. The converse uses prior occupancy variance and symmetry before observing counts. No verdict on feedback, blind design, physical observations, least squares or efficient decoding.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T05:35:19Z",
+      "test": "Try to break the fair-mask upper bound with one very heavy cell and many unit changes, and with signed integer rivals of small support but large l1 distance. Compare the number of rivals to Rademacher small-ball probabilities at the actual count noise scale; test p much smaller than 1/k, theta tending to zero and d exponentially large. For the converse test sparse rows that isolate an unknown mark, including rows where binomial likelihoods have unequal support. Seek a hypergeometric entropy bound plus a genie revealing all but a small random subset, with a packing argument for arbitrary union-answer lists. Check tolerance near 1/k, k/u bounded, average exact recovery for singleton cells and use of row randomization.",
+      "exposure": "I reviewed cr-late, cr-amplify, cr-timing and cr-segments in this session. I know the partition and simultaneous-union tests and the cr-early summary of a nonadaptive thinning comparison including k near sqrt(n), fixed detection and a separate varying-detection claim. I saw pooled-data references (including Tan and the mention of Li), and a recent commit title on feedback and high precision. I excluded the thinning application from the timing verdict. I cannot exclude incidental exposure via earlier program or index searches. No parent proof or search consulted for this ticket since receiving the statement."
+    },
+    "pin": {
+      "at": "2026-12-26T05:38:52Z",
+      "revision": "3fadfa61516fcc0cdf6b49c22926f2cd976c7774",
+      "files": {
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-channel/Agreement.lean": "49486d4a7e764e3abef0e7fc0b782bb5a2fc755549b6bd1258d9140ffef91d7a",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-channel/Deletion.lean": "ed12776f7aad4675528611995f5eb20f9329c55522436d2e1f727af13f780035",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-channel/Energy.lean": "04a669a70fec743cce31be75aadb6d046dc872e4d533951c8e2a7b98942b5206",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-channel/agreement.md": "da4c149c25054ac76157efc0ba1eca6479b98300eff11c45de757112ef150f31",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-channel/agreement.py": "325833fda73ebdea53a9db6c8f1bbfb862097fbe37e9daa18edd7763cea66075",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-channel/deletion.py": "c19bf6d7089860afa122f5c265a080539285fcc768cd5595d854633950cce2ca",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-channel/editions.md": "b249a7fef6639523f82cefa20a8e7bebe576a269b6e87a6cd614afbcaca031d2",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-channel/energy.py": "28d820504ff782caf6dd77ccda20fa3f9414abd611c9123ce81ca157ddb8e785",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-channel/least-squares.md": "97ce3504d3f48e0fe0bd9accc325c560e6de015d84fd8e8a6483fa63023dfe94",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-channel/precision.md": "ca3bebf6951dca21e2ee39098706489900f16979ed1ebf1f5044c66c6adc4883",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/results/cr-channel.json": "eaa8bffef8f46210806e3fe073041b59091634a2c570615a5f43d2bc9b33b062"
+      }
+    }
+  }
+}
