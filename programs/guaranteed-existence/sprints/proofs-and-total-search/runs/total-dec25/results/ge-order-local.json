@@ -1,0 +1,47 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-order-local",
+  "question": "Can the noncanonical marked rank laws that agree with the uniform transitive order on every small induced tournament exceed the quarter leading exponent for real ordering mass? Does an actual triangle refinement still force a quarter ceiling once the covered gap coefficients change?",
+  "family": "ORDER",
+  "test": "At e29d5c286 scope.md (24) eliminates every small-subproblem probe and changes a first large probe. Start with that altered law, m near sqrt(n), and use a joint test reaching beyond b1 labels. Test whether the forced transitive marginals impose a new lower bound on large refinements, or permit uniformly smaller peak under some completion. Compare Potechin–Zhang §4 Q2, prior (7), (11) and conditional 5defbdf2c degree reduction. No assumption that PRIMAL preserves integrality, support or individual moments. A bound uniform on a noncanonical family, a larger exponent, or a counterexample to the proposed full test changes the decision. Structural only. No solver development or cryptanalysis. Protected through 10:15:58Z or decision. Follow RESEARCHER.md.",
+  "verifies": null,
+  "summary": "Match the leading exponent of real ordering mass by approximate row insertion and transfer the bound to graph orientations",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-order-completions",
+    "extends=total-dec25/ge-order-peak",
+    "uses=total-dec25/ge-check-two"
+  ],
+  "subjects": [
+    "Ordering principle",
+    "Total coefficient size",
+    "Graph orientations"
+  ],
+  "significance": "The fixed local modification has a quarter ceiling. A different law attains three eighths at square-root block size with exact induced orders through a quarter of the block at the sharp threshold. A larger block would match the leading integer upper exponent over arbitrary real coefficients, giving a 2^O(L log L) bound on the ratio. The same proof covers the source or induced cycle principle and alternating rectangles.",
+  "prior": "Potechin and Zhang, ICALP 2024, Definitions 5–9 and 30, section 4 question 2 and Theorem 32. Compare the reviewed quarter lower exponent at 15c281545, the reviewed half upper at 56464b631 and the fixed law at e29d5c286. The supervisor alignment d15da3d10 gives a shorter global check after disclosure. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/verification.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/insertion.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/mass.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/local.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/cycles.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/lines.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/placement.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/centers.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/extension.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/hierarchy.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/records.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/local_check.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/matrices.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/stars.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/cube.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/Insertion.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/Local.lean"
+  ],
+  "published": "2026-12-26T08:15:35Z",
+  "obligation": "order",
+  "premises": "For each sufficiently large n, one finite real signed identity for 1 on all tournaments, with one bit per comparison. Allow every literal refinement of a complete source star or directed triangle. Charge the sum of absolute coefficients, at arbitrary degree, support and precision. One signed mass-one functional with a common rule for all character moments tests all columns. Put L = log2 n. The lower estimate 2^(L²/2−O(L log L)) uses order-dependent rank laws, a random block of floor(n/L^100) leaders and source deletion. The reviewed upper identity uses integers and degree n.",
+  "gap": "Independent review is needed for (31)–(44) at 1364ef009, especially consistency of deletion, the error for one inserted mark and averaging unread signs with a common cover. The stronger post-deletion locality claim separately needs (46)–(48) and the full-row correction. The graph transfer relies on the global estimate. The half coefficient concerns absolute mass. No corresponding support or binary length estimate is proved."
+}
