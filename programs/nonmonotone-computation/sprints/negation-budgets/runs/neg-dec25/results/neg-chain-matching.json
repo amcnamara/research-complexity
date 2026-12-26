@@ -1,0 +1,40 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-chain-matching",
+  "question": "For perfect matching, does any growing interval of graphic nullity starting near n²/8 defeat the rank-filtered local-support and parity interface of neg-chain-shift? Is there instead a positive simulation exploiting the exactly-one constraints at high degree?",
+  "family": "CHAIN",
+  "test": "Use --obligation middle. Change the predicate after 74036c843. The paired EVEN graph has forced leaves, so its parity defect need not survive matching propagation. Test balanced degree-two chains with a hidden Hall imbalance. Keep all restricted nullities and the edge count available to filters, and allow local adaptive mask guesses as before. Specify the strongest role of input feedback and any limitation of the paired argument. Set the question against the verified cap result 9cfcb06b0. Structural only, no solver development or cryptanalysis. Protect through 09:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Separate matching decision from certificate counts and fixed-query cycle recovery",
+  "outcome": "candidate",
+  "links": [
+    "uses=neg-dec25/neg-chain-shift",
+    "uses=neg-dec25/neg-chain-nullity",
+    "uses=neg-dec25/neg-chain-bottom",
+    "uses=neg-dec25/neg-check-bottom"
+  ],
+  "subjects": [
+    "graphic nullity",
+    "perfect matching",
+    "positive circuits",
+    "restricted rank queries"
+  ],
+  "significance": "A free positive decoder defeats a first-drop site count for matching. At one central nullity hidden Hall defects force many positive certificates even with feedback. Recovering a promised subgraph via fixed nullity queries costs n^Theta(w+1) at span w up to sqrt(n). Test direct decoding of the probe outputs without recovering rank.",
+  "prior": "The EVEN pair at 74036c843 fails PM on both sides. Compare the cap review 9cfcb06b0 and the deletion recursion 380d9dd23. Bessière et al. IJCAI 2009 Theorem 1 uses failed literals. Arratia and Baxendale Theorem 1.3 gives the permutation estimate via bounded size bias. The applications to fixed-rank recovery and Hall certificates require additional arguments. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-matching/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-matching/interface.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-matching/hall.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-matching/queries.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-matching/Paths.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-matching/check-lean.sh",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-matching/checks.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-matching/query_checks.py"
+  ],
+  "published": "2026-12-26T06:26:58Z",
+  "obligation": "middle",
+  "premises": "Simple bipartite graphs of side n. Positive binary DAGs with unrestricted sharing. Matching sites return only a pass bit after exactly-one support and local adaptive parity schedules. One common matching survives every probe that forces one of its edges. A paid decoder using semantic cycle signals adds O(n^6) gates to any PM circuit on the same nullities. Separately count positive certificates under k guesses per path and distinct fixed rank restrictions when raw edges are hidden from the decoder. Lower bounds include input-independent draws with fixed pointwise error below one half.",
+  "gap": "A polynomial number of sites can have exponentially many accepting certificates. The fixed-query recovery pairs have the same unique matching. Neither lower bound excludes direct positive decision by shared gates on a growing central band. The paid simulation needs a starting decision circuit. Lean checks local support given residual vertex data, leaving the construction and counting to the hand proof."
+}
