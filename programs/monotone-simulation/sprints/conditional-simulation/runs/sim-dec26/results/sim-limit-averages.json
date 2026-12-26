@@ -1,0 +1,50 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-limit-averages",
+  "question": "At the full logarithmic cap on depth-two guards, can the native scattered-gap criterion be weakened to average separation over neutral padding or over orbits instead of worst-case comparison on every labelled word, while retaining exact positive bands?",
+  "family": "LIMIT",
+  "test": "Identify which averaging commutes with both placements and the correction, test rare hard labelled orbits and the loss to simultaneous correctness. Seek the weakest precise sufficient condition you can distinguish from an invalid average. Leave the smaller guard cap and its marked multiplier to the supervisor. Structural nonuniform circuit size only. No solver development or cryptanalysis. Protect through 18:52:18 UTC unless decisive earlier.",
+  "verifies": null,
+  "summary": "Candidate in result.md (16)–(17). One pair of adverse source populations fixed through all middle weights suffices. Neutral padding and uniform relabelling commute with the selected comparison and signed correction. Uniform orbit averages fail even with exponentially small error. Check paths.md (11) into bands.md (9) before relying on this transfer.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-limit-scattered",
+    "uses=sim-dec26/sim-limit-raw",
+    "uses=sim-dec26/sim-synth-exceptions",
+    "uses=sim-dec26/sim-limit-scale",
+    "uses=sim-dec26/sim-limit-padding",
+    "uses=sim-dec26/sim-limit-crossover",
+    "uses=sim-dec26/sim-check-intervals",
+    "uses=sim-dec26/sim-native-orbits",
+    "uses=sim-dec26/sim-table-diffuse"
+  ],
+  "subjects": [
+    "native HALF-CLIQUE",
+    "positive bands",
+    "orbit averages",
+    "depth-two guards"
+  ],
+  "significance": "Identifies an averaged criterion equivalent in existence to growing exact bands at one polynomial degree. Uniform class averages can be exponentially accurate yet give no separation after restriction.",
+  "prior": "Finite minimax, smooth distributions and pipage rounding are established. Kardeş v1 Lemma 5.1 supplies fixed-width clips. The scattered criterion minimized over labelled words on each layer. Here the two populations may be tied across every reference weight and spread over exponentially many orbits. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-averages/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-averages/flat.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-averages/Flat.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-averages/flat.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-averages/bands.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-averages/Pads.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-averages/pads.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-averages/paths.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-averages/Paths.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-averages/paths.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-averages/control.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-averages/Decoder.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-averages/control.py"
+  ],
+  "published": "2026-12-26T15:53:21Z",
+  "obligation": "obstruction",
+  "premises": "Native HALF-CLIQUE. One finite input-independent law, at most floor(log2 N) NOTs per draw including input negations, polynomial mean binary size and polynomial mean total positive depth-two guard descriptions over every frozen prefix. A common selector compares two adverse b-graph distributions across all safe reference prefixes and exterior weights. At H at least C/b² the signed correction leaves exact bands up to (d−1)(log2 N)^(3/2) at most c b²H.",
+  "gap": "Ordinary polynomial HC size supplies fixed widths separately. Deriving divergence of NH/(log2 N)^(3/2) at one degree for linear b remains open. The matching ceiling requires its separate sparse premise. Review the common-law reindexing, then the physical conditioning for the signed correction."
+}

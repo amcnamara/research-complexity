@@ -1,0 +1,70 @@
+# LIMIT handback · which averages preserve exact HALF-CLIQUE bands?
+
+**Candidate answer.** One may average neutral padding and labelled representatives, and even compare large populations of **different** orbits. An adverse choice of the two populations still matters. They may be required to come from just one pair of distributions used through the entire weight interval. Uniform averaging over all yes and all no orbits fails the quantitative implication, even with exponentially small class-conditional error and arbitrary vertex permutations.
+
+## Decision rule
+
+Use native HALF-CLIQUE on $`t`$ vertices, threshold $`\lceil t/2\rceil`$, with $`N=\binom t2`$, $`\ell=\log_2 N`$ and $`R=\ell^{3/2}`$. Use one finite input-independent law per length. Charge binary AND and OR and unary NOT, including input negations, with constants, wires, sharing and fan-out free. The cap is $`\lfloor\ell\rfloor`$ NOTs on each draw. Use a positive depth-at-most-two unbounded-fan-in description of each NOT input at every frozen prefix of earlier NOT outputs, reachable or otherwise. Both mean circuit size and mean sum of description sizes must be polynomial. The final positive continuation has unrestricted depth.
+
+Choose $`V=t`$ for direct comparison or $`t=128V`$ for the neutral exterior in [bands.md](bands.md) at `adcb5e0057fff8f87d0878cd1b656c0720a2e656`. Write $`Q=\binom V2`$. Use small fixed $`\delta\gt0`$, fixed $`0\lt\alpha\le1`$ and $`b=\lfloor\delta V^\alpha\rfloor`$. The weakest sufficient test here uses the following order.
+
+1. Take two arbitrary distributions on $`b`$-vertex graphs, one per label, fixed throughout the test.
+2. Join a forced clique and use a uniform ordering of the inner filler edges to reach each middle data weight $`r\in[Q/3,2Q/3]`$. For scoring, condition this order on safety at the largest prefix. At each $`r`$ use $`w=r`$ directly, or every middle ambient weight $`w\in[N/3,2N/3]`$ with the exterior neutral filling. Apply independent uniform data relabelling.
+3. In each column $`(r,w,\xi)`$ compare mean acceptance on the two populations, taking the positive part of the difference **after** averaging. Here $`\xi`$ may reveal the draw and exterior choices, or may be empty. It excludes the data relabelling, inner filling and source. Average these positive parts uniformly over the tested weight pairs and in the law of $`\xi`$. Minimize over the pair of source distributions. Call this value $`H`$.
+
+[Paths (11)–(13)](paths.md) at `ed38046df558dd8ee7d903bb3f7791d86bddbd8e` shows that $`H`$ is exactly the gap one common selector can guarantee against all source pairs **in this reference experiment**. It can also be tested to within $`b^{-3}`$ using only uniform multisets of $`b^6`$ source graphs per class, with repetitions allowed. Indeed sample that many graphs from each minimizing distribution. In every column each empirical mean of the conditional scores has expected absolute error at most $`1/(2b^3)`$ by variance. Sum the two errors, then average over columns to get one such pair of multisets. No union bound over the columns is needed.
+
+**Quantitative implication.** With fixed cost bounds and parameters there are constants $`C,c\gt0`$ and a positive integer $`1/\beta`$ such that, putting $`s=\lfloor b^\beta/128\rfloor`$ and $`n=\binom s2`$, the conditions
+
+```math
+H\ge C/b^2,\quad 1\le d\le n+1,\quad (d-1)R\le c b^2 H \qquad (16)
+```
+
+give **one exact positive circuit at every band start** on $`\mathrm{HC}_s`$, for the whole band of $`d`$ consecutive weights. A single polynomial size bound in $`n`$ works across all starts, widths and lengths. Behavior outside the requested band is free. No ordinary-size premise is used. The map of integer orders reaches every sufficiently large target order. All implications concern structural nonuniform size.
+
+The two counts in [the proof (8)–(10)](bands.md#one-physical-experiment-two-reference-weights) are sampled independently of the final input. The comparison at index $`i`$ shifts only the inner count by $`-i`$, restoring both reference weights before applying the selector. Interior variation costs $`O(iR/N)`$. In the physical circuit keep both original fillings fixed. The selector can depend on the random pool only through its total weight. The [arbitrary multiplier bound](../sim-limit-scattered/variation.md#moving-the-multiplier-past-a-read) at `96353e2ec5bafdefe6999d9382f765616d216d72` then controls the [signed literal correction](../sim-limit-raw/bands.md#compare-to-the-signed-sum) at `4dfaefff9be4c5ce7f0de09c82f708c0a41e8d7d`. The cost for a pair of indices is $`O((d-1)R/b^2)+o(1/b^2)`$ including discards. This uses the fresh final bijection and one common offset. After obtaining gap $`1/b^2`$, fix $`O((n+1)b^4)`$ positive circuits and one positive count threshold by a union bound over all inputs. The proof does not require any single placement to succeed on every input.
+
+## Tests in terms of data orbits
+
+Write $`Y_r`$ for the labelled yes count at $`r`$. The following stronger hypotheses also suffice in (16).
+
+* [Equation (4)](bands.md#the-test) uses two distributions on orbits at each $`r`$, each atom at most $`1/K_r`$. They stay fixed across $`w,\xi`$ but may change with $`r`$. Minimize the mean positive difference at that $`r`$, then average those minima. Labelled rows are also allowed. For uniform sets of exactly $`K_r`$ distinct orbits, subtract $`1/\sqrt{K_r}`$ from each guarantee and floor at zero by [flat.md (1)](flat.md) at `a013cfdf4e23417c24e6a0e37928b22de515ecbc`. The order of this loss is attained on a graph subtable.
+* [Equation (12)](paths.md#a-test-stated-entirely-in-data-orbits) allows the two distributions to be restricted to nested paths, adding one data edge at a time without changing the label, with the same orbit caps at each layer. Uniform collections of distinct paths with the indicated caps suffice up to the smaller sampling error in (13). The two successive universal-vertex tests there distinguish paths from independent layer minima.
+
+Use $`1\le K_r\le Y_r2^{-C_0 bV}`$ for a sufficiently large absolute $`C_0`$. Each inner placement gives that much dispersion, even allowing $`V!`$ label multiplicity per orbit. Two examples describe the rate.
+
+* At $`\alpha=1`$ one may take $`K_r=\lfloor 2^{Q(I(r/Q)-\epsilon)}\rfloor`$ for any fixed sufficiently small $`\epsilon\gt0`$ by choosing $`\delta`$ small. Here $`I(p)=\tfrac34 H_2((4p-1)/3)`$ and $`H_2`$ denotes binary entropy.
+* At any fixed $`0\lt\alpha\lt1`$ one may take $`K_r=\lfloor Y_r2^{-V^{1+\alpha}}\rfloor`$ by shrinking $`\delta`$. The factor $`b^2`$ in (16) now has order $`V^{2\alpha}`$.
+
+## Controls and consequences
+
+[Control (14)–(15)](control.md) at `fbff473472e42ba9c6106dd2b5fb60bf338f6354` separates three issues.
+
+1. A positive degree decoder recovers the data on **all** exterior placements. A five-clique count then gives uniform class gap at least $`1-\exp(-\Omega(Q))`$ on every tested pair, for both words and orbits. Yet entire exceptional no orbits pass and **every** inner source graph passes. Thus $`H=0`$.
+2. With [SYNTH's separate candidate (13)](../sim-synth-exceptions/control.md) at `e7cc664c152609d341016cf34676791d04f94b6a`, even (4) for $`K_r=\lfloor Y_r 2^{-D V\log_2 V}\rfloor`$ at any fixed $`D\gt1`$ has examples scoring $`1-o(1)`$ with zero NOTs. The degree can depend on $`D`$. Either substitution into (16) would contradict the unconditional ceiling below. The intermediate scales between $`V\log V`$ and fixed powers $`V^{1+\alpha}`$ in the log deficit remain unresolved.
+3. Adding a positive universal-vertex test to any law makes even the capped path guarantee zero while changing $`H`$ by at most $`2^{-\Omega(V)}`$. Thus if a useful source score exists, the distinction persists at its rate.
+
+**Finite ceiling and simultaneous hard populations.** For every such law at every large length,
+
+```math
+b^2H=O(R\ell^6(\log\ell)^2),\qquad
+b^2H=O(R\ell)\quad\text{under the sparse matching premise}. \qquad (17)
+```
+
+Take the largest width allowed by (16) when its threshold holds. The [every-start ceiling (18)](../sim-limit-scale/hierarchy.md#a-finite-ceiling-without-the-sparse-premise) at `e144317be16f97b62b3199f1a70748111f348c87` applies using [Alon and Boppana, Theorem 3.9, p. 12](https://web.math.princeton.edu/~nalon/PDFS/Publications/The%20monotone%20circuit%20complexity%20of%20Boolean%20functions.pdf#page=12). The smaller log length is $`\Theta(\ell)`$. Under [the extra sparse matching hypothesis (4) and reduction (6)](../sim-limit-padding/caps.md#putting-the-control-inside-both-targets) at `b03f74276f81e6e1d1985d2787419d966db3a1df`, a central subinterval of length $`\min(d,\lfloor n/4\rfloor)`$ has length $`O(\log n)`$. Either ceiling rules out hitting $`n+1`$, proving (17) including the trivial case below threshold. In particular (13) gives **one pair of uniform path collections** meeting the stated orbit caps and this same upper bound on their normalized positive score times $`b^2`$. This holds simultaneously over the experiment in the sense of the mean, even when the selector sees the original draw and exterior choices.
+
+**Existence at one degree.** At $`\alpha=1`$, existence of such laws with $`NH/R\to\infty`$ at every sufficiently large tested order is equivalent to every-start positive widths tending to infinity at one polynomial degree on native HC. One direction is (16). Conversely trim a supplied width to at most $`\lfloor\ell\rfloor`$ by using enclosing bands. The [bucket construction](../sim-limit-crossover/clips.md#a-single-construction-on-both-sides-of-the-crossover) at `cfe522e7296fa4286cb5f4fd6b0f24b4654a279d` at that trimmed width $`D`$ gives pointwise success at least $`(1+\Omega(DR/N))/2`$ on all middle words. Every reference pair retains its labels, so its mean difference is $`\Omega(DR/N)`$ even before optimizing selection. This works also for the capped and uniform population tests before deducting any rounding allowance. If using the allowance in (1), take the exponentially large $`K_r`$ above. These equivalences allow redesign and a degree change.
+
+[The reviewed interval selector](../sim-check-intervals/review.md) at `3d7a447baf23e513efaeadef4132cf9cdee1e655` then gives at most $`\lceil\log_2\lceil n/d\rceil\rceil`$ NOTs by covering the positive weights. Under **ordinary polynomial HC size alone**, [Kardeş v1, Lemma 5.1 and Theorem 5.2](https://arxiv.org/pdf/2612.00464v1#page=10) give each fixed width with degree depending on width. Thus the bucket construction supplies $`NH/R=\Omega(1)`$. The first missing implication is divergence at one degree. No such law, unconditional growing saving or extension to K3 is established here.
+
+## Dependencies, priority and verification
+
+This extends [the scattered within-layer test](../sim-limit-scattered/result.md) at `80f97d89f1af22ad4ac943257bf5413781ed5fa4`. [The earlier clean cube](../../reports/clean-cube.md) at `31b3c888ecd248baf3eb32d4818f74792baffb18` avoids fixed exceptional sets on a whole density interval. Here overlap of two score distributions is allowed, the adverse distributions can be restricted to share a source across scattered weights, and one selector survives both shifts and the correction. [The sound branch test (1)](../sim-native-orbits/orbits.md#a-valid-use-of-symmetry-for-a-union) at `0ae8955d5f5a5e9553b4fc487a036189a67af819` uses minimum orbit coverage for an OR. The present final threshold compares two possibly erroneous classes.
+
+The atom cap is the smoothness condition of [Blanc, Hayderi, Koch and Tan, Definition 5](https://arxiv.org/pdf/2409.11597#page=14) applied separately to each class with parameter class size divided by $`K_r`$. [Lipton and Young, Theorem 1](https://arxiv.org/pdf/cs/0205035#page=3) gives the finite minimax step. [Ageev and Sviridenko, Section 2](https://www.cs.toronto.edu/tss/files/papers/Ageev-Sviridenko2004_Article_PipageRoundingANewMethodOfCons.pdf#page=4) supplies the rounding method. [The earlier diffuse game (8)](../sim-table-diffuse/mixed.md#the-order-that-works) at `13c7a0ff4b7d4700d18ae803679ac5654916a523` compares edge distributions in a linear game. The extra work here concerns the positive part after population averaging and its compatibility with two graph placements.
+
+I searched the program and historical records for orbit coverage, common orders, neutral padding, minimax and diffuse laws. I checked focused semantic matches on smooth boosting and circuit minimax, with lexical fallback for stale vectors, and consulted the partial offline S2AG CS v2 snapshot of 2026-11-10, arXiv 316 with additions through 2026-12-25 and Crossref to arXiv through 2026-07. I checked reference and citation leads under arXiv and published IDs where available, including cs/0205035 and 10.1145/195058.195447, 2409.11597 and 10.1109/FOCS61266.2024.00092, 10.1023/B:JOCO.0000038913.96607.c2 and 10.1007/BF02579196. Earlier reference lists are incomplete and arXiv 2612.00464 had no resolved S2AG record. Primary statements above and targeted external searches informed the comparison. Priority remains open.
+
+The four Python files and 16 Lean declarations passed locally, with detailed counts in the four notes. I checked the required compiled imports and ran Lean 4.19.0 read-only at Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`, trust zero, warnings fatal. Reported axioms were propext, Classical.choice and Quot.sound. I also replayed the linked scattered, raw, scale, sparse, crossover, SYNTH filler and control, native orbit, diffuse weighted and interval checks, including 2,520 central gains and 8,062,156 interval assignments. These checks cover finite instances and local inequalities. The full transfer, minimax, combinatorial estimates, asymptotics and inherited analytic arguments remain hand proofs.
+
+**Review decision.** Test (11) into (9) first, especially the common source laws after reindexing and the different conditioning for signed correction. Keep (17) separate from the question of supplying such a law. The restriction to one cap and depth two is intentional.
