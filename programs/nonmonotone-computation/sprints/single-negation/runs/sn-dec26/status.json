@@ -1,0 +1,119 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "roles": [
+    "SEPARATION",
+    "ELIMINATION",
+    "COMPOSITION",
+    "REDESIGN",
+    "RANDOM",
+    "TRANSFER",
+    "CHECK",
+    "SYNTH"
+  ],
+  "start": "2026-12-26T16:13:46Z",
+  "cutoff": "2026-12-26T22:13:46Z",
+  "review": "2026-12-27T00:13:46Z",
+  "status": "accepting",
+  "as_of": "2026-12-26T16:28:53Z",
+  "catalog_revision": 8,
+  "tickets": [
+    {
+      "id": "sn-pairs",
+      "question": "For a total increasing bit with one NOT, binary size B, consistent prime width w and at most one missed product, what structural condition keeps the post-identification circuit and its own rectangle covers polynomial in B+w+1 under disjoint raw pair identifications?",
+      "family": "REDESIGN",
+      "test": "Reuse. Start from the input-pair candidate in the brief. Prove a new sufficient condition or an obstruction allowing a new guard, new producer and unrestricted sharing. Test one pair and then simultaneous pairs with one uniform polynomial. Check the bank example and reversed guard. Protect to 20:13:46 UTC or decisive proof or counterexample. Structural work only.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T16:15:26Z",
+      "expires_at": "2026-12-26T17:27:59Z",
+      "checkpoint_at": "2026-12-26T16:27:59Z"
+    },
+    {
+      "id": "sn-check-pairs",
+      "question": "A binary AND/OR circuit with $B$ binary gates and at most one unary NOT computes one increasing bit exactly on all raw inputs. Write the NOT as $`\\neg G`$, using a dummy zero guard if no NOT is needed. Inputs, constants, wires, fan-out and depth are unrestricted and free. Form the positive output circuit by replacing the NOT output everywhere by one. An unfolded proof chooses one tagged child of each OR and both ordered children of each AND, ending at input bits or one. Zero has no proof. Accept a complete proof when $G$ vanishes on the indicator vector of the raw labels in that proof.\n\nAt each physical gate or leaf form a Boolean matrix of subproofs versus complete contexts with one hole there. All other occurrences may be filled independently. An entry is one if the filled proof is accepted. Deduplicate rows and columns as sets of one positions. A nonempty row or column is prime if it is not a union of strictly smaller ones of the same kind. Choose rows or columns once per gate for all consumers. The number of distinct primes of the chosen kind must be at most $w$, with $w\\ge1$. Row gates require row children. At an AND using columns with both children using columns, count one miss for each prime parent column whose accepted pairs are not a union of products of prime child columns.\n\nOver all sources admitting such choices with at most one miss in total, are these two universal polynomial bounds equivalent? (A) The function has a positive circuit of size polynomial in $B+w+1$. (B) Choose any collection of disjoint raw input pairs and replace both members of each pair with one fresh bit per pair. The resulting function admits an exact circuit with at most one NOT and binary size polynomial in $B+w+1$. Each of its own matrices admits a cover of the ones by polynomially many all-one rectangles in that same parameter. Allow new guards, arbitrary reuse and separate covers per matrix. Each bound must use a fixed polynomial independent of the instance. Neither bound is assumed.",
+      "family": "CHECK",
+      "test": "After freeze check both directions on the specified historical text, its supporting definitions and counting. Explain the scope of the verdict and any first failed premise. Protected through 20:13:46 UTC or a decisive handback.",
+      "verifies": "sn-pairs",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T16:15:28Z",
+      "expires_at": "2026-12-26T17:28:02Z",
+      "checkpoint_at": "2026-12-26T16:28:02Z"
+    },
+    {
+      "id": "sn-one-fall",
+      "question": "Can a transformation beyond positive substitution turn the one-fall control into a total increasing bit with polynomial size at q NOTs and superpolynomial size at q minus one, even after full redesign?",
+      "family": "SEPARATION",
+      "test": "Extract. Trace the strict decrease used by the history lower bound. Test an order-changing encoding or an extension with additional variables. Charge raw length, guards and gates. Obtain a redesign-resistant bound or exclude a whole class of extensions, checking the positive-substitution collapse. Before reading any proposed transfer from SYNTH record your prediction for whether the published adjacent transfer preserves monotonicity and what property would be needed. Protected to 20:13:46 UTC or decisive proof or counterexample. Structural work only, no solver development or cryptanalysis.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T16:16:32Z",
+      "expires_at": "2026-12-26T17:25:45Z",
+      "checkpoint_at": "2026-12-26T16:25:45Z"
+    },
+    {
+      "id": "sn-shared-wire",
+      "question": "What checkable property of the supplied positive H and G bounds the cost of one positive wire replacing the shared NOT on every pivotal input for a total increasing bit?",
+      "family": "ELIMINATION",
+      "test": "Reuse. Derive a bound on the positive separator from circuit structure independent of its optimum. Charge all auxiliary signals once per physical gate. Test fan-out followed by a rejoin and the expensive-table grid with a cheap positive rewrite. Identify what can be relaxed without assuming the conclusion. Protected to 20:13:46 UTC or decisive proof or counterexample. Structural work only, no solver development or cryptanalysis.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T16:16:27Z",
+      "expires_at": "2026-12-26T17:25:33Z",
+      "checkpoint_at": "2026-12-26T16:25:33Z"
+    },
+    {
+      "id": "sn-first-crossing",
+      "question": "On the same total increasing language at each length, can the first deletion crossing a fixed power in minimum size be forced to exceed every polynomial from one fixed polynomial source?",
+      "family": "COMPOSITION",
+      "test": "Saving. Compare the full optimal budget sequence for EVEN using the 2r to r estimates. Account for changing all wires at each step. Test repeated squaring and varying the exponent at the crossing. Return a uniform one-step inequality, a witness, or a precise insufficiency argument for those endpoint bounds. Protected to 20:13:46 UTC or decisive proof or counterexample. Structural work only, no solver development or cryptanalysis.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T16:16:30Z",
+      "expires_at": "2026-12-26T17:26:48Z",
+      "checkpoint_at": "2026-12-26T16:26:48Z"
+    },
+    {
+      "id": "sn-success",
+      "question": "For one fixed total increasing family with polynomial exact source at q NOTs, how do exact and worst-input randomized target costs at q minus one compare under redesign?",
+      "family": "RANDOM",
+      "test": "Saving. Impose at most q minus one NOTs on each draw of an input-independent law succeeding at least two thirds on every word. Separate mean from maximum gate cost and vary the law. Check the calibrated advantage result for any extra uniform class premise. Test the exact one-to-zero case as a control. Protected to 20:13:46 UTC or decisive proof or counterexample. Structural work only, no solver development or cryptanalysis.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T16:16:21Z",
+      "expires_at": "2026-12-26T17:23:35Z",
+      "checkpoint_at": "2026-12-26T16:23:35Z"
+    },
+    {
+      "id": "sn-signed",
+      "question": "Does one fewer NOT on a total increasing output force a signed proof representation cheap enough to transfer a signed support or mass obstruction to circuit size?",
+      "family": "TRANSFER",
+      "test": "Reuse. Start at the tournament selector control. State and test an additional necessary property of the smaller budget or refute the proposed implication. Account for auxiliaries, merging, repeated uses, absolute mass, support and pointwise error separately. Explain the map to one increasing bit or its first failure. Protected to 20:13:46 UTC or decisive proof or counterexample. Structural work only, no solver development or cryptanalysis.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T16:16:23Z",
+      "expires_at": "2026-12-26T17:27:29Z",
+      "checkpoint_at": "2026-12-26T16:27:29Z"
+    },
+    {
+      "id": "sn-prior",
+      "question": "Which published adjacent-budget conclusions apply to SEPARATION’s attempt to extend the one-fall example to one total increasing output?",
+      "family": "SYNTH",
+      "test": "Threshold comparison only. Audit the Cslib transfer and Kardeş sections 5–6, versions and formal scope. Seek the SEPARATION prediction via supervisor before sharing proofs. Match monotonicity, outputs, budgets, bit count, exponent, sharing, uniformity and error. Give a control, first mismatch or actual use, and request the receiving verdict. Keep priority distinct from correctness. Protected to 20:13:46 UTC or decisive proof or counterexample. Structural work only, no solver development or cryptanalysis.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T16:16:25Z",
+      "expires_at": "2026-12-26T17:26:16Z",
+      "checkpoint_at": "2026-12-26T16:26:16Z"
+    }
+  ]
+}
