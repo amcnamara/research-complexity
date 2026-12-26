@@ -76,7 +76,13 @@ Let the unscaled target on acceptance be
        [f_T(\gamma,Tp)-b_T(\hat\gamma)].
 ```
 
-Our actual target is $`(Z'/(M y))m=R'(q/y)m`$, zero on discard. It is a linear combination of $`q_t/t`$ at $`t=1,2,T`$ with observable coefficients, since multiplying by $q$ clears the ratios. We give details of the extra factor $`q/y`$ caused by multiplicity sampling.
+Our actual target is $`(Z'/(M y))m=R'(q/y)m`$, zero on discard. It is a linear combination of $`q_t/t`$ at $`t=1,2,T`$ with observable coefficients, since multiplying by $q$ clears the ratios. Explicitly, abbreviate $`\ell=\ell_T(\hat\gamma)`$ and $`b=b_T(\hat\gamma)`$. In time order $`1,2,T`$ multiply $`q,q_2/2,q_T/T`$ by
+
+```math
+ \frac{Z'}{M T y^2}\,(-\ell b,\ 2\ell_1,\ \ell_2).
+```
+
+The factor of two compensates for the duration normalization of the second observation. We give details of the extra factor $`q/y`$ caused by multiplicity sampling.
 
 On acceptance with $`|y-q|\le q/2`$, Taylor's inequality gives
 
