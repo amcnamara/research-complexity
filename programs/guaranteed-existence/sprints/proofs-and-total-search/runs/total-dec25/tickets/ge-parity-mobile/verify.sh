@@ -12,7 +12,7 @@ export LEAN_PATH="$out:$libs"
 cd lean
 checker=${LEAN_BIN:-"$HOME/.elan/bin/lean"}
 "$checker" --version
-for module in Uniform RankTest Fibers Overlap Spectrum Threshold; do
+for module in Uniform RankTest Fibers Overlap Spectrum Threshold Puncture Independent Tuples Rare; do
     "$checker" --root="$here" --trust=0 -DwarningAsError=true \
         -o "$out/$module.olean" "$here/$module.lean"
 done
