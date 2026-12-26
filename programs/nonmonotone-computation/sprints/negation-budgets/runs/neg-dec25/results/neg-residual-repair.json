@@ -1,0 +1,35 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-residual-repair",
+  "question": "Can replacing a first NOT by a small monotone correction on the retained matching instance beat the loss from requiring a constant first signal?",
+  "family": "RESIDUAL",
+  "test": "reuse. Test a concrete partial completion under which the remaining target still contains a full hard matching block. Specify how a correction preserves the final answer and size, including both fan-outs. Compare the weight obstruction for constant freezing in neg-residual with the corrected interface. Prove a gain or show the first failure with a reproducible control. Structural only. No solver development or cryptanalysis. Protect through 08:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Correct a shared first NOT on a full matching panel and bound adaptive repairs on unchanged data",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-residual",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "matching",
+    "negations",
+    "restrictions"
+  ],
+  "significance": "With 3m common cells and m at least five, the median permits the full matching panel at 2m²+3 added binary gates, beating the frozen dimension by ceil(3m/2). One shared literal instead forces monotone matching of side m−1. Nested majority bounds the guaranteed side by m−ceil(t/2)+O(log m), with an explicit one-AND exception above the freezing cap.",
+  "prior": "Dunne 1984 Theorem 6.1 covers pseudo-complements of inputs. Cruz TR26-361 via Thompson Lemma 5 supplies one-sided correction. Family 040 supplies the Hall tests and dense embeddings. Candidate extensions price an internal signal with adaptive queries and minimize over legal completions. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-repair/interface.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-repair/matching.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-repair/checks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-repair/Repair.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-repair/Padding.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-repair/replay.py"
+  ],
+  "published": "2026-12-26T05:13:03Z",
+  "obligation": "reuse",
+  "premises": "Total deterministic one-output binary Boolean DAGs, free reuse and charged NOTs. On a fixed face, one monotone test M agreeing with T where g differs from T serves all fan-outs of the first NOT. One continuation, at most B+size(M)+4 binary gates and q−1 NOTs suffice. For an adverse polynomial continuation, all adaptive calls on unchanged data require at least minimum test size in outside gates, counting reused prefix gates. Literal matching squares, N=2m²−tu with t≤u. Only the asymptotic lower bounds use Cslib Frontier 377e003c for exponential monotone matching cost.",
+  "gap": "The adverse continuation contains the target internally. Tapping it, changing query data or bounding the remaining NOTs more tightly can invalidate the converse. No uniform saving for arbitrary prefixes. Exact polynomial cost for growing excess up to logarithmic order remains open. Hand arguments and priority need independent review."
+}
