@@ -1,0 +1,41 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-share-proof",
+  "question": "Does a cheap shared Boolean circuit specifying a winner or triangle on tournament inputs imply a cheap pointwise signed identity on those same witnesses?",
+  "family": "SHARE",
+  "test": "Use --obligation reuse. As receiving owner run the cross-program test at the 0e2df1530 handoff. The receiving decision concerns the precise cost of translating a shared Boolean witness circuit to a signed identity on the same inputs. Record your prior prediction (and any exposure) before reading the source. Then pin programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-seven/review.md at 499b4c7c01a23efe920cc08283def77f3d4a9c78 and test on the identical relation and all orientations. For K distinct circuit gates give or refute bounds T≤BK, M≤BK for proof support T and absolute coefficient mass M. Charge DAG reuse and tree expansion independently. Specify uniformity, output, error and auxiliary variables. Give a dropped-premise control such as coverage without exact equality. Record the receiving verdict on the cost direction and check for any special case with a real positive transfer. Independently test whether width or repetition of wires alone explains failure. No algorithmic search, cryptanalysis or solver development. Structural only. Protect through 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Separate tournament witness circuits from signed identities and determine the sharp one-hot OR plus internal NOT count",
+  "outcome": "candidate",
+  "links": [
+    "uses=total-dec25/ge-check-seven",
+    "uses=total-dec25/ge-check-two",
+    "uses=total-dec25/ge-primal"
+  ],
+  "subjects": [
+    "tournament selection",
+    "signed identities",
+    "circuit sharing",
+    "subcube support"
+  ],
+  "significance": "Reject T≤BK and M≤BK for every polynomial loss B. A quadratic binary circuit, cubic one-hot DAG and polynomial unfolded formulas coexist with a necessary quasipolynomial loss 2^Theta(log² n) for both measures. Mere coverage costs n+2 binom(n,3). A direct restriction gives the sharp one-hot OR plus nonliteral NOT count n−4 for n≥4. Retaining individual flags of the first selector costs exactly 2^(n+1)−n²−2 for signed support and mass. Explicit positive transfers use gate cones or compatible test lists.",
+  "prior": "Potechin and Zhang ICALP 2024 Definitions 5–9, 30 and Theorem 32 fix the ordering columns and give the four-vertex base. The hour-one supervisor report at 2f928da38e59c1289fb452411836b2be567077dc already uses random restriction for support. Use it on the local laws in ge-check-seven, whose global inequality prices real mass. Markov and Fischer give the inversion background. The transfer verdict, exact gate measure, choice costs and overlap consequences are receiving deductions. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/checks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/selector.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/transfer.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/gates.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/choices.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/priority.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/Restriction.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/Tensor.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/replay.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-proof/priority.py"
+  ],
+  "published": "2026-12-26T08:26:58Z",
+  "obligation": "reuse",
+  "premises": "All orientations on n labelled vertices, one independent bit per pair. One exact winner or directed triangle, encoded in binary or by one flag per witness. Nonuniform Boolean DAGs charge every binary AND, OR and unary NOT including literal complements, free wires and fan-out. Static target is a pointwise real sum equal to one, using arbitrary literal refinements of exactly the same witness events, no auxiliary variables or error. The unrestricted comparison uses the reviewed ordering law at 499b4c7c01a23efe920cc08283def77f3d4a9c78 and the checked balanced upper bound. Separate tag preservation requires equality to each actual output indicator.",
+  "gap": "Independent review of the receiving arguments remains open. Check the fixed-block support argument and the simultaneous wire restriction first. The exact n−4 measure counts ORs plus internal NOTs on one-hot outputs. Minimum binary cost in this measure remains open. The exponential tagged price is for specified selectors. No one-output hardness, general proof simulation, or approximate identity theorem follows."
+}
