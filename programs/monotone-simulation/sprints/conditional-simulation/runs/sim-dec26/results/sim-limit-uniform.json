@@ -1,0 +1,44 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-limit-uniform",
+  "question": "For obstruction in the direct linear hidden-draw model of sim-limit-hidden (14)–(17), require each yes and no population in the restricted test to be a uniform multiset of exactly $m$ source graphs with repetitions. Write $U_m$ for that minimum, $H$ for arbitrary populations, $R=(\\log_2 N)^{3/2}$. Does $m=\\Theta(b^2/\\sqrt R)$ still suffice for divergence of $b^2U_m/R$ to force divergence of $b^2H/R$ for the same law? Bound the cost of integral multiplicities in this comparison, retaining one degree and all source-order quantifiers. If there is an obstruction, distinguish abstract response tables from attainable HC laws. Structural nonuniform size only. No cryptanalysis or solver development.",
+  "family": "LIMIT",
+  "test": "The fractional box method changes mass denominators. Test accumulated rounding losses across support scales and the near-full grouped examples. Preserve direct weight disclosure. Bound the weakest sufficient support if sharpness remains open. Bounded probe through 19:42:18 UTC or decisive evidence.",
+  "verifies": null,
+  "summary": "With only weight visible, uniform multisets need order $b^2\\sqrt{\\log N/R}$ copies to force common-score divergence whenever the restricted premise is attainable.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-limit-hidden",
+    "uses=sim-dec26/sim-limit-support",
+    "uses=sim-dec26/sim-limit-scattered",
+    "uses=sim-dec26/sim-check-scattered",
+    "uses=sim-dec26/sim-limit-averages"
+  ],
+  "subjects": [
+    "native HALF-CLIQUE",
+    "uniform multisets",
+    "bounded variation",
+    "discrepancy",
+    "common selector"
+  ],
+  "significance": "The sufficient number of copies exceeds the arbitrary-mass threshold by $\\sqrt{\\log N}$. Under growing supplied bands at $m=\\Theta(b^2/\\sqrt R)$ the same HC law has $H_m=H=U_{2m}=0$ and $b^2U_m/R=\\Theta(\\min(D,\\sqrt{\\log N}))$.",
+  "prior": "Larsen PartialColor uses spectral constraints. Li and Nikolov Lemma 9 and Claim 10 give the unit-sign Haar comparison. Franks Theorem 1.4 treats root-mean-square permutation discrepancy. Here unequal Haar coefficients come from integral multiplicities and the profiles must fit hidden HC laws. Priority remains open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-uniform/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-uniform/rounding.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-uniform/Rounding.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-uniform/rounding.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-uniform/flat.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-uniform/flat.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-uniform/Counts.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-uniform/dyadic.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-uniform/Walk.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-uniform/dyadic.py"
+  ],
+  "published": "2026-12-26T18:17:19Z",
+  "obligation": "obstruction",
+  "premises": "Direct linear hidden HC at $N=\\binom V2$, $b=\\lfloor\\delta V\\rfloor$ for small fixed $\\delta$, $R=(\\log_2 N)^{3/2}$. Each label uses one fixed population across weights. Only weight is disclosed. $U_m$ requires exactly $m$ equally weighted copies per side with repetitions. One finite input-independent law per order, binary AND and OR, at most $\\lfloor\\log_2 N\\rfloor$ unary NOTs per draw including input negatives, polynomial mean actual and total positive depth-two guard description sizes across all prefixes. The HC examples use exact positive bands at every ambient start of polylogarithmic width $D$ with one polynomial bound.",
+  "gap": "Using the earlier common-score transfer, the universal forcing rule at $m=\\Theta(b^2/\\sqrt R)$ holds only vacuously. No successful family with restricted divergence is assumed to exist. Ordinary polynomial size gives only width one here. The calculation does not rule out extracting bands by a different reduction. The full spectral, graph and transfer arguments remain hand proofs."
+}
