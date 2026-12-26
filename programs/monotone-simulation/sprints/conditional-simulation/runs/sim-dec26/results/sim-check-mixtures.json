@@ -1,0 +1,63 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-mixtures",
+  "question": "For all large V let N=binom(V,2), h=floor(log₂ N), HC ask for a clique of order ceil(V/2) in a labelled graph on V vertices. A finite input-independent law of deterministic nonuniform single-output DAGs has atom masses p_i and caps q_i in {0,1,h} on unary NOTs including input inversions. Charge each binary AND, OR and NOT once, free constants, wires, fan-out and sharing. A topological order of NOTs gives positive depth at most two unbounded fan-in descriptions of each next NOT input after every earlier answer prefix, even unreachable. Require polynomial mean gate count and polynomial mean total of these descriptions. Positive continuations unrestricted. For every input of weight in [N/3,2N/3] assume success at least (1+γ)/2 under the whole law with γ≥N^(-D) for fixed D. Fix 0<δ<1. For any set H of at most N^(1−δ) deterministic atoms put A=sum outside H of p_i g(q_i), g(0)=0,g(1)=1,g(h)=(log₂ N)^(3/2). Claim there are c>0 and J₀ depending only on cost, margin and δ parameters such that for every fixed integer J≥J₀ at v=floor(V^(1/J)), n=binom(v,2), each interval of d consecutive weights in [0,n] with (d−1)A≤cNγ admits one exact positive binary circuit for HC at ceil(v/2) throughout the interval of size polynomial in n, uniformly over starts, lengths, laws and H for fixed bounds and J.",
+  "family": "CHECK",
+  "test": "Independently decide the stated claim only. Freeze prior exposure and a first adverse test before disclosure. Structural nonuniform circuit size only. No solver development or cryptanalysis.",
+  "verifies": "sim-synth-mixtures",
+  "summary": "Confirm the three-cap forward transfer at 250d36aea23f86b523dede58cd6880cb742b1a12. For every sufficiently large fixed J and v=floor(V^(1/J)), each interval with (d−1)A≤cNγ admits one exact positive binary HC circuit across all d weights. One polynomial degree works uniformly at fixed bounds and J, including A=0 and d=1.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sim-dec26/sim-limit-raw",
+    "uses=sim-dec26/sim-limit-adaptive",
+    "uses=sim-dec26/sim-limit-shallow",
+    "uses=sim-dec26/sim-limit-advantage"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "mixtures of negation budgets",
+    "positive bands"
+  ],
+  "significance": "The designated atoms retain their votes. Making their transcripts constant while keeping all other live bits hidden preserves the signed cancellation of the remaining draws. Only the remaining charged mass pays the discard error, which can be crucial at inverse-polynomial margins.",
+  "prior": "Rossman Lemmas 4.1–4.3 and Chen–Flum v1 Lemmas 4.4–4.5 give switching background. Schramm–Steif v2 Theorem 1.8 concerns revealment of a determined response. Here the transcript is determined and the response may use unread bits. Earlier raw and crossover reviews are declared in the freeze. Priority remains open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-mixtures/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-mixtures/Replay.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-mixtures/Pair.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-mixtures/stress.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-mixtures/check-lean.sh"
+  ],
+  "published": "2026-12-26T14:38:14Z",
+  "obligation": "obstruction",
+  "premises": "At each large labelled V, N=binom(V,2), h=floor(log₂ N), assume one finite input-independent law of deterministic single-output DAGs with pointwise ceiling-half HC success ≥(1+γ)/2 in the middle third, γ≥N^(−D). Charge binary AND/OR and unary NOT including input inversions once, free constants, wires and sharing. Per-atom NOT caps are 0, 1 or h. Fixed polynomial bounds cover mean gate cost and mean total positive depth-two descriptions at all frozen prefixes, including unreachable ones. Positive continuations have arbitrary depth. Any H of at most N^(1−δ) atoms for fixed 0<δ<1 may be designated. A is the outside mass weighted by 0, 1 and (log₂ N)^(3/2) for the respective caps.",
+  "gap": "The assumed law is additional to ordinary circuit size. No converse, clipped bound, other cap schedule or later extension is verified. Global probabilistic estimates and the circuit conversion remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T14:22:29Z",
+      "test": "Try H carrying nearly all the mass with many different shallow guards, plus a tiny tail whose errors or successes depend adversarially on the same restrictions. Conditioning on all H transcripts becoming constant may cost far more than γ or change the tail’s signed cancellations on the scale n/N. Test alignment of the tail with pivotal sets of H, including opposite signs and shared variables, without conditioning the law on success of individual atoms. Inspect A=0, d=1 at arbitrarily small inverse polynomial γ, d=n+1, H empty or maximal, rare expensive atoms and zero-NOT mass. Check any log losses for q=1, uniform c and J₀, order floors and both parities, simultaneous pointwise separation and total polynomial cost of the final positive circuit.",
+      "exposure": "Substantial exposure in this session. I reviewed sim-check-intervals, transfer, layers, masks, splice, pool, runs, adaptive, faces, three, raw and crossover. I know the graph embeddings, restrictions, integrated prefix bounds, signed read and anchoring arguments and some prior alignment, search and report material. I may have seen hints. I have not deliberately verified this precise law with a removable set of up to N^(1−δ) atoms, arbitrary inverse-polynomial margin and residual weighted cap before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T14:22:47Z",
+      "revision": "250d36aea23f86b523dede58cd6880cb742b1a12",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-mixtures/Mask.lean": "d0d4c9964c48aa2346b4380f5e4976686a9617f99087b1658a8fc1fa28dc643c",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-mixtures/Profiles.lean": "591bb68050ca3fe5b27c478e12b55953fefc54f301c0f9e2e93530d725832ea5",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-mixtures/Shift.lean": "2291bd340e4bf9bb7e86a2d952248ae4ae02f3960ea4903d8368366feda34ba6",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-mixtures/Weighted.lean": "a88a29e5490cad58d2d105de78d7d46286cde8fd79ecb55ed1d99077255b25a0",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-mixtures/mask.md": "d9d6140995ac619b2410be658eb5621193e2dc860b99f54e5c32a88f9ca53ecf",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-mixtures/mask.py": "46e444e73ae902d9ef529ec9bc6423d09d10bb6f6c71ef7b3eefdba67062e0eb",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-mixtures/profiles.md": "78bf1eec46269e18ee476ff3d4ab8a6cb912eb15762e41ff09d54cf8ea27d56f",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-mixtures/profiles.py": "bb6558b5adfe0d5ba041e633b965c4e6fbd376510d3927dc89fecc82acc55950",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-mixtures/result.md": "4c00ca4e6543a8bcd7d2389e851e0b6ab88e803eac699edf1e22a74fff747a70",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-mixtures/shift.md": "bb54c54449253965986e80a0a257bbe8afe9fe1380d39f8c20bd4d68943e8a42",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-mixtures/shift.py": "ae75a9ae918d4384c11be8a8aeb62ac70167d2f8384caf41c8120ca07298bc69",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-mixtures/signed.md": "4ed4080f964726aa0e3418880410b5bc00b68e4448a56af6220622f6d71077ca",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-mixtures/weighted.py": "ae28cbe2db207bac2217f1b635381c094f4eac0429bd5d6641c8c6368df32861",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-synth-mixtures.json": "cffe9656c5dbdba525e46f0370c0381ab9c98306c1d9b66be15a8385efecae69"
+      }
+    }
+  }
+}
