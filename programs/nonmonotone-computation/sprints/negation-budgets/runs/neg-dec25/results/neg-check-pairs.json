@@ -1,0 +1,54 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-check-pairs",
+  "question": "Is there a fixed real δ>0 and infinitely many even lengths N with total increasing Boolean functions depending essentially on all N independent input bits, having exact size O(N) circuits with one NOT applied to the OR of N/2 disjoint two-bit ANDs partitioning the inputs, yet every input-independent finite distribution of one-output monotone circuits correct with probability at least 2/3 at each input has size cap greater than N^(1+δ)? Nonuniform Boolean DAGs with binary AND and OR and unary NOT all charged, inputs, wires and constants free, unrestricted depth and sharing, no input promise. Size cap is the maximum over positive-mass draws.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and the first falsifier before disclosure. Use --obligation reuse. Structural only. No cryptanalysis or solver development.",
+  "verifies": "neg-sign-pairs",
+  "summary": "Confirm the superlinear monotone cost of one NOT on disjoint input pairs",
+  "outcome": "confirmed",
+  "links": [
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "paired inputs",
+    "one negation",
+    "randomized monotone size"
+  ],
+  "significance": "Confirmed the fixed-power separation on infinitely many even lengths with all bits essential. Charging colors only on a step that consumes a block leaves room for a fixed exponent. A majority over the smaller encoded cube transfers the lower bound to arbitrary pointwise monotone trials. Both padding constructions preserve the entire hard function.",
+  "prior": "Prior exposure to nine reviews including the sparse seed, clipping and amplification, disclosed at freeze. Fathi v1 Lemma 29 and Theorem 30 and the earlier price proof use weight splits. A computed threshold under the NOT would violate the input pair requirement. Ikenmeyer et al. Theorem 1.3 and Corollary 1.7 compare hazard-free size with other circuit measures. They do not impose this source restriction. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-pairs/review.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-pairs/Path.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-pairs/Padding.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-pairs/replay.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-pairs/controls.py"
+  ],
+  "published": "2026-12-26T07:13:50Z",
+  "obligation": "reuse",
+  "premises": "Total increasing single output on independent essential bits. Nonuniform unrestricted DAGs, all binary AND and OR and unary NOT gates charged, free wires, inputs and constants. The sole source NOT complements the OR of a partition into pairs of input products. The target is an input-independent finite law of monotone circuits, pointwise success at least 2/3, maximum size on positive mass. The external input is Cslib Frontier degreeThree_lower_bound at 377e003c2f0a2316cacab66131eab604dc40ad76 plus ordinary polynomial-size matching. A hard split is fixed before choosing any target law.",
+  "gap": "No failed step in the assigned separation. I used HOST’s external build receipt. Lean checks the abstract lift, a path bound under local cost inequalities and a separate all-essential wrapper. The concrete instances, gate counts, probabilistic fixing, external transfer and exponent estimates are hand deductions. Sharp exponent, arbitrary guards and other parent claims remain outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T06:51:34Z",
+      "test": "Try to eliminate the lone complement by finding a cheap positive interpolant on the no-collision slice, and test crossing a new collision while the old accepting branch must persist. Independently try to realize a hard clipped weight split as a monotone restriction of a disjoint-pair guard. Test fixes or copies of pair rails that could violate total monotonicity or destroy the lower bound. Check all coordinates for separate sensitivity witnesses including padding and repeated controls. For randomized targets restrict the entire law first to a small hard cube and then count the cost of exact amplification there. Test whether the overhead, after charging every guard gate and sharing, leaves a fixed positive exponent for one common sequence. Exhaust small boundary cases and check the exact quantifier order.",
+      "exposure": "I have checked nine earlier tickets in this run, most recently the dyadic one. I know the sparse matching premise, weight clipping, monotone transcript cuts, the near-square price construction, sampling and padding arguments, and have seen supervisor reports and names of related tickets. I have prior exposure to paired layers and fair trials. I do not recall seeing the proof of this disjoint two-bit guard statement. I cannot claim independence from the earlier machinery."
+    },
+    "pin": {
+      "at": "2026-12-26T06:55:42Z",
+      "revision": "77c773cf3b3473c8a9b6161e58d933cd1cc54521",
+      "files": {
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pairs/Lift.lean": "5298e0940ace43c768c4d263d9d95fa5b8b5f8d0ddc9af849d803076ed43403c",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pairs/Pairs.lean": "afd96a66da664bc0b09f36f8ebf6768929ff1be7050c0ccd650f368c7ef5b671",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pairs/calls.md": "dbd8c8fc120cd4e9ed02ba86d25fc6204d07b41534dd3ecf88e544783c636756",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pairs/check.py": "c55889395495d45c2cdb55b8a70394d3b776dd08eac2c12abb12c3690116e6a0",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pairs/checks.md": "aa03161508d05348ec03097112fe61317aabcd977a09b4194be1fca73dfd88ff",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pairs/proof.md": "3eb831fa7e8545eae588fff1c69ed4bdcb5d5b3f55fb39a3b46705ba5c81e34e",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-pairs/saving.md": "7dffd728b4da4b971b796f04d16dceca8cbeec721575edbe3c7babe9daf4e3ab",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/results/neg-sign-pairs.json": "7b699380d06dac5eae64adc314728dd2a5fe9525e16633d682601d560129f21e"
+      }
+    }
+  }
+}
