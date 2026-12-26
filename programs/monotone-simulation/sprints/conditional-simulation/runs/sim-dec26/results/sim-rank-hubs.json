@@ -1,0 +1,42 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-rank-hubs",
+  "question": "For directional HC covers with sublinear rank can shared high-occurrence features evade the sparse feature obstruction when deleting a small common set of edges leaves bounded occurrence?",
+  "family": "RANK",
+  "test": "Start from 83b013d98. Compare one shared exceptional set versus different exceptional sets per comparison, quantify how many can be avoided in one embedding or one threshold certificate, and test if concentrating occurrences is genuinely sufficient. Charge all positive choices. Structural nonuniform circuit size only, no solvers or cryptanalysis. Protect to 16:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Rule out sublinear directional ranks with bounded comparison certificates despite arbitrary edge reuse",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-rank-covers",
+    "uses=sim-dec26/sim-synth-laws"
+  ],
+  "subjects": [
+    "common rank",
+    "weighted threshold certificates",
+    "directional covers"
+  ],
+  "significance": "Excludes concentration on common or comparison-specific exceptional edges as a way to save a growing number of NOTs with bounded local comparison certificates. The obstruction survives omission of weight pairs and new wiring per schedule. Test an extra degree-threshold layer separately.",
+  "prior": "Parent 83b013d98 bound (8) loses a within-score occurrence factor. Here fractional allocations at successive restrictions allow arbitrary overlap, including all triangles. The retained-pair induction of 6782aa745 applies to the shifted schedule of SYNTH a2d36e031. McDiarmid bounded differences supplies concentration. Beimel and Weinreb Theorem 3.1 supplies the comparison price. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-hubs/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-hubs/price.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-hubs/chains.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-hubs/packing.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-hubs/plant.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-hubs/avoid.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-hubs/Pivot.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-hubs/Retained.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-hubs/Charge.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-hubs/plant.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-hubs/avoid.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-hubs/packing.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-hubs/capacity.py"
+  ],
+  "published": "2026-12-26T12:48:17Z",
+  "obligation": "reuse",
+  "premises": "Exact native HALF-CLIQUE, n labelled edge bits, one nondecreasing K-level rank and polynomial raw conjunction guards. Each yes has at most b-1 true comparisons certifying its threshold from one polynomial pool. Count the witnessing guard as another comparison. Each thresholds a nonnegative sum of increasing Boolean features on at most r raw edges, r fixed, with arbitrary edge reuse. K b = Omega_r(n) for b <= n^(1/(16*3^(2r))). Under eventual ordinary size n^A for fixed A, the receiver charges all cut and guard gates, polynomial layer work and ceil(log2 K) NOTs. The obstruction needs no ordinary size premise.",
+  "gap": "Arbitrary positive rank circuits need not admit the stated comparison certificates. No bound for general positive guards, unrestricted scalar saving or K3 follows. Graph and packing estimates, potential and full circuit accounting are hand proofs pending independent review."
+}
