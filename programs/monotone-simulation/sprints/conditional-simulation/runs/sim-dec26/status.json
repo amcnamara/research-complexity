@@ -16,8 +16,8 @@
   "cutoff": "2026-12-26T19:52:18Z",
   "review": "2026-12-26T21:52:18Z",
   "status": "accepting",
-  "as_of": "2026-12-26T11:57:18Z",
-  "catalog_revision": 27,
+  "as_of": "2026-12-26T11:58:57Z",
+  "catalog_revision": 31,
   "tickets": [
     {
       "id": "sim-band-profile",
@@ -270,8 +270,8 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T11:18:35Z",
-      "expires_at": "2026-12-26T12:53:51Z",
-      "checkpoint_at": "2026-12-26T11:53:51Z"
+      "expires_at": "2026-12-26T12:58:53Z",
+      "checkpoint_at": "2026-12-26T11:58:53Z"
     },
     {
       "id": "sim-table-implicit",
@@ -282,8 +282,8 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T11:21:14Z",
-      "expires_at": "2026-12-26T12:55:50Z",
-      "checkpoint_at": "2026-12-26T11:55:50Z"
+      "expires_at": "2026-12-26T12:58:05Z",
+      "checkpoint_at": "2026-12-26T11:58:05Z"
     },
     {
       "id": "sim-rank-covers",
@@ -317,8 +317,56 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T11:54:32Z",
-      "expires_at": "2026-12-26T12:55:51Z",
-      "checkpoint_at": "2026-12-26T11:55:51Z"
+      "expires_at": "2026-12-26T12:57:53Z",
+      "checkpoint_at": "2026-12-26T11:57:53Z"
+    },
+    {
+      "id": "sim-native-comparators",
+      "question": "For the signed native HALF-CLIQUE band, does one layer of disjoint two-input comparators preserving the doubled weight defeat the distributed-support obstruction that survives two raw copies?",
+      "family": "NATIVE",
+      "test": "Put two copies of each old edge through a fixed matching of pairs, sending each pair's AND and OR to eligible physical links, with constants on all remaining links. Compare 78991b4f6 patterns.md and cover.md. Test pivotal changes on an old central layer when the selected link can depend on a different label, and decide if all supports with O(V²/log² V) forbidden edges allow linear enlargement or identify a quantitative obstruction for this class. Check the exact signed-band premise, width loss, charged binary cost and fixed degree. Keep unrestricted preprocessing separate. Structural nonuniform size only. No solver development or cryptanalysis. Protect to 16:52:18 UTC unless decisive proof or failure earlier.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T11:57:54Z",
+      "expires_at": "2026-12-26T12:58:02Z",
+      "checkpoint_at": "2026-12-26T11:58:02Z"
+    },
+    {
+      "id": "sim-limit-adaptive",
+      "question": "For a finite input-independent law on native HALF-CLIQUE with more than one adaptive NOT, when do shallow guards force exact positive bands of growing width, and is the loss governed by the number of NOTs or the number of possible prefixes?",
+      "family": "LIMIT",
+      "test": "Try q=2 first. For every fixed prefix of earlier NOT outputs assume a shallow monotone description of the next guard, with polynomial total description cost. Keep polynomial mean binary size, the middle-third pointwise advantage and matching all-large order convention of 9a99866c. Charge the number of true guard transitions after restriction, comparing a union bound over frozen prefixes with a correction following only reached branches. Test adaptive binary weight cuts on a logarithmic set of raw edges against a linear-in-q estimate. Seek the dependence on growing q with 2^q polynomial or a barrier for the proposed charge. Preserve strict separation from a claim about arbitrary redesign. Structural nonuniform size only. No solver development or cryptanalysis. Protect to 16:52:18 UTC unless decisive proof or failure earlier.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T11:57:40Z",
+      "expires_at": "2026-12-26T12:57:48Z",
+      "checkpoint_at": "2026-12-26T11:57:48Z"
+    },
+    {
+      "id": "sim-band-overlap",
+      "question": "Can positive maps to overlapping ballots extend the single signed K3 window implication of 52f154694 to k=2^q near n/log n at one fixed polynomial price in the smaller length?",
+      "family": "BAND",
+      "test": "Keep the ordered telescoping test (6) in windows.md while relaxing disjoint storage. Seek k local maps of an m-bit window with m a power of n, each selected before its pivot, preserving both labels. At successive stages require the no image to be below the next yes image for the distribution used in the test. Try reusing data positions across distant pivots or conditioning on less than every other pair. Test independent balanced raw pairs against a conservation bound on increases, including the enable and ignored bits. Give an implication or a precise no-go theorem for a class genuinely beyond disjoint ballots. Separate lost independence from lost monotonicity, and arbitrary circuits from this argument. Structural nonuniform size only. No solver development or cryptanalysis. Protect to 16:52:18 UTC unless decisive proof or failure earlier.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T11:57:46Z",
+      "expires_at": "2026-12-26T12:57:58Z",
+      "checkpoint_at": "2026-12-26T11:57:58Z"
+    },
+    {
+      "id": "sim-synth-laws",
+      "question": "Can hard alternating input laws for the exact native HALF-CLIQUE scalar rank criterion be confined to single weights or narrow moving intervals per position while preserving inverse-polynomial gap tests and the length of the list up to constant losses?",
+      "family": "SYNTH",
+      "test": "Receiver RANK, requested prior. Compare published lower-dec26 lb-synth-ranks/alternation.md at 01c32161b with sim-rank-live/pricing.md and the weight-based enabling conditions in sim-rank-covers. Distinguish one invariant law per position from support at one weight. Test threshold domination between neighbours, costs of cutting on weight, and conditioning a middle law shared by two links. Control by a simple increasing family or a weighted mixture. Identify a transfer or a precise failure of this localization, including price exponents. Submit a prediction for RANK before disclosing the proof and record actual uptake separately. Avoid duplicating BAND on common data positions. Structural nonuniform size only. No solver development or cryptanalysis. Protect to 16:52:18 UTC unless decisive proof or failure earlier.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T11:57:46Z",
+      "expires_at": "2026-12-26T12:58:03Z",
+      "checkpoint_at": "2026-12-26T11:58:03Z"
     }
   ]
 }
