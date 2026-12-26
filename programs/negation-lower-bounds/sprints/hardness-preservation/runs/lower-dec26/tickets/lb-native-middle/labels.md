@@ -18,7 +18,7 @@ Ignore null cells. In particular both sides can reveal the entire pair of labels
 
 ## A proof with finite transportation
 
-Let $x$ denote a point of the first labelled space and $z$ a point of the second. Circuits evaluated at these points use just their words. Minimize the sum on the left over all couplings of the labelled laws. It is a maximum of linear payoffs, one for each table of tests of price $s$ $`G_{ij}`$, since the cell mass times its drop uses unnormalized sums. Constants are available even on cells where no positive difference can be obtained.
+Let $x$ denote a point of the first labelled space and $z$ a point of the second. Circuits evaluated at these points use just their words. Minimize the sum on the left over all couplings of the labelled laws. It is a maximum of linear payoffs, one for each table of tests $`G_{ij}`$ of price $s$, since the cell mass times its drop uses unnormalized sums. Constants are available even on cells where no positive difference can be obtained.
 
 Finite minimax interchanges the coupling and a mixture over tables. Indeed the coupling polytope has finitely many extreme points and the tests on a finite cube have finitely many truth tables. For a fixed mixture let $`f_{ij}`$ be the mean of its test in cell $`(i,j)`$. The minimum transportation cost has cost matrix
 ```math
