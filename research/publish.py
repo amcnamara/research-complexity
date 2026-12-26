@@ -61,7 +61,9 @@ def deliver(root):
         return None
     if (
         git(root, "rev-parse", "HEAD^") != pending["base"]
-        or git(root, "log", "-1", "--format=%B") != pending["message"]
+        # log.showSignature can prepend verification output to the message.
+        or git(root, "log", "--no-show-signature", "-1", "--format=%B")
+        != pending["message"]
         or git(root, "rev-parse", "HEAD^{tree}") != pending["tree"]
     ):
         raise ValueError("pending publication diverged, inspect HEAD and delivery.json")

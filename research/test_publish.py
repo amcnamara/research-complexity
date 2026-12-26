@@ -1,5 +1,7 @@
+import shutil
 import subprocess
 import time
+import unittest
 from concurrent.futures import ThreadPoolExecutor
 
 from . import board, publish
@@ -70,6 +72,27 @@ class Publication(Fixture):
             ).splitlines()
             self.assertEqual(len(changed), 3)
             self.assertTrue(all(f"/runs/{run}/" in p for p in changed))
+
+    @unittest.skipUnless(shutil.which("ssh-keygen"), "needs SSH signing support")
+    def test_signed_delivery_with_signature_display(self):
+        key = self.root / "test-signing-key"
+        subprocess.run(
+            ["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-f", key], check=True
+        )
+        for setting, value in (
+            ("gpg.format", "ssh"),
+            ("user.signingkey", str(key)),
+            ("commit.gpgsign", "true"),
+            ("log.showSignature", "true"),
+        ):
+            self.git("config", "--local", setting, value)
+        result = self.finish("one")
+        self.assertTrue(result["closed"])
+        self.assertIn(
+            "gpgsig -----BEGIN SSH SIGNATURE",
+            self.git("cat-file", "commit", result["commit"]),
+        )
+        self.assertEqual(self.git("config", "--local", "log.showSignature"), "true")
 
     def test_retry(self):
         hook = self.remote / "hooks/pre-receive"
