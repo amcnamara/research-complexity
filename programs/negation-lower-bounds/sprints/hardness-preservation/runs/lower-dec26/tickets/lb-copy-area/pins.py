@@ -106,6 +106,29 @@ def shared():
     return sum(projected.values()), len(pins), len(blocks[0] & blocks[1])
 
 
+def repeated():
+    # Replace edge (0,0) with the path L0-R3-L3-R0. The middle link
+    # is present. Both outer links test the same input bit.
+    edges = {(i, j): 1 << (3*i+j) for i in range(3) for j in range(3)}
+    logical = {sum(edges[i, j] for i, j in enumerate(p)) for p in permutations(range(3))}
+    edges[0, 3] = edges[3, 0] = edges.pop((0, 0))
+    edges[3, 3] = 0
+    costs = {}
+    for p in permutations(range(4)):
+        if all(e in edges for e in enumerate(p)):
+            mask = 0
+            cost = 0
+            for e in enumerate(p):
+                mask |= edges[e]
+                cost += int(edges[e] != 0)
+            assert mask not in costs
+            costs[mask] = cost
+    assert set(costs) == logical
+    assert all(cost == 3 + (mask & 1) for mask, cost in costs.items())
+    return len(logical), sum(cost == 3 for cost in costs.values())
+
+
 if __name__ == "__main__":
     print("cases, exact patterns, unused high pins", *small())
     print("shared optimum witnesses, pinned edges, shared vertices", *shared())
+    print("repeated input logical witnesses, minimum physical cost witnesses", *repeated())
