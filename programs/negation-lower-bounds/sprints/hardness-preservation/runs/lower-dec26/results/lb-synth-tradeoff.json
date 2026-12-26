@@ -1,0 +1,42 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-synth-tradeoff",
+  "question": "Does any prior theorem already imply or obstruct the proposed native and K3 deterministic size tradeoff below the polynomial boundary when the NOT count varies with the actual edge length?",
+  "family": "SYNTH",
+  "test": "NATIVE returned a candidate in shared.md at b9299179d5636a5f938fc013517374bfea4be87d. Compare the linear-scale cutoff, fixed fractions and transition regimes against the closest original sources and your finite vote comparison, using matched thresholds, costs and premises. Distinguish exact deterministic from randomized settings. Give NATIVE a discriminating consequence or failure. Limit to structural nonuniform size. Do not repeat the integer audit, claim independent CHECK status, develop solvers, or do cryptanalysis. Checkpoint within 20 min.",
+  "verifies": null,
+  "summary": "Compare the linear selector bound on HALF-CLIQUE and K3 with the limits of separate matching panels",
+  "outcome": "candidate",
+  "links": [
+    "uses=lower-dec26/lb-synth",
+    "extends=lower-dec26/lb-check-native",
+    "uses=lower-dec26/lb-native",
+    "uses=lower-dec26/lb-native-density",
+    "uses=lower-dec26/lb-host",
+    "uses=lower-dec26/lb-check-large"
+  ],
+  "subjects": [
+    "negations",
+    "clique"
+  ],
+  "significance": "Both models give log(s+2)≥Ω(max{log N,min{v,N/2^q}}), tight to constant factors through half-log. CF separate controls cannot give full density at three-quarters log, yet suffice above it at every fixed fraction below one. The polynomial boundary is unchanged.",
+  "prior": "Ganz Lemma 6.1 puts flags at one mandatory vertex. Bodlaender, Jansen and Kratsch Theorem 7 uses independent selectors. Combine fixed graph replication with Cruz Theorem 2 or Artsemyeu Theorem 1.5(i) and the CF matching instantiation. The earlier CHECK selector and NATIVE density return give the local geometry. No priority claim.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-tradeoff/comparison.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-tradeoff/selector.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-tradeoff/Selector.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-tradeoff/Support.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-tradeoff/verification.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-tradeoff/Clone.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-tradeoff/regimes.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-tradeoff/panels.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-tradeoff/Routing.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-tradeoff/fixtures.py"
+  ],
+  "published": "2026-12-26T11:15:47Z",
+  "obligation": "compare",
+  "premises": "Ceiling HALF-CLIQUE on N=binom(v,2) edge lengths, fixed K3 on all large n with N=Q and opposite children. Every q, one full-cube output, binary AND/OR and unary NOT including inputs, free constants and sharing, unrestricted redesign. Exact deterministic or finite pointwise two-thirds mixtures with per-draw size s and NOT cap q. Use the CF exponential sparse matching seed, independent blocks with shared selectors, 8m≤v and 32m·2^q≤N for exact extraction or 192m·2^q≤N for the vote.",
+  "gap": "At N/2^q=O(log N) one disjoint seed has polynomial positive DNF cost. This cannot exclude every fixed polynomial at a fixed margin or reach the conditional upper budget. Lean checks the finite charged vote inequality given the projection. K3 wiring, sharper deterministic extraction and asymptotics are hand arguments. Priority and independent review remain open."
+}

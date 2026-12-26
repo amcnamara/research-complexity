@@ -29,13 +29,15 @@ The graph with no repeated wires, K3 substitution, interpretation of free consta
 
 ## Replay from the repository root
 
-Use elan on PATH and the [pinned upstream recipe](https://github.com/amcnamara/research-complexity/blob/ffae9cd401d69024dd71ee27d32d163ac8db9d04/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host/replay.py). The external pin is `377e003c2f0a2316cacab66131eab604dc40ad76` with Lean 4.38.0-rc2. The project toolchain is Lean 4.19.0. The local check used the earlier verified warm build, added `Essential` (2,446 Lake jobs including dependencies) and checked each new module with warnings as errors. This was not an independent rebuild of all upstream dependencies.
+Use elan on PATH and the [pinned upstream recipe](https://github.com/amcnamara/research-complexity/blob/ffae9cd401d69024dd71ee27d32d163ac8db9d04/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host/replay.py). The external pin is `377e003c2f0a2316cacab66131eab604dc40ad76` with Lean 4.38.0-rc2. The project toolchain is Lean 4.19.0. The local check reused the earlier build, added `Essential` (2,446 Lake jobs including dependencies) and checked each new module with warnings as errors. I rechecked the package pins, manifest and matching import fingerprint with the recipe. All 26,663 Lean files in the cached source archive matched the corresponding files on disk. The check reused compiled upstream dependencies.
 
 ```sh
 set -e
 ticket="$PWD/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-tradeoff"
 python3 -B "$ticket/regimes.py"
+python3 -B "$ticket/fixtures.py"
 (cd lean && lean --trust=0 -DwarningAsError=true "$ticket/Clone.lean")
+(cd lean && lean --trust=0 -DwarningAsError=true "$ticket/Routing.lean")
 scratch=$(mktemp -d)
 objects=$(mktemp -d)
 python3 -B programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host/replay.py "$scratch"
