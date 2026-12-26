@@ -1,0 +1,41 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-global-redesign",
+  "question": "Does a cheap full-cube rank for an invariant increasing output force some equally narrow invariant rank with polynomial-price positive score cuts, allowing arbitrary redesign with all original inputs and no dependence on the supplied scores?",
+  "family": "GLOBAL",
+  "test": "Global obligation. The observation-based barrier leaves a genuine change of quantifiers. Test whether the two games in game.md have different polynomial regimes. Native HALF-CLIQUE is the target. An explicit invariant monotone control with a group of input permutations, a polynomial-capacity cheap unrestricted rank and no comparably narrow polynomial-price invariant rank would already rule out a general implication. State how far any capacity loss goes, and whether it is independent of an adverse starting rank. No further variants of readers on given columns. Structural nonuniform circuit size only. No cryptanalysis or solver development. Protected through 16:22:17 UTC or decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Preserve rank capacity and the NOT budget under invariant redesign for native HALF-CLIQUE and fixed K3 families",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-global-invariant",
+    "uses=lower-dec26/lb-synth-ranks",
+    "uses=lower-dec26/lb-global",
+    "uses=lower-dec26/lb-host"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "invariant rank",
+    "directed gaps",
+    "K3"
+  ],
+  "significance": "No capacity loss for invariant redesign on native HALF-CLIQUE and fixed K3 families. Both alternating games agree in polynomial feasibility. Every actual NOT input can be required invariant at the original logarithmic budget. Excluding all invariant ranks would suffice for a lower bound. A general counterexample would imply NP outside P/poly.",
+  "prior": "Extends the two games and fixed-observation obstruction at f158767e5 using the alternating criterion at 01c32161b, the GLOBAL comparator and the HOST root projection. Berkowitz slice simulation, Pelillo Theorem 2.1 and Hoeffding are ingredients. Babai STOC 2019 Theorem 2.2 is used only for the separate quasipolynomial bound. The weight shift with raw guard, polynomial equivalence and slice criterion are proposed deductions. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-redesign/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-redesign/lift.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-redesign/Lift.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-redesign/lift.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-redesign/games.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-redesign/Average.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-redesign/average.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-redesign/groups.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-redesign/Slice.lean"
+  ],
+  "published": "2026-12-26T12:54:18Z",
+  "obligation": "global",
+  "premises": "All sufficiently large native HALF-CLIQUE orders with n unordered edge bits and ceiling half threshold, or all sufficiently large fixed K3 lengths. One full-cube rank of polynomial capacity K, positive cuts of 2R+F at one polynomial price. Any preserving input permutation group per length. Binary AND, OR and unary NOT with every gate charged once, arbitrary depth and reuse. Nonuniform deterministic circuits. All original inputs may be used in redesign.",
+  "gap": "The family supplies ordinary HC at polynomially larger orders. A cheap rank at one isolated order alone does not provide this premise. Functional invariance allows labelled gates. No new numerical lower budget or source existence. For arbitrary outputs polynomial-size representative maps or the weaker invariant slice decisions suffice. The unconditional general implication remains open."
+}
