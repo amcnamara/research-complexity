@@ -1,0 +1,50 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-check-seven",
+  "question": "On tournaments on n labeled vertices use one independent Boolean bit for each unordered pair, both polarities available. A column W is the indicator that one specified vertex beats all others or that one specified ordered triple forms its indicated directed triangle, conjoined with arbitrary further comparison literals of either polarity. For L=log₂ n, are there absolute constants C>0 and n₀≥4 such that for all n≥n₀ every finite real identity ∑ c_W W=1 pointwise on all tournaments has ∑ |c_W| ≥ 2^(L²/4 − C L^(3/2) log₂ L)? No degree, coefficient size or support restriction, auxiliary variables, promise or error.",
+  "family": "CHECK",
+  "test": "Independently test this precise exponent for real mass, including tiny signed coefficients, arbitrary extensions and every conditioning step in the proof. Freeze a competing explanation and falsifier with prior exposure before disclosure. Separate the first proof from later refinements and from priority. Structural only. No cryptanalysis or solver development. Protected through 08:55:58Z or verdict. Use RESEARCHER.md math checks.",
+  "verifies": "ge-order-peak",
+  "summary": "Confirm the first quadratic logarithmic lower bound for real ordering coefficient mass",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "ordering",
+    "nullstellensatz",
+    "total-search"
+  ],
+  "significance": "Confirm log2 mass at least L²/4 minus O(L^(3/2) log2 L), including every conditioning step of the first proof. Independent factorial rescaling bounds the form on each fixed block and permits one argument for all matching sizes. It gives C=10 from L=256. The logarithm of the real optimum is quadratic in L with a factor of two between the compared leading constants.",
+  "prior": "Potechin and Zhang ICALP 2024 Definitions 5–9 and 30, Theorem 32 and section 4 question 2. The earlier checked growth result gives (1-epsilon)L log2 L in the logarithm, while the checked balanced recursion costs L²/2+O(L) there. L=log2 n. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-seven/review.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-seven/verify.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-seven/records.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-seven/sampling.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-seven/Split.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-seven/Placement.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-seven/Cost.lean"
+  ],
+  "published": "2026-12-26T06:13:34Z",
+  "obligation": "order",
+  "premises": "One independent Boolean comparison per unordered pair of labels. Any finite pointwise identity on all tournaments with full winner stars or indicated directed triangles refined by arbitrary literals of either polarity. Charge total absolute real coefficient sum, including arbitrarily small terms. No auxiliaries, degree bound, error or support constraint. One signed mass-one functional handles every refinement, with all source-deletion terms and all marked orders charged.",
+  "gap": "No missing implication in the assigned first proof at the four pinned files. Lean checks rescaling and overlap arithmetic, deterministic multilinear bounds, placement estimates and the explicit logarithmic price given their stated hypotheses. The construction, transitive marginal agreement, conditioning and their assembly are hand proofs. Later revisions, optimal leading constant, priority, binary length and simulation remain separate.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T05:54:05Z",
+      "test": "Try to contradict the exponent by pricing a balanced elimination or divide-and-conquer identity, including all refinements, against the proposed asymptotic scale. For the lower bound test a common signed functional first on nearly complete winner stars, a triangle touching a few high-degree vertices with many shared opponents, and multiple incompatible rank constraints. Contrast these with disjoint sparse comparisons. Enumerate small labeled events directly where feasible and separately optimize the claimed uniform exponent by tracking base-two losses at every scale, integer rounding and the worst transition between sparse and dense cases. A bound with a smaller quadratic coefficient or an uncharged restriction on extra literals would fail.",
+      "exposure": "I previously checked the historical ordering witness, a recursive signed ordering upper bound, degree and communication statements, the earlier superpolynomial ordering lower bound and the uniform functional pigeonhole bound in this run. I have seen the sprint, program notes, shared ticket names and relevant literature including Potechin and Zhang. In particular I know the prior ordering rank correction, sampling and common gap method, so I am not independent of that precursor. I do not recall reading a proof of this specific quadratic logarithmic exponent."
+    },
+    "pin": {
+      "at": "2026-12-26T05:54:23Z",
+      "revision": "7dc259d7786f0365906407946d239a1175225214",
+      "files": {
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-peak/averaging.md": "4bbff702cbb9e1a49509fb9cd3f2fba442b3633b9b8f410383575a088ea7befa",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-peak/gaps.md": "2e59524540201a59cdba9a208a679e953f9be1687571380cbd55d350104348b6",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-peak/gaps.py": "a14d494838203c0724d968c707d59d3b3195a76ecefb849734d894afd5c78815",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-peak/peak.md": "9610514d344d98aa6feb0f57c331f2a684b247392ca8ca4ec4cb24529e7893c8"
+      }
+    }
+  }
+}
