@@ -144,3 +144,14 @@ R_*B_*\le\left(102400(33/32)^{64}(3/4)^{61}\right)^D\lt 32^{-D}.
 ```
 
 The last comparison is integer arithmetic after clearing denominators. Since $`R_*\ge1`$, the multiplier in (7) is at most $`k^2 R_*B_*\lt1`$ using $`k^2\le4^D`$. This contradicts $`f\ne0`$. It rules out (2) and proves (1).
+
+## A reporting transcript with no valid tag in its span
+
+There is a stronger form of the obstruction. Fix the pointers with a proper distinguished source on all inputs. Run the same four pointer calls and the observation part of any decoder at a reporting endpoint. Drop every assumption on the answer. For each such transcript at a nonroot label $v$, let $S$ be the span of the lifted observed tags from all five calls, and $T$ the union of observed rows. Suppose only that $`\dim S\le k`$ and $`|T|\le s`$ on paths with nonzero imbalance. For $`1\le k+s\le t/64`$ there is a nonroot $v$ and an input giving a reporting transcript with both properties below.
+
+1. On every completion, the imbalance is unchanged and **no** lifted valid tag belongs to $S$.
+2. For **every** proposed answer there is some completion invalidating it. The completion may depend on that answer.
+
+Indeed, if every such path had a valid span member on every input reaching it, its signed indicator would already lie in $`M(S)`$. Zero paths contribute nothing. This would imply (2), just ruled out. Hence some nonzero path has no valid span member at some input. Matching observations replay every call and fix all residuals on $S$ by linearity. The missing member persists on the whole cell. For any proposed answer outside $S$, use the unread row argument with $`\dim S+1`$ in place of the number of observed tags plus one. This proves the second property, including if the answer rule can read the pooled transcript.
+
+Here $k$ and $s$ can be upper bounds on actual ranks and row unions, even if many dependent residual queries were made. Pooling is a way to state the obstruction. Each original call still obtains only its own observations. The conclusion permits either sign of the failing endpoint and does not force a failure at each sign separately.

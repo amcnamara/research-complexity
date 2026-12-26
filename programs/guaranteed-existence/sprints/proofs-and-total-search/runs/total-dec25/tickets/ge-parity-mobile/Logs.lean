@@ -28,11 +28,16 @@ theorem agree {L : Log t E} {x y : Input t E}
   simpa [data,hi] using congrFun (congrFun h i) v
 
 theorem forced (sep : Separate P) (miss : ∀ v i, ∃ c, ¬ ok v i c)
-    (L : Log t E) (room : L.1.card + L.2.card + 1 < t) (x : Input t E) (v : E)
+    (L : Log t E) (room : finrank K (space L) + L.2.card + 1 < t) (x : Input t E) (v : E)
     (valid : ∀ y, Matches P L x y → ∀ i, ok v i (y i (P i v))) : v ∈ space L := by
-  let S := Submodule.span K (↑(insert v L.1) : Set E)
-  have small : finrank K S ≤ L.1.card + 1 :=
-    (finrank_span_finset_le_card _).trans (card_insert_le _ _)
+  let line := Submodule.span K ({v} : Set E)
+  let S := space L ⊔ line
+  have small : finrank K S ≤ finrank K (space L) + 1 := by
+    have h : finrank K line ≤ 1 := by
+      simpa [line] using (finrank_span_finset_le_card (R := K) ({v} : Finset E))
+    have eq := Submodule.finrank_sup_add_finrank_inf_eq (space L) line
+    unfold S
+    omega
   have existsRow : (clearRows P S L.2).Nonempty := by
     apply card_pos.mp
     unfold clearRows
@@ -41,10 +46,8 @@ theorem forced (sep : Separate P) (miss : ∀ v i, ∃ c, ¬ ok v i c)
     omega
   obtain ⟨i,good⟩ := existsRow
   simp only [clearRows,mem_compl,mem_union,not_or] at good
-  have incl : space L ≤ S := Submodule.span_mono (by
-    intro w hw
-    exact mem_insert_of_mem hw)
-  have vS : v ∈ S := Submodule.subset_span (mem_insert_self _ _)
+  have incl : space L ≤ S := le_sup_left
+  have vS : v ∈ S := (le_sup_right : line ≤ S) (Submodule.mem_span_singleton_self v)
   apply Classical.byContradiction
   intro outside
   have independent : P i v ∉ (space L).map (P i) := by
@@ -75,8 +78,59 @@ theorem forced (sep : Separate P) (miss : ∀ v i, ∃ c, ¬ ok v i c)
   apply no
   simpa [y,d,one] using valid y matchxy i
 
-/-- Replay on signed paths. The logs are finite sets, so the theorem
-also allows several different queries to contribute the same reply. -/
+/-- Only ranks of active logs matter. No output functions are required,
+and neither the supporting tag nor the row set need be fixed in advance. -/
+theorem rank_bound (sep : Separate P) (miss : ∀ v i, ∃ c, ¬ ok v i c)
+    (zero : ∀ x, ¬ (candidates P ⊥ ok x).Nonempty) (pos : 1 ≤ k+s)
+    {I : Type} [Fintype I] (L : I → Input t E → Log t E) (f : I → Input t E → ℝ)
+    (budget : ∀ i x, f i x ≠ 0 → finrank K (space (L i x)) ≤ k ∧ (L i x).2.card ≤ s)
+    (replay : ∀ i x y, Matches P (L i x) x y →
+        L i x = L i y ∧ f i x = f i y)
+    (correct : ∀ i x, f i x ≠ 0 → (candidates P (space (L i x)) ok x).Nonempty)
+    (total : ∀ x, ∑ i, f i x = 1) : t < 64*(k+s) := by
+  let B : Finset (Log t E) := univ.filter fun a => finrank K (space a) ≤ k ∧ a.2.card ≤ s
+  let A := B.image space
+  have size : ∀ S ∈ A, finrank K S ≤ k := by
+    intro S hS
+    obtain ⟨a,ha,rfl⟩ := mem_image.mp hS
+    exact (mem_filter.mp ha).2.1
+  apply no_identity sep miss zero pos A size
+  let part (i : I) (a : Log t E) (x : Input t E) := if L i x = a then f i x else 0
+  have decomp : (1 : Input t E → ℝ) = ∑ i, ∑ a ∈ B, part i a := by
+    funext x
+    simp only [sum_apply,Pi.one_apply]
+    rw [← total x]
+    apply sum_congr rfl
+    intro i _
+    by_cases zero : f i x = 0
+    · simp [part,zero]
+    have mem : L i x ∈ B := mem_filter.mpr ⟨mem_univ _,budget i x zero⟩
+    simp [part,mem]
+  rw [decomp]
+  apply Submodule.sum_mem
+  intro i _
+  apply Submodule.sum_mem
+  intro a ha
+  have lim := (mem_filter.mp ha).2
+  apply (Finset.le_sup (f := layer P ok s) (mem_image_of_mem space ha))
+  apply of_reads lim.2
+  · intro x y h
+    by_cases e : L i x = a
+    · obtain ⟨logs,sign⟩ := replay i x y (e.symm ▸ agree h)
+      simp [part,e,logs.symm.trans e,sign]
+    have e' : L i y ≠ a := by
+      intro eq
+      exact e ((replay i y x (eq.symm ▸ agree h.symm)).1.symm.trans eq)
+    simp [part,e,e']
+  intro x h
+  have e : L i x = a := by
+    by_contra ne
+    simp [part,ne] at h
+  have nz : f i x ≠ 0 := by simpa [part,e] using h
+  rw [← e]
+  exact correct i x nz
+
+/-- Replay on signed paths with fixed outputs. -/
 theorem log_bound (sep : Separate P) (miss : ∀ v i, ∃ c, ¬ ok v i c)
     (zero : ∀ x, ¬ (candidates P ⊥ ok x).Nonempty) (pos : 1 ≤ k+s)
     {I : Type} [Fintype I] (L : I → Input t E → Log t E) (f : I → Input t E → ℝ)
@@ -89,52 +143,25 @@ theorem log_bound (sep : Separate P) (miss : ∀ v i, ∃ c, ¬ ok v i c)
   by_cases large : 64*(k+s) ≤ t
   swap
   · omega
-  let B : Finset (Log t E) := univ.filter fun a => a.1.card ≤ k ∧ a.2.card ≤ s
-  let A := B.image space
-  have size : ∀ S ∈ A, finrank K S ≤ k := by
-    intro S hS
-    obtain ⟨a,ha,rfl⟩ := mem_image.mp hS
-    exact (finrank_span_finset_le_card a.1).trans (mem_filter.mp ha).2.1
-  apply no_identity sep miss zero pos A size
-  let part (i : I) (a : Log t E) (x : Input t E) := if L i x = a then f i x else 0
-  have decomp : (1 : Input t E → ℝ) = ∑ i, ∑ a ∈ B, part i a := by
-    funext x
-    simp only [sum_apply,Pi.one_apply]
-    rw [← total x]
-    apply sum_congr rfl
-    intro i _
-    have mem : L i x ∈ B := mem_filter.mpr ⟨mem_univ _,budget i x⟩
-    simp [part,mem]
-  rw [decomp]
-  apply Submodule.sum_mem
-  intro i _
-  apply Submodule.sum_mem
-  intro a ha
-  have lim := (mem_filter.mp ha).2
-  apply (Finset.le_sup (f := layer P ok s) (mem_image_of_mem space ha))
-  apply of_reads lim.2
-  · intro x y h
-    by_cases e : L i x = a
-    · obtain ⟨logs,sign,_⟩ := replay i x y (e.symm ▸ agree h)
-      simp [part,e,logs.symm.trans e,sign]
-    have e' : L i y ≠ a := by
-      intro eq
-      exact e ((replay i y x (eq.symm ▸ agree h.symm)).1.symm.trans eq)
-    simp [part,e,e']
-  intro x h
-  have e : L i x = a := by
-    by_contra ne
-    simp [part,ne] at h
-  have nz : f i x ≠ 0 := by simpa [part,e] using h
-  have mem : v i x ∈ space a := by
-    apply forced sep miss a (by omega) x
+  refine rank_bound sep miss zero pos L f ?_ ?_ ?_ total
+  · intro i x _
+    exact ⟨(finrank_span_finset_le_card _).trans (budget i x).1,(budget i x).2⟩
+  · intro i x y h
+    obtain ⟨logs,sign,_⟩ := replay i x y h
+    exact ⟨logs,sign⟩
+  intro i x nz
+  have lim := budget i x
+  have sz : finrank K (space (L i x)) ≤ k := (finrank_span_finset_le_card _).trans lim.1
+  have mem : v i x ∈ space (L i x) := by
+    apply forced sep miss _ (by omega) x
     intro y matchxy
-    obtain ⟨_,sign,out⟩ := replay i x y (e.symm ▸ matchxy)
+    obtain ⟨_,sign,out⟩ := replay i x y matchxy
     rw [out]
     exact correct i y (sign ▸ nz)
   exact ⟨⟨_,mem⟩,correct i x nz⟩
 
 #print axioms Mobile.forced
+#print axioms Mobile.rank_bound
 #print axioms Mobile.log_bound
 end
 end Mobile
