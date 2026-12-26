@@ -1,0 +1,47 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-native",
+  "question": "All logs are binary. A circuit is a nonuniform DAG with free constants, wires and fan-out, unrestricted sharing, depth and redesign, single exact output on the full input cube, binary AND/OR and unary NOT, one gate each including input negations. Positive circuits omit NOT. Suppose a fixed integer c ≥ 1 and, for each sufficiently large m, a fixed simple bipartite host of maximum degree three on both shores of floor(m/3) vertices each exist as follows. Each left vertex has three fixed input slots, one per neighbor with unused slots and trailing bits ignored, on m input bits in all. The function which asks whether the selected edges contain a perfect matching needs more than 2^floor(m/c) gates in every positive circuit. For v vertices let n=binom(v,2), H=floor(log n)−floor(log(floor(log n))). On n labeled undirected edge bits the output is one iff there is a clique of size at least ceil(v/2). Claim: for every fixed integer A ≥ 1 and all sufficiently large v, every circuit for this output with at most H−ceil(log(2048 c (A+1))) NOTs has total size > n^A. Thus for any one integer w(n) tending to infinity with 0 ≤ w(n) ≤ H eventually, at most H−w(n) NOTs excludes every fixed polynomial size eventually on these lengths.",
+  "family": "CHECK",
+  "test": "Check the native conditional integer statement at the designated revision. Separate the seed assumption from its use. Record prior exposure, an adverse test and the scope of any verdict.",
+  "verifies": "lb-native",
+  "summary": "Confirm the conditional integer bound for native half-clique at the pinned revision",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "HALF-CLIQUE",
+    "negations",
+    "monotone projections"
+  ],
+  "significance": "An independent selector graph avoids mixed copies. Lean checks its core, shared-gate removal, and the finite integer transfer given projection and hardness. Padding, capacity of the actual graphs, and the eventual quantifiers were checked by hand.",
+  "prior": "Artsemyeu, Cslib Frontier 377e003c2f0a2316cacab66131eab604dc40ad76, halfClique_negations has the same asymptotic order with existential loss. Thompson, 13 December 2026, Lemmas 5 and 8 records the Cruz reduction and the box construction. No priority claim.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-native/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-native/Eliminate.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-native/Budget.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-native/Selectors.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-native/verify.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-native/check.py"
+  ],
+  "published": "2026-12-26T10:44:16Z",
+  "obligation": "native",
+  "premises": "Assume one fixed positive integer c and all sufficiently large m admit the stated degree-three three-slot matching host with positive size above 2^floor(m/c). For each fixed integer A >= 1 and all large v take n=binom(v,2), L=floor(log2 n), H=L-floor(log2 L), m=c(A+1)(L+1). A single positive wiring reduces the OR of 2^q independent copies to ceil(v/2)-CLIQUE for q <= H-ceil(log2(2048c(A+1))). Shared exact full-cube binary AND/OR and unary NOT DAGs, free constants and fan-out. Removing NOTs preserves the total gate cap and contradicts the seed for size at most n^A.",
+  "gap": "Confirmed only as a conditional statement at the pinned parent. External seed hardness is assumed. A single diverging loss below H excludes each fixed polynomial eventually on triangular lengths. A fixed loss for all exponents, a transfer to K3 and later parent extensions are outside the verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T10:29:38Z",
+      "test": "Seek a false clique from different failing matchings, a dummy slot, selector-free choices, or odd rounding. Independently pack rows of mutually compatible matching-edge choices with a separate independent set of single selectors and universal padding. Count distinct free choice-to-selector edges and test the maximal false assignments on small hosts. For the first complemented wire try to force it on a rejecting half, else repair the other restricted output by OR with its positive input, checking arbitrary later gates and total size. Stress the exact copy budget at both sides of logarithm jumps with m near c(A+1) floor(log n), then interchange the fixed-power and diverging-loss quantifiers as a negative control.",
+      "exposure": "In the earlier lb-check review I read the sprint, shared comparison, circuit ledger, startup material and prior freezing and packing controls. The ledger already reported an Artsemyeu near-logarithmic HALF-CLIQUE bound using three slots and a degree-three matching host, a Cruz OR-of-copies extraction, and warnings about mixed cliques and edge counts. I reviewed the one-block packing ceiling. I have not seen this new parent proof, its exact constants or its source code. This is an independent test with that background, not a fresh session."
+    },
+    "pin": {
+      "at": "2026-12-26T10:29:59Z",
+      "revision": "93befbf9a8b9a266f076c9021e3482284191a891",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native/fixtures.py": "b328b821776cbcf516a66ee1b28b6dba57b53a9a989cbc370630edb10db091ae",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native/panels.md": "6814e5dbf7dcdc3f6815c4f93e1fae690ae93709483e021eed1f47dc9764a7c8"
+      }
+    }
+  }
+}
