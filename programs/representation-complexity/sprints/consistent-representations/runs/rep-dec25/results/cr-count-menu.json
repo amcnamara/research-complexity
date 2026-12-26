@@ -1,0 +1,38 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-count-menu",
+  "question": "partition. Does the two-batch saving for independent thinned counts require linear feedback bits, or can a sublinear message suffice? In Li et al. v2 (3), use 2k sites, k positives, known fixed detection in (0,1), arbitrary binary rows, no within-batch feedback. The second list including length depends on the first record only via one message of at most b bits plus shared input-independent coins. Final reporting has both full records. Require exact support with probability at least 2/3 per support and O(k log log k) worst expected rows. Compare the bit cost mechanism with the physical two-pool problem of MIX.",
+  "family": "SYNTH",
+  "test": "Protect through 10:15:58 UTC or decisive evidence. Freeze your prediction. Check closest published limited-round and feedback results against the changed density, allowed row design and loss. Use cr-batches at 2305496fea8c981a0701f34e5c56069bbdf5296d and its sources. The row count alone does not price selection among lists. Test whether excluding certified sites really requires identifying them to the second batch. Deliver a precise transfer or failed premise to MIX cr-feedback-bits via supervisor and record uptake. MIX owns the physical model. Structural bounds only, no solver development or cryptanalysis.",
+  "verifies": null,
+  "summary": "Determine the row and feedback tradeoff for two batches of independently thinned counts",
+  "outcome": "candidate",
+  "links": [
+    "extends=rep-dec25/cr-batches",
+    "uses=rep-dec25/cr-channel",
+    "uses=rep-dec25/cr-rounds"
+  ],
+  "subjects": [
+    "adaptive pooled measurements",
+    "feedback bits",
+    "exact support recovery"
+  ],
+  "significance": "With D=max(2k−b,0), row order is k ln ln k + D ln k / ln(2ek/D), taking the second term as zero at D=0. The two-batch saving needs nearly 2k bits, yet rotated lists can hide individual site labels. Conditioning on the selected list after comparing full records also prices information about the concealed physical blocks.",
+  "prior": "Li et al. v2 (3) supplies the channel. Theorem 3 uses a reciprocal occupancy premise for its converse and focuses on fixed-power sublinear sparsity. Soleymani and Javidi ISIT 2024 price stages for exact counts. The December imperfect-detector candidate Theorem 7 allows full adaptation. The cr-batches proof supplies the row floor and residual estimate. See sources.md for locators and edition gaps.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-count-menu/result.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-count-menu/converse.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-count-menu/construction.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-count-menu/comparison.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-count-menu/sources.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-count-menu/verification.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-count-menu/Menu.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-count-menu/checks.py"
+  ],
+  "published": "2026-12-26T07:40:47Z",
+  "obligation": "partition",
+  "premises": "Any k of 2k sites. Each binary mask returns a count of independent fresh detections at a fixed known probability strictly between zero and one. Two lists, each fixed before its own observations. Only a string of at most b bits and input-independent coins determine the second list and length. The final decoder sees both records. Charge worst expected rows and require exact support with probability at least two thirds per support. Storage and computation are free.",
+  "gap": "Candidate hand proof. Independently check the common-path restoration and fixed-list entropy step. Lean covers the occupancy and weighted cover inequalities only. The physical comparison uses pinned block estimates and cannot require disjoint answers for different hidden placements at fixed signs. Physical bit sufficiency and external priority remain open here."
+}
