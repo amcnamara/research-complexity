@@ -1,0 +1,50 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-check-four",
+  "question": "For each odd prime p set m=64p and E=(p−1)(2p−1). Use K_{p−1,2p−1} with arbitrary fixed incidence orders and N=3E Boolean variables, one bit per edge and a separate bit s_i for each prefix i at each vertex. At each vertex write x_i for its i-th incident edge bit. Require s_1=x_1 (two implications). For i≥2 require s_i=s_{i−1} OR x_i (two forward implications and the reverse) and forbid s_{i−1}=x_i=1. Require s_degree=1. Alice has N addresses in [m], Bob N Boolean tables of length m, and the corresponding table entries are the variables. Output any one violated clause, with no addresses. Use deterministic zero-error local communication at each vertex v of a finite set V, fixed answer labels, distinguished vertex r and cost log2 |V| plus maximum local worst-case bits. In PPAD and PPADS a directed edge requires mutual successor/predecessor proposals (one of each per vertex). The label at r must work if a sink or non-source, and away from r at every sink and also for PPAD every source. In PPA use mutual undirected proposals of at most two neighbors each, with correctness required when r has degree other than one or another vertex degree other than two. For this same relation, is max(PPA cost,PPADS cost) ≤ log2(11(2E+3p−2)+p)+3(1+ceil(log2 m)) while PPAD cost > p/3?",
+  "family": "CHECK",
+  "test": "Independent structural verification. Test both upper bounds and the universal lower bound with the stated costs and all valid outputs. Record exposure and verdict scope, including encoding. No solver development or cryptanalysis.",
+  "verifies": "ge-lift",
+  "summary": "Confirm the PPA and PPADS upper bounds and the PPAD lower bound for lifted prefix matching",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "communication",
+    "total-search",
+    "nullstellensatz"
+  ],
+  "significance": "An independent injection count and a rank proof for one-hot Bob tables confirm PPAD cost above p/3 for the same clause outputs that admit logarithmic PPA and PPADS communication. The lift obligation can be reassessed on these bounds.",
+  "prior": "Göös, Kamath, Robere and Sokolov ITCS 2019 Definitions 15–17 and Remark 9 give the conventions and partition comparison. Their Theorem 6 uses a larger alphabet. Braulov, Filmus and Smal arXiv 2612.37676v1 Lemmas 5.3–5.4 treat matching and prefix substitution. Li, Pires and Robere ITCS 2024 Theorem 39 concerns decision trees. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-four/review.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-four/verify.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-four/OneHot.lean"
+  ],
+  "published": "2026-12-26T05:11:46Z",
+  "obligation": "lift",
+  "premises": "For every odd prime p and fixed incidence orders on K(p-1,2p-1), decode all 3E edge and prefix bits from Alice addresses and Bob tables of length 64p. Any false clause works without addresses. Fixed vertex labels, mutual proposals and deterministic zero-error communication cost log2 of the vertex count plus the maximum local bits. The lower bound already holds with a single set bit per table over the varying field F_p.",
+  "gap": "No gap found in the assigned inequalities. The wiring, endpoint conversion, moment calculation and scalar estimates are hand proofs. Lean checks the rank and partition count under the stated coefficient and support hypotheses. Other parent comparisons, smaller alphabets, priority and ordinary complexity classes remain outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T04:55:48Z",
+      "test": "Try to break fixed-label protocols on malformed prefixes, multiple simultaneous faults, isolated vertices, and one-sided or duplicate proposals, including every root case. Independently derive the signed imbalance from local violations and test the complete smallest prime p=3, challenging the cost of table reads and whether a label needs an address. For the PPAD lower bound count signed rectangles from a protocol with mutual proposals, including root corrections, and check the exact lifting hypotheses and inequalities at m=64p. Look for loss from localizing a clause, from free prefix bits or from a modular identity for the augmented constraints. Test the obstruction at small primes without assuming a promise on the input.",
+      "exposure": "I reviewed the historical ordering dual, signed ordering recursion and unary degree boundary in this run. I saw the sprint transfer goals, the title of an endpoint-conventions commit in shared history, and literature including the Göös et al. query setting and the Braulov, Filmus and Smal discussion of matching and signed hitting. No prior reading of this parent construction, bound or proof."
+    },
+    "pin": {
+      "at": "2026-12-26T04:56:10Z",
+      "revision": "f7ab8a78912dbadd3921825716f27799f513d98a",
+      "files": {
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift/IndexRank.lean": "2d29f54f1f975d16d4ad013824ee92a87de69804d92d6dea7872cf67e02661e2",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift/checks.py": "98da50878d5c0b677cd4ef919c5fe3730b7197ebe521a4e5bbc8d962876647a7",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift/endpoints.md": "1558df93dc29fb5d00ae62c2b546532bdd11fdf9eb214e99a93444d39ec32f0e",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift/handoff.md": "95dc39b099be80ab4d3939d96f862ce8b73a19331dbf8fe00010c93139bd9a81",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift/mass.md": "693f8a52eca76cde0de93e69679ea41c3944bf9c31780490d8a71d9c7abea66b",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift/ports.py": "0115545cf17547781eb9178234658b721da2b0e78754d0eef380781cb2957ea1",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift/transfer.md": "85df1a2fe0cd87d236b199810baddf81a96df8cadcad260fff75b91acaad4cf8",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/results/ge-lift.json": "4651fff42708aa8ced8ae7811bd8feb1d4fe17267ae16f2910f79430b6d7c05d"
+      }
+    }
+  }
+}
