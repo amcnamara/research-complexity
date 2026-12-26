@@ -88,6 +88,9 @@ def splice(src, K):
         copied.append(z)
         D = [demand(j, p, k) for k in range(L[j]+2)]
 
+    # merge.py reads these existing wires before attaching the branch outputs.
+    g.boundary = len(g.gates)
+    g.upper = D[1:K]
     guard = [g.gate("&", u, D[i+1]) for i, u in enumerate(U)]
     ge = g.join(guard)
     gt = g.join(g.gate("&", u, D[i]) for i, u in enumerate(U))

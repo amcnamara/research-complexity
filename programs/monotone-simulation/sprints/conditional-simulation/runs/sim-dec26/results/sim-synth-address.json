@@ -1,0 +1,38 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-synth-address",
+  "question": "Can a single addressed positive comparator for a native HC transcript be reused when adding the rank of the recursive portions of K3, without paying a separate size-S copy for each possible HC transcript?",
+  "family": "SYNTH",
+  "test": "Receiver ROOT. Obtain its predicted cost before relaying your result. Compare published lower-dec26 lb-global/address.md at 71b866ef5 with the combined rank price at 40ee8b94d. Keep the same combined NOT count. Test whether monotone address wires for a shifted comparison really exist where binary carries change bits. Seek a smaller total degree or a barrier for an explicit shared wiring model, including final answers and all guards. Do not duplicate CHECK or the seed cost test. Record uptake separately. Previous BAND applied your matched comparison in (10) at cbf650614. Structural nonuniform size only, no solvers or cryptanalysis. Protect to 14:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Charge one native graph pass per K3 rank comparison and bound reuse under restricted access",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-root-restrictions",
+    "extends=lower-dec26/lb-global",
+    "uses=lower-dec26/lb-synth"
+  ],
+  "subjects": [
+    "transcript comparison",
+    "negation complexity",
+    "HALF-CLIQUE"
+  ],
+  "significance": "One positive pass through the native circuit per total comparison gives O(log n (S+1))+n^(1+o(1)) at the original ROOT NOT cap. With graph access limited to native prefix tests, the final majority alone can force min(d-1,2^(q-1)) least-bit calls.",
+  "prior": "Fathi v1 Lemma 7 and Proposition 11 supply cuts and rank addition. ROOT 40ee8b94d sets the cap. GLOBAL a198d84b7 and e2cb00848 use opposed scalar comparisons and reverse sorting. ROOT 647cfb257 supplies the short-witness seed tables. Internal graph wires save a comparison factor. The restricted port price is a separate deduction. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-address/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-address/splice.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-address/Splice.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-address/splice.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-address/ports.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-address/Ports.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-address/ports.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-address/merge.py"
+  ],
+  "published": "2026-12-26T11:06:58Z",
+  "obligation": "reuse",
+  "premises": "Exact nonuniform binary DAG. A size S native HC circuit with q NOTs and 2^q=O(n) at the actual root. Given K unary tree levels and branch wires of shared size T, d=ceil log2(K+2^q-1) NOTs suffice at T+(d+1)(S+40(K+d))+d gates. The smaller seed term uses polynomial ordinary K3 size eventually at all lengths and the cited seed tables.",
+  "gap": "The repeated-call lower bound needs a saturated rank range and specified graph ports. Raw access permits redesign. No native saving follows from the ordinary hypothesis. A matched smaller cap still requires simultaneous seed cuts and a compatible native witness."
+}
