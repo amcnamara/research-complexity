@@ -1,0 +1,58 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-profile-review",
+  "question": "Let n>=1. Three disjoint blocks of n visible signs have negative-count parities in F_2^3. Target words are uniform within each occupied cell, with cell probabilities p. One prechosen probability list of K labels mixes normalized exponentials of arbitrary real quadratics on all 3n signs or limits, with all fields and interactions across and within blocks freely chosen per label. No auxiliary sites, observations or free seed. Require whole-word TV (half the probability one-norm) <=epsilon, 0<epsilon<1. For j=0,1,2,3 let d_j be the minimum TV distance of p to the convex hull of uniform laws on affine subspaces of codimension j in F_2^3. With b_n=2^(-n) binomial(n,floor(n/2)), is d_1<=epsilon+24 K max_i(p_i) b_n^3 sqrt(3n-1) for every such list, even for varying p? For fixed p and epsilon and j*=min{j:d_j<=epsilon}, is the optimum K between Omega(n^(j*/2)) and O((n log(2n))^(j*/2)) including equality, with upper O(n^(j*/2)) when d_j*<epsilon and finite coefficients for the upper bounds?",
+  "family": "CHECK",
+  "test": "Statement-only independent review. Freeze test and prior exposure before any broader reading. Receive exact revision after freeze. Bounded review from claim to 10:15:58 UTC or decisive evidence. Structural only.",
+  "verifies": "cr-plane-gap",
+  "summary": "Confirm the three-block parity distance bound and fixed-profile exponent",
+  "outcome": "confirmed",
+  "links": [
+    "uses=rep-dec25/cr-thresholds",
+    "uses=rep-dec25/cr-pairing",
+    "uses=rep-dec25/cr-equality",
+    "uses=rep-dec25/cr-four-cells"
+  ],
+  "subjects": [
+    "quadratic Gibbs mixtures",
+    "parity cells",
+    "affine plane mixtures"
+  ],
+  "significance": "The plane distance is at most epsilon + 24 K max(p) b_n^3 sqrt(3n-1). For fixed p and epsilon the first feasible affine codimension j gives lower order n^(j/2) and finite upper order (n log(2n))^(j/2), improving to n^(j/2) with strict slack. This decides sublinear length for three blocks. The independent check uses 186 scores, a single TV charge and a second estimate for unequal parity pairs.",
+  "prior": "Uses the single-cell comparisons reviewed in cr-pairing and cr-thresholds, the within-plane proof in cr-four-cells and the joint-count repair in cr-equality. Montufar Lemma 4 concerns exact inclusion. Montufar and Morton v5 Theorem 3.7 assumes product components. Chayes, Machta and Redner (13) give the doubled energy. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-profile-review/review.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-profile-review/geometry.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-profile-review/reverse.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-profile-review/ProfileCheck.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-profile-review/projection.py",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-profile-review/masks.py"
+  ],
+  "published": "2026-12-26T08:30:03Z",
+  "obligation": "reuse",
+  "premises": "Three disjoint length-n blocks, n >= 1, with uniform conditional word laws given negative-count parities. One prechosen list with fixed probabilities. Each of K labels selects a normalized visible exponential quadratic or limit with arbitrary fields and interactions redesigned per label. No auxiliaries, observations or free seed. Whole-word TV at most epsilon in (0,1). The finite plane-distance inequality allows varying profiles. The exponent uses fixed p and epsilon.",
+  "gap": "No missing implication for this statement. A shrinking preceding gap can invalidate the fixed-profile lower order. Necessity of the logarithm at equality remains open. More blocks would require a complete score classification and corresponding clipped inequalities. Formal coverage is partial.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T08:07:52Z",
+      "test": "Try an unequal, full-support profile where the clipped overlap vector satisfies all single-plane checks after charging discarded mass, yet is far from every common affine-plane mixture. Write the codimension-one hull in binary character coordinates as the convex hull of signed coordinate vectors. Enumerate sign facets and test partial domination of a subprobability by a normalized hull element with the sharp error constant. Compare with the TV transport LP for rational profiles including zero cells, opposing active facets and ties. Watch for spending epsilon twice through clipping or projection. Independently check j*=0 and 3, gaps tending to zero, equality with finite coefficients and the quantifier change between varying and fixed profiles.",
+      "exposure": "Continuing CHECK reviewer. I checked cr-pairing, cr-thresholds, cr-equality and cr-four-cells in this run. I know the one-cell caps, the affine upper bound including equality, the test inside a plane and the four-point application. I saw the question about unequal profiles without a conditional excess and the need for a general criterion. Prior program and search material may include incidental leads. I do not recall a proof of the assigned quantitative distance bound. No new evidence consulted before this freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T08:08:17Z",
+      "revision": "285da5eeba7da651a4e5906768f022721da355f6",
+      "files": {
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-plane-gap/PlaneGap.lean": "a7ced52b5af70aa78200cb296054cd470c508b4c827b8058579eeab1ae3f6f02",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-plane-gap/cuts.py": "e112544db060a2e4a861c3df1d872ce38cafd143d59e91c33e4656cc9fc6874e",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-plane-gap/distance.md": "59f894d570fb0271a797acd124633ab6a4c0a918fdf1ea53200db566681390ef",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-plane-gap/geometry.py": "a0611daba2664c1237f91dafc7908db3de3c65278832c4caa4f35ffe2a1c7429",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-plane-gap/lists.py": "cfd544950f61f839ef75f1fbe9c32960c59df7314097ead5449a25fe65d6f320",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-plane-gap/result.md": "aacc7908705b46162fb59789d4ed51ffa7db9a765c20258e26091679ce636cd6",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-plane-gap/reverse.md": "bbbcfe968e6b01a4e8da8edea1d141093c2201b9f531e31f317b28cf8367a6d2",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/results/cr-plane-gap.json": "9cfb264ad1521f4228c684fc815d28a70cc80f0a6cf1b1538f8ee8317fa9f02e"
+      }
+    }
+  }
+}
