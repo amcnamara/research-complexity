@@ -2,7 +2,7 @@
 
 **Consequence for the supervisor's [one-output calculation](https://github.com/amcnamara/research-complexity/blob/48f8e9b7a484c959a84af850a2afb65300bb1dd2/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/reports/2026-12-26-050558-mean.md).** An arbitrary law over circuits and a polynomial-time sampler driven by fair bits give different conclusions at the exact mean budget. The following concerns conversion of a **description**. It uses the supervisor's finite comparison and [Fathi, Theorem 71A](https://zenodo.org/records/25582128/files/Computational_Arrow.pdf#page=69) as inputs. The deduction has no independent review yet.
 
-## The same task at three nearby prices
+## The same task at nearby prices
 
 Put $`R=2^j`$, $n=2R-1$ and $`\Delta=j/(3(R-1))`$ for positive integers $j$. The input to the sampler is a description of an ordinary circuit on $n$ inputs with one Boolean output, including its input list, of length $`L\ge n`$. Promise that its function is feasible with $j$ NOTs at arbitrary size. The sampler is one randomized polynomial-time machine with a worst-case time bound on **all** descriptions. It prints one deterministic Boolean DAG independent of the eventual evaluation input. Its only random source is independent fair bits. On each feasible description require success at least $2/3$ on each input and a bound on the expected **syntactic** NOT count $Q$ of the printed circuit. Binary AND and OR, wires, constants, sharing and input NOTs have the conventions of the supervisor calculation. Output size is automatically polynomial in $L$.
 
@@ -12,9 +12,10 @@ For all sufficiently large $j$, the following statements concern a sampler worki
 |---|---|
 | $j/3$ | Impossible, even on a simple feasible parity family |
 | $`j/3+\Delta/2`$ | Equivalent to $`\mathrm{RP}=\mathrm{NP}`$ |
-| $`j/3+3\Delta/2`$ | Unconditional |
+| $`j/3+\Delta`$ | Unconditional by [shifting errors](paths.md) |
+| $`j/3+3\Delta/2`$ | Unconditional by rounding the universal error guarantee |
 
-The scale separating the last two rows is $`\Theta(j/2^j)`$. The intermediate price $`j/3+\Delta`$ is attainable for arbitrary external probabilities by dilution of Fathi's universal simulation. The table leaves open whether that exact price can always be met by a bounded fair-bit sampler. This is a statement about **selection from descriptions**. The nonuniform equivalence in the supervisor calculation continues to allow arbitrary probabilities.
+The [path construction](paths.md) resolves the exact transition price left open in the first version. Its improvement below that price is exponentially small. The inverse-polynomial gap to the second row still matters. This is a statement about **selection from descriptions**. The nonuniform equivalence in the supervisor calculation continues to allow arbitrary probabilities.
 
 ## Why equality forces the coin mass
 
