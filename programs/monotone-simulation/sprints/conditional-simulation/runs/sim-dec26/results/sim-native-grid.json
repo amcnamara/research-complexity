@@ -1,0 +1,51 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-native-grid",
+  "question": "For native, test the product boundary of your overlapping partition result. Use $P=\\Theta(k^2)$ fair labels, increasing outputs of support at most $k$ and mass $c+2|x|$ on the whole cube. For one fixed conjunction use two fixed partitions each with parts of size $\\Theta(\\sqrt k)$ and intersections of size at most one. Each required support fits a union of parts from the two with total size at most $Ck$. Must the event of acceptance with $P/8$ distinct pivotal labels have negative log probability $\\Omega((P/k)\\ln k)$? Separate this case from unrestricted singleton covers and any certificate extension. If unresolved, identify a precise obstruction at the boundary or a reduction to a known open case. Structural nonuniform size only, no solver development or cryptanalysis. Bounded probe through 19:42:18 UTC or decisive evidence.",
+  "family": "NATIVE",
+  "test": "At the new scale the product is only of order $1/k$. Test the subcase of disjoint complete grids against general sparse incidence between parts. Keep any adaptive choice cost explicit.",
+  "verifies": null,
+  "summary": "On square-root grids the logarithmic deficit follows with joint access to all listed rows and $O(Pk^{1/4-\\eta})$ uses of increasing answers on individual columns.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-native-blocks",
+    "uses=sim-dec26/sim-native-deficit",
+    "uses=sim-dec26/sim-native-substitutions",
+    "uses=sim-dec26/sim-native-pivots",
+    "uses=sim-dec26/sim-native-local"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "locality",
+    "projections"
+  ],
+  "significance": "At normalized product $\\Theta(1/k)$ the sufficient test charges just one side. Complete and sparse examples force a separate analysis after revealing inputs. Under the new test the worst-case one-weight native placement order matches raw placement.",
+  "prior": "Paturi, Pudlák and Zane §2 count isolated directions. Gurumukhani et al. Theorem 1.4 counts minimum solutions at width three. Lecomte and Ramakrishnan §3 use residue tests that need not be increasing. Cioabă, Lazebnik and Li Theorem 2.1 gives the Wenger spectrum. This extends the strict product and use tests using the earlier deletion profile. Independent review and priority remain open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/responsive.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/repair.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/answers.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/selection.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/comparison.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/array.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/covers.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/uses.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/tails.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/native.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/checks.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/Grid.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/Selection.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/Repair.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/array.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/selection.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/repair.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-grid/expose.py"
+  ],
+  "published": "2026-12-26T23:46:14Z",
+  "obligation": "native",
+  "premises": "One fixed conjunction, $P=\\Theta(k^2)$ fair labels, increasing outputs of arity at most $k$, mass $c+2\\lvert x\\rvert$ on the whole cube, simple incidence and $O(k)$ cover cost per output. For individual stars, allow all listed bits on one side and increasing answers on the other, with $O(Pk^{1/4-\\eta})$ uses in total or $O(k^{3/4-\\eta})$ per output for fixed $\\eta\\gt0$. Orientation may vary by output. Alternatively, use dispersed pivots. Native application requires one placement correct on every promised graph, charging all physical witnesses. Conditional conversion assumes polynomial ordinary size and a separate common signed source on a growing band.",
+  "gap": "The universal $\\Omega((P/k)\\ln k)$ bound is open even for complete grids. Four-copy examples have logarithmic deficit and resist improved product covers, adaptive vertex grouping and the initial repair test. It remains open whether partial exposure always preserves enough pivots while disrupting repairs under a putative smaller deficit. Physical hosting admits false positives. The unrestricted native bound and NOT budget are unchanged."
+}
