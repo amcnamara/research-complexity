@@ -30,6 +30,18 @@ def centered(masks, perms):
     return answer
 
 
+def check_variance(n):
+    for k in range(n+1):
+        a = Fraction(k, n)
+        for d in (0, 1):
+            if not 0 <= k-d <= n-1:
+                continue
+            r = (2*(n+1)*a-n-2*d)/n
+            variance = ((k-d)*(1-a)**2 + (n-1-k+d)*a**2)/(n-1)
+            assert 4*variance == n**2 * (1-r*r)/(n*n-1)
+            assert 2*a <= 1 + Fraction(1, n+1) + abs(r)
+
+
 def test(n):
     rows = range(n)
     m = n + 2
@@ -56,6 +68,24 @@ def test(n):
     for hs in combinations_with_replacement(range(2**n), n):
         raw = sum(weights[0, 0, *w] for w in product(*(allowed[h] for h in hs)))
         assert raw == centered(hs, perms)
+        # A tensor with every deletion zero may change the two masses.
+        # Their signed difference has to remain fixed.
+        if n > 1:
+            perturb = [int(j == 0) - int(j == 1) for j in rows]
+
+            def box(sets):
+                base = sum(weights[0, 0, *w] for w in product(*sets))
+                return base + prod(sum(perturb[j] for j in s) for s in sets)
+
+            sets = [allowed[h] for h in hs]
+            other = [allowed[full ^ h] for h in hs]
+            delta = box(sets) - (-1)**n * box(other)
+            assert delta == sum(box(sets[:i] + [rows] + sets[i+1:]) for i in rows)
+            k = (n+1)//2
+            if hs == (2**k-1,) * n:
+                p = Fraction(k, n)
+                q = (1-p)**k * (-p)**(n-k) / (p*(1-p))
+                assert Fraction(delta, scale) == q/n
         if hs.count(full) >= 2:
             assert raw == 0
         if hs == (1,) * (n-1) + (full,):
@@ -70,5 +100,7 @@ def test(n):
 
 
 if __name__ == "__main__":
+    for holes in range(2, 65):
+        check_variance(holes)
     for holes in range(1, 5):
         test(holes)

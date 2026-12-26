@@ -1,0 +1,32 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-surplus",
+  "question": "With one extra pigeon beyond the tight pigeonhole instance, when does the Potechin–Zhang total-coefficient dual lift survive with and without functionality?",
+  "family": "SURPLUS",
+  "test": "Count input bits and violations in each convention. Identify the first failing refined event for the proposed extension and give its exact mass or an all-column extension criterion. Check the competing restriction that ignores the extra pigeon, and separate failure of one extension from a general bound. Structural only. No cryptanalysis or solver development. Protected through 08:20:58Z unless decided earlier. Follow RESEARCHER.md math checks.",
+  "verifies": null,
+  "summary": "Bound real coefficient mass below by (1/2-o(1)) n 2^n for n+2 pigeons in both conventions, match the functional order and establish asymptotically optimal n/2 loss for compatible one-hot lifts",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "pigeonhole",
+    "Nullstellensatz",
+    "coefficient mass"
+  ],
+  "significance": "Closes the polynomial gap for functional real mass at two surplus pigeons. Ignoring one row costs a linear factor there. The lower estimate covers every replacement proof in both conventions.",
+  "prior": "Potechin–Zhang ICALP 2024 §4 Q1 and Definition 15. Tripodo Hexagon 2611.01187v1 Proposition 14 and Lemma 15 already imply exponential mass at two surplus pigeons and supply the functional upper. Priority of the sharper estimate remains open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus/proof.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus/loss.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus/verification.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus/check.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus/upper.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus/Surplus.lean"
+  ],
+  "published": "2026-12-26T04:38:55Z",
+  "obligation": "surplus",
+  "premises": "Complete unary board with n+2 rows and n holes, exact real equality on all Boolean assignments, twin literals and all refinements. A signed measure supported on maps preserves every normalized tight deletion. The same lower bound applies with or without within-row pairs.",
+  "gap": "Sharp lift loss requires one-hot support and all single-deletion marginals. The functional upper uses within-row pairs. Matching the plain upper remains open here. Partial Lean coverage and no independent review."
+}
