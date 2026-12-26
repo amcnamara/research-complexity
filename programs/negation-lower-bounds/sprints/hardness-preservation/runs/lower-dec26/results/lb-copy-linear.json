@@ -1,0 +1,46 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-copy-linear",
+  "question": "Can a jointly linear number of positive preprocessing gates restore constant density of whole matching copies with logarithmic smaller side?",
+  "family": "COPY",
+  "test": "Copies obligation. Fix b=floor(log₂ h), t=floor(δh/b) for some fixed 0<δ<1. In the designated whole-copy identity at 98ac821476a2e1ad3c602bb1266d63fc5047cba1 replace the wires by one joint O(h)-gate binary positive DAG to all 3h slots, with free fan-out, constants and arbitrary depth. Require equality on the full simultaneous product. Compare reports/summary-support.md and slot-conflicts.md. Use your local distance bound or a counterexample with many shared signals depending on all sites. First test whether a simultaneous restriction can leave enough distant regional choices while simplifying a linear DAG, or whether dense constructions can afford the needed signals. Distinguish a lower bound for all such DAGs from a barrier or construction on a new subclass. A wiring-only rate refinement no longer suffices. Keep structural nonuniform circuit size only. No solver development or cryptanalysis. Protected to 19:02:17 UTC or decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Force many conditional site functions in positive preprocessing for dense matching copies",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-copy-rate",
+    "uses=lower-dec26/lb-copy-repeated",
+    "uses=lower-dec26/lb-copy-area",
+    "uses=lower-dec26/lb-copy-matching"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "matching projections",
+    "shared control signals",
+    "positive certificates"
+  ],
+  "significance": "Every solution needs Ω(h log log b) distinct nonconstant sections summed over gates, even counting only favorable realizations of sparse regional tests. A joint cut bound excludes additional shared computations. Explicit linear positive examples show why ordinary size need not control the section count or simultaneous routing outside preassigned lists.",
+  "prior": "The supervisor's slot-conflicts and summary-support reports require permanent sparse supports or separated summary lists. Here rank comparison and certificates cover shared control masks beyond those tests. Compare the zero-one principle, Miltersen, Paterson and Tarui on merging, and the standard butterfly network. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/ranks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/sections.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/cuts.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/sparse.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/joint.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/routing.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/masks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/comparison.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/verification.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/Ranks.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/Controls.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/controls.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/routes.py"
+  ],
+  "published": "2026-12-26T15:49:05Z",
+  "obligation": "copies",
+  "premises": "Fixed three-slot matching graphs with b=floor(log₂ h), t=floor(δh/b), fixed 0<δ<1. One binary positive DAG to all physical slots must give the exact AND on the whole simultaneous product. Charge shared gates once, unrestricted depth and fan-out. A section is a site function with all other inputs fixed. Common site circuit, positive certificate and exceptional signal costs use one test family. Uses the previous physical partition, unit-shear estimate and binary distance proof.",
+  "gap": "A superlinear sum of gate section counts excludes bounded mean variation. It does not exclude arbitrary linear positive DAGs. Neither control example realizes the matching identity. Need to force a cheap cut and favorable controls together for general implementations, or construct a dense identity. Independent review remains pending. No ordinary NOT budget change."
+}
