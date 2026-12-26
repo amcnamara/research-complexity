@@ -1,0 +1,40 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-band-distance",
+  "question": "When does a small disagreement height to a guard with a small boundary prove polynomial one-NOT elimination beyond direct enumeration?",
+  "family": "BAND",
+  "test": "Use --obligation reuse. Same criterion for BAND, SIGN and CHAIN. On n independent bits, one shared NOT on G, positive branches and a total increasing output, define P(G) as the minimum over all increasing H of (1+min(number of minimal ones of H, number of maximal zeros of H)) times sum_{j=0}^t binom(n,j). Here t is maximum chain height in words of the two directed disagreements on the full cube, as in BAND height.md at 58cd61a82e92c7b8fd6cdb6340984c971c6802fe. Predict polynomial P suffices for polynomial elimination for all polynomial size branches. Test necessity separately. Count every gate and allow arbitrary DAG redesign. Distinguish n from padded lengths and fixed-template lower bounds from true ones. Own sufficiency and a tractable test. Combine the height transfer with the two mask identities in neg-share-eliminate. Predict before testing on a full-cube family that defeats both boundary counts directly, then price all replacements and compare with the best previous mixed-site test. Report the cost in s and n and whether this criterion covers a new family. No band-only refinement, no parallel necessity work. Structural only. No cryptanalysis or solver development. Protect through 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Eliminate one shared NOT by a high-word cover and price common branch access on almost complete choices",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-band-guard",
+    "extends=neg-dec25/neg-share-eliminate",
+    "uses=neg-dec25/neg-sign-pairs"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "one-NOT elimination",
+    "positive branch queries"
+  ],
+  "significance": "Beyond both direct boundary lists, a polynomial circuit works on all inputs for guards above pair collisions at bounded disagreement height. A single linear guard attains distinct sharp orders of exact and fixed-error common queries. No hardness premise.",
+  "prior": "BAND height transfer and SHARE masks already imply polynomiality by composition. SIGN supplied ordered first drops and repeated-label rows. The additive high-word cover, exact representative prices, parity completion and matching common site bounds sharpen the comparison for a full-cube family. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-distance/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-distance/transfer.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-distance/family.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-distance/mixed.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-distance/price.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-distance/comparison.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-distance/Cover.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-distance/Completion.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-distance/check.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-distance/gates.py"
+  ],
+  "published": "2026-12-26T08:06:58Z",
+  "obligation": "reuse",
+  "premises": "Exact nonuniform binary DAGs on n independent bits with one shared NOT, total increasing output and size s including its positive guard. A list of v high masks covering every input with a high subset after q deletions costs at most 3s times the sum of v and the binomial tail through q, with either orientation by duality. This implies size at most 3s P(G) without constructing H. The separate site comparison uses common positive wiring and per-draw caps.",
+  "gap": "A bound on the two frozen branches alone fails for unbounded guard size. Common branch site lower bounds allow free processing but do not exclude a cheaper target-specific DAG. Polynomial P is sufficient, with necessity and general one-NOT elimination unresolved by this result."
+}
