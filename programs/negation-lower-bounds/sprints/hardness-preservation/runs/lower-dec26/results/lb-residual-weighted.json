@@ -1,0 +1,40 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-residual-weighted",
+  "question": "For residual, keep the fixed K3 seed $h$ on $m$ bits and the exact fixed $B=2^\\ell$ subtree of lb-residual-thresholds (21), including arbitrary low words. Allow each position of each high word to be a separate nonnegative weighted threshold $[\\sum_i a_i x_i\\ge b]$ or a constant, with arbitrary overlaps and no common order. Charge an actual joint polynomial positive binary DAG for all supplied words. For any fixed $B$, can the answer equal $h$ on the full cube with root score constant on losers at arbitrarily large lengths?",
+  "family": "RESIDUAL",
+  "test": "Test the growing threshold with a dominant wire from your return against the private rows and the single-observer condition. Separate arbitrary readouts from actual seed leaves. Stop at a method-wide obstruction, an exact construction or the first surviving counterexample to the proposed extension. Preserve until 19:45 UTC or decisive return. Checkpoint within 20 minutes. Structural nonuniform circuit size only. No solver development or cryptanalysis.",
+  "verifies": null,
+  "summary": "No fixed K3 subtree with nonnegative weighted thresholds on high words computes the seed exactly at constant losing score",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-residual-thresholds",
+    "uses=lower-dec26/lb-residual-full",
+    "uses=lower-dec26/lb-residual-local"
+  ],
+  "subjects": [
+    "K3",
+    "negation elimination",
+    "weighted thresholds",
+    "finite field incidence"
+  ],
+  "significance": "Excludes this entire fixed-copy strategy even for separate real weights. The stronger comparison covers arbitrary increasing answers on at most $m-\\sigma k$ slots per observer, each respecting prefix counts in its own order. A dominant wire example separates background selection from the unpadded one-observer test.",
+  "prior": "Kardeş v1 fixes the image seed. Stevens and de Zeeuw v4 Theorem 4 bounds grid incidences. Beimel and Weinreb Theorem 3.1 implements a weighted threshold. The pinned local, full and unweighted arguments supply the private rows, embedding, positive transfer and witness coloring. The new comparison handles many unrelated orders and adaptive witnesses. Independent review and priority remain open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/comparison.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/prefixes.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/dominant.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/checks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/Ranks.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/Join.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/replay.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/audit.py"
+  ],
+  "published": "2026-12-26T17:31:30Z",
+  "obligation": "residual",
+  "premises": "Fix $B=2^\\ell$ and the size exponent at all sufficiently large K3 lengths. A single polynomial positive binary DAG supplies every bottom and fresh word from one raw word. Each position of a high word is a constant or a separate nonnegative weighted threshold with arbitrary overlap and order. Low words are unrestricted positive outputs. Under losing-score flatness a common minimal winner and maximal loser have base score and ordered actual high answers.",
+  "gap": "The common comparison is open for unrestricted positive positions. Thresholds on induced edge counts can violate every individual prefix order. The original unpadded rarity test for actual high leaves remains open. No larger negation budget, growing subtree or multiple-source result follows."
+}
