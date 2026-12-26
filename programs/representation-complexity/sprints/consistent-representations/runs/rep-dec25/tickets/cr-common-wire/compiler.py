@@ -110,11 +110,12 @@ def grid(left, right, d, keep):
     return terms
 
 
-def compile_proofs(source, root, keep, columns):
-    """Construct the binary DAG for J. Only the choice of columns is supplied."""
+def compile_proofs(source, root, keep, columns, repair=None):
+    """Construct the binary DAG for J. Optional callback repairs failed grids."""
     P, C = supports(source, root)
     out = Positive(source.n)
     T = {}
+    extra = 0
     for v in P:
         t = T[v] = Table(P[v], C[v], keep, v in columns)
         if v not in source.gates:
@@ -139,7 +140,16 @@ def compile_proofs(source, root, keep, columns):
             pairs = {(i, j): out.add('&', l.bits[i], r.bits[j])
                      for i, j in product(l.c, r.c)}
             for d in t.c:
-                t.bits[d] = out.fold('|', (pairs[k] for k in grid(l, r, d, keep)))
+                try:
+                    boxes = grid(l, r, d, keep)
+                except GridFailure as error:
+                    if repair is None:
+                        raise
+                    start = len(out.gates)
+                    t.bits[d] = repair(out, v, d, l, r, error.args[0])
+                    extra += len(out.gates) - start
+                else:
+                    t.bits[d] = out.fold('|', (pairs[k] for k in boxes))
         else:
             if l.columns:
                 l, r = r, l
@@ -148,5 +158,5 @@ def compile_proofs(source, root, keep, columns):
                                            for p in l.r))
     result = T[root].read(out, 0)
     w = max(1, max(len(t.bits) for t in T.values()))
-    assert len(out.gates) <= len(source.gates) * (w*w + w**3)
+    assert len(out.gates) <= len(source.gates) * (w*w + w**3) + extra
     return out, result, T, w

@@ -127,6 +127,40 @@ theorem grid (onP : P → Prop) (onQ : Q → Prop) (R : P → Q → Prop)
   · rintro ⟨i, j, h, ⟨p, hp, left⟩, q, hq, right⟩
     exact ⟨p, q, hp, hq, (cover p q).mpr ⟨i, j, h, left, right⟩⟩
 
+-- A bit per actual context generator says whether some enabled row hits it.
+-- Different tested bits can be witnessed by different enabled proofs.
+def covered (R : P → C → Prop) (onP : P → Prop) (test : J → C) (r : P) :=
+  ∀ j, R r (test j) → ∃ p, onP p ∧ R p (test j)
+
+theorem changeView (R : P → C → Prop) (onP : P → Prop)
+    (rep : I → P) (test : J → C)
+    (genRows : ∀ p c, R p c →
+      ∃ i, R (rep i) c ∧ ∀ d, R (rep i) d → R p d)
+    (genCols : ∀ p c, R p c →
+      ∃ j, R p (test j) ∧ ∀ q, R q (test j) → R q c) (c : C) :
+    (∃ p, onP p ∧ R p c) ↔
+      ∃ i, covered R onP test (rep i) ∧ R (rep i) c := by
+  constructor
+  · rintro ⟨p, hp, h⟩
+    obtain ⟨i, hi, le⟩ := genRows p c h
+    exact ⟨i, fun j hj => ⟨p, hp, le (test j) hj⟩, hi⟩
+  · rintro ⟨i, active, hi⟩
+    obtain ⟨j, hj, le⟩ := genCols (rep i) c hi
+    obtain ⟨p, hp, h⟩ := active j hj
+    exact ⟨p, hp, le p h⟩
+
+-- A context separating one row from all smaller ones supplies a single
+-- distinguishing probe, even if that context was not chosen as a probe.
+theorem privateProbe (R : P → C → Prop) (test : J → C) (p : P)
+    (smaller : P → Prop)
+    (genCols : ∀ q c, R q c →
+      ∃ j, R q (test j) ∧ ∀ a, R a (test j) → R a c)
+    (prime : ∃ c, R p c ∧ ∀ q, smaller q → ¬ R q c) :
+    ∃ j, R p (test j) ∧ ∀ q, smaller q → ¬ R q (test j) := by
+  obtain ⟨c, h, sep⟩ := prime
+  obtain ⟨j, hj, le⟩ := genCols p c h
+  exact ⟨j, hj, fun q hq hit => sep q hq (le q hit)⟩
+
 end Tables
 
 #print axioms recover
@@ -135,5 +169,7 @@ end Tables
 #print axioms mixed
 #print axioms twoRows
 #print axioms grid
+#print axioms changeView
+#print axioms privateProbe
 
 end CommonWire
