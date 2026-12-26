@@ -1,0 +1,49 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-equality",
+  "question": "Fix integers m>s>=1 and fixed whole-word total variation tolerance 0<epsilon<1. On m disjoint blocks of n>=1 visible signs let P be any law uniform inside each occupied cell of negative-count parities in F_2^m, with cell probabilities allowed to depend on n. Suppose that profile is at TV distance at most epsilon from the convex hull of the laws uniform on affine subspaces of dimension s in F_2^m. Is there always one prechosen list of K=O_{m,s,epsilon}((n log(2n))^((m-s)/2)) normalized exponentials of finite real quadratic polynomials on the mn signs whose mixture is within whole-word TV at most epsilon of P, including when the profile distance equals epsilon? Allow arbitrary fields and cross interactions per label, arbitrary prechosen label probabilities, no auxiliary sites, observations or free shared randomness. TV is half the probability one-norm. For each 0<epsilon<=1-2^(-s) do there exist such target profiles with maximum cell mass exactly 2^(-s)+epsilon and K=o(n^((m-s+1)/2))?",
+  "family": "CHECK",
+  "test": "Statement-only independent review. Freeze test and prior exposure before any broader reading. Receive exact revision after freeze. Protect from claim to 10:15:58 UTC or decisive evidence. Structural only.",
+  "verifies": "cr-dyadic",
+  "summary": "Confirm the affine profile bound at exact total variation tolerance",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "quadratic Gibbs mixtures",
+    "parity cells"
+  ],
+  "significance": "A single extra joint count suffices at exact profile error, giving O((n log(2n))^((m-s)/2)) finite labels. Maximum mass 2^(-s)+epsilon is compatible with this cost and hull distance exactly epsilon, so equality alone cannot force order n^((m-s+1)/2).",
+  "prior": "Montufar, Kybernetika 49 (2013), Definition 2 and Lemma 4 treat support covers and mixture inclusion. The overlap report 2198493fa prices tuples. The two-block proof b60c979d7 and five-block report e20f87f90 use related repairs. The pinned argument allows changing profiles and multiple deficits. Priority is open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-equality/review.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-equality/proof.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-equality/Repair.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-equality/check.py"
+  ],
+  "published": "2026-12-26T07:42:48Z",
+  "obligation": "reuse",
+  "premises": "Fix m>s>=1 and 0<epsilon<1. On m disjoint n-sign blocks the target is uniform in each occupied parity cell. Its possibly changing profile lies within TV epsilon of the hull of uniform affine s-space laws. Charge all labels in one prechosen mixture of finite normalized visible quadratics with arbitrary fields, cross interactions and weights. No extra sites, observations or free shared seed. TV on entire words is half the probability one-norm.",
+  "gap": "No gap found in (10) or the maximum-mass example. Lean checks the finite repair. The count reduction, tails, finite penalties and list size are hand proofs. A converse outside the hull test would require controlling arbitrary quadratic labels. Logarithmic optimality and other parent claims are outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T07:26:18Z",
+      "test": "At exact equality test a target concentrated on one parity cell and another having a single deficit against a profile with many exact ties. Purely finite penalties leak mass, so approximating the affine mixture at o(1) alone is insufficient. Independently compute the maximal loss from shrinking the whole witness by a fraction a against the overlap gained on a large count fiber in one deficit. Try to get a uniform polynomial strict margin even for n-dependent witnesses by separating distances below epsilon/2, testing n=1, zero-mass cells and epsilon=1-2^(-s). Check overlapping parity equations, the truncation window and all label costs against this margin. Verify the maximum-cell condition and exact profile distance in the example.",
+      "exposure": "Continuing CHECK reviewer. In cr-thresholds I read the cr-dyadic result summary mentioning the exact boundary, the extra count-tuple repair for deficient cells, an earlier five-block application and the mass-transfer example. I saw boundary.md headings, excluded the boundary test from the earlier replay and gave no verdict on it. I reviewed the adjacent heavy-cell and six-mark claims including affine constructions and previously checked cr-pairing. Program and search exposure from those and other assignments may include incidental related material. This is prior exposure to the idea. No new evidence consulted for this assignment before freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T07:26:50Z",
+      "revision": "aaabbdc977f00eb62b9914c37165222975d143b7",
+      "files": {
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-dyadic/Dyadic.lean": "5d469a520bf70e8a5048c4348b2137dc0875da190f3a46aa8160e2cb0fcadf07",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-dyadic/boundary.md": "33c03996ee510caf096cfc7ca183733d85a561dcace85c2e046f75aa73081dc4",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-dyadic/dyadic_check.py": "90c24067ec83698fc2069ab488473205b4389819e1bb5adf5ee784b2dd839322",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-dyadic/hierarchy.md": "c60b2bbb9bda4f47b17a81fb33507d18892c7fddb2ff5a4a9b980f85e8a240df",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-dyadic/matched.md": "b7ab41d59ee9f358bfe98786b2c10674f499c0039c24cbc9934dc49bb77190f5",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-dyadic/result.md": "86b8800dc9120daee7aa7368c28d84d715c0318a365d129b2844f2efc591a018",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/results/cr-dyadic.json": "8c0489975e17d8ffd8d6418150fc831cac5df923be0cc21025e262d49e85cd7f"
+      }
+    }
+  }
+}
