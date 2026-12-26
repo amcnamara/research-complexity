@@ -1,0 +1,49 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-share-parts",
+  "question": "Can any increasing function of the tree positions and a fixed number of separate graph edge counts reproduce every named K3 pin at every weight?",
+  "family": "SHARE",
+  "test": "Transfer obligation. Preserve the full K3 cube, padding and all simultaneous named pin counts after each value, as in ea78850c61ca62736a3b668347292a2175d34f32. Partition the Q graph positions into d disjoint classes fixed at each length, permit arbitrary increasing dependence on the tree bits and the d individual counts. Start with d=2 nearly equal classes. Neither is a small exceptional set. Test whether conditioning on one count vector can hide entropy in a symmetric mixture of opposite count deviations while respecting the common individual pinned means and all biases. A theorem for any fixed d or a construction with a fixed d changes the model. Price a construction separately and keep existence distinct from circuit cost. Avoid just tuning the exception count. Structural nonuniform size only. No cryptanalysis or solver development. Protected through 19:19:17 UTC or decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Exclude sufficiently unequal count partitions and separate exact K3 pin matching from arbitrary fixed polynomial precision",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-share-order",
+    "uses=lower-dec26/lb-share-symmetry",
+    "uses=lower-dec26/lb-host"
+  ],
+  "subjects": [
+    "ordered graph count partitions",
+    "named pin precision",
+    "conditional count deviations"
+  ],
+  "significance": "Two classes force equiprobable opposite deviations and a sharp slope threshold at leading logarithmic scale. Two sufficiently unequal linear classes have a sharp positive error scale for pins with tree pivots. For each fixed A one deterministic increasing table on sufficiently many fixed classes reaches relative error n^-A for all pin counts. A common mixture passes the averaged entropy test exactly.",
+  "prior": "Kardeş v1 equation (6) and lb-share-order. Ellis, Keller and Lifshitz Theorem 1.6 gives biased isoperimetry. Compare Bobkov and Götze Lemma 3.3 on product inequalities, Coolen and Coolen-Maturi section 3 on conditional class counts, and D’Andrea and De Sanctis Theorem 2 on system signatures. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/directions.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/geometry.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/curve.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/growth.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/mixture.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/cost.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/entry.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/extremes.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/refinement.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/relative.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/precision.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/stability.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/Plane.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/Quantiles.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/Clipping.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/Transfers.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/quantiles.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-parts/transfers.py"
+  ],
+  "published": "2026-12-26T16:47:44Z",
+  "obligation": "transfer",
+  "premises": "One increasing output on the fixed labeled K3 cube, retaining ignored padding, arbitrary dependence on the entire tree and on counts in a fixed number of predetermined disjoint graph classes. Match both pins of each named bit at every remaining weight. Unlimited nonuniform depth, sharing and redesign. Each binary AND and OR and each unary NOT including input negations costs one. Wires, fan-out and constants are free.",
+  "gap": "The forced directions exclude sufficiently imbalanced partitions at any cost. For balanced halves the one-quarter rate comparison remains unresolved on the actual sparse K3 graph. Neither the leading-rate converse nor arbitrarily high fixed polynomial precision gives an exact integral table for any fixed class bound. The constructed full outputs retain hard branches. No signed-price transfer or negation budget increase follows. Hand proofs await review."
+}
