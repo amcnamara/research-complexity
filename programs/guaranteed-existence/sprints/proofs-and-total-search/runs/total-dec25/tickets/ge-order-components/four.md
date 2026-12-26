@@ -53,7 +53,7 @@ If $b\ge3$, use the pair $v,v$. Require exactly one red and one blue in $`Q\setm
 
 Here $(b-1)(b-2)\ge 2b^2/9$ and each of the last three factors is at most $3b$. Sum over the $b$ distinct cycles.
 
-If $b=2$, then $a=1$ and $\delta\le3$. Use $v,w$ on either cycle. Put the other member of $Q$ in red and the unique member of $A$ beaten by $w$ in blue. The two outsiders are mixed. Require all other outside predecessors of $v$ or $w$ to be uncolored. Each vertex has at most two outside predecessors, one already assigned a color, so at most two more blank positions are required. The probability is at least $\int_0^1 p^2(1-p)^2\,dp/4=1/120$.
+If $b=2$, then $a=1$ and $\delta\le3$. Use $v,w$ on either cycle. Put the other member of $Q$ in red and the unique member of $A$ beaten by $w$ in blue. The two outsiders are mixed. Require all other outside predecessors of $v$ or $w$ to be uncolored. Each vertex has at most two outside predecessors, one already assigned a color, so at most two more blank positions are required. The probability is at least $`\int_0^1 p^2(1-p)^2\,dp/4=1/120`$.
 
 These cases give $F\ge1$ everywhere on the domain. Thus $y_x\le y_x F(x)$ for either sign. Sum and use the absolute column bounds. This is a majorant exact on the permitted negative support. On unrestricted inputs pointwise equality need not hold.
 
