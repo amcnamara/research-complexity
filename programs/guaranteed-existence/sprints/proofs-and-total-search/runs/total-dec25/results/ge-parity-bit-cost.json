@@ -1,0 +1,51 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-parity-bit-cost",
+  "question": "In the same exact tagged model, if each bit of a predecessor or successor name has its own tree of q row and a extra residual observations, and the decoder has a single r-row and ℓ-residual tree, how large must log₂|W|+q+a+r+ℓ+1 be? Can separate bits evade the linear obstruction for whole pointers on this very relation?",
+  "family": "PARITY",
+  "test": "Start with eb4a39e6b and name the public encoding, charges, exceptional root and all required outputs, including the case of shared tags. Simulating a name bit by bit only gives a square-root bound with log vertex count charged. Test the actual joint rank and row unions, or a structural obstruction to a general conversion. As recipient, freeze a prediction on whether bounded-width validity prevents such a loss before opening SYNTH's ge-synth-pointer-bits proof or receiving a transfer. Distinguish explicit bit-tree access from a residual or full row and record the receiving decision. No solver development or cryptanalysis. Structural lower bounds only. Protected until 10:15:58Z or decision. Follow RESEARCHER.md.",
+  "verifies": null,
+  "summary": "Establish linear label and decoder cost even with arbitrary endpoint pointer bits",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-parity-mobile",
+    "uses=total-dec25/ge-parity-groups",
+    "uses=total-dec25/ge-parity-decoding",
+    "uses=total-dec25/ge-synth-simultaneous"
+  ],
+  "subjects": [
+    "Directed endpoints",
+    "Parity certificates"
+  ],
+  "significance": "Lean verifies log₂ L+r+ℓ+1 ≥ t/(1+1/log₂(4/3)) independently of pointer costs. The charged minimum is Θ(t) with the earlier table comparison. Mixed access also requires Ω(t²) individual bit probes for sublinear log₂ L+r+ℓ. The receiving test accepts replay when each earlier answer remains locally computable, but even variable-output terminal decoders must cover the full input space.",
+  "prior": "Göös et al. v3 §3.2, Definition 4 and Lemma 4 distinguish coordinate and whole pointer costs. Sun et al. v2 §1 study adaptive matrix-vector access. SYNTH history replay at 7084ac73d and the pyramid example at a85a61075 support the predicted distinction under their stated access and proof premises. The mobile parent concatenated by bits gives only a square-root estimate here.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/README.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/proof.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/raw.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/prediction.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/transfer.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/controls.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/check.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/verify.sh",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/Fresh.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/Coset.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/Decoder.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/Recenter.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/Cover.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/Names.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/Price.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/Neighborhood.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/RawNodes.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/Mixed.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/MixedCover.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/Volume.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-bit-cost/RawPrice.lean"
+  ],
+  "published": "2026-12-26T07:49:51Z",
+  "obligation": "parity",
+  "premises": "All t-site binary inputs. L finite public labels may repeat observation tags. Mutual edges with label one always a proper source. Separate deterministic trees per name bit get their own initial residual, q rows and a extra residuals. Every reporting nonroot source or sink must decode any valid tag on that input with a single adaptive tree using its own initial residual, r rows and ℓ further residuals. No error, cross-call advice or uniformity assumption.",
+  "gap": "Entire answers come from one decoder tree. The covering argument does not yet handle a different tree for each of the 3t answer bits. Priority, optimal constants and independent review remain open. No unrestricted proof-system or class separation follows."
+}
