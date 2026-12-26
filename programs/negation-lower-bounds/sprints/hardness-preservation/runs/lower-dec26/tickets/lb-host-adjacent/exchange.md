@@ -35,7 +35,7 @@ Y_v=(X\setminus\{v\})\cup Z,\qquad
 h(X)=h(X\cup Z)=1,\qquad h(Y_v)=0. \qquad (1)
 ```
 
-Every listed clipped test true at $X$ remains true at **all** $`Y_v`$. This includes all starts and all permitted lengths. The extension $Z$ can be chosen at each step anew, even after previous choices. In fact a uniform choice from a specified remaining linear-size set works with probability $`1-o(1)`$.
+Every listed clipped test true at $X$ remains true at **all** $`Y_v`$. This includes all starts and all permitted lengths. The extension $Z$ can be chosen at each step anew, even after previous choices. For **any** two listed pools and at most $`k/8`$ extra positions, we can require that $Z$ avoid all of them. A uniform choice from a specified remaining linear-size set works with probability $`1-o(1)`$.
 
 ### A set of necessary positions
 
@@ -44,9 +44,9 @@ Let $`H=\lceil(A+1)L\rceil`$, $`s=\lfloor c/(8H)\rfloor=\Theta_A(\sqrt\ell)`$. A
 First choose a set $P$ with the following properties.
 
 1. Every valid image has at least $`k/4`$ positions outside $P$.
-2. Every listed union complement of size greater than $`m/32`$ has at least $`\rho m/64`$ points in $P$, for a fixed small $`\rho\gt0`$.
+2. For every listed union complement of size greater than $`m/32`$, after removing any two listed pools at least $`\rho m/128`$ points in $P$ remain, for a fixed small $`\rho\gt0`$.
 
-Indeed take independent positions of density $`\rho`$. The first failure probability is at most $`m^c2^k\rho^{k/4}=o(1)`$ for sufficiently small fixed $`\rho`$. For the second, the lower-tail Chernoff bound and union bound give at most $`2^{sH}\exp(-\Omega(\rho m))=o(1)`$. Choose $`\alpha=\rho/256`$.
+Indeed take independent positions of density $`\rho`$. The first failure probability is at most $`m^c2^k\rho^{k/4}=o(1)`$ for sufficiently small fixed $`\rho`$. For the second, more than $`m/64`$ positions remain before intersecting with $P$. The lower-tail Chernoff bound and union bound give at most $`2^{(s+2)H}\exp(-\Omega(\rho m))=o(1)`$. Choose $`\alpha=\rho/1024`$.
 
 Next choose a valid image $S$ with **fewer than $`k/8`$** positions in every union complement of size at most $`m/32`$ and every union of two listed pools. To see this, sample the $c$ coefficients independently and uniformly. At any $c$ distinct evaluation positions the values are independent uniform by interpolation. For a specified set $U$ of size at most $`m/32`$, count the $c$-sets of evaluations falling in it. Then
 
@@ -62,7 +62,7 @@ Take $`K\subseteq S\setminus P`$ inclusion-minimal with $`h(P\cup K)=1`$. Each w
 
 ### One extension for every critical deletion
 
-Among masks disjoint from $K$ choose one at a time for $s$ steps, maximizing the number of newly covered positions of $P$. Write $U$ for their union. By the preceding properties $`|P\setminus U|\ge4\alpha m`$. Every mask avoiding $K$ covers at most $`m/s`$ remaining positions of $P$, since the successive maxima cannot increase and their sum is at most $m$. For a current word $X$, draw $Z$ uniformly without replacement from $`P\setminus(U\cup X)`$, which has at least $`3\alpha m`$ positions.
+Among masks disjoint from $K$ choose one at a time for $s$ steps, maximizing the number of newly covered positions of $P$. Write $U$ for their union. By the preceding properties $`P\setminus U`$ still has at least $`8\alpha m`$ elements after removing the specified two pools. Every mask avoiding $K$ covers at most $`m/s`$ remaining positions of $P$, since the successive maxima cannot increase and their sum is at most $m$. For a current word $X$, draw $Z$ uniformly without replacement from $`P\setminus(U\cup X)`$ excluding the two pools and extra positions. At least $`3\alpha m`$ positions are available since $`k=o(m)`$.
 
 For any fixed mask avoiding $K$, the probability that at least $b$ chosen positions belong to it is at most
 
@@ -89,7 +89,9 @@ Now a true clipped test at $X$ is either already above the interval or uses $`h(
 
 ## First test on two slow weight intervals
 
-Use $X$ of any weight $p$ with $`k\le p\le\alpha m`$, padding $`X_0`$ inside $`P\cup K`$. If a decoder accepts $X$ and rejects all seed no words at weight $`p+D-1`$, every accepting proof at $X$ must expose **each** $`v\in K`$ in its direct support. Otherwise every direct signal of that proof stays true at the corresponding $`Y_v`$ and all clipped inputs survive by the lemma. This is impossible with the stated pool and extra positions. The conclusion holds even for a test required to be correct on only the two weights.
+Use $X$ of any weight $p$ with $`k\le p\le\alpha m`$, padding $`X_0`$ inside $`P\cup K`$. Suppose a decoder accepts $X$ and rejects all seed no words at weight $`p+D-1`$. If all direct signals have positive certificates, every accepting proof at $X$ must expose **each** $`v\in K`$ in its direct support. Otherwise every direct certificate stays true at the corresponding $`Y_v`$ and all clipped inputs survive by the lemma. For arbitrary Boolean signals the same implication holds for a proof whose dependency sets are covered by the stated pool and extras. Choose $Z$ **after** the proof, avoiding that support. Then on losing a point outside it all those inputs stay identical. Both cases exclude a proof within the allowance since the support misses some $v$. The conclusion holds even for a test required to be correct on only the two weights.
+
+**Correction to the first checkpoint.** Paying for the dependencies of a signed signal alone did not justify survival in the original proof at `9a71e6464`. For example a negative literal on a newly added bit turns off. The added avoidance condition and the smaller constant in the strip above supply the missing step. Unrestricted exposure without avoidance here concerns certificates of ones.
 
 For $`z=\lceil L\rceil`$, define $`E_i=[r\ge i]`$ and $`G_i=[2r+h\ge2i+1]`$. On this rank $`E_{i+1}`$ is the threshold at $`(i+1)z`$ and $`G_i,G_{i+1}`$ are exactly the two clipped tests on successive intervals of $z$ weights. If $`z\ge D`$ take $`p=iz`$ in the strip with the next interval also inside. Both $X$ and $`Y_v`$ have rank $i$. They agree on the entire even table and **all odd answers except the one being tested**. The implication holds at the next interval as well by shifting $p$ by $z$. Thus even if the other comparisons of this proposed rank are given for free on the original data, they cannot fill the missing odd answer by this rule. This includes any acyclic sharing of earlier **answers**. If an internal wire gives a different observation it must be covered in its own right.
 
@@ -108,3 +110,5 @@ The [ROOT deletion argument](https://github.com/amcnamara/research-complexity/bl
 [Mask.lean](Mask.lean) proves the greedy residual count `Adjacent.Mask.remaining` and the two-case exchange `keep`, with `propext` and `Quot.sound`, and the positive proof induction `transport` with `propext`. For the last statement take the common premise to be survival of the retained leaves. The greedy choice and its translation to the list bound, the simultaneous estimates, and the application to circuits are hand proofs.
 
 Run `python3 -B exchange.py` here. [The control](exchange.py) checks 1428480 greedy bounds and uses actual affine images for three primes, with interval lengths through two and extension size four. An initial choice of all even positions for the optional pool already contained a valid image. The test now takes a losing pool of the specified size before minimizing the required positions. Across 61 distinct required sets it accepts 1429 of 3264 candidate extensions by the finite sufficient conditions. All 246764 loss and mask pairs preserve every tested cut. All 5284 exchanges fail for an extra threshold reading just the lost position, illustrating the large-deletion exception. The small samples do not check the asymptotic existence probabilities.
+
+The signed control finds a negative literal that changes in each of the 5284 exchanges before imposing avoidance. Across 796248 choices of an exchange and two declared inputs disjoint from its changed positions, all declared values are preserved.

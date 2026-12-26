@@ -104,6 +104,16 @@ def exchange(m, k):
                     # A count reading just v defeats the exchange.
                     assert not retained(x & v, y & v)
                     report["singleton"] += 1
+                    # Even a single negated literal on a fresh bit can fail.
+                    hit = z & -z
+                    assert not x & hit and y & hit
+                    report["signed_failure"] += 1
+                    for paid in choose(cube, 2):
+                        if paid & (z | v):
+                            continue
+                        # Equality suffices for every truth table on paid.
+                        assert (x & paid) == (y & paid)
+                        report["signed_preserved"] += 1
     assert report["accepted"] and report["avoid"]
     return dict(report)
 
