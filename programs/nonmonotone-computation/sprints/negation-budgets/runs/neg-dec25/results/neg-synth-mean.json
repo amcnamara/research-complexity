@@ -1,0 +1,33 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-synth-mean",
+  "question": "Is an exact integer conversion between expected and deterministic NOT budgets for one output already known in this model? Which published implication changes how to interpret it?",
+  "family": "SYNTH",
+  "test": "Use --obligation budget. Recipient supervisor for the mean-cost calculation. Prior prediction before disclosure: for every inverse-polynomial advantage gamma=1-2 epsilon and integer j, a distribution over Boolean DAGs with expected polynomial size, expected NOTs at most gamma times j and per-input success at least 1-epsilon should give exact deterministic polynomial size with j NOTs. Compare with the closest public theorem including Fathi, probabilistic inversion and transcript sampling. Check per-draw versus expectation, partial domains, external public coins, pointwise error, integer rounding and uniformity. Distinguish priority from correctness. Do not repeat proof review or SHARE vector work. Relay the first matched consequence or mismatch to supervisor. Structural only. No solver development or cryptanalysis. Protect through 08:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Separate external mean NOT budgets from bounded fair-coin conversion on feasible descriptions",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "budget",
+    "threshold"
+  ],
+  "significance": "The external mean budget preserves the Kardeş class criterion. For feasible descriptions and two-thirds success, put Delta=j/(3(2^j-1)). Bounded fair coins cannot reach j/3. The allowance j/3+Delta/2 characterizes RP=NP. Shifting errors along paths achieves strictly below j/3+Delta unconditionally.",
+  "prior": "Morizumi Theorem 2 bounds fixed probabilistic inversion count. CF SignedMargin requires a two-sided test inequality. Fathi Theorems 46, 47 and 71A treat feasibility, per-draw error and efficient conversion. Kardeş Corollary 6.4 sets the nonuniform threshold. Uses supervisor report 48f8e9b7a. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-mean/comparison.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-mean/boundaries.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-mean/uniform.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-mean/paths.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-mean/Saturation.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-mean/Shift.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-mean/thresholds.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-mean/pathcheck.py"
+  ],
+  "published": "2026-12-26T05:34:01Z",
+  "obligation": "budget",
+  "premises": "One Boolean output, binary shared DAGs, an input-independent external circuit law, expected polynomial size and pointwise advantage gamma at least inverse polynomial. The normalized mean NOT budget is gamma times an integer. For the separate uniform question a bounded fair-bit machine receives an ordinary description feasible at j NOTs on n=2^(j+1)-1 inputs.",
+  "gap": "The matched public sources do not directly control heterogeneous costs through integer recovery. Supervisor's finite conversion is an input. Lean checks saturation and local error accounting. The shift construction and complexity consequences await independent review and receiver uptake. The strict improvement is exponentially small."
+}
