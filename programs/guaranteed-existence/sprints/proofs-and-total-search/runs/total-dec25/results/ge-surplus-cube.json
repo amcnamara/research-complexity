@@ -1,0 +1,42 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-surplus-cube",
+  "question": "At m=2n is there an intrinsic asymptotic coefficient cost for lifting from identities on maps to functional identities on the whole Boolean cube? Does the ratio tend to one, or is it bounded away from one on a subsequence?",
+  "family": "SURPLUS",
+  "test": "Use ge-surplus-transition (12)–(13) at 6c9d3e0b9 and Tripodo 2611.01187v1 Prop. 14. Test whether a signed witness on non-map inputs or a different repair for simultaneous empty and multi-hit rows settles a genuine model difference. Compare with 1 versus 5/4 and give a uniform range or a structural obstruction to the lift. No small numerical optimizations. Before receiving any new external transfer, record your prediction on whether the functional proof can be lifted to the plain model at n² rows. SYNTH alone studies the plain-model transfer. Keep all refinements, costs and review scopes explicit. Structural only. No cryptanalysis or solver development. Protect through 08:45:58Z or decisive evidence. Follow RESEARCHER.md math checks.",
+  "verifies": null,
+  "summary": "Determine the three-halves cost of lifting map identities to the functional cube and bound every subset of row charges",
+  "outcome": "candidate",
+  "links": [
+    "challenges=total-dec25/ge-surplus-transition",
+    "extends=total-dec25/ge-surplus-transition",
+    "uses=total-dec25/ge-surplus-flexible"
+  ],
+  "subjects": [
+    "pigeonhole",
+    "Nullstellensatz",
+    "coefficient mass",
+    "functional sources"
+  ],
+  "significance": "Functional mass is asymptotic to three halves of map mass throughout the central window. Near-optimal lifts have asymptotically uniform within-row charges in total absolute deviation. Omitting a positive fraction forces at least order n cubed in collision cost at m=2n.",
+  "prior": "Potechin and Zhang ICALP 2024 §4 question 1. Tripodo Hexagon 2611.01187v1 Proposition 14, Lemma 15 and Corollary 16. The map endpoint at 6c9d3e0b9 gives the parent collision formula. Carlen, Lieb and Loss and Roos supply the norm estimates. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/price.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/price.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/boxes.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/cube.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/exact.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/Cube.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/sources.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/split.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/Split.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/window.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cube/verification.md"
+  ],
+  "published": "2026-12-26T06:10:31Z",
+  "obligation": "surplus",
+  "premises": "Real twin literals with exact pointwise equality and all refinements on m by n boards for m=2n+O(sqrt n). One signed measure on maps and boards with one double row whose two holes all other rows avoid. A second family assigns one such measure per subset of within-row sources, fixed across all columns. The compatible terms of the functional excess expansion give the matching upper cost.",
+  "gap": "Independent review pending for the uniform permanent, deletion and subset estimates. Partial Lean coverage. No sharp comparison outside the window or matching upper for omitted sources. The parent simplification from (13) to (12) loses a factor m/n in the row term, invalidating its 5/4 bound."
+}
