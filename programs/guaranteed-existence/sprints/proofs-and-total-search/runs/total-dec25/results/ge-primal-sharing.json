@@ -1,0 +1,43 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-primal-sharing",
+  "question": "Do terms surviving many choices of the winner actually permit a smaller asymptotic signed ordering proof once their errors on mixed triangles are charged? Can one cross the quasipolynomial leading exponent or prove a barrier for a strictly larger class than the bounded-choice recursion?",
+  "family": "PRIMAL",
+  "test": "Start from ge-primal limits.md (5) and the direct difference benchmark. Test an expansion using the all-choices columns on multiple splits or derive an averaged restriction that includes such columns. Require a new growth regime, a rigorous obstruction to that strategy or the precise counterexample. Charge every literal, sign and multiplicity. Keep all-degree and degree n separate. Protected through 08:20:58Z or decision. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Match the restricted signed ordering cost and show why bounded terminal intervals miss mixed errors",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-primal",
+    "uses=total-dec25/ge-order-growth"
+  ],
+  "subjects": [
+    "Ordering principle",
+    "Total coefficient size"
+  ],
+  "significance": "For L = log₂ n the restricted real and integer log₂ mass matches (L²+L)/2 up to O(1). A separate strict enlargement of the one-chain class retains L²/2−O(L), allowing full outward fans and every term covered by three vertices. An exact loser-deletion construction identifies the limit of bounded-interval tests.",
+  "prior": "Potechin and Zhang, ICALP 2024 Appendix C and section 4 question 2. The direct insertion proof at 64201003c gives the benchmark. The supervisor row report acb5817c2 supplies the finite generator. The unrestricted support lower candidate in 2f928da38 has leading coefficient 1/4. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-sharing/record.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-sharing/tree.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-sharing/groups.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-sharing/Tree.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-sharing/aligned.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-sharing/groups.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-sharing/lift.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-sharing/lift.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-sharing/completions.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-sharing/completions.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-sharing/interpolation.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-sharing/interpolation.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-sharing/Interpolation.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-sharing/average.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-sharing/average.py"
+  ],
+  "published": "2026-12-26T05:47:47Z",
+  "obligation": "primal",
+  "premises": "One pointwise signed tournament identity. All degree n star refinements, or the stated leaf condition on star multipliers at arbitrary degree. A common balanced tree with O(1) charged paths per triangle term after the cover, loss and support exemptions. The fixed three-row result uses an exact 31-label computation. Degree counts all fixed comparisons and mass sums absolute merged coefficients.",
+  "gap": "No bound on charged paths for unrestricted proofs. All bounded terminal intervals together admit one polynomial-mass rational list at degree n that fails on regular tournaments. The general growing-cover extension assumes the later row law estimate. Independent review remains open for the tree alignment, finite shared-event test and combinatorial proofs."
+}
