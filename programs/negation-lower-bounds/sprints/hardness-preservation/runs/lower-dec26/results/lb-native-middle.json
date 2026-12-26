@@ -1,0 +1,44 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-native-middle",
+  "question": "Can a common interior native law force logarithmic expected edge gain across two forward comparisons when the intervening link faces all polynomial positive tests?",
+  "family": "NATIVE",
+  "test": "Native obligation. Use native.md at 2f96ed89f1c5a3b22b2af637fe89772e3ea0d565. Keep the same P1,Q1,P2,Q2 marginals, common projection per forward component on the full flag cube, componentwise forward gaps, arbitrary repetitions and slack. Impose the same directed gap on Q1 to P2 for all positive native DAGs of that price, not just wires. For some fixed price exponent and inverse polynomial accuracy exponent J≥1, must E|Q2|−E|P1| be Ω(log N)? First separate the wire control by testing a random vertex relabeling with spare edges on the isolated block of the one-component embedding. Then try a genuine intervening comparison or a reduction from an isolated hard two-weight pair to the four laws with both gains still sublogarithmic. Account for errors and all N coordinates. No strengthening through independently replaced interior laws. Keep strictly structural nonuniform circuit size only. No solver development or cryptanalysis. Protected through 18:47:17 UTC or decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Join two hard native matching comparisons with one new edge and preserve both marginals",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-native-core",
+    "extends=lower-dec26/lb-native-links",
+    "uses=lower-dec26/lb-check-density",
+    "uses=lower-dec26/lb-synth-ranks",
+    "extends=sim-dec26/sim-synth-laws"
+  ],
+  "subjects": [
+    "native",
+    "global"
+  ],
+  "significance": "Four-law logarithmic endpoint gain is equivalent to positive logarithmic matching bands even with an ordered one-edge middle step and a common fixed projection. Exact labelled marginals are retained under an average conditional gap bound. In the unrestricted mixture model any fixed positive lower bound on the middle increment alone at some polynomial price and inverse polynomial tolerance is equivalent to ordinary polynomial native circuits.",
+  "prior": "Sheshadri v2 Theorem 17 and sim-synth-laws at e80f7138 use a zero suffix. Start future copies on their yes data and withhold one edge. Compare the reviewed selector at a41fa832, core criterion at 2f96ed89, and exact marginal label transfer with the approximate mixture theorem at 97e8418c. Priority and independent review open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/wires.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/switch.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/labels.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/fixed.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/gain.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/unit.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/ordinary.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/verification.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/Middle.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/Envelope.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/graphs.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/laws.py"
+  ],
+  "published": "2026-12-26T15:23:33Z",
+  "obligation": "native",
+  "premises": "Native HALF-CLIQUE on N labelled edges. Free wires, sharing and redesign in binary positive DAGs. Same interior law on both incident links, common full-cube subcubic matching projection and gap per forward component, arbitrary pins, repetitions and slack, all native positive tests on the middle. The direct conversion preserves absolute forward prices with gains d,1,d in one experiment. One fixed projection uses a polynomial price adjustment. Secondary comparisons about middle gain use classical monotone matching hardness.",
+  "gap": "Existence of polynomial positive logarithmic matching bands or isolated sublogarithmic hard pairs at arbitrarily high polynomial prices remains open. The construction needs fresh edge positions per slot. It supplies no long list beating N/log N and changes neither integer negation budget. The separate ordinary circuit equivalence concerns the intervening step alone."
+}
