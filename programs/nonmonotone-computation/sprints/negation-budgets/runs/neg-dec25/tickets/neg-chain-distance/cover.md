@@ -2,6 +2,8 @@
 
 The [first counterexample](switch.md) becomes cheap for the proposed price after splitting one bit. Consider allowing any collection of subcubes on which to pay the [optimized price](price.md), with separate choices of the direction, the height and the representative on each cube. The next example survives **all such covers**, including overlapping fractional covers.
 
+The [earlier pair example](https://github.com/amcnamara/research-complexity/blob/749202db790f1740daa549284699c6136f56f90b/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/reports/2026-12-26-073558-face-price.md) already gives the mixed CNF and DNF identity and a fractional cover lower bound of $`2^{n/4}`$. I arrived at the identity separately and count it once. Here the count for restricted thresholds raises the exponent to $`n/2-o(n)`$ and matches the unsplit price up to a polynomial factor. The [ordered sweep](sweep.md) also allows arbitrary interleaving of the two kinds of test.
+
 ## A direct rule for mixed masks
 
 Take any positive CNF $C$ with $p$ clauses and positive DNF $J$ with $q$ terms. They may share inputs. Use $`G=C\land J`$ as the guard, with the [same one-NOT model](switch.md#model). For a clause $i$ let $`x^{-i}`$ set its positions to zero. For a term $j$ let $`x^{+j}`$ set its positions to one. Then
