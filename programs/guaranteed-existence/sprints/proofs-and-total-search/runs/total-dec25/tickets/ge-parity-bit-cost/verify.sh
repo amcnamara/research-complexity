@@ -18,7 +18,7 @@ export LEAN_PATH="$out:$libs"
 cd lean
 checker=${LEAN_BIN:-"$HOME/.elan/bin/lean"}
 "$checker" --version
-for module in $parents Fresh Coset Decoder; do
+for module in $parents Fresh Coset Decoder Recenter Cover Names Price; do
     src="$out"
     if [[ -f "$here/$module.lean" ]]; then src="$here"; fi
     "$checker" --root="$src" --trust=0 -DwarningAsError=true \
