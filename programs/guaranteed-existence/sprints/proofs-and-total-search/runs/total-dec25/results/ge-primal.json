@@ -1,0 +1,37 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-primal",
+  "question": "In the Potechin–Zhang ordering identity, can one correction be reused across insertions at lower total absolute coefficient cost?",
+  "family": "PRIMAL",
+  "test": "Reconstruct Appendix C independently of ORDER. Test sharing at mixed triples with a pointwise identity on every tournament. Count surviving support, degree and signed multiplicities after merging, compare to the cheapest known certificate in the same coefficient domain, or pinpoint a noncancelling assignment. Structural only. No cryptanalysis or solver development. Protected through 08:20:58Z unless decided earlier. Follow RESEARCHER.md math checks.",
+  "verifies": null,
+  "summary": "Share insertion corrections in signed ordering proofs and verify quasipolynomial mass at optimal degree",
+  "outcome": "candidate",
+  "links": [
+    "uses=total-dec25/ge-check-two"
+  ],
+  "subjects": [
+    "Ordering principle",
+    "Total coefficient size"
+  ],
+  "significance": "Addresses the upper-bound half of the published question. Direct insertion differences reduce the integer and real upper bound to quasipolynomial at minimum degree. At the same degree nonnegative certificates still need 2^n − n. Exact squared residuals vanish through eighteen.",
+  "prior": "Potechin and Zhang, ICALP 2024, Appendix C, Theorem 32 and §4 question 2 give 2^n − n. Their arXiv:2205.03577v1 §4.2 reports real optimum 52 at six versus 56 here. Priority unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal/record.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal/difference.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal/proof.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal/limits.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal/Sharing.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal/Difference.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal/verify.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal/difference.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal/projection.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal/moments.py"
+  ],
+  "published": "2026-12-26T04:51:25Z",
+  "obligation": "primal",
+  "premises": "All tournaments on n ≥ 3 labels, one bit per pair, both literal polarities. Static full stars and refined directed triangles. Integer units, no auxiliaries. Degree n and exact support equal in number to the total absolute mass n + H(n), where L = log₂ n and log₂ mass = (L²+L)/2 + O(1).",
+  "gap": "The independent review covered the first bound. Lean checks both constructions, degree ceilings, signed occurrences and an explicit dyadic bound. New injectivity, sharp asymptotics and nonnegative comparison are hand proofs. The winner-restriction obstruction does not cover unrestricted replacements. Polynomial cost and binary-to-unary simulation remain open."
+}

@@ -13,6 +13,8 @@ At the minimum possible degree $n$, [normalization and uniform averaging](limits
 | [Improvement](difference.md) and [test](difference.py) at `64201003c662c7d8c5763c77323ca869dd77e937` | Direct recursion on the change under insertion. All tournaments through seven for both this expansion and a telescoping control. Exact column tests through eighteen. The hand proofs of the new signed counts and sharp growth have no independent verdict here. |
 | [Sharing.lean](Sharing.lean) at `84cbf1b1166e155f70666ae25e0a5156eb9ad90a` and [Difference.lean](Difference.lean) at `00eddfe082d72020767062bb1bb062bd3605d78d` | General evaluation identities, recursive existence, signed occurrence costs and degree ceilings. The second module also gives a numerical quasipolynomial bound. |
 
+The [additional replay](moments.py) applies the published [second-moment routine](../ge-check-two/residual.py) at `56464b631f16faf61c752bee85b0ce4d15356ea7` to the **new** construction. It checks both the final identity and the insertion difference against the two arrays of bare stars. The exact squared residual under independent fair comparisons is zero at every size from three through eighteen in both tests. Every tournament has positive probability, so these finite tests cover all assignments without enumerating them. This replay is by the author of the improved proof.
+
 The Lean type `Expansion U m d f` records a static expansion denoting the function $f$ of the comparison matrix. The only nonempty leaves are a star on all of $U$ or a directed triangle. An edge or local star multiplier adds its literal charge. Addition and subtraction add the two occurrence counts. A finite sum pays the common count times the cardinality. Distributing these operations gives $m$ signed unit occurrences before merging, each with at most $d$ literals. Repeated literals or inconsistent terms, if any, could only reduce the Boolean cost. Matrix entries are integers with unit diagonal and complementary off-diagonal entries, so every tournament is included. No claim that the Python enumerators themselves are formalized is needed.
 
 `Sharing.ordering` proves the first recurrence with the split used also at four and five, where it incurs the same charges as the Appendix C bases. `Sharing.deltaSplit` checks (7), `Sharing.payDelta` its recursive cost and `Sharing.improved` the final identity of the improved recurrence. In particular `Sharing.dyadic` and `Sharing.twiceTriangular` give a degree ceiling $n$ and the explicit occurrence bound
@@ -32,6 +34,7 @@ d=programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25
 python3 -B "$d/verify.py"
 python3 -B "$d/difference.py"
 python3 -B "$d/projection.py"
+python3 -B "$d/moments.py"
 node graph/github_math.cjs "$d"/*.md
 node --test graph/test_markdown_math.cjs
 ticket="$PWD/$d"
