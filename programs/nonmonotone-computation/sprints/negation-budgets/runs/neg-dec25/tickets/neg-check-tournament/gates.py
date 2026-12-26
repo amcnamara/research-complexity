@@ -146,8 +146,14 @@ def check(n, ref=None):
     assert len(flags) == n+2*comb(n, 3)
     binary, one = b.charge(code), b.charge(flags.values())
     assert one[1] == sum(star(n, *w) if len(w)==1 else cycle(n, *w) for w in flags)
-    assert binary[0] <= 20*n*n and one[0] <= 20*n*n+len(flags)
-    assert one[2] == comb(n, 2)
+    pairs = comb(n,2)
+    encoding = sum(max(0,sum(1 for i in field if (i >> digit) & 1)-1)
+                   for field in (range(1,n+1), range(2,n+1), range(1,n))
+                   for digit in range(n.bit_length()))
+    before = 3*pairs + 5*comb(n-1,2) + comb(n-2,2) + 3*(n-2)
+    assert binary[0] == before+encoding
+    assert one[0] == 6*pairs - 5 + 2*comb(n,3)
+    assert one[2:] == binary[2:] == (pairs, n-2)
     if ref is not None:
         c = ref(n)
         log = StringIO()
