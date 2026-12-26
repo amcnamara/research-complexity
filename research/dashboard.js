@@ -330,7 +330,7 @@ function researchHighlights(id){
   area.innerHTML='<div class="highlights"><header><h1>Research highlights</h1>'+
    '<p>Featured results address a published question or establish a broad theorem. Each highlight links to an independent internal check and its limits. “Preprint available” means the manuscript also has an attribution review. Priority remains open.</p>'+
    '<div class="hl-counts">'+all.length+' findings <span>·</span> '+featured.length+' featured <span>·</span> '+
-   available+' preprints available'+(drafts?' <span>·</span> '+drafts+' drafts under review':'')+'</div></header>'+
+   available+' preprints available'+(drafts?' <span>·</span> '+drafts+(drafts===1?' draft':' drafts')+' under review':'')+'</div></header>'+
    '<h2>Featured results</h2><div class="hl-grid">'+featured.map(feature).join('')+'</div>'+
    '<h2>Further research highlights</h2>'+other.map(row).join('')+'</div>';
   return;
