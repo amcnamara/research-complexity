@@ -1,0 +1,48 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-share-cutoffs",
+  "question": "Can an increasing K3 control that chooses a graph edge-count threshold by an arbitrary monotone function of the tree assignment match all named single-bit pin counts at once, at the fixed lengths and with polynomial positive size?",
+  "family": "SHARE",
+  "test": "Transfer obligation. Your two extremal counts and logarithmic number of cutoffs are compatible with a shared table. Test the entire system of joint pin equations and the nesting of the sets of tree words that enable each graph threshold. Allow all Q+2 cutoffs, no group factorization. A class exclusion on infinitely many lengths or a full control with priced shared gates would decide whether to retire this escape. Separate exact integer feasibility, existence of monotone sections and cost. Avoid another count of cutoff numbers alone. Structural nonuniform circuit size only. No solver development or cryptanalysis. Protected through 16:22:17 UTC or decisive return, checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Force large constant threshold subcubes and cutoff jumps from K3 pins, and separate exact integer feasibility from graph order, tree order and circuit cost",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-share-symmetry",
+    "uses=lower-dec26/lb-share-pins",
+    "uses=lower-dec26/lb-host",
+    "uses=lower-dec26/lb-share"
+  ],
+  "subjects": [
+    "nested graph cutoffs",
+    "single-bit pin profiles",
+    "shared positive circuits"
+  ],
+  "significance": "Full pins force long intervals of nonconstant graph sections, constant threshold subcubes in prescribed leaf groups, large jumps and both endpoint deformations. A small positive circuit realizes all graph pivotal counts on an antichain. One ordinary cutoff table realizes these counts plus full pins on three active bands with uniformly small errors on the gaps.",
+  "prior": "Kardeş v1 equation (6), lb-share-pins and lb-share-symmetry supply the target, observation identities and extreme counts. Compare Marichal Theorem 1 for pivotal statistics, Wegener Section 2 for positive slice simulation, Li and Miklós p. 3 for hinge flips. The simultaneous K3 repairs and ordered interval exclusions are hand deductions. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-cutoffs/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-cutoffs/integers.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-cutoffs/Carry.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-cutoffs/nesting.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-cutoffs/Jumps.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-cutoffs/price.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-cutoffs/Prefixes.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-cutoffs/switches.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-cutoffs/crossings.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-cutoffs/tails.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-cutoffs/Quotas.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-cutoffs/bounds.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-cutoffs/intervals.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-cutoffs/Intervals.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-cutoffs/middle.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-cutoffs/Diagonal.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-cutoffs/middle.py"
+  ],
+  "published": "2026-12-26T13:40:32Z",
+  "obligation": "transfer",
+  "premises": "Fixed labeled K3, all named single-bit pin counts at both values and every remaining weight. Every tree word chooses any of Q+2 graph thresholds. An increasing control needs one table nonincreasing in the tree support. Binary AND and OR and unary NOT cost one per physical gate in a nonuniform DAG with free fan-out. Positivity forbids NOT. Necessity holds at all large lengths. The strongest constructions use r at least 1.99Q infinitely often.",
+  "gap": "One deterministic ordered table matching every pin remains open. The ordinary exact realization lacks order. The single-cutoff construction leaves two gaps of inexact pins and does not ensure tree order. The positive crossing construction fails the full pins. Neither signed price domination nor a higher K3 negation budget follows."
+}
