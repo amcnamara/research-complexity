@@ -1,0 +1,38 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-band-formula",
+  "question": "Can the internal tree of a polynomial-size De Morgan formula computing a total monotone function be used to obtain one polynomial-size monotone DAG on a growing central interval?",
+  "family": "BAND",
+  "test": "middle. Start at triple iterated logarithmic width and a fixed formula exponent. This changes from the whole-description call model in 5888e8c6d to free inspection, rewriting and sharing of every subformula. Price how many partial negative requirements at a balanced subformula really need distinct states across the interval. Test a concrete gate-by-gate composition or a falsifying formula for its proposed state bound, with a positive control. Compare Kardeş Lemma 5.1 and known small-depth or hazard-free conversions. Keep the implication for unrestricted DAGs separate. Structural only. No solver development or cryptanalysis. Protect through 08:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Price proof overlap across middle layers and rule out universal consistent-term extraction from polynomial formulas",
+  "outcome": "candidate",
+  "links": [
+    "uses=neg-dec25/neg-synth"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "middle layers",
+    "formula proofs"
+  ],
+  "significance": "Prices repeated checks after unrestricted inspection. A balanced proof with no label overlap costs q^min(d,H) chosen gates for H+1 layers on one family. Another padded family forces superpolylogarithmic repetition in every proof on most tested positives, even at one layer. A logarithmic local sign budget suffices under the stated path conditions.",
+  "prior": "Kardeş Lemma 5.1 gives width-dependent degree. Jukna Theorem 2 treats erased negative terms. Bova et al. Theorem 6 treats decomposable circuits. Cavalar et al. 2507.16105v2 Theorem 2 and Fathi section 10 page 12 supply hardness and directed separation. The cut and grouping deductions are hand arguments with partial Lean coverage. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-formula/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-formula/splice.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-formula/control.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-formula/orientation.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-formula/repetition.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-formula/comparison.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-formula/Splice.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-formula/Counting.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-formula/check.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-formula/groups.py"
+  ],
+  "published": "2026-12-26T05:53:16Z",
+  "obligation": "middle",
+  "premises": "Total monotone De Morgan formulas of fixed polynomial degree, arbitrary rewriting, one deterministic binary monotone DAG correct throughout the band. The interval tradeoff requires a balanced occurrence of bounded label overlap on some proof per designated positive. The separate necessity of high overlap uses the cited odd-factor lower bound and minimax, arbitrary padding reuse and a shared cost table per gate.",
+  "gap": "The overlap premise can fail after rewriting. Whole-cube soundness is too strong even at width one. Unknown whether high-overlap circuits allowing off-band errors achieve a common degree, even for formula sources. Unfolding arbitrary DAGs can cost exponentially."
+}
