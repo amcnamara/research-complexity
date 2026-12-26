@@ -1,0 +1,42 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-check-hall",
+  "question": "For all sufficiently large integers n and every integer 1 ≤ k ≤ n^(1/16), is the following true? Consider deterministic nonuniform Boolean DAGs on n² independent bits of a bipartite adjacency matrix, with one output, binary AND and OR gates, free input nodes, wires and constants, arbitrary depth and fan-out, and no NOTs. A circuit must accept every permutation matrix and reject every matrix that is one except on U × ([n] ∖ V), where it is zero, for all row sets U of size k and column sets V of size k−1. Its values elsewhere are unrestricted. Must the number of binary gates exceed n^(k/200)?",
+  "family": "CHECK",
+  "test": "Review this statement only. Freeze your own falsification test and prior exposure before any disclosure. Structural reasoning only, no cryptanalysis or solver development. Report the exact scope and limits of independent checks.",
+  "verifies": "neg-residual-hall",
+  "summary": "Confirm the one-sided Hall separator with an independent adaptive count",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Permutation matrices versus a single exact Hall size"
+  ],
+  "significance": "Confirmed the fixed-size one-orientation separator at the pinned revision. Independent downward induction bounds minimal extensions and ordered samples control adaptive paths without conditioning on unseen entries.",
+  "prior": "Cavalar et al., arXiv 2507.16105v2, Definition 1 and Lemmas 2–4 use odd cuts. Rao, TR26-129 revision 5, Lemma 5 and section 3 use incidence to a random cover with variable shore split. Neither comparison supplies this exact promised rejection condition. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-hall/review.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-hall/ClosedCount.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-hall/controls.py"
+  ],
+  "published": "2026-12-26T06:00:16Z",
+  "obligation": "extract",
+  "premises": "For every integer n ≥ 2^200 and 1 ≤ k ≤ n^(1/16), one deterministic nonuniform monotone Boolean DAG accepts all permutations and rejects all boards missing U × ([n] ∖ V) with |U| = k and |V| = k−1. All other outputs are free. Binary AND and OR gates cost one, sources and wires are free, and fan-out and depth are unrestricted. A single U,V works for every dual gate. No external hardness assumption.",
+  "gap": "The strict n^(k/200) lower bound holds on the assigned promise. A reduction through a shared NOT would still need to preserve both test classes on the same independent edges at controlled cost. Lean covers local steering and a conditional count. The probability estimates, existence of the simultaneous trees and circuit translation are by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T05:43:17Z",
+      "test": "Test k=1 and bounded k by required edge reads and explicit Hall test costs. For growing k try to defeat a lower bound via color-coded row and column samples or restriction of the k by k core. Independently attempt approximation by small partial matching terms on random permutations against uniform independent U and V. Stress a sunflower of disjoint edges reusing the same row endpoints, and its column analogue, since a single row in U can kill many petals. Recompute positive truncation and negative replacement errors without assuming independence inside fixed-cardinality samples. Check whether DAG reuse charges one local error per gate, constants and free wires are counted correctly, and all inequalities hold strictly at k near n^(1/16) and at floors with one absolute onset.",
+      "exposure": "Same reviewer for neg-check, neg-check-calls, neg-check-prefix, neg-check-nullity and neg-check-bottom. I have seen the program and sprint, prior searches and parts of supervisor reports including Hall rectangles as maximal no instances, sparse Hall upper bounds, the dense interval question, and matching and subcubic separator references. I know the classical approximation and sunflower methods. No prior inspection of a proof of this precise fixed-k separator claim to my knowledge."
+    },
+    "pin": {
+      "at": "2026-12-26T05:48:31Z",
+      "revision": "9cfcb06b00ddaf331d80cb61cdf6ba888d435c12",
+      "files": {
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-hall/Steer.lean": "ed617eca9ea7654da534c8478695d6b533f1e7f9dfe62165891b23590fe2ca6b",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-hall/separator.md": "213ed977f10bdf4cd9564be4902db66a1389db24a2a33b1452b62175ffe08e32"
+      }
+    }
+  }
+}
