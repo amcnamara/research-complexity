@@ -16,8 +16,8 @@
   "cutoff": "2026-12-26T10:20:58Z",
   "review": "2026-12-26T12:20:58Z",
   "status": "accepting",
-  "as_of": "2026-12-26T08:32:36Z",
-  "catalog_revision": 71,
+  "as_of": "2026-12-26T08:33:52Z",
+  "catalog_revision": 73,
   "tickets": [
     {
       "id": "ge-order",
@@ -721,8 +721,7 @@
       "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-26T07:54:23Z",
-      "expires_at": null,
-      "checkpoint_at": "2026-12-26T08:32:36Z"
+      "expires_at": null
     },
     {
       "id": "ge-primal-actions",
@@ -804,8 +803,31 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T08:31:39Z",
-      "expires_at": "2026-12-26T09:31:58Z",
-      "checkpoint_at": "2026-12-26T08:31:58Z"
+      "expires_at": "2026-12-26T09:33:52Z",
+      "checkpoint_at": "2026-12-26T08:33:52Z"
+    },
+    {
+      "id": "ge-check-fourteen",
+      "question": "For each n≥32 construct a CNF from three disjoint blocks. A link has left and right lists of ports with bit or constant-one activities. Every port has a private sequence of cuts from its activity to zero, one step for each opposite port in list order. Forbid each 0 to 1 step. For each pair of opposite ports forbid every complete pattern on both steps in which exactly one step descends from 1 to 0. Simplify constants and conflicts. In the first block let C0 be n+1 ones and C1 through Cn be disjoint lists of 2n bits. Use the links (C_{i−1} concatenated with n ones, C_i concatenated with itself) for i=1,...,n, and (C_n,n ones), with fresh internal cuts throughout. The second block links n+1 ones to n distinct new activity bits. The third has a bit at each nonempty interval of [n]. Require singleton bits true, both immediate subinterval bits true to imply the interval bit true for each longer interval, and [1,n] false. Replace each raw bit by XOR of two fresh bits and forbid every complete preimage of each violation separately. A column is any input-clause violation with arbitrary additional literals of either sign on any inputs. No extension variables or errors. For one finite signed real list summing pointwise to one on every Boolean assignment with no support or degree restriction, must the sum of absolute coefficients be at least 2^n?",
+      "family": "CHECK",
+      "test": "Review the unrestricted real three-block mass inequality only. Record exposure and an adverse test before pin. Reconstruct a single proof working for the full refinement family, challenge mixed masks of unbounded size and separate the available formal coverage from the hand proof. Report a precise verdict, no priority assumption.",
+      "verifies": "ge-unary-real",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T08:33:09Z",
+      "expires_at": "2026-12-26T09:33:43Z",
+      "checkpoint_at": "2026-12-26T08:33:43Z"
+    },
+    {
+      "id": "ge-synth-ordering",
+      "question": "For the reviewed ordering mass bounds, what is already in primary sources and what remains unresolved claim by claim? Distinguish unrestricted real lower mass, integer degree and support upper costs, leading asymptotics and projected graph variants from known degree and size results on other encodings.",
+      "family": "SYNTH",
+      "test": "Follow the earliest versions and later citations of Potechin and Zhang section 4 question 2. Compare exact conventions and prior quantitative statements with the reviewed ordering texts at 3ea46ef2d1480e6d754ac92f6c79df35fd3e2c9f and 56464b631f16faf61c752bee85b0ce4d15356ea7. Track missing primary evidence, whether costs transfer, and any earlier match without inferring novelty from silence. No CHECK credit. Structural only. No cryptanalysis or solver development. Protected to decision or cutoff.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null
     }
   ]
 }
