@@ -1,0 +1,33 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-sign-marks",
+  "question": "Does allowing each permutation to choose its own proof and balanced marked occurrence suffice to escape the exponential conflict at one fixed gate of a matching-sound DAG with one shared complement?",
+  "family": "SIGN",
+  "test": "reuse. The 621888d16 example fixes a bad mark. Test the best permitted mark instead, retaining original gate labels and the core repeat charge. Give a bound or a family charging every possible choice on positive mass. Price changes of proof and treatment of all negative rows. A counterexample must survive the permitted choices. Park fixed-mark variants and distinguish a change of circuit from a change of proof. Structural only. No solver development or cryptanalysis. Protect through 08:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Show that adaptive proofs and balanced marks still require exponentially many exchange classes",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-sign-sound"
+  ],
+  "subjects": [
+    "adaptive proof exchange",
+    "matching soundness",
+    "shared negation"
+  ],
+  "significance": "A 32k+1 gate circuit on 8k bits has minimum conflict cost 2^k on all permutations despite disjoint signed rows across every eligible cut. The activity argument covers arbitrary projected matching copies on bounded-degree cores. Lean verifies forced completion. The class and address counts are hand proofs.",
+  "prior": "Extends neg-sign-sound at 621888d16 from one mark to all choices. Jukna and Lingas JCSS 2022 count negative extensions. Kadri v1.1 Theorems 3–4 concern dense matching proof length and width. The average address count adapts Ellis Theorem 4 on the Meshulam subcube bound. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-marks/proof.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-marks/addresses.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-marks/Rigidity.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-marks/check_lean.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-marks/marks.py"
+  ],
+  "published": "2026-12-26T05:28:15Z",
+  "obligation": "reuse",
+  "premises": "One exact total matching output with binary Boolean gates and one charged NOT feeding two live consumers. On the switch distribution each word may choose any accepting proof and any occurrence with one third to two thirds of the core rows positive inside. Charge original gate labels, positive core repeats and conflicts for the same signal in both pieces.",
+  "gap": "For these circuits an untouched half of a switch word forces completion, so changing the proof and the one marked occurrence cannot avoid exponential cost at low repetition. A redesigned monotone product has cost one on disjoint edges. The expanding version pays two monotone matching copies plus linear overhead. Exchanging multiple pieces or first changing the circuit remains outside the bound."
+}
