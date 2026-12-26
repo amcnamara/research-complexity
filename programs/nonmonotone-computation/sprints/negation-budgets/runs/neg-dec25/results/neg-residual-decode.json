@@ -1,0 +1,42 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-residual-decode",
+  "question": "Does one shared NOT in the decoder invalidate the Hall source obstruction for many separately budgeted increasing inputs, or can a small growing decoder budget still be priced?",
+  "family": "RESIDUAL",
+  "test": "Use --obligation reuse. Change the positive decoder premise of neg-residual-schedule at bd80e350219281af35ee57a924a27eae6c8fc5b8. At the same fixed quadratic source and p=d=floor(log₂ log₂ N), allow the decoder arbitrary depth, shared wires, direct board bits and many total increasing auxiliary outputs computed by separately budgeted sources. Test one shared complemented internal signal, then a growing cap if viable. Distinguish correctness only on the two layers from full-cube increasing correctness. Price the true loss of composing the decoder and the auxiliary gates. Compare with the control allowing unrestricted inversions on the raw board. Seek a structural obstruction or a new way around positive recovery, not a change of constants. Keep the reviewed Hall input separate from sparse hosts. Structural only. No cryptanalysis or solver development. Protect to 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Separate promise and total Hall recovery and price successive increasing decoder stages",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-residual-schedule",
+    "uses=neg-dec25/neg-check-hall",
+    "uses=neg-dec25/neg-residual-hall",
+    "uses=neg-dec25/neg-check-subgraphs",
+    "uses=neg-dec25/neg-check-growing"
+  ],
+  "subjects": [
+    "matching",
+    "negations",
+    "restrictions"
+  ],
+  "significance": "Exactly one decoder NOT suffices on the promise, even with either closure alone. Both closures together need order log n decoder NOTs, even allowing many independently implemented increasing answers. The path product lower bound prices repeated decoder stages at order 1+(log n)/b with b positive NOTs per block on two scales. Ordinary implementation can instead require the log of the parallel count.",
+  "prior": "Parent bd80e3502 treats positive decoding. Fathi, Computational Analogue of Arrow, Lemma 7, Theorem 9 and Proposition 11 give transcript tests and disjoint addition. Sheshadri v2 Theorem 17 uses independent OR blocks. Here the outer comparisons retain separately budgeted increasing answers on shared columns. Kardeş v1 Lemma 5.1 supplies the single-layer upper control. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-decode/decode.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-decode/first.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-decode/labels.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-decode/retain.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-decode/induction.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-decode/composition.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-decode/stages.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-decode/Decode.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-decode/replay.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-decode/checks.md"
+  ],
+  "published": "2026-12-26T09:49:50Z",
+  "obligation": "reuse",
+  "premises": "Raw n² board, k growing through n^(1/16), log(nN)=o(k log n). Every permutation versus every shape (k,k−1) negative. Allow polynomially many total increasing bits of the board, each from a separate N² source at 2p NOTs, p=d=floor(log2 log2 N), with paid polynomial positive maps. Decoder has raw access, polynomial size in nN, unrestricted depth and sharing, binary AND and OR and charged unary NOTs. The lower bound uses both upward acceptance and downward rejection. Pointwise laws require common caps and increasing messages in each draw. Hall closure only, with a new spread estimate. No sparse host.",
+  "gap": "The proof requires actual increasing answers between blocks and charges the local implementations. Arbitrary signed messages break it. No general simulation at maximum path cost follows. The separate stage bounds use the two indicated board scales and the ordinary composition lower control uses infinitely many lengths. An every-length Hall-only deletion gap at this budget remains open. Independent review needed for (2), (7)–(9) and (13)–(17)."
+}
