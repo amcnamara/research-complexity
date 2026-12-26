@@ -1,0 +1,48 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-one-product",
+  "question": "transfer. With a single paid NOT and an increasing total answer, suppose the default positive proof DAG and language of cr-common-wire admit polynomial-width mixed tables with only one offending AND and one missing parent query. Can the NOT always be eliminated at polynomial cost in the FULL binary size B, including its guard, and width w? Or is this restriction already expressive enough to capture unrestricted one-NOT removal by a polynomial overhead reduction preserving the same function?",
+  "family": "VALUE",
+  "test": "Bounded probe until 10:15:58 UTC or decisive evidence. Use d0df0b59d09178c47b79b656cfde1475f31d56b6 price (14)-(19) and the published neg-share-eliminate deletion and proof-cost controls at 9401024dc145c8eca7328190b2ed31e306896355. Test why substituting the paid guard or its dual succeeds on the antichain example and whether the argument survives unequal proof supports, shared occurrences and arbitrary fan-out. Charge the entire input circuit and all copies. Permit complete target redesign. Distinguish local table failure from a lower bound. Record your prediction first. Host-routed receiving verdict on cr-common-wire remains pending. Structural only, no solver work or cryptanalysis.",
+  "verifies": null,
+  "summary": "Characterize the one-product question by input identification and constrain function-preserving reductions",
+  "outcome": "candidate",
+  "links": [
+    "extends=rep-dec25/cr-common-wire",
+    "extends=neg-dec25/neg-chain-proof",
+    "extends=neg-dec25/neg-share-eliminate",
+    "uses=neg-dec25/neg-check-price"
+  ],
+  "subjects": [
+    "Boolean circuit complexity",
+    "negation budgets",
+    "proof-context matrices"
+  ],
+  "significance": "One-miss removal is equivalent to stability under identifying disjoint inputs. A same-function reduction to narrow default tables would already remove one NOT in general, preserving the polynomial exponent. On the lifted linear-size example subexponential width costs essentially the positive minimum.",
+  "prior": "Bova et al. Corollary 2 and Theorem 4 give the expander count for DNNF. CHAIN gives the balanced occurrence for fixed low supports. SHARE supplies deletion, proof prices and the near-quadratic seed. The marker construction forces a conflict test for every replacement guard and gives the identification equivalence. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/result.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/pairs.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/Pairs.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/pairs.py",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/lift.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/Lift.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/lift.py",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/price.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/onepair.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/onepair.py",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/masks.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/groups.py",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/pools.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/Masks.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/pools.py",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/overlap.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/overlap.py"
+  ],
+  "published": "2026-12-26T10:20:44Z",
+  "obligation": "transfer",
+  "premises": "Nonuniform exact increasing single output. Count every binary AND and OR including the one paid guard, free constants, unrestricted fan-out and redesign. Default proof support language, one shared table per physical gate, one missed prime column. Identification uses disjoint raw input pairs. Arbitrary rewrites after identification may have independent rectangle covers and unlimited misses. Only the near-quadratic application uses the external host lower bound.",
+  "gap": "Open whether the tied function in (21) always admits a polynomial narrow implementation with a redesigned guard for each one-miss source. This is equivalent to the requested polynomial removal. A general same-function reduction would itself imply unrestricted positive removal. Fixed-mask, proof-price and fixed-guard failures do not decide either universal bound. Independent review remains outstanding."
+}
