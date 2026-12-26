@@ -34,7 +34,7 @@ In this subsection work conditionally on a history at which a row will be taken,
 
 Indeed the expected KL to this reference exceeds information by the KL of the output mixture to the reference. Insert the Poisson law of mean $`\theta S`$ in each log ratio. The log ratio of the two Poisson laws is affine in $Y$ for $`S\gt0`$, contributing $`\theta(S\ln(S/\mu)-S+\mu)`$ in conditional expectation, with value $`\theta\mu`$ when $`S=0`$. The remaining binomial to equal-mean Poisson divergence is at most $`-\ln(1-\theta)`$ by the [integration argument](../cr-early/thinning.md#a-row-bound-without-a-lower-occupancy-assumption) at the pinned revision. This uses only the fixed-occupancy part of that calculation. Take zero times a logarithm at zero as zero throughout.
 
-The next step charges the extra term to information on individual blocks. For any positive function $\lambda$ of the observed count,
+The next step charges the extra term to information on individual blocks. For any positive function $`\lambda`$ of the observed count,
 
 ```math
  I(X_i;Y)\ge I(B_i;Y)
