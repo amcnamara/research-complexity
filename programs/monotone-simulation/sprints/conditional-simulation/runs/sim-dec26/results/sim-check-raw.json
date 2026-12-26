@@ -1,0 +1,62 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-raw",
+  "question": "For every sufficiently large labelled graph order V let N=binom(V,2) and F=HALF-CLIQUE with ceiling half threshold. Take one finite input-independent law per V of single-output nonuniform DAGs with polynomial mean binary size and at most floor(log₂ N) unary NOTs per draw, including input negations. Charge binary AND and OR and unary NOT once, free wires, constants and fan-out. In some topological order of NOTs for each draw, fixing the outputs of all earlier NOTs arbitrarily makes the next NOT input a positive unbounded fan-in depth-at-most-two AND/OR function with polynomial mean total description size over all prefixes, including unreachable ones. Use common polynomial bounds across orders. No depth constraint applies to the final positive continuation. Suppose each word of weight in [ceil(N/3),floor(2N/3)] has success at least (1+γ_N)/2 with Nγ_N≥c(log₂ N)^2 for a fixed c>0. Then for some fixed a>0 and B, for every sufficiently large order v with n=binom(v,2) and each consecutive band of floor(a sqrt(log₂ n)) weights in [0,n], a single exact positive binary circuit of size ≤n^B handles all native inputs on that band. The circuit may depend on order and start, with no off-band obligation or additional ordinary-size premise.",
+  "family": "CHECK",
+  "test": "Independently decide the stated claim only. Freeze prior exposure and a first adverse test before disclosure.",
+  "verifies": "sim-limit-raw",
+  "summary": "Confirm the assigned forward implication at 4b8c94fe1a20272c0f9f31ad64899180ee2e0e98. A middle-third pointwise margin c(log₂ N)²/N with the stated shallow NOT inputs forces one exact positive binary circuit per band of floor(a sqrt(log₂ n)) consecutive weights, with a common polynomial bound for all large orders and starts. The check includes the adaptive read and two-anchor arguments.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sim-dec26/sim-limit-adaptive",
+    "uses=sim-dec26/sim-limit-shallow",
+    "uses=sim-dec26/sim-limit-advantage"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "adaptive shallow guards",
+    "positive bands"
+  ],
+  "significance": "The weighted error for a varying continuation at a queried edge is small enough to retain cancellation between rising and falling literals. A single positive vote then works for the whole band. This is a necessary consequence of the extra law assumption.",
+  "prior": "Rossman Theorem 1.4 on pure cliques and Cavalar–Kumar–Rossman v2 Section 3 give comparison methods. Chen–Flum v1 Lemma 4.4 gives vertex switching. The review checks anchored addition and deletion and the adaptive signed read estimate. Prior related reviews are recorded in the freeze. Priority is open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-raw/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-raw/Gates.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-raw/Marked.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-raw/Sprinkle.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-raw/stress.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-raw/check-lean.sh"
+  ],
+  "published": "2026-12-26T14:02:21Z",
+  "obligation": "obstruction",
+  "premises": "At every sufficiently large labelled order V one finite input-independent law for ceiling-half HALF-CLIQUE has pointwise middle-third success ≥(1+γ_N)/2, Nγ_N≥c(log₂ N)², N=binom(V,2), c>0 fixed. Binary AND/OR and unary NOT each cost one, including input NOTs, with free sharing, constants and wires. Each draw has ≤floor(log₂ N) NOTs with positive depth-two unbounded fan-in descriptions at all frozen prefixes in some topological order. Mean actual size and mean total description cost, including unreachable prefixes, have common polynomial bounds. Positive continuations have arbitrary depth.",
+  "gap": "The existence of this law and whether ordinary polynomial size alone supplies growing bands remain open here. The verdict covers the assigned forward implication only, excluding the converse and scattered weights. Switching, asymptotics and selection are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T13:41:19Z",
+      "test": "Try an adaptive depth-log tree that aims later rare wide clauses at a boundary located by previous answers. Test tribes, opposite CNF/DNF directions, unequal prefix probabilities and both unreachable and reachable contexts. A separate O(log N) sensitivity cost at each query could already consume the entire margin before the band factor. Look for a genuine saving or a counterexample without assuming conditional independence. Audit the padded labelled graph embedding at extreme weights and both parities, transfer of the middle-only pointwise margin to one full band, mean-size tails versus loss of bias, and simultaneous polynomial cost including all continuations and the final positive vote. Check constants for arbitrarily small fixed c and all floor and ceiling cases.",
+      "exposure": "I have already reviewed sim-check-intervals, sim-check-transfer, sim-check-layers, sim-check-masks, sim-check-splice, sim-check-pool, sim-check-runs, sim-check-adaptive, sim-check-faces and sim-check-three in this session. I know the program, HC padding and middle layers, the earlier shallow pool and adaptive schedule claims, influence and concentration arguments, and some reports, searches and references around them. There is substantial exposure to related ingredients and I may have seen hints. I have not deliberately checked this precise depth-two raw NOT statement at the stated log-squared margin and square-root logarithmic band before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T13:42:09Z",
+      "revision": "4b8c94fe1a20272c0f9f31ad64899180ee2e0e98",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/Anchor.lean": "d46c987258bd7d9610f4b8d86e8300b639fe7976f84d92ea11e96cfa20f96d88",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/Raw.lean": "5ea1b8fbce28af3bcc24cb50651a860fa159818e845c784ef1db25977e45856c",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/Read.lean": "6f1f81a54017a8e35e85f2c326ce475c0d3c6f41559a6b90b98ad605aeba6a5d",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/anchor.md": "13848cae0ce849594bd12655d2260669e49430452ef0d0333e62ab79a159316b",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/anchor.py": "c0861fa693ee685fcbf8fe9d64cb16ff932746f82f08815bce0c191303541c22",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/bands.md": "94837887ff1f0afaa644d32ce7d470981898cf90f2f13e01192ba7d375dca7ea",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/placement.md": "d5ed362f55879edefff1395d3d63d5723be28dae66f47f1c6c7e5fb2046cd0be",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/placement.py": "f1d8df1541cfd0aaaa04637dfa2e4a6d0f8a32411a7287f38ee9f8752e434cec",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/raw.py": "bedca8ce9c09b5263ef3c06eab51d61ec2b52f87ca1a4c07a3ea8300bf9fc85b",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/reads.md": "2efb0484b8d18cda60888f63927ddd0cd9f53eca98baf4d6b5314ac7a91ebc31",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/reads.py": "e32a78f177a4fffd763a46fb9d3ad8e364d3b352edc69114a3dfb0a0ca6c8ae5",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-raw/result.md": "42aeb6cea4c7fd50a50194dbe3400c68ec51db60e7d4f1f44a7b5e22373e7acb",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-limit-raw.json": "58e2291b2b046d8985a8d55950894444f692018136e6ddb1b8c11cbb409a5253"
+      }
+    }
+  }
+}
