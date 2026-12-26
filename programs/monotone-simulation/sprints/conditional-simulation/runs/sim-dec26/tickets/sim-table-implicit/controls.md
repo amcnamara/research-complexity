@@ -1,0 +1,44 @@
+# Which positive components may stay outside?
+
+Use the [implicit circuit (1)–(4)](implicit.md). All native examples below assume eventual ordinary size $`n^A`$ at the original triangular lengths. We allow a polynomial increase at a fixed exponent when rebuilding a source. To present any of these band answers as part of an exact source, use two retained gates
+
+```math
+u_1=\neg[|x|\ge w],\qquad
+u_2=\neg(u_1\lor[|x|\ge w+D]).
+```
+
+Use the proposed answer under $`u_2`$ and the ordinary answer under $`\neg u_2`$, charging the suffix operation and both branches. The word jumps at $w$, with $`u_2=1`$ exactly on the proposed interval. Freeze its word before measuring the dependence of the band answer. Source correctness on the rest of the cube imposes no requirement that this frozen answer work there.
+
+## Shared choices and the outside count
+
+* Take the fragment $`z_e\land\neg z_e`$. Separate local witnesses, even in two bags of one variable each, give the wrong answer if they use different choices. Counting a shared one only once does not fix the error. At weight $w$ with $e$ present pay for the one at its owner, then let the negative occurrence independently request zero. Both local tests and the threshold pass. A simultaneous assignment cannot pass. Even a single positive port $`P(x)=x_e`$ substituted for the positive occurrence can be unsound. At weight $`w+1`$ with $e$ present, dropping $e$ still leaves $w$ edges, and the unchanged port passes alongside the negative test. Either defect can be exposed by OR-ing this identically false fragment into a correct band answer on a no input. For example take a subgraph of a balanced complete bipartite graph containing $e$ at $`w=\lceil n/3\rceil`$ or $`w+1`$.
+* Counting a repeated permission in both child messages causes a different false positive. Take two occurrences of $`z_e`$ and a separate required $`\neg z_f`$ with $e,f$ present and $`w-2`$ outside ones. The actual retained weight is at most $`w-1`$. Double payment for $e$ reaches $w$. The two occurrences must agree **and** have just one payment.
+* Counting only the best outcome of each child independently loses compatibility. The index of the separator is part of the message, even when all of the local tests are positive and a required bit can be supplied by a physical gate with unrestricted fan-out.
+
+There is a useful **sufficient** relaxation. Suppose some selected coordinates $T$ are also read by unrestricted positive ports, evaluated on the original values instead of the retained values. Require that for each fixed setting of these ports and all other raw inputs, the remaining predicate on true signs is increasing in the coordinates of $T$. Keep **one** simultaneous choice on those coordinates in the local tests and count. If a relaxed witness passes, raise all selected bits in $T$ to their input values. The predicate still passes and the retained weight cannot go down. The formerly relaxed ports are now genuine. Conversely a genuine witness survives evaluating the ports on the larger original inputs when their use is positive. This proves equality for the existential test, even though individual masked terms may change. Other dependencies of the ports on chosen bits must still be computed at the chosen values. When using this relaxation, the [endpoint bound](endpoints.md) applies only to the remaining labels with no unrestricted reads.
+
+## Block versus product
+
+For [the two signed answers in (8)](https://github.com/amcnamara/research-complexity/blob/1d4fb8bd34925edac5514b802d5d2fcc02e56f0d/programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-history/merged.md#a-block-and-a-product-give-opposite-costs), write $A$ for the positive continuation, with the word fixed. Both appended predicates are identically true on simultaneous signs. The relaxation therefore applies to the whole block, even when $A$ reads every selected bit. In the first predicate a single choice between some one and all zeros suffices. In the product each position accepts either value. These local predicates have constant-width tests. In fact in both cases the full mask union is just $`A(x)\land[|x|\ge w]`$. Retaining every high bit witnesses completeness, and increasingness of $A$ gives soundness.
+
+The product on a block of $`\lfloor n/8\rfloor`$ edges disjoint from a fixed clique forces exponentially many explicit masks at a jump. The clique can be extended to weight $w$ with arbitrary choices on $`\lfloor n/24\rfloor`$ of those edges, leaving the rest of the block absent. The guard forbids deleting any present edge there, and each absent block edge must get its negative literal. Thus even width one local choices can represent an exponential mask list **after the outside reads are justified**. This example already supplies $A$. It does not produce a new band.
+
+## A narrow counter hides the price of positive ports
+
+Consider the stronger proposal of disregarding **all** positive components feeding the signed answer, including ones that read arbitrarily many of its chosen raw labels. This premise can be met throughout the central third by a signed polynomial source, while the requested positive continuation is impossible under the classical monotone clique bound.
+
+For each $`j=0,\ldots,n`$, build a positive $`P_j`$ agreeing with native HC at weight $j$. In the ordinary circuit compute both signs of every binary gate and replace the negative of input $i$ by the positive threshold for at least $j$ ones among the other inputs. The replacement is exact on that layer. Even separate tables for each $i,j$ have total polynomial cost. Use the signed answer
+
+```math
+H(x)=\bigvee_{j=0}^n \left([|x|=j]\land P_j(x)\right). \qquad (6)
+```
+
+It agrees everywhere. Use the two retained gates above with the entire central third as the interval.
+
+Here is an actual narrow signed circuit after disregarding the inputs to the positive ports. Sum the chosen bits with a binary register of $`b=\lceil\log_2(n+1)\rceil`$ positions. Maintain both signs of every register bit. Initially they are constants. At each step the incoming carry has the two signs of that input. For a bit $a$ and carry $c$, the new bit has positive formula $`(a\land\bar c)\lor(\bar a\land c)`$ and its other rail uses the two equal cases. Carry and opposite carry are $`a\land c`$ and $`\bar a\lor\bar c`$. There is no overflow. A bag with the old and new register, this position's input choice and the local ripple gates contains $`O(b)`$ Boolean variables. Use one such bag per input. Then keep the final register through consecutive bags, one per $j$, reading the designated signs for equality with $j$, its single port and the accumulating OR. This is a path of width $`O(\log n)`$ including gate relations and all remaining repeated wires. The missing interactions are exactly the ports' reads of the chosen inputs.
+
+A polynomial positive continuation at a constant word throughout this interval would imply full polynomial positive HC. At order $`7v`$ take $`3v`$ new universal core vertices joined to the old vertices, plus $`3v`$ independent spares adjacent only to core vertices. As in [the padding proof](https://github.com/amcnamara/research-complexity/blob/0ae8955d5f5a5e9553b4fc487a036189a67af819/programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-orbits/padding.md), the native answer is preserved. With $`n'=\binom{7v}2`$, add enough spare links to bring the base weight $`3v^2+\binom{3v}2`$ to $`\lceil n'/3\rceil`$. There are $`9v^2`$ available. Adding any original input weight still leaves the graph in the central third.
+
+For completeness the obstruction uses [Alon and Boppana, 1987, Theorem 3.16](https://web.math.princeton.edu/~nalon/PDFS/Publications/The%20monotone%20circuit%20complexity%20of%20Boolean%20functions.pdf#page=16). Take $`v=2a`$ and $`s=\lfloor\sqrt{\log_2 a}\rfloor`$. On $a$ old vertices ask for an $s$-clique by adding a complete universal core of size $`a-s`$ and $s$ isolated vertices. The threshold is now $a$. For large $a$, the theorem gives at least $`(a/(8s^2 e^s\log a))^s=a^{\Omega(s)}`$ AND gates for the original clique test. Thus the positive size cannot be polynomial. This comparison treats the ordinary HC hypothesis as given. It does not infer any ordinary lower bound.
+
+The same obstruction applies to a different overstrong hypothesis. If the **whole** signed source before freezing admits (1) with small factors and width, then drop the weight condition. For an increasing target, existence of an accepted subword is equivalent to the true output everywhere. Formula (4) would give a polynomial positive circuit on the full cube. Thus a valid source-wide hypothesis of this kind is already excluded for HC. In contrast, validity on a short frozen interval has no such implication.
