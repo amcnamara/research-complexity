@@ -1,6 +1,6 @@
 # How much can the last NOT save?
 
-**SHARE · reuse · candidate.** A single NOT of a majority threshold can save nearly a square in circuit size on an increasing output. This comparison permits unrestricted rewriting of the entire DAG. It rules out every fixed subquadratic exponent even multiplied by an arbitrary polynomial in the input length. A polynomial with a larger exponent remains possible.
+**SHARE · reuse · candidate.** Eliminating a single NOT of a majority threshold can require nearly quadratic size, even for an increasing output. This comparison permits unrestricted rewriting of the entire DAG. It rules out every fixed subquadratic exponent even multiplied by an arbitrary polynomial in the input length. A polynomial with a larger exponent remains possible.
 
 The proof uses the [external sparse matching lower bound](#input-to-the-argument). [Deletion and restriction tests](restriction.md) give positive results that need no external lower bound. [Checks](checks.md) separate the scope of these claims.
 
@@ -20,7 +20,7 @@ The size caps in (1) satisfy $`n=s^{o(1)}`$. There is also a polynomial-source s
 R(f)\ \ge\ N^{2a-o(1)}. \qquad (2)
 ```
 
-Both lower bounds apply to $`M(f)`$ as well. We give a version for each fixed budget $`q\ge1`$, with $`b=2^q`$ in place of two as the leading exponent. In that version all inversion decisions depend only on the weight. One consequence is that a polynomial simulation for each fixed budget would require degrees growing at least exponentially in that budget.
+Both lower bounds apply to $`M(f)`$ as well. We give a [version for each fixed budget](budgets.md) $`q\ge1`$, with $`b=2^q`$ in place of two as the leading exponent. In that version all inversion decisions depend only on the weight. One consequence is that a polynomial simulation for each fixed budget would require degrees growing at least exponentially in that budget.
 
 ## Input to the argument
 
@@ -100,7 +100,7 @@ For $`b=2`$ take any even $`N\ge4m`$ and pad by $`N-m`$ bits $z$. Let $`d=N/2-t`
 f(x,z)=[|z|\ge d+1]\lor\big([|z|\ge d]\land h_I(x)\big).
 ```
 
-Here $`0\le d\lt N-m`$. Substitute the one-NOT expression for $`h_I`$, changing its switch to $`[|x|+|z|\ge N/2]`$. When $`|z|=d`$ this is exactly the original switch. Elsewhere the outer gates fix the answer. Apply the outer clipping also to the two positive branches if the normalized form is desired. A restriction to any fixed padding of weight $d$ recovers $`h_I`$, so (6) still uses $m$. The new size is at most $`2K+O(N\log^2 N)`$, using binary AND/OR comparators in a [Batcher sorting network](https://doi.org/10.1145/1468075.1468121). For fixed $`b\gt2`$ one can simply ignore the padding, or mask at any fixed padding weight and shift each threshold by that weight.
+Here $`0\le d\lt N-m`$. Substitute the one-NOT expression for $`h_I`$, changing its switch to $`[|x|+|z|\ge N/2]`$. When $`|z|=d`$ this is exactly the original switch. Elsewhere the outer gates fix the answer. Apply the outer clipping also to the two positive branches if the normalized form is desired. A restriction to any fixed padding of weight $d$ recovers $`h_I`$, so (6) still uses $m$. The new size is at most $`2K+O(N\log^2 N)`$, using binary AND/OR comparators in a [Batcher sorting network](https://doi.org/10.1145/1468075.1468121). For fixed $`b\gt2`$ mask at any fixed padding weight and shift each threshold by that weight.
 
 First take $`N=4m`$ and $`b=2`$. Use $`s=\lceil 3K\rceil`$ as a size cap. The right side of (1) increases with $s$ for large $s$, so reducing the source size cannot invalidate the lower bound. In fact the majority gate itself forces growing size. Choose $`0\lt2\eta\lt\varepsilon`$. With $`n=N`$, (4)–(6) give (1), since the log slack $`(\varepsilon-2\eta)\log_2 K/\log_2\log_2 K`$ absorbs every fixed multiple of $`\log_2 m`$ and the bounded change from $K$ to $s$.
 
