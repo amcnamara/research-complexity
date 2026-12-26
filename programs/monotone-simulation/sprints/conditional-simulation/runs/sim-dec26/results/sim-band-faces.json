@@ -1,0 +1,47 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-band-faces",
+  "question": "When a signed circuit for fixed K3 is correct only on d consecutive middle-third weights and uses M occupied runs there, what loss in M is necessary on a native graph restriction that keeps a large interval of graph weights free?",
+  "family": "BAND",
+  "test": "Change from forward overlapping ballots at 05f063d2a to the reverse test of published lower-dec26 reports/face-runs.md at c0a12eeae. Test how many whole seed subtrees or smaller faces can vary independently under a single fixed ignored filling while one fixed graph interval stays available, then compare the resulting native promise with tiling or embedding at smaller lengths. Count all runs on the attained promised keys only and charge lengths, size degree and endpoints. Try to exceed the naive count per reserved bit or identify what prevents a loss at scale d/log n. Keep the signed-window and eventual ordinary-size assumptions distinct. Structural nonuniform circuit size only, no cryptanalysis or solver development. Protect to 17:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Bound lost occupied runs on promised K3 faces and optimize native interval charges",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-band-local",
+    "uses=sim-dec26/sim-check-intervals",
+    "uses=sim-dec26/sim-synth-budget",
+    "uses=lower-dec26/lb-global",
+    "uses=lower-dec26/lb-host-scalar",
+    "uses=lower-dec26/lb-check-rise",
+    "extends=lower-dec26/lb-native-density",
+    "uses=lower-dec26/lb-check-density"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "negation complexity"
+  ],
+  "significance": "One ignored filling keeps every graph in a central interval. Under the matching bound a nested graph with linearly many edges loses and still needs order at least d/log n runs when d exceeds a sufficiently large multiple of log n. With sufficient panel capacity, extra blocks cannot improve the leading certified tiling cost.",
+  "prior": "Kardeş v1 (6), Fathi Lemmas 7 and 8, Theorems 9 and 55, Sheshadri v2 Theorem 7, lower-dec26 face-runs at c0a12eeae, GLOBAL, HOST, native stars and layer padding. Adds promised-key clipping, bounded seed increments, coexistence with a smaller native graph and capped tiling prices. Partial Lean and finite verification. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/face.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/Face.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/face.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/sparse.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/Sparse.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/sparse.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/native.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/Native.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/native.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/tiling.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/Tiling.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/tiling.py"
+  ],
+  "published": "2026-12-26T13:12:56Z",
+  "obligation": "partition",
+  "premises": "Fixed Kardeş v1 K3 at epsilon one. Exact signed DAG of size at most n^B on d consecutive middle-third weights. One fixed topological NOT order, all input NOTs charged. Count only drops on attained promised keys plus one. Whole and sparse seed estimates use the reviewed image margin and one-sided test. The logarithmic charge on a smaller graph uses the three-slot matching bound. Ordinary polynomial size alone supplies no bound of the required strength on occupied runs.",
+  "gap": "The d/log n loss is on a smaller native graph. A loss of that order on the full Q-coordinate interval and additional missing keys at zero slack remain open. The charge optimum concerns this selector only. No growing saving follows here from eventual ordinary size. The circuit and probability arguments still need independent review."
+}
