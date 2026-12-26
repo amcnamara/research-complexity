@@ -3,10 +3,10 @@
 **Candidate for `reuse`.** On matching boards of side $n$, give each positive adaptive query up to $n$ extra cells relative to the original board on every actual execution. Write $`N=n^2`$, $`L=N-w\gt2n`$ and $`t=w/n`$. For any fixed polynomial budget and any fixed pointwise error below one half, the same adverse continuation rules out repair when
 
 ```math
-w\gg n(\ln n)^2 .                                                   \qquad (6)
+\frac{w\ln\ln n}{n(\ln n)^2}\longrightarrow\infty .                                                   \qquad (6)
 ```
 
-More precisely, polynomial repair for all legal continuations requires $`w=O(n(\ln n)^2)`$ along these lengths. The [fixed deletion menu](https://github.com/amcnamara/research-complexity/blob/a94ac4a2a68179d0e0d20c14c3dc001ce4f541b2/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/reports/2026-12-26-055058-masks.md#achieving-the-constant-one) still suffices for $`w=O(n\ln n)`$. The proof below leaves a logarithmic gap. Its large-exchange estimate already works whenever $`w\gg n\ln n`$. Only the short-exchange estimate (5) needs the wider range. This is a change in the covered **addition budget** from the [previous result](https://github.com/amcnamara/research-complexity/blob/94f982c50be57e45a760625a20451e1e5022cbff/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-additions/repair.md) for $`b\le n/64`$. Its sharper call and deficit guarantees remain specific to its range.
+More precisely, polynomial repair for all legal continuations requires $`w=O(n(\ln n)^2/\ln\ln n)`$ along these lengths. The [fixed deletion menu](https://github.com/amcnamara/research-complexity/blob/a94ac4a2a68179d0e0d20c14c3dc001ce4f541b2/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/reports/2026-12-26-055058-masks.md#achieving-the-constant-one) still suffices for $`w=O(n\ln n)`$. For adaptive choices from polynomial lists of fixed pools of $n$ possible added cells the original cutoff $`w=O(n\ln n)`$ is exact. In general only the pool selection cost in [(9)](cover.md) keeps the proof from this cutoff. The list length has a matching obstruction even for informative replies. This leaves the unrestricted cutoff open. This is a change in the covered **addition budget** from the [previous result](https://github.com/amcnamara/research-complexity/blob/94f982c50be57e45a760625a20451e1e5022cbff/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-additions/repair.md) for $`b\le n/64`$. Its sharper call and deficit guarantees remain specific to its range.
 
 ## Model and initial simplifications
 
@@ -37,7 +37,7 @@ If a matching exists, follow its permutation from each point of $S$ up to the ne
 
 ## Set the parameters
 
-Work first with draws of size at most $`n^{a_0}`$, where $`a_0`$ is a fixed positive constant. Use $`C\gt a_0+5`$ in [the templates](templates.md) and [the short bound](short.md). For every original call with data $Y$, on every permutation where possible fix one matching $`\sigma_\pi\subseteq Y(\pi)`$ by any deterministic tie rule. Obtain the fixed template list for this choice by (3)–(4), **before** the error tests. This uses $p$ and $d$ as in that lemma.
+Work first with draws of size at most $`n^{a_0}`$, where $`a_0`$ is a fixed positive constant. Use $`C\gt a_0+6`$ and $`\theta_0=1/1024`$. In [the templates](templates.md) replace $`1/4`$ by $`\theta_0`$ and eight by $`2/\theta_0`$ in the conditional price. As detailed [here](exposure.md#consequence-for-the-circuit), increasing the fixed $K$ makes (3) and (4) valid down to this fraction. For every original call with data $Y$, on every permutation where possible fix one matching $`\sigma_\pi\subseteq Y(\pi)`$ by any deterministic tie rule. Obtain the fixed template list for this choice by (3)–(4), **before** the error tests. This uses $p$ and $d$ as in that lemma.
 
 Take $`h=\lceil H\ln n\rceil`$ with $H$ a sufficiently large constant that $`h\ge1000(p+d)`$. Increase $H$ if necessary so the total number of listed templates over all original calls is at most $`n^{h/1000}`$. The list bound is independent of $H$. The auxiliary ordinary circuits (7) read their own actual data wires and are used only in the analysis. Add also one label node per template, an extra base label per call and binary combinations as below. Counting all these and the original nodes, use $`G\le n^{3h}`$ for large $n$.
 
@@ -63,7 +63,16 @@ Exclude all closure errors, of total probability at most $`Gn^{-7k}`$. In topolo
 
 By descending the binary intersections, every initial node represents this permutation before closure. Indeed a represented permutation gained at a closure was excluded, and a record in an intersection belongs to each child. The base node therefore supplies a set of at least $`w/2`$ forbidden cells. Every template node supplies an eligible generator contained in the permutation.
 
-For at most $`n/4`$ changes this error has probability at most $`2n^{-C}`$ under (6), by (5) with these fixed data labels. For at least $`n/4`$ changes suppose the probability were at least $`n^{-C}`$. By (4) choose a template and a short prescription under which the event together with (4) has conditional probability at least $`n^{-C-200}`$. Apply [the segment estimate](segments.md) to this very template under this prescription. Its hypotheses hold on the chosen event by the preceding paragraph. Its conditional bound is $`n^{-\omega(1)}`$, a contradiction. This second argument needs only $`t\gg\ln n`$. The total error charge is at most $`3n^{-C}`$ per **original call**, independent of the list length.
+For at most $`\theta_0 n`$ changes, take the [unconditional cover](cover.md#upper-bound-by-sampling-without-pins) leaving mass at most $`n^{-C}`$. Apply [(8)](exposure.md) separately for each pool to the fixed data labels. Under (6) the total error here is at most
+
+```math
+n^{-C}+\exp\left(O_C((\ln n)^2/\ln\ln n)-\Omega(t)\right)
+\le 2n^{-C}.
+```
+
+If the chosen new edges on every successful permutation already belong to one of at most a fixed polynomial number of pools per call, (8) instead costs just $`\mathrm{poly}(n)\exp(-\Omega(t))`$. This gives the same error bound as soon as $`t/\ln n\to\infty`$, with no need for (6). Such pools may depend on the site and draw. They can vary between permutations, and within a pool all activations and deletions may be adaptive. The earlier [(5)](short.md#variable-certificates) gives a simpler proof with a larger loss in the general case.
+
+For at least $`\theta_0 n`$ changes suppose the probability were at least $`n^{-C}`$. By (4) choose a template and a short prescription under which the event together with (4) has conditional probability at least $`n^{-C-200}`$. Apply [the segment estimate](segments.md) to this very template under this prescription. Its hypotheses hold on the chosen event by the preceding paragraph. Its conditional bound is $`n^{-\omega(1)}`$, a contradiction. This second argument needs only $`t\gg\ln n`$. The total error charge is at most $`3n^{-C}`$ per **original call**, independent of the list length.
 
 ## Negative test and comparison
 
@@ -85,4 +94,4 @@ A uniform $Q$ extended uniformly to a permutation is unconditionally uniform by 
 
 For a finite law with polynomial expected cost take the fixed exponent $`a_0`$ large enough that draws exceeding $`n^{a_0}`$ have probability $`o(1)`$ by Markov. Simply bound their contribution to the difference of rejection probabilities by one. A fixed pointwise error $`\epsilon\lt1/2`$ requires a gap of at least $`1-2\epsilon`$. When necessary, enlarge the fixed ratio $`k/h`$ above to make $`\rho\lt(1-2\epsilon)/2`$. All previous estimates hold for every such fixed ratio. This gives a contradiction under (6). If the necessary big-O bound fails, apply this argument on a subsequence along which the ratio diverges.
 
-**Remaining question.** The proof allows a full $n$ additions at each actual query and does not require any minimum informativeness of the surviving replies. It does not resolve the logarithmic window in (5) or give a general bound on eliminating the first NOT by unrestricted changes inside the continuation.
+**Remaining question.** The proof allows a full $n$ additions at each actual query and does not require any minimum informativeness of the surviving replies. The uncovered range for general adaptive additions lies between $`n\ln n`$ and $`n(\ln n)^2/\ln\ln n`$. The [sharp obstruction to pool lists](cover.md#what-is-ruled-out) still allows other directed substitutions. There is no general bound here on eliminating the first NOT by unrestricted changes inside the continuation.
