@@ -1,0 +1,50 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-check-nullity",
+  "question": "For $n\\ge2$ take all $n^2$ independent edge bits of a bipartite graph on two shores of size $n$, graphic nullity $d=|E|-2n+c$ counting all components including isolates, $D=(n-1)^2$, and perfect matching predicate $P$. Use deterministic exact Boolean DAGs with binary AND and OR, free constants and wires, arbitrary depth and fan-out, and charged unary NOTs everywhere. For each $0\\le a<D$, does $[d\\ge a+2]\\lor([d\\ge a]\\land P)$ admit a uniform $O(n^7)$ circuit without NOTs on all graphs? Further, is there a single fixed family of total incidence words $W(G)$, returning a permitted perfect matching whenever feasible and zero otherwise, with this property? For every positive circuit $Q$ of size $s$ on just that word and $k$ address bits, with a constant address for every coordinate projection on the range of $W$, the total single output $Q(W(G),z)$ on every graph and address admits a uniform construction from the given circuit of size $O((D+k)(n^2(n^5+(n^2+k)^2)+s))$ and at most $\\lceil\\log_2\\lceil(D+k)/2\\rceil\\rceil$ NOTs.",
+  "family": "CHECK",
+  "test": "budget. Independent review of both statements. Freeze a fresh adverse test and record prior exposure. Distinguish the graph hypotheses, cost and formal coverage. Keep structural, no solver development or cryptanalysis.",
+  "verifies": "neg-chain-nullity",
+  "summary": "Confirm the adjacent nullity and scalar matching circuit bounds",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "graphic nullity",
+    "negation budgets",
+    "matching witnesses"
+  ],
+  "significance": "Verified polynomial realization of the scalar budget on every graph and address. The independent check includes a cut proof of skip preservation and a second construction that restores the deleted matching edge when needed.",
+  "prior": "Forest parity at bda3f83ca, Kardeş v1 Lemma 5.1 for Hamming layers, Fathi Proposition 11 and Lemma 29, and the earlier address comparison 501e9852f. The positive deletion tests use support on cyclic edges. Priority remains open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-nullity/review.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-nullity/Cycles.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-nullity/Windows.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-nullity/controls.py"
+  ],
+  "published": "2026-12-26T05:23:22Z",
+  "obligation": "budget",
+  "premises": "All n^2 independent edges, n>=2, each a from 0 through D-1, D=(n-1)^2. Total deterministic binary AND/OR DAGs with free constants and fan-out, charging all NOTs. Positive adjacent PM test of size O(n^7). One fixed forest matching word, zero on failure. For any size-s positive decoder seeing only the word and k address bits with coordinate projections on its range, the total bit uses at most ceil(log2(ceil((D+k)/2))) NOTs and O((D+k)(n^2(n^5+(n^2+k)^2)+s)) gates.",
+  "gap": "Confirmed for the two assigned upper bounds. The graph counts, global parity propagation, matcher realization and uniform gate costs are hand proofs. No result for growing widths with one size exponent, arbitrary matching words, nonpositive queries or a minimum NOT count per query.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T05:05:52Z",
+      "test": "Try equal-nullity comparable graphs formed by adding many bridges to disconnected graphs with isolates. Can a fixed matching witness change without a cycle, or change twice when nullity rises only once? Test a long alternating cycle completed by one extra edge and multiple newly joined components. Seek an independent positive construction via the edges that close cycles in a fixed scan, checking whether recovering absent bits leaves unresolved bridge edges or needs many simultaneous guesses. Enumerate small graphs, compare exact outputs with exhaustive permutations and check both edges of every two-level window, including a=0 and D-1. For the total selector test k too small, address-only changes, projection only on the range, maximal level D+k and power-of-two rounding. Count the shared NOTs and binary gate costs, and check that the word is fixed before the decoder and that no promise on the graph or address is used.",
+      "exposure": "Earlier reviews neg-check, neg-check-calls and neg-check-prefix on this run. I know the sprint and program, early supervisor reports including selector-address discussion, prior band and padding arguments, signed transcript bounds, matching host and prefix evidence, and ordinary matching and cycle-space facts. Earlier searches or reports may have exposed related statements. I have not reviewed the proof of this nullity claim."
+    },
+    "pin": {
+      "at": "2026-12-26T05:14:31Z",
+      "revision": "380d9dd23831da0885f05810c0ef2e15ead7b0f2",
+      "files": {
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nullity/Deletion.lean": "c82fc967dc7490ec0b5fdadac1dc3e272ce2ddd757d54d65ff240da4546fddb7",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nullity/Mask.lean": "ea0346e95df3118e95cceb632bfd1d171cd3cfb036cf41b930785deffe4f74c3",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nullity/mask.md": "eac164cd6c605fd2995a85e61409b962cc6b42c2905506fc07e2a6c672c2e3c3",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nullity/mask.py": "0214ea6b66c41ec96c303a12c17f276f759443cf74cb7916d069d7f90e4db971",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nullity/nullity.md": "b084bbb7d0f39dfbd1c36323e8feb5b03094102f8a93c3d301e2f94137928f89",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nullity/nullity.py": "064e42efb78515ce4a96071a2ae937d5fc95a389e5e6713a7946200e3d7e492c",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/results/neg-chain-nullity.json": "5d561a056bbe5c934817321d38ab08e88eb66d246b8538decbe75b2ab0c77184"
+      }
+    }
+  }
+}
