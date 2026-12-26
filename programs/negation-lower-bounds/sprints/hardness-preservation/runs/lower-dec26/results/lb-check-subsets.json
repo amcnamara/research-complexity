@@ -1,0 +1,58 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-subsets",
+  "question": "Let $m$ be the least prime at least $(\\log_2 n)^2(\\log_2\\log_2 n)^3$. Fix the program seed parameters $k=\\Theta(\\sqrt m)$ and $c=\\Theta(k/\\log m)$ with the same admissible rounding and constant throughout. For $x\\subseteq\\mathbb F_m$ let $h(x)=1$ exactly when $x$ contains the values at $1,\\ldots,k$ of a polynomial of degree below $c$ over $\\mathbb F_m$ having at least $\\lceil k/2\\rceil$ distinct values there. Fix integral $t\\ge1$ and constants $\\sigma,A>0$. Let $g\\le h$ on the full cube have a nonuniform positive circuit of at most $n^A$ binary AND and OR gates, unlimited depth and free constants, wires and fan-out. Each $F_j$ for $1\\le j\\le t$ is an arbitrary increasing Boolean function of at most $m-\\sigma k$ bits, each constant or $[|S\\cap x|\\ge b]$ with $S\\subseteq\\mathbb F_m$ and $1\\le b\\le |S|$. All supports may overlap arbitrarily, with no cost bound on readouts. At every sufficiently large $n$, must there be $P,N$ with $h(P)=1$, $h(N)=g(P)=g(N)=0$ and $F_j(P)\\le F_j(N)$ for all $j$ simultaneously?",
+  "family": "CHECK",
+  "test": "Independent statement-only review. Freeze your first test and prior exposure before source disclosure. Review only the stated claim and separate unverified dependencies. Structural nonuniform circuit size only. No solver development or cryptanalysis. Checkpoint within 20 minutes. Return by 19:45 UTC if feasible.",
+  "verifies": "lb-residual-thresholds",
+  "summary": "One seed winner and loser keep $g=0$ and order all $t$ increasing answers with at most $m-\\sigma k$ subset thresholds each",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lower-dec26/lb-residual-local",
+    "uses=lower-dec26/lb-residual-full",
+    "uses=lower-dec26/lb-residual-one"
+  ],
+  "subjects": [
+    "polynomial images",
+    "overlapping subset thresholds",
+    "positive circuits"
+  ],
+  "significance": "The same pair $P,N$ meets $h(P)=1$, $h(N)=g(P)=g(N)=0$ and $F_j(P)\\le F_j(N)$ for every observer. An independent fourth moment estimate handles selection from a dependent witness. Exact panels show why demanding simultaneous dominance of all supplied bits is too strong.",
+  "prior": "Kardeş v1 section 3 gives the seed. Aldridge v2 Lemma 4 gives the OR correlation. Cavalar, Kumar and Rossman v2 Lemmas 2.10 through 2.18 use closure and trimming. The earlier row, embedding and positive comparison inputs are checked separately. Prior exposure is in the freeze. Priority remains open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-subsets/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-subsets/inputs.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-subsets/Subsets.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-subsets/panels.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-subsets/replay.sh"
+  ],
+  "published": "2026-12-26T17:19:40Z",
+  "obligation": "residual",
+  "premises": "At every sufficiently large assigned seed length, fix $t\\ge1$ and $\\sigma,A>0$ independently of length. Each of the $t$ increasing Boolean answers uses at most $m-\\sigma k$ constants or unweighted subset thresholds, with arbitrary overlap and unrestricted readout cost. The full-cube control $g\\le h$ costs at most $n^A$ positive binary gates with free wires, constants and sharing.",
+  "gap": "No missing implication for the pinned seed comparison. General positive preprocessing, equality of the data vectors, applications to the physical prefix and changes in the negation budget are outside the verdict. Lean coverage is partial.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T16:57:44Z",
+      "test": "Try different nearly complete singleton panels, each missing a disjoint or highly overlapping set of order k, with the spare queries replaced by shared pairs, stars, large supports and high thresholds. The union can reveal every input. Test whether each increasing readout can force a drop on a different deletion, so that a per-panel negative witness never works simultaneously. Seek one polynomial image escaping g and one common negative, allowing added points and hostile readouts. Check the lower tail for simultaneous hits of small exceptional sets, polynomial collisions, all constant thresholds, the cost of any compiled test, dependence on fixed t and sigma, and the jump from a seed lower bound to the required one-sided claim for every large n.",
+      "exposure": "Returning CHECK reviewer with earlier exposure to K3 seed and partition arguments, matching, directed gaps, native projections and ranks, signed gates, covers, distance, movement and the common-rank review. I know general monotone lower-bound, polynomial-image, restriction and counting methods. Related background may have appeared in previous assignments or indexed material. No new evidence, program state, sprint brief or broad search opened for this assignment before freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T16:58:00Z",
+      "revision": "66e5a839b37631e1df797e034d21fffae1f71cb0",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/Colors.lean": "29f4575e11fe233718851e65f125d49b6cfc074fdc61b5727e5769a2a285116e",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/Slots.lean": "06eb74e8108329f5f4d9a20ca17ee1a47a8c8d9e9f45e9b07d7122bd103c8c99",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/Thin.lean": "1b64d0caf8e049020fbb335a2bf09fcba2aebedfd8dfe7504ef531c9a6a03c9f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/audit.py": "b7aa9dd29a6b481a4fab22dbf3e9044698c7f70ca94021ffee6e7b3c2cc42aed",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/checks.md": "28ec9703cfcf033ec27424a7d90d7bb9c691baa170fe06f6d0d5fbf749f5ac8f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/colors.md": "ed31c3c49201385549aa5114a8dff3ad7ef36f66f5ae8e66a62b8b39f2427c89",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/plane.md": "f9fabae0d0ecc93a29c1c28860b633ccef295ac100e6115cbec75c56c369b1bf",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/result.md": "9c924148c7a3eb0d8c21ec99bd64417db1419f9fc311321645bca4bd97ee1405",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/thresholds.md": "96672061a644256831f03c3e8782973a59989a3b9fd02d3d38e196a2ea90b2e7",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-residual-thresholds.json": "4b573c46e680bf6a2664a1c81e0b844896c8f19fa788ceca1587edf0d75bb150"
+      }
+    }
+  }
+}
