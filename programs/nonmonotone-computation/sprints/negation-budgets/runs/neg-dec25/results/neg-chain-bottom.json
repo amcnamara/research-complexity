@@ -1,0 +1,33 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-chain-bottom",
+  "question": "Can a single positive Boolean DAG of size polynomial in n agree with perfect matching on all graphs of graphic nullity from zero through floor(log2 n), with arbitrary values outside?",
+  "family": "CHAIN",
+  "test": "middle. A growing low-nullity interval tests a different regime from adjacent counts in 380d9dd23. The supervisor has a separate upper bound for at most n+O(log n) edges by testing Hall inequalities on a family of sets universal on the O(log n) rows outside isolated pairs. Under a nullity cap tree attachments and long cycles invalidate that count. Test whether the branching vertices of the cyclic part permit compression without a supplied forest or negative literals. Preserve all sharing and price any guesses. A fixed exponent at a diverging width, or an obstruction to compressing the deletion recursion, changes the decision. Structural only. No algorithmic search, solver development or cryptanalysis. Protect through 08:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Establish the logarithmic threshold for positive matching circuits at low nullity",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-chain-nullity",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "graphic nullity",
+    "positive matching circuits",
+    "parity checks"
+  ],
+  "significance": "One positive circuit covers all nullities up to floor(log2 n), including long cycles and attached trees. For either matching or even components the external degree-three separation gives log2(s+2)=Theta(log(n+1)+min(D,n)) on initial intervals.",
+  "prior": "Adjacent nullity at 380d9dd23, sparse Hall comparison at e88fa28ab, Bessière et al. Theorem 2 and Clementi et al. Theorem 3.1. The new step is to isolate whole classes using nonincreasing scales and parity constraints. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-bottom/bottom.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-bottom/Isolation.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-bottom/controls.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-bottom/result.md"
+  ],
+  "published": "2026-12-26T05:19:48Z",
+  "obligation": "middle",
+  "premises": "For each bipartite side n and cap D, one nonuniform deterministic binary AND/OR DAG, free constants and fan-out, zero NOTs. One common matching witness per passing branch on a covering schedule. All mask schedules and parity words priced in O((3D+1)n^8 16^(3D)) gates. The lower estimate alone imports the subcubic separation.",
+  "gap": "Initial nullity intervals only. High starting ranks may leave many free classes even for short widths. Mask tables are existential. Lean checks the conditional witness extraction, with the graph count and table existence proved by hand. Independent review pending."
+}
