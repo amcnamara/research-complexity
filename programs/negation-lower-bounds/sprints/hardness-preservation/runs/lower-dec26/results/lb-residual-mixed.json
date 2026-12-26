@@ -1,0 +1,47 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-residual-mixed",
+  "question": "Can mixing the input bits of different source words inside the tree leaves of the fixed K3 prefix beat the crossing ceiling with just one wrapped response?",
+  "family": "RESIDUAL",
+  "test": "Residual obligation. Start from the full positive graph encoder and wrapper of lb-residual-dags at 4475defccf1b6128917550d171ef41bea599ae3b. Drop the whole-word hypothesis on tree data. Test arbitrary coordinate projections with repetitions and constants, then positive shared circuits if feasible. Allow actual shared proposals and charge all outside gates as before. Seek the same ceiling at crossing lengths or a legal all-large-length fixed fractional gain. In particular test whether a common restriction forcing both tree answers on the one-winner probes survives when losing sources activate mixed leaves. Distinguish a failure of that step from an actual escape. Compare the earlier exception count in lb-residual-one/tree.md. Park further edge-only refinements. Structural nonuniform circuit size only, no solver development or cryptanalysis. Protected through 17:07:17 UTC or a decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Refute common freezing for mixed tree inputs and prove sharp crossing bounds for two projection classes",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-residual-dags",
+    "uses=lower-dec26/lb-residual-one",
+    "uses=lower-dec26/lb-residual-threshold",
+    "uses=lower-dec26/lb-residual"
+  ],
+  "subjects": [
+    "K3",
+    "negation elimination",
+    "monotone circuit approximation"
+  ],
+  "significance": "Shows why the common restriction fails even with zero isolated exceptions. Preserving true answers in one direction suffices for sharp crossing bounds in two mixed projection classes and under explicit hypotheses for shared positive data.",
+  "prior": "Kardeş v1 §3 (6), CKR v2 Lemmas 2.10–2.18, Friedgut junta theorem, Naor–Schulman–Srinivasan perfect hashing. The pinned whole-word tree proof gives the benchmark. New candidates are the freezing counterexamples and simultaneous sparse comparisons for mixed leaves. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-mixed/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-mixed/guard.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-mixed/triangle.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-mixed/address.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-mixed/sparse.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-mixed/charge.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-mixed/capacity.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-mixed/high.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-mixed/local.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-mixed/joint.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-mixed/holes.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-mixed/panels.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-mixed/Mixed.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-mixed/Budget.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-mixed/audit.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-mixed/checks.md"
+  ],
+  "published": "2026-12-26T14:26:10Z",
+  "obligation": "residual",
+  "premises": "Fixed K3 face, prefix and one wrapped answer. Every graph edge, proposal and outside computation belongs to one polynomial positive circuit, with arbitrary sharing, eight wrapper gates and at most q−2 remaining NOTs. The sharp bound covers repeated projections with bounded fixed ones at variable leaves at all levels or arbitrary projections under OR, with additional sufficient conditions for positive gates. Both trees and the original clique are compared on the same pair of probes.",
+  "gap": "Common losing pins at the old cost fail. For unrestricted projections even a pair of high leaves can require accounting for separate losing activations on the same source with an incomparable isolated map. The comparison does not control all deeper proof paths or arbitrary positive tree encoders. No all-large-length gain, stronger K3 budget or independent verification."
+}
