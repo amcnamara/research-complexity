@@ -162,7 +162,7 @@ After at most $s$ invocations we reach such a final union. A witness inside (4) 
 
 ## Keeping every invocation inside one larger word
 
-For $`\omega=8\tau`$ the following stronger property will be useful. For any fixed lists violating (1), with probability $`1-o(1)`$ over the same image and permutation there is a word in $`\mathcal X_F`$ contained in
+For $`\omega=A_0\tau`$ with any fixed $`A_0\gt0`$ the following stronger property will be useful. For any fixed lists violating (1), with probability $`1-o(1)`$ over the same image and permutation there is a word in $`\mathcal X_F`$ contained in
 
 ```math
 M=F\cup Y\cup R_*
