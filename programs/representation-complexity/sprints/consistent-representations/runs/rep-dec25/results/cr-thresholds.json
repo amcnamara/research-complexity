@@ -1,0 +1,54 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-thresholds",
+  "question": "For integers m>s>=1, split N signs into m blocks of arbitrary nonnegative lengths r_i summing to N. Each cell is the vector of parities of the negative counts in the blocks. For f=exp(q) with q an arbitrary real polynomial of degree at most two on all N signs including a constant, let f_i denote total weight in cell i. Fix a cell c, any set T of at most 2^s-2 other cells, and t>0. Is sum over x in c of min(f(x),t) minus (sum of f_i over i outside T and c)/(2^s-1-|T|) at most max(1,N-1)^((s-1)/2) times t times the product over i of binom(r_i,floor(r_i/2))? For m equal blocks of n>=1 signs and a target uniform within each occupied cell, cell c of mass rho>2^(-s)+epsilon for whole-word TV tolerance epsilon>0, is the minimum length K of a fixed list at least (2^s rho-1-2^s epsilon)/((2^s-1) 2^m rho (2^(-n) binom(n,floor(n/2)))^m max(1,mn-1)^((s-1)/2))? Each label drawn with prechosen probabilities selects a normalized exponential of a real quadratic on all mn visible signs or a limit thereof, arbitrary fields, strengths, and interactions redesigned per label, no auxiliary sites, observations or free shared randomness. For six blocks, target density product over blocks of (1+X_i/2) relative to fair signs with X_i the sign product in block i, and TV at most 1/100, is K of order n^2 with finite coefficients sufficient for the upper bound?",
+  "family": "CHECK",
+  "test": "Statement-only independent review. Freeze test and prior exposure before broader reading. Receive immutable revision only after freeze. Protect until 10:15:58 UTC or decisive evidence. Structural only.",
+  "verifies": "cr-dyadic",
+  "summary": "Confirm the dyadic parity inequalities and quadratic list order for six half tilts",
+  "outcome": "confirmed",
+  "links": [
+    "uses=rep-dec25/cr-two-marks"
+  ],
+  "subjects": [
+    "quadratic Gibbs mixtures",
+    "parity cells",
+    "additive triples"
+  ],
+  "significance": "Confirmed the arbitrary-block clipped test and the exact finite heavy-cell lower bound. A fixed excess above 2^(-s) plus TV forces order at least n^((m-s+1)/2) at fixed m,s. Six independent half tilts cost Theta(n^2) at TV 1/100, with finite quadratic coefficients sufficient. A common cutoff and a direct six-block plane mixture independently check the two directions.",
+  "prior": "Huczynska, Rakhmonov and Yip v1 Theorem 1.5 supplies the mixed rearrangement. Chayes, Machta and Redner (13) give the doubled energy. Montufar Lemma 4 treats exact mixture inclusion. The earlier majority review covers s=1. Literature priority remains open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-thresholds/review.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-thresholds/proof.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-thresholds/six.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-thresholds/Trim.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-thresholds/check.py",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-thresholds/planes.py"
+  ],
+  "published": "2026-12-26T07:22:39Z",
+  "obligation": "reuse",
+  "premises": "Integers m > s >= 1, disjoint blocks including lengths zero in the capped estimate, positive cap and at most 2^s - 2 other cells ignored. For equal length n >= 1 the target is uniform within occupied parity cells. One prechosen weighted list of normalized visible exponential quadratics or limits, unrestricted cross interactions, no auxiliary sites, observations or free shared randomness. Charge all labels at whole-word TV epsilon.",
+  "gap": "No failed premise in the pinned clipping inequality, finite list bound or six half tilts at TV 1/100. A uniform asymptotic constant requires a uniform excess above the threshold and tolerance. The boundary repair and general profiles with no such cell are outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T07:02:50Z",
+      "test": "Set t=1 and attack the removal of the largest outside cell masses. Test unequal and empty blocks, especially a quadratic concentrating on one signed count hyperplane shared across several blocks, or locking pairs so the parity image is a noncoordinate subspace. Compare the residual charge to the worst T for each size, including s=1 and s=m-1, and check whether mixed interactions survive the inductive conditioning. Independently derive the TV bound by exact overlap accounting with zero-weight labels and limits. For six tilts test s=3 and seek a convex decomposition into uniform affine planes of parity vectors imposed by four count equations. Check the cost of truncating tails and softening the constraints globally with finite strengths.",
+      "exposure": "Continuing CHECK reviewer. I reviewed cr-pairing on two parity tilts including a clipped product bound for quadratic exponentials and the corresponding visible mixture comparison. Earlier assignments cr-late, cr-amplify, cr-timing, cr-segments, cr-counts, cr-joins and cr-observations included repeated program, sprint, report and search exposure. I know of the multiple-heavy-cell question and cannot exclude incidental exposure to newer results. No evidence, state or leads opened for this assignment before freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T07:03:20Z",
+      "revision": "aaabbdc977f00eb62b9914c37165222975d143b7",
+      "files": {
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-dyadic/Dyadic.lean": "5d469a520bf70e8a5048c4348b2137dc0875da190f3a46aa8160e2cb0fcadf07",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-dyadic/boundary.md": "33c03996ee510caf096cfc7ca183733d85a561dcace85c2e046f75aa73081dc4",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-dyadic/dyadic_check.py": "90c24067ec83698fc2069ab488473205b4389819e1bb5adf5ee784b2dd839322",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-dyadic/hierarchy.md": "c60b2bbb9bda4f47b17a81fb33507d18892c7fddb2ff5a4a9b980f85e8a240df",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-dyadic/matched.md": "b7ab41d59ee9f358bfe98786b2c10674f499c0039c24cbc9934dc49bb77190f5",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-dyadic/result.md": "86b8800dc9120daee7aa7368c28d84d715c0318a365d129b2844f2efc591a018",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/results/cr-dyadic.json": "8c0489975e17d8ffd8d6418150fc831cac5df923be0cc21025e262d49e85cd7f"
+      }
+    }
+  }
+}
