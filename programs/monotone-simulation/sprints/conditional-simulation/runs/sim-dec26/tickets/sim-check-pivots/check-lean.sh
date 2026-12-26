@@ -14,7 +14,7 @@ export LEAN_PATH
 cd lean
 compiler="$HOME/.elan/bin/lean"
 "$compiler" --version
-for file in "$tmp/Pivots.lean" "$dir/Hybrid.lean" "$dir/Slices.lean"
+for file in "$tmp/Pivots.lean" "$dir/Hybrid.lean" "$dir/Slices.lean" "$dir/Marking.lean"
 do
     "$compiler" --trust=0 -DwarningAsError=true "$file"
 done
