@@ -1,0 +1,48 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-band-readonce",
+  "question": "For which positive formula guards can one shared NOT always be removed at polynomial cost, including guards with exponential boundary prices on both sides?",
+  "family": "BAND",
+  "test": "Use --obligation reuse. Same total increasing full-cube model and cost s as your distance return. CHAIN's first-hit signed decision list has a linear positive sweep. Your distinct structural test is closure under AND and OR of subguards in a tree, starting with a read-once depth-three AND of disjoint ORs of conjunctions (and dual), then arbitrary read-once positive formulas if possible. State a prediction first. Compare to P and the mixed-list method, look for a sufficient inductive invariant surviving global rather than branchwise monotonicity, or an obstruction to the whole composition rule. Do not assume each partial switch stays increasing. Require unrestricted DAG upper bounds or scope any negative result exactly. Avoid optimizing a fixed mask example or duplicating CHAIN. Polynomial source, exact one NOT, all costs charged. Structural only. No cryptanalysis or solver development. Protect to 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Compose positive guard simulations and prove a linear information lower bound for selected branch wirings",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-sign-tribes",
+    "uses=neg-dec25/neg-sign-pairs",
+    "uses=neg-dec25/neg-share-eliminate",
+    "uses=neg-dec25/neg-band-distance",
+    "uses=neg-dec25/neg-chain-distance",
+    "extends=neg-dec25/neg-band-advice"
+  ],
+  "subjects": [
+    "one-NOT elimination",
+    "monotone circuits",
+    "read-once formulas",
+    "random access codes"
+  ],
+  "significance": "A weighted criterion handles unequal depth-three guards, separates both optimized boundary and first-hit prices, and is necessary even with polynomially many wirings. On fixed square and alternating guards linear sources require linear bits of wiring selection. Check equations (14) through (19), then test internal branch rewrites on the complete alternating tree.",
+  "prior": "Extends SIGN mixed lists and projection transfer and compares with CHAIN first-hit lists and BAND boundary prices. Balancing, probability amplification and classical random access coding are known. Ambainis et al. Theorem 5.2 supplies the coding upper bound. Here marks control adaptive access to both branches. Priority unresolved.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-readonce/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-readonce/compose.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-readonce/rows.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-readonce/lists.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-readonce/trees.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-readonce/balanced.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-readonce/menus.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-readonce/linear.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-readonce/information.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-readonce/Compose.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-readonce/Menu.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-readonce/check.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-readonce/menu_check.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-readonce/checks.md"
+  ],
+  "published": "2026-12-26T09:01:45Z",
+  "obligation": "reuse",
+  "premises": "Total increasing bit on the full cube. Binary AND and OR, exactly one shared NOT on a positive guard, every source and simulation gate charged, unbounded depth and fan-out. Root substitution needs only global monotonicity. The lower bounds restrict online access to positive adaptive calls returning both frozen branches, with free positive processing. Selection is before the input. Fixed pointwise advantage and per-draw call caps for random wirings.",
+  "gap": "Unrestricted polynomial DAG elimination for all read-once guards is open, equivalently for linear sources on the perfect alternating family with all ports essential. Lower bounds on common or selected wirings do not bound source-specific rewrites. The menu witnesses themselves have short positive DAGs. Lean checks semantic steps only. All quantitative claims await independent review."
+}
