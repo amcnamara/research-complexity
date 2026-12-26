@@ -1,0 +1,45 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-copy-matching",
+  "question": "Does the width obstruction for nested transcript comparisons also exclude extracting the sparse matching seed that supplies the native HALF-CLIQUE bound?",
+  "family": "COPY",
+  "test": "Obligation copies. The value-set seed obstruction left a change of residual open. Target the actual three-slot family used in the native selector, at side h up to a small constant times v, and widths O(log N) where N=binom(v,2). Test whether a positive shared DAG with narrow increasing multislices and unrestricted reuse must still be superpolynomial, or identify a construction or an exact failure of the transfer. A projection to an unrelated seed, a formula lower bound or a proof for a single cut does not handle nested reuse. Distinguish this barrier from the true NOT lower bound. Use only structural nonuniform size arguments, no solver development or cryptanalysis. Protect through 14:52:17 UTC or decisive proof or counterexample. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Bound nested comparison recovery of the three-slot matching seed",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-copy",
+    "uses=lower-dec26/lb-synth-tradeoff",
+    "uses=lower-dec26/lb-native",
+    "uses=lower-dec26/lb-residual",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "monotone real circuits",
+    "multislices",
+    "bipartite perfect matching",
+    "negation budgets"
+  ],
+  "significance": "Candidate exponential binary monotone real bound for the concrete sparse matching seed. At width O(log N), shared positive DAGs need superpolynomial size for h growing faster than log² N, and size at least 2^{Ω(v/log N)} at linear side. Adaptive real gates of fixed fan-in with q threshold branches on HALF-CLIQUE require log cost Ω(min(v,N/2^q)).",
+  "prior": "MM Lemmas 3.4–3.6 and Propositions 4.8–4.9, CF matching graph, LS Lemmas 4.6 and 4.8 on a different law. Beimel and Nir report peeling. Here a product moment and dyadic prefix argument give ordered certificates for both matching laws. The signed extension uses the prior selector, Artsemyeu’s vote method and Nunley v1 section 11. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/peeling.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/prefix.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/tables.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/matching.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/signed.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/adaptive.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/verification.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/Peel.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/Walk.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/peel.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-matching/orders.py"
+  ],
+  "published": "2026-12-26T11:38:05Z",
+  "obligation": "copies",
+  "premises": "Fix the concrete CF degree-three blueprint in the three-slot selector before circuits or coins, 3h <= v/8, N = binom(v,2). Use CF graph, entropy and averaging estimates. Positive increasing multislices of span d, unrestricted finite arity, multiplicities, depth and sharing, one charge per gate. Whole-cube exact or input-independent finite mixtures with pointwise success at least 2/3 and caps per draw.",
+  "gap": "Rank order and range permit the adverse weight transcript. No small joint completion or increased ordinary NOT budget follows. Unrestricted arity at logarithmic width remains open between superlogarithmic and squared-logarithmic side. The concrete witness need not equal an opaque existential choice. The ordered proof needs independent review."
+}
