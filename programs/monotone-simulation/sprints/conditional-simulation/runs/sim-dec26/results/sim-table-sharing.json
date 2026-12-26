@@ -1,0 +1,38 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-table-sharing",
+  "question": "When can local tables for a monotone target of hypothetical polynomial ordinary size agree under a single choice of shared wires at one total polynomial cost?",
+  "family": "TABLE",
+  "test": "Compare global and independent relabellings at reused gates. Price guards, consistency, auxiliary outputs and duplication for one exact output. Give a gluing condition or an explicit incompatible instance, distinguishing table cost from minimum function cost. Structural nonuniform size only, no solvers or cryptanalysis. Protect to 13:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Give a shared signed proof test for deleting a suffix of NOTs and separate local width, copies and forced signals",
+  "outcome": "candidate",
+  "links": [
+    "extends=rep-dec25/cr-common-wire",
+    "extends=neg-dec25/neg-synth-iteration",
+    "uses=neg-dec25/neg-band-formula"
+  ],
+  "subjects": [
+    "circuit sharing",
+    "negation complexity"
+  ],
+  "significance": "Even identical physical matrices up to independent labelling can conceal a superpolynomial copy requirement at a common cap. A different threshold example forces superpolynomially many actual reply wires despite cheap positive redesign. Partial Lean and finite checks only.",
+  "prior": "Carme et al. Theorem 2, Glaister and Shallit Theorem 1, Fuhrer and Nowick section 2.1 and Jukna Theorem 2 give residual, diagonal, closed-cover and erasure ingredients. Earlier shared-wire and whole-suffix tests price jointly compatible tables. Priority of the matched copying gaps and signed request criterion is open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-sharing/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-sharing/boundaries.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-sharing/boundaries.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-sharing/Boundary.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-sharing/copies.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-sharing/copies.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-sharing/Projection.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-sharing/blocks.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-sharing/blocks.py"
+  ],
+  "published": "2026-12-26T10:42:24Z",
+  "obligation": "reuse",
+  "premises": "Exact nonuniform increasing single output, full ordinary source size at most n^A. Keep q prefix NOTs with their ancestors, certify retained history, share each pair of a gate and a signed request. L binary pairs of width W cost at most B_pre + q + 2 L W^2 gates. Copy and signal lower bounds assume the stated proof producers and replies.",
+  "gap": "The source hypothesis alone does not supply a proof of polynomially many distinct logarithmic requests at a growing saving on K3 or native HC. Copying bounds need not survive identification of equal signals, and the prescribed reply bounds allow cheap positive redesigns."
+}
