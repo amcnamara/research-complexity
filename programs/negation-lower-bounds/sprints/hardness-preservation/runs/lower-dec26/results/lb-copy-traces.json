@@ -1,0 +1,38 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-copy-traces",
+  "question": "For copies isolate whether the second alternative after (16) in lb-copy-inactive/traces.md at 54a8d86f5713a668c5713cebc46d3730874772d3 can hold simultaneously. Use the actual three-slot matching sequence, a fixed $0\\lt\\delta\\lt1$, $b=\\lfloor\\log_2 h\\rfloor$, $t=\\lfloor\\delta h/b\\rfloor$. On $t$ whole blocks take one positive binary AND and OR DAG of $O_\\delta(h)$ gates with free inputs, constants and fan-out, arbitrary sharing and depth. For every block and every simultaneous setting of the other blocks to accepting inputs, take $Y$ to be the minimal accepting words of the free block. Count distinct proper subsets of $Y$ occurring as the high sets of OR gates with incomparable child high sets on this section. Can that count be at least $2^{\\epsilon b}$ for some fixed $\\epsilon\\gt0$ on every such section at arbitrarily large lengths? Allow all gates to count, without requiring slot correctness. A negative answer would force a section with exponentially many minimal slot vectors in every exact identity. A positive answer would limit this counting method alone. Keep the two implications separate.",
+  "family": "COPY",
+  "test": "Stress other blocks fixed high, at arbitrary minimal choices and at mixtures of these. Compare the single-block rare losses after (17) against one common circuit, counting every physical gate once. Return the first missing condition if the comparison stops. No optimization of constants or claim about an unrestricted identity from a counting control alone.",
+  "verifies": null,
+  "summary": "For $s=O_\\delta(h)$, fixing $o(t)$ minimal words leaves $2^{o(b)}$ varying gates on every remaining one-block section at one common setting. Exactness then forces an exponential local matching cover.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-copy-inactive",
+    "uses=lower-dec26/lb-copy-matching",
+    "uses=lower-dec26/lb-check-matching",
+    "uses=lower-dec26/lb-copy-repeated"
+  ],
+  "subjects": [
+    "monotone circuits"
+  ],
+  "significance": "Rules out simultaneous exponential OR traces even counting unused gates. Homogeneous backgrounds alone admit such a circuit. Under exactness, independent small matching choices across components cannot supply the required slot diversity.",
+  "prior": "Extends the charge after (17) in lb-copy-inactive. Compare Kissin, Theorem 3.1 on unrestricted switching, Dinesh, Otiv and Sarma v2, Proposition 2.2 on low-activity minterms, and Sarma and Uchizawa, Acta Informatica 2026 abstract on gate patterns. The new count uses changed pins for a prescribed list of substitutions. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-traces/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-traces/losses.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-traces/components.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-traces/controls.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-traces/comparison.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-traces/verification.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-traces/Loss.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-traces/Cover.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-traces/checks.py"
+  ],
+  "published": "2026-12-26T23:58:10Z",
+  "obligation": "copies",
+  "premises": "Fixed $0\\lt\\delta\\lt1$, $b=\\lfloor\\log_2 h\\rfloor$, $t=\\lfloor\\delta h/b\\rfloor$ disjoint three-slot matching blocks. One positive binary DAG with free input wires, constants, unrestricted fan-out and depth. Charge the $2s$ gate input positions once along a decreasing chain. All unchosen blocks are high except the one varied over its minimal words. No slot correctness is used for the trace bound.",
+  "gap": "The bound $p\\ge2^{cb-o(b)}$ on minimal slot vectors and the local cover bound additionally assume the full product identity, the earlier trace simulation and the matching lower bound. Sections share a setting but vary one block at a time. Whether the large local covers can coexist with all rejection requirements in one physical graph remains open."
+}
