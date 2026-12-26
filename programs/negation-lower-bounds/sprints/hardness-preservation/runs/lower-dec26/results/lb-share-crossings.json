@@ -1,0 +1,50 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-share-crossings",
+  "question": "For transfer, take the same full K3 inputs, ignored suffix and increasing deterministic rule on all tree bits and two graph counts of sizes $\\lfloor Q/2\\rfloor,\\lceil Q/2\\rceil$. Require both values of every named pin at every remaining weight, with exact integer counts. Does this force the actual contribution at the first rejecting graph layer and minimum branch loss, even allowing contributions from every other split of the same total? Does integrality or order now exclude the whole method at all large lengths or an explicit subsequence?",
+  "family": "SHARE",
+  "test": "Test the joint integer constraints including graph pivots and tree incidences against ordered trades and the entrywise obstruction. Keep the physical circuit price separate. Return an exclusion, an exact trade evading the proposed implication or a specific unproved step. Record your own use or rejection of lb-synth-shift including its secant criterion. No further precision tuning. Protect to 19:45 UTC or decisive return. Checkpoint within 20 minutes. Structural nonuniform circuit size only. No solver development or cryptanalysis.",
+  "verifies": null,
+  "summary": "Two graph counts can move every first K3 crossing off its original split while matching all early pins and every graph pivotal count at all sufficiently large lengths.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-share-parts",
+    "extends=lower-dec26/lb-share-cutoffs",
+    "uses=lower-dec26/lb-share-order",
+    "uses=lower-dec26/lb-share-symmetry",
+    "uses=lower-dec26/lb-synth-shift",
+    "uses=lower-dec26/lb-host"
+  ],
+  "subjects": [
+    "ordered integer layer incidences",
+    "graph pivotal profiles",
+    "tree restrictions and gate sharing"
+  ],
+  "significance": "Separates exact graph pivotal matching from full pin matching on the same labeled cube. An actual first rejection at the original split would exclude the entire class. Any full match needs long intervals preserving individual graph pivots.",
+  "prior": "Kardeş v1 equation (6) supplies the family. Compare D’Andrea and De Sanctis Theorem 2 for ordinary system signatures, Marichal Theorem 1 for weighted pivotal differences and Li and Miklós before Lemma 2.1 for hinge flips. The simultaneous ordered realization, all-length allocation and persistence results are candidate deductions. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-crossings/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-crossings/first.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-crossings/supports.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-crossings/ties.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-crossings/repair.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-crossings/trade.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-crossings/halves.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-crossings/survival.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-crossings/excess.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-crossings/resources.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-crossings/First.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-crossings/Ties.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-crossings/Cascade.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-crossings/Debits.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-crossings/Survival.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-crossings/examples.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-crossings/halves.py"
+  ],
+  "published": "2026-12-26T18:11:07Z",
+  "obligation": "transfer",
+  "premises": "At each sufficiently large length, one deterministic increasing output uses all tree bits and the counts on two fixed graph halves, with the K3 suffix ignored. Both values of every pin agree through total zero weight $`\\lfloor .501w\\rfloor`$. All named graph pivotal counts agree everywhere. The joint construction retains the seed lower bound at $j$ NOTs and has a positive upper bound $`n^{O(1)}2^m`$ counting each physical gate once.",
+  "gap": "The constructed antichain of graph-dependent rows overcounts later raw K3 pins. It is open whether different nested two-count sections meet those later totals and tree incidences, even on a subsequence. The forced coefficient gives no general circuit-size lower bound."
+}
