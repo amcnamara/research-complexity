@@ -1,0 +1,29 @@
+# HOST handback · noncommuting shifts
+
+**Candidate for `extract`. Constant density fails in the full-class model.** On one fixed host of maximum degree $`\Delta`$ on $n$ vertices, write $`D_u`$ for the fraction covered by disjoint whole classes of orders in $`[2^u,C2^u]`$. Use the allowed primitive moves, with bounded congestion. For fixed positive expansion, even allowing different masks on different classes and arbitrary controller-dependent permutations,
+
+```math
+\min_{\lceil\log_2\log_2 n\rceil\le u\le\lfloor\log_2(n/C)\rfloor} D_u
+= O(1/\log_2\log_2\log_2 n).
+```
+
+At any fixed positive target density a failure already occurs with $u$ at most a fixed power of $`\log_2\log_2 n`$. Unoccupied classes can have any size. The same conclusions hold if each copy instead carries a bounded-degree PM or EVEN seed on a constant fraction of its vertices with exact monotone size exponential in the seed order. The proof charges the actual routes, allows reuse across scales and pays for every tag. No active-mask family, placement schedule or circuit distribution needs to be generated uniformly.
+
+## Decision and evidence
+
+* [The one-mask proof](masks.md) counts possible masks using a short list of excluded axes. Expansion forces many used edges for each active axis. The proof allows arbitrary excursions that preserve inactive coordinates.
+* [The per-class proof](walks.md) uses a different count. Expensive cuts force an expanding subgraph of linear order. A short walk on it records enough axes to determine a class of comparable order. This limits the volume available to masks with few active axes. Large masks need many edges changing a comparable number of axes, and the relevant weight intervals can be made disjoint. This replaces the abelian subgroup argument.
+* [The obstruction to the earlier proof](lines.md) starts with the conjugation introduced by transporting a loop. An ordered label repairs that step. The product bound for joining small subgroups fails even after the repair. In a directed cycle of matrix units, two bounded subgroups generate a group of unbounded order with a uniform expansion gap. All coordinate lines of the rectangle still see only bounded subgroups.
+* [The physical realization](seeds.md) gives one bounded-degree bipartite host at each construction length. For any fixed $`d\ge4`$ it realizes $d$ earlier scales and one final scale at full density with genuine hard copies for both predicates. Every tuple of fewer than $d$ axes occurred earlier, yet the final log order exceeds every fixed polynomial in the earlier log orders. The number of these scales is fixed. The family is existential.
+
+## Comparison and remaining gap
+
+The [previous abelian theorem](https://github.com/amcnamara/research-complexity/blob/5c9a04ba3d3905f4db751036f4db1b940d21b918/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-scales/twists.md) remains intact. Its new-triple criterion does not extend. The [all-budget lower bound](https://github.com/amcnamara/research-complexity/blob/5c9a04ba3d3905f4db751036f4db1b940d21b918/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-scales/result.md) and the [all-length PM cover comparison](https://github.com/amcnamara/research-complexity/blob/4787fef243206f16c312f5e781e131e1694ec811/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-host/cover.md) do not change. The new restriction uses independent finite conjunctions at each selected size. An odd path has one live edge bit and preserves both predicates directly. No cover descent for EVEN is invoked.
+
+The standing of `extract` is open. The first missing implication for this approach is that a large expanding copy must admit a description of its size from its physical location and a short list of moves. Here closure under the recorded coordinate replacements supplies that description. Arbitrary overlapping placements can lack this closure. A distinct next test is to drop the controllers and ask for disjoint induced expanders of comparable orders at each size in the same bounded-degree graph. The [large expanding part argument](walks.md#find-a-large-expanding-part) still produces such pieces from hard seeds on disjoint routed supports. The short-walk decoding step has no general proof in that setting. There is no bound here on arbitrary monotone preprocessing or on the residual after fixing an arbitrary first shared NOT. No randomized circuit threshold changes.
+
+## Verification and priority
+
+The [trace bound of Sauer](https://www.sciencedirect.com/science/article/pii/0097316572900192), [restricted expander walk estimate](https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/FEIGE/PRODUCT/paper.pdf#page=7), [property (T) for noncommutative universal lattices](https://arxiv.org/pdf/0809.4095#page=1) and [CF separation theorem](https://github.com/cslib-community/cslib-frontier/blob/377e003c2f0a2316cacab66131eab604dc40ad76/CslibFrontier/Computability/Circuit/Monotone/MatchingExponential/Graph/BlowUp.lean#L102-L122) are prior inputs or comparisons. The applications to full classes and the selector construction are deductions here. Priority is unresolved.
+
+[Masks.lean](Masks.lean), [Bands.lean](Bands.lean) and [Transport.lean](Transport.lean) passed in the pinned Lean 4.38.0-rc2 environment with standard axioms only. They check mask counting, finite charging inequalities, ordered transport and the conditional powered-walk specialization. [Finite controls](controls.py) passed, including all 1,296 two-by-two shift tables on three-symbol permutations and 6,561 routing layouts. The main graph, asymptotic and construction arguments are hand proofs. Replay instructions are in [masks.md](masks.md#formal-coverage) and [seeds.md](seeds.md#checks). Independent review remains outstanding.

@@ -1,0 +1,37 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-host-nonabelian",
+  "question": "Can noncommuting shifts permit one bounded-degree bipartite host to sustain constant density at all dyadic matching scales, or does a depletion argument survive without commutativity?",
+  "family": "HOST",
+  "test": "Use --obligation extract. Start with the full comparable reachability classes in twists.md at 5c9a04ba3 and isolate the first failed implication. Test two small subgroups that together generate a large group. Require expansion of occupied classes, bounded physical degree and congestion, and genuine hard seeds for any claimed transfer. Determine whether the coordinate-line replacement used there can be repaired or give a new placement escaping it. A failed lemma alone leaves simultaneous packing open. Structural only, no solver development or cryptanalysis. Protect through 09:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Rule out constant density across full reachability classes with noncommuting shifts",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-host-scales",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "extract",
+    "host"
+  ],
+  "significance": "Choosing noncommuting shifts cannot remove the loss at all dyadic sizes in this model. A walk and edge count gives minimum density O(1/log log log n) even with adaptive masks. Genuine expanding hard classes can nonetheless miss every fixed tuple test across a finite large jump. No circuit threshold changes.",
+  "prior": "Extends the abelian conclusion at 5c9a04ba3 while refuting its triple implication beyond commutativity. Compare Sauer Theorem 2, Alon et al. Derandomized Graph Products Lemma 1, Kassabov Theorem 9 and CF 377e003c2f0a blowUp_hard. Priority unresolved.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-nonabelian/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-nonabelian/walks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-nonabelian/Bands.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-nonabelian/masks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-nonabelian/Masks.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-nonabelian/lines.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-nonabelian/seeds.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-nonabelian/Transport.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-nonabelian/controls.py"
+  ],
+  "published": "2026-12-26T06:25:33Z",
+  "obligation": "extract",
+  "premises": "One fixed bounded-degree host on tagged controller products with arbitrary fixed permutations, full reachability classes of comparable occupied orders, disjoint per size with allowed physical paths at bounded congestion. Logical expanders or bounded-degree exponentially hard monotone PM or EVEN seeds on a constant fraction of each class. The finite counterexample uses Ershov and Jaikin-Zapirain Theorem 1.1 and the pinned CF blow-up.",
+  "gap": "Without closure under the recorded moves a short physical walk need not specify a class of comparable size. Arbitrary overlapping placements, unrestricted preprocessing and an arbitrary first shared NOT remain open. No all-length claim for the finite counterexample."
+}
