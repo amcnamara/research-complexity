@@ -1,0 +1,42 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-projected-pair",
+  "question": "simulation. Can arbitrary linear recombination that discards coordinates prevent a large separate cost in the exact real pairing? Keep the cr-fixed-contrast model at ratio <=1+2^-32 and K=ceil(log2(n+1)). Each coordinate on side a or b may now be any real linear combination of real and imaginary parts of products of A_p with |p|<=1, respectively sum p=1/2 or -1/2, <=n^(1/4) factors per product. Allow rank loss, mixed complex nodes, arbitrary coefficients and source-specific lists. Demand pointwise a^T b=1. Test whether every such pairing on one legal family with polynomial bond forces a separate scalar summand of (19) to require superpolynomial size on every tree, or give a compression beating that obstruction. Charge explicit outputs and allow full tree redesign. Separate conclusions about a projected pairing from unrestricted squares.",
+  "family": "COINS",
+  "test": "Bounded probe until decisive evidence or 12:05:58 UTC, aiming to return before soft review. At 4e603a4985f1aa52eb56efe98ee18d2c50711bac the affine graph score only excludes specific coordinates. The supervisor's split argument forces a long product by interpolating isolated segments, but needs injectivity to pass its degree to the final coordinates. Test genuine cancellation of leading powers across nodes when the same coefficients must work at every setting of those segments. Include a control on a single graph score. Judge SYNTH's support transfer at f14c46ab766a5420c22ab9a028381ac9866d9081 separately. No reproof of the upper bound. Structural only, no cryptanalysis or solver work.",
+  "verifies": null,
+  "summary": "Force a large separate scalar under projected component-degree pairing and distinguish support powers.",
+  "outcome": "candidate",
+  "links": [
+    "extends=rep-dec25/cr-fixed-contrast",
+    "uses=rep-dec25/cr-cluster-prior",
+    "uses=rep-dec25/cr-scope",
+    "uses=rep-dec25/cr-growing-bond",
+    "uses=rep-dec25/cr-attribution"
+  ],
+  "subjects": [
+    "compatible squares",
+    "linear projection",
+    "symmetric interpolation"
+  ],
+  "significance": "For every projected pairing, one separate scalar needs 2^Omega(log^2 n) edges on every tree. Projection cancels on the graph alone. Using the support cutoff also allows cancellation with the segments present.",
+  "prior": "Loconte, Mengel and Vergari, Section 6, Question 1. Krick, Szántó and Valdettaro, Proposition 2.3 supplies symmetric interpolation. The supervisor split test required injectivity. Weighted elimination and a common test on concatenated tuples here permit arbitrary projections. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-projected-pair/return.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-projected-pair/probe.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-projected-pair/Probe.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-projected-pair/probe.py",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-projected-pair/projection.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-projected-pair/Eliminate.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-projected-pair/eliminate.py",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-projected-pair/support.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-projected-pair/Support.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-projected-pair/support.py"
+  ],
+  "published": "2026-12-26T10:36:03Z",
+  "obligation": "simulation",
+  "premises": "One full binary Boolean family of bond O(sqrt(n)), positive internal tables of ratio at most 1 + 2^-32 including root, K=ceil(log2(n+1)). Arbitrary source-dependent real projections of real and imaginary parts of products of at most floor(n^(1/4)) component-degree powers per product, exponents of modulus at most one summing to 1/2 or -1/2 on the respective sides. Pairing equals one on all words. Charge each separately expanded summand of (19) including self-products and links, allowing any tree.",
+  "gap": "The argument requires separate outputs. Recombining across outputs before compilation and unrestricted compatible squares remain open. This source has cheap direct squares. The support cutoff permits a one-coordinate projection on this same family. Independent review pending."
+}
