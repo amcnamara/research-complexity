@@ -1,0 +1,51 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-table-negative",
+  "question": "Under ordinary polynomial native HC size, can a signed source with short negative proofs on a central jump supply a positive continuation on a growing band at one fixed exponent?",
+  "family": "TABLE",
+  "test": "Compare be4a0946f and the seed method of 2b8bef113, testing the actual negative leaves of one chosen proof per low yes rather than all negative labels. Count simultaneous soundness on all heavier no inputs, including ambiguous positive reads, and seek a sufficient condition or a method obstruction with the first unproved premise. Avoid repeating decomposable counting. Structural nonuniform circuit size only, no solvers or cryptanalysis. Protect to 16:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Transfer short negative proofs at one low native layer and bound their cost under higher rejection",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-table-implicit",
+    "uses=sim-dec26/sim-root-requests",
+    "extends=sim-dec26/sim-native-promises",
+    "uses=sim-dec26/sim-limit-padding",
+    "uses=sim-dec26/sim-native-orbits",
+    "uses=sim-dec26/sim-native-repetitions",
+    "uses=lower-dec26/lb-residual"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "negation width",
+    "circuit sharing"
+  ],
+  "significance": "Separates actual proof costs from total signed support. A single high rejection weight suffices. Sparse matching forces a near-linear request bound at a suitable logarithmic gap, and a separate argument uses the published Harnik-Raz lower bound.",
+  "prior": "TABLE be4a0946f treats enabled proofs with consistency tables. ROOT 2b8bef113 masks actual requests at a pinned seed. Jukna and Lingas 2019 Lemma 3.1 supplies the classical restriction principle. Here absent input locations remain hidden after revealing the positive graph, with reserve edges inside the same charged set. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-negative/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-negative/evidence.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-negative/endpoints.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-negative/eligible.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-negative/slots.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-negative/placement.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-negative/lower.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-negative/pools.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-negative/published.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-negative/overlap.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-negative/capacity.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-negative/Rails.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-negative/Hidden.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-negative/Common.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-negative/circuits.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-negative/layouts.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-negative/controls.py"
+  ],
+  "published": "2026-12-26T12:56:59Z",
+  "obligation": "reuse",
+  "premises": "Exact nonuniform native HALF-CLIQUE, eventual ordinary N^A. At every sufficiently large order, one signed DAG of size N^C, one central start w and one prescribed M-edge set with M>=N^alpha. Some genuine proof on each low yes requests at most M^(1-delta) negatives there, with fixed positive alpha and delta. Require genuine rejection on all no inputs in a growing interval, or just at w+g under (18). One list of hidden placements works for every input. Pay every copy and mask in (20), and the selector of (5). Sparse monotone matching is used only for (9)-(12) and (21).",
+  "gap": "Existence of such a frozen answer after redesign at a small growing width with one ordinary degree is unproved. A supplied full signed answer can require many negative leaves at one dense weight. The sufficient condition is equivalent up to polynomial changes to positive band existence."
+}

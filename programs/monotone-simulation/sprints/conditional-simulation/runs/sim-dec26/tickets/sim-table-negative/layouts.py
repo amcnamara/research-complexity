@@ -1,6 +1,6 @@
 """Check hidden data positions as edges of labelled graphs, independent of the rails."""
 from itertools import combinations, product
-from math import comb
+from math import comb, isqrt
 from random import Random
 
 
@@ -180,3 +180,28 @@ if __name__ == "__main__":
         for r in range(1, V//512+1):
             assert (V//(256*r))**2 * 2**17 * r*r >= N
     print('capacity orders', 20000 - 255)
+    # Ordered edge-pair split and singleton margins in (19).
+    for v in range(2048, 20200):
+        d = v // 4
+        a = v - d
+        assert 2*a*(a-1) >= v*(v-1)
+        assert 5*d >= v-2 and 3*(a-2) >= 2*(v-3)
+        assert 3*((v+1)//2 - v//64 - 2) >= v
+        assert 4*(v//64 + (v+1)//2) <= 3*v
+    print('split and singleton orders', 20200 - 2048)
+    # Check both coincident and disjoint endpoints by direct enumeration.
+    for v in [12, 16, 20]:
+        sample = list(combinations(range(v), v//4))
+        for edge in [(1, 2), (2, 3)]:
+            hit = sum(not set(s).intersection([0, 1]) and
+                      len(set(s).intersection(edge)) == 1 for s in sample)
+            assert 16*hit >= len(sample)
+    # Parameter extremes in (20)-(21), using exact integer square roots.
+    for power in range(40, 150):
+        m = 2**power
+        for g in [m//1024, m//2048, m//1024 - 1]:
+            u = isqrt(g-1)//4096 + 1
+            assert (4096*(u-1))**2 < g <= (4096*u)**2
+            assert 2**28*(3*u)**2 <= 576*g <= m
+            assert 2*(u+g) <= m//256
+    print('overlapping/disjoint edge splits, gap roundings', 6, 330)
