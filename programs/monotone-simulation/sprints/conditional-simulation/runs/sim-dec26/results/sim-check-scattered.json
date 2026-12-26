@@ -1,0 +1,56 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-scattered",
+  "question": "Fix polynomial size bounds. For each sufficiently large t let N=binom(t,2), ell=log₂ N and HC be HALF-CLIQUE on labelled graphs at threshold ceil(t/2). Use a finite input-independent law on single-output circuits of binary AND and OR, unary NOT. Charge every gate, including input inversions, with free constants, sharing, wires and fan-out. Each draw uses at most floor(ell) NOTs. In a fixed topological order the input to each NOT after fixing any prefix of earlier NOT outputs admits an unbounded fan-in positive description of depth at most two. Bound the mean circuit size and the mean total description size over all prefixes including unreachable ones by the fixed polynomials. For w from ceil(N/3) through floor(2N/3), let Y_w be minimum acceptance among weight-w yes graphs and Z_w maximum among weight-w no graphs. Put M=sum_w max(0,Y_w−Z_w). Claim there exist constants c>0 and B and a fixed positive integer 1/β depending only on the size bounds so that for V=floor(t/128), s=floor(V^β/128), n=binom(s,2), if M≥1 then every band of d consecutive weights in [0,n] with 1≤d≤n+1 and (d−1)ell^(3/2)≤cM admits one positive binary AND/OR circuit of size at most n^B exactly answering labelled HC of order s at threshold ceil(s/2) on all graphs of the band. No off-band constraint. One exponent across all starts, widths and sufficiently large t, without further premises.",
+  "family": "CHECK",
+  "test": "Independently decide only the stated implication. Freeze prior exposure and a first adverse test before disclosure. Structural nonuniform size only. No solver development or cryptanalysis.",
+  "verifies": "sim-limit-scattered",
+  "summary": "Confirm the original implication (9)–(10) at 8d3ee12e341647d62f4f35c76e17dc33753bbc5d. For V=floor(t/128), s=floor(V^β/128) and n=binom(s,2), every band of d consecutive weights in [0,n] with (d−1)(log₂ N)^(3/2)≤cM admits one exact positive circuit of size at most n^B. The constants c>0, B and integer 1/β depend only on the size bounds. Independent checks include an extra-bit estimate and exhaustive selected-weight tests.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sim-dec26/sim-limit-raw",
+    "uses=sim-dec26/sim-limit-adaptive",
+    "uses=sim-dec26/sim-limit-shallow",
+    "uses=sim-dec26/sim-limit-advantage"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "layer variation",
+    "positive bands"
+  ],
+  "significance": "One input-independent selection uses all positive gaps despite arbitrary holes and moving baselines. The read bound permits a multiplier depending on the entire auxiliary weight. Removing the good event before averaging incidence preserves the signed correction. A common list and threshold then work across the band.",
+  "prior": "The raw literal correction and the outer join are inputs. Compare Filmus and Mossel v5 Lemmas 8.1–8.2 on unsigned transitions, Chen and Flum v1 Lemmas 4.4–4.5 on clique switching and Kardeş v1 Lemma 5.1 with width in the exponent. Prior related exposure is in the freeze. Priority unresolved.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-scattered/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-scattered/Exchange.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-scattered/stress.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-scattered/check-lean.sh"
+  ],
+  "published": "2026-12-26T15:40:34Z",
+  "obligation": "obstruction",
+  "premises": "At each large t one finite input-independent law of single-output binary AND/OR and unary NOT circuits for labelled HALF-CLIQUE has at most floor(log₂ N) NOTs per draw, including input inversions. Charge all gates with free constants, wiring, sharing and fan-out. Positive depth-two descriptions of NOT inputs at every frozen prefix, even unreachable, use unbounded fan-in. Fix polynomial bounds on mean actual and mean total description costs. N=binom(t,2). Sum the positive parts of worst yes minus worst no acceptance on the central third of weights to get M≥1.",
+  "gap": "The implication alone gives no source law or growing width under an ordinary-size premise. No verdict on the converse or extensions. The restriction codes, probability, graph embedding, anchoring, resource estimates and asymptotics remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T15:20:06Z",
+      "test": "Put useful gaps on isolated alternating weights with negative gaps elsewhere and drifting acceptance baselines, then on a short cluster at the extreme central cutoffs with M barely over one or barely allowing d=2. A common embedding or vote must use the positive parts without allowing the intervening negative gaps or the baseline differences to swamp them. Test the same yes/no labels at different target weights, input-dependent selection, arbitrary holes and the cost of conditioning on a rare useful weight. Recheck the signed read and arbitrary-depth continuation bounds, tiny or uneven margins, truncation, endpoint weights, parities, d=1 and n+1, and a single polynomial degree uniform over laws, orders and starts.",
+      "exposure": "Substantial related exposure through sim-check-pivots in this session. In particular I checked the earlier raw forward implication, crossover and mixtures, and know signed read bounds, anchoring, graph embeddings, switching, truncation and fixed-list sampling. The earlier raw review expressly excluded its scattered-weight extension. I knew of that extension and may have seen statements or hints in the earlier evidence, reports or search results. I have not deliberately verified this precise positive-part sum claim."
+    },
+    "pin": {
+      "at": "2026-12-26T15:20:25Z",
+      "revision": "8d3ee12e341647d62f4f35c76e17dc33753bbc5d",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scattered/Shift.lean": "88bc6f4b11d47b760619e6895c90705b25575a3b999d0b5cae7bc55ac422a30f",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scattered/Variation.lean": "2e28abc8617c4e51b11e0f53e29ce6cb511c4e88a7d130118f07869f5e1f6a98",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scattered/result.md": "26dd9b326fb6ecdcd9b97937b9d80c93725dc35c8ec9827dd29bd834acce4b53",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scattered/shift.py": "b3a3448b592509af2b8c6348b53cf9702dce5ed9e5e25530364b9e7c3d4b76a1",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scattered/transfer.md": "54e6784d602baba8028143cc0904fa5efb1eb885571e110ab4c0c9dcbc4634a6",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scattered/variation.md": "5a46b74a13930a89bb4b6672807c3fa647e17dd6eaa04b9f36d3064d27f0324a",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scattered/variation.py": "2958076d91becd1c2e997ed05e3757f5fc90f5d2eb6e4a12e2ad4891b5765ae4",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-limit-scattered.json": "f781a8b716a53c4490540b6337e705baf143e96655eb5807fd6acc7cdf3b6a6e"
+      }
+    }
+  }
+}
