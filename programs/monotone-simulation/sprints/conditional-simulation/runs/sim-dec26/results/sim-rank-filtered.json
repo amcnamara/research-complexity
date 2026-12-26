@@ -1,0 +1,50 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-rank-filtered",
+  "question": "For reuse, augment the sim-rank-induced profile by the number of edges among common neighbors whose two endpoints both reach a chosen full-degree cutoff. Allow a cutoff per pair and per test, retaining arbitrary graph-monotone pair maps, shared polynomial pool, one increasing rank, raw guards and bounded directional certificates on the full labelled HALF-CLIQUE cube. Is $K=\\Omega(n)$ still necessary for fixed certificate bound $b$? Preserve one labelling against adaptive choices. Distinguish any escape on a particular promise from a full-cube answer and price any added observation. Structural nonuniform size only. No cryptanalysis or solver development.",
+  "family": "RANK",
+  "test": "The degree-filtered count in (13) defeats the published examples and fails on an isolated half-clique. Resolve this new incidence obstruction or establish the strongest surviving case and explain what defeats it. Bounded probe through 19:42:18 UTC or decisive evidence.",
+  "verifies": null,
+  "summary": "On HALF-CLIQUE, even all degree cutoffs on common-neighbor edges force linear directional rank with bounded certificates from a polynomial pool.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-rank-induced",
+    "uses=sim-dec26/sim-rank-exclusive",
+    "uses=sim-dec26/sim-rank-paired",
+    "uses=sim-dec26/sim-synth-laws"
+  ],
+  "subjects": [
+    "common rank",
+    "directional covers",
+    "common neighbors",
+    "degree thresholds"
+  ],
+  "significance": "In (11), $Kb^2=\\Omega(n)$ persists after omissions of whole pairs. A polynomial pool and bounded certificates exclude a growing negation saving by this directional selector even with all filtered counts. Computing on the graph left by a first filter is a distinct next test.",
+  "prior": "Extends sim-rank-induced at fde986beaa. Czabarka et al. Theorem 8 and Barrus and Donovan Theorem 3.3 concern switches with fixed data. Here nested realizations must preserve the filtered incidences across a change of observed rows. Beimel and Weinreb Theorem 3.1 and classical slice simulation supply price comparisons. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/bank.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/local.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/bound.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/price.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/tie.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/cuts.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/checks.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/capacity.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/control.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/graphs.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/observe.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/replay.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/rounds.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/verify.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/Protected.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/Split.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-filtered/Direct.lean"
+  ],
+  "published": "2026-12-26T18:11:55Z",
+  "obligation": "reuse",
+  "premises": "Labelled HALF-CLIQUE on $n=\\binom v2$ native inputs, one increasing rank, raw conjunction guards, at most $b$ true tests per yes including its guard. Tests threshold sums of graph-monotone pair functions of the bit, three degree multisets and every full-degree tail of the induced common edges. One labelling precedes all adaptive choices. Positive tables, certificate terms, exact cuts, guards, ties and selection are priced separately. Ordinary polynomial size is assumed only for the conditional receiver.",
+  "gap": "The lower bound grants free profile maps. Polynomial prices are supplied for the observations and specified combinations, including a test decreasing with a filtered count at fixed old data. General positive cut size has not yielded the required short certificates here. Recomputing degrees after one positive filter defeats the examples but fails on an isolated half-clique. The general reuse claim and independent verification remain open."
+}
