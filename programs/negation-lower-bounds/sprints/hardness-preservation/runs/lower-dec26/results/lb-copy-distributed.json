@@ -1,0 +1,42 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-copy-distributed",
+  "question": "After retaining any half of the logical copies and fixing the other copies high, can one linear positive map still pass every simultaneous cut test on the retained instances, or must some such restriction admit a cheap cut?",
+  "family": "COPY",
+  "test": "Copies obligation. Preserve the whole simultaneous matching identity of lb-copy-linear/result.md at 7a7e8e5d49ffd31b54e1ba1c74800eaf74ac492c as the application. The adverse example in lb-copy-cuts/guards.md at e03b052200df3006938923979b534145cbb62429 concentrates the controlling data on o(t) whole copies. The exact identity must survive pinning every flag in ANY discarded half high. Use floor(δh/(2b)) arbitrary retained copies as in lb-copy-cuts/comparison.md at 4e4a2f6b42367488ee1443b35d454acc5f42b394. Work at the surviving constant density and unchanged h, b, with fresh favorable realizations, permitted sparse exclusions and independent cut bits as in (14)-(15). Test an obstruction or one fixed O(h)-gate map meeting the test on all such restrictions. If the latter fails to implement the full identity, exhibit the first failed physical matching condition. Avoid refining one concentrated example or constants alone. Structural nonuniform circuit size only. No solver development or cryptanalysis. Protect through 19:45 UTC or decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "One linear positive map passes the cut test after any discarded half is fixed high",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-copy-cuts",
+    "uses=lower-dec26/lb-copy-linear",
+    "uses=lower-dec26/lb-copy-rate",
+    "uses=lower-dec26/lb-copy-repeated",
+    "uses=lower-dec26/lb-copy-matching"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "matching projections",
+    "cut certificates"
+  ],
+  "significance": "For $J=\\log_2\\log_2 b$ and $m=\\lfloor hJ^3/\\log_2 b\\rfloor$, either $r_E\\ge m-o(m/J)$ or $e_E\\ge m$ and $q_E\\ge 2^{\\Omega_\\delta(m^2J/h)}$. Gate count alone cannot force a cheap cut even after choosing which half survives.",
+  "prior": "The earlier guarded map kept ordinary controls in $o(t)$ fixed copies. Distributed selection leaves enough sources after arbitrary high pins. Sergeev (2020, Theorem 3) requires simultaneous shifts of all blocks. Here one field selects only one source. The control array uses the elementary disperser count as in Radhakrishnan and Ta-Shma (2000, Appendix C). Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-distributed/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-distributed/pool.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-distributed/layout.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-distributed/tradeoff.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-distributed/pins.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-distributed/comparison.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-distributed/verification.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-distributed/Selection.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-distributed/Columns.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-distributed/checks.py"
+  ],
+  "published": "2026-12-26T17:17:27Z",
+  "obligation": "copies",
+  "premises": "Same three-slot matching sequence at fixed $0\\lt\\delta\\lt1$, $b=\\lfloor\\log_2 h\\rfloor$ and $t=\\lfloor\\delta h/b\\rfloor$. One nonuniform $O_\\delta(h)$-gate binary positive map to $3h$ slots, free constants, wires and fan-out, shared gates paid once. Keep any $\\lfloor\\delta h/(2b)\\rfloor$ copies and fix every discarded flag high. Allow fresh sparse endpoint exclusions, one arbitrary realization per allowed system and any positive redesign of the restricted slot functions. Charge satisfying pins for the actual cut vector and common site sections over all independent replacement bits.",
+  "gap": "Raising one unused endpoint completes a physical perfect matching while the logical product still rejects. The full identity remains open. A second map tolerates arbitrary discarded sites given positive ordinary-control certificates of linear total size. Test arbitrary accepting discarded inputs, including ones requiring sites, or use correctness as inactive sites rise. No K3 or native HC budget change. Independent review is open."
+}
