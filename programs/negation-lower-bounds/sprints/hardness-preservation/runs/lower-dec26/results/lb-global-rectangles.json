@@ -1,0 +1,45 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-global-rectangles",
+  "question": "For the balanced Hall rectangle pair of lb-global-single, can arbitrary jointly polynomial positive graph edge circuits compress the difference between a fixed native yes orbit and a fixed native no orbit to O(h) edges, or do hard transfers still force superlinear growth in h?",
+  "family": "GLOBAL",
+  "test": "Global obligation. Use r=2h−1, all h by h plants and complements of all permutation matrices. At native N=binom(v,2), threshold ceil(v/2), demand every positive image contain a representative of one yes orbit and every negative image lie inside a representative of one no orbit. Allow arbitrary shared positive binary DAGs and redesign. Test h on the scale C log₂ N with C large enough for the desired polynomial test price including the map under the matching premise. Fix the degree before C. Compare the balanced construction at 038ca8bd9 and reports/rectangle-cuts.md at 8cc8a541c0bb510a89a6cb15ddc61f6bbb54e16d. The latter excludes bounded disjunctions, even with growing conjunction widths. Determine whether an unrestricted transfer could supply the N/log N scale, or establish an obstruction covering substantially broader gates. Preserve the joint price, the source hardness requirement, fixed orbit count versus uniform averages and the missing reverse links. Avoid further support rounding or optimizing DNF constants. Structural nonuniform circuit size only. No cryptanalysis or solver development. Protected through 17:35:17 UTC or a decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Prove superlinear edge growth for shared positive Hall transfers",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-global-single",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "Hall rectangles",
+    "single-orbit lists"
+  ],
+  "significance": "Superlinear fixed edge gain excludes reaching the mixed N/log N scale via these transfers, even with different DAGs on different links.",
+  "prior": "The balanced pair at 038ca8bd9 uses direct wires. Rectangle cuts at 8cc8a541c cover bounded disjunctions. Here an entropy argument, a common smaller instance and correlated copies handle arbitrary positive shared circuits. Source pins and literature coverage in result.md. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/patterns.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/slices.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/projection.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/tails.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/channels.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/patterns.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/slices.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/projection.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/tails.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/channels.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/Patterns.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/Projection.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/Tails.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/Channels.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/Counts.lean"
+  ],
+  "published": "2026-12-26T14:10:13Z",
+  "obligation": "global",
+  "premises": "All h-by-h plants and permutation complements on side 2h-1. One positive binary DAG of joint size S for N native HALF-CLIQUE edges, arbitrary sharing and redesign. Fixed yes and no orbits by pointwise containment. Fix polynomial bounds on S, test price and inverse gap before h >= C log2 N with C sufficiently large under the pinned exponential matching bound. Includes the Larsen–Shalev character estimate.",
+  "gap": "The gain is forced for a common map on all promised inputs. Arbitrary hard orbit pairs need not have that map. A full list still needs reverse links with the same intermediate orbits. No NOT budget improvement or independent verification."
+}
