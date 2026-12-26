@@ -1,0 +1,47 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-residual-full",
+  "question": "Can joint polynomial positive preprocessing supply a fixed exact K3 subtree with score constant on all seed losers when every high leaf may read the full source word?",
+  "family": "RESIDUAL",
+  "test": "Residual obligation. At 1167e4436ba37a1a27d7ac304337ff5c72258843 replace all 2B−1 projections by one joint positive binary DAG of n^A gates for fixed A, one fixed B=2^l independent of n. At all large lengths require T(x)=h(x) on the full seed cube, S(x)=S(0) for all h(x)=0. Each physical leaf still uses the specified seed on m supplied positions and its score 1[weight≥s]. Include every fresh word, charge shared gates once, no extra signals or NOTs. The previous omission hypothesis can fail even with binary gates that combine two raw positions. Test whether a high leaf with s constant ones can preserve the seed on all words by such a compression or isolate an obstruction surviving full support. A positive result must meet the actual wrapper accounting. A negative result beyond projections should distinguish a whole class with full support from the unrestricted joint model. No further repairs of common freezing. Structural nonuniform circuit size only. No solver development or cryptanalysis. Protected through 19:09:17 UTC or decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Exclude full-support positive compression classes for fixed K3 subtrees and bound the shared gate count",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-residual-local",
+    "uses=lower-dec26/lb-residual-mixed",
+    "uses=lower-dec26/lb-residual-one",
+    "uses=lower-dec26/lb-residual-dags"
+  ],
+  "subjects": [
+    "K3",
+    "negation elimination",
+    "monotone circuit approximation",
+    "group testing"
+  ],
+  "significance": "Excludes full-support pair compression, mixtures of arbitrary conjunctions and disjunctions with bounded-support bits, and ordered threshold signals even with a sufficiently small constant times c/log n unrestricted positive outputs. A separate count forces at least 3s/2−o(k) joint gates for arbitrary preprocessing. The plane example separates raw slot classification from actual answer cost.",
+  "prior": "Extends the projected subtree obstruction at 1167e4436ba37a1a27d7ac304337ff5c72258843 on the Kardeş v1 seed. Shapley–Shubik pivots, Owen integration, Gauss quadrature, Aldridge v2 Lemma 4, Shraibman v2 Theorem 4 and CKR v2 Lemmas 2.10–2.18. Simultaneous mask tests and ordered replacements address a fixed predicate with alternative leaves. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-full/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-full/gates.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-full/patterns.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-full/groups.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-full/incidence.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-full/embedding.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-full/transfer.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-full/partners.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-full/swap.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-full/boundary.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-full/checks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-full/Pivot.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-full/Order.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-full/audit.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-full/gatecheck.py"
+  ],
+  "published": "2026-12-26T15:58:54Z",
+  "obligation": "residual",
+  "premises": "Fixed K3, every sufficiently large length, exact single-word seed with base score on all losers, all 2B−1 physical words of the fixed tree including fresh leaves. One nonuniform positive binary DAG of at most n^A gates at fixed exponent A. Count each shared gate once. A common minimal winner and maximal loser compare all high answers for the stated classes, with unrestricted low words. The raw gate lower bound permits unrestricted depth and all supplied functions. No extra physical signals or NOT gates.",
+  "gap": "Arbitrary joint polynomial preprocessing can escape the local and ordered slot conditions. No proof that all high answers then admit the required factoring or simultaneous comparison. The necessary joint 3s/2−o(k) gate count is below the allowed polynomial. No unrestricted exclusion, positive wrapper construction, nonlocal recovery bound or improved negation budget. Independent review remains open."
+}
