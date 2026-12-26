@@ -80,7 +80,7 @@ def main():
         for script in (HERE / "adverse.py", HERE / "local.py", pin / "restriction.py"):
             run([sys.executable, "-B", script], cwd=script.parent, check=True)
         for folder, modules, count in (
-            (HERE, ("Greedy", "Local", "Cubes", "Graph"), 10),
+            (HERE, ("Greedy", "Local", "Cubes", "Graph", "Rank"), 12),
             (pin, ("Matching",), 2),
         ):
             with TemporaryDirectory() as build:
