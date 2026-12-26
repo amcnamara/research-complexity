@@ -1,0 +1,46 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-redesign",
+  "question": "For each sufficiently large integer v let N=binom(v,2), and let F_v(x) indicate a clique of size at least ceil(v/2) in the undirected graph with all N independent edge bits x. Fix any schedule of positive integers K(v) bounded by a polynomial in N. Suppose that at all sufficiently large v there is a function R_v on the entire cube into {0,...,K(v)-1} such that the 2K(v)-1 Boolean outputs [2R_v(x)+F_v(x) ≥ i], 1≤i≤2K(v)-1, admit one joint nonuniform positive circuit per v of size at most a fixed polynomial in N. Claim that, at all sufficiently large v with the same K(v), one may instead choose S_v invariant under every permutation of the v vertices, with all cuts [2S_v(x)+F_v(x) ≥ i] exact on the entire cube at one possibly different fixed polynomial joint size. In both cases count distinct binary AND and OR gates once, with arbitrary depth, free constants, wires and fan-out, no NOT gates, unrestricted redesign and no symmetry requirement on the circuit itself.",
+  "family": "CHECK",
+  "test": "Statement-only independent review of the native family implication. Freeze exposure and an independent adverse test before disclosure. Report precise hypotheses and scope. Structural nonuniform size only. No solver development or cryptanalysis. Checkpoint within 20 minutes.",
+  "verifies": "lb-global-redesign",
+  "summary": "Confirm invariant rank redesign at the same capacity for native half-clique",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "HALF-CLIQUE",
+    "invariant ranks",
+    "monotone circuits",
+    "vertex permutations"
+  ],
+  "significance": "Under the stated full-family hypothesis one can restrict to vertex-invariant rank values at identical capacity while preserving joint polynomial size. Independent proof uses a sampled sum, an orbit maximum and exact positive repair of ambiguous comparisons.",
+  "prior": "Berkowitz layer simulation as cited by Karakostas, Kinne and van Melkebeek, Pelillo Theorem 2.1 on association graphs, Hoeffding concentration and Karp clause graphs. The rank may use the input graph itself. Earlier score-only obstructions do not decide this question. Priority remains open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-redesign/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-redesign/Repair.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-redesign/orbits.py"
+  ],
+  "published": "2026-12-26T12:55:40Z",
+  "obligation": "global",
+  "premises": "For all sufficiently large v, ceiling-half clique on every graph in the full N-edge cube, N = binom(v,2). A positive integer capacity K(v) and the joint size of all cuts of twice one rank plus the target have fixed polynomial bounds in N. Count binary AND and OR once with free constants, wires and fan-out, shared nonuniform circuits, arbitrary depth and no NOTs. The same family supplies the larger-order ordinary circuits used internally.",
+  "gap": "The invariant rank has the same capacity bound. The hypothesis at one isolated length alone would leave a larger-order circuit unpaid. No existence of a cheap source rank, symmetry of gates, other application or new lower budget follows. The full proofs are mathematical, with local Lean and finite test coverage.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T12:42:33Z",
+      "test": "Averaging or taking an order statistic over all permutations preserves the output parity but may require factorial size. Test ranks with a rare exceptional labeling and ranks split arbitrarily near a quantile on many distinct orbits. Compare exact invariantization by polynomially many permuted copies with a genuinely redesigned rank. Try to remove ambiguous thresholds by exploiting the shared parity and nested cuts, and count every rank value and all gates. Seek either a uniform gap across every orbit sufficient for one simultaneous approximation on the full cube, or a concrete obstruction to the proposed implication, separating failure of sampling from failure of existence.",
+      "exposure": "I previously reviewed the historical partition, native and large-block bounds, nested width, the all-permutations score-only readout and fault sensitivity, real matching, odd scalar cuts, density and unrestricted multislice arity in this sprint. In particular I know orbit aggregation, rank and transcript arguments, pointwise voting, and the earlier native lower bounds, and have seen related project summaries and literature. I have opened no new proof, history, state or broader search for this assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T12:46:09Z",
+      "revision": "0b321964a0b430080490a05f8013e5ac648bbc9e",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-redesign/Lift.lean": "07a7512a2fab43567fea765006e4a465371366ec9bb7a8994527231751f64544",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-redesign/lift.md": "fb6e6de30e9e36d837ad30bcbfbcedec13ba6a7bd6a30f2f2fc875fdeea44563",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-redesign/lift.py": "a2aa47eb21128315e334c9daa11a7fcb3143a8b9e025bca3cdc083a113e0725f"
+      }
+    }
+  }
+}
