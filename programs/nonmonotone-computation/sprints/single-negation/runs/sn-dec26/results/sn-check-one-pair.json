@@ -1,0 +1,56 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-check-one-pair",
+  "question": "A binary AND/OR circuit with $B$ binary gates and at most one unary NOT computes one increasing bit exactly on all raw inputs. Write the NOT as $\\neg G$, using a dummy zero guard if no NOT is needed. Inputs, constants, wires, fan-out and depth are unrestricted and free. Form the positive output circuit by replacing the NOT output everywhere by one. An unfolded proof chooses one tagged child of each OR and both ordered children of each AND, ending at input bits or one. Zero has no proof. Accept a complete proof when $G$ vanishes on the indicator vector of the raw labels in that proof. At each physical gate or leaf form a Boolean matrix of subproofs versus complete contexts with one hole there. All other occurrences may be filled independently. An entry is one if the filled proof is accepted. Deduplicate rows and columns as sets of one positions. A nonempty row or column is prime if it is not a union of strictly smaller ones of the same kind. Choose rows or columns once per gate for all consumers. The number of distinct primes of the chosen kind must be at most $w$, with $w\\ge1$. Row gates require row children. At an AND using columns with both children using columns, count one miss for each prime parent column whose accepted pairs are not a union of products of prime child columns. Let $N=B+w+1$. Compare the following universal statements over all such sources admitting choices with at most one miss in total. (A) Their answer has positive size bounded by one fixed polynomial in $N$. (B) For every pair of distinct raw input bits each with just one outgoing wire in the entire source, replace both bits by one fresh input. The resulting answer has some exact redesign on the new inputs with at most one NOT and binary size bounded by one fixed polynomial in $N$. Each of the default one-hole matrices of this redesign has its ones covered by at most $2^{g(N)}$ all-one rectangles for a common $g(N)=o(N)$. Allow a new guard, producer, arbitrary reuse and separate covers with arbitrary sides per matrix. Are (A) and (B) equivalent? Neither assertion is assumed.",
+  "family": "CHECK",
+  "test": "Reuse. Check only the universal implication in both directions after freezing prior exposure and method. Separate proof scope, formal coverage and decision implications. Structural only. No cryptanalysis or solver development. Protect until review or decisive handback.",
+  "verifies": "sn-exterior",
+  "summary": "With at most one missed product, polynomial positive size is equivalent to polynomial redesign with subexponential covers after identifying one pair of single-use inputs",
+  "outcome": "confirmed",
+  "links": [
+    "uses=rep-dec25/cr-common-wire",
+    "uses=sn-dec26/sn-check-pairs",
+    "extends=sn-dec26/sn-pairs"
+  ],
+  "subjects": [
+    "single negation",
+    "identifying one raw input pair"
+  ],
+  "significance": "Moving the exterior to one child keeps a single failure even under repeated use. Independent checks verify the product lift and an exponential count for arbitrary replacement covers. A polynomial redesign with the stated rate would suffice for removal on the whole one-miss class.",
+  "prior": "The historical disjoint-pair argument and its CHECK give the restriction and edge-label tests. The earlier one-pair argument used only bare representatives at the miss. Carme et al. Theorem 2 and Green et al. Definition 5.1 supply related residual and derivation-tree principles. Prior review exposure disclosed.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-one-pair/review.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-one-pair/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-one-pair/Products.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-one-pair/products.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-one-pair/cut.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-one-pair/Count.lean"
+  ],
+  "published": "2026-12-26T23:10:22Z",
+  "obligation": "reuse",
+  "premises": "One total increasing bit, $B$ binary gates including the guard and at most one NOT, consistent default prime tables of width $w\\ge1$ with at most one failed product. For $N=B+w+1$, each identified pair has one outgoing wire per member. Allow any exact one-NOT redesign with a common polynomial size bound and at most $2^{g(N)}$ rectangles per new matrix for one $g(N)=o(N)$. The reduction uses one enlarged source of parameter $\\Theta(N^4)$ outside directly cheap cases.",
+  "gap": "Only the equivalence is confirmed. The existence of the specified redesign for every allowed source remains open, as does the positive bound. No claim about unrestricted elimination, separation or priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T18:28:52Z",
+      "test": "Try to break the reverse implication by adjoining a single-use dummy pair to preserve an arbitrary hard answer on identification. A subexponential cover may still be superpolynomial and a redesigned circuit may avoid the old split. Test packing disjoint copies while charging the prime choices and the one bad parent column, including identification that ties different raw labels without a second use. Look for a direct obstruction from disjoint hard restrictions of the new guard. Stress the construction on repeated AND inputs, empty contexts, constant guards, fan-out and arbitrary rectangle sides. Check the need for a uniform little-o rate when the old source is fixed and the number of copies grows, and test whether a polynomial in the padded parameter really yields one polynomial for the original. For the easy direction test the cover of the zero and one functions and gates outside the output cone.",
+      "exposure": "This session previously reviewed sn-check-pairs, sn-check-adjacent, sn-check-signed and sn-check-three. I have seen the program and sprint background, related ticket titles and search hits, the shared wire and paired identification setting, positive cofactor and prefix arguments, packing disjoint copies and restricting a one-NOT guard, and threshold, list and gate counts. I know elementary rectangle covers and union decompositions. I have not read the proof for this assignment. This is a background-exposed review."
+    },
+    "pin": {
+      "at": "2026-12-26T22:41:09Z",
+      "revision": "853d4be6a49018576e1a5166b0de816763069373",
+      "files": {
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-exterior/Columns.lean": "d0f4aaa711dc93568039720929b32c695de666731ab2d00be86c38f8f5137b2a",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-exterior/Exterior.lean": "829824acaa9956e1a9498dad9745f8c3d8f3a541f5ead426eaaf1a3989a5327d",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-exterior/cost.md": "7d13814da2e937c807d5a12c1b6e0371a8d6aa4aa7d62d2d6cf8806820efcbd8",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-exterior/exterior.py": "9c852242d83ed175a76b2e6d9be833306ba4c4d124fa432315c19a4fd2a1cbbd",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-exterior/proof.md": "528f70f961f6f2104e9cb87d7e0d801de6c2dd63e97f7160c66a24a72dc14cc5",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-exterior/result.md": "437901e132dee08ddc10961d52fbb128402a3c628f17aad2035ca0b0d1dab2de",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-exterior/templates.py": "c0a758c4b7bcd8d4bd67857c95b070f737ab9e56bc154f81e1c29fcd63cfc6e5",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/results/sn-exterior.json": "e90e52ce3ef18dd482a380d81c8ff8a83d94e49f54c2dd01b94ded33fec3a362"
+      }
+    }
+  }
+}
