@@ -1,0 +1,48 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-rise",
+  "question": "All logs binary. For each sufficiently large prime m take positive integers k=Θ(√m), c=Θ(k/log m) with k/2−c log m≥γk for a fixed γ>0. Index m input bits by the prime field. Let h(X)=1 exactly when X contains the image of 1,…,k under a polynomial over this field of degree <c and that image has at least k/2 distinct values. Write τ=k/m. For every integer 4≤d≤c/2 let r be any nondecreasing integer function on the whole cube of supports X, with minimum zero and maximum u. Suppose each of the odd cuts [2r(X)+h(X)≥2i+1], 0≤i≤u, is computed exactly on the whole cube by a nonuniform positive circuit of at most 2^d binary AND/OR gates. Each gate costs one, constants, wires and fan-out free, no NOT, arbitrary depth and sharing, no required relation between circuits. Then u≥(1/2) floor(1/(2^17 d τ)), uniformly in d and r for all sufficiently large m.",
+  "family": "CHECK",
+  "test": "Independent review of this size and width claim only. Freeze previous exposure and an adverse test before any source disclosure. Record the exact scope of the verdict and any external assumptions. Structural nonuniform size only.",
+  "verifies": "lb-host-scalar",
+  "summary": "Confirm the scalar width lower bound for the odd cuts of the field image predicate",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "scalar rank width",
+    "odd cuts",
+    "monotone circuits"
+  ],
+  "significance": "The odd cuts alone force u at least half the floor of m/(2^17 d k), uniformly over the stated d and ranks on this fixed seed. One path stays negative through the final step and accumulates rank increases even with separately redesigned cuts.",
+  "prior": "Cavalar, Kumar and Rossman v2 Lemmas 2.3–2.5 give the image tests. Sheshadri v2 Theorem 7 covers weighted hitting. The review also proves the needed parameter range by deleting one point per successful mask. Priority is unresolved.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-rise/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-rise/Shrink.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-rise/paths.py"
+  ],
+  "published": "2026-12-26T12:06:13Z",
+  "obligation": "family",
+  "premises": "For each large prime m the field image predicate with k of order sqrt(m), c of order k/log m and fixed positive margin k/2 - c log2 m at least gamma k. One nondecreasing whole-cube integer rank with minimum zero and maximum u. For every i from zero through u an independently designed exact positive binary AND/OR DAG for [2r+h >= 2i+1], at most 2^d gates, free constants, wires and fan-out, arbitrary sharing and depth, 4 <= d <= c/2.",
+  "gap": "No missing step found in the specified inequality. An application must supply a common monotone rank and these exact cuts at the stated cost. Other results and later evidence are outside this verdict. Lean verifies finite sublemmas only.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T11:55:54Z",
+      "test": "Try to compress the rank by cancelling h inside a weight rank. The odd cuts determine only r+h, and their empty acceptance at rank zero may be avoidable by making many chains skip a level. Independently grow a single negative support by adjoining randomly sampled field images or their small shadows. At a rank-i baseline restrict the ith circuit and test whether its acceptance of almost every good image forces a higher rank on a still-negative extension. Track the consumed density or negative measure over floor(1/(2^17 d tau)) stages, including conditioning on the chosen baseline, d=4, d near c/2, image collisions, rounded thresholds and the endpoint i=u. Try small counterexamples to each local implication.",
+      "exposure": "Earlier CHECKs in this run covered lb-check, lb-check-native, lb-check-large, lb-check-width, lb-check-orbits and lb-check-matching. I know the Harnik–Raz value-set construction and previous nested width proof, rank comparisons, Nunley masks and positive vote arguments. I have seen discussions of rank rises in the matching material. I have not reviewed a proof of this exact rise statement."
+    },
+    "pin": {
+      "at": "2026-12-26T11:56:21Z",
+      "revision": "a403ae5232a097f1a4327bcba91d4dcaafeba519",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/Overlap.lean": "ed10e36fb2716021feaa115123e2a8cc29e7fcd5c5ffad40f438a8d35d1af2a6",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/Rise.lean": "87c15b7caa7c539075614e950f005cbb8df8ec3b0db10183f7d60be3d6753338",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/probes.py": "55d47844b350d4539a08070cd89d449ad52bd68f356e78d3c86f35ec3171522e",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/restriction.md": "b5fbd4e4d5b2efb2d0eef4ab5299d423c5ef950299f31888d9fc7c6943337e55",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/rise.md": "296fe98ef041ab03c7a93e3e614935a639e5401a909819272c7fbdef1b526688",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/rise.py": "accd33875545fffd1fd9f8920fffca8e28a6eeb46d9d6dbb36bd3e79c205ff84"
+      }
+    }
+  }
+}
