@@ -1,0 +1,43 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-sound",
+  "question": "Use one total increasing bit on all raw inputs, exact unrestricted nonuniform DAGs, paid binary AND, OR and unary NOT including input complements, free constants and fan-out. Suppose every size-$s$ source with at most one NOT admits a one-NOT redesign of polynomial size and a polynomial-size positive proof producer on the same inputs. Let $A$ be the redesigned output with the NOT output set to zero, or the output itself for a positive redesign. Choose any one language of complete unfolded producer proofs, with independent uses of shared gates. Require every accepted support to be true and every true input missed by $A$ to enable an accepted proof. At each physical gate the subproof versus one-hole-context matrix of that language has a polynomial-size all-one rectangle cover. All polynomials are fixed in $s$. No prime product requirement and no requirement that accepted supports make the redesigned guard low. Does this universal hypothesis imply polynomial positive size? Establish the implication or give an obstruction to a precise general transfer under these freedoms.",
+  "family": "TRANSFER",
+  "test": "Reuse. Your sn-signed counterexample redirects the test from bounded exposed words to a necessary property of every cheap positive decision. Start at rep-dec25/cr-one-product/lift.md and cr-common-wire/transfer.md, and the historical equivalence in sn-check-pairs. Test what replaces the low-guard step when a crossed proof is true only via the low cofactor. Allow arbitrary guards, support overlap and producers, and charge every gate and cover. A counterexample to a particular splice argument must state exactly what still follows. REDESIGN handles missed products and input pairs separately. Protect through 20:13:46 UTC or decisive handback. Structural research only, no solver development or cryptanalysis.",
+  "verifies": null,
+  "summary": "For a source of size $s$, a linear lift gives a positive extraction or forces the zero cofactor to realize inequality of order $2^{\\Omega(s)}/R$ inside one of $R$ accepting rectangles. Exact witness compilation can cost exponential size.",
+  "outcome": "candidate",
+  "links": [
+    "uses=rep-dec25/cr-common-wire",
+    "extends=rep-dec25/cr-one-product",
+    "extends=sn-dec26/sn-check-pairs",
+    "uses=neg-dec25/neg-check-price",
+    "extends=neg-dec25/neg-chain-proof",
+    "extends=neg-dec25/neg-band-guard"
+  ],
+  "subjects": [
+    "proof-context rectangles",
+    "one-NOT removal"
+  ],
+  "significance": "A linear lift makes a polynomial bound on additional correction ranks equivalent to removal. Polynomial sound coverage alone cannot support exact compilation of an arbitrary supplied language, even just its compulsory OR tags.",
+  "prior": "Extends the tied-bank lift and the reviewed edge-label count to simultaneous high splices. Compare the fixed-guard CHAIN examples, BAND witness, Carme et al. Theorem 2, Alon Lemmas 2.2 and 2.3, and Cioabă and Tait Theorem 2.3. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sound/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sound/wiring.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sound/splice.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sound/Square.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sound/cross.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sound/controls.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sound/tags.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sound/minima.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sound/minima.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sound/scores.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sound/scores.py"
+  ],
+  "published": "2026-12-26T18:03:02Z",
+  "obligation": "reuse",
+  "premises": "Total increasing bit, exact nonuniform binary DAGs, one paid NOT including its guard, arbitrary redesign and support overlap. One sound language covers all misses of $A$. Count producer and redesign gates and every local rectangle. The added rank test is nonzero at $A=0$ and zero at $G=1$ within each rectangle.",
+  "gap": "Ordinary acceptance covers do not pay for these ranks. The exact witness and branch counterexamples permit a cheap final decision. The lower bound against changed guards below each fixed subquadratic cap uses the sparse matching premise. Polynomial removal from the original universal hypothesis remains open."
+}
