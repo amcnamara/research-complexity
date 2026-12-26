@@ -217,6 +217,157 @@ theorem largeClass (x : Color M K) (gs : List Gate) (w : Wires (Source M))
   rw [Nat.mul_comm, Nat.mul_assoc] at h
   omega
 
+-- Every completion reads the same free set. All other inputs are fixed
+-- by whether they are strictly above the chosen rank.
+def value (x : Color M K) (r : Fin K) (T : Finset (Fin M))
+    (z : Fin M → Bool) : Source M → Bool
+  | .inr b => b
+  | .inl i => if x i = r ∧ i ∉ T then z i else decide (r.val < (x i).val)
+
+theorem below (x : Color M K) (r : Fin K) (T : Finset (Fin M))
+    (z : Fin M → Bool) (a : Source M) (h : level x a < r.val + 1) :
+    value x r T z a = false := by
+  cases a with
+  | inr b =>
+    cases b <;> simp [value, level] at *
+    omega
+  | inl i =>
+    simp only [level] at h
+    have ne : x i ≠ r := by omega
+    have nh : ¬ r.val < (x i).val := by omega
+    simp [value, ne, nh]
+
+theorem above (x : Color M K) (r : Fin K) (T : Finset (Fin M))
+    (z : Fin M → Bool) (a : Source M) (h : r.val + 1 < level x a) :
+    value x r T z a = true := by
+  cases a with
+  | inr b => cases b <;> simp [value, level] at *
+  | inl i =>
+    simp only [level] at h
+    have ne : x i ≠ r := by omega
+    have yes : r.val < (x i).val := by omega
+    simp [value, ne, yes]
+
+theorem agree (x : Color M K) (r : Fin K) (T : Finset (Fin M))
+    (z : Fin M → Bool) (ps : List (Source M × Source M))
+    (cover : ∀ i, Mark x ps i → i ∈ T) {a b : Source M}
+    (hit : (a,b) ∈ ps) (eq : level x a = level x b) :
+    value x r T z a = value x r T z b := by
+  rcases a with i | (_ | _) <;> rcases b with j | (_ | _) <;>
+    simp only [level] at eq <;> try rfl
+  · have colors : x i = x j := Fin.ext (Nat.add_right_cancel eq)
+    by_cases same : i = j
+    · rw [same]
+    have ti := cover i ⟨j, Ne.symm same, colors, Or.inl hit⟩
+    have tj := cover j ⟨i, same, colors.symm, Or.inr hit⟩
+    simp [value, ti, tj, colors]
+  all_goals omega
+
+def gate (g : Gate) (a b : Bool) := if g.high then a || b else a && b
+
+theorem oneStep (x : Color M K) (r : Fin K) (T : Finset (Fin M))
+    (z : Fin M → Bool) (g : Gate) (w : Wires (Source M))
+    (eq : level x (w g.a) = level x (w g.b) →
+          value x r T z (w g.a) = value x r T z (w g.b)) :
+    gate g (value x r T z (w g.a)) (value x r T z (w g.b)) =
+    value x r T z (choose x g w) := by
+  rcases Nat.lt_trichotomy (level x (w g.a)) (level x (w g.b)) with lt | tie | gt
+  · have split : level x (w g.a) < r.val+1 ∨ r.val+1 < level x (w g.b) := by omega
+    rcases split with h | h
+    · cases hi : g.high <;>
+        simp [gate, choose, right, hi, lt, Nat.not_lt_of_ge lt.le, below x r T z _ h]
+    · cases hi : g.high <;>
+        simp [gate, choose, right, hi, lt, Nat.not_lt_of_ge lt.le, above x r T z _ h]
+  · cases hi : g.high <;> simp [gate, choose, right, hi, tie, eq tie]
+  · have split : level x (w g.b) < r.val+1 ∨ r.val+1 < level x (w g.a) := by omega
+    rcases split with h | h
+    · cases hi : g.high <;>
+        simp [gate, choose, right, hi, gt, Nat.not_lt_of_ge gt.le, below x r T z _ h]
+    · cases hi : g.high <;>
+        simp [gate, choose, right, hi, gt, Nat.not_lt_of_ge gt.le, above x r T z _ h]
+
+-- Both evaluations return the final wire array, including every gate.
+def eval : List Gate → Wires Bool → Wires Bool
+  | [], w => w
+  | g :: gs, w => eval gs (push (gate g (w g.a) (w g.b)) w)
+
+def winners (x : Color M K) : List Gate → Wires (Source M) → Wires (Source M)
+  | [], w => w
+  | g :: gs, w => winners x gs (push (choose x g w) w)
+
+theorem simulate (x : Color M K) (r : Fin K) (T : Finset (Fin M))
+    (z : Fin M → Bool) (gs : List Gate) (w : Wires (Source M))
+    (cover : ∀ i, Mark x (pairs x gs w) i → i ∈ T) :
+    eval gs (value x r T z ∘ w) = value x r T z ∘ winners x gs w := by
+  induction gs generalizing w with
+  | nil => rfl
+  | cons g gs ih =>
+    let next := push (choose x g w) w
+    have localEq := oneStep x r T z g w
+      (agree x r T z (pairs x (g :: gs) w) cover (by simp [pairs]))
+    have pushEq : push (gate g (value x r T z (w g.a)) (value x r T z (w g.b)))
+        (value x r T z ∘ w) = value x r T z ∘ next := by
+      rw [localEq]
+      funext i
+      cases i <;> rfl
+    have tail : ∀ i, Mark x (pairs x gs next) i → i ∈ T := by
+      intro i hi
+      apply cover
+      obtain ⟨j, ne, same, hit⟩ := hi
+      refine ⟨j, ne, same, ?_⟩
+      rcases hit with h | h
+      · exact Or.inl (List.mem_cons_of_mem _ h)
+      · exact Or.inr (List.mem_cons_of_mem _ h)
+    simp only [eval, winners, Function.comp_apply, pushEq]
+    exact ih next tail
+
+def readBit (F : Finset (Fin M)) (p z : Fin M → Bool) : Source M → Bool
+  | .inl i => if i ∈ F then z i else p i
+  | .inr b => b
+
+/-- All gates, one partial assignment, a source chosen before completion
+and the exact retained count. The initial wires are raw inputs or constants. -/
+theorem simultaneous (hm : 0 < M) (gs : List Gate) (w : Wires (Source M)) :
+    ∃ (F : Finset (Fin M)) (p : Fin M → Bool) (src : Wires (Source M)),
+      M ≤ 2 * palette M gs.length * F.card ∧
+      ∀ z, eval gs (readBit F p z ∘ w) = readBit F p z ∘ src := by
+  obtain ⟨x, light⟩ := lightRecord hm gs w rfl
+  obtain ⟨r, big⟩ := largeClass x gs w light (Nat.pow_pos (by decide))
+  let p := fun i => decide (r.val < (x i).val)
+  refine ⟨free x gs w r, p, winners x gs w, big, ?_⟩
+  intro z
+  have eq : readBit (free x gs w r) p z = value x r (marked x gs w) z := by
+    funext a
+    cases a with
+    | inr b => rfl
+    | inl i => simp [readBit, value, free, p, and_comm]
+  rw [eq]
+  exact simulate x r _ z gs w (fun i h => mem_filter.mpr ⟨mem_univ _, h⟩)
+
+/-- Both inequalities of (1) after clearing positive denominators
+and taking fourth powers. The sample space has K^M points. -/
+theorem fourthPowers (hm : 0 < M) (gs : List Gate) (w : Wires (Source M))
+    (hk : K = palette M gs.length) :
+    (bad K gs w).card ^ 4 * K^M ≤ 2^(8*gs.length) * (K^M)^4 ∧
+    2^(8*gs.length) * 2^M ≤ K^M := by
+  have kp : 0 < K := by rw [hk]; exact Nat.pow_pos (by decide)
+  constructor
+  · calc
+      _ ≤ (2^(2*gs.length)*K^(M-(M+3)/4))^4 * K^M :=
+        Nat.mul_le_mul_right _ (Nat.pow_le_pow_left (badCount kp gs w) 4)
+      _ = 2^(8*gs.length) * K^((M-(M+3)/4)*4+M) := by
+        rw [Nat.mul_pow, ← Nat.pow_mul, ← Nat.pow_mul, Nat.mul_assoc, ← Nat.pow_add,
+          show 2*gs.length*4 = 8*gs.length by omega]
+      _ ≤ _ := by
+        rw [← Nat.pow_mul]
+        exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right kp (by omega))
+  · rw [← Nat.pow_add, hk, palette, ← Nat.pow_mul]
+    apply Nat.pow_le_pow_right (by decide : 0 < 2)
+    apply Nat.le_of_pred_lt
+    apply (Nat.div_lt_iff_lt_mul hm).mp
+    rw [Nat.pred_eq_sub_one]
+    omega
+
 #print axioms replay
 #print axioms partner
 #print axioms columns
@@ -224,5 +375,12 @@ theorem largeClass (x : Color M K) (gs : List Gate) (w : Wires (Source M))
 #print axioms strictBudget
 #print axioms lightRecord
 #print axioms largeClass
+#print axioms below
+#print axioms above
+#print axioms agree
+#print axioms oneStep
+#print axioms simulate
+#print axioms simultaneous
+#print axioms fourthPowers
 
 end SharedRank
