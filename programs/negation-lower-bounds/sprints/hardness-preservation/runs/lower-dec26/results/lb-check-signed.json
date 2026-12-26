@@ -1,0 +1,62 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-signed",
+  "question": "Fix exactly the sequence of simple bipartite degree-at-most-three graphs G_h used for the preceding unrestricted positive multislice verdict, h vertices per shore, fixed before any circuits and coins. On every 3h-bit input, one slot per neighbor in each left row with unused positions ignored and simultaneous flags allowed, F_h is one iff the flagged edges contain a perfect matching. For integers h≥1, q,d≥0 put H=h/(2^q (q+1)^(17/16)). There are absolute ε,c,H₀>0 such that whenever H≥H₀ and d≤εH, any circuit as follows has log₂(s+2)≥cH. Allow a nonuniform shared DAG of arbitrary depth and redesign with one output, counting binary AND and OR, at most q unary NOT gates including on inputs, and arbitrary increasing gates on any finite list of incoming bits, even signed or repeated. Each increasing gate has its own integer a, outputs zero below list weight a and one above weight a+d, with multiplicities counted. Every gate costs one, constants, descriptions, wires and fan-out are free. Require exact correctness on the whole cube with size at most s, or an input-independent finite law with all caps per draw and pointwise success at least two thirds. The claim for both models assumes the preceding exponential positive multislice bound on this same sequence for span at most a sufficiently small constant times the shore size.",
+  "family": "CHECK",
+  "test": "Statement-only review of the two unrestricted-list implications on the specified sequence. Freeze the test and prior exposure before disclosure. Keep separate the antecedent and any further uses. Structural nonuniform circuit size only. No solver development or cryptanalysis. Checkpoint within 20 minutes.",
+  "verifies": "lb-copy-signed",
+  "summary": "Confirm the signed matching bound under the fixed positive premise",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lower-dec26/lb-copy-arity",
+    "uses=lower-dec26/lb-check-arity",
+    "uses=lower-dec26/lb-copy-matching"
+  ],
+  "subjects": [
+    "Fixed matching host",
+    "Circuits with few negations"
+  ],
+  "significance": "On this graph the disjoint restriction leaves a common block of side proportional to H = h/(2^q (q+1)^(17/16)). One positive vote per draw costs at most s. Amplification on that block alone yields log₂(s+2) at least a constant times H for sufficiently large H and d at most a small constant times H.",
+  "prior": "The earlier arity review supplies the positive premise. Earlier induced packing constructs a different host. Compare Sheshadri v2 Theorem 17 on disjunctions, Nunley v1 section 11 on rank cuts and neg-host AndTransfer on conjunctions. The fixed-slot placement and final-block cost are checked here. Priority open. Prior exposure recorded separately.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-signed/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-signed/Progress.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-signed/validate.py"
+  ],
+  "published": "2026-12-26T13:12:06Z",
+  "obligation": "copies",
+  "premises": "Assume exact positive (18) at smaller sides of the designated split graph. All 3h independent slots, simultaneous flags, increasing finite lists of span d with multiplicities, binary AND and OR, unit cost per gate including every NOT, free descriptions, wires, fan-out and constants. At most s gates and q NOTs per draw. Exact or one input-independent finite law with pointwise success at least two thirds.",
+  "gap": "Confirmed (8) and ordinary-list (9) at 6cdd841b892771762b6a9fe07eafe85f7fbde3e1. The deterministic positive theorem is imported. No verdict on weighted gates or other applications. Removing the logarithmic packing loss on this graph would need further evidence. Lean checks trace lemmas, with the graph and probability arguments checked by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T12:57:24Z",
+      "test": "Try to invalidate self-restriction by packing many smaller hosts inside one fixed graph, checking that unused paths and cross-edges cannot change the matching answer. An exponential bound on isolated positive hosts need not supply copies. Check a common block before the coins, both signs of the classification error, correlated rank changes and repeated uses of a NOT. Stress the scale where H grows more slowly than q, so a factor exponential or even polynomial in q or h in the positive circuit cost can exhaust the claimed exponent. Check q=0, integer rounding and the convention that every complement costs a NOT.",
+      "exposure": "I reviewed earlier partition, native, large-block, width, orbit, matching, odd-cut, density, unrestricted arity and invariant redesign claims. I know the concrete matching host and its positive multislice proof, prior signed rank and expected-block arguments including parts of the earlier signed matching notes, and related summaries and literature including Nunley. In the arity review I saw the applications summary and transfer headings, with no verdict there. This is a continuing reviewer, not a previously unexposed reader. I opened no new proof, state or search for this assignment before freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T12:57:47Z",
+      "revision": "6cdd841b892771762b6a9fe07eafe85f7fbde3e1",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/Descending.lean": "ad91d3a77f87305ea6ffbc77bfdb3c098f343a58c1d6f5aa42ad8388c628f901",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/Interval.lean": "42c5b4f9d269af5d9d1f73257b00e54f01751a23ebfa2fb374bd4154267abf59",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/Paths.lean": "4fd43ebf518d1e74b9f36809051cc655276dd0f2104546a445033efe44bbe61d",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/bands.md": "17b782b490861779817f016d91740e751de36e3c159398172d9a5ec7d862c59f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/comparison.md": "8187ee0a2e64ad6a1ad5cbb950681b6c1782110438d3cfeec376144fab5eb52f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/incidence.py": "f2173d883272a4f3687f6e2ebd192f0eedf6ef0c1c022063168cebad7b779951",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/ordered.md": "eaeb764b2f72a64ae95fbd2aaded8beb602af13b1a47d8c0bfc06c7d595a9991",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/projection.md": "3d65fb26e92ae4d2b29909bd82f75a0d04f85a39730a756d319f82451a1cc558",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/readers.py": "c18029bf3871e0cb5d9f97ddc1c73d2f47e38907fb01babdcf7f85827cd0a0da",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/recovery.md": "89cfe9decf60f4b9232943423c65e23d63d321096812300dfca98616b2c86767",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/result.md": "552d616ca9cfa78fafb04fec5bd64eab55b5cd1d648c3b26aee588cdd8f9e644",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/routing.md": "5be606e06baa0e18457d132f179257c25a32657afae22a7e716c7b6b8fc537ad",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/seeds.md": "f23f1223a5574b93dd1317bd936766e5601c92cd8158a5a3331ce4425c3a6ce3",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/segments.py": "546891b3978cce9c508ed8348527db56863b37dd071e56744d36e9a61777f56a",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/signed.md": "f190feaf4da4c2d86b6871d4d32010ebd00017621da06e0fef6c0f695f78715f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/verification.md": "3dd7355b79ceb981d9011757b4aa4537aa15082774948162785075cce8e8d400",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-copy-signed.json": "0351789afd5aaff634a0650a98b8170e1af95ac73fd949f6971973bfc35d26a9"
+      }
+    }
+  }
+}
