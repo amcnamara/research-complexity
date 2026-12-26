@@ -1,0 +1,40 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-residual",
+  "question": "On fixed K3, can two successive arbitrary complemented signals be eliminated while preserving a hard residual with less loss than independent branch restriction?",
+  "family": "RESIDUAL",
+  "test": "Record all surviving independent coordinates, fixed shared bits and size in the original length. Condition the second signal on the first and test both mismatch signs. Supply an iterable inequality beyond the disjoint baseline or an explicit pair defeating the stated scheme. Check an easy increasing control. Structural size only. Protect through 13:52:17 UTC or decisive proof or counterexample. Checkpoint within 20 min.",
+  "verifies": null,
+  "summary": "Bound two-signal correction on K3 and preserve its opening lower bound with local weight comparisons",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-residual-repair",
+    "extends=neg-dec25/neg-residual"
+  ],
+  "subjects": [
+    "negation elimination",
+    "monotone circuits",
+    "K3"
+  ],
+  "significance": "Excludes correction of only the final answer in the stated query model. Preserves the opening K3 lower bound under many adaptive projected comparisons, without improving its integer budget.",
+  "prior": "Kardeş v1 Lemmas 2.1 and 3.1, Cruz TR26-361 Lemma 1, CKR v2 Lemmas 2.10–2.18, Fathi v1 Lemma 7 and Theorems 90 and 104. The paired correction, pinned seed, movement bounds and local clipped gate extension are candidate deductions. Priority and independent review open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual/residual.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual/cuts.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual/seed.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual/movement.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual/combinations.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual/checks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual/replay.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual/clip.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual/Cuts.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual/Score.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual/Clip.lean"
+  ],
+  "published": "2026-12-26T10:42:09Z",
+  "obligation": "residual",
+  "premises": "K3 at ambient n with the fixed CKR seed parameters. Exact full faces, shared binary DAG. The two-signal test grants adaptive positive access to one wrapped response. For the separate larger-basis bound, allow j NOTs and arbitrary increasing gates clipped to weight intervals of span at most L from (7), with at most L/4 controls and bounded raw dependence per coordinate.",
+  "gap": "On unchanged data the universal response method retains at most 2^(j-1)-1 qualifying active blocks. Keeping a full child requires a linear change in some query. The larger-basis bound preserves j only. Arbitrary preprocessing on many previous signals, access to continuation internals and stronger numerical budgets remain open."
+}
