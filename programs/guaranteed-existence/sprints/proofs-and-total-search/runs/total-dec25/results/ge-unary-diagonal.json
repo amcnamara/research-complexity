@@ -1,0 +1,39 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-unary-diagonal",
+  "question": "Given a sparse binary integer proof and a polynomial-mass rational proof of a mixed-width CNF at logarithmic degree d, does a polynomial unary proof always exist at degree 2d+O(1)? Can diagonal regrouping use common variables without listing the rational support, or can the first cheap replacement require strictly more degree?",
+  "family": "UNARY",
+  "test": "Move beyond rectangular conversions at cebe0c235. Test removing the pair gates against the global tree escape. Quantify a diagonal construction or a separation against all replacements in an explicit degree range. Separate existence from construction, support from mass, integer from rational and track input and runtime. Do not assume the private communication cited as Braulov et al. v1 Thm 4.1. Follow RESEARCHER.md. Protect through 09:00:58Z or decisive evidence. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Bound every unary replacement and verify the earlier escape after deleting dedicated pair gates.",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-unary-density",
+    "uses=total-dec25/ge-unary-ratio"
+  ],
+  "subjects": [
+    "Integer Nullstellensatz",
+    "Unary simulation"
+  ],
+  "significance": "The obstruction covers every replacement even after identifying variables and allowing arbitrary degree. For equal-width clauses a bounded allowance gives polynomial conversion and any growing allowance up to the width permits examples matching the upper exponent. Deleting dedicated pair gates alone preserves the earlier escape degree.",
+  "prior": "Göös et al. v3 §2.5(3) and §3. Braulov, Filmus and Smal v1 Theorems 3.4 and 4.1 report the qualitative strictness via Cavalar et al., personal communication, which is not used here. Filmus et al. ITCS 2024 Lemma 5.3, Lee et al. Appendix C (30), Atserias et al. v1 §3–4 and scoped selector estimate 6833bd12d. Priority and overlap unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-diagonal/control.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-diagonal/core.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-diagonal/diagonal.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-diagonal/slack.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-diagonal/Core.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-diagonal/Inversion.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-diagonal/Intervals.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-diagonal/moments.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-diagonal/diagonal.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-diagonal/intervals.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-diagonal/deletion.py"
+  ],
+  "published": "2026-12-26T06:36:58Z",
+  "obligation": "simulation",
+  "premises": "Exact twin-literal violation identities on the same CNF, all refinements, no proof auxiliaries. A width-eight core has a sparse binary integer proof at degree eight and forces exponential integer mass in every degree. With a disjoint selector the same mixed-width formula admits both polynomial binary size and polynomial rational mass at logarithmic degree, yet every unary replacement has superpolynomial mass. For uniform width k and growing allowance s≤k the leading unary exponent is s in the variable count, with binary degree k and rational degree k+s.",
+  "gap": "Independent review is pending. Lean checks 16 supporting lemmas, including finite signed inversion, the port defect given conditional equations, capped averaging and interval boundaries. Applying the laws to every refined violation, the restriction and the resource estimates are hand arguments. Polynomial rational mass allows superpolynomial support. The size comparison is in the CNF and sparse binary witness. No ordinary computational lower bound follows."
+}
