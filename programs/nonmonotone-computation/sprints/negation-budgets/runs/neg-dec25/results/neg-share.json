@@ -1,0 +1,32 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-share",
+  "question": "Can a total one-output selector retain a joint lower bound for shared NOT gates without a promise on the selector?",
+  "family": "SHARE",
+  "test": "reuse. Compare a vector circuit with the selector fixed at each index. Identify the NOTs genuinely reusable across restrictions and price the others. Test forest parity and Fathi Corollary 74 for rounding. State the applicable model and a converse or explicit failure. Structural only. No solver development or cryptanalysis. Protect through 08:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Determine the sharp worst-case NOT cost of recovering simultaneous outputs from a total selector",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "shared inversions",
+    "threshold decomposition",
+    "bottleneck matching"
+  ],
+  "significance": "For one total monotone bottleneck matching vector, every polynomial-size positive scalar query has an O(log log N)-NOT implementation while the vector needs log N minus O(log log N) NOTs at polynomial size. A different total row-mask query retains the exact forest budget. Lean checks commutation and its universal converse. Gate costs and interval proofs are hand arguments with finite replay.",
+  "prior": "Jukna Lemma 2.2 eliminates NOTs on private copies. Fathi v1 Lemma 7, Theorem 9, Proposition 11 and Corollary 74 give transcript cuts, quota addition, sharing and a rounding control. The archive treats promised matching and forest parity. Here every low-negation scalar query on the same nested rows is bounded. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share/proof.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share/checks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share/Query.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share/replay.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share/forest.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share/forest.py"
+  ],
+  "published": "2026-12-26T04:43:24Z",
+  "obligation": "reuse",
+  "premises": "Exact total Boolean DAGs, binary AND and OR, every NOT charged, arbitrary sharing. For t fixed addresses of a k-NOT selector, recovery costs at most ceil(log2(1+t(2^k-1))) NOTs with polynomial size overhead, tight by guarded parity. Distinct restricted rank cuts suffice. The monotone example uses Cavalar et al. Theorem 1. The row-mask lower bound requires a common named matching across masks.",
+  "gap": "Totality alone cannot transfer a joint bound without loss. A successful transfer needs extra structure, such as the coherent witness and descending masks in forest.md. This does not settle pure binary reading of the forest matcher or the class threshold. Seek independent review of the ordered-row obstruction and the bounded decoder argument."
+}
