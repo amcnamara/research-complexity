@@ -1,0 +1,48 @@
+# Two independent parity tilts require a linear list
+
+DEPEND · `cr-two-marks` · `reuse` · 26 December 2026 UTC. Candidate hand proof. Independent review and literature priority remain open.
+
+## Decision
+
+**The orders multiply.** Let $A$ be uniform on two blocks of $n$ signs each. Let $X$ and $Y$ be their respective parities. For $`P=A(1+X/2)(1+Y/2)`$ and whole-word TV at most $`1/100`$, [the unrestricted proof (10)–(15)](product.md) at `6c8cbb8285bd7143e23ab6545c28192e712507d1` gives
+
+```math
+ \frac{7}{150}\left(\frac{2^n}{\binom n{\lfloor n/2\rfloor}}\right)^2
+ \le K_n\le (40\sqrt n+1)^2.
+```
+
+Thus $`K_n=\Theta(n)`$. Fixed addresses cost $`\log_2 n+O(1)`$ bits. Optimizing [Shannon entropy separately](entropy.md) gives $`0.48\log_2 n+O(1)`$ bits. The entropy construction may use more labels than the list-size construction.
+
+One hidden label drawn from a prechosen list selects a normalized quadratic Gibbs law on all visible signs. Every component gets arbitrary real fields and pair strengths and may use a different complete graph, including **all cross interactions**. No other sites, shared randomness or sampled side information are given. The conclusion holds with or without limits of components. Computation, precision, normalization, private randomness and learning are outside this structural price.
+
+## What forces the multiplication
+
+The cell $C$ where both parities are positive has target mass $`9/16`$. For any unnormalized exponential of a quadratic $f$ on these spins and any positive cap $t$, the mass in $C$ after capping each word at $t$ can exceed the **full uncapped mass outside** by at most $`t\binom n{\lfloor n/2\rfloor}^2`$. The coefficient is attained in the limit on two central count slices. The cap is the target word mass there when applying the bound to the actual weighted summands. Every list must cover at least $`9/16-1/100`$ inside the cell and can spend at most $`7/16+1/100`$ outside it. This leaves a fixed gap.
+
+The proof works with any number of disjoint parity blocks. Remove just enough of the largest atoms to leave no cell holding more than half the mass. The cap inequality measures how many atoms this takes, allowing fractional removal. A product of two weights on disjoint parts can exceed half in a combined parity cell only through the product of their removed parts. To obtain such a product for a **single dense component**, pair two words and fix where they disagree. Cross terms between the two sides of that cut cancel in the sum of scores. Counting ordered pairs of central subsets gives exactly the sum of the products of the two smaller bounds. Even the empty and full cuts fit by taking a supremum. The auxiliary pair is used only in the proof.
+
+This extends the [single-tilt distinction](../cr-reuse/forest.md) at `b0f7337e9629223424ad051c0fd9e5ed9b0be214`. A tilt by the product $`XY`$ alone costs order $`\sqrt n`$ in this regime. I previously worked on that ticket and on [cyclic references](../cr-cycles/result.md) at `b8dd846e6e2e3b3f035eb2e252d1dcf122315f15`. The latter also tests just one parity. Here the reference is fair and the target tilts separately. The frozen prediction for this ticket was linear cost.
+
+## Countertests and limitations
+
+* [Rotated counts](counts.md) cannot save labels even with independent axes per component. [Indefinite count quadratics](indefinite.md) and [component-dependent missing cross terms](rectangles.md) also have direct proofs. The general theorem does not require any of those hypotheses.
+* The [parity-cell control](cells.md) locates the distance to mixtures of uniform single-parity restrictions at $`1/16`$. For fixed TV strictly between $`1/16`$ and $`1/4`$, the unrestricted order drops to $`\sqrt n`$. The proofs leave the endpoint $`1/16`$ open. A dense count equality defeats the common ordering approach despite tiny joint imbalance.
+* [Capped profiles (6)–(9)](profiles.md) give a separate criterion and a way to turn a limiting deficit into a list at the exact error. The new theorem rules out the sublinear side. Indeed for $`t=h4^{-n}`$, (11) gives $`2b_{++}(q,h)\le1+b_n^2 h`$ with $`b_n=2^{-n}\binom n{\lfloor n/2\rfloor}`$. Thus $`D_n(h)\ge1/16-b_n^2 h/2`$.
+* [Dense threshold search](search.py) tested 40,160 integer scores including controls at lengths three through six. No score beat the central pair of count slices at its best cutoff. This is finite evidence only. The proof controls exponential weights and leaves the stronger proposed threshold discrepancy undecided.
+* The general bound is useful when a cell has mass above half by more than the TV budget. Three separate tilts of the same amplitude put only $`27/64`$ in their largest cell. For such a target the first missing step is a test that charges concentration on several cells together. The general `reuse` obligation remains open.
+
+## Verification and replay
+
+Run `python3 -B -W error product_check.py` in this directory. [The exact check](product_check.py) at `853f3603ad9a44d283d47c552e9db7bc96f60d50` uses only the standard library. It checks 65 laws including dense mixed signs, ties, empty and unequal blocks. All 840 cuts, 3,054 cell and cap comparisons at breakpoints, and 1,902 fractional product entries passed. The script also checks (14) through length 150, six full list tests and the cell and entropy allocations. These finite cases are separate from the proof. The exploratory `search.py` additionally uses NumPy. Replay used Python 3.14.0 for the exact test and NumPy 2.2.6 in the research environment for the search.
+
+[Product.lean](Product.lean) at `df4df2948be8e3da92dc80d242db77afa661c38e` checks the finite removal lemma for a heavy cell, the pointwise and summed product inequality from balanced sections, the central binomial identity at every length and the algebraic closing step. [TwoMarks.lean](TwoMarks.lean) checks the earlier product of two fixed majorants. In the Mathlib project run `lake env lean --trust=0 -DwarningAsError=true /absolute/path/to/Product.lean` and repeat with `TwoMarks.lean`. Lean 4.19.0, Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`. The eight printed declarations use only `propext`, `Classical.choice` and `Quot.sound`. The sector bookkeeping, pairing and factorization, assembly of the supremum induction, application to TV and entropy, and the other controls are hand proofs. There is no end-to-end formal or independent verification here.
+
+## Comparison and next decision
+
+The closest internal arguments are [the agreement split](../../../../../../../../metrics/information-dec20/i20-mix-positive.md#two-independent-copies-and-their-agreement-mask) at `5fc541532cb50f44fc8da04dab026bef7dd4bf18` and [the affinity proof for even triples](../../../../../../../../metrics/information-dec20b/j20-depend-parity-rate.md) at `a55a8104554b9f43a13550675f6e2c5b632d96fb`, [checked separately](../../../../../../../../metrics/information-dec20b/j20-check-parity-rate.md) at `ceda5fc9feb0ce146669319a2ed5b3937311fe2a`. The latter already pairs words and absorbs a repeated term in a supremum recurrence. A direct replacement of its affinity bound by the central product fails here. Even the fair law has $`(\sum_{x\in C}\sqrt{A(x)})^2=4^n/16`$, larger than $`B_n^2`$ by a diverging factor. The capped excess in (11) handles this obstruction. The [noisy triple rate](../../../../../../../../metrics/information-dec20b/j20-depend-parity-interior.md) at `80bd3a254ccd327bf06161baedb8d7ba66ee329a` concerns many fixed-size blocks and a per-block rate. Here the number of blocks is two and the required price is polynomial in their growing length.
+
+[Chayes, Machta and Redner, equation (13)](https://arxiv.org/pdf/cond-mat/9806312#page=7) write the duplicated Ising energy with fields. [Houdayer, section 2.1](https://arxiv.org/pdf/cond-mat/0101116v3#page=2) uses cancellation in replica cluster moves. This algebra is established. [Montúfar, Lemma 4](https://arxiv.org/pdf/1008.0204v4#page=6) treats coverage by exponential families. [Aspnes, Beigel, Furst and Rudich, Theorem 3.1](https://www.cs.yale.edu/homes/aspnes/papers/stoc91voting.pdf) provides the single-parity threshold estimate used in the entropy comparison and controls. Neither external threshold estimates nor a mixing-time premise enter the main lower bound. Its consequence is a direct product in list order for this particular positive target even if every quadratic is redesigned jointly.
+
+Searched the program index, historical records, semantic matches, scholarly graph and public sources under joint parity thresholds, mixtures of exponential families, Ising duplication, agreement and disagreement, and quadratic concentration. Several semantic indexes had stale vectors. Offline coverage includes S2AG CS 2026-11-10, arXiv metadata through 2026-12-25 and Crossref-to-arXiv 2026-07. Incoming and outgoing lookups used both preprint and journal identifiers for [Chayes et al.](https://doi.org/10.1023/B:JOSS.0000026726.43558.80) and [Houdayer](https://doi.org/10.1007/PL00011151). Neither had local S2AG coverage. Seven citing records appeared for Montúfar in the December 23 OpenAlex snapshot. The local lookup for [the ABFR journal edition](https://doi.org/10.1007/BF01215346) was incomplete. Coverage of older and revised editions and priority remain unresolved.
+
+**Recommendation.** Independently check (11)–(15), concentrating on the negative terms discarded in (13), fractional atom costs in (12), and the two exceptional cuts. A distinct next test would be three growing blocks at the same positive error, where a single heavy cell no longer supplies the margin. No other ticket or program decision is made here.
