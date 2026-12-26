@@ -1,5 +1,79 @@
 [
   {
+    "id": "ordering-principle",
+    "featured": true,
+    "field": "Proof complexity",
+    "title": "The sharp cost of proving the ordering principle",
+    "result": "For an exact ordering proof on n competitors, the least total coefficient mass M satisfies log₂ M = ½(log₂ n)² + O(log n log log n). An integer construction matches the leading term even against arbitrary real coefficients.",
+    "importance": "Every tournament has a winner or a directed triangle. Certifying that fact by one signed identity costs more than any polynomial but much less than the previous exponential upper bound. This addresses both parts of Potechin and Zhang’s Question 2.",
+    "scope": "One Boolean comparison per unordered pair, with arbitrary literal refinements and no auxiliary variables. The lower bound allows any degree. The degree-n upper bound uses signed integers. The asymptotic concerns absolute mass, leaving minimum support as a separate problem.",
+    "review": "Separate internal reviews reconstructed the balanced integer recursion and the unrestricted real lower bound. The comparison of cost conventions verifies equality of the minima. Selected lemmas and small cases have additional checks.",
+    "priority": "Potechin and Zhang defined the coefficient charge and gave the earlier upper bound. Their long version and Zhang’s thesis include the winnerless restriction and small cases. The matching asymptotic is the claim to compare externally.",
+    "next": "Seek an external check of the rank insertion argument and the correspondence between literal expansions and the published proof model.",
+    "question": ["Potechin and Zhang · Question 2", "https://drops.dagstuhl.de/storage/00lipics/lipics-vol297-icalp2024/LIPIcs.ICALP.2024.117/LIPIcs.ICALP.2024.117.pdf#page=13"],
+    "ticket": "total-dec25/ge-check-thirteen",
+    "paper": "preprints/OrderingPrinciple.pdf",
+    "files": {
+      "Attribution review": "research/dashboard.attribution.md",
+      "Signed construction": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal/proof.md",
+      "Upper bound review": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-two/review.md",
+      "Insertion argument": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/insertion.md",
+      "Mass lower bound": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/mass.md",
+      "Lower bound review": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-thirteen/review.md",
+      "Cost conventions": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-ordering/decision.md",
+      "Integer construction checks": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal/verify.py",
+      "Rank checks": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-thirteen/ranks.py",
+      "Insertion lemmas": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-thirteen/Placement.lean"
+    }
+  },
+  {
+    "id": "approximate-certificates",
+    "featured": true,
+    "field": "Proof complexity",
+    "title": "When approximate proofs remain superpolynomially expensive",
+    "result": "Even on winnerless tournaments, any fixed worst-case error below one forces both the number of terms and the total absolute coefficient mass above every polynomial. Under uniform random comparisons, mass eight suffices for vanishing average error.",
+    "importance": "A small circuit can find a violation. Approximating the constant one by a fixed signed list of violations is much harder. A signed test with norm arbitrarily close to one survives uniform error and controls support independently of mass.",
+    "scope": "Each term fixes a winning star or a directed triangle and any additional comparisons. The coefficients may be arbitrary reals. No auxiliary variables. The onset depends on the polynomial and tolerance. The result gives no matching quantitative rate for growing degrees.",
+    "review": "The independent review checked the exact local cancellations, the norm of the signed measure and the random restriction. It confirmed the support and mass conclusions separately.",
+    "priority": "The ordering witnesses and winnerless restriction come from Potechin and Zhang. Göös and coauthors already use uniform error in approximate Nullstellensatz. The new comparison concerns both prices on this domain.",
+    "next": "Check extensions to graph orientations and access to auxiliary outputs separately. Neither is required for this theorem.",
+    "ticket": "neg-dec25/neg-check-approx",
+    "paper": "preprints/ApproximateCertificates.pdf",
+    "files": {
+      "Attribution review": "research/dashboard.attribution.md",
+      "Worst-case and average error": "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/result.md",
+      "Moment correction": "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/repair.md",
+      "Independent review": "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-approx/review.md",
+      "Finite tests": "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-approx/check.py",
+      "Error estimates": "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-approx/Loss.lean"
+    }
+  },
+  {
+    "id": "born-channel-dichotomy",
+    "featured": true,
+    "field": "Tensor networks",
+    "title": "Exactly when observation noise permits efficient Born representations",
+    "result": "At fixed whole-word error, a memoryless readout guarantees polylogarithmic scalar Born width for every stationary finite-dimensional quantum source exactly when every input permits the same outputs.",
+    "importance": "With common row support a single real train in time order suffices. Otherwise one stationary source forces nearly exponentially many terms at polylogarithmic width, even if each complex amplitude chooses its own tree and leaf order.",
+    "scope": "A finite channel acts independently at each observed site. Error is total variation on the entire word at a fixed tolerance strictly between zero and one. Each term has one scalar output and no local discarded indices. The guarantee concerns width, with no algorithmic or general quantum computing claim.",
+    "review": "The internal review confirmed the upper construction and the converse with exponent eight, including separate trees per term. The lower proof invokes the earlier finite rotation test and a tree amplification bound.",
+    "priority": "The support test appears in zero-undetected-error communication. The claim here is the equivalence for scalar Born approximation. Exact hidden-state realization and fixed-width scalar lower bounds appear in separate manuscripts.",
+    "next": "Check the analytic rotation input and its transfer to physical leaves externally. Preserve the fixed-channel assumption in comparisons.",
+    "ticket": "rep-dec25/cr-observations",
+    "paper": "preprints/BornChannelDichotomy.pdf",
+    "files": {
+      "Attribution review": "research/dashboard.attribution.md",
+      "Channel theorem": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-support/proof.md",
+      "Independent review": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-observations/review.md",
+      "Common support": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-observations/upper.md",
+      "Missing outputs": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-observations/lower.md",
+      "Finite rotation test": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-segments/rotation.md",
+      "Tree amplification": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-width/amplification.md",
+      "Readout checks": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-support/channels.py",
+      "Support lemmas": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-support/Support.lean"
+    }
+  },
+  {
     "id": "born-machines",
     "featured": true,
     "field": "Tensor networks",
@@ -92,6 +166,94 @@
       "Prior art": "metrics/information-dec20b/j20-timing-entropy-status.md",
       "Finite checks": "metrics/information-dec20b/j20-check-private-entropy.py",
       "Lean lemmas": "metrics/information-dec20b/j20-check-private-entropy.lean"
+    }
+  },
+  {
+    "id": "negation-hierarchy",
+    "field": "Circuit complexity",
+    "title": "The computational price of removing negations",
+    "result": "Under a sparse matching premise, one increasing language in P has linear-size uniform circuits using 2p NOT gates. With only p = ⌊log₂ log₂ N⌋, optimal size grows as N raised to Θ(log N / log log N), even with randomization.",
+    "importance": "The same language and every sufficiently large input length work against unrestricted circuit redesign. Every input bit is essential. The source generator needs no table of hard graphs.",
+    "scope": "The explicit family needs a finite description of the sparse separation. Randomized targets must succeed with probability at least two thirds on every input and pay the caps on every draw. A fixed deletion has a separate polynomial price on a subsequence. The general one-NOT question remains open.",
+    "review": "The uniform construction, fixed-loss comparison and Hall separator received separate internal reviews. The Hall theorem is unconditional on the complete board. Its promise alone does not provide the sparse premise.",
+    "priority": "Credit Kardeş for the interval simulation, Cruz for disjoint-copy extraction, Fathi for transcript and grouping arguments, and the Cslib Frontier development for the graph ingredients. Artsemyeu’s HALF-CLIQUE transfer has a different target.",
+    "next": "Reconcile the provisional manuscript with the final lower-bound and simulation reports. Recheck attribution and the finite graph assumptions before freezing the statement.",
+    "ticket": "neg-dec25/neg-check-uniform",
+    "paper": "preprints/NegationHierarchy.pdf",
+    "draft": "provisional",
+    "files": {
+      "Circuit literature": "metrics/2026-12-25-circuits/README.md",
+      "Uniform construction": "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/result.md",
+      "Graph generator": "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/host.md",
+      "Every-length review": "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-uniform/review.md",
+      "Fixed-loss comparison": "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-price/review.md",
+      "Hall separator": "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-hall/review.md",
+      "Uniformity checks": "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-uniform/controls.py",
+      "Size accounting": "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-uniform/Charge.lean"
+    }
+  },
+  {
+    "id": "algebraic-proof-mass",
+    "field": "Algebraic proof complexity",
+    "title": "Exponential proof costs from changing coefficient representations",
+    "result": "A degree-eight integer proof has polynomial binary length, yet every exact real proof on the same N variables needs total coefficient mass 2 raised to Θ(√(N/log N)), with unrestricted degree and support.",
+    "importance": "Large weights might disappear in a redesigned proof. Here a single signed test bounds every refinement of every clause violation, even when the proof can use all internal routing wires.",
+    "scope": "The explicit formulas have width eight and at most 320 occurrences per variable. The cost is the sum of absolute coefficients of literal refinements. The small binary proof itself has polynomial support. Tighter occurrence and simultaneous proof-system comparisons are separate results.",
+    "review": "An independent internal reconstruction checked the variable count, binary proof and unrestricted real lower bound. It includes permutation-dependent observations and interpolation off the integer slices.",
+    "priority": "Braulov, Filmus and Smal credit the qualitative separation to Cavalar, Göös, Riazanov, Sofronova and Sokolov by personal communication. The earlier proof was unavailable for quantitative comparison.",
+    "next": "Compare the joint width, occurrence, variable count and real-mass guarantees with the earlier construction before claiming any quantitative improvement.",
+    "ticket": "total-dec25/ge-check-seventeen",
+    "paper": "preprints/AlgebraicProofMass.pdf",
+    "draft": "attribution",
+    "files": {
+      "Earlier attribution": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-attribution/decision.md",
+      "Construction and costs": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-sparse-cost/result.md",
+      "Slice estimates": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-sparse-cost/slice.md",
+      "Independent review": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-seventeen/review.md",
+      "Separate regular family": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-sixteen/review.md",
+      "Harmonic checks": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-seventeen/harmonic.py",
+      "Observation lemmas": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-seventeen/Observation.lean"
+    }
+  },
+  {
+    "id": "total-search-communication",
+    "field": "Communication complexity",
+    "title": "An exponential separation in total-search communication complexity",
+    "result": "One explicit relation with b input bits per party has exact directed PPAD communication cost Θ(b), while PPA and SoML each cost Θ(log b).",
+    "importance": "The same problem admits a polynomial signed rectangle list over the integers and polynomial labelled rank-one partitions over every field. Even allowing real weights, the total maximum-entry mass is exponential.",
+    "scope": "These are communication costs for the specified reductions and naming rules. Each nonzero matrix term must support one valid answer throughout. The result does not separate the corresponding computational classes.",
+    "review": "The internal review reconstructed the uniform one-group relation, its label convention, both graph reductions, the directed lower bound and the rank-one comparison.",
+    "priority": "Published directed-protocol and lifting results use related partitions. A dedicated comparison must check the precise input length, protocol model and validity rule for each label.",
+    "next": "Obtain a second proof review and compare the exact communication conventions with the closest lifting theorems.",
+    "ticket": "total-dec25/ge-check-eleven",
+    "files": {
+      "Relation": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-allfields/balances.md",
+      "Encoding": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-sparse/compression.md",
+      "Communication costs": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-sparse/costs.md",
+      "Independent review": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-eleven/review.md",
+      "Finite checks": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-eleven/weights.py",
+      "Walsh identities": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-eleven/Walsh.lean"
+    }
+  },
+  {
+    "id": "collective-geometry",
+    "field": "Probability and statistical mechanics",
+    "title": "How collective geometry determines mixture complexity",
+    "result": "For three equally sized blocks, the distance to mixtures of uniform affine laws determines the exponent of the required pairwise mixture size. At 1% error, four equally likely parity patterns can cost order √n or order n depending on their arrangement.",
+    "importance": "The target is uniform within cells of the three parity bits. Let j be the least codimension for which mixtures of uniform affine subspaces come within tolerance of the cell probabilities. The label exponent is j/2, with at most a logarithmic factor at equality.",
+    "scope": "The three blocks have n visible signs each. Each component may use arbitrary visible quadratic interactions, including between blocks. Error is one whole-word TV budget. A separate plane obstruction extends to more blocks without giving the full classification there.",
+    "review": "Separate internal reviews covered the three-block classification, the plane versus simplex example and the higher-dimensional plane obstruction. The weighted four-block example is a candidate.",
+    "priority": "This result concerns mixtures of visible quadratic laws. Representations using hidden units, a different energy function or only matching observed cell frequencies require separate comparisons.",
+    "next": "Review the weighted four-block example and limitations of event tests. Compare the geometric criterion with existing mixture and maximum-entropy results before combining them.",
+    "ticket": "rep-dec25/cr-profile-review",
+    "files": {
+      "Three-block classification": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-plane-gap/result.md",
+      "Independent review": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-profile-review/review.md",
+      "Equal cell masses": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-four-cells/review.md",
+      "Higher-dimensional obstruction": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-plane-review/review.md",
+      "Four-block candidate": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-weighted-hull/result.md",
+      "Geometry tests": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-profile-review/masks.py",
+      "Profile lemmas": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-profile-review/ProfileCheck.lean"
     }
   },
   {
