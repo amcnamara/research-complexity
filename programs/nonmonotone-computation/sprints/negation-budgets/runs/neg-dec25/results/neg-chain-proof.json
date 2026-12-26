@@ -1,0 +1,42 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-chain-proof",
+  "question": "Does small compatible proof-table cost remain unnecessary once the positive producer can be restructured beyond a fixed gate order, even for a cheap paid guard with a cheap unrestricted positive answer?",
+  "family": "CHAIN",
+  "test": "Use --obligation reuse. Receiving countertest of rep-dec25/cr-common-wire at d0df0b59d09178c47b79b656cfde1475f31d56b6, with transfer.md and price.md there. Record prediction first. Supervisor handles receiving verdict and the elementary reassociation obstruction. Take D=AND of two-port occupancy over vertices, G=OR of edges with both one-ports present, H=D AND (collision OR NOT G), collision means some port pair is double. On orientations the accepted words are independent sets of the graph, with cheap unrestricted positive answer by testing at least one zero-port per edge. A balanced cut in any single AND reassociation of the local choices on a bounded-degree expander gives an induced matching and exponential disjointness tables. Go beyond that fixed-tree test. Allow arbitrary decomposable proof DAGs, OR mixtures using different orders, or bounded overlaps with a precise budget, and any sound language covering pivots. Can any small compatible compiler still work, or does an unconditional obstruction persist? Charge table widths, misses, producer and guard. Distinguish unrestricted redesign of the answer, changing producer, and no-scope restrictions. Do not retry the parity or fractional-cover endpoint. No independent review, algorithmic search, solver development or cryptanalysis. Structural only. Protect to 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Separate proof-table price from positive size after producer redesign and count exceptions in one context",
+  "outcome": "candidate",
+  "links": [
+    "uses=rep-dec25/cr-common-wire",
+    "uses=neg-dec25/neg-chain-distance"
+  ],
+  "subjects": [
+    "one-NOT elimination",
+    "proof tables",
+    "monotone circuits"
+  ],
+  "significance": "Tests the necessity of proof-table prices under changing DAGs, quantifies exceptions per context and gives a full input-length lower exponent for positive read one on a family with linear syntactic read two and linear read-one dual.",
+  "prior": "Uses cr-common-wire at d0df0b59d and the earlier path product at e1ae57ba1. Goes beyond the single-tree receiving test at fc6cb3d24. Compare Bova et al. v3 on DNNF, Korhonen Lemmas 10 and 14–16 on products, Jukna Lemmas 7–8 on read one. The cut allows repeated labels, and the answer separates read one from two with exponent linear in input length. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-proof/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-proof/cut.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-proof/escape.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-proof/twice.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-proof/exceptions.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-proof/reads.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-proof/checks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-proof/Cuts.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-proof/Grid.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-proof/Density.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-proof/replay.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-proof/counts.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-proof/reads.py"
+  ],
+  "published": "2026-12-26T09:03:35Z",
+  "obligation": "reuse",
+  "premises": "For every large n, two expanding paths jointly define a total increasing answer on 2n ports. One shared NOT uses 4n+2e-1 binary gates including the edge guard, plus three for the two-consumer variant. The positive answer costs 4n+2e-1 binary gates. Use one sound proof language covering the independent orientations on a b-gate DAG, width w and t misses. The price includes the zero cofactor or source, b(w²+w³) and the central binomial repair per miss. With the default test, or any such language on decomposable proofs, bw is exponential before repairs.",
+  "gap": "Small tables require one context with exponentially many distinct supports having linear collision and edge counts. Two reads already permit all of them with a linear producer computing the same cofactor, width one and zero misses. Free producer and tag choices can encode a positive answer. This leaves unrestricted one-NOT removal open."
+}
