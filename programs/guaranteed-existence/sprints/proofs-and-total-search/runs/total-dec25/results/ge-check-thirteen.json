@@ -1,0 +1,57 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-check-thirteen",
+  "question": "For each integer n≥3 take one independent Boolean comparison per unordered pair of n labels, so each input is an arbitrary tournament. A column is the indicator of a conjunction of comparisons fixing a full outward star of one label or all three edges of a directed triangle, with any additional comparison literals in either orientation. Drop contradictions and repetitions, merge identical columns and discard zeros. For one finite real coefficient list c satisfying Σ_W c_W W(x)=1 exactly on every tournament, charge the sum Σ_W |c_W|. No extension variables, adaptive choices, approximation, or restrictions on degree, support, precision or coefficient signs. With L=log₂ n, do absolute constants A>0 and n₀≥3 exist such that for every n≥n₀ every such list has mass at least 2^{L²/2−A L log₂ L}?",
+  "family": "CHECK",
+  "test": "Independently test the stated bound. Freeze exposure and an adverse test before any disclosure, using the scoped statement-first protocol. Separate mathematical verdict, verification limits and any first failing premise. Structural research only, no cryptanalysis or solver development.",
+  "verifies": "ge-order-local",
+  "summary": "Confirm the leading one-half exponent for unrestricted real ordering mass",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "nullstellensatz",
+    "ordering"
+  ],
+  "significance": "Confirmed the full real mass lower bound 2^(L²/2−110 L log₂ L) for L=log₂ n≥65536, including every refinement. All k insertion thresholds contribute. A direct seven-label test finds zero bare star value and a refinement of −29/512. Forced leader entries require a joint bound. Both adverse cases survive the pinned construction.",
+  "prior": "Returning reviewer with material exposure recorded before disclosure. Potechin and Zhang, ICALP 2024, Definitions 5–9 and 30 and §4 question 2, give the accounting and the superpolynomial question. The long version 2205.03577, Lemma 6 and pages 14–15, treats sourceless instances and reports a finite improvement at six labels. Citation coverage incomplete. Priority unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-thirteen/review.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-thirteen/ranks.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-thirteen/expose.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-thirteen/responses.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-thirteen/leaders.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-thirteen/Choice.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-thirteen/Scales.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-thirteen/Restore.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-thirteen/Placement.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-thirteen/Delete.lean"
+  ],
+  "published": "2026-12-26T08:31:46Z",
+  "obligation": "order",
+  "premises": "One independent Boolean comparison per unordered pair. One finite real list giving the constant one pointwise on all tournaments. Columns fix a full outward star or a directed triangle and any further comparison literals. Charge absolute mass after merging. No extensions, approximation, degree, sign, support or precision restrictions.",
+  "gap": "No unsupported implication found for (40) using (31)–(39) at the pin. Lean checks mark choice given two local laws, the scale product, unread averaging, placement summation, deletion and the mass inequality. Rank coordinates and forgetting, exposure and profile bounds, per-placement estimates and final rounding remain hand proofs. Later revisions, alternate proofs, upper bounds and priority are outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T08:10:41Z",
+      "test": "First isolate what an exact identity must pay on total orders and on tournaments with a single cyclic triple at arbitrary rank. Test the tempting evasion by using star refinements that specify many comparisons among the other labels, and triangle refinements with many incident and disconnected edges. Seek either a cheaper symmetric combination or a signed averaging or restriction inequality valid for each individual such column even when it has several witnesses. In a recursive estimate I will independently count the random choices conditional on forced edges, check signs and endpoint cases, and iterate with explicit rounding. Losing a fixed fraction of the number of scales, charging a support count in place of absolute mass, or assuming monotonicity of signed evaluations under refinement would defeat the proposed leading constant. Check small tournaments and a boundary example separately from the asymptotic argument.",
+      "exposure": "Returning CHECK with material prior exposure. I reviewed the historical ordering control and subsequent tournament work in this run, including primal and degree or domain comparisons, as well as pigeonhole, matching, parity, mixed refinement and communication checks. I have seen the program, sprint, shared index, literature, ticket titles and earlier ordering arguments. This is not a fresh reviewer. I have no settled verdict on the stated asymptotic full-cube estimate and have not reopened the state, parent evidence or index on this assignment."
+    },
+    "pin": {
+      "at": "2026-12-26T08:10:59Z",
+      "revision": "1364ef00983c603e3b6993c044db6d13605d8f88",
+      "files": {
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/Local.lean": "af19931eda0b911686279227236e141c51317953ffec695a9c48ff93411a9019",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/centers.md": "2a10d979e74bf54b7a19564e1acc90b5e3e9e618871450c56e3a8e2508dd5802",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/cube.py": "569f8d22656d455bb285a424a52d079996863e04e56f2eb5e551a6c0e9dbde3a",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/extension.md": "e9e3033c8601231141a8370dfe0a3b047c38c5bc54224dd3ee1b65065e7f417a",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/insertion.md": "50b42a46d494e1d9d872b7be272b4998e5187be50bf5eccdad20efebaefa4dfe",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/lines.md": "7b1557d97bd51f0d854a74380a2f325935f15af258582fc6b8afcf99209e7b28",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/mass.md": "773c3e6146826c94dff6d25b33b5bc42fe751f96de1665b2d6cec2d684e2799c",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/placement.md": "b287d561c90ec4abda7d48413d90ab6f5dada5885348463be44c141d15171659",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-local/stars.py": "d2c06de43eb6121ffec80b283764e448f0b0a179cbe5d1a9e3d18b6a85930945"
+      }
+    }
+  }
+}
