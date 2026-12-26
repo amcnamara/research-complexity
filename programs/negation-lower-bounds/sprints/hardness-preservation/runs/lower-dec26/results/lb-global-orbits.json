@@ -1,0 +1,42 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-global-orbits",
+  "question": "Can a polynomial number of vertex relabellings of one native HALF-CLIQUE transcript force useful agreement by weight near 2^q = O(N/log N), or is there a general obstruction to extracting such agreement from the rank alone?",
+  "family": "GLOBAL",
+  "test": "Obligation global. The handback resolves assembly at a common width. Test the next missing rank constraint on HC itself. Compare positive score cuts under a common sample of vertex permutations, e.g. order statistics of ranks or thresholded sums. Price the positive circuit and any remaining NOTs for an exact output. Test enough layers for the published reversals.md transfer. Distinguish exceptions per orbit from total exceptional words, and an obstruction for one padded rank from failure under every redesign. A single dummy NOT is a control, not the goal. Check the published sim-native-orbits and LIMIT hypotheses before reuse. Preserve depth and sharing. Strictly structural nonuniform size only, no solver development or cryptanalysis. Protect through 14:52:17 UTC or decisive proof or counterexample. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Separate useful and obstructed HALF-CLIQUE transcripts at matched negation budgets",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-global",
+    "uses=lower-dec26/lb-synth",
+    "uses=sim-dec26/sim-limit-padding",
+    "extends=sim-dec26/sim-native-orbits"
+  ],
+  "subjects": [
+    "transcript rank",
+    "vertex permutations",
+    "HALF-CLIQUE",
+    "Hamming layers"
+  ],
+  "significance": "At any feasible NOT budget an exact witness can be changed so all polynomial relabelling lists fail positive extraction on every middle layer. One additional NOT forces full signed readout cost even with all permutations and every transcript occupied. Common distributions exclude both extremes of the compressed rank order across all small designs. A favourable design at the stated scale would also give a bad one at the identical count, with every NOT sensitive to both constant substitutions.",
+  "prior": "Markov on chain drops, Fathi v1 Lemma 7 and Proposition 64 and Theorem 65 on transcript cuts and common distributions for a different target. GLOBAL supplies the shared comparator. The supervisor supplies reversal packing and disjoint images. Simulation NATIVE prices guarded relabelling, LIMIT supplies selected layers and positive votes. The two-sided clipped lists, exact HC score construction and robust orbit criterion are candidate deductions. Priority and independent review open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/chain.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/Chain.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/chain.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/ends.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/Ends.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/ends.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/votes.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/Votes.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/votes.py"
+  ],
+  "published": "2026-12-26T11:19:28Z",
+  "obligation": "global",
+  "premises": "Native HALF-CLIQUE on N unordered edge bits, ceiling half threshold. One exact nonuniform DAG with binary AND and OR, all unary NOTs charged, unlimited depth and sharing. Readout receives weight and threshold comparisons of the same ordered transcript score on fixed vertex relabellings. The unchanged-budget positive obstruction uses the published monotone clique bound. Width-scale tails for every design use pinned halfClique_negations. The one-extra-NOT readout obstruction uses no hardness premise.",
+  "gap": "The positive readout obstruction applies after a change of design. The signed readout obstruction spends one extra source NOT. Interior cutoffs remain possible across redesigns. A successful schedule at 2^q of order N/log N requires ordinary polynomial HC size and the universal logarithmic band assertion, both open. No increase in the lower budget or restriction on arbitrary raw-edge redesign follows."
+}
