@@ -1,0 +1,54 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-check-three",
+  "question": "For nonuniform DAGs on all raw inputs count binary AND, OR and unary NOT once including input complements, with free inputs, constants, wires and fan-out, unrestricted depth and redesign. Write $S_j$ for exact minimum size with at most $j$ NOTs. A law chooses a circuit independently of the input, with success bounded below at every point. Draws need not be increasing. A positive law has no NOTs, a one-NOT law allows at most one on each draw. Let $F=h_1\\lor h_2\\lor h_3$ for arbitrary nonconstant total increasing bits on disjoint blocks. Set $B=2\\sum_i(S_1(h_i)+1)+80$. Are the following bounds valid? Is $S_2(F)\\le B$? For $0<\\epsilon\\le1/3$, does a one-NOT law for $F$ with success at least $2/3+\\epsilon$ on at most $t$ draws of maximum size $u$ (respectively mean size $u$) imply a positive law for some $h_i$ with success at least $1/2+\\epsilon/4$, support at most $2t+2$ and maximum size at most $u$ (respectively mean size at most $u/2$)? For $0<\\delta\\le1/2$, does a positive law for any one $h_i$ with success at least $1/2+\\delta$, support at most $t$ and maximum (respectively mean) size at most $u$ imply a one-NOT law on $F$ at success at least $2/3+2\\delta/(27+24\\delta)$, support at most $3t+4$ and same price convention at most $B+u$? When the blocks are copies of $h$ put $M=S_0(h)$. For a one-NOT law on that $F$ at $2/3+\\epsilon$ with at most four draws, maximum size $b$ and mean size $u$, must $8b+72\\ge M$ and $u\\ge\\min\\{M/4,3\\epsilon(M-72)/2\\}$? Finally if every increasing family on $n$ bits with $S_2\\le n$ eventually admits one-NOT laws of polynomial mean size and success at least $2/3+n^{-c}$ eventually, for some constant $c>0$ and polynomial allowed to depend on the family, must one fixed polynomial $p$ bound $S_0(h)\\le p(1+S_1(h))$ for all total increasing bits?",
+  "family": "CHECK",
+  "test": "Saving. Review only the mathematical comparisons in the question. Separate evidence for each part, exposure, scope, costs, formal coverage and limitations. Structural work only. No solver development or cryptanalysis. Protect through decisive handback or review.",
+  "verifies": "sn-strict-success",
+  "summary": "One NOT per draw beats $2/3$ on a three-block OR exactly when a positive law beats $1/2$ on some block, up to constant factors in advantage and linear gate overhead",
+  "outcome": "confirmed",
+  "links": [
+    "extends=neg-dec25/neg-check-dyadic"
+  ],
+  "subjects": [
+    "randomized negation budgets",
+    "three-block OR"
+  ],
+  "significance": "All five comparisons hold. One cofactor per draw yields advantage $\\epsilon/2$ with at most $t+2$ atoms. Four draws on copies force $S_0(h)\\le4b+7$ for maximum size $b$. Lean verifies the converse probability over real weights. The family implication needs only one extremal family.",
+  "prior": "Artsemyeu v1 Theorem 1.5(i), Fathi v1 Lemma 7 and Theorem 9, the hierarchy comparison Lemma 4.1 and the dyadic CHECK cover shared restrictions, cuts and list tests. Prior related reviews and the distinction between the independent tests and the pinned construction are disclosed. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-three/review.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-three/independent.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-three/Extractor.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-three/audit.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-three/Mixture.lean"
+  ],
+  "published": "2026-12-26T18:25:59Z",
+  "obligation": "saving",
+  "premises": "Three disjoint nonconstant increasing bits, nonuniform paid binary AND and OR and unary NOT, free fan-out and arbitrary redesign. A law chooses a whole circuit before the input, with the NOT cap on each draw and a pointwise guarantee. Count mean or maximum size separately. One common losing restriction suffices.",
+  "gap": "The family conclusion assumes polynomial mean and success $2/3+n^{-c}$ eventually for each increasing family with $S_2\\le n$ eventually, with family-dependent bounds and $c\\gt0$. Existence even for the extremal family is open. No verdict on other thresholds, same-input width, optimality or priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T17:51:07Z",
+      "test": "Try a one-NOT draw whose guard is shared across all three blocks and switches on each isolated positive spike. Compare its two positive cofactors at one all-negative triple and each single-positive replacement, including simultaneous ties, constant guards and nonmonotone draws. Test a contrary hypothesis using hard positive-versus-negative input distributions for each block and independently drawn contexts. Check carefully that the extracted distribution has bounded support, pointwise advantage and the claimed mean discount without multiplying support by the number of contexts. For the reverse direction test unequal blocks and all eight truth patterns, especially a false input with false positives and a singleton in the weak block. For four draws enumerate weighted winning coalitions and exceptional heavy or zero weights. Stress the family implication with sparse hard lengths, arbitrarily many unused inputs, unbounded support and family-dependent exponents.",
+      "exposure": "Same session as sn-check-pairs, sn-check-adjacent and sn-check-signed. I previously saw sprint and program background including the randomized prompt, general earlier comparisons about advantage and fixed savings, the shared-wire transfer, adjacent prefix and cofactor constructions, threshold and gate counts, and two-bit signed restrictions. Nearby search results and staffing summaries included related ticket titles. I know elementary probabilistic amplification, minimax and cone counting. I have not inspected the proof of this assignment. Review exposed to this background."
+    },
+    "pin": {
+      "at": "2026-12-26T17:56:54Z",
+      "revision": "f44425c942e7430204e523885aee20354b2731c2",
+      "files": {
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-strict-success/Support.lean": "a465a24a1184b6580f367684ef2b21e87b0bce790c16d2466c88aed5828177b0",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-strict-success/Three.lean": "cb87c9e6941bba5a733d2ab25d3d78d42112a9ebd84f745616ee2d20285f59a4",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-strict-success/cells.py": "d60a58e18fc95de7639960d99d9dc23a229d4bb9704a2ae9b29129aaa9b3db64",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-strict-success/checks.md": "9cff32cd4668b812f1fdd78bc2871703eff5539a9997446a29c759bce6673d2c",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-strict-success/controls.py": "315574aa8597692c2b207816b2b68d309d4d0da8faceafcaf25e3a73f7e2dd5b",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-strict-success/law.md": "4a8819485fb31558c160b34ceadf1ff4864c1644ff2c29988b5aaf67032fef4f",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-strict-success/result.md": "d9392e4d7ca5b612ae0461028f467e49598c9d122abd5fad826d49b75680a372",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-strict-success/three.md": "f948040ac4f4fa0b70e561c8fa7086624c72464428580940de2a78e792895e6e",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/results/sn-strict-success.json": "7a5c559f26a043ec556127ce877153a02f037343b85089a5c0921af03c5524bc"
+      }
+    }
+  }
+}
