@@ -1,0 +1,44 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-chain-nominal",
+  "question": "For positive perfect-matching decisions on a balanced bipartite input of side n with an unnamed block of side m=floor(n/2) missing at most one neighbor per vertex on each shore, what is the cost of replacing the actual baseline by the nominal nullity interval [(m−1)^2,(m−1)^2+D]?",
+  "family": "CHAIN",
+  "test": "Use --obligation middle. At b368e0c94 the exterior allowance is relative to actual internal nullity. A matching of defects can now subsidize many exterior cycles. Test whether already one missing neighbor subsumes arbitrary shifted graphic-nullity windows or arbitrary edge-count bands for PM by polynomial positive projections with precise width and side cost. Try the converse and the first growing D if needed. Distinguish equivalence from a hardness result. Keep hypotheses visible for EVEN. No search algorithms, solver development or cryptanalysis. Protect through 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Determine the reverse cost for all monotone extensions and record the nominal interval equivalence",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-chain-defects",
+    "uses=neg-dec25/neg-chain-nullity",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "graphic nullity",
+    "positive projections",
+    "perfect matching",
+    "odd factor"
+  ],
+  "significance": "A nominal block already covers every shifted nullity band and all PM weight bands at identical span, with worst-case quadratic side necessary. Reverse weight costs are exact both on the promise and under arbitrary monotone extensions. Central EVEN weight bands force at least D+floor(D/3) nullity span for 3≤D=o(s). Test guarded positive combinations or address all-start nullity directly.",
+  "prior": "The hour-one PM tree at bc4fd7895 and actual-baseline example at b368e0c94 supply the starting comparisons. Kardeş v1 Lemma 5.1 and 380d9dd23 handle fixed widths. Babai, Gál and Wigderson Theorem 2.1 gives the ODDFACTOR span representation. The new bound charges variation of active nullity. Compare also the earlier visible-weight test and the e4cbf6daf host audit. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nominal/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nominal/projection.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nominal/side.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nominal/reverse.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nominal/extensions.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nominal/processing.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nominal/even.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nominal/checks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nominal/Cover.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nominal/Widen.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nominal/controls.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nominal/even_controls.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-nominal/extremes.py"
+  ],
+  "published": "2026-12-26T07:41:47Z",
+  "obligation": "middle",
+  "premises": "Balanced bipartite side n, m=floor(n/2) at least three, one unnamed m by m block missing at most one neighbor per vertex, total nullity in [(m−1)^2,(m−1)^2+D]. One nonuniform binary positive DAG with free constants and arbitrary sharing. Repeated positive literal substitutions work on every promised graph. The defect matching has the chosen source start as size, costs no gates and gives one common target side 2s². Only the separate superlogarithmic ceiling assumes the sparse host.",
+  "gap": "The arbitrary-start positive circuit question at any diverging span remains open. Exact reverse widths concern one substitution. General guarded combinations and arbitrary shared preprocessing remain outside the lower bounds. Lean checks covering and conditional widening. The graph hypotheses require independent review."
+}
