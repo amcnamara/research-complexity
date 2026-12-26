@@ -74,3 +74,18 @@ Use the binomial expansion at $`s/(2d)`$ for the first inequality, monotonicity 
 ## Why column sums matter
 
 If $`w_{ij}`$ is supported on pairs incident with a single main label $z$, the losses can be positive for **every** other main label. A disjoint set of pairs away from $z$ would give no gain at all. The companions in (2) meet the same remaining columns as the losses. In the graph application this is achieved by changing one common neighbor at each of these pairs.
+
+## Stronger bound when the two budgets are separate
+
+For the graph schedule take
+
+```math
+T=\left\lfloor\frac d{2^{24}b^2}\right\rfloor\ge1 .
+\qquad (8)
+```
+
+In (2) we can remove up to $T$ main labels **and** up to $`2b(T-1)`$ companions, retaining exactly the conclusion (3) with the same $m$. In particular, the scheduled form uses $T$ steps in place of $t$.
+
+First enumerate only removed main labels, temporarily treating the removed set as an arbitrary fixed subset of at most $T$ labels. Demand $`2bT`$ qualifying companions before any further removals. The proof above uses the requirement $`2b`$ only as the threshold on the number of companion colors in the exposed order. Replace it with $`2bT`$. We still have $`2bT\le d/(2^{23}b)\le l/8`$, so the very same bound $`2^{-l/4}`$ applies.
+
+The logarithm of the number of choices of the first set is at most $`D'\log_2(2\mathrm e d/D')`$ with $`D'=d/(2^{24}b^2)`$. This is at most $`D'(27+2\log_2 b)\le29bD'\le d/(2^{16}b)`$, which suffices for (3). Now apply the simultaneous conclusion to the actual removed main labels only. Discarding any $`2b(T-1)`$ companions can eliminate only that many qualifying rows. It changes neither sum in (2) for a surviving row. Thus $`2b`$ choices still suffice for the last selection.
