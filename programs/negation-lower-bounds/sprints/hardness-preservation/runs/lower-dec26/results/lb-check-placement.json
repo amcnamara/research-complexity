@@ -1,0 +1,63 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-placement",
+  "question": "On the same designated Cslib Frontier degree-at-most-three bipartite graph sequence G_h with h vertices per shore, including its fixed splitting, padding and neighbor numbering, let F_h on 3h bits test perfect matching of the flagged edges. Slots are independent, unused positions ignored, and simultaneous flags in each left row allowed. Are there absolute constants c>0 and b₀≥2 such that for all integers b≥b₀, h≥b, t≥1 with t b log₂ b ≤ c h there is a single restriction of F_h exactly equal to the AND of t copies of F_b on disjoint full 3b-bit words? Require an injective placement of all 3bt input variables, including unused positions, one physical slot each and all remaining physical slots set to constants. The restriction must work for every simultaneous assignment with no error, chosen before any input or circuit. This concerns only existence of the restriction, with no auxiliary gates or limits on downstream circuit redesign.",
+  "family": "CHECK",
+  "test": "Statement-only independent check of the existence implication on the fixed matching sequence. Disclose earlier exposure, including any familiarity from the necessity review, and freeze an adverse test before receiving the revision. Separate the restriction from all signed-reader uses. Structural nonuniform size only. No cryptanalysis or solver development. Checkpoint within 20 minutes.",
+  "verifies": "lb-copy-area",
+  "summary": "Confirm the simultaneous placement implication for the fixed three-slot matching sequence",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lower-dec26/lb-copy-matching",
+    "uses=lower-dec26/lb-copy-signed"
+  ],
+  "subjects": [
+    "bipartite perfect matching",
+    "graph restrictions",
+    "expander minors"
+  ],
+  "significance": "The sufficient area cost depends logarithmically on the smaller shore size even for arbitrarily many copies. Independent coloring and integer-lift counts check the small-grid regime. Fault controls detect spurious twins and reused private indices.",
+  "prior": "Earlier same-sequence (8) pays log2(t+2) to power 17/16. Krivelevich v2 Corollary 8.3 pays log of host order. Barrett and Hume v3 Theorem 1.18 uses a lamplighter Cayley graph. These results alone do not yield simultaneous slot placement in the given finite hosts. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-placement/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-placement/Packing.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-placement/controls.py"
+  ],
+  "published": "2026-12-26T14:01:07Z",
+  "obligation": "copies",
+  "premises": "For the designated fixed split and padded degree-three sequence, all sufficiently large b, h >= b, t >= 1 and tb log2 b <= c h with absolute c > 0. One restriction fixes all but 3bt distinct slots before inputs or circuits and realizes the exact AND on the full cube, including ignored bits. Uses the Cslib unit-shear spectral gap and Krivelevich Corollary 8.3 for large grids and the asymmetric local lemma in the final conversion.",
+  "gap": "Only existence (14) at the pin. No necessity, sharpness, signed use, circuit bound or general graph claim. Lean verifies simultaneous selection and uniqueness given geometric hypotheses. Geometry, traffic, minor application and exact matching conversion remain hand proofs. Prior related exposure is disclosed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T13:45:26Z",
+      "test": "A log b average volume might hide an unbounded bottleneck, an extra log t or an arithmetic divisibility assumption. Stress fixed large nonsquare b and arbitrarily large t with host side just above threshold and coprime to any template side, then t=1 and b near threshold. Track a worst physical point across scale boundaries, repeated visits and endpoints. Try to force two logical edges to share a private index or a path to leak through a twin. Check both matching directions with all flags live and one failed copy, and inject unused slots even with padding.",
+      "exposure": "Returning CHECK on the earlier partition, native, large-block, width, orbit, matching, odd-cut, density, arity, redesign, signed, DAG and area claims. Know the designated split graph and prior signed placement including affine routing, congestion and twin pins. In the area check I read the necessity argument including its comparison, pin/local material and transfer.md excerpts on adapting placement, same displacement, private labels, a 17-request LLL and port pinning. Hashed files including upper.md and towers.md without reading those proofs and saw later filenames and the repeated-variable control disclosure. Substantial related exposure, no fresh-blind claim. No new proof, state or broader search opened for this assignment before freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T13:46:24Z",
+      "revision": "d27e2651e3d7db751f03dacee85a8d8081a2fddd",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/Cuts.lean": "7b4f598a60b2050a428af280fe8ec2b0987aa01605da321b630c8675fbcd1b07",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/Face.lean": "e41258bef6742807b3e57f7922e2d5197d8ecc1bfcf42547f69ea51250260d2c",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/Levels.lean": "e8412d9b62ea5b5db1d4e7aa37841a47f41353556e74cbf206ac1995af6fbfb8",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/comparison.md": "111952995b22a62caf3cd4da996f593fefe05f78bbc8d4d5421b13efcc0c032e",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/geometry.py": "1fc28c266febed05bc4c91f8dfdc83ad39dac58ca786c9bc0b7bd9291b3dd561",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/local.md": "5d095477ac921767a6f98bbedffde677f6c2f8a119342cfe9429f7ebd471679d",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/lower.md": "07430ff04ad443587e23e8abb2bb330e8fe2d5a2c60dc2c38f48fd208e1ae3e7",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/pins.md": "39de206c779fbcac5effa7a21c866bdf0748387048d68d0ec0b98f268848f38e",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/pins.py": "4e4bf0335d9064bde242f216e417221f15e8c7a5c80a03c74e6f56a56add0edc",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/readers.md": "a2cf26bed1061280d4180f3f0d8c0268e00e9b7d20f88fa6114da29c4aef83f0",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/result.md": "76ec2fdb466fad08cdb967b51bd8ce2b8af694bc0738e4c72d4cc4de76d09022",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/test.md": "a317f6fa0a9f476bfa9794bfb853dcc0e87b9bbb13518246741752302a701bbe",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/towers.md": "33c45e864de71c6c1fa4214b93bc10a705abe33f6247827e01655c9d308b9e55",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/towers.py": "eec963d0b7582e99ed858bd0c96d0fd89bee5ae33fdaef999e4ae6eaa9d90514",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/transfer.md": "de3448e152cc5f1b1619f2d353bfe0975af922557e6b8d9bf5feb596be550a61",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/upper.md": "d588161f86231c0d27a88a615c48edb37cb672da566531bb8dbd45abff01ad09",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-area/verification.md": "9ad6956cba86a682d48da3b58c900064fe65a976daae353ef47a93f3946463c5",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-copy-area.json": "58b67e4bed2067753e00a6d593520e2a796c51acd5b472de0252342d0ef322fa"
+      }
+    }
+  }
+}
