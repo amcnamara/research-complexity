@@ -1,0 +1,35 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-residual-hall",
+  "question": "Can polynomial-size monotone DAGs accept every n-by-n permutation matrix but reject every complete board missing a rectangle of dimensions u by n+1−u when the smaller dimension is at most floor(log2 n)?",
+  "family": "RESIDUAL",
+  "test": "reuse. Resolves whether a median correction extends across logarithmic excess in c7e1df0a6. Test any diverging smaller cutoff first if necessary. Compare family 040, matching approximations and lower bounds for unbalanced Hall witnesses. In e88fa28ab the dense positive coloring requires few low vertices on yes inputs, and rejects permutations. Replace that premise or prove an obstruction surviving unrestricted sharing. Preserve the difference between an arbitrary separator, exact PM, and a lower bound on one compression method. Structural only. No solver development or cryptanalysis. Protect through 08:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Separate permutations from small Hall violations and determine the polynomial range of median correction",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-residual-repair",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "matching",
+    "negations",
+    "restrictions"
+  ],
+  "significance": "At floor(log2 n) the size is n^Theta(log n), and every diverging smaller cutoff precludes polynomial size. The polynomial deficit range is O(n) when every permutation must pass, versus O(n log n) on the dense interval. This rules out any growing median side excess for unchanged data and gives the polynomial threshold max(0,n²−M)=O(n) for public matching residues modulo M.",
+  "prior": "Cavalar, Kumar and Rossman Definition 2.6 and Lemmas 2.10–2.11 on closure. Beame section 4.3.1 on matching trees. Compare Cavalar et al. STOC 2026, Rao Theorem 1, Claude note 000153, family 040 and e88fa28ab. Closing conditional permutation cylinders and choosing one common pair of small shores for all gates are candidate steps for this promise. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-hall/separator.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-hall/consequences.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-hall/checks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-hall/Core.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-hall/Steer.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-hall/replay.py"
+  ],
+  "published": "2026-12-26T05:52:29Z",
+  "obligation": "reuse",
+  "premises": "Nonuniform deterministic binary monotone AND/OR DAGs, one output, free constants and unrestricted sharing. A single circuit accepts every permutation of side n and rejects every complete board missing U times the complement of V with |U|=k and |V|=k−1. For all large n and 1≤k≤n^(1/16) the candidate bound is more than n^(k/200) gates. One pair U,V works for all gates. One correction shared across all former NOT consumers costs its size plus at most four gates. No external hardness premise for the separator, median or residue bounds. Cslib Frontier 377e003c enters the sparse necessity for general visible weights containing n.",
+  "gap": "Independent review needed for the permutation hitting estimate, conditional closure and counting adaptive paths. Lean verifies the deterministic spread extraction and local gate composition under stated hypotheses. The median converse assumes output access to a continuation on unchanged data. Arbitrary rewiring or resynthesis with NOTs remains open."
+}
