@@ -1,0 +1,34 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-residual",
+  "question": "Can two overlapping panels retain a hard residual under restriction fixing an arbitrary first shared NOT, at smaller cost in independent edge inputs?",
+  "family": "RESIDUAL",
+  "test": "extract. Start with Fathi Theorem 9 on private blocks and its repeated-ballot failure. Separate shared vertices from shared edges. Return a priced residual invariant or an explicit monotone signal defeating it. Check survival of the target under the chosen constants. Structural only. No solver development or cryptanalysis. Protect through 08:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Bound matching residuals under rectangular overlap and test leakage using only unmatched ends",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "matching",
+    "restrictions",
+    "negations"
+  ],
+  "significance": "A polynomial prefix of q NOTs limits every frozen face to floor(N/2^q) independent bits even under adaptive restrictions. Rectangular overlap preserves a hard but smaller matching target. Sharing one bit of two identical general ballots in opposite roles can instead collapse two charged NOTs to one at the same fixed polynomial cap.",
+  "prior": "Fathi Theorems 9 and 30, Kardeş Lemma 2.1, Thompson Proposition 3, Nunley section 14 and local matching deficiency family 040. Explicit cost of overlapping squares and opposite-role one-bit wiring are candidate deductions. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual/matching.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual/faces.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual/ballots.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual/panels.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual/verify_lean.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual/Panels.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual/Frozen.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual/Ballots.lean"
+  ],
+  "published": "2026-12-26T04:46:30Z",
+  "obligation": "extract",
+  "premises": "Exact total one-output binary Boolean DAGs with free reuse and every NOT charged. For the OR of two side-m matching panels sharing t rows and u columns (t <= u), N = 2m^2 - tu. Against every monotone first signal of size at most N^D, fixed D >= 2, a literal matching square survives with side within O_D(sqrt(t) log m + log^2 m) of m - ceil(t/2) using Rao Theorem 1. One unmatched row reserved for a tail column keeps the other panel deficient. The upper bound and the general weight obstruction are unconditional.",
+  "gap": "No savings below two copies of the surviving bit count by universal freezing. The side bound assumes literal squares and a complete shared rectangle. Exploiting a small completion or correcting an unfrozen gate as in Cruz remains open. Independent review of the two-panel installation and the external rank-gap input is pending."
+}

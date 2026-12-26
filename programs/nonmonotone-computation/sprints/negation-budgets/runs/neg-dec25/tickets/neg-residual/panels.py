@@ -97,6 +97,9 @@ def installation(m, t, u, v):
         cols = tuple(i for i in ycols if all(i != j for _, j in old))
         # Remove one shared row and one tail column if the panels differ.
         extra = frozenset()
+        # The counterfactual may add edges only between two unmatched ends.
+        fill = frozenset(zip((i for i in rows if i in b), (j for j in cols if j in b)))
+        assert len(fill) == v-rank and not fill & base
         if m > t:
             assert rows[0] in b and cols[-1] not in b
             extra = frozenset({(rows[0], cols[-1])})
@@ -113,10 +116,10 @@ def installation(m, t, u, v):
             counts["upward assignments"] += 1
             if z != old:
                 counts["upward with old off-matching edges"] += 1
-        # Negative control. Restoring all B diagonals can make the OR true
+        # Negative control. Matching the remaining B ends can make the OR true
         # even when the new square has an empty private row.
         if m > t:
-            bad = base | frozenset(zip(b, b))
+            bad = base | fill
             assert answers(sh, bad) == (True, False)
             counts["leaks without protection"] += 1
 
