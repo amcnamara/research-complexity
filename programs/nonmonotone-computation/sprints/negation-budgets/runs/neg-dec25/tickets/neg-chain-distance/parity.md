@@ -8,7 +8,7 @@ On a face $Q$ with $f$ free inputs take
 
 ```math
 W(G|_Q)=\min_{H\ \mathrm{increasing}}
-(1+c(H))\sum_{j=0}^{t(G|_Q,H)}\binom f j .
+\max\left\{1+c(H),\sum_{j=0}^{t(G|_Q,H)}\binom f j\right\} .
 ```
 
 Use the [same directed heights](price.md). Here $`c(H)`$ is the fewest nonconstant conjunctions of arbitrary literals whose real linear combination with a free constant is strictly positive on ones and strictly negative on zeros of $H$. No bound is put on coefficient precision. The cost is at most the price from ordinary term decision lists with default, since each rule may vote for its answer with weight twice the next, ending with weight two and a default of weight one. The earliest matching answer dominates the rest. In particular $`W\le P`$ by the two boundary lists. No positive elimination theorem for arbitrary real weights is assumed.
@@ -18,6 +18,8 @@ Use the [same directed heights](price.md). Here $`c(H)`$ is the fewest nonconsta
 ```math
 \sum_Q\lambda_Q W(G|_Q)\ge (3/2)^m .
 ```
+
+The [concurrent first-hit report](https://github.com/amcnamara/research-complexity/blob/9e1ff9ee9feadfcd97c3138f6466411e0c0a3bb8/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/reports/2026-12-26-080558-first-hit.md) already defeats the maximum of list length and the height factor on a read-once guard. I first checked parity with a product charge. Both cases of the proof work without change for the cheaper maximum in that report. The comparison here covers arbitrary real coefficients and gives an exponential lower bound in the actual bit count. The parity implementation uses sharing and carries no read-once claim.
 
 ## The guard and the circuit
 
@@ -68,3 +70,12 @@ Set $`k=\min(r,\ell)`$. Consider any representative $H$ at height $t$ on $Q$.
 * For $`t\gt\lfloor\ell/2\rfloor`$, the binomial sum alone is at least $`2^k`$. For $`k=0`$ this is immediate. Otherwise there are at least $`2r+\ell\ge k+1`$ free bits. On $k$ of these choose any subset of size at most $`\lfloor k/2\rfloor`$, giving at least $`2^{k-1}`$ choices by complementation. Independently include or omit one more free bit. These sizes are all at most $t$.
 
 In either case $`W(G|_Q)\ge(3/2)^k\ge (3/2)^m\mu(Q)`$, since the probability is at most $`2^{-(m-k)}`$. Multiply by $`\lambda_Q`$ and sum. Unit coverage on just the support suffices. This lower bound allows all signs and all real weights in the representation cost. It leaves unrestricted positive DAGs free to use the cheap pivot expression above.
+
+## Compatibility with composition
+
+The same positive circuit satisfies [BAND's two implications (2)](https://github.com/amcnamara/research-complexity/blob/79f27bdecbe61a5f5f93246c304a7689834af499/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-readonce/compose.md#a-stronger-interface-that-composes-through-a-growing-tree) for arbitrary reply vectors. Use $`m+2`$ insertion slots (empty, pairs, $Y$) and $`2m+1`$ deletion slots (empty and singleton data positions). In place of each call to $A$ or $B$ above put the corresponding reply. The sole dual guard and the outer gates cost at most $`10m+4`$ with the displayed guard circuit.
+
+* For a required one, all nonempty insertions answer one since each mask alone is high. The empty deletion answers one. Deleting an absent bit must answer one, so $`L\subseteq x`$. If $`G(L)=1`$, the empty insertion answers one as well.
+* For a required zero, the empty insertion answers zero. At a low word the empty deletion answers zero. Containing a full mask makes its insertion answer zero. At every other high word the deletions of the selected data ports must answer zero, forcing $`G(L)=1`$.
+
+Thus this guard may be used as a single part in that composition rule. [Pivot.lean](Pivot.lean) checks both implications for an increasing guard given that every insertion mask other than the default forces it high, and every high word either contains such a mask or stays high on its critical deletion coordinates alone. The parity argument above checks these premises by hand.
