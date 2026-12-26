@@ -142,6 +142,24 @@ def cube():
     assert len(terms) == 78 and len(losses) == 247
     pins = [3, 3 << 6, 3 << 10]
 
+    # The same three seed leaves can compute one prescribed image.
+    # The count test agrees with a single shared four-input conjunction.
+    image = mask(range(1, 5))
+    complete = [mask(e) for e in combinations(range(1, 5), 3)]
+    accepted = missed = 0
+    for w in words:
+        on = count(complete, w) >= 4
+        assert on == (w & image == image)
+        supplied = [(1 << m)-1 if on else z for z in pins]
+        assert sum(y.bit_count() >= 2 for y in supplied)-1 == 2
+        assert all(h[y] == on for y in supplied)
+        root = sum(h[y] for y in supplied) >= 2
+        assert root == on and root <= h[w]
+        accepted += root
+        missed += h[w] and not root
+    assert (accepted, missed) == (512, 5794)
+    print("Single image accepted, other seed winners missed:", accepted, missed)
+
     def leaf(j, stars=False):
         data = [pins[j]] * len(words)
         for i in range(m):

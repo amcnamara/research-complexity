@@ -1,0 +1,42 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-residual-triples",
+  "question": "For residual use the fixed K3 seed $h$ on $m$ positions, fixed full subtree with $B=2^\\ell$ bottom words and the same score as lb-residual-induced/result.md at 610bd7ccd. Each position on each high word may be constant or $[|\\{e\\in H:e\\subseteq x\\}|\\ge b]$ for its own simple three-uniform hypergraph $H$ on the raw positions and its own integer threshold. Low words may be arbitrary positive outputs. Count each physical binary AND or OR in the joint nonuniform supply once, allowing unbounded depth and sharing, free fan-out, constants and wires, total at most $n^A$ for fixed $A$. Can the root equal $h$ on the full cube and have constant score on every loser at arbitrarily large lengths?",
+  "family": "RESIDUAL",
+  "test": "A bounded probe of a new dependency. Compare many triples sharing a pair with a link consisting of disjoint pairs. The graph step (11) can lose all background trials together in the former case. Test the common comparison of answers with this dependence, distinguishing it from ordering every supplied bit. Return a structural exclusion, exact construction or a specific obstruction beyond failure of (11). Protect to 19:45 UTC or decisive return. Checkpoint within 20 minutes. Structural nonuniform circuit size only, no solver development or cryptanalysis.",
+  "verifies": null,
+  "summary": "Induced triple thresholds on high words rule out a fixed exact K3 subtree with constant losing score",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-residual-induced",
+    "uses=lower-dec26/lb-residual-thresholds",
+    "uses=lower-dec26/lb-residual-full",
+    "uses=lower-dec26/lb-residual-local"
+  ],
+  "subjects": [
+    "K3",
+    "negation elimination",
+    "induced hyperedge thresholds",
+    "finite field incidence"
+  ],
+  "significance": "Choosing a qualifying pair before a singleton controls a common point of failure in the link. A second witness hit and an independent hole list control deletions of the pair. A fixed number of increasing readouts of at most $m-\\sigma k$ slots apiece admit a common answer comparison for simple hypergraphs with edge sizes from two through any fixed $r$. Ordering every supplied bit can be impossible.",
+  "prior": "Kardeş v1 supplies the seed. Stevens and de Zeeuw v4 Theorem 4 supplies grid incidence. We use the pinned private rows, embedding, positive transfer and witness coloring. CHECK separately reviewed the unweighted subset and independent-order answer comparisons. The triple comparison and score application await independent review. Priority remains open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/comparison.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/deletions.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/links.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/checks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/Cores.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/Join.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/Link.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/replay.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/audit.py"
+  ],
+  "published": "2026-12-26T22:58:45Z",
+  "obligation": "residual",
+  "premises": "At all sufficiently large K3 lengths fix $B=2^\\ell$ bottoms, $B-1$ fresh leaves and one raw word. A joint nonuniform positive DAG uses at most $n^A$ binary gates for fixed $A$, counting each once with free wires, constants, fan-out and unrestricted depth, sharing and redesign. High positions are constants or quotas on induced triples of arbitrary simple hypergraphs. Low words are unrestricted positive outputs. Constant losing score gives one minimal winner and one maximal loser at base score with every high answer ordered.",
+  "gap": "The two-hit bound uses edges of size at least two and the incidence estimate uses simplicity. A single heavy triple defeats substitution of total weight in (2). No recurrence for unrestricted positive positions, growing subtrees or several sources follows. The lower negation budget is unchanged."
+}
