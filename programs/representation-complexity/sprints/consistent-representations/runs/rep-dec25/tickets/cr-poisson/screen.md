@@ -35,7 +35,7 @@ This follows by bounding the lost count by $`Z^2/(D_0(1+My))`$. Always $`0\le R'
 
 ## Blind calibration with three times
 
-Set $`M=\lceil A d\rceil`$. For each retained label we estimate the bounded scalar $`p/q`$. Take $`H_0=\lceil P n^3/T^2\rceil`$ singleton trials at one and two separately and call the respective means $y,z$. If $`y=0`$ output zero at this site. Otherwise choose
+Set $`M=\lceil A d\rceil`$. For each retained label we estimate the bounded scalar $`p/q`$. Take $`H_0=\lceil P n^3/T^2\rceil`$ singleton trials at one and two separately and call the respective means $`y,z`$. If $`y=0`$ output zero at this site. Otherwise choose
 
 ```math
  h=\min(T,\max(3,\lfloor c/(4y)\rfloor)).
@@ -72,7 +72,7 @@ All measurements are blind. Additional duration after disclosure is zero. Store 
 
 ## Two common measurement rules
 
-**Robust pilot.** A median of five independent averages of $H_p$ fixed-duration singleton counts at either one or two has error $e$ with $`\mathbb E|e|^2\le C q/H_p`$ and $`\mathbb E|e|^4\le C(q/H_p)^2`$. For threshold $`z\gt0`$ at least three averages must err past $z$. Chebyshev and independence bound the probability by $`\min(1,C(q/(H_p z^2))^3)`$. Integrate to obtain both estimates. Clipping to a known interval containing the truth can only improve them. This is why (5) suffices even when original fourth moments are infinite.
+**Robust pilot.** A median of five independent averages of $`H_p`$ fixed-duration singleton counts at either one or two has error $e$ with $`\mathbb E|e|^2\le C q/H_p`$ and $`\mathbb E|e|^4\le C(q/H_p)^2`$. For threshold $`z\gt0`$ at least three averages must err past $z$. Chebyshev and independence bound the probability by $`\min(1,C(q/(H_p z^2))^3)`$. Integrate to obtain both estimates. Clipping to a known interval containing the truth can only improve them. This is why (5) suffices even when original fourth moments are infinite.
 
 **Signed sums.** For fixed coefficients $`|w_i|\le W`$ inside one disclosed cell, include each positive coefficient independently with probability $`w_i/W`$, multiply the resulting count by $W$, and subtract a fresh such estimate on negative coefficients using absolute weights. Empty masks return zero, and other subsets of one cell are proper. Mean is $`\sum_i w_i q_{i,t}`$. Conditional variance given the coefficients including fresh mask randomness is at most
 

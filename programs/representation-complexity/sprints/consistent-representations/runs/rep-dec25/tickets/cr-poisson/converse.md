@@ -18,7 +18,7 @@ Choose any bipartition and integer $`1\le t\le T`$, paying $t$ once. In each poo
  3\le T\le n,\qquad 0\lt\varepsilon\le 1/4096
 ```
 
-with integer $j,T$, fixed tolerance, and sufficiently large $n$. Let $E$ and $B$ be infimal worst expected total duration with disclosure before the first and after the last shot, respectively. More generally, a blind stopping rule may request disclosure mid-experiment. Let $x,y$ bound worst expected duration before and **additional** duration after disclosure. These bounds need not have a common maximizing input. Define
+with integer $`j,T`$, fixed tolerance, and sufficiently large $n$. Let $E$ and $B$ be infimal worst expected total duration with disclosure before the first and after the last shot, respectively. More generally, a blind stopping rule may request disclosure mid-experiment. Let $`x,y`$ bound worst expected duration before and **additional** duration after disclosure. These bounds need not have a common maximizing input. Define
 
 ```math
  B_0=d n^3/T^2,\qquad H=d n^2/T,\qquad L=d^2 n^2/T^2 .
@@ -68,7 +68,7 @@ The first two changes touch at most fourteen positions. The last entry also give
 
 ## Information through the blind prefix
 
-Fix all independent coins, including decoder coins, then integrate the inequalities over them. Use a finite shot horizon with padding after stopping and count unfinished runs as failures. At a truncated blind horizon we may disclose the partition to the test there. The transcript for a fixed tape is countable. All inequalities sum over its full support. In particular for independent finite coordinates $U_i$, information about their vector from a record is at most the sum of the informations about each given all the others, by the entropy chain rule. Each is bounded by the expected record KL to an independent replacement of that coordinate by convexity in the reference. The sequential KL chain rule evaluates **every** such bound on the original histories. Choices of masks, durations and stopping at a common prefix agree. This reasoning uses finite information about the hidden coordinates and nonnegative conditional KLs, and applies to unbounded Poisson counts.
+Fix all independent coins, including decoder coins, then integrate the inequalities over them. Use a finite shot horizon with padding after stopping and count unfinished runs as failures. At a truncated blind horizon we may disclose the partition to the test there. The transcript for a fixed tape is countable. All inequalities sum over its full support. In particular for independent finite coordinates $`U_i`$, information about their vector from a record is at most the sum of the informations about each given all the others, by the entropy chain rule. Each is bounded by the expected record KL to an independent replacement of that coordinate by convexity in the reference. The sequential KL chain rule evaluates **every** such bound on the original histories. Choices of masks, durations and stopping at a common prefix agree. This reasoning uses finite information about the hidden coordinates and nonnegative conditional KLs, and applies to unbounded Poisson counts.
 
 Write $X$ for the blind prefix including its stopping decision. Conditional on $S$, the likelihood only depends on physical orientations. Thus, with subscript $j$ denoting all blocks of that pair,
 
