@@ -1,0 +1,38 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-residual-history",
+  "question": "How much can a shared increasing history relax the Hall decoder stage lower bound when messages only have to be increasing within a history, and which cost of observing the history matters?",
+  "family": "RESIDUAL",
+  "test": "Use --obligation reuse. Bounded probe following neg-residual-decode/stages.md at 38a541e1a396e5333806aa8996eca30b150e023b. On its two scales allow every nonfinal message to be increasing only for comparable board inputs with the same vector of supplied positive observations. Charge all gates, arbitrary sharing, one common polynomial-size observation DAG. Can H stages at b NOTs per block still require Hb plus logarithm of the number of strict changes of this history along a longest increasing chain to be Ω(log n), even with exponentially many distinct histories? Test the role of positive threshold cost for any compressed history rank. Give a supporting construction or isolate a barrier, and test the dropped condition of a shared observation vector. Keep promises, closures and arbitrary signed communication distinct. No repeat of the global monotonicity case. Structural only, no cryptanalysis or solver development. Protect through cutoff unless settled or blocked.",
+  "verifies": null,
+  "summary": "Charge the shared observation history once and separate its chain changes from positive rank cost",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-residual-decode",
+    "uses=neg-dec25/neg-check-hall",
+    "uses=neg-dec25/neg-residual-hall"
+  ],
+  "subjects": [
+    "matching",
+    "negations",
+    "restrictions"
+  ],
+  "significance": "On both scales Hb plus log2(1+C) is Omega(log n) for common chain change count C, irrespective of image count. Binning matches the total order. Even after replacing every observation, one explicit bit at depth j needs j changes and 2^(j−1) positive ports for local increase. It has one fall per chain and cheap increasing projections, yet deleting one NOT at j=p or 2p forces superpolynomial size at every large N with N essential inputs and a quadratic upper bound.",
+  "prior": "Fathi Lemma 7 and Theorems 73 and 83, Markov on inversion, Amireddy, Jayasurya and Sarma Theorems 4.2, 4.3 and 5.1 on monotone queries, Kardeş v1 sections 5 and 6. Here one ideal marker serves every block. The two child embeddings force additive vector height but doubled positive-cut width within one function. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-history/history.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-history/rank.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-history/one.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-history/observe.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-history/controls.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-history/History.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-history/replay.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-history/checks.md"
+  ],
+  "published": "2026-12-26T10:37:52Z",
+  "obligation": "reuse",
+  "premises": "Both assigned Hall scales. The decoder needs both closures, polynomial size in nN, arbitrary sharing, charged binary AND, OR and unary NOT gates and one common positive observation DAG. Every reply is increasing on comparable inputs with unchanged observations. H counts decoder stages at b NOTs per block with an optional preceding parallel layer at 2p. For input-independent laws, require pointwise success 2/3 and all caps per draw. The stage proof uses the previous rectangular induction. Separate rank and one-output tests use the reviewed one-size Hall separator on fresh board variables, deterministically and on the entire cube.",
+  "gap": "The stage result depends on the candidate rectangular comparison at 38a541e1a and needs independent review. Maximum private change counts and unrestricted signed messages fail. Neither closure on its own suffices. The one-fall example is nonmonotone. The extension to increasing outputs and randomized lower bounds for that example remain open. Lean checks the marker, count and section implications, plus selected rank and projection lemmas."
+}

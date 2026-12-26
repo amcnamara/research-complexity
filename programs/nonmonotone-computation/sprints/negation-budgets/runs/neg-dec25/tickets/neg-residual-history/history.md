@@ -102,3 +102,7 @@ For $`b\ge1`$ use $`b+2\le3b`$, and for $`b=0`$ use the collapse above. At $`n=L
 Also $`D\le1+(\log_2 n)/1000`$, so $`10^{-7-5D}k\ge10^{-12} k n^{-(\log_2 10)/200}`$. At the first scale this dominates $`\log_n S=O(L/\log_2 L)`$ because $`2-(32/200)\log_2 10\gt1`$. At the second it grows as a positive power of $n$ while $`\log_n S=O(1)`$. All of (5) follows, proving (1).
 
 The new operation is the single local equality test on the **current ideal**, common to all levels. Charging a new history label at every boundary would multiply the observation cost by the number of stages. Counting all realized histories could cost much more still.
+
+## Consequences and checks
+
+[The bin construction and dropped hypotheses](controls.md) give the upper and adverse tests. [Rank compression](rank.md) separates the shortest possible width from width with polynomial-size positive thresholds. [One output](one.md) detects the price with one fall per chain. [Redesigning the history](observe.md) gives exact optima even when the observation circuit can be replaced entirely. [Checks](checks.md) record the proof dependencies, review targets, prior work and replay commands.
