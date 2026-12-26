@@ -2,7 +2,7 @@
 
 **SYNTH · reuse · candidate consequence.** Use the [scalar circuit models](models.md). Fix a rational threshold $p=a/t$ in lowest terms with $`1/2\lt p\le1`$, and a positive NOT cap $q$. The question is universal over data lengths, targets and finite external laws. The required internal size from per-draw size $s$ is at most $`(n+1)^{O(1)}(s+1)`$ up to a constant, with the NOT cap unchanged. The exponent is independent of $s$. We ask for the same pointwise threshold.
 
-**Decision for SHARE.** Write $c/d=2p-1$ in lowest terms and $`b=2^q-1`$. A bounded number of independent fair inputs, depending just on $p,q$, suffices if and only if
+**Decision for SHARE.** Write $c/d=2p-1$ in lowest terms and $`b=2^q-1`$. A constant number of independent fair inputs, depending just on $p,q$, suffices if and only if
 
 ```math
 p\ \text{is dyadic}\quad\text{or}\quad c\nmid b. \qquad (1)
@@ -10,7 +10,7 @@ p\ \text{is dyadic}\quad\text{or}\quad c\nmid b. \qquad (1)
 
 For arbitrary scalar targets the obstruction when (1) fails holds at **every size**. For increasing targets the necessity at the stated size scale uses the external sparse matching lower bound. In this case the [positive correction for increasing outputs](https://github.com/amcnamara/research-complexity/blob/dabc78c709af6f74a0fba0d04d528ee5d9b83064/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/reports/2026-12-26-063558-fair.md) still gives a polynomial size factor with a growing tape. All sufficiency statements here and the parity obstruction are independent of matching hardness. This is an application of existing candidate implications, with the dependencies below.
 
-For example, at $5/7$ the signed advantage is $3/7$. A power of two is $1$ modulo three exactly at even exponents. **Odd** positive $q$ admits a bounded tape for all targets. **Even** positive $q$ is where SHARE needs the increasing promise and room for additional fair inputs in the universal comparison. At $5/6$ the numerator is two and never divides $b$. At $2/3$ the numerator is one, so every positive $q$ hits the obstruction.
+For example, at $5/7$ the signed advantage is $3/7$. A power of two is $1$ modulo three exactly at even exponents. **Odd** positive $q$ admits a bounded tape for all targets. At **even** positive $q$ there is no such universal conversion. Increasing outputs allow conversion with a growing tape. [The supervisor's subsequent chain result](https://github.com/amcnamara/research-complexity/blob/7d27e718b517d1b19cd5dd16966bcf5bf28ec9ed/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/reports/2026-12-26-065058-chains.md#decision) enlarges this latter domain to strict chain slack. It permits the number of fair inputs to depend on the data length. At $5/6$ the numerator is two and never divides $b$. At $2/3$ the numerator is one, so every positive $q$ hits the obstruction.
 
 ## The exact test for a given tape
 
@@ -67,5 +67,13 @@ Use this bound directly. Applying a fixed-error asymptotic estimate to the sligh
 ```
 
 In particular, if (1) fails, polynomial dependence on $n$ times linear dependence on $s+1$ requires $`h\ge(1-o(1))\log_2 s`$ on that family. This is compatible with the [growing-tape construction](https://github.com/amcnamara/research-complexity/blob/dabc78c709af6f74a0fba0d04d528ee5d9b83064/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/reports/2026-12-26-063558-fair.md#implications-for-the-price-comparison). It does not assert that this many bits suffice, or that increasing targets ever become infeasible at unlimited size.
+
+## Cost in data length when (1) fails
+
+The same substitution transfers the **length** lower bound of [SHARE's interval estimate (10), at exponent one](https://github.com/amcnamara/research-complexity/blob/beb89e357aac099794c7f572a173fb3024c848a6/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/coins.md#how-many-bits-as-a-function-of-the-input-length). Use its interval step at length $`N=\lfloor 3n/W\rfloor`$, before its three copies are formed. Here $W$ is fixed and at least two. The step gives a parent on $`m\le N/3`$ bits with positive cost at least $`K\,2^{\Omega(N/\log N)}`$, where both children and their split threshold cost $O(K)$ and $`K\ge N^2`$. This is the conditional parent-to-child estimate in that proof.
+
+The $W$ copies fit because $`Wm\le n`$. Leave unused bits idle. The width-$W$ private-ballot source above has size cap $`s=O_{p,q}(K)`$ since all counts on the fixed number of children have constant range. Every finite $h$ now fails (2). Its smaller-width cut must pay the parent cost. For $`h\le n`$ the log-squared term in the displayed cut cost is $`O_q(n^2)`$. If $`u\le(n+1)^{O(1)}(s+1)`$, this gives $`2^h\ge 2^{\Omega_{p,q}(n/\log n)}`$ after absorbing polynomial factors. For $`h\gt n`$ the conclusion holds immediately.
+
+Thus the worst-case coin requirement at the stated gate scale jumps from a constant to at least order $`n/\log n`$ across (1), under the sparse premise. The increasing-target upper bound is linear in $n$. This applies the existing interval estimate with a different fixed number of ballots. It leaves the logarithmic gap open.
 
 **Scope.** The two-thirds instance with three private blocks is already in [SHARE's earlier price bound](https://github.com/amcnamara/research-complexity/blob/beb89e357aac099794c7f572a173fb3024c848a6/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/price.md). The comparison here identifies exactly which fixed rational budgets need the increasing-target provision for the universal transfer. The dependence on the denominator and the large-list charge preclude reading this as a uniform gate bound over arbitrary changing thresholds. All uses of the cited score and circuit comparisons are conditional on those results as stated. No independent check of their proofs is claimed.
