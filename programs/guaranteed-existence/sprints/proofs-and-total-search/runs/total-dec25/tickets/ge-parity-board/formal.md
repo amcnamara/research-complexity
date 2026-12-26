@@ -1,4 +1,4 @@
-# Lean proof of the weighted board inequality
+# Lean proofs of both board inequalities
 
 [Exact.lean](Exact.lean) proves the first assigned inequality from the masks and pointwise identity. The proof uses a finite difference on all boards. It does not import the original implementation or assume the stated matching response.
 
@@ -25,6 +25,32 @@ For any one legal tag per mask, if the signed list equals one on every marked se
 
 The sets $P$ and $Z$ passed to `signed` are the *extra* cells after deleting the source row. In `board_bound` the zero set includes the source. `choices` enumerates the subsets of extra zeros whose union with the required ones is a full matching outside that row. Its cardinality is the count in [equation (1)](derivation.md#signed-refinements-give-an-exact-injection-count). The subsequent relaxation `count_le` loses the distinct-row constraint.
 
+## Keeping distinct rows
+
+The following additional modules prove the second assigned statement after comparison with the pinned sources. They follow the independent $`2n`$-position calculation. The proof uses none of the pinned code.
+
+* [Square.lean](Square.lean) proves `square` for any finite family of distinct bijections respecting the available sets. For a fixed reveal order `prefix_bound` partitions the family by its next assigned row. Induction bounds the total weight of all completions by one. For a fixed bijection, `rank_product` removes the earliest position among the owners of one allowed set. Summing over all those owners gives the log factorial of the set size. Swapping two owners in an order proves `rank_mean`, so each owner's mean log available count is $`\phi(a)=\log(a!)/a`$. The logarithm tangent inequality applied to each scaled weight gives the geometric mean bound in the [independent derivation](derivation.md#a-stronger-use-of-the-same-count-at-twice-as-many-rows).
+* [Count.lean](Count.lean) uses `assignment` to embed every surviving subset into the injections. `double_pad` embeds each injection paired with a permutation of $n$ extra positions into the allowed bijections. The first $n$ images recover the injection and the last $n$ images recover the permutation. Thus the extension multiplier is $`n!`$. In `response` the source row remains in the zero mask. This is valid because the row indicator is already one on every accepted board. The surviving injections avoid that row. The allowed sets for the upper estimate may include it, so the proof spends up to $D$ cells instead of $`D-n`$. The theorem `profile` picks a term maximizing the absolute response among nonzero coefficients. Its response must be positive in absolute value, which rules out any collision label. For $`M=\sum_W|c_W|`$ it gives some $`1\le a_j\le 2n`$ with $`\sum_j a_j\le D`$ and
+
+```math
+2\log(n!)\le \log M+\sum_j\phi(a_j)+n\phi(2n).
+```
+
+* [Threshold.lean](Threshold.lean) uses induction and $`\log x\le x-1`$ to bound $`\log(a!)`$ between $`a\log a-a+1`$ and that expression plus $`\log a`$. For $`z=(1+\log a)/a\in[0,1]`$, the tangent inequality for the exponential at zero gives $`\exp z\le1+e z`$. Applying the logarithm tangent bound at $`n/2`$ to $`a\exp z`$ gives `column_cost`. Summing and bounding the dummy positions separately gives `board_threshold`. With $`b=1/2+2e`$ it proves
+
+```math
+n^2+2n\le 2D+n\left(\log M+b(1+\log(2n))\right).
+```
+
+Finally `polynomial_threshold` has the original board hypotheses, $`m=2n`$, $`n\ge2`$, and $`M\le Bn^k`$ for real $`B\ge1`$ and real $k$. It proves
+
+```math
+D\ge\frac{n^2}{2}-K(B,k)n\log n,\qquad
+K(B,k)=\frac12\left(k+b+\frac{\log B+b(1+\log 2)}{\log 2}\right).
+```
+
+The theorem is finite. Use the same constants on every sufficiently large member of a family. This gives the requested asymptotic with a looser error constant than [the independent hand estimate](derivation.md#uniform-constants-including-narrow-columns). There is no hypothesis on computability of the lists or symmetry of their coefficients. The formal proof bypasses `count_le` and `board_bound` on the second branch. It uses `signed` and the two matching constraints.
+
 ## Replay
 
 From the repository root with the sibling Mathlib build, run
@@ -33,9 +59,14 @@ From the repository root with the sibling Mathlib build, run
 set -e
 d=programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-board
 test "$(git -C ../math/.lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
-(cd lean
- export LEAN_PATH="$(printf '%s:' "$PWD"/../../math/.lake/packages/*/.lake/build/lib/lean)"
- ~/.elan/bin/lean --trust=0 -DwarningAsError=true "../$d/Exact.lean")
+build=$(mktemp -d)
+export LEAN_PATH="$(printf '%s:' "$PWD"/../math/.lake/packages/*/.lake/build/lib/lean)$build"
+for file in Exact Square Count Threshold
+do
+  (cd lean
+   ~/.elan/bin/lean --trust=0 -DwarningAsError=true --root="../$d" \
+     -o "$build/$file.olean" "../$d/$file.lean")
+done
 ```
 
-Lean 4.19.0 reports only `propext`, `Classical.choice` and `Quot.sound` for the six printed declarations including `board_bound`. This file proves the weighted inequality. The distinct-row estimate for the stronger bound is a separate step.
+All 18 printed declarations across the four modules, including `board_bound` and `polynomial_threshold`, report only `propext`, `Classical.choice` and `Quot.sound` under Lean 4.19.0. The files are checked individually. No build of unrelated project modules is implied.
