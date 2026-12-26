@@ -1,0 +1,56 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-joins",
+  "question": "For a simple bipartite host with h≥1 vertices per shore, maximum degree three and m independent edge flags all essential, write g for existence of a perfect matching in the selected edges and assume the full host has one. Take arbitrary probability laws Y,Z on yes and no words respectively. Put δ=E|Z|−E|Y|. The directed gap Δ_s(U,V) is the maximum E_U C−E_V C over nonuniform binary AND/OR DAGs with ≤s gates, arbitrary depth, free inputs, constants, wires and fan-out. For every integer v≥8(m+1) let N=binom(v,2) and H be the predicate of containing a clique of order ceil(v/2) on v labelled vertices. For every integer 1≤K≤floor(v/4) floor(v/(4(m+1))), there exist jointly coupled graph laws P_i,Q_i for 1≤i≤K with the following properties. Each pair consists of yes and no laws of H and is a mixture with the same weights on the two signs of (π(Y),π(Z)), where each π uses constants and each source flag in exactly one native edge position and satisfies H∘π=g on the entire cube. For every integer price s≥0 each component preserves the directed gap Δ_s(Y,Z) exactly, and Δ_s(P_i,Q_i)≤Δ_s(Y,Z). In this one coupling Q_i is contained in P_{i+1} with exactly one edge added almost surely for each i<K. The same interior laws serve both adjacent comparisons. All N positions count and E|Q_K|−E|P_1|=Kδ+K−1. The indicated maximum K is at least N/(32(m+1)).",
+  "family": "CHECK",
+  "test": "Check the stated finite assertion only. Freeze prior exposure and your own first adverse test before disclosure. Structural nonuniform size only. No cryptanalysis or solver development. Checkpoint within 20 minutes.",
+  "verifies": "lb-native-middle",
+  "summary": "Confirm the finite one-edge coupling for native HALF-CLIQUE",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "HALF-CLIQUE",
+    "perfect matching",
+    "directed gap"
+  ],
+  "significance": "Preloading future yes words allows exact one-edge joins with shared interior laws and endpoint drift K delta + K - 1, even for negative delta. The stated maximum K is at least N/(32(m+1)). Lean verifies the joins, both DAG substitutions and floor bounds. The native realization and distribution proof are checked by hand.",
+  "prior": "Sheshadri v2 Theorem 17 uses a zero suffix. The earlier local native selector and list have no mandatory per-slot control edge. Compare Bodlaender, Jansen and Kratsch Theorem 7 for instance selection. See review.md for exposure, primary sources and incomplete citation coverage. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-joins/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-joins/OneEdge.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-joins/audit.py"
+  ],
+  "published": "2026-12-26T15:50:10Z",
+  "obligation": "native",
+  "premises": "Finite subcubic bipartite matching host with h vertices per shore, a perfect matching and m essential edge flags. Arbitrary yes and no laws. For v at least 8(m+1) and each assigned K, use one joint draw on all binom(v,2) native edge positions. Distinct flag wires per slot and a compulsory control edge. Charge binary AND/OR DAG gates once at each absolute price including zero, with free inputs, constants, wires and fan-out.",
+  "gap": "No missing step in the assigned finite assertion of switch.md (4) using the gap from wires.md. The construction assumes the source laws and supplies no small-gap guarantee at prices chosen in terms of the native length. No other claims reviewed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T15:35:21Z",
+      "test": "Try a point-mass yes of minimum weight and a dense Hall-deficient no differing in many flags, then skewed two-atom laws. At maximal K and the tightest v, check whether a single edge can pass from each no graph to the next yes graph with every other native position identical, including the flags of both blocks and any control edges. Look for unintended cliques using parts of two blocks or stale flags. Test whether fixing all surrounding randomness leaks the central flags and destroys the common mixture or forces incompatible interior marginals. Verify both directions of DAG simulation including projections and constants at zero gates, the full weight telescoping and floor losses.",
+      "exposure": "Returning CHECK reviewer of partition, K3 and matching work, including signed gates, injective native placements, width, Hall and density arguments, expansion, distance and signed CNF covers. I know related clique encodings, coupled laws and monotone projection costs from this reused program session, so related prior exposure is possible. For this assignment I read only the allowed startup materials and the statement before freezing. No new parent evidence, program state or wider search opened for this ticket."
+    },
+    "pin": {
+      "at": "2026-12-26T15:35:55Z",
+      "revision": "2122ce227e275ee5dab013b1817a2fdf25ddee52",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/Envelope.lean": "38b85804776b3630ad8a347daee13b266596818dab85ad5522cad7cb7e028b98",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/Middle.lean": "4ce3ef004422dca108bd273c25907d303c7d5d4efb34c402ada7b2bbd7473f49",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/fixed.md": "f62791417459c3ccea4e883d9ac44aeaae87bdb0c59c320c4a2b218ceead93fa",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/gain.md": "7e25a0e55852f555c445a3b583747379f747586a4dbd127714c21a247d563db0",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/graphs.py": "d5c0195828284b1b4562780c0bdc5f2be731be2e1be537e24fc8f5cc73283ea6",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/labels.md": "18b135ca3ca1873adef52967d099e3b065a20cbe8be9898619764d9df8b24380",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/laws.py": "b68c08f5722bd9ad5153cb62f0b8869037d37752c56fd1369ed1bf1d9bf34f08",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/ordinary.md": "078c631d5e7b4d66edda72bf7dafec927613a94af7af47e21c1285a939a92713",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/result.md": "09279fef1892f0086fa0dcb8aedeb05a523f6fc6325189c35665b48736f21875",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/switch.md": "4ab39a2360b4cef57c69ebca895bc6d5c069ba24923adaffeecbda3ec26304fe",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/unit.md": "2307e581e081fb4627f847167e4e3875eed183ca58a62ca49041fe34d55ce538",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/verification.md": "494c30c4db336b190d90509210dcfc3980ef9ca4db6a4b2b7aa50f6d73d4a170",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-middle/wires.md": "a5cd382db28fa248f3b5fef0d30de0f4f5c74693f3f3a53d7bec0c8383008e98",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-native-middle.json": "c1e02bf235587c63645599c221ec6243e7a1531e47ebb0d0bbfe6aaab802a818"
+      }
+    }
+  }
+}
