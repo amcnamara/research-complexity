@@ -1,0 +1,49 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-primal-integral",
+  "question": "For signed ordering identities, is minimum integer mass bounded by minimum real mass times 2^o((log₂ N)²) at unrestricted degree? Can the degree reduction preserve integer costs to the same leading precision, or is there a growing obstruction specific to integral replacements?",
+  "family": "PRIMAL",
+  "test": "Use 9318f471a as a real-only control, the reviewed integral upper exponent one half, and the all-degree real lower exponent one quarter. Test integer restriction without averaging, or controlled rounding of the one-cycle and small-row lists. A different integral proof is allowed. Count actual multiplicity, denominator, support and degree. The full rational average need not have small support, compare ge-unary-ratio before invoking two-list rounding. An exponent improvement, a general conversion in one comparison, or a barrier covering a whole structural strategy changes the decision. Individual bad coefficients or failed rounding of one list do not. Distinct from ORDER's noncanonical moment tests. Structural only, no cryptanalysis or solver development. Follow RESEARCHER.md. Protected until 10:18:58Z or decision.",
+  "verifies": null,
+  "summary": "Reduce integer ordering proofs to degree N and bound the cost of symmetric rounding.",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-primal-degree",
+    "uses=total-dec25/ge-primal",
+    "uses=total-dec25/ge-primal-intervals",
+    "uses=total-dec25/ge-check-seven",
+    "uses=total-dec25/ge-order-growth",
+    "uses=total-dec25/ge-unary-ratio",
+    "uses=total-dec25/ge-surplus"
+  ],
+  "subjects": [
+    "Ordering principle",
+    "Total coefficient size",
+    "Integer degree reduction",
+    "Symmetric proofs"
+  ],
+  "significance": "Integer ordering mass and support can each be studied at optimal degree without changing their leading squared-log exponents. Invariant integer lists require factorial-scale support on ordering and pigeonhole even after merging across violations. Coefficient maps that preserve source triangles have an exact cost obstruction.",
+  "prior": "Potechin and Zhang ICALP 2024 Theorems 29 and 32, the reviewed one-half upper and one-quarter lower ordering exponents, real-only conversion 9318f471a and two-list bound 6204b221a. Compare Dawar et al. MFCS 2025 Example 6 and Theorem 20, Müller Proposition 1 and Tripodo Proposition 14. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-integral/record.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-integral/integral.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-integral/anchor.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-integral/symmetry.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-integral/locality.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-integral/anchor.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-integral/integral.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-integral/symmetry.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-integral/locality.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-integral/Anchor.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-integral/Selection.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-integral/Faces.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-integral/Orbit.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-integral/Local.lean"
+  ],
+  "published": "2026-12-26T08:04:22Z",
+  "obligation": "primal",
+  "premises": "Static exact signed integer lists on all N-label tournaments with arbitrary winner and triangle refinements. Every comparison counts. A common restriction and one Boolean anchor produce one degree N list whose support and absolute integer multiplicity each grow by at most 2^O(log N log log N). A separate lower bound assumes permutation invariance of merged coefficients and transfers to pigeonhole. The linear coefficient bounds assume equality of coefficient vectors on all equivalent presentations, including point masses.",
+  "gap": "Candidate pending independent review. No comparison within subleading squared-log overhead between unrestricted integer and real mass. A cheap real input may have exponentially many terms. Symmetry and linear source restrictions can be dropped by a general rounding procedure. The arithmetic transfer to pigeonhole concerns invariant lists. Formal proofs cover the scan count, joint selection, central faces, weighted fixed points and a coefficient inequality, with the application and full composition by hand."
+}
