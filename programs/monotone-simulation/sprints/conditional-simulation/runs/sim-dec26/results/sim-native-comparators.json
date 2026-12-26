@@ -1,0 +1,33 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-native-comparators",
+  "question": "For the signed native HALF-CLIQUE band, does one layer of disjoint two-input comparators preserving the doubled weight defeat the distributed-support obstruction that survives two raw copies?",
+  "family": "NATIVE",
+  "test": "Put two copies of each old edge through a fixed matching of pairs, sending each pair's AND and OR to eligible physical links, with constants on all remaining links. Compare 78991b4f6 patterns.md and cover.md. Test pivotal changes on an old central layer when the selected link can depend on a different label, and decide if all supports with O(V²/log² V) forbidden edges allow linear enlargement or identify a quantitative obstruction for this class. Check the exact signed-band premise, width loss, charged binary cost and fixed degree. Keep unrestricted preprocessing separate. Structural nonuniform size only. No solver development or cryptanalysis. Protect to 16:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Show that one comparator layer on doubled labels preserves the distributed HALF-CLIQUE obstruction",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-native-repetitions"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "projections"
+  ],
+  "significance": "A perfect matching between distinct labels fails on adjacent central weights and costs quadratic order on one. Allowing self-comparisons or bypasses leaves the worst-case order Θ(v√(ln v/ln ln v)).",
+  "prior": "Extends the raw-copy pattern and cover counts at 78991b4f6. Compare Cook, Filmus and Lê v3 §2.4 on comparators, Hessert and Mallik v1 on odd incidence cycles, Kardeş v1 Lemma 4.1 on compatibility and Fountoulakis, Kühn and Osthus v1 §2 on disjoint sets. The partner exchange, site count and shared-label accounting are the specific claims here. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-comparators/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-comparators/exchange.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-comparators/Exchange.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-comparators/exchange.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-comparators/distribution.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-comparators/bounds.py"
+  ],
+  "published": "2026-12-26T12:21:33Z",
+  "obligation": "native",
+  "premises": "Exact labelled native HALF-CLIQUE on a central old block. Double each edge, compare disjoint wire pairs once and place every output on its own eligible link, with one physical witness per positive input for all label tests. Worst case over O(V²/log² V) forbidden positions. Conditional size assumes eventual ordinary size n^A and one signed N^B source per required order on a growing central band D. The same two binary gates per comparison serve all shifted copies and d old weights span 2d−1.",
+  "gap": "Ordinary size does not supply the additional signed-band premise in this argument. The obstruction is for exact one-layer placement. It leaves unrestricted positive preprocessing and circuit redesign open. Independent verification is pending."
+}
