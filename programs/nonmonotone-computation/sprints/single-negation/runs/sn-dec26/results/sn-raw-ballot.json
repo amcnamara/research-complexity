@@ -1,0 +1,37 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-raw-ballot",
+  "question": "For the extended control of sn-pattern-rank at 841d96b96c968068bd8c0defe023b71a5a9e5d6c, let $t$ count edges, $r$ be the induced matching number, $q=\\lceil\\log_2(r+1)\\rceil$, $m$ the block length and $b$ the binary seed cost. For the exact total increasing ballot $T$ on all raw coordinates, is $S_q(T)$ bounded by a fixed polynomial in $t+m+b+1$? Allow completely new guards, wires and shared subcircuits. Account for every gate and every seed dependence.",
+  "family": "SEPARATION",
+  "test": "Extract. Test the freedom to use the raw coordinates that destroy the last order comparison, first on the unextended control and then with the seed retained. Seek a quantitative one-step inequality or a precise implication that fails even when the original summaries can be bypassed. Distinguish the intermediate budget from both endpoints. Preserve through the decision or a decisive obstruction. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "A raw circuit at $q$ NOTs yields a separator bound. Universal growth of a rank on newly incompatible rejects is equivalent to polynomial last-NOT removal.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-pattern-rank",
+    "uses=sn-dec26/sn-four-corners"
+  ],
+  "subjects": [
+    "negations",
+    "restrictions",
+    "matching"
+  ],
+  "significance": "For every raw redesign of price $P$ at $q$, the separator cost $K$ obeys $K\\gamma^L\\le(n+2)(P+1)$ where $\\gamma$ is the minimum acceptance by price-$P$ positive seed covers on meets of $896$ independent rejects and $L$ is the yes packing. A positive transitive comparison gives a polynomial upper bound. Universal strict rank growth on new incompatible rejects would imply last-NOT removal.",
+  "prior": "Fathi Lemma 7 freezes a transcript cut. Cruz Lemma 1 extracts from disjoint copies. Here shared rejecting words couple crossed positions while preserving independence on packings. The comparison with Fulkerson and Gross Theorem 7.1 does not bound the positive comparison cost. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-raw-ballot/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-raw-ballot/extraction.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-raw-ballot/order.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-raw-ballot/tags.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-raw-ballot/laws.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-raw-ballot/Raw.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-raw-ballot/Paths.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-raw-ballot/checks.py"
+  ],
+  "published": "2026-12-26T23:41:09Z",
+  "obligation": "extract",
+  "premises": "Exact increasing output on all raw inputs with free wires, constants and reuse. Each binary AND, OR and unary NOT costs one. Use $q=\\lceil\\log_2(r+1)\\rceil$. For the extraction use the padded two-verifier pattern with $32$ copies. The dense matching theorem suffices. The constant-fraction and numerical refinements use the sparse matching theorem.",
+  "gap": "The general polynomial bound at $q$ remains open. Single-draw hardness fails to ensure hardness on intersections for the same law. A raw circuit can split off the positive tags without obeying the extra rank growth rule."
+}
