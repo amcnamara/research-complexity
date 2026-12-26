@@ -1,0 +1,44 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-share-failures",
+  "question": "Does the circuit-to-list obstruction survive unboundedly many flags on failed draws of a randomized one-hot selector?",
+  "family": "SHARE",
+  "test": "Use --obligation reuse. On all tournaments let a finite input-independent law of DAGs output Boolean flags for each winner and oriented cycle. At each input require probability ≥2/3 that exactly one flag is on and is valid. Other draws may have arbitrary output. Can every flag cone have O(log n) distinct OR and nonliteral NOT gates on every draw with polynomial total size, or must this fail? I have the bounded-mean control from (7) alone by taking block m=floor sqrt(n), killing small cover columns to inverse polynomial precision, and pairing the expected valid flag count with the signed law if that count is bounded by an absolute constant at every input. Your test removes the mean bound. Distinguish success from coverage. Probe whether exactly-one success can be turned into a bounded-error small mass static list without paying for arbitrary multiplicities or isolate the obstruction. Charge DAG sharing and validity filtering. Do not reprove the preceding error claim or its pending review. Structural only. No cryptanalysis or solver development. Protect to 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Determine the success rate of randomized tournament selectors with logarithmic flag cones",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-share-proof"
+  ],
+  "subjects": [
+    "tournament selection",
+    "randomized circuits",
+    "unambiguous selection",
+    "circuit sharing",
+    "witness isolation"
+  ],
+  "significance": "Reject logarithmic cones. The best worst-input probability is Theta(1/log log n), achievable with just conjunctions and polynomial total size across a finite table. At two-thirds success at least one sixth of draws have at least n^(7/3) oriented flags each above 10^(-5) n^(1/9) special gates for n at least 10^72. For any subpolynomial threshold, success s forces n^(3−xi) expensive triples with probability at least s−o(1) for every fixed xi in (0,3), even on winnerless inputs. Coverage alone is free in the cone measure and can force many simultaneous outputs.",
+  "prior": "The original exact selector and restriction work at 3767d3bd71a56ef941ee8c1496e8b82d7b61fbb5 supplies the gate measure and matching estimate. The supervisor control at 3cd4c16d9b63a1425d8a61a0d912ee46cead8c95 assumes a bounded mean. No signed approximation result is needed here. Compare Newport Lemma 3.1, Ben Daniel Hexagon v1 Lemma 4.1 for fixed subsets, and Buhrman and de Wolf Theorem 8 for monomial sparsity. Here the firing set itself changes on nested boards. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-failures/checks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-failures/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-failures/cones.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-failures/persistence.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-failures/weights.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-failures/sizes.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-failures/coverage.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-failures/multiplicity.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-failures/Sampling.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-failures/Protect.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-failures/Arrival.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-failures/Loss.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-failures/checks.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-failures/weights.py"
+  ],
+  "published": "2026-12-26T09:50:16Z",
+  "obligation": "reuse",
+  "premises": "All orientations of n labeled vertices, one independent bit per pair. Draw a Boolean DAG from a fixed finite law independent of the input. Score on every input when exactly one flag in total is on and its winner or directed triangle is valid. Other draws may be arbitrary with no count or mean bound. Charge each binary AND, OR and unary NOT in total size. The per-output measure is distinct ORs and nonliteral NOTs in that cone, with free fan-out. Filtering by the label validity cube adds no special gates. No auxiliary input or internal multiplexer assumed.",
+  "gap": "Independent review of the new randomized result is open. Test the simultaneous locality and exposure order in (2)–(7), then the permutation charge in (8) and the probe construction in (10). Four Lean lemmas cover finite sampling, protection, the harmonic count and the winnerless weight estimate. Connections and asymptotic bounds are hand arguments. The optimal exponent at constant success remains open. The aggregate obstruction (12) concerns universal products of asserted flags from one draw before substituting comparison literals. No one-output lower bound follows."
+}
