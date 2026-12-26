@@ -1,0 +1,40 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-rank-live",
+  "question": "For native HALF-CLIQUE and fixed K3, can one choose a feasible weight by positive tests of only the first shallowest feasible weight, under eventual ordinary size n^A, without pricing all the extremal tests?",
+  "family": "RANK",
+  "test": "Test the clipped dyadic choice from names.md. Require no-side tests only where no earlier depth can serve, and count name, answer and selection cuts at one fixed exponent. Check if a common positive test still reveals the matching predicate on a face while the query is live. Compare another order or a free legal name to identify the exact scope of any obstruction. Give a structural implication for the scalar budget or its first missing hypothesis. Structural nonuniform size only, no solvers or cryptanalysis. Protect to 14:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Rule out polynomial positive live dyadic tests on HC and K3 and recover the scalar bit from any legal weight.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-rank-cuts",
+    "uses=neg-dec25/neg-host",
+    "uses=sim-dec26/sim-limit-padding",
+    "uses=lower-dec26/lb-native"
+  ],
+  "subjects": [
+    "common rank",
+    "layer name",
+    "perfect matching"
+  ],
+  "significance": "One live dyadic comparison contains matching on native HALF-CLIQUE and fixed K3. Under the sparse and packing inputs, the name alone needs at least log n minus log log n minus a degree-dependent constant in NOTs. Any legal one-hot name supplies the scalar bit with no additional NOTs under the ordinary hypothesis.",
+  "prior": "Even and Smorodinsky Proposition 5, Rao Theorem 1, Sheshadri v2 Theorem 17 and Lemma 18, and the pinned Cslib Frontier sparse host and clique transfers. The new comparison places hard queries at a live pivot with constant original answer. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-live/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-live/live.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-live/names.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-live/pricing.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-live/Block.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-live/Cuts.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-live/check.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-live/probe.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-live/cuts.py"
+  ],
+  "published": "2026-12-26T11:24:52Z",
+  "obligation": "reuse",
+  "premises": "Exact nonuniform Boolean DAGs, binary AND and OR, all NOTs charged, free fan-out and constants. One-hot shallowest weight of a no superset or yes subset. Positive failures need agree only while no earlier depth is feasible. Dense matching suffices for the positive obstruction. The quantitative NOT bound uses the degree-three matching theorem and Sheshadri v2 Lemma 18 with the clique cap. Eventual ordinary size n^A is assumed for scalar readout.",
+  "gap": "The prescribed rule fails the polynomial positive test. A constant free name works on each hard face. Ordinary size alone has yet to supply a legal name or directional cover with polynomial positive cuts on one sublinear rank globally. No improvement to the scalar upper budget or independent review is claimed."
+}
