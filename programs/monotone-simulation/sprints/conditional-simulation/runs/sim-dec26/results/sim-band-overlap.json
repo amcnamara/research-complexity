@@ -1,0 +1,44 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-band-overlap",
+  "question": "Can positive maps to overlapping ballots extend the single signed K3 window implication of 52f154694 to k=2^q near n/log n at one fixed polynomial price in the smaller length?",
+  "family": "BAND",
+  "test": "Keep the ordered telescoping test (6) in windows.md while relaxing disjoint storage. Seek k local maps of an m-bit window with m a power of n, each selected before its pivot, preserving both labels. At successive stages require the no image to be below the next yes image for the distribution used in the test. Try reusing data positions across distant pivots or conditioning on less than every other pair. Test independent balanced raw pairs against a conservation bound on increases, including the enable and ignored bits. Give an implication or a precise no-go theorem for a class genuinely beyond disjoint ballots. Separate lost independence from lost monotonicity, and arbitrary circuits from this argument. Structural nonuniform size only. No solver development or cryptanalysis. Protect to 16:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Bound the dependence and hidden placement information needed to reuse ordered K3 ballots at near-linear multiplicity",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-band-local",
+    "extends=lower-dec26/lb-copy",
+    "uses=lower-dec26/lb-global-degrees",
+    "uses=sim-dec26/sim-limit-padding",
+    "uses=sim-dec26/sim-check-layers"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "negation complexity",
+    "entropy"
+  ],
+  "significance": "Even distant, adaptively routed raw ballots need Omega(m/log n) pair values on each side to fix a positive fraction of varying wires on the switch test. Short certificates give a power threshold. A different balanced law forces Omega(m) mean excess placement uncertainty per stage even for distributional bridges. No change to the circuit budget.",
+  "prior": "Kardeş v1 Theorem 3.2, Sheshadri v2 Theorem 17 and Lemma 18, Fathi v1 Lemma 12 and Theorem 13, parent (6), COPY incidence and GLOBAL degree switches. Adds conditional square and entropy accounting for overlapping maps. Certificate extension uses Bazzi in Razborov Theorem 1 and Paturi, Pudlák and Zane Lemma 2. Hand proofs with partial Lean and finite controls. Priority and independent review open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-overlap/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-overlap/Reveal.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-overlap/reveal.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-overlap/order.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-overlap/Order.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-overlap/order.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-overlap/routing.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-overlap/Routing.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-overlap/routing.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-overlap/local.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-overlap/Local.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-overlap/local.py"
+  ],
+  "published": "2026-12-26T12:39:09Z",
+  "obligation": "reuse",
+  "premises": "Fixed Kardeş v1 K3, epsilon one, original seeds and ignored bits. Motivating premise is eventual ordinary n^A plus one size n^B circuit with q NOTs correct on d consecutive central weights. Exact nonuniform binary AND, OR and unary NOT including input negations, free wires, constants and fan-out. Test k=2^q ordered label-preserving maps into those weights, paying every map gate for a conversion, granting them free for this barrier. The reveal test uses independent pair draws with each map a function of other draws, k of order n/log n, m at least n^alpha. The entropy test only uses conditional marginals and ordered couplings.",
+  "gap": "This blocks sparse dependence and insufficient excess uncertainty of hidden placements on the specified laws. Large two-sided dependence, unrestricted positive preprocessing and alternate tests for easy laws can evade the hypotheses. The near-linear implication at one polynomial degree in m and the signed premise from ordinary size remain open."
+}
