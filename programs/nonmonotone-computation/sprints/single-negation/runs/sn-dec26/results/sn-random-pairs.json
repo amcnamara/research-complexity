@@ -1,0 +1,39 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-random-pairs",
+  "question": "For every increasing bit $f(x)=H(x,\\neg G(x))$ on the full $n$-cube with $H,G$ positive, $B$ binary gates counted jointly and a single shared NOT, designate any four raw coordinates. At every pivot $H(x,0)=0,H(x,1)=1$ and each of their six pairs $e$, replace the pair by the indicators of the zeros there of a common positive vector $T(x)$ and keep every other bit fixed. Can a distribution of vectors chosen independently of input and pair retain the supplied guard with probability at least $8/9$ for each such test at polynomial mean joint gate cost in $n+B+1$? Use exact positive binary AND and OR gates per draw, free wires, fan-out, constants and arbitrary nonuniform redesign. Charge the whole vector. Separate mean and maximum bounds. No pair selector.",
+  "family": "ELIMINATION",
+  "test": "Reuse. Change the decision from exact agreement to pointwise success on arbitrary four coordinates and arbitrary pins. At 21e4134853ff220859d9bb89e6c5089adfaff0f1 omitting a uniformly random pair gives $5/6$. The supervisor calculation for the specific four-tag lift reaches $8/9$ by random directed tables. The pending note uses a random labeling of a four-cycle with forward diagonals, adding both reverse diagonals with probability $1/3$. Output one at $i$ when two other tags are high or a high tag points to $i$. This calibrates only (11). Seek a universal construction or an obstruction that survives changing the vector law, with a quantitative link to positive deletion if possible. Keep lower bounds on a particular mixture or graph criterion separate. If the endpoint fails, identify what happens with inverse polynomial changes of success. Work only on structural questions, no cryptanalysis or solver development. Preserve through a decisive return or cutoff.",
+  "verifies": null,
+  "summary": "Nine equal choices of a common positive vector give $8/9$ success on each pair of any four coordinates with at most $20B+88$ gates per draw.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-bipartite",
+    "uses=sn-dec26/sn-strict-success"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "shared negation",
+    "pointwise success"
+  ],
+  "significance": "The bound applies to every supplied guard. On the four-tag lift, the optimal vector price at success $p=1-\\varepsilon\\ge8/9$ and the original positive prediction price at success $q=(1-6\\varepsilon)/(1-3\\varepsilon)$ satisfy $Q_p\\le P_q+8$ and $P_q\\le28Q_p+371$ for either mean or maximum cost.",
+  "prior": "The supervisor report at b879df4c788acf8744e16bc2968c4342a49664b2 gives the four-tag endpoint and inverse polynomial implication. The earlier deterministic result supplied the signed assignments. The present construction covers arbitrary unmodified guards and pins. Beimel and Weinreb, section 2, give the weighted threshold method. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-random-pairs/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-random-pairs/construction.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-random-pairs/converse.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-random-pairs/support.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-random-pairs/weights.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-random-pairs/errors.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-random-pairs/table.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-random-pairs/replay.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-random-pairs/Partial.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-random-pairs/Score.lean"
+  ],
+  "published": "2026-12-26T23:54:52Z",
+  "obligation": "reuse",
+  "premises": "One increasing bit $f(x)=H(x,\\neg G(x))$ on the full cube, positive $H,G$, $B$ joint binary gates and one shared NOT. Four arbitrary designated inputs. Choose one whole positive vector independently of input and pair. At every pivot and each pair, replacing just that pair by the zero indicators must preserve the actual guard with the specified probability. Use nonuniform DAGs, free wires, constants and fan-out. Count all output gates jointly. The law allows arbitrary real masses. The nine equal choices cost at most $20h+88$ each for continuation size $h$.",
+  "gap": "A universal inverse polynomial improvement in mean cost would give polynomial exact last-NOT deletion by the four-tag lift. No such improvement or lower bound against arbitrary redesigned laws is proved. The optimal retention bound concerns the partial assignments. Strict improvement alone is possible at polynomial maximum with unrestricted support or polynomial mean on ten atoms."
+}
