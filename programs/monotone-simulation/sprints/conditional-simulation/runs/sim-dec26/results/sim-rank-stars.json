@@ -1,0 +1,42 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-rank-stars",
+  "question": "For native HALF-CLIQUE on labelled edges can a sublinear number of directional ranks be certified by a bounded number of true tests from a polynomial pool of nonnegative weighted sums of threshold indicators on vertex stars?",
+  "family": "RANK",
+  "test": "Retire mere high occurrence after 34a6af5b2. At fixed outer certificate size test unrestricted ranges of degree cutoffs. Distinguish ordinary degrees from subset counts or edge-weighted degrees specific to each inner test, with overlapping stars. On the planted family, deleting a core edge and filling at both endpoints can restore ordinary degrees. Decide whether this can be done repeatedly through omitted pairs while preserving the threshold certificates and the raw guard. Seek a lower bound at one fixed size exponent for a genuinely growing-arity class, or an explicit escape on the planted test and its first failure on other graphs. Price every comparison and selector in any upper implication, keeping ordinary size hypothetical. Structural nonuniform circuit size only, no cryptanalysis or solver development. Protect to 17:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Rule out sublinear directional ranks certified by boundedly many increasing star comparisons",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-rank-hubs",
+    "uses=sim-dec26/sim-rank-covers",
+    "uses=sim-dec26/sim-synth-laws"
+  ],
+  "subjects": [
+    "common rank",
+    "directional covers",
+    "star thresholds"
+  ],
+  "significance": "Retire unrestricted degree cutoffs and per-indicator edge weights at bounded certificate size. Arbitrary omissions still fail on one scheduled leaf. Test two-star terms next, since counting edges with two high endpoints passes the independent-outsider promise but fails on balanced bipartite graphs.",
+  "prior": "Beimel and Weinreb Theorem 3.1 prices increasing weighted tests. Bardenet and Maillard Lemma 1.1 restates the sampling comparison. Kardeş v1 Theorem 5.2 gives fixed conditional savings. RANK hubs handles fixed arity. Here conditioning at the end of each row and alternating two groups permits full labelled stars. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-stars/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-stars/rows.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-stars/blocks.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-stars/mixed.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-stars/degrees.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-stars/price.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-stars/checks.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-stars/Rows.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-stars/Blocks.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-stars/rows.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-stars/blocks.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-stars/signed.py"
+  ],
+  "published": "2026-12-26T13:18:08Z",
+  "obligation": "reuse",
+  "premises": "Native labelled HALF-CLIQUE at all large triangular lengths. One increasing K-level rank and raw guard list. On each yes at rank i, at most b minus one true tests from one polynomial pool imply rank at least i. Count its witnessing guard as one more test. Each test uses one increasing value per full star and any increasing aggregation. For fixed b, K is linear or larger. The lower bound grants free tests. The same-length receiver separately assumes ordinary size at most n^A, charges both threshold layers, all cuts, guards and selector, and uses at most ceil(log2 K) NOTs.",
+  "gap": "A positive circuit for the cut does not provide a bound on its simultaneous star certificates. Arbitrary positive cuts, two-star interactions and general guards remain open. The row conditioning and combination with bounded-arity scores are hand arguments pending independent review."
+}
