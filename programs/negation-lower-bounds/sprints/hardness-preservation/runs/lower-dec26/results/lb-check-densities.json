@@ -1,0 +1,61 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-densities",
+  "question": "Fix 0<γ<1. Assume for every sufficiently large integer l the function testing perfect matching of the selected edges on the full l by l bipartite board needs strictly more than 2^(γl) positive binary gates. For h≥2 let r=2h−1. On the full r by r board use r² independent bits. The plant law is uniform on boards consisting of all ones on R×C and zeros elsewhere, with R and C independently uniform h-subsets of their respective shores. The second law is uniform on complements of permutation matrices. Let f be any one-output nonuniform positive Boolean circuit on the board of S gates with S+2 ≤ 2^(γh/1000). In both statements use binary AND and OR at unit price, free constants, inputs, fan-out and wires, arbitrary depth, sharing and redesign, and no negations. For all sufficiently large h, is min{Pr_plant[f=1], Pr_second[f=0]} ≤ (log₂ h)^(−1/24) for every such f?",
+  "family": "CHECK",
+  "test": "Independent statement-only verification of this quantitative one-output assertion under the stated premise. Freeze exposure and an adverse test before disclosure. Separate any consequences. Structural nonuniform circuit size only, no cryptanalysis or solver development. Checkpoint within 20 minutes.",
+  "verifies": "lb-global-rectangles",
+  "summary": "Confirm the single-output Hall density bound under the matching premise",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lower-dec26/lb-global-single"
+  ],
+  "subjects": [
+    "Hall rectangles",
+    "monotone circuit size",
+    "simultaneous densities"
+  ],
+  "significance": "Under the premise, one such output has plant acceptance or permutation-complement rejection at most (log₂ h)^(−1/24) for every sufficiently large h. A common outside assignment survives arbitrary correlations.",
+  "prior": "The balanced reduction and amplification at 038ca8bd99a02aeace2cfa2a1eee0880dc72d097 handle a directed gap. The pinned one-output proof obtains one using a common restriction. Independent check via projected adjacent sets, labelled overlap counts and a Lean averaging lemma. Related prior exposure disclosed. See review.md for comparison to published results. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-densities/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-densities/Common.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-densities/controls.py"
+  ],
+  "published": "2026-12-26T14:52:04Z",
+  "obligation": "global",
+  "premises": "For fixed 0<γ<1 assume exact perfect matching on every sufficiently large full side l needs more than 2^(γl) positive binary gates. A single nonuniform positive AND/OR DAG with S+2 ≤ 2^(γh/1000) on (2h−1)² bits, free wires, inputs, constants and fan-out, unlimited depth and redesign, is tested on uniform h-by-h plants and uniform permutation complements.",
+  "gap": "Only (14) is checked. The exact matching lower bound is assumed. A sum over many rare coordinates needs separate estimates. No joint-output or native consequence reviewed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T14:37:38Z",
+      "test": "Try to defeat conversion to exact matching by concentrating successes on correlated, label-sensitive families. First use a single distinguished cell, then plants with both endpoints, and rejected permutations with that row mapped into a selected set. Count compatible pairs even when the overlap of a matching with the rectangle must be exactly one edge. Global densities do not imply a common good restriction, independent successes, or a gap under relabelling when their sum is below one. Test whether an actual simultaneous restriction or amplification handles this obstruction at density just above (log2 h)^(-1/24). Track the surviving side length against h/1000 and all positive binary costs, polarity and quantifiers through any reduction.",
+      "exposure": "Returning CHECK reviewer. Earlier reviews in this run covered the partition, native and large-block bounds, nested width, orbits, matching, odd cuts, native density, arity, redesign, signed matching, shared graph stages, area necessity and placement, logarithmic slack and bundled paths. I know the matching seed and its dual, Hall rectangles, restrictions and native density and gap arguments from this work, including slack.md and hall.md, and the three-slot graph. I also saw the final space-density discussion in bounded.md on repeated pins while checking its local path lemma. This is prior related exposure and not a fresh session. I have opened no new proof, state or wider search for this assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T14:37:50Z",
+      "revision": "a075c507bbb04c33ac311aee4ecfab34b13e9121",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/Channels.lean": "e44ef95ef05221eb300e82609b46e53e6c2bd09d4784540c3dd9f79974c1c060",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/Counts.lean": "41d13db4cc79a311760b1f00a1e7c1fc7ec748444842be4116e235018badfa7d",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/Patterns.lean": "a5fbdd3bde18e6feb7e2da47653073c895ae4be7b27eda59673deac45e97101c",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/Projection.lean": "b2b8a7902d8f216548a80c289e8fbeef2ac4436df8e300ed350f97987b71bb2d",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/Tails.lean": "5cf0bfe02b68252e8d11a11c4c2785c66bd1cf33f53718270d62254d25a3d745",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/channels.md": "cf9adc8cecfa3aa68a0954634a211f0bde29ccd17a80388a59cb12d4a607d6dc",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/channels.py": "0adadc4925a92805b16e502d6a724b392e414ef943bed3af4806eb7d62cdd5ef",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/patterns.md": "e1f232a8bafdc05a3975cbd5016120618b9e621bb6beafc8472ae74d494b68e8",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/patterns.py": "3c5710d43f7478b85384b163490ee5228f2617da54e27f463fa35ac34e9267a0",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/projection.md": "875e29f1a1f30beb1cdc2f5eb0e070227ba76a2c0ec030f0f4e50e96f54a7179",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/projection.py": "29f7f5e5fe2da2ef6d53dff182155fa03859b4ea95955d5f59a7392557cf232d",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/result.md": "eee130d5062765aa3d73e10d9c1f2c7d0de447f86176354f84b919ac9f011d8a",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/slices.md": "36b82ec3a91e29cf7c147ce3b7f5695b90f54dbd5f5c0f0458905d27cc2fb540",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/slices.py": "9aae38f6dcc55892112699135606a59db8c292a7f54398fed1a19a2213359c68",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/tails.md": "bd8ca23da3eea7994db1ec31ca6439c78372ae992a867245a5fb0d7fe0fe97ce",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-rectangles/tails.py": "76d96db2eb0cef662fcda94ca43e77c96eec3af7959a0e148095352cc5d62687",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-global-rectangles.json": "86f6dd3294f47a4bbf72280d93a8c1b80fa00dee3514326ca76153d501161d33"
+      }
+    }
+  }
+}
