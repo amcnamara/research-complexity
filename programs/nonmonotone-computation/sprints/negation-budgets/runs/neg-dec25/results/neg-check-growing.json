@@ -1,0 +1,47 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-check-growing",
+  "question": "Fix a>1. For integers p=p(N)≥0 and d=d(N)≥1 with p=o(ln N), d=O(ln ln N), choose source and target independently exact deterministic (c=1) or finite input-independent distribution, success at least 2/3 on each input (c=3). Set t=c_target(2^p−1)+1, A=c_source(2^(p+d)−1), b=1+floor(A/t), assuming b≥2 at every sufficiently large length. Is it true that for infinitely many N one total increasing bit essential in all N independent inputs has a source using at most N^a gates and p+d NOTs, while every target on those bits with p NOTs or fewer has size at least N^((1−o(1))a b^θ/(1+θ ln b/ln ln N))? Use nonuniform unrestricted depth and sharing, free constants, inputs and wires, binary AND and OR, unary NOTs, charge every gate, arbitrary redesign, both caps per positive-mass draw. Give separate verdicts for θ=1 given an all-large degree-three bipartite host family with exact monotone matching size exponential in shore size, and θ=1/32 given only the following hardness premise. On n by n boards, for n≥2^200 and 1≤k≤n^(1/16), every monotone separator accepting permutations and rejecting all complete boards minus a k by (n+1−k) rectangle in the indicated orientation needs more than n^(k/200) gates. Ordinary bipartite perfect matching has polynomial-size circuits in both cases.",
+  "family": "CHECK",
+  "test": "Freeze exposure and first falsifier before disclosure. Use --obligation reuse. Test only the assigned statement, one verdict for each of its two premises. Structural only. No cryptanalysis or solver development. Protect until 10:10:58Z unless settled or blocked.",
+  "verifies": "neg-share-eliminate",
+  "summary": "Confirm the growing negation price separately under sparse and Hall hardness",
+  "outcome": "confirmed",
+  "links": [
+    "uses=neg-dec25/neg-check-hall",
+    "uses=neg-dec25/neg-host",
+    "uses=neg-dec25/neg-check-price"
+  ],
+  "subjects": [
+    "Growing negation budgets",
+    "Monotone circuit size",
+    "Pointwise randomized circuits"
+  ],
+  "significance": "The prescribed budgets can jump between lengths. Choosing the lengths before the seed and controlling the product of branching factors gives the claimed exponent in all four ordered format choices. An independent stop on log log length and a separate rank calculation check the width and error costs.",
+  "prior": "Fathi v1 Lemma 29 and Theorem 30 compare binary splits. Kardeş v1 Theorem 5.2 gives fixed savings near logarithmic budgets. Cruz TR26-361 gives deterministic disjoint OR extraction. The previous price check held deletion fixed. Prior exposure disclosed, recent citation coverage incomplete and priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-growing/review.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-growing/Scale.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-growing/controls.py"
+  ],
+  "published": "2026-12-26T07:59:10Z",
+  "obligation": "reuse",
+  "premises": "Fix a>1 and integer schedules p>=0, d>=1 with p=o(ln N), d=O(ln ln N). Choose exact or finite external pointwise 2/3 laws independently, with c=1 or 3 respectively. Let t=c_target(2^p-1)+1 and b=1+floor(c_source(2^(p+d)-1)/t)>=2 eventually. On infinitely many lengths one increasing bit essential in all N inputs costs at most N^a gates and p+d NOTs. Every target on that bit with at most p NOTs costs at least N^((1-o(1)) a b^theta/(1+theta ln b/ln ln N)). Charge binary AND, OR and unary NOT gates per positive-mass draw with free inputs, constants, wires and sharing. Allow unrestricted redesign. Both cases use ordinary polynomial-size matching. Confirmed for theta=1 given all-large exponential degree-three matching hardness. Confirmed separately for theta=1/32 given only the stated oriented Hall separator hardness.",
+  "gap": "No gap found in either implication in the single pinned report. The length argument selects a subsequence and uses nonuniform minimizers. It gives no every-length guarantee, efficient parent selection, superpolynomial blowup at fixed d or extension through b=1. Lean checks finite scale inequalities and a list margin. Neither seed premise, the limit arguments nor the circuit reductions were formally proved here.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T07:40:47Z",
+      "test": "Stress the order of quantifiers with schedules that jump at any proposed padding length. Try to avoid every cheap split by choosing b after seeing the length. I will write an independent interpolation in the variable ln ln of the size cap and check how a putative failure at all large lengths propagates along a clipping path. Test b=2 and polylogarithmic b, floor effects, quickly oscillating p and d, and whether a hidden loss per step changes the denominator. Verify the exact t, strict rank margin for every target law, the total number of source cuts and their charged cost, slack to pad essential bits without changing the prescribed budgets, and recompute the two seed exponents directly on input bits, keeping the premises separate.",
+      "exposure": "I have checked eleven earlier tickets in this run. In particular I proved variants of the fixed-budget comparison in neg-check-price, rounding and recovery in neg-check-dyadic, and a clipping path in neg-check-pairs. I have read the sparse matching and Hall inputs and supervisor reports, seen the growing-deletion title, a link to it and the allocation mentioning separate hardness premises. I know the rank, replication, sampling and clipping machinery. I do not recall the full proof of the growing-parameter estimate, and cannot claim independence from its context."
+    },
+    "pin": {
+      "at": "2026-12-26T07:45:17Z",
+      "revision": "394af06e7b32732bdc504957785569f8553e7453",
+      "files": {
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/reports/2026-12-26-062058-growing.md": "d7a683d76da3d7875ed67c467613e81ec5e2848f0da367840296bd052f76d49d"
+      }
+    }
+  }
+}
