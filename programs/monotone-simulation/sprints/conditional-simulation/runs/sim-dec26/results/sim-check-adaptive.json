@@ -1,0 +1,64 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-adaptive",
+  "question": "Use nonuniform arbitrary-depth single-output Boolean DAGs of binary AND/OR and unary NOT charged once including input negations, with free constants, wires and fan-out. Positive means no NOT. Labelled HALF-CLIQUE on t vertices has binom(t,2) edge inputs and threshold ceil(t/2). For each sufficiently large v put V=v², N=binom(V,2), n=binom(v,2). At V suppose a finite input-independent law of polynomial mean binary size S, at most q≥1 NOTs per draw with 2^q polynomial in N, succeeds on EACH word in the middle third of weights with probability at least (1+γ)/2, γ≥1/N. In a fixed topological order for that draw, the input of each NOT with all earlier NOT outputs fixed has a positive unbounded-fan-in AND/OR description of common fixed depth at most h≥1. The total size of these descriptions over all prefixes, even unreachable ones, is polynomial in mean. No depth bound on final continuations. Put B=∑_{i=1}^q min(2^(i−1),(log₂ N)^(h−1)), m=ceil(2^16(n+1)/γ²). For some c>0 depending only on the common depth and polynomial bounds, for every sufficiently large v and any interval of d consecutive weights in [0,n] with 1≤d≤n+1 and (d−1)B≤cNγ there is one positive circuit of size O(m(S+1)+m²) agreeing exactly with HALF-CLIQUE at v on every word in that interval.",
+  "family": "CHECK",
+  "test": "Independently decide the stated implication only. Freeze prior exposure and a first adverse test before disclosure.",
+  "verifies": "sim-limit-adaptive",
+  "summary": "Confirm the adaptive shallow guard implication on the square schedule with the stated sum of first-change bounds",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sim-dec26/sim-limit-shallow",
+    "uses=sim-dec26/sim-check-pool"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "negation complexity",
+    "average sensitivity"
+  ],
+  "significance": "The pointwise bias at the larger length suffices despite adaptive selection. One positive circuit works across the band even for γ=1/N, without a multiplicative prefix count in its price. Hand proof with local Lean checks and exact finite gate tests.",
+  "prior": "Amireddy, Jayasurya and Sarma v1 Theorems 1.1 and 4.3, Boppana on sensitivity, Håstad switching in Rossman Lemma 4.1, Chen and Flum v1 Lemma 4.4 and the earlier single-guard pool. Substantial disclosed prior exposure. Reviewed sim-limit-adaptive at dc9018452b80c90e65647525126fa18dd97fe2f2. Independent path certificates and one-threshold score check. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-adaptive/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-adaptive/Boundary.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-adaptive/Exposure.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-adaptive/Slice.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-adaptive/check-lean.sh",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-adaptive/stress.py"
+  ],
+  "published": "2026-12-26T13:00:07Z",
+  "obligation": "obstruction",
+  "premises": "Nonuniform single-output DAGs. Binary AND/OR and unary NOT including input negations cost one, free constants, wiring and fan-out. Labelled ceiling HALF-CLIQUE at V=v². Finite input-independent law, polynomial mean binary size S, at most q≥1 NOTs with polynomial 2^q, pointwise middle-third success at least (1+γ)/2 for γ≥1/N. Common fixed depth h for positive frozen tests at all prefixes, polynomial mean total description size, unrestricted continuations. For (d−1)B≤cNγ the same m=ceil(2^16(n+1)/γ²) samples give one positive circuit of size O(m(S+1)+m²) for the entire interval.",
+  "gap": "Only the square implication with B equal to the sum of the per-level minima was checked. Producing the required laws with growing Nγ/B from ordinary polynomial size is open. The review gives no sharpness, converse, other schedule or necessity claim for arbitrary redesign.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T12:42:00Z",
+      "test": "Try to use the earlier answers to steer the next query onto a rare, highly sensitive boundary. In particular test depth one, many unequal prefix probabilities, positive tribes or rare AND/OR tails, and a decision tree that locates a pivotal coordinate. Compare a union over reachable and unreachable prefixes with a bound on actual new changes along a random increasing chain, without applying an unconditional influence bound to a conditioned sample. Audit the embedding on labelled graphs for every extreme weight interval, pointwise versus average success, the loss at gamma=1/N under truncation of both mean costs, and whether one positive continuation per draw suffices without a transcript factor. Verify integer endpoints including d=1, m, the majority and the simultaneous size bound.",
+      "exposure": "I have already worked on sim-check-intervals, sim-check-transfer, sim-check-layers, sim-check-masks, sim-check-splice, sim-check-pool and sim-check-runs in this session. I know the program and sprint, HC padding, the preceding shallow pool review at V=v², the background on restrictions, monotone comparisons, concentration and transcript arguments, and related sources and shared searches. There is substantial exposure to ingredients. I may have seen related leads or hints in prior reports and do not assume a fresh session. I have not deliberately reviewed a proof of this particular adaptive B and pointwise randomized transfer before this freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T12:42:21Z",
+      "revision": "dc9018452b80c90e65647525126fa18dd97fe2f2",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/Calibration.lean": "15621ed2dbbcdd4db5fef8a130f3384ccc4d5cd719dfe6a9257a89227bc36f36",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/Level.lean": "7b1eb5cf3b758cabb49e880cf85f20f2db6225b4ec564793c6569e9e056db3a5",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/Nested.lean": "fd6887c6ca8dcf8d6b8852137f1fc5103a4a3c3290c128a575b87ef9184e5910",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/Reached.lean": "7f943c51f7896a706c16800d7d04d4964662de3e06e41ed4d0f97ee9a64af55b",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/calibration.md": "59df728bfbfda86fceeff566d606b96887304fe6d0624b495dc983b01589d1ca",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/calibration.py": "885a774b2446cb3a06bbc4ac216c1d111801647c7d3768817d3f59462d3bbf89",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/depth.md": "826b249effb1ed942768f738dd7571b86e4476a3e106b6f449604c7ede2f9016",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/influence.md": "54c137763018d81bf191c174b76cd93931fc464c159654c6baa7d86f7ed68efb",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/level.py": "51a2a88c2335b89dad9645b5d99295dc4aee30f3fd14df9b2b9436fc4a0a86d7",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/levels.md": "e22492a6c7fc091d1e5697ca16def0b072aecc72b0442052f9ea29fb642a00ac",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/nested.py": "dc9026820fd7b5c9038a53189c10ce5d94ed93cbb72737e95df043c35b9a220e",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/reached.md": "99971e78a209f6a1cb199a8ba96e1cb0e5d72db9398db2dd0c5f56410068cb6e",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/reached.py": "a8c1ef7b2a408bbf00ebfd268f47167c945595d29e6e71c8b265e129a9353d7f",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/result.md": "e2340550fa39a5300bed7b4a6479e1731e9ed20f7f45baa705a9958e7b56babd",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/switching.py": "10a0810051d59ba0d6997aeb27c4f21699b80c8f965ea4209b5bc58b90c53293",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-limit-adaptive.json": "975038c767a56436f3aed1bd51790d32d2d73eb92c9ad59b56d82aadfe5cabbf"
+      }
+    }
+  }
+}
