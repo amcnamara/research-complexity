@@ -1,0 +1,40 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-host-scales",
+  "question": "Can one bounded-degree bipartite family let the randomized matching restriction use a constant density of independent hard copies at every scale by reusing vertices across different scales?",
+  "family": "HOST",
+  "test": "extract. Test the missing step in 11e739389. For a dyadic range of block sizes require independent coordinates within a chosen size, allow overlapping vertex sets at different sizes. Try to embed restrictions for all sizes or prove an obstruction using bounded degree and the expansion needed by each seed. Track whether it affects an all-budget bound such as D=O(2^q log(s+2)) on one family. Charge any routed paths and optional padding. Keep exact disjoint placement distinct from arbitrary monotone substitutions. Structural only. No solver development or cryptanalysis. Protect through 08:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Record the reach and limits of vertex reuse across matching scales",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-host-connected",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "extract",
+    "host",
+    "middle"
+  ],
+  "significance": "Simultaneous vertex reuse across Θ((log N)^(1−η)) scales for η=2^(−r) gives min(D,N/(log N)^η)=O_r(2^q log(s+2)) on one family. The full D bound holds in growing endpoint regimes. New route and triple counting obstructions explain why two classes of placement cannot attain constant density everywhere.",
+  "prior": "Extends 11e739389 using the CF 377e003c separating blow-up for expanding permutation lists, zig-zag products of Reingold, Vadhan and Wigderson, and the prior finite AND transfer. Compare Xie Theorem 4 on selectors. SYNTH 4787fef24 gives a different prefix PM projection that fails for EVEN. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-scales/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-scales/slices.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-scales/budgets.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-scales/cuts.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-scales/twists.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-scales/pairs.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-scales/Slices.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-scales/Routing.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-scales/Sampling.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-scales/check.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-scales/rectangles.py"
+  ],
+  "published": "2026-12-26T05:52:11Z",
+  "obligation": "extract",
+  "premises": "For each fixed integer r≥1, one logspace-generated cubic bipartite expanding host per N=3m, independent of the budget and interval. PM and EVEN separately. Input-independent finite mixtures of unrestricted-depth binary Boolean DAGs with sharing, per-outcome size s and NOT cap q, pointwise two-thirds success on D consecutive layers through either center. CF expanding-permutation separation and finite AND transfer. All labels, split paths and centering edges counted, two shared constants.",
+  "gap": "The full-density result covers a growing range of scales. Constant density on all dyadic sizes is ruled out for product-bounded joins with bounded congestion and separately for the stated abelian shifts on full comparable classes. Arbitrary interlaced placements, monotone encodings without routes and a general first-NOT residual remain open. Four Lean interfaces passed. The layout, shift proof and asymptotics require hand arguments and independent review."
+}
