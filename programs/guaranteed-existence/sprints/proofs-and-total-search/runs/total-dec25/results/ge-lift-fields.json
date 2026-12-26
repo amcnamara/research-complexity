@@ -1,0 +1,38 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-lift-fields",
+  "question": "Can a fixed-alphabet relation simultaneously have linear PPAD communication, logarithmic PPA and PPADS costs, and polynomial partitions over each fixed field eventually, including the reals?",
+  "family": "LIFT",
+  "test": "The sparse ge-lift-alphabet graph sacrifices the fixed-field property of ge-lift. Test an unbounded sequence of odd imbalances with sparse prefix clauses, counting every input bit and every valid output. Give a joint regime or an obstruction to that mechanism. Do not duplicate SYNTH's test of acyclic protocols on the old dense family. Preserve independent field quantifiers. Protected through 08:30:58Z or decisive evidence. Structural only, no cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Give the fixed binary Index and fixed-field communication separation with shared parity inputs",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-lift",
+    "extends=total-dec25/ge-lift-alphabet",
+    "uses=total-dec25/ge-synth-intersection"
+  ],
+  "subjects": [
+    "communication",
+    "nullstellensatz",
+    "total-search"
+  ],
+  "significance": "Exact logarithmic PPA and PPADS costs coexist with linear PPAD communication on the same binary-input relation even though each fixed field eventually permits polynomially many rank-one terms. The exceptional characteristic changes with the prime.",
+  "prior": "Braulov–Filmus–Smal v1 Lemmas 5.3–5.5 for matching and XOR, Razborov JACM 2016 and Berkholz–Nordström Definition 2.2 for reuse, GKRS ITCS 2019 Remark 9 and Definitions 15–17 for communication. The new comparison uses translated Fourier tests for every unrefined label. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-fields/handoff.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-fields/fields.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-fields/selectors.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-fields/condensation.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-fields/FieldDesign.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-fields/paths.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-fields/recycle.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-fields/wiring.py"
+  ],
+  "published": "2026-12-26T05:53:24Z",
+  "obligation": "lift",
+  "premises": "One full binary Index product on independent physical bits, with a public nonuniform shared XOR map to subcubic prefix matching of odd prime excess p. All logical clause failures are answers. In GKRS Definitions 15–17 charge log vertex count plus worst deterministic local bits. The character functional and rank argument use characteristic p, while the partition upper bound requires p invertible.",
+  "gap": "Independent verification and priority remain open. The logical word is globally constrained by the parity map. Separate constant tables per logical bit on this same split graph admit O(p log p) deterministic cost on quadratic input length. Other direct sparse graphs remain open. The SYNTH comparison concerns only its copied-edge embedding."
+}
