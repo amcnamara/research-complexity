@@ -12,7 +12,9 @@ This uses the color argument of [Artsemyeu, SparseWindow.lean, lines 727–804](
 
 ## The two masks
 
-At $`t=0`$ use the conjunction of $H$ if the reference passes $f$, and otherwise zero. Suppose $`t\ge1`$. Choose a family of at most $`(m+2)2^t`$ maps from $H$ to $`2t`$ colors such that each subset of size at most $t$ has a map injective on it. Take as many independent uniform maps, since one succeeds with probability at least $`2^{-t}`$ by sequential exposure and the union bound over $`2^m`$ sets is strict. Do the same on $L$ with separate colors.
+**Correction at $`t=0`$.** If the reference passes $f$, use the conjunction of $H$. Every promised yes contains $H$, and every no omits some bit of $H$ by monotonicity. If the reference fails $f$, use the **OR of the low positions** $L$. A promised yes contains all of $H$ and must add a one in $L$. Every promised no has all $L$ low. This costs at most $m$ gates. The earlier constant-zero rule in the failing case was incorrect even for $`f(x)=x_1`$ at the zero reference. The direct correction and this counterexample were supplied at alignment.
+
+Suppose $`t\ge1`$. Choose a family of at most $`(m+2)2^t`$ maps from $H$ to $`2t`$ colors such that each subset of size at most $t$ has a map injective on it. Take as many independent uniform maps, since one succeeds with probability at least $`2^{-t}`$ by sequential exposure and the union bound over $`2^m`$ sets is strict. Do the same on $L$ with separate colors.
 
 Fix one map on each side. Work on yes words for which the first map is injective on their missing $H$ entries and no words for which the second is injective on their present $L$ entries. At a state $`(A,B)`$ of two color subsets, override the $H$ positions of colors in $A$ to one and the $L$ positions of colors in $B$ to zero. Build a positive circuit with these guarantees.
 
