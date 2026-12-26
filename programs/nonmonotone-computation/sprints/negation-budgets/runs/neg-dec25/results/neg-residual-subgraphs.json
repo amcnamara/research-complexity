@@ -1,0 +1,37 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-residual-subgraphs",
+  "question": "For matching on n by n inputs let g=[weight ≥ n²−w]. A black box H satisfies H(y,NOT g(y))=PM(y) on all boards. What deficit permits polynomial positive repair for every H when calls may now use arbitrary monotone subgraphs y≤x depending also on earlier replies? Price all external gates and calls. Does w=O(n log n) remain the exact range?",
+  "family": "RESIDUAL",
+  "test": "Use --obligation reuse. New access model beyond unchanged data at 8573f4c6d. I will record the fixed-mask comparison. A polynomial list of masks of size below threshold covers all permutations for w=O(n log n). For the adversarial H=Maj(g,PM,z), on permutations a subgraph can help only when it keeps all their edges. Can many such successes force high weight on dense Hall negatives for an adaptive tuple of positive gates? Test the conditional closure and path bound from the one-shape theorem, marking any reliance on its unreviewed parts. Distinguish variable subsets from a fixed menu and charge duplicated continuations separately. Structural only, no solver development or cryptanalysis. Protect through 09:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Determine the polynomial range and sharp call count for adaptive subgraph repair of matching",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-residual-hall",
+    "extends=neg-dec25/neg-residual-repair",
+    "uses=neg-dec25/neg-check-hall"
+  ],
+  "subjects": [
+    "matching",
+    "negations",
+    "restrictions"
+  ],
+  "significance": "At w~cn ln n and polynomial total size even adaptive positive subgraphs need n^(c−o(1)) calls. Fixed masks achieve n^(c+o(1)). With bounded calls the polynomial range falls to w=O(n). For diverging t=o(n^(1/16) ln n) the optimal worst-case log cost is (1+o(1))t. At b≤n a positive threshold and one call suffice.",
+  "prior": "Supervisor fixed masks at a94ac4a2a supply the covering upper bound and fixed-set entropy estimate from Brégman via Radhakrishnan 1997. The Hall review at 1f7b76a73 covers the earlier separator. Krajíček and Oliveira section 2 constrain oracle rectangles. Adaptive calls here use one specified continuation with a subgraph argument. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-subgraphs/subgraphs.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-subgraphs/sharp.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-subgraphs/checks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-subgraphs/Hole.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-subgraphs/Avoid.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-subgraphs/Reveal.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-subgraphs/replay.py"
+  ],
+  "published": "2026-12-26T06:27:43Z",
+  "obligation": "reuse",
+  "premises": "Side n, b=n²−w. A nonuniform one-output positive binary DAG pays A external gates and q calls to the same H with H(y,NOT [|y|≥b])=PM(y). Every data wire may use prior replies, y⊆x on executions, free reuse. Maj(g,PM,z) witnesses the lower bound. One pair of Hall shores serves every node. For b>n polynomial cost iff w=O(n log n). For t=w/n→∞ and ln(2+A+q)=o(min(t,n^(1/16)) ln n), q≥exp((1−o(1))t), including expected costs under finite input-independent draws with pointwise error bounded below one half by a constant gap. Reviewed Hall closure and paths. Brégman only for the sharp estimate. A copied continuation with B binary gates and r NOTs gives A+qB binary gates and qr NOTs.",
+  "gap": "Independent review needed for (2) through (8), especially the universal avoidance condition, variable path cutoff and transfer to a uniform permutation. Lean verifies the finite completion, transposition and reveal counts under stated premises. Querying non-subgraphs or internal wires can violate the permutation argument. No unrestricted NOT lower bound or sharp cost beyond the stated range."
+}
