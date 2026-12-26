@@ -1,0 +1,40 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-rounds",
+  "question": "partition. Does disclosing a balanced partition before measurement still save an order under two acquisition batches in the original unknown-damping and efficiency two-pool experiment? Require fixed first masks and durations given partition and coins, then choose all second masks and durations from the first batch record, no feedback or stopping within a batch. Test T=n, d=10 and epsilon=n^(-1/4) asymptotically against the reviewed blind duration and the proposed adaptive early order, at the same worst expected duration and per-input simultaneous union guarantee.",
+  "family": "MIX",
+  "test": "Protect from claim through 09:55:58 UTC or decisive evidence. Freeze rival predictions. Compare with cr-prefix at 2d92bf5c0. Decide whether hit calibration and selection on rare records can be paid from one preset follow-up batch, or identify the obstruction to reaching the early order. Keep site cap, unknown parameters, arbitrary masks, and conditional independence of partition from coins. The earlier independent miss batch results have different responses. Structural only.",
+  "verifies": null,
+  "summary": "Determine the duration saved by one feedback step in early partition measurements",
+  "outcome": "candidate",
+  "links": [
+    "extends=rep-dec25/cr-prefix",
+    "uses=rep-dec25/cr-late",
+    "uses=rep-dec25/cr-timing",
+    "uses=rep-dec25/cr-early",
+    "uses=rep-dec25/cr-tolerance"
+  ],
+  "subjects": [
+    "adaptive pooled measurements",
+    "partition disclosure",
+    "limited rounds",
+    "unbiased multilevel Monte Carlo"
+  ],
+  "significance": "One preset batch costs order n^(7/4) even with early disclosure at the test point. Two early batches cost order n^(3/2), which both batches must attain in worst expectation. The first can ignore the partition. The two-batch price matches max(H,L) throughout the cr-prefix range.",
+  "prior": "cr-prefix 2d92bf5c04abe4c683dd634ecc43c1cff679d7fe proposes the adaptive early price with response-dependent waits. cr-late e5bcd2f8108c159c16ca6eefec19f525bdfbf503 supplies the reviewed blind endpoint. cr-timing checks cr-early at f811b73867047803d167a13f3fec04392fc4fefd at fixed tolerance. Blanchet and Glynn 2015 Theorem 1 and Wang and Wang 2023 Algorithm 1 give multilevel randomization. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rounds/README.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rounds/moments.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rounds/two.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rounds/lower.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rounds/one.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rounds/Check.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rounds/checks.py"
+  ],
+  "published": "2026-12-26T06:49:51Z",
+  "obligation": "partition",
+  "premises": "Original fresh two-pool counts at integer durations, site cap n^(-1/2), unknown damping and efficiency, T=n d=10 epsilon=n^(-1/4) for the sharp one versus two comparison. Each list including its length fixed at batch start. No stopping within a batch. Worst expected duration, free coins, computation and storage. Balanced partition independent of experiment randomness given input. One jointly successful answer list for all unions with probability at least 2/3 per input and partition.",
+  "gap": "Independent review needed for localized moments, saturated physical inverse and clipping with repeated labels. Lean checks finite subclaims. The wider one-batch bound has an extra term and not every asymmetric batch allocation is priced. No external transfer asserted."
+}
