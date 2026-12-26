@@ -1,0 +1,47 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-check-pairs",
+  "question": "A binary AND/OR circuit with $B$ binary gates and at most one unary NOT computes one increasing bit exactly on all raw inputs. Write the NOT as $`\\neg G`$, using a dummy zero guard if no NOT is needed. Inputs, constants, wires, fan-out and depth are unrestricted and free. Form the positive output circuit by replacing the NOT output everywhere by one. An unfolded proof chooses one tagged child of each OR and both ordered children of each AND, ending at input bits or one. Zero has no proof. Accept a complete proof when $G$ vanishes on the indicator vector of the raw labels in that proof.\n\nAt each physical gate or leaf form a Boolean matrix of subproofs versus complete contexts with one hole there. All other occurrences may be filled independently. An entry is one if the filled proof is accepted. Deduplicate rows and columns as sets of one positions. A nonempty row or column is prime if it is not a union of strictly smaller ones of the same kind. Choose rows or columns once per gate for all consumers. The number of distinct primes of the chosen kind must be at most $w$, with $w\\ge1$. Row gates require row children. At an AND using columns with both children using columns, count one miss for each prime parent column whose accepted pairs are not a union of products of prime child columns.\n\nOver all sources admitting such choices with at most one miss in total, are these two universal polynomial bounds equivalent? (A) The function has a positive circuit of size polynomial in $B+w+1$. (B) Choose any collection of disjoint raw input pairs and replace both members of each pair with one fresh bit per pair. The resulting function admits an exact circuit with at most one NOT and binary size polynomial in $B+w+1$. Each of its own matrices admits a cover of the ones by polynomially many all-one rectangles in that same parameter. Allow new guards, arbitrary reuse and separate covers per matrix. Each bound must use a fixed polynomial independent of the instance. Neither bound is assumed.",
+  "family": "CHECK",
+  "test": "After freeze check both directions on the specified historical text, its supporting definitions and counting. Explain the scope of the verdict and any first failed premise. Protected through 20:13:46 UTC or a decisive handback.",
+  "verifies": "sn-pairs",
+  "summary": "Confirm the equivalence between one-miss positive simulation and bounded rectangle covers after disjoint pair identification",
+  "outcome": "confirmed",
+  "links": [
+    "reproduces=rep-dec25/cr-one-product",
+    "uses=rep-dec25/cr-common-wire",
+    "uses=neg-dec25/neg-chain-proof"
+  ],
+  "subjects": [
+    "one negation",
+    "proof-context rectangles"
+  ],
+  "significance": "Independent grid edge counting confirms that even arbitrary new guards must meet the polynomial removal test. A single accepted rectangle can require a full middle layer of marker sets to make directed splices conflict-free.",
+  "prior": "Historical pairs.md through (23) at 89c7b5c21b038e656f417e72c55e2bb2dc55deec. Carme et al. Definition 2 and Theorem 2 on residuals and Bova et al. arXiv:1411.1995v3 Lemma 3 and Corollary 2 on graph covers are comparisons. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-pairs/review.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-pairs/check.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-pairs/Reindex.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-pairs/Splice.lean"
+  ],
+  "published": "2026-12-26T16:47:25Z",
+  "obligation": "reuse",
+  "premises": "Exact total increasing bit, B binary gates including guard, at most one shared NOT, arbitrary DAG reuse. One consistent choice of prime tables at width w with row closure and at most one failed prime parent column. Universal nonuniform polynomials in B+w+1. Identification allows a fresh guard and independent all-one covers of the new default matrices.",
+  "gap": "Equivalence only. Neither universal bound is proved. The missing step is a polynomial-size narrow rewrite for every simultaneous matching or an obstruction against every rewrite. New work on sn-pairs and unrestricted elimination are outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T16:15:48Z",
+      "test": "Attack (B) to (A) first. A small cover need not give composable child factors, and an existential replacement can erase individual proof witnesses. Test a shared child used twice, with crossing proper column subsets and a guard rejecting only after raw labels coalesce. Compare independent occurrences against a synchronized reading. Check whether a transfer works on every replacement circuit with an unrelated guard, including repeated labels, and whether it actually uses just a disjoint matching without iterated polynomial loss. In the forward direction test a dummy guard, constants and empty or dead matrices.",
+      "exposure": "No prior exposure to this claim, its proof or related project evidence. Before freeze I saw the assignment and instructions, GOAL.md, the researcher skill and scoped workflow, and the statement through show and claim. I know general monotone circuit and rectangle cover definitions."
+    },
+    "pin": {
+      "at": "2026-12-26T16:16:19Z",
+      "revision": "89c7b5c21b038e656f417e72c55e2bb2dc55deec",
+      "files": {
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/pairs.md": "a102f2e7c449066c7ee5e9db3e8ec071c0417d477453e8e750ed231c1755b874"
+      }
+    }
+  }
+}
