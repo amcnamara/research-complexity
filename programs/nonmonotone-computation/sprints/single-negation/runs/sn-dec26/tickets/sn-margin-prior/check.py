@@ -56,6 +56,7 @@ def recheck(directory):
     assert "version 4.19.0," in version
     print(version, MATHLIB, flush=True)
     for root, name, count in [(HERE, "Pair", 9), (HERE, "Residual", 4),
+                              (HERE, "Pivots", 3),
                               (directory, "Three", 6), (directory, "Support", 4)]:
         log = read("lean", "--trust=0", "-DwarningAsError=true", "-j", "3",
                    "--root=" + str(root), str(root / (name + ".lean")))
@@ -65,7 +66,7 @@ def recheck(directory):
         assert all(set(line.split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}
                    for line in reports)
         assert "sorry" not in log
-    print("Axiom reports verified for 13 local and 10 replayed declarations.")
+    print("Axiom reports verified for 16 local and 10 replayed declarations.")
 
 
 if __name__ == "__main__":
