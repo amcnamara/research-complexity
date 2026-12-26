@@ -21,7 +21,7 @@ Use independent uniform input strings $x,y$ only for the analysis. The decoded l
 \qquad (12)
 ```
 
-for any real rank-one $M$, even without a support assumption. To see this write $M(x,y)=u(x)v(y)$ and apply Cauchy–Schwarz in $y$. In the square of the inner average on $x$ take independent copies $x,x'$. Averaging the two signs over the tables gives exactly the indicator that $x,x'$ agree on the $kt$ involved addresses. Indeed one differing address leaves an independent fair sign in the product. Agreement has probability $`2^{-kt}`$. Thus the squared correlation is at most $`\|v\|_\infty^2\|u\|_\infty^2 2^{-kt}`$, proving (12). This is the character calculation underlying the pattern matrix method, compare [Sherstov, Theorem 4.3](https://arxiv.org/pdf/0906.4291). We use no extra flip bits and only need the estimate one character at a time.
+for any real rank-one $M$, even without a support assumption. To see this write $M(x,y)=u(x)v(y)$ and apply Cauchy–Schwarz in $y$. In the square of the inner average on $x$ take independent copies $x,x'$. Averaging the two signs over the tables gives exactly the indicator that $x,x'$ agree on the $kt$ involved addresses. Indeed one differing address leaves an independent fair sign in the product. Agreement has probability $`2^{-kt}`$. Thus the squared correlation is at most $`\|v\|_\infty^2\|u\|_\infty^2 2^{-kt}`$, proving (12). This is the character calculation underlying the pattern matrix method, compare [Sherstov, Theorem 4.3](https://arxiv.org/pdf/0906.4291v1#page=17). We use no extra flip bits and only need the estimate one character at a time.
 
 Take the truncated Walsh polynomial
 
@@ -45,6 +45,14 @@ There are at most $`B^t\le N^{5t}`$ sets of size $t$. With $`\rho=N^7 2^{-k/2}=N
 ```
 
 for a nonzero labelled term. Indeed $`13(D-2)\ge N`$, so $`\rho^{D-2}\le N^{-N}=2^{-m}`$. The scalar multiplier is at most $`48N^6 2^{-m}\lt 2^{-m/2}`$ for $`N\ge32`$. Summing (13) against a decomposition of $J$ gives (11). This proof does not assume bounded local computation, small rectangle descriptions or sparse use of the labels.
+
+In fact let $U$ be the minimum signed unit count and $R$ the infimum of total maximum-entry mass over labelled real rank-one sums. Keeping the coefficient in (13), then expanding (6) in signed copies, gives
+
+```math
+ \frac{2^m}{48N^6}\le R\le U\le 8F\,2^{3k}2^m .
+```
+
+Thus both logarithms equal $`m+O(\log L)`$. The dual argument parallels [Potechin and Zhang, preprint, Proposition 1](https://arxiv.org/pdf/2205.03577#page=3) for total coefficient size, with the present test applied to arbitrary two-party factors.
 
 ## Every directed endpoint protocol
 
