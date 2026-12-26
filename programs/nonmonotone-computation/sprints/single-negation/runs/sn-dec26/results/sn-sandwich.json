@@ -1,0 +1,47 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-sandwich",
+  "question": "Use the exact single increasing bit model of sn-sound. Given a one-NOT circuit for $f$ of size $s$, let $A$ be the output with all uses of that NOT replaced by zero, or $f$ if positive. For a positive producer with $b$ binary gates let $J_K$ mean existence of an enabled complete proof from one fixed arbitrary language $K$. Suppose $A\\lor J_K=f$ and all one-hole matrices of $K$ have total all-one rectangle count $R$. Does there always exist a positive DAG $J$ of size polynomial in $1+s+b+R$ satisfying $J\\le J_K$ and $A\\lor J=f$? Charge each physical binary AND, OR or unary NOT once, free wires, constants and reuse. Allow arbitrary suppression on the $A$ region and any redesign of $J$.",
+  "family": "TRANSFER",
+  "test": "Reuse. Try the sandwich test from sn-sound/result.md. No obligation to select proofs, preserve tags, compute the exact enabled bit or keep high-guard entries. The previous selector counterexample can discard optional witnesses. Test hard required minima and comparable supersets. Separate a failure for one supplied language from a claim about all witnesses or the decision. Protect to 21:30 UTC or decisive handback. Structural comparisons only, no solver development or cryptanalysis.",
+  "verifies": null,
+  "summary": "One fixed sound language with polynomial rectangle covers can force every positive $J\\le J_K$ satisfying $A\\lor J=f$ to have superpolynomial size, even when $f$ has linear positive size.",
+  "outcome": "refuted",
+  "links": [
+    "extends=sn-dec26/sn-sound",
+    "uses=rep-dec25/cr-common-wire",
+    "uses=neg-dec25/neg-check-hall",
+    "uses=lower-dec26/lb-share-pins",
+    "uses=sn-dec26/sn-four-corners"
+  ],
+  "subjects": [
+    "proof-context rectangles",
+    "one-NOT removal"
+  ],
+  "significance": "A polynomial cover of every proof splice can coexist with a stretched exponential lower bound against every positive replacement constrained by one supplied witness. The obstruction survives efficient ordinary evaluation and extends to increasing replacements with internal NOTs.",
+  "prior": "Extends the suppression question in sn-sound. Compare the reversed guard and the Hall closure count, Cavalar et al. v1 Section 2 on high moments, and Cruz with the promise split in lb-share-pins for independent blocks. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sandwich/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sandwich/explicit.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sandwich/separation.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sandwich/moment.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sandwich/weight.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sandwich/sandwich.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sandwich/controls.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sandwich/blocks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sandwich/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sandwich/Assign.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sandwich/Cover.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sandwich/Weight.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sandwich/Blocks.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sandwich/check.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sandwich/field.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-sandwich/local.py"
+  ],
+  "published": "2026-12-26T23:16:57Z",
+  "obligation": "reuse",
+  "premises": "One total increasing bit on the full cube, one paid source NOT, one shared positive producer computing its exact one cofactor and one supplied language depending on proof supports. Count physical binary gates, NOTs and all one-hole rectangles. The replacement is an arbitrary positive DAG with $J\\le J_K$ and $A\\lor J=f$. The explicit example also permits polynomial ordinary tests for all sides and the enabled bit.",
+  "gap": "The same producer admits a cheap alternative language and the decision has linear positive size. No lower bound follows for optimizing over languages, producers or the decision. The mixed moment and circuit arguments await independent review."
+}
