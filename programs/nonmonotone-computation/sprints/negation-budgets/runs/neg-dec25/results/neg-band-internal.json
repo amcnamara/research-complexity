@@ -1,0 +1,44 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-band-internal",
+  "question": "On the fixed balanced alternating guard, when can a source-specific construction using the internal gates of both positive branches remove the shared NOT at polynomial cost?",
+  "family": "BAND",
+  "test": "Use --obligation reuse. Move beyond menus in neg-band-readonce at e23916a23cecb8b0796afe7f01c464d26b33e0fb. Take A≤B, total increasing A OR (B AND NOT G), G the fixed balanced alternating guard on independent ports. Seek a small common positive separator between B=1,G=0 and A=0,G=1, using actual shared branch gates. Test a structural condition on pairs of cofactor subcircuits and guard subtrees that handles the linear-source menu obstruction and a new hard control. Price partial separators and repeated uses once per global DAG. No assumption of decomposable proofs or identical oracle wiring. A failure should isolate which branch information is still missing. Avoid refinements of selection-bit counts or a repeat of the DAG-to-guard lift. Structural only. No cryptanalysis or solver development. Protect to 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Determine when internal gates of both branches give a polynomial weighted proof of one-NOT elimination on the two-array guard",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-band-readonce",
+    "uses=neg-dec25/neg-sign-tribes"
+  ],
+  "subjects": [
+    "one-NOT elimination",
+    "monotone circuits",
+    "rectangle DAGs",
+    "Tseitin contradictions"
+  ],
+  "significance": "With the same guard, cofactors and output, the two-array source (22) needs exactly three states at full exposure. Polynomial weighted proofs exist exactly when k/min(u,v) is O(log k), where u and v are the numbers of cells aggregated before masking in the two branches. Actual positive size is always linear. Review the two-slice reduction in (23) and adaptive marginals in (20) before treating an extraction criterion as necessary.",
+  "prior": "Extends the balanced menu control and SIGN separator formulation. Compare GGKS section 2 rectangle DAGs, Beimel and Weinreb Theorem 2.5 on thresholds, pigeonhole restrictions, Tseitin systems and standard switching. Here fixed cofactor functions admit different gate labels, and the selected child permits its own adaptive coupling. Priority unresolved.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-internal/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-internal/branches.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-internal/votes.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-internal/grid.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-internal/boxes.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-internal/arity.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-internal/parity.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-internal/width.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-internal/affine.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-internal/Duties.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-internal/Coupling.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-internal/check.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-internal/branches.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-internal/checks.md"
+  ],
+  "published": "2026-12-26T10:20:02Z",
+  "obligation": "reuse",
+  "premises": "One total increasing bit, binary AND and OR and one shared NOT on a fixed balanced alternating tree of independent ports. Both frozen positive DAGs and all their internal gates are available on the same input. One positive separator serves all uses. Each partial result and its binary implementation cost once per global DAG. Weighted proofs use conjunctions of original gate tests on each side and nonnegative thresholds robust to arbitrary off-duty replies. Exact nonuniform simulation with unrestricted sharing.",
+  "gap": "A general polynomial elimination or lower bound for unrestricted positive redesign remains open. Source gate conditions and robust weighted merges can overprice a linear answer. A fresh affine merge escapes on the parity examples. The quantitative separation, restriction and transcript argument await independent review. Lean covers recurrence semantics, the parity case split and conditional counting steps."
+}
