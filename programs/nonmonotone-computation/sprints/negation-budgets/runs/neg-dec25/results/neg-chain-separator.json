@@ -1,0 +1,47 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-chain-separator",
+  "question": "Can every easy one-NOT output get a small cross-case separator by recombining the existing internal branch gates at bounded extra depth, or does a source force genuinely deep new positive work?",
+  "family": "CHAIN",
+  "test": "Use --obligation reuse. Adversarial test of neg-band-internal. For A≤B, G positive, f=A OR (B AND NOT G) total increasing, separate B=1,G=0 from A=0,G=1 by a new positive circuit. Allow source-specific selection of arbitrary raw bits and arbitrary internal gates of both frozen cofactors and G as free leaves. Test polynomial size and fixed additional depth with unbounded fan-in (including both orientations). Aim beyond a DNF count, preferably an obstruction at every fixed depth with linear or polynomial unrestricted redesign. Use a tractable control, and price conversion to binary gates including every precomputed gate. Test sensitivity to repairing an artificially bad gate presentation, e.g. by allowing positive restrictions of branch gates or both duals. Distinguish a separator library lower bound from a lower bound against arbitrary positive DAGs. Avoid reviving decomposable proof-count refinements. Structural only. No cryptanalysis or solver development. Protect to 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Force polynomial separator depth over arbitrary projections of internal gates of a linear one-NOT circuit",
+  "outcome": "candidate",
+  "links": [
+    "uses=neg-dec25/neg-band-readonce",
+    "uses=neg-dec25/neg-sign-tribes"
+  ],
+  "subjects": [
+    "one-NOT elimination",
+    "monotone circuits",
+    "separator depth"
+  ],
+  "significance": "A linear positive redesign can require polynomial additional depth even with complete access to internal branch gates. Mixed weighted and logarithmic-rank affine rules also need polynomial height. Check the simultaneous address lemma, then test feeding positive intermediate signals to another evaluation.",
+  "prior": "SIGN supplies the cofactor separator. BAND supplies the alternating guard and conditional endpoint experiment. Raz and McKenzie FOCS 1997 Corollary 3.9 supplies the depth bound and Beimel and Weinreb Theorem 3.1 handles weighted gates. The transfer here fixes one source before all projected wirings. Priority unresolved.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/source.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/transfer.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/depth.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/controls.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/addresses.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/projections.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/edits.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/receiver.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/checks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/prior.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/Interval.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/Pins.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/Arrows.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/Range.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/replay.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/counts.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-separator/images.py"
+  ],
+  "published": "2026-12-26T09:56:20Z",
+  "obligation": "reuse",
+  "premises": "For every large N=4^j, one nonuniform linear binary source with two uses of one shared negation on the alternating guard, one increasing output and all inputs essential. Give free evaluations of any guard and frozen branch gates, their positive duals and independent raw projections. Count distinct selected signals plus added AND/OR gates. At polynomial size even fixed pointwise advantage needs order N^(1/7560) additional unbounded fan-in depth. The exact upper bound charges every binary gate.",
+  "gap": "This limits depth above a specified source. One further evaluation on computed mask signals or merging identical tests before pinning an internal wire repairs the family. General unrestricted positive size after eliminating one NOT is open."
+}
