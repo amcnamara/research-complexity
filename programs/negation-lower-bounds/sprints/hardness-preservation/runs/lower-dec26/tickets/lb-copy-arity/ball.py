@@ -2,13 +2,6 @@
 from itertools import product
 
 
-def subsets(mask):
-    while mask:
-        yield mask
-        mask = (mask - 1) & mask
-    yield 0
-
-
 def buckets(mask, width):
     flags = [1 << i for i in range(mask.bit_length()) if (mask >> i) & 1]
     for slots in product(range(width), repeat=len(flags)):
