@@ -1,0 +1,33 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-band-profile",
+  "question": "For an increasing n-bit target with hypothetical ordinary size n^A, when do exceptional short intervals exhaust the saving from a nonuniform width profile at a fixed total size exponent?",
+  "family": "BAND",
+  "test": "On positive weights derive the exact charged interval count including interruptions, truncated ends and all selectors. Compare sparse exceptions with fragmented ordinary runs at equal total width. Return a sufficient profile for a growing saving or a counterprofile, separating template limits from function bounds. Structural nonuniform size only. Protect until 12:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Count interrupted bands exactly and reduce growing savings for full K3 partitions to two endpoint tests",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-check"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "interval covers"
+  ],
+  "significance": "At a common degree the K3 partition question reduces to two tests on one ignored-bit chain. Under the cited HALF-CLIQUE premise their span is at most logarithmic even for a single pair.",
+  "prior": "Kardeş v1 Theorem 5.2 gives each fixed saving. The opening strategy and neg-dec25 padding argument already count bands and align translates. This adds sharp fragmented and overlapping counts, exact cut requirements and a one-sided K3 criterion. SYNTH separately anticipated an endpoint transfer. Priority and independent review open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-profile/profile.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-profile/profile.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-profile/Profile.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-profile/layers.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-profile/layers.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-profile/Layers.lean"
+  ],
+  "published": "2026-12-26T10:34:18Z",
+  "obligation": "partition",
+  "premises": "Fix A and eventual ordinary size n^A for the increasing target. Use exact positive certificates on whole intervals with one polynomial total, binary AND and OR, all NOTs charged, free fan-out and constants. K3 uses its actual ignored bits and one common positive circuit at both endpoint tests. Optional ceilings assume the stated seed bound or the pinned halfClique_negations theorem separately.",
+  "gap": "Ordinary size alone does not yet supply the common positive separator for growing gaps. The exact count prices the stated interval selector. Arbitrary implementations may avoid its auxiliary outputs. The conditional logarithmic ceiling still permits diverging widths."
+}
