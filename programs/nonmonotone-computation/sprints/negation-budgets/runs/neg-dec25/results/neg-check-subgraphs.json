@@ -1,0 +1,49 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-check-subgraphs",
+  "question": "For integer w=w(n), 0≤w<n²−n, let t=w/n tend to infinity. On n² independent edge bits let P denote bipartite perfect matching on sides n, and g(y)=[weight(y)≥n²−w]. Does there exist a sequence of Boolean functions H(y,z), one per length, satisfying H(y,NOT g(y))=P(y) on every board, with the following property? A finite input-independent law of nonuniform one-output DAGs may depend on H. Use free constants, inputs and wires, arbitrary depth and sharing, binary AND and OR, no NOTs, and calls to this same H returning only its bit. Each of the n²+1 arguments may use any earlier wire. On every actual execution each query board y is coordinatewise at most the original input. Count all binary gates and calls with expected counts A and q respectively. For every fixed error bound ε<1/2, must every such law computing P on every input with pointwise error ≤ε and ln(2+A+q)=o(min(t,n^(1/16)) ln n) satisfy q≥exp((1−o(1))t)?",
+  "family": "CHECK",
+  "test": "Use --obligation reuse. Freeze exposure and first falsifier before disclosure. Review just this claim independently, distinguishing assumptions, hand proof and formal verification. Structural only, no cryptanalysis or solver development. Protect through 09:20:58Z unless settled or blocked.",
+  "verifies": "neg-residual-subgraphs",
+  "summary": "Confirm the expected call lower bound for adaptive subgraph queries",
+  "outcome": "confirmed",
+  "links": [
+    "uses=neg-dec25/neg-check-hall",
+    "uses=neg-dec25/neg-residual-hall"
+  ],
+  "subjects": [
+    "Expected adaptive calls on subgraphs of a perfect matching input"
+  ],
+  "significance": "Confirmed the unit leading constant in the expected call lower bound. A weighted row reveal handles permutation-dependent witnesses, and a single common partial matching certifies the required fraction of zero data positions even with repeated wires.",
+  "prior": "The earlier exact-shape Hall proof supplies the closure and tree estimates. Radhakrishnan 1997 proves Brégman’s theorem by entropy. Krajíček and Oliveira 2018 use correctness for all separating local oracles on rectangles. Their quantifiers differ from one chosen adaptive oracle. Priority remains open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-subgraphs/review.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-subgraphs/Reveal.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-subgraphs/SharpCompletion.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-subgraphs/controls.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-subgraphs/replay.py"
+  ],
+  "published": "2026-12-26T06:32:46Z",
+  "obligation": "reuse",
+  "premises": "Use the same H(y,z)=Maj(P(y),g(y),z) for every draw, legal on the whole cube. For w<n²−n with t=w/n tending to infinity, nonuniform finite input-independent laws may know H. One output, binary AND and OR, free sources and wires, no NOTs, arbitrary sharing, only the returned bit per call, query boards contained in the input on all actual paths. For fixed pointwise error below 1/2 and expected gate and call counts A and q with ln(2+A+q)=o(min(t,n^(1/16)) ln n), q≥exp((1−o(1))t). Uses Hall closure and short trees. Brégman’s bound in the parent can be replaced by direct row counting.",
+  "gap": "This implication uses the expected total budget and subgraph restriction. It gives no attainment where that budget is incompatible with the lower bound, or result with supergraph queries or internal wires exposed. The finite Lean checks cover conditional comparisons and shared completion. The probability estimates, labels, DAG argument and asymptotics remain hand deductions.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T06:18:40Z",
+      "test": "Try to break a clipped completion H by probing the same input with both z bits and by using previous answers to delete just enough edges adaptively. On permutations a successful subgraph call must keep the whole matching. Compare the trace obtained by freezing replies with its actual trace on a maximal Hall negative, especially when the frozen arguments cease to be subgraphs. Seek a monotone separator after bypassing calls, and bound how many permutations each exceptional query can cover by counting forbidden edges, testing shared rows and concentrated deletions. Check whether the Hall lower bound is strong enough for small positive mass and whether random laws permit one common sample or restriction under pointwise error and expected gate and call counts. Stress slow t, the n^(1/16) crossover, t near n and epsilon near 1/2. Recheck the leading constant in the exponential and vacuous regimes.",
+      "exposure": "Same reviewer for neg-check, neg-check-calls, neg-check-prefix, neg-check-nullity, neg-check-bottom, neg-check-hall and neg-check-price. I have seen the sprint, program, some supervisor reports, the fixed-template call barrier and the proof and review of the exact-size small Hall separator. I know matching, gate approximation and finite-law sampling arguments. I do not recall inspecting a proof of this precise subgraph-query statement. Earlier context may overlap."
+    },
+    "pin": {
+      "at": "2026-12-26T06:19:34Z",
+      "revision": "6d380690e222827e22bc510e9cd7ab659f780fb9",
+      "files": {
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-subgraphs/Avoid.lean": "1dd8d5fe95ad38e7cfe8b4274a8ed36ceba8cd684e7c06273388452d65c4f98b",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-subgraphs/Hole.lean": "2685860375857275156411325252ffa8edab81fe6973f5fb129ccf699bb64050",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-subgraphs/sharp.md": "aa1c27391ebaf0484d3120eda5d8820ad309f3e613bc316275bf9b62943706b9",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-subgraphs/subgraphs.md": "856caaa5acf6a73f5a6667c9fae4d61ddd60fcf67815e5469dc485b9b03686fc"
+      }
+    }
+  }
+}
