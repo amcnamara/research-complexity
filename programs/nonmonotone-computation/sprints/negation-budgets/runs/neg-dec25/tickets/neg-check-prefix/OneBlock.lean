@@ -67,5 +67,37 @@ theorem extract (good : W → Prop) (top : W) (valid : good top)
   exact Nat.not_le_of_lt bounded (need k (Nat.le_refl _) _
     ⟨fun _ _ => valid, fun _ _ => rfl⟩)
 
+/-- Use exactly the odd cuts of the word formed by the NOT inputs and
+    the output bit. Its contribution is the rank plus the answer. -/
+theorem oddCut (r j : Nat) (y : Bool) :
+    j < r + y.toNat ↔ 2*j + 1 ≤ 2*r + y.toNat := by
+  cases y <;> simp <;> omega
+
+/-- The factor six with 12h samples. The hypotheses bound their total
+    rank on top and the number of yes votes on every configuration. -/
+theorem six (good : W → Prop) (top : W) (valid : good top)
+    (k h q : Nat) (pos : 0 < h) (rank votes : (Nat → W) → Nat)
+    (cap : rank (fun _ => top) ≤ 12 * h * (2^q - 1))
+    (down : ∀ c i w, c i = top → rank (put c i w) ≤ rank c)
+    (yes : ∀ c, (∀ j, j < k → good (c j)) → 7 * h ≤ votes c)
+    (no : ∀ c j, j < k → ¬ good (c j) → votes c ≤ 5 * h)
+    (many : 6 * (2^q - 1) < k) :
+    ∃ i c, i < k ∧ ready good top k (i+1) c ∧ ∀ w,
+      good w ↔ rank c + 5 * h < rank (put c i w) + votes (put c i w) := by
+  have bound : rank (fun _ => top) < k * (2*h) := by
+    apply Nat.lt_of_le_of_lt cap
+    rw [show 12 * h * (2^q - 1) = 6 * (2^q - 1) * (2*h) by
+      rw [show (12 : Nat) = 6*2 by rfl]; ac_rfl]
+    exact Nat.mul_lt_mul_of_pos_right many (by omega)
+  obtain ⟨i, c, hi, hc, test⟩ := extract good top valid k (2*h) rank
+    (fun x => 2 * votes x) bound down
+    (fun x hx => by change _ ≤ 2 * votes x; have := yes x hx; omega)
+    (fun x j hj hbad => by change 2 * votes x ≤ _; have := no x j hj hbad; omega)
+  refine ⟨i, c, hi, hc, fun w => ?_⟩
+  rw [test w]
+  omega
+
 #print axioms extract
+#print axioms oddCut
+#print axioms six
 end OneBlock
