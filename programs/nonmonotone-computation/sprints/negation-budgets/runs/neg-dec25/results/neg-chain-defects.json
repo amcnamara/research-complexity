@@ -1,0 +1,41 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-chain-defects",
+  "question": "Can positive circuits handle a logarithmic interval of graphic nullity when the high baseline is paid by an unnamed dense bipartite block with missing edges?",
+  "family": "CHAIN",
+  "test": "Use --obligation middle. At 98eca969e the fixed-query test only obstructs reconstruction. Change to direct decision and use SYNTH's f1cff3cce hidden complete block. For side n start with p=q=floor(n/2) and an unknown p by q block with at most b missing neighbors per vertex on both shores. Bound total nullity above the actual internal nullity by D. Test b=1 then b,D up to log n, polynomial-size positive DAGs for PM including arbitrary external attachments. A tiny set of unmatched boundary vertices can expose a missing edge even when large balanced sets match freely. Require positive identification and an exact extension relation, with no supplied partition. State whether SYNTH's original operation survives. A stronger premise or failure of the generalization needs a control. Structural only, no solver development or cryptanalysis. Protect through 09:35:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Record the positive matching simulation with logarithmic block defects and exterior nullity",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-synth-isolation",
+    "uses=neg-dec25/neg-check-bottom",
+    "uses=neg-dec25/neg-chain-bottom",
+    "extends=neg-dec25/neg-chain-matching",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "graphic nullity",
+    "hidden dense block",
+    "perfect matching",
+    "positive circuits"
+  ],
+  "significance": "The earlier count-only boundary rule fails at one missing edge. The new rule permits logarithmic defects and logarithmic excess together, even via fixed four-cycle replies, row probes and a paid decoder. Test a nominal interval in which extra exterior cycles can offset missing edges.",
+  "prior": "Extends the complete block of f1cff3cce and cap argument at 9cfcb06b0. Compare the dense row saturation in e88fa28ab, Alon, Yuster and Zwick §4 and the biplex literature arXiv 2112.14414. A selected pair of colors must leave all other labels able to match externally. Compare the sparse host audit e4cbf6daf for the conditional lower comparison. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-defects/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-defects/defects.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-defects/extension.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-defects/bounds.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-defects/transfer.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-defects/Boundary.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-defects/controls_defects.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-defects/transfer_checks.py"
+  ],
+  "published": "2026-12-26T06:58:09Z",
+  "obligation": "middle",
+  "premises": "Simple bipartite side n, public block sizes p,q at least 2b+D+2, unnamed labels with at most b missing internal neighbors per vertex, and excess at most D above the actual internal nullity. Binary positive nonuniform DAG, unrestricted sharing, one output, deterministic exact. One exterior assignment including parallel edge labels must extend through the actual block. Size 2^O(b+D) poly(n) for PM. No external premise for the upper bound.",
+  "gap": "Arbitrary shifted graphs need not have such a block. The nominal complete-block baseline can hide linear exterior nullity. The conditional necessity of logarithmic parameters uses the external subcubic host lower bound and variable internal nullity. Lean verifies the local color and exchange lemmas, leaving global recovery, covering lists, composition and accounting to the hand argument."
+}

@@ -1,0 +1,56 @@
+# Missing neighbors in a block of high graphic nullity
+
+**Decision for middle.** Yes for the stated promise. There is a deterministic nonuniform positive circuit of size $`2^{O(b+D)}(n+1)^{O(1)}`$ for perfect matching (PM). The input has side $n$, an unnamed block of side $`\lfloor n/2\rfloor`$ missing at most $b$ neighbors at each block vertex, and at most $D$ nullity beyond the **actual** block nullity. Both $b$ and $D$ may grow as any fixed multiples of $`\log n`$. No partition, list of defects, rank or random bits are inputs. This upper bound has no external hardness premise.
+
+The [full theorem](defects.md) allows rectangular blocks with public sizes $`p,q`$ satisfying $`\min(p,q)\ge2b+D+2`$. It gives a total monotone extension on all $`n^2`$ inputs using binary AND and OR, constants and shared wires, and a $`2^{O(D)}(n+1)^{O(1)}`$ version for even component orders (EVEN). On each baseline there are $`D+1`$ consecutive levels. Different defects can move the baseline. This does not solve the unrestricted shifted-interval question or the [general middle-weight question](https://github.com/amcnamara/research-complexity/blob/0973310e48aeda02d2b3d6c5df159930118f523f/metrics/2026-12-25-circuits/central-bands.md).
+
+## Why contraction still works
+
+1. The [complete block operation](https://github.com/amcnamara/research-complexity/blob/f1cff3cce5888ec6b73b1de1d82343913a0e4a7f/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-isolation/block.md) of SYNTH survives with two changes. First, use $`D+2`$ common neighbors to mark a same-shore pair. If either endpoint lies outside, its biclique on those common neighbors meets the block in a forest and forces at least $`D+1`$ extra cycles. Every internal pair meets the threshold. Exact mark counts give both membership signs positively.
+2. Keep each boundary position labelled by its original marked endpoint. A private leaf at every vertex except one row and column can expose a single missing edge. Equality of the two residual sizes would accept this false case. The [new relation](extension.md) tests the **same exterior word** in the actual internal graph. With at least $2b$ vertices left on each shore a matching always exists. For fewer vertices, separate their colors and use a positive matching table on the colors. Choosing a representative forces every other label of its color to allow external use. This condition permits exact local supports without enumerating tuples of original labels.
+3. The relation still prescribes the parity of the total boundary use. Contract, keep parallel positions distinct and apply the [verified cap calculation](https://github.com/amcnamara/research-complexity/blob/9cfcb06b00ddaf331d80cb61cdf6ba888d435c12/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-bottom/review.md#independent-count-of-the-required-steps) to the remaining multigraph. The [composition proof](defects.md#paying-for-the-residual-graph) uses at most $`\max(0,2D-1)`$ mask steps. The successful lists of colorings and masks are fixed nonuniformly. Their construction time and the separate explicit mask theorem are not premises of the size upper bound.
+
+## What changed in the receiver's test?
+
+The [original matching experiments](https://github.com/amcnamara/research-complexity/blob/98eca969e634ea26832a22186cab655cd016fa30/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-matching/result.md) split the baseline among components. Neither had the prescribed complete block. The [receiver comparison](transfer.md) now puts a real block into the cycle experiment. Recovering a subgraph of exactly the original nullity remains expensive for fixed rank replies, even on that promise.
+
+Instead, OR the passing edges from the static row probes with the union of all present four-cycles. The former retain every perfect matching. The latter retain the entire internal graph, so the resulting subgraph remains within the relative cap. Consequently the stricter interface with paid positive decoding needs only fixed four-cycle queries and unmasked row sites to feed the new PM circuit. With large comparable shores EVEN can use a fixed family of template trees and the original odd-vertex sites, at an extra factor $`2^{O(b)}`$.
+
+## Scope of the lower comparison
+
+The [parameter comparison](bounds.md) uses two restrictions. Private leaves can expose an arbitrary $b$ by $b$ matching input at zero excess. Separately the exterior can hold any matching graph of side $`\lfloor\sqrt D\rfloor+1`$. Under the program's **external subcubic host premise**, the minimum gate count $S$ for PM on the whole square-block promise satisfies
+
+```math
+\log_2(S+2)=\Theta(\log_2(n+1)+b+D).
+```
+
+This makes simultaneous logarithmic parameters the polynomial regime under that premise. The internal projection uses varying internal nullities. Do not infer the same necessity at a single fixed internal nullity. Independent verification and priority of the new claims are open.
+
+**Next decision.** Test an interval measured from the nominal complete-block value, where holes might be compensated by exterior cycles. The [control with one missing neighbor per vertex](defects.md#what-the-baseline-permits) shows that the exterior can then have linear nullity even at that nominal value. A new argument would have to exploit the correlation with the deficits or avoid a full exterior peeling schedule.
+
+## Prior comparison
+
+* The per-vertex condition is the $k$-biplex condition with $`k=b`$. See [Efficient Algorithms for Maximal k-Biplex Enumeration, introduction](https://arxiv.org/pdf/2112.14414#page=1) and the [SIGMOD record](https://doi.org/10.1145/3514221.3517847). That task enumerates maximal blocks. Our excess bound makes the two sets of labels recoverable by positive thresholds. The target is one decision with arbitrary attachments.
+* The large residual test is a direct consequence of [Hall's theorem, Theorem 1.5 in these matching notes](https://math.mit.edu/~goemans/18453S17/matching-notes.pdf#page=6). For small sets the color separation is standard [color coding, Alon, Yuster and Zwick, §4](https://csaws.cs.technion.ac.il/~hadas/Seminar/Winter1011_236801/Papers/Color_coding.pdf#page=7). The [earlier dense-input comparison](https://github.com/amcnamara/research-complexity/blob/e88fa28ab5b55ae32027882a0e62939eab948256/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/reports/2026-12-26-045058-alignment.md#dense-inputs) already separates low rows for saturation. Here the matching must choose the leftover sets on **both** shores from permissions that may allow either state at one label. Many exterior vertices can have low degree. There is no global bound on their number.
+* The [sparse-host audit](https://github.com/amcnamara/research-complexity/blob/e4cbf6daf035dc1fe02eab1f8f1c13c889b3ba4a/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host/audit.md#one-graph-per-side-length) supplies the external quantifiers used only in the conditional comparison. I checked the pinned statement and definitions, without building that external project. The ordinary matching projections also admit the [weaker dense comparison](https://arxiv.org/pdf/2507.16105v2#page=1).
+
+The shared index searches included almost complete bicliques, biplexes, color coding, positive matching, low row saturation and forced vertices. Some searches used lexical fallback with stale vectors. I sampled the academic index in both directions under the [conference](https://doi.org/10.1145/195058.195179) and [journal](https://doi.org/10.1145/210332.210337) color-coding identifiers, the biplex preprint and publication identifiers, and [matching preprint](https://arxiv.org/abs/2507.16105) and [publication](https://doi.org/10.1145/3798129.3800824) identifiers. The snapshot reports S2AG CS v2 of 2026-11-10 with citing years from 2020, Crossref to arXiv through 2026-07 and arXiv metadata through 2026-12-25. The color-coding records had no indexed outgoing references. The comparisons use the linked texts. Search coverage and edition comparison are incomplete.
+
+## Reproduction and coverage
+
+From the repository root with Python 3 and the pinned Lean 4.19.0 on the path, run
+
+```sh
+d=programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-defects
+(cd lean && lean "../$d/Boundary.lean")
+python3 -B "$d/controls_defects.py"
+python3 -B "$d/transfer_checks.py"
+```
+
+[Boundary.lean](Boundary.lean) checks two parts of the local argument. `Boundary.colored` proves equivalence between the residual matching specification and a color matching for some member of a covering list. Its only printed axiom is `Classical.choice`. `Boundary.largeExt` works on the marked label types given the two defect bounds and a list enumerating the matching slots once. Given two feasible selections of the same size at least $2b$, it repairs any bad pair by swapping partners with another slot. Both forbidden lists already count the bad slot. This independently proves existence at the equality case as well. Its printed axioms are `propext`, `Classical.choice` and `Quot.sound`. The local permission encoding, existence of covering lists, graph recovery, residual support argument, cost and projections remain hand proofs.
+
+[controls_defects.py](controls_defects.py) evaluates binary positive gates in packed truth tables. At side four all 65,536 joint group permissions are checked against enumeration of partial injections for every qualifying matrix. There are 209 matrices for $`b=1`$ and 7,343 for $`b=2`$. These are local tests, including sizes below the recovery threshold. The finite coloring lists are explicit covers for the small cases. They do not supply the asymptotic cost estimate.
+
+For $`b=1`$ the script also tests relabelled blocks, parallel boundary positions and exact support on actual graphs in the promise. The side-eight zero-excess run accepts 182 of 336 cases. The side-ten run at cap one accepts 400 of 624. Both agree with the full-graph subset recurrence. In this family every residual cycle uses an edge at the last exterior row or column, so testing those singleton masks suffices at cap one. At side 16 and excess four, opposite unbalanced components yield an unmasked false positive rejected by one singleton mask. The finite replay skips subsequent rounds only when a whole packed layer is unchanged. It tests promised inputs, without exercising the specified overflow behavior off promise.
+
+[transfer_checks.py](transfer_checks.py) uses the [pinned probe implementation](https://github.com/amcnamara/research-complexity/blob/98eca969e634ea26832a22186cab655cd016fa30/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-matching/checks.py) on those 960 cases. Eight side-ten inputs lose nullity without losing the promise or decision. The planted example at side 128 has ranks 2,049 and 2,055 and a decoded lower rank of 2,048. The side-four tree experiment enumerates 16,384 equally likely draws, with 928 distinct trees. Every one of the 209 eligible blocks at $`b=1`$ contains at least 1,248 draws.
