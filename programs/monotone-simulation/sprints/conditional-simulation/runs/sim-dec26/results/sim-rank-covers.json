@@ -1,0 +1,45 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-rank-covers",
+  "question": "Can a family of cheap input-dependent sets of weights meet the directional conditions of pricing.md (4) on one sublinear rank for native HALF-CLIQUE under eventual ordinary size n^A, without computing any fixed-priority feasible name?",
+  "family": "RANK",
+  "test": "Test first a common nondecreasing rank R with all positive thresholds at one polynomial degree. At rank i let a short conjunction of present raw edges enable a weight j. Every yes must enable some j at most its weight, and no no may enable j below its weight. Thus a yes x requires a small subset of its edges absent as a whole from every strictly heavier no at the same rank. Test a polynomial list of such subsets against the optional edges around a fixed clique or several disjoint ballots, allowing arbitrary ranks, repeated names and free behavior outside rank i. Price the guards, all rank cuts and readout, and distinguish a restriction on the covers from arbitrary redesign. Compare lb-global-orbits at 7a8bca6f2, which restricts score columns, while raw edges are allowed here. Retire prescribed dyadic queries. Structural nonuniform circuit size only, no solver development or cryptanalysis. Protect to 15:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Bound directional covers with weighted rank certificates and characterize the unrestricted scalar budget",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-rank-live",
+    "uses=sim-dec26/sim-limit-guards",
+    "uses=lower-dec26/lb-global-orbits"
+  ],
+  "subjects": [
+    "directional covers",
+    "common rank",
+    "weighted threshold certificates"
+  ],
+  "significance": "One pair of weights per rank separates raw guards with bounded comparison certificates from general positive guards under the ordinary size assumption. The full-cube reduction identifies the remaining scalar obstacle. Test high-overlap triangle scores separately.",
+  "prior": "sim-rank-live pricing (4) allows directional sets. Fathi v1 Lemma 7 supplies transcript cuts. Kardeş v1 Lemma 5.1 supplies the fixed-width control. GLOBAL at 7a8bca6f2 excludes direct raw inputs at readout. LIMIT restriction (5) concerns one DNF. Here weighted rank certificates face simultaneous optional-edge swaps and the ordered restriction preserves every prefix. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-covers/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-covers/diagonal.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-covers/Diagonal.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-covers/diagonal.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-covers/scores.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-covers/Swap.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-covers/scores.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-covers/ordered.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-covers/Ordered.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-covers/ordered.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-covers/features.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-covers/Gains.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-covers/features.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-covers/slices.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-covers/Slices.lean"
+  ],
+  "published": "2026-12-26T12:10:10Z",
+  "obligation": "reuse",
+  "premises": "Exact native HALF-CLIQUE at all sufficiently large triangular lengths n. One nondecreasing K-level rank with jointly polynomial positive thresholds and polynomial raw conjunction lists. Eventual ordinary size n^A for fixed A pays for equality at the same length. A factor-three native embedding removes that premise. For the obstruction, at most b-1 true tests from a polynomial pool certify the actual threshold on each tested yes. Each score sums nonnegative weights of fixed-arity r increasing features with each edge used at most D times per comparison. If bD=o(v/log n), then KbD=Omega_r(n).",
+  "gap": "Arbitrary positive rank DAGs need not have these certificates. Even width-one directional covers at K=o(n) are equivalent on the family to a polynomial scalar circuit with 2^q=o(n) for its NOT count q. No construction of that rank from ordinary size alone, or general lower bound, follows."
+}
