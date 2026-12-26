@@ -1,0 +1,36 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-lift-locality",
+  "question": "Can the linear directed cost with logarithmic parity and acyclic costs and polynomial partitions in all fields hold for a uniform deterministic family where each individual answer predicate reads only O(log L) physical input bits? Quantify the best input exponent if the two guarantees cannot currently be combined.",
+  "family": "LIFT",
+  "test": "At 65a6042a4 interpolation is uniform but reads many bits locally. The overlapping word construction has logarithmic reads but uses public advice. Test an explicit family of unbalanced expanders or another locally specified projection for the exact correlation estimates. Compare the parameters in Guruswami–Umans–Vadhan and later combinatorial constructions to masks.md, including overhead in the right side, degree and uniform description. Isolate the quantitative obstruction if that route falls short. Keep decomposition fields separate from input maps. Communication and combinatorial structure only. No cryptanalysis, cryptographic applications or solver development. Follow RESEARCHER.md. Protected to 10:15:58Z or decision.",
+  "verifies": null,
+  "summary": "Approach the linear directed exponent with uniform fixed-support answers and bound whole-word projection costs",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-lift-sparse",
+    "uses=total-dec25/ge-lift-allfields",
+    "uses=total-dec25/ge-lift-acyclic"
+  ],
+  "subjects": [
+    "communication",
+    "nullstellensatz",
+    "total-search"
+  ],
+  "significance": "The supremum directed power exponent is one. For every fixed a the uniform family has directed cost Θ_a(L^(a/(a+1)) (log L)^(1/(a+1))), logarithmic PPA and SoML, a polynomial integer rectangle list valid in every field, and logarithmic fixed supports. Whole-word projections meeting the required sign estimate incur a quantified polynomial storage overhead.",
+  "prior": "Christiani, Pagh and Thorup Theorem 1 gives recursive tabulation. Dodis, Lovett and Wichs Theorem 4.5 links independence to expansion. GUV, Kalev–Ta-Shma and Bauwens–Zimand supply different degree or expansion guarantees. Here routing tables are live inputs, fixed to good values only for hardness, and transcript answers work for every certificate. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-locality/handoff.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-locality/tables.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-locality/ledger.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-locality/limits.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-locality/Peeling.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-locality/local.py"
+  ],
+  "published": "2026-12-26T07:41:32Z",
+  "obligation": "lift",
+  "premises": "For each fixed positive integer a use the full binary product including every routing table. Worst-case exact GKRS reports, fixed transcript labels with O_a(log L) physical support. Take N=2^r and m=Nr, L=Θ_a(N^(1+1/a)r). Restrict only for the lower bound, import the logical moments and short projections through N/4+3 from 65a6042a4. The projection obstruction assumes the stated sign correlation for all small supports.",
+  "gap": "Exact linear PPAD cost with both polynomial-time uniformity and logarithmic local support remains open. Growing a loses the probe bound. The cell-sampling obstruction covers a fixed number of whole words and the specified sign test, leaving bitwise maps and other lower bounds possible. Independent review of the restriction and fixed-answer path conversion is pending."
+}
