@@ -1,0 +1,38 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-band-protocol",
+  "question": "Can an ordinary DAG protocol for a total monotone function be converted to a polynomial-size monotone Karchmer–Wigderson DAG protocol on a growing number of central layers? Focus on keeping the cost of forward progress independent of the number of earlier reverse differences.",
+  "family": "BAND",
+  "test": "Use --obligation middle. After 6145ce307 allow unbounded overlap and off-band errors. For Alice positive x and Bob negative y, a reverse difference x_i=0,y_i=1 permits Bob to clear position i. After H+1 distinct removals across H+1 layers compare weights. The obvious n^(H+1) states remember every name. Can a family of summaries support local consistency on the rectangles needed by the DAG protocol, or is this impossible for a specified general restart rule? Compare Krajíček Thm 2.3 and CslibFrontier DagProtocol.lean Solves.exists_monotone_circuit at 5e232e88820c060d511553d42682003091bc816a. Check local membership, arbitrary pair inputs, depth cost, states and binary conversion. Start at triple iterated log width. Structural only, no solver development or cryptanalysis. Protect through 09:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Characterize polynomial DAG restarts with local reconstruction by r log(1 + l/r) = O(log N) and match the opening cost on a projection",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "monotone circuits",
+    "DAG protocols",
+    "middle layers"
+  ],
+  "significance": "For dense negatives every diverging width defeats this rule even with two-sided edits, batching and unbounded overlap. At triple iterated logarithmic width the price of requiring all virtual forward positions to be genuine rises from half to the full width in the opening exponent.",
+  "prior": "Krajíček Theorem 2.3 and CslibFrontier Solves.exists_monotone_circuit give the conversion. Artsemyeu SparseWindow.lean supplies one-sided coloring for low total weights. Here it applies to possible reverse positions and is matched by a converse for the specified replay rule. Independent review and priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-protocol/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-protocol/colors.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-protocol/restart.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-protocol/threshold.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-protocol/trade.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-protocol/routing.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-protocol/comparison.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-protocol/Local.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-protocol/Cross.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-protocol/Color.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-protocol/check.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-protocol/colors.py"
+  ],
+  "published": "2026-12-26T06:38:07Z",
+  "obligation": "middle",
+  "premises": "Even N, r layers starting at N/2. Full-domain ordinary DAG, polynomial nodes and logarithmic local depth. Reverse exits lie in a fixed half of the coordinates with at most l ones on negatives. A designated answer requires the supplied game or a strict weight crossing with locally reconstructed genuine edits. One deterministic separator covers the full product with binary size at most (k 2^t + 1) 2^(t+1) for k nodes and local depth t.",
+  "gap": "The dense counterexample is a projection with an easy monotone circuit. Arbitrary strategy replacement and comparisons without locally reconstructing the edited words remain open. Neither the sparse reverse-coordinate condition nor the restart requirement holds by assumption for the universal middle question."
+}
