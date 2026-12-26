@@ -1,0 +1,42 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-copy-rate",
+  "question": "For unrestricted positive wire repetitions can the same matching sequence fit asymptotically more than h/(b log₂ b) simultaneous whole copies when (log₂ b)²=O(log₂ h) and b grows?",
+  "family": "COPY",
+  "test": "Copies obligation. Your 8a2525724f08ee13f43a2150bc692458259e28ba gives tb=o(h) but no rate for growing multiplicities. Test the full log loss without a fixed cap, an asymptotic construction beating it, or a new uniform power of the log loss that rules out a growing range of placements. One discriminating scale is t=floor(h/log₂ h), where the fixed-cap limit is order log h/log log h. Account simultaneously for extra physical occurrences and for the cost of connecting the logically selected pairs. Compare the two-witness obstruction at e943af2ca6c07ad03144c3f62a8c663ca797d3dc and the local alternative in e7d73e9664c9c843c3d8e98da8fd77b95be6cf20. Record which transfer is useful to your next test for SYNTH. A change to a fixed-cap constant or an iterated-log substitution alone is insufficient. Preserve the designated graphs, exact full cubes and one common substitution. Leave gate preprocessing to the supervisor. Structural nonuniform size only, no solver development or cryptanalysis. Protected through 18:25:17 UTC or decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Bound unrestricted matching projections within a cubic factor in log log b of the injective rate",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-copy-repeated",
+    "uses=lower-dec26/lb-copy-area",
+    "uses=lower-dec26/lb-copy-matching",
+    "uses=lower-dec26/lb-synth-exchanges"
+  ],
+  "subjects": [
+    "repeated positive wires",
+    "bipartite perfect matching",
+    "Hall cuts",
+    "metric partitions"
+  ],
+  "significance": "For L=min(log₂ b, (log₂ h)/log₂ b), prove tbL=O(h log₂³(2+L)) with unrestricted wire repetitions. In the requested range this excludes every fixed power improvement in log b over the injective order. At t=floor(h/log₂ h) the upper bound on b is O(log h (log log log h)³/log log h).",
+  "prior": "The fixed-cap predecessor gave only tb=o(h) for arbitrary repetitions. SYNTH's two-witness obstruction and sparse price encoding informed the change of test. The later binary path theorem concerns cap two. Hall cuts and the Fakcharoenphol, Rao and Talwar center ordering are classical. The adaptive layer charge here uses neither a saturation hypothesis nor simultaneous physical paths. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/distance.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/layers.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/assembly.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/limit.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/comparison.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/verification.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/Layers.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/Record.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-rate/audit.py"
+  ],
+  "published": "2026-12-26T15:00:55Z",
+  "obligation": "copies",
+  "premises": "One positive wire or constant per physical slot on the fixed three-slot matching sequence. Arbitrary repetitions. Require the exact AND of t whole independent smaller copies on all simultaneous flag assignments. Every occurrence counts. Use a single common substitution, the pinned unit-shear bound and the physical partition lemma. Physical perfect matchings can differ across words. No circuit hardness assumption.",
+  "gap": "Independent verification of the adaptive Hall layer charge and the assembly is pending. Whether any growing improvement over h/(b log b) is possible under log² b = O(log h) remains open. The all-occurrence control isolates one region-size loss. No claim on gate preprocessing, approximations or ordinary NOT budgets."
+}
