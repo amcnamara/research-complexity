@@ -60,7 +60,7 @@ Give the two halves uniform independent bits, as under the target conditional on
  \qquad (3)
 ```
 
-This is a version of the known matrix rank communication obstruction. See [Sherstov and Storozhenko, Theorem 1.1](https://arxiv.org/pdf/2410.20094#page=4) for the communication problem and [Lemma 3.6](https://arxiv.org/pdf/2410.20094#page=34) for the polynomial property of the square matrix character average. We give the elementary rectangular real-rank argument to specify the conditioning and error in this application.
+This is a version of the known matrix rank communication obstruction. See [Sherstov and Storozhenko, Theorem 1.1](https://arxiv.org/pdf/2410.20094#page=3) for the communication problem and [Lemma 3.6](https://arxiv.org/pdf/2410.20094#page=34) for the polynomial property of the square matrix character average. We give the elementary rectangular real-rank argument to specify the conditioning and error in this application.
 
 Write $`h(A)=\mathbb E_X H(X,A+X)`$, using uniform $X$. Use normalized Fourier coefficients on the matrix group with characters $`\chi_C(A)=(-1)^{\sum C_{ij}A_{ij}}`$. Then $`\sum_C|\widehat h(C)|\le\sqrt{\mathrm{rank}_{\mathbb R} H}`$. In fact these coefficients are the diagonal of the two-input Fourier coefficient matrix of $H$. The latter has the same rank and Frobenius norm at most one by Parseval, so use the nuclear norm.
 
