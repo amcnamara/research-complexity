@@ -54,7 +54,18 @@ A second team can find the tree construction in the index and cite its run and t
 
 The [research graph](https://amcnamara.github.io/research-complexity/#tree) opens on all programs. The program selector applies to Investigations, Linked results and [Proof paths](https://amcnamara.github.io/research-complexity/#proof-paths). Each program’s register links proposed inputs, remaining tests, evidence and ticket returns. Selecting all programs includes the [archived proof paths](https://amcnamara.github.io/research-complexity/#proof-history). The [research archive](https://amcnamara.github.io/research-complexity/#archive) always spans all programs, including null results and unverified returns. Search by question, result, ticket ID, outcome or evidence path.
 
-[Research highlights](https://amcnamara.github.io/research-complexity/#highlights) are selected by hand across programs. Each entry connects a graph decision to its evidence, scope, prior work and next publication decision. A completed ticket does not automatically qualify. To feature a result, add an entry to [dashboard.highlights.json](dashboard.highlights.json) with a stable ID for `#highlights/ID`. Link proof notes and checks under `files`. If a draft is ready, link its PDF under `paper`. Only PDFs belong in the tracked `preprints/` directory.
+[Research highlights](https://amcnamara.github.io/research-complexity/#highlights) are selected by hand across programs. A highlight has an independent internal check, a clear statement of scope and a reason it matters beyond its investigation. Featured results address a published question or establish a broad theorem. Ticket counts and the amount of formal code do not determine either status.
+
+Give each entry in [dashboard.highlights.json](dashboard.highlights.json) a stable ID for `#highlights/ID`. Link one historical `decision` or a `ticket` in the form `RUN/TICKET`. Link proof notes and checks under `files`. Set `featured` when appropriate. Manuscript status is independent of that choice.
+
+| Manuscript status | Dashboard record |
+|---|---|
+| Evidence only | Omit `paper` and `draft`. |
+| Provisional draft | Link the PDF under `paper` and set `draft` to `provisional`. |
+| Attribution pending | Link the PDF and set `draft` to `attribution`. Credit known prior work and specify what is still missing. |
+| Preprint available | Link the PDF, omit `draft`, and include a dedicated Markdown comparison under `files` with the label `Attribution review`. |
+
+Only PDFs belong in the tracked `preprints/` directory. The [December attribution review](dashboard.attribution.md) illustrates how to distinguish prior methods, new claims and unresolved overlap. An internal check or literature review does not establish priority.
 
 Use `python3 -m research dashboard` for a local copy in `.research-cache/programs.html`. Pages builds the same atlas from published snapshots, preserving the original evidence viewer and bookmarks. Run reports and result links point to the deployed revision. Optional `groups`, `directions` and `starting_points` in a sprint brief's JSON supply graph headings and links to earlier work. The representation program owns the historical information graph.
 
