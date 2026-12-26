@@ -1,0 +1,59 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-check-uniform",
+  "question": "Assume the finite torus expansion and split separation inputs of cslib-frontier and its signed vote theorem. In particular a fixed finite state set and fixed finite list of words in the two unit shears, their translations by one and inverses paired with state permutations suffice on every large side z to require more than 2^(2z²) positive nodes for separating perfect matchings from subgraphs having a closed vertex set with one more right than left vertex. Allow the corresponding separation-preserving degree-three path split. Does there exist a single explicit total increasing language in P on N independent essential edge bits of a simple bipartite host of maximum degree three, accepting exactly when all spanning components of selected edges have even order, with the following simultaneous properties? Put p=d=floor(log₂ log₂ N), K=2^p. For every sufficiently large N an exact DAG emitted in deterministic logspace from unary N uses exactly p+d NOTs and at most 2N gates including constants, hence at most N². For that same bit the minimum target size u with at most p NOTs satisfies log_N u=Θ(K/(p+1)), separately for deterministic exact and finite input-independent distributions with pointwise success ≥2/3 and both caps per positive-mass draw, with the upper order attained even at zero NOTs. Use binary AND/OR, charged unary NOT including at inputs, free wires and inputs, unrestricted depth, sharing and full nonuniform redesign at target.",
+  "family": "CHECK",
+  "test": "Use --obligation reuse. Freeze prior exposure and first test before disclosure. Structural only. No cryptanalysis or solver development. Protect to 10:10:58Z unless settled or blocked.",
+  "verifies": "neg-host-schedule",
+  "summary": "Confirm the uniform even-component language and its linear source charge",
+  "outcome": "confirmed",
+  "links": [
+    "uses=neg-dec25/neg-host",
+    "uses=neg-dec25/neg-host-induced",
+    "uses=neg-dec25/neg-synth-schedule"
+  ],
+  "subjects": [
+    "Uniform negation budgets",
+    "Even connected components",
+    "Pointwise randomized circuits"
+  ],
+  "significance": "The same advice-free edge language and logspace source work on both sides of every large change in the budgets. The strict copy count survives arbitrary pointwise mixtures. An independent common-list proof checks the randomized lower bound.",
+  "prior": "Kardeş v1 Lemma 5.1, Fathi v1 Lemma 29 and Proposition 31, Cruz TR26-361 and Xie Theorem 4 give related band, replication and uniform comparisons. The nonuniform schedule already gives the rate. Prior exposure disclosed. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-uniform/review.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-uniform/Ports.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-uniform/Charge.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-uniform/replay.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-uniform/controls.py"
+  ],
+  "published": "2026-12-26T08:20:47Z",
+  "obligation": "reuse",
+  "premises": "Use the fixed torus word and finite state premise, perfect matching versus closed surplus separation after path splitting, and the Cslib Frontier signed-vote model. At every sufficiently large N one explicit increasing language in P asks if every spanning component has even order. All N independent edges of its simple bipartite degree-three host are essential. Put p=d=floor(log2 log2 N), K=2^p. The exact source printed in logspace from unary N uses exactly 2p NOTs and at most 2N gates counting constants. Minimum target size u with at most p NOTs satisfies log_N u=Theta(K/(p+1)) separately for deterministic exact and finite input-independent randomized targets with pointwise success at least 2/3 and both caps per positive-mass draw. Zero NOTs attain the upper order. Count binary AND, OR and unary NOT including input negations, with free inputs and wires, arbitrary depth, fan-out and redesign.",
+  "gap": "No failed implication in scope. The finite source formula and split-edge coverage were independently checked in Lean. The code-to-formula correspondence, uniform space, graph semantics and asymptotics include hand arguments. Upstream libraries were used from a verified cache. See the review for a corrected shell export in the pinned replay. A stronger exponent is excluded on this bit by its positive upper bound. Fixed deletion remains separate.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T08:00:40Z",
+      "test": "I will try to break essentiality and exact resizing first. Characterize when one host edge can be pivotal for all components even, including a redundant edge on a cycle, isolated vertices and both sides of a power-of-two budget jump. Test any proposed padding against bipartition, degree, edge and gate counts including constants. Independently count signs and cuts needed to compute parity of components with the stated NOT cap and to get the positive upper bound without extra log losses. Stress logspace generation for the real torus, inverse words, rounding and indexing. For the lower bound check the promised no orientation and the transfer to the same bit, the signed vote hypotheses for arbitrary target redesign and both laws, the strict success margin, and loss per copy in the exponent. Separate imported premises from proved steps.",
+      "exposure": "I checked twelve prior tickets in this run, including sparse degree-three matching, essential padding, paired signs, graph packings, transcript recovery, and growing budgets. I have seen torus and path-split context, external matching statements and supervisor allocations and know parity and rank methods. I know related results on uniform hosts and signed votes from that context. I do not recall a complete derivation of this exact all-length language and cost assertion. This review is statement-first with substantial prior exposure."
+    },
+    "pin": {
+      "at": "2026-12-26T08:06:38Z",
+      "revision": "0552027316f3ac3e913b41a2ffeab9e3912947dd",
+      "files": {
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/Budget.lean": "5a5cf01c25198f83951ca2e66468dedf837ee6932996c04268c4e2673b7ebb8c",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/Clip.lean": "b6f4656e2828d54176019932076fd98720639529bdcef583f5e66d6485802ffe",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/Universal.lean": "52ea7d39ab9c8de2003bed3dac9d213936582645b25d2586436f7e25f7c896b2",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/check_palette.py": "7f934ac44975f7e38091c72f8a3ab9b339d427041c9ec29886cc88b0987bea2e",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/check_source.py": "842bb9610d8c901d8464a107d7e9ac4167b285792b760cb74169a0480ca858f9",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/host.md": "0c4688817f6fae50e55a396ab1a46b03a7acc5cff9bd3f335a52013bd4bd1a63",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/palette.py": "09ab7d717ac7d89be2fd879b63fca66554943cb8a48e3d81a88dd0e84bb5da79",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/result.md": "dad153d9caa5b846bb51aae6d18084a7478284fe10eee8e72626f0b4a0fd18a8",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/schedule.md": "af4cee5b8ae5fa32138125479cef418ec4ff1b696701c7b3bceb154f9003b6dd",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/source.py": "a49806b63e3024301cce327127e26d274b73f69ce1c301f034ca928e18dc31a0",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/results/neg-host-schedule.json": "0404e722c654b209cb65e814c6c694b33ca68c761e4cb91eb588c1e49e6b2f10"
+      }
+    }
+  }
+}
