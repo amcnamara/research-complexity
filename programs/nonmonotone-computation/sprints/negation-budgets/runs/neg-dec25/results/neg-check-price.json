@@ -1,0 +1,52 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-check-price",
+  "question": "Use one total increasing Boolean output on N independent bits and nonuniform DAGs with arbitrary depth and sharing, binary AND and OR, unary NOT paid everywhere, free inputs, constants and wires. Fix any real a>1, integer d≥1 and integer function p(N)≥0 with p(N)=o(log N). Are there infinitely many lengths with an increasing bit admitting size at most N^a at p(N)+d NOTs but requiring size at least N^(a·2^d−o(1)) at p(N) NOTs? Test separately deterministic exact on both sides and finite input-independent laws on both sides with pointwise success at least 2/3 and size and NOT caps on every draw. The two witnesses may differ. For p identically zero, is the same bound valid with exact source and randomized target?",
+  "family": "CHECK",
+  "test": "Freeze your prior exposure and an independent attempt to falsify these statements first. Give a scoped verdict and distinguish any external dependencies from formal coverage. Structural only, no solver development or cryptanalysis. Protect through 09:20:58Z unless settled or blocked.",
+  "verifies": "neg-share-eliminate",
+  "summary": "Confirm the three NOT budget price comparisons at infinitely many lengths",
+  "outcome": "confirmed",
+  "links": [
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "The size cost of dropping a fixed number of NOT gates at sublogarithmic budgets"
+  ],
+  "significance": "Checked all three cases of the assigned lower bound independently by comparing levels of the weight partition, using three cyclic score tables and extracting a single threshold on a common list of samples even for oscillatory allowances.",
+  "prior": "Fathi v1 Theorem 30 compares sizes of clipped intervals, Lemma 7 and Theorem 9 and Proposition 11 cover transcript and voter ranks. Kardeş v1 Lemma 5.1 covers clipped intervals. The reviewed power comparison uses log sizes with a growing floor and sparse matching. Citation coverage is incomplete and priority remains open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-price/review.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-price/PriceCut.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-price/controls.py"
+  ],
+  "published": "2026-12-26T06:16:21Z",
+  "obligation": "reuse",
+  "premises": "For each fixed real a > 1, integer d ≥ 1 and arbitrary p(N) ≥ 0 integer with p=o(log N), infinitely many lengths admit a total increasing bit of size ≤ N^a at p+d NOTs with size ≥ N^(a·2^d−o(1)) at p NOTs. Exact to exact, randomized to randomized, and exact to randomized at p identically zero. Binary AND and OR, paid unary NOT, free inputs, wires and constants, arbitrary nonuniform DAG sharing. Each law is finite and input independent, succeeds pointwise with probability ≥ 2/3 and respects both caps on every draw. One common sampled list gives one restriction and one monotone cut. Uses the external Cslib Frontier degreeThree_lower_bound at 377e003c2f0a2316cacab66131eab604dc40ad76.",
+  "gap": "The three assigned price comparisons follow with the cited external matching theorem. The argument leaves polynomial elimination of one NOT open and gives neither an all-length conclusion nor an exact-to-random comparison at positive p. Lean checks finite extraction and margins. Interpolation, gate accounting, sampling and padding are by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T06:01:35Z",
+      "test": "Try to refute the stated exponent by comparing worst-case price at adjacent NOT budgets with the full endpoint gap from monotone hardness to efficient unrestricted circuits. Stress whether a telescoping argument yields the prescribed a and p at the same N, especially when p is a noncomputable, oscillatory o(log N) staircase or d does not divide the available gap. Check rounding and silence of padding bits, count every unary gate and single-output conversion. Independently seek a construction using small hard blocks or interpolation in circuit size. For randomized laws test correlated fan-out, dependence of restrictions on the draw, pointwise versus average errors, per-draw overhead and whether the p=0 exact-source claim really follows. Audit external hardness exponents, total monotonicity and infinitely many lengths separately.",
+      "exposure": "I reviewed neg-check, neg-check-calls, neg-check-prefix, neg-check-nullity, neg-check-bottom and neg-check-hall already in this run. I have seen program and sprint records, some supervisor reports and index hits, central bands, inversion and sharing arguments, matching lower bounds and sparse-host references. I know the general strategy of trading inversions for size and padding hard monotone problems. No deliberate inspection of the proof for this exact statement before this freeze. Prior context may overlap."
+    },
+    "pin": {
+      "at": "2026-12-26T06:11:05Z",
+      "revision": "b324db8a895f2e73ae287de5ba46b7959a931809",
+      "files": {
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-eliminate/Eliminate.lean": "742566976496de610f1a8300ab7992bd6fa8216d4d05e9551cbbb5ceabd551f3",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-eliminate/Rank.lean": "953041e933bf5adc9525db1fd796c548718f74c7313d444c62930efc668a239a",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-eliminate/budgets.md": "77f0f767d3de07d90c7ad9a080f23eef38e3be3536362ee7e25d51fc24fcc237",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-eliminate/checks.md": "d485f6b91c013804a2c1d600695d2276d3c5f98cb0dc89ea7f3ddcc09064a385",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-eliminate/masks.md": "3bcb2841d92d5f80fcfd790479cde13272992faf5667e45f38d0c160f922c937",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-eliminate/price.md": "dc4e937ca7e7bd5a33b84194008e97f07b62b20848b0bec7c03a6e35ecc44c01",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-eliminate/replay.py": "94e2435589306694c5faab95307c9ae3c3dbb6138f719a641b8c31b35e692852",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-eliminate/restriction.md": "981480558b15adee64288416587b31c8a6a3dcc63bdcbc5326acd39e87699734",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-eliminate/weights.md": "b639cd9d86ec8d972fafd8aaaa24060532bd3e2c61084d639e8d539e79e850bb",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/results/neg-share-eliminate.json": "9e298df6606a02ae9fb3df2dfb89478562677e36b89f3eb7d58d6ddb55b081b8"
+      }
+    }
+  }
+}
