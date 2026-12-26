@@ -1,0 +1,61 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-runs",
+  "question": "Use exact nonuniform arbitrary-depth DAGs, binary AND/OR and unary NOT charged once including input negations, free constants, wires and fan-out. For a size S circuit with q NOTs and one output f, list the distinct attained pairs (h,f) on the entire cube, including the zero input, in lexicographic order. Here h is the word on NOT inputs in fixed topological order, most significant first. Let M be one plus the number of adjacent 1 to 0 answer drops. Let t(x) count the drops up to and including the pair at x, p=ceil(log₂ M). Then f has size O((p+1)(S+q+1)+M(q+1)) with p NOTs whose inputs spell t. A decoder restricted to suffix indicators of the pair list needs at least p NOTs. Further, for Kardeş Theorem 3.2 K3 F_n with ε=1, fixed admissible seeds and all ignored positions, assume eventual ordinary size at most n^A for one fixed A. Set L=log₂ n, w=floor(sqrt(n/8)), Q=binom(w,2), m the least prime ≥L²(log₂ L)³, j=floor(log₂(Q/m)), B=2(2^j−1), τ=log₂ log₂ m. For any fixed α>0 let a=floor(α L/τ), u=ceil(m/(a+1))−1. For every sufficiently large n given such a circuit of size S with q NOTs and 2^q=O(n) for labelled HALF-CLIQUE on w vertices with Q edges and threshold ceil(w/2), F_n has size O((S+1)L²+nL²)+n^(1+5α/2+o(1)) with at most ceil(log₂(M+Bu)) NOTs.",
+  "family": "CHECK",
+  "test": "Independently decide only the stated claims. Freeze prior exposure and a first adverse test before disclosure.",
+  "verifies": "sim-band-local",
+  "summary": "Confirm the full-cube drop transcript, suffix decoder minimum and K3 bound using the actual run count",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sim-dec26/sim-check-masks",
+    "uses=sim-dec26/sim-check-splice",
+    "uses=sim-dec26/sim-root-margin",
+    "uses=sim-dec26/sim-root-restrictions",
+    "uses=sim-dec26/sim-synth-address",
+    "uses=lower-dec26/lb-global"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "negation complexity"
+  ],
+  "significance": "The graph transcript can be compressed before adding the two recursive branches. Only the true sum must fit. M+Bu at most 2^q is sufficient at the given graph NOT budget. The full proof is by hand with independent Lean lemmas and gate replays.",
+  "prior": "Markov on chain decreases, Fathi v1 Lemma 7, Proposition 11 and Section 23, Nunley Section 11, Kardeş v1 Theorem 3.2, GLOBAL address and reverse sort, ROOT seed tables and SYNTH splice. Checked BAND (7)–(11) and hour two (1) at f06690c3066698cd0bfc0a2a250d3b5961efda41. Supplemental report and run_slack.py hashes recorded separately. Substantial disclosed exposure to ingredients. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-runs/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-runs/Chain.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-runs/Read.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-runs/Carry.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-runs/replay.py"
+  ],
+  "published": "2026-12-26T12:39:44Z",
+  "obligation": "partition",
+  "premises": "Exact nonuniform unrestricted DAG. Count binary AND/OR and unary NOT including on inputs, free wiring, constants and fan-out. All distinct attained (NOT input word, answer) pairs including zero, M one plus adjacent drops, p=ceil(log2 M). Cost O((p+1)(S+q+1)+M(q+1)) with the p inputs spelling the drop count. For fixed K3 epsilon one with all ignored bits, eventual size n^A at all lengths, fixed alpha>0 and given labelled ceiling HALF-CLIQUE circuit at w with 2^q=O(n), the same word adds to the seed rank at cost O((S+1)L²+nL²)+n^(1+5alpha/2+o(1)) with ceil(log2(M+Bu)) NOTs.",
+  "gap": "Only the suffix decoder has the matching lower bound. Raw inputs can do better. Neither a graph implementation with enough spare runs at a desired budget nor a growing saving at one polynomial degree follows. Review covers only the full-cube specialization and the assigned K3 application at the pinned revision.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T12:16:49Z",
+      "test": "Enumerate sparse attained pair sublists with both answers at one word and arbitrary gaps, all first and last answer patterns, M=1, q=0, and M just off powers of two. Challenge restoring exactly the drop count on NOT inputs without paying M copies of S or p copies of an M q lookup. Require a positive, acyclic address construction including missing children, unattained thresholds and the zero input. Try to break the lower bound when only suffix indicators are available even with unlimited gates, distinguishing that chain from the raw domain. For K3 check whether the compressed rank can really be added without a hidden M times S, extra NOT or extra logarithm. Audit both address polarities and the signed readout, all clipped seed tables and sorting costs at the specified width, auxiliary lengths and exact integer endpoints.",
+      "exposure": "This session previously checked sim-check-intervals, sim-check-transfer, sim-check-layers, sim-check-masks, sim-check-splice and sim-check-pool. I know the program, sprint, benchmark, Kardeş v1, related Fathi and Nunley material, Markov/Fischer ideas, GLOBAL address and sum, including opposed comparisons, inverse, reverse sorting, the ROOT seed bound and its exponent, and the native one-pass splice. I saw related search results and may have seen mentions of rank compression. There is substantial prior exposure to ingredients. I have not deliberately reviewed a proof of this attained-pair drop statement or its specific K3 budget."
+    },
+    "pin": {
+      "at": "2026-12-26T12:25:55Z",
+      "revision": "f06690c3066698cd0bfc0a2a250d3b5961efda41",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/Glue.lean": "16f00a38f996203f940a4d5c5cda657d8e7cb9b6b46e1e1d1edae15abb8cd5fa",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/Groups.lean": "f509ccd1b2a71f706d260033de6dd8ac5b2b1839f52af5db5f7f9474f6602f04",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/Windows.lean": "57f3b6551081623c73867c9b85094bf703d09fec659891bac200a99c41730cf3",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/check-lean.sh": "6648d1eeb2c209a3814a03f627639966cc8cf31855f5f50d30c32de07bdbf685",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/glue.md": "ced0a6687c3cdb494257a4efe72f50de997dc811c480b8f6d5d22ae3c79d476a",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/glue.py": "4f2f375627e21e70cf2519eae49241383b840363620a97cde1ac596c4a470f27",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/groups.md": "df884d98d4f92621e652a797512e3da739b3871d041ff017ac870a62d395fdc7",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/groups.py": "57c66b621910758786083a1e8d3548df92341e2e61aa801911cf5d2ad8119309",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/windows.md": "bfec89a919118505d1e9f5aba60b8e4976add689e0052a819407a35738c461c1",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/windows.py": "fe69898724b5c8762ab870803ae939b914fcb5dde2ef6f8715d6a2765ea28671",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-band-local.json": "fb894a6515ef754e1631c873432f8374ad71287f4ffc6b9eb3b1e83104bdb018"
+      }
+    }
+  }
+}
