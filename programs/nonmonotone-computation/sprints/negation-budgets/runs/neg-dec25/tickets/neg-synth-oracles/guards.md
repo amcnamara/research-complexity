@@ -48,7 +48,7 @@ Let $D(R)$ be the union of blocks touched by the missing row set $R$. The holes 
 
 ### Precisely which conversions are tested
 
-Assign each $e$ in advance to one of $m$ guards. The guard receives $`y^e`$ and common local oracle bits $o$ on the original board. There are no other data wires into the guard. Its description has the form
+Assign each $e$ in advance to one of $m$ guards. The guard receives $`y^e`$ and common local oracle bits $o$ on the original board. First consider only these wires. [The extension below](#reading-the-original-board-as-well) allows the entire original board too. Its description has the form
 
 ```math
 G_j(y,o)=\bigwedge_{\alpha}
@@ -121,6 +121,20 @@ The randomness of choosing the next fresh row is independent of the unknown part
 
 Choose one listed certificate for each of the positives counted by $p$. On a pair counted by $`p\beta`$ outside the oracle union, its negative is in $`\mathcal B_J`$ for that positive's choice $J$. Choices with $`\Pr[\mathcal B_J]\lt\gamma`$ contribute at most $`\gamma`$ in all by conditioning on the positive. The others contribute at most the list size times the exponential survival bound. Hence $`p\beta\le\mu+\gamma+o(1)`$. Taking the limit superior and then letting $`\gamma`$ decrease to zero proves the claim.
 
+## Reading the original board as well
+
+The same claim permits each guard to read **both** the original board and the query, with the same labelling at every invocation of that guard. In fact a preliminary reduction works for arbitrary positive guards on subgraphs, [the case raised in the second-hour comparison](https://github.com/amcnamara/research-complexity/blob/9687046cf0baa687077897e42de84dbf87fcba63/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/reports/2026-12-26-062058-hour-02.md).
+
+Suppose a fixed guard $`D_j(x,y,o)`$ makes the directed comparisons on actual traces. One may include a separate control wire held at its actual value in the following argument. Take the diagonal
+
+```math
+G_j(y,o)=D_j(y,y,o).
+```
+
+The oracle bits are still functions of the **original** board. On a permutation where the original reply is one, $`y=\pi=x`$, so the test of every particular certificate is unchanged. On a negative, $`y\subseteq x`$ and monotonicity gives $`D_j(y,y,o)\le D_j(x,y,o)`$ for every oracle vector. Every required zero survives. In the other cases the desired inequality is automatic. Thus no loss of certificate coverage, negative success or locality occurs. This is an assertion about directed substitution on the actual tuples. Composing such substitutions uses the wire inequalities in topological order.
+
+Apply the proof above to the diagonal guards whenever they admit the stated polynomial clause bound. In particular this works for positive CNFs with clauses containing both raw-board bits and query bits together with the oracle term. Union their two ordinary supports in each clause. No extra clauses or guard descriptions arise. If a shared computation on the original board of size $s$ is made separately data-dependent by this operation, up to $q$ copies of those $s$ gates may be needed at $q$ invocations. The guard count concerns distinct descriptions with named inputs. The execution cost also depends on the wiring of the tuples. The diagonal observation alone gives no clause bound for arbitrary circuits. With added cells both $`y=\pi`$ on a successful positive and $`y\subseteq X`$ on a negative can fail.
+
 ## Boundary of the test
 
-This is a **local conversion requirement** on the actual query tuples. It is sufficient for composition by monotonicity, and it is stronger than getting a single final bit right. The example has only polynomially many calls and preprocessing gates. It need not be a cheap complete matching circuit. It also shows why unrestricted access to the exterior wires matters. For each enabled site the ordinary bit $`x_e`$ itself is a valid directed substitute on the promise, since on a negative with $`x_e=1`$ the original answer is one. This bypasses every guard. The proof gives no lower bound on guards with arbitrary internal positive gates on the data, a different encoding of the query, or a scheme required to preserve only the final decision.
+This is a **local conversion requirement** on the actual query tuples. It is sufficient for composition by monotonicity, and it is stronger than getting a single final bit right. The example has only polynomially many calls and preprocessing gates. It need not be a cheap complete matching circuit. For each site, the projected bit $`x_e`$ is a valid directed substitute on the promise, since on a negative with $`x_e=1`$ the original answer is one. With fixed input names these are $N$ distinct projections. If a site receives its own enable wire in an extra input position at no charge for changing the selected cell, one projection suffices. That access is outside the fixed description comparison. The proof gives no lower bound on guards with arbitrary internal positive gates on the data, a different encoding of the query, or a scheme required to preserve only the final decision.

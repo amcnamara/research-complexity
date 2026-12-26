@@ -204,3 +204,26 @@ theorem oneVote (pos g z p newZ a : Bool)
 #print axioms oneVote
 
 end ReplyTransfer
+
+namespace ReplyTransfer
+
+/-- Hold the control and the oracle vector fixed inside D. A directed
+    guard on the original board and query stays directed on the diagonal. -/
+theorem diagonal {Board : Type} (sub : Board → Board → Prop) (x y : Board)
+    (D : Board → Board → Bool) (pos answer : Bool)
+    (inside : sub y x)
+    (full : pos = true → answer = true → y = x)
+    (mono : ∀ a b c, sub a b → D a c = true → D b c = true)
+    (correct : Dir pos answer (D x y)) : Dir pos answer (D y y) := by
+  cases pos with
+  | false =>
+    intro h
+    exact correct (mono y x y inside h)
+  | true =>
+    intro h
+    have same := full rfl h
+    exact (congrArg (fun a => D a y) same).trans (correct h)
+
+#print axioms diagonal
+
+end ReplyTransfer
