@@ -50,7 +50,8 @@ def replay(temp):
     print(version, flush=True)
     reports = 0
     for directory, name, count in ((HERE, "Tape", 7), (HERE, "Grid", 6),
-                                    (HERE, "Copies", 4), (HERE, "Mean", 8),
+                                    (HERE, "Copies", 4), (HERE, "Direct", 4),
+                                    (HERE, "Mean", 8),
                                     (temp, "Grid", 4)):
         output = out("lean", "--trust=0", "-DwarningAsError=true", "-j", "3",
                      "--root="+str(directory), str(directory/(name+".lean")))

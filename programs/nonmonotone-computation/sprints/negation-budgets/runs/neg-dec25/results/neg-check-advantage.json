@@ -1,0 +1,52 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-check-advantage",
+  "question": "Consider nonuniform one-output Boolean DAGs on N data bits with binary AND/OR, charged unary NOT even on literals and coins, free constants, arbitrary depth, fan-out and redesign. Write L=floor(log₂ N), r=floor(log₂ L), p_c=L−r−c for each fixed integer c, β=log₂(N)/N. All targets are total increasing bits. U_A consists of all targets of ordinary size ≤N^A, ignoring inputs allowed, for fixed real A≥1. V_{a,k} requires every variable essential and source size ≤N^a with at most L−k NOTs for fixed real a>1 and integer k≥0. Each guarantee covers every sufficiently large length and every target in the class with one polynomial bound and onset per choice of fixed parameters. Signed advantage γ means success ≥(1+γ)/2 on each input. Are these four statements equivalent? (1) For some a,k,c, V_{a,k} admits polynomial exact size at ≤p_c NOTs. (2) For some a,k and λ>0, V_{a,k} admits input-independent finite external laws of polynomial mean size, at most one NOT per draw and signed advantage ≥λβ. (3) For every A and each fixed c, U_A admits polynomial exact size at ≤p_c NOTs. (4) For every A and every fixed C>0, U_A admits polynomial size with at most one NOT total, at most L−r+O_C(1) independent fair input bits and signed advantage ≥Cβ.",
+  "family": "CHECK",
+  "test": "Use --obligation saving. Independent statement-first review confined to these universal assertions. Freeze your own test and prior exposure before disclosure, then separate verdicts by implication and distinguish external inputs and verification coverage. Structural only. No cryptanalysis or solver development. Protect through 10:10:58Z unless settled or blocked.",
+  "verifies": "neg-synth-advantage",
+  "summary": "Confirm the four universal exact and one-NOT advantage assertions are equivalent",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Negation-limited circuits",
+    "Pointwise advantage",
+    "Disjoint replication"
+  ],
+  "significance": "The fixed weak advantage comparison on one essential source class and the all-margin exact comparison on arbitrary polynomial sources stand or fall together. A common enlarged circuit meets both source caps. The loss in log length is recovered by halving the copies, and the increase in log log length pays the prescribed constant. The method tolerates arbitrarily expensive rare draws.",
+  "prior": "Fathi v1 Lemma 7, Theorem 9 and Proposition 11 give transcript cuts, disjoint quota extraction and common ranks in the pinned argument. I checked the disjoint OR case directly. The independent cycle uses a direct halving argument as in Cruz TR26-361, a deletion-count proof of fixed bands as in the scope of Kardes v1 Lemma 5.1, and real-weight averaging with a simultaneous cost bound. Sixteen earlier CHECK assignments disclosed. Priority unresolved.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-advantage/review.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-advantage/Tape.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-advantage/Copies.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-advantage/Grid.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-advantage/Mean.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-advantage/gates.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-advantage/controls.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-advantage/check.py"
+  ],
+  "published": "2026-12-26T10:29:59Z",
+  "obligation": "saving",
+  "premises": "Total increasing bits on N inputs, one nonuniform output, binary AND and OR, every NOT charged including on data and coins, free constants and wires, unrestricted depth, fan-out and redesign. L=floor(log2 N), r=floor(log2 L), beta=log2(N)/N. One polynomial and onset per fixed choice, all eligible targets at all sufficiently large lengths. On an essential-input class of size N^a and at most L-k source NOTs, for some fixed a>1 and integer k>=0, exact size polynomial at L-r-c for some fixed integer c is equivalent to an input-independent finite law with polynomial mean size, at most one NOT per draw and pointwise signed advantage lambda beta for some fixed lambda>0. The other two equivalent guarantees range over every A>=1 and all targets of ordinary size at most N^A, including ignored variables. One gives exact circuits at every fixed c. The other gives one NOT total and at most L-r+O_C(1) independent fair bits attaining C beta for each fixed C>0. Both have polynomial gate cost.",
+  "gap": "No missing implication in the assigned equivalence. Proving any one universal guarantee remains open. Moving to all margins uses the hypothesis on enlarged disjoint ORs with a common cost bound. Gate realization, rank and asymptotic parameter accounting include hand proofs. No conclusion about the middle-layer criterion, uniform compilation, a particular target or subsequent claims.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T09:44:29Z",
+      "test": "Challenge transfer from one small source exponent and essential inputs to every ordinary size. Polynomial padding may destroy both the additive NOT saving and the beta scale. Test padding at powers of two and immediately below, iterate restrictions or split off a fixed number of inversion bits, and account for every step and polynomial exponent. For the probabilistic arrows, stress rare huge draws and tiny real probabilities, a threshold exactly at a rounding boundary, and a dense set of close margins. Try ordering all inversion transcripts to make balanced single-NOT draws and conversely approximate a negative count by coarse thresholds before exact majority. Check shared fair coins, their complements, endpoint counts, both signs of c, and whether constants or quantifiers leak across A and C.",
+      "exposure": "I have worked sixteen earlier CHECK tickets in this run, including central bands, uniformity, single-family margins, sharing and the last tournament approximation review. I have substantial exposure to the program, including limited negations, padding, weight layers, margin transfers, and shared versus external randomness, and saw a recent supervisor reference to failed draws. I do not recall a full proof of this four-way equivalence. This is a statement-first test in a continuing session, not a fresh reviewer."
+    },
+    "pin": {
+      "at": "2026-12-26T09:56:00Z",
+      "revision": "36e454eadc45980861efc7439745d05f1ac1a491",
+      "files": {
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/Coverage.lean": "655fde7f9ea057db076d907b7647753862f08d1a2c6a4da8ea3f96ca8abb4c44",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/Grid.lean": "2464881c4cb5ea55283ea421cec71ae4e143d22333fbb0342aa6152eb4887c8a",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/calibration.md": "5ef81c2390e7dbe9bfbe9ef39fb24078bdd9cd7f3fd656731e6b8c018d1b11ea",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/middle.md": "1d828ddcfa9eb09ae0dcfb629b97d646d150b53eed2674fe3bb2900a9fa03a78",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/universal.md": "83e4996989d3bcee0e2a39d9de336306f9382023fe693a910841d5537f2e84f7"
+      }
+    }
+  }
+}
