@@ -1,0 +1,41 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-limit-scattered",
+  "question": "For native HC with unrestricted positive continuations, does total positive separation over arbitrary middle weights force a growing exact positive band when divided by the depth-two signed cost?",
+  "family": "LIMIT",
+  "test": "Fix q=floor(log₂ N), R=(log₂ N)^(3/2), polynomial mean binary and frozen description costs and one law as in reports/gap_mass.md. Test whether M/R→∞ suffices at one degree with neither capped gaps nor regularity of centers. In particular address isolated large gains beyond the loss in layer_profile.md and the moving centers at 4505179d8. Alternatively bound M by O(R log N) under the sparse matching premise, or isolate an actual obstruction with an admissible circuit law. Keep separate the clipped branch result, positive width from the ordinary premise alone and limits of a given averaging method. Structural nonuniform size only. No cryptanalysis or solver development. Protect through 18:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Transfer all positive middle-layer gaps on native HC to exact positive bands under logarithmically many depth-two guards. Candidate in tickets/sim-limit-scattered/result.md. Review the arbitrary selector on unread bits and the two conditioning orders first.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-limit-raw",
+    "uses=sim-dec26/sim-limit-crossover",
+    "uses=sim-dec26/sim-limit-adaptive",
+    "uses=sim-dec26/sim-limit-padding",
+    "uses=sim-dec26/sim-limit-scale",
+    "uses=sim-dec26/sim-check-intervals"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "total variation",
+    "weight layers",
+    "positive bands"
+  ],
+  "significance": "At one polynomial degree all positive within-layer gaps count, even at isolated weights with unrelated acceptance centers. With R=(log₂ N)^(3/2), M/R diverging is equivalent to growing exact positive width allowing redesign. Under sparse matching, M=O(R log N) even at individual lengths.",
+  "prior": "Uses the raw correction and the supervisor layer-gap placement. Replaces the profile span and center charges by a signed bound on variation of layer means. Compare Filmus and Mossel v5 Lemmas 8.1–8.2 on unsigned influence, Boppana 1997 on full bounded depth, Amireddy et al. Thm 4.3 on monotone queries, Rossman Lemmas 4.1–4.2 on switching and Kardeş v1 Lemma 5.1 on fixed bands. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scattered/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scattered/variation.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scattered/Variation.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scattered/variation.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scattered/transfer.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scattered/Shift.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scattered/shift.py"
+  ],
+  "published": "2026-12-26T15:08:54Z",
+  "obligation": "obstruction",
+  "premises": "Native labelled HALF-CLIQUE with ceiling half threshold and N edge bits. A single finite input-independent law at each length, polynomial mean binary size and total positive depth-two frozen guard description size over all prefixes, unrestricted positive continuations and at most floor(log₂ N) NOTs per draw. M sums the positive parts of the worst yes minus worst no acceptance probabilities on whole middle layers. The sharper ceiling uses the separate sparse matching premise.",
+  "gap": "Ordinary polynomial size alone gives fixed widths separately. Whether it produces M/(log₂ N)^(3/2) tending to infinity at one degree remains open. Seven local Lean lemmas and the finite checks do not independently certify the hand proof or the older return construction."
+}
