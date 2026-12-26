@@ -1,0 +1,52 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-faces",
+  "question": "At a sufficiently large full length n of Kardeş Theorem 3.2 ε=1 K3 with its fixed seeds, majority of two branches and labelled ceiling HALF-CLIQUE on Q=binom(floor(sqrt(n/8)),2) edges, let a size s nonuniform DAG be exact on every weight in [P,P+d−1] inside the middle third. Count binary AND/OR and unary NOT (including inputs) once, free wires, constants and fan-out, arbitrary depth. After constant restrictions inside the branches, each computes a nonconstant quota tree on disjoint nonconstant increasing seed subcubes, on U left and V right free bits in total. Let D be the sum over those ballots of least widths u of a single rank 0≤r≤u with every cut of 2r+ballot individually positive of size ≤s on its cube (infinity if absent). Fix I=[a,b] among graph weights meeting both answers. Let c be its least yes weight and e its largest no weight. Set w=b−a+1. If w+max(0,V−c+a)+max(0,U−b+e)≤d then a single ignored filling with left free bits low and right high retains all I graphs on the promise. Order distinct attained pairs of NOT inputs in one topological order and output lexicographically on the promise. Count one plus adjacent output drops as M, and similarly M_I on this face restricted to I using the original gates and order. Claim 1+w_s(HC restricted to I)≤M_I≤M−D, with the same minimum-width definition on I, for every such DAG, with filling independent of the DAG.",
+  "family": "CHECK",
+  "test": "Independently decide the stated claims only. Freeze prior exposure and a first adverse test before disclosure.",
+  "verifies": "sim-band-faces",
+  "summary": "Confirm the deterministic K3 window bound for two nonconstant quota branches.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sim-dec26/sim-check-runs"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "negation complexity"
+  ],
+  "significance": "Under the exact padding condition the same graph face keeps every labelled input of the indicated weights and loses at least the sum of the ballot widths in occupied runs, even when the face itself has no drop. Hand proof with Lean checks of key lemmas and finite controls.",
+  "prior": "Kardeş v1 Theorem 3.2 (6) fixes the family. Fathi v1 Lemmas 7 and 8 and Theorem 9 give transcript cuts, clipping and quota addition. Nunley Section 11 has a related comparison. The earlier decoder and full-cube run reports informed the tests. Independent two-profile and retained-endpoint arguments verify this window claim. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-faces/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-faces/Quota.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-faces/Window.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-faces/Suffix.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-faces/check-lean.sh",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-faces/stress.py"
+  ],
+  "published": "2026-12-26T13:20:40Z",
+  "obligation": "partition",
+  "premises": "At sufficiently large full K3 length, assume one nonuniform DAG of size at most s exact everywhere on a middle-third window. Count binary AND and OR and all unary NOT gates once, with free wires, constants and fan-out. Fix two nonconstant quota branches on disjoint nonconstant increasing seed subcubes and a graph interval with both labels satisfying (2). One ignored filling works for every eligible DAG. Retain its original gates and order. Each width uses one integer rank with a separate positive budget s per cut.",
+  "gap": "No missing step for (1) in this scope. This gives a necessary run count for a supplied window circuit. Existence of sufficiently cheap circuits across windows at a common size bound remains open. Excludes constant branches and other applications.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T13:02:10Z",
+      "test": "Try a sparse promised row list with missing transcript codes, both answers at one code and many intervening off-face rows. Try to lose a drop at each join or force an extra gate beyond s. In particular the left or right cube need not fit at the first or last face row. Compare the first yes and last no in transcript order to the possibly different extremizers c and e in weight order, including the no-drop case. Enumerate tiny disjoint quota trees with asymmetric thresholds and examine whether one common positive-cut rank actually pays the sum of all leaf widths on each side. Audit a single ignored count before seeing the circuit, both tight span endpoints, one-sided slack and individual versus simultaneous gate costs, including infinite widths.",
+      "exposure": "This session previously reviewed sim-check-intervals, sim-check-transfer, sim-check-layers, sim-check-masks, sim-check-splice, sim-check-pool, sim-check-runs and sim-check-adaptive. I know the program, sprint, K3 and HC conventions, ignored padding, transcript cuts, the whole-cube drop decoder, Fathi v1 including the width and disjoint ballot arguments, GLOBAL comparisons and related searches and reports. I may have seen leads touching faces. There is substantial exposure to the ingredients. I have not deliberately checked this particular interval, rank loss and common filling implication before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T13:02:45Z",
+      "revision": "47a692262246f2de44a29a96287821710af74dd6",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/Face.lean": "cfd860c55814456dea06a74a7a256676e37ccd33ef799a53e4be0fcd52a40a26",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/Sparse.lean": "48ad8f88a9982ea927882a0fb877333cb4a22919d6019b7539dcfe268c5ae78f",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/face.md": "878b2f34eb7a4494208219c7784058ea116519a70f56ecbfd91d4f24c9bbb74e",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/face.py": "be4e27c57fdfb0000a8d0cde9804881d4454ed10193f2b6b227550f61f5edc64",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/sparse.md": "a5c2a1d4700ba50a2563a723a926241a329b3ac8a098e312aa736706cd414908",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/sparse.py": "e9bee08e04ca5798c52cf6ede5722af1519c72561fa41b56130624def7292afd"
+      }
+    }
+  }
+}
