@@ -1,0 +1,57 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-orbits",
+  "question": "For all sufficiently large v let N=binom(v,2), k=ceil(v/2), and let F be the bit on the N labelled undirected edge bits which tests for a clique of size at least k. Use nonuniform one-output DAGs with binary AND/OR and unary NOT, every gate charged once including input complements, free constants, wires and fan-out, arbitrary sharing, depth and redesign. Fix any schedule of nonnegative integers q with K=2^q=O(N/log₂ N). Given any exact full-cube circuit for F with q NOT gates and B binary gates, there exists another exact full-cube circuit with exactly q+1 NOTs and O(N²+K(B+q+1)) total gates. In some fixed topological order of its NOT gates let T(x) be the integer with their respective input bits as binary digits, first most significant. The circuit can be chosen so that every one of the 2K possible values occurs and replacing the output of any one NOT everywhere by either constant while leaving the rest as wired changes the function, for each choice of constant. Moreover, for every fixed weight t in [ceil(N/3),floor(2N/3)], every single-output circuit on the following inputs with fewer than q+1 NOT gates differs from F on at least 2^floor(N/64) words of weight t. Its inputs are the weight in any encoding and the truth values of all tests [2T(πx)+F(x)≥a] for all vertex permutations π and integer constants a, supplied without charge. The reader has no other data, may depend on t, uses the same gate basis and has unbounded size.",
+  "family": "CHECK",
+  "test": "Independent test of the stated interface and replacement claim. Record prior exposure and an adverse test before receiving any source. Keep the scope at the precise cost and given inputs.",
+  "verifies": "lb-global-orbits",
+  "summary": "Confirm the all-permutations score obstruction and both constant NOT faults",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lower-dec26/lb-global"
+  ],
+  "subjects": [
+    "transcript rank",
+    "vertex permutations",
+    "HALF-CLIQUE"
+  ],
+  "significance": "Confirmed full occupancy and both constant faults for exactly q+1 NOTs at total size O(N²+K(B+q+1)). Each reader with at most q NOTs errs on at least 2^floor(N/64) labelled words on each middle layer, simultaneously over all vertex relabelling columns. No external hardness premise is needed.",
+  "prior": "Markov gives the necessary chain drop bound. Fathi v1 Lemma 7 gives frozen comparisons. The earlier GLOBAL address construction supplies a local comparison. This check also gives an independent graph construction with disjoint ranges. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-orbits/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-orbits/Readout.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-orbits/Encode.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-orbits/graphs.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-orbits/decoder.py"
+  ],
+  "published": "2026-12-26T11:38:51Z",
+  "obligation": "global",
+  "premises": "For all large v, N counts labelled undirected edges and HALF-CLIQUE has threshold ceil(v/2). Given any exact full-cube source with B binary AND/OR and q unary NOT gates including input complements, K=2^q=O(N/log N). Nonuniform DAGs charge every gate once with free constants, wires and fan-out. The same redesign serves every middle weight. The unbounded reader sees only that weight and all constant score thresholds of every vertex permutation of that one transcript.",
+  "gap": "The obstruction concerns this score-only interface after a redesign spending one additional NOT. It gives no exclusion for readers seeing raw edges or for arbitrary alternative source designs. Lean checks the circuit order, comparison, decoder, error injection and constant substitutions under their stated hypotheses. Graph realization and gate accounting are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T11:24:21Z",
+      "test": "Try to reconstruct F for free at fixed weight by comparing different permutations, or eliminate a NOT by forcing one branch. For the obstruction require many disjoint alternating chains of attainable input vectors to the reader, with order simultaneous over every vertex permutation. Seek an invariant monotone graph statistic with enough distinct values at each central weight, allowing both clique answers and exponentially many padded variants. Test the maximal K scale, both endpoints, parities and q=0. Independently price a prefix-rank decoder, require its cuts to stay positive on the full cube and challenge both stuck constants for each individual inversion, including the highest and lowest bits.",
+      "exposure": "I reviewed lb-check, lb-check-native, lb-check-large and lb-check-width in this run. I saw program records, disjoint-OR extraction, HALF-CLIQUE projections and the ordered rank and weight comparison obstructions in the last review. I know the inversion complexity chain bound and the idea of prefix substitution. I have not opened evidence for this assignment since receiving its statement."
+    },
+    "pin": {
+      "at": "2026-12-26T11:24:39Z",
+      "revision": "7a8bca6f263f14e0f60292f762b636d20254eb9e",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/Chain.lean": "aafee000c9461695153f50c202a77b05cb1231d38926e07cf2bc5d7ec7fa18cf",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/Ends.lean": "81120ada40cb27ed87b6fd767ee552e45ec75e2572e96d48f049477246ac588e",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/Votes.lean": "de025bcd0afa5d6154394b12a7b1bf0c8168aed905245655fdafe0eefb249033",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/chain.md": "752570f320029755a19271bd4ce3955b735afb2bbd7489616c8e39a6312734ab",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/chain.py": "8c9b5c2bf921f422482937532f94feee36e43cdbacf02938921a9436c89e7f1d",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/ends.md": "74183dcc132ce69b7054e5217bb4d54b0f6d256da1dadd5bd9a363de93275841",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/ends.py": "890f286d15446f20cd100ac87cac4b46a748285d43f7e92f178542e946387a69",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/result.md": "80c011713e02db91a428e022a4d45e3703c31bed2bdce3ee1228250dcc215525",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/votes.md": "bf430d7a1417a0167d27df85f316cf85095187bad5feb89d77b130de5b2e9aed",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-orbits/votes.py": "15f29701d97a457ec88cda070c8ba3de3a87c2e361f1bb521a3f4148b58809bf",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-global-orbits.json": "4f54d863d4e42e2a5e73b20f9aa339a1ae2ef2b5922d6b25bc67b150ef0ba6e0"
+      }
+    }
+  }
+}
