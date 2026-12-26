@@ -1,0 +1,62 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-slack",
+  "question": "Let N=binom(v,2) independent labelled edges and F be clique of size at least ceil(v/2). Take a sequence P₁,Q₁,...,P_K,Q_K of native laws supported on yes and no inputs respectively. Each pair is a finite mixture with a common index law for both signs. At each index take one bipartite host of side h, maximum degree three, m distinct essential edge flags, and one common map from flags to N edges by constants or positive wires with repetitions. Require F after substitution to equal perfect matching on the entire flag cube. The component laws are images of yes and no flag distributions under that map. Hosts, projections and mixtures may vary freely. For every component in each pair require the yes minus no acceptance probability to be at most N^{-J} for every nonuniform positive binary AND and OR DAG with ≤floor(N^A) gates on the flags, arbitrary depth, sharing and redesign, free inputs, constants, wires and fan-out. On each link Q_i to P_{i+1} require only the same earlier-minus-later inequality for each native edge wire, using the actual intermediate marginals. For a uniform pair index, then its mixture index and its yes word, assume probability at least ρ of having at most h+C log₂ N ones on the active flags. Is there an absolute A₀ such that for every fixed A≥A₀, J≥1, C≥0 and 0<ρ≤1 the length satisfies K=O_{A,J,C,ρ}(N/log₂ N) at all sufficiently large v? No coupling or disjointness is required.",
+  "family": "CHECK",
+  "test": "Independent statement-only review of the logarithmic slack ceiling at sufficiently high test prices, including its positive circuit premise. Freeze exposure and an adverse test before receiving the revision. Keep other regimes separate. Structural nonuniform size only. No cryptanalysis or solver development. Checkpoint within 20 minutes.",
+  "verifies": "lb-native-links",
+  "summary": "Confirm the logarithmic slack ceiling under componentwise matching tests at a fixed polynomial degree",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lower-dec26/lb-synth-ranks",
+    "uses=neg-dec25/neg-band-protocol"
+  ],
+  "subjects": [
+    "native HALF-CLIQUE",
+    "shifted matching weight tests",
+    "alternating laws"
+  ],
+  "significance": "The O(N/log N) ceiling holds for arbitrary fixed logarithmic slack coefficient at one absolute test degree. Neither rare components nor heavy tails erase the aggregate shift. Repeated wires and intervening errors cost only a constant per pair even at J=1.",
+  "prior": "Kardes v1 Lemma 5.1 pays a power growing with the layer count. Artsemyeu Color.exists_coloredBand charges a global upper endpoint. The pinned proof resolves the first unknown flag in each nonempty row before pricing extra threshold tokens. Earlier shifted tails use a different source. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-slack/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-slack/Supports.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-slack/controls.py"
+  ],
+  "published": "2026-12-26T14:16:37Z",
+  "obligation": "native",
+  "premises": "For each forward mixture, common index weights and a common full-cube positive projection of native HALF-CLIQUE to subcubic bipartite matching per component. Every positive binary DAG on active flags through floor(N^A) gates has earlier-minus-later gap at most N^{-J} componentwise, with free wires and sharing. Only actual native wire marginals are required between pairs. Fixed J >= 1, sufficient absolute A, fixed C >= 0 and positive mass rho of yes words with at most h+C log2 N active flags under uniform pair sampling. Uses ordinary polynomial circuit size for bipartite matching.",
+  "gap": "Only logarithmic slack (6)-(8) at the pinned revision. No verdict on low prices, tests only after mixing, sharpness, or other regimes. This bounds the stated source of alternating laws. Lean checks row semantics and separately the state induction, leaving realizations, gate estimates and probability accounting as hand proofs. Prior related exposure disclosed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T14:02:48Z",
+      "test": "Try to keep the no law barely above low-slack matchings in total flag weight while randomizing collisions and Hall defects to hide them from all cheap positive tests. Stress C arbitrarily larger than A, J=1, rare low-slack components and a heavily repeated flag of reversed bias. Single-layer simulations might buy one extra edge per pair, or tests for all slack locations might require an exponent depending on C. Seek a fixed-exponent positive test family forcing logarithmic aggregate gain on active flags, then telescope native marginals directly and charge every error without conditioning on a joint coupling.",
+      "exposure": "Returning CHECK on partition, native, large-block, width, orbit, matching, odd-cut, density, arity, redesign, signed, DAG, area and placement claims. Prior exposure includes native HALF-CLIQUE projections, matching flags, monotone gate and distribution arguments, density and fixed-graph pins. The immediately preceding review concerned equal-side simultaneous matching restrictions and I saw some summaries of signed applications. I do not recall reviewing this low-slack statement or its proof. No new sprint, parent evidence, program state or search opened for this ticket before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T14:03:10Z",
+      "revision": "6bd0adae4a0e566d5e123e3033f4e860345c0b7e",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-links/States.lean": "5841ced72da69593d91eb1d88eeed7ce8506ee52bb3848b9672e5a85c45205c8",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-links/checks.py": "32c027fd719f885c88128c94d53b0462145abf63866ca91ac60a26f076b96c6d",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-links/hall.md": "c6ee8c25af33dae9d4c295f6f724549614762aed20f07ef760f3fb845a6c059e",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-links/layers.md": "b1d2454c3eb88b72b5758049913cc9b55b26968ec6f540ffdc81798c74d1bac8",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-links/limits.md": "482b7ee66c021f744468770190b42ef29df8df68486bded406365ab58d56b438",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-links/menu.md": "9b9d7e7dd325c4c76808c5933a5096933cb59334e43079c7f85314775501deee",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-links/menu.py": "d57c15aa694684f4f00a3f65c8e84cef4a56b408057f87f2b6b82a29a4f690ee",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-links/mixing.md": "f9855760fec3f39453c2b5dee86b1e2cee5406feec77158922f6ceee5cc0d597",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-links/profiles.md": "625c6d3fd3acb6faafe035070c166fc8cb536fb6a9a76658d5df2fbe2c1609c1",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-links/result.md": "b474009e3b7edc9d553e7bc9a92f77fa12510fb53fdde2be9c6de3556af81617",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-links/series.md": "6724690bf1b19bdab4726d8b1660387431689d0c9ff53c645312f0274c6cdb2a",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-links/series.py": "0b3e944299542a6d874db0d43e0ff9dcc88e4d9f0f0bd8ddfb1f0304234f5e36",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-links/slack.md": "c95b64b026585109a6c38d7f62786552cc956abbab5c32cbcb05df0a1a493bce",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-links/transport.py": "a2c05f313abfcfc26a5956b4e65c8136df04e527c62aff49c4cc3306c4584f08",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-links/verification.md": "d02a61dd3e387b6cec1f6b45a2e7942ff13ecea95b8f11c795bad587001e295d",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-links/windows.py": "e051c47232ca448e7f38433a53d28f63c427edf31e67af375ccf2fbd71f62c9c",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-native-links.json": "55c78cf03f993fdc2d46778398b7130ae6b911cb18f358e985f9fd40910535b9"
+      }
+    }
+  }
+}
