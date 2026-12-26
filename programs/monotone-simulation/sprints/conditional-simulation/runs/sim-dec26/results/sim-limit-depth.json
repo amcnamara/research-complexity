@@ -1,0 +1,43 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-limit-depth",
+  "question": "For native HALF-CLIQUE under the same pointwise middle-third law as sim-limit-crossover but allowing positive depth-three guards at every frozen prefix and q=floor(log₂ N), what advantage threshold still forces growing exact positive bands at one polynomial degree?",
+  "family": "LIMIT",
+  "test": "Decide whether the signed threshold Nγ/(log₂ N)^(5/2)→∞ suffices and whether the corresponding bounded scale is attainable with clipped single layers under the separate ordinary-size hypothesis. Test whether the query and sign argument can spend one extra logarithmic factor for depth three without requiring a simultaneous worst-case path for every prefix. Contrast depth-two cfe522e72. Account for all binary costs, mean guard descriptions and one common law. A stronger sufficient condition or an obstruction at depth three would delimit the next transfer. Structural nonuniform size only, no solver development or cryptanalysis. Protect through 18:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Relate native HC laws with depth-three guards and diverging Nγ/(log₂ N)^(5/2) to growing exact positive bands. Match the bounded scale with clipped single layers under ordinary polynomial size and force long restricted reads at that scale. See tickets/sim-limit-depth/result.md for the candidate and independent review targets",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-limit-crossover",
+    "uses=sim-dec26/sim-limit-raw",
+    "uses=sim-dec26/sim-limit-adaptive",
+    "uses=sim-dec26/sim-limit-advantage",
+    "uses=sim-dec26/sim-synth-mixtures",
+    "uses=sim-dec26/sim-limit-shallow",
+    "uses=sim-dec26/sim-limit-padding"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "depth-three guards",
+    "positive bands"
+  ],
+  "significance": "Separates the advantage attainable from single-layer circuits from the rate sufficient for a growing exact negation saving. At the bounded scale a clipped comparison requires a constant probability of reading a linear fraction of the query cap after restriction.",
+  "prior": "Amireddy, Jayasurya and Sarma v1 Thm 4.3, Rossman Lemmas 4.1–4.3, Beiglböck and Siorpaes Thm 1.1, Cohen, Ganor and Raz Thm 13 and Limaye et al. v2 Thm 3 supply context. Extends the depth-two signed result with a restarted transcript and the shifted comparison of sim-synth-mixtures (19)–(21). Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-depth/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-depth/restart.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-depth/Stopped.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-depth/stopped.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-depth/transfer.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-depth/Pool.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-depth/pool.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-depth/construction.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-depth/depth.py"
+  ],
+  "published": "2026-12-26T14:13:58Z",
+  "obligation": "obstruction",
+  "premises": "Native HALF-CLIQUE on N labelled edge inputs at every large order. One finite input-independent law per order with pointwise signed advantage γ throughout the middle third, at most floor(log₂ N) NOTs per draw, polynomial mean binary size and polynomial mean total positive depth-three descriptions over all frozen prefixes. One fixed polynomial degree per implication. Ordinary HC size supplies the single-layer construction. The optional logarithmic layer control uses a separate sparse matching premise.",
+  "gap": "The clipped ceiling is sharp. For unrestricted positive continuations it remains open whether ordinary HC size gives a law beating this scale or attaining it with sublinear typical restricted reads, hence a growing saving. The full probability and circuit arguments await independent review."
+}
