@@ -1,0 +1,38 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-surplus-flexible",
+  "question": "Can a functional pigeonhole witness keep constant-factor agreement with RI for some d growing faster than sqrt(n) after dropping the prescribed single-deletion marginals?",
+  "family": "SURPLUS",
+  "test": "Target the first genuinely larger regime. Compare optimizing only the tight marginal constraints against the centered obstruction at ge-surplus-range. Test the full collision and empty-row refinements or derive an obstruction for the wider class with a reproducible control. Keep the plain case and the unrestricted optimum distinct. Protected through 08:20:58Z or decision. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Match the optimal one-hot pigeonhole witness beyond square-root surplus while preserving all tight marginals",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-surplus-range",
+    "uses=total-dec25/ge-surplus"
+  ],
+  "subjects": [
+    "pigeonhole",
+    "Nullstellensatz",
+    "coefficient mass",
+    "permanents"
+  ],
+  "significance": "Changing only centered orders n+2 and n+3 removes the loss from prescribed single deletions and gives constant-factor functional agreement past square-root surplus. The new range includes d near sqrt(n log n).",
+  "prior": "Potechin and Zhang ICALP 2024 §4 Q1. Tripodo Hexagon 2611.01187v1 Proposition 14 and Lemma 15 give RI and mI. Carlen, Lieb and Loss Theorem 1.1 and Roos 1906.06176v2 Theorem 1.2 give permanent estimates. Priority of the new witness is unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-flexible/flexible.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-flexible/permanents.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-flexible/rational.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-flexible/verification.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-flexible/exact.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-flexible/diagonal.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-flexible/rational.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-flexible/Transport.lean"
+  ],
+  "published": "2026-12-26T05:20:16Z",
+  "obligation": "surplus",
+  "premises": "Complete unary board with m=n+d rows, real equality on all assignments, twin literals and every refinement. For growing d with d² ≤ (3−ε)n log n for fixed positive ε below three, a single rational signed measure on maps preserves every normalized tight marginal. Its reciprocal peak is asymptotically optimal on maps. The lower bound holds with or without functionality.",
+  "gap": "On all Boolean boards the functional upper is within a factor 3/2+o(1) of the lower. The plain upper remains open. The range limit comes from the substitution errors. Finite peaks can worsen. Partial Lean checks only and independent review pending."
+}
