@@ -16,8 +16,8 @@
   "cutoff": "2026-12-26T23:52:18Z",
   "review": "2026-12-27T01:52:18Z",
   "status": "accepting",
-  "as_of": "2026-12-26T23:14:55Z",
-  "catalog_revision": 104,
+  "as_of": "2026-12-26T23:18:10Z",
+  "catalog_revision": 106,
   "tickets": [
     {
       "id": "sim-band-profile",
@@ -1059,8 +1059,7 @@
       "epoch": 2,
       "claimed_at": "2026-12-26T22:40:45Z",
       "expires_at": null,
-      "description": "Can a growing saving in NOT gates be converted to a common order with small run counts on individual layers?",
-      "checkpoint_at": "2026-12-26T23:01:36Z"
+      "description": "Can a growing saving in NOT gates be converted to a common order with small run counts on individual layers?"
     },
     {
       "id": "sim-rank-filtered",
@@ -1119,9 +1118,9 @@
       "state": "active",
       "epoch": 2,
       "claimed_at": "2026-12-26T22:40:44Z",
-      "expires_at": "2026-12-27T00:05:19Z",
+      "expires_at": "2026-12-27T00:16:39Z",
       "description": "Can recomputing degrees after one positive vertex filter lower the number of directional rank levels for HALF-CLIQUE?",
-      "checkpoint_at": "2026-12-26T23:05:19Z"
+      "checkpoint_at": "2026-12-26T23:16:39Z"
     },
     {
       "id": "sim-limit-yes",
@@ -1186,6 +1185,32 @@
       "expires_at": "2026-12-27T00:14:13Z",
       "description": "Can ordinary HALF-CLIQUE size supply a signed circuit that survives random erasures on each family of lifted true inputs?",
       "checkpoint_at": "2026-12-26T23:14:13Z"
+    },
+    {
+      "id": "sim-check-lift",
+      "question": "Use labelled HALF-CLIQUE (HC) of threshold ceiling half the graph order. Work with nonuniform circuits, binary AND and OR, unary NOT including input inversions, each gate charged once, free wires, constants, sharing and fan-out, arbitrary depth. Positive means zero NOTs. A signed entry uses AND and OR on literal rails, genuine rails $(x_i,1-x_i)$ with signs charged. Fix an integer $p\\gt 2$. At all sufficiently large $v$ put $r=\\binom v2$, $V=v^p$, $N=\\binom V2$, $w=\\lfloor N/2\\rfloor$, $g=\\lceil\\sqrt{\\log_2 N}\\rceil$, $d=\\lfloor\\lfloor V/2\\rfloor/(2(r+1)\\lceil\\log_2 V\\rceil)\\rfloor$. Assume a fixed layout on the $N$ edges with $r$ disjoint groups of $2d$ bits, $r$ dummies and $2d$ reserve bits, remaining bits fixed with $w-rd-r$ ones. Throughout the layout HC equals HC on the $r$ indicators of more than $d$ ones in each group. For any old weight $a$ and any nonempty subset $U$ of true old words at that weight, draw $x$ uniformly on $U$ and give each group $i$ an independent uniform set of $d+x_i$ ones. Set just the first $r-a$ dummies high, reserve low, keeping the layout fixed elsewhere. Write $X$ for this lift. Suppose there is a signed entry $B$ of size at most $S$ fixed before this draw, allowed to depend on $U$, rejecting every genuine false graph on the layout at exactly $w+g$. Keep all positives genuine and set negatives to zero independently with probability $\\beta$ on all $N$ coordinates. Suppose mean acceptance is at least $\\delta$, $0\\lt \\delta\\le1$, and $\\beta(d-1)\\ge2(g+\\ln(2r/\\delta))$. Assume $S,\\delta^{-1}$ have common polynomial bounds in $N$. Must some positive circuit of size $S+O(N^2+r^2+1)$ accept at least a $\\delta/16$ fraction of $U$ and reject every false old word of weight at most $a+g$? If the premise holds separately for all such $a,U$, does each interval of at most $g+1$ old weights have a single positive circuit exact there of size $O((r+1)\\lceil16(r+1)/\\delta\\rceil(S+N^2+r^2+1))$? No requirements outside that interval. Take the layout as given. Structural review only. No solver development or cryptanalysis.",
+      "family": "CHECK",
+      "test": "Freeze your prior exposure and independent test before disclosure. Return the verdict with exact scope.",
+      "verifies": "sim-table-laws",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T23:15:50Z",
+      "expires_at": "2026-12-27T00:16:58Z",
+      "description": "Does mean acceptance with independently erased negatives on the specified lifts imply exact positive circuits on every stated weight interval?",
+      "checkpoint_at": "2026-12-26T23:16:58Z"
+    },
+    {
+      "id": "sim-band-correction",
+      "question": "For partition, use your actual filled source and sampled endpoints of (34), in the near-linear sublinear range $2^q=n^{1-o(1)}=o(n)$. Permit fresh polynomial positive comparisons on the endpoint samples, requiring the one-sided guarantees there only. How much decrease can the correction cancel at small program information and sublinear range? Decide whether an obstruction remains or show a paid escape on the hardest law you can justify. Distinguish retaining the order from the unrestricted family condition (37). Structural nonuniform size only. No cryptanalysis or solver work. Bounded probe until 23:42:18 UTC or decisive evidence.",
+      "family": "BAND",
+      "test": "First compare a single swap with a law on many pairs. Keep the classifier, predictor and observable information fixed at their actual stages. Charge all new positive gates and avoid assuming whole-array domination.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T23:16:27Z",
+      "expires_at": "2026-12-27T00:16:27Z",
+      "description": "Can fresh positive predicates on sampled endpoints remove the information cost of retaining the supplied K3 order?",
+      "checkpoint_at": "2026-12-26T23:16:27Z"
     }
   ]
 }
