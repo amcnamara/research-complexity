@@ -1,0 +1,42 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-intervals",
+  "question": "Let n ≥ 1 and let f be a total coordinatewise increasing Boolean function of n bits with f(0ⁿ) = 0. Partition the positive weights 1,…,n into K consecutive nonempty intervals, 1 ≤ K ≤ n. For each interval i a monotone circuit on the same n inputs of size s_i agrees with f on every input whose weight lies in that interval, with no constraint elsewhere. In nonuniform circuits of unrestricted depth with binary AND and OR, unary NOT, free constants, wires and fan-out, counting each gate once including input negations, f has a single exact output on the entire cube with size at most ∑ᵢ s_i + n^{O(1)} and at most ⌈log₂ K⌉ NOTs, with a polynomial independent of the partition.",
+  "family": "CHECK",
+  "test": "Independently decide precisely the statement in the question. Record prior exposure and an adverse test before disclosure. Review the historical claim only.",
+  "verifies": "sim-band-profile",
+  "summary": "Confirm unequal-interval selection with one shared NOT per level and verify the gate count in Lean",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "unequal weight intervals",
+    "shared negations"
+  ],
+  "significance": "Confirms the selector cost for arbitrary boundaries and unconstrained off-band answers. Lean verifies composition, gate counts and the chain bound. No new family-specific simulation follows.",
+  "prior": "Fischer, Frankfurt lectures, 1996 revision, Theorem 4.5 supplies simultaneous inversion. Kardeş v1 Theorem 5.2 already selects bounded-width blocks. The central-bands note uses both masks. This independent check splits adjacent pairs with one shared NOT per depth. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-intervals/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-intervals/Interval.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-intervals/replay.py"
+  ],
+  "published": "2026-12-26T10:35:37Z",
+  "obligation": "partition",
+  "premises": "For every positive length n and ordered partition of weights 1 through n into K intervals, assume a monotone circuit of size s_i on the same inputs correct on each whole interval and an increasing target zero at zero. One exact nonuniform output with binary AND and OR, unary NOT, free wires, constants and fan-out. The shared decoder and thresholds add n(n+1)+5K-4 gates including at most ceil(log2 K) NOTs to the sum of local sizes.",
+  "gap": "Only the historical implication is checked. The NOT lower bound concerns explicit masks or selection with independent data. A saving for a fixed target still needs a partition with sufficiently few intervals and polynomial total witness size at one fixed exponent. No verdict on new BAND results.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T09:55:14Z",
+      "test": "A per-split multiplexer may hide one NOT per node or an extra NOT to reject weight zero. Treat interval outputs as arbitrary adversarial bits off their active band. First test whether one shared NOT per binary digit can recover the descending interval code from nested lower-bound predicates, with unpadded K=3,5 and a positive-weight guard. Check every rank and every bit vector, including weight zero with all circuits high, singleton bands, ragged boundaries and K=1. Prove the shared decoder by rank induction or locate the first collision. Count binary gates and unique NOT vertices on one DAG including threshold generation, then compare against a chain decrease bound for the selectors.",
+      "exposure": "No prior exposure to this assignment, parent proof, verdict or project evidence. I have seen the statement, general repository instructions, goal, scoped skill and workflow. I know the general idea of inversion complexity and Boolean threshold circuits."
+    },
+    "pin": {
+      "at": "2026-12-26T10:00:11Z",
+      "revision": "14590c8342504b7ee1ac2ccf5f7bdab340196f1c",
+      "files": {
+        "programs/monotone-simulation/STRATEGY.md": "fbe112efc8718b510206810051c61bef4892c57bc5de31f73c9f76acd4bb7968"
+      }
+    }
+  }
+}
