@@ -11,7 +11,9 @@ We prove the stronger scheduled implication there with the strictly increasing w
 
 ## An outside matching with a common degree
 
-Put $`h=\lceil v/2\rceil`$, $`u=v-h`$, $`H=\lfloor v/8\rfloor`$, $`s=h-H`$ and $`B=u-H`$. Use a uniform random labelling of the following roles.
+**Correction to the first version at `58a69e9d4`.** The exact weight check caught an extra group of $H$ vertices in the count of available bank slots. Both outside sets must be subtracted from $u$. The core fraction below keeps the intended bank to core ratio. The matching and prefix estimates use this corrected fraction.
+
+Put $`h=\lceil v/2\rceil`$, $`u=v-h`$, $`H=\lfloor v/10\rfloor`$, $`s=h-H`$ and $`B=u-2H`$. Thus $`s+3H+B=v`$. Use a uniform random labelling of the following roles.
 
 * There are $s$ universal padding vertices. In the remaining graph there is a clique $C$ of size $H$, two independent sets $P,Q$ each of size $H$ and a bank of $B$ vertices. There are no edges from $C$ to $P,Q$.
 * Put independent edges of probability $`1/8`$ within the bank. At each vertex of $`C,P,Q`$ take an independent uniform permutation of the bank. Only prefixes will be joined to that vertex.
@@ -67,7 +69,7 @@ It follows that only $C$ can be a residual $H$-clique. Every full $h$-clique wou
 
 ## A fixed matching still supplies high-scoring edges
 
-At each degree $`D_r`$ sort the labelled pairs by decreasing direct gap for each dense score, as in [the ordinary proof](degree.md#which-missing-edges-pay). In the first $`k_0=\lfloor H^2/(64b)\rfloor`$ positions, the expected number of edges of the particular matching for this block is $`H k_0/n\ge H/(8192 b)`$ eventually. A label transposition affects at most two matching edges. The bounded difference argument there, now with increment bound two, gives exponentially small failure of the lower bound $`H/(16384b)`$. Union over all scores and blocks. This leaves more than $bt$ positions per matching order. Because **the whole block uses one matching**, just the edges previously inserted in the block are unavailable. No other edge can conflict at either endpoint.
+At each degree $`D_r`$ sort the labelled pairs by decreasing direct gap for each dense score, as in [the ordinary proof](degree.md#which-missing-edges-pay). In the first $`k_0=\lfloor H^2/(64b)\rfloor`$ positions, the expected number of edges of the particular matching for this block is $`H k_0/n\ge H/(8192 b)`$ eventually since $`n\le64H^2`$ and $`k_0\ge H^2/(128b)`$. A label transposition affects at most two matching edges. The bounded difference argument there, now with increment bound two, gives exponentially small failure of the lower bound $`H/(16384b)`$. Union over all scores and blocks. This leaves more than $bt$ positions per matching order. Because **the whole block uses one matching**, just the edges previously inserted in the block are unavailable. No other edge can conflict at either endpoint.
 
 ## A partner row cannot reveal too much of a core row
 
@@ -114,6 +116,8 @@ At a retained equality take the at most $b$ tests including the selected raw gua
 Advance its endpoints. For each dense sum choose a fresh edge of the matching among the first $`k_0`$ in its full order, then fill to $b$ with other fresh matching edges. Perform all associated advances. The deletion of $e$ now gives a no at the second weight of (15). The two endpoints of $e$ have degrees at least their former degrees, and both endpoints of each chosen matching edge crossed from exactly the same starting degree. The matching gain thus covers the direct loss separately in each sum. The deletion order preserves each chosen sparse value, since its other row can only have grown and no selected pair has both deleted endpoints as centers. This proves simultaneous preservation under the joint aggregation.
 
 Restore the deleted edge. On omissions and overshoots use arbitrary eligible advances. Complete each block by additions as planned. The [retained-pair induction](degree.md#advancing-two-alternating-groups) gives the contradiction, including for fresh wiring on the surviving branch of [the moving-window tree](price.md#the-tie-and-the-selector). The test price is the joint cost of the two input lists in [the price ledger](price.md#the-two-star-inputs) and the chosen aggregation. For an aggregation using the numerical sum, one may supply all its threshold bits at its distinct attained values. Charge for every such bit and all upper cuts of the sparse values. This enumeration alone does not give a polynomial price.
+
+The [finite control](combined.py) also checks why the two exclusions matter. At reduced parameters a rule using only the sparse lists can leave a loss of 249 when even the largest direct gain for the first chosen comparison is 246. This fails the individual payment criterion. It does not check whether the whole score drops. Avoiding high direct gaps as well permits the tested steps.
 
 ## A comparison outside the joint restriction
 
