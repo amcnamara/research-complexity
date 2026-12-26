@@ -1,0 +1,43 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-check-two",
+  "question": "For every n ≥ 3, consider tournaments on n labels with one bit per unordered pair. A column is the indicator of an outgoing star or an oriented directed triangle, optionally intersected with further edge literals of either polarity. Is there a static identity equal to 1 pointwise on every tournament, with no auxiliary variables, degree at most n and distinct columns of coefficient +1 or −1, with support and total absolute coefficient sum both n + T(n)? Here T(n) = 2^n − 2n for 3 ≤ n ≤ 5. For n ≥ 6 put a = ceil(n/2), b = floor(n/2) and T(n) = (2a+1)T(b) + 2a(b−1) + b T(a+1). Is this cost strictly below 2^n − n for every n ≥ 6 and of order 2^((log₂ n)²/2 + O(log n))?",
+  "family": "CHECK",
+  "test": "Test the quoted claim independently and distinguish the upper bound from the exact count on the displayed construction. Record prior exposure to related work. Assess mathematical correctness separately from priority and formal coverage. Structural review only, protected to 08:20:58Z or earlier resolution.",
+  "verifies": "ge-primal",
+  "summary": "Confirm the signed ordering construction, exact support and quasipolynomial cost",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Ordering principle",
+    "Total coefficient size"
+  ],
+  "significance": "At bd69bae5f5b897701484e3b7e60b639450b4a55f the construction improves the Appendix C bound at every order from six onward. Exact second moments through sixteen and a pivot change at twelve distinguish pointwise equality from the exact count. The recurrence has log base two cost L²/2 + (1/2 + log₂(3/2))L + O(1) for L = log₂ n.",
+  "prior": "Potechin and Zhang, ICALP 2024 Definitions 5–9 and 30, Theorem 32 and §4 question 2. Their Appendix C gives exponential cost. Their arXiv:2205.03577v1 §4.2 reports a cheaper real proof at six. Priority unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-two/review.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-two/Block.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-two/residual.py"
+  ],
+  "published": "2026-12-26T04:41:46Z",
+  "obligation": "primal",
+  "premises": "All tournaments on at least three labels with one bit per pair and both edge polarities. A single static integer identity uses stars and refined cycles, prescribed pivots, no auxiliary variables and signed unit entries. Degree n, exact support and absolute mass n + T(n) in the displayed expansion.",
+  "gap": "The count gives an upper bound on the minimum over decompositions and replacement proofs. Polynomial cost and superpolynomial lower bounds remain open. Lean checks the evaluation identities. The general support and growth arguments are handwritten.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T04:32:05Z",
+      "test": "The count may track syntactic products rather than distinct nonzero subcubes, or mixed block orientations may break pointwise equality after lifting. Independently normalize columns by directed edge sets and compute the exact uniform mean square residual via pairwise cube intersections for the first even and odd splits and a nested split. Check collisions, contradictory literals, degree, literal polarity, and loss of the original star or triangle. Prove or break the general composition under arbitrary cross edges. Separately test the strict bound by parity and bracket the shifted half-size recursion to check the leading log-squared coefficient.",
+      "exposure": "I previously reviewed the historical ge-check tournament dual baseline in this run and saw the sprint assignments, the historical ordering note, the published Potechin–Zhang model, exponential upper bound and reported small LP values. I have not seen the new recursive construction, proof, code or verdict. I know its cost formula from this ticket."
+    },
+    "pin": {
+      "at": "2026-12-26T04:35:09Z",
+      "revision": "bd69bae5f5b897701484e3b7e60b639450b4a55f",
+      "files": {
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal/proof.md": "2ba4e6c4307d26b4046a00416e726d029b9e78f2515289eb3a9540c42b74c1e0",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal/verify.py": "20868823505654ec13abc924848e40afefeb5b24712d6b006d676df6133cbe20"
+      }
+    }
+  }
+}
