@@ -1,0 +1,59 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-check-cells",
+  "question": "Consider exact nonuniform DAGs for a single increasing bit $f$ on the full Boolean cube of any dimension. Each binary AND, OR or unary NOT costs one, including every complemented input. Inputs, constants, wires and fan-out are free. Allow arbitrary depth, sharing and redesign. Positive circuits use AND and OR only. For any supplied size-$s$ circuit with exactly one NOT fed by $G$, let $A,B$ be its positive outputs when the output of this NOT is fixed everywhere to zero and one respectively, and $S=\\{A=0,B=1\\}$. Compare two universal bounds over all such sources. (I) One polynomial in $s+1$ bounds the positive size of $f$. (II) One polynomial in $s+1$ bounds $a,b,V,K,L$ simultaneously in the following description. Choose positive masks $P_i,Q_j$ with $1\\le i\\le a$, $1\\le j\\le b$ and $a,b\\ge1$, of total joint binary size $V$. Each true word in $S$ passes some $P_i$ and each false word in $S$ fails some $Q_j$. For each pair $i,j$ choose a nonnegative integer weighted threshold $T_{ij}$ on raw bits of total weight at most $L$, accepting ties. In $S\\cap\\{P_i=1,Q_j=0\\}$ each word with $G=1,T_{ij}=0$ must contain a listed support $z$ with $G(z)=1$, and each word with $G=0,T_{ij}=1$ must be contained in a listed support $w$ with $G(w)=0$. Allow two lists with at most $K$ entries combined per cell. Choices may depend on the entire supplied circuit. Count all positive gates for the masks once jointly. No construction algorithm is required. Are (I) and (II) equivalent? Does the answer change when real weights of either sign with no bound are allowed, when all lists must be empty, or when both variations are imposed? Neither assertion is assumed.",
+  "family": "CHECK",
+  "test": "Saving. Verify only these universal comparisons and variants. Freeze prior exposure and an independent falsification test before disclosure. Record proof scope, formal coverage and decision consequences separately. Structural only. No cryptanalysis or solver development. Preserve to verdict or decisive handback.",
+  "verifies": "sn-cells",
+  "summary": "For increasing outputs, polynomial deletion of one NOT is equivalent to polynomial threshold cell descriptions, including signed real tests and empty lists",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sn-dec26/sn-guard-prior",
+    "uses=sn-dec26/sn-majority"
+  ],
+  "subjects": [
+    "positive masks",
+    "single negation"
+  ],
+  "significance": "A universal polynomial construction of these cells would already settle last-NOT deletion. The independent proof uses nine raw positions per input and bounds the total number of guessed cases across all cells.",
+  "prior": "The mask construction in sn-majority (13), its local correction (17) and sn-guard-prior (3) supply the earlier identities. Beimel and Weinreb, Theorem 2.5, compute monotone weighted thresholds. Sung and Tanaka, Theorem 5, address two outputs at logarithmic allowance. Background exposure declared. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-cells/review.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-cells/independent.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-cells/Grid.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-cells/Scores.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-cells/Transfer.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-cells/test_cells.py"
+  ],
+  "published": "2026-12-26T23:52:01Z",
+  "obligation": "saving",
+  "premises": "Exact nonuniform DAGs for one increasing output on the full cube, exactly one NOT, binary AND/OR and unary NOT charged, free wires, inputs, constants and fan-out. One polynomial in $s+1$ covers every source. Joint positive masks cover the two sides of the cofactor disagreement set. Raw tests accept ties with bounded nonnegative integer weights or unrestricted signed reals, and guard-valid containment lists are bounded per cell or empty. Apply the bound after shared positive expansion.",
+  "gap": "The universal bound itself remains open. A certificate on an individual source need not extend to its expansion. No verdict on other signal prices, preprocessing or additional NOT gates. Lean checks components, with the common choice, DAG realization and polynomial bounds proved by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T23:12:13Z",
+      "test": "Try to falsify local-to-global positive separation by putting a true low-guard word strictly below threshold and an incomparable false high-guard word at a tie. Test positive masks that overlap and leak outside the partial interval, both kinds of list exceptions, empty cells and lists, and listed words outside the cell. For a cell without exceptions, vary a single coordinate between the true and false words and look for a positive witness from forced exits from the interval. Separate nonnegative small weights from arbitrarily close signed real scores, including zero and negative coordinates. Check whether any required precision, fan-out or number of unused raw inputs can escape the polynomial in source size. For the converse try constant masks and an everywhere irrelevant NOT.",
+      "exposure": "This session reviewed sn-check-pairs, sn-check-adjacent, sn-check-signed, sn-check-three and sn-check-one-pair. I have seen the sprint and program background including the cofactor interval and positive agreement criterion, earlier guard and threshold constructions, gate and cone counts, and high-cofactor support arguments. I replayed the unrelated cells.py in the three-block review. Search and run summaries exposed nearby ticket titles. I know threshold arithmetic and basic monotone circuit restrictions. I have not read this assignment’s proof. This review is background-exposed."
+    },
+    "pin": {
+      "at": "2026-12-26T23:19:35Z",
+      "revision": "f790b3669636793439510e1fcb79a71b67c9a7f4",
+      "files": {
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cells/Box.lean": "ac7a3d4b803fa8c4973cfe6b41e7e24149b9b58368e4c72dc90d7328363b0126",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cells/Credit.lean": "49109a33c8329b6f06516cacd832d3dbd69b2a26a27a6c5f92b29cdbc59fa7db",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cells/Normalize.lean": "f873ab394022b09d167c98eec11570a18cb86cb13186f11c76a45cbfc60bdb76",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cells/Pull.lean": "5c1bbf3403d5d3cfda923e485ae370ede650cecbcd6d28c3f159020f7c55c127",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cells/normalize.md": "ea48a42b170acbe3e90f0c547094d09d66c81c2180bbcd5675b1c05ae8082223",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cells/normalize.py": "3af66b03598eab463dde1c5d87f03966f4381d929e6fc925eb075a1381c0ec26",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cells/pairs.md": "603690afa93943c86fd30e6e15abacee4adedecc4c881d8e6001989cf97afd4a",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cells/pairs.py": "ca257686da884eaa92e7bd60d3e916610139718a92597cac2e12634a24fd12dc",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cells/price-statement.md": "99ce423eeea92b0bffe05ea0d9238ec103b2bcdb0e2ee172bfef2b58e3d690a2",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cells/price.md": "5f45feb69557c9da8badc049eea974a2072b02a216955c08e7a0ffdda2516c85",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cells/proof.md": "a405031f4fb29d84b9e4c5de553c2402e669b29c35ce5c1fb4a6121941caa339",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cells/statement.md": "d3bba9e6bcb3c77980d10c0a4ae7a30abab773c238f89714b1e69d4fe19dca62"
+      }
+    }
+  }
+}
