@@ -1,0 +1,41 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-check",
+  "question": "On n ≥ 1 labels take tournaments. Violations are stars with all outgoing edges and each orientation of a directed triangle. Allow every subcube obtained by adding edge literals to a violation, including the bare violation. For real weights y on tournaments whose sum on each such subcube lies in [−1,1], the maximum of the total weight under nonnegativity is M = n + 2 binom(n,3). For signed weights the total is at most M + ∑_x (v(x)−1) max(0,−y_x), where v(x) counts violations. Are both statements valid for every n?",
+  "family": "CHECK",
+  "test": "Reconstruct independently or return a counterexample, separating the general argument from finite tests and external premises. Review the approved historical statement only. Protect until 08:20:58Z unless decided earlier.",
+  "verifies": "ge-order",
+  "summary": "Confirm the tournament nonnegative optimum and signed bound for every positive order",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Ordering principle",
+    "Signed dual"
+  ],
+  "significance": "The independent proof adds a dominating triangle refinement to the bare comparison and excludes charged equality. Exact replay covers one through five labels. No external theorem, LP values or formalization are assumed.",
+  "prior": "Pinned ordering.md at 0973310e48aeda02d2b3d6c5df159930118f523f. Potechin and Zhang, ICALP 2024 Definition 30 and arXiv:2205.03577v1 sections 2 and 4 supply the model. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check/review.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check/check.py"
+  ],
+  "published": "2026-12-26T04:29:03Z",
+  "obligation": "order",
+  "premises": "For every positive number of labels, use one real weight vector on tournaments and absolute sum at most one on every outgoing star, directed triangle and edge-literal refinement. Measure the total weight. One private unit point per violation attains the nonnegative optimum.",
+  "gap": "The historical comparison is necessary. Signed improvement requires weighted negative overlap at least twice the gain and feasibility on every refinement. No verdict on later ge-order constructions or the signed optimum.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T04:22:30Z",
+      "test": "A violation might be forced to overlap another, preventing simultaneous saturation, or a source-free tournament might escape the cover. Enumerate incidence patterns for n=1 through 5, checking for the zero row and all unit rows, including the empty star and both directed triangle orientations. Prove or break extension of the unit rows by adding a sink. For signed weights subtract the claimed negative correction from total weight and compare pointwise against summed bare constraints at both signs, testing high multiplicity and possible equality with negative mass.",
+      "exposure": "No prior exposure to the parent evidence, test or verdict. I have seen the statement, startup instructions and general background on tournaments and set covers."
+    },
+    "pin": {
+      "at": "2026-12-26T04:22:42Z",
+      "revision": "0973310e48aeda02d2b3d6c5df159930118f523f",
+      "files": {
+        "metrics/2026-12-25-total-search/ordering.md": "a6098e4c5ce06686e0342adc4de0bbd67d69427ba43d0a8291d662e793ea01fc"
+      }
+    }
+  }
+}
