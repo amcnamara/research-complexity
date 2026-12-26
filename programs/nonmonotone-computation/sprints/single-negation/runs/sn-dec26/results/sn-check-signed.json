@@ -1,0 +1,51 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-check-signed",
+  "question": "For all sufficiently large integers $N$ put $d=\\lfloor(\\log_2 N)^7\\rfloor$ and let $f_N=(\\bigvee_{i=1}^d (u_i\\land v_i))\\land\\bigwedge_{j=1}^{N-2d}z_j$ on the full raw cube $x=(u,v,z)$. All circuits are nonuniform Boolean DAGs with free inputs, constants, fan-out and wires, unlimited depth, and one charge per binary AND, binary OR and unary NOT including input complements. Allow unrestricted redesign. A signed list has one common helper $h(x)$ with at most two output bits computed by a DAG with at most $r$ NOTs in total. A column is $W_i(x)A_i(y)$, where each factor is a conjunction of literals of either sign, possibly empty. Take $F_y(x)=\\sum_i c_iW_i(x)A_i(y)$ with real coefficients. Remove contradictions, repetitions and zero coefficients and merge identical columns on the independent variables $x,y$. Charge support $T$ and absolute mass $M=\\sum_i|c_i|$ separately. Require $|F_{h(x)}(x)-1|\\le1/3$ on every true word. Require $W_i$ alone to imply $f_N=1$ for every term. In a second version replace this last condition by $F_y(x)=0$ for every false word and every $y$. In both versions, is there for $r=1$ a polynomial-size helper circuit and a list with both costs polynomial in $N$, whereas for $r=0$ each cost exceeds every fixed power of $N$ eventually, even with unbounded helper gate count? Are the exact minimum decision circuit sizes for $f_N$ with zero and at most one NOT both $N-1$? The decision and the signed representation are optimized separately.",
+  "family": "CHECK",
+  "test": "After freeze audit the two soundness conventions separately at the specified pin. Distinguish support, absolute mass, decision size, helper cost and formal coverage. State any exposure. Structural comparison only, no cryptanalysis or solver development. Protect until decisive handback or the closeout review.",
+  "verifies": "sn-signed",
+  "summary": "With two helper bits, removing one NOT makes both signed costs superpolynomial for the padded pair example while decision size stays linear",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "signed subcube representations",
+    "two shared helper bits"
+  ],
+  "significance": "With one NOT, a common helper of size $O(d^2)$ and one list attain $T,M=N^{o(1)}$. With zero NOTs, both prices are at least $2^{\\Omega((\\log N)^{7/6})}$ eventually even with unbounded gate count. The exact decision minimum is $N-1$ at either budget.",
+  "prior": "Earlier pair projection in lower-dec26/lb-share covers exact unassisted costs. Liu v1 Lemmas 3.1 and 3.2 transfer raw width estimates. Špalek Definition 3 uses square nodes for OR. Tree descent overlaps the parent. Prior background exposure disclosed. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-signed/review.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-signed/independent.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-signed/Blocks.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-signed/Cost.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-signed/audit.py"
+  ],
+  "published": "2026-12-26T17:48:24Z",
+  "obligation": "reuse",
+  "premises": "OR of $d=\\lfloor(\\log_2 N)^7\\rfloor$ disjoint AND pairs conjoined with every padding input. One common helper of at most two bits on the full cube. Binary AND, binary OR and unary NOT each cost one, with free inputs, constants and reuse. Real signed literal columns merged on independent raw and helper coordinates. Pointwise error at most $1/3$ on true inputs. Either each raw part certifies truth or each false input gives sum zero at every label. Decision optimized separately.",
+  "gap": "The two-bit limit applies to the signed list. A cheap positive decision need not admit either cheap representation at that limit. A decision lower bound would require a separate extraction that works under arbitrary redesign. Only the assigned example is confirmed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T17:20:50Z",
+      "test": "Try to defeat the lower bound with two increasing, asymmetric advice bits choosing different polynomials for sparse, medium and dense numbers of intersecting pairs. Test a chain of geometrically separated intersection counts with all padding true. Two increasing bits can change twice, but averaging over fixed counts need not preserve that choice. Seek a restriction or a distribution controlling both endpoints and arbitrary signed errors on other helper values. Test whether large-width columns can hide under cancellation or split mass, treating support and mass separately, and whether zero for all helper values on false words actually suffices. For one NOT try four geometric ranges using a shared middle threshold and approximate each range by a vanishing low-degree polynomial. Charge the literal expansion and absolute coefficients, including constant and zero cases. Independently count essential inputs and fan-in for both decision minima.",
+      "exposure": "Same session as sn-check-pairs and sn-check-adjacent. I saw the sprint and program background, fixed-loss synopsis, the shared-wire transfer, pair identification, the adjacent-budget prefix, conflicting and missing pair tests, a supervisor excess calculation, and nearby search results during those reviews. I know the general use of monotone histories, padding, cone counting, signed sums, and polynomial approximation. The sprint question informed my background. I have not inspected the target proof for this assignment. Treat this as background-exposed."
+    },
+    "pin": {
+      "at": "2026-12-26T17:23:43Z",
+      "revision": "e6be46b5c75db6e6a4f58abe0303144f2424d7b3",
+      "files": {
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-signed/Descent.lean": "e9b0b383b41ac30e082b2f776f21a63ad43e51338d04b42b7cd5e1c6146a92fa",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-signed/Tail.lean": "83a8a49ae86fe76626df5980fe035b56f5ad00a6b5f03597083bee466d1bf2dd",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-signed/checks.md": "529facc8a6315013f3202128e79f2d41cd238f8c4e0d218ccae11d647d9a53ac",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-signed/error.md": "2a39231bd2717352c02de7b7a75b7ac7bb9e02f7292aaf688974f438cd751765",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-signed/exact.md": "b4bce403e2172169d6e3125fab8927ebb7aaf52e133bf424bddd5f0aa11ea9ee",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-signed/pairs.py": "7423f2587008faba79b7349daaeee686765fc3b0a0de7b96bd5bb05a20de0512",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-signed/uniform.py": "f56170fa04bba1298756c571797746bbc241cb54e4f17657bce576f97d9f9c4f",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/results/sn-signed.json": "02893dc35a8ca028770e30b30ae4953c1c51e7b571bd9d13ab9e854a6be65037"
+      }
+    }
+  }
+}
