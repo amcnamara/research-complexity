@@ -35,8 +35,13 @@ def pivotal():
             assert {mask(e) for e in graph if max(e) < m} == {
                 e for e in labels(m) if inside(e, word)}
             assert all(sum(a in e for e in graph) <= k-2 for a in other)
+            reserve = extras[weight - len(clique)]
+            assert reserve not in graph
+            assert all(sum(a in e for e in graph | {reserve}) <= k-2 for a in other)
             for e in clique:
                 assert len(graph - {e}) == weight-1 and not clique <= graph - {e}
+                same_weight = (graph - {e}) | {reserve}
+                assert len(same_weight) == weight and not clique <= same_weight
                 tests += 1
     return tests
 
@@ -76,7 +81,7 @@ def offsets():
     for v in range(128, 10_001):
         k, n, m = (v+1)//2, comb(v, 2), v//3
         assert 3*comb(k, 2) <= n
-        assert 3*(comb(k, 2) + (v-k)*(k-2) - m*m//4) >= 2*n
+        assert 3*(comb(k, 2) + (v-k)*(k-2) - m*m//4) > 2*n
         for h in [2*v, 4*v, 12*v, 2*n+2]:
             limit = 37*v + 3*h
             for parity in (0, 1):
@@ -110,7 +115,7 @@ def widths():
 
 
 if __name__ == "__main__":
-    print("pivotal deletions", pivotal())
+    print("pivotal deletions and exchanges", pivotal())
     print("selector/site combinations", switched())
     print("offset bounds", offsets())
     print("doubled interval weights", widths())

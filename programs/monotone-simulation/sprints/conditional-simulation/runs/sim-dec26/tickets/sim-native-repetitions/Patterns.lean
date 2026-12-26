@@ -25,6 +25,19 @@ theorem pivotal {E P : Type*} (allowed : (P → Prop) → Prop)
   rintro rfl
   exact none ⟨p, q, hp, hq, hl⟩
 
+/-- Keeping the old weight fixed by adding an unused filler link f
+does not invalidate any witness that survived deletion of e. -/
+theorem exchange {E P : Type*} (allowed : (P → Prop) → Prop)
+    (label : P → P → E → Prop) (x : E → Prop) (e f : E)
+    (kill : ¬ ∃ w : P → Prop, allowed w ∧
+      ∀ p q i, w p → w q → label p q i → (x i ∧ i ≠ e) ∨ i = f)
+    (w : P → Prop) (hw : allowed w)
+    (hx : ∀ p q i, w p → w q → label p q i → x i) :
+    ∃ p q, w p ∧ w q ∧ label p q e := by
+  refine pivotal allowed label x e ?_ w hw hx
+  rintro ⟨z, hz, ok⟩
+  exact kill ⟨z, hz, fun p q i hp hq hl => Or.inl (ok p q i hp hq hl)⟩
+
 /-- With two links and joint coverage on a quarter of the tests, at
 least one link fires in at least an eighth of all tests. -/
 theorem frequent {X : Type*} [Fintype X] [DecidableEq X] (both first second : Finset X)
@@ -122,6 +135,7 @@ theorem local_bound [DecidableEq A] (D : Finset A) (c : ℕ)
   exact le_of_eq (by ring)
 
 #print axioms pivotal
+#print axioms exchange
 #print axioms frequent
 #print axioms exponential_bound
 #print axioms mean_bound

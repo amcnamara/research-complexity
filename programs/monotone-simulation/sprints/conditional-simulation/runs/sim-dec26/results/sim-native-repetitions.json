@@ -1,0 +1,37 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-native-repetitions",
+  "question": "In the native signed-band projection with source width 2d−1 for d consecutive old central weights, do two positive occurrences of each input permit linear enlargement for every graph of eligible density tending to one, or does the distributed obstruction still force superlinear vertex count?",
+  "family": "NATIVE",
+  "test": "The one-use lower test at 44bed9ec no longer forces link closure when a physical clique can use different copies. Test first the explicit distributed family there with all multiplicities exactly two. Count consistent choices of a supporting clique after pivotal deletions, include the fixed weight offset, and compare the bipartite case. Give an embedding at a common degree or a necessary condition that withstands arbitrary choices of the copies for each old input. Keep the signed-band premise explicit. Distinguish this rule from general preprocessing and arbitrary redesign. Structural nonuniform circuit size only, no solvers or cryptanalysis. Protect to 15:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Show that two positive copies retain the distributed obstruction for native HALF-CLIQUE",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-native-promises"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "projections"
+  ],
+  "significance": "The distributed support still forces worst-case order v sqrt(log v/loglog v) with two raw copies, even when the clique can choose links differently on each input. A linear-size example needs exponentially many vectors of supporting links. With subquadratic total data sites every vertex cover needs v-o(v) sites.",
+  "prior": "Extends sim-native-promises at 44bed9ec from one-use incidence to simultaneous repeated links. Compare Kardeş v1 Lemma 4.1 for compatibility, Garg and Radhakrishnan v1 Definition 1 for membership probes, Fountoulakis, Kühn and Osthus v1 Section 2 for missing adjacencies, and Barak, Raghavendra and Steurer v1 Lemma 5.2 for conditioning. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-repetitions/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-repetitions/patterns.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-repetitions/Patterns.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-repetitions/patterns.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-repetitions/switch.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-repetitions/Switch.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-repetitions/switch.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-repetitions/cover.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-repetitions/Energy.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-repetitions/cover.py"
+  ],
+  "published": "2026-12-26T11:41:31Z",
+  "obligation": "native",
+  "premises": "Native HALF-CLIQUE with n=binom(v,2), k=ceil(v/2), labelled pairs and zero off triangular lengths. Nonuniform binary AND/OR and unary NOT including literal negations. At most two raw links per old bit and arbitrary constants elsewhere. The obstruction already uses a single old central layer. The upper uses exactly two links, assumes ordinary n^A and additionally one N^B signed DAG per large chosen V with O(V^2/log^2 V) negative support correct throughout D growing central weights. With d=floor((D+1)/2), M=ceil(n/d) and q=ceil(log2 M), size <= M N^B + 2n^2 + 4(2^q-1) + q + 2M + 1 and at most q NOTs.",
+  "gap": "The projection obstruction does not exclude general preprocessing or arbitrary circuit redesign. Ordinary small size has no demonstrated implication to the joint signed support and growing band promise. The conditional degree comparison is unchanged. Asymptotic estimates and the full embedding are hand arguments pending independent review. A next test is a layer of disjoint AND/OR comparators preserving the doubled weight."
+}
