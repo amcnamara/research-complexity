@@ -1,0 +1,51 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-bundles",
+  "question": "For every fixed integer a≥1 do there exist an integer l≥2 and a real η>0 depending only on a with the following property? Let G be any finite simple bipartite graph of maximum degree three, m≥1 an integer. Some edges are marked and partitioned into m groups. Each group consists of l pairwise disjoint bundles of marked edges, each of size between one and a. Disjointness of bundles refers to edges only and includes distinct groups. Remaining edges are unmarked. Suppose every perfect matching meets every group in at least one marked edge, and for each simultaneous choice of one bundle per group there exists a perfect matching using no marked edges outside the chosen bundles. Then there exist at least ηm distinct groups with simultaneous pairwise vertex-disjoint simple paths in G, one per such group, each joining an endpoint of an edge of one bundle to an endpoint of an edge of a different bundle of that same group. Paths of length zero are allowed. There is no algorithmic or path length requirement.",
+  "family": "CHECK",
+  "test": "Independent statement-only review of the simultaneous paths assertion for all fixed caps. Freeze exposure and a first adverse test before disclosure. Keep any implications for particular graph families separate. Structural only. No cryptanalysis or solver development. Checkpoint within 20 minutes.",
+  "verifies": "lb-copy-repeated",
+  "summary": "Confirm simultaneous local paths between different bundles for each fixed multiplicity cap",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lower-dec26/lb-copy-area"
+  ],
+  "subjects": [
+    "bipartite perfect matching",
+    "vertex-disjoint paths",
+    "bounded repetitions"
+  ],
+  "significance": "The two extreme witnesses can force an interleaving bottleneck without mixed choices. With all choices available, counting low-use mixed matchings and controlling the kernel give disjoint paths for a linear number of distinct groups at every fixed cap.",
+  "prior": "Multiclass counting is related to Charikar and Pabbaraju v2 Theorem 7 and the bounded lift to Tutte flow equivalence. The earlier injective matching face treats single uses. The independent check uses disjoint random pairings, regular bipartite multigraphs and a finite-group Hall assignment. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-bundles/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-bundles/Components.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-bundles/controls.py"
+  ],
+  "published": "2026-12-26T14:33:19Z",
+  "obligation": "copies",
+  "premises": "Every fixed cap a admits constants l >= 2 and eta > 0 before graph size and group count. In a finite simple subcubic bipartite graph, nonempty marked bundles of size at most a are globally edge-disjoint. Every perfect matching meets every group and each simultaneous choice has a witness using only selected bundles among marked edges. Then at least eta m distinct groups have simultaneous vertex-disjoint simple paths between endpoints of different bundles in each group. A single vertex is allowed.",
+  "gap": "Only the local path assertion in bounded.md at the pin. No claim on fixed anchors, lengths, growing caps, or particular graph families. Lean verifies the finite-group component assignment given locality and kernel support bounds. The graph reductions, counting and numerical constants remain hand arguments. Prior related exposure disclosed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T14:17:58Z",
+      "test": "Try to force many groups through one bottleneck or one long alternating cycle in the symmetric difference of two independently chosen witnesses. Interleave the two endpoints for each group around that cycle so every useful same-group arc overlaps, while distributing redundant marked edges of a bundle over different cycles. Test whether all mixed choices really defeat this obstruction. Charge distinct groups rather than occurrences, allow unused bundle edges and shared endpoints, and check small m and the order of choosing l and eta against arbitrary graph size.",
+      "exposure": "Returning CHECK for partition, native, large-block, width, orbit, matching, odd-cut, density, arity, redesign, signed, DAG, area, placement and slack claims. Prior matching experience includes minimum-face contraction, disjoint models under injective pins, the repeated-variable control disclosure, bounded traffic routing, and shifted matching tests. I know that multiple physical witnesses can break a direct minimum-face step. I do not recall seeing a proof of this bundled path assertion. No new state, proof or broader search opened for this assignment before freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T14:21:54Z",
+      "revision": "4e3b175ca9bd794f9f4a49f1002688edbad9650e",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/Deficit.lean": "353e87b3b18bece91a568121636f75381e201a2fc449702ce75510db9d8d0400",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/assembly.md": "80d78ece1861703369de9b00559e11f602473bb3c521f3c8419d5c4ef9f4db8b",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/bounded.md": "2eeb176b7811b43a022057ac18619e478e6b02230254ffb396bf17bf5f55af9e",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/clean.md": "f45f738ea00d89f466ccd105dcd2a8fb64aefdb376094a36982a7c1ba97efb24",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/rank.md": "8d6837ac57ad17e9313b2043f34d10147ac72a6d0c859ed32f1e42f811d4a633",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/switches.md": "901cf2251ca796f48216f2ad4f9bdbe90af7534ac2b40007129a4b5a50f8b85c",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-repeated/thinning.md": "5905c38e331ced13050c70266f9e395adfa001680de93e26f83a7fc9565b4dce"
+      }
+    }
+  }
+}
