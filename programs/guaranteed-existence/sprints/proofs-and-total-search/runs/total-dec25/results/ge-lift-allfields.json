@@ -1,0 +1,41 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-lift-allfields",
+  "question": "Can one unrestricted binary communication relation have polynomial labelled partitions uniformly over every field at every size, logarithmic PPA and SoML costs, and still superlogarithmic PPAD cost? What obstruction survives eliminating the size-dependent exceptional characteristic?",
+  "family": "LIFT",
+  "test": "Compare 018a6d196 and Li–Pires–Robere Thm 39 at the same label and input costs. Test whether a small labelled integer representation with binary weights can still force many signed unit rectangles or expensive endpoints. For the old prime obstruction check polynomial correction of a lifted sum y via 2y−y² modulo the square before relying on a bounded prime power. Distinguish rank-one terms from unit rectangles and arbitrary local postprocessing from a new label. A separation with a quantified cost or a conversion/barrier for an entire defined strategy is useful. No overlap with UNARY's proof-only claim. Structural only, no cryptanalysis or solver development. Protected to 09:25:58Z or decisive resolution. Follow RESEARCHER.md math checks.",
+  "verifies": null,
+  "summary": "Separate directed communication from uniformly small field partitions with logarithmic parity and acyclic costs",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-lift-acyclic",
+    "uses=total-dec25/ge-synth-intersection",
+    "uses=total-dec25/ge-unary-diagonal"
+  ],
+  "subjects": [
+    "communication",
+    "nullstellensatz",
+    "total-search"
+  ],
+  "significance": "Logarithmic PPA and SoML communication coexist with PPAD cost Θ((L log L)^(1/3)) even with a single polynomial integer list valid over all fields simultaneously. Signed unit count and minimum real total magnitude have logarithms m+O(log L). Cheap signed scalar witnesses and prime-field partitions would preclude this magnitude gap for bounded prime exponents.",
+  "prior": "GKRS Remark 9 and Definitions 13–17 give the communication model. Li–Pires–Robere Theorem 39 gives a decision-tree separation. UNARY core 604a353e6 already uses fractional count chains and conditional matching. The present comparison adds a spectral estimate for arbitrary labelled factors and graph costs on a full binary product. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-allfields/handoff.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-allfields/balances.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-allfields/moments.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-allfields/rectangles.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-allfields/protocols.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-allfields/correction.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-allfields/Layers.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-allfields/Signs.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-allfields/counts.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-allfields/controls.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-allfields/wires.py"
+  ],
+  "published": "2026-12-26T06:49:42Z",
+  "obligation": "lift",
+  "premises": "Exact GKRS protocols on a full binary product of two-entry Index tables. Disjoint parity groups of k=40r reads per bit, N=2^r, m=Nr, L=Θ(N³r²). Any failed matching gate, injection gate or pyramid test is legal. A single polynomial list with polynomial-bit integer weights sums to one. Every labelled real rank-one sum has total maximum-entry magnitude at least 2^m/(48N^6).",
+  "gap": "Candidate hand proof pending review of shared flag moments, Walsh truncation on entire labelled supports and endpoint composition. Lean covers the count recurrence, residual and binary character estimate with the stated premises. No general conversion of signed unit lists to PPAD, ordinary hardness or independent verdict on the proof-only separation."
+}
