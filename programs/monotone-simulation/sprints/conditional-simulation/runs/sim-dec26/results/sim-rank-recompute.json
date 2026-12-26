@@ -1,0 +1,46 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-rank-recompute",
+  "question": "For reuse, allow a positive preprocessing step before each pair test in the returned filtered-degree model. Each test may choose one uniform filter (15) on the original labelled graph and then recompute the original pair observations on its output, with the same certificate budget and one common polynomial pool. Does linear directional rank still follow for bounded certificates on native HALF-CLIQUE? Give a barrier covering the operation or a charged construction or exact failure of the proposed extension. Separate promise-set results from whole-cube cuts, arbitrary guards and the conditional negation budget. Structural nonuniform size only. No solver work or cryptanalysis. Bounded probe through 19:42:18 UTC or decisive evidence.",
+  "family": "RANK",
+  "test": "Use (16) and its failure outside the promise as controls. Check preservation of surviving neighbors at both observations, the order of the labelling choices, and binary positive gate cost. Use an exact reopening condition if the richer general statement remains open.",
+  "verifies": null,
+  "summary": "Recomputing pair observations after uniform vertex filtering still forces linear directional rank on HALF-CLIQUE with bounded certificates from a polynomial pool.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-rank-filtered",
+    "uses=sim-dec26/sim-rank-induced"
+  ],
+  "subjects": [
+    "common rank",
+    "directional covers",
+    "vertex filtering",
+    "common neighbors"
+  ],
+  "significance": "Repeated uniform vertex filtering still forces linear rank for bounded certificates. Replacing the vertex decision with an edge decision changes the result on the entire witness family.",
+  "prior": "Batagelj and Zaveršnik, Theorem 2.1 on generalized cores. Sarıyüce et al., Definitions 1–2 on clique support. Beimel and Weinreb, Theorem 3.1 on monotone thresholds. Kardeş, Theorem 5.2 on fixed savings. The proof compares incomparable graphs before adaptive choices. Independent review and priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-recompute/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-recompute/graphs.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-recompute/profiles.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-recompute/bound.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-recompute/price.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-recompute/edges.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-recompute/checks.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-recompute/Survival.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-recompute/Orders.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-recompute/Capacity.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-recompute/verify.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-recompute/fixture.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-recompute/observations.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-recompute/replay.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-recompute/capacity.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-recompute/edges.py"
+  ],
+  "published": "2026-12-26T23:18:46Z",
+  "obligation": "reuse",
+  "premises": "Native labelled HALF-CLIQUE on $n=\\binom v2$ bits. One increasing rank, directional present-edge guards, at most $b-1$ true tests forcing each yes cut and one selected guard from a shared pool of size $N$. Each pair recomputes full degree and common-edge profiles after fixed uniform monotone vertex filters. One labelling works before all responses. Eventually $Kb^2=\\Omega(n)$ for $2^{51}b^2\\le 24\\lfloor v/(24\\cdot16384)\\rfloor$ and $b\\ln(Nv)=o(v)$. Free tests in the proof. Shared binary positive tables and exact selection priced separately. Only the conditional selector assumes ordinary size at most $n^A$ at fixed $A$.",
+  "gap": "No derivation of short simultaneous preservation witnesses for arbitrary positive guards, cuts or negation transcripts. One edge filter by codegree gives an exact two-level promise cut here and fails on balanced eight-partite no inputs. General conditional savings remain open."
+}

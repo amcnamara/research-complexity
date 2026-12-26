@@ -1,4 +1,4 @@
-"""Check the published Lean dependency and the conditional total comparison."""
+"""Check the published dependency, masked comparison and incident capacity."""
 import os
 from pathlib import Path
 import subprocess
@@ -27,3 +27,4 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
         check(*flags, "--root="+str(ticket), "-o", Path(tmp)/"Survival.olean", dep)
         check(*flags, ticket/"Orders.lean", env={**os.environ, "LEAN_PATH": tmp})
+        check(*flags, ticket/"Capacity.lean")
