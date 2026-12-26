@@ -131,7 +131,7 @@ def earlier_work(root, runs):
     return sources
 
 
-def highlights(root, sources):
+def highlights(root, sources, *, ticket_keys=None):
     """Validate the editorial selection and reuse the offline Markdown reader."""
     manifest = root / "research/dashboard.highlights.json"
     if not manifest.exists():
@@ -144,9 +144,21 @@ def highlights(root, sources):
             raise ValueError(f"Invalid or duplicate highlight: {key}")
         ids.add(key)
         for field in ("field", "title", "result", "importance", "scope", "review",
-                      "priority", "next", "decision", "files"):
+                      "priority", "next", "files"):
             if not row.get(field):
                 raise ValueError(f"Missing {field} in highlight {key}")
+        if bool(row.get("decision")) == bool(row.get("ticket")):
+            raise ValueError(f"Expected one decision or ticket in highlight {key}")
+        if "ticket" in row:
+            if ticket_keys is None:
+                ticket_keys = {t["key"] for r in collect(root)["runs"] for t in r["tickets"]}
+            if row["ticket"] not in ticket_keys:
+                raise ValueError(f"Unknown ticket in highlight {key}")
+        if "featured" in row and not isinstance(row["featured"], bool):
+            raise ValueError(f"Invalid featured flag in highlight {key}")
+        if "draft" in row and ("paper" not in row or row["draft"] not in
+                               ("provisional", "attribution")):
+            raise ValueError(f"Invalid draft status in highlight {key}")
         if "question" in row:
             label, url = row["question"]
             if not label or not url.startswith("https://"):
@@ -155,6 +167,9 @@ def highlights(root, sources):
         if "paper" in row:
             if not re.fullmatch(r"preprints/[A-Za-z0-9_-]+\.pdf", row["paper"]):
                 raise ValueError(f"Invalid preprint in highlight {key}")
+            # A manuscript and a checked proof have separate review histories.
+            if "draft" not in row and not row["files"].get("Attribution review", "").endswith(".md"):
+                raise ValueError(f"Missing preprint attribution review in highlight {key}")
             paths.append(row["paper"])
         for path in paths:
             source = root / path
@@ -269,7 +284,10 @@ def render(root, target, *, repo=None, live=None):
             raise ValueError("brief outside the checkout")
         data["earlier"][brief] = source.read_text(encoding="utf-8")
     data["programMap"] = (root / "programs/README.md").is_file()
-    data["highlights"] = highlights(root, data["earlier"])
+    data["highlights"] = highlights(
+        root, data["earlier"],
+        ticket_keys={t["key"] for run in data["runs"] for t in run["tickets"]},
+    )
     for program in data["programs"]:
         paths = list(program["notes"].values()) + [
             row["evidence"] for row in program["claims"].values()

@@ -27,8 +27,10 @@ function earlierUI(id,part){
  if(!Object.hasOwn(library.earlier,path)){area.textContent='Earlier work unavailable in this snapshot.';return}
  const revision=library.revision;
  const github=library.local?gitUrl(revision,path):sourceUrl(path);
- const highlight=library.highlights.find(item=>Object.values(item.files).includes(path));
- const crumb='<p class="crumb">'+(highlight?link(highlight.title,'#highlights/'+highlight.id)+' ':'')+
+ const related=library.highlights.filter(item=>Object.values(item.files).includes(path));
+ const back=related.length===1?link(related[0].title,'#highlights/'+related[0].id):
+  related.length?link('Research highlights','#highlights'):'';
+ const crumb='<p class="crumb">'+(back?back+' ':'')+
   link('Research graph','#tree')+' '+link('Linked results','#connections')+' '+
   link('View on GitHub',github)+'</p>';
  markdownUI(library.earlier[path],{path,revision,route:fileUrl(path)},reference,crumb,path);
@@ -303,9 +305,12 @@ function researchHighlights(id){
  const all=library.highlights;
  const featured=all.filter(h=>h.featured), other=all.filter(h=>!h.featured);
  const href=h=>'#highlights/'+h.id;
- const paper=h=>h.paper?'<a class="hl-paper" href="'+esc(library.local?sourceUrl(h.paper):h.paper)+
-  '" target="_blank" rel="noopener" aria-label="'+esc('Open PDF of '+h.title)+'">Preprint PDF ↗</a>':'';
- const status=h=>paper(h)||'<span class="hl-status">Preprint candidate</span>';
+ function status(h){
+  if(!h.paper)return '<span class="hl-status">Evidence only</span>';
+  const caption=h.draft==='attribution'?'Attribution pending':h.draft?'Provisional draft':'Preprint available';
+  return '<a class="hl-paper'+(h.draft?' hl-draft':'')+'" href="'+esc(library.local?sourceUrl(h.paper):h.paper)+
+   '" target="_blank" rel="noopener" aria-label="'+esc(caption+' · PDF of '+h.title)+'">'+caption+' ↗</a>';
+ }
  const title=h=>'<h3>'+link(h.title,href(h))+'</h3>';
  const field=h=>'<span class="hl-field">'+esc(h.field)+'</span>';
  const summary=h=>'<p>'+esc(h.result)+'</p>';
@@ -319,14 +324,15 @@ function researchHighlights(id){
    '<div class="hl-actions">'+link('Evidence and scope →',href(h))+status(h)+'</div></article>';
  }
  if(!id){
-  const drafts=new Set(all.filter(h=>h.paper).map(h=>h.paper)).size;
-  const candidates=all.filter(h=>!h.paper).length;
+  const countPapers=items=>new Set(items.filter(h=>h.paper).map(h=>h.paper)).size;
+  const available=countPapers(all.filter(h=>!h.draft));
+  const drafts=countPapers(all.filter(h=>h.draft));
   area.innerHTML='<div class="highlights"><header><h1>Research highlights</h1>'+
-   '<p>Selected findings from across the project. Each entry links the claim to its evidence, limits and closest prior work. Reviews are internal. Publication priority remains open.</p>'+
-   '<div class="hl-counts">'+all.length+' findings <span>·</span> '+drafts+' draft preprints'+
-   (candidates?' <span>·</span> '+candidates+' preprint candidate'+(candidates===1?'':'s'):'')+'</div></header>'+
-   '<h2>Answers to published questions</h2><div class="hl-grid">'+featured.map(feature).join('')+'</div>'+
-   '<h2>Further results</h2>'+other.map(row).join('')+'</div>';
+   '<p>Featured results address a published question or establish a broad theorem. Each highlight links to an independent internal check and its limits. “Preprint available” means the manuscript also has an attribution review. Priority remains open.</p>'+
+   '<div class="hl-counts">'+all.length+' findings <span>·</span> '+featured.length+' featured <span>·</span> '+
+   available+' preprints available'+(drafts?' <span>·</span> '+drafts+' drafts under review':'')+'</div></header>'+
+   '<h2>Featured results</h2><div class="hl-grid">'+featured.map(feature).join('')+'</div>'+
+   '<h2>Further research highlights</h2>'+other.map(row).join('')+'</div>';
   return;
  }
  const h=all.find(item=>item.id===id);
@@ -342,13 +348,14 @@ function researchHighlights(id){
   return '<section><h2>'+esc(label)+'</h2><p>'+esc(body)+'</p></section>';
  }
  area.innerHTML='<div class="highlights hl-detail">'+intro+
-  '<header>'+field(h)+'<h1>'+esc(h.title)+'</h1>'+summary(h)+'</header>'+
+  '<header><span class="hl-status">'+(h.featured?'Featured result':'Research highlight')+' · </span>'+field(h)+'<h1>'+esc(h.title)+'</h1>'+summary(h)+'</header>'+
   '<div class="hl-columns"><div>'+section('Why it matters',h.importance)+section('Scope and limits',h.scope)+
   section('What was checked',h.review)+section('Prior work',h.priority)+
-  section(h.paper?'Before circulation':'Before drafting',h.next)+'</div>'+
+  section(h.draft?'Before finalizing':h.paper?'Before circulation':'Before drafting',h.next)+'</div>'+
   '<aside><article><div class="hl-actions">'+status(h)+'</div>'+
   (related.length?'<h2>In the same paper</h2><ul>'+related.map(item=>'<li>'+link(item.title,href(item))+'</li>').join('')+'</ul>':'')+
   (h.question?'<h2>Published question</h2>'+link(...h.question):'')+
-  '<h2>Research record</h2>'+list(notes)+link('Trace in the research graph →','#decision/'+h.decision)+
+  '<h2>Research record</h2>'+list(notes)+(h.ticket?link('Review and linked work →','#work/'+h.ticket):
+   link('Trace in the research graph →','#decision/'+h.decision))+
   (code.length?'<h2>Supporting code</h2>'+list(code):'')+'</article></aside></div></div>';
 }

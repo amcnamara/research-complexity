@@ -17,7 +17,8 @@ class Portfolio(Fixture):
         decisions = {e["id"] for e in model["entries"]}
         for row in rows:
             with self.subTest(result=row["id"]):
-                self.assertIn(row["decision"], decisions)
+                if "decision" in row:
+                    self.assertIn(row["decision"], decisions)
                 for path in row["files"].values():
                     if path.endswith(".md"):
                         self.assertTrue(notes[path].strip())
@@ -29,8 +30,9 @@ class Portfolio(Fixture):
         path = self.root / "research/dashboard.highlights.json"
         path.parent.mkdir(exist_ok=True)
         template = Path(dashboard.__file__).with_name(path.name)
-        row = json.loads(template.read_text())[0]
-        row.pop("paper", None)
+        row = next(r for r in json.loads(template.read_text()) if r.get("decision"))
+        for key in ("paper", "draft"):
+            row.pop(key, None)
         row["files"] = {"Proof": "note.md"}
         (self.root / "note.md").write_text("# Proof")
         path.write_text(json.dumps([row]))
@@ -41,11 +43,42 @@ class Portfolio(Fixture):
             [row, row],
             [{**row, "files": {"Proof": "missing.md"}}],
             [{**row, "paper": "preprints/local.tex"}],
+            [{**row, "draft": "provisional"}],
+            [{**row, "ticket": "test/unknown"}],
+            [{**row, "featured": "true"}],
             [{**row, "question": ["Source", "javascript:void(0)"]}],
         ):
             path.write_text(json.dumps(rows))
             with self.assertRaises(ValueError):
                 dashboard.highlights(self.root, {})
+
+    def test_review_ticket_and_manuscript_status_are_independent(self):
+        manifest = self.root / "research/dashboard.highlights.json"
+        manifest.parent.mkdir(exist_ok=True)
+        row = json.loads(Path(dashboard.__file__).with_name(manifest.name).read_text())[0]
+        row.pop("decision", None)
+        row.update(ticket="trial/checked", files={"Proof": "proof.md"},
+                   paper="preprints/draft.pdf", featured=True)
+        (self.root / "proof.md").write_text("# Evidence")
+        pdf = self.root / row["paper"]
+        pdf.parent.mkdir()
+        pdf.write_bytes(b"%PDF-")
+
+        def load():
+            manifest.write_text(json.dumps([row]))
+            return dashboard.highlights(self.root, {}, ticket_keys={"trial/checked"})
+
+        with self.assertRaisesRegex(ValueError, "attribution review"):
+            load()
+        for stage in ("provisional", "attribution"):
+            row["draft"] = stage
+            self.assertEqual(load(), [row])
+        row.pop("draft")
+        row["files"]["Attribution review"] = "proof.md"
+        self.assertEqual(load(), [row])
+        row["ticket"] = "trial/absent"
+        with self.assertRaisesRegex(ValueError, "Unknown ticket"):
+            load()
 
     def test_earlier_work(self):
         path = "metrics/source file.md"
