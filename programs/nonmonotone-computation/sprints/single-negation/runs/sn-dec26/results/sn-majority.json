@@ -1,0 +1,46 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-majority",
+  "question": "For exact, nonuniform, single increasing outputs on the full cube, count each binary AND, OR and unary NOT once, including every input complement, with free constants and fan-out. Let $W(s)$ be the largest positive size over all lengths with one-NOT source size at most $s$. Define $M(s)$ the same way with the sole NOT, if present, applied to the unweighted majority of all raw inputs, accepting a tie. All threshold gates must be implemented and paid for. Does $W(s)\\le p(s)(1+M(p(s)))^c$ for some polynomial $p$ and absolute constant $c$? Seek a reduction under unrestricted redesign, or refute a substantial proposed reduction with a new obstruction. A positive simulation on a proper family must name the first missing condition.",
+  "family": "COMPOSITION",
+  "test": "Saving. Before receiving SYNTH evidence, checkpoint a prediction about prior coverage and the first missing step. Use sn-first-crossing and the earlier neg-share-eliminate/price.md majority lower control. Test positive encodings and arbitrary total extensions, including off the code. Pay for all new inputs, guards, simultaneous calls and maps back. Try a general positive guard with shared inputs, and show what happens if the comparison is promised only on the code. A failed encoding alone cannot refute the cost inequality. Protect this decision through 20:13:46 UTC or a decisive handback. Structural work only, no cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "With access only to frozen branch evaluations, a common reduction to successive total majority calls needs $2^{\\Omega(n^{1/7})}$ sites, calls and ports combined.",
+  "outcome": "candidate",
+  "links": [
+    "uses=sn-dec26/sn-first-crossing",
+    "uses=sn-dec26/sn-check-adjacent",
+    "extends=neg-dec25/neg-sign-pairs",
+    "extends=neg-dec25/neg-sign-unfold",
+    "uses=neg-dec25/neg-sign-tribes",
+    "uses=neg-dec25/neg-share-eliminate"
+  ],
+  "subjects": [
+    "majority guard",
+    "positive encodings",
+    "branch access"
+  ],
+  "significance": "A common construction fails even with adaptive encodings and arbitrary total completions through branch evaluations. On a related family with $b$ binary choices, selection needs $b$ bits before a draw or $b(1-H_2(e))+O_e(\\log(b+1))$ after a public draw at fixed error $0\\lt e\\lt 1/2$. For repeated guard encodings a cheap total completion already yields a cheap positive circuit.",
+  "prior": "Two-target events from neg-sign-pairs, density increments and public menus from neg-sign-unfold, projection from neg-sign-tribes, two correction lists from sn-guard-prior. Count switching and parity with the parallel SYNTH comparison once. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-majority/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-majority/statement.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-majority/proof.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-majority/Cores.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-majority/Scale.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-majority/Calls.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-majority/controls.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-majority/advice.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-majority/Address.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-majority/Extensions.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-majority/checks.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-majority/codes.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-majority/menus.py"
+  ],
+  "published": "2026-12-26T18:09:44Z",
+  "obligation": "saving",
+  "premises": "Exact single increasing bit on the full cube with nonuniform redesign. Charge each binary AND, binary OR and unary NOT, including the full implementation of majority. Fix one guard across targets. Common constructions pay for evaluations of both frozen branches, calls and their input arities. Increasing maps are free for the lower bound. Each call is total increasing on its independent ports, with one complemented affine test. Later calls may use earlier outputs. Menu selection may inspect the full source before the input.",
+  "gap": "The unrestricted inequality $W(s)\\le p(s)(1+M(p(s)))^c$ remains open. Each test source has a cheap direct rewrite. A construction inspecting the internal gates could escape the lower bound. No polynomial cost bound is known here for the threshold cells on the disagreement region."
+}
