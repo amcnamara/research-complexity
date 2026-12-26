@@ -1,0 +1,44 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-surplus-unrestricted",
+  "question": "Without a degree cap or any symmetry, does every exact signed identity on the full functional Boolean 2n by n pigeonhole board still require exponentially many distinct refinements, even with unrestricted real coefficients? Determine what this implies for the cost of replacing unrestricted real mass by integer mass. Separate support, bit cost, degree, and both masses.",
+  "family": "SURPLUS",
+  "test": "Freeze a prediction and exposure first. At 862fa2450a5757a409f13fe3e07500c0e1ce6c72 support.md (10) only covers linear degree. Test the large masks that defeat (10) and give the cheapest competing integer identity or bound. Use the full cube and both literal signs, no extensions. Give a failure control when the essential premise is dropped. Check direct prior lower bounds and their variable conventions. PRIMAL handles symmetry, keep this unsymmetrized. A known direct theorem with an exact transfer also resolves the decision. Structural only, no solver development or cryptanalysis. Protected until decision or cutoff.",
+  "verifies": null,
+  "summary": "Prove exponential empty-row support and integer replacement cost without symmetry or a degree cap",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-surplus-degree",
+    "uses=total-dec25/ge-surplus-cube",
+    "uses=total-dec25/ge-check-eight"
+  ],
+  "subjects": [
+    "pigeonhole",
+    "integer mass",
+    "unrestricted support",
+    "polynomial calculus",
+    "weighted hitting"
+  ],
+  "significance": "Even the empty-row part requires exponential support with unrestricted real coefficients. Polynomial real mass and exponential integer mass coexist on the same functional formula. Polynomial rational mass requires linear denominator bits and the reciprocal vector attains that bit order. The ordered integer construction has merged peak one.",
+  "prior": "The whole-list result follows from Mikša and Nordström JACM 2024 Thm 5.8 (preprint Thm 4.9) and Braulov, Filmus and Smal v1 Lemma 3.1. Parallel prior deduction at 83395b406. Compare Potechin and Zhang ICALP 2024 Appendix B Thm 29, Tripodo v1 Prop 14, and single-axis proofs at 383308e24 and 2a8610bee. Priority open for empty-only and construction claims.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-unrestricted/verification.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-unrestricted/restriction.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-unrestricted/restriction.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-unrestricted/Matching.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-unrestricted/direct.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-unrestricted/pivot.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-unrestricted/Pivot.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-unrestricted/overflow.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-unrestricted/overflow.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-unrestricted/Overflow.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-unrestricted/cost.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-unrestricted/cost.py"
+  ],
+  "published": "2026-12-26T08:58:33Z",
+  "obligation": "surplus",
+  "premises": "One exact real vector on every Boolean 2n by n board, all empty rows and both pair sources, all positive and negative literal refinements with no degree cap, symmetry or extension variables. A common randomly relabeled matching and sparse graph test the original empty support even on partial matchings alone. Cost is distinct terms after merging, with both absolute masses and explicit bit lengths charged separately.",
+  "gap": "Stronger empty-only conclusion and first-overflow lists await independent review. Eleven Lean declarations check local identities, matching reductions, pivot budget and degree arithmetic. Application of the external graph theorem, concentration, global recursion, reconstruction and asymptotics are hand proofs. Optimal exponential rates remain open. This example has no polynomial explicit binary support."
+}
