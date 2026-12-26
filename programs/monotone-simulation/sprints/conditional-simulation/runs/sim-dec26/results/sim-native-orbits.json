@@ -1,0 +1,34 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-native-orbits",
+  "question": "On native HC with v labelled vertices, n = binom(v,2) and threshold ceil(v/2), does function symmetry justify a common polynomial description across labels under hypothetical ordinary size n^A?",
+  "family": "NATIVE",
+  "test": "Compare relabelling a whole source with the orbit of the choices needed by the proposed representation. Charge simultaneous copies, guards and padding. Test a small orbit against a graph with many labelled images. Identify a valid symmetry implication or its precise failure, keeping redesign open. Structural nonuniform size only, no solvers or cryptanalysis. Protect to 13:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Separate guarded relabelling from simultaneous cofactor recursion on native HALF-CLIQUE",
+  "outcome": "candidate",
+  "links": [
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "symmetry",
+    "HALF-CLIQUE"
+  ],
+  "significance": "At polynomial size the omitted negative input edges of a De Morgan source touch only logarithmically many vertices, and this suffices under the source assumption. Almost all matching labels then require distinct wires in full cofactor recursion. This rules out a symmetry shortcut for that rule and leaves the conditional NOT budget unchanged.",
+  "prior": "Kardeş arXiv 2612.00464v1 Lemma 5.1, neg-dec25/neg-check-margins set reuse, Anderson–Dawar on symmetry, Koroth–Sarma v2 Theorems 6–7 on orientation, neg-dec25/neg-host for the sparse matching premise. LIMIT 8ae934dd6 covers broader layer transfer. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-orbits/orbits.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-orbits/support.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-orbits/padding.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-orbits/Cofactors.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-orbits/Host.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-orbits/orbits.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-orbits/host.py"
+  ],
+  "published": "2026-12-26T10:37:25Z",
+  "obligation": "native",
+  "premises": "Exact nonuniform binary AND/OR and unary NOT, n=binom(v,2), k=ceil(v/2), eventual ordinary n^A for source uses. The simultaneous rule exposes a child between both cofactors for every distinct negative literal of each polynomial whole-residual source and forgets the path variables. The sharp count uses Cslib Frontier degreeThree_lower_bound. A separate qualitative proof uses Cavalar, Kumar and Rossman Theorem 3.23.",
+  "gap": "Guarded OR can use polynomially many selected matching deletions of logarithmic size if one positive residual is supplied. Ordinary small size supplies only a signed residual. Arbitrary redesign, selective auxiliary signals and a growing positive band remain open. Test whether a band-specific source with sparse negative labels provides the padded positive restriction in padding.md."
+}
