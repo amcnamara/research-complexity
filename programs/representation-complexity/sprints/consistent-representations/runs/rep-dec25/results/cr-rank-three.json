@@ -1,0 +1,42 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-rank-three",
+  "question": "simulation and witness. For a polynomial-size smooth monotone structured Boolean circuit with nonnegative polynomial-bit rational parameters and a common source tree on which every edge flattening of the output table has ordinary real rank at most three, is there an exact sum of compatible real squares of polynomial expanded total edge size? Permit unbounded gate-function span, exponentially many extreme rows, and a redesigned common target tree.",
+  "family": "TIMING",
+  "test": "Start on claim. Protect to 09:40:58 UTC or decisive evidence. The target is a criterion on the output table in the presence of the given monotone source. Use the bounded-span and table criteria in cr-branch/cone.md at 611964bd940be92011a955bed24b00a565ddb2a7. The squared-difference example defeats ray counting on a table but gives no expensive target. Test whether the nonnegative source gives coherent small cones across joins after removing unobservable directions, or give a different implication for the common witness. Account for signed coordinates, auxiliary dimensions and explicit final squares. COINS owns the unrelated unrestricted-precision width-two path case. Structural only.",
+  "verifies": null,
+  "summary": "Record the rank-three joint-rank separation and sufficient disk and integer simulation criteria.",
+  "outcome": "candidate",
+  "links": [
+    "extends=rep-dec25/cr-branch",
+    "uses=rep-dec25/cr-build",
+    "uses=rep-dec25/cr-scope"
+  ],
+  "subjects": [
+    "compatible squares",
+    "joint rank",
+    "positive realizations"
+  ],
+  "significance": "An exponentially small relative change preserving every ordinary rank raises the required maximum joint rank from two to at least linear on every tree, regardless of list length. The positive quotient shortcut fails even with semialgebraic lifts of bounded dimension. Disk certificates and integer interval polynomials give two sufficient conversions. Four Python controls and twelve local Lean lemmas passed. Independent review remains open.",
+  "prior": "Hrubes Theorem 1 gives distance reflections, Gillis and Glineur Theorems 5 and 8 treat restricted nonnegative rank, and Bogomolov et al. Lemma 1 gives the polygon lift. Milnor Theorem 2 gives the component bound. Dritschel and Rovnyak Theorem 2.1 supplies operator factorization. Strict shifts and the joint-rank comparison across every tree are the applications here. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rank-three/return.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rank-three/distance.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rank-three/Distance.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rank-three/distance.py",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rank-three/gap.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rank-three/Gap.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rank-three/gap.py",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rank-three/disk.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rank-three/Disk.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rank-three/disk.py",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rank-three/interval.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-rank-three/interval.py"
+  ],
+  "published": "2026-12-26T06:35:27Z",
+  "obligation": "simulation",
+  "premises": "Exact Boolean simulation of smooth monotone structured sources with polynomial-bit nonnegative rational parameters and ordinary output rank at most three on each source edge. One real vector serves all edges of any redesigned common tree. Count output length and all explicit compiled square and sum edges with sharing. Structural size only.",
+  "gap": "Ordinary rank three with a small monotone source need not yield small positive cones or pass the disk test. The rank lower bound is linear. The examples have polynomial lists. A polynomial witness and output bound for all such sources, or a superpolynomial obstruction for every redesigned list and tree, is missing."
+}
