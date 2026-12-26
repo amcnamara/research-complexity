@@ -1,0 +1,58 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-check-eleven",
+  "question": "For every sufficiently large b, is there a polynomial-time uniform total relation on the full product of two b-bit Boolean cubes with polynomially many output names that simultaneously has exact PPAD communication cost Θ(b), PPA and SoML communication costs Θ(log b), and an exact polynomial-length list of labelled rectangles with signed binary integer weights of polynomial bit length summing pointwise to one? Each rectangle must have one output valid on its whole support. The same list must give polynomial labelled rank-one partition count over every field at each size, including a field chosen after b. Use GKRS ITCS 2019 Remark 9 and Definitions 13–17, fixed output labels, public deterministic local reports, log vertex count plus maximum worst-case local bits, no local computation restriction, zero error and correctness on every required answer including exceptional vertices. Require the infimum total maximum-entry norm over all real rank-one decompositions of the all-ones matrix with each summand supported on one output's validity set to be 2^Θ(b), and likewise minimum signed unit rectangle count including multiplicity.",
+  "family": "CHECK",
+  "test": "Independently assess the uniform linear case with a single shared group. Account for inherited premises, simultaneous graphs and restricted label supports. Freeze your prior exposure including earlier count reviews. Do not extend this verdict to separate layer groups, locality variants or threshold repetitions. Structural communication only. No cryptanalysis or solver development. Follow RESEARCHER.md. Protected through 10:18:58Z or verdict.",
+  "verifies": "ge-lift-sparse",
+  "summary": "Confirm the uniform one-group communication bounds and exponential labelled mass",
+  "outcome": "confirmed",
+  "links": [
+    "uses=total-dec25/ge-lift-allfields",
+    "uses=total-dec25/ge-lift-acyclic"
+  ],
+  "subjects": [
+    "communication",
+    "total-search",
+    "nullstellensatz"
+  ],
+  "significance": "Confirmed linear directed and logarithmic parity and SoML costs for the same uniform product at all large lengths, with one polynomial integer rectangle list over every field. Independent signed moments and subrectangle tests give real mass and signed unit count at least 2^(m−12) and at most poly(b) times 2^m. The exceptional-root charge turns a directed graph into at most twice the vertex count times 2^(3c) units for local bit cost c.",
+  "prior": "Returning reviewer with exposure to prefix communication and both earlier count reviews. GKRS ITCS 2019 Remark 9 and Definitions 12–17 supply the model and partition direction. Li, Pires and Robere ITCS 2024 Theorem 39 concerns decision trees. Sherstov 0906.4291v1 Theorem 4.3 analyzes pattern matrices. Göös et al. 2202.07761v2 Lemmas 2–3 give the path construction. Priority remains open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-eleven/review.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-eleven/reports.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-eleven/subsets.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-eleven/weights.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-eleven/Slice.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-eleven/Charge.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-eleven/Walsh.lean"
+  ],
+  "published": "2026-12-26T07:44:30Z",
+  "obligation": "lift",
+  "premises": "One shared group with N=2^r, m=Nr, k=40r. Full product of b-bit cubes with unused pads and the same grouped failures for every measure. Exact public deterministic GKRS reports with fixed names, ordinary graph degrees, every required answer including exceptional roots and isolates, log vertex count plus maximum local bits, unrestricted local computation. Terms each need one valid name on their whole support.",
+  "gap": "No missing research premise found. Reconstructed the cited allfields and acyclic steps at their specified revisions. Lean checks parts of the argument including arbitrary proposals, signed real slicing and the truncated Walsh product. The signed matching law, interval argument, estimates, physical instantiation, protocol wiring and uniform cost accounting are checked by hand. Excludes other groupings, probe or repetition claims and priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T07:18:30Z",
+      "test": "A small number of valid output names may let a signed real factorization or an exceptional vertex bypass a lower bound on unit rectangles. First normalize each real rank-one term by its two largest coordinates and layer its positive and negative factors into subsets inside the same label. Seek a dual signed array with total exponentially larger than its absolute sum on every such subrectangle, including non-cylinder subsets, or an explicit failure via correlated row and column signs. Independently derive the PPAD-to-unit count by summing local degrees and auditing every exceptional case. Stress the two short protocols with isolated, inconsistent and additional endpoints and seek an input family forcing many distinct fixed labels. Check padding on every b, output uniformity, coefficient cost and reduction of the very same integer list in adversarial characteristics. Any sublinear exponent from a growing gadget, unsupported exceptional report, or uncovered subrectangle is a failure of the proposed comparison.",
+      "exposure": "Returning CHECK. I previously reviewed a prefix matching communication separation in ge-check-four and have prior exposure to the program, sprint, communication and proof complexity literature, shared search entries and ticket titles. I also reviewed unary degree, ordering, pigeonhole and the two latest integer versus unary constructions. I know the count chain, optional link, mixed refinements, XOR restriction, injection and pebbling tests. The previous assignments mentioned later communication transfers outside their scope. This is substantial related exposure. I have no prior verdict on this full simultaneous statement and have not reopened program records or any linked evidence for this ticket."
+    },
+    "pin": {
+      "at": "2026-12-26T07:18:55Z",
+      "revision": "65a6042a454007e52b70f0a897d02b78c4a2b5ce",
+      "files": {
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-sparse/Projection.lean": "703436d6e4d6e081ac100557487456010abe82de1dde9568d0b09ce85e8a27a8",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-sparse/compression.md": "5128a33498689c56f253a2c498eaae5b7fc5e9156b5ec13cf3b2b65687337a18",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-sparse/costs.md": "a0f5953f0cec8d8f7eecf440f91f75088ab2ee03aff70736327459aab77d9ff4",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-sparse/handoff.md": "495a503b6c06534a536c6caf4eeebd8502457642ee50c9ef953878d3ed96faad",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-sparse/holes.py": "c43baa32f0bf42738acc8e1fb73b7ceabd85b590920d1093308eb4212ee1f7ec",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-sparse/masks.md": "9930a757710a530bcc1b1cb9c18d7ddba82c7a4655c0c80e69752cba2954b73d",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-sparse/neighborhood.md": "ade5a1ffd86fadb0366bc3e48fc9d2a93442026b26fec75f1ee2fefcfaf51836",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift-sparse/projection.py": "029667a61388e647727a89e26ade99b76dc9402fe8de169338358bfeec90b49a",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/results/ge-lift-sparse.json": "dcd764fd33148076c94fbd1e73808f11acb635b608c1f4b471c8619a18adc25a"
+      }
+    }
+  }
+}
