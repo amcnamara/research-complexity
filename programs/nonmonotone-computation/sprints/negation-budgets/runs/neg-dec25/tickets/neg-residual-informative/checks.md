@@ -1,0 +1,47 @@
+# Review boundaries and replay
+
+**Decision for reuse.** The [candidate](informative.md) gives the same polynomial cutoff $`w=O(n\ln n)`$ with up to $n$ additions per actual query, at $`L=n^2-w\gt2n`$. This is a total, single-output matching test. The unrestricted choices here are choices of positive argument wires, deletions, additions within the budget, adaptivity and sharing. The continuation is a fixed one-bit interface. There is no conclusion about arbitrary rewrites inside a circuit with a complemented threshold.
+
+For the upper direction put $`a=\lceil(w+1)/\lfloor n/2\rfloor\rceil`$. On each of $a$ different rows choose one of two disjoint sets of $`\lfloor n/2\rfloor`$ cells to delete. Eventually $`a=O(\ln n)\le n`$. Use the resulting $`2^a`$ queries with control one and OR the replies with $`2^a-1`$ binary gates. Each input permutation survives somewhere, every query stays below threshold and a negative cannot acquire a matching. This also covers bounded $`w/n`$. The [batched menu](https://github.com/amcnamara/research-complexity/blob/a94ac4a2a68179d0e0d20c14c3dc001ce4f541b2/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/reports/2026-12-26-055058-masks.md#achieving-the-constant-one) gives the stronger asymptotic upper for growing $`w/n=o(n)`$. The new lower direction only distinguishes polynomial from superpolynomial cost. It does not recover the leading call constant from [the smaller allowance](https://github.com/amcnamara/research-complexity/blob/94f982c50be57e45a760625a20451e1e5022cbff/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-additions/repair.md).
+
+## What changed
+
+1. Removing constant and control-only replies preserves the two test evaluations. The [one gated edge](informative.md#model-and-initial-simplifications) distinguishes two inputs while defeating the old per-coordinate exchange bound. Even deleting all constant and control-only replies leaves the [forced shortcut example](cover.md#a-query-with-individually-forced-shortcuts). A polynomial directed substitute exists for that example, so the obstruction concerns summation by pools.
+2. For large changes, [sampling](pools.md) and [template selection](templates.md) keep conditional mass on one nearly fixed permutation. Check both that the list predates the bad event and that no probability is summed over the whole list on positives. [Forced segments](segments.md) use many missing template edges. On a negative with few missing edges [the guard](informative.md#guard-a-nearly-present-template) supplies a separate reason to reject. The negative argument combines two labels at a time.
+3. For short changes, [the first summation](short.md) paid for records as well as pools. [Exposure](exposure.md) removes the record cost. [The sharp list estimate](cover.md) still leaves a logarithmic loss if applied alone. The improvement uses [simultaneous activations](reservoir.md) and [the path count](chains.md). In (10) the degree bounds must hold for all the remaining classes at once. In (14) the reveal law is conditioned only on the specified images and edges, then on the visible data. Conditioning on the whole favorable family would be invalid. In (15) each shared edge is paid for once, including cycles with no unlinked endpoints.
+
+The ordinary closure, path estimates and common completion are from the [reviewed subgraph argument](https://github.com/amcnamara/research-complexity/blob/350ce60dbef541bbb1dc06f3e02ff2c0664c69f5/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-subgraphs/review.md#the-same-completion-across-many-wires). Its verdict does not extend to this ticket. The [elementary fixed-set estimate](https://github.com/amcnamara/research-complexity/blob/cef87522689c0e09f50c4f1655518a6194c8d03d/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-subgraphs/subgraphs.md#two-counting-facts-for-a-single-call) suffices. No sparse host lower bound is assumed. All permutations remain in the positive comparison. A dense interval test covering just boards with $`O(n\ln n)`$ missing cells can exclude these positives.
+
+**Transfer decision.** The [one gated marker comparison](https://github.com/amcnamara/research-complexity/blob/92b434130851e4e616e03cd3d960b8571b673c40/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-oracles/interfaces.md#when-a-single-gated-marker-still-works) applies because actual positive tuples have size at most $`2n\lt L`$. It charges $`N+2+A+2q`$ nodes including sources. It supplies no small union locality. [Reproducing raw edges](https://github.com/amcnamara/research-complexity/blob/a24d83cfe662a51c8434b60d36ae68fb8dbb4922/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-oracles/transfer.md#why-the-two-bounds-separate-on-changing-queries) remains legal. There is no promise $`Y(x)\subseteq x`$ to justify a diagonal substitution relying on that inclusion, and shared raw preprocessing cannot be declared free in a per-call simulation. The proof keeps direct closure and uses the original monotone evaluations on unions. It never imposes the budget on infeasible transcripts or translated wires.
+
+## Verification
+
+Run from the ticket directory with assertions enabled. The finite checks use only the Python standard library. For Lean set `MATH` to a checkout with the pinned toolchain and Mathlib below.
+
+```sh
+python3 -B replay.py
+python3 -B shortcuts.py
+python3 -B chains.py
+evidence="$PWD"
+(
+  cd "$MATH" || exit 1
+  lake env lean --version
+  git -C .lake/packages/mathlib rev-parse HEAD
+  lake env lean -t0 -DwarningAsError=true "$evidence/Guard.lean"
+  lake env lean -t0 -DwarningAsError=true "$evidence/Pool.lean"
+)
+```
+
+* [Guard.lean](Guard.lean) proves `TemplateGuard.accepts` and `TemplateGuard.rejects` for semantic reachability given a permutation or a Hall witness with few missing loops. The conversion to a binary circuit and its cost are proved by hand.
+* [Pool.lean](Pool.lean) proves `Pool.sample` for the deterministic overlap inequality, `Pool.fixed` for the common hit and remainder class, and `Pool.joinClasses` for (11) given activation and hit coverage. Lean 4.19.0 with Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` passed. All five printed axiom lists consist of `propext`, `Classical.choice` and `Quot.sound`.
+* [replay.py](replay.py) checked 329,780 board and threshold cases for the guard through side four, 4,188 nonempty pool groups, seven segment length histograms, 279,480 segment triples and 6,468 conditional prices.
+* [shortcuts.py](shortcuts.py) checked monotonicity and the actual allowance on all 512 boards of side three, the forced witness and uniform gap frequencies on 48 and 384 selected cycles at sides nine and ten, and 768 reveal classes with 7,776 tuples. The cycle test uses scaled parameters $`j=2`$ and $`g=2,3`$.
+* [chains.py](chains.py) checked the exact subset and image prices before the inequality in (15) on 5,381 and 3,598 classes for two pools of side six. These included 3,512 classes with a linked path and 2,452 with a cycle. It checked the reveal with forced images on 576 classes and 2,808 tuples, and the component count on 107 choices of hit set with varying pools and 20 structural patterns.
+
+These are finite identity checks. The asymptotic estimates, sampling, selection, circuit induction and pointwise comparison remain hand proofs. A useful independent review would first test (10)–(15) allowing the pool to depend on the entire hit pattern, then separately test (2)–(4), the segment estimate and the order of closure at the call. The first outstanding quantitative issue is whether the sharp call exponent survives at this full allowance. The current proof spends fixed polynomial losses and uses a fixed-fraction reveal.
+
+## Comparison and priority
+
+The [earlier adaptive bound](https://github.com/amcnamara/research-complexity/blob/94f982c50be57e45a760625a20451e1e5022cbff/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-additions/repair.md#what-breaks-on-the-test-inputs) and the [reviewed subgraph count](https://github.com/amcnamara/research-complexity/blob/350ce60dbef541bbb1dc06f3e02ff2c0664c69f5/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-subgraphs/review.md#a-bound-for-one-adaptive-call) use the same adverse continuation. The addition budget here permits a complete new permutation. The [ordinary monotone matching lower bound of Cavalar, Göös, Riazanov, Sofronova and Sokolov, Theorem 1, version 2](https://arxiv.org/pdf/2507.16105v2#page=1) concerns ordinary monotone circuits. Its conclusion alone does not bound calls to a continuation that can itself return a matching bit.
+
+I searched the program and academic indexes for matching, adaptive restrictions and oracle simulations, sampled references and citations under [the preprint](https://arxiv.org/abs/2507.16105) and [the DOI](https://doi.org/10.1145/3798129.3800824), and checked the stated theorem directly. The local arXiv metadata reaches 25 December 2026, the S2AG computer science subset November 2026 and Crossref to arXiv July 2026. The [Rao revision listed in the project survey](https://eccc.weizmann.ac.il/report/2026/129/) was unavailable for a fresh source check. No step relies on it. Priority remains open.

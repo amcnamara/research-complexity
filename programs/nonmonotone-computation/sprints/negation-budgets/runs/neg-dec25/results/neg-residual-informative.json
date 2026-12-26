@@ -1,0 +1,46 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-residual-informative",
+  "question": "Does the polynomial cutoff for positive adaptive repair of the complemented matching threshold survive an allowance of n new cells per actual query when L>2n? In particular can the argument charge only replies that distinguish the positive and negative tests?",
+  "family": "RESIDUAL",
+  "test": "Use --obligation reuse. At 94f982c50 the exchange bound breaks for the constant permutation, although its low-weight reply merely repeats the control. Remove replies known to be constant or control-only on the relevant domains before testing genuinely variable alternatives. Test nearly fixed matchings, how far an individual informative coordinate can bypass the estimate, and the polynomial cutoff at w≫n log n. A replacement induction or a general obstruction to it changes the next decision. Preserve the single adverse continuation, explicit resources and actual-input semantics. Structural only. No solver development or cryptanalysis. Protect through 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Recover the polynomial repair cutoff with a full permutation of additions",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-residual-additions",
+    "uses=neg-dec25/neg-check-subgraphs",
+    "uses=neg-dec25/neg-residual-subgraphs",
+    "uses=neg-dec25/neg-synth-oracles"
+  ],
+  "subjects": [
+    "matching",
+    "negations",
+    "restrictions"
+  ],
+  "significance": "Polynomial repair for all continuations is possible exactly for w=O(n log n) when L>2n, even with n adaptive additions per query. A single informative coordinate defeats the old exchange estimate. Fixed pools alone can require log list length Θ((ln n)²/lnln n). A shared degree bound counts incident edges together with input hits for short exchanges. Guards and forced segments handle large exchanges.",
+  "prior": "The smaller-budget result at 94f982c50 covers b≤n/64. The subgraph review at 350ce60db supplies closure and path estimates, a94ac4a2a gives the fixed deletion upper, and 92b434130 gives the applicable marker simulation without a locality bound. Cavalar et al. Theorem 1, arXiv 2507.16105v2, treats ordinary monotone matching circuits. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-informative/informative.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-informative/pools.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-informative/templates.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-informative/segments.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-informative/short.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-informative/exposure.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-informative/cover.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-informative/reservoir.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-informative/chains.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-informative/checks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-informative/Guard.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-informative/Pool.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-informative/replay.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-informative/shortcuts.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-residual-informative/chains.py"
+  ],
+  "published": "2026-12-26T08:26:11Z",
+  "obligation": "reuse",
+  "premises": "Total bipartite matching on n by n boards, L=n²−w>2n, g=[weight≥L]. Each nonuniform positive binary DAG uses free constants, wires, arbitrary fan-out and depth. A gates and q one-bit calls to the same known H satisfying H(y,NOT g(y))=PM(y) on all boards. Each call adds at most n cells relative to the original board on every actual execution of every draw. Permit any finite input-independent law with polynomial expected A+q and fixed pointwise error below 1/2. Literal copies cost A+qB binary and qr NOT gates for a B,r implementation. The adverse H is Maj(g,PM,z) at all sites. Fix one witnessing permutation per successful data tuple for the positive estimates.",
+  "gap": "Candidate awaits independent review of the conditional path count (10)–(15), near-template estimates and binary combination of labels. Lean covers the guard and deterministic pool inequalities only. The sharp call exponent with n additions, larger allowances, the case L≤2n at this budget and unrestricted rewrites of the continuation remain outside this conclusion."
+}
