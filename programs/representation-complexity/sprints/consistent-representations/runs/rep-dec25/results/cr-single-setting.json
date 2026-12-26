@@ -1,0 +1,39 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-single-setting",
+  "question": "partition. Is one change of threshold at disclosure necessary for the n^(5/4) additional-duration order? In the cr-fixed-sensor experiment with d=10, T=floor(sqrt n), fixed 0<epsilon<=1/4096, blind worst expected duration <=n^(7/4), require a single positive integer h chosen deterministically before any observation for both fresh Poisson pools on EVERY shot before and after disclosure. Same oscillator, mass cap, unknown damping and efficiency, balanced partition independent of coins conditional on input, all unions simultaneously within epsilon with probability >=2/3 for each input and partition. Allow arbitrary feedback, stopping, pool redesign, randomized acquisition and decoding. Decide whether any such h achieves O(n^(5/4)) additional worst expected duration. Preserve duration charge t once per shot.",
+  "family": "MIX",
+  "test": "Bounded probe through decisive evidence or 12:05:58 UTC, aim to hand back before soft review. At 601ed49db6e15160d7b17e94aabb261c13238d3d only the suffix has a fixed threshold. At ordinary handoff record prediction. Distinguish loss of access to small-duration calibration from pooling. Test large h on two permissible nuisance laws hiding a visible difference at long times and small h against the saturation lower bound allowing full-count prefix information. Compare with the cr-fixed-sensor threshold change and apply the prior art from cr-photon-prior and the stationary sensor comparison. This tests whether reconfiguration itself has value. No refinement of constants. Structural only, no cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Separate one fixed threshold from a change at disclosure under adaptive Poisson pooling",
+  "outcome": "candidate",
+  "links": [
+    "extends=rep-dec25/cr-fixed-sensor",
+    "uses=rep-dec25/cr-click",
+    "uses=rep-dec25/cr-steered-threshold",
+    "uses=rep-dec25/cr-photon-prior",
+    "uses=rep-dec25/cr-poisson-review"
+  ],
+  "subjects": [
+    "adaptive Poisson pooling",
+    "fixed thresholds and disclosure",
+    "Poisson mixture testing"
+  ],
+  "significance": "No one deterministic setting throughout can attain order n^(5/4) additional expected duration. The lower bound is Omega(n^(11/8)). A single planned change from one to ceil(n^(1/4)) at disclosure suffices by the prior upper construction. On a stationary array with known baseline the fourth-order local testing advantage survives thresholding.",
+  "prior": "cr-fixed-sensor at 601ed49db6e15160d7b17e94aabb261c13238d3d fixes only the suffix threshold. Adopt the arrival-time inequality from the supervisor censoring report (2) at 3adbd96552af9f60f833510b854afe77b10ba00f. Han Lecture 7 Theorem 4 and Wu and Yang Appendix B Lemma 6 treat scalar Poisson mixtures. Elgendy and Chan (16) supplies the stationary rounding rule. Added here are the paired physical laws with one slow rate, the exact eight-stream kernel and the adaptive comparison in (4)-(6). Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-single-setting/README.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-single-setting/blocks.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-single-setting/large.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-single-setting/small.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-single-setting/stationary.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-single-setting/Mixture.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-single-setting/checks.py"
+  ],
+  "published": "2026-12-26T10:36:46Z",
+  "obligation": "partition",
+  "premises": "One fixed capped mass vector and unknown damping and efficiency, one balanced ten-cell partition independent of the tape given the input, fixed epsilon in (0,1/4096], simultaneous success on all unions for every input and partition. Integer time capped at floor(sqrt n). One deterministic positive integer threshold on both fresh Poisson pools throughout. Charge t once per bipartition. Unrestricted feedback, disclosure stopping and joint decoding. Worst expected blind duration at most n^(7/4), separately worst expected additional duration. Include every calibration shot.",
+  "gap": "Candidate hand proof. Check the uniform coupling and stopped two-pool simulation under a block exchange first. Lean covers five algebraic and analytic steps only. Verify the paid one-change upper separately. Endpoint review excludes the intermediate full-count converse and the new negative proof does not require it. Optimum single-setting order between n^(11/8) and n^(3/2), randomized initial settings and the timing of a change away from disclosure remain unresolved."
+}
