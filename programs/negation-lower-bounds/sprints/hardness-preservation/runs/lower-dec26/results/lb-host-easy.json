@@ -1,0 +1,42 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-host-easy",
+  "question": "For the exact K3 branches with the independent root replaced by a constant, how close can a polynomial-size full-cube upper construction come to the half-clique lower witness? Can the actual seed structure permit a larger saving than generic weight bands at the branch length?",
+  "family": "HOST",
+  "test": "The exact j-level argument survived a constant root but gives no upper bound. Determine whether a branch-only route could reach the native regime. Keep the fixed Harnik–Raz choices, price both constant roots and compare at the ambient input length with a common degree. Use published GLOBAL sum.md where helpful, separate rank and address cost, and test whether a loss is necessary for a whole method. Seek a changed asymptotic comparison or method barrier. Structural nonuniform circuit size only, no solver development or cryptanalysis. Checkpoint within 20 min.",
+  "verifies": null,
+  "summary": "Match the K3 constant-root band budget within adaptive cofactor recursion",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-host",
+    "uses=lower-dec26/lb-global",
+    "uses=lower-dec26/lb-synth",
+    "uses=lower-dec26/lb-residual",
+    "uses=lower-dec26/lb-copy",
+    "extends=sim-dec26/sim-native-orbits",
+    "uses=sim-dec26/sim-root-restrictions"
+  ],
+  "subjects": [
+    "negation-limited circuits",
+    "Harnik–Raz",
+    "weight bands"
+  ],
+  "significance": "The conditional budget of both constant roots exceeds the displayed HALF-CLIQUE witness by twice log log log n up to bounded terms. Adaptive cofactor recursion with the stated source and exit rules cannot remove the loss. At the native base its method price is at least n to a power of order sqrt(log log n).",
+  "prior": "Fathi v1 Lemmas 7–8, Theorem 9 and Proposition 11, Kardeş v1 Lemma 5.1, CKR v2 section 2, GLOBAL and ROOT give the comparison tools and upper scale. NATIVE counted simultaneous deletion wires for HC. The fixed-weight local covers and partial-erasure count for the actual seed are candidate deductions. Priority and independent review open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-easy/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-easy/barrier.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-easy/layer.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-easy/Cover.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-easy/Exposure.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-easy/compare.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-easy/layer.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-easy/stress.py"
+  ],
+  "published": "2026-12-26T11:09:50Z",
+  "obligation": "compare",
+  "premises": "Exact constant-root K3 controls at the ambient n with t fixed disjoint Harnik–Raz seeds. Nonuniform full-cube DAG, binary AND and OR, every unary NOT charged, arbitrary depth and reuse. A polynomial ordinary seed bound in n suffices for both upper constructions at one common degree. The method lower bound uses CKR estimates, the pinned RESIDUAL and COPY lemmas, a weight order with bounded lag and simultaneous partly erased cofactor wires or the specified local exits.",
+  "gap": "General small positive cuts need not supply the ordered face and simultaneous wires. For the full native collection of lower budgets it remains to prove width at least a degree-dependent constant times m/log n for every polynomial price on the unrestricted seed. No unconditional polynomial upper or higher unrestricted lower budget is established."
+}
