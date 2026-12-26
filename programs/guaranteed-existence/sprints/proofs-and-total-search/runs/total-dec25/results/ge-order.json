@@ -1,0 +1,31 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-order",
+  "question": "For tournament violations and all literal refinements, which relabeling symmetries permit a signed real dual to beat the nonnegative baseline?",
+  "family": "ORDER",
+  "test": "Return exact orbit totals and a proof of every absolute subcube constraint for the first signed improvement, or exhibit the precise refinement defeating a score-sequence ansatz. Explain which feature could scale beyond the published small cases. Keep work structural, no cryptanalysis or solver development. Protect until 08:20:58Z unless decided earlier.",
+  "verifies": null,
+  "summary": "Separate the five-label ordering dual of 27 from the score optimum 511/19 and prove signed gains for every size from five",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "ordering principle",
+    "signed dual"
+  ],
+  "significance": "Vertex symmetry and even sorted scores permit a strict gain exactly from five labels. The score restriction costs 2/19 at five. Minimum-free block averaging gives a fixed relative gain on the cycle term for all sizes from twelve.",
+  "prior": "Potechin and Zhang, ICALP 2024 Definition 30 and Theorem 32, arXiv:2205.03577v1 section 4.2 report 27 at five and a restricted gap at seven. Explicit certificates, score cap and uniform factor derived here. Priority unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order/scores.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order/scores.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order/five.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order/five.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order/block.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order/Order.lean"
+  ],
+  "published": "2026-12-26T04:38:23Z",
+  "obligation": "order",
+  "premises": "Tournament pair bits, exact real identity on each assignment, all literal refinements of outgoing stars and oriented cycles. Signed tests bound total absolute coefficient size at unrestricted degree, including integer proofs. With C oriented cycles, a uniform minimum-free leading block scales by C/440 from twelve labels.",
+  "gap": "The certified excess 289 C/56320 from twelve labels still has cubic growth. A fixed leading block preserves its restricted ratio. Unbounded ratios, superpolynomial growth and binary comparisons remain open here. Lean covers the inequalities given the hand-counted probability cases."
+}
