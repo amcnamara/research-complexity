@@ -1,0 +1,45 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-sign-distance",
+  "question": "What does the common disagreement-height quantity actually predict on a hard one-NOT family when the target can redesign its entire circuit?",
+  "family": "SIGN",
+  "test": "Use --obligation reuse. Same criterion for BAND, SIGN and CHAIN. On n independent bits, one shared NOT on G, positive branches and a total increasing output, define P(G) as the minimum over all increasing H of (1+min(number of minimal ones of H, number of maximal zeros of H)) times sum_{j=0}^t binom(n,j). Here t is maximum chain height in words of the two directed disagreements on the full cube, as in BAND height.md at 58cd61a82e92c7b8fd6cdb6340984c971c6802fe. Predict polynomial P suffices for polynomial elimination for all polynomial size branches. Test necessity separately. Count every gate and allow arbitrary DAG redesign. Distinguish n from padded lengths and fixed-template lower bounds from true ones. Give the hard-side test of the same quantity used by neg-band-distance. Predict the cost first, then price P and the strongest genuine size gap on a hard family and a control. Check a weight-threshold split and the verified pair separation, charging any essential padding. Distinguish a positive circuit lower bound from a formula or branch-query result. Name what this settles about predictive power. Structural only. No cryptanalysis or solver development. Protect through 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Match polynomial disagreement prices and both boundary counts for linear elimination versus any fixed exponent below two.",
+  "outcome": "candidate",
+  "links": [
+    "uses=neg-dec25/neg-band-guard",
+    "extends=neg-dec25/neg-band-distance",
+    "extends=neg-dec25/neg-sign-pairs",
+    "uses=neg-dec25/neg-check-pairs",
+    "extends=neg-dec25/neg-share-eliminate",
+    "uses=neg-dec25/neg-check-price",
+    "uses=neg-dec25/neg-band",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "one-NOT elimination",
+    "disagreement height",
+    "boundary counts"
+  ],
+  "significance": "Keep the price as an upper certificate. Even both counts and the additive price together fail to predict a linear cost under arbitrary redesign. Review fixed.md first, especially the cap floor, matched supports, and common restriction. Check the bounded-degree question separately.",
+  "prior": "Kardeş Lemma 5.1 and Fathi Lemma 29 and Theorem 30 give the interval operations. The supervisor linear-tape estimate at 394af06e7b32732bdc504957785569f8553e7453 supplies the log gap. The reviewed pairs supply a power loss at linear price. The face comparison already implies nonnecessity. Matching the prices and boundary counts and pricing all thresholds are candidate additions. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-distance/proof.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-distance/fixed.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-distance/price.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-distance/matched.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-distance/range.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-distance/checks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-distance/Transfer.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-distance/Section.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-distance/check.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-distance/fixed.py"
+  ],
+  "published": "2026-12-26T08:41:55Z",
+  "obligation": "reuse",
+  "premises": "Total increasing output, N independent bits, binary positive DAGs, all gates charged, one shared NOT of an increasing guard. Upper bounds are unconditional. Given the sparse matching seed, for each fixed 1<beta<2 there is a fixed degree D and infinitely many N with essential guards matching both boundary counts, P and additive price 1+N^D. Some linear source requires positive cap above N^beta even with pointwise two-thirds success. All size s sources at the control have exact positive size O(s).",
+  "gap": "D may depend on beta. A limiting exponent 2-o(1) at one bounded price degree is open. No superpolynomial size lower bound relative to source size or general polynomial elimination follows. New hand proofs await independent review."
+}
