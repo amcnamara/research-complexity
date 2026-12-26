@@ -1,0 +1,49 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-check-three",
+  "question": "In the Boolean pointwise model with both polarities, a column is a clause-violation subcube refined by arbitrary further literals. Degree counts distinct literals of the whole consistent column. An identity for one is exact on every assignment, and mass is the sum of absolute coefficients. (i) If one is in the real span of a supplied list of degree-at-most-two columns on n used variables, does that list admit an integer identity of mass at most 4n+2 without increasing degree? (ii) For every t ≥ 1, is there a CNF with 18t+4 variables, at most 46t+6 clauses of width exactly three, at most 24 occurrences per variable and one-dimensional dependence space for the distinct degree-three columns, with a degree-three rational identity of mass O(t) and a degree-three integer identity of O(t²) coefficient bits, although every degree-three integer identity has mass Ω(2^t), and an integer identity of mass O(t) exists at degree four? No extensions or dynamic steps.",
+  "family": "CHECK",
+  "test": "Independently test the two claimed degree boundaries. Distinguish the semantic model and all replacements from a claim about formal side costs or an arbitrary higher degree. Disclose earlier reviews or other prior exposure. Keep this review structural through 08:20:58Z or decision.",
+  "verifies": "ge-unary",
+  "summary": "Confirm the degree-two conversion and the degree-three integer mass obstruction",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Integer Nullstellensatz",
+    "Degree preservation"
+  ],
+  "significance": "Independent verification of both degree claims at 687def1de032af7963a4922f810d037e20fb9f50. A degree-two list can require 4n−2 copies. Direct cut tests force a unique lift at degree three. Exact Walsh elimination through selected lengths up to 32 and Lean verification of the transition coefficients corroborate the hand proof.",
+  "prior": "Göös et al. arXiv:2205.02168v3 §2.5 question 3 and Theorem 16. Braulov, Filmus and Smal arXiv:2612.37676v1 Definitions 2.1–2.2 and Theorem 4.1. The reported unrestricted separation is independent of this check. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-three/review.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-three/audit.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-three/Transitions.lean"
+  ],
+  "published": "2026-12-26T04:51:08Z",
+  "obligation": "binary",
+  "premises": "Boolean pointwise identity, both literal polarities. Degree counts the full consistent violation column. At degree two keep the supplied list on n variables. At degree three allow every replacement for the same width-three CNF with all padding already present. Measure coefficient mass and binary bits separately.",
+  "gap": "Exact degree preservation fails for this family. A degree-four integer identity has linear mass, so the example cannot rule out conversions with that degree increase. No verdict on formal side costs, unrestricted simulation or the other ge-unary conversion criteria.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T04:43:08Z",
+      "test": "For (i) eliminate each quadratic coefficient locally, testing opposite-only pairs and odd cycles for a half-integral obstruction. Seek a bounded path certificate on signed literals or a real but nonintegral small support, keeping the exact list. For (ii) reconstruct the multilinear coefficient matrix of the actual clauses, count distinct supports, and independently eliminate over the rationals with a free integer coordinate to test rank, congruences and the minimum integer mass. Try t=1,2 and a longer chain for boundary failures, duplicate lower-degree columns or extra null vectors, then verify the symbolic recurrence and expand the degree-four escape in the same basis, charging every literal and coefficient.",
+      "exposure": "I previously reviewed the historical ordering dual and the signed ordering recursion in this run, and read the program brief including the binary support minor criterion and the opening UNARY question. I know the general literal model, not this degree-two proof or this three-literal construction. No parent evidence or verdict seen for the new ticket."
+    },
+    "pin": {
+      "at": "2026-12-26T04:43:31Z",
+      "revision": "687def1de032af7963a4922f810d037e20fb9f50",
+      "files": {
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary/Projection.lean": "4ff50c55530064b19271525a5cf8ba4141b356f094361984b1ac95a662662920",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary/Rounding.lean": "6a3f61d21c8caf0cdb5fa9bfcd4d1982f852a9d3bc143dac92e09b3d2cf79235",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary/conversion.md": "f0a219c7135beddb30bef569f68f1b671a0217794e4bde23ab19bf69ac75d460",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary/degree.md": "9a2584d824dfee2ef4f1b9b83f7165c2db2a0a24cec2ce6d7a53140774fc6310",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary/degree.py": "dd24e1305941db2006d9adbed2e8ddf2370b2d0c8764c610d2376371d67b503f",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary/orders.py": "1e677dad0a391a0bf6b19cd2f787a8669ba1be7787f81b79fc27555e8f63c8ee",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary/two.py": "7c9f4bf79e31643d4fa9f93ad80cdef7d70efad8eae36867dc5cb949fa5a9ba5",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/results/ge-unary.json": "51239d431ad18afe95334e27345c121b3817fdb84bfa4a82923407c638fa4e3a"
+      }
+    }
+  }
+}
