@@ -1,0 +1,50 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-common",
+  "question": "Let V be a positive integer, N=binom(V,2), 2≤L≤N integers, s≥0 integral, 0<ε<1. The native bit on the N labelled edges is existence of a clique of order ceil(V/2). All tests are nonuniform positive circuits with binary AND and OR at unit price, constants, wires and fan-out free, arbitrary depth and sharing. For native laws U,W let Δ_s(U,W) be the largest E_U G−E_W G over tests costing at most s. Allow all full-cube projections of perfect matching in a simple bipartite graph with equal shore sizes and maximum degree three, all input edge flags essential, to this native bit. A projection replaces each native edge by a constant or a positive flag, repeats allowed, uses every flag and realizes the matching bit exactly. Each pair (P_i,Q_i) of native laws is an arbitrary finite mixture, with common index weights on both signs, of pairs of yes and no laws supported on a common projection image per component, each component individually satisfying Δ_s≤ε. Different components and indices may use unrelated projections. A list of L such pairs requires Δ_s(Q_i,P_{i+1})≤ε for every i<L using exactly the same interior laws. Is it true that if no such list exists, with M=ceil(64(N+1)L²/ε²), one function r on the full native cube into {0,…,L−1} has all cuts [r≥j] jointly computable at cost at most Ms+2M²+L and, for each projection and each rank value, one test of cost at most Ms+2M² agrees with the native bit throughout that image at that rank? Level tests may differ by projection and rank and have no off-promise obligation. Conversely if every cut and each such level test cost at most p individually, are all these lists excluded whenever s≥3p+2 and (2L−1)ε<1?",
+  "family": "CHECK",
+  "test": "Independent review of the two finite implications only. Freeze prior exposure and an adverse test before disclosure. Exclude asymptotic changes of scale and applications. Structural nonuniform circuit size only. No solver development or cryptanalysis. Checkpoint within 20 minutes.",
+  "verifies": "lb-native-reuse",
+  "summary": "Confirm the finite common rank implications for native matching projections",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "HALF-CLIQUE",
+    "common rank",
+    "directed gap"
+  ],
+  "significance": "With M = ceil(64(N+1)L^2/epsilon^2), no L-pair list gives one rank whose cuts together cost Ms+2M^2+L or less, with a separate Ms+2M^2 budget per projected level. Individual prices p exclude lists when s >= 3p+2 and (2L-1)epsilon < 1. Lean checks the level obstruction, clipping and chain. The exact example distinguishes compatible links from a compatible list.",
+  "prior": "Fathi p. 12 separates two sign sets. Sheshadri v2 Theorem 17 uses ordered transitions for disjoint copies. Compare lb-synth-ranks and lb-native-middle. Here the convex game keeps each forward pair intact before local separation. Prior exposure disclosed in the freeze. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-common/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-common/Common.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-common/controls.py"
+  ],
+  "published": "2026-12-26T16:55:45Z",
+  "obligation": "native",
+  "premises": "Native HALF-CLIQUE on N labelled edges, N binomial V choose 2. Integers 2 <= L <= N and s >= 0, 0 < epsilon < 1. Components use a common full-cube projection of essential subcubic bipartite matching on both signs and have forward gap at most epsilon individually. Mixtures share weights. Intervening gaps use those same laws. Nonuniform positive binary gates cost one with free constants, wires and reuse.",
+  "gap": "Both finite implications hold at the pin. They leave open the existence of cheap common ranks or absence of lists at proposed scales. No verdict on weight dependence, asymptotics, applications or later files.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T16:28:44Z",
+      "test": "Try an abstract two- or three-link game in which unrelated images overlap, distinct components have different hard pairs and a shared middle mixture must meet incompatible adjacent demands. Test whether separating the convex game really yields a single rank on the whole cube rather than a chain of image-dependent choices, with enough strict slack after one common rounding of the cuts. Check the reverse inequality using a clipped level test with arbitrary off-promise behavior and different tests for each component. Track all links, sign orientation, end ranks, the empty hard-pair case, s=0, small epsilon and joint gate accounting including repeated flags, fan-out and integer ceilings.",
+      "exposure": "Returning CHECK reviewer of partition, K3, matching, arity, native projection, signed gates, Hall, expansion, distance, covers, one-edge joins, rank restrictions and movement work. I know directed monotone gaps, fixed interior laws, minimax, threshold amplification and rank ideas from this reused session, including possible related exposure in prior native comparisons. No new parent proof, state, evidence or broader search opened for this assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T16:29:02Z",
+      "revision": "5209422955b2c07b2fd943ffcd7e1af8b507d87a",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-reuse/both.md": "17f1b5ff0564fb18f406735ec38b0c2b5ca6fb8d1d4c653222a444ee1e0dfbea",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-reuse/entropy.md": "e5e99618c8262da9ceb8ae510b0f254f125154757fd120dea19ddadc66331d2a",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-reuse/pool.md": "d6f7470e605722ae9d0b087220c7461f1a15f4ce4880da32acd744f464cdd897",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-reuse/product.md": "2bb3d2e0bdafe8527ad3809c142a7802b9e1ded02584ce68f3abd02b089a38d4",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-reuse/rank.md": "fbcea6e2ec51407924a8188b2135f0d9489db85f8532dd58ac0f34731ba9b864",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-reuse/scale.md": "90d12a9cde4cdf7dcc860d09e0c98b5e2b119b2c63f6574a6db6f217592b3cbe",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-reuse/slots.md": "ad896f13093410a044d1b816ac9497faad2886759ad8d8005a67aab3856c55d4",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-reuse/visits.md": "0722f01d4f58634501bd44009e561f88d411181155683181b56d37e63a25d8e4"
+      }
+    }
+  }
+}
