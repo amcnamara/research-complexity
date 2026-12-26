@@ -1,0 +1,45 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-limit-adaptive",
+  "question": "For a finite input-independent law on native HALF-CLIQUE with more than one adaptive NOT, when do shallow guards force exact positive bands of growing width, and is the loss governed by the number of NOTs or the number of possible prefixes?",
+  "family": "LIMIT",
+  "test": "Try q=2 first. For every fixed prefix of earlier NOT outputs assume a shallow monotone description of the next guard, with polynomial total description cost. Keep polynomial mean binary size, the middle-third pointwise advantage and matching all-large order convention of 9a99866c. Charge the number of true guard transitions after restriction, comparing a union bound over frozen prefixes with a correction following only reached branches. Test adaptive binary weight cuts on a logarithmic set of raw edges against a linear-in-q estimate. Seek the dependence on growing q with 2^q polynomial or a barrier for the proposed charge. Preserve strict separation from a claim about arbitrary redesign. Structural nonuniform size only. No solver development or cryptanalysis. Protect to 16:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Adaptive shallow guards force growing exact positive bands when Nγ dominates the sum over levels of min(2^(i-1), log^(h-1) N). The transition charge is sharp. A linear q bound fails already on binary weight cuts, and positive bands yield calibrated laws through polylogarithmic prefix counts.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-limit-shallow",
+    "uses=sim-dec26/sim-limit-padding",
+    "uses=sim-dec26/sim-limit-guards"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "adaptive monotone queries",
+    "positive bands"
+  ],
+  "significance": "Determines the worst-case reached transition count at every fixed depth and polynomial prefix count. Converts a diverging normalized advantage to growing exact positive width. Matches the reverse scale through polylogarithmic prefixes at suitable depth.",
+  "prior": "Amireddy, Jayasurya and Sarma v1 Theorems 1.1 and 4.3, Boppana sensitivity, canonical switching and the single-guard pool at 9a99866c. New comparison uses per-level first differences and a calibrated reverse law. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/reached.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/Reached.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/reached.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/calibration.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/Calibration.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/calibration.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/influence.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/switching.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/depth.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/Nested.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/nested.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/levels.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/Level.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-adaptive/level.py"
+  ],
+  "published": "2026-12-26T12:37:51Z",
+  "obligation": "obstruction",
+  "premises": "Native HALF-CLIQUE at every large order. Finite input-independent laws of polynomial mean binary size with q NOTs, polynomial 2^q and polynomial mean total depth-h positive descriptions of frozen guards. Pointwise signed advantage γ on the middle third. One fixed list per exact band. Only the separate redesign ceiling uses sparse matching hardness.",
+  "gap": "Ordinary polynomial size has not yielded growing Nγ divided by the transition charge. Sharpness concerns supplied draws and increasing additive repair under independent injective restrictions. At large q the best advantage at prescribed depth is open. No unconditional bound against redesign."
+}
