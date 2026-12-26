@@ -2,6 +2,8 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Fintype.Perm
+import Mathlib.Data.Fintype.CardEmbedding
+import Mathlib.Data.Finset.Powerset
 import Mathlib.Logic.Equiv.Basic
 import Mathlib.Data.Finset.Sigma
 
@@ -129,5 +131,107 @@ theorem prescribed (hd : dense X) (hk : 4 * K.card ≤ Fintype.card α) (f : α 
       (by rw [Nat.mul_right_comm]; exact Nat.mul_le_mul_right 4 (ih hs))
 
 #print axioms prescribed
+
+
+/- Count events that some permutation can differ in m rows by using
+   cells from a fixed common pool A. No independence of its choice is needed. -/
+
+private theorem union_scaled {β γ : Type} [DecidableEq γ] (S : Finset β)
+    (F : β → Finset γ) (d b : ℕ) (h : ∀ z ∈ S, (F z).card * d ≤ b) :
+    (S.biUnion F).card * d ≤ S.card * b := by
+  calc
+    _ ≤ (∑ z ∈ S, (F z).card) * d := Nat.mul_le_mul_right _ card_biUnion_le
+    _ = ∑ z ∈ S, (F z).card * d := sum_mul ..
+    _ ≤ ∑ _z ∈ S, b := sum_le_sum h
+    _ = S.card * b := by simp
+
+def allPerms (X : α → Finset α) := fillings X id ∅
+
+def pin (I J : Finset α) (f : ↥I ↪ ↥J) (i : α) :=
+  if h : i ∈ I then (f ⟨i,h⟩).val else i
+
+noncomputable def via (X : α → Finset α) (m : ℕ) (I J : Finset α) :=
+  if I.card = m ∧ J.card = m then
+    univ.biUnion (fun f : ↥I ↪ ↥J => fillings X (pin I J f) I)
+  else ∅
+
+noncomputable def covers (X : α → Finset α) (m : ℕ) (S : Finset (α × α)) :=
+  via X m (S.image Prod.fst) (S.image Prod.snd)
+
+variable {m : ℕ}
+
+theorem cover_bound (hd : dense X) (hm : 4*m ≤ Fintype.card α)
+    (S : Finset (α × α)) :
+    (covers X m S).card * (Fintype.card α)^m ≤
+      m.factorial * ((allPerms X).card * 4^m) := by
+  let I := S.image Prod.fst
+  let J := S.image Prod.snd
+  by_cases h : I.card = m ∧ J.card = m
+  · have c : (univ : Finset (↥I ↪ ↥J)).card = m.factorial := by
+      rw [card_univ, Fintype.card_embedding_eq, Fintype.card_coe, Fintype.card_coe,
+        h.1, h.2, Nat.descFactorial_self]
+    change (if I.card = m ∧ J.card = m then
+      univ.biUnion (fun f : ↥I ↪ ↥J => fillings X (pin I J f) I) else ∅).card * _ ≤ _
+    rw [if_pos h, ← c]
+    apply union_scaled
+    intro f _
+    have t := prescribed (K := I) hd (by rw [h.1]; exact hm) (pin I J f)
+    rw [h.1] at t
+    simpa [fillings, allPerms] using t
+  · change (via X m I J).card * _ ≤ _
+    rw [via, if_neg h]
+    simp
+
+def diff (ρ σ : Perm α) := univ.filter fun i => σ i ≠ ρ i
+
+theorem appears {ρ σ : Perm α} (hρ : ρ ∈ allPerms X)
+    (h : (diff ρ σ).card = m) :
+    ρ ∈ covers X m ((diff ρ σ).image fun i => (i, σ i)) := by
+  let I := diff ρ σ
+  let J := I.image σ
+  have hj : J.card = m := (card_image_of_injective I σ.injective).trans h
+  have inJ (i : α) (hi : i ∈ I) : ρ i ∈ J := by
+    refine mem_image.mpr ⟨σ.symm (ρ i), ?_, Equiv.apply_symm_apply ..⟩
+    refine mem_filter.mpr ⟨mem_univ _, ?_⟩
+    intro e
+    rw [Equiv.apply_symm_apply] at e
+    have eq := ρ.injective e
+    exact (mem_filter.mp hi).2 ((congrArg σ eq).trans (Equiv.apply_symm_apply ..))
+  let f : ↥I ↪ ↥J :=
+    ⟨fun i => ⟨ρ i.val, inJ _ i.property⟩, fun _ _ e =>
+      Subtype.ext (ρ.injective (congrArg Subtype.val e))⟩
+  have fst : ((diff ρ σ).image fun i => (i, σ i)).image Prod.fst = I := by
+    simp [I, image_image, Function.comp_def]
+  have snd : ((diff ρ σ).image fun i => (i, σ i)).image Prod.snd = J := by
+    simp [J, I, image_image, Function.comp_def]
+  rw [covers, fst, snd, via, if_pos (show I.card = m ∧ J.card = m from ⟨h,hj⟩)]
+  refine mem_biUnion.mpr ⟨f, mem_univ _, mem_filter.mpr
+    ⟨mem_univ _, (mem_filter.mp hρ).2.1, ?_⟩⟩
+  intro i hi
+  simp [pin, hi, f]
+
+/-- The required conditional union bound for a fixed good board and
+    common pool A. B may pick a different witnessing matching at each ρ.
+    A need not be disjoint from X. -/
+theorem change_bound (hd : dense X) (hm : 4*m ≤ Fintype.card α)
+    (A : Finset (α × α)) (B : Finset (Perm α))
+    (legal : B ⊆ allPerms X)
+    (witness : ∀ ρ ∈ B, ∃ σ : Perm α, (diff ρ σ).card = m ∧
+      ∀ i ∈ diff ρ σ, (i, σ i) ∈ A) :
+    B.card * (Fintype.card α)^m ≤
+      A.card.choose m * (m.factorial * ((allPerms X).card * 4^m)) := by
+  have sub : B ⊆ (A.powersetCard m).biUnion (covers X m) := by
+    intro ρ hρ
+    obtain ⟨σ,h,ha⟩ := witness ρ hρ
+    refine mem_biUnion.mpr ⟨_, mem_powersetCard.mpr ⟨?_,?_⟩, appears (legal hρ) h⟩
+    · exact image_subset_iff.mpr ha
+    · rw [card_image_of_injective, h]
+      intro i j eq
+      exact congrArg Prod.fst eq
+  rw [← card_powersetCard]
+  apply (Nat.mul_le_mul_right _ (card_le_card sub)).trans
+  exact union_scaled _ _ _ _ (fun S _ => cover_bound hd hm S)
+
+#print axioms change_bound
 
 end AddedCells
