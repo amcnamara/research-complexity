@@ -1,0 +1,42 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-shared-wire",
+  "question": "What checkable property of the supplied positive H and G bounds the cost of one positive wire replacing the shared NOT on every pivotal input for a total increasing bit?",
+  "family": "ELIMINATION",
+  "test": "Reuse. Derive a bound on the positive separator from circuit structure independent of its optimum. Charge all auxiliary signals once per physical gate. Test fan-out followed by a rejoin and the expensive-table grid with a cheap positive rewrite. Identify what can be relaxed without assuming the conclusion. Protected to 20:13:46 UTC or decisive proof or counterexample. Structural work only, no solver development or cryptanalysis.",
+  "verifies": null,
+  "summary": "Majority closure of pivotal inputs gives one shared positive replacement of cost at most $nh+g$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-share-eliminate",
+    "extends=rep-dec25/cr-common-wire",
+    "uses=neg-dec25/neg-sign-distance",
+    "uses=neg-dec25/neg-check-price"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "negation elimination"
+  ],
+  "significance": "The two-coordinate test and its corrections price one wire even on the grid with expensive proof tables. Under the sparse matching premise, every affordable redesign on the selected faces has many disjoint failures for every vector within the stated budget.",
+  "prior": "Dunne, Theorems 3.3–3.4, replaces literals across circuits for fixed $f$. Here $H$ is fixed and the compatible guard varies. The prior deletion recursion and masks supply one-sided tests. Kardeş v1, §5 uses weight intervals. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-shared-wire/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-shared-wire/pivots.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-shared-wire/grid.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-shared-wire/squares.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-shared-wire/directions.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-shared-wire/Pivots.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-shared-wire/Corners.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-shared-wire/Incidence.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-shared-wire/check.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-shared-wire/squares.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-shared-wire/directions.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-shared-wire/replay.py"
+  ],
+  "published": "2026-12-26T17:21:23Z",
+  "obligation": "reuse",
+  "premises": "One total increasing bit $f(x)=H(x,\\neg G(x))$ on $n$ raw inputs, positive $H,G$ of binary sizes $h,g$, exact, nonuniform, arbitrary depth and fan-out. Count each binary AND or OR and unary NOT once per physical gate. Use one positive replacement at every consumer. With a constant direction and a maximal packing of $\\nu$ marked pivotal triples, $P\\le nh+g+3\\nu(h+1)$. Variable choices pay their full joint cost $t$. Only the obstruction across all cheap redesigns uses the prior sparse matching premise.",
+  "gap": "Arbitrary sources need not have majority closure or a cheap direction and correction cover. Taking every $T_i=f$ would assume the needed circuit. The conditional obstruction uses a prior fixed-power gap and gives no general superpolynomial loss for a single deletion."
+}

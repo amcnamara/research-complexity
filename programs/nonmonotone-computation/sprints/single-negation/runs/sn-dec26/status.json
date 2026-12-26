@@ -16,8 +16,8 @@
   "cutoff": "2026-12-26T22:13:46Z",
   "review": "2026-12-27T00:13:46Z",
   "status": "accepting",
-  "as_of": "2026-12-26T17:18:18Z",
-  "catalog_revision": 15,
+  "as_of": "2026-12-26T17:21:23Z",
+  "catalog_revision": 16,
   "tickets": [
     {
       "id": "sn-pairs",
@@ -58,10 +58,10 @@
       "family": "ELIMINATION",
       "test": "Reuse. Derive a bound on the positive separator from circuit structure independent of its optimum. Charge all auxiliary signals once per physical gate. Test fan-out followed by a rejoin and the expensive-table grid with a cheap positive rewrite. Identify what can be relaxed without assuming the conclusion. Protected to 20:13:46 UTC or decisive proof or counterexample. Structural work only, no solver development or cryptanalysis.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-26T16:16:27Z",
-      "expires_at": "2026-12-26T18:14:09Z",
+      "expires_at": null,
       "checkpoint_at": "2026-12-26T17:14:09Z"
     },
     {
@@ -118,8 +118,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-26T16:49:03Z",
       "expires_at": null,
-      "description": "Is polynomial removal of the last NOT for increasing bits with linear-size sources equivalent to uniform polynomial removal of one NOT at every budget?",
-      "checkpoint_at": "2026-12-26T17:10:11Z"
+      "description": "Is polynomial removal of the last NOT for increasing bits with linear-size sources equivalent to uniform polynomial removal of one NOT at every budget?"
     },
     {
       "id": "sn-majority",
@@ -130,9 +129,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T17:04:01Z",
-      "expires_at": "2026-12-26T18:15:31Z",
+      "expires_at": "2026-12-26T18:20:01Z",
       "description": "Does a polynomial bound for removing a NOT on raw majority imply one for every increasing output with a single NOT?",
-      "checkpoint_at": "2026-12-26T17:15:31Z"
+      "checkpoint_at": "2026-12-26T17:20:01Z"
     },
     {
       "id": "sn-guard-prior",
@@ -143,9 +142,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T17:04:16Z",
-      "expires_at": "2026-12-26T18:15:45Z",
+      "expires_at": "2026-12-26T18:20:33Z",
       "description": "Which published one-NOT reductions still work when the only complemented signal must be raw majority?",
-      "checkpoint_at": "2026-12-26T17:15:45Z"
+      "checkpoint_at": "2026-12-26T17:20:33Z"
     },
     {
       "id": "sn-sound",
@@ -169,9 +168,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T17:10:30Z",
-      "expires_at": "2026-12-26T18:15:02Z",
+      "expires_at": "2026-12-26T18:19:21Z",
       "description": "Can one NOT compute the OR of all four pairings of two input blocks much more cheaply than a positive circuit computes one pairing?",
-      "checkpoint_at": "2026-12-26T17:15:02Z"
+      "checkpoint_at": "2026-12-26T17:19:21Z"
     },
     {
       "id": "sn-strict-success",
@@ -182,9 +181,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T17:11:19Z",
-      "expires_at": "2026-12-26T18:11:28Z",
+      "expires_at": "2026-12-26T18:20:37Z",
       "description": "Does beating two-thirds pointwise success by inverse polynomial slack at one NOT imply polynomial exact removal of the last NOT?",
-      "checkpoint_at": "2026-12-26T17:11:28Z"
+      "checkpoint_at": "2026-12-26T17:20:37Z"
     },
     {
       "id": "sn-exterior",
@@ -195,9 +194,22 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T17:15:25Z",
-      "expires_at": "2026-12-26T18:15:34Z",
+      "expires_at": "2026-12-26T18:18:41Z",
       "description": "Does stability under one input identification imply polynomial removal with one missed proof query even when its context contains another proof?",
-      "checkpoint_at": "2026-12-26T17:15:34Z"
+      "checkpoint_at": "2026-12-26T17:18:41Z"
+    },
+    {
+      "id": "sn-check-signed",
+      "question": "For all sufficiently large integers $N$ put $d=\\lfloor(\\log_2 N)^7\\rfloor$ and let $f_N=(\\bigvee_{i=1}^d (u_i\\land v_i))\\land\\bigwedge_{j=1}^{N-2d}z_j$ on the full raw cube $x=(u,v,z)$. All circuits are nonuniform Boolean DAGs with free inputs, constants, fan-out and wires, unlimited depth, and one charge per binary AND, binary OR and unary NOT including input complements. Allow unrestricted redesign. A signed list has one common helper $h(x)$ with at most two output bits computed by a DAG with at most $r$ NOTs in total. A column is $W_i(x)A_i(y)$, where each factor is a conjunction of literals of either sign, possibly empty. Take $F_y(x)=\\sum_i c_iW_i(x)A_i(y)$ with real coefficients. Remove contradictions, repetitions and zero coefficients and merge identical columns on the independent variables $x,y$. Charge support $T$ and absolute mass $M=\\sum_i|c_i|$ separately. Require $|F_{h(x)}(x)-1|\\le1/3$ on every true word. Require $W_i$ alone to imply $f_N=1$ for every term. In a second version replace this last condition by $F_y(x)=0$ for every false word and every $y$. In both versions, is there for $r=1$ a polynomial-size helper circuit and a list with both costs polynomial in $N$, whereas for $r=0$ each cost exceeds every fixed power of $N$ eventually, even with unbounded helper gate count? Are the exact minimum decision circuit sizes for $f_N$ with zero and at most one NOT both $N-1$? The decision and the signed representation are optimized separately.",
+      "family": "CHECK",
+      "test": "After freeze audit the two soundness conventions separately at the specified pin. Distinguish support, absolute mass, decision size, helper cost and formal coverage. State any exposure. Structural comparison only, no cryptanalysis or solver development. Protect until decisive handback or the closeout review.",
+      "verifies": "sn-signed",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T17:20:19Z",
+      "expires_at": "2026-12-26T18:21:11Z",
+      "description": "With two common helper bits, how do signed proof costs for an OR of disjoint pairs with conjunctive padding compare at zero and one NOT?",
+      "checkpoint_at": "2026-12-26T17:21:11Z"
     }
   ]
 }
