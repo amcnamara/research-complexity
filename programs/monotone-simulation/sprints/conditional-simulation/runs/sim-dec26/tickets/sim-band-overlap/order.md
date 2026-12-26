@@ -6,7 +6,7 @@
 
 In the [local argument at the assigned revision](https://github.com/amcnamara/research-complexity/blob/52f15469434ce129568fd1548938dc86a1e7d198/programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-local/windows.md#a-single-fixed-padding-and-exact-extraction), replace the disjoint data by a fresh map at each pivot. Allow arbitrary overlaps, repeated wires, changes of placement in response to previous draws, and fixed coordinates chosen using other draws, even future ones. On an explicit balanced K3 law, **raw placements selected from the past** must still obey $`km=O(n)`$, even with no size charge. The theorem below needs only one bit of past information per output position to stay balanced. It also quantifies how badly that condition must fail to beat the bound.
 
-[A separate information bound](routing.md) handles hidden placements with no such conditioning requirement. It charges their ambiguity given the no image. Both tests extend to positive operations combining growing numbers of bits. A scheme able to hide sufficiently many choices from both tests, or to bypass these laws with other positive tests, is outside this obstruction.
+[A separate information bound](routing.md) handles hidden placements with no such conditioning requirement. It charges their ambiguity given the no image. [Both tests extend](local.md) to positive operations combining growing numbers of bits. A scheme able to hide sufficiently many choices from both tests, or to bypass these laws with other positive tests, is outside this obstruction.
 
 ## Interface and independence
 
