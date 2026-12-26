@@ -1,0 +1,40 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-surplus-mixed",
+  "question": "For m=2n pigeons, omit all within-row pair sources in exactly k rows, retaining every empty row and every same-hole collision. With real coefficients and arbitrary refinements on the whole Boolean cube, must the minimum mass grow superpolynomially for k=floor(n/2)? Can the threshold in k for polynomial mass be located?",
+  "family": "SURPLUS",
+  "test": "Use ge-surplus-cube (15) at 1f8e9beb7. Ignoring k rows leaves a polynomial functional upper bound for k=O(sqrt(n log n)). Fixing the 2n−k functional rows to distinct private holes gives the plain lower bound for k>n via Tripodo v1 Thm 3 on k rows and k−n holes when k−n≥2. Test a new interior regime against both endpoints. Distinguish the full cube from a promise of one double row and quantify any obstruction. Separate from SYNTH's plain case. As recipient, record whether SYNTH's cdf53b7ad selector obstruction confirms your frozen prediction for n² or changes the mixed test. Preserve assumptions pending independent review. Protect through 09:15:58Z or a decisive change. Structural proof analysis only. No solver development or cryptanalysis. Follow RESEARCHER.md math checks.",
+  "verifies": null,
+  "summary": "Locate the polynomial threshold for mixed functionality and separate the one-double promise",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-surplus-cube",
+    "uses=total-dec25/ge-surplus-transition"
+  ],
+  "subjects": [
+    "pigeonhole",
+    "Nullstellensatz",
+    "coefficient mass",
+    "partial functionality"
+  ],
+  "significance": "The mixed log cost has order log n + k²/n. Polynomial mass holds exactly for k=O(sqrt(n log n)). Omitting pairs in floor(n/2) rows forces exponential cost even with at most two marks per plain row, while a single double has polynomial cost.",
+  "prior": "Potechin and Zhang ICALP 2024 §4 question 1 and Theorem 2. Tripodo Hexagon 2611.01187v1 Lemmas 8–10, 15, Proposition 14 and Corollary 16 compare the endpoints. Cube at 1f8e9beb7 addresses the one-double promise. SYNTH at cdf53b7ad addresses selected translations. Literature priority remains open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-mixed/product.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-mixed/threshold.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-mixed/Mixed.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-mixed/blocks.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-mixed/promise.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-mixed/promise.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-mixed/moderate.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-mixed/price.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-mixed/prices.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-mixed/verification.md"
+  ],
+  "published": "2026-12-26T06:34:13Z",
+  "obligation": "surplus",
+  "premises": "Whole Boolean board with 2n rows and n holes. Empty rows and same-hole collisions throughout, within-row pairs omitted in k specified rows. Charge absolute real coefficients across all literal refinements. Maximize ordinary cube pairing before taking the product of two signed row-deletion tests on disjoint blocks. One product measure serves every column. The main threshold includes an elementary calibrated table and uses the published plain upper bound.",
+  "gap": "Independent review pending. Lean covers restriction and product only. The matching one-double lower uses cube (8) and (15). The sharper leading comparison uses the extended functional witness and Tripodo Theorem 3. The least simultaneous double count for the full exponential rate at sublinear k is unresolved."
+}
