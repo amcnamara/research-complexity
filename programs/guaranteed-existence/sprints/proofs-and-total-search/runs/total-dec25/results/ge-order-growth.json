@@ -1,0 +1,36 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-order-growth",
+  "question": "Does the five-slot cancellation amplify when the leading components grow, or is there a structural ceiling for the entire moving-prefix approach? Can it force an extra power of n or a superpolynomial ratio on the original ordering columns?",
+  "family": "ORDER",
+  "test": "Use the full arbitrary-refinement condition. Test growing components or iterated cancellation against incoming and outsider comparisons, accounting for all signed error and normalization. Seek a new asymptotic regime or a proved barrier to the growth scheme. Supervisor is separately testing an upper bound for fixed caps. Protected through 08:20:58Z or decision. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Establish a candidate superpolynomial ordering coefficient lower bound and isolate the nested row obstruction",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-order-components"
+  ],
+  "subjects": [
+    "Ordering principle",
+    "Total coefficient size"
+  ],
+  "significance": "Candidate affirmative answer to the superpolynomial lower-bound part of §4 question 2. The argument at 121e1d8c9 yields n^((1−o(1))log_2 log_2 n) for real and integer total coefficient size. A separate seven-slot table gives a fourth power. Nested laws have exact threshold m=2^s with a forced one-edge disagreement at equality.",
+  "prior": "Potechin and Zhang, ICALP 2024 Definitions 5–9, 30, Theorem 32 and §4 question 2. Their preprint §4.2 gives small LP results. The earlier five-slot lower witness at 6e3bce68b gave cubic times squared logarithm. The later supervisor report acb5817c2 sharpens the exponent separately. Priority unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-growth/verification.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-growth/growth.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-growth/ranks.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-growth/support.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-growth/nested.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-growth/Completion.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-growth/ranks.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-growth/crossing.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-growth/seven.py"
+  ],
+  "published": "2026-12-26T05:20:59Z",
+  "obligation": "order",
+  "premises": "One rational signed mass-one functional on minimum-free n-label tournaments tests every twin-literal refinement of every violation in the pointwise real ordering identity at arbitrary degree. With L=log_2 n, take m=2^d in (L/(2(log_2 L)^2), L/(log_2 L)^2], s=d−ceil(log_2(2d+1)), r=s−3. All nontrivial components lie in m labels. Every cycle column has absolute mass at most binom(m,3)/binom(n,3) times (m+1)(2m)^(2m) times min(1,(5(m−3)/(n−3))^r). Rescale once for the entire family. No efficiency premise.",
+  "gap": "Independent review of the rank construction and shared comparison, Fourier and placement steps remains pending. Lean checks simultaneous polynomial correction given admissible prior slices and compatible line data. This lower bound alone does not force binary proof length or separate complexity classes. A gap remains to the quasipolynomial upper bound."
+}
