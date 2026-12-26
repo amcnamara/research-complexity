@@ -63,3 +63,13 @@ Indeed a proper split loses at least $s-1$ nullity. With $`l_j,r_j`$ vertices of
 This counts fixed connected partitions with an internal nullity certificate. It gives no lower bound on general positive DAGs. For arbitrary shifted instances there need not be a block of this type. A more general contraction would need recoverable membership, enough internal nullity and a positive test for local extendibility on the **same** boundary assignment. For EVEN a connected block always supplies that last condition by parity. For PM a mere parity condition loses the matching restrictions.
 
 Two small controls illustrate the hypotheses. With $n=8$ and $p=q=4$, the disjoint union of two $`K_{3,3}`$ and one $`K_{2,2}`$ has nullity $4+4+1=9=a$ and both predicates hold. The guarded branches reject it because there is no $`K_{4,4}`$. Separately, attach two private leaves to one left vertex and two to one right vertex of $`K_{3,3}`$. The resulting connected graph has ten vertices and nullity four. The four leaf edges satisfy the contracted parity condition together, but the two leaves at a single vertex prevent a perfect matching.
+
+## Matching the receiver's starting rank
+
+For CHAIN's [specific interior start](https://github.com/amcnamara/research-complexity/blob/74036c8437a524ba69a0c909c61bf316a9653d47/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-shift/result.md), put $`r=\lfloor(n+1)/4\rfloor`$, $p=r+1$ and $q=n-2r+1$ for $`n\ge 8`$. The integer $r$ is within $1/2$ of $n/4$. Consequently
+
+```math
+(p-1)(q-1)=r(n-2r)=\frac{n^2}{8}-2(r-n/4)^2=\left\lfloor\frac{n^2}{8}\right\rfloor.
+```
+
+The last equality holds because the integer on the left is below or equal to $`n^2/8`$ by at most $1/2$. Here $`r\le n-2r`$. The width in **levels** is $D+1$, so the condition permits all widths up to $r$ and the construction is polynomial for logarithmic width. These parameters admit yes instances even for PM. Match $p$ pairs inside the block, attach one new left leaf to each of its other $q-p$ right vertices, and pair the remaining vertices off the block. Those attachments add zero nullity.
