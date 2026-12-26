@@ -102,6 +102,21 @@ def matched_vector():
     return len(cube), steps, high, breaks
 
 
+def support_caps():
+    # Distinguish the affine family from the larger-row construction.
+    cases = 0
+    for s in (3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41):
+        b = s*s
+        k = 9*b
+        for p in range(b):
+            a, c = divmod(p, s)
+            chunks_used = {x*s+(a*x+c) % s for x in range(s)}
+            assert b+len(chunks_used)*(8*s) == k
+            assert 2*b < k <= 100*b
+            cases += 1
+    return cases
+
+
 def central():
     # Constants from the growing family. Validate sizes and budgets.
     L, A = 2**14, 2**22
@@ -122,3 +137,4 @@ if __name__ == "__main__":
     print("incidence selections", incidence())
     print("vectors, steps, high, breaks", matched_vector())
     print("size checks", central())
+    print("affine row supports", support_caps())

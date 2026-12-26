@@ -1,0 +1,47 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-native-blocks",
+  "question": "For native, in the conserved increasing vector model of sim-native-scores with $P=\\Theta(k^2)$ and output support $\\le k$, take the high words of a fixed conjunction with at least $P/8$ pivotal deletions. If their log deficit from the full cube is $o((P/k)\\log k)$, must there be a single partition into blocks of size $O(k)$ giving zero certificates on $O(1)$ blocks for a constant fraction of the pivotal deletions on a subfamily retaining that deficit order? Resolve the resulting structural deficit implication or give a counterexample to the exposure mechanism. Charge partition choices and distinguish actual placement correctness from conservation. Structural nonuniform size only. No cryptanalysis or solver development.",
+  "family": "NATIVE",
+  "test": "The local-score obstruction still allows short block certificates. Test incompatible block orders across high words against the prediction bound in sim-native-substitutions (12). Stop with decisive evidence or hand back the remaining obstruction by 19:42:18 UTC.",
+  "verifies": null,
+  "summary": "A single partition can lose an exponential fraction of pivotal words where two fixed partitions prove the logarithmic deficit.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-native-substitutions",
+    "uses=sim-dec26/sim-native-scores",
+    "uses=sim-dec26/sim-native-deficit",
+    "uses=sim-dec26/sim-native-pivots"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "locality",
+    "projections"
+  ],
+  "significance": "Two fixed overlapping partitions can prove the sharp deficit even when every single partition loses an exponential fraction of pivotal words. Under the stated cover or use conditions the worst-case one-weight native placement order matches raw placement.",
+  "prior": "Paturi, Pudlák and Zane §2 price isolated bits. Lecomte, Ramakrishnan and Tan §1.3 study information in local answers computing weight. The residue tests of Lecomte and Ramakrishnan §3 need not be increasing. This extends the earlier length bound (12) and uses the deletion profile (6). Independent review and priority remain open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-blocks/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-blocks/exposure.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-blocks/separation.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-blocks/overlap.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-blocks/transverse.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-blocks/reads.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-blocks/native.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-blocks/checks.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-blocks/Blocks.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-blocks/Sampling.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-blocks/Charge.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-blocks/Reads.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-blocks/blocks.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-blocks/sampling.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-blocks/transverse.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-native-blocks/reads.py"
+  ],
+  "published": "2026-12-26T18:28:39Z",
+  "obligation": "native",
+  "premises": "One fixed conjunction in an increasing vector on $P=\\Theta(k^2)$ labels, arity $\\le k$ and mass $c+2|x|$ everywhere. Fixed overlapping partitions need total cost $O(k)$ per cover and a product of normalized part sizes at least $k^{-1+\\epsilon}$ on $\\Omega(P)$ pivots. Two partitions allow arbitrary sizes with increasing inner answers and $O(Pk^a)$ output uses for fixed $a\\lt1/6$. One-weight native placement additionally requires correctness on all promised graphs. Conditional conversion assumes ordinary polynomial size and a separate common signed source on a growing band.",
+  "gap": "The counterexamples have deficit $\\Theta((P/k)\\ln k)$. Strict little-oh would itself rule out every proposed common partition by length prediction. No proof excludes that premise under conservation alone or produces the required covers after partial exposure. Physical hosting allows false positives. The unrestricted placement lower bound and conditional negation budget are unchanged."
+}
