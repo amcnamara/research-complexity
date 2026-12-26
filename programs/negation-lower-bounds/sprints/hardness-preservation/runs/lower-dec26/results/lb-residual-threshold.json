@@ -1,0 +1,43 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-residual-threshold",
+  "question": "For the tree-dependent two-NOT prefix and whole-word tree placements, does the one-call obstruction survive unbounded-support increasing threshold tests on graph edges?",
+  "family": "RESIDUAL",
+  "test": "Use your pooling inequality (9) as the control. Permit each physical graph edge an arbitrary threshold of a subset of source coordinates, with polynomial positive cost including sharing, arbitrary overlaps and no support cap. Determine whether the D+o(D) ceiling still follows on crossing lengths, or exhibit the first real failure and how much recovery it permits. Separate failure of thinning from a successful correction. Retain the one-response and full q−2 accounting. Work only on structural nonuniform circuit size. Protected through 15:37:17Z or decisive return.",
+  "verifies": null,
+  "summary": "Match the one-response K3 limit for unbounded threshold edge tests",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-residual-one",
+    "uses=lower-dec26/lb-residual",
+    "uses=lower-dec26/lb-copy",
+    "uses=lower-dec26/lb-check-native",
+    "uses=lower-dec26/lb-native-density"
+  ],
+  "subjects": [
+    "K3",
+    "negation elimination",
+    "threshold functions",
+    "half-clique projection"
+  ],
+  "significance": "Determines the leading count D/2+Q/(4m) for one wrapped recovery in the stated model at every large length. Unlimited threshold supports give no fractional gain over D at crossings. Tightness already holds with wires. No unrestricted K3 lower budget changes.",
+  "prior": "Extends the pooling inequality (9) of lb-residual-one. Kardeş v1 §3 fixes K3. CKR v2 §§2.3–2.7 informs the cofactor estimate. Sheshadri v2 Lemma 18 packs polylogarithmic blocks by induced matchings. The sparse and dense comparisons and matching leading count here concern the one-response problem. Priority unresolved.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-threshold/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-threshold/prefix.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-threshold/compare.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-threshold/compensation.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-threshold/capacity.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-threshold/attain.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-threshold/checks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-threshold/Swap.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-threshold/Groups.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-threshold/check.py"
+  ],
+  "published": "2026-12-26T12:01:50Z",
+  "obligation": "residual",
+  "premises": "Fixed K3 OR face and tree-dependent two-NOT prefix. Whole-word tree copies and constants, arbitrary overlapping increasing subset thresholds on physical edges, polynomial positive outside DAG, one tuple and two proposals shared through every consumer. One wrapped reply costs eight extra binary gates and zero NOTs for the wrapper. Witness placement uses wires and constants and retains at most q−2 NOTs.",
+  "gap": "The proof uses a fixed desirability order per edge and simultaneous threshold activation of copies of a single tree word. It leaves arbitrary positive mixing and internal access to the continuation open. The OR residual lacks a new independent graph for iteration."
+}
