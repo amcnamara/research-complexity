@@ -172,3 +172,35 @@ theorem locality [DecidableEq ι] (U : List α) (V : List β) (names : List ι)
 #print axioms locality
 
 end GuardCount
+
+namespace ReplyTransfer
+
+def vote (g z p : Bool) : Bool := (g && z) || (z && p) || (g && p)
+
+/-- At most one of the two marker requirements applies at a given input. -/
+theorem splitVote (pos g z p newG newZ a c : Bool)
+    (hg : Dir pos g newG) (hz : Dir pos z newZ)
+    (ha : g = false → z = true → Dir pos p a)
+    (hc : g = true → z = false → Dir pos p c) :
+    Dir pos (vote g z p) ((newG && newZ) || (newZ && a) || (newG && c)) := by
+  have base : Dir pos (vote g z p) ((g && z) || (z && a) || (g && c)) := by
+    cases g <;> cases z <;> simp [vote] at * <;>
+      first | exact ha | exact hc | cases pos <;> simp [Dir]
+  have eq (b : Bool) : Dir pos b b := by cases pos <;> simp [Dir]
+  have move := either (either (both hg hz) (both hz (eq a))) (both hg (eq c))
+  cases pos <;> simp only [Dir, if_true, Bool.false_eq_true, if_false] at *
+  · exact fun h => base (move h)
+  · exact fun h => move (base h)
+
+/-- On negatives the threshold may be true and additions may create a matching. -/
+theorem oneVote (pos g z p newZ a : Bool)
+    (low : pos = true → g = false) (hz : Dir pos z newZ)
+    (ha : g = false → z = true → Dir pos p a) :
+    Dir pos (vote g z p) (newZ && a) := by
+  cases pos <;> cases g <;> cases z <;> simp [Dir, vote] at *
+  all_goals simp_all
+
+#print axioms splitVote
+#print axioms oneVote
+
+end ReplyTransfer

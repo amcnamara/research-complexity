@@ -76,7 +76,7 @@ def adaptive():
         for pos, boards in ((True, U), (False, V)):
             for x in boards:
                 actual, z, flags, data = evaluate(x, mask, pos)
-                forced = [t and f != (not pos) for t, f in zip(z, flags)]
+                forced = [t and f == pos for t, f in zip(z, flags)]
                 worst = [pos if t else not pos for t in forced]
                 assert evaluate(x, mask, pos, worst)[0] == actual
                 for o in product((False, True), repeat=3):
@@ -162,6 +162,31 @@ def groups():
     print("directed cell pairs by number of witnesses", sorted(hist.items()))
 
 
+
+def reverse():
+    # For every pair of forced sets compare all masks to the minimum one.
+    n, k, w = 3, 2, 4
+    b = n*n-w
+    U, V = tests(n, k)
+    table = {}
+    for mask in range(1 << (n*n)):
+        supply = sum(1 << i for i, p in enumerate(U) if (p & mask) == p)
+        failure = sum(1 << j for j, x in enumerate(V) if (x & mask).bit_count() < b)
+        table[mask] = (supply, failure)
+    feasible = 0
+    for left in range(1 << len(U)):
+        base = 0
+        for i, p in enumerate(U):
+            if left >> i & 1:
+                base |= p
+        options = {failure for supply, failure in table.values() if left & ~supply == 0}
+        for right in range(1 << len(V)):
+            minimal = (right & ~table[base][1]) == 0
+            assert minimal == any(right & ~f == 0 for f in options)
+            feasible += minimal
+    print("reverse feasible rectangles by a single mask", feasible, "of", 1 << (len(U)+len(V)))
+
+
 if __name__ == "__main__":
     fixed(3, 2, 4)
     fixed(4, 2, 7)
@@ -169,3 +194,4 @@ if __name__ == "__main__":
     load(4, 2)
     load(5, 3)
     groups()
+    reverse()
