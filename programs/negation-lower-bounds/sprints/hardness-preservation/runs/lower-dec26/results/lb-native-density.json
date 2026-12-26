@@ -1,0 +1,38 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-native-density",
+  "question": "At n=binom(v,2) can one native HALF-CLIQUE projection pack Ω(v) independent sparse matching seeds of Ω(v) bits each as an exact OR? Determine whether induced-matching obstructions apply to all such projections or only to encodings that force a whole panel at once.",
+  "family": "NATIVE",
+  "test": "The previous tradeoff leaves the linear-in-v size exponent at the half-log budget open for the disjoint route. Test a genuine barrier for a class of projections or a construction escaping it, not a constant improvement. Distinguish a variable occurring on one edge from positive repetitions, simultaneous endpoints of certificates versus all potential flags, and mixed cliques. Account for unused coordinates and possible redundancy of the chosen seed. Keep the ceiling threshold, full cube and unrestricted circuit redesign. Structural nonuniform size only, no solver development or cryptanalysis. Use published evidence. Protect a new mechanism through its substantive test. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Reach a linear size exponent for native half-clique at half the input logarithm in negations",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-native",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "native",
+    "copies"
+  ],
+  "significance": "The star projection gives log2(s+2) at least Omega(max{log n,min{v,n/2^q}}), reaching linear exponent through the ceiling of half the input logarithm. Triangle removal forces sublinear simultaneous matchings in almost all blocks even with repeated reads. Essential potential edges alone can have linear matchings, as the bridge host shows.",
+  "prior": "Compare Bodlaender, Jansen and Kratsch Theorem 7, matching note 000153 Corollary 5.1, Cruz via Thompson Lemma 5, Fox Theorem 1 and Artsemyeu CF 377e003c. The finite vote theorem and near-log polynomial budget precede this work. The selector supports linear hard blocks at linear density. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/stars.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/Star.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/Counts.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/checks.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/obstruction.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/Isolation.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/repetitions.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/bridges.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-density/bridges.py"
+  ],
+  "published": "2026-12-26T11:00:20Z",
+  "obligation": "native",
+  "premises": "Native ceiling-half clique at n=binom(v,2), every large v and every q>=0. Arbitrary single-output binary AND/OR and unary NOT DAGs, input NOTs charged, free wires, sharing and constants. One selector and a matching panel per block, one positive occurrence per essential bit. Assume the audited degree-three host sequence with monotone cost above 2^floor(3h/c) at each large side h for fixed positive integer c. Pointwise randomized extension additionally uses the finite CF vote theorem with worst-case per-circuit budgets.",
+  "gap": "The disjoint route still cannot exclude all polynomial sizes a fixed distance below log n minus log log n. The obstruction concerns simultaneous edges in isolated witnesses. Its hard specializations need not combine across blocks. Independent review of the projection and vote substitution remains open. No transfer to K3 or unrestricted lower bound."
+}
