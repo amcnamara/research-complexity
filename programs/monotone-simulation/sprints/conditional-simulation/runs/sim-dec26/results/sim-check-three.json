@@ -1,0 +1,61 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-three",
+  "question": "Work with exact single-output nonuniform DAGs of binary AND, OR and unary NOT (including input NOTs), all gates charged once, free constants, wires and fan-out, arbitrary depth. For one fixed topological order count D as adjacent output falls 1 to 0 on the lexicographically ordered distinct attained pairs (NOT-input word, answer) on the whole cube. Let three nonconstant increasing bits X,G,Y depend on disjoint blocks of n total bits. (i) In any circuit for their majority prescribe the G face by fixing the X block to bottom and Y to top. There exist two additional constant restrictions giving X and Y respectively on their entire blocks such that D_X+D_G+D_Y≤D, retaining the original gates and order on each restriction. (ii) Given any three exact circuits for the respective child bits with sizes s_i and counts D_i, each using O(L) NOTs for L=log₂ n and with 1+Σ D_i=O(n), the majority has size O((nL+1+Σ s_i)L³) with at most ceil(log₂(1+Σ D_i)) NOTs. Thus for a source with q≥1 NOTs, 2^q=O(n), replacing the G face by an exact O(L)-NOT circuit with Δ fewer falls allows at most q−1 NOTs at this price if 1+D−Δ≤2^(q−1).",
+  "family": "CHECK",
+  "test": "Independently decide the stated claims only. Freeze prior exposure and a first adverse test before disclosure.",
+  "verifies": "sim-band-faces",
+  "summary": "Confirm the three majority restrictions, recomposition cost and graph replacement threshold.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sim-dec26/sim-check-faces",
+    "uses=sim-dec26/sim-check-runs",
+    "uses=lower-dec26/lb-global"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "negation complexity"
+  ],
+  "significance": "A graph face can be chosen in advance while the other two implementations survive as restrictions. Replacing that one child can save a NOT at an exact power boundary. Independent proof, Lean checks on ordered rows and recursive sum readout, and physical gate tests including all signed controls.",
+  "prior": "Fathi v1 Lemmas 7 and 8, Theorem 9 and Proposition 11 give transcript cuts, width and polynomial rank addition. GLOBAL (4)-(7) uses intervals and an opposed comparison to a unary tail. Here the actual retained subsequences pay the falls and recursive comparisons price three supplied circuits. Substantial prior exposure frozen. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-three/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-three/Split.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-three/Compare.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-three/check-lean.sh",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-three/gates.py"
+  ],
+  "published": "2026-12-26T13:39:08Z",
+  "obligation": "reuse",
+  "premises": "Exact full-cube nonuniform DAGs, three disjoint nonconstant increasing votes. Binary AND, OR and unary NOT including input negations cost one each, free wires, constants and fan-out. Prescribe X bottom and Y top for G, retain one gate order, select the sibling pins per implementation. Rebuild from supplied child circuits each with O(log n) NOTs, one plus total falls O(n), one sum of actual drop ranks, size O((n log n + 1 + sum of child sizes) log^3 n). For the saving assume q at least one, 2^q=O(n) and an exact O(log n)-NOT replacement with Delta fewer falls than the original G face and 1+D-Delta at most 2^(q-1).",
+  "gap": "The implication is complete. The first further premise for the family is a graph replacement achieving the required reduction at one fixed polynomial size exponent. Simultaneously prescribing all three endpoint pairs can fail. This checks only the hour-three extension at c7e5bc0afdeb9d3d3c1be19afff2b47bf37bc6b7, separately from the earlier window review.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T13:24:00Z",
+      "test": "First attack (i) when the prescribed G rows have no drop or start with no and end with yes. Try small shared DAGs where every choice of the other two faces appears to spend the same fall, with gaps and both answers at a NOT word. When G drops, use the first yes and last no as different witnesses. When G does not drop, test the remaining two-bit AND at G low by pivoting on an X-face drop or separating the zero case. For (ii) try to force simultaneous replication of all cuts or one extra inversion at an exact power of two. Test whether a single sum of three drop ranks and the majority bit permits positive threshold comparison at the stated cost with unequal sizes, long sparse addresses and zero-width children. Check both rounding boundaries, q=1 and the precise replacement premise.",
+      "exposure": "This session has already reviewed sim-check-intervals, sim-check-transfer, sim-check-layers, sim-check-masks, sim-check-splice, sim-check-pool, sim-check-runs, sim-check-adaptive and sim-check-faces. I know the run and sprint, Fathi v1 on transcript cuts, width and quota addition, occupied runs, decoder and carry methods, earlier splicing work, graph-face loss and the full-cube report comparison. There is substantial exposure to closely related ingredients and I may have seen related leads. This is not a fresh session. I have not deliberately checked this exact three-restriction and recomposition statement before this freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T13:24:13Z",
+      "revision": "c7e5bc0afdeb9d3d3c1be19afff2b47bf37bc6b7",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/Face.lean": "cfd860c55814456dea06a74a7a256676e37ccd33ef799a53e4be0fcd52a40a26",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/Native.lean": "81a05cb94621a302b25093e1b07dc9cd2751c67ec5774d8f8c3fbc75b96dda1a",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/Sparse.lean": "48ad8f88a9982ea927882a0fb877333cb4a22919d6019b7539dcfe268c5ae78f",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/Tiling.lean": "e35e1aae0e2b6db945f1a811697b811e389de54bc9a052f40a5fd5377f7ab911",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/face.md": "878b2f34eb7a4494208219c7784058ea116519a70f56ecbfd91d4f24c9bbb74e",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/face.py": "be4e27c57fdfb0000a8d0cde9804881d4454ed10193f2b6b227550f61f5edc64",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/native.md": "535896c0b57fbef3d5d2df5d93b781c3a0a57477ea4079a9ee27a63aa05778bd",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/native.py": "409b89803793fba0d020914eb5393e33241161340f10dac79332d3482286daad",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/result.md": "76d5a4f45d5bd02c6bf5ff9d99563fc7925a39b0461bedbefafcad09d5814a9c",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/sparse.md": "a5c2a1d4700ba50a2563a723a926241a329b3ac8a098e312aa736706cd414908",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/sparse.py": "e9bee08e04ca5798c52cf6ede5722af1519c72561fa41b56130624def7292afd",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/tiling.md": "4b8353d7a7f22a09ee48b65b77d0c46f93af1606344241679e89a6b2fe7a9d28",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-faces/tiling.py": "6410f63ca29780f350d269c37bf51456ee2bf13c18417c18beaf3bbaef4fdc63",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-band-faces.json": "2971651d4542a8b08a04634cfcf1f1cb81bfada6cf76d8a3ffda968de09ae6d0"
+      }
+    }
+  }
+}
