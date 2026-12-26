@@ -2,7 +2,7 @@
 
 **BAND · sim-band-local · [partition](../../../../../../OBLIGATIONS.md)**. Assume ordinary size $`n^A`$ eventually for one fixed [K3 family](../../../../../../../negation-bounds.md). Below, the local circuit is an extra hypothesis. The finite extraction itself uses no ordinary bound for the large target. Ordinary size enters when choosing a smaller K3 as the ballot.
 
-**Result.** Let one circuit of size $S with at most $q$ NOTs answer K3 correctly on **all words** of weights $`L,\ldots,L+d-1`$ in $`[\lceil n/3\rceil,\lfloor 2n/3\rfloor]`$. Use $`k=2^q`$ and $`w=\lfloor\sqrt{n/8}\rfloor`$ at a sufficiently large length. Fix an increasing bit $g$ on $m$ inputs of ordinary size $s$. Write $`h=m+1`$. Sufficient conditions for a positive circuit on **any specified** $`\ell`$ consecutive weights of $g$ are
+**Result.** Let one circuit of size $S$ with at most $q$ NOTs answer K3 correctly on **all words** of weights $`L,\ldots,L+d-1`$ in $`[\lceil n/3\rceil,\lfloor 2n/3\rfloor]`$. Use $`k=2^q`$ and $`w=\lfloor\sqrt{n/8}\rfloor`$ at a sufficiently large length. Fix an increasing bit $g$ on $m$ inputs of ordinary size $s$. Write $`h=m+1`$. Sufficient conditions for a positive circuit on **any specified** $`\ell`$ consecutive weights of $g$ are
 
 ```math
 k\ell\le d,\qquad 4s+2h+2+2\sqrt{kh}\ \le\ w/2. \qquad (1)
