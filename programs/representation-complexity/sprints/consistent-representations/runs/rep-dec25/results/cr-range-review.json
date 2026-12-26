@@ -1,0 +1,63 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-range-review",
+  "question": "Fix integer r>=2. For every n>=2 use any rooted full binary tree on n Boolean leaves. Put a hidden index of dimension at most r on each edge. At each vertex specify any nonnegative real tensor on its incident indices and at a leaf also on the observed bit. Zeros are allowed and there is no bound on positive entry ratios. Let P(x) be the sum over all index assignments of the product of entries. With phi=(1+sqrt(5))/2 and alpha=1/(2+log_r(phi)), does every such P have a pointwise exact expression P(x)=sum_j f_j(x)^2 by signed real scalar circuits with arbitrary unary input tables, smooth sums and products on disjoint scopes respecting one common freely redesigned binary tree, with total expanded edge count at most 2^{O_r(n^alpha)}? Charge output length, explicit compiled self-products and final links, permit sharing. If the internal vertices form a path, does the same bound hold with 2 in place of phi? No construction time, numerical precision or inference guarantee is required.",
+  "family": "CHECK",
+  "test": "Independent statement review. Freeze test and prior exposure before receiving the revision. Check both tree cases and the complete resource guarantee. Bound review to the named claim, preserve exposures and limitations. Protect through 10:15:58 UTC or decisive evidence, with handback of issued work by soft review if necessary. Structural only, no cryptanalysis or solver work.",
+  "verifies": "cr-free-range",
+  "summary": "Confirm both unrestricted fixed-bond bounds for compatible real squares",
+  "outcome": "confirmed",
+  "links": [
+    "uses=rep-dec25/cr-build",
+    "uses=rep-dec25/cr-scope"
+  ],
+  "subjects": [
+    "compatible squares",
+    "fixed-bond tree contractions",
+    "edge cuts"
+  ],
+  "significance": "Confirmed total expanded edges 2^{O_r(n^alpha)} with alpha = 1/(2+log_r beta), beta the golden ratio for arbitrary trees and two for internal paths. An integer Fibonacci capacity proof checks the cut depth. Exact symbolic compilation checks the same splits, signs, zeros and every output on small trees.",
+  "prior": "Loconte, Mengel and Vergari Definitions 1-4 and Section 6 ask about polynomial simulation generally. Gray and Kourtis Section 4.7.1 explain slicing. Shapiro Theorem 7 treats composition by tensor and doubling. The prior single partition gives a square-root exponent at fixed bond. Used the cr-build matrix identities. Earlier bounded-range review disclosed. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-range-review/review.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-range-review/proof.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-range-review/Range.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-range-review/cuts.py",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-range-review/compile.py"
+  ],
+  "published": "2026-12-26T09:48:06Z",
+  "obligation": "simulation",
+  "premises": "Fixed integer r at least two. A rooted full binary tree on n Boolean leaves with n at least two, hidden edge dimensions at most r and nonnegative real tensors including zeros, with no range constraint. Pointwise equality on all words using signed real scalar circuits with unary tables, smooth sums and disjoint products on one common redesigned binary tree. Count outputs, compiled self-products and final links, allowing sharing.",
+  "gap": "No gap found in either assigned exponent. This superpolynomial upper bound leaves the polynomial question open, even at fixed bond. No verdict on sparse marking, estimation or coupled examples. Structural size only. The global circuit construction and costs remain hand arguments.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T09:23:22Z",
+      "test": "Try to break the exact conversion by combining zeros and arbitrarily separated positive scales on asymmetric trees. Test whether any step using interpolation, approximation or rescaling loses exactness on rare entries, ties or support boundaries. Independently count open indices and subproblem sizes on combs, Fibonacci-shaped trees, complete trees and paths rooted midway. Track whether different summands use incompatible splits, whether a repeated boundary has to be paid twice and whether multiplying outputs causes Cartesian blowup. Test the exponent balance with integer rounding and unequal sizes for both bases, and compile self-products explicitly to check every edge. Use exact small rational checks of the crucial local identity and stress the worst shape or range condition it assumes.",
+      "exposure": "Continuing CHECK reviewer. I reviewed cr-joins on the branching-tree claim earlier in this run and know the tree and smooth circuit conventions, the log-range comparison, the issue of tiny or zero weights and the need to charge all squares. I have read earlier program and sprint records, including references to the free-range investigation, chain restrictions and possible intermediate bounds, and have reviewed other tickets here. I may have seen related leads and summaries. I do not recall a full proof of this specific pair of exponents. No new state, evidence or broader search for this assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T09:23:41Z",
+      "revision": "a97a9ffb9f41b6ef433508a7bf5a3e7cbe995780",
+      "files": {
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-free-range/Edges.lean": "19fdcc81f018bb80c3462201fca809ba45cc0e4beebc987a368c9d79a9490b81",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-free-range/Gauge.lean": "f4924079d5d11070569baa8262524814114fffc64e62608b5bcc91de68cce9ec",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-free-range/Lift.lean": "d199365fa2bbb585d3e727f75bc4c0744c522228756398dafce61c37b16d3cf5",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-free-range/Slice.lean": "91084849a2a1b1fe4ac768fb93d77c7a347d7aefcfedbe5bb23eb545d10b3c4f",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-free-range/arms.md": "a957ad0915229611e1f3011b20fe7d30efd0f1519c03d09d86f3cfb0aac04f1e",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-free-range/arms.py": "23c0883c2871f9142cab65bfa74702a70567ea29c064fb90ef23a1761a0a58b3",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-free-range/edges.md": "f1cbbe0afe11f3b0c232980068400717e4d1c8744d9b75d705f24792f3fa5b3d",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-free-range/edges.py": "5aca49aa3d01cac2f3613dc09f05a4c5ee3c096f04edfdd1232858473d2e0653",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-free-range/gauge.md": "11d6ecaa680645feab8b4cb759e532ff6bf2d45ba1a9f66e0da2b202af3af040",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-free-range/gauge.py": "c7ac402ec439ea4eb6b2f7faa90036aee0bea5c11c1c644ac8dfb83c34e980bc",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-free-range/lift.md": "d50410342faf464159051400341404f73f66567fc8a5af93853dc2917b61925f",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-free-range/lift.py": "214fe5e794fcbeca71a19e6b5f981c0ec0721f09704e86b451cce87246fca401",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-free-range/return.md": "7326400b2c670162cd3f706ac0066b1b8f1ee9375bbf2f0ac6ddd098198aa08c",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-free-range/slice.md": "4227df04fd0f44424072603ecba6461e67b805e4c03f731ba13a1933123a5f77",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-free-range/slice.py": "64833d91341c37816fd82e07e31b9c7eef44210354a27e709c1eddc12fdfb21b",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/results/cr-free-range.json": "e2f24c00e336b23b3023db7284445233b571b2423d63d8b7df75c833280e38e4"
+      }
+    }
+  }
+}
