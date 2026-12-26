@@ -1,0 +1,40 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-strict-success",
+  "question": "Fix a total increasing bit on $n$ raw inputs with a polynomial-size exact source using at most two NOTs. Suppose there is an input-independent distribution of circuits with polynomial maximum size, at most one NOT on every draw, and pointwise correctness at least $2/3+n^{-c}$ eventually for fixed $c>0$. Individual draws can be nonmonotone. Count binary AND, OR and unary NOT gates including input complements with free fan-out and constants. Does such a law for every eligible family imply a uniform polynomial exact simulation from one NOT to zero, allowing unrestricted nonuniform redesign? Seek a cost inequality or a rigorous obstruction. Separate results for mean cost, a fixed improvement and a single family.",
+  "family": "RANDOM",
+  "test": "Saving. Vary the success guarantee itself without a transcript concentration premise. Use OR of two independent copies of a one-NOT bit as a first test. Compare sn-success, the earlier neg-dec25 budgets report at 05:35:58 UTC and neg-synth-advantage. Account for the same input when changing the law or family, and any need for a guarantee on larger inputs. The parity table on nonmonotone outputs is an adverse control only. Record the first failed implication and test full redesign. Protect through 20:13:46 UTC or decisive handback. Structural research only, no solver development or cryptanalysis.",
+  "verifies": null,
+  "summary": "Universal one-NOT success $2/3+n^{-c}$ on increasing two-NOT sources implies polynomial last-NOT removal even at polynomial mean size",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-success",
+    "uses=sn-dec26/sn-check-adjacent",
+    "uses=neg-dec25/neg-check-dyadic",
+    "uses=neg-dec25/neg-share-dyadic",
+    "uses=neg-dec25/neg-synth-advantage",
+    "uses=neg-dec25/neg-check-advantage"
+  ],
+  "subjects": [
+    "Pointwise randomized NOT budgets",
+    "Mean size and support"
+  ],
+  "significance": "One family with linear exact size suffices. Excess above $2/3$ on an OR of three private one-NOT blocks interconverts up to constants with positive excess above $1/2$ on some block, even for tiny excess. A fourth atom can reduce mean cost while maximum cost remains high.",
+  "prior": "Artsemyeu v1 Theorems 1.2 and 1.5(i), Fathi v1 Theorem 9, Cruz TR26-361, the 05:35:58 budgets report, neg-share-dyadic and neg-synth-advantage supply the rank and list tests. The converse from one weak positive block and the four-atom price comparison await independent review. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-strict-success/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-strict-success/three.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-strict-success/law.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-strict-success/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-strict-success/Three.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-strict-success/Support.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-strict-success/controls.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-strict-success/cells.py"
+  ],
+  "published": "2026-12-26T17:47:40Z",
+  "obligation": "saving",
+  "premises": "One total increasing bit, polynomial exact size at two NOTs, input-independent law with at most one NOT per draw and pointwise success at least $2/3+n^{-c}$ eventually for fixed $c>0$. Unrestricted nonuniform binary DAGs. A law on a three-copy OR is used at its own enlarged length. Only the power examples need sparse matching.",
+  "gap": "No universal improved law or lower bound against all such laws is known here. A single unrelated law gives four choices at $3/4$ on the same bit. Universal exact recovery there would itself imply last-NOT removal. The extremal triple family is nonexplicit."
+}
