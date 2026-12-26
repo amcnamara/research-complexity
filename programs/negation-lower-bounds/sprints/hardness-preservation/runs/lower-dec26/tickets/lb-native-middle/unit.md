@@ -26,7 +26,7 @@ In particular a polynomial-size ordinary separator between these supports forces
 ```math
 \mu\ge 1-(U+1-L)\epsilon . \qquad (13)
 ```
-At $`\epsilon=1/N`$ the lower bound tends to $`1/4`$. At $`\epsilon=N^{-J}`$ for fixed $`J\gt1`$ it tends to one. If $Q,P$ each have one weight and $`\epsilon\lt1`$, the separator proves $`\mu\ge1`$ directly. Were $P$ at a lower weight, a weight threshold would distinguish. At equality take the cut just above the common weight with $F$ oriented to accept $Q$.
+At $`\epsilon=1/N`$ the lower bound tends to $`1/4`$. At $`\epsilon=N^{-J}`$ for fixed $`J\gt1`$ it tends to one. If $`Q,P`$ each have one weight and $`\epsilon\lt1`$, the separator proves $`\mu\ge1`$ directly. Were $P$ at a lower weight, a weight threshold would distinguish. At equality take the cut just above the common weight with $F$ oriented to accept $Q$.
 
 This applies to a fixed matching projection and to any polynomial menu covering either side by exact images. On a given projection, read a representative for each flag, test every pin and equality with every occurrence, and check the matching answer by an ordinary polynomial-size circuit. The latter is the standard nonuniform consequence of [polynomial matching complexity](https://doi.org/10.1137/0202019). A word certified in a sign's image has that native sign by the full-cube property. OR the certifiers for that sign. Even a menu covering only mass $`\rho`$ of one sign gives (13) with $`\rho`$ replacing one. At every price the menu and its gates must fit the budget in (12).
 

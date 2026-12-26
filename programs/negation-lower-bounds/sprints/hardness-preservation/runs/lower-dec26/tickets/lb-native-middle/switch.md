@@ -1,6 +1,6 @@
 # One added native edge between hard comparisons
 
-Fix a simple subcubic bipartite host of side $h$ with $m$ essential flags and at least one perfect matching. Write $g$ for its matching predicate. Take any two laws $Y,Z$ supported on its yes and no inputs. Use [the directed positive gap](wires.md) and set
+Fix a simple subcubic bipartite host of side $h$ with $m$ essential flags and at least one perfect matching. Write $g$ for its matching predicate. Take any two laws $`Y,Z`$ supported on its yes and no inputs. Use [the directed positive gap](wires.md) and set
 ```math
 \delta=\mathbb E|Z|-\mathbb E|Y|,\qquad \Delta_s(Y,Z)\le\epsilon . \qquad (1)
 ```
@@ -31,7 +31,7 @@ Draw $`Y_1,Z_1,Y_2,Z_2`$ independently with the indicated laws. Set the followin
 
 Here $`C=\binom b2+b(m+3)+m+c`$, with $c$ the number of disjoint unordered host-edge pairs. There are $`2(m+1)`$ variable positions. The other $`N-C-2(m+1)`$ coordinates are zero. In particular the future yes word already contributes its weight at the first position. Every displayed weight is exact if each source law has one weight.
 
-Equation (2) gives the four required signs. In the first forward comparison condition on $`Y_2`$, and in the second condition on $`Z_1`$. These are common indices on the respective signs. At each index (2) reduces to $g$ on the **whole cube** of the active flags. The active laws remain the given $Y,Z$ by independence. Any native test pulls back by substitution without cost, and every original test is available on the corresponding selector wires. The gap is thus exactly the source gap for each component. It is also exactly that gap after mixing in this fixed labelling, by the same representative wires.
+Equation (2) gives the four required signs. In the first forward comparison condition on $`Y_2`$, and in the second condition on $`Z_1`$. These are common indices on the respective signs. At each index (2) reduces to $g$ on the **whole cube** of the active flags. The active laws remain the given $`Y,Z`$ by independence. Any native test pulls back by substitution without cost, and every original test is available on the corresponding selector wires. The gap is thus exactly the source gap for each component. It is also exactly that gap after mixing in this fixed labelling, by the same representative wires.
 
 In the middle, the very $`Q_1`$ and $`P_2`$ of the two forward comparisons have the **same data** $`(Z_1,Y_2)`$. Just the edge from the second selector to $u$ rises. Thus $`Q_1\le P_2`$ in this coupling, with Hamming distance exactly one. It follows that
 ```math
