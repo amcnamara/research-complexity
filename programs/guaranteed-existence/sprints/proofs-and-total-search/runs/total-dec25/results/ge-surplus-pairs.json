@@ -1,0 +1,41 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-surplus-pairs",
+  "question": "On 2n rows and n even holes omit exactly the same perfect matching of within-row hole pairs in every row, keeping all other sources. Does full-board real identity mass have to grow exponentially even though the omitted fraction tends to zero? Is there a threshold for a partial matching of omitted pairs?",
+  "family": "SURPLUS",
+  "test": "Move beyond entire omitted rows in 715497972. Compare the all-refinement price of disjoint two-hole obstructions with grouping paired holes. Track legal doubles, empty rows and arbitrary cancellations. A lower bound with a new growth regime, polynomial construction, or structural criterion distinguishing concentrated omissions from diffuse ones changes the surplus decision. Compare Tripodo v1 Thms 2–3 and the prior subset charge (15), whose fixed-fraction implication does not decide this case. Protected to 09:40:58Z or decisive evidence. Structural only. No cryptanalysis or solver development. Follow RESEARCHER.md math checks.",
+  "verifies": null,
+  "summary": "Locate the threshold for omitted hole matchings and separate the two compulsory source charges",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-surplus-mixed",
+    "uses=total-dec25/ge-surplus-transition"
+  ],
+  "subjects": [
+    "pigeonhole",
+    "Nullstellensatz",
+    "coefficient mass",
+    "partial functionality"
+  ],
+  "significance": "Log mass has order log n + b²/n, with value (5/2)log n + 4b²/n + O(1+b³/n²). Polynomial mass is possible exactly for b=O(sqrt(n log n)). A perfect matching forces exponential payment separately for empty rows and collisions even though a star with equally many omissions admits polynomial mass.",
+  "prior": "Potechin and Zhang ICALP 2024 section 4 question 1. Tripodo Hexagon 2611.01187v1 Theorems 2 and 3 treat plain sources. Proposition 14 treats full functionality. Mixed at 715497972 removes whole rows. Cube (15) at 1f8e9beb7 yields only a bound of order bn from the omitted subset here. Transition at 6c9d3e0b9 gives the moving endpoint polynomial. Priority remains open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-pairs/verification.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-pairs/upper.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-pairs/upper.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-pairs/Pairs.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-pairs/blocks.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-pairs/blocks.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-pairs/lift.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-pairs/lift.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-pairs/Row.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-pairs/prices.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-pairs/prices.py"
+  ],
+  "published": "2026-12-26T07:13:25Z",
+  "obligation": "surplus",
+  "premises": "Exact pointwise identity with real coefficients on 2n rows and n even holes. Omit the same matching of b pairs in every row and retain every empty row, same-hole collision and other within-row pair. Charge absolute coefficients over all literal refinements. Each signed measure tests every column simultaneously. A group-count derivative supplies the rational upper construction. The sharper collision estimate uses the Carlen, Lieb and Loss permanent inequality.",
+  "gap": "Candidate pending independent review. Lean checks the derivative, integral, local difference and row square. The signed placements and full column translation remain hand proofs. The exact exponential rate at linear b and polynomial sufficiency of a small matching number for growing components remain open."
+}
