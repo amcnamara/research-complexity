@@ -16,7 +16,7 @@ done
 for module in Moments Decode; do
     git show "$pin:$base-decoding/$module.lean" > "$out/$module.lean"
 done
-for module in Weight Transfer AffineRows; do
+for module in Weight Transfer AffineRows ExtraGraph; do
     git show "$pin:$base-extra/$module.lean" > "$out/$module.lean"
 done
 for module in Hull Counting Causal Endpoint; do
@@ -27,10 +27,10 @@ export LEAN_PATH="$out:$libs"
 cd lean
 checker=${LEAN_BIN:-"$HOME/.elan/bin/lean"}
 "$checker" --version
-for module in Parity Pointers Agreement Moments Decode Weight Transfer AffineRows Hull Counting Causal Endpoint \
-    Restricted Differences Interleaved Amortized Proposals Joint; do
+for module in Parity Pointers Agreement Moments Decode Weight Transfer AffineRows ExtraGraph Hull Counting Causal Endpoint \
+    Restricted Differences Interleaved Amortized Proposals Joint Comparison; do
     src="$out"
-    case "$module" in Restricted|Differences|Interleaved|Amortized|Proposals|Joint) src="$here" ;; esac
+    case "$module" in Restricted|Differences|Interleaved|Amortized|Proposals|Joint|Comparison) src="$here" ;; esac
     "$checker" --root="$src" --trust=0 -DwarningAsError=true \
         -o "$out/$module.olean" "$src/$module.lean"
 done

@@ -33,7 +33,7 @@ theorem zero_key (v : V) (c : Record V t) {G : List (Group t)}
     push_neg at yes
     obtain ⟨u,inside,ok⟩ := yes
     refine grouped (by simp [names]) split num cost _ _ (observe hs hp v c)
-      (expand tag s p R T v c) inside ?_
+      (expand tag s p R T v c) (u := u) ?_
     intro y hy
     have a := (key_forced v c x ne).1
     have b := (key_forced v c y hy).1
