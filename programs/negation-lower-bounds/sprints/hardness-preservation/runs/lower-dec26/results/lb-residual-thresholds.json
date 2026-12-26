@@ -1,0 +1,40 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-residual-thresholds",
+  "question": "Can positive threshold functions of arbitrary overlapping subsets feed a fixed full K3 subtree that reproduces the seed exactly and has the same score on every loser?",
+  "family": "RESIDUAL",
+  "test": "Residual obligation at bd5d61b1c8e2339ef3d33c1a06221582cefdad72. Keep fixed B, all fresh words, the exact seed, whole cube and cost as in result.md. Allow each supplied position of every high word to be any individual unweighted threshold on a subset, including constants, without a common order or any incidence cap. Low words may still use joint polynomial positive preprocessing. Charge the binary DAG, no threshold primitives. Stress the affine-line control from boundary.md at the level of actual seed answers. Seek a simultaneous comparison, a legitimate construction, or an obstruction to that proof method beyond the prior single-coordinate result. A gate-count constant improvement would not resolve this decision. Strictly structural nonuniform circuit size, no solver development or cryptanalysis. Protect through 19:40 UTC or a decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Exclude arbitrary overlapping subset thresholds on high words of any fixed exact K3 subtree with constant losing score",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-residual-full",
+    "uses=lower-dec26/lb-residual-local",
+    "uses=lower-dec26/lb-residual-mixed"
+  ],
+  "subjects": [
+    "K3",
+    "negation elimination",
+    "threshold group testing",
+    "monotone circuit approximation"
+  ],
+  "significance": "Excludes the whole unweighted threshold class without an incidence or ordering assumption. An affine-plane example has every input essential, a superpolynomial positive answer and replacement failures at that answer. The proof also forces nearly all singleton wires in one of finitely many near-length threshold vectors for exact increasing decoding.",
+  "prior": "Kardeş v1 Section 3 fixes the seed. Aldridge v2 Lemma 4 supplies the short OR correlation. Selectable group testing counts whole sets. The pinned local and full results supply private rows, embedding and positive transfer. Here sparse witness comparisons and independent list sampling permit arbitrary overlapping subset thresholds. Independent review and priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/thresholds.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/colors.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/plane.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/checks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/audit.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/Colors.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/Thin.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-thresholds/Slots.lean"
+  ],
+  "published": "2026-12-26T16:48:03Z",
+  "obligation": "residual",
+  "premises": "Every sufficiently large fixed K3 length, fixed B including all fresh leaves, one raw source and one jointly redesigned polynomial positive binary DAG. High positions are constants or unweighted thresholds on arbitrary overlapping subsets. Low positions are unrestricted positive outputs. One minimal winner and one maximal loser have base score and ordered high answers if the score is flat on losers.",
+  "gap": "The common comparison remains open for arbitrary jointly prepared positive positions. A signal with one singleton trigger and a separate large threshold can evade the wire count and the dense intersection implication. No higher NOT budget or statement on mixing multiple sources follows."
+}
