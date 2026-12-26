@@ -1,0 +1,34 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-surplus-range",
+  "question": "For m = n + d pigeons with d growing, can the deletion-consistent one-hot lift give functional real coefficient mass within a constant factor of R I(d,n) uniformly through d = O(√n), or where does it lose that comparison?",
+  "family": "SURPLUS",
+  "test": "Extend ge-surplus (fee87b859) beyond fixed surplus in the same all-refinement twin-literal model. Compare Tripodo 2611.01187v1 Prop. 14 and Lemma 15, charging all d-dependent factors. In the collision expansion only n and n−1 selected outside rows can survive. Test retaining the omitted means against the selected centered norms, including identical biased boxes. Distinguish failure of this lift from a lower bound on every extension, and separate the plain upper gap. Protect until 08:20:58Z or decision. Structural only, no cryptanalysis or solver development. Use RESEARCHER.md math checks.",
+  "verifies": null,
+  "summary": "Match functional real coefficient mass through square-root pigeon surplus and determine the loss of the centered lift against both comparison bounds",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-surplus"
+  ],
+  "subjects": [
+    "pigeonhole",
+    "Nullstellensatz",
+    "coefficient mass"
+  ],
+  "significance": "Closes the functional polynomial gap to constant factors through square-root surplus and quantifies where the centered witness falls below the earlier matching witness.",
+  "prior": "Potechin–Zhang ICALP 2024 §4 Q1. Tripodo Hexagon 2611.01187v1 Proposition 14 and Lemma 15 give R I and m I. Carlen–Lieb–Loss Theorem 1.1 and Roos 1906.06176v2 Theorem 1.2 give permanent estimates. Priority of this application is open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-range/range.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-range/range_check.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-range/rate.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-range/signed_check.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-range/Mixed.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-range/verification.md"
+  ],
+  "published": "2026-12-26T04:55:57Z",
+  "obligation": "surplus",
+  "premises": "Complete unary board with m=n+d rows and n holes, exact real twin-literal identities on all assignments with every refinement. One signed measure supported on maps gives the lower bound with and without functionality. The lift obstruction fixes each single-deletion marginal to the preceding centered measure.",
+  "gap": "The loss beyond square-root surplus does not rule out changing earlier marginals. The sharp rate concerns the specified centered lift. The plain upper comparison remains open. Partial Lean coverage and no independent review."
+}
