@@ -1,0 +1,54 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-timing",
+  "question": "For sufficiently large n consider fixed unknown site triples (p,γ,η) with masses in [0,1/√n] summing to one, damping in [1,2] and efficiency in [1/2,3/4]. Each shot chooses a bipartition and one integer duration 1≤t≤T and returns its two counts of independent fresh Bernoulli bits with respective probabilities η(1−Z(t))/2 where Z″+γZ′+4(arcsin√p)²Z=0, Z(0)=1, Z′(0)=0. Allow adaptive shots, randomized stopping, unlimited storage and decoding. One partition into d cells of sizes differing by at most one is fixed given the input independently of experimental randomness. For every input and partition, with probability ≥2/3 all unions must simultaneously receive estimates of their total masses within ε. For fixed 0<ε≤1/4096, d=10j with j integral in [1,n/40960], and integer 3≤T≤n, let E and B be the infimal worst expected sum of durations when disclosure is before acquisition and immediately after acquisition respectively. Is B=Θε(d n³/T²), E/B=Ωε(max(d,T)/n) throughout, with upper bounds Oε(max(d,T)/n) for T≥24 ln n and Oε(d/n + T/√n) otherwise? Are the early upper bounds achievable also with a hard duration limit of that order and a single O(d log₂(1/ε))-bit report?",
+  "family": "CHECK",
+  "test": "partition. After freezing your first test and prior exposure pin the default parent at f811b73867047803d167a13f3fec04392fc4fefd on origin/main. Assess the early disclosure result independently. Distinguish external thinning and any subsequent extensions from this verdict. Reuse of the previously reviewed blind baseline is allowed with matched premises. Document exposure from earlier work in this session. Protected through 08:20:58 UTC or a decisive verdict. Structural only.",
+  "verifies": "cr-early",
+  "summary": "Confirm when partition disclosure before acquisition saves measurement duration",
+  "outcome": "confirmed",
+  "links": [
+    "uses=rep-dec25/cr-late"
+  ],
+  "subjects": [
+    "measurement timing",
+    "adaptive estimation"
+  ],
+  "significance": "Early disclosure saves an order of worst expected duration exactly when both the number of cells and the shot cap are sublinear. The early to blind ratio has order max(d,T)/n above the logarithmic threshold. Temporary storage is unrestricted.",
+  "prior": "Blind duration from cr-late at e5bcd2f8108c159c16ca6eefec19f525bdfbf503. Russo and Zou arXiv 1511.05219v3 Proposition 2 part 2 controls adaptive scores. Tan et al. arXiv 2309.15507v4 equations (1.2)–(1.3) use fixed category sums with optional additive noise. Physical duration accounting requires separate arguments. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-timing/review.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-timing/lower.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-timing/upper.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-timing/Selection.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-timing/check.py"
+  ],
+  "published": "2026-12-26T05:13:51Z",
+  "obligation": "partition",
+  "premises": "Fixed tolerance in (0,1/4096], sufficiently large n, d=10j for integer 1≤j≤n/40960 and integer 3≤T≤n. Fixed site triples in the capped oscillator model. Both fresh counts cost one duration. Adaptive shots and stopping, arbitrary storage and decoding. One input-dependent balanced partition independent of experimental randomness given the input, disclosed before shots or immediately afterwards. All unions succeed jointly with probability at least 2/3. Seven-site alternatives and weighted masks give the lower bounds and hard upper caps with one O(d log₂(1/ε))-bit histogram.",
+  "gap": "No gap in the assigned fixed-tolerance bounds at f811b73867047803d167a13f3fec04392fc4fefd. A tight short-cap rate when d=o(T√n), shrinking-tolerance dependence, intermediate disclosure, external thinning and later extensions remain outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T04:55:19Z",
+      "test": "Attack early estimation using cells with matched first and second response coefficients but different total masses. Mix different scales and efficiencies, changing damping to conceal the curvature; test both a near-homogeneous grid around 1/n and rare near-cap sites. Check what random masks, repeated singleton calibration or nonlinear functions of both counts can actually identify with the proposed budget at T=3, around 24 ln n, T=d and T=n. For the converse, try coherent signed cell shifts versus independent hidden site types, and audit whether concentrating adaptively on revealing cells or rare histories breaks the claimed information rate. Probe all-unions accumulation, expected-to-hard cost conversion, zeros and balance rounding.",
+      "exposure": "I reviewed the historical blind theorem as cr-late in this session, including the two-pool response, aliases, weighted sampling, inverse schedule, a direct adaptive information converse and both report prices. I saw the sprint and parent early-disclosure question and its initial high-level test (cell heterogeneity, calibrated observations and observation loss), but no early proof, proposed rate or result before this statement. I also reviewed the unrelated cr-amplify."
+    },
+    "pin": {
+      "at": "2026-12-26T04:55:32Z",
+      "revision": "f811b73867047803d167a13f3fec04392fc4fefd",
+      "files": {
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-early/Counts.lean": "a834d3e5a51c5de222bf1dbdc395cdf325bb44e9d269017c974181d9d62cc743",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-early/README.md": "b0b8774f5f2b83e9650341ea7aac0cd14db192e94c9550b1a9ec092c88c610ff",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-early/acquisition.md": "9557006176ef418c8cdd3eabe43a938d1d50b411f32b26f6217ed8135897f11a",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-early/checks.py": "2f499e17d08d532ccbae792c3239b043344ceb38b0220cfe178e80be6d71e504",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-early/controls.md": "fe28ddb02e2ce086d3bab8c0c3a3279f6b8fdd98abd41ff3634237704a32e40b",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-early/converse.md": "a30cf6263720a3d1954c52d7f93e7bb290933b4494942335eb6d7996a56a8064",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-early/thinning.md": "d8f111d0574b4ea1cfd921bec8aa53e51be4964f7f9d5ee9a27ca3febadd2cf7",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-early/thinning.py": "3c47b646eea92c00295efd73bba15c3e09ed3de57afcd9cadc1fe69c74140cac",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/results/cr-early.json": "b752cfa7e8096bf4cd5edbb355ba1cd8b4e2267156ebf58a6785a2291bc01017"
+      }
+    }
+  }
+}
