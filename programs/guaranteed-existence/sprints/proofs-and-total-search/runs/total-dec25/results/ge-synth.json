@@ -1,0 +1,33 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-synth",
+  "question": "Which of Göös et al. §2.5 questions 3–6 are affected by the later characterizations and intersection theorems, specifically for UNARY’s conversion decision?",
+  "family": "SYNTH",
+  "test": "Compare the primary versions of Buss–Fleming–Impagliazzo, Li–Pires–Robere and Alekseev–Gaevoy and subsequent citations. Preserve precise costs and premises. Record UNARY’s prediction from its checkpoint before disclosing a transfer through the supervisor, then record the recipient’s decision or pending response. Separate priority from validity. Structural only. No cryptanalysis or solver development. Protected through 08:20:58Z unless decided earlier. Follow RESEARCHER.md math checks.",
+  "verifies": null,
+  "summary": "Compare proof intersections and locate the degree and terminal width cost of modular lifting",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-unary"
+  ],
+  "subjects": [
+    "Unary simulation",
+    "Proof intersections"
+  ],
+  "significance": "UNARY retained the independent unary premise. Coherent residues, unit orders in every basis, and short Resolution still cannot ensure polynomial exact mass at any fixed degree factor below 22/21. The terminal width threshold is sharp on this family.",
+  "prior": "Göös et al. v3 §2.5(3–6), Buss et al. ITCS 2023 and August 2026 text, Li et al. ITCS 2024, Alekseev and Gaevoy ITCS 2026. Braulov et al. v1 Theorem 4.1 attributes unrestricted strictness to Cavalar et al. by personal communication. No public proof located in this search. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth/conversion.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth/modular.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth/check.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth/Projection.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth/terminals.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth/status.md"
+  ],
+  "published": "2026-12-26T04:52:20Z",
+  "obligation": "simulation",
+  "premises": "Same CNF, twins, target one, all weakenings, no auxiliary variables. With m = 2^k - 1, w = 21k + 1 and n of order 2^(21k), one short binary identity gives compatible modular certificates of unary mass O(qn) for every modulus q at degree w. Every exact replacement below w+k needs mass at least 2^(w-k) times 2(1+2^m)/3, even over the reals. Terminal reversible proofs inherit the bound after cancelling returned catalysts.",
+  "gap": "At w+k the same family has exact mass and terminal operation count O(nm). This leaves linear degree overhead and unrestricted polynomial simulation undecided by the construction. Geometry and transfer require independent review. Lean covers the projected recurrence only."
+}
