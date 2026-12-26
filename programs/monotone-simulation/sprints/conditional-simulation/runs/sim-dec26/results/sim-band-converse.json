@@ -1,0 +1,44 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-band-converse",
+  "question": "In the fixed K3 graph layouts, does retention of every run on mixed placements after a growing trim h force a common positive answer on a growing band at one polynomial degree, even for a source with arbitrary original rank and no endpoint normalization?",
+  "family": "BAND",
+  "test": "Decide whether the sufficient end-band hypothesis in trim.md at b7e1b439d is intrinsically necessary in either layout. Test the first and last surviving falls on overlapping placements, accounting for comparable pins versus incomparable witnesses. A converse would turn saturation into a sufficient criterion for the family, while a counterexample should isolate what survives without a positive end band. Compare the matching obstruction for larger reserve. Structural nonuniform size only, no cryptanalysis or solver development. Protect through 18:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Characterize growing-trim retention in fixed K3 layouts at polynomial size",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-band-tight",
+    "uses=sim-dec26/sim-band-faces",
+    "uses=sim-dec26/sim-check-runs",
+    "uses=sim-dec26/sim-band-profile",
+    "uses=sim-dec26/sim-limit-padding",
+    "uses=sim-dec26/sim-synth-exceptions",
+    "uses=lower-dec26/lb-check-density"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "negation complexity"
+  ],
+  "significance": "At a quadratic logarithmic trim, saturation in either standard fixed layout is equivalent at polynomial price to ordinary size. Under the matching premise a positive band of that width fails. Extracting any diverging band would solve the original conditional problem. On designated blocks the relabeled suffix tests still need more than N-32u raw edges for two layers.",
+  "prior": "Extends the trimming normalization at b7e1b439d and the fixed face and panel geometry at ff6f9aaa5. Uses Kardeş v1 Section 3 and Lemma 5.1, Fathi v1 Lemma 7, the reviewed suffix readout and the three-slot matching comparison. The new tests interpolate local ranks, handle overlapping placements at growing trim and probe all relabeled suffixes. Partial Lean and finite checks, independent review and priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-converse/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-converse/cones.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-converse/Cones.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-converse/graphs.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-converse/graphs.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-converse/panels.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-converse/Buckets.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-converse/panels.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-converse/extract.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-converse/Extraction.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-converse/extract.py"
+  ],
+  "published": "2026-12-26T14:29:33Z",
+  "obligation": "partition",
+  "premises": "Fixed Kardeş v1 K3, epsilon one, nonuniform exact signed DAG on all words of a central window. Redesign uses a polynomial supplied size and run count, common data wires, extreme or specified stable branch bounds and fixed exterior lists. Ordinary size suffices for M=d. Any fixed opposite words work at smaller trims. Panel degrees depend on fixed shore coefficients. Matching comparisons alone use the external three-slot exponential premise.",
+  "gap": "No unconditional K3 ordinary-size witness and no exclusion of all slower divergent positive widths. A positive circuit with unrestricted access to the original bits remains open. No preservation of an old gate cap or derivation of M=o(d) from ordinary size. Coverage on incomparable words or a favorable simplification after restriction would require an additional argument."
+}
