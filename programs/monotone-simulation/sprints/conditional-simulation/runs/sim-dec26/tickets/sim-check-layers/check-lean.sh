@@ -12,6 +12,7 @@ git show "$rev:$tickets/sim-check-intervals/Interval.lean" > "$work/Interval.lea
     "$compiler" --version
     "$compiler" --trust=0 -DwarningAsError=true --root="$work" \
         -o "$work/Interval.olean" "$work/Interval.lean"
+    "$compiler" --trust=0 -DwarningAsError=true "../$tickets/sim-check-layers/Records.lean"
     LEAN_PATH="$work" "$compiler" --trust=0 -DwarningAsError=true \
         "../$tickets/sim-check-layers/Substitute.lean"
 )
