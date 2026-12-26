@@ -1,0 +1,35 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-synth-internal",
+  "question": "For SHARE, does published work already identify when a finite distribution on circuits at a prescribed success level can use independent fair inputs on one DAG at the same NOT cap? Which comparison changes our interpretation at exact rational success?",
+  "family": "SYNTH",
+  "test": "Use --obligation reuse. Compare the internal and external models in primary sources, including the relevant Morizumi and Fathi results, to SHARE at 4fc55ff758c70ec4de0d02add568bc211670c518 and exact rational success with an increasing scalar target. Distinguish output law, pointwise success, coin count, and gates. Name the specific recipient decision changed. No parallel proof review or second derivation. Keep research structural. No cryptanalysis or solver development. Protect through 09:50:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Classify constant fair tapes at fixed rational success and fixed NOT cap, with conditional size necessity on increasing outputs.",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-share-internal",
+    "uses=neg-dec25/neg-share-dyadic",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "internal fair coins",
+    "shared inversions",
+    "monotone circuit size"
+  ],
+  "significance": "At five sevenths one NOT admits a two-bit transfer. At two NOTs the unconditional EVEN obstruction rules out all finite tapes for some targets. Increasing targets still convert, but can require a growing tape at the stated gate scale. SHARE cites the equal-cap OR test.",
+  "prior": "Morizumi Theorem 2 gives necessity for fair inputs. Fathi Theorem 47 attains the external parity boundary. Sheshadri (35) with Fathi p.12 already prices fixed lists on supplied hard ballots. SHARE 4fc55ff75 and the supervisor at dabc78c70 and 7d27e718b cover growing tapes. This comparison classifies constant tapes by the rational threshold and NOT cap. Priority unresolved.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-internal/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-internal/models.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-internal/threshold.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-internal/Boundary.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-internal/boundary.py"
+  ],
+  "published": "2026-12-26T07:20:31Z",
+  "obligation": "reuse",
+  "premises": "Fix rational p above one half and a positive NOT cap q. Uniform guarantee over lengths for a finite input-independent law with size s per draw, one scalar data output, positive fair coin wires and all gates charged. Use the pinned score and list implications. Only size necessity on increasing targets uses sparse matching and its interval consequence.",
+  "gap": "Independent review and priority open. Lean proves the arithmetic criterion. Circuit implications and length transfer are hand arguments. For exceptional thresholds on increasing data the worst-case tape bound at polynomial in n times linear source size is between order n/log n under sparse matching and order n. Last-NOT elimination remains open."
+}
