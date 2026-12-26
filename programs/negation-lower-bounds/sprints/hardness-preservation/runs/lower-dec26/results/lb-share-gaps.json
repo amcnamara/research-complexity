@@ -1,0 +1,42 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-share-gaps",
+  "question": "On the same K3 lengths with r≥1.99Q, can one deterministic graph threshold per tree word realize all named single-bit pins exactly across both gaps simultaneously, already when the order between tree words is dropped?",
+  "family": "SHARE",
+  "test": "Transfer obligation. Your d663d5f3f4f107201ff0c71054ae9a4808260821 separates integer tables with neither order from the O(n^8) cutoff table with exact pivots, exact bands and two gaps. Test graph order alone at every weight with all incidences and capacities. Allow a fresh table, not necessarily your band choices. A global obstruction even on a subsequence at unlimited size eliminates the ordered escape there. A positive answer with one ordinary polynomial DAG isolates tree nesting as the missing step. Test exact feasibility separately from joint cost. Preserve arbitrary sharing, price every gate and allow all thresholds. No further approximation alone. Structural nonuniform circuit size only. No cryptanalysis or solver development. Protected through 17:40:17 UTC or a decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Realize every named K3 pin exactly with a single graph cutoff per tree word in an ordinary circuit of size O(n^8) when r is at least 1.99Q",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-share-cutoffs",
+    "uses=lower-dec26/lb-share-pins",
+    "uses=lower-dec26/lb-share-symmetry",
+    "uses=lower-dec26/lb-host"
+  ],
+  "subjects": [
+    "exact graph cutoff realization",
+    "single-bit pin profiles",
+    "divided differences"
+  ],
+  "significance": "Signed constant-row moves transport extreme errors to interior weights. Reserved thresholds and one-sided rounding repair all graph moments and tree incidences at once. Graph order and polynomial ordinary size alone therefore cannot exclude a match to every K3 pin on the stated lengths.",
+  "prior": "Kardeş v1 equation (6). lb-share-cutoffs established a row cutoff table with two gaps and supplied the paired color and prefix constructions. Compare de Boor Proposition 23 for positive refinement of divided differences and Kolesnik Theorem 1 for random greedy independent sets. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-gaps/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-gaps/table.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-gaps/cost.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-gaps/transport.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-gaps/low.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-gaps/high.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-gaps/Transport.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-gaps/Finish.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-gaps/margins.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-gaps/transport.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-gaps/stress.py"
+  ],
+  "published": "2026-12-26T14:15:02Z",
+  "obligation": "transfer",
+  "premises": "Every sufficiently large fixed labeled K3 length with r at least 1.99Q. One deterministic graph threshold from 0 through Q+1 per tree word, arbitrary between tree words, suffix ignored. Exact counts on each remaining weight after either pin of every named coordinate, on one shared ordinary nonuniform DAG. Count each physical binary AND, OR and unary NOT once including input negations, unrestricted depth and free fan-out.",
+  "gap": "Tree inclusion order is dropped. The explicit selector has negative pivots in each tree coordinate on both endpoint graphs. An increasing realization needs new choices preserving every up-set simultaneously. Positive cost, domination of the signed prices and a higher negation lower budget remain open. The interpolation and capacity proofs await independent review."
+}
