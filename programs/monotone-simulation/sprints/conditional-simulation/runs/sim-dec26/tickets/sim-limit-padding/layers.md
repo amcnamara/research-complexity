@@ -8,11 +8,11 @@ I_N=[\lceil N/3\rceil,\lfloor 2N/3\rfloor]\cap\mathbb Z.
 
 Suppose **one** positive circuit agrees with the target on all words of each of $d$ distinct weights in $`I_N`$. The weights may be scattered and may depend on the circuit. For every small enough increasing source, this gives a positive circuit on **any** $d$ consecutive source layers that fit. The cost is the original gate count plus a quadratic term in the source arity, independent of the gaps. Consecutive target layers need no extra gates. The proof uses the exact single-output nonuniform model with binary AND and OR, charged unary NOTs, free constants and wires, arbitrary depth and fan-out. Positive means zero NOTs.
 
-This answers a quantifier issue. The hypothesis of small ordinary circuits for a fixed target only supplies ordinary circuits for that target and its ignored-coordinate extensions. A positive simulation assertion restricted to the original target need not mention any of those extensions. A counterexample for another function would have no force without a reduction respecting the layers. Both benchmarks admit such a reduction **inside their original input coordinates**.
+This answers a quantifier issue. A small ordinary circuit for a fixed target also works for its ignored-coordinate extensions. A positive simulation assertion restricted to the original target need not mention any of those extensions. A counterexample for another function would have no force without a reduction respecting the layers. Both benchmarks admit such a reduction **inside their original input coordinates**.
 
 ## Keeping one edge per bit
 
-Let $f$ be an increasing bit on $r$ inputs with an ordinary circuit of $s$ gates. The following graph is a specification of a restriction. Its vertices represent local records, not gates in the restricted circuit. Let $v$ be the number of graph vertices available. It suffices that
+Let $f$ be an increasing bit on $r$ inputs with an ordinary circuit of $s$ gates. The vertices in this restriction represent local records. Their number determines the required order of the graph. Let $v$ be the number of graph vertices available. It suffices that
 
 ```math
 v\ge256,\qquad 64(4s+2r+4)\le v. \qquad (1)
