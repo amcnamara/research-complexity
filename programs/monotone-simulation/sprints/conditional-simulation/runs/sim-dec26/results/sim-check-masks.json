@@ -1,0 +1,49 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-masks",
+  "question": "Use exact nonuniform Boolean DAGs of arbitrary depth with binary AND and OR, unary NOT including on inputs, free constants, wires and fan-out, counting each gate once. Positive means no NOTs. Let an increasing bit f on m≥1 inputs have ordinary size s. Every yes input contains a yes subword with at most k ones for an integer 1≤k≤m. For each integer d≥0 put J=ceil(e(k+1) ln(2m)), e the natural base. A single positive DAG has outputs indexed by integers a=0,...,m that vanish at weights below a, equal f at weights a through min(m,a+d), and are one above a+d, of total size O((m+1)^5(J+1)(s+1) sum_{i=0}^{min(d,J)} binom(J,i)) with absolute constant. Further let F_n be Kardeş K3 Theorem 3.2 with ε=1 and fixed admissible seeds, including ignored bits. Assume ordinary size ≤n^A at every sufficiently large length for one fixed A. Put m the first prime at least (log₂ n)^2(log₂ log₂ n)^3, Q=binom(floor(sqrt(n/8)),2), j=floor(log₂(Q/m)). For any fixed α>0 and d=floor(α log₂ n/log₂ log₂ m), the above clipped outputs for all 2(2^j−1) occurrences of the m-bit seed together have total positive size at most n^(1+5α/2+o(1)).",
+  "family": "CHECK",
+  "test": "Independently decide the two stated claims only. Freeze prior exposure and your first adverse test before disclosure.",
+  "verifies": "sim-root-margin",
+  "summary": "Confirm the short-witness interval bound and the total K3 seed exponent",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sim-dec26/sim-root-restrictions"
+  ],
+  "subjects": [
+    "short positive witnesses",
+    "monotone interval simulation",
+    "K3 seed"
+  ],
+  "significance": "At the requested width the total for all seed occurrences and starts is at most n^(1+5α/2+o(1)). Lean checks the dictionary count, shared subset keys and exact clipping with signed-extension hypotheses. The gate construction and asymptotic accounting are hand proofs.",
+  "prior": "Kardeş v1 Section 3 and Lemma 5.1, Aldridge–Johnson–Scarlett v4 proof of Theorem 2.3, neg-band-protocol restart, neg-host-overlap and lb-global. Independent all-cut induction on concrete masks and finite counting proof of the exact ceiling. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-masks/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-masks/Witness.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-masks/Cover.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-masks/check-lean.sh",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-masks/replay.py"
+  ],
+  "published": "2026-12-26T11:28:05Z",
+  "obligation": "family",
+  "premises": "Exact nonuniform Boolean DAGs with binary AND/OR, charged unary NOT including on inputs, free constants, wires and fan-out. Increasing m-bit function of ordinary size s with a yes subword of weight at most k for every yes word, 1≤k≤m. For d≥0, J=ceil(e(k+1) ln(2m)), all m+1 clipped outputs share one positive DAG of size at most 12(m+1)^4(J+1)(s+1) times the sum of binom(J,i) through min(d,J). For fixed K3 at epsilon one assume ordinary size n^A eventually, one fixed A and fixed admissible seed parameters. For fixed α>0 take d=floor(α log₂ n/log₂ log₂ m).",
+  "gap": "The seed table does not settle the HALF-CLIQUE input or the family saving. Only the two assigned bounds at the in-progress three-file revision are reviewed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T11:13:03Z",
+      "test": "Try to break the common choice of masks by making different minimal yes witnesses require incompatible isolations. Test the quantifiers of a random construction by comparing one witness with all size-k subsets, including a union-bound loss. Use small truth tables with overlapping minterms and deliberately wrong off-band answers to check both tails, the inclusive endpoints, d=0, k=m and d≥J. Price each use as an actual binary DAG gate and check whether d successive corrections can be shared by unordered subsets without a factorial or an exponential-in-J charge. Independently recompute the logarithm of the binomial sum at the prime threshold, all occurrences and all starts, and test whether the stated exponent hides a same-length n^A factor.",
+      "exposure": "I previously reviewed interval selection, K3 transfer and selected layers in this same session. I read the program, sprint, benchmark, Kardeş v1 including the fixed-width lemma, ROOT evidence including the small-seed restriction, and related indexed material. I knew the signed-gate to positive literal conversion, weight thresholds, a one-layer recursion and that K3 supplies ordinary seed size polynomial in m. I may have seen related search snippets. I have not deliberately read a proof or verdict for this mask bound. This is a repeat-session review with exposure to ingredients of both claims."
+    },
+    "pin": {
+      "at": "2026-12-26T11:13:21Z",
+      "revision": "647cfb257b1e233fb7c5604131acb93175eb324d",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-margin/Masks.lean": "516e4e50db49d34de8de41f9bd7653a5e2f31b6fe9d18622f2a68c401734468a",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-margin/bands.md": "9479b07c0d9bf480d0294f739de47fb61f65148e7cbfbb6371f62df9b586cbee",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-margin/bands.py": "66cd572ef3b04de1928e70f1f5bb4beab836872ca313f81ba0700b06c389fa66"
+      }
+    }
+  }
+}
