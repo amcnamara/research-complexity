@@ -1,0 +1,40 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-host-overlap",
+  "question": "Can the sparse-host extraction retain a superpolynomial lower bound at p=floor(log₂ N)−floor(log₂ log₂ N)−c for some fixed c by overlapping successive hard residuals, or is there an obstruction for the whole adaptive restriction method?",
+  "family": "HOST",
+  "test": "Use --obligation extract. Change the disjoint-copy premise of the growing deletion argument. At the retained budget with fixed positive c, disjoint copies of superlogarithmic size no longer fit. Allow adaptive choices of later restrictions after a failed monotone test, with coordinates reused when legal. Name and test the exact invariant needed to charge transcript progress or prove a quantitative obstruction for this method (beyond counting disjoint copies). Prefer the explicit sparse EVEN family or a precisely stated sparse premise. Fix quadratic source cap, increasing essential output on N bits and a prescribed growing deletion such as d=floor(log₂ log₂ N), charge every gate under full redesign. Distinguish a method barrier from an upper bound. SYNTH separately owns constant-margin implications for middle layers. No recheck of the settled schedule, no change to clocks. Structural only. No cryptanalysis or solver development. Protect to 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Identify the exposure bound for adaptive EVEN extraction at fixed margin",
+  "outcome": "candidate",
+  "links": [
+    "uses=neg-dec25/neg-host-schedule",
+    "uses=neg-dec25/neg-check-price",
+    "extends=neg-dec25/neg-host-forbidden",
+    "uses=neg-dec25/neg-synth-schedule"
+  ],
+  "subjects": [
+    "extract",
+    "adaptive restrictions",
+    "transcript rank"
+  ],
+  "significance": "At every fixed margin this rules out forcing rank overflow by overlapping adaptive residuals with a fixed polynomial exposure cap at sufficiently high polynomial prices. Two explicit quadratic-source hosts match the order of the obstruction. One admits an exact retained circuit of size O(N^7).",
+  "prior": "Fathi Lemmas 7–8, Theorem 9 and Proposition 11 give the transcript and summation. Nunley Theorem 5 prices adaptive literal tests under its negative law. Here binary span projections handle arbitrary hard sets, both directions and extremal ranks. Priority unresolved.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-overlap/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-overlap/progress.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-overlap/Progress.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-overlap/mixed.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-overlap/Mixed.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-overlap/checks.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-overlap/scale.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-overlap/Scale.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-overlap/source_check.py"
+  ],
+  "published": "2026-12-26T08:41:37Z",
+  "obligation": "extract",
+  "premises": "Exact binary DAGs on N essential edge bits with unrestricted sharing and redesign. Fixed c≥1, L=floor(log₂ N), d=floor(log₂ L), p=L−d−c and quadratic source at p+d NOTs. For one binary span column per bit, arbitrary hard separation requests through size 16(T+1)(N+1)² 2^w and rank probes exposing at most T points admit online replies of rank below 2(floor(N/w)+1). Take w=2^(c+3)(L+1). Only the matching lower order uses exponential monotone hardness of the explicit EVEN seed.",
+  "gap": "One inexpensive rank works after each bounded history. One rank meeting all mixed separation requests at once would require cheap cuts of its joint score with the true output. That universal commitment, and retained target complexity for the large allocation, remain open. The control alone has a polynomial retained upper."
+}
