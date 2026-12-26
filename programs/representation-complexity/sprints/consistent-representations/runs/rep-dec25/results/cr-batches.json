@@ -1,0 +1,35 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-batches",
+  "question": "partition. For the one-count channel of Li et al. (3), n=2k sites, k positives and fixed detection strictly between zero and one, what do two adaptive batches cost for exact support with success ≥2/3 on every input? Charge worst expected rows. Allow any binary masks within each batch, with second-batch selection based on the first record only.",
+  "family": "MIX",
+  "test": "Protect through 09:30:58 UTC or decisive evidence. Freeze prediction and a falsification test. This changes the permitted number of feedback rounds. SYNTH precision.md gives order k log k without feedback. The supervisor audit calculation gives order k with unrestricted feedback by using approximate candidate sets and certifying groups from full counts before repeating at smaller remaining mass. Determine whether two batches recover the full saving or prove a stage penalty. Compare the published observation with binary OR results and prior limited-round quantitative testing. Price measurements only. Structural information theory only, no solver development.",
+  "verifies": null,
+  "summary": "Determine the two-batch cost of exact support from independently thinned counts",
+  "outcome": "candidate",
+  "links": [
+    "extends=rep-dec25/cr-channel",
+    "uses=rep-dec25/cr-feedback"
+  ],
+  "subjects": [
+    "adaptive pooled measurements",
+    "quantitative group testing",
+    "limited rounds"
+  ],
+  "significance": "Two batches cost order k ln ln k. A linear first batch leaves order k ln k second rows. An optimal-order first batch allows a linear second cap. The order holds even using just positive-count bits. A linear overall budget requires and suffices with order log* k batches.",
+  "prior": "Li et al. v2 (3) gives the item-miss law. cr-channel/precision.md at 0641c08163052d3d96f398b89984d357979c4c19 prices one batch, and the supervisor report at 60bc7f920e11fed7a69a35d7e19451d767fabafd prices unrestricted feedback. Soleymani and Javidi study staged noiseless counts. Goyal and Saks Thm 1.1 prices noisy bit queries for Boolean OR. See sources.md for binary dilution and post-OR results. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-batches/README.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-batches/proof.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-batches/rounds.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-batches/sources.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-batches/Check.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-batches/checks.py"
+  ],
+  "published": "2026-12-26T05:46:34Z",
+  "obligation": "partition",
+  "premises": "k positives among 2k sites, exact support with probability at least 2/3 per input. One thinned count per binary row at fixed known detection in (0,1), independent across included items and rows. Independent coins. Both lengths and all masks fixed at each batch start using only past batches. Worst expected rows, free storage and computation. One uniform missing index in a revealed candidate set prices both batches on the same history.",
+  "gap": "Independent review needed for the fixed-history divergence comparison and list coverage averaging under actual first records. Lean covers finite event, list and coverage inequalities. No sharp intermediate tradeoff for more than two batches, variable detection or efficiency claim."
+}
