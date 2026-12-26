@@ -52,6 +52,8 @@ Indeed singleton indices give zero, unmatched repeated indices have zero second 
 
 The swap calculation is the two-copy calculation of [Hayden et al., §2.2, (2.11)–(2.13)](https://arxiv.org/pdf/1601.01694v3#page=9) with the finite-entry moments above. [Rakhshan and Rabusseau, AISTATS 2020, Theorem 1](https://proceedings.mlr.press/v108/rakhshan20a/rakhshan20a.pdf#page=4) give the real tensor train variance bound with factor $`3(1+2/h)^{N-1}`$ in the fourth moment. See also [Bujanović, Kressner and Olić, Theorem 5](https://arxiv.org/pdf/2606.15679v1#page=7). Already the former gives the same order for the real source once combined with the following normalization and rank arguments. The projection method and its moment estimates have prior art.
 
+**Closest path estimate.** [Camaño, Epperly, Meyer and Tropp v1, Theorem 1.2, (1.5b)](https://arxiv.org/pdf/2606.15350v1#page=7) give the same complex variance factor for a Gaussian random matrix product state on a path. Put $`A=\Psi_x\Psi_x^*`$ in their bound, padding local flag dimensions to equality. Both the Frobenius and nuclear norms equal $`P(x)`$. Their variance bound is exactly $`(2(1+1/h)^{N-1}-1)P(x)^2`$. See also their [fourth moment, Theorem 4.7](https://arxiv.org/pdf/2606.15350v1#page=33). The comparison here uses that estimate for a different output requirement, a normalized law with constrained scalar amplitudes.
+
 ### From the separate projections to a normalized list
 
 Choose the grouping, tree and auxiliary sizes **separately for each term** $j$ before the draws. Let $`B_j`$ be its bound from (2). Take the draws independent, form the raw weights $`q_x=M^{-1}\sum_j |f_j(x)|^2`$ and put $`z=\sum_x q_x`$. For $`a=M^{-2}\sum_j(B_j-1)`$, independence between draws at each word gives
