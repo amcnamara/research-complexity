@@ -1,0 +1,49 @@
+# Polynomial menus fail at every growing central width
+
+**BAND decision for the middle obligation.** Even a polynomial number of wirings chosen after seeing the entire description cannot give a universal polynomial-call simulator. The obstruction holds on one collection of guarded descriptions fixed independently of the width. All these targets have small monotone circuits when their internal computation is accessible. This leaves unrestricted redesign and the unbounded NOT saving open.
+
+## Prices
+
+There are $n$ data bits, $n$ even, and a paired selector for $2K$ addresses with $K$ at most polynomial. At each address take a hidden set of size $n/2$. Accept its supersets and all data words past a public threshold. The two groups of addresses have different fixed thresholds. The [construction and guard](product.md) make the target total and monotone on $`N=n+2\lceil\log_2(2K)\rceil`$ bits. The tested layers start at $N/2$. A selected template gets both signs of the supplied circuit by substituting an arbitrary wire pair per variable at each call. Monotone maps can depend on earlier calls and share outputs without limit. Only the chosen template can depend on the description outside these calls.
+
+For $`1\le d\le n/4`$ with $`d\to\infty`$, the cost of selection for $d+1$ layers and polynomially many sites is
+
+```math
+\Theta(Kd\log_2(n/d))\quad\text{bits}.
+```
+
+Thus the number of wirings is exponential in this quantity. For wider bands the price stays of order $Kn$ by restriction and full description of the hidden sets. Taking $K=1$ suffices to rule out polynomial menus, even at triple iterated logarithmic width and ordinary size at most $N^3$ for large lengths. The selection is once per description, never once per input.
+
+* [Product estimate](product.md). An entry serving one address with probability at most $p$ under the required local tests can serve all $K$ with probability at most $`2p^K`$ under the stated bounds and probability floor. Address probes can be adaptive. The proof pays for both a small set of addresses witnessing cross hits and the independent tests remaining after their exposure. With cutoff matched to width it prices even a variable-length choice by its entropy and charges the expected logarithm of call count. The leading lower bound for polynomial calls is $`(1-o(1))Kd\log_2(n/d)`$ when $d=o(n)$ grows.
+* [Polynomial decoder](decoder.md). A single site suffices for the matching order on the two fixed groups. Partition count tests are split into groups of logarithmic size. Groups too ambiguous to decode are charged to the excess weight. This removes the exponential dependence of gate size on width in [the earlier decoder](../neg-band/buckets.md). Guessing omitted advice trades bits for sites, sharing each trial suffix across every address. The constant multiplying log call count in the converse is not claimed optimal.
+* [Reading internal constants](access.md). On the single-cutoff variant with $`B=\lceil\log_2 n\rceil`$, set $`\ell=\min(d,B)`$. Given polynomially many preprocessing choices and polynomially many full calls, leaving $m$ individual membership bits unread on average per address is possible exactly when $`\ell\log_2(1+m/\ell)=O(\log n)`$. This permits adaptive offline reads. At logarithmic width the compiler needs nearly all $Kn$ bits, although an unrestricted summary of $`O(K\log^2 n)`$ bits suffices. One live tap of the pre-guard payload on the original positive inputs instead computes the entire target without these reads. An internal signal and a static description bit have different costs.
+
+The menu obstruction also applies to distributions of templates per entry with pointwise success at least two thirds if the same entry works throughout the band for that description. Pick one such entry per guarded target. Independent repetition and monotone majority reduce error below the reciprocal of twice the number of target-input pairs with $O(nK+N)$ repetitions, since that number is at most $`2^{2nK+N}`$. Fix the tapes simultaneously by the union bound. This preserves menu size and polynomial site count. This deduction concerns the menu obstruction, with no claim about randomized offline bit reads.
+
+## SYNTH comparison and boundaries
+
+The [SYNTH common-degree criterion](https://github.com/amcnamara/research-complexity/blob/b795f508280de4c27471348fb289e583158dc585/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth/Degree.lean) sharpens the falsification test and leaves the target unchanged. The [previous estimate (2)](https://github.com/amcnamara/research-complexity/blob/4ea374e7852e83c010466d04f5c8ce75a1f64b42/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band/barrier.md) already defeats any common call exponent $C$ at fixed difference $2C+1$ for integer $C$, allowing arbitrary finite width-dependent multipliers.
+
+Now suppose the common exponents for menu cardinality and calls are $A$ and $C$, respectively, with arbitrary positive multipliers depending on the fixed width. Set $K=1$ in the **width-matched** test of (1), and choose a fixed integer $`d\gt A+2C`$. The left side is at most $`(A+2C)\log_2 n+O_d(1)`$, the right side $`d\log_2 n-O_d(1)`$. This is impossible for all large even lengths. Selecting an example for each fixed width is legitimate for the universal test over all descriptions. For the separate statement about one fixed collection at moving width use the two-cutoff proof. Downward closure applies when shrinking a band on the same target pool. No claim that a particular growth rate follows from SYNTH's diagonal choice is needed.
+
+The appropriate next check is to attack the exposure of the witness addresses in (3) and the conditioning on padded read transcripts in (4). Further universal simulation work should identify what internal functions must be supplied to escape the obstruction. Access to the whole payload settles only these examples.
+
+## Attribution and verification
+
+[The previous BAND return](https://github.com/amcnamara/research-complexity/tree/5f8c01911e76327f21e8241bda8281e9b1e769f0/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band) already gave the qualitative obstruction by restricting to a slowly growing subband, plus the small-width advice argument and polynomial decoder through logarithmic width. The [independent check](https://github.com/amcnamara/research-complexity/blob/cd05e4f91ce6ff02389fb0f7164389966a970a8f/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-calls/review.md) covers the original signed-call inequality only. The quantitative extensions here await review.
+
+[Kardeş v1, `5](https://arxiv.org/pdf/2612.00464v1#page=10) uses a width-dependent exponent for substitution. [Fathi v1, Theorem 84 and p. 240](https://zenodo.org/records/25582128) separates prescribed comparisons from description access and asks the general middle question. [Drucker](https://arxiv.org/abs/1005.0644) and [Ben-David and Blais, 2025](https://arxiv.org/abs/2512.08268) compare direct products in randomized query complexity. Here success is agreement on a whole family of local tests of a single output, and the tests themselves depend on hidden sets. No reduction from those theorems is assumed. The decoder uses familiar [expansion and sparse recovery ideas](https://people.csail.mit.edu/indyk/rip2expand.pdf#page=4) with monotone computations on capacities in place of unrestricted numerical decoding. Searched the program and historical index, local academic titles, citation links and public sources for signed calls, direct products, erasure decoding and expander recovery. The local academic graph uses S2AG CS dated 10 November 2026, partial Crossref links and arXiv metadata through 25 December. Some semantic vectors were stale. Priority remains open.
+
+Run at the repository root.
+
+```sh
+ticket=programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band-advice
+python3 -B "$ticket/controls.py"
+(cd lean && ~/.elan/bin/lean "../$ticket/FreshHits.lean")
+node graph/github_math.cjs "$ticket"/*.md
+node --test graph/test_markdown_math.cjs
+```
+
+[FreshHits.lean](FreshHits.lean) checks the step that bounds the number of consistent worlds for guessed discoveries. Fix the exposed sets, cut and positions of the first $u$ distinct hits. Between those positions use baselines for unknown addresses. The next probe and its list of compatible values therefore depend only on simulated state and prior revelations. With $k$ unknown addresses, $A$ letters per address and at most $M$ compatible choices, `BandAdvice.freshHits` bounds the number of passing assignments by $`M^u A^{k-u}`$ for $`u\le k`$. This gives the factor $`\delta^u`$ in (3). Lean 4.19.0 reports `propext`, `Classical.choice` and `Quot.sound`. The simulation argument justifying the state model, the cut and remaining product estimates, decoder and access bounds are hand proofs.
+
+[Finite controls](controls.py) compare actual discoveries with the relaxed simulation on 216 worlds. There are 24 nonempty strict relaxations and 29 tight caps. Adaptive reading gives 32 padded transcripts on 252 sets with 12 deviations from the baseline. In the decoder test, two-cell groups deliberately admit both count vectors $`(0,4)`$ and $`(4,0)`$ in one high-slack group. The test includes the four-surplus case and stresses the local invariant through six surplus positions on a 16-coordinate cube, where every proper nonempty subset has a boundary edge. Clashes fall from eight to two to zero. All 65,519 inputs through weight 14 are checked for two messages and three hidden sets. The optimized cell deletion test was corrected to clear only present bits and is cross-checked against literal deletion. These controls do not establish the asymptotic theorems.
