@@ -1,0 +1,33 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-sign-sound",
+  "question": "Can full soundness on overloaded boards replace the cost for one-sided negative rows in signed proof exchange for a real matching decision circuit with a single complemented gate?",
+  "family": "SIGN",
+  "test": "reuse. Start from neg-sign (3). Test a split at one original gate on sparse permutations and an explicit hybrid heavier than minimum. Seek an inequality using the size of the shared negative justification or its distinct boundary conflicts, or exhibit a matching-sound obstruction to this exchange. Compare to existing proof length bounds and keep gates distinct from literals. Structural only. No solver development or cryptanalysis. Protect through 08:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Bound signed matching exchanges by core repeats and show one NOT can block every crossed pair at a gate",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-sign"
+  ],
+  "subjects": [
+    "matching soundness",
+    "proof exchange",
+    "shared negation"
+  ],
+  "significance": "An exact matching circuit needs exponentially many exchange classes at one gate even with disjoint signed row sets. Full soundness removes private-row repetition costs using a weighted bound on complete orientations of disjoint cycles.",
+  "prior": "Extends neg-sign (3). Compare Jukna and Lingas JCSS 2022 Theorems 1–2 and Kadri v1.1 Theorems 3–4 on proof length and distinct negative literals. Here the comparison is on a sparse law at one marked gate and charges active conflicts. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-sound/bound.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-sound/obstruction.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-sound/Transfer.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-sound/Weighted.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-sound/control.py"
+  ],
+  "published": "2026-12-26T05:08:02Z",
+  "obligation": "reuse",
+  "premises": "Total deterministic matching on sparse directed four-cycle boards, one output, binary Boolean DAG, one charged NOT with two live consumers. At the specified balanced gate, the signed pieces on every switch word have disjoint rows. On expanding cores the bound charges repeated core rows and conflicts of a common negative justification, with no proof-length cap.",
+  "gap": "Full soundness does not prevent every unequal hybrid at one mark from flipping the same guard. The disjoint example has linear size. The expanding example pays twice the monotone matching cost plus linear overhead. Another mark or a circuit redesign may avoid the obstruction. No NOT lower bound follows."
+}

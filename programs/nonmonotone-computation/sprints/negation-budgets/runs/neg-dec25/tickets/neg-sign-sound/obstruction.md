@@ -2,9 +2,11 @@
 
 SIGN · neg-dec25 · 26 December 2026 · [reuse](../../../../../../OBLIGATIONS.md) · follows [neg-sign (3)](https://github.com/amcnamara/research-complexity/blob/afe0a2195debf4deb4561b6d858189b0908a9134/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign/proof.md#a-size-inequality-for-boolean-dags)
 
-**No.** Requiring rejection of every board without a perfect matching still leaves one-sided negative tests indispensable for the proposed exchange. There is a total, single-output matching circuit with exactly one complemented wire, two live consumers and one marked original gate through which all tested permutations pass. On each permutation even the **signed** proof pieces touch disjoint rows. Every pair of distinct tested permutations gives two failed exchanges. The positive unions can be heavier than the minimum, and the same complemented gate rejects them regardless of how its false input is certified.
+**No.** Requiring rejection of every board without a perfect matching still leaves one-sided negative tests indispensable for the proposed exchange. There is a total, single-output matching circuit with exactly one complemented wire, two live consumers and one marked original gate through which all tested permutations pass. On each tested permutation even the **signed** proof pieces touch disjoint rows. Every pair of distinct tested permutations gives two failed exchanges. The positive unions can be heavier than the minimum, and the same complemented gate rejects them regardless of how its false input is certified.
 
 On disjoint cycles the circuit is linear and the marked gate needs exponentially many classes for pairwise exchange. On expanding hosts the same obstruction covers the entire parent switch distribution, with circuit cost at most twice the monotone matching cost plus linear overhead. That monotone cost may be exponential. These statements concern the specified mark. They do not rule out selecting other marks or redesigning the circuit.
+
+For the quantitative inequality with repeated private rows and a separate conflict charge see [the companion bound](bound.md).
 
 ## Inputs and switches
 
