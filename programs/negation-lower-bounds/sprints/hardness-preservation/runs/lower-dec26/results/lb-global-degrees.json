@@ -1,0 +1,39 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-global-degrees",
+  "question": "Can even the complete labelled degree sequence at one native HALF-CLIQUE weight be free side information while the all-permutations score reader still needs the entire constructed NOT budget?",
+  "family": "GLOBAL",
+  "test": "Test a new rank or a reconstruction at fixed labelled degrees. Separate one common size-bounded exact source with actual NOT inputs from an abstract scoring rule. Give an explicit central-weight range, error tolerance, capacity slack over the starting circuit and the boundary of the readout model. The supervisor is testing static raw edge sets separately. Keep work structural on nonuniform circuit size only. Protected through 15:22:17Z or a decisive return.",
+  "verifies": null,
+  "summary": "Force full score readout cost for HALF-CLIQUE with every labelled neighbourhood degree list supplied",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-global-orbits",
+    "uses=lower-dec26/lb-global"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "transcript rank",
+    "neighbourhood degree lists",
+    "inversion complexity"
+  ],
+  "significance": "Every deterministic reader giving up a NOT incurs log2 of the whole layer yes count up to o(N) in log-errors on one fixed tuple of labelled neighbourhood degree lists at each middle weight. The finite degree version gives explicit capacity and error thresholds. Supplying filtered degrees breaks the example.",
+  "prior": "Markov decrease and Morizumi Theorem 2, Fathi v1 Lemma 7 and Proposition 11, Barrus and Donovan section 3 on N-switches, and the earlier GLOBAL alternating witness. Degrees reveal the earlier low rank. Matching lists while implementing all alternating scores with one shared binary DAG is the proposed extension. Independent review and priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-degrees/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-degrees/fibre.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-degrees/Fibre.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-degrees/fibre.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-degrees/splice.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-degrees/lists.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-degrees/lists.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-degrees/boundary.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-degrees/boundary.py"
+  ],
+  "published": "2026-12-26T11:52:21Z",
+  "obligation": "global",
+  "premises": "Native HALF-CLIQUE on N labelled edge bits, k the ceiling of half the order. Given any exact DAG with B binary AND or OR gates and q unary NOTs, 2^q=o(N), construct one exact DAG with B+O(N^2) binary gates and q+1 actual NOTs. Unlimited depth, sharing and fan-out. The deterministic reader has the complete table of positive score cuts over every permutation and arbitrary labelled neighbourhood degree list information. One common list tuple at each middle-third weight. No external hardness assumption.",
+  "gap": "One extra source NOT in general. The same-budget variant assumes sufficient unused high ranks. The obstruction concerns these particular witnesses and their comparison interface. A favourable redesign, additional graph predicates and raw edge access remain open. No native lower budget increase follows."
+}
