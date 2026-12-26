@@ -1,0 +1,54 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-pairing",
+  "question": "Let m>=1 disjoint blocks of signs have lengths r_i>=0. A cell C prescribes each block product, empty product one. For every real polynomial p of total degree at most two in all signs (arbitrary fields, constant, cross-block coefficients), f=exp(p), every C and t>0, is sum over C of min(f(x),t) minus sum over the complement of f(x) at most t times the product over i of binomial(r_i,floor(r_i/2))? For two blocks of length n>=1 with products X,Y let the target have density (1+X/2)(1+Y/2) relative to the uniform law. Is the minimum prechosen list size Theta(n) at whole-word TV at most 1/100, using arbitrary mixtures of normalized visible quadratic exponential laws as above or their limits, with arbitrary mixture weights and no auxiliary sites or additional shared randomness?",
+  "family": "CHECK",
+  "test": "Independent statement-only review from claim through 09:55:58 UTC or decisive evidence. Freeze first test and prior exposure before any other reading. Await the exact main pin after freeze. Structural mathematics only.",
+  "verifies": "cr-two-marks",
+  "summary": "Confirm the product bound for clipped parity mass and linear list cost for two tilts",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "parity constraints",
+    "visible Gibbs mixtures"
+  ],
+  "significance": "Charging a single global list still costs order n for two independent parity tilts even if every component connects both blocks. A direct row estimate composes the caps and the exceptional masks cost at most the threshold times the capped hit mass.",
+  "prior": "Aspnes, Beigel, Furst and Rudich Theorem 3.1 concerns one parity threshold. Houdayer cond-mat/0101116v3 p. 2 and GibbsMixtures Lemma 6.1 use two configurations. Montufar 1008.0204v4 Problem 1 and Lemma 4 concern whole-family coverage. The issue here is composition of one-sided capped mass for one fixed target. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-pairing/review.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-pairing/induction.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-pairing/PairCut.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-pairing/ListCost.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-pairing/check.py"
+  ],
+  "published": "2026-12-26T06:36:38Z",
+  "obligation": "reuse",
+  "premises": "For a partition of all sign variables into m>=1 blocks of lengths r_i>=0, prescribe each product with empty product one. For any real polynomial p of total degree at most two with arbitrary fields and cross interactions, clipping exp(p) inside this cell at t>0 and subtracting full outside mass gives at most t times the product of the central binomials. On two blocks of n>=1 signs, target density (1+X/2)(1+Y/2) relative to uniform, X,Y the products, whole-word TV <=1/100. One prechosen weighted list of normalized visible quadratic exponential laws or their limits, no auxiliary sites or extra shared randomness. Minimum list size Theta(n) with 7(n+1)/150 <= K_n <= (8 sqrt n+1)^2.",
+  "gap": "No gap found in the assigned clipping and list claims at df4df2948be8e3da92dc80d242db77afa661c38e. The proof includes finite Lean steps and hand arguments for the spin factorization, cut enumeration and upper construction. No verdict on general threshold discrepancy, entropy charges, larger errors, auxiliary sites or subsequent files. For profiles without a heavy cell this lower bound can lose its positive excess.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T06:15:13Z",
+      "test": "Reduce clipping to excess counts on superlevel sets of quadratic thresholds. Try to violate the proposed product bound via a single slanted Hamming layer, equality couplings across blocks and small nonseparable quadratic cuts. Search for a low-degree test space for which the powers of the signs obstruct concentration on one parity cell, and check whether a one-block discrepancy proof actually tensorizes. Include empty and singleton blocks, strict versus weak ties and generic fields. For the list claim test subadditive clipping of unequally weighted components under the heavy (++) cell, TV and closure, and try a matching construction with a truncated window of pairs of sum levels. Track constants and count all preselected terms.",
+      "exposure": "Same session as cr-late, cr-amplify, cr-timing, cr-segments, cr-counts and cr-joins. From the sprint, program records, earlier role summaries and index results I know of a collective model comparison for matched count laws, visible mixture costs and a forest criterion. I cannot rule out incidental exposure to leads or summaries during those searches. No parent proof or other new results consulted after receiving this statement. Standard background includes parity characters and moment and rank bounds."
+    },
+    "pin": {
+      "at": "2026-12-26T06:18:07Z",
+      "revision": "df4df2948be8e3da92dc80d242db77afa661c38e",
+      "files": {
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-two-marks/Product.lean": "1683b627802649d57210a83082ba14d9e84c12a534118289c98ba83cf40965c7",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-two-marks/TwoMarks.lean": "31b62e54c05db0cf584dbeb37e3cef0ece00bb80b0d7220ce346f5a1f285bdc6",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-two-marks/cells.md": "ca2206c32d8198ca53104c35fbfd609e0dcd8063a23c05a552da68bb26daf598",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-two-marks/counts.md": "c7f9dc7508a4212d6bf02520b4b520ec83eba052827d761f6d1aa42e156ada5a",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-two-marks/entropy.md": "697db52bb27f984d7c5017e9c790d986c02c5bdd0b2fa252387a33db2c7ee358",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-two-marks/indefinite.md": "80008c837aeac306e3ebb813374d0a8f6d1622f25207b2ed0a1f0a1eb62379f6",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-two-marks/product.md": "8dbd9b2cd0b6ce1b7f32b75ed0fcb197152da7f0dc56993cc6d2c136ba4898b6",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-two-marks/product_check.py": "3129ee93b3b50e80f2cab937de50fca471227ce817a44ecc153a629d3b649e32",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-two-marks/profiles.md": "42e52bf8442426d36318dc5b05805d9ee2ea4807f2abea66ec256737caec5107",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-two-marks/rectangles.md": "2f10fcb02109d22e7fd2e38c3fe64817d5669782e7854b90c30df65243156e58",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-two-marks/search.py": "b4df8a006885ef86b0ca7777f027037c67c71dbe6fca8d39e4804303d051a3bf"
+      }
+    }
+  }
+}
