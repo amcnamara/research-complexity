@@ -1,0 +1,44 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-sign-tribes",
+  "question": "Can one NOT be eliminated with polynomial size on every increasing total output when its guard is a read-once depth-three OR of ANDs of ORs of two independent inputs, on disjoint blocks with both lower and upper fan-ins growing?",
+  "family": "SIGN",
+  "test": "Use --obligation reuse. The paired guard has polynomial elimination at 77c773cf3. Here both minimal one and maximal zero families can be huge. Test whether grouping, mixing the two mask directions, or using both branches recursively gives polynomial size. Distinguish a method barrier from an unrestricted lower bound. Charge the whole Boolean DAG. Structural only. No cryptanalysis or solver development. Protect through 09:50:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Characterize mixed branch simulation and prove sharp positive formula and depth costs for one NOT on disjoint rows",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-sign-pairs",
+    "uses=neg-dec25/neg-share-eliminate",
+    "uses=neg-dec25/neg-check-pairs"
+  ],
+  "subjects": [
+    "one-NOT elimination",
+    "monotone formulas",
+    "rectangle DAGs"
+  ],
+  "significance": "Review sharp.md and linear.md together, especially the two-view estimate and the transposed linear map. A universal positive template is polynomial exactly at logarithmic row parameter. Essential square guards suffice for the full size problem. The parity family has optimal square-root positive depth. Under the sparse premise one linear source also forces a power size loss.",
+  "prior": "Extends the paired guard and pure mask arguments. The independent Index lifting of Garg et al. and de Rezende and Vinyals does not include the visible orientation groups. Zykov counting and linear encoders are known ingredients. Priority remains open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-tribes/proof.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-tribes/mixed.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-tribes/Mixed.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-tribes/sharp.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-tribes/Boundary.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-tribes/linear.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-tribes/Join.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-tribes/transfer.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-tribes/Projection.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-tribes/formula.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-tribes/Selectors.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-tribes/fibers.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-tribes/check.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-tribes/checks.md"
+  ],
+  "published": "2026-12-26T08:02:51Z",
+  "obligation": "reuse",
+  "premises": "Increasing total bit, binary AND and OR, one NOT on disjoint rows of two-port clauses, all gates counted, unrestricted sharing. Square depth and formula separation unconditional. Only the unrestricted power separation and its join import the degree-three sparse matching premise. Random positive draws have a fixed cap and pointwise success at least two thirds.",
+  "gap": "Polynomial positive DAG elimination for target-specific rewrites remains open even on essential square guards with linear sources. A compatible partition measures leaves. Small overlap covers lack local binary refinement, and pair exceptions need not allow small vertex deletions. Lean verifies the semantic lemmas. The quantitative lower bounds are hand proofs pending independent review."
+}

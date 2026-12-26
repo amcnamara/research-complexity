@@ -187,6 +187,46 @@ def essential(m, w):
     return len(decoded)
 
 
+def tiny_boundary():
+    """One edge with opposite endpoint charges, one two-bit XOR table."""
+    def evaluate(x):
+        ports = [(x >> (2*j)) & 3 for j in range(4)]
+        ready = [all(ports[2*a:2*a+2]) for a in range(2)]
+        data = [(x >> (8+j)) & 1 for j in range(4)]
+        if not all(ready):
+            return all(bit or ready[j % 2] for j, bit in enumerate(data))
+        if 3 in ports:
+            return True
+        y = [int(ports[a] != ports[2+a]) for a in range(2)]
+        return any(bit and y[j % 2] != j // 2 for j, bit in enumerate(data))
+
+    values = [evaluate(x) for x in range(1 << 12)]
+    for i in range(12):
+        edges = {(v, values[x | (1 << i)]) for x, v in enumerate(values)}
+        assert (True, False) not in edges and (False, True) in edges
+    # Each row group consists only of fair extra bits here. This tests
+    # full-cube logic and the tag coupling, not the asymptotic bias bound.
+    visible = Counter()
+    compatible = Fraction(0)
+    for u, v in product(range(4), repeat=2):
+        y = u ^ v
+        ports = sum(1 << (2*j + ((u | (v << 2)) >> j & 1)) for j in range(4))
+        right = ports | sum(1 << (8+j) for j in range(4) if (y >> (j % 2) & 1) == j // 2)
+        assert not values[right]
+        for p in range(2):
+            left = (ports & ~(15 << (4*p))) | (5 << (8+p))
+            assert values[left] and (left & ~right).bit_count() == 1
+            assert left & 255 & ~right == 0
+            for c in range(2):
+                if p == c and not (y >> c) & 1:
+                    # One half for the marked tag case, p and c each fair.
+                    compatible += Fraction(1, 16*8)
+                    visible[p, (u, v)[1-p]] += 1
+    assert compatible == Fraction(1, 8)
+    assert len(visible) == 8 and set(visible.values()) == {2}
+    return len(values)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O")
@@ -195,6 +235,7 @@ if __name__ == "__main__":
     for size in (3, 4, 5):
         injection(size)
     print("projection words", sum(essential(2, w) for w in (2, 3, 4)))
+    print("one-edge words", tiny_boundary())
     rank_test()
     cuts(6, 1)
     cuts(6, 12)
