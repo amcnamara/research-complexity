@@ -1,0 +1,38 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-one-fall",
+  "question": "Can a transformation beyond positive substitution turn the one-fall control into a total increasing bit with polynomial size at q NOTs and superpolynomial size at q minus one, even after full redesign?",
+  "family": "SEPARATION",
+  "test": "Extract. Trace the strict decrease used by the history lower bound. Test an order-changing encoding or an extension with additional variables. Charge raw length, guards and gates. Obtain a redesign-resistant bound or exclude a whole class of extensions, checking the positive-substitution collapse. Before reading any proposed transfer from SYNTH record your prediction for whether the published adjacent transfer preserves monotonicity and what property would be needed. Protected to 20:13:46 UTC or decisive proof or counterexample. Structural work only, no solver development or cryptanalysis.",
+  "verifies": null,
+  "summary": "Under sparse matching hardness, the capped one-fall extensions admit polynomial size through $j+O(1)$ NOTs exactly when they admit polynomial positive size",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-residual-history",
+    "uses=neg-dec25/neg-check-hall",
+    "uses=neg-dec25/neg-band-distance",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "negations",
+    "matching",
+    "restrictions"
+  ],
+  "significance": "At $q\\le j+O(1)$ the greatest capped extension has polynomial size exactly when $d=O(\\log N)$ under the sparse matching premise, then even at zero NOTs. Least extensions are always positive with polynomial cost. Separately any increasing adjacent gap implies a linear-size one-NOT example by adjoining the first $q-1$ complements.",
+  "prior": "Fathi Lemmas 7 and 8 and Theorem 9, the earlier one-fall history and omission parities, Cslib Frontier matching and McGuire transfer, Kardeş Theorem 5.2. Parallel reductions by COMPOSITION, RANDOM and the supervisor count once. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-one-fall/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-one-fall/rails.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-one-fall/Rails.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-one-fall/rails.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-one-fall/lift.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-one-fall/Lift.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-one-fall/lift.py"
+  ],
+  "published": "2026-12-26T17:07:46Z",
+  "obligation": "extract",
+  "premises": "One exact increasing bit on $N$ independent inputs, binary AND and OR, unary NOT, unrestricted nonuniform DAG redesign. At history height $j$ adjoin complements of any admissible subset. Bound missing signs separately in each certificate by $d$, with arbitrary missing data. Use $m/\\log N\\to\\infty$ for board side $m$ and the Cslib Frontier degree-three matching bound for the sharp threshold.",
+  "gap": "The threshold excludes separation for these completions through $j+O(1)$ NOTs. Growing surplus and other rules on partial inputs remain open. The general prefix reduction settles neither direction of the last-NOT question. The matching restrictions and asymptotics need independent review."
+}

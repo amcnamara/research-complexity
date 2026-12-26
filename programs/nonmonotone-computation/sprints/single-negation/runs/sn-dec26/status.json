@@ -16,8 +16,8 @@
   "cutoff": "2026-12-26T22:13:46Z",
   "review": "2026-12-27T00:13:46Z",
   "status": "accepting",
-  "as_of": "2026-12-26T16:59:56Z",
-  "catalog_revision": 9,
+  "as_of": "2026-12-26T17:07:46Z",
+  "catalog_revision": 12,
   "tickets": [
     {
       "id": "sn-pairs",
@@ -28,8 +28,8 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T16:15:26Z",
-      "expires_at": "2026-12-26T17:59:32Z",
-      "checkpoint_at": "2026-12-26T16:59:32Z"
+      "expires_at": "2026-12-26T18:01:50Z",
+      "checkpoint_at": "2026-12-26T17:01:50Z"
     },
     {
       "id": "sn-check-pairs",
@@ -48,10 +48,10 @@
       "family": "SEPARATION",
       "test": "Extract. Trace the strict decrease used by the history lower bound. Test an order-changing encoding or an extension with additional variables. Charge raw length, guards and gates. Obtain a redesign-resistant bound or exclude a whole class of extensions, checking the positive-substitution collapse. Before reading any proposed transfer from SYNTH record your prediction for whether the published adjacent transfer preserves monotonicity and what property would be needed. Protected to 20:13:46 UTC or decisive proof or counterexample. Structural work only, no solver development or cryptanalysis.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-26T16:16:32Z",
-      "expires_at": "2026-12-26T17:56:53Z",
+      "expires_at": null,
       "checkpoint_at": "2026-12-26T16:56:53Z"
     },
     {
@@ -63,8 +63,8 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T16:16:27Z",
-      "expires_at": "2026-12-26T17:58:58Z",
-      "checkpoint_at": "2026-12-26T16:58:58Z"
+      "expires_at": "2026-12-26T18:04:23Z",
+      "checkpoint_at": "2026-12-26T17:04:23Z"
     },
     {
       "id": "sn-first-crossing",
@@ -120,9 +120,48 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T16:49:03Z",
-      "expires_at": "2026-12-26T17:59:32Z",
+      "expires_at": "2026-12-26T18:03:55Z",
       "description": "Is polynomial removal of the last NOT for increasing bits with linear-size sources equivalent to uniform polynomial removal of one NOT at every budget?",
-      "checkpoint_at": "2026-12-26T16:59:32Z"
+      "checkpoint_at": "2026-12-26T17:03:55Z"
+    },
+    {
+      "id": "sn-majority",
+      "question": "For exact, nonuniform, single increasing outputs on the full cube, count each binary AND, OR and unary NOT once, including every input complement, with free constants and fan-out. Let $W(s)$ be the largest positive size over all lengths with one-NOT source size at most $s$. Define $M(s)$ the same way with the sole NOT, if present, applied to the unweighted majority of all raw inputs, accepting a tie. All threshold gates must be implemented and paid for. Does $W(s)\\le p(s)(1+M(p(s)))^c$ for some polynomial $p$ and absolute constant $c$? Seek a reduction under unrestricted redesign, or refute a substantial proposed reduction with a new obstruction. A positive simulation on a proper family must name the first missing condition.",
+      "family": "COMPOSITION",
+      "test": "Saving. Before receiving SYNTH evidence, checkpoint a prediction about prior coverage and the first missing step. Use sn-first-crossing and the earlier neg-share-eliminate/price.md majority lower control. Test positive encodings and arbitrary total extensions, including off the code. Pay for all new inputs, guards, simultaneous calls and maps back. Try a general positive guard with shared inputs, and show what happens if the comparison is promised only on the code. A failed encoding alone cannot refute the cost inequality. Protect this decision through 20:13:46 UTC or a decisive handback. Structural work only, no cryptanalysis or solver development.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T17:04:01Z",
+      "expires_at": "2026-12-26T18:04:01Z",
+      "description": "Does a polynomial bound for removing a NOT on raw majority imply one for every increasing output with a single NOT?",
+      "checkpoint_at": "2026-12-26T17:04:01Z"
+    },
+    {
+      "id": "sn-guard-prior",
+      "question": "For the receiving COMPOSITION ticket sn-majority, identify the closest prior result on reducing an arbitrary positive guard in a single-NOT source to an unweighted majority of all independent raw inputs with ties accepted, or on removing that majority NOT. Also check attribution for the preceding reduction from arbitrary adjacent budgets to a single NOT. Which implication, if any, survives polynomial gate costs under full redesign on one total increasing bit? Give the pinned statement, the first missing premise or a usable cost bound, and the receiving decision.",
+      "family": "SYNTH",
+      "test": "Saving. Consult the receiving prediction in a supervisor relay before sharing derivations. Separate the earlier near-square lower examples from a general upper reduction. Compare initial exposure, model, input length, advice, error, one versus several outputs, majority wiring, padding and costs against the closest primary sources. Test a control dropping a necessary premise. Record exact prior versus new steps, formal coverage and any source outage. No verdict on the separate CHECK. Protect through 20:13:46 UTC or decisive handback. Structural research only, no solver development or cryptanalysis.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T17:04:16Z",
+      "expires_at": "2026-12-26T18:04:35Z",
+      "description": "Which published one-NOT reductions still work when the only complemented signal must be raw majority?",
+      "checkpoint_at": "2026-12-26T17:04:35Z"
+    },
+    {
+      "id": "sn-sound",
+      "question": "Use one total increasing bit on all raw inputs, exact unrestricted nonuniform DAGs, paid binary AND, OR and unary NOT including input complements, free constants and fan-out. Suppose every size-$s$ source with at most one NOT admits a one-NOT redesign of polynomial size and a polynomial-size positive proof producer on the same inputs. Let $A$ be the redesigned output with the NOT output set to zero, or the output itself for a positive redesign. Choose any one language of complete unfolded producer proofs, with independent uses of shared gates. Require every accepted support to be true and every true input missed by $A$ to enable an accepted proof. At each physical gate the subproof versus one-hole-context matrix of that language has a polynomial-size all-one rectangle cover. All polynomials are fixed in $s$. No prime product requirement and no requirement that accepted supports make the redesigned guard low. Does this universal hypothesis imply polynomial positive size? Establish the implication or give an obstruction to a precise general transfer under these freedoms.",
+      "family": "TRANSFER",
+      "test": "Reuse. Your sn-signed counterexample redirects the test from bounded exposed words to a necessary property of every cheap positive decision. Start at rep-dec25/cr-one-product/lift.md and cr-common-wire/transfer.md, and the historical equivalence in sn-check-pairs. Test what replaces the low-guard step when a crossed proof is true only via the low cofactor. Allow arbitrary guards, support overlap and producers, and charge every gate and cover. A counterexample to a particular splice argument must state exactly what still follows. REDESIGN handles missed products and input pairs separately. Protect through 20:13:46 UTC or decisive handback. Structural research only, no solver development or cryptanalysis.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T17:05:14Z",
+      "expires_at": "2026-12-26T18:05:25Z",
+      "description": "Do polynomial rectangle covers for arbitrary sound proof languages suffice for polynomial removal of the last NOT?",
+      "checkpoint_at": "2026-12-26T17:05:25Z"
     }
   ]
 }
