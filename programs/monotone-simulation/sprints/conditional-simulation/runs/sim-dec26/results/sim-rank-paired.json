@@ -1,0 +1,46 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-rank-paired",
+  "question": "For native HALF-CLIQUE do bounded certificates of increasing comparisons built from features on pairs of full vertex stars still force linearly many directional ranks at a polynomial pool size?",
+  "family": "RANK",
+  "test": "At 870142e1d one value per vertex gives an obstruction, while counting edges between high degree endpoints escapes the independent-outside example. Test a planting with high-degree outsiders against that escape. First handle ordinary degree and edge indicators together. Then allow two whole stars with different weights, using the noisy schedule or a new one if needed. Retain polynomially many raw guards, price all features and the selector in any conditional upper implication, and identify the first model boundary. Structural nonuniform size only, no cryptanalysis or solver development. Protect to 17:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Establish linear directional rank bounds for paired stars with sparse exceptions or bounded weight dimension.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-rank-stars",
+    "uses=sim-dec26/sim-rank-covers",
+    "uses=sim-dec26/sim-synth-laws"
+  ],
+  "subjects": [
+    "common rank",
+    "directional covers",
+    "paired vertex stars"
+  ],
+  "significance": "Rules out a growing saving via these two common rank models, even with separate wiring after arbitrary pair omissions. Corrected mixed parameters in 42c23ef09. A next test is dense additive use of ordinary degrees and common-neighbor counts, requiring new high-codegree outsiders. General HC and K3 budgets unchanged.",
+  "prior": "Extends the single-star ticket and uses retained numbering. Awerbuch and Kleinberg Proposition 2.2 supplies the basis argument, Bardenet and Maillard Lemma 1.1 and Proposition 1.2 the sampling tail, and Beimel and Weinreb Theorem 3.1 the threshold price. Kardeş v1 Theorem 5.2 gives each fixed saving. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-paired/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-paired/degree.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-paired/partners.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-paired/vectors.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-paired/weighted.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-paired/escape.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-paired/combined.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-paired/price.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-paired/checks.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-paired/Payment.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-paired/Partners.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-paired/Schedule.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-paired/partners.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-paired/vectors.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-paired/plants.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-paired/combined.py"
+  ],
+  "published": "2026-12-26T14:23:17Z",
+  "obligation": "reuse",
+  "premises": "Exact native HALF-CLIQUE on n labelled edges of a v-vertex graph. One nondecreasing rank, polynomial raw directional list and a polynomial pool with bounded simultaneous certificates. Each test can combine a dense ordinary degree and direct edge sum with O(v) arbitrary two-star values, or use dense weighted pairs in a separate model of bounded joint weight dimension per vertex across the pool. No source assumption for the obstruction. Same-length receiver assumes eventual ordinary size n^A for fixed A and charges the full positive cuts, features, guards and selector.",
+  "gap": "No derivation of bounded certificates for general positive cuts. Dense additive comparisons on unrestricted pairs remain open. The common-neighbor count escapes the planted examples but fails on the full cube. Independent verification of the graph and probability arguments is pending."
+}
