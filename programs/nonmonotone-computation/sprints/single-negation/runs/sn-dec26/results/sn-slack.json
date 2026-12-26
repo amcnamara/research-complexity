@@ -1,0 +1,40 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-slack",
+  "question": "On $m$ raw bits let $h$ be total increasing, let $F$ be the OR of three disjoint copies, and let $s=S_1(h)$ and $M=S_0(h)$ be minimum exact sizes. Count each binary AND, OR and unary NOT once, including input complements. Wires, constants, inputs and fan-out are free, and depth and nonuniform redesign unrestricted. Suppose an input-independent law on circuits for $F$ with at most one NOT per draw, mean size $u$ and unrestricted support succeeds at least $2/3+\\epsilon$ on each input, with $0<\\epsilon\\le1/3$. Draws may be nonmonotone. Is there a universal polynomial $p$ such that $\\epsilon M\\le p(m)(s+u+1)$? Seek an improvement over quadratic loss in inverse slack with only polynomial overhead in the block length, or a structural obstruction that identifies where such improvement requires redesign. Cover all support sizes or price the exact restriction used.",
+  "family": "RANDOM",
+  "test": "Saving. Distinct test beyond sn-strict-success (7) and (9). On the sparse conditional calibration a linear loss would raise the varying-slack exponent, while a limitation of sampling alone leaves the cost question open. Compare the finite positive advantage direction and the pinned neg-share-dyadic/price.md bounds for prescribed support. Test rare exact draws and a law of many small draws. Charge the positive combination and distinguish lower bounds on choosing from a given support from all possible redesigns. No search for solvers or cryptanalysis. Protect to 20:55 UTC or decisive handback.",
+  "verifies": null,
+  "summary": "For one-NOT laws on a triple OR, polynomial support gives linear loss in inverse slack at mean cost",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-strict-success",
+    "uses=neg-dec25/neg-share-dyadic",
+    "uses=neg-dec25/neg-check-dyadic",
+    "uses=neg-dec25/neg-share-eliminate"
+  ],
+  "subjects": [
+    "Randomized NOT budgets",
+    "Positive circuit size and support"
+  ],
+  "significance": "Rounding saves a factor for small or concentrated support at mean price. The two support regimes are attained up to length factors by restricted decoding even with joint implementation. A separate sufficient condition controls reverse comparisons on unrestricted supports.",
+  "prior": "Extends the finite positive advantage transfer and four-atom bound in sn-strict-success. Compare the neg-share-dyadic weighted price, Artsemyeu, Raghavan and Tompson, Klein and Young and the Austrin and Håstad support criterion. Independent review and priority remain open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-slack/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-slack/rounding.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-slack/penalty.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-slack/extraction.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-slack/sharing.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-slack/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-slack/Moments.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-slack/Penalty.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-slack/moments.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-slack/prices.py"
+  ],
+  "published": "2026-12-26T18:42:03Z",
+  "obligation": "saving",
+  "premises": "Three private copies of one total increasing bit on $m$ inputs. One NOT per input-independent draw, mean gate size $u$ and pointwise success $2/3+\\epsilon$. Upper bounds allow full nonuniform redesign. Lower examples retain specified observations and use a bounded-degree threshold decoder. Only the sparse calibration uses an external matching premise.",
+  "gap": "The unrestricted linear bound is equivalent to $D_2\\le\\mathrm{poly}(m)D_1$ over all positive tests. Its truth is open. The extraction lower bounds disappear when the circuit can discard the observations."
+}
