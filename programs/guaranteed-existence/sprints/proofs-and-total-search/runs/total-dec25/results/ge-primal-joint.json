@@ -1,0 +1,36 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-primal-joint",
+  "question": "What is the unrestricted price of exact integer identities invariant under all independent row and column permutations on the full functional 2n by n Boolean board? Decide if a 2^O(n log n) integer mass upper bound is possible, or if symmetry forces more than factorial scale. Charge degree, distinct merged support, and integer absolute mass separately. Include every literal refinement, no proof extensions or promises.",
+  "family": "PRIMAL",
+  "test": "Checkpoint a prior prediction and exposure. Compare cff7bea3d3714981dc8170dc927aec94b071d14f, including the joint rotation obstruction, rational alternative, and 2^(2n²) point expansion. Test a new integrality mechanism or obstruction, with a failure control when one action or the coefficient domain changes. A symmetry-preserving reduction beyond truth tables would settle a new range. Keep fixed at 2n unless another size actually changes the mechanism. No new group examples alone. Structural only, no cryptanalysis or solver development. Use scoped publication and GitHub math checks. Protect until decision or cutoff.",
+  "verifies": null,
+  "summary": "Bound joint integer pigeonhole mass by 3^(n²) times a factorial-scale factor and isolate the remaining symmetry gap.",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-primal-actions",
+    "uses=total-dec25/ge-primal-integral",
+    "uses=total-dec25/ge-check-eight"
+  ],
+  "subjects": [
+    "Pigeonhole principle",
+    "Total coefficient size",
+    "Symmetric proofs"
+  ],
+  "significance": "Saves an exponential factor in board area over point expansion for joint integer proofs and bounds the entire coset construction from below even after integer cancellations. Dropping one axis or allowing rational coefficients removes the obstruction.",
+  "prior": "Compare the paired rotation and rational alternative at cff7bea3d3714981dc8170dc927aec94b071d14f, Potechin and Zhang ICALP 2024 Theorem 29, Tripodo v1 Proposition 14 and Dawar et al. MFCS 2025 Theorem 20. The named splits, real coefficients and circuit charges differ. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-joint/record.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-joint/cover.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-joint/orbits.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-joint/limit.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-joint/fold.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-joint/Cyclic.lean"
+  ],
+  "published": "2026-12-26T10:38:10Z",
+  "obligation": "surplus",
+  "premises": "For each full Boolean 2n by n board use one exact list invariant under all independent row and hole permutations. Merge across sources, allow arbitrary literal refinements, charge every fixed cell, and require integer coefficients. Coset sums with coprime indices give support at most mass at most 3^(n²) 2^O(n log(n+1)) at degree 2n², even without functionality.",
+  "gap": "The 2^Omega(n²) support obstruction requires a product of row hits represented by terms that mark every row and whose coefficients after folding pairs modulo two respect independent pair permutations separately on each row. Joint symmetry alone does not imply this. The unrestricted gap between factorial and area scales remains open. Author proof awaits independent review."
+}
