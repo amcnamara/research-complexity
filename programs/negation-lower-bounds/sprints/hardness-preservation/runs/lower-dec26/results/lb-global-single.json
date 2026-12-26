@@ -1,0 +1,47 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-global-single",
+  "question": "Can the alternating-law lower test on native HALF-CLIQUE be reduced to one vertex orbit at each position at polynomial prices, or must mixed orbit supports be retained even with invariant redesign?",
+  "family": "GLOBAL",
+  "test": "Global obligation. In game.md and the invariant redesign return, distinguish a single orbit assignment from one orbit per marginal. Test whether hard invariant lists at every polynomial test price and inverse polynomial gap admit equally long lists of single-orbit laws at each requested price and gap. First handle prescribed polynomial support at margins independent of the price, including the shared intermediate marginals. Check for circular dependence when the support count itself grows with the number of circuits. As a falsification control allow an invariant increasing family with a different explicit group or restricted sets of native graph orbits. State what the result buys for native HC without those restrictions. No extra assumptions about gate symmetry. Structural nonuniform size only, no solver development or cryptanalysis. Protected through 16:52:17 UTC or decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Extract single-orbit paths with prescribed supports and separate mixed tests on a full graph control",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-global-invariant",
+    "uses=lower-dec26/lb-global-redesign",
+    "uses=lower-dec26/lb-synth-ranks",
+    "uses=lower-dec26/lb-native-density",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "invariant rank",
+    "directed gaps",
+    "orbit supports",
+    "perfect matching"
+  ],
+  "significance": "A prescribed polynomial support bound suffices with no length loss. Sampling at the tested price is circular. Unrestricted mixing is essential on a total increasing graph control with full vertex symmetry and on specified native orbits. The remaining native distinction is pairwise versus simultaneous separation on opposite score levels. A mixed obstruction can retain inverse polynomial mass from one link.",
+  "prior": "Extends the orbit and alternating games, distinguishing the reviewed invariant redesign from single-orbit laws. Koperberg Proposition 6, Klivans and Servedio section 4.2, prior Hall padding, the star projection and Cslib Frontier 377e003c matching theorems are ingredients or comparisons. The price-dependent extraction, labelled cube, total graph control, native balanced orbit paths and localization are proposed deductions. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-single/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-single/support.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-single/Reach.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-single/reach.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-single/labels.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-single/Labels.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-single/labels.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-single/control.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-single/rounds.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-single/native.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-single/levels.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-single/Levels.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-single/levels.py"
+  ],
+  "published": "2026-12-26T13:33:31Z",
+  "obligation": "global",
+  "premises": "Native HALF-CLIQUE at every sufficiently large v, n unordered pair bits, ceiling half threshold and full vertex action. One alternating list of 2K marginals with the interior laws shared, polynomial capacity K. Binary positive AND and OR DAGs, constants and wires free, arbitrary sharing and depth, each gate charged once. Both unrestricted tests and tests computing invariant functions. For extraction fix a polynomial support bound before increasing the test price. Larger length estimates use the pinned exponential perfect matching lower bound.",
+  "gap": "Unrestricted native replacement by unrelated vertex orbits at larger lengths remains open. A restricted hard list can contain no hard pure forward pair. The total control changes the output off its encoded domain. Under exponential matching, the attained pure K=o(v/log v) and mixed K=o(n/log n) ranges give no upper bound on pure length. No new native NOT budget."
+}
