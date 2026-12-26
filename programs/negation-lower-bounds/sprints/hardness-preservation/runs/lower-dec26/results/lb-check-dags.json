@@ -1,0 +1,55 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-dags",
+  "question": "For large integers n let w=floor(sqrt(n/8)), Q=binom(w,2), K=ceil(w/2), and m the least prime at least (log₂ n)^2 (log₂ log₂ n)^3. Use one fixed admissible K3 seed choice throughout, k=Θ(sqrt(m)), c=Θ(k/log₂ m) with c log₂ m ≤ (1/2−γ)k for fixed γ>0 and the fixed family rounding. On m field-indexed bits h accepts just when the ones contain all values of a polynomial over F_m of degree below c on {1,...,k}, with at least ceil(k/2) distinct such values. Let b be a positive integer, bm≤Q. From b independent m-bit words one joint nonuniform positive DAG outputs Q Boolean edge bits of a simple w-vertex graph and two bits A≤B on the entire cube. Count each binary AND or OR once, constants, wires and fan-out free, arbitrary depth, shared gates and redesign, no NOTs. Let J be the single bit testing for a K-clique of the output graph, granted separately. When at most one input word is accepted by h, require OR of the b seed bits to equal A OR (B AND J). Claim that for every fixed size exponent a and every fixed δ>0, all sufficiently large n with such a DAG of size ≤ n^a have bm ≤ (1/4+δ)Q.",
+  "family": "CHECK",
+  "test": "Independent statement review of the single graph implication on the promised inputs. Freeze prior exposure and an adverse test before disclosure. Record which probabilistic, structural and formal steps were independently checked. Separate any applications. Structural nonuniform size only. No solver development or cryptanalysis. Checkpoint within 20 minutes.",
+  "verifies": "lb-residual-dags",
+  "summary": "Confirm the quarter bound for one clique answer with shared positive edge circuits",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lower-dec26/lb-residual-one",
+    "uses=lower-dec26/lb-residual-unions",
+    "uses=lower-dec26/lb-residual-threshold",
+    "uses=lower-dec26/lb-copy"
+  ],
+  "subjects": [
+    "Positive edge circuits",
+    "Half-clique capacity"
+  ],
+  "significance": "For every fixed size exponent and positive excess, eventually bm is at most that excess plus one quarter, as a fraction of Q. The proof keeps one entire witnessing clique on a common losing input, even with shared edge computations. A second-moment check handles the dependence of selected positions on the reserve mask.",
+  "prior": "Compare the ordered edges and unions in lb-residual-threshold and lb-residual-unions, CKR v2 section 2 on closure, Nunley v1 sections 3 and 14 on sampling and shared circuits, and Sheshadri v2 Lemma 18 on separate variable edges. These give no direct quarter count in this model. Priority open. Returning reviewer with exposure frozen before disclosure.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-dags/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-dags/Selection.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-dags/stress.py"
+  ],
+  "published": "2026-12-26T13:27:53Z",
+  "obligation": "residual",
+  "premises": "Use the same admissible K3 polynomial-image seed in b independent m-bit words with bm at most Q. One fixed joint positive DAG of size at most n^a supplies all Q edges and A at most B on the whole cube. Binary AND and OR cost one each with arbitrary sharing, depth and redesign, free constants, wires and fan-out, no NOT. One additional half-clique bit J. Exact A OR (B AND J) on every input with at most one winning word. Uses the unbiased Friedgut junta theorem.",
+  "gap": "Only the graph implication (18) to (19) at 4475defccf1b6128917550d171ef41bea599ae3b. No verdict on whole-tree placements, applications to the physical prefix or multiple responses. Lean checks the moment and selection inequalities and the pinned deterministic parts. General sampling, circuit interpretation and asymptotics are hand arguments.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T13:13:38Z",
+      "test": "Try to beat a quarter by reusing edges across blocks via shared AND and OR gates and by changing the witnessing clique with the positive input. A count of the edges in one clique is not by itself a bound on a DAG. Test a dense negative background where B may vanish, A may cover a subset of winners, and each graph edge can have many alternative positive certificates. Require any simultaneous replacement or charging argument to work on the same background, even with correlated gate errors. Check if the single-winner promise suffices for mixed-block comparisons, and check the seed parameter rounding, polynomial size and o(Q) losses uniformly as b approaches Q/m.",
+      "exposure": "Returning CHECK reviewer of partition, native, large-block, width, orbits, matching, odd cuts, density, arity, redesign and signed matching. I have read the program state and sprint materials in earlier assignments and know the K3 polynomial seed, earlier hardness and packing arguments, and related literature including Nunley and Sheshadri. Earlier summaries or index hits may have mentioned related DAG or capacity claims. I have not reviewed this precise statement before and opened no new state, proof, history or search results for this assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T13:14:02Z",
+      "revision": "4475defccf1b6128917550d171ef41bea599ae3b",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-dags/Stages.lean": "359683f39d71296f8940b96798b663501041ed74e7a092a94bbc9216b37d838f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-dags/audit.py": "7ce48869ec51452943c00b3c27e000c2229069308c87140506d9004f532a713b",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-dags/checks.md": "e1f0aa133089b5480ea56dad7fdfe523980ed0bc118593c40ce0db0dd0b17240",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-dags/density.md": "4e3721e2a2bf5e053fa7ec97ad3a60af41a5a9826e8b171cca35e530f478681f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-dags/pivots.md": "870556ddbd547233324c428003ee7e4295c5e8682d2c84c4bad30f2867ce7c65",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-dags/preserve.md": "a7d0f5482bd6a6ebb7cc8d2b92540ccc29bb93047c73aae365dd47fab16d7ded",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-dags/result.md": "2ab318ce076ab9de0f474ee725883865fa9ae03f14da6df29c7c1d3955ea5ebc",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-dags/stages.md": "a9c8b85aba2e5792be77ba00e07b47e8887261ec002c6011386e3d2d408aef53",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-residual-dags.json": "333c6fba7589767db637960d095cbea9a371fb4c9d062d3510d78b340f9172a3"
+      }
+    }
+  }
+}
