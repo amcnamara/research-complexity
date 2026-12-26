@@ -1,0 +1,39 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-host-cover",
+  "question": "On the fixed K3 seed, do polynomially many signed CNFs cover all pivotal winners while missing every required near-witness loser at constant-density anchor weights?",
+  "family": "HOST",
+  "test": "Family obligation. Take anchors p in [m/32,m/16] from sparse.md at 32ccb04c66d194e891a5a2e3e8f88a18a8d9f733. Require coverage of every p-set X with h(X)=1 and some single deletion changing the answer. Each accepting CNF must reject every false p-set missing at most ceil(2k/log₂ ell)+D elements of some seed witness, exactly as there. Charge all literal occurrences across the whole OR and one price exponent across lengths and anchors. Allow both signs, no supplied counts, no restrictions off the promises. Seek the full polynomial cover, a superpolynomial obstruction on a subsequence, or a decisive barrier to a class of covers beyond isolated proof certificates. Compare sim-root-requests only under its actual cumulative deletion hypotheses. Distinguish the remaining anchor ranges and the separate ordinary size premise. Failure for this source does not refute the raw score route. Keep work on structural nonuniform size implications only. No solver development or cryptanalysis. Protected through 18:40:17 UTC or a decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Rule out polynomial signed CNF covers at every dense K3 anchor even with only single exchange losses",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-host-unmasked",
+    "uses=lower-dec26/lb-host-adjacent",
+    "uses=lower-dec26/lb-host-alternation"
+  ],
+  "subjects": [
+    "K3 seed",
+    "depth three circuits",
+    "switching lemma",
+    "scalar rank width"
+  ],
+  "significance": "For every fixed epsilon in (0,1), more than 2^((1-epsilon)c log log m) literals at every specified weight for all sufficiently large lengths. A polynomial clause list needs at least 2^((3/2-o(1))c log log m) serving selections. Eight Lean checks and finite weighted replay and exchange tests support the hand argument.",
+  "prior": "Kardes v1 section 3 and CKR v2 Lemma 2.5 and Theorem 2.19 fix the seed and inclusion estimates. Adapt Lyu CCC 2022 Lemmas 11 and 15 to biased fixed bits and live overshoot. Add a random reservoir to a polynomial image and minimize after restriction. Compare the HOST exchange, the separate ROOT cumulative deletion hypotheses and the SYNTH restricted correlation transfer. Priority and independent review open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-cover/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-cover/cover.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-cover/switching.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-cover/choices.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-cover/Replay.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-cover/Exchange.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-cover/replay.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-cover/exchange.py"
+  ],
+  "published": "2026-12-26T15:20:05Z",
+  "obligation": "family",
+  "premises": "Fixed K3 polynomial image seed, n ambient, L = log n, m least prime at least L^2 (log L)^3, CKR constants k,c. Each integer p in [m/32,m/16]. One OR of signed CNFs on raw positions accepts all true p-sets with a pivotal deletion and rejects every false p-set missing a single element of a witness. Other answers free. Count total literal occurrences, one exponent across lengths and anchors. No ordinary size assumption or cumulative deletion policy.",
+  "gap": "The sparse signed literal premise fails even with only the one-missing negatives. No general answer for p = O(m L/k) or above the stated density threshold. Larger local residue tests lack this clause decoding. The separate polynomial ordinary seed size premise, unrestricted raw boundary score and O(m/L) rank target remain open. Counting selections does not bound their shared gate cost. No change to the unrestricted K3 or graph lower budget."
+}
