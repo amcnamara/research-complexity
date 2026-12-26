@@ -1,0 +1,38 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-share-dyadic",
+  "question": "Does a bound on the number of fair random bits change the price of removing one NOT at pointwise success 2/3?",
+  "family": "SHARE",
+  "test": "Use --obligation reuse. Compare a deterministic two-NOT source to one NOT per draw. Test whether dyadic rounding at success 2/3 rules out saturation of the three-drop budget for bounded randomness and gives a quantitative size separation under arbitrary rewriting. Track the bit cap and distinguish arbitrary finite laws. Compare the 05:35:58 report and your prior return. Structural only, no solver development or cryptanalysis. Protect through 09:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Separate bounded fair bits from arbitrary laws when removing one NOT",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-share-eliminate",
+    "extends=neg-dec25/neg-share-coins",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "fair random bits",
+    "monotone circuit size",
+    "shared inversions"
+  ],
+  "significance": "Three equal choices suffice at linear size. With h fair bits, even under unrestricted rewriting, 2^h times mean gates plus a unit per leaf can require s^(2-o(1)) on increasing outputs. At cap s^(1+o(1)) a fixed finite law on the hard sequence has to split into thirds and the optimal mean bit cost on the hard sequence tends to 8/3. A finite positive cover repairs the rounding error. This exact-source result is separate from the cubic lower exponent for trials at both ends. Lean checks extraction, stopping and the finite schedule. Gate and asymptotic bounds are hand proofs supported by finite controls.",
+  "prior": "Morizumi Theorem 2 counts chain falls. Fathi v1 Lemma 7, Theorems 9, 17, 30 and 47 supply cut, vote, interval and layer methods. The 05:35:58 report at 39a749fa557adc6a4dbce8d6ce664a6619f52f52 compares arbitrary laws. CHECK also uses three phases in neg-check-price. Here we prescribe the number of equal rows, extract on the entire completed part of a sampling tree and compare to the Knuth–Yao cost of sampling thirds. See checks.md for source pins and open priority.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/capacity.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/price.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/coins.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/comparisons.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/checks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/Dyadic.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/Schedule.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-dyadic/replay.py"
+  ],
+  "published": "2026-12-26T06:29:24Z",
+  "obligation": "reuse",
+  "premises": "One total increasing output, nonuniform DAGs, binary AND and OR, paid unary NOTs, unrestricted depth and reuse. The supplied circuit is exact with two NOTs. Each input-independent draw uses at most one NOT, with pointwise success at least 2/3 under the law. A cap of h fair bits gives 2^h equal leaves. A common restriction tests the sum of positive cuts of every draw. The finite counts and constructions are unconditional. The gate lower bounds use the external sparse matching premise audited by HOST.",
+  "gap": "At linear gate overhead the worst-case fair-bit requirement for arbitrary supplied sizes lies between order n/log n and order n. Is the logarithmic gap necessary? Universal polynomial conversion with logarithmically many fair bits is equivalent to eliminating the last NOT on increasing outputs, which remains open. The sampler is external. No efficient uniform compiler or count of NOTs for internal random-input decoding is claimed. Independent review is pending."
+}
