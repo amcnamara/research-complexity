@@ -1,0 +1,38 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-share-internal",
+  "question": "What happens to the price of converting an exact two-NOT source to one NOT when the random bits are additional positive inputs to a single circuit and every NOT in the chooser counts?",
+  "family": "SHARE",
+  "test": "Use --obligation reuse. Change the resource from an external sampler at beb89e357 to a single nonuniform Boolean DAG on data and independent fair coins. Allow polynomially many random bits, fixed pointwise two-thirds success and one NOT in the entire DAG. Test whether increasing targets still permit near-linear size up to polynomial in data bits. At a fixed coin weight both signs are cheap but the middle weight has low mass. Compare the three-block boundary and equality in the one-NOT rank inequalities with monotonicity of the common NOT input across comparable coin words. Distinguish one circuit from an arbitrary list of frozen trials. A quantitative obstruction to the universal construction or a different implementation changes the decision. Structural only. No solver development or cryptanalysis. Protect through 09:35:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Simulate an exact two-NOT circuit on an increasing output with one NOT and internal fair inputs in linear size",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-share-dyadic",
+    "uses=neg-dec25/neg-share-coins"
+  ],
+  "subjects": [
+    "internal fair coins",
+    "shared inversions",
+    "monotone circuits"
+  ],
+  "significance": "The exact two-NOT to one-NOT conversion costs at most 16s+72 gates with at most 2 max(n,4)+2 positive fair inputs. The worst-case order is linear. At two-thirds success on both sides, the separate lower exponents three for positive target budgets and four for zero survive the internal conversion on increasing outputs under the sparse premise. Preserving a threshold need not preserve the law.",
+  "prior": "Morizumi RIMS 1799 Theorem 2 counts drops after freezing coins. Fathi v1 Lemma 7 supplies positive comparisons and Theorem 47 uses external branches. Karakostas, Kinne and van Melkebeek Theorem 3 embeds data and coins on layers. The earlier external price is at beb89e357. The related supervisor proof at dabc78c709 uses two correction votes for other success boundaries. See checks.md for pins, comparisons and open priority.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-internal/checks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-internal/internal.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-internal/chains.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-internal/conversion.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-internal/boundary.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-internal/Internal.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-internal/Tapes.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-internal/replay.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-internal/controls.py"
+  ],
+  "published": "2026-12-26T07:10:01Z",
+  "obligation": "reuse",
+  "premises": "One total increasing bit on n inputs. The exact source is a size-s nonuniform DAG with at most two NOTs. Binary AND and OR and every NOT cost one, with free constants, wires and fan-out. The receiver is one DAG on data and independent fair bits, with at most one NOT in total and success at least 2/3 on every input. The joint positive guard uses nested coin events. A shared positive test of a true word below the input corrects the integer shortage. No external premise enters the construction.",
+  "gap": "Independent review pending. Lean derives the paired-tape vote count under the data score and valid-code specifications. The gate translation and the broader conversions are hand proofs with finite tests. The general fair-bit cap for linear overhead times polynomial in n lies between order n/log n under sparse matching hardness and order n. The chain lower bound needs a single principal upper set per usable tape. General shared tests and deterministic last-NOT elimination remain open."
+}
