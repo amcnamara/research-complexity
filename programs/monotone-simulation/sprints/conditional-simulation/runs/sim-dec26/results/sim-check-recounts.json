@@ -1,0 +1,67 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-recounts",
+  "question": "Take the fixed K3 family at parameter one and any sufficiently large length $n$, $v=\\lfloor\\sqrt{n/8}\\rfloor$. HALF-CLIQUE at order $a$ asks for a clique of size $\\lceil a/2\\rceil$ on the labelled edge bits. A globally exact K3 circuit of size $s$ has binary AND and OR, unary NOT including input inversions, arbitrary depth, free wires, fan-out and constants. Order its distinct attained keys lexicographically, where the key is the vector entering all NOTs in one fixed topological order followed by the answer. Global rank counts strict answer drops through each key. Fix both non-graph branches to opposite votes, leaving the graph and all $D$ ignored bits free. For any $h\\ge1$ distinct integer weights $w$ in $[n/3,2n/3]$, let $R$ be the sum of the numbers of strict answer drops counted separately on the restricted lists at those weights. Fix one order on the ignored coordinates. For graph $G$ write $r_G(t)$ for global rank with ignored prefix $1^t0^{D-t}$. Put $\\Delta=\\min_{y\\in\\{0,1\\}}\\max_{\\mathrm{HC}_v(G)=y}(r_G(D)-r_G(0))$. For integers $j\\ge1$, $u\\ge2$, $80\\lceil\\sqrt j\\rceil u\\le v$, $m=\\binom u2$, $1\\le\\ell\\le m+1$, let $\\Gamma=jh-R-(j\\ell-1)\\Delta>0$, $\\gamma=\\Gamma/(j(h+R))$, $T=\\lceil8(m+1)/\\gamma^2\\rceil$. Does every interval of $\\ell$ consecutive edge weights at order $u$ admit a nonuniform zero-NOT circuit of size at most $Ts+T(T-1)$ correct on every graph in that interval? No requirement off the interval. Structural nonuniform size only. No cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Record prior exposure. Check the precise finite implication, including the replay of its direct dependencies and all costs. Bounded review through 19:42:18 UTC or decisive verdict.",
+  "verifies": "sim-band-interior",
+  "summary": "Confirmed finite (27). With one exact K3 source, the stated fit and $jh>R+(j\\ell-1)\\Delta$, each $\\ell$-layer HALF-CLIQUE band at order $u$ has an exact zero-NOT circuit of size at most $Ts+T(T-1)$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "positive bands",
+    "recounted ranks",
+    "ignored inputs"
+  ],
+  "significance": "The end loss uses the sum of local drops. The shared global rank controls shifts on just one label. Two abstract examples attain the full loss with a one-unit surplus.",
+  "prior": "Kardeş v1 equation (6) supplies the family. Sheshadri v2 Theorem 17, Fathi Lemmas 7 and 12 and Theorem 13 supply comparisons. The previous placement review left this transfer open. See the freeze for substantial related exposure. Priority remains open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-recounts/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-recounts/Markers.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-recounts/Averaging.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-recounts/Separation.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-recounts/check-lean.sh",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-recounts/stress.py"
+  ],
+  "published": "2026-12-26T18:19:13Z",
+  "obligation": "partition",
+  "premises": "One globally exact K3 circuit of size $s$ at parameter one and sufficiently large $n$, one topological order of NOTs, one fixed opposed cylinder and one ignored coordinate order. Sum the drop counts $R$ separately over $h\\ge1$ distinct middle-third layers. Let $\\Delta$ be the smaller worst global rank drift of the two labels. For $j\\ge1$, $u\\ge2$, $80u\\lceil\\sqrt j\\rceil\\le v=\\lfloor\\sqrt{n/8}\\rfloor$, $m=\\binom u2$, $1\\le\\ell\\le m+1$, require $\\Gamma=jh-R-(j\\ell-1)\\Delta>0$. Set $\\gamma=\\Gamma/(j(h+R))$ and $T=\\lceil8(m+1)/\\gamma^2\\rceil$. Binary AND and OR and every unary NOT cost one. Wires, fan-out and constants are free.",
+  "gap": "The common source with positive surplus remains a separate premise. The verdict covers only finite (27) at the insertion price. It excludes growth schedules, optional edges, shared predicates and later extensions. Lean verifies marker identities, weighted extraction and exact list separation in addition to parent lemmas. The circuit and graph realizations and their composition are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T17:39:55Z",
+      "test": "Delete arbitrary keys before recounting drops. Try long omitted alternating runs, tied labels and lists containing very different keys so that a global rank increment is wrongly spent as a local increment, or a local rank is compared across weights. Stress both choices of the small-drift label while the other label moves arbitrarily. Check the exact drift coefficient with scattered central weights, displaced placements, repeated copy values, and extreme or single-layer intervals. Try concentrated, correlated yes and no distributions and tiny positive margins to break any simultaneous choice of tests. Count the gates of each zero-NOT answer including input inversions, shared wires, constants, rounding of the final threshold and total repetitions.",
+      "exposure": "Substantial related exposure in this run through sim-check-enabled. I checked the previous simultaneous one-edge prefix placements, count and width conversions and other graph restrictions. I have seen transcript cuts, ranks, band and sampling arguments, and may have encountered hints or statements about this implication. I have not deliberately verified this exact restricted-drop, one-sided drift and size claim. Only the permitted startup material and statement preceded the freeze on this ticket."
+    },
+    "pin": {
+      "at": "2026-12-26T17:40:18Z",
+      "revision": "c01083864c2ef47f01b1296ad5b4d947a06001d7",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/Cycle.lean": "ecef4ecf0b6a11527950b72f1dc811d62d5f58d76a503db099403e6355a75f21",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/Drift.lean": "988791982938034318eab8c2b354a89a5ce708cf2fd065ccd9b31d4d2923006d",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/Order.lean": "eda1fa85f9155f283f35d1db8dceda3630ddf6223f9f552e1b51cbcbcd32e56f",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/Placement.lean": "d3f2657987ee47b58e9d65dee957006e18a0ca8515914e4a9c5dfb244f9c11b8",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/Scales.lean": "5f9a763df5656cfa7e0b791cff7fe4fbd1a10f956f93b91ed0c160b933ab8535",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/Spread.lean": "f71024467b546df0c3cae5de4a3490f2b330e8e05b4a60374dbcae43b8a1818a",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/Transfer.lean": "6c0c940800e271ba23891fd66878c6a71d81c0f460cf618ef7d5411ebbf28e2f",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/cycle.md": "422ab62b3644049e00c893628dcf047f1c4f4757c33fb8b8a98c789bebe081f4",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/cycle.py": "aaf43c7ecd49fefed0fbf71e1fd98a25d49af63f16f2431870a2fe937140383c",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/drift.md": "9d6f9a898ae39053ec1780f1cf4fed18a2406dfb29304e5fc257e801b17d491c",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/drift.py": "6de9ef7e71a429f59da94486b91672a77636522aa463ba9aff6a7cb70b438ea9",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/order.md": "07a95eec5c2943e41092e535f32ceae27aa7da2ba65609911b7f34f93757b892",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/order.py": "6037655f560b823d21197e6768ee5f36bc5c80a01128fa421a9bff14edc80cdb",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/placement.md": "ec370f80b91f1ecc4e093a2f108c4e5ebaae4facd7a28879dcbe44761d8934c4",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/placement.py": "d88aabe8df31543b5b37626062dd16c58206e7b6be255d94090492de21de0c1e",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/result.md": "217ebab037053af5bccda1562ae85b2559c4b5d17f64cdfe533d204ba2036e48",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/scales.py": "2f01793d63370ffa34a650514a52110e038cede31f8be95b27b2de6ef70313b4",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/spread.md": "892f94d8dc77457263e8dcd1d5b2f58246aca1b0b8ed3b6a616bda32233b0087",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/spread.py": "ef16faf8e7b00eaebca004e6a8bb3c5e812ea1b34f73e5f95699991ed0822087",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/transfer.md": "e1c2d9ee95ce18d6af752ebcbb5f1d1ba135f43f814241408e288b35888c91c5",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/transfer.py": "eadc4db0b9b4177b53f168b0d175800b6ddfa7c70e8abd1eeb4fcc529d8afa77",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-band-interior.json": "1d439a550f149f9423ad2d916540c6bd73bb34c42b1e1509fc49c8790918e680"
+      }
+    }
+  }
+}
