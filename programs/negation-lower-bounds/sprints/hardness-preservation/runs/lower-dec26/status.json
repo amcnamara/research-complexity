@@ -16,8 +16,8 @@
   "cutoff": "2026-12-26T19:52:17Z",
   "review": "2026-12-26T21:52:17Z",
   "status": "accepting",
-  "as_of": "2026-12-26T18:22:22Z",
-  "catalog_revision": 99,
+  "as_of": "2026-12-26T18:23:21Z",
+  "catalog_revision": 100,
   "tickets": [
     {
       "id": "lb-copy",
@@ -1111,9 +1111,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T18:12:33Z",
-      "expires_at": "2026-12-26T19:12:41Z",
+      "expires_at": "2026-12-26T19:22:42Z",
       "description": "Can one increasing rule on two graph counts and all tree bits match every graph pin and total count through the sparse range of K3?",
-      "checkpoint_at": "2026-12-26T18:12:41Z"
+      "checkpoint_at": "2026-12-26T18:22:42Z"
     },
     {
       "id": "lb-residual-triples",
@@ -1124,9 +1124,21 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T18:18:12Z",
-      "expires_at": "2026-12-26T19:20:41Z",
+      "expires_at": "2026-12-26T19:22:57Z",
       "description": "Can thresholding induced triples in each high word give an exact fixed K3 subtree with constant score on losing inputs?",
-      "checkpoint_at": "2026-12-26T18:20:41Z"
+      "checkpoint_at": "2026-12-26T18:22:57Z"
+    },
+    {
+      "id": "lb-check-induced",
+      "question": "Let $m$ be the least prime at least $(\\log_2 n)^2(\\log_2\\log_2 n)^3$. Fix the program seed parameters $k=\\Theta(\\sqrt m)$ and $c=\\Theta(k/\\log m)$ with the same admissible rounding and constant throughout. For $x\\subseteq\\mathbb F_m$ let $h(x)=1$ exactly when $x$ contains the values at $1,\\ldots,k$ of a polynomial of degree below $c$ over $\\mathbb F_m$ having at least $\\lceil k/2\\rceil$ distinct values there. Fix integral $t\\ge1$ and constants $\\sigma,A>0$. Let $g\\le h$ on the full cube have a nonuniform positive circuit of at most $n^A$ binary AND and OR gates, unlimited depth and free constants, wires and fan-out. Each $F_j$ for $1\\le j\\le t$ is an arbitrary increasing Boolean function of at most $m-\\sigma k$ bits. Each bit is constant or $[e_G(x)\\ge b]$, where $G$ is any simple undirected graph on $\\mathbb F_m$, $e_G(x)$ counts edges with both endpoints in $x$, and $b$ is an integer. Graphs and thresholds may vary separately at every position and length, with arbitrary overlaps. No cost bound is placed on these bits or the readouts. At every sufficiently large $n$, must there be $P,N$ with $h(P)=1$, $h(N)=g(P)=g(N)=0$ and $F_j(P)\\le F_j(N)$ for all $j$ simultaneously?",
+      "family": "CHECK",
+      "test": "Statement-only independent review. Record prior exposure and freeze your own first test before disclosure. Checkpoint within 20 minutes, aim to return by 19:45 UTC. Structural nonuniform circuit size only. No solver development or cryptanalysis.",
+      "verifies": "lb-residual-induced",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "For seed readouts of induced edge thresholds, is there one winning and losing pair that orders all the answers and makes the positive control zero?"
     }
   ]
 }
