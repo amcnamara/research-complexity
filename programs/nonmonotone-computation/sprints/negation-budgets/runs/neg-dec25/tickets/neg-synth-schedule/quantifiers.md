@@ -1,0 +1,34 @@
+# What fixing the loss already buys
+
+The [every-length comparison](schedule.md) uses a particular construction at the prescribed lengths. A different question is whether the **rate-free**, infinitely-often conclusion needs the growing-deletion argument at all. The answer is no for the exact comparison. Separate the external literature from the earlier work in this run.
+
+## From a fixed loss to a growing allowance
+
+[SHARE (13)](https://github.com/amcnamara/research-complexity/blob/b324db8a895f2e73ae287de5ba46b7959a931809/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-eliminate/budgets.md) and [its review](https://github.com/amcnamara/research-complexity/blob/05f3ab61e48a1b7f2d13c730c6dfb838bf67d134/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-price/review.md) fix the loss $j$ but already allow arbitrary residual budgets $`p(N)=o(\log N)`$. At infinitely many lengths they give a quadratic source with $p+j$ NOTs and target power $`2\cdot 2^j-o(1)`$ at $p$ under sparse matching hardness. This is an internal result. The published external papers are inputs to the comparison.
+
+Two details matter for applying this result.
+
+1. **Essential bits.** The reviewed length choice allows unused positions. In [that choice](https://github.com/amcnamara/research-complexity/blob/05f3ab61e48a1b7f2d13c730c6dfb838bf67d134/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-price/review.md#choosing-the-length-last) double the constant on the source charge before selecting the least qualifying length. If the child size parameter is $S$, the test becomes $`2CS\,2^{C(p(N)+1)}\le N^2`$. For every fixed $`\xi\gt0`$ the candidate $`\lceil S^{1/2+\xi}\rceil`$ still qualifies eventually, since $`p(N)=o(\log N)`$. Hence $`N=S^{1/2+o(1)}`$, the active block inputs number $`S^{o(1)}`$ and the [guard](inputs.md) fits in the reserved half. This fixes the initial exponent at two before the length choice.
+2. **Hall only.** This is a substitution in the [fixed-arity level estimate](https://github.com/amcnamara/research-complexity/blob/05f3ab61e48a1b7f2d13c730c6dfb838bf67d134/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-price/review.md#an-independent-level-comparison), outside the earlier review verdict. Let $`D=2^j`$ be fixed. For $`m=D^\ell-1`$ replace the root log lower bound by $`c m^\theta`$ with $`\theta=1/32`$ from the [Hall separator](https://github.com/amcnamara/research-complexity/blob/1f7b76a7351b3f6d2237da83da9786727c558f1d/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-hall/review.md). The singleton log floor stays $`\ell^2`$. The same geometric mean is at least $`(c m^\theta/\ell^2)^{1/\ell}=D^\theta-o(1)`$. For a maximizing parent, $`S\ge2^{\ell^2}`$ still gives $`m=S^{o(1)}`$. Its positive size is at least $`S^{D^\theta-o(1)}`$ and its $D$ children cost at most $S$. The rest of the exact comparison takes $`2^{p(N)}`$ copies and uses only the fixed arity, cheap children and positive parent cost. Thus the target power becomes $`2D^\theta-o(1)`$, still unbounded as a function of the **fixed** choice of $j$.
+
+For either premise, take any desired integer power $e$ and choose a fixed $j$ with $`2(2^j)^\theta\gt e`$. Let the allowed deletion $d(N)$ tend to infinity. There are arbitrarily large good lengths with $`d(N)\ge j`$, so the source already fits $p(N)+d(N)$ and every $p(N)$-NOT redesign costs more than $`N^e`$. Pick strictly increasing such lengths for $`e=1,2,\ldots`$ and use full OR at all other lengths. This gives **one nonuniform family** with no polynomial upper bound, including at the assigned $`p=d=\lfloor\log_2\log_2 N\rfloor`$. SHARE used the same diagonal principle with zero residual budget. No effective selector or lower bound at all large lengths follows from this argument.
+
+If the source must be exact and the receiver may randomize, one can use the same parent with $`T=3(2^p-1)+1`$ copies and allow **two additional source NOTs**. Indeed $`1+T(D-1)\le 4\cdot 2^p D`$. The [OR gap and minimax price](schedule.md#if-the-format-changes) use $`S^{o(1)}`$ overhead because $`T,m=S^{o(1)}`$. The growing allowance eventually absorbs $j+2$. A randomized source can always use a point mass. This deduction concerns the qualitative subsequence, with no claim to reproduce the sharper coefficients.
+
+## The rate left open by this inference
+
+Let $`r=\lfloor\log_2\log_2 N\rfloor`$, $`K=2^r`$. Consider this numerical envelope for the power at deletion $j$.
+
+```math
+E(N,j)=2\min\{2^{\theta j},K^\theta/(1+r)\}.
+```
+
+It is nondecreasing in $j$ and equals the full fixed-loss power eventually for each fixed $j$. At $j=r$ it is $`o(K^\theta)`$ and still diverges. For $`\theta=1`$ it is even compatible in order with the direct every-length lower bound. This scalar example tests only the order of quantifiers. It makes no circuit prediction. Thus even eventual fixed-loss estimates plus monotonicity in the allowance would not by themselves give the [pinned quantitative rate](https://github.com/amcnamara/research-complexity/blob/1b208c62bafb4f0e6928cb2deaccb54d3192f7d1/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/reports/2026-12-26-062058-growing.md#claim). A lower bound that only holds infinitely often also leaves open entire gaps between hard lengths.
+
+## Simultaneous lengths, different witnesses
+
+One positive consequence of allowing arbitrary budget schedules is easy to miss. For each $N$ specify a nonempty menu of budget choices. Suppose every selection of one choice per length satisfies the hypotheses, and for every such selection the desired conclusion holds at arbitrarily large lengths. Then arbitrarily large lengths work for **every** choice in their menu. Otherwise choose a failing member wherever possible and an arbitrary member elsewhere. This schedule would have only boundedly many successes.
+
+For example, take residual budgets between zero and $`\lfloor\sqrt{\log_2 N}\rfloor`$ in the fixed-loss result. Apply the observation to any fixed power below the guaranteed one, then diagonalize. If using the pinned growing statement itself, one can also vary deletion in an admissible menu with a common $`O(\ln\ln N)`$ envelope, testing each coefficient with fixed positive relative slack. In both cases the hard bit can depend on the budget within the menu. The quantifier exchange supplies neither one bit for all budgets nor a uniform construction. It depends on the permission to choose a noncomputable failing schedule.
+
+[Quantifiers.lean](Quantifiers.lean) formalizes the common-length argument and the allowance implication for a fixed requested power. The hypotheses on circuits and the choices of witnesses outside those two steps remain mathematical arguments.
