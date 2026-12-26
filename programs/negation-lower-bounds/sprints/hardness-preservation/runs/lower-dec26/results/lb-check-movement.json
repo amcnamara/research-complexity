@@ -1,0 +1,53 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-movement",
+  "question": "Let m≥1 and 0≤r≤m be integers. Fix elements a_1,…,a_m of an abelian group. Put A(T)=sum of a_i over i in T. Assume for every r-element R in [m] the set of values A(T) with T⊆R has size at most M, where M≥1. Draw R uniformly among r-element sets. Given R, draw Z⊆R by independent fair bits. Call v outside R blocked when no T⊆R has A(T)=A(Z)+a_v. For every real 0<δ<1, is the probability of at least δm blocked positions at most sqrt(M(1−δ/4)^r)? In particular is it at most exp(−δr/16) whenever log₂ M≤δr/16? This is a finite statement about existence of subsets with specified sums, allowing repetitions among the a_i and arbitrary dependence among coordinates of each vector. No computational or circuit construction cost is asserted.",
+  "family": "CHECK",
+  "test": "Independent review of the finite probability inequalities only. Freeze prior exposure and an adverse test before disclosure. Keep any application separate. Structural nonuniform circuit size only. No solver development or cryptanalysis. Checkpoint within 20 minutes.",
+  "verifies": "lb-host-residues",
+  "summary": "Confirm the two finite probability bounds for blocked positions",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "blocked positions",
+    "finite probability"
+  ],
+  "significance": "The probability of at least delta m blocked positions is at most sqrt(M(1-delta/4)^r), hence at most exp(-delta r/16) under the stated support budget. Lean verifies both from the sampling counts. Independent controls distinguish the fair-subset law from the uniform law on sums.",
+  "prior": "Compare Paturi, Pudlak and Zane FOCS 1997 section 2 for forced branches. The independent proof uses squared probability masses and finite layer averaging. See review.md for previous exposure and coverage limits. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-movement/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-movement/Collision.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-movement/weights.py"
+  ],
+  "published": "2026-12-26T16:26:40Z",
+  "obligation": "family",
+  "premises": "Any abelian group with m labelled positions, repeated labels allowed. Uniform r-set R, then independent fair bits for Z within R. At most M distinct sums on each r-set. Count every outside position whose translate is absent. For the exponential conclusion only, log base two of M is at most delta r / 16.",
+  "gap": "No missing implication for the assigned finite probability inequalities in movement.md. No verdict on applications or computational cost.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T16:07:20Z",
+      "test": "Test all-equal nonzero labels with a rare extreme sum that blocks the entire complement at once, then mixtures of zero, opposite and repeated labels and small torsion groups. Compare the fair-subset law with the very different uniform law on distinct sums. Try to make blocked positions perfectly correlated through a shared component. Check any exchange of an inside and outside position in both directions, tracking multiplicities of the sum fibers and sampling without replacement. Check r=0, r=m, nonintegral cutoffs and conversion from binary to natural logarithms.",
+      "exposure": "Returning reviewer of earlier partition and K3 work, including signed restrictions, arithmetic and vector labels, Hall and density bounds, fixed-weight exchange, distance, cover, joins and ranks. This reused session may carry exposure to related slice and concentration arguments. I have read only the allowed startup material and statement for this assignment before freezing, with no new evidence, program state or broader search for this ticket."
+    },
+    "pin": {
+      "at": "2026-12-26T16:07:35Z",
+      "revision": "ed790be5712837c50c90802aaa80c1225ea699c3",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-residues/Guard.lean": "7e57aaf8cc766e662839f4932c25dc5d1020eeb1ddafb8867bb80f7a5e911ab6",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-residues/Movement.lean": "56c93df9879e4e1fb053b41fa90037bc19977c3c7f5150b06193384551e1b74b",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-residues/clauses.md": "753fe2b4897dd6345495cdabb446b01290eda89d1c006b38ba05f788021d5064",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-residues/clauses.py": "899a65abec747612738a3ae6b48fea767f829612e1481839fe6109c3fb356957",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-residues/guard.py": "7337796fefe8e60ed655a01fd104318b3bb19b071d8438d80d61891a1bd07de2",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-residues/mixed.md": "e3f31b0b589327c45bc8750c2cb9f75816088a699209efcd782984e0418446c7",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-residues/movement.md": "f05e9f164b7f240f3f6fac4129b2b2cdf61b9944c758913a9a419c0d532911e7",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-residues/movement.py": "972c4e148761a0acda18e9cdb651661ea462a956cddff923cac5e8bbf1c90158",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-residues/one.md": "887e9d5538baeb22ef099e587267ef138c2f9566cb165abed4179e05d9009dac",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-residues/result.md": "c1d1e760c1ecd0ded643feaed743a73637285f8dbe4e629b3b8a3ba64218c59e",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-residues/vectors.md": "4dfa17aeff6b7fa145ac9e81c05ba659aa3a9b06d0c73804453a2c11ba444d78",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-host-residues.json": "7a052ea7b94255d9a9c238a48863c007c27c148e01de65c861eb7af410425c6e"
+      }
+    }
+  }
+}
