@@ -53,6 +53,119 @@ theorem pivotal (a₀ a₁ b₀ b₁ j₀ j₁ : Bool)
     j₀ = false ∧ j₁ = true := by
   cases j₀ <;> cases j₁ <;> simp_all
 
+/-- A record stores the true baseline bit, the isolated upper bounds on
+    a list of losing witnesses, and the low and joint scores. -/
+structure Probe (α : Type) where
+  base : Bool
+  iso : α → Bool
+  low : Nat
+  high : Nat
+
+variable {α : Type}
+
+def majority (a b c : Bool) := (a && b) || ((a || b) && c)
+
+def node (a b c : Probe α) : Probe α :=
+  ⟨majority a.base b.base c.base, fun j => majority (a.iso j) (b.iso j) (c.iso j),
+   step a.low b.low c.low, step a.high b.high c.high⟩
+
+def rise (a : Probe α) (j : α) := ((!a.base) && a.iso j).toNat
+
+def count (a : Probe α) : List α → Nat
+  | [] => 0
+  | j :: js => rise a j + count a js
+
+def valid (a : Probe α) (js : List α) : Prop :=
+  a.base.toNat ≤ a.low ∧ a.low + count a js ≤ a.high
+
+theorem increment (a b c x y z : Bool) :
+    ((!majority a b c) && majority x y z).toNat ≤
+      ((!a) && x).toNat + ((!b) && y).toNat + ((!c) && z).toNat := by
+  cases a <;> cases b <;> cases c <;> cases x <;> cases y <;> cases z <;> decide
+
+theorem pairNeeded (x y z : Bool) :
+    2 * (majority x y z).toNat ≤ x.toNat + y.toNat + z.toNat := by
+  cases x <;> cases y <;> cases z <;> decide
+
+theorem combine (a b c : Probe α) (js : List α)
+    (ha : valid a js) (hb : valid b js) (hc : valid c js) : valid (node a b c) js := by
+  obtain ⟨ha, ra⟩ := ha
+  obtain ⟨hb, rb⟩ := hb
+  obtain ⟨hc, rc⟩ := hc
+  constructor
+  · have h := pairNeeded a.base b.base c.base
+    change (majority a.base b.base c.base).toNat ≤ step a.low b.low c.low
+    unfold step
+    omega
+  · apply charge _ _ _ _ _ _ _ _ _ _ ra rb rc
+    · clear ra rb rc
+      induction js with
+      | nil => simp [count]
+      | cons j js ih =>
+        have h : rise (node a b c) j ≤ rise a j + rise b j + rise c j :=
+          increment a.base b.base c.base (a.iso j) (b.iso j) (c.iso j)
+        simp only [count]
+        omega
+    · intro zero
+      have off (p : Probe α) (hp : p.base.toNat ≤ p.low) (hl : p.low = 0) :
+          p.base = false := by
+        cases h : p.base <;> simp [h, hl] at *
+      have ax := off a ha (by omega)
+      have bx := off b hb (by omega)
+      have cx := off c hc (by omega)
+      clear ra rb rc
+      induction js with
+      | nil => simp [count]
+      | cons j js ih =>
+        have h : 2 * rise (node a b c) j ≤ rise a j + rise b j + rise c j := by
+          simp only [rise, node, ax, bx, cx, Bool.not_false, Bool.true_and]
+          exact pairNeeded (a.iso j) (b.iso j) (c.iso j)
+        simp only [count]
+        omega
+
+inductive Tree (α : Type) : Type where
+  | seed (info : Probe α)
+  | gate (left right fresh : Tree α)
+
+def allLeaves (js : List α) : Tree α → Prop
+  | .seed p => valid p js
+  | .gate l r h => allLeaves js l ∧ allLeaves js r ∧ allLeaves js h
+
+def evaluate : Tree α → Probe α
+  | .seed p => p
+  | .gate l r h => node (evaluate l) (evaluate r) (evaluate h)
+
+theorem aggregate (js : List α) (t : Tree α) (ok : allLeaves js t) :
+    valid (evaluate t) js := by
+  induction t with
+  | seed => exact ok
+  | gate l r h il ir ih =>
+    exact combine _ _ _ _ (il ok.1) (ir ok.2.1) (ih ok.2.2)
+
+theorem twoTrees (js : List α) (l r : Tree α)
+    (hl : allLeaves js l) (hr : allLeaves js r)
+    (cover : ∀ j ∈ js, 1 ≤ rise (evaluate l) j + rise (evaluate r) j) :
+    (evaluate l).low + (evaluate r).low + js.length ≤
+    (evaluate l).high + (evaluate r).high := by
+  have many : js.length ≤ count (evaluate l) js + count (evaluate r) js := by
+    clear hl hr
+    induction js with
+    | nil => simp
+    | cons j js ih =>
+      have first := cover j (by simp)
+      have rest := ih (fun k hk => cover k (by simp [hk]))
+      simp only [count, List.length_cons]
+      omega
+  have left := (aggregate js l hl).2
+  have right := (aggregate js r hr).2
+  omega
+
+#print axioms increment
+#print axioms pairNeeded
+#print axioms combine
+#print axioms aggregate
+#print axioms twoTrees
+
 #print axioms capacity
 #print axioms passes
 #print axioms charge
