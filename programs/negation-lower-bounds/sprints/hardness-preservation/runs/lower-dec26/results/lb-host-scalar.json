@@ -1,0 +1,48 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-host-scalar",
+  "question": "For the actual K3 value-set seed at length m, can a single scalar rank of width O(m/log n) have all its positive comparisons at one polynomial ambient price without giving simultaneous cofactor signals?",
+  "family": "HOST",
+  "test": "Obligation family. Work with (3) of lb-host-easy/result.md at 119623a20. Target the minimum over redesigned ranks with no cofactor interface. Look for an upper construction that genuinely avoids that barrier, or a width lower bound surviving a new class of scalar designs. Price the fixed prime, witness parameters, endpoints, all threshold addresses, charge shared gates once, and separate full-length from subsequence claims. Use the absence of cofactor signals as a hostile case, not an extra hypothesis. No claims about general circuits from a weight-only example. Structural nonuniform size only. No solver development or cryptanalysis. Protect through 15:22:17 UTC or decisive proof or counterexample. Checkpoint within 20 min.",
+  "verifies": null,
+  "summary": "Raise the deterministic NOT lower bound for both K3 constant-root controls by forcing repeated seed rank increases",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-host-easy",
+    "uses=lower-dec26/lb-global",
+    "uses=lower-dec26/lb-residual",
+    "uses=lower-dec26/lb-copy",
+    "uses=lower-dec26/lb-synth",
+    "uses=sim-dec26/sim-root-margin"
+  ],
+  "subjects": [
+    "Harnik–Raz",
+    "negation-limited circuits",
+    "adaptive restrictions",
+    "scalar rank width"
+  ],
+  "significance": "Repeated increases on one seed improve the deterministic necessary NOT count of both constant-root controls by a divergent additive term over tree depth. Typical adaptive faces retain growing span. Thinning the product sample alone cannot improve the local short-DNF proof.",
+  "prior": "Kardeş v1 section 3 fixes the seed. CKR v2 sections 2.3–2.7, Sheshadri v2 Theorems 7–8 and Lemma 16, Fathi v1 Lemmas 7–8 and Theorem 9 supply comparison tools. HOST 119623a20 gives the threshold target. SYNTH 01c32161b and 1ab3c0557 inform the separate deterministic method limit. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/rise.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/restriction.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/batches.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/density.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/lengths.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/rise.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/probes.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/batches.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/density.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/Rise.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/Overlap.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/Batches.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-scalar/Density.lean"
+  ],
+  "published": "2026-12-26T12:13:56Z",
+  "obligation": "family",
+  "premises": "Exact deterministic binary AND and OR DAGs, arbitrary depth and sharing, one charge per gate including unary NOTs on inputs in the controls. At all sufficiently large K3 lengths use the same prime, k and c with fixed margin. One scalar on the entire seed cube, all its score cuts at one fixed polynomial ambient degree. No auxiliary cofactor promise.",
+  "gap": "The unrestricted width lower bound has order (log log n)^(3/2). Order m/log n follows for scalar designs with O(log n) expected probes per unit of span lost down to the small residual range. No proof arbitrary extracted ranks meet that restriction and no matching-order upper construction. Full K3 and native graph budgets unchanged."
+}
