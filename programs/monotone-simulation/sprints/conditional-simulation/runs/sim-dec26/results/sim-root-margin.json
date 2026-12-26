@@ -1,0 +1,41 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-root-margin",
+  "question": "Assume eventual ordinary size n^A for the fixed K3 family. Can the two recursive branches cost O(n/log n) rank values at one polynomial degree, so that a native HC budget 2^q = O(Q/log Q) transfers without asymptotic loss?",
+  "family": "ROOT",
+  "test": "Use the opening residual test and your transfer to isolate the seed price O(m/log n) for one rank with all positive cuts at a common ambient n^C. Test a mechanism beyond the m^D generic band estimate, for example accounting for small seed witnesses across large input weights. Return a construction or a precise barrier for a stated class of constructions and the remaining gap. Charge all shared choices. Structural nonuniform size only, no solvers or cryptanalysis. Protect to 14:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Reduce the K3 branch rank cost and identify the remaining seed obstruction",
+  "outcome": "conditional",
+  "links": [
+    "extends=sim-dec26/sim-root-restrictions",
+    "extends=neg-dec25/neg-band-protocol",
+    "uses=sim-dec26/sim-synth-address",
+    "uses=lower-dec26/lb-global",
+    "uses=neg-dec25/neg-host-overlap"
+  ],
+  "subjects": [
+    "K3 seed ranks",
+    "positive circuits on Hamming intervals",
+    "HALF-CLIQUE"
+  ],
+  "significance": "The two recursive branches drop from O(n log m/log n) to O(n loglog m/log n) rank values at one polynomial price. This gives an all-length K3 and native HC equivalence at the improved scale and a sharp obstruction within the explicit deletion model. Three Lean inductions and finite replays support the hand arguments.",
+  "prior": "Kardes v1 Lemma 5.1, Artsemyeu Hexagon v1 Theorem 1.6, Cavalar-Kumar-Rossman v2 Section 2 and Fathi v1 Lemma 7, Theorem 9 and Proposition 11. GLOBAL and SYNTH supply the comparison and sorting steps. The new count allows erasing ones outside a witness. The matching obstruction uses repeated padding and limited independence. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-margin/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-margin/bands.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-margin/barrier.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-margin/Masks.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-margin/Trace.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-margin/bands.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-margin/menu.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-margin/margin.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-margin/verify.py"
+  ],
+  "published": "2026-12-26T11:14:47Z",
+  "obligation": "family",
+  "premises": "Exact nonuniform binary AND and OR, unary NOT, free fan-out. Assume ordinary K3 size n^A eventually with all seed parameters fixed at each length. Let L=log n, tau=loglog m, d=floor(alpha L/tau) for fixed alpha>0, u=ceil(m/(d+1))-1. All cuts of one seed weight rank cost n^{5 alpha/2+o(1)} together. For B seed ballots and a native circuit of size S with q NOTs and 2^q=O(n), t=ceil(log(2^q+Bu)) NOTs cost at most (t+1)S+O(n L^2)+n^{1+5 alpha/2+o(1)} gates.",
+  "gap": "At native polynomial size and 2^q=O(Q/log Q), lossless transfer still needs one unrestricted seed rank of width O(m/L) with every cut positive at one ambient polynomial price. Explicit cumulative deletions serving the stated requests on dense true words require Omega(m tau/L) intervals even with changing witnesses. General ranks, implicit sets and alternative positive circuits remain open. The ordinary premise alone also lacks the native saving."
+}
