@@ -1,0 +1,50 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-band-cones",
+  "question": "For the pinned K3 layouts can the union of first-yes downsets or last-no upsets cover enough incomparable inputs to force even one growing band after positive interpolation?",
+  "family": "BAND",
+  "test": "Test the coverage step missing from sim-band-converse. Permit polynomially many different placements or relabellings, with compatible cuts at one fixed price. Quantify coverage on the entire required lower no or upper yes layers and whether the necessary positive selection is affordable. Distinguish exact geometric coverage from a redesigned rank. Compare the direct and nested placements separately. Structural nonuniform size only. No cryptanalysis or solver development. Protect through 18:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Determine the full-layer and native reach of first and last rank cones",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-band-converse",
+    "extends=sim-dec26/sim-limit-padding",
+    "uses=sim-dec26/sim-band-profile",
+    "uses=sim-dec26/sim-band-tight",
+    "uses=sim-dec26/sim-band-faces",
+    "uses=sim-dec26/sim-synth-exceptions",
+    "uses=sim-dec26/sim-check-runs"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "negation complexity",
+    "extremal graph theory"
+  ],
+  "significance": "Both types of mixed cones miss inputs on every whole K3 layer. For native HALF-CLIQUE all-no coverage at a with reserve r holds exactly for T-a<3r, and all-yes coverage for a<binom(b+r,2), at logarithmic widths. One common redesigned source with O(u^4) relabelings realizes all such covers. Arbitrary saturated sources may miss them. Positive native end regions have widths of order u log u and log u, sharp in scale under matching.",
+  "prior": "Extends sim-band-converse at 8cad81080. Dirac as in Sun v3 (2.6) gives the down-set threshold. Uses Kardeş v1 (6), Fathi v1 Lemma 7, Caro–Wei order counting, Andreev–Jukna with sim-synth-exceptions (14)-(15), and the earlier scattered-weight padding. Adds the reverse threshold, exact attainable native coverage, two-outsider comparison, adverse rank and enlarged matching range. Hand proofs and partial formal checks, priority and independent review open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-cones/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-cones/radius.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-cones/Radius.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-cones/radius.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-cones/cuts.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-cones/Cuts.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-cones/cuts.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-cones/ends.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-cones/Ends.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-cones/ends.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-cones/exterior.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-cones/Exterior.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-cones/exterior.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-cones/price.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-cones/Price.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-cones/price.py"
+  ],
+  "published": "2026-12-26T15:20:31Z",
+  "obligation": "partition",
+  "premises": "Fixed Kardeş v1 K3, epsilon one, actual attained keys and nonuniform exact binary circuits. Graph formulas use direct or plain nested placements, mixed weights, constant pins and vertex permutations. Positive interpolation assumes a polynomial signed source on d central layers, d at most log squared, with polynomial M and stable extreme branch words. Native end circuits and pure geometry need no ordinary-size premise. Only the price obstruction uses three-slot matching hardness.",
+  "gap": "The missed incomparable words may have correct ranks for other reasons. No necessity for arbitrary raw positive circuits, no arbitrary input-dependent placements and no exclusion of sublogarithmic growing K3 bands. A whole-family result still needs a common answer on the uncovered branch inputs."
+}
