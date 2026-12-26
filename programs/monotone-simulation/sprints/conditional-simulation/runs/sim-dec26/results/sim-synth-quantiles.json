@@ -1,0 +1,52 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-synth-quantiles",
+  "question": "For native HALF-CLIQUE assuming eventual ordinary polynomial size, can a finite input-independent law of positive nested score cuts, whose last passing score has correct parity with high probability on every word, give one exact set of positive cuts at the same rank capacity via weight-dependent quantiles?",
+  "family": "SYNTH",
+  "test": "Receiver LIMIT, prior requested. Start with K polynomial levels, positive cuts of polynomial mean joint size, pointwise error ε. Compare 0b321964a lift.md (2)–(4), the alternating criterion, and dc9018452. Determine which ε or directed gap suffices, including an error concentrated at a tie and differing threshold levels across consecutive weights. Test the boundary against the direct per-link telescoping estimate and identify what actual shallow guard laws can supply. Distinguish an invariant statistic from parity, unrestricted redesign from this rounding rule, and charge all slice circuits. Get receiver prediction before relaying the proof. Avoid duplicating guard calibration or peer work on exact invariant ranks. Structural nonuniform size only, no cryptanalysis or solver development. Protect until 17:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Repair weight quantiles and test directed gaps at fixed rank capacity",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-synth-laws",
+    "uses=lower-dec26/lb-synth-ranks",
+    "uses=lower-dec26/lb-native-density",
+    "extends=lower-dec26/lb-global-redesign",
+    "extends=sim-dec26/sim-limit-adaptive",
+    "uses=sim-dec26/sim-limit-advantage",
+    "uses=sim-dec26/sim-limit-shallow",
+    "uses=sim-dec26/sim-limit-padding",
+    "uses=sim-dec26/sim-rank-hubs",
+    "extends=neg-dec25/neg-share-coins",
+    "uses=neg-dec25/neg-share-dyadic",
+    "uses=neg-dec25/neg-synth-advantage"
+  ],
+  "subjects": [
+    "alternating laws",
+    "HALF-CLIQUE",
+    "scalar rank"
+  ],
+  "significance": "A criterion at the supplied integer capacity, two repaired quantiles with sharp leading shift constants for the specified rules, and a simultaneous obstruction for empirical tails. No improved NOT bound follows from the tested laws.",
+  "prior": "Morizumi Theorem 2, Fathi Lemmas 7 and 12, Kardeş v1 Lemma 5.1, Chen and Flum v1 Lemmas 4.4–4.5 and Beimel and Weinreb Theorem 3.1. GLOBAL 0b321964a treats exact ranks. SHARE beb89e357 already gives the direct finite count. Here the ordered test and native controls address parity errors. Priority and independent review open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-quantiles/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-quantiles/paths.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-quantiles/Path.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-quantiles/paths.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-quantiles/sparse.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-quantiles/Sparse.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-quantiles/sparse.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-quantiles/quantiles.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-quantiles/Repair.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-quantiles/quantiles.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-quantiles/boundary.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-quantiles/Boundary.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-quantiles/boundary.py"
+  ],
+  "published": "2026-12-26T13:28:44Z",
+  "obligation": "reuse",
+  "premises": "All large native HALF-CLIQUE orders with eventual ordinary polynomial size. One finite input-independent law of polynomial mean joint positive size at polynomial capacity K, with pointwise parity error. One common sample, all weight circuits and all positive thresholds charged. Inverse-polynomial directed gap or small-error slack suffices at K.",
+  "gap": "The published shallow laws fail the prescribed tail test at compressed capacity. No implication for arbitrary redesign from their advantage. Without quantitative slack, strict 2Kε<1 for increasing outputs and K≥2 characterizes exact capacity at most K+1. Removing that last rank remains open."
+}
