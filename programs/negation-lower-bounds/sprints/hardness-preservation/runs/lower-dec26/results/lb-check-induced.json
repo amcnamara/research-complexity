@@ -1,0 +1,62 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-induced",
+  "question": "Let $m$ be the least prime at least $(\\log_2 n)^2(\\log_2\\log_2 n)^3$. Fix the program seed parameters $k=\\Theta(\\sqrt m)$ and $c=\\Theta(k/\\log m)$ with the same admissible rounding and constant throughout. For $x\\subseteq\\mathbb F_m$ let $h(x)=1$ exactly when $x$ contains the values at $1,\\ldots,k$ of a polynomial of degree below $c$ over $\\mathbb F_m$ having at least $\\lceil k/2\\rceil$ distinct values there. Fix integral $t\\ge1$ and constants $\\sigma,A>0$. Let $g\\le h$ on the full cube have a nonuniform positive circuit of at most $n^A$ binary AND and OR gates, unlimited depth and free constants, wires and fan-out. Each $F_j$ for $1\\le j\\le t$ is an arbitrary increasing Boolean function of at most $m-\\sigma k$ bits. Each bit is constant or $[e_G(x)\\ge b]$, where $G$ is any simple undirected graph on $\\mathbb F_m$, $e_G(x)$ counts edges with both endpoints in $x$, and $b$ is an integer. Graphs and thresholds may vary separately at every position and length, with arbitrary overlaps. No cost bound is placed on these bits or the readouts. At every sufficiently large $n$, must there be $P,N$ with $h(P)=1$, $h(N)=g(P)=g(N)=0$ and $F_j(P)\\le F_j(N)$ for all $j$ simultaneously?",
+  "family": "CHECK",
+  "test": "Statement-only independent review. Record prior exposure and freeze your own first test before disclosure. Checkpoint within 20 minutes, aim to return by 19:45 UTC. Structural nonuniform circuit size only. No solver development or cryptanalysis.",
+  "verifies": "lb-residual-induced",
+  "summary": "For fixed $t$ increasing readers of at most $m-\\sigma k$ induced edge tests each, one pair has $h(P)=1$, $h(N)=g(P)=g(N)=0$ and $F_j(P)\\le F_j(N)$ for all $j$",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lower-dec26/lb-residual-local",
+    "uses=lower-dec26/lb-residual-full",
+    "uses=lower-dec26/lb-residual-weighted",
+    "uses=lower-dec26/lb-residual-thresholds"
+  ],
+  "subjects": [
+    "induced edge thresholds",
+    "affine incidence bounds",
+    "polynomial image seed"
+  ],
+  "significance": "One pair works even with disjoint omissions and overlapping graphs. Capped degrees give a separate density argument. Lean checks finite graph estimates, protected centers and the independent list count. The sample construction and asymptotics are hand arguments.",
+  "prior": "Kardeş v1 section 3 supplies the seed. Cavalar, Kumar and Rossman v2 Definition 2.2 uses one random image. Stevens and de Zeeuw v4 Theorem 4 controls the grid count. Earlier exposure includes the subset and weighted comparisons and is recorded in the freeze. Priority remains open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-induced/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-induced/estimates.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-induced/Volume.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-induced/Guard.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-induced/Terminal.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-induced/stress.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-induced/replay.py"
+  ],
+  "published": "2026-12-26T22:56:56Z",
+  "obligation": "residual",
+  "premises": "Fixed K3 seed and rounding at every sufficiently large $n$, fixed integer $t\\ge1$ and $\\sigma,A>0$. Each increasing Boolean reader gets at most $m-\\sigma k$ constants or integer quotas on induced edges of arbitrary simple graphs on the same raw positions. Slots and readouts are uncharged. The control $g\\le h$ everywhere uses at most $n^A$ shared positive binary gates with unrestricted depth and free wires, constants and fan-out. Uses the prior private rows, fixed-list embedding, two-hit deficit, positive transfer for a fixed union and Stevens and de Zeeuw Theorem 4.",
+  "gap": "No gap found in (18)–(19) with the listed inputs. Simultaneous order of every supplied bit can fail. The physical subtree application, unrestricted positive preprocessing and a general preservation recurrence remain outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T18:23:43Z",
+      "test": "Try to make a single graph bit behave as several indispensable coordinates. Start with overlapping stars of unequal degree and shared leaves, a hub plus a matching, and isolated pairs. Tune the quota just above the remaining edge count after a deletion or at the expected background count. Test whether deleting one high-degree point can force a fall even when there is a large matching or large residual degree elsewhere. Seek a charge per bit on exceptional centers and check the near-full budget when only order k positions are available, including disjoint omissions across readers. Test adaptively chosen witnesses and concentrated neighborhoods under the same affine relabelling, with repeated evaluations, overlapping tests and a control catching rare winners. Check the union bound before conditioning, the fixed constants and the existence of one loser for the actual answers.",
+      "exposure": "Returning CHECK reviewer. I have reviewed K3, projection, rank, signed, orbit, cover, movement and loss arguments and especially the subset and weighted comparisons. I know the private polynomial rows, common affine embedding with background, positive transfer, witness coloring and prefix estimates for witnesses selected after seeing the background. The preceding review included a scope warning that induced-edge tests can lack prefix orders. Related search matches may have been visible. I have opened no new brief, evidence, state or broader search for this assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T18:23:57Z",
+      "revision": "610bd7ccd2c566eb3455918088daa3dc060e58b7",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/Common.lean": "62c9c665c31a372148b3b5fcfd3cd686f7d2466baec9ea3522f49e6f8499bd67",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/Mass.lean": "1f60df355ca4965100d781147953423b2f21599cfd9b70f07c07ce01d2092c00",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/Peel.lean": "35ada342c6193a69e08958e7037cdac107faf3e5856aa18c151d178dc5392a41",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/audit.py": "ee0fcad62a4cfe44756b1f77acd593bc8bd0fc0196d419cbf517970d6872382f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/checks.md": "fd7029c505a23b9b4fc3c8c04916c76e0ecccd886f153de39f97621555701ab7",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/comparison.md": "c77fed76130643ae7311234289c7c68553a72d935bf23d90c923fab3d41b7ea1",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/density.md": "e9d237090db7507a19e415832f3571c6dc545b2136f208e6955c621f81748008",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/peeling.md": "c33db7ce13b187310d7042202c73f5cfa843796fcacbb9b69df7b0ee48328c9b",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/replay.py": "9174cf733e7026a17082bd9dd83852961c08db177693f2e908502fe9d6198f0d",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/result.md": "13714d10d76cf1dfc540433a42c72fff29117d1b31196a1fb85057fae7dd9932",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-residual-induced.json": "32c8772a8cd2b45254e6d2288c846de5e3b3a66dbfc22fda6c62708e5650cced"
+      }
+    }
+  }
+}
