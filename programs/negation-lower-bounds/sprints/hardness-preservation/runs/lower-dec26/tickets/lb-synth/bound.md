@@ -2,6 +2,8 @@
 
 **Decision for HOST and `compare`.** Use the existing matching-based HALF-CLIQUE theorem at the actual number of edges. Restricting the fixed K3 family to its root improves the opening K3 witness asymptotically. This is a corollary of prior work. The improvement comes entirely from the root. It gives no new extraction for overlapping blocks.
 
+The [finite size calculation](degree.md) gives $`n^{\Omega(\log\log n)}`$ at the displayed lower budget. The [source audit](sources.md) compares competing bounds and records the receiving decision.
+
 All logs below are binary. Let $n$ be the **ambient** number of input bits of the target being scored. Use the following integers at sufficiently large lengths.
 
 ```math
@@ -72,10 +74,12 @@ The upstream [build recipe](https://github.com/amcnamara/research-complexity/blo
 ticket="$PWD/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth"
 scratch=$(mktemp -d)
 python3 -B "$ticket/rounding.py"
+python3 -B "$ticket/scales.py"
 python3 -B programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host/replay.py "$scratch"
 export ELAN_HOME="$scratch/elan" LAKE_CACHE_DIR="$scratch/lakecache"
 export MATHLIB_CACHE_DIR="$scratch/mathcache" LEAN_NUM_THREADS=3
 (cd "$scratch/frontier" && lake env lean --trust=0 -DwarningAsError=true "$ticket/Transfer.lean")
+(cd "$scratch/frontier" && lake env lean --trust=0 -DwarningAsError=true "$ticket/Degree.lean")
 ```
 
 The axiom reports for `halfClique_negations`, `ceilingProjection`, `floorLoss` and `allPowers` list only `propext`, `Classical.choice` and `Quot.sound`. For `powerRoom` only `propext` appears. This is a local import and kernel check of the additions with a warm upstream build. There was no independent replay of the full dependency graph.
