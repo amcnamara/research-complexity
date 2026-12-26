@@ -1,0 +1,26 @@
+# Comparing adaptive threshold paths
+
+The [positive matching argument](matching.md) has a consequence for [Nunley v1, §1 and Theorem 3](https://hexagonmath.org/pdf/2612.04373v1#page=2) with **no special wires**. This consequence is separate from the fixed host used for the multislice question.
+
+Use any fixed ordinary fan-in $`t\ge2`$. Take a finite input-independent mixture of computations with coordinatewise nondecreasing real gates, free constants and an output threshold. Allow adaptive tests comparing an available signal with a constant, branching on the resulting bit. Each path uses at most $s$ gates and at most $q$ tests. Demand success probability at least $`2/3`$ at every input. For HALF-CLIQUE at either rounding on $v$ vertices and $`N=\binom v2`$, the candidate bound is
+
+```math
+\log(s+q+2)=\Omega_t\big(\max\{\log N,\min\{v,N/2^q\}\}\big).
+\qquad (12)
+```
+
+[Nunley's theorem](https://hexagonmath.org/pdf/2612.04373v1#page=3) gives the lower scale $`\min\{v^\alpha,v2^{-q/2}\}`$ for every fixed $`0\lt\alpha\lt 2/3`$ in this specialization. At $`q=\lfloor\log v\rfloor`$, (12) gives order $v$ instead of $`\sqrt v`$ in the lower bound, also the order attainable by enumerating cliques with no branches. The cited theorem also treats growing ordinary arity and arbitrary monotone gates on thresholded wires with a separate wire budget. Equation (12) makes neither extension.
+
+## Matching at fixed fan-in
+
+For binary gates use the original witness. For larger fixed $t$ we can choose an enlarged matching witness **once per fan-in**, before any circuit or path is given. In [the matching table lengths](tables.md#keeping-the-mass-factor) replace the parameter $`40D`$ throughout the three successive length choices by $`40Dt`$. Thus $`T=(8DK)^{(B+1)40Dt}`$ and $K$ on the negative side uses the updated $`J_P`$. The [length formulas](https://github.com/cslib-community/cslib-frontier/blob/377e003c2f0a2316cacab66131eab604dc40ad76/CslibFrontier/Computability/Circuit/Monotone/MatchingExponential/Graph/BlowUp.lean#L41-L53) take maxima to keep the lengths positive and ordered. Use them with the new tolerance. The [averaging and density estimates](https://github.com/cslib-community/cslib-frontier/blob/377e003c2f0a2316cacab66131eab604dc40ad76/CslibFrontier/Computability/Circuit/Monotone/MatchingExponential/Graph/Conditions.lean#L96-L191) apply to variable lengths under the displayed inequalities, and the graph encoding and conflict lemma only require a design. Its larger block size, the permutation list, the number of ports and the padding factor remain constant in the side length.
+
+Use $`k'=\lfloor n/(40Dt)\rfloor`$ in the certificates, where $n$ counts base nodes. Then $`T^{-(k'+1)}\le(8DK)^{-(B+1)n}`$ as before. In the [descent](matching.md#descending-through-a-binary-real-gate), take **all** positive certificates for the same maximizing table. Their union with the held domain has size at most $`(t+2)k'\le4\lfloor n/(40D)\rfloor`$, since $`tk'\le\lfloor n/(40D)\rfloor`$. Thus the original legal response suffices. Some child has a strict drop, and after forgetting the others one needs only $`2k'`$ coordinates. The leaf contradiction is unchanged. This gives exact positive real size $`2^{\Omega_t(h)}`$ on a three-slot witness for each fixed $t$. We use the larger witness only in the projection to the same target, without asserting that the earlier fixed lengths suffice for arbitrary $t$.
+
+## One path per draw
+
+Use [the selector and choice of side](signed.md#applying-the-selector) with the appropriate witness. Follow [Nunley, §11, pp. 17–18](https://hexagonmath.org/pdf/2612.04373v1#page=18) for lexicographic ranks and the backward sweep. In each draw let the padded path of tests be its rank, with the low bit first in the order. Before the first difference all earlier values are increasing functions of the inputs on that fixed path. So ranks are nondecreasing and bounded by $`2^q-1`$.
+
+Apply [the expected rank argument](signed.md#choosing-a-block-before-sampling). After the common losing prefix is fixed, keep just the path on its baseline input for each draw. Evaluate that path on the variable block, including its test predicates, and combine them with its final answer backwards by OR on low branches and AND on high ones. This computes the required odd cut at cost $`O(s+q+1)`$. A strictly shorter actual path cannot be a proper prefix of a longer path in the same deterministic tree. The vote costs $`O((h+1)(s+q+1))`$ gates at fan-in at most $t$. Matching hardness now gives the inner minimum in (12), with bounded values immediate.
+
+For the support bound use one input across all deletions. Fix a graph with exactly a threshold clique and no other edges, and pair it separately with each single clique-edge deletion. For any edge in the clique, simultaneous correctness on that pair forces the path on the **original graph** to read that edge. Otherwise both computations take the same path and give the same answer. Thus in expectation this one path reads at least $`\binom{\lfloor v/2\rfloor}{2}/3`$ distinct edges. This proves $`ts+q+1=\Omega(N)`$ and finishes (12). The same proof on the projected inputs covers fixed K3 with the ceiling rounding.
