@@ -192,6 +192,39 @@ def comb(k, r, holes):
     return best
 
 
+def grid(m):
+    """Both antichains and arbitrary toggles on perfect trees, for m=2,4."""
+    k = m*m
+    whole = (1 << k)-1
+
+    def nodes(order):
+        yield mask(order)
+        if len(order) > 1:
+            n = len(order) // 2
+            yield from nodes(order[:n])
+            yield from nodes(order[n:])
+
+    rows = list(nodes(list(range(k))))
+    cols = list(nodes([i*m+j for j in range(m) for i in range(m)]))
+    edges = rows + [z << k for z in cols]
+    best = [k, k]
+    for r in range(1, m+1):
+        for pick in combinations(edges, r):
+            moved = reduce(xor, pick)
+            size = moved.bit_count()
+            if 2*k <= 3*size <= 4*k:
+                d = ((moved & whole) ^ (moved >> k)).bit_count()
+                best[1] = min(best[1], d)
+                if sum(z.bit_count() for z in pick) == size:
+                    best[0] = min(best[0], d)
+        assert m*(m+1-r) <= 54*best[1] and 2*best[0] <= 3*m*(m+1-r)
+        print(f'grid m={m} r={r} min split (disjoint, nested)={tuple(best)}')
+    target = mask(range(k//2))
+    matches = [mask(i*m+j for i in range(m//2)) for j in range(m)]
+    assert target in rows and all(g in cols for g in matches)
+    assert sum(matches) == target and target.bit_count() * 2 == k
+
+
 if __name__ == '__main__':
     assert check([0,1,2,3], True, 2) == (1, 4)
     assert check([0,1,2,3], True, 3) == (1, 1)
@@ -204,3 +237,5 @@ if __name__ == '__main__':
     print('opposite combs k=3..10 r=1..4 passed')
     assert (comb(9, 3, False), comb(9, 3, True)) == (2, 0)
     print('opposite combs k=9 r=3 split counts 2 without holes, 0 with holes')
+    grid(2)
+    grid(4)
