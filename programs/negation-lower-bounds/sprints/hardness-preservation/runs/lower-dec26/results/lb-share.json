@@ -1,0 +1,38 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-share",
+  "question": "When can a signed certificate lower bound force a size bound for a redesigned circuit for one exact monotone Boolean output such as K3?",
+  "family": "SHARE",
+  "test": "Start from the published cheap tournament selector and expensive literal identity, accounting for later exact mass results. Test the missing one-output direction with arbitrary sharing. Track support after cancellations, coefficient mass and physical gates separately. Give a valid cost implication or refute a whole translation rule. No formula-only cost. Structural size only. Protect through 13:52:17 UTC or decisive proof or counterexample. Checkpoint within 20 min.",
+  "verifies": null,
+  "summary": "Exclude monotone lower bound rules based on signed certificate costs for K3, even with shared gates and the exact accepting count",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-share-proof",
+    "uses=total-dec25/ge-check-thirteen",
+    "uses=total-dec25/ge-check-two"
+  ],
+  "subjects": [
+    "signed subcube representations",
+    "negation-limited circuits"
+  ],
+  "significance": "A linear positive circuit can exceed K3 in signed cost even allowing each term to invoke a linear number of shared gates. Exact support and mass yield separate linear AND and OR bounds under logarithmic NOT caps.",
+  "prior": "Kardeş v1 Theorem 3.2 (6) fixes K3. Potechin and Zhang ICALP 2024 Definitions 5–9, 30 give the tournament comparison. The reviewed real mass exponent is one half. Earlier tagged tensor and gate sweeps concern a selector. The decision restrictions and matched controls are deductions. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share/barrier.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share/projection.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share/checks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share/Sharing.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share/Density.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share/Projection.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share/controls.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share/replay.py"
+  ],
+  "published": "2026-12-26T10:39:22Z",
+  "obligation": "transfer",
+  "premises": "One exact increasing output on the full cube. Count physical binary AND and OR and every NOT once with arbitrary reuse. For either color charge merged real support and absolute mass independently. Each term may test wires with p distinct binary gates in their combined cones. Controls have zero NOTs, the same length and accepting count. Fixed positive slack below each stated fraction.",
+  "gap": "This rules out universal lower bounds nondecreasing in the listed costs. At the identical essential set the support comparison needs sound terms or a subexponential merged coefficient cap. A K3-specific implication using more than these prices remains open. No NOT budget improvement or independent verdict."
+}
