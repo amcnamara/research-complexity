@@ -1,0 +1,42 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-residual-induced",
+  "question": "For residual, take the same fixed seed $h$, full $B=2^\\ell$ subtree and score as in lb-residual-weighted. Allow each position in each high word to be a constant or $[e_G(x)\\ge b]$ for an arbitrary simple graph $G$ on the $m$ raw positions, where $e_G(x)$ counts edges with both ends in $x$. The graphs and thresholds can differ at every slot. Low words remain arbitrary positive outputs. Charge the actual joint polynomial positive binary DAG once. Can the root equal $h$ on the full cube and have constant score on every loser at arbitrarily large lengths?",
+  "family": "RESIDUAL",
+  "test": "Test the two disjoint cliques from your return and the common winner and loser comparison when no prefix order works. Separate general increasing readouts from physical high words. A proof excluding this whole class, an exact construction or a decisive counterexample to the proposed extension ends the probe. Keep until 19:45 UTC or decisive return. Checkpoint within 20 minutes. Structural nonuniform circuit size only. No solver development or cryptanalysis.",
+  "verifies": null,
+  "summary": "Induced edge thresholds on high words rule out a fixed exact K3 subtree with constant losing score",
+  "outcome": "candidate",
+  "links": [
+    "uses=lower-dec26/lb-residual-weighted",
+    "uses=lower-dec26/lb-residual-thresholds",
+    "uses=lower-dec26/lb-residual-full",
+    "uses=lower-dec26/lb-residual-local"
+  ],
+  "subjects": [
+    "K3",
+    "negation elimination",
+    "induced edge thresholds",
+    "finite field incidence"
+  ],
+  "significance": "Rules out the indicated local copy for all simple graphs and quotas, including disjoint cliques that violate every prefix order. The common comparison permits arbitrary increasing readouts of at most $m-\\sigma k$ induced edge tests apiece. Two star panels show why simultaneous order of all data would be too strong.",
+  "prior": "Kardeş v1 gives the image seed. Stevens and de Zeeuw v4 Theorem 4 controls grid incidences. CHECK confirmed the earlier unweighted subset comparison only. We use the pinned private rows, affine embedding, transfer, two-hit estimate and witness coloring. The graph theorem and its physical application await independent review. Priority is open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/comparison.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/peeling.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/density.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/checks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/Mass.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/Peel.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/Common.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/replay.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-induced/audit.py"
+  ],
+  "published": "2026-12-26T18:16:07Z",
+  "obligation": "residual",
+  "premises": "Every sufficiently large K3 length, fixed $B=2^\\ell$ including all fresh leaves and one raw source. A single nonuniform polynomial positive binary DAG supplies all words. High positions are constants or thresholds on induced edge counts in separate arbitrary simple graphs. Low words are unrestricted positive outputs. With constant losing score, one minimal winner and one maximal loser have base score and ordered actual high answers.",
+  "gap": "No general comparison for unrestricted positive positions, growing subtrees or several sources. For triples sharing a pair, large degree at one vertex no longer ensures enough background neighbors when that vertex is retained. No larger negation lower budget follows."
+}
