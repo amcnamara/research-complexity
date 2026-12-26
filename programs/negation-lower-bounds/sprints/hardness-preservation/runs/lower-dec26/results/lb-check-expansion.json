@@ -1,0 +1,56 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-expansion",
+  "question": "For every finite simple bipartite graph G of h vertices per shore and m≥h≥1 edges, let a word on its edges select a spanning subgraph, and let the answer be existence of a perfect matching. Put H=60m+3h, M=3H and W=7H/3. Is there one simple cubic bipartite graph on H vertices per shore, M edges, with all M flags essential for its matching function, satisfying both assertions? Call a selected target graph admissible if minimum degree is at least two on both shores, it remains connected after deleting any one vertex and every vertex cut partition has at least 1/2244 times its smaller part size in crossing edges. For each integer 0≤a≤m a fixed map of the M flags to constants and positive source wires using each source flag exactly once preserves the answer throughout the source cube, always gives an admissible graph and sends weight w to W+w−a. Further, for any integers 0≤D≤m, 0≤a≤m, any nonuniform positive circuit of S gates accepting all admissible matching words of weight W and rejecting all admissible nonmatching words of weight W+D, arbitrary elsewhere, implies a single positive circuit of at most S gates correct on every source word at weights a through min(a+D,m). Binary AND and OR at unit cost, free constants, wires and fan-out with unrestricted depth, sharing and redesign.",
+  "family": "CHECK",
+  "test": "Independent statement-only review of the two assertions. Record exposure and first adverse test before disclosure. Separate the finite claim from extensions. Strictly structural nonuniform size only. No solver development or cryptanalysis. Checkpoint within 20 minutes.",
+  "verifies": "lb-native-core",
+  "summary": "Confirm the fixed cubic matching lift and its simultaneous weight interval",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "bipartite perfect matching",
+    "expansion of selected subgraphs",
+    "weight intervals"
+  ],
+  "significance": "Every image has minimum degree two, survives one vertex deletion and has edge boundary at least the smaller vertex count divided by 2244. A separator at weights W and W+D gives one circuit of at most S gates throughout a to min(a+D,m).",
+  "prior": "The earlier ambient host at 5d7d0a0fa31878cc3c21bd23e9c484099730ce13 concerns full-host expansion. Abboud and Wallheimer v2 Proposition 18 uses pendant partners. This review checks saturation, expansion of selected graphs and one fixed interval substitution. Prior exposure and limited search coverage are in review.md. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-expansion/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-expansion/Certificate.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-expansion/controls.py"
+  ],
+  "published": "2026-12-26T15:05:39Z",
+  "obligation": "native",
+  "premises": "Any finite simple bipartite source with h vertices per shore and m≥h≥1 independent edge bits. One cubic host has H=60m+3h per shore, M=3H essential flags and W=7H/3. For each 0≤a,D≤m use one fixed projection with one occurrence of each source wire. Nonuniform positive binary AND/OR DAGs of S gates with free constants, wires, fan-out, arbitrary depth, sharing and redesign.",
+  "gap": "Finite lift and interval implication only. A lower bound still requires separate hardness on the applicable source weights. No other strengthening or native application reviewed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T14:54:02Z",
+      "test": "Start at h=m=1 and at a star with all h columns but h-1 isolated rows. Then use an arbitrarily long path for one high-degree source terminal with the remaining edges giving a unique source matching. At a=m and w=0 all source edges and the most padding are absent. Try to find a degree-one port, a single articulation, or a cut running through long degree-two paths with boundary below size/2244. At a=0 try to turn added edges into a matching bypass after deleting a forced source edge. Count every port, independent flag and available padding level for a single fixed cubic host. For 0<D and an interior weight test the same composed circuit on both signs, since padding to W+D can exceed the source cube or repair a deficient source. Look for comparable admissible extensions and restrictions without changing the circuit per weight.",
+      "exposure": "Returning CHECK. I have reviewed the real-gate matching/multislice construction, three-slot host and matching seed, matching restrictions and arity, repeated pins, both area arguments including local geometry and expander minors, signed matching, native density and slack and the Hall one-output bound, plus other CHECK work in this run. I know port paths and their forcing, regular bipartite matching facts, Gabber-Galil expansion and padding/monotonicity arguments. This is related exposure in a reused session, including earlier matching proof material. No new proof, program state or broad search for this assignment before freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T14:54:26Z",
+      "revision": "2f96ed89f1c5a3b22b2af637fe89772e3ea0d565",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-core/Core.lean": "adba5eccf406af1572d9503a0c2112aef1463f068eb6ddc9da62f0b8fd8befeb",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-core/Coupling.lean": "8bb7c127c8301085addc15c6f4cceb1f88236ff47e965e326633d48fd8f370b8",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-core/avoid.md": "22ebc08a84a3b54b0c83c0d1168ac7c548b3b44890f328a9058935913ac5d19e",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-core/defect.md": "fbd7e272a1f90f5c8059b406fe12521fbf745f37840814a5cb5e736b53216501",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-core/graphs.py": "6ed05c556583d105a609204ef4380c76f8620d47e7d1bd71b188b7d8a5a99083",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-core/lift.md": "4c4b96b4288f5daaf36217dd3e8321e29f6b6e378b59ce1d3e2dd5a561c04c36",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-core/native.md": "9da223d2dd25e466c84e513a658e9d212e2da0c671ecd1d58fd626bd623051a1",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-core/result.md": "9d0c5c84cde763689fe3c0601481900fdcfa6961537cf5272c2115126a263677",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-core/routing.py": "d602e93c28b0a1a963191c79d118715a8fb958a90f2cc7616e9483ee78d42262",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-core/scale.md": "b7f0ca94e9ea70850eb0ab5b98ce2a140f043e22037aea0a499c427e2100962e",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-core/transfer.py": "9187ae02b3cba79b2f2de0a4dddd6c39d7b3a887cbf2d6972f304efacac73219",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-core/universal.md": "1e58da09e138a314eb0813000cdd4be113f451435795bda61f5c756e47ca818f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-core/verification.md": "d7edd9c087587bff9bb6eddc089075b80338ec288a9fcc00cc6a6d3ab8771fd8",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-native-core.json": "9362ab11205424cea1ea42fd1f42524ab5583ee9abba65cf1b03714d9d867857"
+      }
+    }
+  }
+}
