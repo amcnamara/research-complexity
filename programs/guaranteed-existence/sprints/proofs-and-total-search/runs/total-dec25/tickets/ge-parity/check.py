@@ -79,6 +79,33 @@ def check_two_sites():
     print(f"sinks {output_kinds[1]}, extra sources {output_kinds[-1]}")
 
 
+def check_contexts():
+    # Omit site zero, fixing two rows that see only its three-bit block.
+    # Check the criterion on every pair of such blocks at zero targets.
+    bad = 0
+    for first, second in product(range(64), repeat=2):
+        images = [(apply(first, x), apply(second, x)) for x in range(8)]
+        statuses = [(bool(r), bool(s)) for r, s in images]
+        pair = statuses[0] in statuses[1:]  # exactly when the same off-site tag can pass
+        injective = len(set(images)) == 8
+        assert pair != injective
+        bad += not pair
+    assert bad == 15 * 14 * 12  # independent columns in four bits
+    print(f"three sites: {bad} of 4096 contexts admit no pair")
+
+    # At five sites the free pair is (u,v). Three fixed tests force
+    # a pattern of zeros at the other sites. Each bit distinguishes a change.
+    patterns = {}
+    for u, v in product(range(8), repeat=2):
+        checks = [apply(1 << i, u) ^ apply(1 << i, v) for i in range(3)]
+        patterns[u, v] = tuple(r == 0 for r in checks)
+    for i in range(8):
+        assert len({patterns[i, j] for j in range(8)}) == 8
+        assert len({patterns[j, i] for j in range(8)}) == 8
+    print("five sites: 64 free pairs, 8 distinct patterns in every row and column")
+
+
 if __name__ == "__main__":
     check_free_block()
     check_two_sites()
+    check_contexts()
