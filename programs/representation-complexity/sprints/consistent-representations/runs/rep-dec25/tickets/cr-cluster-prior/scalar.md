@@ -78,3 +78,11 @@ Every polynomial of total degree below $N$ vanishing on the actual triples would
 For this example, multiply the first-leaf functions $`\sqrt{1+w_{ji}(x)}`$, the constant one on other leaves, and $`\sqrt L`$. Squaring this product uses only a constant number of operations per tree node, since each unary table can be squared locally. This witnesses the cost lost by hiding the local factors. The degree calculation does not control arbitrary circuit size, since repeated squaring can make degree exponential. It leaves open combinations using individual amplitude coordinates, other local data or a new tree representation for a reciprocal.
 
 For example, if the supplied $B$ were known to be a product of positive unary tables then multiplying each amplitude of the list for $`PB^2`$ by the product of their pointwise inverses would suffice. Unary reweighting can be folded into every input table exactly once along each parse of a smooth decomposable amplitude. This condition holds here. In general, strict positivity of $B$ gives no such product description.
+
+## Small interpolation check
+
+[grid.py](grid.py) tests the total-degree conclusion on rational instances with $`q=1,2,3`$, bases $`\delta/8,\delta/4,\delta/2`$ and $`\epsilon=\delta/(16N)`$. It computes the exact readings and reduces them modulo 1009, which divides no denominator. The matrices on the original triples for all monomials of total degree below $N$ have column ranks 4, 20 and 120 respectively. Full rank after reduction certifies a nonzero rational minor in each case. The limiting argument for arbitrary $q$ and the polynomial obstruction remain hand proofs.
+
+```sh
+python3 -B -Werror programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-cluster-prior/grid.py
+```
