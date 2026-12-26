@@ -1,0 +1,48 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-share-error",
+  "question": "Does the negative circuit-to-identity transfer on all tournaments survive uniform constant error on the untagged real identity, or can bounded error remove the superpolynomial loss?",
+  "family": "SHARE",
+  "test": "Use --obligation reuse. Same small circuits and winner or oriented triangle columns with arbitrary extra comparison literals, merged signed real coefficients and no extensions. Change equality to sup error at most 1/3 on every tournament. State prior prediction before testing. Price both support and absolute mass versus distinct DAG gates, charging any unrolling separately. Pin the external ordering input, compute the exact tolerance implied by the functional's absolute mass and test a dropped-premise control. If it fails, distinguish a general approximation from failure of that method. The prescribed-tag control or extra auxiliary gates do not settle the original model. Do not optimize selector constants. Report receiving verdict. Structural only. No cryptanalysis or solver development. Protect through 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Rule out polynomial signed tournament identities at every fixed uniform error below one",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-share-proof",
+    "uses=total-dec25/ge-check-seven",
+    "uses=total-dec25/ge-order-peak",
+    "uses=total-dec25/ge-check-two",
+    "uses=total-dec25/ge-order-local",
+    "uses=total-dec25/ge-check-thirteen"
+  ],
+  "subjects": [
+    "tournament selection",
+    "approximate Nullstellensatz",
+    "signed identities",
+    "circuit sharing",
+    "subcube support"
+  ],
+  "significance": "Reject polynomial transfers for both support and absolute coefficient mass even at uniform error 1/3. Every fixed error below one gives superpolynomial loss against quadratic binary or cubic one-hot exact DAGs and their polynomial unfoldings, even if the sum need only work on winnerless inputs. A corrected law kills every triangle refinement covered by any fixed number of rows with norm arbitrarily close to one. Mean absolute error under uniform inputs instead allows cubic support and mass eight.",
+  "prior": "Göös et al. Section 4.1 equation (4) supplies the pointwise error model and Section 4.2 Lemma 1 a degree lower bound for SoPL. Potechin and Zhang ICALP 2024 Definitions 5–9, 30 and Theorem 32 supply the ordering model and exact construction. The earlier exact comparison at 3767d3bd71a56ef941ee8c1496e8b82d7b61fbb5 uses a functional with exponentially small tolerance in its block size, as does the sharper reviewed input. We reuse gap compatibility and restriction placement, proposing a new norm-controlled construction. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/checks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/tolerance.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/updated.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/sampling.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/blocks.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/repair.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/bounds.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/Correction.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/Filter.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/Price.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/sampling.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-error/repair.py"
+  ],
+  "published": "2026-12-26T09:13:00Z",
+  "obligation": "reuse",
+  "premises": "One independent Boolean comparison per unordered pair on n labels. Same winner or directed triangle relation for exact deterministic binary or one-hot DAGs and static real columns. Charge each binary AND, OR and unary NOT once, including input complements. Fan-out is free. Count unfolded gates separately. The columns are literal refinements of those same violations, merged across labels, without extra coordinates. No coefficient, width or precision cap. Only the total sum approximates one within a fixed uniform error on all tournaments.",
+  "gap": "Candidate pending independent proof review. The supervisor checked the implication from a local law. Reconstruct the signed sampling comparison (5), simultaneous induction (7) and exact correction (9) with the precision choice in (16). The three Lean lemmas do not establish these tournament hypotheses. There is no matching growth rate for positive fixed error or result for the one-output decision obligation."
+}
