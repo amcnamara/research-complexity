@@ -1,0 +1,31 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-unary-density",
+  "question": "On mixed-width CNFs at logarithmic degree, do sparse binary integer proofs and polynomial rational coefficient mass suffice to give polynomial unary size without a sparsity promise on the rational proof?",
+  "family": "UNARY",
+  "test": "Start with the two-list rounding in ge-unary-ratio. Test the dependence on the rational list length against arbitrarily many tiny coefficients. Allow higher degree in the replacement, charge all twin literals and coefficient bits and distinguish existence, output size and construction time. A proof or an obstruction covering the conversion method with an exact family would change the simulation decision. Protected through 08:30:58Z or decisive evidence. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Obstruct two-list rounding with intrinsically dense rational witnesses at logarithmic degree",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-unary-ratio"
+  ],
+  "subjects": [
+    "Integer Nullstellensatz",
+    "Unary simulation"
+  ],
+  "significance": "The rational support premise in two-list rounding cannot be recovered by sparsifying a small-mass proof, even with any fixed degree factor below two. A dense correction can have vanishing total mass while forcing superpolynomially many output terms.",
+  "prior": "Göös et al. v3 §2.5(3). Atserias, Lauria and Nordström v1 §3, Lemmas 3.2 and 4.8 supply the relativized pigeonhole comparison. The cut encoding, signed extension, delayed amplification and rounding obstruction are derived here. No reliance on the communication cited in Braulov, Filmus and Smal v1 Theorem 4.1. Priority unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-density/density.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-density/rounding.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-density/Density.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-density/density.py"
+  ],
+  "published": "2026-12-26T05:52:02Z",
+  "obligation": "binary",
+  "premises": "One mixed-width CNF, full twin violation degrees and arbitrary refinements. With m=h², n=2^m, d=m+4h+1 and D=d+m−1 there are sparse binary integer and polynomial-mass rational witnesses at d. Through D every polynomial-mass real witness needs at least binom(n,h)/binom(D,h) terms of magnitude at least 2^(−2n). Any integer rectangular correction costs superpolynomial multiplier mass on separate assignments. On the explicit inputs at least (n)_h terms survive nearest rounding and literal merging.",
+  "gap": "An explicit proof escapes at d+m. This rules out neither a general polynomial unary simulation at unrestricted degree nor a different method exploiting cancellations after identifying variables. The final-merge lower bound concerns the specified monomial convention. Lean checks recurrence, extraction, cancellation and the signed sum inequality. The construction, partial-injection argument and survival proof need independent review."
+}
