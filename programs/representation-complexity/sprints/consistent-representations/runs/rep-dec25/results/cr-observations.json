@@ -1,0 +1,57 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-observations",
+  "question": "Let K be any fixed stochastic matrix on finite nonempty alphabets used independently at each site on the classical outputs of a fixed stationary finite-dimensional quantum instrument started in an invariant state. Fix 0<eta<1. Are the following equivalent? (i) All input rows of K have identical support. (ii) For every such source and every fixed 0<delta<1, the length-N observed laws are approximable at every N in whole-word TV at most delta by a single real chronological scalar amplitude of width polylogarithmic in N. (iii) The same guarantee holds for M<=exp(N^(1-eta)) complex scalar amplitudes on separately chosen trees of maximum degree three with polylogarithmic maximum edge dimension. In both models use one observation per site, one per labelled leaf on trees, no internal discarded indices, and sum squared moduli with a single positive global normalization. Tree order and topology, phases, entries and precision may vary freely by term and length before observing the word. Constants can depend on source, channel and fixed parameters. For q>=2 input letters does there exist one fixed stationary real instrument source of dimension <=216[1+64(12(q-1)-1)] independent of K such that whenever row supports differ, every such complex tree list of M terms at maximum width W and TV <=delta satisfies ln M >= c N exp(-C (ln(2W))^8)-C+2 ln(1-delta), all N,W>=1 and 0<=delta<1, for c,C>0 depending only on channel and alphabet? TV is half the whole-word probability one-norm.",
+  "family": "CHECK",
+  "test": "Independent statement-only review. Freeze test and exposure before any wider reading, then receive the immutable main revision. Protect from claim through 10:10:58 UTC or decisive evidence. Structural only.",
+  "verifies": "cr-support",
+  "summary": "Confirm the fixed observation support criterion and exponent-eight list bound",
+  "outcome": "confirmed",
+  "links": [
+    "uses=rep-dec25/cr-segments",
+    "uses=rep-dec25/cr-amplify",
+    "uses=rep-dec25/cr-width",
+    "uses=rep-dec25/cr-noise"
+  ],
+  "subjects": [
+    "Born machines",
+    "stationary quantum instruments",
+    "tree tensor networks"
+  ],
+  "significance": "Equal row supports are necessary and sufficient for the universal polylogarithmic scalar guarantee. Otherwise one stationary source defeats even exp(N^(1-eta)) separately redesigned complex tree terms at each fixed error below one and polylogarithmic width. Lean covers the rare-event and finite-label normalization inequalities.",
+  "prior": "Bunte and Lapidoth, Remark 1, give the support predicate for positive zero-undetected-error capacity. The historical FRDN test addresses exact homogeneous realization. Glasser et al., end of Section 4, raise approximation. The checked result concerns whole-word TV on the original observed leaves. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-observations/review.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-observations/upper.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-observations/lower.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-observations/Grid.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-observations/gates.py",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-observations/routing.py"
+  ],
+  "published": "2026-12-26T06:59:51Z",
+  "obligation": "robust",
+  "premises": "One fixed finite memoryless channel on classical outcomes of a fixed finite-dimensional instrument in an invariant state. One observation per site or labelled leaf, scalar terms with no internal discards, a single positive global normalization, tree choices before the word and whole-word TV. One real stationary source per input alphabet works for every unequal-support channel. The lower bound allows every N,W at least one and 0 <= delta < 1.",
+  "gap": "No failed step in the pinned fixed-channel equivalence or the exponent-eight lower bound. The pointwise argument for the stronger exponent is outside this verdict. Constants depend on the fixed channel. No uniform bound for varying channels, synthesis guarantee or priority conclusion follows.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T06:39:42Z",
+      "test": "First try the binary Z channel with rows (1,0) and (1-e,e), e arbitrarily small. Only one letter is certifiable. Test whether a single stationary alphabet source independent of which pair differs can isolate exact hard blocks without exponentially postselecting the whole word. Check false positives and phase mixing under stationarity and whether conditioning on success keeps a low-width scalar tree when each term splits different sites. Re-derive whole-word affinity versus list cost including rare successes, boundary lengths and delta near one. Conversely test equal supports with arbitrarily small row ratios and an instrument retaining a conserved sector. A one-step probability floor alone may leave exponentially poor square-root approximation or long memory. Check uniform error and a simultaneous real chronological dimension bound without assuming mixing.",
+      "exposure": "Same continuing reviewer. Earlier CHECK work cr-late, cr-amplify, cr-timing, cr-segments, cr-counts, cr-joins and cr-pairing included program and sprint summaries, searches, proof and result records. Familiar with chronological mixtures, bounded bond conditioning and tree or product rank and affinity arguments, thinning, loss and fixed-observation models. Some earlier summaries or searches may mention related noisy sources and tree bounds. I cannot exclude incidental exposure. No proof, state, parent or leads consulted for this assignment before freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T06:40:31Z",
+      "revision": "521eea0a7bc5b6594c3600dd7203a0cc0e744c13",
+      "files": {
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-support/Support.lean": "dbf450ce6372e2f932afd85a247d1b27358786ffb47712d9dddf4c156edf4bdf",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-support/channels.md": "358c26fe41473f3550fb5b2440cab1d749515d8b61979866d3167b7b0db6b9a2",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-support/channels.py": "1df17a163791685bcaf6968189abb43753ee09a2927f4daca93be609508fb25e",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-support/proof.md": "59975395f83521bbcc9655ac1bda663a1cc855159511743ece03d355af99e108",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-support/result.md": "81710a30b29f1764a868b7b91465b8af7635bacc13980e0245e5eb2778711a20",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-support/trials.py": "3dd1459cd79947bf16e3921149898d56f674e0f2db61aa798ee4ef921b5ba610",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/results/cr-support.json": "7fae744cd96d33fefe86b18f1ac9a9289196adec687cb46c788784d17c2c6ce6"
+      }
+    }
+  }
+}
