@@ -1,0 +1,54 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-large",
+  "question": "All logs binary. Put n=binom(v,2). The native output on n labelled undirected edge bits is one iff there is a clique of size at least ceil(v/2). Let (g_m) be any increasing Boolean family on m bits with g_m(x)=1 iff there exists a bit string y with V_m(x,y)=1, where the nonuniform Boolean verifiers V_m have fan-in at most two and total gate count plus witness length O(m(1+log m)^C) for a fixed C≥0. Claim: there is a fixed K>0 such that for every sufficiently large v and each integer 1≤m≤M_v=floor(v/2^(K log v/log log v)), a restriction by constants and distinct positive variables gives exactly the OR of at least n/(256m) independent disjoint copies of g_m on their full joint cube. Each input bit of each copy occupies exactly one edge and all other edges are constants. Additionally suppose for all sufficiently large m there is a fixed simple bipartite host with floor(m/3) vertices per shore, maximum degree three on both shores, and three flag slots per left vertex, one per neighbor, ignoring unused and trailing bits up to m. Suppose the bit testing whether the selected edges admit a perfect matching has positive size >2^floor(m/c) for some fixed positive integer c. Then for some fixed K>0 as above, uniformly at all large v and integers q≥0, every exact native circuit of total size s with at most q NOTs satisfies log(s+2)=Ω(max{log n,min{M_v,n/2^q}}). Circuits have one exact full-cube output, arbitrary nonuniform DAG, depth, sharing and redesign, free wires, constants and fan-out, charged binary AND/OR and unary NOT including input NOTs. Positive size forbids NOT.",
+  "family": "CHECK",
+  "test": "Independently review the stated large-block projection and uniform size tradeoff only. Record previous exposure and a contrary test before receiving any source. Separate the geometric statement from its conditional size consequence.",
+  "verifies": "lb-native",
+  "summary": "Confirm the large-block half-clique projection and its conditional size bound",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lower-dec26/lb-check-native"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "monotone projections",
+    "negations"
+  ],
+  "significance": "At the reviewed pin K=64 suffices. Independent selector and grid proofs give at least n/(256m) copies through the assigned cutoff. Given the seed, log(s+2) is at least max{log n,min{M_v,n/2^q}} divided by 256 max{m0,2c} for every integer q at least zero.",
+  "prior": "Sheshadri v2 Lemma 18 packs growing polylogarithmic tests. Nunley v1 section 12 shares control for a special test. Kardeş Lemma 4.1 uses compatibility graphs. Cruz extraction appears in Thompson Lemma 5. Priority remains open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-large/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-large/Selector.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-large/Tradeoff.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-large/supports.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-large/routing.py"
+  ],
+  "published": "2026-12-26T10:59:45Z",
+  "obligation": "native",
+  "premises": "For all large v, n counts unordered edges and the threshold is ceil(v/2). Increasing m-bit tests have a binary Boolean verifier of near-linear size including witness length. One joint cube, one positive edge per flag, and one shared verifier. The size bound assumes eventual positive size above 2^floor(m/c) for fixed degree-three bipartite matching hosts on floor(m/3) vertices per shore with three left slots. Exact arbitrary DAGs charge binary AND/OR and every unary NOT with free constants, wires and fan-out.",
+  "gap": "The sparse matching hardness inequality is an external premise. Lean checks local agreement, the selector equivalence, finite packing arithmetic and the uniform size inequality from its hypotheses. The graph interpretation, asymptotics and cone count are hand arguments. No verdict on other claims or revisions.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T10:46:42Z",
+      "test": "Test whether the apparent need to replicate the whole verifier per group loses a polylogarithmic factor. Independently use two options per input per group and one selector guarding exactly the positive option, with a single shared verifier table on a guessed subinput z at most x. Try mixing groups, incompatible witness choices, negated occurrences, ignored inputs and constant functions. Count minimal supports in tiny instances and price every edge and vertex at m=1 and at the largest m. Separately challenge the size law at q=0, the floor switch, and arbitrarily many NOTs by combining disjoint-OR extraction with essential-edge counting.",
+      "exposure": "I reviewed lb-check and lb-check-native in this run. I saw the prior short-block ceiling, native matching panels, the Artsemyeu and Sheshadri bounds and Cruz extraction, and developed the slot-group and single-selector construction and Lean OR elimination for the previous review. I know the compatibility-graph method for verifier certificates. I have not read the new parent argument for this large-block claim."
+    },
+    "pin": {
+      "at": "2026-12-26T10:47:01Z",
+      "revision": "b9299179d5636a5f938fc013517374bfea4be87d",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native/Budget.lean": "88d9b49740427d12251f1f303d3e8c66caa0511c8d3754d0f473c0fc9531a621",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native/Midpoint.lean": "6e3b4bb64b49464d2c2d6f5dd23b6b5d4d0f6d524042b395e8fbcde21c728527",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native/arrays.py": "576c9755acca3472e1e34e2870810d802285faf6ad3a6ae84a4b8a21c50aa78f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native/fixtures.py": "b328b821776cbcf516a66ee1b28b6dba57b53a9a989cbc370630edb10db091ae",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native/panels.md": "6814e5dbf7dcdc3f6815c4f93e1fae690ae93709483e021eed1f47dc9764a7c8",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native/shared.md": "db54e23aaa68c6db23c8e203e06818934c654f679ec7f6150667ab723bbed97f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native/verification.md": "1d3b89764a278393301602ad1afb8666d773ffc65ebfa6ade115a0cc38b8f445",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-native.json": "87f5d3a5700467cb20b8a93cf34a35fc8345ee22c39abe16e024775b84096596"
+      }
+    }
+  }
+}
