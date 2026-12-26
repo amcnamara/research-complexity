@@ -1,0 +1,49 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-check-adjacent",
+  "question": "Consider nonuniform Boolean circuits with arbitrary depth and fan-out, computing one total increasing bit exactly on every input. Count each binary AND, binary OR and unary NOT gate once, including input complements. Inputs, constants and wires are free. Write $S_i(f)$ for minimum total size with at most $i$ NOTs under unrestricted redesign on the same input coordinates.\n\nFor nonnegative integers $k,d$, if a size $s$ circuit for $f$ on $n$ raw bits uses exactly $k+d$ NOTs, is there a single total increasing bit $H$ on $n+k$ independent bits such that $S_d(H)\\le s+3k$ and $S_{k+j}(f)\\le s-d+S_j(H)$ for every integer $j\\ge 0$?\n\nOver all lengths and all total increasing bits, let $W(s)$ maximize $S_0$ subject to $S_1\\le s$ and let $A(s)$ maximize $S_{q-1}$ subject to $S_q\\le s$, also ranging over all integers $q\\ge 1$. Are these maxima finite with $W(s)\\le A(s)\\le s+W(4s)$ for every nonnegative integer $s$?\n\nIs a fixed polynomial bound on $S_0$ for all sufficiently large lengths $n$ with $S_1\\le n$ equivalent to the following uniform assertion? For each fixed $a\\ge 1$ there exist $b$ and $n_0$ such that for all $n\\ge n_0$, all $q\\ge 1$ and every such bit, $S_q\\le n^a$ implies $S_{q-1}\\le n^b$. If one family has $S_{q(n)}\\le n^a$ eventually for a fixed $a$ and $S_{q(n)-1}$ exceeds each fixed power of $n$ infinitely often, must there be a family with $S_1\\le n$ eventually and $S_0$ exceeding each fixed power infinitely often? Does the implication also hold with both lower bounds eventual for each fixed power?",
+  "family": "CHECK",
+  "test": "After freezing, check the finite statements and the two family quantifiers separately against the specified revision. Record the scope of formal verification, any exposure and the first failing premise, if any. Protect this review through a decisive handback. Structural comparisons only.",
+  "verifies": "sn-first-crossing",
+  "summary": "For total increasing bits, polynomial removal of the last NOT on linear sources is equivalent to uniform polynomial removal of one NOT at any budget",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "adjacent NOT budgets",
+    "monotone circuit size"
+  ],
+  "significance": "The finite maxima satisfy $W(s)\\le A(s)\\le s+W(4s)$. A polynomial source with superpolynomial adjacent cost yields one family with $S_1\\le n$ eventually. For each power the positive cost exceeds it infinitely often, or eventually if the original lower bound was eventual.",
+  "prior": "Fathi v1 Lemma 7 fixes a full transcript. The earlier repair identity supplies a test on fixed data. Cslib transfer allows falls. Kardeş v1 Theorem 5.2 treats fixed savings. Prior exposure to shared wires and overlapping sprint derivations is disclosed. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-adjacent/review.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-adjacent/independent.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-adjacent/Receiver.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-adjacent/Padding.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-adjacent/Rules.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-adjacent/adverse.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-adjacent/empty.py"
+  ],
+  "published": "2026-12-26T17:18:18Z",
+  "obligation": "saving",
+  "premises": "One total increasing bit on the full cube, exact nonuniform redesign, free constants, inputs, wires and fan-out, unlimited depth. Count binary AND, binary OR and unary NOT once per gate, including input complements. From size $s$ with exactly $k+d$ NOTs, one increasing $H$ on $n+k$ bits satisfies $S_d(H)\\le s+3k$ and $S_{k+j}(f)\\le s-d+S_j(H)$ for every $j\\ge0$.",
+  "gap": "The linear-source last-NOT price is open. The comparison alone gives no growing saving at a fixed degree. Verdict limited to the assigned comparison at the pin. Only check.py changed in the later parent, and both versions passed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T16:49:24Z",
+      "test": "Try to break total monotonicity by cutting dependent NOTs, including a complement of a complement with reconvergent uses. Enumerate comparable words with inconsistent prefix bits, especially simultaneous false/false and true/true guard-output pairs, and an arbitrary nonmonotone remaining computation. Test forcing conflicts high and omissions low in a word-independent priority, count every retained gate once, and reconnect an arbitrary redesigned H for all j. Stress unused variables, slack q, zero budgets, and a sparse hard sequence. For eventual hardness require an argument covering every padded length rather than only a polynomial subsequence.",
+      "exposure": "Same session as sn-check-pairs. Then I saw the sprint question about adjacent budgets, its repeated squaring calibration, program records, a synopsis of earlier fixed-loss results, the Cslib transfer overview and Kardeş comparison. I read the historical shared-wire transfer including its formal earlier NOT inputs, history factors and proof language, and the pair identification proof. Those suggest cutting the prefix and testing consistency. I have not read the proof or results of this new assignment. This is an exposed-to-background review."
+    },
+    "pin": {
+      "at": "2026-12-26T16:59:09Z",
+      "revision": "8041018bf9978daf56a5c09e6609292cd6e0aa8e",
+      "files": {
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-first-crossing/Lift.lean": "c5bcc47322242f8d3639ef00f96957cefaf1226e66cf51d016aba21bb0bbac1c",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-first-crossing/check.py": "ad81d397c5ac3fc3940718f874ec38901729bbb5364863ce757361c3659196a7",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-first-crossing/formal.md": "2462224bbf8b3522bb0d6ba37fff2f8dfc33ffd35930f5822d2d40c380df14ab",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-first-crossing/reduction.md": "96c185f9584f62d96c8da6dcba3752b288ba9cfe32473d388dc05de97365ae30"
+      }
+    }
+  }
+}

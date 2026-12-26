@@ -16,8 +16,8 @@
   "cutoff": "2026-12-26T22:13:46Z",
   "review": "2026-12-27T00:13:46Z",
   "status": "accepting",
-  "as_of": "2026-12-26T17:12:29Z",
-  "catalog_revision": 14,
+  "as_of": "2026-12-26T17:18:18Z",
+  "catalog_revision": 15,
   "tickets": [
     {
       "id": "sn-pairs",
@@ -61,8 +61,8 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T16:16:27Z",
-      "expires_at": "2026-12-26T18:10:43Z",
-      "checkpoint_at": "2026-12-26T17:10:43Z"
+      "expires_at": "2026-12-26T18:14:09Z",
+      "checkpoint_at": "2026-12-26T17:14:09Z"
     },
     {
       "id": "sn-first-crossing",
@@ -114,10 +114,10 @@
       "family": "CHECK",
       "test": "After freezing, check the finite statements and the two family quantifiers separately against the specified revision. Record the scope of formal verification, any exposure and the first failing premise, if any. Protect this review through a decisive handback. Structural comparisons only.",
       "verifies": "sn-first-crossing",
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-26T16:49:03Z",
-      "expires_at": "2026-12-26T18:10:11Z",
+      "expires_at": null,
       "description": "Is polynomial removal of the last NOT for increasing bits with linear-size sources equivalent to uniform polynomial removal of one NOT at every budget?",
       "checkpoint_at": "2026-12-26T17:10:11Z"
     },
@@ -130,9 +130,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T17:04:01Z",
-      "expires_at": "2026-12-26T18:04:01Z",
+      "expires_at": "2026-12-26T18:15:31Z",
       "description": "Does a polynomial bound for removing a NOT on raw majority imply one for every increasing output with a single NOT?",
-      "checkpoint_at": "2026-12-26T17:04:01Z"
+      "checkpoint_at": "2026-12-26T17:15:31Z"
     },
     {
       "id": "sn-guard-prior",
@@ -143,9 +143,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T17:04:16Z",
-      "expires_at": "2026-12-26T18:10:44Z",
+      "expires_at": "2026-12-26T18:15:45Z",
       "description": "Which published one-NOT reductions still work when the only complemented signal must be raw majority?",
-      "checkpoint_at": "2026-12-26T17:10:44Z"
+      "checkpoint_at": "2026-12-26T17:15:45Z"
     },
     {
       "id": "sn-sound",
@@ -156,9 +156,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T17:05:14Z",
-      "expires_at": "2026-12-26T18:05:25Z",
+      "expires_at": "2026-12-26T18:14:52Z",
       "description": "Do polynomial rectangle covers for arbitrary sound proof languages suffice for polynomial removal of the last NOT?",
-      "checkpoint_at": "2026-12-26T17:05:25Z"
+      "checkpoint_at": "2026-12-26T17:14:52Z"
     },
     {
       "id": "sn-four-corners",
@@ -169,9 +169,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T17:10:30Z",
-      "expires_at": "2026-12-26T18:10:41Z",
+      "expires_at": "2026-12-26T18:15:02Z",
       "description": "Can one NOT compute the OR of all four pairings of two input blocks much more cheaply than a positive circuit computes one pairing?",
-      "checkpoint_at": "2026-12-26T17:10:41Z"
+      "checkpoint_at": "2026-12-26T17:15:02Z"
     },
     {
       "id": "sn-strict-success",
@@ -185,6 +185,19 @@
       "expires_at": "2026-12-26T18:11:28Z",
       "description": "Does beating two-thirds pointwise success by inverse polynomial slack at one NOT imply polynomial exact removal of the last NOT?",
       "checkpoint_at": "2026-12-26T17:11:28Z"
+    },
+    {
+      "id": "sn-exterior",
+      "question": "Use the sn-pairs exact model of one total increasing output, $B$ binary AND or OR gates including all guard work, at most one NOT, arbitrary sharing, free constants and wires. Use the default high-cofactor language and consistent prime choices of width $w$ with at most one failed prime product query in the entire producer. Assume any one raw pair can be identified at once and that the resulting answer admits some one-NOT redesign with binary size and all-one rectangle covers per new default matrix polynomial in $B+w+1$. Does this universal hypothesis imply polynomial positive size on every such source, even when a representative of the failed prime has an AND above the hole? Do not assume stability for two misses.",
+      "family": "REDESIGN",
+      "test": "Reuse. The sn-pairs two-mode construction can transmit the only bad prime twice. Test both a genuine nonempty exterior that cannot be folded away and a redundant sibling. Seek a different lift, a way of factoring out the context or a way of repairing the second query. Give the cost for the full circuit under arbitrary replacement guards. A barrier needs to exclude a class of transformations beyond the inherited choice count. Compare the independent historical proof in sn-check-pairs and cr-one-product. Protect through 20:13:46 UTC or decisive handback. Structural work only, no solver development or cryptanalysis.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-26T17:15:25Z",
+      "expires_at": "2026-12-26T18:15:34Z",
+      "description": "Does stability under one input identification imply polynomial removal with one missed proof query even when its context contains another proof?",
+      "checkpoint_at": "2026-12-26T17:15:34Z"
     }
   ]
 }
