@@ -1,0 +1,45 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-copy-cuts",
+  "question": "Does the simultaneous section and cut obstruction by itself rule out a joint linear-size positive preprocessing DAG, or is some such map able to pass that test on every admissible realization?",
+  "family": "COPY",
+  "test": "Copies obligation. Use (13) of joint.md and the actual sparse realizations of sparse.md at 44e834631a6db0b9972c8d9d8379246fb70bc499 with the same logical graphs, sites, controls and physical slots. Test a universal small cut plus cheap remaining sections on ONE realization for each linear DAG. Rival is a map satisfying this tradeoff for all realizations and all cuts, even without the physical matching identity. A joint cheap-cut theorem rules out linear preprocessing for the full identity. A counterexample to the cut method must work against the independent cut bits and compare to the combined mask and routing control. Separate that escape from any full identity. No additional isolated numerical section counts. Structural nonuniform circuit size only, no cryptanalysis or solver development. Protect until 19:40 UTC or decisive return, checkpoint within 20 min.",
+  "verifies": null,
+  "summary": "Disprove a universal cheap cut for linear positive maps on every sparse realization",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-copy-linear",
+    "uses=lower-dec26/lb-copy-rate",
+    "uses=lower-dec26/lb-copy-repeated",
+    "uses=lower-dec26/lb-copy-matching",
+    "uses=lower-dec26/lb-check-ranks"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "matching projections",
+    "cut certificates",
+    "conditional functions"
+  ],
+  "significance": "One linear map forces liminf (r+e_B)/m≥1 on all realizations and arbitrary cuts. Freezing cuts by satisfying pairs and avoiding sparse endpoint conflicts excludes additional shared clauses. Linear positive maps also pass these stronger tests, with explicit failures of the full identity.",
+  "prior": "The parent combined OR masks and routing admit a favorable realization and cheap cut. New probes read controls outside one joint certificate. Compare Cooper, Ellis and Kahng (2002) on sphere bounds and Radhakrishnan and Ta-Shma (2000), Appendix C, on dispersers. The joint cut applications and examples are candidates. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-cuts/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-cuts/probes.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-cuts/pairs.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-cuts/cells.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-cuts/avoid.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-cuts/guards.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-cuts/comparison.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-cuts/verification.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-cuts/Probes.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-cuts/Cells.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-cuts/checks.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-cuts/guards.py"
+  ],
+  "published": "2026-12-26T16:41:01Z",
+  "obligation": "copies",
+  "premises": "Fixed three-slot matching sequence, b=floor(log₂ h), t=floor(δh/b), fixed 0<δ<1. One joint binary positive map to 3h slots with wires, constants and fan-out free, arbitrary depth and sharing. The examples have O(h) gates. For every sparse path realization and every cut of any positive redesign, count common site sections at all independent cut settings and certify actual cut values jointly. Sharper necessary tests for the full identity use the parent rank lemma, sparse walks and wire distance.",
+  "gap": "Every example fails the exact identity on the full simultaneous cube. A size-only cheap cut is false for the stated test. The stronger controls still use ordinary flags from only o(t) copies. Test whether retaining any chosen positive fraction of copies can force a cheap cut for an actual solution despite distributed control dependence. Independent review of the new claims remains open. No K3 or native HC budget change."
+}
