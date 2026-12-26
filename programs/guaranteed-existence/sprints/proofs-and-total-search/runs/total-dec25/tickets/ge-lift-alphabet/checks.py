@@ -74,6 +74,27 @@ def dense():
     return paths, sums
 
 
+def mod_two():
+    """Evaluate the characteristic-two coefficient list on every local word."""
+    count = 0
+    for d in range(1, 7):
+        for word in words(2 * d):
+            count += 1
+            x, s = word[:d], word[d:]
+            bad = prefix_errors(x, s)
+            total = 1 - s[-1]
+            if total:
+                assert (d, 0) in bad
+            for i, bit in enumerate(x):
+                prev = s[i - 1] if i else 0
+                value = s[i] - prev - bit
+                if value:
+                    assert any(pos == i for pos, _ in bad)
+                total += value % 2
+            assert (total + sum(x)) % 2 == 1
+    return count
+
+
 def supports():
     # First a of c incident pigeons are anchored at the hole in question.
     total = good = breaks_without_routing = max_width = 0
@@ -201,6 +222,7 @@ def binary():
 
 if __name__ == "__main__":
     print("Collision paths and injection sums", dense())
+    print("Mod-two local identities", mod_two())
     print("Local words, legal cases, failures without masks, max support", supports())
     print("Ternary parity witness cells", parity_weights())
     print("Binary difference evaluations", binary())
