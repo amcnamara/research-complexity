@@ -1,0 +1,60 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-enabled",
+  "question": "For integers $u\\ge2$, $j\\ge1$, $L=\\lceil\\sqrt j\\rceil$ and $v\\ge80Lu$, write $\\mathrm{HC}_a$ for existence of a clique of size $\\lceil a/2\\rceil$ on $a$ labelled vertices. Given $j$ arbitrary independent graph inputs $x_0,\\ldots,x_{j-1}$ of order $u$, is there a fixed sequence of positive projections to graphs $G_i$ of order $v$, $0\\le i<j$, in which each input edge appears exactly once at a fixed position, all other edges are constants at each stage, successive stages add exactly one constant edge and for a fixed integer $C$ both $\\lvert G_i\\rvert=C+\\sum_p\\lvert x_p\\rvert+i$ and $\\mathrm{HC}_v(G_i)=\\bigvee_{p=0}^i\\mathrm{HC}_u(x_p)$ hold for all inputs? Can the nonisolated part be confined to a core of $z$ vertices partitioned into $b$ independent parts, $2\\le b\\le z\\le40Lu$, joined to a clique of size $\\lceil v/2\\rceil-b$, with all remaining vertices isolated? Wires, fan-out and constants are free, no extra gates and zero error. Structural nonuniform size only. No cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Independent scope is the simultaneous placement, constants and host inequality for all parameters. Record prior exposure. Bounded review by 19:42:18 UTC or decisive verdict.",
+  "verifies": "sim-band-interior",
+  "summary": "Confirmed for $v\\ge80u\\lceil\\sqrt j\\rceil$. One zero-gate placement realizes every prefix OR of the $j$ HALF-CLIQUE inputs, using each data edge once and adding one constant edge per step.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "clique placement",
+    "positive projections",
+    "edge counting"
+  ],
+  "significance": "Even complete disabled graphs cannot supply missing edges to an enabled graph. The selected row and column bind every required pair to one copy. The exact membership count costs linearly many parts.",
+  "prior": "Sheshadri v2 Lemma 18 assumes small tests with polynomial circuit size. Thompson Lemma 6 uses two selectors but permits repeated data labels. The endpoint membership parts give a single use of every native edge without a circuit hypothesis. See the freeze for prior exposure. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-enabled/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-enabled/Cells.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-enabled/Counter.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-enabled/check-lean.sh",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-enabled/labels.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-enabled/selector_edges.py"
+  ],
+  "published": "2026-12-26T17:38:30Z",
+  "obligation": "partition",
+  "premises": "Fix integers $u\\ge2$, $j\\ge1$, $L=\\lceil\\sqrt j\\rceil$ and $v\\ge80Lu$. Arbitrary independent labelled graph inputs. The clique threshold at order $a$ is $\\lceil a/2\\rceil$. One sequence wires each input edge once at a fixed position. The core uses $2\\le b\\le z\\le40Lu$ parts and vertices with a joined clique of size $\\lceil v/2\\rceil-b$ and remaining vertices isolated. All other positions are stage constants. Wires, fan-out and constants are free. Zero gates and zero error.",
+  "gap": "The simultaneous placement is verified. No rank transfer, subsequent padding argument or later extension is assessed. Lean checks slot coverage, selection, counter semantics and edge accounting. The concrete instantiation and disjointness of the complete undirected placement are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T17:08:58Z",
+      "test": "Try a false positive from a mixture of copies sharing row or column indices. Keep every enabled graph just short of a half clique with different missing edges, fill every disabled graph, and try to complete a transversal using data from other cells, unused cells of a nonsquare grid or repeated roles of one vertex. Also require a yes exactly at the step a unique minimal clique becomes enabled, including a diagonal position. Audit globally distinct fixed edge positions even for unused data, invalid slots, empty and complete inputs, neutral padding, parity and the smallest orders, a single graph, perfect squares and just above squares, the exact constant increment and both vertex budgets.",
+      "exposure": "Substantial related exposure through sim-check-widths. I previously checked graph placements, padding, single occurrences and majority/HC transfers, and saw Kardeş and Cslib Frontier material on packing and compatibility. Earlier reading or searches may have shown related statements or hints. I have not deliberately verified this exact staged projection with one added edge per step. On this ticket only the permitted startup material and statement preceded the freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T17:09:19Z",
+      "revision": "b4568f3ae41cb877f97d1876fcbdb9859b3e0bb2",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/Cycle.lean": "ecef4ecf0b6a11527950b72f1dc811d62d5f58d76a503db099403e6355a75f21",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/Drift.lean": "988791982938034318eab8c2b354a89a5ce708cf2fd065ccd9b31d4d2923006d",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/Order.lean": "eda1fa85f9155f283f35d1db8dceda3630ddf6223f9f552e1b51cbcbcd32e56f",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/Placement.lean": "d3f2657987ee47b58e9d65dee957006e18a0ca8515914e4a9c5dfb244f9c11b8",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/Transfer.lean": "6c0c940800e271ba23891fd66878c6a71d81c0f460cf618ef7d5411ebbf28e2f",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/cycle.md": "422ab62b3644049e00c893628dcf047f1c4f4757c33fb8b8a98c789bebe081f4",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/cycle.py": "aaf43c7ecd49fefed0fbf71e1fd98a25d49af63f16f2431870a2fe937140383c",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/drift.md": "9d6f9a898ae39053ec1780f1cf4fed18a2406dfb29304e5fc257e801b17d491c",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/drift.py": "6de9ef7e71a429f59da94486b91672a77636522aa463ba9aff6a7cb70b438ea9",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/order.md": "07a95eec5c2943e41092e535f32ceae27aa7da2ba65609911b7f34f93757b892",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/order.py": "6037655f560b823d21197e6768ee5f36bc5c80a01128fa421a9bff14edc80cdb",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/placement.md": "ec370f80b91f1ecc4e093a2f108c4e5ebaae4facd7a28879dcbe44761d8934c4",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/placement.py": "d88aabe8df31543b5b37626062dd16c58206e7b6be255d94090492de21de0c1e",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/transfer.md": "e1c2d9ee95ce18d6af752ebcbb5f1d1ba135f43f814241408e288b35888c91c5",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-interior/transfer.py": "eadc4db0b9b4177b53f168b0d175800b6ddfa7c70e8abd1eeb4fcc529d8afa77"
+      }
+    }
+  }
+}
