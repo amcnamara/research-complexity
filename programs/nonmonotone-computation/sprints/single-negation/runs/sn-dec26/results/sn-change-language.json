@@ -1,0 +1,38 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-change-language",
+  "question": "For a total increasing bit $f=H(x,\\neg G(x))$ with positive $H,G$, set $A=H(x,0)$ and $B=H(x,1)$. Use one shared NOT and count all physical gates in the source size $s$. Fix a positive binary producer of size $b$ computing $B$ exactly. Use the proof and one-hole conventions of sn-sandwich. For a support language $K$ let $J_K$ denote existence of an enabled accepted proof. Suppose $A\\lor J_K=f$ everywhere and the sum of the one-hole rectangle cover counts is $R$. If the accepting language can be changed arbitrarily on this SAME producer, does some sound covering $K^\\ast$ admit a positive circuit $J\\le J_{K^\\ast}$ with $A\\lor J=f$ of size polynomial in $s+b+R+1$? First allow arbitrary new cover counts, then say what survives if the new counts must be polynomial as well. Charge binary AND, OR and unary NOT once, free wires, constants and sharing. No restrictions on depth, uniformity or redesign of $J$.",
+  "family": "TRANSFER",
+  "test": "Reuse. Change the premise defeated at ced355db59f0d970b2753fd2e0915f477cdeb8a8. Test the maximal sound language and the cheap alternative of controls.md. A negative example must survive every choice of accepted supports. Keep the producer fixed and distinguish optimizing it too. A positive bound should expose where the existence of the original small covers enters. Structural only. No cryptanalysis or solver development. Protect until decisive handback or cutoff.",
+  "verifies": null,
+  "summary": "For some linear-size sources with linear rectangle count, every sound covering language on every minimum producer forces superpolynomial positive replacement size, even with unrestricted new covers.",
+  "outcome": "refuted",
+  "links": [
+    "extends=sn-dec26/sn-sandwich",
+    "uses=rep-dec25/cr-common-wire"
+  ],
+  "subjects": [
+    "proof-context rectangles",
+    "one-NOT removal"
+  ],
+  "significance": "A producer with the minimum number of gates can force size $n^{\\Omega(n^{1/10})}$ under every sound acceptance rule even with a linear positive decision. A single extra AND reusing the output twice restores linear cost on the same family.",
+  "prior": "Extends sn-sandwich beyond the supplied language. Compare cr-common-wire on shared contexts, Carme et al. Theorem 2 on prime residuals and Cavalar et al. v1 Section 2 on centered moments. Here repeated field points and exact repeated labels have different costs. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-change-language/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-change-language/construction.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-change-language/covers.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-change-language/separator.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-change-language/moment.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-change-language/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-change-language/Forced.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-change-language/Overlap.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-change-language/producer.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-change-language/moments.py"
+  ],
+  "published": "2026-12-26T23:52:46Z",
+  "obligation": "reuse",
+  "premises": "One exact increasing bit with one shared NOT, a fixed positive producer for $B=H(x,1)$ and a sound covering language of linear total one-hole rectangle count. Charge every physical binary gate and unary NOT once. Allow arbitrary support acceptance and positive redesign with $J\\le J_{K^\\ast}$ and $A\\lor J=f$.",
+  "gap": "The constraint $J\\le J_{K^\\ast}$ forces rejection even on some true inputs. Adding one producer gate allows $J=f$ with linear covers here. General joint redesign with polynomial support-language covers and unrestricted one-NOT removal remain open. The lower bound awaits independent review."
+}
