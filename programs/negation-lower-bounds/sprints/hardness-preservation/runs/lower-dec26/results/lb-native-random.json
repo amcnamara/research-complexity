@@ -1,0 +1,42 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-native-random",
+  "question": "Use the native HALF-CLIQUE witness and actual coupled resets of lb-native-selection at 685857b2dca21f2aaccef4bd97edf01340266f74. For fixed $p\\gt4$, $V=2048m^p$, $N=\\binom V2$, $R=\\log_2 N$, $q=m^{p-4}$ and fixed $A\\ge1$, keep a deterministic increasing integer rank $s$ with positive agreement tests of size at most $N^A$ per allowed matching projection and level. On each designated set $\\mathcal C_{v_i}$ separately, permit a distribution of adaptive trees reading the constant old orbit vector and the induced graph on at most $\\lfloor V/16384000\\rfloor$ queried names per draw, outputting $s(x)$ with probability at least $2/3$ for every promised $x$. Must the directed mean loss on actual resets still exceed $(1-\\eta)q$ for each fixed $0\\lt\\eta\\lt1$ when all these sets admit such trees? Keep extrapolation to common ranks with $O(N/R)$ levels and polynomial positive cuts separate.",
+  "family": "NATIVE",
+  "test": "First test whether the promise allows random inspection to distinguish the two sorts of graphs used in the deterministic comparison. Keep the graph independent of the coins in any worst-case argument. A supervisor strengthening of the deterministic argument uses every pair of good indices $j-i\\ge f'$ by appending $j-i-f'$ spare edges after raising the flags, giving at most $f'$ good positions per equal answer. Focus on the new error model, including a sharp failure of the transfer or a uniform restricted result if the full decision remains open. Preserve the graph law and price. Use structural nonuniform circuit size only, no cryptanalysis or solver development. Checkpoint on claim and within 20 minutes, protect through a decisive return or cutoff handback under the existing clock.",
+  "verifies": null,
+  "summary": "With the split witness, sampling $625$ pairs gives a rank of loss $-1$ on every reset at the old agreement price with unpriced cuts.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-native-selection",
+    "uses=lower-dec26/lb-native-reuse",
+    "uses=lower-dec26/lb-native-middle",
+    "uses=lower-dec26/lb-check-matching"
+  ],
+  "subjects": [
+    "native",
+    "global"
+  ],
+  "significance": "Randomized reading defeats the deterministic obstruction on these promises. For polynomial span and $1250\\le t=o(V/R)$ names, bounded per-name query probability $O(t/V)$ forces support $\\Omega((V/t)^2)$ on a constant fraction of the designated sets for low loss. This order is attainable.",
+  "prior": "Extends the pinned selection and common rank arguments. Uses the supervisor comparison across gaps and the reviewed sparse matching premise for the restricted lower bound. Compare Canetti, Even and Goldreich, Theorems 2 and 3, for general sampling. Graph-specific priority and independent verification remain open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-random/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-random/counterexample.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-random/price.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-random/local.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-random/capacity.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-random/support.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-random/incidence.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-random/verification.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-random/Random.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-random/Incidence.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-random/checks.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native-random/sparse.py"
+  ],
+  "published": "2026-12-26T23:48:14Z",
+  "obligation": "native",
+  "premises": "Use the pinned split HALF-CLIQUE witness and unchanged actual reset laws, fixed integer $p>4$ and sufficiently large $m$. A deterministic increasing score pays separately per matching projection and level. Any cap $N^A$ covering the old designated tests suffices with unpriced cuts, including every sufficiently large fixed degree. Each graph is fixed before the draw and each designated set admits a reader with at least $3/4$ success.",
+  "gap": "The low-loss example with polynomial positive cuts uses $O(N)$ levels. The example with $O(N/R)$ levels uses unpriced cuts. At both restrictions together one can preserve a supplied rank’s actual differences, but obtaining small loss for general logarithmic source gaps remains open. Smaller exact price caps depend on local feasibility."
+}
