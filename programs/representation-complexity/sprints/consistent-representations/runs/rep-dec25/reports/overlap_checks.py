@@ -68,7 +68,25 @@ def check(columns, m, rng):
     return tests
 
 
+def check_profiles():
+    for m in (3, 4):
+        labels = [
+            s for s in range(1 << m)
+            for _ in range(3 ** (m - s.bit_count()))
+        ]
+        half = len(labels) // 2
+        assert 2 * half == 4**m
+        pairs = Counter(tuple(sorted(pair)) for pair in zip(labels[:half], labels[half:]))
+        assert all(x != y for x, y in pairs)
+        recovered = Counter()
+        for (x, y), mass in pairs.items():
+            recovered.update({x: mass, y: mass})
+        assert recovered == Counter(labels)
+        print(m, "blocks,", len(labels), "entries,", len(pairs), "pairs")
+
+
 def main():
+    check_profiles()
     rng = Random(60558)
     cases = clips = 0
     for m in range(1, 4):
