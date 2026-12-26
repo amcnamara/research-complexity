@@ -60,7 +60,7 @@ Use the [three-slot witness](https://github.com/amcnamara/research-complexity/bl
 
 It follows that $`\log_2(s+h+2)+\log_2 V_*=\Omega(h)`$. The latter also holds for input-independent finite mixtures with both caps on every draw and pointwise success at least $2/3$. Use $`O(m+1)`$ independent draws, take the majority and fix them by a bounded-trial tail bound and union over $2^m$ words. The final majority costs linear real size and the extra logarithmic charge is absorbed.
 
-In particular $`\log V_*=o(h)`$ gives exponential size even if some gates have extremely many distinct heavy signals. This condition holds if only $O(h)$ signals per gate individually fit and the maximum number fitting together is $o(h)$, by the binomial sum estimate. A long list of different unit signals can still violate it. This argument leaves the full arbitrary-arity conjecture dependent on another input.
+In particular $`\log V_*=o(h)`$ gives exponential size even if some gates have extremely many distinct heavy signals. This condition holds if only $O(h)$ signals per gate individually fit and the maximum number fitting together is $o(h)$, by the binomial sum estimate. A long list of different unit signals can still violate it. [The subsequent review](https://github.com/amcnamara/research-complexity/blob/ce90c4963949c0cfc1a4a567bc6e05d23b1236ce/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-arity/review.md) confirms equation (18) by a different argument that covers those lists.
 
 ## Verification
 
