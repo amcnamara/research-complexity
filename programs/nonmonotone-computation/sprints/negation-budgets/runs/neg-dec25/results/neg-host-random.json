@@ -1,0 +1,37 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-host-random",
+  "question": "Does the loss at the retained budget for the large-component interface survive pointwise randomized redesign when each draw can reveal its own small set of extra raw edges?",
+  "family": "HOST",
+  "test": "Use --obligation extract. Bounded probe after neg-host-global/excess.md at c96193c83aaca2f8cf249f082a99cd17e613c69f. Hold the large allocation, initial quadratic charge and retained p fixed as there. On every input require success at least two thirds for an input-independent law of DAGs with the same p NOT cap and polynomial size per draw. Allow different projection libraries, preprocessing under the same interface and o(N) raw edges per draw. A bad chain chosen after seeing the draw cannot refute this. Seek one common test distribution and account for how many alternations are spoiled by sampled edges, or an actual randomized escape. Test a control granting all raw edges or independent observations per cut with the total charged. Record where a rank reset is possible. Avoid mere constants or a repeat of the fixed-library proof. No cryptanalysis or solver development. Structural only. Protect through cutoff unless settled or blocked.",
+  "verifies": null,
+  "summary": "Quantify rank resets under random raw access and match the common distribution bound",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-host-global",
+    "uses=neg-dec25/neg-host-overlap",
+    "uses=neg-dec25/neg-host-schedule"
+  ],
+  "subjects": [
+    "extract",
+    "pointwise randomization",
+    "raw edge access"
+  ],
+  "significance": "The deterministic loss vanishes for pointwise laws in the stated interface. One common test distribution still forces Ω_c(L²) raw edges, tight on its support by sampling the falling indicators. The bound charges rank resets by summing over all move orders.",
+  "prior": "Morizumi Theorem 2 and Fathi Theorem 47 charge simultaneous success on fixed ordered inputs. Horvitz and Thompson equation (6) supplies the classical weighting principle. Here raw observations can break order by different amounts on each draw. Independent edge sampling compensates a positive whole-block correction. Priority unresolved.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-random/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-random/order.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-random/Order.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-random/order.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-random/sample.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-random/Sample.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-random/sample.py"
+  ],
+  "published": "2026-12-26T10:40:36Z",
+  "obligation": "extract",
+  "premises": "Same large subcubic EVEN allocation for every large N, fixed c≥1, L=floor(log₂ N), initial exact quadratic source at q=L−c NOTs and p=q−floor(log₂ L) retained. All N edges essential. In the parent interface with free functions of total weight, a law independent of the input uses one shared list of O_c(N^(8/9)L^(2/3)) raw edges per draw, polynomial gates and at most p NOTs per draw. It succeeds at every input with probability ≥3/4. Uniformly logarithmic ranks and radii in polynomial libraries give the separate common-distribution lower bound.",
+  "gap": "The coarse upper weight flags are among the explicitly free observations. Generating them simultaneously from raw edges has its own NOT charge, which is not absorbed into the retained budget here. The all-input raw access upper and lower bounds differ. Unrestricted redesign and positive-only weight data remain open."
+}
