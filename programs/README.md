@@ -1,6 +1,6 @@
 # How the research programs connect
 
-Three programs study what happens when a short description has to do more work. A probability model must give consistent answers, a circuit must share intermediate values, and a proof must justify an answer on every input. The common question is **what happens to cost when one object has to work everywhere?**
+Five programs study what happens when a short description has to do more work. A probability model must give consistent answers, a circuit must share intermediate values, and a proof must justify an answer on every input. The common question is **what happens to cost when one object has to work everywhere?**
 
 [Research graph](https://amcnamara.github.io/research-complexity/#tree) · [Proof paths](https://amcnamara.github.io/research-complexity/#proof-paths) · [Shared archive](https://amcnamara.github.io/research-complexity/#archive) · [Running independent teams](../research/README.md)
 
@@ -17,12 +17,21 @@ flowchart TB
     P -->|Tests against every allowed term| R
     P -->|Interpolation or lifting with explicit cost| C
     C -->|Small circuit as a candidate proof input| P
+    C --> A["4 · Negation-Limited Circuit Lower Bounds<br/>Raise the budget L where circuits stay large"]
+    C --> U["5 · Efficient Monotone Simulation<br/>Lower the budget U sufficient under a small-source assumption"]
+    A --> M{"Same NP family and circuit model?<br/>U ≤ L on lengths excluding every polynomial?"}
+    U --> M
+    M -->|Verified, assuming small ordinary circuits| B
     C --> T{"One output, every length,<br/>feasible at F minus one,<br/>superpolynomial size in NP?"}
     T -->|Only if proved| B["NP outside P/poly"]
     B --> D["P differs from NP"]
 ```
 
 The arrows between programs are **proposed tests**. The last two implications use [Kardeş, Corollary 6.4](https://arxiv.org/pdf/2612.00464v1), where $F=\lceil\log_2(n+1)\rceil$ for $n$ input bits, and the inclusion of P in P/poly. No program has established the premise. A restricted lower bound can be valuable even when the transfer fails.
+
+## Two independent 12-hour sprints
+
+[Hardness preservation](negation-lower-bounds/sprints/hardness-preservation/SPRINT.md) and [conditional simulation](monotone-simulation/sprints/conditional-simulation/SPRINT.md) compare the same monotone NP-complete families. The [opening scoreboard](negation-bounds.md) defines the two budgets, their assumptions and the input lengths on which the implications can meet. Each supervisor records its own evidence and compares published revisions. Neither run needs the other to start first.
 
 ## December 26 mid-sprint priorities
 

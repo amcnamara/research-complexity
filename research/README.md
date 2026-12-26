@@ -4,6 +4,8 @@ A **program** owns a scientific question and its history. A **sprint** is a reus
 
 The [program map](../programs/README.md) describes the scientific relationships. The three opening briefs are [consistent representations](../programs/representation-complexity/sprints/consistent-representations/SPRINT.md), [negation budgets](../programs/nonmonotone-computation/sprints/negation-budgets/SPRINT.md) and [proofs and total search](../programs/guaranteed-existence/sprints/proofs-and-total-search/SPRINT.md). Preflight the checked-in manifests with `python3 -B -m unittest research.test_portfolio`. This creates no runs.
 
+The paired [hardness preservation](../programs/negation-lower-bounds/sprints/hardness-preservation/SPRINT.md) and [conditional simulation](../programs/monotone-simulation/sprints/conditional-simulation/SPRINT.md) briefs use the [same benchmark](../programs/negation-bounds.md). Each has ten hours for admissions and a twelve-hour soft review, measured from its own launch. Assign separate run IDs and distinct rosters even if both start together.
+
 ## How the harness works
 
 One [scheduler](dispatch.py) serves the checkout. It prompts each run’s supervisor at scheduled intervals. The [supervisor](../skills/supervisor/SKILL.md) decides which questions to assign, and each [researcher](../skills/researcher/SKILL.md) claims a ticket on that run’s [board](board.py). The board tracks ownership, lease renewals and handoffs. Only the supervisor can issue new tickets.

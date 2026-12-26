@@ -15,6 +15,8 @@ The same question arises when several parts of a circuit need a shared answer, o
 | [Representation complexity](programs/representation-complexity/README.md) | When can one compact representation answer many questions, generate samples or support learning? |
 | [Nonmonotone computation](programs/nonmonotone-computation/README.md) | How much circuit size can a shared negation save? |
 | [Guaranteed existence](programs/guaranteed-existence/README.md) | How expensive is it to certify a guarantee or find a witness through queries? |
+| [Negation-Limited Circuit Lower Bounds](programs/negation-lower-bounds/README.md) | How many NOT gates can a circuit use before a known size lower bound stops applying? |
+| [Efficient Monotone Simulation](programs/monotone-simulation/README.md) | Assuming small circuits exist, how few NOT gates would suffice for the same problem? |
 
 The [program map](programs/README.md) shows how the teams can test each other’s results and what a circuit lower bound would have to establish to settle P versus NP. The repository contains mathematical arguments, executable experiments and formal proofs in Lean.
 
