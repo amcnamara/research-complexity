@@ -1,0 +1,46 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-global-lift",
+  "question": "Under a polynomial ordinary fixed-template orbit recognition premise, does polynomial positive separation follow for arbitrary pairs of graph orbits at logarithmic edge surplus, with one exponent per fixed surplus constant?",
+  "family": "GLOBAL",
+  "test": "Global obligation. In the no-containment model of lb-global-pair use all vertex relabellings and the ordinary premise in star.md at b15465a734400869584c53d8e7ca4b4048d11c89. One common price degree for ordinary recognition of every fixed template. At d=floor(log₂ N) the lift in lift.md charges all deletion sets and cards.md can still charge too many hard deletions. Decide whether that cost can be removed through sharing across the same lower orbit, or find a general obstruction to the proposed lifting principle. Test that the no instance belongs to one orbit and distinguish ordinary powers from positive prices. A lift just for padding with known surplus or boundedly many hard edges does not decide this. Nonuniform binary circuit size only, no cryptanalysis or solver development. Protect until 19:40 UTC or decisive return, checkpoint within 20 min.",
+  "verifies": null,
+  "summary": "At logarithmic surplus, polynomial covers by bounded-surplus comparisons can require losing nearly the entire surplus after one deletion",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-global-pair",
+    "uses=neg-dec25/neg-band",
+    "uses=neg-dec25/neg-band-protocol"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "orbit separation",
+    "graph isomorphism"
+  ],
+  "significance": "At $d=\\lfloor\\log_2 N\\rfloor$ one pair of maximum degree two forces polynomial comparison covers with remaining surplus $c$ to allow loss $b$ satisfying $b+c\\ge d+1-O(1)$. Deletion alone costs $N^{(1-o(1))d}$ sites for fixed masks on a second pair. Almost all lower graphs admit polynomial separation from all admissible uppers. Under the ordinary premise hard pairs must preserve many possible gains through repeated vertex choices.",
+  "prior": "Compare the signed-call guard and reconstruction arguments in neg-band and neg-band-protocol, lb-global-pair on equal counts, deletions and fixed backgrounds, Kardeş v1 Lemma 5.1, Babai, Erdős and Selkow pp. 628–629, Hall counting, structured decomposition and bijective games. Fixed-pair loss accounting, sampling and the anchored omission test are proposed deductions. Priority and independent review remain open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/incidence.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/Incidence.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/incidence.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/window.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/Window.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/window.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/loss.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/Loss.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/loss.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/blocks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/Blocks.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/blocks.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/pins.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/Pins.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/pins.py"
+  ],
+  "published": "2026-12-26T17:13:18Z",
+  "obligation": "global",
+  "premises": "One fixed graph per side on $n$ vertices, $N=\\binom n2$, all relabellings, no copy of the first contained in the second, edge surplus $0\\le d\\le C\\log_2 N$ with one exponent per fixed $C$. Count each binary AND or OR gate once in a nonuniform DAG with free inputs, wires, constants and fan-out. Arbitrary depth and pair-specific redesign. The ordinary premise allows NOT and a common polynomial exponent for recognition of each fixed template against all alternatives. The fixed-pair obstruction requires (10) with ordered histories and single-deletion loss bounded at fixed earlier replies. The signed-call lower bound separately assumes common positive wiring.",
+  "gap": "The unrestricted implication remains open. A polynomial separator may already control deletion of the whole surplus or bypass the comparisons in (10). The exhibited pairs are easy for direct positive gates. The common collection of anchored states is necessary for hardness under the ordinary premise. No contradiction for arbitrary templates or change to either NOT budget follows."
+}
