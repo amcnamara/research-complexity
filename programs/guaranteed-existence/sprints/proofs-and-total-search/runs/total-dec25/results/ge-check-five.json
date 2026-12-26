@@ -1,0 +1,46 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-check-five",
+  "question": "For each n consider all labeled tournaments, one independent Boolean variable per unordered pair. A permitted column is the indicator of one vertex beating every other vertex or of one specified directed triangle, multiplied by an arbitrary conjunction of further edge literals of either polarity, with no degree restriction. No auxiliary variables. Is it true that for every real epsilon with 0 < epsilon < 1 and all sufficiently large n, every real identity sum_W c_W W = 1 pointwise on all tournaments has sum_W |c_W| at least n^((1−epsilon) log_2 log_2 n)? All finite supports and arbitrary real signs and magnitudes are allowed. Does the same lower bound hold with only triangle columns and pointwise equality required just on tournaments without a vertex beating all others?",
+  "family": "CHECK",
+  "test": "Independently challenge the claimed exponent and quantifiers for unrestricted refinements. Check the published coefficient model, rank interpolation at the boundary, joint observations across different covers, loss under removal of stars and the conditional estimate for arbitrary fixed comparisons. Preserve exposure and the first serious countertest. No solver development or cryptanalysis.",
+  "verifies": "ge-order-growth",
+  "summary": "Confirm the superpolynomial real coefficient lower bound for full and winner-free tournament identities",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "ordering",
+    "nullstellensatz",
+    "total-search"
+  ],
+  "significance": "The superpolynomial absolute coefficient bound answers the lower-bound part of Potechin and Zhang question 2 for this encoding. A separate rank construction and matching estimate recover the full leading exponent on both domains. Reassess the order obligation independently of binary proof size.",
+  "prior": "Potechin and Zhang ICALP 2024 Definitions 5–9 and 30, Theorem 32 and section 4 question 2. Their v1 section 4.2 reports 52 on six labels. The earlier ge-check-two result verifies the smaller recursive upper bound. Fleming et al. arXiv 2602.16810v2 Theorem 4.1 measures degree in a different system. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-five/review.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-five/verify.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-five/Sweep.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-five/Tail.lean"
+  ],
+  "published": "2026-12-26T05:31:17Z",
+  "obligation": "order",
+  "premises": "For every fixed real 0 < epsilon < 1 and all sufficiently large n, one independent bit per unordered pair, arbitrary signed real coefficients and all conjunction refinements without degree cap or extensions. Equality to one on all tournaments with outgoing stars and directed triangles, or on winner-free tournaments with triangles alone. A common signed functional on squarefree products prices the full identity, and the triangle-only extension costs at most n+(n-2)B for triangle mass B.",
+  "gap": "No missing premise found in the two inequalities at the pinned revision. Lean checks rank correction, the common-gap identity and fixed-size sampling under explicit hypotheses. The full induction, joint observation argument, graph reductions and asymptotics are hand proofs. Optimal growth, priority, other parent results and a short binary proof remain outside this check.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T05:13:20Z",
+      "test": "Look for a cheap signed identity by summing indicators of possible top components, starting with a triangle above a transitive tail. Compare the restricted problem with the full one by extending across tournaments with a winner and accounting for the exact absolute mass penalty. For a lower bound try a signed test measure annihilating small supports and challenge its normalization against arbitrary dense and sparse partial orientations including stars, paths and disconnected refinements. Test cancellation and worst columns at small n independently. Derive the asymptotic exponent with base two, tracking every intermediate loss and whether a small-coefficient or bounded-degree assumption entered.",
+      "exposure": "I checked the historical ordering dual, a signed ordering recursion and the unary degree boundary in this run, and then the prefix matching communication separation. I read earlier sprint and program materials, earlier ordering lower and upper arguments, related literature and the ordering section of the communication parent. I have seen shared history and ticket names during those checks. These are genuine prior exposures. I have not reviewed a proof of the present asymptotic real-mass statement or its winner-free version."
+    },
+    "pin": {
+      "at": "2026-12-26T05:13:40Z",
+      "revision": "121e1d8c9e3aa4d51ec03bffa0349758e22ef145",
+      "files": {
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-growth/growth.md": "17fa169ca8d07cab20248d0f859ee422aefc25aaf8a28953e2ef74560d1a9419",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-growth/ranks.md": "eb8e268f555d6fea00f9f038fd88cc1a0382931b0fc69e3b0de8e1a89a053fdf",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-growth/ranks.py": "05937b8df18d58e231360042de9733afd2b6e1daa7847d3d670c2e1246cb25fa"
+      }
+    }
+  }
+}
