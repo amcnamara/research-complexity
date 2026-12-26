@@ -1,0 +1,50 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-copy-signed",
+  "question": "Can the obstruction to recovering one fixed three-slot matching seed from order and range alone survive if the recovery DAG may use its own genuine NOT gates, starting with one and then a growing budget?",
+  "family": "COPY",
+  "test": "Copies obligation. Use the same fixed host sequence and whole input cube as lb-copy-arity at h/log N tending to infinity and span O(log N). Its signed transfer already handles HC as the output. Here the required output is the single designated matching seed on h per shore. Test whether restrictions inside that host preserve simultaneous independent hard components with consistent pins, or find a different argument or a real escape for a signed reader. Distinguish replacing the host by disjoint new instances from a projection of this host. Count all NOTs in the recovery including input negations and all nested gates. Keep the inference conditional on unreviewed premises, and use SYNTH's arity comparison at a natural checkpoint if it applies. Structural nonuniform circuit size only. No cryptanalysis or solver development. Protected through 16:22:17 UTC or decisive return, checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Bound signed recovery of one fixed matching seed using restrictions to smaller copies",
+  "outcome": "conditional",
+  "links": [
+    "extends=lower-dec26/lb-copy-arity",
+    "uses=lower-dec26/lb-check-arity",
+    "uses=lower-dec26/lb-copy-matching",
+    "uses=lower-dec26/lb-check-matching",
+    "uses=lower-dec26/lb-synth-tradeoff",
+    "uses=lower-dec26/lb-copy"
+  ],
+  "subjects": [
+    "bipartite perfect matching",
+    "negation budgets",
+    "multislices",
+    "graph restrictions"
+  ],
+  "significance": "Conditional exponential lower bound at every fixed reader NOT count, including one. At logarithmic span exclude polynomial size when 2^q (q+1)^(17/16) is little-o of h/log N. Rank interval and binary interval upper bounds identify the leading logarithmic reader budget and separate it from supplied range.",
+  "prior": "Cruz TR26-361 Theorem 2, Sheshadri v2 Theorem 17, Fathi Lemma 7 and the earlier project AND transfer treat rank cuts or disjoint copies. The denser neg-host-induced packing changes the host. Kardeş v1 Section 5 gives the band method. Here one precise fixed graph restricts to smaller members of its own sequence. Priority unresolved.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/routing.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/projection.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/seeds.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/signed.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/recovery.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/bands.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/ordered.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/comparison.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/verification.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/Paths.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/Descending.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/Interval.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/incidence.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/segments.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-signed/readers.py"
+  ],
+  "published": "2026-12-26T12:56:12Z",
+  "obligation": "copies",
+  "premises": "Whole 3h-bit cube of the exact fixed CF construction at every large side h. One output, size s including every nested comparison and every actual NOT, at most q inversions even on inputs, arbitrary sharing. Exact or finite pointwise two-thirds mixtures with per-draw caps. Uses the reviewed positive bound (18), the new simultaneous restriction (8) and signed vote (10). SYNTH fbe807bb supplies weighted conversion with low and zero weights charged by subset cardinality.",
+  "gap": "New restriction and signed comparison need independent review, especially same-cell representatives, simultaneous port assignments and rank quantifiers. A logarithmic placement loss leaves the additive NOT window open. No common small implementation of the adverse rank and ambient answer is inferred. No higher ordinary HC or K3 NOT budget."
+}
