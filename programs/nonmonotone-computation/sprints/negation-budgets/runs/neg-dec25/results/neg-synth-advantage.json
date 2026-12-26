@@ -1,0 +1,51 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-synth-advantage",
+  "question": "Which fixed-margin and universal middle-layer decisions are genuinely equivalent to a one-NOT pointwise advantage guarantee over increasing polynomial circuits?",
+  "family": "SYNTH",
+  "test": "Use --obligation saving. At dab3055f048090b2f44b79aaf80ba29b4f49f4b7 the 08:50 strict-tape comparison on two families uses a dyadic majority to pay exact NOTs. Test the inverse implication on arbitrary sources. Compare polynomial-size external laws (including mean size) and internally charged fair inputs at advantage Θ(log N/N) and varying multiples, with exact p=floor(log₂ N)−floor(log₂ floor(log₂ N))−c. Quantify uniformity in source exponent, arbitrary constants, and all-large versus infinitely many lengths. Identify exactly what a one-NOT result would change for HOST’s fixed-margin effort and whether a middle-layer conclusion needs an extra premise. Separate score-width facts already available from any new implication. Check closest primary statements. No duplicate independent review. Structural only. No cryptanalysis or solver development. Protect to 10:10:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Calibrate one-NOT advantage at fixed margins, identify the additional guard test for middle layers and separate conditional fair tape costs.",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-synth-margin",
+    "uses=neg-dec25/neg-check-margins",
+    "uses=neg-dec25/neg-host-overlap",
+    "uses=neg-dec25/neg-host-global",
+    "uses=neg-dec25/neg-share-dyadic",
+    "uses=neg-dec25/neg-check"
+  ],
+  "subjects": [
+    "one-NOT pointwise advantage",
+    "logarithmic middle layers",
+    "guard decision trees",
+    "fair input complexity"
+  ],
+  "significance": "Calibrate exact margins by one shared NOT and distinguish the additional middle-layer premise. The supervisor used the routing argument for signed mean guards at 59194def3. The conditional family separates strict success from logarithmic advantage under a fixed residual query cap.",
+  "prior": "Fathi v1 Lemma 7, Theorem 9, Proposition 11 and Theorem 47. Kardeş v1 Theorem 5.2 and Sections 5–6. Morizumi Theorem 2 and Sheshadri v2 Theorem 17. Uses SHARE list arithmetic, supervisor internal switch and sliding votes. Priority open. CHECK 93178236d confirmed the four universal equivalences and supporting calibration only.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/calibration.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/universal.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/schedules.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/middle.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/routing.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/selector.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/entropy.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/tapes.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/host.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/Grid.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/Coverage.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/Votes.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/advantage.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/middle.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/routing.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-synth-advantage/windows.py"
+  ],
+  "published": "2026-12-26T10:36:30Z",
+  "obligation": "saving",
+  "premises": "One nonuniform total increasing bit, charged binary AND and OR and unary NOT. One NOT per external draw at polynomial mean size or one in the whole fair-input DAG. Exact K=2^p uses p=L-floor(log2 L)-c, L=floor(log2 N). At one universal coefficient on the essential N^a, L-k class with a>1, k fixed, private copies at power-related lengths give all fixed margins per degree. Conditional tape bounds assume exponential monotone seeds at every large length, using EVEN specifically on the HOST allocations.",
+  "gap": "The universal advantage guarantee is open. Middle agreement uses extra guard control and the counterexample concerns one supplied law. On the large EVEN allocation a global law at (K+1)/K^2 or an exact retained rank is missing. The bounded residual depth comparison needs a common weighted score on one additional seed with positive interval agreement."
+}
