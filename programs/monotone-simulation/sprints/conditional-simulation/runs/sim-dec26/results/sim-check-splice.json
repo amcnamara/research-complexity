@@ -1,0 +1,56 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-splice",
+  "question": "Exact nonuniform DAGs have arbitrary depth, binary AND and OR, unary NOT charged even on inputs, free constants, wires and fan-out. Each gate costs one. Positive means zero NOTs. Given a circuit of total size S with q NOTs, let f be its bit and h the integer read on the q NOT inputs in topological order, most significant first. Independently supplied positive wires of joint price T give [r≥i] and bits P_i,Q_i for 0≤i<K, with K≥1 and 0≤r<K integer. Only the pair at i=r is required to be correct. Let F=Maj(P_r,Q_r,f), d=ceil(log₂(K+2^q−1)). One positive circuit for [2(r+h)+F≥2ℓ+1−e] costs at most S+40(K+d) beyond T for all d-bit inputs encoding 2^d−1−ℓ and bits e. F has size ≤T+(d+1)(S+40(K+d))+d with d NOTs whose inputs spell r+h. Further let F_n be Kardeş K3 Theorem 3.2, ε=1, fixed admissible seeds and ignored bits, assuming ordinary size ≤n^A for fixed A at every sufficiently large length. L=log₂ n, w=floor(sqrt(n/8)), Q=binom(w,2), m the least prime at least L²(log₂ L)³, j=floor(log₂(Q/m)), B=2(2^j−1), D=floor(L/log₂ m). At every sufficiently large matched length given a size S circuit for HALF-CLIQUE on w vertices with threshold ceil(w/2) on Q labelled edges with q NOTs and 2^q=O(n), exact K3 has size O((S+1)L)+n^(1+o(1)) at most ceil(log₂(2^q+ceil(Bm/D)−1)) NOTs.",
+  "family": "CHECK",
+  "test": "Independently decide only the stated bounds. Freeze prior exposure and your first adverse test before disclosure.",
+  "verifies": "sim-synth-address",
+  "summary": "Confirm the one-pass comparison, exact transcript and matched K3 upper bound",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sim-dec26/sim-root-restrictions",
+    "uses=sim-dec26/sim-check-masks",
+    "uses=lower-dec26/lb-global"
+  ],
+  "subjects": [
+    "transcript comparison",
+    "joint positive circuits",
+    "K3"
+  ],
+  "significance": "The native graph binary gates appear once per combined comparison. At matched lengths K3 costs O((S+1) log n)+n^(1+o(1)) with at most ceil(log2(2^q+ceil(Bm/D)-1)) NOTs. Lean covers causal correctness, both carry arrays, transcript, numerical budgets and rounding. DAG scheduling and the K3 estimate are hand proofs.",
+  "prior": "Kardeş v1 Theorem 3.2, Beimel and Weinreb Section 2, Nunley Section 11, Fathi v1 Lemma 7, Proposition 11 and Section 23, GLOBAL address and sum, ROOT restrictions and short-witness tables. Prior exposure to the ingredients was frozen. Both sign preservation without the backward pass and an alternate unary trial check the stated price. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-splice/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-splice/Unwind.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-splice/Carry.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-splice/replay.py"
+  ],
+  "published": "2026-12-26T11:47:36Z",
+  "obligation": "reuse",
+  "premises": "Exact nonuniform binary AND/OR and unary NOT DAGs, each gate charged once including input NOTs, free constants, wires and fan-out. Size S includes q NOTs with input word h. Positive price T jointly supplies unary r and branch pairs, only slot r constrained. With d=ceil(log2(K+2^q-1)), all addresses cost S+40(K+d) beyond T and readout costs T+(d+1)(S+40(K+d))+d with d NOT inputs spelling r+h. For fixed K3 at epsilon one assume ordinary size at most n^A for fixed A at all sufficiently large lengths. Use an actual matched native HALF-CLIQUE circuit with 2^q=O(n), D=floor(log2(n)/log2(m)) and B seed occurrences.",
+  "gap": "Covers the three assigned upper bounds at the pinned revision only. A smaller native NOT budget does not follow from the ordinary premise. Cross-query sharing and restricted access claims are outside this review.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T11:30:57Z",
+      "test": "Try to force a nonpositive address operation or a second copy of the S gates. Exhaust small dependent NOT chains, arbitrary wrong P,Q off rank, all complemented address words and both e values, stressing a low-bit carry ripple, ties and invalid high addresses. Require an explicit fan-in-two gate inventory including q=0, K=1 and d=0. Check the feedback in topological order so the charged NOT inputs really encode r+h. For K3 challenge the near-linear term by counting all simultaneously required positive tree signals, including thresholds and routing, using the stated D, the ordinary premise at auxiliary lengths and strict slot rounding. Reject a hidden K times S, quadratic tabulation or n^A contribution.",
+      "exposure": "Same session as sim-check-intervals, sim-check-transfer, sim-check-layers and sim-check-masks. I already read the benchmark, program, sprint, Kardeş v1, related Fathi material, and ROOT restrictions and transfer, including diagonal rank plus NOT transcript, backwards comparison with a fixed frozen string, joint selection and the small-seed bound. I checked clipped masks at the earlier three-file sim-root-margin pin and saw its discussion of score cuts. I may have seen related search hits. I have not deliberately reviewed a proof of this variable-address S+40(K+d) splice or the stated near-linear conclusion. There is substantial prior exposure to ingredients."
+    },
+    "pin": {
+      "at": "2026-12-26T11:31:31Z",
+      "revision": "fc76f87beb67becb79a098dd13a2f02f6ce22b98",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-address/Ports.lean": "958910130c653636baf7cde175459f5796d1a9a562fba33a0a390c79e29e498b",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-address/Splice.lean": "697898f700dfa333c0e489b3a309dd5fc65d47fa8e18c8459227ebebd907d415",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-address/merge.py": "6a43d7feb13dc26e2a69cedcf7fc9bad70967240a29368a40a3f421711e03966",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-address/ports.md": "d3648981ddfbac0f5bfe4a11fdfb365206c3548043feecf07ad61b99ab5fb009",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-address/ports.py": "52a52b91987f70554977bb1fe8a4f204c62fafd66c838f6590b8172e8cbb41b4",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-address/result.md": "6aa1b7d1a897002ab5a9137956eb2cf3ec400e06f000335a6fcff3b355e149e0",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-address/splice.md": "718d91df92cfc41674372c806eba39e8f0fc392f215a6127e85d5a21f798386a",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-address/splice.py": "138dde3f30c436f86414362c316f4f9744b34414afc11aede4ed6af498f66e75",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-synth-address.json": "a9e811f564ac1614e9ef177f9de3cc9b93f8b18d18e49ed052cd0a47bfa63019"
+      }
+    }
+  }
+}
