@@ -1,0 +1,58 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-segments",
+  "question": "Does there exist one consistent binary process with the following properties? There are fixed integers D,F such that for every N≥1 its length-N law P_N has an exact real local purification in chronological order. That is, P_N(x)=sum_a [A_1(x_1,a_1)⋯A_N(x_N,a_N)]² with scalar boundaries, all inner dimensions ≤D and each local index a_i of at most F values. Cores may depend on position and horizon. For integer W≥1 and 0≤δ<1, let M_δ(N,W) be the least number of scalar complex amplitudes such that their sum of squared moduli, normalized globally, has TV at most δ from P_N, with TV half the whole-word one-norm. Each amplitude may use its own fixed tree of maximum degree three on the N individually labeled leaves in any order, with virtual edge dimensions ≤W, arbitrary complex entries and precision, and no discarded indices. Are there absolute c,C>0 such that simultaneously for all N,W,δ with natural logarithms, c N exp(−C [ln(2W)]^6) − C + 2 ln(1−δ) ≤ ln M_δ(N,W) ≤ ln M_0(N,W) ≤ C N exp(−c [ln(2W)]^(6/7))?",
+  "family": "CHECK",
+  "test": "robust. After freezing the first test and prior exposure, pin the default parent at 850215e34d5b103389e823bb9ff09d8edbd87c6b on origin/main. This is a separate review of purification.md. Recheck the rotation input in its terminal-vector span form, simultaneous nested segments including the output, normalization, prefix schedule and both rate claims. Record what is imported from the previous amplification review and historical checks. No conclusion on later stationary work is needed. Same roster reviewer, report prior exposure. Protected from claim through 09:10:58 UTC or decisive verdict. Structural only.",
+  "verifies": "cr-width",
+  "summary": "Confirm the two list size bounds for one bounded purification against independently chosen trees",
+  "outcome": "confirmed",
+  "links": [
+    "uses=rep-dec25/cr-amplify"
+  ],
+  "subjects": [
+    "local purification",
+    "tree tensor networks",
+    "whole-word approximation"
+  ],
+  "significance": "Fixed width needs exponentially many terms at any fixed whole-word TV below one. Every width tending to infinity permits an exact subexponential list on the same process. The review confirms both quantitative bounds, with the row span product checked in Lean.",
+  "prior": "Glasser et al. NeurIPS 2019 Table 3 and arXiv 1907.03741v2 end of Section 4. Prior rotation and permutation arguments test a scalar train. The current comparison permits mixtures of independently optimized trees. Florido-Llinàs et al. arXiv 2410.19541v2 Definition 1 concerns a specified pure state across permutations. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-segments/review.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-segments/rotation.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-segments/tree.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-segments/rates.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-segments/Segments.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-segments/check.py"
+  ],
+  "published": "2026-12-26T05:32:17Z",
+  "obligation": "robust",
+  "premises": "One fixed binary product of scheduled controlled rotation blocks, with chronological real local purification of constant bond and local flag size for every prefix. Position and horizon dependent cores. Each scalar complex amplitude may choose its own fixed subcubic tree and leaf order, edge dimensions at most W, no local discards, arbitrary precision and phases. Globally normalized sum of squared moduli, whole-word TV. All integer N,W≥1 and 0≤δ<1. Same amplitude row spans include the output for all nested segments. Uses the checked two-gap amplification bound.",
+  "gap": "No unsupported implication in the assigned bounds at 850215e34d5b103389e823bb9ff09d8edbd87c6b. The two width exponents leave the intermediate list cost open. No verdict here on later stationary work, efficient compilation, priority or monotone simulation.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T05:16:11Z",
+      "test": "Try to defeat the lower bound by interleaving many disjoint hard blocks on one tree, choosing different cuts for each component and conditioning on exterior outcomes. Check whether conditioning preserves a width-W pure tree when the conditioned set is disconnected and whether a marginal or a high-probability slice is being used. Test fidelity tensorization with entanglement between blocks and tiny component weights. For the upper bound try exact compression by coherent branch labels and switching at arbitrary incomplete prefixes. Audit summability of the multiscale schedule, the actual memory needed to couple all prefixes with fixed local indices, powers of log W, W=1, N=1, complex phases and delta tending to one.",
+      "exposure": "I previously reviewed cr-late, cr-amplify and cr-timing in this session. This includes earlier familiarity with the representation sprint, its broad state and opening assignments, adaptive sensing and possible overlapping amplification or tree arguments. I cannot certify no overlap with prior program/index results given the intervening context summary. I have not consulted a proof, parent or leads for cr-segments since receiving this statement. I will identify specific overlap from the prior reviews after freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T05:16:21Z",
+      "revision": "850215e34d5b103389e823bb9ff09d8edbd87c6b",
+      "files": {
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-width/ForestCut.lean": "947a9ef644529b0f2a83ca4c39a148e3d76538f4c1a1517ec9ba5dc47f3cd995",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-width/amplification.md": "4c5e5dcd03e12ea9d9b109318a8f3a22112c0544c52b09555dfab35cf0480a58",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-width/forest.py": "fa91c9976405dc39068ff903c273450ce9c593c6f3b755b872f08b244a64dd4f",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-width/purification.md": "f7dd9589a2452e2d4a01231a587aae0aaed5c71bcef19bf7f87ec46c41fd3405",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-width/receiver.md": "6feafe2098675b70fb40682fbc5ada20b316f0b92270b9658770bb771b409e3a",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-width/receiver.py": "04ccb35ad7a5a56f37967fb5d308ed422b2ccedd5fd6f6a426fbd2a942ad17b1",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-width/result.md": "329dc266f5b46a3b4151d996b3523cca5b0fc610f606ebdb663239a677f1a01a",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-width/scheduled.md": "bbe8b3d06da522c889496ccc966c4824e664c84d36fca7116e51b4df1c830f4f",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-width/scheduled.py": "f7c6951c86e93eb8b9ab6a1696e965c8732a955a19997569228921e8f63f4887",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-width/slots.py": "34277f865d23a763a8148b33399b436b5c519fa8aa62d41225402e55f69aeaa4",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/results/cr-width.json": "3d3d00a3d9937b29789ef0d5ad93d6c50155c2f5bdcd11d25bebfc867f0ba31b"
+      }
+    }
+  }
+}
