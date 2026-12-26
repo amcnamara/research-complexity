@@ -1,0 +1,58 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-layers",
+  "question": "Use exact single-output nonuniform circuits of unrestricted depth, binary AND and OR, unary NOT including input negations, counting each gate once, free constants, wires and fan-out. Positive means no NOTs. Let T_N be either native HALF-CLIQUE on N=binom(v,2) labelled edge bits with threshold ceil(v/2), or Kardeş K3 Theorem 3.2 with ε=1, fixed admissible seeds, all ignored bits, v=floor(sqrt(N/8)), N sufficiently large. Let v≥256. Suppose a single positive circuit of size S agrees with T_N on all words of d≥1 distinct weights in [ceil(N/3),floor(2N/3)]. Then any coordinatewise increasing Boolean bit on r≥1 inputs of ordinary size s satisfying 64(4s+2r+4)≤v admits a positive circuit of size ≤S+2r² agreeing throughout any specified interval of at most d consecutive weights in [0,r]. For d consecutive target weights the bound is S. Separately for each target assuming eventual ordinary size ≤N^A for fixed A, the following are equivalent at each of two scales, diverging and logarithmic. (i) At every sufficiently large allowed N the initial positive circuit exists with S≤N^B and d at the stated scale. (ii) For every sufficiently large multiple of four M every increasing bit on M inputs of ordinary size ≤M admits a positive circuit of size ≤M^C covering consecutive weights starting at M/2, of a common width at that scale. Exponents fixed, allowed to differ. At length l the scale means a common integer tending to infinity, or at least floor(c log₂ l) for some fixed c>0, respectively. Constants may differ between assertions.",
+  "family": "CHECK",
+  "test": "Independently decide only the stated claims. Freeze prior exposure and a first adverse test before disclosure.",
+  "verifies": "sim-limit-padding",
+  "summary": "Confirm the selected-layer transfer and both width equivalences for HALF-CLIQUE and K3",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sim-dec26/sim-check-intervals"
+  ],
+  "subjects": [
+    "positive circuits",
+    "selected Hamming layers",
+    "HALF-CLIQUE and K3"
+  ],
+  "significance": "Each benchmark separately tests the universal middle band at diverging and logarithmic scales under its own small-source assumption. Lean checks the transversal relation, capacity arithmetic and positive DAG substitution given explicit projection properties. The graph interpretation, K3 placement and asymptotics are hand proofs.",
+  "prior": "Karp compatibility reduction, Kardeş v1 Theorem 3.2 and Lemma 4.1, Fathi v1 page 240, prior ROOT consecutive-interval argument and neg-synth-margin. Independent three-choice gate records, complement count for the native padding and insertion thresholds. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-layers/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-layers/Records.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-layers/Substitute.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-layers/check-lean.sh",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-layers/replay.py"
+  ],
+  "published": "2026-12-26T11:11:02Z",
+  "obligation": "obstruction",
+  "premises": "Exact nonuniform single output with binary AND/OR, charged unary NOT including inputs, free constants, wires and fan-out. One positive size-S circuit agrees on every word at d selected middle-third weights of the given target. Increasing r-bit source of ordinary size s with r≥1, v≥256 and 64(4s+2r+4)≤v. Fixed K3 seeds at epsilon one at large lengths or labelled native HC with ceiling threshold. One shared insertion table gives S+r(r-1), consecutive weights give S. Only universal to target uses eventual ordinary size N^A. Both directions require all large allowed lengths and a fixed degree per assertion.",
+  "gap": "No construction from ordinary size alone of one polynomial positive answer covering a growing number of whole central layers. The review is limited to the finite transfer and two eventual scales. It gives no verdict on the other LIMIT claims.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T10:55:49Z",
+      "test": "First try to defeat positivity by pulling back the two extreme permitted layers and highly uneven gaps onto adjacent source weights including 0 and r. Count the required adjustable coordinates with exact floors, one occurrence per source bit and no complemented edge. Test whether a dense filler for odd and even clique orders can create a spurious half clique or change a K3 branch, and whether one shared threshold table suffices for 2r^2, including r=1 and zero added gates in the consecutive case. Then challenge the two scale transfers with very sparse changes of width, nontriangular lengths, ignored bits, and the common exponent and common width quantifiers.",
+      "exposure": "This session already checked unequal weight interval selection and the K3 to native HALF-CLIQUE transfer. I read the program and sprint, Kardeş and related material, and the full earlier ROOT evidence including restrictions.md and middle.md at 40ee8b94d0988157f75059c3344fc976b24ac424. This includes prior exposure to compatibility graphs with one free edge per coordinate, density adjustment and middle-interval universality. I may also have seen related search hits. This is a repeat-session check with substantive exposure to the consecutive case, not a blind first encounter. I have not deliberately inspected a new proof for this assignment."
+    },
+    "pin": {
+      "at": "2026-12-26T10:56:41Z",
+      "revision": "392ace1af4a608dcfb609b3a6eee47ef0a6e9af8",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-padding/Caps.lean": "2b0e8081084c5c8f95c98f37a594f67346f1803c8eca53210926f4d31d180924",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-padding/Layers.lean": "45c38c070e611b4ec3a2aa2341dd7708e6d46f1e5ca4371348ef2fbf3eb5f342",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-padding/Votes.lean": "8a6d3c046ee24c43b5ae39f83c377ca34db1090ac47ba3a8307175fbd2767331",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-padding/caps.md": "a66db8f6e56960ce9353d5ea971099c0bbd51593784716ced882e0a9b9454c86",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-padding/caps.py": "d3ed9bf095c176c5595778969054af9e16b30efea785705505e70f67e51d62ce",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-padding/layers.md": "2f6b0a456f90c9ef1cb6c4ce63c621a3a2367d263c34a828dc3601f7fefedfbb",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-padding/layers.py": "e0138224e787203209da7092dc303dfcfa54997978b5ea7a89b32f56129fba94",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-padding/result.md": "90c1287987d8fc69ce0e9fa1790c0576b0723afd04b13b9fff6754da3c9824a3",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-padding/tails.py": "f4c9f867d364852322319eddcfeae20adc9c74f15785fc336dbf887e7bbe089c",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-padding/votes.md": "f1b8dd1336e91e2866f91cd373cfc3207f639e16c07deee2a58853344125b968",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-padding/votes.py": "14ac8e374cef296647cfb4409b12d38cebec2df52a34f0fb9c5a143b8fd58f4d",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-limit-padding.json": "f9b9126b1d0be314a02f935b609bb6697ffbfcca520fc11883203154da417d5e"
+      }
+    }
+  }
+}
