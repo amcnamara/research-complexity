@@ -1,0 +1,43 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-primal-degree",
+  "question": "Does permitting unrestricted degree strictly lower the leading log-squared exponent for minimum real ordering mass compared with degree n? Can one convert any sufficiently cheap unrestricted ordering identity to degree n with 2^o((log₂ n)²) overhead, or prove a stronger lower bound specifically at degree n?",
+  "family": "PRIMAL",
+  "test": "At 4c6d6e661 the prescribed mixed copies already recover the full leading problem. Test joint short and long terms on these same copies or all tournaments, charging all cancelled coefficients. Test converting high-degree columns by restricting to a large leading block, with near-complete overlapping stars as an adverse case. A general transfer, a new leading bound, or a structural obstruction for an entire conversion changes investment. No isolated bounded-component refinements. Compare Potechin–Zhang Thm 32, ge-check-two and ge-check-seven. Distinct from ORDER, which varies the uncovered Fourier moments. Follow RESEARCHER.md math checks. Structural only. No cryptanalysis or solver development. Protect until 09:45:58Z or decision.",
+  "verifies": null,
+  "summary": "Reduce real ordering proofs to degree N without changing the leading mass exponent.",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-primal-intervals",
+    "uses=total-dec25/ge-primal",
+    "uses=total-dec25/ge-order-peak",
+    "uses=total-dec25/ge-order-growth",
+    "uses=total-dec25/ge-primal-sharing"
+  ],
+  "subjects": [
+    "Ordering principle",
+    "Total coefficient size",
+    "Degree reduction"
+  ],
+  "significance": "Unrestricted degree cannot improve the leading log-squared exponent of real ordering mass if the conversion holds. The same comparison works on prescribed mixed copies at their minimum degree. Any strict leading gain over one half would already be attainable with one cycle and O(log N) covering rows per triangle term.",
+  "prior": "Potechin and Zhang, ICALP 2024, Appendix C Theorem 32 gives 2^N−N. CHECK two at 56464b631 and CHECK seven at 15c281545 establish the leading upper and lower comparisons. The greedy scan uses 681b2b18a, matching placement uses d09bd087e and the mixed test uses 4c6d6e661. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-degree/record.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-degree/transfer.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-degree/transfer.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-degree/Charge.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-degree/chains.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-degree/chains.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-degree/Chain.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-degree/forest.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-degree/forest.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-degree/Prune.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-primal-degree/mixed.py"
+  ],
+  "published": "2026-12-26T07:15:07Z",
+  "obligation": "primal",
+  "premises": "One static signed list equal to one on all tournaments on N labels, allowing arbitrary triangle and global winner refinements, real or rational coefficients and no degree or support cap. Count every fixed comparison. A common linear map after restriction followed by symmetrization and a balanced lift gives a single degree N list. Its triangle terms have one undirected cycle each. The ratio of absolute masses is at most 2^O(log N log log N). Denominators and support can grow.",
+  "gap": "Candidate pending independent review of the common character map, cover change, scalar cancellation under pruning and the joint restriction charge. Lean checks local insertion and pruning identities and the summed discount under the class estimates. The numerical leading exponent remains open between 1/4 and 1/2. No polynomial-overhead, integer-preserving or formal twin simulation conclusion."
+}
