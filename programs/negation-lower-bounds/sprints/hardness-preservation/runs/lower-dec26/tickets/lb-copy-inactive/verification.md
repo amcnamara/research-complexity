@@ -11,6 +11,8 @@ These are author checks. They verify parts of the argument, with the graph const
 
 All four files passed with trust zero and fatal warnings. `fixed`, `noMatch`, `remainingPair`, `below` and `preserve` report no axioms. The other eight new declarations and the imported relative inequality report only `propext`, `Classical.choice` and `Quot.sound`.
 
+**Additional checks after (18).** [Boundaries.lean](Boundaries.lean) proves `Inactive.Boundaries.clauses` for (20). If two different choices of a failed block and one high bit per pair falsified the same clause, their coordinatewise union would falsify it too. That union accepts. `terms` gives the dual count for a product of pair disjunctions. Pin the other row of each two-by-two component high in [the DNF comparison](limits.md#counting-the-two-boundaries) to obtain this version. Closure of a clause's false set under union and of a term's true set under intersection still holds after repeating or fixing wires. `safe` is the monotonicity implication for (21). These three declarations passed under the same options and report `propext`, `Classical.choice` and `Quot.sound`. The size of a reply alphabet, number of permitted local path systems and their installations on the actual matching graph are mathematical arguments.
+
 ## Finite checks
 
 [checks.py](checks.py) has no dependencies outside the standard library. The numbers below describe finite test inputs only.
@@ -26,6 +28,12 @@ All four files passed with trust zero and fatal warnings. `fixed`, `noMatch`, `r
 
 The small controls abstract away the split ports, scale of the graph, asymptotic widths, spectral gap and global routing. In particular the bridge test enumerates permutation terms on fixed labels with the two trees contracted to roots. It does not test the spatial placement theorem. None of the checks establishes the unrestricted identity or an improved negation budget.
 
+[tests.py](tests.py) checks the stronger comparisons on small fixed truth tables.
+
+* Twelve assignments to two sites and a common or increased ordinary graph give the required conjunction, disjunction and bypass. The long outward and return tracks are contracted to single arcs. The original short cycles are left present throughout.
+* With four single-path dummies for the four maximal negatives of the two-by-two graph and two variable copies, all eight negative systems have distinct endpoint sets. The test checks 49 lower and 512 upper comparisons, including all choices of the failed copy and its maximal extension. Replacing the missing dummy by a raised bypass loop inside the same retained set gives 49 lower and 288 upper comparisons with one maximal extension per failing copy.
+* Up to four pair positions, the DNF test counts all minimal positives of a product of disjunctions. The CNF test counts maximal negatives in the two-factor product of ORs of paired conjunctions by checking the **whole product** after adding each missing bit. At four positions the two counts are 16 and 32. All 2,048 combinations of local words and subsets of the four possible controls check (21) in the small repair instance.
+
 ## Replay
 
 Run from the repository root. I used Python 3.14.0, Lean 4.38.0-rc2 and a cached build in the [pinned environment](https://github.com/cslib-community/cslib-frontier/tree/377e003c2f0a2316cacab66131eab604dc40ad76/CslibFrontier). The commands include a clean setup with [the earlier host script](https://github.com/amcnamara/research-complexity/blob/ffae9cd401d69024dd71ee27d32d163ac8db9d04/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host/replay.py). The setup needs Git, curl and elan.
@@ -34,6 +42,7 @@ Run from the repository root. I used Python 3.14.0, Lean 4.38.0-rc2 and a cached
 set -e
 ticket="$PWD/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-inactive"
 python3 -B "$ticket/checks.py"
+python3 -B "$ticket/tests.py"
 scratch=$(mktemp -d)
 export PATH="$HOME/.elan/bin:$PATH"
 python3 -B programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host/replay.py "$scratch"
@@ -42,7 +51,7 @@ python3 -B programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-de
   export MATHLIB_CACHE_DIR="$scratch/mathcache" LEAN_NUM_THREADS=3
   cd "$scratch/frontier"
   lake build $(awk '/^import / {print $2}' "$ticket"/*.lean | sort -u)
-  for file in Trace Exchange Closure Walk
+  for file in Trace Exchange Closure Walk Boundaries
   do
     lake env lean -R "$ticket" --trust=0 -DwarningAsError=true "$ticket/$file.lean"
   done
