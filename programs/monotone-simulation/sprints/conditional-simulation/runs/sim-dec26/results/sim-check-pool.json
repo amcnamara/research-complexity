@@ -1,0 +1,63 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-pool",
+  "question": "Consider labelled HALF-CLIQUE at graph order t with binom(t,2) edge inputs and threshold ceil(t/2). Use nonuniform exact Boolean DAGs of arbitrary depth with binary AND and OR, unary NOTs including input negations, free constants, wires and fan-out. Charge each gate once, positive means no NOTs. For each sufficiently large v let V=v², N=binom(V,2), n=binom(v,2). At V suppose an input-independent finite law of circuits has polynomial mean binary size S and at most one NOT per draw. The input of that NOT, if present, is an increasing bit with a positive unbounded-fan-in AND/OR description of fixed bounded depth and polynomial size in V, with common bounds over draws and lengths. The rest of each draw has unrestricted depth. On EACH word of weight in [ceil(N/3),floor(2N/3)] at V, its success probability is at least (1+γ)/2, γ≥1/N. Put J=ceil(2^16(n+1)/γ²). For every sufficiently large v, on any specified interval of d consecutive weights in [0,n], 1≤d≤n+1 and d−1≤Nγ/2048, there is one positive circuit of size O(J(S+1)+J²) agreeing exactly with HALF-CLIQUE at v on all words in that interval, one polynomial degree for all intervals and lengths.",
+  "family": "CHECK",
+  "test": "Independently decide the stated claim only. Freeze prior exposure and a first adverse test before disclosure.",
+  "verifies": "sim-limit-shallow",
+  "summary": "Confirm the shallow one-NOT law to exact HALF-CLIQUE intervals at the square schedule",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "HALF-CLIQUE",
+    "positive intervals",
+    "shallow monotone guards"
+  ],
+  "significance": "Confirmed O(J(S+1)+J^2) positive size with one polynomial degree. Lean checks prefix weights, singleton support and density choice given the derivative identity, padding inequalities, score cuts, mean load and threshold separation. The graph construction, restriction iteration, concentration and asymptotics are hand proofs.",
+  "prior": "Beame 1994 Sections 3 and 4, Chen and Flum v1 Lemmas 4.4-4.5, Margulis-Russo, Hoeffding Theorem 2 and sim-limit-guards at f2f7757e. Prior exposure recorded at freeze. Independent checks via full-tree prefix probabilities, a single density and hardwired continuation cuts. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-pool/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-pool/Prefix.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-pool/Density.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-pool/Score.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-pool/stress.py"
+  ],
+  "published": "2026-12-26T12:13:39Z",
+  "obligation": "obstruction",
+  "premises": "Exact nonuniform binary AND/OR DAGs and unary NOT including on inputs, free constants, wires and fan-out. At V=v^2 for all large v, labelled HALF-CLIQUE at ceiling half threshold has a finite input-independent law of polynomial mean binary size S, at most one NOT per draw, with an increasing guard of common fixed depth and polynomial size using unbounded fan-in positive gates. Success on each middle-third word is at least (1+gamma)/2 for gamma>=1/N. N=binom(V,2), n=binom(v,2), J=ceil(2^16(n+1)/gamma^2). On any d consecutive weights in [0,n] with 1<=d<=n+1 and d-1<=N gamma/2048, one fixed list and positive threshold suffice.",
+  "gap": "Confirms only the assigned square schedule under this extra law hypothesis. Ordinary polynomial HC size has not supplied such laws with growing N gamma. No verdict on other schedules, growing depths, converse, barriers or conditional ceiling.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T11:54:57Z",
+      "test": "Try to break the simultaneous interval guarantee with a shallow NOT input that isolates a few labelled edges or a wide AND/OR sensitive to the padding, and with a law concentrating all advantage or cost on rare draws. Test whether an exact clique-preserving projection for both parities keeps every promised word in the central band, independently of the chosen draw. Require a uniform bound on loss for EACH small word, including opposite endpoints and d=1 at gamma=1/N. Check whether an average influence estimate is being applied to an adversarial labelled pattern or after conditioning on the draw. Finally audit fixed-sample existence over all 2^n inputs and mean cost simultaneously, positive replacement and voting including constants, and the absence of hidden polynomial factors in J(S+1)+J^2.",
+      "exposure": "Same session as sim-check-intervals, sim-check-transfer, sim-check-layers, sim-check-masks and sim-check-splice. I have read the benchmark, sprint, program state, Kardeş and related material, and checked interval and layer arguments, graph padding and restrictions, transcript cuts, masks and combined comparisons. I know the basic layer simulation, random restriction and sampling ideas and may have seen related search hits or sprint plans. I have not deliberately reviewed the proof of this one-NOT shallow-input law to positive HALF-CLIQUE interval statement. There is substantial prior exposure to neighboring ingredients."
+    },
+    "pin": {
+      "at": "2026-12-26T11:55:25Z",
+      "revision": "9a99866c5e800af2857eca8ea9f3e911494447ee",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/Alternation.lean": "76c9917e670b5da232e05bc5afe36754a050a2da0fb019212d42c8192bbf934d",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/Pool.lean": "344541efb10780cf7e528b4bf32880a949840491eeca8d7fea873780a3a68ef2",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/Scale.lean": "b092228ee3192e6919d23c35f18cb8f9908090721a3889b315f11ed470facf7a",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/Switching.lean": "6b6e449d94b0dd0c334c9bbd7062a2c3c715d969a6de9b8c6abf8e4526dd9487",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/Tribes.lean": "51693e88668b150b3fa4cf36a81ad39d125f850a69b049ba210704e43e9ce270",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/alternation.md": "2b87d6bd6fc94079c0937d9ac7dccf42805c0d8c3b50bfc381a1d15c8f9b259e",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/alternation.py": "e9efe174ce9a1fc66197f2c38d11104bb67a6b5af352520c5aa0af7f2043bc03",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/pool.md": "5e3989c56f8cb74e14ea353ccd4178c5618c59124364456d4aa454540f44e3c7",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/pool.py": "8d23aefc6aab0b50154e115acc7904ed2f24f9a0ead069363288216e19245d05",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/result.md": "c10edb27414918cd52e3eb97d2f53390fe09b1a0e2521ed5338244d9db2d4e2a",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/reverse.md": "d2391236981f4f9670b4a05fc2ae2198988dfd25e4ac2a099592a9132142eaab",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/reverse.py": "43af0d2144682ddd4561315605b165e2fcd332f9689be1363fa9f3dcaf4b9ee4",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/scale.md": "b7fb406adb224d17bdc42dc314c20f02b9b8b01a990472882b50000b5a591e4b",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/scale.py": "754eb00d21089056afd80db6a4fabf6bcaec9da894b30c1df97c4fe4780846ec",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/switching.md": "f1fde5d9cc26dce22161cff6413c1012b6d45adea046bd0f8099bdfb76618bfb",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/switching.py": "fb667cd5eab5fbc3db423101680b5a7277619785f74f60d4356029131614c1b1",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/tribes.md": "112eec39013d3e548aa27263dadacffc71dd89045f61077bc7108013a61ac481",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/tribes.py": "6e0a4519ebd54fa59118bd07f2d9cf74c11638d8f1c1e12dd0d62757a63d597a",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-limit-shallow.json": "33f843e7aa1d28757d13bd1398211135c295391150f30972204a40a97679dd8d"
+      }
+    }
+  }
+}
