@@ -1,0 +1,34 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-native",
+  "question": "Which integer lower budget for exact native HALF-CLIQUE survives a projection of many panels on triangular edge lengths?",
+  "family": "NATIVE",
+  "test": "Audit the projection geometrically, including assigned edge coordinates versus shared vertices, planted fillers, rounding, and a hostile mixed-panel clique. Check both implications, arbitrary circuit redesign and size/NOT charges. Supply the integer threshold with its precise seed premise or the first failed step. SYNTH separately owns version and theorem matching. Structural size only. Protect through 13:52:17 UTC or decisive proof or counterexample. Checkpoint within 20 min.",
+  "verifies": null,
+  "summary": "Audit the native half-clique budget and pack larger blocks with one shared verifier",
+  "outcome": "candidate",
+  "links": [
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "native",
+    "copies"
+  ],
+  "significance": "At H=floor(log n)-floor(log floor(log n)), H-ceil(log(2048c(A+1))) excludes size n^A. Sharing one verifier packs at least n/(256m) independent blocks through m=v/2^O(log v/loglog v), forcing log(s+2) of order at least n^(1-gamma) at floor(gamma log n) NOTs for fixed 1/2<gamma<1.",
+  "prior": "Artsemyeu CF 377e003c already gives the polynomial-size terms. Compare Cruz via Thompson Lemma 5, Sheshadri v2 Lemma 18, Alon–Moitra–Sudakov section 2.1 and Nunley v1 sections 12–13. Priority of the larger-block transfer is open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native/verification.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native/panels.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native/shared.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native/Budget.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native/Midpoint.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native/fixtures.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-native/arrays.py"
+  ],
+  "published": "2026-12-26T10:33:49Z",
+  "obligation": "native",
+  "premises": "Native HC on n=choose(v,2) bits, threshold ceil(v/2), all sufficiently large v. Exact single-output arbitrary DAGs with binary AND/OR, every unary NOT charged, free constants and sharing. For every large m assume one selected degree-three matching seed with monotone size above 2^floor(m/c) for fixed positive integer c. The geometric restriction is independent of hardness.",
+  "gap": "The all-polynomial budget H-w needs w tending to infinity. A fixed margin in (1) excludes a specified degree only. Independent review of the common verifier and the whole size tradeoff remains open. Lean checks finite interfaces and arithmetic."
+}
