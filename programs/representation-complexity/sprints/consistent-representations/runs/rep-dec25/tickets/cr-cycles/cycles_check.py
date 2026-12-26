@@ -15,8 +15,11 @@ def odd(mark, component):
     return (mark & component).bit_count() % 2
 
 
-def bond_atoms(n, edges):
-    """Direct FK weights 2^clusters prod(open: 2a, closed: b-a), t=a/b."""
+def bond_atoms(n, edges, upper=False):
+    """Direct FK weights 2^clusters prod(open: 2a, closed: b-a), t=a/b.
+
+    Omit the cluster factor for independent opening with p=2t/(1+t).
+    """
     mass = Counter()
     for mask in range(1 << len(edges)):
         parts = [1 << i for i in range(n)]
@@ -32,7 +35,7 @@ def bond_atoms(n, edges):
             else:
                 w *= t.denominator - t.numerator
         if w:
-            mass[tuple(parts)] += w * (1 << len(set(parts)))
+            mass[tuple(parts)] += w if upper else w * (1 << len(set(parts)))
     return mass
 
 
