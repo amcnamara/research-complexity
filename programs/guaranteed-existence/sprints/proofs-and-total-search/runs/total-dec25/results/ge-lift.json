@@ -1,0 +1,33 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-lift",
+  "question": "For one published communication characterization, what quantitative proof obstruction, if any, transfers on the same search relation?",
+  "family": "LIFT",
+  "test": "State the exact theorem, partition, alphabet, error, valid outputs and both cost inequalities. Test which direction a lower bound needs. Locate a width, input expansion or uniformity loss on a concrete control. Distinguish decision trees from communication and circuit size from depth. Structural only. No cryptanalysis or solver development. Protected through 08:20:58Z unless decided earlier. Follow RESEARCHER.md math checks.",
+  "verifies": null,
+  "summary": "Give logarithmic PPA and PPADS communication versus a cube-root PPAD lower bound for lifted prefix matching and distinguish signed mass from partition count",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "communication",
+    "nullstellensatz",
+    "total-search"
+  ],
+  "significance": "A single communication relation has polynomial algebraic partitions over every fixed field eventually, yet expensive PPAD protocols. A separate coefficient comparison charges forced widths and separates real mass from count.",
+  "prior": "GKRS ITCS 2019 Theorem 6, Remark 9 and Definitions 15–17. Pitassi–Robere STOC 2018 and de Rezende et al. Appendix A for rank lifting. Braulov–Filmus–Smal arXiv:2612.37676v1 Lemmas 5.3–4 for prefix matching. Li–Pires–Robere ITCS 2024 Theorem 39 treats decision trees. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift/handoff.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift/endpoints.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift/transfer.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift/mass.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift/IndexRank.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift/checks.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift/ports.py"
+  ],
+  "published": "2026-12-26T04:49:09Z",
+  "obligation": "lift",
+  "premises": "Exact GKRS Index clause search, full address and table inputs. For every odd prime p take prefix matching on sides p-1 and 2p-1, m=64p. Fixed vertex outputs, deterministic local communication plus log vertex count. Matching moments over the varying prime field and integer endpoint weights. Separate real mass comparison uses balanced test tables.",
+  "gap": "Independent review of the communication separation and novelty are pending. The real projection need not preserve integrality, the matching upper bound divides by p, and the growing-alphabet estimate loses force for fixed m. No ordinary class separation or integer simulation result."
+}
