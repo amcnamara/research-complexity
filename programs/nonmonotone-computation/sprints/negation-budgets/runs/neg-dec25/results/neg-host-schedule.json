@@ -1,0 +1,40 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-host-schedule",
+  "question": "Can the sparse-host growing-deletion separation at the prescribed quadratic source bound hold for a single explicit polynomial-time language on all sufficiently large lengths with a uniform source and every bit essential?",
+  "family": "HOST",
+  "test": "Use --obligation reuse. Apply 0e2df1530. Fix p=d=floor(log₂ log₂ N) before length. Exact source at most N² gates, p+d NOTs. Every exact target at p NOTs may redesign its DAG. SYNTH's neg-synth-schedule comparison finds the all-large nonuniform direct bound log_N u=Ω(log N/log log N) by OR of K copies of an m≈K log N/log log N linear-log seed for K=2^p. The supervisor separately treats broader nonuniform budgets. Decide the uniformity gap using your published explicit sparse host route, including removal of ignored or inessential slots, uniform generation of charged gates and every padding cost. Distinguish an external host existential premise from explicit data, every large length from subsequences, language uniformity from source generation. Do not duplicate CHECK on the earlier growing argument or optimize constants. Protect to 10:10:58Z unless settled or blocked. Structural only. No solver development or cryptanalysis.",
+  "verifies": null,
+  "summary": "Establish the prescribed growing deletion gap for one uniform language on every large length",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-synth-schedule",
+    "uses=neg-dec25/neg-host",
+    "uses=neg-dec25/neg-host-induced"
+  ],
+  "subjects": [
+    "negation hierarchy",
+    "uniform sparse matching",
+    "monotone circuit size"
+  ],
+  "significance": "For one explicit language in P at every sufficiently large length, deleting the prescribed growing number of negations raises the minimum size from linear to superpolynomial with binary log size of order log squared length divided by log log length. Every input bit matters. The target may redesign all shared gates.",
+  "prior": "SYNTH ef9570755 has the eventual nonuniform lower rate. Kardeş v1 Lemma 5.1 and Fathi v1 Lemma 29 and Proposition 31 supply interval methods. The explicit table-free graph, logspace charged source and matching target rate use the upstream finite host description. Priority unresolved.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/schedule.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/host.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/Universal.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/Clip.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/Budget.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/source.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/palette.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/check_source.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-schedule/check_palette.py"
+  ],
+  "published": "2026-12-26T07:59:32Z",
+  "obligation": "reuse",
+  "premises": "One explicit total increasing EVEN language, every edge essential, all large lengths. Both retained and deleted NOT counts equal the floor of the twice-iterated binary logarithm of final length. Logspace generator for one exact source with twice the retained NOT budget, at most twice input length in total gates and hence within the quadratic cap. One fixed projected AND for all redesigned receivers, unrestricted sharing and depth, even pointwise two-thirds success with per-draw caps. Pinned cslib-frontier expansion, split separation and signed vote inputs.",
+  "gap": "The edge-to-wire projection, gate serialization, uniformity and asymptotic estimates use hand proofs. No independent review. The matching positive upper bound precludes the larger infinitely-often power on this language. Fixed single-gate deletion remains open."
+}
