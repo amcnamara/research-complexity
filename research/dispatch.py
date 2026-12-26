@@ -83,7 +83,9 @@ def assign(root, run, owner, key, send=queue):
             f"Program {c['program']}, sprint {c['sprint']}, run {run}, role {role}, ticket {key}. "
             f"{reading}Check ownership with python3 -m research ticket {run} show {key}. "
             f"Claim only this ticket before {tickets.utc(c['cutoff'])}. If stale, stop. "
-            "Use the scoped workflow through publication. No legacy board."
+            "Use the scoped workflow through publication. No legacy board. "
+            f"Send handoffs only to supervisor thread {c['roster']['supervisor']} via "
+            "send_message_to_thread. Keep private IDs out of publications."
         )
         thread = c["roster"][role]
     return send(root, thread, prompt)
@@ -124,9 +126,20 @@ def dispatch(root, run, send=queue, now=None):
             f"First run python3 -m research accept {run} {token}. If refused, stop. "
             f"Cutoff {tickets.utc(c['cutoff'])}, soft review {tickets.utc(c['review'])}. "
             f"Use only this run and its roster. No legacy board, new host, or clock adjustment. "
+            "Keep research structural. No cryptanalysis or solver development. "
             f"Inspect cross-team suggestions with python3 -m research leads {run} after blind freezes. "
             f"Finish with python3 -m research receipt {run} {token} 'summary or published SHA'."
         )
+        if c.get("notify"):
+            title = board.read(root / "programs" / c["program"] / "program.json")[
+                "title"
+            ]
+            prompt += (
+                f" Send only supervisor events to the initiating thread {c['notify']} "
+                f"via send_message_to_thread, prefix [{title}]. Report staffing, significant "
+                "results, blockers, hourly reviews, cutoff and closeout. Keep researcher "
+                "traffic in your thread and private IDs out of publications."
+            )
     try:
         reply = send(root, c["roster"]["supervisor"], prompt)
     except (OSError, subprocess.SubprocessError) as exc:

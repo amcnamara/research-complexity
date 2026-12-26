@@ -84,7 +84,57 @@ def configure(client, root, roster, *, launch):
             raise ValueError(f"{role}: thread no longer idle")
 
 
+def create(client, root, path, roles, title):
+    """Reserve blank threads. Save each identity before continuing a partial setup."""
+    roster = json.loads(path.read_text()) if path.exists() else {}
+    if set(roster) - set(roles) or len(set(roster.values())) != len(roster):
+        raise ValueError("unexpected or duplicate sessions in partial roster")
+    for role in roles:
+        if role not in roster:
+            result = client.call(
+                "thread/start",
+                cwd=str(root),
+                model=MODEL,
+                config={"model_reasoning_effort": EFFORT},
+            )
+            roster[role] = result["thread"]["id"]
+            temp = path.with_suffix(".tmp.json")
+            temp.write_text(json.dumps(roster, indent=2) + "\n")
+            temp.replace(path)
+            client.call(
+                "thread/name/set",
+                threadId=roster[role],
+                name=f"{title} · {role} · {path.stem}",
+            )
+    configure(client, root, roster, launch=True)
+
+
+def prepare(root, program, sprint, run):
+    from . import board
+
+    directory = board.plan(root, program, sprint)
+    title = board.read(directory.parents[1] / "program.json")["title"]
+    roles = ["supervisor", *board.read(directory / "sprint.json")["roles"]]
+    path = board.state(root) / (board.slug(run) + ".json")
+    with board.locked(board.state(root) / "registry.lock"):
+        if run in board.runs(root) or any(
+            (root / "programs").glob(f"*/sprints/*/runs/{run}")
+        ):
+            raise ValueError("run ID already exists")
+        invoke(root, "prepare", dict(path=str(path), roles=roles, title=title))
+    return dict(
+        roster=str(path.relative_to(root)),
+        verified=len(roles),
+        model=MODEL,
+        effort=EFFORT,
+    )
+
+
 def verify(root, roster, *, launch):
+    invoke(root, "launch" if launch else "delivery", roster)
+
+
+def invoke(root, action, data):
     """Isolate the WebSocket dependency from ordinary offline board commands."""
     result = subprocess.run(
         [
@@ -92,10 +142,10 @@ def verify(root, roster, *, launch):
             "run",
             "--script",
             str(Path(__file__).resolve()),
-            "launch" if launch else "delivery",
+            action,
         ],
         cwd=root,
-        input=json.dumps(roster),
+        input=json.dumps(data),
         capture_output=True,
         text=True,
         timeout=90,
@@ -120,11 +170,12 @@ if __name__ == "__main__":
         with unix_connect(
             info["socketPath"], uri="ws://localhost/", close_timeout=2
         ) as ws:
-            configure(
-                Client(ws),
-                Path.cwd().resolve(),
-                json.load(sys.stdin),
-                launch=sys.argv[1] == "launch",
-            )
+            client = Client(ws)
+            root = Path.cwd().resolve()
+            data = json.load(sys.stdin)
+            if sys.argv[1] == "prepare":
+                create(client, root, Path(data["path"]), data["roles"], data["title"])
+            else:
+                configure(client, root, data, launch=sys.argv[1] == "launch")
     except (OSError, KeyError, ValueError, subprocess.SubprocessError) as exc:
         sys.exit(str(exc))

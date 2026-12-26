@@ -60,7 +60,7 @@ Use `python3 -m research dashboard` for a local copy in `.research-cache/program
 
 Use [Representation complexity](../programs/representation-complexity/README.md) and its [first sprint](../programs/representation-complexity/sprints/consistent-representations/SPRINT.md) as examples. A new program needs a README and `program.json` with a title and repository-relative history paths. Under `programs/PROGRAM/sprints/SPRINT/` write the scientific brief in `SPRINT.md` and supply `sprint.json` with a title, positive integer `admission_hours`, later `review_hours` and distinct uppercase roles. Define one independent decision per role. Reserve CHECK for independent verification of a named ticket. Preserve earlier evidence at its original paths.
 
-Use Python 3.12 or newer from the repository root. The CLI uses the standard library. On a new machine, inspect `python3 -m research.wire`, then use `--apply` to route existing installed skills to this checkout. It retains a backup under the Codex home. The repository [supervisor](../skills/supervisor/SKILL.md) and [researcher](../skills/researcher/SKILL.md) files are authoritative. The previous board, host, rebuild receipts and research graph are historical.
+Use Python 3.12 or newer from the repository root. The offline CLI uses the standard library. Live staffing and delivery use the running local Codex app server and `uv` for the pinned WebSocket client in [sessions.py](sessions.py). On a new machine, inspect `python3 -m research.wire`, then use `--apply` to route existing installed skills to this checkout. It retains a backup under the Codex home. The repository [supervisor](../skills/supervisor/SKILL.md) and [researcher](../skills/researcher/SKILL.md) files are authoritative. The previous board, host, rebuild receipts and research graph are historical.
 
 ### Proof obligations
 
@@ -68,17 +68,20 @@ For a program with a proof register, use the [representation table](../programs/
 
 ## Launch only on explicit authorization
 
-1. Confirm main is current with its configured upstream origin/main. Verify available session capacity and actual supervision and researcher thread IDs. When authorized, create or resume separate sessions for this run. Register them before dispatch. The CLI addresses existing sessions with `codex queue`. It does not allocate threads or expand the host's capacity.
-2. In ignored `.tasks/research/runs/` keep a private JSON roster such as `{"supervisor":"SESSION1","A":"SESSION2","CHECK":"SESSION3"}` with exactly the configured roles. Use real session IDs. One session belongs to one live roster. No user IDs, session IDs or credentials in reports.
+1. Confirm main is current with its configured upstream origin/main. Verify capacity. Every supervisor and researcher uses **GPT-6.3-Astra with Max reasoning**, independently of the caller. Keep the initiating thread outside the roster. The harness leaves global settings unchanged.
+2. Use `prepare` to reserve blank threads without sending prompts or starting a clock. It saves each ID under the ignored `.tasks/research/runs/` directory and can resume partial setup. For existing idle sessions supply a private roster such as `{"supervisor":"SESSION1","A":"SESSION2","CHECK":"SESSION3"}` with exactly the configured roles. One session belongs to one live roster. No private IDs or credentials in reports.
 3. Execute the following commands with the chosen slugs and roster file. Run the foreground host once for the checkout. An existing host picks up additional runs automatically. A service manager may instead invoke `tick` every minute. Do not run the historical host.
 
 ```sh
-python3 -m research launch PROGRAM SPRINT RUN .tasks/research/runs/ROSTER.json
+python3 -m research prepare PROGRAM SPRINT RUN
+python3 -m research launch PROGRAM SPRINT RUN .tasks/research/runs/RUN.json --notify
 python3 -m research status RUN
 python3 -m research serve
 ```
 
 Launch fixes start, cutoff and review in UTC. The host uses elapsed quarter hours, with staffing, alignment and hourly review. The cutoff prompts handback only. There is one closeout slot, no recurring work after review and a 15-minute delivery grace for that slot. It skips missed slots. Restarting the host preserves the clock. Duplicate deliveries have one usable token. Check `slots RUN` for missed receipts. A silent queue gets a replacement token after five minutes. A running slot holds ordinary dispatch for up to 20 minutes. Closeout and cutoff take precedence. Resolve failed deliveries by verifying session state. Use `stop RUN REASON` as supervisor on an explicit stop. Stop disables dispatch and admissions immediately. Owners may preserve existing work.
+
+Launch verifies the full roster before starting the clock. The host and supervisors recheck recipients before each `codex queue` delivery. Idle threads with drifted settings are corrected. Launch or delivery fails if the settings cannot be verified. Inspect the reported problem before retrying. Use `--notify` in a Codex conversation to request program-prefixed supervisor events there. Omit it when no updates are requested. Researchers send handoffs only to their supervisor.
 
 ## Issue, claim and recover
 

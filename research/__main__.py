@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import board, corpus, dashboard, dispatch, publish, reviews
+from . import board, corpus, dashboard, dispatch, publish, reviews, sessions
 
 
 def main():
@@ -19,6 +19,11 @@ def main():
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("list")
     commands.add_parser("dashboard")
+    prepare = commands.add_parser(
+        "prepare", help="reserve a private roster of verified idle Max threads"
+    )
+    for field in ("program", "sprint", "run"):
+        prepare.add_argument(field)
     launch = commands.add_parser(
         "launch", help="register an authorized run with existing session IDs"
     )
@@ -26,6 +31,11 @@ def main():
     launch.add_argument("sprint")
     launch.add_argument("run")
     launch.add_argument("roster", type=Path)
+    launch.add_argument(
+        "--notify",
+        action="store_true",
+        help="request program-prefixed supervisor updates here",
+    )
     commands.add_parser("status").add_argument("run")
     stop = commands.add_parser("stop")
     stop.add_argument("run")
@@ -137,9 +147,18 @@ def main():
         return [board.status(root, run) for run in board.runs(root)]
     if args.action == "status":
         return board.status(root, args.run)
+    if args.action == "prepare":
+        return sessions.prepare(root, args.program, args.sprint, args.run)
     if args.action == "launch":
+        if args.notify and not os.getenv("CODEX_THREAD_ID"):
+            raise ValueError("--notify requires an initiating Codex conversation")
         return board.launch(
-            root, args.program, args.sprint, args.run, board.read(args.roster)
+            root,
+            args.program,
+            args.sprint,
+            args.run,
+            board.read(args.roster),
+            notify=os.getenv("CODEX_THREAD_ID") if args.notify else None,
         )
     if args.action == "stop":
         return board.stop(root, args.run, args.owner, args.reason)

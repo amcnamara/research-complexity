@@ -117,7 +117,7 @@ def status(root, run, now=None):
         return snapshot(db, config, int(time.time()) if now is None else now)
 
 
-def launch(root, program, sprint, run, roster, now=None):
+def launch(root, program, sprint, run, roster, now=None, *, notify=None):
     directory = plan(root, program, sprint)
     slug(run)
     spec = read(directory / "sprint.json")
@@ -193,6 +193,8 @@ def launch(root, program, sprint, run, roster, now=None):
             "cutoff": start + hours * 3600,
             "review": start + review * 3600,
         }
+        if notify:
+            config["notify"] = notify
         temp = state(root) / f".{run}.tmp"
         temp.unlink(missing_ok=True)
         with closing(sqlite3.connect(temp)) as db, db:
