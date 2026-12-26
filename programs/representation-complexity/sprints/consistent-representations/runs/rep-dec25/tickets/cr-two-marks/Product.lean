@@ -1,3 +1,4 @@
+import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Finset.Max
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
@@ -152,8 +153,45 @@ theorem close {R B c : ℝ} (hb : 1 ≤ B) (hc : c ≤ 2)
   have hp : 0 < R+B-c := by linarith
   nlinarith [mul_pos (sub_pos.mpr hgt) hp]
 
+/-- Number of pairs of central subsets with a fixed difference size 2k,
+first choosing the difference and then choosing the first subset. -/
+theorem cutTerm (r k : ℕ) (hk : k ≤ r / 2) :
+    r.choose (2*k) * (2*k).choose k * (r-2*k).choose ((r-2*k)/2) =
+      r.choose (r/2) * ((r-r/2).choose k * (r/2).choose (r/2-k)) := by
+  let s := r/2
+  have hs : s ≤ r-k := by dsimp [s]; omega
+  have h1 := Nat.choose_mul (n := r-k) (k := s) (s := k) hs hk
+  have h2 := Nat.choose_mul (n := r-k) (k := s) (s := s-k) hs (by omega)
+  rw [show r-k-k = r-2*k by omega] at h1
+  rw [Nat.choose_symm (n := s) hk, show r-k-(s-k) = r-s by omega,
+      show s-(s-k) = k by omega] at h2
+  change _ = r.choose s * ((r-s).choose k * s.choose (s-k))
+  rw [Nat.choose_mul (n := r) (k := 2*k) (s := k) (by omega) (by omega),
+      show 2*k-k = k by omega, show (r-2*k)/2 = s-k by dsimp [s]; omega,
+      mul_assoc, ← h1, h2, Nat.choose_symm hk]
+  rw [mul_comm ((r-s).choose k), ← mul_assoc, ← Nat.choose_mul (by omega : s ≤ r) hk,
+      mul_assoc]
+
+/-- Equation (14), including odd and empty block lengths. -/
+theorem centralCuts (r : ℕ) :
+    (∑ k ∈ range (r/2+1),
+      r.choose (2*k) * (2*k).choose k * (r-2*k).choose ((r-2*k)/2)) =
+        (r.choose (r/2))^2 := by
+  have h := Nat.add_choose_eq (r-r/2) (r/2) (r/2)
+  rw [Nat.sub_add_cancel (by omega : r/2 ≤ r),
+      Finset.Nat.sum_antidiagonal_eq_sum_range_succ
+        (fun i j => (r-r/2).choose i * (r/2).choose j)] at h
+  rw [sq]
+  conv_rhs =>
+    rhs
+    rw [h]
+  rw [mul_sum]
+  exact sum_congr rfl fun k hk => cutTerm r k (Nat.le_of_lt_succ (mem_range.mp hk))
+
 #print axioms removeExcess
 #print axioms atom
 #print axioms tensor
 #print axioms close
+#print axioms cutTerm
+#print axioms centralCuts
 end ParityLists
