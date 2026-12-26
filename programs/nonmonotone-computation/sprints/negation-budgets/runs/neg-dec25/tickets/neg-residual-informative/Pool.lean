@@ -71,7 +71,32 @@ theorem fixed (S : Finset ι) (mono : ∀ a b, a ⊆ b → Y a ⊆ Y b)
     rw [rest i hi, ← rest j hj] at hr
     exact (mem_sdiff.mp (new j (mem_sdiff.mp hr).1)).2 xj
 
+omit [DecidableEq ι] in
+/-- Multiple hit classes may activate jointly. Only the designated hits
+    need be charged in addition to the pointwise budget. The activated
+    cells and the input unions of the classes are indexed by i. -/
+theorem joinClasses (S : Finset ι) (mono : ∀ a b, a ⊆ b → Y a ⊆ Y b)
+    (budget : ∀ a, (Y a \ a).card ≤ n)
+    (activate : ∀ i ∈ S, d i ⊆ Y (x i))
+    (E : Finset α) (hit : ι → Finset α)
+    (inside : ∀ i ∈ S, d i ⊆ E)
+    (charge : ∀ i ∈ S, x i ∩ E ⊆ hit i) :
+    (S.biUnion d).card ≤ n + ∑ i ∈ S, (hit i).card := by
+  let z := S.biUnion x
+  have sub : S.biUnion d ⊆ (Y z \ z) ∪ S.biUnion hit := by
+    intro a ha
+    obtain ⟨i, hi, ai⟩ := mem_biUnion.mp ha
+    by_cases az : a ∈ z
+    · obtain ⟨j, hj, aj⟩ := mem_biUnion.mp az
+      exact mem_union_right _ (mem_biUnion.mpr
+        ⟨j, hj, charge j hj (mem_inter.mpr ⟨aj, inside i hi ai⟩)⟩)
+    · have incl : x i ⊆ z := fun f hf => mem_biUnion.mpr ⟨i, hi, hf⟩
+      exact mem_union_left _ (mem_sdiff.mpr ⟨mono _ _ incl (activate i hi ai), az⟩)
+  exact (card_le_card sub).trans ((card_union_le _ _).trans
+    (Nat.add_le_add (budget z) card_biUnion_le))
+
 #print axioms sample
 #print axioms fixed
+#print axioms joinClasses
 
 end Pool
