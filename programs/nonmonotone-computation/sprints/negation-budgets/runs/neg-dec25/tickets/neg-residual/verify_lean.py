@@ -30,3 +30,4 @@ with TemporaryDirectory() as out:
           "UnmatchedRowsAndColumns.lean")
     check(*flags, ticket / "Frozen.lean")
     check(*flags, ticket / "Panels.lean")
+    check(*flags, ticket / "Ballots.lean")
