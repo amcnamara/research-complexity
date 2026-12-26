@@ -1,0 +1,38 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-order-components",
+  "question": "For minimum-free tournament duals with all cycle refinements, can the ratio of total weight to the number of oriented triangles grow without bound when every negatively weighted tournament has strongly connected components of bounded size k, starting at k = 4?",
+  "family": "ORDER",
+  "test": "Build on ge-order (94ce9877b). Supervisor's k = 3 control sums the excess probability that one cycle vertex beats a random subset of outsiders over the probability that the whole cycle does. This vanishes on isolated cycles. Four-vertex components break that cancellation. Test a uniform O_k(n³) bound or construct growing ratios. A counterexample to an attempted cover must name its surviving obstruction. Distinguish the bounded-component restriction from unrestricted duals. No further fixed-factor optimization. Structural only, no cryptanalysis or solver development. Protect to 08:20:58Z or decision. Use RESEARCHER.md math checks.",
+  "verifies": null,
+  "summary": "Prove the ordering ratio bounded through component size four and at least logarithm squared from size five",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-order"
+  ],
+  "subjects": [
+    "ordering principle",
+    "strongly connected components",
+    "total coefficient size"
+  ],
+  "significance": "Four is the last component cap forcing bounded ratio to the triangle count. A signed family of shifted prefixes gives a supercubic lower bound even on components of size five. Separately, nested cuts require unbounded leading components on negative inputs for superpolynomial growth.",
+  "prior": "Potechin and Zhang, arXiv:2205.03577v1 section 4.2 and ICALP 2024 section 4 question 2, Appendix C. Extends the fixed-block control and the supervisor's isolated-cycle comparison. Priority unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-components/verification.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-components/four.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-components/five.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-components/boundary.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-components/Prefix.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-components/Table.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-components/four.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-components/profiles.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-components/controls.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-components/cuts.py"
+  ],
+  "published": "2026-12-26T04:56:22Z",
+  "obligation": "order",
+  "premises": "Signed real mass on minimum-free tournaments. Every oriented triangle refined by arbitrary edge literals has absolute mass at most one. For the upper bounds only negative support is capped. For the lower construction every component on both signs has size at most five. With C oriented triangles and dyadic m at least two, n-3 at least 2^(20m) suffices for mass C m^2/21.",
+  "gap": "The unrestricted lower bound is polynomial. Fixed component caps cannot yield superpolynomial mass. A matching bound at cap five and the optimal unrestricted growth are open. Lean checks the profile cancellation, conditional insertion count and scalar estimates. Distributional and asymptotic steps are hand proofs pending independent review."
+}
