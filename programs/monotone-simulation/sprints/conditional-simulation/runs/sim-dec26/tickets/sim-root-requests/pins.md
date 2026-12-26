@@ -1,6 +1,6 @@
 # Buying all choices when the request list is short
 
-There is a direct circuit consequence of small negative proofs. Use the [same seed, signed gates and notation](requests.md#setup-and-exact-scope). Let $p$ be any integer in $`[2am,3am]`$ for the same sufficiently small constant $a$. Take a paid list of signed sources $`P_i`$ of total size $s$ including one unit per entry. Assume that **each** yes word of weight $p$ $z$ admits some $i$ and $`T\subseteq[m]\setminus z`$ with $`|T|\le t`$ and $`P_i(z,T)=1`$. The implementation and proof can vary with $z$. Here $`0\le t\le k`$.
+There is a direct circuit consequence of small negative proofs. Use the [same seed, signed gates and notation](requests.md#setup-and-exact-scope). Let $p$ be any integer in $`[2am,3am]`$ for the same sufficiently small constant $a$. Take a paid list of signed sources $`P_i`$ of total size $s$ including one unit per entry. Assume that **each** yes word $z$ of weight $p$ admits some $i$ and $`T\subseteq[m]\setminus z`$ with $`|T|\le t`$ and $`P_i(z,T)=1`$. The implementation and proof can vary with $z$. Here $`0\le t\le k`$.
 
 For every fixed set $F$ of $p$ coordinates there is a positive circuit on the remaining inputs of size at most
 
@@ -10,6 +10,12 @@ For every fixed set $F$ of $p$ coordinates there is a positive circuit on the re
 ```
 
 Take the exponent to be zero for $t=0$. It accepts every $x$ with $`h(F\cup x)=1`$. Under [signed soundness (3)](requests.md#setup-and-exact-scope) for $`B=[m]`$ it rejects every $x$ with $`|x|\ge m/3`$ and $`h(F\cup x)=0`$. With signed rejection on all seed negatives it computes the **entire** restriction $`h(F\cup x)`$. No conditions on the substituted positive simulator outside its own endpoints are used.
+
+## Relation to negation width
+
+[Jukna and Lingas, STACS 2019, Lemmas 2.2, 2.3 and 3.1, Theorem 1.6](https://drops.dagstuhl.de/storage/00lipics/lipics-vol126-stacs2019/LIPIcs.STACS.2019.41/LIPIcs.STACS.2019.41.pdf#page=6) already extract positive circuits by setting random variables to zero, killing remaining negative literals and ORing paid copies. Their hypothesis bounds the number of negated variables in a term witnessing each prime implicant. See also the [journal version](https://doi.org/10.1016/j.jcss.2022.05.003). The numbering here refers to the conference version.
+
+For exact implementations the connection is direct. Form a signed circuit for $`h(F\cup x)`$ by ORing all sources on $`(F\setminus D)\cup x`$ with complementary signs, for all the paid $D$ below. This includes $`D=\varnothing`$ and every other copy computes a minorant. For a minimal true free support $U$, one witness in $`F\cup U`$ uses exactly $U$ outside $F$ by minimality. Remove $`|U|`$ pins avoiding that witness to get a word of weight $p$. Its short proof gives a term on the free bits with at most $t$ negated variables. Its positive support must be all of $U$, since otherwise the same proof succeeds on a proper subset. Thus the dense assumption induces bounded negation width on this restriction. The direct calculation below also handles high-no soundness, keeps the masks small and tunes their density to $t$ and $k$. The basic restriction and OR step is prior work.
 
 ## Two mask families
 

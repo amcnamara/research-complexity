@@ -72,7 +72,9 @@ d_0=\lceil(2C+1)L/\tau\rceil,\qquad \tau=\log\lambda .
 
 For honest residual computations one may truncate a longer explanation at this depth, since every internal word with a true signed proof is a yes. With weaker sources the terminal condition at the specified depth is part of the hypothesis.
 
-At most one interval starts earlier and meets the strip. It accounts for $o(m)$ weights by the positive argument. Every interval starting in the strip has at most $d_0$ weights by [the menu inequality (1)](menu.md#claim), since $`H2^{H/d_0}=O_C(L\lambda^{C/(2C+1)})=o(c)`$ for $`H=\log P_*`$. The remaining $`\Theta(m)`$ weights force width $`\Omega_C(m\tau/L)`$. This version needs no request hypothesis in the interior of any interval.
+At most one interval starts earlier and meets the strip. It accounts for $o(m)$ weights by the positive argument. Every interval starting in the strip has at most $`d_0`$ weights by [the menu inequality (1)](menu.md#claim), since $`H2^{H/d_0}=O_C(L\lambda^{C/(2C+1)})=o(c)`$ for $`H=\log P_*`$. The remaining $`\Theta(m)`$ weights force width $`\Omega_C(m\tau/L)`$. This version needs no request hypothesis in the interior of any interval.
+
+**At the target width.** Suppose instead $`u\le K m/L`$ for fixed $`K\gt0`$ and require the same start rule at $`d_1=\lfloor a L/(4(K+1))\rfloor`$ in place of $`d_0`$. Then the method price is at least $`2^{\Omega_K(L\tau)}`$. Indeed if $`H=\log P_*\le L\tau`$, (1) bounds the one early overlap by $`O(m\tau/\sqrt\lambda)=o(m)`$. Here $`P_*`$ also bounds the actual positive gates. At least $am/2$ weights remain, in at most $`u+1\le(K+1)m/L`$ intervals. Some start in the strip therefore has more than $`d_1`$ weights and the [depth bound](menu.md#claim) gives $`H=\Omega_K(L\tau)`$. Larger $H$ already suffices. Conversely, the [paid dictionary construction](../sim-root-margin/bands.md) at span a large enough constant times $L$ achieves the target at that order of log price under eventual polynomial ordinary K3 size. It preserves a witness at every step, so the start rule holds at every shorter depth.
 
 ## Verification
 
