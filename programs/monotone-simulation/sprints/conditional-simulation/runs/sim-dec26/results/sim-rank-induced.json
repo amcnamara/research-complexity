@@ -1,0 +1,45 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-rank-induced",
+  "question": "Does the bounded directional certificate obstruction on native HALF-CLIQUE persist with a paid count of edges induced on the common neighbors, or does access to those edges give a sublinear-rank construction?",
+  "family": "RANK",
+  "test": "The separating induced-edge threshold at 33e95e6b3 defeats the former direct comparison. First test a replacement for that comparison on whole graphs, or a paid positive construction that survives beyond the previous promise. Charge the rank and actual-cut certificates separately. Stop at a decisive change or record the first unresolved condition. Structural nonuniform circuit size only. No solver development or cryptanalysis. Protect through 19:42:18 UTC unless decisive earlier.",
+  "verifies": null,
+  "summary": "Counting edges among common neighbors still forces linear directional rank on HALF-CLIQUE with bounded certificates from a polynomial pool.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-rank-exclusive",
+    "uses=sim-dec26/sim-rank-paired",
+    "uses=sim-dec26/sim-synth-laws"
+  ],
+  "subjects": [
+    "common rank",
+    "directional covers",
+    "common neighbors",
+    "local clique counts"
+  ],
+  "significance": "In range (10), $Kb^2=\\Omega(n)$ survives arbitrary omissions of whole weight pairs. A polynomial pool and bounded certificates therefore exclude a growing saving by this directional construction, even with a paid induced count. Counting edges inside a degree class is a distinct next test.",
+  "prior": "Extends sim-rank-exclusive at 33e95e6b3. Jain and Seshadhri define per-edge clique counts. Barrus and Donovan Theorem 3.3 preserves neighborhood degree lists by switches. Here opposite prefixes cancel slot dependence and nested realizations preserve the additional induced count. Beimel and Weinreb Theorem 3.1 supplies the weighted threshold price. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-induced/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-induced/graphs.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-induced/comparisons.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-induced/bound.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-induced/price.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-induced/checks.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-induced/Balance.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-induced/Counts.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-induced/fixture.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-induced/local.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-induced/exercise.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-induced/control.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-induced/control.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-rank-induced/order.py"
+  ],
+  "published": "2026-12-26T17:21:52Z",
+  "obligation": "reuse",
+  "premises": "Native labelled HALF-CLIQUE on $n$ edge bits, increasing $K$-level rank, raw conjunction guards and at most $b$ true tests per yes including its guard. Tests threshold sums over labelled pairs of graph-monotone functions of the bit, three neighbor degree multisets and the number of edges among common neighbors. The exact cuts, certificate terms, guards, ties and selector are charged separately. A fixed polynomial price covers (14)–(16). Ordinary polynomial size is assumed only for the conditional receiver.",
+  "gap": "The obstruction even allows free joint profile maps. A polynomial implementation is given for the specified paid classes. Short certificates for the actual rank cuts do not follow here from general positive cut size. Counting only edges with high-degree endpoints gives a two-level promise control that fails on isolated half-cliques. Arbitrary redesign, priority and independent review remain open."
+}
