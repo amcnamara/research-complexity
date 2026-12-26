@@ -1,0 +1,55 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-plane-review",
+  "question": "For any fixed integer m>=4 and integer n>=1, take m disjoint blocks of n visible signs. A target P has arbitrary probability profile p on F_2^m for their negative-count parity vector, uniform within each parity cell. Set rho=max_i p_i, b_n=2^(-n) binom(n,floor(n/2)). Let D be TV distance from p to the convex hull of uniform laws on affine subspaces of dimension two in F_2^m. Let Q be any mixture with a prechosen list of K normalized exponentials of real quadratic polynomials on the mn signs or limits of such laws. Allow arbitrary label-dependent fields and interactions including cross-block terms and arbitrary fixed mixture weights, no auxiliary signs, observations or free seed. At whole-word TV(P,Q)<=epsilon, 0<epsilon<1, is D<=epsilon+4^m rho K b_n^m sqrt(mn-1), including for varying p? In particular, does D>=epsilon+gamma for fixed gamma>0 force K=Omega_{m,gamma}(n^((m-1)/2))?",
+  "family": "CHECK",
+  "test": "Independent statement review. Freeze test and prior exposure before receiving the revision. Check both directions and the complete resource guarantee. Bound review to the named claim, preserve exposures and limitations. Protect through 10:15:58 UTC or decisive evidence, with handback of issued work by soft review if necessary. Structural only, no cryptanalysis or solver work.",
+  "verifies": "cr-affine-converse",
+  "summary": "Confirm the affine plane distance bound for visible quadratic mixtures",
+  "outcome": "confirmed",
+  "links": [
+    "uses=rep-dec25/cr-thresholds",
+    "uses=rep-dec25/cr-profile-review"
+  ],
+  "subjects": [
+    "visible quadratic mixtures",
+    "affine planes",
+    "parity profiles"
+  ],
+  "significance": "Confirmed D <= epsilon + 4^m rho K b_n^m sqrt(mn-1) for the affine plane hull. A fixed positive margin forces Omega_{m,gamma}(n^((m-1)/2)) labels. The independent check uses an exact clipping identity, a second estimate after trimming, both orientations of each shifted pair and a single TV dual budget.",
+  "prior": "Montufar, Kybernetika 49 (2013), Lemma 4 concerns exact family inclusion. Chayes, Machta and Redner (13) give doubled energy. Huczynska, Rakhmonov and Yip Theorem 4.9 relates to the earlier weighted match step. For these two cutoffs three direct matches suffice. Earlier dyadic and three-block checks disclosed. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-plane-review/review.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-plane-review/proof.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-plane-review/cutoffs.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-plane-review/Plane.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-plane-review/geometry.py",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-plane-review/check.py"
+  ],
+  "published": "2026-12-26T09:21:49Z",
+  "obligation": "reuse",
+  "premises": "Fixed m at least four, n at least one, disjoint equal blocks of visible signs. The target has an arbitrary parity profile p, possibly varying with n, and is uniform inside each cell. One prechosen list of K normalized real quadratic exponentials or limits, arbitrary fixed probabilities, fields and interactions across all signs. No auxiliary signs, observations or free seed. One whole-word TV budget epsilon in (0,1).",
+  "gap": "No gap found in the assigned finite bound or its fixed positive margin implication. The bound alone need not give the same power for vanishing margins. The upper constructions and projection examples are outside this review. A higher-dimensional converse would have to handle multiple positive pairs per difference. Only parts of the proof are formalized.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T08:56:53Z",
+      "test": "Try to break the passage from three to four blocks with scores whose large coordinates form a set without a parallelogram, especially a six-point cap in F_2^4. Use the dual maximum plane average, solve exact packing and TV tests for uneven profiles and partial overlaps, and test translated scores on quarter-balanced and half-balanced vectors. In a squared one-label bound separate zero differences from each nonzero displacement: can one fixed-block restriction charge one positive pair against all remaining pairs without double charging? Challenge the diagonal with negative scores, heavy overshoots, empty factors and dominant-cell trimming. Track all constants up to 2^m per capped label, count the common TV budget only once, and check small n, varying profiles and the fixed-gap consequence.",
+      "exposure": "Continuing CHECK reviewer. I checked cr-pairing, cr-thresholds, cr-equality, cr-four-cells and cr-profile-review here. I know the three-block plane hull proof, its signed square and reverse test, the dyadic clipping and product bounds, trimming, mask counts and TV dual. I previously suggested fixing one changed block to test a pair, and saw the question of extension beyond three blocks. Earlier state and index reading may include incidental leads. I do not recall a proof of this arbitrary-m bound. No new evidence or program search for this ticket before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T08:59:56Z",
+      "revision": "69d6ff86861e7dc4fbad791de5c1abbd5d51bf4a",
+      "files": {
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-affine-converse/Affine.lean": "7eeda4dc3e9e426a4c6f2f258fc4b8e0cf3841423663b59349ef4222dd34b347",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-affine-converse/check.py": "5afd5b2bee9dd939806de7efa85bd07be2260e0245b1f124002432ba2c5316f1",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-affine-converse/controls.md": "4b0518bfa1f59b8ec1502586bbbd0ab0bdefdbefc93f732a834ca9fb9fe19315",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-affine-converse/controls.py": "e4bb5146926efaa491868d8e286ce979f6ee66fb4a7c14f50b20b53d5bbd5ebd",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-affine-converse/planes.md": "e2921c243f3d408f7924ec3fce8f7ac514dc900c55009479be159adbb65b985a",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-affine-converse/result.md": "ed346079f5b6b88b2ae524cba04889bad8139682781446b8ba243a5f2d12612b",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/results/cr-affine-converse.json": "dabb46184dd112a4449b617ed0f49784ffea85ebb8456ccdc08fc38317b1b633"
+      }
+    }
+  }
+}
