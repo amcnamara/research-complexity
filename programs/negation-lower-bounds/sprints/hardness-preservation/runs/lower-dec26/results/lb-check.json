@@ -1,0 +1,42 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check",
+  "question": "Fix a real constant C. For all sufficiently large integer n, let q and b be nonnegative integers with q >= log_2 n - log_2 log_2 n - C. Suppose 2^q pairwise disjoint blocks of b independent input bits each fit among n input bits. Every monotone Boolean function of one such block admits a nonuniform monotone circuit of size polynomial in n, with a bound depending only on C, for one exact output on the entire cube. Count each binary AND and OR once, with free constants, wires, sharing and arbitrary depth, and zero NOT gates.",
+  "family": "CHECK",
+  "test": "Independent statement review only. Record prior exposure and first adverse test before seeing the source, then request the launch pin. Return the exact scope of the historical claim.",
+  "verifies": "lb-copy",
+  "summary": "Confirm the single-block monotone size ceiling at the disjoint packing threshold",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "monotone circuits",
+    "disjoint copies"
+  ],
+  "significance": "Rules out superpolynomial cost in ambient n from one such block alone. A middle-layer count also excludes a common polynomial across every C. The K3 lower budget is unchanged.",
+  "prior": "Savage, Models of Computation, section 9.1 p. 392 gives the cofactor identity. The December 25 circuit ledger and neg-dec25/neg-residual use the truth-table bound. Independent verification only, no priority claim.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check/OneBlock.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check/check.py"
+  ],
+  "published": "2026-12-26T10:24:35Z",
+  "obligation": "copies",
+  "premises": "For fixed real C and integers n at least 2, q and b nonnegative, assume q at least log2 n minus log2 log2 n minus C and 2^q disjoint b-bit blocks among n coordinates. For any increasing function on one block a single nonuniform formula is exact on the entire cube with 2(2^b-1) binary AND/OR gates, no NOT, free wires and constants. Size is at most 2(n^ceil(2^C)-1) without sharing.",
+  "gap": "Only the historical single-block claim is confirmed. Reuse may invalidate b times 2^q at most n. Joint constraints and compatible residual extraction for K3 remain open. No verdict on subsequent COPY work.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T09:54:30Z",
+      "test": "Try to break a bound uniform over the block function by taking the least legal integral q, the largest packed b and a threshold with a full middle layer of minimal true sets. Independently synthesize by splitting on a bit and using f0 OR (x AND f1). Check both values at every split without negation, charge the entire binary recursion without sharing including constant leaves, and test whether rounding, negative or nonintegral C, or b=0 can violate an explicit polynomial depending only on C.",
+      "exposure": "No prior exposure to this claim or its proof beyond the statement just shown and the required startup instructions. Familiar with elementary monotone circuit synthesis and logarithm laws."
+    },
+    "pin": {
+      "at": "2026-12-26T09:58:58Z",
+      "revision": "14590c8342504b7ee1ac2ccf5f7bdab340196f1c",
+      "files": {
+        "programs/negation-lower-bounds/STRATEGY.md": "e1994ed86f79341238cb4fac3f1081ec560e9a4e22885ed6de7f2bc65eb16db2"
+      }
+    }
+  }
+}
