@@ -1,0 +1,46 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-check-six",
+  "question": "For all integers m>n≥1 put d=m−n and A=n²m∫₀¹ u^(d−1)(2−u)^n du. On arbitrary m by n Boolean matrices let each allowed column specify one all-zero row, two ones in different rows of one column, or two ones in different columns of one row, conjoined with any further literals of either polarity. Is the infimum T_F of sum of absolute real coefficients of finite combinations of these columns equal pointwise to one between A/(24e) and 6A, where e is Euler’s number? No auxiliary variables, degree bound, error or promise. Does the lower bound persist for combinations required to equal one only on matrices with exactly one one per row?",
+  "family": "CHECK",
+  "test": "Review uniformly including small, transitional and very unbalanced sizes. Assess normalization, cost of all refinements and applicability to the promised domain. Preserve exposure and first countertest. Structural proofs only. No cryptanalysis or solver development.",
+  "verifies": "ge-surplus-transition",
+  "summary": "Confirm the uniform functional pigeonhole coefficient bounds and the lower bound on maps",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "pigeonhole",
+    "nullstellensatz",
+    "total-search"
+  ],
+  "significance": "Confirm uniform functional mass between A/(24e) and 6A and the same lower bound for map-only identities. Direct counting of partial injections gives A/(12e) on maps, gaining order n² over the earlier matching-domain lower estimate. A skew product rules out using a fixed midpoint at every ratio. Reassess the functional surplus obligation including m=2n.",
+  "prior": "Potechin and Zhang ICALP 2024 Definitions 5–9 and 13, Proposition 12 and section 4 question 1. Tripodo Hexagon 2611.01187v1 Proposition 14, Lemma 15 and Corollary 16 give the empty-hole construction, matching-domain lower bound and phase estimates. Carlen, Lieb and Loss math/0508096v1 Theorem 1.1 gives the permanent estimate.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-six/review.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-six/verify.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-six/Boxes.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-six/Integral.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-six/Permanent.lean"
+  ],
+  "published": "2026-12-26T05:52:19Z",
+  "obligation": "surplus",
+  "premises": "All integers m>n≥1. Arbitrary Boolean boards with the empty-row, same-hole pair and within-row pair sources, arbitrary literal refinements of either polarity, exact finite identities with real coefficients, no auxiliaries or degree bound. Charge absolute coefficient sum. The lower proof uses one signed measure on maps, controlling every product of allowed row sets after two pins. The upper certificate uses the first min(m,3n) rows and pays for every consistent product.",
+  "gap": "No missing implication in the assigned inequalities at the pinned revision. Lean verifies the integral estimates, smoothing and permanent bound, the collision identity given matching expansions, and the cost implication. The combinatorial expansions and the assembly of the full theorem are hand proofs. The upper argument uses within-row sources. Plain upper bounds, binary proof lengths and priority remain separate.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T05:32:51Z",
+      "test": "Start with n=1,2 and both the minimum and very large surpluses. On exactly-one rows identify every nonzero refinement with a product of arbitrary allowed hole sets containing a forced pair. Try to break a signed collision dual on skew boxes, particularly one large excluded set or many restrictions to the same small set. Check by exact small enumeration without assuming symmetry of an optimal proof. For the upper bound count partial injections by size and try a telescoping identity, forcing empty and multiple rows simultaneously and charging every twin-literal correction. Compare both cost formulas to the integral by an exact finite expansion and test the constants near d=n as well as the tails.",
+      "exposure": "I reviewed the historical ordering dual, signed ordering recursion, unary degree boundary, prefix matching communication separation and ordering coefficient lower bound earlier in this run. I read the sprint surplus question and program notes, saw shared ticket names and literature including the Potechin and Zhang paper on pigeonhole and ordering and work on matching moments. I have prior exposure to the problem and neighboring methods. I do not recall reading a proof of this specific integral comparison or its restricted lower bound."
+    },
+    "pin": {
+      "at": "2026-12-26T05:33:46Z",
+      "revision": "2422111e1b38ffc1406b4b0c6c7e0deeac3940b4",
+      "files": {
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-transition/boundary.md": "111979ba0ba55932307c62a58008f99e242a934ca47140b2f19686faacda7a1d",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-transition/boundary.py": "7dd4b3b52c0357db40d019285a30dd63040166dc06515764a92e9447b028d718"
+      }
+    }
+  }
+}
