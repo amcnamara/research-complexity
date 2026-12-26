@@ -9,6 +9,8 @@ For the benchmark K3 at all sufficiently large lengths and HC on its native leng
 
 Both directions use exact nonuniform size and the same family, under the same hypothetical ordinary polynomial bound. This is a statement about the extra wires. In particular, permitting a fixed number of attempts with bounded widths cannot rescue the conversion. A growing number of attempts cannot supply the missing scalar upper bound by this argument.
 
+The [decision-tree strengthening](codes.md) gives a larger lower bound when no single input witnesses the full bit-query depth.
+
 ## A chain chosen from the actual completions
 
 For any increasing $f$ suppose $v$ is a yes input at which deleting any one of $M$ designated present coordinates gives a no. For every $y\le v$ with $f(y)=1$, all those bits must be present by monotonicity. Any selection of valid slots, with $K$ common ranks, satisfies
