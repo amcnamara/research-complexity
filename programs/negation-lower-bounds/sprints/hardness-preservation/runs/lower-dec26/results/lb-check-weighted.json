@@ -1,0 +1,59 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-weighted",
+  "question": "Let $m$ be the least prime at least $(\\log_2 n)^2(\\log_2\\log_2 n)^3$. Fix the program seed parameters $k=\\Theta(\\sqrt m)$ and $c=\\Theta(k/\\log m)$ with the same admissible rounding and constant throughout. For $x\\subseteq\\mathbb F_m$ let $h(x)=1$ exactly when $x$ contains the values at $1,\\ldots,k$ of a polynomial of degree below $c$ over $\\mathbb F_m$ having at least $\\lceil k/2\\rceil$ distinct values there. Fix integral $t\\ge1$ and constants $\\sigma,A>0$. Let $g\\le h$ on the full cube have a nonuniform positive circuit of at most $n^A$ binary AND and OR gates, unlimited depth and free constants, wires and fan-out. Each $F_j$ for $1\\le j\\le t$ is an arbitrary increasing Boolean function of at most $m-\\sigma k$ bits, with the following property. Every supplied bit $f$ has its own order of the $m$ positions such that for all subsets $E,H$ satisfying $|A_d\\cap E|\\le |A_d\\cap H|$ for every prefix $A_d$ of that order, one has $f(E)\\le f(H)$. Constants and arbitrary overlaps are allowed. This includes thresholds of sums of arbitrary nonnegative real weights. No cost bound is placed on these bits or the readouts. At every sufficiently large $n$, must there be $P,N$ with $h(P)=1$, $h(N)=g(P)=g(N)=0$ and $F_j(P)\\le F_j(N)$ for all $j$ simultaneously?",
+  "family": "CHECK",
+  "test": "Statement-only independent review. Freeze prior exposure and your own first test before disclosure. Structural nonuniform circuit size only, no solver development or cryptanalysis. Checkpoint within 20 minutes, aim to return by 19:45 UTC.",
+  "verifies": "lb-residual-weighted",
+  "summary": "For fixed $t$ increasing readers of at most $m-\\sigma k$ separately ordered slots each, one pair has $h(P)=1$, $h(N)=g(P)=g(N)=0$ and $F_j(P)\\le F_j(N)$ for all $j$",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lower-dec26/lb-residual-local",
+    "uses=lower-dec26/lb-residual-full",
+    "uses=lower-dec26/lb-residual-thresholds"
+  ],
+  "subjects": [
+    "prefix dominance",
+    "weighted thresholds",
+    "polynomial image seed"
+  ],
+  "significance": "One winner $P$ and one loser $N$ work for every reader simultaneously, even with disjoint omissions. A finite control rules out replacing this answer order by joint data order. Lean checks real weights, adaptive selection inequalities and the construction of the common pair.",
+  "prior": "Kardeş v1 section 3 specifies the seed. Kurz and Tautenhahn v1 Definition 8 orders cumulative counts. Cavalar, Kumar and Rossman v2 Definition 2.2 uses one image. The earlier subset comparison used unit weights. This check includes independently ordered bits and a separate second moment proof for adaptive deficits. Prior exposure recorded before disclosure. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-weighted/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-weighted/affine.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-weighted/Adaptive.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-weighted/Joint.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-weighted/stress.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-weighted/replay.sh"
+  ],
+  "published": "2026-12-26T18:20:34Z",
+  "obligation": "residual",
+  "premises": "Fix $t\\ge1$ and $\\sigma,A>0$ at every sufficiently large assigned seed length. Each increasing Boolean readout has at most $m-\\sigma k$ slots, each monotone in prefix counts for its own order. Readouts and slots are uncharged. Only $g\\le h$ on the full cube pays at most $n^A$ binary positive gates with free wires, constants, sharing and arbitrary depth. I use the private rows with a product background, the common affine embedding, the fixed-union positive transfer and Stevens and de Zeeuw v4 Theorem 4.",
+  "gap": "No gap in the simultaneous answer comparison (9)–(11) with these inputs. The Lean proof assumes a successful sampled configuration. Analytic estimates and their use of the incidence theorem are checked by hand. The common pair need not order all supplied bits. Physical subtree and score applications, unrestricted preprocessing and negation budgets are outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T17:54:03Z",
+      "test": "Try to break simultaneity with readouts on almost all singleton coordinates whose omitted sets are disjoint. Give every bit a different order, including lexicographic weights and nested ties. Try choosing a polynomial image that hits every omitted set but whose rare subimages are all captured by g. Test whether a single dense negative can be made to dominate all relevant outputs without requiring all the individual bits to be dominated across readers. For each reader separately test forcing leading positions, collisions of leading positions, and early prefixes of length two through a logarithmic cutoff. Bound failures conditional on prescribed missing positions, including when these concentrate in early prefixes. Check limited independence, repeated evaluations, seed rounding, one-sided approximation of g and capital cost n^A against the smallest simultaneous success probability. Check that any appeal to negative density really supplies one common negative.",
+      "exposure": "Returning CHECK reviewer. Earlier assignments covered K3, the native seed and its projections and density, signed restrictions, real gates and matching, ranks, orbits, movement, subset thresholds, and the preceding fixed-pair loss count. I know monotone approximation and positive versus negative seed distributions, prefix and threshold arguments, shared witnesses and union bounds. Related statements or leads may have appeared in that work. I have not opened new program state, proof or broad results for this assignment before this freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T17:54:24Z",
+      "revision": "82255e09f501b98cb4c4dfdb3afc3d96d7fcb624",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/Join.lean": "a193b6a74c3501c8ca56ded41834287a97bf00ee02c02439ae550c2d9603bce1",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/Ranks.lean": "bce44be2897bbaa8622b28de4c0b6c93554b72def0b314049ac2c2b0d69b7c31",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/audit.py": "b803a14116a6229765ef86f65d21d54db32ae24bac99e208a00595a0c28be9c6",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/checks.md": "dbabee1d8a81f364489cf58821a80cf61075efe18cc9f6f3df6437f1075ae187",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/comparison.md": "c2a3a8376ec1bc2a2c2364bd9a0513eabf6b9051961230121475751224d823f9",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/dominant.md": "4d558079c6201cfff1d80cb9787e68e10def81742f3cba158f344d8079689ab7",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/prefixes.md": "5b73ce70654663fcf4e7f350221c82b0fbb93a88c1c43e91a997fecc9220e510",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/replay.py": "4a7eb7130344a7b86dab3de434862227b7321145e9395a857308660f0e238d99",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-weighted/result.md": "e6600d5d4ddc56dbe7a54bd9e24d531905f0f51844afc3f1201b7604508df393",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-residual-weighted.json": "cb9f8967daeafe1f4e20dc649eac33ea6f9c8e76391a0d7bf6cb098b607caefd"
+      }
+    }
+  }
+}
