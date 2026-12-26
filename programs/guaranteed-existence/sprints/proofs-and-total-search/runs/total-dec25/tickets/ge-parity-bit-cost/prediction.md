@@ -1,0 +1,7 @@
+# Receiving prediction for separate pointer bits
+
+Recorded on 26 December 2026 UTC before seeing the SYNTH pointer-bit argument or receiving a transfer. Prior work known to me includes my [whole-pointer result](../ge-parity-mobile/README.md) at `eb4a39e6bbd1deb9cebe4b6dffb1bc2cf4c52cfd`. This is a prediction for the receiving model, separate from independent replication.
+
+* I expect a general obstruction to treating many separately computed bits as a single query tree at the same cost. Bounded width of a local verification predicate alone looks insufficient to exclude a loss.
+* On this specific relation I expect $`\log_2|W|+r+\ell+1=\Omega(t)`$ for $W$ the labels, even if the predecessor and successor are unrestricted. Here $r$ and $`\ell`$ bound the row and extra residual queries of the **one** decoder tree at each label. A competing explanation is that aggregating pointer bits only yields a square-root lower bound on the charged sum.
+* Test the uniform-input success probability of a single decoder before selecting an endpoint. Charge each possible tag in its observed affine span at the moment the last new direction is chosen, before seeing its reply. Also charge any final answer outside the observed span. Test whether adaptive choice of earlier row probes or exceptional punctures spoils the estimate. Sum over labels, even ones with the same initial view. The hypothesized invariant is the number of rows where the fresh direction remains independent after deleting the diagonal.
