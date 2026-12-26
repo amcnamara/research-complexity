@@ -1,0 +1,45 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-limit-yes",
+  "question": "For obstruction, keep the direct hidden placement, only middle weight visible, and the same circuit costs, averages and uniformity as in the uniform multiset return. Restrict only the yes distribution to exactly $m$ equal copies with repetitions, leaving the no distribution arbitrary. At what scale of $m$ does divergence of the restricted minimum normalized by $b^2/R$ force divergence for unrestricted populations whenever the premise is attainable? Decide whether the extra $\\sqrt{\\log N}$ loss persists. Distinguish abstract tables, actual positive-band HC realizations and any common-degree supply implication. Structural nonuniform size only. No solver development or cryptanalysis. Bounded probe through 19:42:18 UTC or decisive evidence.",
+  "family": "LIMIT",
+  "test": "First check the prior single-yes control. Determine whether interchanging the restricted population preserves genuine labels and admissible positive responses in both orientations, allowing arbitrary mixtures on the no side. Record a counterexample or first missing implication if no matching scale follows.",
+  "verifies": null,
+  "summary": "With only weight visible and arbitrary no mixtures, the sharp threshold for restricted divergence to force common divergence is $b^2\\sqrt{\\log N/R}$ equal yes copies whenever the premise is attainable.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-limit-uniform",
+    "extends=sim-dec26/sim-limit-hidden",
+    "uses=sim-dec26/sim-limit-support",
+    "uses=sim-dec26/sim-limit-averages",
+    "uses=sim-dec26/sim-limit-scattered",
+    "uses=sim-dec26/sim-check-scattered"
+  ],
+  "subjects": [
+    "native HALF-CLIQUE",
+    "uniform yes multisets",
+    "bounded variation",
+    "discrepancy",
+    "common selector"
+  ],
+  "significance": "With the no side unrestricted, arbitrary yes masses need order $b^2/\\sqrt R$ atoms. At that scale, supplied growing bands give laws with $Y_{2m}=H=0$ but $b^2Y_m/R=\\Theta(\\min(D,\\sqrt{\\log N}))$. Each example uses one law for all three scores.",
+  "prior": "Li and Nikolov Lemma 9 and Claim 10 treat Haar discrepancy for signs. Larsen PartialColor uses spectral constraints. The earlier uniform graph law admits a single comparison yes and gives zero under this test. Local degree certificates and paired weight orders realize the opposite restriction. Priority remains open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-yes/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-yes/blocks.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-yes/Blocks.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-yes/Core.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-yes/blocks.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-yes/mixtures.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-yes/Mixtures.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-yes/mixtures.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-yes/Support.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-yes/continuum.py"
+  ],
+  "published": "2026-12-26T23:23:02Z",
+  "obligation": "obstruction",
+  "premises": "Direct hidden HC at $N=\\binom V2$, $b=\\lfloor\\delta V\\rfloor$ for sufficiently small fixed $\\delta\\gt0$, $R=(\\log_2 N)^{3/2}$. Only middle weight visible. Fix both source populations across weights. For $Y_m$ use exactly $m$ equal yes copies with repetitions and an arbitrary no distribution. For $H$ allow arbitrary populations. One finite input-independent law per order, binary AND and OR, at most $\\lfloor\\log_2 N\\rfloor$ unary NOTs per draw including input negatives. Polynomial mean actual size and total positive depth-two guard description size across all frozen prefixes. The HC examples assume exact positive circuits on all ambient bands of polylogarithmic width $D$ with one polynomial size bound.",
+  "gap": "Below the scale the universal implication fails whenever the premise is attainable, using the earlier transfer from a diverging common score to growing bands. Whether ordinary polynomial HC size supplies restricted divergence or growing bands remains open. A different reduction could still extract bands. The probability, sign matrix, circuit costs, general spectral rounding and transfer arguments remain hand proofs."
+}
