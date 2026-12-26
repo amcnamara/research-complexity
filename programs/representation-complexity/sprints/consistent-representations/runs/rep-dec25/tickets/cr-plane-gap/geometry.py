@@ -110,6 +110,38 @@ def witness():
     return dual
 
 
+def placements():
+    """All 280 ways to put the same eight masses on the cube."""
+    counts = Counter()
+    for z in G:
+        for high in combinations([x for x in G if x != z], 3):
+            p = tuple(Fraction(0 if i == z else 2 if i in high else 1, 10) for i in G)
+            assert all(2*p[j] <= sum(p[i] for i in h) for h in PLANES for j in h)
+            assert sum(abs(t-Fraction(1, 8)) for t in p)/2 == Fraction(9, 40)
+            excess = max(sum(p[i] for i in h)/2 - p[j] - Fraction(1, 4)
+                         for h in PLANES for j in h)
+            if (high[0] ^ high[1] ^ high[2]) == z:
+                assert excess == Fraction(1, 20)
+                counts["linear"] += 1
+            else:
+                assert excess == 0
+                # Send each standard basis vector to the corresponding high cell minus z.
+                image = [z ^ (z ^ high[0] if i & 1 else 0)
+                           ^ (z ^ high[1] if i & 2 else 0)
+                           ^ (z ^ high[2] if i & 4 else 0) for i in G]
+                assert sorted(image) == list(G)
+                q = [Fraction() for _ in G]
+                for row, weight in ((3, 1), (5, 1), (6, 1), (7, 2)):
+                    plane = sorted(image[i] for i in G if (i & row).bit_count() % 2)
+                    assert tuple(plane) in PLANES
+                    for j in plane:
+                        q[j] += Fraction(weight, 20)
+                assert tuple(q) == p
+                counts["square_root"] += 1
+    assert counts == {"linear": 56, "square_root": 224}
+    return dict(counts)
+
+
 if __name__ == "__main__":
     vs, n = vertices()
     pred = classified()
@@ -118,3 +150,4 @@ if __name__ == "__main__":
     print("vertices", len(vs), "by support", sorted(Counter(
         sum(i > 0 for i in v) for v in vs).items()))
     print("witness TV", witness(), "and both controls verified")
+    print("placements", placements())
