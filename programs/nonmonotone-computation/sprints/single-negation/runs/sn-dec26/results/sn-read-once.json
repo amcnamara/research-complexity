@@ -1,0 +1,46 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-read-once",
+  "question": "Use the exact one-output model and default high-cofactor matrices of the sprint, at most one NOT, $B$ charged binary gates and consistent prime choices of width $w$ with at most one missed prime product query. For $N=B+w+1$ take two raw inputs with just one outgoing wire each in the entire source. After identifying them, is there always a one-NOT redesign with polynomial binary size and at most $2^{o(N)}$ all-one rectangles per new default matrix, uniformly? Allow unrestricted new guards, producers and reuse. Seek the actual stability bound or a substantial obstruction to a proposed general construction.",
+  "family": "REDESIGN",
+  "test": "Reuse. Move from the implication in sn-exterior (11) to the stability premise. Test arbitrary reuse below the two single wires including the case with one reaching the guard. Try repairs depending on the full circuit after the tie and preserve one total increasing output. Compare the prior disjoint-pair lift and the marked exterior, with the latter still a candidate. A bound for a subclass should handle an exterior the old local test misses. Protect to 21:30 UTC or decisive handback. Structural only, no solver development or cryptanalysis.",
+  "verifies": null,
+  "summary": "On a one-miss switch with one wire reaching the guard, prescribed high-cofactor errors admit polynomial size and $2^{o(N)}$ covers exactly at sublinear carving width if the low cofactor still errs on a $2^{-o(N)}$ fraction of orientations",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-pairs",
+    "extends=sn-dec26/sn-exterior",
+    "uses=sn-dec26/sn-check-pairs",
+    "uses=sn-dec26/sn-check-one-pair",
+    "extends=rep-dec25/cr-one-product"
+  ],
+  "subjects": [
+    "Boolean circuit complexity",
+    "proof-context matrices"
+  ],
+  "significance": "Even correcting a small linear number of isolated high errors can force exponential covers unless the positive low cofactor computes the seed on almost every orientation. A linear-size switch repair works beyond the bounded-gap test. On the marked exterior cheap redesign requires many correct cofactor restrictions. A direct positive control separates the obstruction from an unrestricted lower bound.",
+  "prior": "The disjoint-pair check and the separate marked-exterior check confirm two equivalences only. The earlier one-pair obstruction kept the guard. Bova et al. (IJCAI 2016, Theorem 6) bound assignment rectangles for DNNFs. Amarilli et al. (arXiv 1811.02944, Theorem 8.3) treat bounded-arity, bounded-degree CNFs. The present proof permits overlapping supports at shared gates. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-read-once/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-read-once/cuts.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-read-once/exterior.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-read-once/bank.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-read-once/reports.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-read-once/marked.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-read-once/seed.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-read-once/graphs.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-read-once/bank.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-read-once/reports.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-read-once/marked.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-read-once/Switch.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-read-once/Roles.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-read-once/Bank.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-read-once/Reports.lean"
+  ],
+  "published": "2026-12-26T23:36:46Z",
+  "obligation": "reuse",
+  "premises": "Exact increasing bit, one NOT at most, $B$ binary gates including the guard, consistent prime choices of width $w$, at most one missed product and $N=B+w+1$. In (4) use a bounded-degree graph and a seed with $G(0)=0$ and $H(X,0)\\ne h$. Each identified raw input has one outgoing wire. The new guard and positive DAGs may change arbitrarily. The tests specify false positives at isolated port pairs. The converse keeps the whole low cofactor. The bank estimates use (11), with additional selector eligibility as stated there.",
+  "gap": "Unrestricted single-pair stability and positive removal remain open. A redesign may change both sets of tested values. Occupancy of all accepted splices is specific to the switch. The sufficient marker blocks are not established for arbitrary seeds and a general tied circuit need not have the switch form."
+}
