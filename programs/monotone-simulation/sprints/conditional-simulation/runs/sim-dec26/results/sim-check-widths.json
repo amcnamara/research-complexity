@@ -1,0 +1,63 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-widths",
+  "question": "Fix Kardeş v1 Theorem 3.2 equation (6) at ε=1 with all n inputs. Let v=floor(sqrt(n/8)), Q=binom(v,2), B=ceil(v/2), m the least prime ≥(log₂ n)²(log₂ log₂ n)³, j=floor(log₂(Q/m)). HC is labelled clique of order B on v vertices. K3 is the majority of HC and two independent T_(j−1) on disjoint fresh coordinates, with T_0 the paper’s fixed increasing seed on m bits and T_(i+1) the majority of two disjoint copies of T_i and an independent fresh seed. D=n−Q−2m(2^j−1) inputs are ignored. For any integer width g≥1 that fits between ceil(n/3) and floor(2n/3) inclusive, a band of width g starting at a means weights a through min(a+g−1, last weight), including start zero. Claim the following four conditions at these same dimensions and g are equivalent up to polynomial size overhead for all sufficiently large n. (i) For some Q≤P≤P+g−1≤D, a positive R(G,z) equals HC(G) whenever z is t ones followed by D−t zeros and P≤|G|+t≤P+g−1. (ii) At every HC start there is one positive answer exact on that entire band. (iii) At every K3 start there is one positive answer exact on that entire band. (iv) On one full width g band contained in the central third of K3 there is one positive answer exact on that whole band. Outside each promise values are unrestricted. Each conversion admits one fixed polynomial bound in n and maximum supplied size, uniform across widths, starts and lengths, with no ordinary circuit hypothesis. Nonuniform arbitrary-depth binary AND/OR, every gate charged once, free wires, sharing, fan-out and constants, no NOTs.",
+  "family": "CHECK",
+  "test": "Independently decide only the stated implication. Freeze prior exposure and a first adverse test before disclosure. Structural nonuniform size only. No solver development or cryptanalysis.",
+  "verifies": "sim-band-exterior",
+  "summary": "Confirm sim-band-exterior lift.md (5)–(7) at e5c53f63be1f7f5987bc9d8f6e6f4d0944030488. One HC prefix strip, every HC band, every K3 band and one full central K3 band are equivalent up to fixed polynomial size overhead, including placements, prefix thresholds and all starts.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "fixed widths",
+    "clique placement",
+    "positive bands"
+  ],
+  "significance": "The shifted prefix transfers one central K3 answer to all native and K3 bands of exactly the same width. A direct test using complementary input weights checks the shift independently. A single graph order suffices for the seed certificates after cutting both majority trees.",
+  "prior": "Kardeş v1 Lemma 4.1 places matching certificates. Cslib Frontier packs_clique has a projection specification allowing repeated variables. Here one anchor edge per data bit preserves weight up to an additive constant. Earlier placement and sorting exposure is recorded separately. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-widths/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-widths/Records.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-widths/widths.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-widths/check-lean.sh"
+  ],
+  "published": "2026-12-26T17:06:55Z",
+  "obligation": "partition",
+  "premises": "Kardeş v1 Theorem 3.2 (6), ε=1, fixed Harnik–Raz seeds, v=floor(sqrt(n/8)), Q=binom(v,2), B=ceil(v/2), all n bits including D ignored. Same n,v,g for each conversion, 1≤g≤floor(2n/3)−ceil(n/3)+1, starts include zero and bands clip at the top. Each answer is exact throughout its promise. Nonuniform binary AND and OR with free wires, constants, fan-out and sharing. No ordinary size hypothesis. O(n³(T+n)) gates suffice with maximum supplied size T, including all output starts.",
+  "gap": "No failed premise in the assigned equivalence. Existence of a small circuit for any of the four promises remains separate. The selector (8), lower bounds, ranks and extensions are excluded. Lean covers records, arithmetic, guards and the abstract witness step. Verifier instantiation and overall costs are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T16:30:27Z",
+      "test": "Take the full central third, both extreme starts and g=1. Force the two side trees to disagree with as many fixed ones as possible and as few as possible. Compute the attainable residual padding interval at each graph weight including the two endpoints, looking for a missing endpoint, a descending positive padding wire or a dependence on the chosen slice. Conversely try to isolate one seed so that HC-only answers must pay for it. Check the actual seed, whether its representation fits the same dimensions and preserves the required width, and whether combining all independent trees or trying all local weights multiplies the size at every level. Stress clipped bands, noncanonical padding, all roundings and a single polynomial after composition, without assuming arbitrary increasing seeds have small positive circuits.",
+      "exposure": "Substantial exposure in this run through sim-check-counts, including earlier CHECKs on HC and K3, padding, restrictions, bands, positive circuits, thresholds and size transfers. I may have encountered statements, constructions or hints relevant to this equivalence in prior program material or searches. I have not deliberately verified this exact four-way all-width statement. For this ticket I saw only the permitted startup material and the assigned statement before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T16:31:00Z",
+      "revision": "e5c53f63be1f7f5987bc9d8f6e6f4d0944030488",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/Cylinder.lean": "ca057edbf7d9976dcdb7ade38a4585db43582db0845b912423921a9dc8eb48f6",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/Lift.lean": "410dc4d3874a1d7bedc19ea5e2e2ee21a1183935f338de8d849f53d9ef3d1644",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/Pins.lean": "91fdcfe3dd8eac0711bc547bf7e1ba90e98acb71e5e397d724682a0212fdeb6f",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/Prescribed.lean": "3b8e08e5e0b03080e2a4a211a7030f33b414687c4434dfb97471d77c1fa256d0",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/Redesign.lean": "0ce886e8fbdc30564e27d2311cecf68c97a6091d7fc97a1a0c282dc42581afce",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/Reuse.lean": "8543e12dbeedded40827732af62e92f4c99c1fa22dc4b67ccd91e274eaeecee6",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/cylinder.md": "aabd5ee2beca5f892039e80ea762e0b321f4a19600ddf43aa78bf16c0e123d2f",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/cylinder.py": "9a894678be6880d3ecaaf2cf70283bb395e89baf59c89ec7d5099d97f1194e45",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/lift.md": "7cefd845def73ca483d45f113208cd22a3f4675104a2283a49b81eb6e6ad3610",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/lift.py": "697cb9a5ef11e7e3325fa6427beeacf1b5eebf6993db4cc91ad2e93a6806d5a8",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/pins.md": "357bd9a40928f1d3752eb2042c450a23aba2c283cca09a38405cc89bb1030c50",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/pins.py": "84e4a827fdda80388998596ffe248786ce88c62f06266f69367ca7a119aa6c70",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/prescribed.md": "1911b17f3d8777fc863ec2efdf448098ba2ee711888346e09b3bdb78800bc0e4",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/prescribed.py": "f9c62b6165c42b236366805553c09d0a14ace0e48155e7070221504c772be594",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/redesign.md": "80e09a9846a68156da66f6c332f1d3773acc5b0249059de1054d026a4ac6dfb7",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/redesign.py": "e12c4237c20d780290fc79decddb0b1b57230e70055a5a3a18a673c97688268b",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/result.md": "c9fe1b48cc591eb9260581b9cafb4da5890e35ce43dbf68213d4685710d27ba5",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/reuse.md": "eb339f8170b856f9b96367559dada3a62185f38365a1ec2c6c52302b02f4d84e",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-exterior/reuse.py": "1b39a254343ec6a429b1ec8dc9c1dcc11831493d5dc00bda3685f4d39ebe3d74",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-band-exterior.json": "3cb2409cec83d4319bd5d713f7f0c23f183fd2712df0213ed91e9a9e61eec592"
+      }
+    }
+  }
+}
