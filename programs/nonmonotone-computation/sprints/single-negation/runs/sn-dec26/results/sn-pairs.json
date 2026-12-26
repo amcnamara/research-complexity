@@ -1,0 +1,39 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-pairs",
+  "question": "For a total increasing bit with one NOT, binary size B, consistent prime width w and at most one missed product, what structural condition keeps the post-identification circuit and its own rectangle covers polynomial in B+w+1 under disjoint raw pair identifications?",
+  "family": "REDESIGN",
+  "test": "Reuse. Start from the input-pair candidate in the brief. Prove a new sufficient condition or an obstruction allowing a new guard, new producer and unrestricted sharing. Test one pair and then simultaneous pairs with one uniform polynomial. Check the bank example and reversed guard. Protect to 20:13:46 UTC or decisive proof or counterexample. Structural work only.",
+  "verifies": null,
+  "summary": "Prove a polynomial repair criterion and isolate when one input pair tests removal",
+  "outcome": "candidate",
+  "links": [
+    "extends=rep-dec25/cr-one-product",
+    "extends=rep-dec25/cr-common-wire",
+    "extends=neg-dec25/neg-share-eliminate"
+  ],
+  "subjects": [
+    "Boolean circuit complexity",
+    "negation budgets",
+    "proof-context matrices"
+  ],
+  "significance": "A local criterion yields O((B+w+1)^5) positive size and unit covers for all pair identifications. On sources whose missed prime has only OR contexts, stability of one read-once pair already implies positive removal even under a new guard. For general one-miss sources the reduction needs at most two misses.",
+  "prior": "The earlier mixed tables give a central-binomial repair. Kardeş Lemma 5.1 uses pseudo-complements on clipped intervals. Here a partial test acts on selected child probes. The earlier bank obstruction (22) uses many tied pairs. Two selector modes reduce this to one pair for a restricted placement of the miss. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-pairs/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-pairs/repair.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-pairs/modes.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-pairs/examples.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-pairs/ProbeRepair.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-pairs/Modes.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-pairs/checks.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-pairs/controls.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-pairs/modes.py"
+  ],
+  "published": "2026-12-26T17:12:00Z",
+  "obligation": "reuse",
+  "premises": "One increasing output on the full cube, at most one NOT, full binary count B, consistent prime width w, one missed query at most. With N=B+w+1, at most N tests of quadratic cost each cover accepted pairs on selected columns and reject all subwords of rejecting unions with weight gap at most two. The independent one-pair equivalence requires only bare representatives of the missed prime. Redesign, depth and sharing unrestricted.",
+  "gap": "The tests need not be available from width alone. A genuine exterior at the missed query can yield two misses before tying. Universal one-miss deletion, arbitrary one-pair stability and a separation remain open. The proof needs independent review."
+}
