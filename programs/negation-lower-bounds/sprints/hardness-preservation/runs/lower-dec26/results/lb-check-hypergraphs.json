@@ -1,0 +1,62 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-hypergraphs",
+  "question": "Let $m$ be the least prime at least $(\\log_2 n)^2(\\log_2\\log_2 n)^3$. Fix the program seed parameters $k=\\Theta(\\sqrt m)$ and $c=\\Theta(k/\\log m)$ with the same admissible rounding and constant throughout. For $x\\subseteq\\mathbb F_m$ let $h(x)=1$ exactly when $x$ contains the values at $1,\\ldots,k$ of a polynomial of degree below $c$ over $\\mathbb F_m$ having at least $\\lceil k/2\\rceil$ distinct values there. Fix integers $r\\ge2,t\\ge1$ and constants $\\sigma,A\\gt0$. Let $g\\le h$ on the full cube have a nonuniform positive circuit of at most $n^A$ binary AND and OR gates, unlimited depth and free constants, wires and fan-out. Each $F_j$ for $1\\le j\\le t$ is an arbitrary increasing Boolean function of at most $m-\\sigma k$ bits. Each bit is constant or $[e_H(x)\\ge b]$, where $H$ is any family of distinct subsets of $\\mathbb F_m$ of sizes between $2$ and $r$ inclusive, $e_H(x)$ counts members of $H$ contained in $x$, and $b$ is an integer. Families and thresholds may vary separately at every position and length, with arbitrary overlaps. No cost bound is placed on these bits or the readouts. At every sufficiently large $n$, must there be $P,N$ with $h(P)=1$, $h(N)=g(P)=g(N)=0$ and $F_j(P)\\le F_j(N)$ for all $j$ simultaneously?",
+  "family": "CHECK",
+  "test": "Statement-only independent review. Freeze your first test and prior exposure before disclosure. Checkpoint on claim and within 20 minutes. Aim for a decisive return by 23:45 UTC. Structural nonuniform circuit size only. No solver development or cryptanalysis.",
+  "verifies": "lb-residual-triples",
+  "summary": "For fixed $r,t$, increasing readers of at most $m-\\sigma k$ hyperedge quotas each admit one winner $P$ and loser $N$ with $g(P)=g(N)=0$ and $F_j(P)\\le F_j(N)$ for every reader",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lower-dec26/lb-residual-local",
+    "uses=lower-dec26/lb-residual-full",
+    "uses=lower-dec26/lb-residual-thresholds",
+    "uses=lower-dec26/lb-residual-induced",
+    "uses=lower-dec26/lb-check-induced"
+  ],
+  "subjects": [
+    "induced hyperedge thresholds",
+    "bounded rank hypergraphs",
+    "common affine permutation"
+  ],
+  "significance": "Checked (7), (10), (20) and (21) separately. A degree level argument controls mixed sizes. Two witness hits and an independent list hit suffice even for intersecting cores. The first singleton must use all original edges avoiding it. Lean covers finite estimates and implications, with sampling and limits checked by hand.",
+  "prior": "Kardeş v1 section 3 supplies the seed. Cavalar, Kumar and Rossman v2 Definition 2.2 uses one image. Stevens and de Zeeuw v4 Theorem 4 controls grid incidences. The earlier graph comparison warned about triples through one pair. Prior reviews and this exposure were frozen before disclosure. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-hypergraphs/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-hypergraphs/estimates.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-hypergraphs/checks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-hypergraphs/Layers.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-hypergraphs/Exposure.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-hypergraphs/Cutoff.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-hypergraphs/Collision.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-hypergraphs/replay.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-hypergraphs/stress.py"
+  ],
+  "published": "2026-12-26T23:34:30Z",
+  "obligation": "residual",
+  "premises": "Every sufficiently large fixed-seed length, fixed $r\\ge2$, $t\\ge1$, $\\sigma,A>0$. Each increasing Boolean reader gets at most $m-\\sigma k$ constants or integer quotas on distinct sets of sizes $2$ through $r$, with arbitrary overlaps and no slot or readout charge. The control $g\\le h$ everywhere uses at most $n^A$ nonuniform positive binary gates with unrestricted depth and sharing, free constants, wires and fan-out. Uses prior private rows, fixed-list affine embedding, positive transfer for a fixed union and Stevens and de Zeeuw Theorem 4.",
+  "gap": "No gap found in (14)–(15) with these inputs. The comparison orders final answers. Growing rank, unrestricted preprocessing and a general recurrence remain open here. Only audit.py changed among the pinned files in the parent handback. The added physical test and subsequent application are excluded.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T22:58:29Z",
+      "test": "Try to defeat any one-center budget by a sunflower with a two-point core. Deleting either core point kills many triples, and retaining one high-degree point need not leave any background edges. Replicate the cores over a matching, a common hub, and chains of intersecting pairs. Add nested mixed-size edges and vary the quota by one across the residual count. Test whether multiple essential points per slot can consume all but order k candidates at distance sigma k from full budget. Count joint events involving a dangerous core, a private deletion and independent short lists before conditioning on successful embedding. Stress concentrated links, a witness chosen after seeing the background, disjoint omissions across readers, one shared affine permutation, and a positive control catching almost all winners. Demand one common loser for actual readouts and track every use of fixed rank.",
+      "exposure": "Returning CHECK reviewer. I reviewed the related K3, subset, weighted and induced graph comparisons, including private polynomial rows, common affine embedding, transfer, adaptive prefix estimates, weighted charges, protected centers, small terminal sampling and answer coloring. I saw the graph scope warning about triples sharing a pair and earlier related index matches may have been visible. No new program state, proof, sprint or broader search for this assignment before freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T22:58:39Z",
+      "revision": "b13a690b45258a88d2ca28d03e2f111788923dee",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/Cores.lean": "dc8ca3a0e45591bf7f196d25b68da806f8570dec164ca9ad8a1e404258e66083",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/Join.lean": "94fa7a8e0534a9d8418e517fe112d398375649911efebcc01f417260fa53a18f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/Link.lean": "a2a205063ccbf2aed2152766c27249808c3ac70aa4ca1839225465198323fde7",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/audit.py": "f90f8fe3b216d887d34a89e27be4b32b029a5ff12159a14975a5213ce3156f3b",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/comparison.md": "76b6328c6b1dc3dfa0c634735d6a67f36588fc7da71a5ea34c071e8a6a9e9891",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/deletions.md": "6a567db78fc38ceafc348aeea141d0b7f62fcf1e29ebf9eaa073bff19c1b75d3",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/links.md": "2f72c46897abe0c182a5215deb5a15a2a067afa882896f71f1c9a70e13d0caea",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-triples/replay.py": "93f69b4d5b3837a23944f04084ab6ff8ecc77f3ed2bb0a26199dba86e77c2365"
+      }
+    }
+  }
+}
