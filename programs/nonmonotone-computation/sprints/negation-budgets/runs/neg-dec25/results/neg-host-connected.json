@@ -1,0 +1,34 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-host-connected",
+  "question": "Does the randomized matching obstruction survive on one connected regular bipartite host per length with all edges relevant and no dummy input bits?",
+  "family": "HOST",
+  "test": "host. Test a logspace-generated family of degree three for admissible lengths. Verify that every edge lies in a perfect matching. Quantify any losses in randomized middle-band and full-input bounds, including how central weight is reached. Decide whether the hard restriction can persist if the ambient family must expand, or identify a precise obstruction. Structural only. No solver development or cryptanalysis. Protect through 08:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Bound randomized circuit size across negation budgets on the same expanding hosts",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "host",
+    "middle"
+  ],
+  "significance": "Connectedness, cubic regularity, edge expansion and relevance of every input are compatible with exponential randomized monotone cost in D and D=O_A(2^q log N) at polynomial size. Full-input agreement forces at least log N minus log log N minus a constant NOTs at polynomial size. A further tradeoff applies to every budget on this family.",
+  "prior": "Extends neg-host at bf6b132256758aaf731d17ec3d3ff73bc102461d. Compare Claude note 000153 Proposition 4.9, Reingold, Vadhan and Wigderson Theorem 6.4 and Corollary 6.5, and Cslib Frontier 377e003c on Gabber–Galil and signed packing. The even cycles here reserve room for arbitrary source edges and exact central placement. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-connected/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-connected/cycles.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-connected/bands.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-connected/Expansion.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-connected/Transfer.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-connected/check.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-connected/scales.py"
+  ],
+  "published": "2026-12-26T05:09:14Z",
+  "obligation": "host",
+  "premises": "One logspace-generated simple cubic bipartite expander per N=3m, m≥3. PM or EVEN on all N distinct edge bits. Any D consecutive weights through either center. One-output binary Boolean DAGs, arbitrary sharing and depth, size s and NOT cap q per outcome of a finite input-independent distribution, pointwise success at least two thirds. Uses the prior exact-edge family, CF separation and signed vote theorem. Recentring costs two constants and no NOTs.",
+  "gap": "The global wiring, its realization of the substitution, the inherited layout and the all-budget asymptotics are hand arguments. Lean checks the cut estimate, local paths, arithmetic and distribution transport. Ambient expansion survives the construction. The hard restriction itself disconnects the selected subgraph. Whole-block packing cannot give constant density across every scale. Independent review remains open."
+}
