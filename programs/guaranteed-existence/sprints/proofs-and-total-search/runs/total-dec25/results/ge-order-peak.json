@@ -1,0 +1,37 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-order-peak",
+  "question": "Can a larger block beat the n^(log₂ log₂ n − O(1)) signed ordering lower bound when one charges only cycle refinements that survive deletion of sources and placement? Is there a ceiling for the whole method at the actual peak after placement?",
+  "family": "ORDER",
+  "test": "Use the all-refinement metric of ge-order-growth. The sharp row threshold and a large sink mass at acb5817c2 concern pre-deletion subcubes. Distinguish those from surviving cycle tests after cancellations and tail averaging. Target a larger asymptotic exponent or a concrete obstruction across a structurally defined family, allowing more labels than the minimum. Keep the hand proof assumptions separate from the pending verdict. Protected until 08:30:58Z or decisive evidence. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Obtain a candidate quasipolynomial ordering lower bound for arbitrary real coefficient mass",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-order-growth"
+  ],
+  "subjects": [
+    "Ordering principle",
+    "Total coefficient size"
+  ],
+  "significance": "Candidate log_2 real total coefficient lower bound L²/4−O(L log L) on the original columns. A larger block attains the quasipolynomial scale. Even without the optional exact cover step the lower bound is L²/4−O(L^(3/2) log L). The reviewed signed integer upper exponent is L²/2+O(L).",
+  "prior": "Potechin and Zhang, ICALP 2024, Definitions 5–9 and 30, Appendix C and §4 question 2. The earlier growth bound passed review at d36fb8597. The supervisor report at 2f928da38 gives a separate quarter exponent for support and integer mass. The new bound directly prices real mass. Priority remains open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-peak/verification.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-peak/peak.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-peak/averaging.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-peak/gaps.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-peak/exact.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-peak/Peak.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-peak/gaps.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-peak/queries.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-peak/polarize.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-peak/fresh.py"
+  ],
+  "published": "2026-12-26T05:44:18Z",
+  "obligation": "order",
+  "premises": "Every real pointwise ordering identity on n labels, both polarities, all refinements and arbitrary degree. One rational signed mass-one functional supported on source-free tournaments uses an m-label leading block, m of order sqrt(n)/log n in the sharper variant. The character expansion and gap polynomials bound every surviving absolute column mass by 2^(−L²/4+O(L log L)) for L=log_2 n after source deletion and uniform placement. No premise on proof support or previous verdicts.",
+  "gap": "Candidate pending independent review. Check the three-file argument at 7dc259d77 for the leading constant and the separate exact exposure at 23815365f for the smaller error. The query-record factorization, polynomial construction and placement are hand proofs. The leading exponent gap to the reviewed upper bound of 1/2 remains. No general binary simulation conclusion."
+}
