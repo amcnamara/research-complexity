@@ -1,0 +1,62 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-degrees",
+  "question": "Fix A,C,D,β,γ,ξ>0. Use labelled HALF-CLIQUE (HC) of order V with N=binom(V,2) edges and clique threshold ceil(V/2). Assume eventual ordinary size at most N^A for HC. At each sufficiently large V assume additionally one w∈[N/3,2N/3] integral and L≤N^D entries, each of size at most s≤N^C, a binary AND/OR DAG on genuine edge and complement rails. Charge every gate including unary input NOTs once. Constants, wires, sharing and fan-out are free. Every entry rejects every false graph of weight w+ceil(sqrt(log₂ N)). Each entry j specifies its own star forest E_j of m_j≥N^β edges, with every component having at most m_j N^(−ξ) edges. There is no condition on overlaps between entries. For each labelled degree vector of true graphs of weight w, one entry j has an accepting proof for every such graph of that vector with at most m_j N^(−γ) distinct complement labels in E_j. Proofs may vary with the graph, choosing a true child at each used OR and both at each used AND. Claim: for every sufficiently large v let r=binom(v,2), d=1+ceil(sqrt(log₂ r)), η=min(β/8,1/16,γ/8,ξ/4), V=ceil(r^(4/η)). For each band of at most d consecutive weights in [0,r], one positive binary AND/OR circuit of size at most 8dL(r+1)(s+1) with L,s taken at that V answers labelled HC of order v at threshold ceil(v/2) exactly throughout the band. No off-band requirement. One polynomial degree works across all starts and orders.",
+  "family": "CHECK",
+  "test": "Independently decide only the stated implication. Freeze prior exposure and a first adverse test before disclosure. Structural nonuniform size only. No solver development or cryptanalysis.",
+  "verifies": "sim-synth-carriers",
+  "summary": "Confirm spread.md regime 2 of (19)–(23) at e8c419eeb943b61ddfd4011765430f28010aa9d0 through band union. For r=binom(v,2), d=1+ceil(sqrt(log₂ r)), η=min(β/8,1/16,γ/8,ξ/4) and V=ceil(r^(4/η)), every band of at most d weights has one exact positive HC circuit of size ≤8dL(r+1)(s+1) eventually. Independent checks use a comparison with edges chosen first and a concentration estimate over whole components.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sim-dec26/sim-table-policy",
+    "uses=sim-dec26/sim-limit-padding"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "labelled degrees",
+    "star forests",
+    "positive bands"
+  ],
+  "significance": "A common histogram and a lower bound on the probability of each typical labelled vector permit the winning entry to vary with that vector. The entry can use a different graph placement and the proof can depend on the graph. A single OR over the sampled copies pays for all layers in a band at the stated cost.",
+  "prior": "The pinned argument uses TABLE's two-rail and band accounting and LIMIT's compatibility records. Compare Jukna and Lingas STACS 2019 Lemmas 2.2–2.3 on retaining prime implicants, Kardeş v1 Lemmas 4.1 and 5.1 on compatibility and fixed bands, and Hoeffding 1963 Theorem 2. Prior related exposure is recorded in the freeze. Priority unresolved.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-degrees/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-degrees/Transport.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-degrees/stress.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-degrees/check-lean.sh"
+  ],
+  "published": "2026-12-26T16:01:09Z",
+  "obligation": "reuse",
+  "premises": "Fix positive A,C,D,β,γ,ξ. Assume eventual ordinary HC size N^A at order V, N=binom(V,2). Also require one integral central w and L≤N^D binary AND/OR entries on genuine rails of size ≤s≤N^C per order. Charge all gates including input NOTs once, with free wiring, constants, sharing and fan-out. Each rejects every false graph at w+ceil(sqrt(log₂ N)). Each forest has m_j≥N^β edges and at most m_j N^(−ξ) per star. Per labelled degree vector of true graphs at w one entry works on all such graphs, allowing a graph-dependent proof using at most m_j N^(−γ) distinct complement labels in its forest.",
+  "gap": "The existence of the common winning entry per degree vector is additional to ordinary size. This review excludes the high density regime, the exact NOT selector, negative examples and later extensions. The compatibility graph, probability identities, asymptotic estimates, placement and full conversion remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T15:42:15Z",
+      "test": "Fix one labelled target degree vector with many realizations and let the winning entry depend adversarially on every vertex label. Try nearly saturated disjoint stars with a small set of hubs, arbitrary entry overlaps, and proofs concentrating their few forbidden edges on all locally available choices. Test whether a common placement can keep the entire labelled degree vector fixed while varying data, still hit the winning forest after its selection, and avoid proof-dependent forbidden labels without a union bound over all possible proofs. Check soundness after raising every missing complement, false graphs with a clique one vertex short, both endpoint bands and parities, rounding at the square-root gap, and exact binary gate cost for one shared circuit.",
+      "exposure": "Substantial previous exposure to this run through sim-check-scattered, including checks on bands, placements, proof or branch restrictions, sampling and related size transfers. I may have seen statements, leads or hints about degree vectors, stars or similar tests in earlier program reading, reports or search results. I have not deliberately verified this exact degree-vector and star-forest implication. For this assignment I have read only the statement and permitted startup documents before this freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T15:42:36Z",
+      "revision": "e8c419eeb943b61ddfd4011765430f28010aa9d0",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-carriers/Demand.lean": "497317ac46f3b6d5172b5a315755ea70cf2c692c924ea5c934ae12a489211ff4",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-carriers/Profiles.lean": "638f6b64683ecc7f5f3b85e6f9e20ce410fd74d474942cb4731a92b9ac7e05a6",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-carriers/Spread.lean": "416a1d723973844d86f84f4d821df900f8151dec217e17c476be86a93cfa7f3a",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-carriers/Stars.lean": "4e79a6d0092cc7bef7a76d60f74c7c49f7c5a2629103984014214539c03ce709",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-carriers/degrees.md": "e3bfd3b53b3b15f7f81f3346704350a1ce29b5876663610326eae4da725da1bb",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-carriers/demand.md": "98d42bab0b7a8bc7ccaa3f44918b1f97c7d7373c9760d615a3dd7504f2fd6cde",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-carriers/demand.py": "95c99cac90fdd39adb1a458b30fbe08d723e5ed1e6f913b5e03abe8d05d0a026",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-carriers/profiles.py": "d88c3838c4f037ffbe61dc15319e45944423ee68f44d4a61b0ecac24d11b37b3",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-carriers/result.md": "b02ac69bb7fccaf48e828c33ddd98a049d09af7cc06d5fe848b39bca0d4db8e0",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-carriers/spread.md": "3d3211c38316983207d6646e0cba79058467faa28fbbf62e027fba93bc9c1ad6",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-carriers/spread.py": "0ac01310f8c699498b219b7ef9f5ad2c52c18fe98ecc25a8edd57a2794494f56",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-carriers/stars.md": "4c8410fc1566024e87abb631da187112d11636cb81dfa4d0d4f63a362e9c5817",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-carriers/stars.py": "f88872164d8a425d1c04a6dc2f04de5b11b7b416abcd2b040de8b4152c4fecb2",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-synth-carriers/tail.md": "8b228be9937f2db80cf0ca27dea4f1892c084c1e41a11cfed6f225ddb6d27af3",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-synth-carriers.json": "c750db606ad0a12abd7c41f69b4e1c4205a38d9a9a06c9cf32df383a170ae697"
+      }
+    }
+  }
+}
