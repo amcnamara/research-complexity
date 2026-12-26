@@ -73,7 +73,7 @@ theorem fullRank (h : Finset I → K) (ht : ∑ s : Finset I, h s * (-1 : K)^s.c
   rw [← Fintype.card_fun]
   exact le_antisymm (Matrix.rank_le_card_height _) hh
 
-/-- Every partition must pay the sum of the available local factor counts.
+/-- The local factor counts of any partition must sum to at least the row count.
 No equality of the local factorization outside the named support is needed. -/
 theorem partitionBound {T : Type*} [Fintype T] (B : T → Type*) [∀ t, Fintype (B t)]
     (h : Finset I → K) (ht : ∑ s : Finset I, h s * (-1 : K)^s.card = 1)
