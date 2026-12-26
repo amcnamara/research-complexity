@@ -1,0 +1,38 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-four-corners",
+  "question": "Let $h(x,y)$ be a nonconstant total increasing bit on $n$ coordinates in two nonempty blocks. Use four independent blocks and put $F=\\bigvee_{i,j\\in\\{0,1\\}} h(x_i,y_j)$. For exact unrestricted nonuniform DAGs with one output, free wires, fan-out and constants, charge binary AND, OR and unary NOT once including input complements. With $S_q$ denoting minimum size under at most $q$ NOTs, does $S_0(h)\\le p(n+S_1(F))$ hold for a single polynomial $p$? A superpolynomial failure would witness a last-NOT gap by identifying copies. Seek a general extraction allowing all redesigns or a counterexample, and distinguish a restricted obstruction from a decision lower bound.",
+  "family": "SEPARATION",
+  "test": "Extract. Move beyond the capped one-fall obstruction. Start with the Cruz disjoint OR test used in sn-success/deletion.md. Fix either pair of blocks equal and test if the resulting positive circuits for every fixed slice can be combined, charging the selection logic. Disallow any promise that crossed pairings vanish. Test arbitrary block overlap through the two crossing terms and try a restriction or a genuinely joint replacement of the guard. Compare the repeated-ballot and overlapping-copy controls in neg-dec25. Preserve this question until 20:13:46 UTC or a decisive handback. Structural work only, no cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Polynomial extraction from the four pairings is equivalent to removing the last NOT in general, even with a symmetric ballot and a guard on just one side",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-success",
+    "extends=neg-dec25/neg-residual",
+    "uses=neg-dec25/neg-check-price",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "negations",
+    "restrictions",
+    "matching"
+  ],
+  "significance": "Writing $C(s)$ for the four-pairing maximum under the combined length and source cap and $W(s)$ for the unrestricted last-NOT maximum, $C(s)\\le W(s)\\le C(18s+22)$. A left-only guard suffices at $20s+20$. A fixed pattern of induced matching number $r$ admits examples requiring exactly $r+1$ attained NOT-input words at a polynomial gate cap.",
+  "prior": "Cruz TR26-361 Lemma 1 and Theorem 2 extract from independent disjunctions. Fathi Lemmas 7 and 8, Theorems 9 and 30 and Proposition 11 compare rank costs. Here a crossed join resolves guard conflicts, and the maximum induced matching among marked edges supplies the common rank. The exact DAG costs and recovery are checked in Lean.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-four-corners/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-four-corners/corners.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-four-corners/Corners.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-four-corners/corners.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-four-corners/patterns.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-four-corners/Patterns.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-four-corners/patterns.py"
+  ],
+  "published": "2026-12-26T17:49:44Z",
+  "obligation": "extract",
+  "premises": "Exact nonuniform DAGs, one total increasing output, binary AND and OR and unary NOT paid once, free wires, constants and fan-out. Four independent blocks and all crossed pairings. One symmetric ballot on $2m$ bits with diagonal the original seed works on every bipartite pattern. The four-corner and rank reductions have no external hardness premise. The fixed exponent examples use dense matching, with the near-square version using Cslib Frontier sparse matching.",
+  "gap": "The universal last-NOT bound remains open. Fixed-slice selection can cost exponentially by direct enumeration. The finite exponent losses leave room for a polynomial. Pattern enumeration need not be polynomial for growing induced matching size. Independent review and priority are open."
+}
