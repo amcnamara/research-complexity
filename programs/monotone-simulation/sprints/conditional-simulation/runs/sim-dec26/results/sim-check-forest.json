@@ -1,0 +1,67 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-forest",
+  "question": "For every sufficiently large V let N=binom(V,2) and HC be the presence of a clique of order ceil(V/2) in a labelled graph. Suppose for one weight w in [N/3,2N/3] per V there is a list of L≤N^D signed answers, each of size ≤s≤N^C, for fixed exponents. An answer is a positive binary AND/OR DAG on edge and complement rails, genuine at (Y,1−Y). Charge each gate including unary input NOTs once, free constants, wires and fan-out. Each answer rejects every false graph at weight w+ceil(sqrt(log₂ N)). There is a single vertex-disjoint union of stars containing all specified edge sets E_j for the list, |E_j|≥N^β for fixed β>0. For each true graph of weight w some index j has an accepting proof on genuine rails using at most N^(−γ)|E_j| distinct negative labels from E_j, for fixed γ>0. An accepting proof from the output chooses a true child of each used OR and both children at each used AND. No other accuracy or uniformity premise. Claim for each sufficiently large v, r=binom(v,2), V=ceil(r^(4/min(β,γ))), d=1+ceil(sqrt(log₂ r)), at every start in [0,r] each band of at most d consecutive weights in [0,r] admits a single nonuniform positive binary circuit of size at most 8dL(r+1)(s+1) exact on every native graph there for threshold ceil(v/2), with no off-band obligation. L,s are the bounds at that V. One polynomial degree works across all orders and starts.",
+  "family": "CHECK",
+  "test": "Independently decide only the stated implication. Freeze prior exposure and a first adverse test before disclosure. Structural nonuniform size only. No solver development or cryptanalysis.",
+  "verifies": "sim-table-policy",
+  "summary": "Confirm forest.md (16)–(21) and the band union at e0eab7b0245dc0f7007da7379069730883efddb1. For r=binom(v,2), V=ceil(r^(4/min(β,γ))) and d=1+ceil(sqrt(log₂ r)), every band of at most d native weights has one exact positive binary HC circuit of size ≤8dL(r+1)(s+1) on that band. One polynomial degree covers all sufficiently large orders and starts.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sim-dec26/sim-limit-padding",
+    "uses=sim-dec26/sim-table-negative"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "star forest",
+    "positive bands",
+    "negative labels"
+  ],
+  "significance": "Counting successful wirings at the graph-selected answer allows that answer and proof to change with the whole graph. Every copy rejects false inputs across the band by completing the reserve to the higher weight. This avoids a runtime choice of answer or weight.",
+  "prior": "Jukna and Lingas, STACS 2019 Lemmas 2.2–2.3 and Theorem 1.6, use global prime-implicant width and random monotone subcircuits. Jukna, Notes on Hazard-Free Circuits Theorem 1, assumes no zero hazards. Here two weights and selected local negative requests suffice. Previous related reviews are disclosed in the freeze. Priority remains open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-forest/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-forest/Count.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-forest/Band.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-forest/stress.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-forest/check-lean.sh"
+  ],
+  "published": "2026-12-26T14:58:29Z",
+  "obligation": "reuse",
+  "premises": "For each sufficiently large labelled V put N=binom(V,2). At some w in [N/3,2N/3] assume L≤N^D positive binary AND/OR DAGs on edge and complement rails of size ≤s≤N^C. Charge gates and unary input inversions once, free constants, wires and fan-out. All reject every false ceiling-half HC graph of weight w+ceil(sqrt(log₂ N)) on genuine rails. One vertex-disjoint star forest contains all E_j of sizes ≥N^β. Each true graph at w has some answer j with an accepting genuine proof using at most N^(−γ)|E_j| distinct negative labels from E_j. Exponents fixed, β,γ>0.",
+  "gap": "Existence of the common forest list is an additional assumption. Excludes the NOT selector, converse, weak policies, other models and later extensions. The record graph, DAG interpretation, probability spaces, tail estimates, asymptotics and fixed-list existence remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T14:39:57Z",
+      "test": "Try a spanning star, then a near-perfect matching with many overlapping E_j. Place the entire w-graph density as high as allowed. For each prescribed embedding try to force the useful reservoir to have ones or to be incident to mandatory clique edges, so adding the missing edges either destroys rejection by creating a new large clique, or hits every admissible proof. Allow the accepting index and sparse negative labels to change adversarially with every true graph, and unrestricted negatives outside E_j. Check the quantifier order for one fixed positive circuit on exponentially many words, exact larger-weight soundness for every branch, both parities and endpoint bands, explicit 8dL(r+1)(s+1) cost, rounding and uniform degree.",
+      "exposure": "Substantial previous exposure in this CHECK session. I reviewed intervals, transfer, layers, masks, splice, pool, runs, adaptive, faces, three, raw, crossover and mixtures, and saw related state, reports and search leads. I know earlier HALF-CLIQUE embeddings, weight padding, positive threshold simulations and signed-rail arguments. I may have seen hints. I have not deliberately checked this precise common star-forest and sparse negative proof implication."
+    },
+    "pin": {
+      "at": "2026-12-26T14:40:41Z",
+      "revision": "e0eab7b0245dc0f7007da7379069730883efddb1",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/Forced.lean": "9de78125c39c4aabff8339f5af495e5ceee5bf55bcbe09f9b51587083869ecc1",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/History.lean": "28bf8beda148dfbb934dcc3923f9a551cf9fa8062f2a39e5e096646b3b4399b1",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/Plant.lean": "d04214833fa50edd3826146c54a37f7ccfbe844c087fd568289fb2553e05b08d",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/alternatives.md": "1c964272bfce26f75b91f4b4f0966f8a9b9012eaa33ea5580ee2796ce8257fa5",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/bounds.py": "c0beceec5c3f6075f540167be69d16e07f3bbe0ad9054f8bf6dbe865b1cfda01",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/count.md": "e2824f457b4edfd9b7a87ca6d6616a3f123bbe02220286837d2ec05dbce91666",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/evidence.md": "7055c7443fb9440f95405c466ac71099ad2275035a0b246d47c382002367d36a",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/forest.md": "4b71e55c21679742e1b9790485ed366c6780d92069fed3f82105fc168d53dcfc",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/larger.md": "26e5472b5f9255c81a8090c1d22cc9906a5bd010ea1fe95bbcdbf9d3b2ae97ad",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/matching.md": "c5bd465e9277e94330ef51b802302993389b3da37f036ef2f544d45511f02c87",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/matching.py": "546ca196b707ea5ab6f4e2f19f329580f48dcbea15cbabb2a3d385c3d49f21d4",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/plant.py": "d2ff4821efa6cd19b3b6b9cd1e514ed3be5fdcd4fcd6bffc5083cc8a3a4b0324",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/reach.md": "50ae6ae48ed2dfead4aa467a686a1eaa7c0d3bc878cfe253d7831d21b66546e4",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/result.md": "6b7383fc34631184197b8ebc80c875f4a32eee5a70b3235c52260c5438376382",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/veto.md": "96f9fb5960e4fe4b4c05c2782155b0937952f28157b6d60cd421790637e4bc09",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/veto.py": "cc3041c991b8f606b997a9b5c46c0c4d4b49216fb1e760e801e2073e5d87787e",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/weak.md": "d53c27b9d32be2f284f54e8326812b0dfabff38cfa1c0ce04fe4d7476627d45a",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/weak.py": "eba1cef0a33ec6f81b5ffb96758d47c8d82e819e079fbf89174ec4d868aa8d44",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-table-policy.json": "bfc5327af396859681d2293935f1d82c55e0af5f5dc6627a5337bd2dedb80a3e"
+      }
+    }
+  }
+}
