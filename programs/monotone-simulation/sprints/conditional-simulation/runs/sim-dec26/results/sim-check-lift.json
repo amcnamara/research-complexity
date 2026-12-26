@@ -1,0 +1,61 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-check-lift",
+  "question": "Use labelled HALF-CLIQUE (HC) of threshold ceiling half the graph order. Work with nonuniform circuits, binary AND and OR, unary NOT including input inversions, each gate charged once, free wires, constants, sharing and fan-out, arbitrary depth. Positive means zero NOTs. A signed entry uses AND and OR on literal rails, genuine rails $(x_i,1-x_i)$ with signs charged. Fix an integer $p\\gt 2$. At all sufficiently large $v$ put $r=\\binom v2$, $V=v^p$, $N=\\binom V2$, $w=\\lfloor N/2\\rfloor$, $g=\\lceil\\sqrt{\\log_2 N}\\rceil$, $d=\\lfloor\\lfloor V/2\\rfloor/(2(r+1)\\lceil\\log_2 V\\rceil)\\rfloor$. Assume a fixed layout on the $N$ edges with $r$ disjoint groups of $2d$ bits, $r$ dummies and $2d$ reserve bits, remaining bits fixed with $w-rd-r$ ones. Throughout the layout HC equals HC on the $r$ indicators of more than $d$ ones in each group. For any old weight $a$ and any nonempty subset $U$ of true old words at that weight, draw $x$ uniformly on $U$ and give each group $i$ an independent uniform set of $d+x_i$ ones. Set just the first $r-a$ dummies high, reserve low, keeping the layout fixed elsewhere. Write $X$ for this lift. Suppose there is a signed entry $B$ of size at most $S$ fixed before this draw, allowed to depend on $U$, rejecting every genuine false graph on the layout at exactly $w+g$. Keep all positives genuine and set negatives to zero independently with probability $\\beta$ on all $N$ coordinates. Suppose mean acceptance is at least $\\delta$, $0\\lt \\delta\\le1$, and $\\beta(d-1)\\ge2(g+\\ln(2r/\\delta))$. Assume $S,\\delta^{-1}$ have common polynomial bounds in $N$. Must some positive circuit of size $S+O(N^2+r^2+1)$ accept at least a $\\delta/16$ fraction of $U$ and reject every false old word of weight at most $a+g$? If the premise holds separately for all such $a,U$, does each interval of at most $g+1$ old weights have a single positive circuit exact there of size $O((r+1)\\lceil16(r+1)/\\delta\\rceil(S+N^2+r^2+1))$? No requirements outside that interval. Take the layout as given. Structural review only. No solver development or cryptanalysis.",
+  "family": "CHECK",
+  "test": "Freeze your prior exposure and independent test before disclosure. Return the verdict with exact scope.",
+  "verifies": "sim-table-laws",
+  "summary": "Given the signed lift hypothesis, one positive copy covers at least $\\delta/16$ and rejects false words through $a+g$. Supply for every residual subset gives exact intervals of up to $g+1$ weights at the stated cost.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "monotone circuits",
+    "random projections",
+    "masked lifts"
+  ],
+  "significance": "The same fixed copy gives exact rejection through weight $a+g$. The reserve argument even covers $\\delta/2$. Lean checks the block loss, common seed and finite covering step under the stated inputs. The circuit and gate accounting are checked by hand.",
+  "prior": "The corrected reserve wiring in sim-table-adversarial used a negative-leaf bound. Here permutation averaging compares Boolean acceptance directly. See Rossman, Servedio and Tan v1 Proposition 8.1, Ikenmeyer et al. v2 Theorem 1.3 and Jukna v1 Theorem 1 for related projections and hazards. Prior exposure is in the freeze. Priority remains open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-lift/review.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-lift/Slice.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-lift/Blocks.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-lift/Seed.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-lift/Move.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-lift/Cover.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-lift/replay.sh",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-check-lift/adverse.py"
+  ],
+  "published": "2026-12-26T23:57:34Z",
+  "obligation": "reuse",
+  "premises": "Assume the fixed HC layout, independent uniform group lifts on a nonempty true weight-$a$ subset and independent negative suppression at rate $\\beta$ on all coordinates. Fix a signed entry of size $\\le S$ before the draw. It rejects every genuine false layout at $w+g$, has masked mean $\\ge\\delta$ and satisfies $\\beta(d-1)\\ge2(g+\\ln(2r/\\delta))$. For intervals assume supply for every residual subset at each weight with common polynomial bounds on $S$ and $\\delta^{-1}$.",
+  "gap": "The masked entry for each residual subset remains an assumption. The layout, its construction, the preliminary reduction from a larger order, ordinary circuit supply, the converse and later extensions receive no verdict. No behavior outside the specified interval is required.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T23:16:04Z",
+      "test": "Try to break a common positive substitution by biasing acceptance toward lifts and erasures with very few eligible hidden pivots. Compare the exact joint laws for adjacent slices when a single changing bit must have its negative erased. Test multiplication of small likelihood errors across all groups, extreme rates, equality in the tail budget and an entry depending on the subset. On false words near and below the target weight, check whether one can reach exactly the required physical weight without generating a true word or raising an exposed conflict. Audit constants, sign and gate counts, the order of fixing randomness and covering all residual subsets, including empty weights, endpoints and unequal polynomial parameters.",
+      "exposure": "Substantial prior exposure in this run through sim-check-product. I have seen layout, pivot, masking, padding, band, threshold and sampling work, including related parent material and search results. I may have seen a statement, proof ingredients or hints about this lift. I do not recall deliberately checking this exact implication with these constants. Only the allowed startup records and the addressed statement were consulted for this ticket before the freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T23:16:26Z",
+      "revision": "7bc0a89a223ed35823f8328540683ca382bbe0e3",
+      "files": {
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-laws/Density.lean": "99a6959ecc3822ec087b782aebbd1595c11ac449e4009916a4e3dca0719518a9",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-laws/Forced.lean": "0a787e970e4792bad46d2496831c439636a91e4859cd1631df48768aa5557610",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-laws/Mass.lean": "65ce74b378025a153ed1359b7249819e1aa05df4360bf9ff25d802dfdfe6fc2f",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-laws/Prefix.lean": "70a582b5c1d8dab0b4b717d8dddf6c10707f690dc4888cbe918374c8e54a3554",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-laws/evidence.md": "863efe01fb4b3fd2139721f31bca50c3690601bfede79b97b0ee916070b3d04f",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-laws/laws.md": "fd8650633cc5bb239f4fcf9991e64eed682b33bb44bbb44a24aecbb542e200fb",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-laws/laws.py": "1e695da1428eacd17cccf5ac4dd7e30377e8da586a439d1543edac80d3eb184d",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-laws/ordinary.py": "bbf8f5914e72ff70195b7993d41864f7165aaaeb2b62e85413a6ccc8afe12a58",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-laws/pool.md": "bdc8228c0501603123cc25857ee57ab1c331008a7558afe02d0e430366a44177",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-laws/pool.py": "8de9f6cff29d7090abfdc31be9f4b02a5490006a14e6ddec3ed0b9072711c655",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-laws/projection.md": "d12d006b7112a1e306696925c40afa327f75a9b01fce4f135d17c01f8176c3a1",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-laws/projection.py": "6b06a4f4cf624cd9c91a405027f9e775f10fb48545ff5b4fa8145cfd70e8adf9",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-laws/result.md": "b3cd66f07aff8521ccf7fae641b63f76461b9a0f455f1ce5f9d851a069c0cbdb",
+        "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/results/sim-table-laws.json": "381e66f10d5c536026e6eb5af28399f09445f005c5c20e309cc2e7e375b93b8e"
+      }
+    }
+  }
+}
