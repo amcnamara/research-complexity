@@ -1,0 +1,47 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-share-order",
+  "question": "Can a fresh nested family of threshold rows match every K3 single-bit pin count simultaneously at the same lengths r≥1.99Q?",
+  "family": "SHARE",
+  "test": "Transfer obligation. At 1495c5ed58beca9432328d2be2aded57c793f831 each tree word X has one graph count cutoff τ(X) in [0,Q+1] but tree order fails. Require τ(X)≥τ(Y) whenever X≤Y. Keep the entire active cube, every position and both pin values by remaining weight, with the same suffix. Permit arbitrary fresh cutoffs and redesign. Test whether any exact nested assignment exists, even at unlimited price, or rule out all such assignments on an infinite subsequence using several layers or simultaneous shadow constraints. Separate existence, ordinary circuit cost, and positive joint cost. A cheap increasing control would defeat direct transfers from all named pins, an obstruction eliminates graph cutoffs even among unrestricted positive DAGs. Avoid isolated repairs on the previous table. Structural nonuniform circuit size only. No solver development or cryptanalysis. Protected through 18:17:17 UTC or decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Rule out all nested graph cutoff tables matching K3 pins at every sufficiently large length by separating labeled graph and count entropy",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-share-gaps",
+    "extends=lower-dec26/lb-share-cutoffs",
+    "uses=lower-dec26/lb-share-pins",
+    "uses=lower-dec26/lb-share-symmetry",
+    "uses=lower-dec26/lb-host"
+  ],
+  "subjects": [
+    "nested graph thresholds",
+    "single-bit pin profiles",
+    "biased edge isoperimetry"
+  ],
+  "significance": "At a common sparse bias the pins force a strict entropy difference between conditioning on a labeled graph and on its weight. This rules out every nested table and requires at least order w^(3/2) sqrt(d) exceptional edge positions in any increasing match symmetric off a fixed set, with d the minimum number of zeros defeating a seed.",
+  "prior": "Kardeş v1 equation (6). lb-share-gaps supplied ordinary graph cutoffs without tree order at the specified lengths. Ellis, Keller and Lifshitz Theorem 1.6 gives the classical influence inequality. Compare Bollobás and Riordan section 3 for smoothing a different statistic. Priority of the conditioning argument is open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-order/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-order/exclusion.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-order/deviations.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-order/layers.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-order/exceptions.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-order/audit.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-order/Entropy.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-order/Gap.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-order/audit.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-order/inversion.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-order/Tilt.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-order/ranks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-order/ambiguity.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-order/ambiguity.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-order/swaps.md"
+  ],
+  "published": "2026-12-26T15:17:54Z",
+  "obligation": "transfer",
+  "premises": "The fixed labeled K3 family at every sufficiently large length, hence also r at least 1.99Q. Exact acceptance counts at every remaining Hamming weight after either value of each named bit on one shared increasing output with the same ignored suffix. One graph-count cutoff from 0 through Q+1 per tree word, nonincreasing under inclusion, otherwise arbitrary. Unlimited depth, sharing and redesign. Count each physical binary AND, OR and unary NOT once, including input negations, with free wires and fan-out.",
+  "gap": "This excludes all such nested cutoffs independently of size. The argument does not bound the size of an arbitrary asymmetric positive output showing the required conditional concentration on rare graph arrangements. Signed-price transfer and the K3 negation budget remain open. The sparse graph deviations and branch asymptotics are hand proofs awaiting independent review."
+}
