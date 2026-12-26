@@ -1,0 +1,49 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-check-bottom",
+  "question": "On all $n^2$ independent edge bits of a bipartite graph $G$ with $n\\ge1$ vertices per shore, let $d(G)=|E|-2n+c$ with all components counted including isolates. Consider separately (i) existence of a perfect matching and (ii) every component having even order. For each integer $D\\ge0$, does each predicate have a nonuniform deterministic one-output DAG of size $O((3D+1)n^8 16^{3D})$, using binary AND and OR, free constants and wires, unbounded depth and fan-out and no NOTs, that accepts every yes graph and rejects every no graph with $d(G)\\le D$? Moreover, writing $s(n,D)$ for the minimum such gate count when no answer is prescribed above $D$, is $\\log_2(s(n,D)+2)=\\Theta(\\log_2(n+1)+\\min(D,n))$ uniformly, assuming that for all sufficiently large $r$ some subcubic bipartite graph of side $r$ requires $2^{\\Omega(r)}$ monotone nodes to separate its perfect matchings from its subgraphs having a union of components with one more right than left vertex?",
+  "family": "CHECK",
+  "test": "middle. Independent review. Freeze your own adverse test and record prior exposure before disclosure, with separate scope for assumptions, finite tests and formal coverage. Keep structural. No solver development or cryptanalysis.",
+  "verifies": "neg-chain-bottom",
+  "summary": "Confirm both initial-nullity bounds by isolating edges after leaf removal",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "graphic nullity",
+    "positive matching circuits",
+    "parity checks"
+  ],
+  "significance": "Both predicates admit a polynomial circuit throughout the logarithmic initial interval. A graph-only elimination proof replaces 3D by max(0,2D-1) in the upper bound. Forest witnesses make the two promise versions equivalent.",
+  "prior": "Clementi, Monti and Silvestri Theorem 3.1 for one-set isolation, Bessière et al. Theorem 2 for consistency and monotone circuits, Schwartz and Vardy for stopping sets. Frontier 377e003c supplies the separation statement. Priority for the combined claim remains open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-bottom/review.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-bottom/Cost.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-bottom/Peeling.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-bottom/Cover.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-bottom/circuits.py"
+  ],
+  "published": "2026-12-26T05:41:58Z",
+  "obligation": "middle",
+  "premises": "For each side n>=1, cap D>=0 and predicate PM or EVEN, all n^2 independent input edges, deterministic nonuniform single-output DAG with binary AND/OR, free constants and fan-out, no NOT. Fixed schedules work for every parity word, with one common witness per passing branch of a covering schedule. O((3D+1)n^8 16^(3D)) suffices unconditionally. The matching log-size lower order for both predicates assumes exponential subcubic separation of perfect matchings from surplus subgraphs at every sufficiently large side.",
+  "gap": "Initial intervals only. Graph-to-component transitions, the circuit unrolling, existence of simultaneous nonuniform tables and the asymptotic estimates are hand deductions. No efficient uniform mask generator or shifted-interval theorem. The external separation theorem was inspected at the pinned source and retained as an assumption.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T05:25:02Z",
+      "test": "Try sparse no graphs with very long cycles, many bridges, imbalanced trees attached to cycles, separated odd components and isolates, and high-degree vertices even when D=0 or 1. Test whether any global choices used to resolve cycles need negative edge information, a coherent view of an unknown forest, or n to the D copies. Independently try a family of masks separating deleted feedback edges from a small set of required edges, test completeness even on high-nullity yes graphs and soundness of every branch on low-nullity no graphs. Compare against exhaustive permutations and component counts separately. Reprice all binary gates and nonuniform choices. For the conditional lower bound restrict a small host with diagonal padding, price input nodes and constants, check the weak promise separately, and test n=1, D=0, D near n and D beyond maximum. Seek a saturation upper bound exponential in n rather than exponential in n log n.",
+      "exposure": "Same reviewer for neg-check, neg-check-calls, neg-check-prefix and neg-check-nullity. I know the sprint and program, earlier supervisor reports including the logarithmic initial nullity question, the adjacent-level deletion test, forest parity message circuits, skip and cycle certificates, and the selected-host separation argument for both predicates. I had seen that a tree can have many nontrivial rows. Earlier searches may have exposed related titles. I have not inspected a proof of the present bound."
+    },
+    "pin": {
+      "at": "2026-12-26T05:34:53Z",
+      "revision": "a9042377fa3345a31092e041a0a60c1460a49680",
+      "files": {
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-bottom/Isolation.lean": "fc81d37ec18876bd31bed4fca8ab846b45aba7834447313d33fa0e429b08ac3f",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-bottom/bottom.md": "9acddabe35f71c8c1035b69aa42fefe79c15ccb96a226f90776f0055ff3ce00b",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-bottom/controls.py": "3434b6115479fd1be793373c783a587d15a13fb50d5b45e9c2a54a7c55d8b91f",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-chain-bottom/result.md": "2a5861e5cf356b4a56cb1fa08c98cff10f211d537c6987247cf5a0ff3c032de6",
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/results/neg-chain-bottom.json": "8b7ced3a41599d0ac3f39a8ea0e33e6c8017f95f20ee5dd8dac41e20c2307140"
+      }
+    }
+  }
+}
