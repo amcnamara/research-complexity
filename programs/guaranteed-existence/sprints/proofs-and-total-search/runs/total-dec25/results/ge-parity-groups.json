@@ -1,0 +1,36 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-parity-groups",
+  "question": "For the same exact endpoint model with zero paid rows and a growing number ℓ of decoder residual observations beyond the free one, can a necessary lower bound on ℓ go asymptotically beyond log₂ t by accounting jointly for answers or endpoints?",
+  "family": "PARITY",
+  "test": "On ge-parity-extra at 36e1f09bb, t sites and q=r=0, the per-answer weights require 2^(ℓ+1) groups. Test a joint signed cancellation across outputs or components, including the two-vertex counterexample which cancels globally and every legal source and sink. Seek ℓ=ω(log t) as a necessary cost, an improved quantitative range, or a sharp obstruction to a broader class of joint tests. Retain the precise access rules, finite graph, all auxiliary and observation costs. No construction for finding an answer. Structural lower bounds only, no cryptanalysis or solver development. Protect until 08:45:58Z or decisive evidence. Follow RESEARCHER.md math checks.",
+  "verifies": null,
+  "summary": "Establish linear adaptive residual depth by grouping signed endpoint answers",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-parity-extra"
+  ],
+  "subjects": [
+    "Directed endpoints",
+    "Parity certificates"
+  ],
+  "significance": "Grouping all answers before decoding replaces the earlier logarithmic necessity by ℓ+1 ≥ (t−1) log(4/3)/log(8/3). Lean proves the exact integer inequality and 2t ≤ 7ℓ+8, even granting the three observations fixing the endpoint. The earlier two-label counterexample cancels on each unsliced endpoint.",
+  "prior": "Göös et al. v3 Lemma 4 evaluates balance before decoding on common input bits. Sun et al. v2 §1 allow adaptive matrix-vector queries. The parent required exponentially many groups for cancellation per answer. Here four groups force one endpoint with an invalid initial affine span. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-groups/README.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-groups/proof.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-groups/controls.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-groups/Hull.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-groups/Counting.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-groups/Causal.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-groups/Endpoint.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-groups/check.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-groups/verify.sh"
+  ],
+  "published": "2026-12-26T05:54:34Z",
+  "obligation": "parity",
+  "premises": "Binary zero-diagonal residual relation on t ≥ 16 sites, no paid rows, arbitrary finite L. Each pointer uses its fixed tag residual with ceil(log2(L+1)) output bits. Mutual edges, always proper distinguished source. At every other proper source and sink, a deterministic decoder uses its own free residual and at most ℓ further causal 3t-bit tag requests with 2t-bit replies. Any valid 3t-bit output is allowed.",
+  "gap": "The leading constant is open. Paid row probes may constrain the initial cell or later transcripts. The proof requires causal decoder queries and makes no inference to unrestricted parity-to-directed simulation or ordinary complexity classes."
+}
