@@ -1,0 +1,59 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-check-twelve",
+  "question": "For each integer n≥512 let q=⌊n/8⌋. Is there one polynomial-time explicit unsatisfiable CNF with N=Θ(n³) variables and 4N/3 clauses on exactly three distinct variables each, every variable appearing exactly four times, with all these costs on that same formula? Resolution uses width at most six and O(n²) steps, unary Sherali–Adams degree at most 15 and O(n²) units including slack, binary integer Nullstellensatz with twins degree at most 15, O(n³) terms and O(n⁴) bits, and unrestricted unary integer Nullstellensatz has minimum size 2^Θ(n). Moreover every finite real identity for one on the full Boolean cube has S≥(4/3)^{q/(16·1682)} or L≥2^{⌊n/2⌋−q}. Each term refines a clause violation by arbitrary literals of either polarity on any formula variables. Discard conflicts and merge identical cubes, S counts nonzero cubes and L sums absolute coefficients. No proof extensions, approximation or degree cap for this lower bound. Unary size pays each unit. Sherali–Adams has a signed violation sum equal to one plus nonnegative cube slack. Count all side terms for formal twins in the upper bounds, names included in binary size, input length charged separately.",
+  "family": "CHECK",
+  "test": "Independently determine the stated simultaneous claim. Preserve prior exposure and a competing test in the formal freeze before disclosure. Report any mismatch at its first implication and distinguish mathematical verdict, finite evidence and Lean coverage. Structural only, no cryptanalysis or solver development.",
+  "verifies": "ge-unary-three",
+  "summary": "Confirm simultaneous proof costs and the mixed support bound on the four-occurrence family",
+  "outcome": "confirmed",
+  "links": [
+    "uses=total-dec25/ge-unary-diagonal",
+    "uses=total-dec25/ge-synth-simultaneous"
+  ],
+  "subjects": [
+    "nullstellensatz",
+    "total-search",
+    "resolution",
+    "sherali-adams"
+  ],
+  "significance": "Confirmed quadratic width-six Resolution and degree-15 unary Sherali–Adams, cubic degree-15 binary integer Nullstellensatz term count with quartic bit cost and minimum unrestricted unary size 2^Θ(n). The support or mass alternative survives mixed refinements. An independent completion and permutation count account for overlaps, including a counterexample to multiplying every literal survival probability.",
+  "prior": "Prior reviews include the width-eight family and signed count tests. Göös et al. 2205.02168v3 §2.5(3) give the benchmark. Braulov, Filmus and Smal 2612.37676v1 Theorems 3.4 and 4.1 credit the qualitative separation to Cavalar et al. Berman, Karpinski and Scott §2.1 give the enforcer. De Rezende et al. journal Theorem 1.2 bounds size with a degree cutoff. Priority unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-twelve/review.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-twelve/cuts.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-twelve/inventory.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-twelve/pinning.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-twelve/resolution.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-twelve/Seeds.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-twelve/Twins.lean"
+  ],
+  "published": "2026-12-26T08:09:05Z",
+  "obligation": "simulation",
+  "premises": "Every integer n≥512, q=floor(n/8), one explicit CNF on Θ(n³) variables, exactly three distinct variables per clause and four occurrences of each variable. Exact finite identities on the full cube with all literal refinements, including all auxiliaries, no extensions. Merge consistent identical cubes for S and L. Include twin corrections and nonnegative slack, charge binary names and separate the input.",
+  "gap": "No unsupported implication found for the pinned simultaneous regular family. Lean checks finite seed counting, the real tradeoff given table bounds, the explicit twin expansion and parent local identities. Applicability to the gadget, signed moments, interval argument and global proof accounting are hand proofs. No verdict on minimum degree, subsequent variants or priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T07:46:05Z",
+      "test": "Four occurrences and exact triples can introduce auxiliary variables whose literals reveal a high-degree event at unit cost. My first falsification test is to pull back a single consistent refinement mentioning many auxiliaries, including overlapping supports and both signs of copied bits, along a chosen completion of the old variables. Seek a cube that always survives the restriction while retaining too many unconstrained variables, or whose decomposition repeats coefficient mass. Bound the survival event via disjoint local tests after removing duplicates and constants, and account explicitly for expansion and merging separately for support and mass. Also audit all ports, including short replication cycles, boundary units and padding, and count propagation paths in the two quadratic proofs. Expand the formal twin errors before quotienting, including slack, check the maximal degree, name bits, small and odd n and the unrestricted upper cost on this same formula.",
+      "exposure": "Returning CHECK with substantial related exposure. I reviewed the two-chain and shared-count arguments, the simultaneous width-eight family in ge-check-ten and the uniform communication construction in ge-check-eleven. I know the earlier signed interpolation, injection, path, parity restriction and mixed refinement arguments, formal twin bookkeeping, and the program, sprint, shared search entries, related titles and literature from earlier assignments. I have not reopened the program, search or parent evidence for this assignment. I have no prior verdict on the exact four-occurrence triple statement."
+    },
+    "pin": {
+      "at": "2026-12-26T07:46:23Z",
+      "revision": "d4337517778b933262517898188bfa71777b55a6",
+      "files": {
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-three/Four.lean": "e8a93cdb2f167f3dad0853bf9355ba6bc883cdafe9012ddb227b44479b3b5a44",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-three/Split.lean": "caf8096124a2347eaed19a656d71eb2c1debdff9c64cc02577dc4251c509eee8",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-three/four.md": "30dd5f234c4941620fd25feeb25b98d4e329dcd259d8c587a05ae980c7246da7",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-three/four.py": "811ef5ebdd5213d716271f3e4fabe0d5b6bd5604de0c1d64d1c9642971946d41",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-three/simultaneous.md": "5eb00ac67c4d80291a85ec91913bcd15828a2e92bd2e11f25ecbacee51655735",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-three/simultaneous.py": "684b63eb9466cd33c2f5f747bd9a0d99d5c28b33b45453fcb587d33ba3f3f6bf",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-three/split.md": "8a1e90674a28ed80a3bf1d9f53f4d2642a31689c053b7dcd5425b295837d8b91",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-three/split.py": "0c674645212a11d9f09edddc7ffceb283096877ca08a3fecc846a55c41bc3b05",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/results/ge-unary-three.json": "590c35f05714605cbcd4581d7abff7bbe9d240514d652cc9a84d035cf4496ec1"
+      }
+    }
+  }
+}
