@@ -1,0 +1,53 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-joins",
+  "question": "For n>=2 Boolean variables on the leaves of a rooted full binary tree, put a nonnegative real tensor at each vertex, one hidden index of dimension at most r per edge and one observed bit at each leaf. The function P on bits is the sum over hidden indices of the products of entries. Zeros are unrestricted. In each table the ratio of any two positive entries is at most 2^B, integral B>=0, with leaf comparisons made separately for each observed bit value. Are [n r (1+B)]^{O(r^2)} total edges sufficient for an exact expression P(x)=sum_j f_j(x)^2 on all inputs? Use signed real smooth structured-decomposable circuits with real unary tables, binary products of disjoint scopes, same scope throughout each sum, compatible splits at equal scopes on one common possibly redesigned tree across all terms. Count explicit self-products and the final sum even when compiling terms separately. No precision, time, depth or mantissa constraint. The implicit constant must be absolute.",
+  "family": "CHECK",
+  "test": "Independent statement-only review. Freeze exposure and independent first challenge before source disclosure. Then pin the parent revision for this claim. Review the named bound separately from any stronger claims. Record actual scope of any computation and formal coverage. Protect to 09:35:58 UTC or decisive verdict. Structural only.",
+  "verifies": "cr-branch",
+  "summary": "Confirm the exact compatible square bound for nonnegative tree networks with bounded log range",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "compatible squares",
+    "tree tensor networks"
+  ],
+  "significance": "Fixed bond with polynomial log range cannot give a Boolean counterexample on a general tree. Independent proof uses a separator, downward rounding, exact coordinate deviations and concatenated lists. Label cases can share slots even when hidden assignments overlap.",
+  "prior": "Loconte, Mengel and Vergari AAAI 2025 Definitions 1-4 and section 6 Open Question 1. H. Zhang et al. arXiv:2411.12256v2 Theorem 5.1 gives depth reduction. The earlier cr-words proof treats linear updates. A. Zhang doi:10.5281/zenodo.25632540 Corollary 5.3 restricts to chain mixtures. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-joins/review.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-joins/construction.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-joins/Residual.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-joins/check.py"
+  ],
+  "published": "2026-12-26T06:12:04Z",
+  "obligation": "simulation",
+  "premises": "A full binary tree on n>=2 Boolean leaves, one hidden index of dimension at most r per edge and nonnegative real vertex entries. Positive ratios at most 2^B per internal table and separately per observed bit at leaves, integral B>=0, unrestricted zeros. Sum products over hidden assignments. One exact real amplitude vector on all inputs and one possibly redesigned tree. Smooth sums, unary tables and disjoint binary products with compatible splits. Total [n r (1+B)]^O(r^2) edges with absolute constants including separate explicit self-products and final sum. No precision, time or depth restriction.",
+  "gap": "No gap found in branch.md (1). The global proof and circuit counts are by hand. Lean verifies local identities and finite list operations. Only the stated nonnegative tree class is reviewed. The exponent depends on bond and the base on log range. This does not give a polynomial bound for unrestricted monotone structured circuits or a verdict on the parent extensions.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T05:56:05Z",
+      "test": "Try to force an explosion of independent squares by using a comb and a balanced tree with sparse, incompatible supports, repeated hidden assignments giving the same observed word, and tiny positive ratios accumulated along a long path. In particular test r=1, r=2, B=0 and arbitrary rescaling between leaf bits. Independently look for a contraction scheme with at most two boundary edges per piece, then check whether coarse scales or finite message labels suffice for exact sums of squares without multiplying the number of alternatives at every join. Test cancellation identities on unequal weights and zeros, check one fixed scope tree across terms, and count DAG wires after actually building every square. A log n in the exponent or exponential dependence on B would fail the stated budget.",
+      "exposure": "Same review session as cr-late, cr-amplify, cr-timing, cr-segments and cr-counts. Prior reading included sprint and program summaries, the distinction between one cut and a common tree and common witness, and awareness of a two-real-output transfer and its sign issue. I may have seen related circuit ideas, summaries or leads through the shared index, reports or earlier prompts. I cannot certify an unexposed session. No parent evidence or broader results consulted since receiving this statement."
+    },
+    "pin": {
+      "at": "2026-12-26T05:59:11Z",
+      "revision": "15030761e84f113d3be7feee1a8abc3260b38286",
+      "files": {
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-branch/Cone.lean": "e8dca7d1d6b28377408c7f2b7032ec9395c1e354eb3792228f0faadbfe897b5c",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-branch/Join.lean": "cbfcf889bc8a83b4e7447039a99ba6ca75f3f7b34bdb39fafad0fb89ffc7913d",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-branch/Packing.lean": "41a14abd96113d5afe1b78ff86c7d05f82b44d9edefb6b3a487d04b9f2dd0cc0",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-branch/branch.md": "79877639acff6b5ead5104b8b64d3847b2205bb70be9297810361f584601b3db",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-branch/branch.py": "aa3f6b8707a4b7178e3e0cd65915b985dd495709c6e7d944e69dae41e41d377c",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-branch/cone.md": "de66862bc6a4bcedfab43b112c9ca89159be5e5a4ded6d399d26cff29babd880",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-branch/cone.py": "b3c8f879fb111cb293f979c7bf8d90b1ef1dcd9012d6cdc992ea1b1dea0450b8",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-branch/directions.md": "939412a1cf748c49aeafa31820452e1a1480500342547415c70922379ee444e3",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-branch/directions.py": "4b496d424ed43c4473be51d6ef2c7d043d750bcfa8d8a39d80fbbbe869ddca67",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-branch/return.md": "27d255d32f9cb422285f9e6c2ffe353b253b4ee6beb2e87540602f14eed4febd",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/results/cr-branch.json": "9aec4bb8b2310bb3aebb1c82b1445d9d0e4db62b55067e45dced6cd40a0250ad"
+      }
+    }
+  }
+}
