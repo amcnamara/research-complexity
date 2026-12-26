@@ -6,7 +6,7 @@ On $V$ labelled vertices write $`N=\binom V2`$. Native HALF-CLIQUE (HC) asks for
 
 Assume an input-independent finite law at this native length with mean size polynomial in $V$, at most one NOT per draw, and success probability at least $`(1+\gamma)/2`$ **on each word** in the middle third of weights. Full-cube success is sufficient. Assume the positive guard feeding the NOT has a monotone constant-depth circuit of polynomial size with unbounded fan-in. The positive continuations have no depth restriction. More precisely, the auxiliary shallow descriptions may have mean gate count $`V^A`$ for fixed $`A\ge1`$ and the depth bound in [the switching estimate](switching.md#iteration-and-the-support-bound). We only use them to bound residual support. If using them in the original draws, count each fan-in $a$ as $`\max(0,a-1)`$ binary gates and retain the polynomial mean cost hypothesis. In particular for polynomial per-draw shallow size, eliminating duplicate inputs makes the binary expansion polynomial since each gate has at most the number of inputs plus the number of gates as fan-in.
 
-**Conversion.** Take $V=v^2$, $`n=\binom v2`$. For $`N\gamma\to\infty`$, every band of $d$ consecutive data weights satisfying
+**Conversion.** Take $`V=v^2`$, $`n=\binom v2`$. For $`N\gamma\to\infty`$, every band of $d$ consecutive data weights satisfying
 
 ```math
 1\le d\le n+1,\qquad d-1\le N\gamma/2048 \qquad (7)
@@ -27,7 +27,7 @@ Condition the experiment **before** that last bijection on both of the following
 * Every outside pool vertex has at most $`v/3`$ neighbours in $D$.
 * The outside pool graph contains no clique of size above $`v/8`$.
 
-The failure probability is $o(1)$ uniformly in $p$. For the first property use Hoeffding with upper bound $`B\exp(-v/72)`$. For the second use $`B^j4^{-\binom j2}`$ where $`j=\lfloor v/8\rfloor+1`$. These estimates also hold for $V=v^6$ used below. Conditioning costs at most a factor of two on any nonnegative expectation at large lengths. No efficient way to check or choose a restriction is claimed.
+The failure probability is $o(1)$ uniformly in $p$. For the first property use Hoeffding with upper bound $`B\exp(-v/72)`$. For the second use $`B^j4^{-\binom j2}`$ where $`j=\lfloor v/8\rfloor+1`$. These estimates also hold for $`V=v^6`$ used below. Conditioning costs at most a factor of two on any nonnegative expectation at large lengths. No efficient way to check or choose a restriction is claimed.
 
 For every remaining embedding, every clique in the pool meeting its outside part has size at most $`v/3+v/8\lt\lceil v/2\rceil`$. Consequently an accepting clique exists in the larger graph exactly when it exists in $D$ at the smaller threshold. This works **simultaneously** for every assignment in $D$. Because the restriction is independent of the draw, each original pointwise guarantee survives, also after conditioning.
 

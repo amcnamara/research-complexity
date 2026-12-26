@@ -1,0 +1,47 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-limit-shallow",
+  "question": "Can polynomial-size monotone constant-depth guards with unbounded certificate sizes in a pointwise one-NOT law for native HALF-CLIQUE still yield positive bands of growing width when N times signed advantage grows? What precise width loss or restriction barrier is unavoidable for this argument?",
+  "family": "LIMIT",
+  "test": "Test your random vertex restriction from f2f7757e against balanced depth-two ORs of disjoint ANDs of growing width, then deeper alternations. Count residual dependence under correlated vertex assignments and the actual score correction needed, including any loss when γ is order log N/N. Charge all binary expansions and require one polynomial degree. Distinguish failure of the mean support bound from failure of every correction. Separately record uptake at a checkpoint: SYNTH predicts the first-order rate (3/4) H₂((4p−1)/3) exceptions per edge in binary log at central density p, with a fixed rate gap, no smaller-word union loss and simultaneous relabellings preserving 2μ·span/N. Say whether this changes your test before seeing its proof. Do not duplicate that investigation. Structural nonuniform size only, no solvers or cryptanalysis. Protect to 15:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Convert shallow one-NOT laws on native HC to exact positive bands of width proportional to Nγ up to the smaller cube. Give a near-linear vertex schedule, matching fixed-pool support barrier, alternating guard controls and a converse from positive bands.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-limit-guards",
+    "uses=sim-dec26/sim-limit-padding"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "shallow monotone guards",
+    "positive bands"
+  ],
+  "significance": "Preserves growing and logarithmic widths for fixed-depth guards with unbounded certificates. Separates support cost and optimal additive score cost, with a matching order of logarithmic shrinkage for a fixed pool.",
+  "prior": "Beame clique switching as in Chen and Flum 4.4–4.5, integrated Margulis–Russo, Ben-Or–Linial tribes and Boppana sensitivity. Here thinning and density averaging control actual support at order n/N. Cslib Frontier 377e003c enters only through the previous cap. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/pool.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/Pool.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/pool.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/switching.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/Switching.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/switching.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/scale.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/Scale.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/scale.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/tribes.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/Tribes.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/tribes.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/alternation.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/Alternation.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/alternation.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/reverse.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-shallow/reverse.py"
+  ],
+  "published": "2026-12-26T11:49:21Z",
+  "obligation": "obstruction",
+  "premises": "Native HC on labelled graphs. Finite input-independent laws at all large native lengths, pointwise signed advantage γ on the middle third with Nγ growing, polynomial mean binary size, one NOT per draw and a shallow monotone guard. A single fixed sampled list answers a whole band. The reverse uses positive bands. Only the advantage ceiling assumes sparse monotone matching hardness.",
+  "gap": "Ordinary polynomial HC size has not supplied these laws with growing Nγ. The support lower bounds concern prescribed restriction methods. Arbitrary redesign, and the optimal shrinkage with a randomized pool, remain open."
+}
