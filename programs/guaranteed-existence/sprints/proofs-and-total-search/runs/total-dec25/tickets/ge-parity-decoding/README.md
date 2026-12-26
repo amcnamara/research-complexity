@@ -1,0 +1,53 @@
+# Row costs for decoding directed endpoints
+
+**Decision for the parity obligation.** Allowing arbitrary input-dependent answers preserves the linear obstruction. In the [exact model and proof](proof.md), with $t$ sites, $q$ extra rows per pointer and $r$ per decoder, every graph satisfies $`t\le 4q+2r+5`$. A graph exists when $`t\le 2q+r`$. For [pointers reading only their own residuals](free.md), the sharper necessary bound is $`t\le r+2`$. A single edge with $`r=t`$ suffices in that case. These statements are about unrestricted finite graphs with deterministic local access. The constants and the best tradeoff with graph size remain open.
+
+## What changes in the proof
+
+[The earlier pointer bound](../ge-parity-pointers/proof.md) at `2d5303e13f3f5bf29178b7eef907edaa4f6b185e` requires the observation tag itself to be valid at any reporting vertex. This makes validity a free local test on each signed incidence. With a different answer the residual needed to test that answer need not have been seen.
+
+Fix one reporting vertex and one possible answer. Intersect the answer event with the **signed difference** of its incoming and outgoing incidences. This sum is supported on valid answers, even though individual occurrences can have both signs on inputs with an invalid answer. In the earlier two-group test, pairs avoiding the observation tag have zero mixed moment even with an arbitrary multiplier depending on that observation. On the support of the sum, the answer's two contrast products equal one. Inserting one such factor lets the observation tag be moved into the multiplier. This removes the need to read the answer's residual. The argument uses the same observation tag throughout a label's decoder and its two pointers.
+
+When $`q=0`$ and at least three decoder rows are unobserved, an endpoint's answer must be its own tag or the tag of a named neighbor. One can therefore realize three fictitious observations on a real input before running the decoder. The [two-site component](proof.md#a-decoder-can-genuinely-change-the-answer) tests the failure of this local conclusion without the row margin.
+
+## Published comparisons
+
+[Göös et al., v3, 22 July 2024, §3.2](https://arxiv.org/pdf/2205.02168v3#page=12) use mutual agreement and count every proper sink and additional proper source. They also allow the distinguished label as an answer if it fails to be a proper source. We require it to be proper on every input and charge its successor. [Their Lemma 4 and Theorem 7](https://arxiv.org/pdf/2205.02168v3#page=21) ([JACM publication](https://doi.org/10.1145/3663758)) already permit a solution tree at each label. For CNF search the forward simulation takes depth $h$ on $L$ labels to unary Nullstellensatz degree $`O(h)`$ and size $`L2^{O(h)}`$. The reverse direction takes degree $h$ and unary size $L$ to depth $`O(h)`$ on $`O(L)`$ labels. Up to $`4h`$ common input-bit queries recover balance and up to $h$ more decode. Here that calculation uses up to $`4q+r`$ paid rows and **three different** free residuals. Our signed calculation needs at most two residuals per occurrence but cannot assume that an occurrence alone certifies a valid output.
+
+[Buss, Fleming and Impagliazzo, ITCS 2023](https://doi.org/10.4230/LIPIcs.ITCS.2023.30) likewise charge both input and output trees in a decision tree reduction. The [authors' text, p. 6](https://mathweb.ucsd.edu/~sbuss/ResearchWeb/TfnpProofSystems/TFNP.pdf#page=6) charges maximum depth plus the logarithm of the target input length. [Lemma 19, p. 35](https://mathweb.ucsd.edu/~sbuss/ResearchWeb/TfnpProofSystems/TFNP.pdf#page=35) treats IND-END-OF-LINE and unary Polynomial Calculus. Neither comparison gives different free observations to different labels. The [earlier search and fixed-label comparisons](../ge-parity/README.md) use the same residual relation as this ticket.
+
+**Why the observation model matters.** On this very relation with only raw bit access, a direct certificate argument already forces $`5h\ge 2t^2`$ for maximum bit depth $h$. On the all-zero input take a nondistinguished endpoint. Fix the transcripts of both local choices, at most two reciprocal checks, and its decoder. Every completion preserves that endpoint and its answer $d$. Each block of $d$ is nonzero since all residuals vanish. Flipping any target bit, or any off-diagonal matrix bit in a selected column of $d$, invalidates $d$. Thus the transcript must fix at least $`2t+2t(t-1)`$ bits. This elementary argument gives no paid-row bound here. A tag's own free residual can certify it without any paid rows. No conversion to CNF search with the same query depth or to ordinary class hardness is claimed.
+
+## Costs and verification
+
+* The [parent oddness identity](../ge-parity/proof.md) is over the binary field. The directed identity is over the integers, with no extension variables or dynamic inferences. It sums to exactly one on every input. Always use the same input for all choices and for the decoded answer. There is no error or randomness.
+* The input length is $`N=tm`$ for $`m=2+6(t-1)`$. Store $`3t`$ bits per tag, $`2t`$ bits per observed residual, $`\lceil\log_2 t\rceil`$ bits per row address, $`m-2`$ answer bits per paid probe, $`\lceil\log_2(L+1)\rceil`$ bits per pointer result, and $`3t`$ bits per decoded answer. The split construction uses $`O(t^2)`$-bit labels and allows an arbitrary $`3t\,2^N`$-bit table. Oddness supplies existence. No efficient construction of that table is assumed.
+* For $`B_0=4t+(2q+r)(m-2)`$ there are at most $`M=2L\,2^{B_0}`$ signed unit occurrences. Start at each tail, follow the successor, check the named predecessor and expand one end's decoder at a time. Those two residuals are already available, addresses and answers are determined by the trees, and shorter paths can be padded. Every term is a conjunction of at most $`B_0`$ observation bit tests. This bounds degree in the observation alphabet. A residual bit can itself involve $`1+3(t-1)`$ raw bits. Distinct terms, total absolute coefficient sum and largest collected magnitude are each at most $M$. A signed coefficient fits in $`2+\lceil\log_2(M+1)\rceil`$ bits. An occurrence with its label and output indices takes $`O(B_0+(2q+r)\log(t+1)+\log(L+1))`$ bits. Enumeration from explicit trees costs at most $M$ times polynomial overhead in the tree description, input and address lengths. Correctness is enforced after grouping by label and answer.
+* The graphs are exact and finite, including the lower bound with unrestricted label count. The decoder gets its observation and own row probes. There is no extra sign bit or communication with a neighbor. The two upper comparisons use fixed row sets.
+
+From the repository root set `MATHLIB` to a built Mathlib checkout at `c44e0c8ee63ca166450922a373c7409c5d26b00b` with sibling dependency builds. The [script](verify.sh) reads the parent sources from the pinned Git commit and compiles in temporary storage.
+
+```sh
+d=programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-decoding
+python3 -B "$d/check.py"
+bash "$d/verify.sh"
+node graph/github_math.cjs "$d"/*.md
+```
+
+| Lean 4.19.0 proof | Scope |
+|---|---|
+| [Decoding.transfer](Moments.lean) | Integer cancellation for a sum supported on validity of an arbitrary answer |
+| [Decoding.union_bound and lower_bound](Decode.lean) | Both reciprocal tests, decoder transcripts, balance at all nondistinguished labels and the union and separate row bounds |
+| [Segments.upper](Segments.lean) | Both pointer budgets and the decoder budget given a total valid table |
+| [Nearby.nearby](Nearby.lean) | Two separate perturbations or one perturbation preserving all three observations |
+| [Nearby.at_endpoint and decoder_bound](FreePointers.lean) | Local answer restriction and the sharper lower bound at zero paid pointer rows |
+
+The full replay under `--trust=0 -DwarningAsError=true` reported only `propext`, `Classical.choice` and `Quot.sound` in every `#print axioms` check. The budget hypotheses express stability of the output and logged set when the residual and the rows actually probed are fixed. Every adaptive tree satisfies this by induction along its path. That implication, parity, bit costs and graph size are by hand. Lean pads the ignored diagonal blocks and pads the two label parts to full inputs. For lower bounds lift by ignoring diagonal bits. In the construction supply zero diagonal bits, and delete labels that cannot occur on the active path. This gives the stated label count.
+
+[Exact controls](check.py) passed all 65,536 two-site inputs. The component had 3,072 sinks and 3,072 extra sources in total. At the middle vertex 1,024 sinks and 1,024 extra sources returned a tag different from all three observations. On 512 inputs both edges were present there with an invalid answer. The second control fixes the all-zero observation at the zero tag on six sites and takes another tag with word $001$ at every site. Condition on its 4,096 possible residuals and use the two-tag reduction proved in the argument. With an incoming test for invalidity at that answer and an always-present outgoing test, the signed totals were $`229376`$ and $`-229376`$. Their sum vanishes while neither term vanishes. This last control checks the reduced expression at one label, without enumerating full matrices or asserting a whole graph.
+
+## Prior work and next decision
+
+On 26 December 2026 UTC the search covered the local, program, public and Lean indexes, with semantic retrieval where available, plus primary sources and external searches on directed endpoints, solution trees, affine observations and query reductions. Citation checks used arXiv 2205.02168, DOI 10.1145/3663758 and DOI 10.4230/LIPIcs.ITCS.2023.30. The partial graph reported S2AG CS dated 10 November 2026, Crossref to arXiv from July 2026 and arXiv metadata through 25 December. Some vectors were stale. A broad title search hit a temporary storage limit. Direct identifier searches completed, with different coverage across editions. **Priority remains open. No independent review is claimed.**
+
+Keep the result as a restriction on the observation model. The first missing step toward a broader decoder is preservation of the mixed moment if a reporting label may select one more full tag residual from its transcript. Three observed tags can determine a fourth. The two-site example gives a test for any proposed extension. A distinct follow-up would test this single extra observation under the same exact correctness and accounting. The current bound alone does not address unrestricted parity-to-directed simulation.

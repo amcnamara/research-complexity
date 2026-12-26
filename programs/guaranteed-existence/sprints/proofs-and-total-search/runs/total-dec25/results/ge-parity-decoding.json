@@ -1,0 +1,37 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-parity-decoding",
+  "question": "Does the linear row obstruction for mutually checked pointers survive a costed input-dependent decoder that need not return the vertex tag?",
+  "family": "PARITY",
+  "test": "Keep the same residual relation, all proper sinks and additional proper sources, and exact unrestricted finite graph. Give a decoder at each reporting vertex its fixed-tag residual and at most r extra adaptive block rows, permitting any valid output. Charge q per pointer and r separately, plus label and output lengths. Seek a linear tradeoff for q+r or isolate how changing the valid tag defeats it. No algorithm for finding a solution is requested. Protected through 08:20:58Z or decision. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Establish linear row bounds for directed endpoints with arbitrary costed decoding",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-parity-pointers"
+  ],
+  "subjects": [
+    "Directed endpoints",
+    "Parity certificates"
+  ],
+  "significance": "Every graph satisfies t ≤ 4q + 2r + 5, sharpened to t ≤ r + 2 at q = 0. For 2q + r ≥ t a split construction works given a valid table. Lean verifies the bounds. The two-site control shows why an individual incidence need not certify its decoded answer.",
+  "prior": "Göös et al. v3 §3.2 and Lemma 4 and Buss, Fleming and Impagliazzo ITCS 2023 p. 6 allow output trees over common bits. The parent ge-parity-pointers uses fixed answers. Here grouped signed incidences allow arbitrary answers with different free residuals at different labels. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-decoding/README.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-decoding/proof.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-decoding/free.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-decoding/Moments.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-decoding/Decode.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-decoding/Segments.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-decoding/Nearby.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-decoding/FreePointers.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-decoding/verify.sh",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-decoding/check.py"
+  ],
+  "published": "2026-12-26T05:21:28Z",
+  "obligation": "parity",
+  "premises": "Zero-diagonal binary residual relation on t sites. Every pointer sees the residual of its own fixed tag and q adaptive rows. Each decoder has that residual and r adaptive rows, with arbitrary 3t-bit output. Exact mutual pointers, always-proper distinguished source on the same budget, every other proper source or sink must decode. Any finite label count L, pointer results of ceil(log2(L+1)) bits, arbitrary nonuniform computation.",
+  "gap": "Constants and graph size tradeoffs remain open. One additional full residual for the decoder can introduce a third observed tag, outside the mixed moment argument. No unrestricted parity-to-directed simulation or CNF search lower bound follows."
+}
