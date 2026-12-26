@@ -1,0 +1,44 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-surplus-cover",
+  "question": "On 2n rows with the same arbitrary graph G of omitted pairs in each row, is polynomial real mass on the entire Boolean cube equivalent to matching number O(sqrt(n log n))? In particular does a growing vertex cover of that order suffice if every pair touching it is omitted?",
+  "family": "SURPLUS",
+  "test": "Use bd1f3cc7e. Matching necessity follows by deleting columns. Endpoints of a maximum matching cover G, reducing sufficiency to all pairs incident to c holes. Compare the O_c(n^(c+5/2)) case split in blocks.md with a cancellation charging a set of rows through the cover without fixing all their identities. A polynomial bound at a new growing scale, a counterexample with small matching number or a proved barrier to the conversion changes the threshold. Keep both signs and every refinement, include all new charges and compare Tripodo v1. Structural only, no solver development or cryptanalysis. Follow RESEARCHER.md. Protected through 10:15:58Z or a decision.",
+  "verifies": null,
+  "summary": "Refute matching-number sufficiency and determine the cover threshold for partial functionality",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-surplus-pairs"
+  ],
+  "subjects": [
+    "pigeonhole",
+    "Nullstellensatz",
+    "coefficient mass",
+    "partial functionality",
+    "star forest"
+  ],
+  "significance": "Even ceil(log log n) disjoint stars with fewer than n missing edges per row can force superpolynomial cost. Omitting all pairs touching c holes permits polynomial mass exactly for bounded c. At growing sublinear matching number k the worst log cost is asymptotic to (k/2)log(n/k). A separate criterion covers each graph of fixed bounded degeneracy.",
+  "prior": "Potechin and Zhang ICALP 2024 section 4 question 1 and Appendix B Theorem 29. Tripodo Hexagon 2611.01187v1 Theorems 2–3 compare the plain endpoint, Lemmas 8–9 give row deletion, Proposition 14 the functional comparison and Lemmas 17–18 the bin coupling. The pair result at bd1f3cc7e addressed a matching and fixed covers. Priority remains open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cover/verification.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cover/stars.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cover/stars.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cover/Signs.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cover/cover.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cover/cover.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cover/Cover.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cover/masks.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cover/masks.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cover/matching.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cover/matching.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cover/Remainder.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cover/sparse.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-surplus-cover/sparse.py"
+  ],
+  "published": "2026-12-26T07:46:57Z",
+  "obligation": "surplus",
+  "premises": "Exact identity on the entire 2n by n Boolean board. All empty rows and same-hole collisions remain. Within-row pairs are available outside one graph common to all rows. Charge absolute real coefficients with all literal refinements. One signed star measure tests every column. Upper identities count row sets with signed corrections and original sources. The individual graph criterion assumes a fixed degeneracy bound.",
+  "gap": "Independent review pending. Five Lean lemmas check the sign recurrence and count identities. The full board reductions, interpolation and asymptotics are hand proofs. For growing degeneracy the matching number gives an extremal bound, leaving graph-by-graph classification open."
+}
