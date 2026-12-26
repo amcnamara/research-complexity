@@ -1,0 +1,36 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-share-layers",
+  "question": "Can a small positive control still dominate the K3 or native signed-certificate prices when it must preserve the entire accepting count by Hamming weight, or does a structural invariant of these layers prevent that transfer?",
+  "family": "SHARE",
+  "test": "The prior control preserved the total count. A profile across all weights also survives weight-preserving tests. Decide a structural barrier for this class of arguments, or identify the first unavoidable incompatibility with the stronger data. Allow redesign and sharing for one exact output, charge every gate. Separate exact whole-layer counts from agreement on the words or an estimate. Avoid repeated coefficient tuning. Structural nonuniform size only, no solver development or cryptanalysis. Checkpoint within 20 min.",
+  "verifies": null,
+  "summary": "Match the entire K3 Hamming profile with a quadratic positive circuit of higher signed costs, including on central layers",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-share",
+    "uses=neg-dec25/neg-share-proof"
+  ],
+  "subjects": [
+    "signed subcube representations",
+    "negation-limited circuits",
+    "Hamming profiles"
+  ],
+  "significance": "Even all accepting counts by weight together with higher signed costs allow quadratic positive size. One control beats all eight K3 prices on the full cube and separately on each layer in a central band, with linear per-term gate allowances.",
+  "prior": "Kardeş v1 Theorem 3.2 (6) defines K3. The earlier comparison matched the total count. D’Andrea and De Sanctis Theorem 5.1 and Kruskal–Katona give the profile realization precedent. Valiant 1986 addresses slice circuit complexity. Ordered replacements with a costly restriction and the K3 comparison are deductions. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-layers/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-layers/repair.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-layers/checks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-layers/Layers.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-layers/Prices.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-layers/layers.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-layers/host.py"
+  ],
+  "published": "2026-12-26T11:03:02Z",
+  "obligation": "transfer",
+  "premises": "One exact increasing output, fixed K3 lengths with padding, arbitrary redesign. Count binary AND and OR and every NOT once with free fan-out. Fix the whole Hamming profile and NOT cap. Compare real signed support and absolute mass for both colors, with or without soundness, allowing p distinct binary ancestor gates per term.",
+  "gap": "The control changes labeled words and uses ignored inputs. A transfer using named-coordinate information or relationships between the terms could distinguish it. No improved NOT budget or inference for native HALF-CLIQUE. Independent review open."
+}
