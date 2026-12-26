@@ -1,0 +1,45 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-root-jumps",
+  "question": "For the fixed K3 seed, can a positive unary address with increments of at most two genuinely reduce the size cost of a span of order log n when its data may be positively deleted, or must its construction already pay for answering the wider interval?",
+  "family": "ROOT",
+  "test": "At adc9e4a50 the jump-two example pays for the desired comparison itself. First test a shorter-span child on unchanged data. Separate what the threshold for a fixed start decides at the two endpoints from full interval correctness, and test whether all starts or several successive reductions remove the distinction. Then permit a positive deletion retaining the low witness, and charge the joint price of the address circuits and all child uses. Return an actual rank implication at width O(m/log n) with one exponent or a precise obstruction or escape for this method, keeping the ordinary hypothesis explicit. Structural nonuniform size only, no solver development or cryptanalysis. Protect to 17:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Extract seed ranks from unary address jumps and isolate the sparse comparison",
+  "outcome": "conditional",
+  "links": [
+    "extends=sim-dec26/sim-root-addressed",
+    "uses=sim-dec26/sim-root-margin",
+    "uses=sim-dec26/sim-root-restrictions",
+    "uses=sim-dec26/sim-synth-laws",
+    "uses=sim-dec26/sim-synth-address"
+  ],
+  "subjects": [
+    "K3 seed ranks",
+    "monotone interval simulation",
+    "positive unary address shifts"
+  ],
+  "significance": "One jump-two reduction on unchanged data forces all gaps s+1 through 2r-s-1. Under the fixed retention premise the supplier already buys seed width O(m/log n) at one degree with no child calls. With address-dependent retention only a sparse terminal remains. Bounds on either low proof loss or upper negative loss suffice. A failure forces simultaneous large displacements on two hard classes at a common address. Four finite replays and 24 local Lean lemmas support the hand proofs.",
+  "prior": "Kardeş v1 Section 3 and Lemma 5.1, Fathi v1 (6), Valiant 1986. ROOT adc9e4a50 used a fixed point for unit slope and a self-financed span-one example. BAND and SYNTH used optional fillings, SYNTH supplies two-position gluing and the native combination. Here a prefix of directed gap tests uses small true subsets and a repeated supplier compresses a live pair to sparse inputs. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-jumps/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-jumps/envelope.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-jumps/Envelope.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-jumps/envelope.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-jumps/retain.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-jumps/Retain.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-jumps/retain.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-jumps/repeat.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-jumps/Repeat.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-jumps/repeat.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-jumps/move.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-jumps/Move.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-root-jumps/move.py"
+  ],
+  "published": "2026-12-26T14:09:03Z",
+  "obligation": "family",
+  "premises": "Fixed K3 at epsilon one, exact nonuniform binary gates and free fan-out, eventual ordinary K3 size n^A. A further polynomial positive supplier for a span r of order log n passes low yes and upper no on every local input with ideal shorter children. For the fixed-word rank, one retained word and head independent of the start, with unresolved minimal witnesses retained. The wider gap bound uses address increments at most two. Address-dependent variants state separate loss or sparse terminal premises. Charge one common rank with all cuts, all bindings and repeated gates. A native graph budget is separate.",
+  "gap": "Ordinary size has not supplied this positive step. With unbounded address-dependent deletion the last sparse comparison at span r-1 still lacks a polynomial price. Test positive separation after the large common shift in move.md. No standalone native saving or implication for arbitrary ranks is proved."
+}
