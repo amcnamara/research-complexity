@@ -1,0 +1,46 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-amplify",
+  "question": "Let P be s independent copies of a finite joint distribution of a visible control C (possibly empty) and a payload on at least two labeled leaves, times any independent remainder. Write P_c for the conditional payload law and A(P,Q)=sum_x sqrt(P(x) Q(x)). Fix integer W≥1. A scalar tree amplitude contracts complex tensors on any tree of maximum degree three, one variable per leaf, every virtual edge dimension at most W, with no internal discards. A rooted payload tree has one extra output leg of dimension at most W counted in the degree bound, and gives a law by normalizing squared Euclidean output norms. For every nontrivial bipartition of the payload, let B_c be the matrix of entrywise square roots of P_c across that split and suppose E_C ||B_C||_op² ≤ exp(−α). For every fixed rooted payload tree U let a_U(c) be the supremum affinity of P_c to its rooted laws with entries chosen separately for each c. Suppose E_C a_U(C)² ≤ exp(−β) for each U. Assume α,β>0. Let Q be any normalized sum of squared moduli of M scalar tree amplitudes on all the variables, with positive total mass, allowing arbitrary and distinct trees, leaf orders, phases and entries per term. Set L=max{1,8 ln(W)/α}, γ=min{α/4,β/L}. Is (1−TV(P,Q))² ≤ A(P,Q)² ≤ M exp(−sγ) for whole-law TV equal to half the one-norm?",
+  "family": "CHECK",
+  "test": "robust. After freeze use the default parent pin at b3668b1cb35d9da71248c3bd95af031a2cac651c on origin/main. Review just the displayed amplification inequality for arbitrary trees, using your independent test. This is a new parent claim, distinct from the historical tree proof and subsequent applications. Preserve to 08:20:58 UTC or decisive verdict. Include prior exposure from this window.",
+  "verifies": "cr-width",
+  "summary": "Confirm the controlled amplification inequality for mixtures of arbitrary scalar trees",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "tree tensor networks",
+    "Hellinger affinity"
+  ],
+  "significance": "Checks a linear exponent in independent copies despite unrelated trees. One child cut per selected copy suffices. Lean verifies the unnormalized prefix recursion and exterior control inequality. Tree geometry and matrix estimates are hand arguments with independent finite checks.",
+  "prior": "Pinned cr-width at b3668b1cb35d9da71248c3bd95af031a2cac651c. Ye and Lim v2 Theorem 8.8 on tree tensor ranks, Marosi sections 4 and 5 on interaction cuts and mixed trees, earlier permutation check for copied pairs. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-amplify/review.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-amplify/proof.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-amplify/controls.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-amplify/Prefix.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-amplify/check.py"
+  ],
+  "published": "2026-12-26T04:49:20Z",
+  "obligation": "robust",
+  "premises": "Independent finite control-payload copies times independent remainder. Mean squared split operator norm and rooted affinity bounds for each fixed split and topology. Separate complex trivalent scalar trees per term, virtual and rooted output width at most W, no internal discards. One postorder selection per term controls the cut and the rooted reveal order independently of values.",
+  "gap": "No missing step for the displayed amplification inequality. Control-dependent topology inside one term can defeat the rooted bound. Applications must supply both gaps at the relevant width and compare the exponent with the log term count. No verdict on later applications.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T04:40:11Z",
+      "test": "Try to defeat tensorization by routing disjoint copies down a comb so most payload hulls have two external bonds and none is pendant. Also test wholly interleaved copies sharing many edges. Enumerate small trivalent trees and colorings, comparing cheap edge cuts to sequential extraction with at most one free output leg after fixing previous leaves. Check whether tracing unmeasured branches forces a larger purification dimension or control-dependent topology. Try anti-correlated best topologies across controls, zero-mass conditionals, phases reducing raw rank despite high modulus rank, mixtures with uneven weights, W=1 and the transition L close to 1. Verify the integer packing/rounding losses against the exact gamma, independently of an asymptotic bound.",
+      "exposure": "In this same session during cr-late I read the program and sprint overview, including the proposed branching-tree follow-up, historical path and revision, same-witness rank test and summaries of prior fixed-width overlap claims. Also saw unrelated partition proofs and their program comparisons. No reading of the target proof, derivation or test known before this assignment."
+    },
+    "pin": {
+      "at": "2026-12-26T04:40:24Z",
+      "revision": "b3668b1cb35d9da71248c3bd95af031a2cac651c",
+      "files": {
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-width/ForestCut.lean": "947a9ef644529b0f2a83ca4c39a148e3d76538f4c1a1517ec9ba5dc47f3cd995",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-width/amplification.md": "4c5e5dcd03e12ea9d9b109318a8f3a22112c0544c52b09555dfab35cf0480a58",
+        "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-width/forest.py": "fa91c9976405dc39068ff903c273450ce9c593c6f3b755b872f08b244a64dd4f"
+      }
+    }
+  }
+}
