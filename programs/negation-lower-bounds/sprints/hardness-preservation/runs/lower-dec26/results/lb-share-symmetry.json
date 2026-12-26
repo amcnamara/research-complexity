@@ -1,0 +1,41 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-share-symmetry",
+  "question": "With every named K3 pin profile fixed, can a cheap increasing control evade the section obstruction if its graph sections preserve vertex permutations but may break homomorphism preservation?",
+  "family": "SHARE",
+  "test": "Allow arbitrary tree and graph mixing and retain the full labelled K3 cube. Test whether the required mass of failures can occur under vertex symmetry alone. Distinguish matching one ballot profile, matching global pins and matching word answers. A useful intermediate test is rigidity of the minimum nonempty graph layer under the one-bit hypothesis. Seek a class-wide exclusion or an explicit control with its full positive cost. Structural nonuniform circuit size only. Protected through 15:37:17Z or decisive return.",
+  "verifies": null,
+  "summary": "Recover clique sections from K3 pins in two classes and bound fold failures for arbitrary mixtures",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-share-pins",
+    "uses=lower-dec26/lb-share",
+    "uses=lower-dec26/lb-host"
+  ],
+  "subjects": [
+    "vertex symmetry",
+    "graph section recovery",
+    "signed subcube representations"
+  ],
+  "significance": "A single graph layer identifies the clique orbit. Global pins recover exact HC even among 64 possible rules for six redesigned tree groups on infinite length subsequences. Under arbitrary mixing, a small positive control needs exponentially many labeled fold failures on a quantified mass of sections.",
+  "prior": "Kardeş v1 equation (6) for K3. Garijo, González and Márquez Theorem 5.6 for determining sets. Döring, Marx and Wellnitz equation (1) for alternating enumerators. The inverse and separator deductions use lb-share-pins. The invariant layer, finite matching and fold arguments are derived here. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-symmetry/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-symmetry/rigidity.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-symmetry/six.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-symmetry/folds.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-symmetry/ends.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-symmetry/Orbit.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-symmetry/Mix.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-symmetry/Boundaries.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-symmetry/orbits.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-symmetry/mix.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-symmetry/ends.py"
+  ],
+  "published": "2026-12-26T12:19:24Z",
+  "obligation": "transfer",
+  "premises": "One increasing control on the full labeled K3 cube, matching counts after both pins of every named coordinate, with vertex-invariant graph sections. Nonuniform DAGs pay once per physical binary AND, OR and unary NOT including inputs. Redesign, depth and sharing are unrestricted. Recovery uses a common profile or six retained one-bit groups with full HC mean degree or retained group profiles. The fold test permits arbitrary mixing.",
+  "gap": "Unrestricted mixing could distribute the required labeled fold failures and realize the full pin equations simultaneously. The positive threshold example misses the first graph coefficient. Sound signed prices can expand exponentially under gate sharing. General existence, signed price domination and a higher K3 negation budget remain open."
+}
