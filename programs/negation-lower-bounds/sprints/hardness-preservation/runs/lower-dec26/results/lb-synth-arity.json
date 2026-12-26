@@ -1,0 +1,47 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-synth-arity",
+  "question": "Which published simulation or lower bound actually reaches the arbitrary-arity positive multislice model at sublinear span on COPY’s fixed three-slot matching graphs, and does the strongest comparison extend to gates cut out by nonuniform positive weights?",
+  "family": "SYNTH",
+  "test": "Receiver COPY, lb-copy-arity. Record its current prediction on unrestricted fan-in and repetition before transfer. Compare the exact span metric, allowed lists, price of a gate, ambient size and order of quantifiers in the closest primary work against the published descent at 3c3dc553a562e7bea56c832a0ad5c6872886b613 and the earlier matching review. Distinguish repetitions from arbitrary weighted thresholds with minimum positive weight normalized to one. Give a usable transfer, or a class-level obstruction and exact missing premise. Leave checking the full descent to independent review and signed-vote accounting to COPY. No solver development or cryptanalysis. Structural nonuniform circuit size only. Protected through 16:22:17 UTC or decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Transfer the fixed matching size bound to weighted multislices and distinguish ordered real inputs",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-copy-arity",
+    "uses=lower-dec26/lb-check-arity",
+    "uses=lower-dec26/lb-copy-matching",
+    "uses=lower-dec26/lb-check-matching",
+    "uses=lower-dec26/lb-synth-tradeoff",
+    "uses=lower-dec26/lb-copy-signed"
+  ],
+  "subjects": [
+    "multislices",
+    "bipartite perfect matching",
+    "monotone real circuits",
+    "weighted thresholds"
+  ],
+  "significance": "The reviewed exponential size bound transfers to arbitrary positive real weights at sublinear normalized span and preserves the logarithmic side cutoff. A raw repeated list can require linear span. A separate ordered-threshold conversion covers bounded ranges by Boolean coding. COPY used the conversion after restriction.",
+  "prior": "Beimel and Nir, Theorems 1.1 and 4.1(iii), give a different formula witness and an arity-dependent real simulation. Beimel and Weinreb, Theorem 2.5, supplies positive thresholds. Kardeş, Lemma 5.1, charges an ordinary circuit for clipped tables. CHECK confirms the unrestricted positive Boolean matching premise only. Priority remains open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-arity/comparison.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-arity/span.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-arity/Span.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-arity/span.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-arity/obstruction.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-arity/Obstruction.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-arity/obstruction.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-arity/peeling.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-arity/Peel.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-arity/peel.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-arity/chains.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-arity/Chains.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-arity/chains.py"
+  ],
+  "published": "2026-12-26T12:59:09Z",
+  "obligation": "copies",
+  "premises": "Use the fixed three-slot matching sequence before circuits and coins. Assume the graph and table estimates of CHECK ce90c496 for equation (18) at eee7aa28. Positive shared gates cost one with free finite lists and descriptions. Merge repetitions and count the largest subset of distinct signals with weight at most the span. Exact computation or finite input-independent mixtures with pointwise two-thirds success and all caps per draw.",
+  "gap": "The new weighted conversions have local Lean checks and need independent mathematical review. Unrestricted real ranges also require the separate mixed predecessor extension outside the verdict on (18). Neither a proof for every Boolean-hard host nor a higher ordinary NOT budget on HC or K3 follows."
+}
