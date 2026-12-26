@@ -1,0 +1,41 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-order-unbalanced",
+  "question": "Can a single signed integer identity for independent a by b alternating rectangles, 2≤a≤b, attain maximum degree a+2b−2 and mass 2^O(a) times a fixed polynomial in b uniformly? Test b=a² or the first obstructing unbalanced family, with a broader tradeoff if possible. Use every Boolean input and literal refinement, no extensions or error. Preserve separate support and mass costs and identify whether signs are needed. A provable obstruction for the competing construction would change the transfer decision.",
+  "family": "ORDER",
+  "test": "Test the gap in c1507a07a between the sharp deletion count and the earlier first-zero estimate. Record prior prediction and an adverse case, including whether compressing prefixes preserves the rectangle correction on inputs that also contain a source. Charge maximum degree after all products and merging. Structural only, no solver development or cryptanalysis. Use the same clock and a bounded investigation through handback. Follow scoped publication and GitHub math checks. Claim before 10:20:58 UTC only. Already claimed work may be completed through review.",
+  "verifies": null,
+  "summary": "Rule out uniform low mass for unbalanced rectangles at minimum degree and determine the extra degree needed when the long side is quadratic",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-order-joint",
+    "uses=total-dec25/ge-order-local",
+    "uses=total-dec25/ge-order-rectangles",
+    "uses=total-dec25/ge-check-fifteen"
+  ],
+  "subjects": [
+    "Alternating rectangles",
+    "Total coefficient size",
+    "Proof degree",
+    "Draconian sequences"
+  ],
+  "significance": "For b equal to a squared even signed real support and mass exceed the proposed exponential times polynomial scale at minimum degree. A linear allowance in b is necessary and sufficient for that scale. This distinguishes degree from coefficient savings in the independent bipartite family.",
+  "prior": "Postnikov (2005), Definition 9.2 and Theorem 12.9, gives the graph condition and tree degree vectors. Potechin and Zhang (ICALP 2024), Definition 30 and Theorem 32, cover tournaments. The payment per composition for arbitrary mixed lists and the rectangular tradeoff require further deductions. Priority unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-unbalanced/verification.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-unbalanced/compositions.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-unbalanced/tradeoff.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-unbalanced/profiles.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-unbalanced/Transport.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-unbalanced/blocks.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-unbalanced/blocks.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-unbalanced/signs.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-unbalanced/signs.py"
+  ],
+  "published": "2026-12-26T11:03:33Z",
+  "obligation": "order",
+  "premises": "For 2 ≤ a ≤ b, one list sums exactly to one on every independent Boolean matrix. Each product fixes a full row of ones, a zero column or an alternating rectangle with any additional literals. Charge merged support, absolute real or integer mass and maximum fixed cells. No extensions, randomness or error. At the cap a positive partition suffices within a polynomial factor. Above it one signed block list gives both upper bounds together.",
+  "gap": "Lean verifies the two lower bounds at the cap. Independently check the layer attainment, mixed transportation estimate and expanded block identity. The relaxed cost of arbitrary nonnegative lists remains open. Tree and individual block obstructions do not suffice. No tournament transfer follows."
+}
