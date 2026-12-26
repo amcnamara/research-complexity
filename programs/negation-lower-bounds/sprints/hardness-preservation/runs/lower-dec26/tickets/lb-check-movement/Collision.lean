@@ -162,6 +162,158 @@ theorem contraction (hd : 0 ≤ δ) (R : Finset I) :
   · have zero : mass a U δ R y = 0 := if_neg big
     simp [zero]
 
+/-- Double count pairs (set, next position). Removing the distinguished
+position is inverse to adjoining it. -/
+theorem incidence (n : ℕ) (f : Finset I → ℝ) :
+    (∑ R ∈ U.powersetCard n, ∑ i ∈ U \ R, f (insert i R)) =
+      (↑n+1 : ℝ) * ∑ S ∈ U.powersetCard (n+1), f S := by
+  let F := (U.powersetCard n).sigma (fun R => U \ R)
+  let H := (U.powersetCard (n+1)).sigma (fun S => S)
+  have forward (x : (Σ _ : Finset I, I)) (hx : x ∈ F) :
+      (⟨insert x.2 x.1, x.2⟩ : Σ _ : Finset I, I) ∈ H := by
+    obtain ⟨h1, h2⟩ := mem_sigma.mp hx
+    obtain ⟨hs, hn⟩ := mem_powersetCard.mp h1
+    obtain ⟨hu, hi⟩ := mem_sdiff.mp h2
+    exact mem_sigma.mpr ⟨mem_powersetCard.mpr ⟨insert_subset hu hs,
+      by rw [card_insert_of_not_mem hi, hn]⟩, mem_insert_self _ _⟩
+  have backward (x : (Σ _ : Finset I, I)) (hx : x ∈ H) :
+      (⟨x.1.erase x.2, x.2⟩ : Σ _ : Finset I, I) ∈ F := by
+    obtain ⟨h1, h2⟩ := mem_sigma.mp hx
+    obtain ⟨hs, hn⟩ := mem_powersetCard.mp h1
+    exact mem_sigma.mpr ⟨mem_powersetCard.mpr ⟨(erase_subset _ _).trans hs,
+      by rw [card_erase_of_mem h2, hn, Nat.add_sub_cancel]⟩,
+      mem_sdiff.mpr ⟨hs h2, not_mem_erase _ _⟩⟩
+  calc
+    _ = ∑ x ∈ F, f (insert x.2 x.1) := sum_sigma' _ _ _
+    _ = ∑ x ∈ H, f x.1 := by
+      refine sum_bij' (fun x _ => ⟨insert x.2 x.1, x.2⟩) (fun x _ => ⟨x.1.erase x.2, x.2⟩)
+        forward backward ?_ ?_ (fun _ _ => rfl)
+      · rintro ⟨R,i⟩ h
+        simp only [erase_insert (mem_sdiff.mp (mem_sigma.mp h).2).2]
+      · rintro ⟨S,i⟩ h
+        simp only [insert_erase (mem_sigma.mp h).2]
+    _ = _ := by
+      unfold H
+      rw [sum_sigma, mul_sum]
+      refine sum_congr rfl fun S h => ?_
+      simp [sum_const, (mem_powersetCard.mp h).2]
+
+theorem total (hd : 0 ≤ δ) (hu : δ < 1) (n : ℕ) (hn : n ≤ U.card) :
+    (∑ R ∈ U.powersetCard n, energy a U δ R) ≤
+      (U.card.choose n : ℝ) * (1-δ/4)^n := by
+  induction n with
+  | zero =>
+    simp [energy, support, mass, prob]
+    split <;> norm_num
+    exact (card_filter_le _ _).trans (card_singleton _).le
+  | succ n ih =>
+    have le : n ≤ U.card := by omega
+    let c : ℝ := 1-δ/4
+    let l : ℝ := ↑(U.card-n)
+    have cpos : 0 ≤ c := by unfold c; linarith
+    have lpos : 0 ≤ l := Nat.cast_nonneg _
+    have one (R) (h : R ∈ U.powersetCard n) :
+        (∑ i ∈ U \ R, energy a U δ (insert i R)) ≤ l*c*energy a U δ R := by
+      obtain ⟨sub, size⟩ := mem_powersetCard.mp h
+      have rem : (U \ R).card = U.card-n := by
+        have h' := card_sdiff_add_card_eq_card sub
+        omega
+      exact (contraction a U δ hd R).trans (by rw [rem])
+    have choose : (↑n+1 : ℝ) * U.card.choose (n+1) = l * U.card.choose n := by
+      unfold l
+      rw [mul_comm, mul_comm _ (↑(U.card.choose n) : ℝ)]
+      exact_mod_cast Nat.choose_succ_right_eq U.card n
+    apply le_of_mul_le_mul_left _ (by positivity : 0 < (↑n+1 : ℝ))
+    rw [← incidence]
+    refine (sum_le_sum one).trans ?_
+    rw [← mul_sum]
+    refine (mul_le_mul_of_nonneg_left (ih le) (mul_nonneg lpos cpos)).trans ?_
+    rw [← mul_assoc (↑n+1 : ℝ), choose, pow_succ]
+    unfold c
+    exact le_of_eq (by ring)
+
+/-- Recover the fair-subset frequency rather than a uniform choice among
+distinct sums. -/
+theorem frequency (R : Finset I) :
+    (∑ x ∈ support a R, mass a U δ R x) =
+      ((R.powerset.filter (fun T => δ * U.card ≤
+        ((blocked a U R (∑ i ∈ T, a i)).card : ℝ))).card : ℝ) / 2^R.card := by
+  let test (x : G) : ℝ := if δ * U.card ≤ ((blocked a U R x).card : ℝ) then 1 else 0
+  have one (x) : mass a U δ R x =
+      (∑ T ∈ R.powerset, if (∑ i ∈ T, a i) = x then test x else 0) * (2^R.card : ℝ)⁻¹ := by
+    unfold mass prob test
+    split
+    · next h => simp only [if_pos h, div_eq_mul_inv]
+    · next h => simp [h]
+  simp_rw [one]
+  rw [← sum_mul, sum_comm, div_eq_mul_inv]
+  congr 1
+  calc
+    _ = ∑ T ∈ R.powerset, test (∑ i ∈ T, a i) := by
+      refine sum_congr rfl fun T ht => ?_
+      rw [sum_ite_eq, if_pos (show (∑ i ∈ T, a i) ∈ support a R from
+        mem_image.mpr ⟨T, ht, rfl⟩)]
+    _ = _ := by simp [test]
+
+def chance (n : ℕ) : ℝ :=
+  (∑ R ∈ U.powersetCard n,
+    ((R.powerset.filter (fun T => δ * U.card ≤
+      ((blocked a U R (∑ i ∈ T, a i)).card : ℝ))).card : ℝ) / 2^R.card) /
+    U.card.choose n
+
+lemma squares {J : Type} (S : Finset J) (f : J → ℝ) :
+    (∑ j ∈ S, f j)^2 ≤ (S.card : ℝ)*∑ j ∈ S, (f j)^2 := by
+  simpa using sum_mul_sq_le_sq_mul_sq S (fun _ => (1 : ℝ)) f
+
+/-- The support hypothesis is used at size n alone. -/
+theorem bound (hd : 0 < δ) (hu : δ < 1) (n : ℕ) (hn : n ≤ U.card)
+    (M : ℝ) (hm : 1 ≤ M)
+    (size : ∀ R ∈ U.powersetCard n, ((support a R).card : ℝ) ≤ M) :
+    chance a U δ n ≤ Real.sqrt (M * (1-δ/4)^n) := by
+  let f (R : Finset I) := ∑ x ∈ support a R, mass a U δ R x
+  let D := (U.card.choose n : ℝ)
+  have pos : 0 < D := Nat.cast_pos.mpr (Nat.choose_pos hn)
+  have one (R) (hr : R ∈ U.powersetCard n) : (f R)^2 ≤ M * energy a U δ R := by
+    refine (squares (support a R) (mass a U δ R)).trans ?_
+    exact mul_le_mul_of_nonneg_right (size R hr) (sum_nonneg (fun _ _ => sq_nonneg _))
+  have sum := sum_le_sum one
+  rw [← mul_sum] at sum
+  have av := sum.trans (mul_le_mul_of_nonneg_left (total a U δ hd.le hu n hn)
+    (show 0 ≤ M by linarith))
+  have cs := squares (U.powersetCard n) f
+  rw [card_powersetCard] at cs
+  have both := cs.trans (mul_le_mul_of_nonneg_left av pos.le)
+  apply Real.le_sqrt_of_sq_le
+  unfold chance
+  simp_rw [← frequency]
+  change ((∑ R ∈ U.powersetCard n, f R)/D)^2 ≤ _
+  rw [div_pow, div_le_iff₀ (pow_pos pos 2)]
+  exact both.trans (le_of_eq (by unfold D; ring))
+
+theorem exponential (hd : 0 < δ) (hu : δ < 1) (n : ℕ) (hn : n ≤ U.card)
+    (M : ℝ) (hm : 1 ≤ M)
+    (size : ∀ R ∈ U.powersetCard n, ((support a R).card : ℝ) ≤ M)
+    (budget : Real.log M / Real.log 2 ≤ δ * n / 16) :
+    chance a U δ n ≤ Real.exp (-δ * n / 16) := by
+  have two : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have twoLe : Real.log 2 ≤ 1 := by
+    linarith [Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)]
+  have nonneg : 0 ≤ δ * (n : ℝ) := mul_nonneg hd.le (Nat.cast_nonneg n)
+  have lm : Real.log M ≤ δ * n / 16 :=
+    ((div_le_iff₀ two).mp budget).trans
+      (mul_le_of_le_one_right (by linarith) twoLe)
+  have pos : 0 < 1-δ/4 := by linarith
+  have lose := mul_le_mul_of_nonneg_left (Real.log_le_sub_one_of_pos pos)
+    (Nat.cast_nonneg n : (0 : ℝ) ≤ n)
+  refine (bound a U δ hd hu n hn M hm size).trans ?_
+  rw [Real.sqrt_le_iff]
+  refine ⟨(Real.exp_pos _).le, ?_⟩
+  calc
+    _ = Real.exp (Real.log M + n * Real.log (1-δ/4)) := by
+      rw [Real.exp_add, Real.exp_nat_mul, Real.exp_log (by linarith : 0 < M),
+        Real.exp_log pos]
+    _ ≤ _ := by rw [sq, ← Real.exp_add, Real.exp_le_exp]; linarith
+
 #print axioms outside
 #print axioms retained
 #print axioms shifted
@@ -171,5 +323,11 @@ theorem contraction (hd : 0 ≤ δ) (R : Finset I) :
 #print axioms pointwise
 #print axioms oneIndex
 #print axioms contraction
+#print axioms incidence
+#print axioms total
+#print axioms frequency
+#print axioms squares
+#print axioms bound
+#print axioms exponential
 
 end MovementCheck
