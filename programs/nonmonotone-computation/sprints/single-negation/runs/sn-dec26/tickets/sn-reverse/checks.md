@@ -1,0 +1,36 @@
+# Evidence and checks for the reverse penalty
+
+**Status.** The results are candidates for independent review. They bear on the [saving obligation](../../../../../../OBLIGATIONS.md). The passage from one hard support to unrestricted distributions remains open. Nothing here resolves a class separation.
+
+## Dependencies and priority
+
+* I obtained the [previous penalty formulation](https://github.com/amcnamara/research-complexity/blob/1d70a8b0726d656fdde2cd303d8e933ce5cfbc5b/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-slack/penalty.md) in the preceding ticket. The earlier [one-sided common subsets](https://github.com/amcnamara/research-complexity/blob/b324db8a895f2e73ae287de5ba46b7959a931809/programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-share-eliminate/restriction.md#what-survives-after-rewriting) only control tests with one forbidden type of error. The [independent three-block review](https://github.com/amcnamara/research-complexity/blob/36d2ad575bac3a57af4e7188251b2aec0bfad6ca/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-three/review.md) establishes the source and cofactor claims used in (14).
+* [Bansal v3, Theorem 1.2](https://arxiv.org/pdf/1811.01597v3#page=2) supplies a stronger algorithmic concentration technique for rounding subject to linear constraints with slack in dimension. One can release the constraints when few entries remain fractional. [Kiefer and Wolfowitz](https://doi.org/10.4153/CJM-1960-030-4) supply the determinant principle. I give an existence proof directly in (1)–(3). The application uses the scale of each raw row's distance to the threshold, bounds the entry size of an arbitrary real approximation, and charges mean positive gate cost. I make no priority claim for the rounding principle.
+* [Ben-David and Blais, v2, `7](https://arxiv.org/pdf/2002.10802v2#page=47) study circuit minimax with forecasts. [Randomised Composition and Small-Bias Minimax, v1, `1](https://arxiv.org/pdf/2208.12896v1#page=2) studies linearized randomized **query** cost. [Kumar, v2, Theorems 3 and 4](https://arxiv.org/pdf/2510.25165v2#page=3) gives hard random tables and small circuits correlating with an arbitrary function under arbitrary distributions. In (9) the Walsh calculation realizes one prescribed expectation at every tag, with a polynomial factor in length allowed. The support transfer also has to control *all* positive tests depending jointly on a hard base input and its tag.
+* The [SYNTH comparison at a9706a6](https://github.com/amcnamara/research-complexity/blob/a9706a6a7ae9148864a0b2567e3559b261446993/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-margin-prior/pair.md#removing-the-dependence-between-the-two-inputs) already supplies a product witness. I checked this publication after working out (4) and the tag construction. Treat existence once. The sharper one-test parameter in (4) does not determine a new asymptotic price. The new [transfer test (13)](comparisons.md#the-same-tag-split-defeats-a-stronger-transfer) uses the candidate directed score bound from that source. No other estimate depends on its proof. See [the separate uncharged example](https://github.com/amcnamara/research-complexity/blob/a9706a6a7ae9148864a0b2567e3559b261446993/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-margin-prior/control.md#result) for the complementary change of hypothesis.
+* Only the [diverging family](tags.md#a-sequence-on-which-the-losses-diverge) needs a preexisting separation. The dense matching lower bound is [external published work, STOC 2026](https://doi.org/10.1145/3798129.3800824). I checked the [v2 statement, Theorem 1](https://arxiv.org/pdf/2507.16105v2#page=1), without auditing its proof. I checked Fathi's [Theorem 30, pp. 21–22](https://zenodo.org/records/25582128/files/Computational_Arrow.pdf#page=21) in the cached PDF matching the [document ledger](https://github.com/amcnamara/research-complexity/blob/9f5c64745ac45eeb9dc2031bb00307cb5daa2ed9/metrics/2026-12-25-circuits/documents.tsv#L30) after a live retrieval failed. I use the ratio argument there and spell it out. The sparse matching and adjacent-budget transfer claims are unnecessary. The [fixed savings and separate class threshold](https://arxiv.org/pdf/2612.00464v1#page=10) concern different budgets.
+
+**Priority open.** On 26 December 2026 I searched the program and historical records, the semantic index, formal statements and the academic graph for monotone randomized circuits, reversed pairs, hardness amplification, linearized small bias, approximation, and rounding. I checked references and citations including arXiv 2002.10802, 2208.12896, 2409.11597, 2510.25165, 1811.01597 and 2507.16105, with DOI checks for the random junta and matching papers. The S2AG CS v2 snapshot is dated 10 November 2026. Its citation window is restricted, Crossref to arXiv reaches July 2026 and arXiv metadata reaches 25 December. Historical local vectors were stale. The searches and source comparisons cannot exclude other versions or prior arguments.
+
+## Reproduction
+
+Run from the repository root. Only the Lean checks require the adjacent pinned math checkout. The Python code uses standard-library exact arithmetic.
+
+```sh
+d=programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse
+python3 -B "$d/controls.py"
+node graph/github_math.cjs "$d"/*.md
+node --test graph/test_markdown_math.cjs
+base=$PWD
+export PATH="$HOME/.elan/bin:$PATH"
+cd ../math
+test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+test -z "$(git -C .lake/packages/mathlib status --porcelain --untracked-files=no)"
+export LEAN_PATH="$(env -u LEAN_PATH lake env printenv LEAN_PATH | tr ':' '\n' | grep -v '^\./\./\.lake/build/lib/lean$' | paste -sd ':' -)"
+lean -t0 -DwarningAsError=true -j 2 --root="$base/$d" "$base/$d/Rounding.lean"
+lean -t0 -DwarningAsError=true -j 2 --root="$base/$d" "$base/$d/Product.lean"
+```
+
+[The Python controls](controls.py) enumerate 46,375 joint binary tables. Of these, 1,454 have nonpositive penalty-two score and positive score after imposing independence at that same penalty. There are 7,581 five-input monotone tables in the split test. The slight tilt gave no strict increase above the cofactor bound on that grid. The 169 rational two-type boundary examples all gave strict quadratic increases. This last test caught a draft factorization error. The corrected score $`2-(2-p)(1+q)`$ and the resulting $`18\lambda^2`$ bound are checked separately. Additional checks cover 65,554 Walsh rows, 16,128 valid and invalid endpoint pairs and 2,720 rank-two inputs. They do not estimate large circuit minima.
+
+Lean 4.19.0 checks [the scalar rounding inequalities and final weighted separation](Rounding.lean) and [the independent conversion, boundary, reciprocal variance and perturbation estimates](Product.lean). All printed axiom lists are contained in `propext`, `Classical.choice` and `Quot.sound`. The low-rank reduction, Hessian trace argument, spectral minimax, concentration and counting, positive gate constructions, external lower bound and asymptotic consequences are hand arguments or cited inputs.

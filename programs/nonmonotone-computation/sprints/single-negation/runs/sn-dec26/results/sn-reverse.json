@@ -1,0 +1,38 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-reverse",
+  "question": "For a nonconstant increasing bit $h$ on $m$ inputs let $s=S_1(h)$ and $M=S_0(h)$ be minimum exact sizes. Count binary AND, OR and unary NOT once each including input complements, with free inputs, wires, constants and fan-out and unrestricted depth and redesign. Allow every positive test $P$ of the raw bits at unit weight price $s+1+S_0(P)$. Let $D_\\rho$ minimize total weighted price with nonnegative weights. On each winning-losing pair require the total weight voting $(1,0)$ minus $\\rho$ times the weight voting $(0,1)$ to be at least one. Is $D_2\\le p(m)D_1$ for one polynomial over all $h$? Allow both optimizations to change every test and weight. Target the missing common marginals in sn-slack (11) at 1d70a8b0726d656fdde2cd303d8e933ce5cfbc5b.",
+  "family": "RANDOM",
+  "test": "Saving. First test whether a coupling good at penalty two can be replaced by one pair of marginals controlling every positive test at penalty one, with explicit price. Compare pivotal restrictions and the rare exact draw. If a transformation fails, isolate the structural condition and test whether reselecting a coupling or redesigning the tests bypasses it. Keep failure of a fixed law separate from the unrestricted statement. Record the consequence for three copies and pointwise success. Protect to decisive handback or cutoff. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Low approximate rank bounds $D_2/D_1$, while reweighting the same input supports can fail for all positive tests",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-slack",
+    "uses=sn-dec26/sn-check-three",
+    "uses=sn-dec26/sn-strict-success"
+  ],
+  "subjects": [
+    "Randomized NOT budgets",
+    "Positive circuit size and reverse comparisons"
+  ],
+  "significance": "Even near-optimal independent witnesses for penalty two can require moving almost a unit of probability in total to control the linear score. Low-rank approximation gives linear inverse-slack loss for three copies with no support bound.",
+  "prior": "Extends sn-slack using the cofactor from sn-check-three. Product existence overlaps the published sn-margin-prior comparison at a9706a6. Uses the interval argument of Fathi and the dense matching theorem of Cavalar et al. Compare Bansal on constrained rounding and Kumar on hard tables. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse/product.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse/tags.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse/rank.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse/comparisons.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse/Rounding.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse/Product.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse/controls.py"
+  ],
+  "published": "2026-12-26T23:33:09Z",
+  "obligation": "saving",
+  "premises": "One increasing bit on $m$ raw inputs. Use all positive tests at price $S_1(h)+1+S_0(P)$ with unrestricted redesign. The upper bound assumes a unit solution with approximately low-rank rows after normalization by score margins. The obstruction concerns changing weights only on specified input supports. Its diverging sequence uses the published dense matching bound.",
+  "gap": "New input marginals can leave both original supports. The tag extension recovers the original unrestricted prices up to small factors. No proof that $D_2\\le\\mathrm{poly}(m)D_1$ always holds, or that it fails on a total function."
+}
