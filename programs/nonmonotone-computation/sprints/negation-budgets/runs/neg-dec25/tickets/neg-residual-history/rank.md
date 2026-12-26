@@ -12,13 +12,13 @@ One may also obtain $`2^{\Omega(n^2)}`$ distinct histories while adding exactly 
 
 Take any increasing vector $F$ on a Boolean cube. An integer rank $`r(x)`$ is increasing, with strict inequality on $`x\le y`$ whenever $`F(x)\ne F(y)`$. It may use all raw inputs and vary even on comparable inputs with equal observations. Normalize it to have minimum zero. Its width is its maximum, equivalently its span before normalization. All cut costs count binary AND and OR with free wires and constants. With no cost restriction the minimum width is exactly the chain change count $C$. The lower bound follows by summing strict rises. For the upper bound take the largest number of changes on a chain ending at $x$ and append the larger endpoint of any comparison. This rank may distinguish equal histories.
 
-If a polynomial width rank has polynomial-size positive cuts $`[r\ge i]`$, every message satisfying [condition (2)](history.md#model-and-necessary-answers) can be clipped to each rank. In the copy for rank $i$ replace each exit $f$ by
+If a polynomial width rank has polynomial-size positive cuts $`[r\ge i]`$, every message satisfying [condition (2)](history.md#model-and-necessary-answers) can be clipped to each rank. In the copy for rank $i$ replace each nonfinal exit $f$ by
 
 ```math
 [r\ge i+1]\lor([r\ge i]\land f).
 ```
 
-Use the modified replies in subsequent blocks of that copy. On rank $i$ they agree with the actual replies by induction. Every nonfinal exit is increasing since equal ranks on comparable points imply equal histories. No additional NOTs are needed inside those copies. One can select the correct last answer by balanced bisection on the positive cuts with $`\lceil\log_2(1+\mathrm{width})\rceil`$ more NOTs. At a depth, OR the active flags AND their comparison bits, complement that OR once and split each active flag by the two signs. Pad completed paths with constant tests. This gives a polynomial overhead reduction for cheap ranks, with the selection inside the final block. The local equality argument in [history.md](history.md#the-local-equality-test) avoids this sufficient condition.
+Use the modified replies in subsequent blocks of that copy. On rank $i$ they agree with the actual replies by induction. Every nonfinal exit is increasing since equal ranks on comparable points imply equal histories. No additional NOTs are needed inside those copies. One can select the correct inputs for a **single** original final block by balanced bisection on the positive cuts with $`\lceil\log_2(1+\mathrm{width})\rceil`$ more NOTs. At a depth, OR the active flags AND their comparison bits, complement that OR once and split each active flag by the two signs. Pad completed paths with constant tests. For each incoming message take the OR of its copies gated by their rank flags. This recovers the actual message, after which the original last block runs once. All selection wires stay inside that block. This gives polynomial overhead for cheap ranks and charges the last block's original NOTs only once. The local equality argument in [history.md](history.md#the-local-equality-test) avoids this sufficient condition.
 
 ## Two positive certificate tests
 
@@ -81,3 +81,21 @@ A_i(z)=[|z|\ge w+1]\lor([|z|\ge w]\land z_i).
 Its values on the middle layer are all distinct, giving at least $`2^M/(M+1)`$ images. Its chain count is two, with a cheap rank given by the sum of its two weight thresholds. Counts add for independent products by running the chains successively. The sum of this rank and the prefix length has cheap cuts by enumerating the three possible splits. Conversely fix $z$ at a middle word. Restriction forces span $`2^J`$ there, and the two comparisons to the global corners cost one more strict rise at each end. Thus the exact unrestricted and cheap widths become $`J+3`$ and $`2^J+2`$ respectively.
 
 This separates the logarithm of the shortest width from the logarithm of the cheapest realizable width even in order of growth. In particular a proof which first computes one scalar rank with positive thresholds can lose the entire logarithmic stage obstruction on a history with only logarithmically many changes.
+
+## Ordinary computation of an optimum rank
+
+Even for the shortest width, the bottleneck here is specific to **positive** cuts. There is a polynomial-size ordinary computation of a shortest rank. Start with the input bit at depth zero. Suppose the child rank $R$ has width $`h=j+1`$, attaining zero and $h$ at its two corners. Let $`d(X)`$ be ordinary perfect matching on the switch board. At the parent use
+
+```math
+\begin{array}{c|c}
+\text{condition}&\text{rank}\\[0pt]
+\hline
+a=0,\ p=0&0\\[0pt]
+a=0,\ p=1&R(l)\\[0pt]
+a=1,\ s=0,\ q=0&1+(h-1)d(X)\\[0pt]
+a=1,\ s=0,\ q=1&1+R(r)\\[0pt]
+a=1,\ s=1&1+h
+\end{array}
+```
+
+The five rows can only be traversed in order along an increasing chain. In the second row $`d(X)=1`$ and in the fourth $`d(X)=0`$. Thus going from the second to the third yields $h$ in the third, going from the third to the fourth starts with one in the third, and the second cannot reach the fourth. Within the third row the word is fixed and the rank increases weakly. For any child, rank zero forces the zero word and rank $h$ forces the full word by comparison to its two corners. Hence the second row can enter the third without a rank rise only at its full word. The third can similarly enter the fourth at equality only with zero upper word. Comparisons involving the first and last rows satisfy the same endpoint check. Within either exposure use induction. The resulting rank has width $`h+1`$, increases and separates all comparable changes. Each internal node uses polynomial work including one ordinary matching circuit. This construction also gives ordinary polynomial cost for all cuts together.
