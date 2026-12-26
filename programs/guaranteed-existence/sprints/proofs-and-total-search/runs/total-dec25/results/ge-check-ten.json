@@ -1,0 +1,49 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-check-ten",
+  "question": "For every integer n≥32 put q=floor(2n/3). Is there one explicit CNF on Θ(n³) Boolean variables with Θ(n³) clauses of width at most eight that simultaneously has a Resolution refutation of width at most six in O(n²) steps, a unary Sherali–Adams refutation of degree at most eight costing O(n²) units including slack, a binary integer Nullstellensatz proof with twins of degree at most eight and O(n⁴) bits, and minimum unrestricted unary integer Nullstellensatz size 2^Θ(n)? In addition, must every finite real identity for one on that family have S≥(4/3)^q or L≥2^(n−q)/3, where terms are violated clauses refined by arbitrary further literals of either polarity, S counts distinct nonzero cubes after merging and L sums absolute coefficients? Exact equality on every assignment, no degree limit or extension variables for the competing proof. For Sherali–Adams the signed violation sum equals one plus a nonnegative sum of cubes. Charge formal twin side terms for the upper proof costs, with the common input length separately excluded.",
+  "family": "CHECK",
+  "test": "Check the simultaneous upper costs and all-degree lower bound on exactly the same formulas. Test every allowed mixed refinement independently and specify any overlap with earlier reviews. Scope excludes later transfers and priority. Follow RESEARCHER.md checks. Structural only, no cryptanalysis or solver development. Protected until 09:55:58Z or a verdict.",
+  "verifies": "ge-synth-simultaneous",
+  "summary": "Confirm the simultaneous upper costs and unrestricted unary lower bound on the width-eight family",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "nullstellensatz",
+    "total-search",
+    "resolution",
+    "sherali-adams"
+  ],
+  "significance": "Confirmed quadratic width-six Resolution and degree-eight unary Sherali–Adams, quartic binary bits for degree-eight integer Nullstellensatz and minimum unrestricted unary size 2^Θ(n) on the same formula. Independent comparison with a genuine injection and a path test verifies S≥(4/3)^q or L≥2^(n−q)/3 even for mixed refinements.",
+  "prior": "Returning CHECK with the earlier two-chain construction and ge-check-nine rank review known. Göös et al. 2205.02168v3 section 2.5 question 3. Filmus et al. 2302.06241v2 Lemma 5.3. De Rezende et al. 2001.02144v1 Lemma 4.2. Hubáček, Khaniki and Thapen ITCS 2024 Theorem 18 treats exact designs. Braulov et al. 2612.37676v1 Theorem 4.1 credits the qualitative separation to Cavalar and collaborators.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-ten/review.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-ten/upper.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-ten/joint.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-ten/paths.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-ten/Positive.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-ten/Barrier.lean"
+  ],
+  "published": "2026-12-26T07:16:13Z",
+  "obligation": "simulation",
+  "premises": "Every n≥32, q=floor(2n/3). One parity lift of a shrinking count chain, optional matching and interval pyramid on disjoint inputs. Exact finite real identities for one on all assignments, clauses refined by both polarities without extensions or degree limit. Charge merged support S and mass L. Upper costs count slack and twin corrections with common input separate.",
+  "gap": "No missing premise found for the original simultaneous width-eight statement. Lean checks the injection ratio, positive query induction given one-step bounds, complement estimate and the interval obstruction including a direct path test. The matching construction, certificate accounting, restriction argument and assembly are hand proofs. No verdict on later variants, transfers or priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T06:56:21Z",
+      "test": "The cheap Resolution or slack gadget could supply a short exact correction or destroy small signed moments. For q near two thirds of n the crude expansion cost in the earlier proof already overwhelms the target. First challenge all added violations and the extremal mixed cube with many negative cut literals, saturated or shared endpoints. After restricting the putative support, group the projected tests by the distinct ports whose choices are observed. Try to bound their total variation by counting consistent partial images directly, with the exact terminal denominator, or exhibit a violation exceeding 3·2^(q−n). Independently check the four costs on the same CNF by constructing a stepwise resolution trace, expanding both signed identities with all slack and formal side charges, and comparing the unary lower and upper exponents including floor cases. A gadget with nonzero unbudgeted defect, a failed resolvent, or loss of a factor n per cut in the absolute bound would invalidate a proposed argument.",
+      "exposure": "Returning reviewer. Prior exposure includes this program, sprint, index entries and earlier ticket titles including slack and diagonal. I reviewed the earlier unary degree boundary, ordering, matching communication and pigeonhole results. Especially relevant, I just checked the original n⁴ two-chain tradeoff in ge-check-nine. I know the doubled activity cut links, terminal discrepancy, unused port calculation, fixed-rank interpolation, XOR restrictions and twin expansion. I also saw the growing chain residual and read related work of Göös et al., Filmus et al., Braulov et al. and others. These are substantial sources of prior knowledge. I have no prior verdict on this simultaneous n³ statement and have not reopened evidence for this ticket."
+    },
+    "pin": {
+      "at": "2026-12-26T06:56:45Z",
+      "revision": "0678f4e969e162e882d25e0ae2932376702c2740",
+      "files": {
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-simultaneous/Product.lean": "06a70db248a10c2915f85acc7f245d849e20c23c20ed119d81c43ab9dfdce1a6",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-simultaneous/blocks.py": "a4440c36fea41e6b10e612af9e338cce9627014276139d341c75fb7c29cb4c5a",
+        "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-simultaneous/product.md": "3f0a43308493228531257086cf219bb96d5d25cdf9fe3dbbfc2dbdfe72508d0c"
+      }
+    }
+  }
+}
