@@ -1,0 +1,57 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-ranks",
+  "question": "Fix M≥1 independent Boolean inputs. Let a finite positive DAG use constants 0 and 1, wires and s binary AND or OR gates at unit price, free fan-out and arbitrary depth. Put K=2^(1+ceil(8s/M)). Assign independent uniform ranks in {1,…,K} to inputs and ranks 0,K+1 to the two constants. Propagate ranks by min at AND and max at OR. Propagate also the chosen source input or constant, breaking ties by a fixed first-child ordering at each gate. Call an input marked if some gate compares two different input sources of equal rank and this input is one of those two sources. Is the probability of at least M/2 marked inputs at most 2^(2s) K^(−M/4) ≤ 2^(−M/4)? Is there a single restriction fixing a subset of the inputs to constants and leaving at least M/(2K) independent inputs free under which every gate simultaneously computes either a constant or one fixed free input on that entire remaining cube? All gates and all their uses are included, with no restriction on the output set.",
+  "family": "CHECK",
+  "test": "Independent review of these two finite statements only. Freeze prior exposure and an adverse test before disclosure. Keep the application to other models separate. Structural nonuniform size only. No cryptanalysis or solver development. Checkpoint within 20 minutes.",
+  "verifies": "lb-copy-linear",
+  "summary": "Confirm the rank probability and simultaneous positive DAG restriction",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "monotone circuits",
+    "simultaneous restrictions",
+    "rank comparisons"
+  ],
+  "significance": "At most 2^(2s) K^(-M/4) of colorings mark at least half the inputs. A single subcube leaves at least M/(2K) inputs free and every gate a constant or fixed projection. An independent Lean proof counts equal columns per record and verifies the integer probability inequalities and full wire array. Conditioning on a winner record can inflate tie probabilities.",
+  "prior": "Compare Miltersen, Paterson and Tarui section 2.1 on min-max gates and Dobrokhotova-Maikova, Kozachinskiy and Podolskii v1 Lemma 3 on zero-one sorting. Neither comparison supplies the count of ties between distinct sources here. See review.md for prior exposure, comparator restrictions and incomplete citation coverage. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-ranks/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-ranks/Transcript.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-ranks/orders.py"
+  ],
+  "published": "2026-12-26T16:05:34Z",
+  "obligation": "copies",
+  "premises": "One fixed positive DAG on M independent Boolean inputs, M at least one, s binary AND or OR gates, constants, free wires and fan-out, arbitrary depth and outputs. Independent uniform input ranks in 1 through K with K=2^(1+ceil(8s/M)), extreme constants and fixed first-child tie order. One restriction for the whole DAG.",
+  "gap": "No gap in (1) or the simultaneous restriction for this fixed DAG. Applications and tradeoffs across different sections are outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T15:51:20Z",
+      "test": "Stress a reconvergent DAG in which a tied source is copied, loses another tie and reappears through a different path. Include cycles and repeated edges among the equality constraints. Check whether adaptive choice of the compared labels can beat a count by fixing the winner bits and tie positions first, then counting assignments by connected components without conditioning on the winner bits. For the restriction, try to force a nonprojection by hiding a second free input behind a tied winner that is fixed. Check all internal gates on the full cube with one common setting of the discarded inputs, both tie orders, constants, zero gates, odd M and the ceiling in K.",
+      "exposure": "Returning CHECK reviewer of earlier K3 and matching work, including arity, signed restrictions, width, Hall and density, expansion, distance, signed covers and native joins. I know related rank and restriction ideas, monotone DAG costs and shared-gate hazards from this reused session. I cannot rule out earlier related exposure. I have opened only the allowed startup material and the statement for this assignment before the freeze."
+    },
+    "pin": {
+      "at": "2026-12-26T15:51:43Z",
+      "revision": "7a7e8e5d49ffd31b54e1ba1c74800eaf74ac492c",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/Controls.lean": "2ff5b52aac862bca98f4e0bd7f4ff6de720fe220bba6642d817204d910b87b03",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/Ranks.lean": "b7546b3b10b5779628f7235a8f9972ebb26459ed8f0c23820bb41c354921138c",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/comparison.md": "0938816290669bf79f599110c4d54782596ff372ca5b0323d8ec04f103e7718f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/controls.py": "a3a60c44cf24b2cdb6b8ded33e2eacaf1f81f6c772dc1c53f5bf708859ad2e54",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/cuts.md": "605afcd7fce9f9242c7f7267024cbe4fa54582877af6a676d6856bbbaceaef68",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/joint.md": "309be4d9a6ca9f31fac194c9e8b7756a4dc609ab3d1ce2112c1a39fb2e61706b",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/masks.md": "18b8949790bb04a972e4cd0dbb74a0ba4b937020c045205a8da32694aa85de23",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/ranks.md": "0ededecdbcc366bf3f05d65bf21d633b860bd8912ba14f1323edf25908f459be",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/result.md": "7b0955d97e19578b3bf26cdcab81afa78f718fddddaaf487cb097b6542afecd3",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/routes.py": "980fe1f9482939c5c2e40330265295b548da7b820e93b49bc2534ff93598f491",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/routing.md": "2cf13360e24b9cccd9dca8eac2a072301d5890a3262ca0c9ebd5dc725467b9e0",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/sections.md": "37abc259b28313795eb8a3cb8813ea3c5a94d0609d0435cdf8515feca1658763",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/sparse.md": "ad6fae0d2a6c62399fc4dfe4bb5c2cf5a3656ac21dbcfc03161222257d31b1c6",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-linear/verification.md": "884e92282834b1dadc5b4d6d80122ad5ff54763c315e9492695576e76c5a51cc",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-copy-linear.json": "b83c9fad7c8e4e6db5a6fb73f9dc2789b2df08904b7a76e76234b9601bd4d8ab"
+      }
+    }
+  }
+}
