@@ -1,0 +1,61 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-loss",
+  "question": "For all sufficiently large $m$, let $n=7m$, $N=\\binom n2$ and $d=\\lfloor\\log_2 N\\rfloor$. Are there two graphs $A,B$ on $n$ vertices of maximum degree at most two, with $|B|=|A|+d$ counting edges and no copy of $A$ contained in $B$, with the following property? For any integers $b\\ge1$, $c\\ge0$, $b+c\\lt d+1$, consider $q$ ordered sites. At site $j$ a coordinatewise increasing map $P_j(z,h)$ outputs an $N$-bit edge set from a labelled graph and its earlier reply bits. Arbitrary vector replies give each input a single trace independent of its opponent. The maps can depend on the templates. Allow arbitrary positive binary AND and OR circuits with constants, unrestricted depth and sharing, charging only the number of sites. Require $|P_j(z,h)\\setminus P_j(z-e,h)|\\le b$ for every site $j$, word $z$ and edge $e\\in z$ at every fixed history $h$. For every relabelling $x$ of $A$ and $y$ of $B$ require at least one site with $h_x\\le h_y$, $x\\subseteq u=P_j(x,h_x)$, $v=P_j(y,h_y)\\subseteq y$ and $|v|\\le|u|+c$. Must $\\log_2 q\\ge r(\\log_2 n-O(\\log_2\\log_2 n))-O(1)$ hold uniformly, with $r=\\lceil(d+1-b-c)/2\\rceil$ and absolute constants?",
+  "family": "CHECK",
+  "test": "Independent statement-only review. Freeze prior exposure and your chosen first test before disclosure. Review only this assertion, retaining scope and dependencies. Checkpoint within 20 minutes and aim for handback by 19:45 UTC. Structural nonuniform circuit size only. No solver development or cryptanalysis.",
+  "verifies": "lb-global-lift",
+  "summary": "One degree-two graph pair forces $q\\ge(n/(112(\\log_2 n)^2))^r/2$ sites under the ordered cover and fixed-history loss bound",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "degree-two graphs",
+    "monotone proposals",
+    "deletion loss"
+  ],
+  "significance": "The same templates work uniformly. For $r=\\lceil(d+1-b-c)/2\\rceil$, one obtains $q\\ge(n/(112(\\log_2 n)^2))^r/2$. The independent disjoint-set count and the reduction from frozen site histories to (14) were checked in Lean.",
+  "prior": "Compare Kardeş v1 Lemma 5.1 on positive circuits on weight intervals, Montecalvo v2 section 1 on general covering designs and neg-band-protocol on reconstructing one word. The proof needs no external recognition premise. Prior exposure recorded in the freeze. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-loss/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-loss/Counting.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-loss/Sites.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-loss/stress.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-loss/replay.sh"
+  ],
+  "published": "2026-12-26T17:52:03Z",
+  "obligation": "global",
+  "premises": "For all large $m$, use $n=7m$, $N=\\binom n2$, $d=\\lfloor\\log_2 N\\rfloor$, $b\\ge1$, $c\\ge0$ and $b+c<d+1$. A trace is fixed per input. At each site the proposal is increasing in input and history, with one-edge loss at most $b$ for fixed history. Every labelled pair has a site with ordered earlier replies, $x\\subseteq u$, $v\\subseteq y$ and $|v|\\le |u|+c$. Only sites are charged.",
+  "gap": "No gap in the assigned bound through (14). The cover is a premise. Separators bypassing these comparisons, unrestricted positive gate size and subsequent parent claims are outside the verdict. The graph realization and passage to logarithms are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T17:24:41Z",
+      "test": "Attack the bound by letting each trace encode its entire input, choosing asymmetric flexible outputs, and concentrating successful pairs where the two templates differ by one deletion and d+1 insertions. For such pairs test whether monotonicity at fixed history still restricts the two outputs when histories differ. Try to charge the new edges to predictions from one endpoint or the other. Check whether a distribution really hides r specified insertions in both conditional directions, despite graph automorphisms, adjacent edges and sampling without replacement. Stress b+c=d, b=1, c=0, the odd split, passive sites and arbitrary vector histories. Check the exponent, absolute constants, vertex count and no-containment for all large m.",
+      "exposure": "Returning CHECK reviewer with previous exposure to K3, projection, rank, orbit, partition, matching, Hall, directed gap, cover, restriction, movement, common-rank and subset-threshold work. I know counting over relabellings, shared traces, monotone comparisons and earlier native controls. Some related context may have appeared in earlier assignments or search results. No new sprint brief, state, evidence or broad search results opened for this ticket before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T17:24:59Z",
+      "revision": "934548d010ba43b48457859966305c9cad52d0c5",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/Blocks.lean": "a5fc459af424424b2ae37b422f1f7e7c2791cf4d9405c967f5cc6d2c637e424f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/Incidence.lean": "31ed4589a00052043aa208f3d88be5de03a4f2892a81f7915e9c35d5d43ae695",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/Loss.lean": "08f16fcaba161f1cdb57c41c95157f703e9bb4b720bf4da38b0516c3facc4d37",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/Pins.lean": "0d0a8e9e868da54c2f973cf4e074c7c9b3a0203b2c4040d0828ac784cdbf9a4f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/Window.lean": "bbda9c0922d053c1fb766e08acfcf9cf4e8c2c3e29c54c63e5e8db07d278e8fb",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/blocks.md": "05cc3618fcda39c2412ec698769a0f1f1a9f52e7b786c28fdf5d9cc389e50f79",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/blocks.py": "628dce061f4b2ae257270ecf137ce21ffa295e320b9fe82c7034e878e25de45f",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/incidence.md": "4417bd26047c4e3c73a706a2726633f3a195feaf3794286949da615045053a24",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/incidence.py": "e001befffe9f44d4a73a1e6ef5e72ba512b4a5d1351b5cbe644719543b25f1f0",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/loss.md": "9fbe836b00ef033351ce6723551fade8ed5bde767c6875023e47a01f22467c56",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/loss.py": "7fee4e69f70324ebe1256e99080354e8a413a85cd2b0d7fa9f70167f45a9e984",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/pins.md": "7044da4332f4ce8503f0aeea0c53ce233c312a0b16cc60e2615fec9dc6a6d3a5",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/pins.py": "c67b666d931390b8caf1ecb5e25f430e179db5835674f1233f8908ca92c3aeca",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/result.md": "3788ce47b8c9d22bf4e25408bd6063511a2ab94bdcb5f51f24864fb7cbf2bdf0",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/window.md": "e9aa514fd1210c64515912530a59577c65f47a352f86fed56e3cf3c48c6551e7",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-lift/window.py": "f37b2c87a4a8762157b7e7d874966d3a6035368d514f5accf91416b715eb6580",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-global-lift.json": "7464f209de4c362bf08f19575d2173d2383b4d4fe0d0a9e917695e24bfd85ba4"
+      }
+    }
+  }
+}
