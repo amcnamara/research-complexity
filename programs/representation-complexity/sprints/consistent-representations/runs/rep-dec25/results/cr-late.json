@@ -1,0 +1,45 @@
+{
+  "program": "representation-complexity",
+  "sprint": "consistent-representations",
+  "run": "rep-dec25",
+  "id": "cr-late",
+  "question": "Let n be sufficiently large, 3 ≤ T ≤ n integer, d = 10q with 1 ≤ q ≤ n/40960 integer, 0 < ε ≤ 1/20 and k = d/ε². The n persistent sites have unknown 0 ≤ p_i ≤ n^(-1/2) summing to 1, γ_i in [1,2], η_i in [1/2,3/4]. A fresh shot at integer t in [1,T] costs t and returns both counts on a chosen bipartition. Site bits are independent with probabilities η_i(1−Z_i(t))/2, where Z_i'' + γ_i Z_i' + 4(arcsin √p_i)² Z_i = 0, Z_i(0)=1, Z_i'(0)=0. Choices and stopping may be adaptive. A fixed length report is the only input-dependent information passed from acquisition to the decoder. Independent public coins are allowed, work and temporary space free. The protocol knows d. After the report is fixed the decoder learns a single partition into d cells whose sizes differ by at most one, fixed independently of all protocol and measurement randomness conditional on the input. For every input and partition, joint decoding must estimate masses of all cell unions simultaneously within additive ε with probability ≥ 2/3. Claim: minimum worst expected total duration Θ(n³d/(T²ε³)) even with unlimited report, minimum bits Θ(k log₂(1+n/k)) for k ≤ n and Θ(n log₂(1+k/n)) for k > n with the lower bound even given exact p. Both upper bounds hold together under hard caps in two batches with private coins and one probability vector. Revealing the partition after acquisition but before encoding instead gives Θ(d log₂(1/ε)) bits at the same exposure order.",
+  "family": "CHECK",
+  "test": "partition. Independent replication protected until 08:20:58 UTC or decisive verdict. After freezing, pin the historical source only, separate exposure and storage, identify any imported premises and the first unsupported implication. Do not review the parent's new work.",
+  "verifies": "cr-early",
+  "summary": "Confirm late balanced partition exposure and both storage prices with one normalization correction",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "measurement timing",
+    "subset sum estimation"
+  ],
+  "significance": "Separates report length at two disclosure times with identical optimal blind exposure. Hand proof, targeted Python controls and Lean verification of the finite transcript information inequality.",
+  "prior": "Historical supervisor proof d27f426d35af5163930612aee2e0b325535e9bec. Scarlett and Cevher (2017), sections 1.1 and 2, concern pooled label recovery. Cohen et al. (2011), arXiv v2 section 1.4, compare average variance at fixed reservoir size. Priority open.",
+  "evidence": [
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-late/review.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-late/exposure.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-late/storage.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-late/construction.md",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-late/Hidden.lean",
+    "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-late/check.py"
+  ],
+  "published": "2026-12-26T04:39:09Z",
+  "obligation": "partition",
+  "premises": "Sufficiently large n, d=10q in the assigned range, capped persistent masses and unknown damping and efficiency, fresh complementary counts at integer times 1 through T, adaptive stopping. One balanced partition fixed independently of randomness given input, simultaneous error on all unions. Same two-batch private-coin vector meets hard bit and duration caps. Conversely allow unlimited report for duration and exact p and public coins for bits.",
+  "gap": "Sparse address coefficient is two in the chosen units, strengthening the required inequality. No rate gap for the pinned late case. With advance disclosure the acquisition law can depend on the hidden permutation even at fixed physical input. This review excludes that case and the general VC extension.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T04:23:01Z",
+      "test": "Try to evade the bit bound at fixed d, k much smaller than sqrt(n), where cap forbids a k-point source and a random balanced partition of a diffuse vector looks uniform. Test whether input-correlated balanced cells can still force many distinguishable messages with public coins, and test dense k >> n with quantization and random signs under the balance constraint. For exposure compare opposite nuisance shifts on masses of order epsilon/n at T=3 and T=n, checking whether a singleton or an adaptive pair of counts breaks indistinguishability. Stress the upper bound on mixtures of zero, near-threshold and saturated sites with nuisance endpoints, looking for coherent inversion bias on one fixed late union, cap overruns and failures of identifiability with just three times.",
+      "exposure": "None to this claim or its proof before the statement-only assignment. Read the supplied instructions, GOAL, checkout skill and workflow. General familiarity with distribution estimation and information bounds."
+    },
+    "pin": {
+      "at": "2026-12-26T04:23:15Z",
+      "revision": "d27f426d35af5163930612aee2e0b325535e9bec",
+      "files": {
+        "metrics/information-dec20b/j20-supervisor-report-check.md": "f80110c459ea8a5a554d4a59902de875069e14b06a3a5c8b87dfd831abfa1d8b"
+      }
+    }
+  }
+}
