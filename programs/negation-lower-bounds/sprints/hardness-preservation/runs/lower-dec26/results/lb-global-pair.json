@@ -1,0 +1,50 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-global-pair",
+  "question": "For two arbitrary single native HALF-CLIQUE orbits whose edge counts differ by at most a fixed multiple of log₂ N, can a positive circuit always separate the entire yes orbit from the entire no orbit at polynomial price?",
+  "family": "GLOBAL",
+  "test": "Global obligation. Drop the balanced Hall transfer entirely after b1b943bf712e94c099144711c2d410cb4e131ac4. At N=binom(v,2) use the actual ceiling-half threshold, all vertex relabellings of one yes and one no graph, joint edge difference 0≤Z−Y≤C log₂ N. For each fixed C ask for one price exponent independent of the two graphs and order v. Try a genuinely native invariant or a lift from a different hard source. A positive answer bounds the number of short links at that price, while a hard pair would still require reverse links. Distinguish a single exponent for all C from exponents depending on C before claiming a little-o length estimate. See lb-global-single/levels.md and b1b943bf7 for previous limits. No further optimization of the dense Hall exponent. Arbitrary depth, sharing and redesign in positive binary gates with free wires and constants. Structural nonuniform size only. No solver development or cryptanalysis. Protected through 18:34:17 UTC or a decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Characterize equal-weight orbit separation and bound two native classes at logarithmic surplus",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-global-single",
+    "uses=lower-dec26/lb-global-redesign",
+    "uses=sim-dec26/sim-root-shift"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "monotone circuits",
+    "graph isomorphism",
+    "orbit separation"
+  ],
+  "significance": "Testing exactly floor(log₂ N) surplus on one fixed graph outside a star suffices for the whole question with exponents depending on C. One edge moved at equal counts captures fixed-template ordinary recognition. Polynomial positive bounds hold if either graph is regular or has bounded degree multiplicity. Unrestricted pairs have a quasipolynomial upper bound.",
+  "prior": "Berkowitz slice simulation via Karakostas et al. pp. 5–6, Babai Corollary 1.1.4, Booth and Colbourn section 2.2, isomorphic priors pp. 11–12 and Kardeş v1 Lemma 5.1. Earlier orbit games, positive labels and modular counts are linked. The fixed background, single-move equivalence, native cut and mask tests and edit bound are proposed deductions. Priority and independent review remain open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/flag.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/Flag.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/flag.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/lift.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/Lift.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/lift.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/cut.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/Cut.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/cut.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/cells.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/Cells.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/cells.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/cards.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/Cards.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/cards.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/star.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/star.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-pair/Choice.lean"
+  ],
+  "published": "2026-12-26T15:48:43Z",
+  "obligation": "global",
+  "premises": "Native HALF-CLIQUE at ceiling half, all N unordered edge bits, all labellings of one yes and one no graph, surplus from zero to C log₂ N for each fixed C. One positive binary AND and OR DAG per pair, free wires, inputs, constants and fan-out, unlimited depth, sharing and redesign. Count each gate once. The ordinary comparisons allow NOT. Polynomial prices have a common exponent within the stated class. The positive upper bounds use the cited graph isomorphism bounds where specified.",
+  "gap": "A general polynomial bound would already require polynomial-size ordinary recognition of each fixed graph orbit against every alternative. Assuming this still leaves the growing-surplus lift when many edits remain hard. Single positive-surplus obstructions lack compatible reverse links. No change to either NOT budget or to the mixed global obstruction."
+}
