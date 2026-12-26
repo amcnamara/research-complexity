@@ -1,0 +1,30 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-sign",
+  "question": "Can a size bound for a representation survive a single complemented signal shared by reconverging consumers, counting gates in the original Boolean DAG?",
+  "family": "SIGN",
+  "test": "reuse. Encode the gate and two consumers with the same signal on both branches. Compare reconvergence to formula expansion. Test the bound on a concrete control and give a justified DAG-size inequality or the precise failure. Keep read caps and extra outputs explicit. Structural only. No solver development or cryptanalysis. Protect through 08:20:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Bound shared complement reuse and separate Boolean size from sums of structured squares on sparse matching boards",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "shared negation",
+    "matching",
+    "structured circuits"
+  ],
+  "significance": "Linear Boolean reduction to one use of a complement. Separate small branch trees and cheap joint cofactors fail to give a polynomial representation even with different trees per square. A signed proof inequality identifies the extra read information needed by an exchange argument.",
+  "prior": "Loconte, Mengel and Vergari v3 Definitions 1–4 and Algorithm A.1, Jukna v3 Lemma 8, Meng et al. SAT 2026 Theorems 2–4, Kadri v1.1 Theorems 3–4, Zhang Theorem 5.2 and Corollary 5.3. Sparse switches price unrelated balanced cuts and signed proof exchange with soundness only through minimum weight. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign/proof.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign/SwapRank.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign/Exchange.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign/control.py"
+  ],
+  "published": "2026-12-26T04:45:43Z",
+  "obligation": "reuse",
+  "premises": "Exact total one-output Boolean DAG, binary AND and OR, free constants, charged NOT, unbounded fan-out and depth. One complement feeds two live consumers. The sparse control has a linear monotone implementation. Square components can choose unrelated decomposition trees. The signed proof bound counts original gate labels, shared positive rows and all negative rows.",
+  "gap": "The control is easy with zero NOTs despite exponential tree costs. A small NOT count alone does not ensure low proof overlap or few negative tests. True matching also rejects overloaded hybrids that the control accepts. No unrestricted size or negation lower bound follows."
+}
