@@ -1,0 +1,38 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-band-separator",
+  "question": "Under the fixed K3 source assumption, can a positive circuit of one polynomial size meet the two one-sided endpoint tests of your layers.md (5) at a diverging gap?",
+  "family": "BAND",
+  "test": "Test whether allowing different certificates for different active inputs via a polynomial cover of guarded positive pieces can meet both endpoint tests. Charge the guards, the common ignored-bit chain and every soundness condition. Compare with requiring each piece to handle whole layers, and isolate a sufficient source property or a concrete obstruction for this class. Avoid repeating interval accounting. Structural nonuniform size only, no solvers or cryptanalysis. Protect to 14:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Bound guarded K3 witness covers and extract a positive separator from guards and conflicts under upper no consistency",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-band-profile",
+    "uses=sim-dec26/sim-limit-padding",
+    "extends=neg-dec25/neg-band"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "guarded covers"
+  ],
+  "significance": "At any diverging gap even input-dependent covers fail if witnesses fit polynomially many boxes with at most n^(1-delta) free bits for fixed positive delta. Exactness only at upper no already forces the preprocessor to separate arbitrary small increasing inputs at constant gap loss, excluding shallow preprocessing per weight slice. No improved unconditional or conditional budget follows.",
+  "prior": "Kardeş v1 Theorem 3.2 supplies the root. The earlier neg-band bucket control used exact classes on a threshold. LIMIT supplies its local graph. Ikenmeyer et al. Theorem 1.3 and Lemma 5.2 concern hazards. Furst, Saxe and Sipser Theorem 3.3 excludes shallow parity. The K3 counts, guard extraction and one-sided pin test are hand arguments with partial Lean and finite checks. Priority and independent review remain open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-separator/packing.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-separator/packing.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-separator/Packing.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-separator/extraction.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-separator/extraction.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-separator/Extraction.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-separator/pins.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-separator/pins.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-band-separator/Pins.lean"
+  ],
+  "published": "2026-12-26T11:10:02Z",
+  "obligation": "family",
+  "premises": "Fix the K3 seeds and assume eventual ordinary size n^A for one A. Seek one exact positive DAG per length on the same ignored-bit chain at a diverging gap. Charge binary AND and OR, all ordinary NOTs, masks, guards, every probe and repair with one polynomial total. The restrictions separately concern localization of accepting subwords, bounded conflicts at enabled upper no inputs, or lists preserving designated low no queries.",
+  "gap": "Ordinary size alone has not supplied guards that simultaneously cover low yes inputs and certify upper no rejection. The pin list criterion needs one negative enlargement covering all conflicts at each enabled upper no. Retaining low no inputs is extra. Arbitrary positive covers remain equivalent to a single separator."
+}
