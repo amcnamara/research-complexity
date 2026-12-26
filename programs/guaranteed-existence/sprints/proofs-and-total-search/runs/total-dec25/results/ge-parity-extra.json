@@ -1,0 +1,36 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-parity-extra",
+  "question": "If a decoder may also read the entire residual at one more tag selected from its own transcript, must some pointer or decoder still pay for linearly many extra rows?",
+  "family": "PARITY",
+  "test": "Keep ge-parity-decoding’s same exact finite graph, residual relation and mandatory answers at every additional proper source and sink. Charge one optional extra 2t-bit residual observation to the decoder, r total adaptive block rows, q rows per pointer and all tag and label lengths. Test whether the grouped signed argument survives a third observed tag, or prove a structural limit with an admissible counterexample. No unrestricted hardness inference. Protected through 08:30:58Z or decisive evidence. Structural proof analysis only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Establish a linear row lower bound with an extra adaptive residual and show why fewer groups fail",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-parity-decoding"
+  ],
+  "subjects": [
+    "Directed endpoints",
+    "Parity certificates"
+  ],
+  "significance": "Lean verifies t ≤ 8q + 4r + 15 for one extra residual and t < 2^(ℓ+1)(2q+r+ℓ+3) for ℓ extra residuals. A correct two-label component refutes the earlier cancellation and shows the group count necessary within this family of tests. A graph exists for 2q+r ≥ t given a valid table.",
+  "prior": "Göös et al. v3 §3.2 and Lemma 4 and Buss, Fleming and Impagliazzo ITCS 2023 p. 6 use common bit trees. Parent ge-parity-decoding has no extra residual. The recursive test accounts for the whole affine span including a fourth determined tag. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-extra/README.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-extra/proof.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-extra/boundary.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-extra/Weight.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-extra/Transfer.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-extra/AffineRows.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-extra/ExtraGraph.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-extra/check.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-extra/verify.sh"
+  ],
+  "published": "2026-12-26T05:38:06Z",
+  "obligation": "parity",
+  "premises": "Zero-diagonal binary residual relation on t sites. Each successor and predecessor has its own fixed tag residual and q adaptive rows. Decoder gets own residual, r total rows and one additional 2t-bit residual at a transcript-selected 3t-bit tag. Exact arbitrary 3t-bit output at every nondistinguished source or sink. Mutual edges, always-proper distinguished source on the same budget, arbitrary finite L, ceil(log2(L+1)) bits per pointer result, nonuniform computation.",
+  "gap": "The per-answer test needs exponentially many groups in ℓ. It does not decide whether cancellation across answers gives stronger bounds when ℓ grows. Constants and succinct upper bounds are open. No unrestricted simulation or class lower bound follows."
+}
