@@ -1,0 +1,37 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-exterior",
+  "question": "Use the sn-pairs exact model of one total increasing output, $B$ binary AND or OR gates including all guard work, at most one NOT, arbitrary sharing, free constants and wires. Use the default high-cofactor language and consistent prime choices of width $w$ with at most one failed prime product query in the entire producer. Assume any one raw pair can be identified at once and that the resulting answer admits some one-NOT redesign with binary size and all-one rectangle covers per new default matrix polynomial in $B+w+1$. Does this universal hypothesis imply polynomial positive size on every such source, even when a representative of the failed prime has an AND above the hole? Do not assume stability for two misses.",
+  "family": "REDESIGN",
+  "test": "Reuse. The sn-pairs two-mode construction can transmit the only bad prime twice. Test both a genuine nonempty exterior that cannot be folded away and a redundant sibling. Seek a different lift, a way of factoring out the context or a way of repairing the second query. Give the cost for the full circuit under arbitrary replacement guards. A barrier needs to exclude a class of transformations beyond the inherited choice count. Compare the independent historical proof in sn-check-pairs and cr-one-product. Protect through 20:13:46 UTC or decisive handback. Structural work only, no solver development or cryptanalysis.",
+  "verifies": null,
+  "summary": "With at most one missed product query, polynomial stability for one input pair is equivalent to polynomial positive size for every exterior.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-pairs",
+    "uses=sn-dec26/sn-check-pairs",
+    "uses=rep-dec25/cr-common-wire",
+    "extends=rep-dec25/cr-one-product"
+  ],
+  "subjects": [
+    "Boolean circuit complexity",
+    "proof-context matrices"
+  ],
+  "significance": "Testing one pair read once per member suffices even with subexponential rectangle covers on the replacement circuit. A positive answer would remove the last NOT on the whole one-miss class.",
+  "prior": "The historical disjoint-pair equivalence through (23) and its independent check supply the arbitrary-guard bank test. The earlier single-pair selectors could duplicate an exterior miss. The marked compiler, synchronized fillings and restored prime columns remove that restriction. Compare Carme et al., Theorem 2, and Green et al., Definition 5.1. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-exterior/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-exterior/proof.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-exterior/cost.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-exterior/Exterior.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-exterior/Columns.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-exterior/exterior.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-exterior/templates.py"
+  ],
+  "published": "2026-12-26T18:02:08Z",
+  "obligation": "reuse",
+  "premises": "One total increasing bit on all inputs, at most one NOT, binary cost $B$ including the guard, free constants and sharing, consistent width $w$ with at most one missed prime product. At $N=B+w+1$ the reduction uses a source of parameter $N_*=\\Theta(N^4)$ with a single designated pair read once per member. For every exact one-NOT redesign of the tied bit with binary size $B'$ and maximum individual default rectangle count $w'$, either $S_0(f)\\le C N^4+B'$ or $w'\\ge 2^{cN_*}$ for absolute positive constants. Directly cheap cases require no reduction.",
+  "gap": "The universal one-pair stability bound and polynomial positive removal both remain open. The historical CHECK covers only simultaneous disjoint-pair equivalence under arbitrary redesign. The local repair test and the new one-pair reductions still require independent review. No unrestricted size comparison follows."
+}
