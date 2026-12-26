@@ -14,7 +14,7 @@ export LEAN_PATH
 cd lean
 compiler="$HOME/.elan/bin/lean"
 "$compiler" --version
-for source in "$tmp/Plant.lean" "$dir/Count.lean"
+for source in "$tmp/Plant.lean" "$dir/Count.lean" "$dir/Band.lean"
 do
     "$compiler" --trust=0 -DwarningAsError=true "$source"
 done
