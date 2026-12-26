@@ -1,0 +1,41 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-order-completions",
+  "question": "For a block law agreeing with the marked rank marginals on every edge family covered by at most k vertices, can one beat the quarter leading exponent by varying the uncovered moments? Does some actual directed triangle refinement force the same ceiling across all such completions?",
+  "family": "ORDER",
+  "test": "Move beyond the zero high-cover moments in ge-order-scales (32) at a969b73a9. Start with a single size and budget and allow arbitrary permutation-invariant higher moments, retaining the covered constraints. Test whether overlapping refinements eliminate the free moments or create a genuinely lower peak after deleting sources and placing the block. A bound against all completions in an explicit regime or a demonstrably wider construction changes the decision. Keep all-degree real total mass and legal signs. Compare Potechin–Zhang §4 Q2 and the reviewed lower/upper exponents 1/4 and 1/2. Distinct from PRIMAL's upper constructions. Protected until 09:25:58Z or decisive result. Structural only, no cryptanalysis or solver development. Follow RESEARCHER.md math checks.",
+  "verifies": null,
+  "summary": "Bound all completions of canonical marked rank laws near the row threshold and cancel isolated probes",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-order-scales",
+    "uses=total-dec25/ge-check-two",
+    "uses=total-dec25/ge-check-seven"
+  ],
+  "subjects": [
+    "Ordering principle",
+    "Total coefficient size"
+  ],
+  "significance": "An actual triangle refinement forces peak at least 2^(−L²/4−o(L²)) for every completion in the stated ranges. A single invariant completion can cancel every small triangle component when b_k ≥ 3. The unrestricted real proof gap remains open.",
+  "prior": "Potechin and Zhang, ICALP 2024, §4 Q2 and Appendix C Theorem 32. Reviewed real lower and integer upper exponents 1/4 and 1/2. Earlier scales bound (32) fixes the uncovered moments at zero. This obstruction allows arbitrary uncovered moments at one size and budget. Priority open.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-completions/verification.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-completions/deficit.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-completions/ceiling.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-completions/random.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-completions/overlap.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-completions/components.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-completions/scope.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-completions/completions.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-completions/components.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-completions/deficit.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-completions/Components.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-order-completions/Overlap.lean"
+  ],
+  "published": "2026-12-26T07:12:33Z",
+  "obligation": "order",
+  "premises": "Exact real all-degree identities on tournaments, both polarities. One signed mass-one block law agrees on every graph covered by at most k rows with the canonical gap coefficients, including the canonical zeros. Higher moments arbitrary. Delete sources and place m uniformly selected leaders above a transitive tail. With L=log2 n, k growing and 2^k b_k−1 ≤ m ≤ n, the quarter ceiling holds for 2 ≤ b_k=o(k), also for polynomial-in-L widths if log2 m ≥ L/sqrt(2).",
+  "gap": "At m near sqrt(n) with b_k proportional to k the cost of sampling the final set can affect the leading term. Isolated probes can all vanish. Need a joint expansion or a completion controlling all remaining triangle refinements. Changing the covered coefficients or mixing different blocks also lies outside the ceiling. Hand proof pending review."
+}
