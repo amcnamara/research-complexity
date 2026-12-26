@@ -1,0 +1,36 @@
+{
+  "program": "guaranteed-existence",
+  "sprint": "proofs-and-total-search",
+  "run": "total-dec25",
+  "id": "ge-unary-ratio",
+  "question": "Can the necessary unary degree exceed five thirds of the binary degree while a polynomial-mass rational proof still exists at that binary degree? Is there a ceiling on such amplification for an entire class of local clause constructions?",
+  "family": "UNARY",
+  "test": "Benchmark ge-unary-slack including its degree 5b escape. Test growing local sign constraints or a transformation of general width-three sign instances charging all refinements and coefficient bits. Seek a larger factor, preferably unbounded, or a proved obstruction with exact range and a failed competing construction. Keep unrestricted simulation separate. Protected through 08:20:58Z or decision. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Bound the unary degree ratio by two and attain the exact local ceiling of twice the width minus two",
+  "outcome": "candidate",
+  "links": [
+    "extends=total-dec25/ge-unary-slack",
+    "uses=total-dec25/ge-unary"
+  ],
+  "subjects": [
+    "Integer Nullstellensatz",
+    "Unary simulation"
+  ],
+  "significance": "The necessary degree ratio for polynomial unary mass exceeds five thirds, starting at 12/7 in this family, and tends to the sharp limiting factor two on homogeneous CNFs with both premises. The exact ceiling is 2d−2 for the specified local additions. Independent substitutions into width-three clauses are capped at five thirds.",
+  "prior": "Göös et al. v3 §2.5(3) and Appendix A Theorem 16. Compare Braulov, Filmus and Smal v1 Definition 2.4, Lemma 2.5 and Theorems 3.4 and 4.1. The attributed personal communication is not used. Extends the earlier five-thirds threshold and dependent rounding comparison. Priority unresolved.",
+  "evidence": [
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-ratio/family.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-ratio/ceiling.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-ratio/local.md",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-ratio/Ratio.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-ratio/Shares.lean",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-ratio/rounding.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-ratio/shares.py",
+    "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-unary-ratio/barrier.py"
+  ],
+  "published": "2026-12-26T05:26:52Z",
+  "obligation": "binary",
+  "premises": "On the same CNF count the whole violation cube and all refinements with either polarity. Given k binary integer terms and l rational terms of mass R at degree d, the output has degree at most 2d−1 and mass at most 2R+2^(d+2)kl. For M clauses all of width d this is at most 2R+4M³. At d=m+2, m=O(log t), the new t-stage examples have O(t²4^m) binary coefficient bits and O(t4^m) rational mass. Any integer proof through 2d−3 costs Ω(2^t/4^m), with an O(t8^m) escape at 2d−2.",
+  "gap": "One degree remains between example and general ceiling outside the specified independent-position gates. Mixed widths can leave the rational support and expansion factors uncontrolled. The construction has a polynomial integer escape and gives no unrestricted separation. Lean checks cancellation, rounding, telescoping, the carry, the escape and row transport. The degree accounting, gate assembly, dyadic count and local obstruction require independent review."
+}
