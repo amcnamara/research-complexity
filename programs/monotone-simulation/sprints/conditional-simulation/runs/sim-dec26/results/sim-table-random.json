@@ -1,0 +1,46 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-table-random",
+  "question": "For reuse, use sim-table-adversarial (40) on the same fixed outside, menu, entry, old weight and adversarial subfamily. On one inverse-polynomial fraction of its true words $x$, require for every challenge $I$ of at most $g+s$ old labels that $\\mathbb E_T F_x(I\\cup T)\\ge N^{-C}$, where $T$ includes each remaining label independently at rate $2^{-Ag}$ and $A,C>0$ are fixed. Does this force a polynomial list of partitions with at most $2^{O(g)}$ blocks supplying (14) on all those words at one polynomial price for $s=O(g)$? Determine the needed slack, or give a genuine fixed-menu obstruction. Account for simultaneous erasures of up to $g$ blocks, proof changes and all costs. Distinguish failure for this menu from arbitrary redesign and actual supply from ordinary size. Structural nonuniform size only. No cryptanalysis or solver development.",
+  "family": "TABLE",
+  "test": "A random test for Boolean acceptance could remove the universal fractional certificate hypothesis. Stress rare successful masks whose supports depend on the challenge, keeping the old population fixed. Check (49)–(54) as controls. Bounded probe through 19:42:18 UTC or decisive answer.",
+  "verifies": null,
+  "summary": "Random erasure success gives one polynomial partition list with linear slack, and sublinear slack can fail for the supplied circuit",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-table-adversarial",
+    "uses=sim-dec26/sim-table-terminal"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "circuit sharing",
+    "spread measures",
+    "strong colouring"
+  ],
+  "significance": "Mean acceptance under independent extra suppressions replaces a universal fractional certificate requirement for this transfer. For linear slack the upper and lower block counts have the same leading logarithmic term, even with rare successes and changes of proof.",
+  "prior": "TABLE bbc1b946b (40)–(54), ROOT 2b8bef113, Frankston et al. Theorem 1.6, Rao Lemma 4, Park and Pham Lemma 2.1, Hendrey et al. Corollary 4.3 and Cherkashin Theorem 1.1. Uses spread containment and simultaneous colouring at growing parameters, with a separate menu obstruction. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/evidence.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/spread.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/transfer.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/obstruction.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/menu.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/controls.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/Core.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/Fragment.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/Simultaneous.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/Colour.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/Menu.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/spread.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/transfer.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/colour.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-random/menu.py"
+  ],
+  "published": "2026-12-26T18:03:56Z",
+  "obligation": "reuse",
+  "premises": "Eventual polynomial ordinary native HALF-CLIQUE size. Use one fixed lifted outside, old weight, true subfamily, signed entry and polynomial guess menu, rejecting every false upper input at gap $g$. On one inverse-polynomial population require mean Boolean success at least $N^{-C}$ after each challenge of at most $g+s$ labels and independent extra erasures at rate $2^{-Ag}$. Fixed positive $A,C$, common polynomial prices, all binary gates, input signs, guards and duplicated copies charged. The conversion from this additional premise is combinatorial.",
+  "gap": "Ordinary size has not supplied the stated mean for every adversarial subfamily. Sublinear slack can defeat even every polynomial guess menu on the same signed DAG. This concerns the specified local copies, leaving unrestricted redesign open."
+}
