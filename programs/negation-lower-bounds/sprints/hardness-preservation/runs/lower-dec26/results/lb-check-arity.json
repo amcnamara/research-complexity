@@ -1,0 +1,60 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-arity",
+  "question": "There are constants δ,c>0 and a sequence of simple bipartite graphs G_h with h vertices per shore and maximum degree at most three, fixed before circuits and coins, with the following property for every sufficiently large h. Each left vertex has three Boolean input slots, one per neighbor, unused slots ignored. On all 3h bits the target is one iff the flagged edges contain a perfect matching. Let 0≤d≤δh be an integer. A positive gate is an increasing Boolean function on an arbitrary finite ordered list of incoming bits for which some integer a makes the gate zero at list weights below a and one above a+d, with arbitrary increasing behavior in the intervening weights. Positions count with multiplicity. Allow arbitrary nesting of these gates, binary AND/OR, no NOTs, free wires, constants, descriptions and fan-out, unrestricted depth, nonuniform redesign and sharing, one charge per gate. Claim: log₂(s+2)≥ch both for single-output DAGs of size at most s exactly correct throughout the cube, and for input-independent finite mixtures with both caps on each draw and success probability at least 2/3 on every input.",
+  "family": "CHECK",
+  "test": "Statement-only independent review of these two size implications. Freeze exposure and a competing test before disclosure. Record exact external premises and distinguish checks of the construction from all other applications. Structural nonuniform size only.",
+  "verifies": "lb-copy-arity",
+  "summary": "Confirm the exponential size bound for unrestricted multislice lists on the fixed matching host",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lower-dec26/lb-copy-matching"
+  ],
+  "subjects": [
+    "bipartite perfect matching",
+    "multislices",
+    "adaptive probes",
+    "monotone circuits"
+  ],
+  "significance": "Confirms a linear lower bound on log size for both assigned models even with unrestricted signal count. The proof restores witness density at each return to an earlier gate. Neither a new NOT budget nor a verdict on the other applications follows.",
+  "prior": "Beimel and Nir, Theorems 1.1 and 1.2, give a formula lower bound and single-gate peeling. The earlier matching proof pays for deletion choices. This review checks the arbitrary-list step by maximizing Hall deficit across deletions and choosing three successive classes with one common pair of prepared scores.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-arity/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-arity/Defect.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-arity/compare.py"
+  ],
+  "published": "2026-12-26T12:41:04Z",
+  "obligation": "copies",
+  "premises": "One fixed simple degree-three host sequence, three slots per left vertex and every subset allowed. One gate per increasing multislice on arbitrary finite lists counted with multiplicities, or binary AND/OR. Free constants, description, wires and sharing, no NOTs. Span at most a small constant times the side. Exact whole cube or input-independent finite mixtures with both caps per draw and pointwise success at least two thirds. Uses the cited Cslib Frontier expansion, reference kernels and table estimates and the earlier ordered removal argument.",
+  "gap": "The verdict covers equation (18) on this host. It gives no bound for arbitrary Boolean-hard hosts or circuits with negations. Lean covers the exceptional-set argument and local parent lemmas. The full proof remains mathematical and prior-art priority remains open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T12:25:17Z",
+      "test": "The usual peeling count with r distinct signals can cost binom(r+d,d), already too large for superlinear r and linear d. Try to break the uniform exponent by making a gate see a large antichain of correlated wirings with close list weights and by using repeated heavy signals to mask a single change. Independently test whether a sparse random selection or coloring can isolate the at most d relevant changes on each comparable pair while preserving the gate table on the whole reachable cube. Charge the cost of converting one gate, then all shared gates and a fixed-list pointwise vote, against the same binary real matching witness. Look for an exponent depending on log r times d, or a graph or coins choice depending on the input.",
+      "exposure": "Earlier CHECKs in this sprint covered the historical partition, native and large blocks, nested width, orbits, real matching and multislice size, odd cuts and density. I have seen the binary real sparse matching proof, ordinary repeated-wire peeling with its binomial cost, pointwise voting, and related program summaries and literature. This is a continuing reviewer with that prior exposure. I have opened no new proof, state or search for this assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T12:26:06Z",
+      "revision": "eee7aa28dc27d37e6f90f2fbe83a5ec84920aa05",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/Gluing.lean": "f26a1fc618598e1874656e401078889222623372c752466bedf492a82e8b1e65",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/Slack.lean": "5a239740efb0060aecb48f69dc7d19bd1b2045ba324969824c95a1940ff812d5",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/ball.md": "fa913a95e6e5fb94458bc15d84162e34493cac154a437a5c1c9214b11542e8e2",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/ball.py": "e92a0239417b832e10973aafb69a17681af74118316817e12e445b668d068162",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/bounds.py": "a1e71239457ccc946f4dc9293eceb88e0205730d053e924d78fc840af2efde59",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/certificates.md": "6732652c53799c24ce81ffb246b1442699109ff675a4c93e8cb0d1f1cfe90ea9",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/concentration.md": "ddc057e34edf3e53f4d4f851aeb5b94fffb6e9a5ea9d09f4243a217eae4b5c2e",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/coupling.md": "80deefaf2d5a97dc6d3797775180dc37cff8895b84679a3d4e7af70547c12cac",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/coupling.py": "ee6688a36a4510409c0c28316082d4d2e9cae760b4000647b54fcd8a98fe691e",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/descent.md": "9e1c2606c8b408397ed51fb71369ee24d8d895c9b320d5f036d96bf3496870f6",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/host.md": "7838e7dd818b16d1576a0f142a90e8257ea4087350126c42a6b5dd8df45e4597",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/result.md": "b8cf7c616175ea578519ae5715360fda61bddc5e46a93ddf980124118916482b",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/transfers.md": "87837b1c2a2ca38d8d92b060995830b321489fb3d2db10c42d383dd0494200b4",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-copy-arity/verification.md": "f7915bf39dde39bd74aa001775180c2bd7aee99b11e51997e00f2305885c67e8",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/results/lb-copy-arity.json": "efd893751e8454f2a2477a2ed9e50f4862c2951a78568614d62fb75db7712c8f"
+      }
+    }
+  }
+}
