@@ -1,0 +1,47 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-limit-scale",
+  "question": "How does the sharp cost cross over from a small cap to logarithmically many NOTs with deeper positive guards on native HC?",
+  "family": "LIMIT",
+  "test": "Determine the variable-cap transfer and clipped comparison for fixed guard depth h at least three. Test whether the transition occurs at 2^a of order (log N)^(h-1), with residual square-root cost, including the tiny residual and zero cap. Identify degree dependence and any gap between depths. Structural nonuniform circuit size only. No solver development or cryptanalysis. Protect through 18:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Locate the native HC crossover at about (h−1) log₂ log₂ N tests with a square-root residual at every fixed guard depth h≥3. Match the clipped rate at a prescribed degree and separate consecutive guard depths under ordinary polynomial size. See tickets/sim-limit-scale/result.md for the candidate and independent review targets",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-limit-crossover",
+    "extends=sim-dec26/sim-limit-depth",
+    "uses=sim-dec26/sim-limit-adaptive",
+    "uses=sim-dec26/sim-limit-advantage",
+    "uses=sim-dec26/sim-limit-raw",
+    "uses=sim-dec26/sim-limit-shallow",
+    "uses=sim-dec26/sim-synth-mixtures",
+    "uses=sim-dec26/sim-limit-padding"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "guard depth",
+    "signed advantage",
+    "positive bands"
+  ],
+  "significance": "Locates the cap crossover including a single residual test, separates clipped and unrestricted laws at zero NOTs, and under ordinary polynomial size separates successive guard depths by one power in the supremum of guaranteed logarithmic advantage exponents at the logarithmic cap.",
+  "prior": "Extends the depth-two crossover and depth-three transfer with a reached-prefix promise and selected length. Context includes Rossman Lemmas 4.1–4.3, Russo and Zou Prop. 1, Howard et al. Def. 1, Limaye et al. Thm 3 and Alon and Boppana Thm 3.9. Uses the shifted comparison of sim-synth-mixtures. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scale/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scale/reached.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scale/Reached.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scale/reached.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scale/boundary.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scale/Suffix.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scale/zero.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scale/grid.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scale/grid.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scale/hierarchy.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-scale/hierarchy.py"
+  ],
+  "published": "2026-12-26T14:46:06Z",
+  "obligation": "obstruction",
+  "premises": "Native HALF-CLIQUE on N labelled edge bits. One finite input-independent law per order with pointwise signed advantage throughout the middle third, at most q=O(log N) NOTs per draw and total mean binary size plus all frozen positive guard descriptions at most N^A. Depth h is fixed. Arbitrary positive continuations for transfer. The matching clips use width-D positive answers of size N^B at every start, or ordinary HC size N^B at D=1, with A>max(1,B). The unrestricted depth separation assumes ordinary polynomial size and uses Alon and Boppana Thm 3.9.",
+  "gap": "Ordinary HC size alone supplies the bounded single-layer scale. Whether it supplies greater normalized advantage or a smaller read cost forcing growing bands remains open. The exponent comparison leaves subpower differences unresolved for unrestricted laws. The full hand proofs await independent review."
+}
