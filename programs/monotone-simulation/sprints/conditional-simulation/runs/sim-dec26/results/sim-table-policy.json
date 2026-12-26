@@ -1,0 +1,51 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-table-policy",
+  "question": "Assuming eventual ordinary polynomial size of native HALF-CLIQUE, can one fixed proof policy on a redesigned signed source supply a common diffuse witness at a single rejection gap of ceil(sqrt(log₂ N))?",
+  "family": "TABLE",
+  "test": "At d3730bf6a use (8) versus (9) and the exact-span redesign (23). First test whether a distribution-dependent proof policy can be made common with polynomially many paid alternatives and fixed wiring. Require completeness for every low yes, rejection of all false graphs at that one higher weight, and track cheapest m-position and mass exponents. Separate an obstruction for the policy class from unrestricted redesign. Match the square-root logarithmic band in 4dfaefff9. Structural nonuniform circuit size only, no solver development or cryptanalysis. Protect to 18:52:18 UTC unless decisive proof or failure earlier.",
+  "verifies": null,
+  "summary": "Construct weak HC proof policies and isolate the common star forest requirement",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-table-diffuse",
+    "uses=sim-dec26/sim-table-negative",
+    "uses=sim-dec26/sim-limit-padding",
+    "uses=sim-dec26/sim-native-orbits",
+    "uses=sim-dec26/sim-limit-raw"
+  ],
+  "subjects": [
+    "HALF-CLIQUE",
+    "negation width",
+    "circuit sharing",
+    "positive bands"
+  ],
+  "significance": "Ordinary size supplies distribution-dependent policies on the full cube even with matching price sets. Sound relabelled and masked ORs can force common cost at least 1/5. One star forest with even one winner per low graph suffices for exact square-root logarithmic bands after redesign.",
+  "prior": "Extends TABLE d3730bf6a games and redesign. Uses Stockmeyer approximate counting, LIMIT verifier records and NATIVE selector. Compares Jukna and Lingas negation width, Kardeş fixed bands and LIMIT 4dfaefff9 assertion 2. External degree-three matching bound only for the larger gap. Priority open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/evidence.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/alternatives.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/veto.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/count.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/weak.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/forest.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/reach.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/larger.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/matching.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/Forced.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/History.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/Plant.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/veto.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/weak.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/plant.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/bounds.py",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-table-policy/matching.py"
+  ],
+  "published": "2026-12-26T14:22:53Z",
+  "obligation": "reuse",
+  "premises": "Native HALF-CLIQUE on N labelled edges. Assume eventual ordinary size N^A. All low true graphs at one central start and all false graphs at gap ceil(sqrt(log2 N)). Binary gates and all NOTs, fixed copies, masks and selector paid. Weak construction uses beta,gamma positive summing below 1/2. Positive transfer assumes (16) on one star forest with common polynomial price and permits polynomial enlargement. Only larger-gap limits use sparse matching hardness.",
+  "gap": "Unrestricted redesign to a common diffuse law at this gap remains open. Edge permutations and negative masks can all fail for a supplied answer. Individual matching price sets are available under the ordinary premise. Retaining a winning entry per graph on one forest is unresolved. No ordinary-only growing saving follows."
+}
