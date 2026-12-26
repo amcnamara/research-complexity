@@ -1,0 +1,42 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-check-calls",
+  "question": "Take $0\\le a\\lt b\\le N$, $d=b-a$, $a\\lt m\\le b$. A fixed target-independent monotone DAG template on $N$ data bits may use arbitrary monotone maps, constants and free fan-out between at most $q$ call sites, with later sites wired to previous answers. Each call to the same supplied single-output binary AND, OR, NOT description uses its two-sign expansion by De Morgan duality, plugging one shared pair of possibly inconsistent wires into the positive and negative literals of each input and returning both signs. No access to internal gates. The template may use target-independent randomness. It must evaluate every supplied description of ordinary size $O(N^2)$ computing a total monotone function, at each input of weight $a$ through $b$, with pointwise error $\\epsilon\\lt1/2$. Is it necessary that $q(\\binom{m-1}{a}/\\binom b a+\\binom{N-m}{b-m}/\\binom{N-a}{d})\\ge1-2\\epsilon$, and hence $q\\ge(1-2\\epsilon)(N/(2d))^{\\lceil d/2\\rceil}/2$ when $N$ is even, $a=N/2$ and $1\\le d\\le N/4$?",
+  "family": "CHECK",
+  "test": "middle. Independent test of the two-sign call model and its quantitative bound. Freeze a new adverse test and disclose prior exposure. Review through 08:20:58Z unless settled or blocked.",
+  "verifies": "neg-band",
+  "summary": "Confirm the signed-call lower bound for adaptive monotone templates",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "middle",
+    "reuse"
+  ],
+  "significance": "The exact incidence inequality and central exponent survive adaptive use of both signs. Fixed error and diverging central width exclude polynomially many calls in this interface alone.",
+  "prior": "Kardeş v1 §5 gives fixed-width substitution. Fathi Theorem 84 prices a prescribed comparison under evaluation access. Local-oracle and multislice formula results have different interfaces. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-calls/review.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-calls/Calls.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-calls/probe.py"
+  ],
+  "published": "2026-12-26T04:43:03Z",
+  "obligation": "middle",
+  "premises": "Every supplied quadratic-size description of a total monotone target. Fixed target-independent monotone DAG with at most q sites per tape, shared input pairs per site, both De Morgan outputs, common input-independent tape law, and pointwise error epsilon below one half. For each integral split the two endpoint counts give q times the sum of the stated ratios at least 1 minus twice epsilon.",
+  "gap": "The bound counts whole signed calls. It leaves target-specific redesign, access to internal wires and the general growing-band simulation question open. Lean takes the incidence capacities and monotone wiring implication as hypotheses.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T04:33:45Z",
+      "test": "Try to break the bound by using both signs of inconsistent queries to learn the hidden target and steer later calls. Couple the same random tape on a uniform nested a-set A and b-set B with different monotone targets giving 1 at A and 0 at B. Seek a fixed target-independent intermediate reply rule such that prior replies remain ordered on both sides until a first failure. Count bad flags conditionally on B and on A against the reference trace, checking whether conditioning on earlier replies invalidates either binomial factor. Test inconsistent and incomplete wires and the dual output exhaustively on small cubes, challenge the epsilon factor with coupled errors, and check the best split for odd and even d and boundary m.",
+      "exposure": "Previously reviewed the historical middle-band translation as neg-check in this run. Saw the sprint, program state, allocation including the broad BAND question, source map, Kardeş §5, Fathi comparison and local literature searches, and wrote a shared threshold selector and its controls. I have not read the current call-bound proof, evidence or verdict. This review shares that earlier background."
+    },
+    "pin": {
+      "at": "2026-12-26T04:34:32Z",
+      "revision": "4ea374e7852e83c010466d04f5c8ce75a1f64b42",
+      "files": {
+        "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-band/barrier.md": "504c6f7d78454576631b44e6019ba1e90a305fd41a688165ac09db9bad4875ca"
+      }
+    }
+  }
+}
