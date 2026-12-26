@@ -5,7 +5,7 @@ import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from . import board
+from . import board, sessions
 from .board import tickets
 
 STEP = 900
@@ -38,6 +38,7 @@ def due(db, config, now):
 
 
 def queue(root, thread, message):
+    sessions.verify(root, {"recipient": thread}, launch=False)
     reply = subprocess.run(
         [
             "codex",

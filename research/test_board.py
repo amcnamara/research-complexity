@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from . import board
@@ -7,6 +8,9 @@ from . import board
 
 class Fixture(unittest.TestCase):
     def setUp(self):
+        self.verify_sessions = self.enterContext(
+            patch("research.sessions.verify", autospec=True)
+        )
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()

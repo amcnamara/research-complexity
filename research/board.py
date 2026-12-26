@@ -10,7 +10,7 @@ from contextlib import closing, contextmanager
 
 from skills.researcher.scripts import tickets
 
-from . import register
+from . import register, sessions
 
 CLOSEOUT_GRACE = 15 * 60
 
@@ -152,24 +152,14 @@ def launch(root, program, sprint, run, roster, now=None):
             "expected positive integer hours with admissions before review"
         )
     with locked(state(root) / "registry.lock"):
-        start = int(time.time()) if now is None else now
-        config = {
-            "program": program,
-            "sprint": sprint,
-            "run": run,
-            "roles": roles,
-            "roster": roster,
-            "start": start,
-            "cutoff": start + hours * 3600,
-            "review": start + review * 3600,
-        }
+        checked_at = int(time.time()) if now is None else now
         if run in runs(root) or any(
             (root / "programs").glob(f"*/sprints/*/runs/{run}")
         ):
             raise ValueError("run ID already exists")
         for other in runs(root):
             with board(root, other) as (db, previous):
-                busy = phase(db, previous, start) in ("accepting", "draining")
+                busy = phase(db, previous, checked_at) in ("accepting", "draining")
                 owners = (
                     set(previous["roster"].values())
                     if busy
@@ -181,8 +171,8 @@ def launch(root, program, sprint, run, roster, now=None):
                     }
                 )
                 if (
-                    phase(db, previous, start) == "ended"
-                    and start < previous["review"] + CLOSEOUT_GRACE
+                    phase(db, previous, checked_at) == "ended"
+                    and checked_at < previous["review"] + CLOSEOUT_GRACE
                     and not db.execute(
                         "SELECT 1 FROM slots WHERE slot=? AND state='done'",
                         (previous["review"],),
@@ -191,6 +181,18 @@ def launch(root, program, sprint, run, roster, now=None):
                     owners.add(previous["roster"]["supervisor"])
                 if owners.intersection(roster.values()):
                     raise ValueError(f"session already assigned in {other}")
+        sessions.verify(root, roster, launch=True)
+        start = int(time.time()) if now is None else now
+        config = {
+            "program": program,
+            "sprint": sprint,
+            "run": run,
+            "roles": roles,
+            "roster": roster,
+            "start": start,
+            "cutoff": start + hours * 3600,
+            "review": start + review * 3600,
+        }
         temp = state(root) / f".{run}.tmp"
         temp.unlink(missing_ok=True)
         with closing(sqlite3.connect(temp)) as db, db:
