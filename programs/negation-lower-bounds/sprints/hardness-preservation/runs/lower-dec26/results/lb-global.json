@@ -1,0 +1,41 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-global",
+  "question": "What constraint from one small shared circuit across all K3 restrictions can defeat separate local completions?",
+  "family": "GLOBAL",
+  "test": "Require one whole-cube rank or signal DAG before the queries. Test against the published EVEN exposure control and easy redesigns. Charge each actual gate once and identify a condition stronger than arbitrary completions on exposed inputs or its first failure. No frozen continuation. Structural size only. Protect through 13:52:17 UTC or decisive proof or counterexample. Checkpoint within 20 min.",
+  "verifies": null,
+  "summary": "Bound K3 size using one shared transcript comparison at the same NOT budget as the ROOT transfer",
+  "outcome": "candidate",
+  "links": [
+    "uses=sim-dec26/sim-root-restrictions",
+    "extends=neg-dec25/neg-host-overlap"
+  ],
+  "subjects": [
+    "transcript rank",
+    "negation complexity",
+    "HALF-CLIQUE"
+  ],
+  "significance": "A prescribed rank can cost a factor of order 2^p more jointly after EVEN exposures while the same history has a cheap redesign. For K3, assembly adds no further superpolynomial barrier once local widths fit. At the same ROOT cap under its premise, shared comparisons and repeated subcomputations give O((log n)^2(S+1))+n^(3/2+o(1)) gates. At 2^q >= eta n loglog n/log n a superpolynomial K3 lower bound implies one for its HALF-CLIQUE root at q-1 on matched lengths.",
+  "prior": "Nunley section 11 and Fathi v1 Lemmas 7-8, Theorem 9 and Proposition 11 supply fixed cuts and qualitative width addition. Kardeş v1 Lemma 5.1 supplies bands. The prior EVEN control supplies the exposure strategy and cleared-set count. The simulation supervisor and ROOT independently obtain the qualitative comparison and transfer scale. ROOT supplies the seed projection. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global/address.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global/Sweep.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global/sweep.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global/bands.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global/bands.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global/sum.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global/Sum.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global/join.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global/intervals.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global/Slack.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global/slack.py"
+  ],
+  "published": "2026-12-26T10:41:43Z",
+  "obligation": "global",
+  "premises": "Fixed K3, one exact nonuniform output, binary AND and OR, unary NOT including inputs, arbitrary sharing and redesign, every physical gate charged once. One positive comparison of the entire numerical NOT transcript serves every restriction. At q=O(log n), polynomial size is equivalent to widths u,v of one seed and the graph at a common polynomial price with tu+v <= 2^q-1. The sharper matched ROOT estimate assumes ordinary polynomial size at all large lengths.",
+  "gap": "No exclusion of all cheap ranks. Below spare width of order n loglog n/log n the cleared-set table bound loses polynomial control. A lower bound still needs to force overflow of the combined widths over every redesigned circuit, or separate the graph itself. No higher lower budget. Independent review remains open."
+}
