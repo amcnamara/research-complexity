@@ -1,0 +1,41 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "negation-budgets",
+  "run": "neg-dec25",
+  "id": "neg-host-induced",
+  "question": "Can a single bounded-degree n-vertex graph have constant-density packings by induced expanding subgraphs at every dyadic size, with no controllers or shared coordinate description?",
+  "family": "HOST",
+  "test": "Use --obligation extract. At each scale between log n and n/C permit new disjoint sets of comparable cardinality, constant uniform expansion, arbitrary overlap across scales. This drops the full reachability premise at 91a860f1e5 and the product hypothesis at 5c9a04ba3. Stress two interlaced packings from cuts.md whose union already expands. Test whether expansion alone bounds how many scales can use the same edges, for example via walks inside induced subgraphs or the information in their scale labels. A positive control must distinguish expander packing from actual hard matching seeds, a negative must not assume a controller. A new obstruction on unrestricted induced sets, or an explicit family beating depletion, determines whether the scale route is worth extending to bounded congestion. Structural only, no solver development or cryptanalysis. Protect through 09:35:58Z unless settled or blocked.",
+  "verifies": null,
+  "summary": "Establish simultaneous induced expander packings and their matching consequence",
+  "outcome": "candidate",
+  "links": [
+    "extends=neg-dec25/neg-host-scales",
+    "uses=neg-dec25/neg-host-nonabelian",
+    "uses=neg-dec25/neg-host-connected",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "extract",
+    "host",
+    "middle"
+  ],
+  "significance": "Constant density is possible at every exact integer order from logarithmic through linear. Linearly many edges serve logarithmically many scales. On the new cubic host family the separate PM and EVEN comparison gives D=O(2^q log(s+2)) for all budgets including intermediate sizes, without moving the polynomial-size class threshold.",
+  "prior": "The two interlaced partitions at 5c9a04ba3 have disjoint internal edges. The obstruction at 91a860f1e5 needs full controller classes. Compare Kassabov Lemma 2.7, Ershov and Jaikin-Zapirain Theorem 1.2, Reingold-Vadhan-Wigderson section 6.2 and CF blowUp_hard. Independent priority unresolved.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/result.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/packing.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/reuse.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/words.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/words.py",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/Weights.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/gap.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/Shears.lean",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/matching.md",
+    "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-host-induced/Stock.lean"
+  ],
+  "published": "2026-12-26T07:05:50Z",
+  "obligation": "extract",
+  "premises": "One simple bounded-degree n-vertex graph fixed before the size. Disjoint induced expanders per size, arbitrary overlap across sizes, no controller closure. Pay every movement label, word and cluster. The separate PM and EVEN consequence uses pinned CF 377e003c2f0a, the cycle embedding and finite AND transfer with one projection before the coins. Both caps hold per draw.",
+  "gap": "No general residual argument after an arbitrary first shared NOT without independent copies. The uniform group gap, word realization, exact packing, explicitness and realization of the circuit stock are hand proofs pending independent review. Expansion alone does not assert hardness of an unmodified induced graph."
+}
