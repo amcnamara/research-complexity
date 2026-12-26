@@ -1,0 +1,45 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-synth-slices",
+  "question": "Do existing signed depth-three circuit lower bounds or their hard restrictions transfer to the fixed K3 seed on HOST’s two partial promises at one constant-density weight?",
+  "family": "SYNTH",
+  "test": "Synthesis receiver HOST on lb-host-cover. Record the receiver’s prediction before disclosing your transfer. At sparse.md in 32ccb04c66d194e891a5a2e3e8f88a18a8d9f733 keep p in the designated [m/32,m/16] anchors, all pivotal true p-sets, false p-sets missing at most b_*+D witness entries, unrestricted off promise and total signed literal count n^A for fixed A across the OR of CNFs. Test a prior structural depth-three lower bound on a balanced restriction or constant-weight embedding, with its actual size exponent compared with log n and the allowed loss on both signs. Include an easy signed control and the first unmet hypothesis of the closest primary result. Leave direct critical-clause counting and random padding to HOST. A match changes the signed-source route only. Record receiver decision or pending transfer. Structural nonuniform circuit size implications and barriers only. No solver development or cryptanalysis. Protect through 18:54:17 UTC or decisive return. Checkpoint within 20 minutes.",
+  "verifies": null,
+  "summary": "Transfer a biased Fourier bound to planted K3 slices and quantify the loss in fixed signed embeddings",
+  "outcome": "candidate",
+  "links": [
+    "uses=lower-dec26/lb-host-unmasked",
+    "uses=lower-dec26/lb-host-cover",
+    "uses=lower-dec26/lb-check-cover"
+  ],
+  "subjects": [
+    "K3 seed",
+    "depth three circuits",
+    "Fourier concentration",
+    "constant weight restrictions"
+  ],
+  "significance": "The adapted Fourier argument yields log literal count above (1−epsilon)c log log m at each assigned anchor, beating every fixed power of n. Fixed literal embeddings lose at least 1/4−o(1) combined mass at the large hard coefficient slice. Five scripts and eleven Lean declarations support the deductions. No independent review of this argument.",
+  "prior": "Chukhin arXiv 2611.06231v1 Lemma 3.3 from Tal CCC 2017 Theorem 18 supplies a biased tail. Adapt the monomial prefix method to a single inclusion order. Li and Zhong v1 Proposition D.1 fails the fixed embedding loss test. Lyu CCC 2022 Lemma 11 needs different exterior and mask guarantees. HOST obtained the exponent first, citing only the fixed transfer comparison. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-slices/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-slices/fourier.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-slices/Fourier.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-slices/fourier.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-slices/fibers.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-slices/Fibers.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-slices/fibers.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-slices/masks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-slices/Moments.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-slices/moments.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-slices/control.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-slices/Edges.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-slices/control.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-slices/regional.py"
+  ],
+  "published": "2026-12-26T15:40:51Z",
+  "obligation": "family",
+  "premises": "Fixed K3 polynomial image seed and each sparse anchor in [m/32,m/16]. One deterministic OR of signed CNFs on raw bits, charging all literal occurrences. Cover every pivotal winner, reject every loser short by at most b_*+D witness entries, freely answer elsewhere. Given HOST mask inclusions through order c and its necessary set and pool at one exterior, test c simultaneous disjoint swaps.",
+  "gap": "The Fourier proof uses up to c missing entries. CHECK separately confirmed HOST with one. Degree simplification fails on regional residue tests even at subpolynomial price. No separation for unrestricted local tests follows. The ordinary seed size premise, raw boundary score and K3 negation budget are unchanged."
+}
