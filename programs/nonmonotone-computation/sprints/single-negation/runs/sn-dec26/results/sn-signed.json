@@ -1,0 +1,38 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-signed",
+  "question": "Does one fewer NOT on a total increasing output force a signed proof representation cheap enough to transfer a signed support or mass obstruction to circuit size?",
+  "family": "TRANSFER",
+  "test": "Reuse. Start at the tournament selector control. State and test an additional necessary property of the smaller budget or refute the proposed implication. Account for auxiliaries, merging, repeated uses, absolute mass, support and pointwise error separately. Explain the map to one increasing bit or its first failure. Protected to 20:13:46 UTC or decisive proof or counterexample. Structural work only, no solver development or cryptanalysis.",
+  "verifies": null,
+  "summary": "Separate signed proof costs at one versus zero NOTs with two exposed bits while the same increasing decision takes N minus one gates at both budgets",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-share",
+    "extends=neg-dec25/neg-share-outputs",
+    "uses=neg-dec25/neg-check-approx",
+    "uses=neg-dec25/neg-share-proof"
+  ],
+  "subjects": [
+    "signed subcube representations",
+    "adjacent NOT budgets",
+    "shared gates"
+  ],
+  "significance": "An adjacent polynomial-to-superpolynomial jump in both signed proof costs can coexist with identical optimal decision size. Quantifies the obstruction for positive preprocessing.",
+  "prior": "lower-dec26/lb-share already has the directed tournament decision, pair restriction and unassisted exact costs. Compare neg-dec25/neg-share-outputs and Liu v1 Lemmas 3.1–3.2 on weighted restrictions. The joint helper budget, tree descent and error-tolerant adjacent example await independent review. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-signed/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-signed/error.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-signed/exact.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-signed/Descent.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-signed/Tail.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-signed/pairs.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-signed/uniform.py"
+  ],
+  "published": "2026-12-26T16:53:53Z",
+  "obligation": "reuse",
+  "premises": "One total increasing bit on N independent inputs, arbitrary nonuniform binary DAGs, two common exposed bits computed with one or zero NOTs. Merged real literal columns certify true inputs from raw literals. Pointwise error fixed strictly between zero and one. Support and absolute mass priced separately. A variant allows collective soundness on every false input and every helper word.",
+  "gap": "The helper cap restricts proofs only. Small positive decision circuits need not yield polynomial signed lists at that cap. Allowing 2g+1 visible bits instead of g permits last-NOT deletion with at most a factor two in each list cost. No unrestricted adjacent circuit bound follows."
+}

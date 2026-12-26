@@ -2,6 +2,8 @@
 
 **TRANSFER · [reuse](../../../../../../OBLIGATIONS.md) · candidate counterexample.** A small circuit after deleting the last NOT does **not** force a cheap signed list of raw certificates. This already fails for a total increasing bit computed by a read-once positive formula. There is a quantitative substitute. If a signed list is cheap, sufficiently many intermediate values must be visible to it, or their joint value must change sufficiently often on a chain. These restrictions concern the translation. The underlying decision bit stays easy.
 
+**Attribution.** [The earlier single-output projection](https://github.com/amcnamara/research-complexity/blob/7b27e624edb64455af28eb99bcdfb189abcd9ac7/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share/projection.md#the-tournament-control-and-its-limitation) already gives the independent-arc bit, the three-bank restriction and the two exact costs without helpers. I found this overlap after deriving the test. The quantitative question here concerns a bounded number of common visible bits with a joint NOT cap and no restriction on the number of gates behind them. See [constant error](error.md) and [the scope of the counterexample](checks.md).
+
 ## Model
 
 Let $f$ be a total increasing bit on independent raw inputs $x$. A circuit may expose $g$ auxiliary bits $`h(x)`$ to the list. Charge all physical binary AND, binary OR and unary NOT gates once, including those computing helpers, input complements and any output. Inputs, constants, wires, fan-out and depth are free. Allow unrelated nonuniform redesigns. The helpers together use at most $r$ NOTs. They can be any such computation, including wires already in the decision circuit. For the sprint take $`r=q-1`$.
@@ -14,7 +16,7 @@ F_y(x)=\sum_i c_i W_i(x) A_i(y),\qquad
 T=\#\{i:c_i\ne0\},\quad M=\sum_i |c_i|.
 ```
 
-Use arbitrary real coefficients. Remove repetitions within a column, discard contradictions, merge equal columns on the independent coordinates $`x,y`$ across all labels and remove zero coefficients. Charge $T$ and $M$ separately after merging. If graph-equal columns are merged first, keep **any** one legal representative for each resulting coefficient. This gives the same starting case. Subsequent restrictions can only reduce either cost. No table of unmerged occurrences is being lower bounded. Every slice vanishes on every false input, even at an inconsistent helper word. Values at inconsistent words on true inputs can be unbounded. No success probability or mean error is used.
+Use arbitrary real coefficients. Remove repetitions within a column, discard contradictions, merge equal columns on the independent coordinates $`x,y`$ across all labels and remove zero coefficients. Charge $T$ and $M$ separately after merging. If graph-equal columns are merged first, keep **any** one legal representative for each resulting coefficient. This gives the same starting case. Subsequent restrictions can only reduce either cost. No table of unmerged occurrences is used to measure cost. Every slice vanishes on every false input, even at an inconsistent helper word. Values at inconsistent words on true inputs can be unbounded. No success probability or mean error is used.
 
 ## From tournament selection to one increasing bit
 
@@ -31,7 +33,7 @@ Set opposite arcs to complementary values just for a lower-bound test. This give
 Here is a stronger full-cube test which also handles limited helpers. Set $`m_0=\lfloor n/3\rfloor`$. On disjoint banks of that size leave the arcs $`A_i\to B_j`$ and $`B_j\to C_i`$ free, set $`C_i\to A_i`$ to one, and all other arcs to zero. No star can hold. Every possible triangle uses exactly the displayed three arcs for some pair of indices. Up to renaming this is
 
 ```math
-B_d(u,w)=\bigvee_{j=1}^d(u_j\land w_j),\qquad d=m_0^2=\Theta(N).
+B_d(u,v)=\bigvee_{j=1}^d(u_j\land v_j),\qquad d=m_0^2=\Theta(N).
 ```
 
 This restriction uses constants only, so it preserves the helper budget (the tournament substitution need not). Every surviving $W$ must force a full pair. The bit $`B_d`$ by itself costs $`2d-1`$ binary gates with no NOT, which is optimal since every input matters and a connected output cone with $`2d`$ inputs needs at least $`2d-1`$ binary merges. Each pair alone is a private true input, so $`T\ge d`$ and $`M\ge(1-\epsilon)d`$ even with free helpers. The same private-input argument applies to the $s$ minimal witnesses of $`U_n`$.
