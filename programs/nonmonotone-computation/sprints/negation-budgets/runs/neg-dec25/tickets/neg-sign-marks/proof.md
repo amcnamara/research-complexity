@@ -130,9 +130,9 @@ K=\sum_g|\{X\cap S_g:X\in\mathcal F_g\}|,\qquad
 
 Each class has at most $`2^{k-d_*}`$ words. Always choosing a smallest eligible product attains equality on the whole cube. On any subset of mass $`\eta`$ the same argument gives $`K\ge\eta 2^{d_*}`$ for uniform words and $`K\ge\eta(4/3)^{d_*}`$ for $`\mu`$, where each independent switch has probability one quarter. Adaptive selection is allowed even after inspecting all words together.
 
-For $`k\ge4`$ split **each** root into two subproducts of at most $`\lceil k/2\rceil\lt b`$ factors. Now only $A$ and $B$ qualify. Each label induces a clique on its assigned words. The sum is exactly the number of retained words for **any** assignment, and at least one original gate carries half of them. All signed row sets across these cuts are disjoint. This is the announced example.
+For $`k\ge4`$ split **each** root into two subproducts of at most $`\lceil k/2\rceil\lt b`$ factors. Now only $A$ and $B$ qualify. Each label induces a clique on its assigned words. The sum is exactly the number of retained words for **any** assignment, and at least one original gate carries half of them. All signed row sets across these cuts are disjoint. This is the announced example. The [address count](addresses.md) proves a linear average cost even when only distinct tests witnessing blocked directions are charged.
 
-By contrast, take the monotone implementation of $P$ alone, with one product node covering $`\lceil k/2\rceil`$ whole cycles. That node is balanced in core rows. Marking it everywhere has no repeats and $`K=1`$. Such regrouping crosses the two original factors and requires a different circuit.
+To see the effect of a circuit change, take the monotone implementation of $P$ alone, with one product node covering $`\lceil k/2\rceil`$ whole cycles. That node is balanced in core rows. Marking it everywhere has no repeats and $`K=1`$. Such regrouping crosses the two original factors and requires a different circuit.
 
 ## Evidence and limitations
 
