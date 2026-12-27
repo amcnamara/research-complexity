@@ -1,0 +1,38 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-common-box",
+  "question": "For a nonconstant total increasing bit $h$ on $m$ raw inputs let $M=S_0(h),s=S_1(h)$ at exact nonuniform binary AND and OR cost with each NOT paid once and free constants, inputs, depth, wires and fan-out. Take $1\\le t\\le m$ prescribed lists of positive tests with nonnegative weights. On minimal winners $y$ and maximal losers $z$ each list $i$ satisfies $g_i=\\sum_j w_{ij}(P_{ij}(y)-P_{ij}(z))\\ge1$ everywhere. Write $T_i=\\sum_j w_{ij}(s+1+S_0(P_{ij}))$ and $B_i=\\sum_j w_{ij}(1-P_{ij}(y))P_{ij}(z)$. For $b\\ge1$ let $R$ be the largest minimum positive separator size of any product of winners and losers on which every $B_i>b g_i$ throughout, zero for no product. Does $M\\le\\mathrm{poly}(m)((1+b)\\sum_i T_i+R)$ hold with a fixed polynomial?",
+  "family": "RANDOM",
+  "test": "Saving. Replace the iterated cost in sn-reverse-box (15) at 7c6110c78ed9f30bf3b3d58cc8c5a6253526890b by polynomial loss. Try a simultaneous decoder or an obstruction to all choices of decoder. A sum of test lists may hide a small reverse ratio in one list. Test this control and separate promised products from a full-cube counterexample. No adaptive choice of lists. Keep one exact output and charge shared gates once. Bounded structural probe through decisive handback or cutoff. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "For $t$ prescribed unit-gap lists, $S_0(h)\\le O((m+1)^{26}t^6)((1+b)\\sum_i T_i+R)$ with $R$ charging a single product highly reversed for every list.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-reverse-box",
+    "uses=sn-dec26/sn-slack",
+    "uses=sn-dec26/sn-margin-prior",
+    "uses=sn-dec26/sn-check-three"
+  ],
+  "subjects": [
+    "Randomized NOT budgets"
+  ],
+  "significance": "For polynomially many prescribed laws and polynomial $b$, superpolynomial $S_0(h)/\\sum_i T_i$ forces one product of extremal inputs with all strict reverse inequalities and positive price $\\Omega(S_0(h)/((m+1)^{26}t^6))$ on its own inputs.",
+  "prior": "The iteration at 7c6110c had exponential dependence on $t$. Use the Lipton and Young anti-checker argument, Theorem 6, with binary gate prices. A shared positive comparison at two sampling scales and separate grouping by the opposite color reduce the residual products to two lists. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-common-box/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-common-box/proof.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-common-box/neighbors.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-common-box/examples.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-common-box/distribution.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-common-box/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-common-box/Walk.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-common-box/Groups.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-common-box/controls.py"
+  ],
+  "published": "2026-12-27T00:43:46Z",
+  "obligation": "saving",
+  "premises": "Nonconstant total increasing $h$ on $m$ inputs, exact nonuniform binary AND and OR with free fan-out, inputs and constants, each NOT paid once. Prescribe $t$ nonnegative positive-test lists, charging $S_1(h)+1+S_0(P)$ per unit, each with gap $g_i\\ge1$ on all extremal pairs. For $b\\ge1$, $R$ is the maximum minimum positive separator price on products with $B_i\\gt b g_i$ on every pair for every list, zero if absent. All new raw circuits allowed.",
+  "gap": "The joint product can depend on the lists. The proof still needs the one-list estimate at 7c6110c. It gives no length-polynomial linear bound on $R$ in total test price. Pooling fails even on a total bit. The count-only obstruction concerns restricted observations. The unrestricted penalty comparison and one-NOT deletion remain open."
+}
