@@ -1,0 +1,34 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-oracle-load",
+  "question": "Locality. Take $N=2^n$, $s=n^2$, $H=s\\log_2s$ and integral $B=\\Theta(n^4\\log_2 n)$. Let $Y$ be the address truth tables of cost at most $s$ using binary AND and OR, unary NOT and constants at unit cost with inputs, fanout and output designation free. Fix constant $u\\ge1$ and $0<\\epsilon<1/2$. Is there one law on $X\\in Y$, chosen before all tests, such that for every fixed list of at most $B$ functions $f_j$ into $[-1,1]$ of at most $u$ raw positions each, on pairwise disjoint position sets and with uniform mean zero, $\\Pr[|\\sum_j f_j(X)|>\\epsilon B]\\le 2^{-\\Omega(H)}$? If yes test also the case of shared extra positions within the same arity bound, with disjoint private sets used nowhere else and mean zero under fair private bits at each fixing of the shared bits. A negative or limited result should quantify the obstruction to the exponent on the actual positive set or identify the first failed transfer for a substantially stronger law. A gain beyond $\\Omega(n\\log n)$ in the exponent would change the arbitrary-address control lower bound. Structural counting only. No cryptanalysis or solver development. Bounded probe through 13:24:44 UTC or earlier settlement.",
+  "family": "ORACLE",
+  "test": "My extension to the hour-nine report selects a whole word with arbitrary addresses from its name. Signed local errors are centered on the low-multiplicity positions. I am proving the $\\Omega(n\\log n)$ exponent via $O(n)$ independent $O(n)$-gate lookups after one common address lift with distinct unordered pair sums, controlling the parity of $O(n)$ distinct positions and then a high moment. Do not duplicate that proof. Seek a genuine higher exponent or a sharp limitation. Compare your mag-oracle-isolation cycles.md and the independent lookup in mag-check-counts. One largest atom limits the exponent to $O(H)$. Check whether many positive samples can agree on a large structured set. Report costs for every realization. The receiving application is mine. Follow the checkout math convention.",
+  "verifies": null,
+  "summary": "One law on square positives gives optimal-order $2^{-\\Omega(H)}$ tails for every fixed sum of bounded local tests centered on their private bits, even with shared positions.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-oracle-isolation"
+  ],
+  "subjects": [
+    "locality"
+  ],
+  "significance": "The order $H$ is optimal by the largest atom, even for prescribed addresses. The law also handles the structured pairs that obstruct the earlier lookup. The supervisor uses (6) at 1cc852124 for arbitrary addresses. An extension gives bias at most $2^{-H/2048}$ for every nonempty parity through $n^{9/4}$ positions.",
+  "prior": "The earlier hashed polynomial and independent CHECK lookup at ccec1445f and cbe5dad14 controlled $O(n/\\log n)$ positions at bias $2^{-40n}$. The supervisor lift at 0fd5d85db attained exponent $\\Omega(n\\log n)$. Here shifted powers and shared lists give the full order. See Lampert Theorem 1.2 and Lemmas 2.1–2.3, Alon, Goldreich, Håstad and Peralta Construction 3, and Cantor and Kaltofen p. 700. Priority is unresolved.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-load/result.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-load/powers.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-load/load.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-load/elementary.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-load/range.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-load/Powers.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-load/Private.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-load/checks.py"
+  ],
+  "published": "2026-12-27T13:13:06Z",
+  "obligation": "locality",
+  "premises": "Set $N=2^n$, $s=n^2$, $H=s\\log_2s$, $B=\\Theta(n^4\\log_2 n)$. One law depends on $n$ alone. Each realization costs at most $6\\lfloor n^2/12\\rfloor+o(n^2)$ binary AND, OR, unary NOT and constant gates with free inputs, fanout and output. Fix $u\\ge1$, $0\\lt\\epsilon\\lt1/2$. At most $B$ functions into $[-1,1]$ each see at most $u$ positions. Each averages to zero on fair private bits used nowhere else at every fixing of the other positions. The absolute sum exceeds $\\epsilon B$ with probability at most $2^{-H/2048}$ eventually.",
+  "gap": "The list is fixed before sampling. The estimate is unconditional over the draw. A repeated common sign defeats unconditional centering alone. Lean covers the nonvanishing of the trilinear form under linear constraints and the private support lemma. The bias, cost and moment estimates remain hand proofs. The implication for unrestricted decision circuits is open."
+}

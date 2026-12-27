@@ -1,6 +1,7 @@
-"""Small structural checks for powers.md, elementary.md and load.md."""
+"""Small structural checks for powers.md, elementary.md, load.md and range.md."""
 
 from collections import Counter
+from fractions import Fraction
 from itertools import combinations, product
 
 
@@ -240,6 +241,47 @@ def private():
     print("shared tuples", checked, "nonzero Walsh terms", nonzero)
 
 
+def short_parities():
+    field = Field(0b1011)
+    # Linear image of six independent field coefficients, one fixed
+    # nonzero binary projection after evaluation at each address.
+    rows = [sum(parity(field.mul(a, field.power(x, i)) & 1) << x for x in field.points)
+            for i in range(6) for a in (1, 2, 4)]
+    tables = space(independent(rows))
+    for support in range(1, 256):
+        if support.bit_count() <= 6:
+            assert sum(1 - 2 * parity(x & support) for x in tables) == 0
+    print("short parity corrector", len(tables), "tables on eight positions")
+
+
+def reweight():
+    # Law uniform on nonzero even words of length eight. Its nonempty
+    # parity means through size seven are -1/127. Correct up to order two.
+    support = [x for x in range(1, 256) if not parity(x)]
+    sets = [s for s in range(256) if s.bit_count() <= 2]
+    size = len(sets)
+    rho = Fraction(size, 127)
+    assert rho < Fraction(1, 2)
+
+    def sign(x, s):
+        return 1 - 2 * parity(x & s)
+
+    moments = [Fraction(sum(sign(x, s) for x in support), 127) for s in range(256)]
+    assert all(moments[s] == Fraction(-1, 127) for s in range(1, 255))
+    # For this example G = (128 I - J)/127 with J all ones.
+    coeff = {s: Fraction(127, 128) * (int(s == 0) + Fraction(1, 128 - size))
+             for s in sets}
+    for s in sets:
+        assert sum(moments[s ^ t] * coeff[t] for t in sets) == int(s == 0)
+    weights = {x: sum(coeff[s] * sign(x, s) for s in sets) for x in support}
+    assert min(weights.values()) > 0
+    assert max(abs(w - 1) for w in weights.values()) <= rho / (1 - rho)
+    for s in sets:
+        assert sum(sign(x, s) * w for x, w in weights.items()) == 127 * int(s == 0)
+    print("exact reweighting", len(support), "atoms", size, "constraints",
+          "relative weights", min(weights.values()), max(weights.values()))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("enable assertions")
@@ -248,3 +290,5 @@ if __name__ == "__main__":
     rank_drop()
     reciprocal()
     private()
+    short_parities()
+    reweight()
