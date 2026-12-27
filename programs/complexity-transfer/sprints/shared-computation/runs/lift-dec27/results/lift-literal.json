@@ -1,0 +1,35 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-literal",
+  "question": "Fix $M\\ge3$. For full Index Tseitin on simple cubic three-edge-connected expander sources with $n$ edges, compare full two-address search on simple cubic hosts with $N$ edges and girth $g$, and public odd charges on both sides. Allow Alice global selectors and Bob two literals or constants per edge, with a fixed decoder of every defective host vertex, always sound. Must $N=\\Omega(ng)$? Seek the sharp size loss in this model, including a smaller construction if it fails. Distinguish total dependence, size and the source exponent available for transfer. Structural only. No cryptanalysis or solver development.",
+  "family": "WIDTH",
+  "test": "The two lift-girth bypasses use more general Bob slots. Test a different resource. For each source edge $e$ let $B_e$ be all host edges with either slot reading that edge. Total at most $2N$. For a simple source path $P$ with forest union of these sets, each row should give an oriented host path lifting $P$ through active stars and degree-two continuations. Off-address cells form even subgraphs and vanish. Conjecture each fixed oriented host path supports at most two letters at each path position even with variable segmentation. Three different letters need disjoint intervals, as an overlap consumes both slots and forces the third. In the middle interval the other two readings precede and follow, demanding three slots. Thus a forest under $g$ edges cannot encode all paths of length $C_M\\log g$. Test an $\\Omega(ng/\\log g)$ floor by packing or averaging, then try removing that loss via branching or prove it real. Compare to b7347e987 and credit the path test as supervisor prediction. Protect three hours unless settled or invalidated sooner.",
+  "verifies": null,
+  "summary": "For $M\\ge3$ and cubic expander sources, two literals or constants per host edge force $N=\\Omega(ng)$ even with global selectors, with a matching construction for fixed $M$ when $2^g=O(ng)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-girth",
+    "uses=lift-dec27/lift-regular",
+    "uses=lift-dec27/lift-width",
+    "uses=lift-dec27/lift-synth"
+  ],
+  "subjects": [
+    "lifting",
+    "proof-complexity",
+    "graph-theory"
+  ],
+  "significance": "Any connected cubic source with such a map has cutwidth $O(N/g)$ and source DAG size at most $\\exp(O_M(N/g))$. At logarithmic girth this caps the exponent imported by literal preimages at order $N/\\log N$, matching the conditional transfer for sufficiently large fixed $M$.",
+  "prior": "The supervisor predicted the path test. The cycle arguments at b7347e987 and 412e90d8 respectively charge selector dependence and a particular router. Static light labels and recursive endpoint counts give the physical size bound. The converse uses the tuple router at 76e034c4 and an Erdős–Sachs switching argument. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-literal/proof.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-literal/sharp.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-literal/Traces.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-literal/checks.py"
+  ],
+  "published": "2026-12-27T07:13:44Z",
+  "obligation": "gadget",
+  "premises": "Connected simple cubic source with $n$ edges, simple cubic host with $N$ edges and girth $g$, public odd charges, full independent Index inputs and a fixed decoder sound at every defective vertex. For the size lower bound assume uniform positive source edge expansion. Cost counts physical edges once and all nodes of rooted binary rectangle covers including sinks. The source exponent upper bound needs only connectivity.",
+  "gap": "The graph and protocol arguments await independent review. Lean checks the path test, interval offsets and conditional induction. Exponential attainment uses external polynomial calculus and lifting statements at $M\\ge 2^{32784}$ without a local rebuild. Richer Bob slots and direct host lower bounds remain open here. The construction costs $O_M(ng+2^g)$ and can leave a gap at larger girths."
+}
