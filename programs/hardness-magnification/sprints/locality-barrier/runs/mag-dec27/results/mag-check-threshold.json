@@ -1,0 +1,53 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-threshold",
+  "question": "Independently decide two statements under locality. Use $N=2^n$, $s=n^2$, $H=s\\log_2 s$, integral $B=\\Theta(n^4\\log_2 n)$ and $L=N/B$. Let $Y$ be the truth tables computed on their address by at most $s$ binary AND, binary OR, unary NOT and constant gates at unit cost, with inputs, fanout and output choice free. Two fixed partitions of the $N$ raw positions each have at most $CL$ parts of size at most $B$, with fixed $C$. Overlaps between partitions are arbitrary. The answer map $A$ is simultaneous, without preprocessing. Each right part reports an arbitrary fixed function of its bits taking at most four values. Each left part reports the entire vector of up to $H^\\alpha$ arbitrary fixed real linear threshold tests of its bits with signed weights, for fixed $0\\le\\alpha<1/3$. In case one also report one fixed weighted sum of its bits in a finite abelian group, possibly different by part, of uniformly bounded order. In case two omit all these group sums. Define $I_A(x)$ as the least total degree over $\\mathbb F_2$ of a polynomial isolating $x$ on the full fiber of $A(x)$, one at $x$ and zero on the rest of that fiber, unrestricted elsewhere. Is $\\max_{x\\in Y}I_A(x)=\\Omega(L\\log_2 H)$ in case one? In case two is it $\\Omega(LH^\\gamma)$ for each fixed $0<\\gamma<(1-3\\alpha)/2$? Require uniform asymptotic bounds over all the observations described, including thresholds of arbitrary precision. Structural only, no cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and a distinct independent adverse test before disclosure. State verdicts separately and scope formal checks. Bounded review to 13:24:44 UTC or earlier settlement.",
+  "verifies": "mag-oracle-isolation",
+  "summary": "With four-valued right reports and at most $H^\\alpha$ signed thresholds per left part for fixed $0\\le\\alpha<1/3$, $\\max_{x\\in Y} I_A(x)$ is $\\Omega(L\\log_2 H)$ with one bounded abelian sum per left part and $\\Omega(LH^\\gamma)$ without sums for fixed $0<\\gamma<(1-3\\alpha)/2$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Threshold restrictions"
+  ],
+  "significance": "Estimating each right fiber before charging unstable left parts preserves a single positive despite repeated lookup bits and arbitrary intersections.",
+  "prior": "Chen, Tal and Wang, ECCC TR26-039, Appendix A.3, Lemma A.3.1 implies the local estimate by mixing over the number of free bits. Erdős, On a Lemma of Littlewood and Offord, Theorem 1 supplies the antichain estimate for the pinned proof. Both leave the common paid input and full fiber degree argument. Prior exposure to the residue and count reviews is recorded. Priority is open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-threshold/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-threshold/Restriction.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-threshold/probe.py"
+  ],
+  "published": "2026-12-27T12:59:59Z",
+  "obligation": "locality",
+  "premises": "Use $N=2^n$, $s=n^2$, $H=s\\log_2 s$, integral $B=\\Theta(n^4\\log_2 n)$ and $L=N/B$. Each fixed partition has at most $CL$ parts of size at most $B$. All reports are simultaneous on raw bits. Allow arbitrary overlap, arbitrary four-valued right functions, arbitrary precision signed thresholds for fixed $0\\le\\alpha<1/3$ and in (22) one weighted finite abelian sum of uniformly bounded order per left part. For each assertion one common positive costs $o(s)$ binary AND, binary OR, unary NOT and constant gates with free inputs, fanout and output choice. Isolation over $\\mathbb F_2$ is exact on the full fiber.",
+  "gap": "Only (22) and (23) at the pin are confirmed. Neither the endpoint in (23) nor unrestricted left reports, preprocessing, decision or ordinary gate lower bounds follow here. Lean verifies the monotone restriction estimate and a product lemma given local dual weights. The asymptotic and circuit arguments are by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T12:43:29Z",
+      "test": "Try to defeat a simultaneous restriction by putting a threshold exactly through the middle layer and a second one just beyond it, or using signed, widely separated weights with a heavy head. Small individual influences need not protect a whole cube. Test whether discarding a deterministic heavy set and sampling remaining positions before seeing their values leaves enough left parts robust against all changes. Stress a right coloring whose rare restrictions isolate the base, including shared lookup labels across parts. Check the order of fixing the masks, cheap word and surviving coordinates. Separately test the degree on products of four-color fibers without sums and the cost of odd and even group constraints on disjoint changes. Track exponents to the open endpoints and check tiny examples by binary monomial ranks.",
+      "exposure": "I previously checked other claims in this run, including simultaneous four and five readers, point isolation for residues and bounded group sums, and most recently exact counts on both sides. I know the cheap affine mask and lookup method, disjoint monochromatic directions through most words, the finite character transform for bounded abelian sums, and the oriented-cycle argument for exact counts. This is substantial related exposure. I have not read a proof of the present signed-threshold estimates."
+    },
+    "pin": {
+      "at": "2026-12-27T12:51:23Z",
+      "revision": "26e5926e3b3addb77cca363bea65421b28da43c1",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/Product.lean": "b72e9cca020c4bcf3b0f9177254bd5be2f6aafd8bf217d3b1fab55b087e5312b",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/Switches.lean": "2b75d35c6a090c1e90032009bfe5dad524f5e278a60ff414b28577baee7094df",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/checks.py": "8bfa9be7c2e39f035d1aab85b8f8548924593043fc86a1ff99adb4dc7494b47a",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/concentration.md": "7a66ec772992f956761a5e66aad8e55525f9918d99e84c4b7de0366cd6846ef9",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/cycles.md": "fc913d7a08edc9e672bfcfdea3e8d57c5ce207e39cbd27dfab25e74058ac8f60",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/entropy.md": "0a9821f207673d61e7c51b75d35a8b530dc756ddf6935362f72d00548faf9d83",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/faces.md": "6920feb46312b13ba8e17ecd170b138dd783522367ade26902298b93a8157067",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/hybrid.md": "da731230738076181ec0cb9ce7826b4ee2af68826380370917062fa054dba9eb",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/interpolation.md": "38d911bf537f28f6601138970ebc460b9b1a903982d26ba3f1af3575ff8d4077",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/residues.md": "235fe630a49b05f49643790a3f9d7e2479e09de27b34f14436f01d2bcd9688f2",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/result.md": "da3222706e4389429ed2109a7a4271ca65f78b3bdba818a27e25cd7ad74c5caf",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/thresholds.md": "ab7a503eb3e7822164e8f517379d5142d12be13d027fa7af38de3c6095cfb43d",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/results/mag-oracle-isolation.json": "45c24363b404c043c87c93d05397ab4eddb5314d1f9f4aefd1c54ae23a3b061d"
+      }
+    }
+  }
+}
