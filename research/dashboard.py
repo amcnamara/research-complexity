@@ -142,7 +142,7 @@ def collect(root, live=None):
                         t["displayQuestion"] = assignment_text(t["question"], formulas)
                 runs.append(snapshot)
     programs.sort(key=lambda program: program.get("order", 100))
-    return {"programs": programs, "runs": runs}
+    return {"programs": programs, "runs": runs, "externalCommits": display.get("externalCommits", {})}
 
 
 def earlier_work(root, runs):

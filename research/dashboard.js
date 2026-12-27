@@ -38,6 +38,32 @@ function earlierUI(id,part){
 const workHref=t=>'#work/'+t.key;
 const statusOf=t=>outcomeNames[t.warning||t.outcome||t.state]||t.outcome||t.state;
 const labelOf=t=>t.label||t.summary||t.description;
+// Only link plain prose. Preserve URLs, filenames, math and numeric constants.
+function prose(value,href){
+ const text=String(value??'');
+ const part=s=>href&&s?link(s,href):esc(s);
+ const tokens=/https?:\/\/\S+|\$\$[\s\S]*?\$\$|\$[^$]*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|(?<![\w/])([a-f0-9]{40}|[a-f0-9]{7,12})(?![\w/]|\.\w)/gi;
+ let html='',start=0;
+ for(const match of text.matchAll(tokens)){
+  const id=match[1]?.toLowerCase();
+  if(!id||!/[0-9]/.test(id)||!/[a-f]/.test(id))continue;
+  const external=Object.keys(library.externalCommits).find(full=>full.startsWith(id));
+  const revision=external||id;
+  const url=external?'https://github.com/'+library.externalCommits[external]+'/commit/'+external:gitUrl(id);
+  html+=part(text.slice(start,match.index))+'<a class="commit-id" href="'+esc(url)+
+   '" title="'+revision+'" aria-label="GitHub commit '+revision+'">'+id.slice(0,10)+'</a>';
+  start=match.index+match[0].length;
+ }
+ return html+part(text.slice(start));
+}
+// Commit links must be siblings of the card's main link, never nested anchors.
+function card(css,key,href,label,heading,body){
+ const attrs=' class="'+esc(css)+'"'+(key?' data-node="'+esc(key)+'"':'');
+ const target=' href="'+esc(href)+'"';
+ if(!body.includes('class="commit-id"'))return '<a'+attrs+target+'>'+heading+body+'</a>';
+ return '<div'+attrs+'><a class="card-target"'+target+' aria-label="'+esc(label)+'">'+
+  heading+'</a>'+body+'</div>';
+}
 const scopeOf=r=>r.run||r.program+'/'+r.sprint;
 const workRows=library.runs.flatMap(r=>r.tickets.map(t=>{
  workByKey.set(t.key,t);
@@ -54,7 +80,7 @@ function workNode(t,side='right'){
 }
 function graphNode(e){
  if(!e.href)return programRecord(e);
- return '<a class="map-node '+e.status+'" data-node="'+esc(e.id)+'" href="'+esc(e.href)+'"><small>'+esc(e.label)+'</small>'+esc(e.title)+'</a>';
+ return card('map-node '+e.status,e.id,e.href,e.title,'<small>'+esc(e.label)+'</small>',prose(e.title));
 }
 function runGroups(run){
  const groups=new Map();
@@ -121,13 +147,13 @@ function programPaths(program,id){
   const href=fileUrl(c.evidence)+(c.section?'/'+encodeURIComponent(c.section):'');
   const current=p.id===program&&c.id===id;
   return '<article'+(current?' class="focused"':'')+'><div><div class="proof-standing">'+esc(c.status)+'</div>'+
-   '<h3>'+link(c.question,claimHref(p.id,c.id))+'</h3>'+
+   '<h3>'+prose(c.question,claimHref(p.id,c.id))+'</h3>'+
    '<small>'+esc(c.id)+(inputs.length?' · Proposed inputs '+inputs.join(', '):' · Starting test')+'</small></div>'+
-   '<div><p>'+esc(c.scope)+'</p><p><strong>Remaining test</strong> · '+esc(c.gap)+'</p>'+
+   '<div><p>'+prose(c.scope)+'</p><p><strong>Remaining test</strong> · '+prose(c.gap)+'</p>'+
    '<p>'+link(c.label,href)+'</p>'+
    (related.length?'<details><summary>Investigations and findings ('+related.length+')</summary>'+
      [...related].reverse().map(t=>'<p>'+esc((t.scope.run||'Planned')+' · '+t.family+' · '+statusOf(t))+
-      ' · '+link(labelOf(t),workHref(t))+(t.gap?'<br>Remaining test · '+esc(t.gap):'')+'</p>').join('')+'</details>':'')+
+      ' · '+prose(labelOf(t),workHref(t))+(t.gap?'<br>Remaining test · '+prose(t.gap):'')+'</p>').join('')+'</details>':'')+
    '</div></article>';
  }
  const intro='<div class="proof-register"><div class="program-intro"><h1>Proof paths</h1>'+programPicker(selected)+'</div>'+
@@ -150,7 +176,7 @@ function reviewDetail(t){
  if(!review)return warning;
  const freeze=review.freeze;
  return '<h2>Independent review</h2>'+warning+
-  '<p>First test · '+esc(freeze.test)+' · '+esc(freeze.at)+'</p><p>Prior exposure · '+esc(freeze.exposure)+'</p>'+
+  '<p>First test · '+prose(freeze.test)+' · '+esc(freeze.at)+'</p><p>Prior exposure · '+prose(freeze.exposure)+'</p>'+
   (pin?'<p>Reviewed at '+link(pin.revision.slice(0,12),gitUrl(pin.revision))+'</p><ul>'+
     Object.keys(pin.files).map(path=>'<li>'+link(path,gitUrl(pin.revision,path))+'</li>').join('')+'</ul>':'');
 }
@@ -177,9 +203,11 @@ function wirePicker(){
 function researchTree(){
  function branch(b){
   const recent=b.rows.filter(e=>e.title!==b.description||!b.sources.length).slice(-3);
-  return '<section class="map-group"><a class="map-heading" href="'+esc(b.href)+'"><h3>'+esc(b.title)+
-   (b.run?' <small class="staffed">'+esc(b.role)+(b.active?' · In progress':'')+'</small>':'')+'</h3><span aria-hidden="true" class="map-arrow">→</span>'+
-   '<p class="map-objective">'+esc(b.description)+'</p></a><ul class="map-nodes">'+
+  const heading='<h3>'+esc(b.title)+
+   (b.run?' <small class="staffed">'+esc(b.role)+(b.active?' · In progress':'')+'</small>':'')+'</h3>';
+  return '<section class="map-group">'+card('map-heading',null,b.href,b.title,heading,
+   '<span aria-hidden="true" class="map-arrow">→</span><p class="map-objective">'+prose(b.description)+'</p>')+
+   '<ul class="map-nodes">'+
    [...b.sources,...recent].map(e=>'<li>'+graphNode(e)+'</li>').join('')+'</ul></section>';
  }
  area.innerHTML='<div class="portfolio">'+graphHeader('tree')+graphSets().map(s=>
@@ -192,13 +220,13 @@ function researchTree(){
 }
 function fullAssignment(t){
  if(t.question===t.description)return '';
- return '<details class="assignment"><summary>Full assignment</summary><p>'+esc(t.displayQuestion||t.question)+'</p></details>';
+ return '<details class="assignment"><summary>Full assignment</summary><p>'+prose(t.displayQuestion||t.question)+'</p></details>';
 }
 function investigation(key){
  const b=branchById.get(key);
  if(!b){area.textContent='Unknown investigation.';return}
  area.innerHTML='<p class="crumb">'+link('Research graph','#tree')+' '+link('Sprint brief',fileUrl(b.run.brief))+'</p>'+
-  '<h1>'+esc(b.title)+' · '+esc(b.role)+'</h1><p>'+esc(b.description)+'</p>'+
+  '<h1>'+esc(b.title)+' · '+esc(b.role)+'</h1><p>'+prose(b.description)+'</p>'+
   fullAssignment(b.current)+
   '<h2>Investigations and findings</h2><ul class="map-nodes">'+[...b.rows].reverse().map(e=>'<li>'+graphNode(e)+'</li>').join('')+'</ul>'+
   (b.sources.length?'<h2>Earlier work</h2>'+b.sources.map(graphNode).join(''):'');
@@ -206,17 +234,17 @@ function investigation(key){
 function workDetail(key){
  const t=workByKey.get(key);
  if(!t){area.textContent='Unknown result.';return}
- const related=relationPairs(t).map(([rel,x])=>'<p>'+esc(rel)+' · '+link(labelOf(x),workHref(x))+'</p>');
+ const related=relationPairs(t).map(([rel,x])=>'<p>'+esc(rel)+' · '+prose(labelOf(x),workHref(x))+'</p>');
  const later=workRows.filter(x=>relationPairs(x).some(([,target])=>target===t));
  const paths=Object.entries(t.basis).map(([title,path])=>link(title,fileUrl(path)));
  for(const path of t.evidence||[])paths.push(link(path,fileUrl(path)));
  area.innerHTML='<div class="work-item"><p class="crumb">'+link('Research graph','#tree')+' '+link('Research archive','#archive')+' '+
   link(t.scope.title+' · '+t.family,'#investigation/'+scopeOf(t.scope)+'/'+t.family)+'</p><span class="badge">'+esc(statusOf(t))+'</span>'+
-  '<h1>'+esc(t.description)+'</h1>'+fullAssignment(t)+
-  [t.summary,t.test,t.prior,t.significance].filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join('')+
+  '<h1>'+prose(t.description)+'</h1>'+fullAssignment(t)+
+  [t.summary,t.test,t.prior,t.significance].filter(Boolean).map(x=>'<p>'+prose(x)+'</p>').join('')+
   (t.obligation?'<p>Proof obligation · '+link(t.obligation,claimHref(t.scope.program,t.obligation))+'</p>':'')+
-  (t.premises?'<p>Assumptions · '+esc(t.premises)+'</p>':'')+
-  (t.gap?'<p>Remaining test · '+esc(t.gap)+'</p>':'')+reviewDetail(t)+
+  (t.premises?'<p>Assumptions · '+prose(t.premises)+'</p>':'')+
+  (t.gap?'<p>Remaining test · '+prose(t.gap)+'</p>':'')+reviewDetail(t)+
   (t.published?'<p>Published '+esc(t.published)+'</p>':'')+
   '<h2>Evidence</h2><p>'+[link('Sprint brief',fileUrl(t.scope.brief)),...paths].join(' · ')+'</p>'+
   (related.length?'<h2>Related work</h2>'+related.join(''):'')+
@@ -269,7 +297,7 @@ function archiveIndex(decisionRows){
   const next=matches.slice(offset,offset+60);
   for(const e of next){
    const li=document.createElement('li');
-   li.innerHTML='<a class="map-node '+esc(e.status)+'" href="'+esc(e.href)+'"><small>'+esc(e.label)+'</small>'+esc(e.title)+'</a>';
+   li.innerHTML=graphNode(e);
    list.append(li);
   }
   offset+=next.length;more.hidden=offset>=matches.length;
@@ -319,7 +347,7 @@ function researchHighlights(id){
  }
  const title=h=>'<h3>'+link(h.title,href(h))+'</h3>';
  const field=h=>'<span class="hl-field">'+esc(h.field)+'</span>';
- const summary=h=>'<p>'+esc(h.result)+'</p>';
+ const summary=h=>'<p>'+prose(h.result)+'</p>';
  const intro='<p class="crumb">'+link('All research highlights','#highlights')+'</p>';
  function feature(h){
   return '<article class="hl-feature">'+field(h)+title(h)+summary(h)+
@@ -351,7 +379,7 @@ function researchHighlights(id){
   return '<ul>'+items.map(([name,path])=>'<li>'+link(name,fileUrl(path))+'</li>').join('')+'</ul>';
  }
  function section(label,body){
-  return '<section><h2>'+esc(label)+'</h2><p>'+esc(body)+'</p></section>';
+  return '<section><h2>'+esc(label)+'</h2><p>'+prose(body)+'</p></section>';
  }
  area.innerHTML='<div class="highlights hl-detail">'+intro+
   '<header><span class="hl-status">'+(h.featured?'Featured result':'Research highlight')+' · </span>'+field(h)+'<h1>'+esc(h.title)+'</h1>'+summary(h)+'</header>'+
