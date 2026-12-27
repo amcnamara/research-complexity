@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T09:39:54Z",
-  "catalog_revision": 42,
+  "as_of": "2026-12-27T09:45:56Z",
+  "catalog_revision": 44,
   "tickets": [
     {
       "id": "mag-local",
@@ -508,9 +508,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T09:23:56Z",
-      "expires_at": "2026-12-27T10:36:52Z",
+      "expires_at": "2026-12-27T10:45:09Z",
       "description": "Can shared nonlinear gates with long dependencies achieve $O(Lt)$ queries for all block projections?",
-      "checkpoint_at": "2026-12-27T09:36:52Z"
+      "checkpoint_at": "2026-12-27T09:45:09Z"
     },
     {
       "id": "mag-merge-preprocess",
@@ -521,9 +521,34 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T09:24:47Z",
-      "expires_at": "2026-12-27T10:37:56Z",
+      "expires_at": "2026-12-27T10:45:36Z",
       "description": "How much binary preprocessing lets a circuit decide membership with $O(N/B)$ queries reading one raw block each?",
-      "checkpoint_at": "2026-12-27T09:37:56Z"
+      "checkpoint_at": "2026-12-27T09:45:36Z"
+    },
+    {
+      "id": "mag-check-mixing",
+      "question": "Let $N=2^n$, $s=n^2$, $\\ell=\\log_2 s$, $B=2^m=\\Theta(s^2\\ell)$, $L=N/B$ and $1\\le r\\le B$ integral. Let $Y$ be the set of truth tables on $n$ address bits of circuits of size at most $s$, paying one per binary AND or OR, unary NOT and constant, with free inputs, output choice, wires and fanout. Split by prefix into $L$ blocks of $B$ bits. Decide membership in $Y$ exactly on every input. No other output is required. The entire outer circuit is a fixed nonuniform acyclic network of arbitrary one-bit gates. Each pin reads a raw position or one earlier gate output. Each gate reads raw positions from at most $r$ blocks, with no block restriction on earlier outputs. No additional computation is allowed. Count physical gates $Q$, total input pins $W$ including repeats, and maximum number $J$ of gates on a path. Put $F=\\ell/\\log_2(1+r/s)$ and $G=\\ell/\\log_2(2+r/s)$. Do the following assertions hold uniformly over $r$ for sufficiently large $n$? At arity $O(B)$ every such network has $Q=\\Omega(LF)$ and $J=\\Omega(n/\\log_2 n)$, and if $Q=O(LF)$ it has $W=\\Omega(NG)$ even counting only raw pins. Conversely one network at arity $O(B)$ attains $Q=O(LF)$, $W=O(NG)$ and $J=O(n/\\log_2 n)$ simultaneously. Assess each direction within this exact model. Structural review only. No cryptanalysis or solver development.",
+      "family": "CHECK",
+      "test": "Declare previous exposure and freeze an independent test before disclosure. Return the scope, limits of verification and verdict on the statement. End review by 13:24:44 UTC or earlier settlement.",
+      "verifies": "mag-merge-mixing",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T09:41:58Z",
+      "expires_at": "2026-12-27T10:43:59Z",
+      "description": "What gate, pin and depth bounds hold for exact decision when each gate reads raw positions from at most $r$ blocks?",
+      "checkpoint_at": "2026-12-27T09:43:59Z"
+    },
+    {
+      "id": "mag-charge-rounds",
+      "question": "Cost obligation following mag-charge-hybrid. Use exact MCSP with $N=2^n$, $s=n^2$ paid inner De Morgan gates including NOT and constants, $L=N/B$ prefix blocks of length $B=\\Theta(n^4\\log n)$, $t=\\lfloor n^2/32\\rfloor$, $T=tL$, $H=T\\log_2(B/t)$. In each block directly read $o(B)$ fixed positions, pair the rest by a fixed matching and partition the pairs in advance into $R$ possibly unequal rounds. Supply $Q$ arbitrary one-bit answers on the data. In each round read exactly one endpoint of each scheduled pair, chosen using only the answers, direct sample and earlier rounds. No within-round dependence or rereading. Other control and processing are free in this relaxation. Require fixed local lists of total width $o(N)$ depending only on the corresponding block and determining its exact YES projection index or absence, plus the exact decision on every input. Can $R=\\lceil\\log_2 n\\rceil$ achieve $Q=O(T\\log\\log n)$? Quantify the tradeoff for growing $R$. Compare fully sequential and frozen choices. Separate what transfers to paid shared gates from what requires free control, and charge query arity, pins and nesting for constructions. Structural work only, no cryptanalysis or solver development. Protect until 13:24:44 UTC or earlier settlement.",
+      "family": "CHARGE",
+      "test": "Supervisor test at 09:45 UTC. On each block use a largest fixed round and hold all other raw bits zero. Randomly permute the suffix address by an invertible affine map to balance the selected positions across bins and layers. In the sampling.md walk try $O(\\log(2R))$ steps per layer and condition on staying in the selected positions. A fixed answer string then misses half those positions. Bound the avoidance probability relative to the conditioning cost, including bad bins and simultaneous choices. Test $Q=\\Omega(H/\\log(2R))$ while the walk fits the cheap lookup. Conversely test predictions held fixed within each batch on words whose errors are highly correlated. Do not assume a batched decomposition of arbitrary paid circuits.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "How many rounds of choosing one endpoint per pair are needed to recover every local projection with $O(T\\log\\log n)$ advice bits?"
     }
   ]
 }
