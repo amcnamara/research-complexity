@@ -1,0 +1,38 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-order",
+  "question": "Find a factored legal family where a data-dependent observer request helps more than a fixed reader hint at equal reader budget $s$. Compare exact worst-case total observer bits including the initial request at matched supplier budget. Allow arbitrary legal implementations in each model. Account for turns, control, and any schedule restrictions, then determine what survives changing the access order. Use the tabulation control on the original family. Use only structural arguments, no cryptanalysis or solver development. Compare the nearest primary statement and version, report prior overlap and follow the project math convention. Protected to 15:35:51 UTC unless resolved earlier.",
+  "family": "REDESIGN",
+  "test": "Challenge the separation with the best fixed partition of all reader inputs, a different supplier code and early access. Return a quantified gap or a simulation with all losses and the first failure of lifting to redesign.",
+  "verifies": null,
+  "summary": "For two addresses selected by parity, a one-bit request cuts the optimum from $1+2^{s/2}$ observer bits to two on the matched even-budget family.",
+  "outcome": "candidate",
+  "links": [
+    "uses=sb-dec27/sb-check"
+  ],
+  "subjects": [
+    "communication complexity",
+    "adaptive probes",
+    "branching programs"
+  ],
+  "significance": "A single paid request reaches the unrestricted optimum. The exact cost of delaying replies survives arbitrary private coordinate schedules and is sensitive to a common relabeling of both cut matrices.",
+  "prior": "Miltersen, Nisan, Safra and Wigderson, JCSS 1998, author PDF Lemmas 2 and 13 and Section 3.2, supply tabulation and indexed membership. Sen and Venkatesh v1 Lemma 4 pays error. Neither gives this two-address exact timing curve. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-order/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-order/order.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-order/probes.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-order/average.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-order/encoding.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-order/layout.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-order/Price.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-order/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-order/encoding.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-order/layout.py"
+  ],
+  "published": "2026-12-27T12:15:00Z",
+  "obligation": "redesign",
+  "premises": "Exact deterministic private supply $p=2td$ for $t$ pairs of addresses in a table of $h=2^n$ bits. The observer sees the row, the reader its pair, and parity selects the address. For even $2\\le s\\le n$, $0\\le d\\le n-s$, at most $s$ reader bits and at most $r$ after full physical inspection with even $0\\le r\\le s$, the least total observer bits are $1+h2^{-d-(s+r)/2}$. All turns and control follow the binary tree. Probe order is private and adaptive.",
+  "gap": "The proof needs a balanced selector on incompletely inspected tables. A reversible XOR can remove the deadline penalty. Direct early address reads defeat phase storage bounds. No unrestricted lower bound follows. Lean checks rectangle inequalities and averaging. The cut construction and applications await independent review."
+}
