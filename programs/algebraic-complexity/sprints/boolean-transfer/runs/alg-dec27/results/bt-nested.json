@@ -1,0 +1,36 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-nested",
+  "question": "Test one more unbounded product layer in the monotone formal proof model of bt-depth. Target a superpolynomial depth-six lower bound for explicit polynomial-size tautological DNFs at a fixed shift, ideally a shift window. Count every input, term, operation layer, both output gates and arbitrary DAG reuse. Supervisor suggestion to credit if used: wrap each bit of the addressed instance in a second common data pool via independent outer addresses with collision terms. On an injection and a single fixing of unused bits, try charging every bottom product of sums of explicit monomials at once and merging its resulting unary products into the next sum. Can this reduce depth six to five with affordable cost? Mark any reliance on the unreviewed depth-five argument. Price a possible $\\log^2$ width expansion of the DNF honestly, including padding to keep size polynomial and the change to the exponent. Test where the same reduction stops if a bottom layer of dense unary sums is allowed. A priced bound or concrete obstruction to the mechanism ends the block. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Protected through the hour-four review at 07:24:47 UTC unless resolved earlier.",
+  "family": "DEPTH",
+  "test": "Test disjoint proper subsets at intermediate gates, products with no data, selector collisions, and the root type whose product children might contain only addresses. A separate cheap pin at every gate need not give a common pin.",
+  "verifies": null,
+  "summary": "Shared-pool Tseitin with redundant addresses requires depth-six monotone certificate size $2^{\\Omega(\\sqrt K)}$ at every shift $2^{-c\\sqrt K}\\le\\epsilon\\le1$ for small fixed $c>0$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-depth"
+  ],
+  "subjects": [
+    "algebraic monotone calculus"
+  ],
+  "significance": "Extends the depth-four comparison by two ordinary layers. The joint marginal of a dense subblock remains the obstacle to using the same restriction at the next layer.",
+  "prior": "Part arXiv:2611.01055v1 §5 question 2, Lee Zenodo 24668142 Theorem 1.1 and the prior planted restriction at cf604321e. The depth-five argument there is unreviewed. The direct extension tracks a pair of free roles for every repeat. Priority unresolved.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-nested/evidence.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-nested/direct.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-nested/local.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-nested/nested.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-nested/dense.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-nested/Bias.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-nested/Pairs.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-nested/direct.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-nested/outer.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-nested/dense.py"
+  ],
+  "published": "2026-12-27T05:33:38Z",
+  "obligation": "amc",
+  "premises": "Explicit polynomial-size tautological DNFs with one shared data pool and redundant addresses on $K=\\Theta(m^2)$ bits. Require the exact formal count minus one shift $2^{-c\\sqrt K}\\le\\epsilon\\le1$ for sufficiently small fixed $c>0$. Nonnegative real operations, six ordinary layers, both roots, unbounded fan-in and shared gates or wires. A separate second-pool proof uses $K=\\Theta(m^4)$.",
+  "gap": "Review the direct proof of (9)–(13), especially the masks for paid factors and joint exposure of both hits. Dense unary sums can defeat simultaneous rank compression. No claim about all positive shifts, unrestricted depth or general Boolean circuits."
+}
