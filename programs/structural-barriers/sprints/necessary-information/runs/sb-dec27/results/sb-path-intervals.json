@@ -1,0 +1,46 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-path-intervals",
+  "question": "Use --obligation redesign. Return to the full read-once model in sb-random-width at 2c3f0fc7d6bd03983a743dbe6257d005a9b5ea38. For $n\\ge2$ and every pair of $n$-bit addresses $x,i$ and arbitrary $2^n$-bit table $V$, compute $[x=i]V_i$ with at least $2/3$ success per input before independent public coins. At each layer the seed and state choose any one wire to read. No jumps. Every path reads every wire exactly once. Descriptions and layers free, all control charged in maximum layer width over seeds. Bound the number of maximal contiguous table intervals on each individual path by $K=\\lceil n/\\log_2 n\\rceil$. Is width $O(n)$ possible or must it grow superlinearly? Seek a matching order for the optimum when separated, including exact deterministic controls. Protect to 19:13 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REDESIGN",
+  "test": "The union of possible starts in reports/scan_boundaries.md may be exponential even at this cap. The repeated digit comparisons in sb-reread at c3d5a28b33a7af5513a99d3e753a6229c2467d1d are no longer free to use. Test a multiway choice per interval and count the states of outstanding longer skips across nested levels. In a converse allow the address block length and its start to vary. A bound on the product of choices alone might miss the cost of keeping alternatives alive. Include a small exact test and proof target. Stop on resolution, a quantified barrier or prior coverage. Use project math conventions.",
+  "verifies": null,
+  "summary": "With at most $\\lceil n/\\log_2 n\\rceil$ table runs per read-once path, exact deterministic and pointwise public-coin lookup of $[x=i]V_i$ both require and achieve width $\\Theta(n^2/\\log_2 n)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-random-width",
+    "uses=sb-dec27/sb-width",
+    "uses=sb-dec27/sb-check-coins",
+    "uses=sb-dec27/sb-adaptive"
+  ],
+  "subjects": [
+    "adaptive branching programs",
+    "query alternations",
+    "random access codes"
+  ],
+  "significance": "The interval cap forces superlinear width even when each path chooses its own boundaries. A cut after a common window charges concurrent alternatives at decreasing widths. Seek independent review of the cut with merges and of the final interval before reassessing the register.",
+  "prior": "Extends sb-random-width. Beame and Vee, STOC 2002 Proposition 3.1, price alternations of a fixed query sequence. Bollig, TR07-110 Theorem 1, counts nodes for single-address read-once lookup. The supervisor boundary report charges a union of starts. None supplies this per-path width count. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/scan.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/replay.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Blocks.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Fan.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Window.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Intervals.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Bound.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Scale.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Grouped.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Pairs.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Route.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Balanced.lean"
+  ],
+  "published": "2026-12-27T15:46:13Z",
+  "obligation": "redesign",
+  "premises": "For $n\\ge2$ use every pair of $n$-bit addresses and all $2^n$ table bits. Every path reads every wire once, one per layer without jumps. At most $K=\\lceil n/\\log_2 n\\rceil$ nonempty table runs per path. All control counts in maximum width over seeds. The layer and gate description are free. Fix each input before independent public coins with success at least $2/3$. The exact scan uses increasing table order. The converse permits arbitrary adaptive order and only needs average success on a uniform diagonal address and independent uniform table.",
+  "gap": "Independent review and priority remain open. Lean proves both finite estimates in separate encodings. Identifying wire names, grouping arbitrary public tapes into finite mixtures and passing to asymptotic order use hand arguments. The optimal leading constant and general implementation transfer remain open."
+}
