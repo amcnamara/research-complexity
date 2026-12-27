@@ -1,4 +1,4 @@
-"""Check endpoint and window lemmas with the repository's Lean and sibling Mathlib pins."""
+"""Check the endpoint, window and adjacent-pair lemmas with the repository's Lean and sibling Mathlib pins."""
 import json
 import os
 from pathlib import Path
@@ -26,7 +26,7 @@ def main():
         raise ValueError("Missing Mathlib")
     lean = Path.home() / ".elan" / "bin" / "lean"
     checks = [["--version"]]
-    for source in ("Endpoints.lean", "Windows.lean"):
+    for source in ("Endpoints.lean", "Windows.lean", "Pairs.lean"):
         checks.append(["-j2", "-DwarningAsError=true", HERE / source])
     for args in checks:
         subprocess.run(
