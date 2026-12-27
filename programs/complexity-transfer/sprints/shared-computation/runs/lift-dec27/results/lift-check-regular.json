@@ -1,0 +1,50 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-check-regular",
+  "question": "Assess this statement. Put $L=100000(2^{32784})^3$. Let $N$ be a positive multiple of three with $q=\\lfloor\\sqrt{(N-6)/288}\\rfloor\\ge L$. For each pair $(x,y)$ modulo $q$ use an eight-cycle with ports numbered zero through seven. For $j=0,1,2,3$ join port $j$ to port $j+4$ of the image pair under the corresponding move $(x+2y,y),(x+2y+1,y),(x,y+2x),(x,y+2x+1)$ respectively. Use a bit per edge. At each vertex forbid by separate ternary clauses the incident words with parity different from its charge, one at port zero of the origin and zero elsewhere. Replace each edge bit by four copies, two of its eight ordered occurrences per copy. Around their directed cycle for each step $u\\to v$ add fresh $t,a,b,c,d$ with clauses $(\\neg u\\lor v\\lor\\neg t),(t\\lor a\\lor\\neg b),(a\\lor b\\lor\\neg c),(b\\lor c\\lor\\neg d),(b\\lor c\\lor d),(t\\lor\\neg a\\lor\\neg d),(t\\lor\\neg a\\lor d)$. Group all $c$ variables in triples and add the three-positive-literal clause on each group. The orderings are fixed in advance. Use disjoint pads $A_i,B_i,C_i$ with indices modulo $(N-288q^2)/3$, including $A_i\\lor B_{i+j}\\lor C_{i+k}$ for every $i$ and $j,k\\in\\{0,1\\}$. Alice has an unrestricted $N$-bit address vector, Bob an unrestricted pair of bits for each variable, including every copy, private variable and pad. All input pairs are legal. Decode each variable at Alice's own address in Bob's corresponding pair. Require zero error, with no distributional or depth restrictions. Every false input clause is permitted, without an address. Each exact binary rectangle DAG has a full root, two children covering every internal node, arbitrary overlap, enlargement and reuse, one common output per sink. Does the total number $s$ of physical vertices including sinks always satisfy $\\log_2 s\\gt N/(576\\cdot4\\cdot8640\\,L^2)-2$?",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independent test before receiving the revision. Give a scoped verdict on this statement under clearly identified premises. A three-hour review is protected unless settled or invalidated earlier. Structural work only. No cryptanalysis or solver development.",
+  "verifies": "lift-regular",
+  "summary": "For the specified four-occurrence family at $q\\ge L$, two-address rectangle size satisfies $\\log_2 s\\gt N/(576\\cdot4\\cdot8640L^2)-2$ under the cited spectral and lifting inputs.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Tseitin search",
+    "rectangle DAGs"
+  ],
+  "significance": "The explicit shear placement gives a linear exponent on this fixed family. Every surviving false clause identifies one defective source vertex.",
+  "prior": "Earlier CHECK assignments covered TRACE, SIGNED, the two-address host bound and the Boolean range. I knew the launch routing, minor and charge transfers and polynomial calculus inputs. This review independently tests the affine geometry, arbitrary occurrence order and explicit constants. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-regular/review.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-regular/checks.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-regular/Costs.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-regular/clauses.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-regular/ports.cpp"
+  ],
+  "published": "2026-12-27T06:41:47Z",
+  "obligation": "gadget",
+  "premises": "Let $M=2^{32784}$, $L=100000M^3$ and $q=\\lfloor\\sqrt{(N-6)/288}\\rfloor$. Take $3\\mid N$ with $q\\ge L$, the specified eight-port family and any fixed occurrence and triple orders. The exact full product has $N$ Alice bits, $2N$ Bob bits and $4N/3$ possible clause labels. Binary covers permit overlap, enlargement and reuse. Count each physical vertex once including sinks. Apply the cited spectral estimate and McGuire rational degree and lifting results to the raw source. One fixed subdivision and separate input maps preserve every surviving label and every shared node.",
+  "gap": "The stated inequality follows under the external inputs. I inspected the upstream Lean statements without rebuilding the library. Local Lean checks cost arithmetic and link truth conditions. The full placement and decoder composition are hand proofs. Other parent claims are outside this review.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T05:47:33Z",
+      "test": "Try to break the explicit linear exponent at the first eligible order and just below the next square, including the two-index pad and arbitrary occurrence and triple permutations. Check all private truth assignments and seek a spurious common clause after independent row and column maps. Test short or fixed-point torus moves, repeated neighbors, wraparound and parity of the modulus. Audit the cost of embedding a fixed-alphabet source at every order, since a generic minor theorem loses a logarithm. Track distinct physical wires, collisions and unused ports, carry the odd charge, and check the numerical constant and strict endpoint against the exact degree and node conventions.",
+      "exposure": "I previously reviewed TRACE, SIGNED, the two-address expander host bound and the Boolean range theorem in this run. I know the sprint, the regular occurrence control, launch routing, tuple and charge trees, fixed-alphabet McGuire lifting, graph and degree comparisons, minor transfer and rectangle pullback. I have seen related commit and assignment text. The earlier host review used a logarithmic loss for arbitrary hosts. I have not audited the present explicit linear exponent. This is an independent test with substantial exposure to adjacent techniques."
+    },
+    "pin": {
+      "at": "2026-12-27T05:48:09Z",
+      "revision": "76e034c471ab67166c79a23d82874e61a1443002",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-regular/Grid.lean": "72a284f618112dd588fcfcc22492e44e602f4ec1ec8f34a7ff81ff3a1a169dcf",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-regular/Routing.lean": "d5cd0d6cd4e4201a6b9427e40620aeee8a2f2ba474a5242cfccd826a04791785",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-regular/grid.py": "1bd95253e6b8b97e730b12299711640567981217aa0123d425f5c0b76e41d63e",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-regular/minor.md": "b28088ce79b300d2513fcc4ffa89ef722fc0dbb9dd5d64bb3edb3ef12fe33167",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-regular/proof.md": "704e1449337f6b4c13961845f0bb0b5b464f1a1dd8612404e372517ada25ddd5",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-regular/route.py": "61d1289d37720b79cafde5be5c72b0d3c360406429e7be3f186b644f851701a8",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/results/lift-regular.json": "964ca5f8f2db349f83988bb1d8d8331bf2ce2db1d7aed6d93778bc2886512cb9"
+      }
+    }
+  }
+}
