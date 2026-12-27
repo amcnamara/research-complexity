@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T02:13:46Z",
   "review": "2026-12-27T04:13:46Z",
   "status": "accepting",
-  "as_of": "2026-12-27T01:32:03Z",
-  "catalog_revision": 59,
+  "as_of": "2026-12-27T01:32:30Z",
+  "catalog_revision": 60,
   "tickets": [
     {
       "id": "sn-pairs",
@@ -608,9 +608,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T01:00:57Z",
-      "expires_at": "2026-12-27T02:29:51Z",
+      "expires_at": "2026-12-27T02:32:30Z",
       "description": "For a threshold split, does positive decision size grow at most linearly in the joint cost of the source and an optimal cover of its missed positives, up to input-length factors?",
-      "checkpoint_at": "2026-12-27T01:29:51Z"
+      "checkpoint_at": "2026-12-27T01:32:30Z"
     },
     {
       "id": "sn-support-overlap",
@@ -722,9 +722,22 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T01:26:44Z",
-      "expires_at": "2026-12-27T02:31:02Z",
+      "expires_at": "2026-12-27T02:32:24Z",
       "description": "Can freely chosen weight clips with a positive input map represent every increasing one-NOT source at polynomial cost?",
-      "checkpoint_at": "2026-12-27T01:31:02Z"
+      "checkpoint_at": "2026-12-27T01:32:24Z"
+    },
+    {
+      "id": "sn-layer-unions",
+      "question": "For $2\\le k\\le m$, let $K(p,q)$ on two $k$-subsets of $[m]$ have an ordinary Boolean circuit of size $s$ on their indicators. Each slice at fixed $q$ is the OR of membership in a subset of left positions, and likewise with sides reversed. On arbitrary independent words $X,Y$ ask whether some $p\\subseteq X,q\\subseteq Y$ of size $k$ has $K(p,q)=1$. Does one polynomial in $m+s$ bound exact positive size under arbitrary nonuniform redesign on the entire cube? Count distinct binary AND, OR and unary NOT gates including input negations, free sharing, constants and wiring. Apply the result to the single-output one-miss model when prime membership patterns cover these full layers and a classifier on individual pairs is supplied at polynomial price. Trace the two slice substitutions, including arbitrary unions from shared gates. If unresolved, obtain an inequality for unbounded rejecting gaps or a sharp barrier to the proposed projected families that survives both orientations. Keep structural, no cryptanalysis or solver development.",
+      "family": "REDESIGN",
+      "test": "Reuse. Test the projected-hit rule of sn-two-labels at ef095a7fd949fa08b3545f4cdc909b8045f247a8 on one growing block with $m=2k$ and $K=[p\\ne q]$. A strict subset of a right witness omitting $i$ fits a left $k$-set containing $i$. Check the resulting forced hits and deficits, despite a cheap threshold rewrite. That control still has zero rejecting gap in sn-pairs. Go beyond both tests. Allow large overlapping rejecting families, keep the classifier price, and distinguish failure of projected lists from any lower bound for arbitrary positive circuits. Bounded probe for this admission window.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T01:32:30Z",
+      "expires_at": "2026-12-27T02:32:30Z",
+      "description": "Can one missed query on two complete layers of prime columns be evaluated positively at polynomial cost?",
+      "checkpoint_at": null
     }
   ]
 }
