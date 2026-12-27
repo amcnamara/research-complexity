@@ -1,0 +1,39 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-proof-connected",
+  "question": "Under proof and symmetry test the connectivity assumption missing from logic-proof-unbounded at 18edf5fefcd33bd04bb31260074106a2c962e965. With only equality, simple undirected adjacency and the singleton first point in ordinary two-variable first-order logic, is it decidable whether for every $k\\ge1$ one finite connected graph has at least $k$ true and $k$ false starts? Graphs may vary with $k$. If so determine whether the exact-size algorithm for $\\lceil\\sqrt{\\lceil\\log_2(n+1)\\rceil}\\rceil$ retains a computable constant tail. Charge compilation and unary writing. Isolate an explicit obstruction if this fails. Protect this probe until 15:44 UTC unless resolved or blocked, hand back before soft review. Structural only.",
+  "family": "PROOF",
+  "test": "Removing marked positions preserves a graph. Does reconstruction retain paths between ordinary witnesses and named points under repeated deletion? Test finite rules whose separate parts can be linked only by changing a singleton view.",
+  "verifies": null,
+  "summary": "On connected simple graphs with a singleton start, ordinary two-variable logic admits a decision for unbounded counts of both answers on one graph per count, with a computable constant tail at $\\lceil\\sqrt{\\lceil\\log_2(n+1)\\rceil}\\rceil$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-proof-unbounded",
+    "uses=logic-dec27/logic-proof-shorter"
+  ],
+  "subjects": [
+    "finite model theory",
+    "automata theory",
+    "graph theory"
+  ],
+  "significance": "Cuts on the selected starts and bounded walks suffice to check connectivity at every count. In the unbounded case every sufficiently large size per count admits diameter at most $48d+28$ for quantifier depth $d$, and some families require at least $d$.",
+  "prior": "Malhotra, Bizzaro and Serafini, arXiv 2308.11738v5, Theorem 6, count models with a connectivity axiom for a fixed formula. The list of singleton interpretations here grows. Extends the project decision without connectivity. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-connected/record.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-connected/construction.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-connected/decision.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-connected/diameter.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-connected/tests.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-connected/sources.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-connected/Radius.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-connected/Wiring.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-connected/controls.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-connected/diameter.py"
+  ],
+  "published": "2026-12-27T15:30:00Z",
+  "obligation": "proof",
+  "premises": "Equality, simple undirected adjacency, one singleton and two reusable variable names. For each $k\\ge1$ both signs require at least $k$ distinct starts in one finite connected graph. The graph may vary with $k$. Time $C(\\theta)+O(n+1)$ includes computable compilation, table writing and unary size generation.",
+  "gap": "Candidate with partial Lean coverage and finite controls. Review the union of ordinary supports and simultaneous bridge incidences. No simulation of unrestricted order queries or polynomial translation of proof producers follows."
+}
