@@ -1,0 +1,47 @@
+# Trading later head motion for fewer steps
+
+The preparation budget bounds initial bits. It permits the head to travel beyond them at unit cost. For the [whole-catalogue tests](saturation.md) let $R$ be a power of two with $`1\le R\le\sqrt M`$. A different implementation has
+
+```math
+O(s)\ \text{initial bits},\qquad O(s+R)\ \text{work cells},\qquad
+O(Ns^2 M/R)\ \text{time}. \qquad (1)
+```
+
+Here $`M=|Y|`$ and $`s=1+\log_2 M+\log_2 N`$. Choosing $R$ within a factor two of $`\sqrt M`$ gives a square-root dependence on $M$, for every reference cap including arbitrary changes at every cut. In contrast with the [fixed layout](guard.md), **time is synchronized but the work positions can depend on data**. The $O(s)$-space construction remains available.
+
+## A common procedure for any separating output
+
+Suppose each pair $x$ of old residue and incoming block is assigned a value $`f(x)`$ of $k$ bits by a trial. The list of trials has the following property. If $x$ differs from every reference pair in a batch, one trial gives it a value different from all their values. Examples are the outputs $`x\bmod q`$ for $`2\le q\le L`$, padded to a common width, or the $k$-bit outputs of the prepared walk. Only one value per trial is computed on a given path. There is no table of values.
+
+Write $`f(x)=uR+v`$ with $`R=2^j`$, $`0\le j\le k`$, $`0\le v\lt R`$, $`0\le u\lt H=2^{k-j}`$. Implement a trial in $`O(b^2(R+H))`$ steps and $`O(b+R)`$ cells, for $`k=O(b)`$ and $`b=\Theta(s)`$ as before. The split and counter lengths are specified on the prepared tracks. All coordinates and offsets below are logical cell indices before constant-size binary encoding.
+
+1. **Move a copy.** The origin has the immutable pair, the advice and ordinary scratch. On distinct tracks form a movable interval of $b$ cells there with a copy of the pair, the two indices $u,v$, delimiters and working counters. Use $R$ iterations numbered from zero. In iteration $i$, shift this interval one cell right if $`i\lt v`$, otherwise keep it in place. End at its first cell. Its starting index is now $v$.
+2. **Test the time slot.** Run $H$ equal-duration slots in order at that displaced interval. Only slot $u$ is active. On a separate track, initially zero everywhere, put a one at the interval's first cell during the active slot. The inactive slots keep zero. For every slot execute the same $b$ tagged scans of the interval. Scan number $i$ carries the active bit and the two copied pair digits at relative index $i$ in control. Each scan reads all the copied pair bits and the first-cell mark. Keep the mark unchanged from before the first scan until after the last, then clear it. Even the inactive slots make every scan.
+3. **Return.** Do $R$ equal-duration iterations, shifting the interval left if the iteration number is smaller than $v$. The last actual shift arrives at zero. Clear all movable tracks there before continuing. The mark track is zero everywhere before the next trial.
+
+For movement, increment and compare fixed-width counters by full traversals. Use counter overflow to terminate a power-of-two loop, or one iteration for a zero-bit field. Initial layout and splitting digits take at most $`O(b^2)`$ steps by sequential copying. A right shift sweeps right with one buffered track symbol, clearing the old first location and writing out the buffered final symbol in the next cell. The shifted endpoints permit the return to the new first cell. A left shift starts with a trip to the marked right end, then sweeps left in reverse. No attempted shift left starts at zero. For an unchanged iteration walk to the right and back. These walks can be of equal duration. For example, the right shift moves $b$ cells out and $`b-1`$ back, the left shift moves $`b-1`$ out and $b$ back. Allow one final stay to store the last symbol or turn, and pad a stationary iteration with stays after its $`2(b-1)`$ moves. Counter and endpoint routines can be common to the cases. Unshifted tracks are always preserved. Only a constant number of tracks is in use. The traveling counters and the copy move together.
+
+All slot loops use only public lengths. Active and inactive states are disjoint during the scans. Relative paths within slots are identical. Use the same fixed-length binary encoding, preserving the tag across the microsteps and the mark bit on every rewrite, even in inactive slots. In particular **no other work track shares that physical bit**. Overlapping translated intervals in different runs cause no extra mark. The work beyond the preparation starts blank. No synchronized clock is consulted. Equal elapsed times follow from the counts of actual moves and stays. Each slot costs $`O(b^2)`$, each movement iteration $O(b)$, so the quoted bound includes both trips and all storage operations. The input stays paused.
+
+## Why this suffices for either rule
+
+As in [the basic proof](guard.md), the replay is the deterministic run on its assembled word. Only the common input trajectory and durations are needed for that step. If no reference already witnesses the pair, choose a separating trial. Focus on its active slot $u$ in the replay and its one marked physical bit at displacement $v$.
+
+* For control, a reference with a different slot is inactive throughout these measured scans. A reference with the same slot has different displacement. At any internal scan cut its head is offset by a nonzero multiple of the binary block size. The same holds during turns internal to the scan because the relative moves are synchronized. No reference can justify a change inside the scan. One donor supplies its complete set of observed reads. The donor is in the same trial and slot and reads the same relative pair coordinates, so its copied pair agrees.
+* For cell transfers, through the entire measured list every reference has zero **at the marked physical bit of the replay**. It is either inactive or has its unique one at a different position. That bit in the replay stays one. Thus its successive visits, including any extra visits, have one donor. At these reads the donor supplies the pair digits in the control tags at the corresponding scan indices. This recovers the entire pair, even though the references need never visit this location.
+
+This again uses only internal cuts. As before, witnesses can differ across batches. Prefix induction and deterministic history closure apply verbatim.
+
+## Prices
+
+For the walk, $`2^k=O(M)`$, and $H$ is at least $R$ in (1). Each of $`O(b)`$ seeds per batch costs $`O(b^2)`$ for output generation and $`O(b^2 M/R)`$ for this trial. There are $`\lceil N/b\rceil`$ batches. This proves (1). At $`h=\lfloor\sqrt N\rfloor`$ and $`r\ge\sqrt M`$, the [record lower bound](lower.md) gives $`T=\Omega(M/(NW))`$ in the first $W$ cells, and $`T=\Omega(\sqrt{M/N})`$ without a space limit. Thus (1) attains the dependence on $M$ and the allowed extent up to factors polynomial in $s$ in this range. This is an extra use of the spectral ingredient. The requested polynomial in $s,r$ needs no walk.
+
+For the elementary modulus list use $`k=\lceil\log_2(L+1)\rceil`$ and $`j=\lfloor k/2\rfloor`$. Then $`R,H=O(\sqrt L)`$. Including $L$ trials, remainders, updates and initial input motion, time is $`O(NbL^{3/2})=O(Ns^{5/2}r^{3/2})`$, with $`O(s+\sqrt{sr})`$ cells. For small caps the fixed layout can have the better time as well as using less space. A fixed control with a constant number of prepared mode bits can implement any of these choices. We do not obtain a matching unrestricted-space bound for all intermediate caps.
+
+## Calibration from the blank tape
+
+For a single fixed blank machine required to serve **all catalogues at once**, the [earlier blank bound](../tape-window-local/blank.md) at `5b7b19e46e9be16c1ae653e65e457b0e142a6154` gives $`\Theta(N^2/(1+\log N))`$ with one reference for the full assembly. The old lower test on all pairs remains applicable under more reference choices. Even the common-start time price for pairs precludes the prepared $`N\,\mathrm{poly}(\log N)`$ guarantee when the start is required to be blank.
+
+With *arbitrary* references at each cut, take a single batch, copy the whole input, and use its $N$ bits themselves as the trial value. The old residue track can be zero. Put alternating digits in the two indices and pad the shorter by zero, so $`R=H=2^{\lceil N/2\rceil}`$. Layout needs no length advice. Mark the ends of the copy, place alternating digit flags, and by at most $N$ complete copying sweeps form the two contiguous counter fields with marked endpoints. For example, advance a source and a destination flag after copying each indexed digit, and mark the first unused digit of the shorter field for padding if needed. Use $N$ logical cells for the interval. The preceding motion and scans take $`O(N^2\,2^{N/2})`$ steps including copying and setup. The injection gives one trial that separates any word absent from the supply from *every* supplied reference. Exact closure follows for either rule. The machine has one ordinary transition table independent even of $N$.
+
+Conversely set $`M=r=2^{N-1}`$ in (1) of [the lower proof](lower.md), with zero advice. Since $`\log_2\binom{2^N}{2^{N-1}}\ge 2^{N-1}`$, time is at least $`\Omega(2^{N/2}/\sqrt N)`$. Thus the blank universal time with fully changing references has exponential rate $`2^{N/2+O(\log N)}`$. The quantifiers differ from blank recognition of one specified language per length.
