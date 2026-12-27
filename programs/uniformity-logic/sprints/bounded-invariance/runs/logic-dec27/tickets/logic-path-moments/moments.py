@@ -73,15 +73,19 @@ def design(u, cap):
 
 
 def words(layers, seed):
-    """Left seed plus one independent translation index per split on a path."""
-    if not layers:
-        yield seed
-        return
-    s, b = layers[-1]
-    mask, left = divmod(seed, 1 << s)
-    yield from words(layers[:-1], left)
-    right = left ^ translation(s, b, mask)
-    yield from words(layers[:-1], right)
+    """Expand left-to-right without one Python stack frame per level."""
+    pending = [(len(layers), seed)]
+    while pending:
+        depth, node = pending.pop()
+        if depth == 0:
+            yield node
+            continue
+        s, b = layers[depth-1]
+        mask, left = divmod(node, 1 << s)
+        # Index zero has zero dot products in every position.
+        right = left ^ (translation(s, b, mask) if mask else 0)
+        pending.append((depth-1, right))
+        pending.append((depth-1, left))
 
 
 def locations(ell, j):

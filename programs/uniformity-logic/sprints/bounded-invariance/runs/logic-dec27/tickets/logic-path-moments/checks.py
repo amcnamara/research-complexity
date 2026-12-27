@@ -63,6 +63,10 @@ def symbolic_size():
     assert m.square_cost(ell) <= q*q < m.square_cost(ell+1)
     assert p.bits + 2*ell < (1 << 1818) < 3*q
     assert m.calls(ell, ell)-3 > 8*q+4
+    # The same tree depth with a one-bit step width. Expand only a short prefix.
+    small = m.plan(ell, 1, 1)
+    assert len(small.layers) == 2711
+    assert list(m.islice(m.words(small.layers, 3), 5)) == [3]*5
     print("symbolic q=2^2048: last level 1335 fits, even one fresh bit per move would fail")
 
 

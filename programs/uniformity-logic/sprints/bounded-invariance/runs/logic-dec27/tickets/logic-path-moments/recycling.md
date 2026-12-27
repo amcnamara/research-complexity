@@ -44,3 +44,13 @@ Uniform marginal points alone are insufficient. Use just one cut, seeds of 21 bi
 [Impagliazzo, Nisan and Wigderson, STOC 1994, Theorems 1 and 2](https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/INW94/proc.pdf#page=3) give the communication and recursive hybrid method. At a cut the uniform crossing point serves as shared randomness, leaving the memory as the only message. [Hoza, Pyne and Vadhan, ITCS 2021, Definition 1.2 and Theorem 1.4](https://drops.dagstuhl.de/storage/00lipics/lipics-vol185-itcs2021/LIPIcs.ITCS.2021.7/LIPIcs.ITCS.2021.7.pdf#page=2) give a width-independent result for permutation programs with a designated accepting vertex. Here the memory updates may merge states and the reward can read any final point. We use the direct communication argument, with a uniform start. No novelty claim is made for the generator.
 
 Run `python3 -B recycling.py`. [The check](recycling.py) enumerates all 8,192 seeds of a two-level toy recursion and all 16 independent four-letter strings. Both child blocks have uniform marginals. A test comparing the initial and final points moves from $`1/2`$ to $`17/32`$, within the computed bound. A three-state counter with merging updates gives $`1/5`$ under both laws. The script also checks the arithmetic of the overwrite obstruction. The small example tests an expectation comparison only. There is no assertion of independent samples or a distributional guarantee on an arbitrary transcript.
+
+## Formal scope
+
+From `lean/` run
+
+```sh
+~/.elan/bin/lean ../programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-moments/Cut.lean
+```
+
+[Cut.lean](Cut.lean) checks the reindexing and one-cut charge in Lean 4.19.0. Model both seed-pair laws by equally long lists with multiplicity. The reward is in integer units from zero to $K$. The prefix for a fixed left seed permutes the list of points and has a supplied inverse. The memory can depend on the initial point and left seed. The continuation can read the point at the cut, memory and right seed. Given an error bound $E$ on sums for an arbitrary left indicator times a bounded right reward, `cut` bounds the difference of joint sums from above by the point count times $WE$. Apply again with reversed laws. Dividing by the common point count, pair count and $K$ cancels the point count entirely. Both `condition` and `cut` use `propext` and `Quot.sound`. The proof assumes the rectangle bound, proved above from the operator norm. It leaves the field, norm calculation, recursion and application to the score to the hand arguments.

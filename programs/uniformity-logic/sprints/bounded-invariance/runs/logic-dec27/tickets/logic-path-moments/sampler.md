@@ -1,6 +1,6 @@
 # A second-moment budget on each source
 
-Use the [fixed-table model](endpoint.md). Let the unary cap $`q(u)\ge2`$ be an integer computable in polynomial bit time, growing to infinity with $`q=O(\log u)`$. The two versions of [moments.py](moments.py) have identical outputs for every rank and table. One uses a list chosen before seeing any reply. The other can abandon that list after two calls.
+Use the [fixed-table model](endpoint.md). Let the cap $`q(u)\ge2`$ be an integer computable in polynomial bit time on unary input, growing to infinity with $`q=O(\log u)`$. The two versions of [moments.py](moments.py) have identical outputs for every rank and table. One uses a list chosen before seeing any reply. The other can abandon that list after two calls.
 
 There is a rank issue even with the [earlier level schedule](../logic-path-adaptive/sampling.md#rank-and-query-accounting) at `b5f12be903c6d2586144eb46bf44a5dc012ab2ef`. Its top level with resolution $`1/M`$ uses $`\Theta(M\log^2 M)`$ auxiliary bits. The second moment permits $M$ of order $`(q/\log^2 q)^{4/3}`$. At $q$ of order $`\log u`$, the earlier demand can exceed **all** spare bits. The new schedule uses $`O(\log^2 M)`$ auxiliary bits. This also extends the mean comparison to that full range of $q$.
 
@@ -20,8 +20,8 @@ M=4^\ell,\qquad K=M^2,\qquad R=2^{18}\ell,\qquad h=64\ell,\qquad \rho=2^{-h}=M^{
 
 Use the [single-comparison payoff](../logic-path-adaptive/invariant.md#one-pair-is-enough-to-trigger-the-expensive-computation) and [quarter averages](../logic-path-adaptive/levels.md#a-deterministic-bound-for-any-data) at the same revision. Here are the statistical inputs and the precise quantities that must survive recycling.
 
-1. Level $j$ has $`m=4^j`$. Each scale $`a=1,4,\ldots,m`$ has $`m/a`$ clusters. In the ideal model each cluster starts with its own independent uniform graph. Within its orbit all sampled signs are independent uniform draws of the table sign on that orbit.
-2. For $`s=1,4,\ldots,a`$ a pilot uses $Rs$ signs and hits if the absolute average is at least $`1/\sqrt s`$. Use the indicator $I$ that the **first** hit was at $a$. Take two more averages $`U,V`$ on fresh sets of $Ra$ signs each. The cluster score is $`Z=I\min(9,\max(0,aUV))`$. All runs are read. Write $`Y_m=\sum Z/m`$, where each cluster supplies one summand, and $`U_K(t)=\lfloor KF(t)\rfloor/K`$.
+1. Level $j$ has $`m=4^j`$. Each scale $`a=1,4,\ldots,m`$ has $`m/a`$ clusters. In the ideal model each cluster starts with its own independent uniform graph. Within its orbit all sampled signs are obtained by evaluating the table sign on independent uniform members of that orbit.
+2. For $`s=1,4,\ldots,a`$ a pilot uses $Rs$ signs and hits if the absolute average is at least $`1/\sqrt s`$. Use the indicator $I$ that the **first** hit was at $a$. Take two more averages $`U_1,U_2`$ on fresh sets of $Ra$ signs each. The cluster score is $`Z=I\min(9,\max(0,aU_1 U_2))`$. All runs are read. Write $`Y_m=\sum Z/m`$, where each cluster supplies one summand, and $`U_K(t)=\lfloor KF(t)\rfloor/K`$.
 3. The baseline $`H_0`$ applies $`U_K`$ to the statistic for level eight formed from the corresponding initial entries in the array. For $`j\gt8`$, drop the last row and retain a uniform quarter of each earlier row, independently between rows. Let $`Y'`$ use these rows with divisor $`m/4`$. Compute the **average over all such subsets** without sampling any. Put
 
 ```math
@@ -33,7 +33,7 @@ Use probability $`\pi_j`$ at each $`j\gt8`$ and residual probability $`2^{8-\ell
 
 **Array bound.** Before rounding, the correction is nonpositive by convexity and monotonic decrease of $F$, since $`v=\mathbb E_{\rm sub}Y'\le Y_m`$. Rounding permits a positive excess at most $`1/K`$. In the quarter average, negative covariances between distinct inclusion indicators in a row give $`\mathop{\mathrm{Var}}\nolimits_{\rm sub}Y'\le36v/m`$ using $`Z^2\le9Z`$. Thus $`\mathbb E_{\rm sub}|\sqrt{Y'}-\sqrt v|\le6/\sqrt m`$, also at $`v=0`$. The last row moves the square root by at most $`3/\sqrt m`$. Since $F$ is 1-Lipschitz in the square root, $`|C_j|\le10/2^j`$. Consequently $`1/3\le H\le1`$ on every array. The clamp costs at most $`(\ell-8)/K`$ in the mean over levels for **any** laws of the arrays, by cancelling the level probability.
 
-**Ideal accuracy.** In the ideal model the unclamped mean telescopes to $`\mathbb E U_K(Y_M)`$ since each retained subarray has the preceding level's law. For completeness, a pilot or either final average of length $Rs$ differs from its orbit mean $\mu$ by at least $`1/(4\sqrt s)`$ with probability at most $`2\exp(-R/32)`$ by the bounded independent sign estimate. This is at most $`M^{-40}`$. On simultaneous accuracy, a first hit gives $`3/4\le\sqrt a|\mu|\le5/2`$ by the preceding miss or $`a=1`$. No clipping is needed then. The unbounded mean given the orbit is $`a\Pr(I=1\mid O)\mu^2`$. Clipping changes it by at most $`(a+9)(\ell+3)M^{-40}`$. The first-hit probabilities are those of one common sequence of pilots. When the last pilot is accurate, no hit through $M$ requires $`\mu^2\le25/(16M)`$. Summing over scales with weights $`1/a`$ gives
+**Ideal accuracy.** In the ideal model the unclamped mean telescopes to $`\mathbb E U_K(Y_M)`$ since each retained subarray has the preceding level's law. For completeness, a pilot or either final average of length $Rs$ differs from its orbit mean $\mu$ by at least $`1/(4\sqrt s)`$ with probability at most $`2\exp(-R/32)`$ by the bounded independent sign estimate. This is at most $`M^{-40}`$. On simultaneous accuracy, a first hit gives $`3/4\le\sqrt a|\mu|\le5/2`$ by the preceding miss or $`a=1`$. No clipping is needed then. The mean before clipping, given the orbit, is $`a\Pr(I=1\mid O)\mu^2`$. Clipping changes it by at most $`(a+9)(\ell+3)M^{-40}`$. The first-hit probabilities are those of one common sequence of pilots. When the last pilot is accurate, no hit through $M$ requires $`\mu^2\le25/(16M)`$. Summing over scales with weights $`1/a`$ gives
 
 ```math
 |\mathbb E Y_M-S|=O(1/M),\qquad
@@ -106,7 +106,7 @@ For a table equal to one at just one matrix in an orbit of size $`v_0\gt1`$, $`\
 
 ## Rank budget and second moments
 
-Let $k$ be least with $`k!\ge N`$. There are $`V=(k+3)!`$ traversal ranks. Put $`r=\lfloor\log_2 V\rfloor-u^2`$. Then $`r=\Theta(\log u)`$ by $`N\le k!\lt kN`$ and $`u\lt k\le u^2+1`$. The auxiliary width and complete-list second moment within a block are
+Let $k$ be least with $`k!\ge N`$. There are $`V=(k+3)!`$ traversal ranks. Put $`r_{\rm spare}=\lfloor\log_2 V\rfloor-u^2`$. Then $`r_{\rm spare}=\Theta(\log u)`$ by $`N\le k!\lt kN`$ and $`u\lt k\le u^2+1`$. The auxiliary width and complete-list second moment within a block are
 
 ```math
 \begin{aligned}
@@ -119,10 +119,10 @@ J_\ell&=2^{8-\ell}t_8^2+\sum_{j=9}^\ell 2^{8-j}t_j^2
 Here $`s_d`$ is the root width from (5), with $`d=O(\ell)`$. For the second line, $`t_j=\Theta(\ell(j+1)4^j)`$, and the geometric sum is within a constant of its last term. The residual slot at eight is included. Take the largest $`\ell\ge8`$ satisfying
 
 ```math
-B_\ell+2\ell\le r,\qquad J_\ell\le q(u)^2 .
+B_\ell+2\ell\le r_{\rm spare},\qquad J_\ell\le q(u)^2 .
 ```
 
-Both tests are monotone. The seed dimensions increase by their recursion. Raising $\ell$ increases every existing count and moves half the residual mass to a dearer level. Compare the integer widths and costs before generating a tape. The number of levels inspected is $`O(\log(2q))`$.
+Both tests are monotone. The seed dimensions increase by their recursion. Raising $\ell$ increases every existing count and moves half the residual mass to a more expensive level. Compare the integer widths and costs before generating a tape. The number of levels inspected is $`O(\log(2q))`$.
 
 Use full consecutive blocks of $`N2^{B_\ell}`$ ranks. Read by successive remainders from the low bits of a rank within a block.
 
@@ -170,7 +170,7 @@ For the schedule, sum (7) as $`t_j=2+R((30j+26)4^j+1)/9`$. Use integer arithmeti
 
 Run `python3 -B checks.py` in this directory. [The tests](checks.py) recompute (7) from the pilot lengths and (8) from the actual digit law for levels eight through twenty, including 39 width and budget boundaries. Two forms of evidence address the very large constants.
 
-* **Actual accounting at a symbolic size.** Take $`q=2^{2048}`$ and $`u=2^q`$. Then $`3q\le r\le8q+4`$ from the factorial bounds above. Using the [degree ceiling](../logic-path-density/generators.py) and the [step formula](../logic-path-adaptive/sampling.md#two-transitions), $`w(n)\lt 2^{1800}`$ uniformly. At $`\ell=1335`$ exact integer comparison gives $`J_\ell\le q^2\lt J_{\ell+1}`$. Even with both step widths increased to $`2^{1800}`$, the tape plus reserve fits in fewer than $`2^{1818}`$ bits. Giving just one fresh bit to each of the $`n_\ell-1`$ score moves would exceed $`8q+4`$. The check computes widths and costs without materializing $u$, a tape or a traversal.
+* **Actual accounting at a symbolic size.** Take $`q=2^{2048}`$ and $`u=2^q`$. Then $`3q\le r_{\rm spare}\le8q+4`$ from the factorial bounds above. Using the [degree ceiling](../logic-path-density/generators.py) and the [step formula](../logic-path-adaptive/sampling.md#two-transitions), $`w(n)\lt 2^{1800}`$ uniformly. At $`\ell=1335`$ exact integer comparison gives $`J_\ell\le q^2\lt J_{\ell+1}`$. Even with both step widths increased to $`2^{1800}`$, the tape plus reserve fits in fewer than $`2^{1818}`$ bits. Giving just one fresh bit to each of the $`n_\ell-1`$ score moves would exceed $`8q+4`$. The check computes widths and costs without materializing $u$ or the full tape. At the same depth of 2,711 with unit step widths it also generates five leaves from a seed with zero translation indices, using an explicit stack.
 * **Execution at small sizes.** At the actual constants sizes two through 64 fall back in the test. All 5,040 orders at size two give 2, 12 and 0 accepting ranks respectively for one defect, the comparison table and invariant parity, in each mode. The comparison table is exactly balanced on each two-element orbit. Singleton orbits cannot balance. At general sizes its squared bias is bounded as in [the lower proof](endpoint.md#charge-one-order-first).
 
 To exercise the main branch, reduce the first level, repetitions, gap, permutation powers and block capacity. In this test the most expensive branch uses 4,155 calls with conditional-on-block probability $`1/16`$ for a fixed list. The exact pair hit probabilities on the three tables are $`1/16`$, $`3/8`$ and zero. Enumerating the trigger choices and level digits gives full-block second moment $1170865$ in list mode and respectively $`1170925/16`$, $`3512615/8`$ and $4$ in stopping mode. The implementation is checked on representatives of the hit and miss classes where possible. A separate changing score moves a threshold from 2,287 to 2,276 out of 4,096. Both modes agree at the two integers straddling the new cutoff. These reduced parameters test routing and accounting only. The full asymptotic accuracy remains a hand proof.
