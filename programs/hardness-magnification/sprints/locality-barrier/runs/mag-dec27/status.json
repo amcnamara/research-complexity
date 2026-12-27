@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T10:00:17Z",
-  "catalog_revision": 44,
+  "as_of": "2026-12-27T10:03:15Z",
+  "catalog_revision": 45,
   "tickets": [
     {
       "id": "mag-local",
@@ -508,9 +508,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T09:23:56Z",
-      "expires_at": "2026-12-27T10:58:30Z",
+      "expires_at": "2026-12-27T11:03:01Z",
       "description": "Can shared nonlinear gates with long dependencies achieve $O(Lt)$ queries for all block projections?",
-      "checkpoint_at": "2026-12-27T09:58:30Z"
+      "checkpoint_at": "2026-12-27T10:03:01Z"
     },
     {
       "id": "mag-merge-preprocess",
@@ -521,9 +521,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T09:24:47Z",
-      "expires_at": "2026-12-27T10:59:18Z",
+      "expires_at": "2026-12-27T11:02:38Z",
       "description": "How much binary preprocessing lets a circuit decide membership with $O(N/B)$ queries reading one raw block each?",
-      "checkpoint_at": "2026-12-27T09:59:18Z"
+      "checkpoint_at": "2026-12-27T10:02:38Z"
     },
     {
       "id": "mag-check-mixing",
@@ -546,9 +546,21 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T09:46:07Z",
-      "expires_at": "2026-12-27T10:59:53Z",
+      "expires_at": "2026-12-27T11:02:10Z",
       "description": "How many rounds of choosing one endpoint per pair are needed to recover every local projection with $O(T\\log\\log n)$ advice bits?",
-      "checkpoint_at": "2026-12-27T09:59:53Z"
+      "checkpoint_at": "2026-12-27T10:02:10Z"
+    },
+    {
+      "id": "mag-check-rounds",
+      "question": "Let $N=2^n$, $s=n^2$, $B=2^m=\\Theta(n^4\\log n)$, $L=N/B$, $t=\\lfloor s/32\\rfloor$, $T=tL$, $H=T\\log_2(B/t)$, and $1\\le R\\le B/2$ integral. Let $Y$ consist of truth tables with at most $s$ gates on the address, counting binary AND and OR, unary NOT and constants, with free wires, fanout and output choice. Use the $L$ prefix blocks of length $B$. In each block disclose $o(B)$ fixed raw positions, pair the rest in advance within the block and assign each pair in advance to one of $R$ rounds of arbitrary sizes. Supply $Q$ arbitrary Boolean advice bits on the whole input. Read exactly one endpoint of each pair in its round. All choices use only the advice, disclosed positions and previous rounds, even across blocks. No other raw access or within-round dependence. Other deterministic processing is free. On every table require the exact membership bit and fixed block-local output lists of total width $o(N)$ giving the index in each block projection of $Y$ or absence. Is $Q=\\Omega(H/\\log_2(2R)+T\\log_2\\log_2 n)$ necessary uniformly over $R$, even for recovery alone on the product of the projections? Conversely can some schedule with no disclosed positions achieve this order on all inputs, using local advice of arity $O(B)$ and allowing the final decision from lists by free processing or within the same total order of one-bit queries of arity $O(B)$, $O(QB)$ pins and nesting $O(n/\\log n)$? Review each direction only in this model. Structural only. No cryptanalysis or solver development.",
+      "family": "CHECK",
+      "test": "Freeze prior exposure and an independent adverse test before source disclosure. Give the scope and separate verdicts under cost. Protected until 13:24:44 UTC or earlier settlement.",
+      "verifies": "mag-charge-rounds",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "How many advice bits are necessary and sufficient for exact block recovery with $R$ fixed rounds of one endpoint reading per pair?"
     }
   ]
 }
