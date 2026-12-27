@@ -1,0 +1,37 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-proof",
+  "question": "Encode all clocked propositional proof producers at bounded proof length, including malformed outputs, a falsifying assignment and padding. Test the converse construction of a translator with uniform soundness and polynomial time per competitor. Contrast with one published local mass separation from the guaranteed-existence program. Structural only. No solver development or cryptanalysis. Protect through 09:45:40 UTC unless resolved or a decisive obstruction.",
+  "family": "PROOF",
+  "test": "Try an unsound producer with a very late first error and a translator lacking an effective clock. Separate time, bit length and mass.",
+  "verifies": null,
+  "summary": "Bounded inspection of sparse changes to one proof system is equivalent to $p$-optimality, even allowing $1+\\lfloor\\sqrt m\\rfloor$ false approvals per interval of $m$ squarings",
+  "outcome": "candidate",
+  "links": [
+    "uses=total-dec25/ge-check-twelve"
+  ],
+  "subjects": [
+    "finite soundness",
+    "proof translation"
+  ],
+  "significance": "For every fixed positive computable error allowance with zero lower limiting ratio to the interval scale, timely approvals recover exact inspection. A positive lower limiting ratio permits an unconditional fallible test. Prefix-only square-root allowances correspond to a quantified quasipolynomial translator budget.",
+  "prior": "Chen, Flum and Müller (2022), pp. 5–7, give finite soundness and padded simulation. Chen and Flum, Theorem 7 and Definition 22, distinguish the full logic and effective clocks. Meßner and Torán (1997 manuscript), Theorem 3.1, use double exponential thresholds. Priority of the restricted comparisons is open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof/proof.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof/sparse.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof/intervals.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof/prefix.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof/mass.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof/Guard.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof/Intervals.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof/adverse.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof/guards.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof/windows.py"
+  ],
+  "published": "2026-12-27T07:02:20Z",
+  "obligation": "proof",
+  "premises": "One fixed clocked producer per unary slice. A path encodes the proof and either malformed output or its falsifying assignment. With polynomially growing prefix capacity, count deterministic false approvals on $i\\le j$ with $j+2\\le(i+2)^{2^m}$. Timely approvals must reach every scale within a polynomial per globally good description. Powers and coefficients need not be computable. The target has one polynomial clock and replays time measured by the translator.",
+  "gap": "Existence of the guard remains open. Cumulative counts give a larger permitted translation time with no strict separation proved. The mass bound excludes a particular printed-unit target only. Lean verifies stage and interval counts. The machine and bit costs, cumulative comparison and full equivalence are hand arguments awaiting independent review."
+}
