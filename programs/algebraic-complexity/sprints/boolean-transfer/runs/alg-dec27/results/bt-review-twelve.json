@@ -1,0 +1,45 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-review-twelve",
+  "question": "Let $m\\ge 2$ be an integer. Partition $\\{1,\\ldots,m\\}$ into $b\\ge 1$ nonempty sets $J$. Use $4m+b$ independent Boolean variables $a_i,b_i,c_i,d_i$ and $s_J$. For any Boolean function $f$ on this full cube let $M(f)$ be the minimum number of binary AND gates in an exact acyclic circuit for $f$, allowing arbitrary affine operations over $\\mathbb F_2$, constants and unrestricted reuse for free. No restriction is imposed on intermediate degrees. The unique squarefree polynomial over $\\mathbb F_2$ representing $f$ is required to be $P+E$, where $P=\\prod_J s_J\\big(\\prod_{i\\in J}a_i b_i+\\prod_{i\\in J}c_i d_i\\big)$ and $E$ is any squarefree polynomial of degree strictly less than $2m+b$, including zero. For every such partition, is the minimum of $M(f)$ over all allowed $E$ equal to $4m-1$? Check precisely this statement and the resource model.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and a falsification test independently before any source inspection. Evaluate the full quantified statement, its verification coverage and the limits of the conclusion.",
+  "verifies": "bt-selector",
+  "summary": "Every completion of the prescribed selector layer of degree $2m+b$ needs at least $4m-1$ binary ANDs. The layer itself attains this bound for every partition.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Multiplicative complexity of a prescribed Boolean layer"
+  ],
+  "significance": "Sharing and arbitrary lower-degree changes cannot save even one AND for this layer, for any grouping of the selectors.",
+  "prior": "The pinned proof uses a common affine factor in the two evaluations. The independent proof projects the joint gate constraints by summing out a base output and its change. Both arguments detect one surviving degree through mixed differences.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-twelve/review.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-twelve/checks.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-twelve/Projection.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-twelve/Top.lean"
+  ],
+  "published": "2026-12-27T09:25:24Z",
+  "obligation": "formal",
+  "premises": "For every $m\\ge2$ and partition into $b$ nonempty groups, use all $4m+b$ independent bits on the full cube. The squarefree representative over $\\mathbb F_2$ is $\\prod_J s_J(\\prod_{i\\in J}a_i b_i+\\prod_{i\\in J}c_i d_i)+E$ with $\\deg E\\lt2m+b$, including $E=0$. Count binary ANDs in an exact acyclic circuit with affine operations, constants and unrestricted reuse free. No intermediate degree restriction.",
+  "gap": "This is a minimum over completions. A particular nonzero lower layer might require more gates. The argument uses the absence of higher layers. Other applications and priority were outside scope.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T09:02:25Z",
+      "test": "Try to save one AND by sharing the selector products and mixing the two disjoint monomials before multiplying across blocks. Check the single block and singleton partitions at the smallest size, including lower terms from repeated factors. For a lower bound track the two restrictions of the earliest gate and whether a high-degree monomial or a derivative can be preserved after eliminating it. Test when a gate straddles both halves or a selector and when sharing makes a syntactic product count invalid. Compare the resulting gate budget with an explicit construction that needs only the specified top layer.",
+      "exposure": "I previously reviewed overlap and degree bounds, grid restrictions, parity and Hamming factorizations, threshold circuits and the homogeneous-layer bounds for XOR and AND circuits. In particular I know reverse elimination of shared AND outputs, the degree bound, finite differences, exterior products in characteristic two and derivative rank tests. I have not opened a proof or verdict for this assignment."
+    },
+    "pin": {
+      "at": "2026-12-27T09:11:45Z",
+      "revision": "509575d80ada2b5be32e555b5ad9ff7860639936",
+      "files": {
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-selector/Pair.lean": "d84c491033826461bf0ddf2bf2cf37f5ad726fe1bf725fb3d096e07b553f007b",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-selector/layers.py": "6180a201ab784c486123b2ff773ed974532fcfc916cb79c866ba2c1d2aa4a4ee",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-selector/pair.md": "bf381b1d9e7e042b745396bb9f00b23fe418236aeda5d0034511ac11425e1081",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-selector/pair.py": "3b031eb12e7b9070891e54e552cf0765766a00aefa54c350405be7e65a0c1a43"
+      }
+    }
+  }
+}
