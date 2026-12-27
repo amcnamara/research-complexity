@@ -1,0 +1,48 @@
+# Decision, comparisons and verification
+
+DECIDE · [Time implication](scale.md) · [Mass by field](mass.md) · [Oracle obstruction](oracle.md)
+
+**Receiving decision for the time bound.** Retain the implication with a selectable scale. Keep a separate obstruction on the reverse implication. The prior prediction was that the old test would charge a log horizon of order $`(m+1)^{1/\alpha}`$ and that charging the deadline alone would fail on long words. The result sharpens the latter problem. Accounting for **every** legal table gives a truncation with mean error of order $`X^\rho/\sqrt h`$. In the common oracle example no uniform polynomial batch procedure improves this to little-oh even given the indicated fast individual decisions. This answers a question about accuracy for the prescribed order and all large dyadic horizons. It does not change the required set of horizons.
+
+For ordinary CLOCK, the next test is to identify a property of the original long-word counts that fails in the two completions. In particular a method based on estimating the fraction of words with an accepting continuation would need to charge how it gets that estimate. Substituting the machine description and deadline for the entire input misses the word length. No separation, polynomial decider, estimator meeting (1) or independent review is claimed.
+
+## Direct dependencies and earlier comparisons
+
+* The contemporaneous [CLOCK precision test](https://github.com/amcnamara/research-complexity/blob/5effaeeb320312b3b11237d596c534cdbcafc388/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-mass/precision.md) uses one estimate of the balanced fraction among labelled graphs of a specified size. Our table counts successful sizes without reference to that fraction. A large change in the fraction at one size can change each later prefix count by at most one.
+
+* [CLOCK, exact code and timer](https://github.com/amcnamara/research-complexity/blob/bab9e693be0929557b1865c31e2ba1d4125ccc46/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock/proof.md) fixes the syntax and the size image. [DECIDE, two intervals](https://github.com/amcnamara/research-complexity/blob/9b415c08615df37e88165c6129bac9bae40ccdfd/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide/fields.md) supplies the linear description and paired test. Its power saving permits a constant padding multiplier. Here (4) keeps all three costs of the description length and explicitly prices growing padding. Its linear table premise is used only for that forward implication. The oracle comparison uses a fixed table. The [earlier CHECK](https://github.com/amcnamara/research-complexity/blob/094b6e5328474ac2c8a4dad5bc922814bd8c9f4c/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-review/review.md) of the historical universal step did not review either result.
+* [Exact count preservation](https://github.com/amcnamara/research-complexity/blob/843fa70730832fd2cb083357f68532803c49bb9a/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/census.md) compares indexed histories with raw words under bijections. The unit here is a successful size, counted once regardless of path multiplicity. The [SYNTH integer label comparison](https://github.com/amcnamara/research-complexity/blob/273c31b39f25e3a840ee2de1a05e9704d73bb398/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-synth/profile.md#recovering-the-answer-from-finer-counts) uses an additive promise at an individual horizon on a different statistic and different spectrum.
+* The [earlier length construction](https://github.com/amcnamara/research-complexity/blob/2878c1d025cb794979da6172160b850fbf03ebf7/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-length/summaries.md) already pads unary oracle summaries above every probe in their definitions. The [interval construction](https://github.com/amcnamara/research-complexity/blob/87f1db8bf0b914aab37c79a0bba67e709e592126/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-intervals/intervals.md#successive-trials-at-one-length) protects accepting paths along a sequence of trials under unary equality. Its [census comparison](https://github.com/amcnamara/research-complexity/blob/87f1db8bf0b914aab37c79a0bba67e709e592126/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-intervals/census.md) concerns first-word output. Here the summaries cover binary inputs, the exponent has an extra logarithm, and the budget fixes all accessible answers before the direct transcript. The proof needs a large difference in the occupied rows and a loss in an entire table of counts. A single hidden positive could not force that loss.
+
+## Primary literature and limits of the search
+
+* [Allender, April 1990 manuscript, Theorem 1, pp. 9–13](https://people.cs.rutgers.edu/~allender/papers/mst.upsep.pdf#page=9) uses padded oracle answers and sparse positive words in a relative double-exponential equality and polynomial separation. See the [journal record](https://doi.org/10.1007/BF02090390). The increasing-length recursion is prior. Here all binary answers at the shorter scale are present. The changed words occupy a large fraction of one word field, with a mean error conclusion on the ordered image.
+* [Goldsmith, Ogihara and Rothe, preprint v1, Theorems 4.2 and 5.5](https://arxiv.org/pdf/cs/9809002v1#page=15), [journal](https://doi.org/10.1006/inco.1999.2810), consider lists containing exact values and [a relative separation for exact census](https://arxiv.org/pdf/cs/9809002v1#page=19). The proposed comparison fixes a different binary time hypothesis and permits errors at every argument as long as their mean is small.
+* [Chakraborty, Chakraborty, Kumar and Meel, ICALP 2023, Theorems 1.1 and 1.2](https://drops.dagstuhl.de/storage/00lipics/lipics-vol261-icalp2023/LIPIcs.ICALP.2023.123/LIPIcs.ICALP.2023.123.pdf#page=4), also [v1](https://arxiv.org/pdf/2306.10281v1#page=3), study the number of calls to solution and sampling oracles under a probabilistic approximation guarantee. Their resource, oracle response and error criterion differ here. The local metadata match attached the preprint to article 129, which the [publisher](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2023.129) identifies as a different paper. I used [article 123](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2023.123) and excluded the mismatched citation neighborhood.
+
+I checked the scoped index and history, semantic and lexical searches, the academic graph and public primary texts for approximate ranking, prefix counts, unary census, sparse sets, relative exponential time, padded oracle answers and approximate counting oracles. Search snapshots included S2AG CS v2 of 10 November 2026, arXiv 316 with updates through 25 December and July 2026 Crossref-to-arXiv links. The older local index signalled staleness. I compared source files at pinned revisions, sampled references and checked later citations under paper identifiers. The local S2 graph restricts citing papers to 2020 onward. It had one citing record each for the older census and upward separation papers, and no resolved corpus ID for the correct ICALP DOI. These searches cannot exclude related results in other oracle models. Priority remains open.
+
+## Replay
+
+From the root of this checkout with the pinned Lean dependencies already built, run
+
+```sh
+set -eo pipefail
+here=programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-scale
+python3 -B "$here/weights.py"
+python3 -B "$here/finite.py"
+(
+  cd lean
+  export LEAN_PATH="$(find "$HOME/Workspace/math/.lake/packages" -type d -path '*/.lake/build/lib/lean' -prune | paste -sd: -)"
+  for file in Replies Loss; do
+    "$HOME/.elan/bin/lean" --trust=0 -DwarningAsError=true -j1 "../$here/$file.lean"
+  done
+)
+node graph/github_math.cjs "$here"/*.md
+node --test graph/test_markdown_math.cjs
+```
+
+* [Weights](weights.py) checks all positive table lengths through 19 bits, exact rational row weights, 4,323 short history tail inequalities and 4,320 instances of the paired log loss identity.
+* [Finite tests](finite.py) check 98,304 assignments on restricted coordinate sets, 102 pairs of completions, 43,218 small error comparisons and 18 examples of the integer stage margins. The adverse cases drop a negative probe, let direct probes exhaust a row, or retain a previous positive with an empty suffix. Merely choosing a new **full address** longer than prior addresses would leave the last error in the proof.
+* [Replies](Replies.lean) verifies `lock` and `completions`. It takes an ordered list of Boolean functions satisfying the certificate condition for true answers relative to earlier ones. It proves a bound on the size of a restriction preserving every reply and constructs the low and high completions preserving any additional direct probe set. [Loss](Loss.lean) verifies `pair` and `twoTables` for integer tables, given the separation of the true increases and the bounds on interval locations. With Lean 4.19.0 and Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` the printed dependencies are subsets of `propext`, `Classical.choice` and `Quot.sound`.
+* These checks cover the finite lemmas only. The mapping of oracle computations to certificates, uniform time accounting, syntax tail proof, asymptotics, recursive stage construction, compiler premise and prior linear table lemma remain hand arguments or dependencies.
