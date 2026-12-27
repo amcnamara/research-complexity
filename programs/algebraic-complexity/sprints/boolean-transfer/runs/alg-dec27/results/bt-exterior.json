@@ -1,0 +1,41 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-exterior",
+  "question": "For arbitrary full-cube Boolean circuits on $N$ bits with $g$ binary AND gates and free XOR, constants and reuse, price the degree $d=g+1-h\\ge1$ layer of the canonical multilinear polynomial over $\\mathbb F_2$, even if earlier layers cancel or the formal degree is exponential. Test the supervisor's exterior calculation. Eliminate affine placeholders for the AND outputs backwards. A maximal step contracts the used placeholder in a simple wedge then wedges its two linear factors. A missed gate or a degree loss on multiplying by an affine form consumes slack. Test encoding the no-growth part by the linear coefficient of a diagonal substitution on a wedge, including the constant. For each schedule can one simultaneous parameter recover all losses as one coefficient, and can Cauchy–Binet in characteristic two recover the formal squarefree output and bound the dimension of its full mixed derivative space? Aim at $\\operatorname{poly}(N,g)2^{o(g)}$ gates and derivative dimension $2^{d+o(g)}$ for $h=o(g)$, with explicit finite costs, or isolate the first failure. Compare disjoint products of $x_1x_2+x_3x_4$ as a control, including simpler affine restriction bounds. Seek a decision beyond that control, distinguish actual Boolean cost from formal size and check priority. Distinct from the closed digit tests. Protected to 09:05 UTC unless resolved. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Preserve the existing run and clock.",
+  "family": "CONTEXT",
+  "test": "Start with a repeated AND output on both inputs, a zero highest wedge, constant terms, and products with independently forced collisions. Separate coefficient extraction from evaluation on bits.",
+  "verifies": null,
+  "summary": "For $g$ binary ANDs with free XOR, the layer of degree $d=g+1-h$ has formal size $\\mathrm{poly}(N,g)2^{o(g)}$ when $h=o(g)$ and mixed derivative dimension at most $(h+1)2^{g+1}$. A shared linear space gives stronger Boolean lower bounds on selector examples.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-decision"
+  ],
+  "subjects": [
+    "multiplicative complexity",
+    "homogeneous layers",
+    "translation dimension",
+    "exterior algebra"
+  ],
+  "significance": "Two minimum supports under distinct input weights can force a linear excess of binary AND gates over degree even with all other layers free. One shared selector separates this test from translation dimension and nested affine restrictions through prescribed pairs.",
+  "prior": "Schnorr gives the degree baseline. Boyar and Peralta Lemma 7, Çalık et al. Theorem 2 and Braulov et al. Lemma 3.4 and Theorem 1.1 supply the comparison tests. The supervisor proposed the exterior calculation. Fresh-product translation doubling was also obtained independently here. The incidence rank itself is classical. Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-exterior/return.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-exterior/exterior.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-exterior/exterior.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-exterior/Loss.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-exterior/space.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-exterior/space.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-exterior/Pivot.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-exterior/translation.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-exterior/translate.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-exterior/Translate.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-exterior/comparison.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-exterior/flags.py"
+  ],
+  "published": "2026-12-27T08:38:40Z",
+  "obligation": "formal",
+  "premises": "On the full binary cube use $g$ binary AND gates with free affine operations and reuse. For $1\\le d=g+1-h$ the exact formal layer over $\\mathbb F_2$ costs polynomial overhead in $N,g$ times the integer coefficient $[t^h](1+2t)(1+3t)^g$. All layers share one linear space of dimension at most $g+1$. The binary translation rank is at most $2^{g+1}$ with equality exactly at degree $g+1$. The derivative bound is asymptotically tight for $h=o(g)$. The translation and support arguments are separate from the original review pin.",
+  "gap": "Full-cube equality is essential here. Formal compilation, equality and the support argument are hand proofs awaiting separate assessment. The explicit Boolean lower bounds are linear. For one selector the exact cost between $2m+\\lceil 2m/3\\rceil$ and $4m-1$ remains open."
+}
