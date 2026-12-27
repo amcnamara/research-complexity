@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T20:48:42Z",
   "review": "2026-12-27T22:48:42Z",
   "status": "accepting",
-  "as_of": "2026-12-27T16:46:27Z",
-  "catalog_revision": 28,
+  "as_of": "2026-12-27T16:46:41Z",
+  "catalog_revision": 29,
   "tickets": [
     {
       "id": "l2-host",
@@ -345,9 +345,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:44:55Z",
-      "expires_at": "2026-12-27T17:45:02Z",
+      "expires_at": "2026-12-27T17:46:31Z",
       "description": "Can one common replacement still cost superpolynomially many gates when every constant setting of the NOT uses is saved?",
-      "checkpoint_at": "2026-12-27T16:45:02Z"
+      "checkpoint_at": "2026-12-27T16:46:31Z"
     },
     {
       "id": "l2-ternary",
@@ -361,6 +361,18 @@
       "expires_at": "2026-12-27T17:45:57Z",
       "description": "Can a subcubic graph with a single ternary intersection test on each edge require exponentially many rectangle vertices?",
       "checkpoint_at": "2026-12-27T16:45:57Z"
+    },
+    {
+      "id": "l2-check-budget",
+      "question": "Let $G$ be a simple four-regular undirected graph with $v$ vertices and a single public charged vertex, all other charges zero. Use $P=16v$ ports indexed by a vertex and a tuple of one binary address per incident edge. A raw Alice word enables exactly one tuple per vertex using one global address per edge. A raw Bob word is defined by a table of two bits on each edge. It enables each tuple exactly when the sum modulo two of the addressed bits equals the vertex charge. All assignments are allowed. For $1\\le b\\le v$ accept every word made by adding at most $b$ ports in total to one raw Alice word. Reject every subset of any raw Bob word. Answers elsewhere are free. Let $C(G,b)$ be the least size of an exact deterministic circuit counting binary AND, binary OR and unary NOT gates once including shared producers and input complements, at most one NOT, free inputs, constants, wires, fan-out and depth. Write $L=\\log_2(2C(G,b)+1)$. Are the following bounds valid? (i) For every fixed $\\alpha>0$, on every graph with at least $\\alpha s$ edges leaving each set of $s\\le v/2$ vertices, $L=\\Omega_\\alpha(\\log_2 v+b/\\log_2 v)$. (ii) There exists a sequence with fixed positive expansion, one graph and charge per sufficiently large order, with $L=\\Theta(\\log_2 v+b)$ simultaneously at all budgets. (iii) With probability tending to one, a uniform simple four-regular graph has fixed positive expansion and $L=O(\\log_2 v+b/\\log_2(2v/b))$ simultaneously for all such $b$ and all singleton charges. Identify any external mathematical premises.",
+      "family": "CHECK",
+      "test": "Freeze prior exposure and your independent first test from this statement before any disclosure. Give separate verdicts for the three claims.",
+      "verifies": "l2-total-edits",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Which bounds hold for one NOT with a total budget of Alice additions and full downward closure on the other side?"
     }
   ]
 }
