@@ -1,0 +1,44 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-path-adaptive",
+  "question": "Under path change the access budget of 57ec46dd757477e73fbe2b4f2c3fa9a4d5b78a0d. A uniform labelled digraph with loops on $u\\ge2$ and an independent uniform relabelling disagree under a bit table with probability $\\Delta$. Put $k=\\min\\{v:v!\\ge2^{u^2}\\}$. On each of two independent uniform orders of one directed path of length $k+3$ vertices run the same deterministic polynomial bit time compiler, drawing no other coins, with adaptive calls to the table at size $u$. Let $D$ be its disagreement probability. Require $D=0$ iff $\\Delta=0$ and $\\sup_{\\Delta>0}|D/\\Delta-1|\\to0$ over all tables at each size. Is a bounded expected number of calls per order enough, uniformly over tables, with a fixed polynomial worst case clock? Does the previous threshold of diverging budgets survive? Keep zero off paths and unused sizes. Separate adaptivity and the expected budget. Identify any quantitative obstruction or precise failure of the fixed-list argument. No source inspection or advice. Structural only, no cryptanalysis or solver development. Protect through 14:20 UTC unless resolved or decisively blocked.",
+  "family": "PATH",
+  "test": "Test rare long transcripts, shared popular queries and table-dependent stopping. Account for the possible sign of the output bias and correlations from independently chosen ranks querying the same table.",
+  "verifies": null,
+  "summary": "Bounded expected calls fail even with adaptive stopping. Any effective growing cap of at least two suffices for independent path orders with vanishing worst-case relative error",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-path-random",
+    "uses=logic-dec27/logic-path-fidelity",
+    "uses=logic-dec27/logic-path-density"
+  ],
+  "subjects": [
+    "bounded order invariance",
+    "query complexity",
+    "adaptive stopping"
+  ],
+  "significance": "For growing $q\\le\\sqrt{\\log_2 u}$, relative error has exponent two in expected calls versus one under a hard cap, up to logarithms. Rank-only schedules attain both exponents. Early stopping needs at most two calls on invariant tables, asymptotically optimal even on average over those tables.",
+  "prior": "The previous PATH threshold charged a hard nonadaptive cap. Nacu and Peres, Proposition 23, concern exact simulation from i.i.d. coin flips. Ben-David and Kothari use hitting of sensitive blocks. Rhee and Glynn give the single term estimator. The calibration and cost claims concern two independent path orders. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-adaptive/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-adaptive/coupling.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-adaptive/coupling.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-adaptive/Coupling.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-adaptive/tails.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-adaptive/tails.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-adaptive/levels.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-adaptive/sampling.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-adaptive/levels.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-adaptive/level_checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-adaptive/Levels.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-adaptive/invariant.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-adaptive/invariant.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-adaptive/Leaves.lean"
+  ],
+  "published": "2026-12-27T11:08:00Z",
+  "obligation": "path",
+  "premises": "Uniform labelled digraphs with loops, $u\\ge2$, $k$ least with $k!\\ge2^{u^2}$. The same deterministic compiler on each of two independent uniform path orders of $k+3$ vertices uses rank alone, adaptive table calls at size $u$ and polynomial worst-case bit time. No source inspection or advice. Expected cost on each table, worst-case relative error over tables at each size, exact zero equivalence, zero off paths and gaps, inclusive unary transfer.",
+  "gap": "Logarithmic factors in both rate bounds remain open. Independent review is needed for transcript conditioning, approximation, operator bounds, the rank budget and the implementation. Lean covers finite charges and telescoping. Small inputs exercise the actual fallback, with reduced and synthetic tests for the main regime."
+}
