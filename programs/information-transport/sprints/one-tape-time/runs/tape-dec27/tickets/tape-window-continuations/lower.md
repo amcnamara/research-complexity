@@ -76,7 +76,7 @@ Only rejection at that prefix was used. The switch may involve many disconnected
 
 ## Recovering a record class
 
-Order the labels arbitrarily. Save the coordinates $i$ for which $`a_i`$ comes before or equals $`b_i`$. Process the labels in order. All bits in $`D_l`$ are known when $l$ is processed. An unsaved bit of $`D_l`$ already belonged to $E_j$ for a preceding label $j$. By (3), $`D_l`$ determines $`E_l`$ on this class. Thus the saved coordinates distinguish all prefixes in the class. Reverse the order. Every split coordinate is saved just once across the two orders. Use the cheaper order to get
+Order the labels arbitrarily. Save the coordinates $i$ for which $`a_i`$ comes before or equals $`b_i`$. Process the labels in order. All bits in $`D_l`$ are known when $l$ is processed. An unsaved bit of $`D_l`$ already belonged to $`E_j`$ for a preceding label $j$. By (3), $`D_l`$ determines $`E_l`$ on this class. Thus the saved coordinates distinguish all prefixes in the class. Reverse the order. Every split coordinate is saved just once across the two orders. Use the cheaper order to get
 
 ```math
 |S|\le 2^{m-F/2}. \qquad (4)

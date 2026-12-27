@@ -46,3 +46,7 @@ The run tested all 2,040 dictionary–query combinations on nonempty dictionarie
 | 512 | 8 | 565,759 | 7 |
 
 I also compared `trie.permute(tuple(range(m)))` to `tuple(order.middle(m))` for every $`1\le m\le700`$. The local [order.py](../tape-reuse-order/order.py) matched the pinned source digest `93b1e84d93c9c74039bde054bd306a22147e45402daa019dcd04bd6f7bbf6f74`, and all maps agreed.
+
+## Continuation filters
+
+Run `python3 -B "$D/filters.py"`. This checks the arithmetic in [the radius comparison](radius.md). Each catalogue must reject every other row's continuation at its own prefix as well as errors in the specified ball. For all 32,640 two-word catalogues at length eight with radius one, enumeration of every continuation at each promised prefix gave 585,472 required rejections and 4,703,044 acceptances of unspecified wrong continuations. All correct pairs were accepted. At radius two the four reproducible samples per length rejected all 4,560 prescribed pairs at length 27 and 33,328 at length 64. The simulation checks the comparison arithmetic and residue update. Physical costs for the filters and the [timing comparison](timing.md) remain hand proofs.
