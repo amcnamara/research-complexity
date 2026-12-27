@@ -1,0 +1,73 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-sparse",
+  "question": "Review under clock. A deterministic finite control has two named heads reading the same immutable binary word of length $m\\ge0$ with distinct endmarkers at $0,m+1$. Both start at $0$. Seeing only state and scanned symbols, each step updates state and simultaneously stays or advances one cell per head, clipped at the right marker. Only accepting halts accept. Infinite runs reject. Peak $d$ is the maximum absolute distance over configurations, including start, markers and terminal move. Write $L(m)=\\lceil\\log_2(m+2)\\rceil$. Eligible lengths admit some accepting word with $d\\le\\alpha L(m)$, tested on that word alone. A progression is $\\{a+np:n\\ge0\\}$ for integers $a\\ge0,p>0$. First, for every fixed rational $0<\\alpha<1$ and every such machine, any infinite eligible set contains a progression. Second, for each fixed rational $\\alpha>1$ a single machine halts and satisfies this cap on every input and accepts infinitely many lengths containing no progression. Third, for each fixed integer $k\\ge0$ every such control effectively translates into one in the same model on the same words preserving acceptance, with one step per original step and peak $\\max(0,d-k)$ at each corresponding prefix, where $d$ denotes the original prefix peak. Protect through 15:38 UTC unless resolved or decisively blocked. Structural only.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and your independent adverse test before source disclosure. Give separate verdicts and verification scope for all three statements.",
+  "verifies": "logic-clock-sparse",
+  "summary": "For binary two-head runs below factor one of $\\lceil\\log_2(m+2)\\rceil$, infinite eligible lengths force a progression. Above one a halting machine obeys the cap everywhere with infinite progression-free support. Fixed peak subtraction is exact.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=logic-dec27/logic-check-log"
+  ],
+  "subjects": [
+    "two-head automata",
+    "logarithmic head separation",
+    "sparse accepting lengths"
+  ],
+  "significance": "The distinction concerns entire arithmetic progressions of accepting lengths. Below one it follows from a single repeated binary interval on a checked word. Above one every attempted width is paid for even on rejections. The simulation keeps the halt time and acceptance unchanged.",
+  "prior": "Ibarra and Tran, Section 7.1, Theorems 14 and 16 address constant synchronization on all inputs. Bertoni and Goldwurm, Proposition 8 gives a census encoding without this cap. My prior logarithm review already proposed the one-sided timer. This review independently checked first errors, stopping lengths, replay and a one-symbol simulation. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-sparse/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-sparse/seams.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-sparse/truncations.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-sparse/prefixes.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-sparse/Width.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-sparse/Slot.lean"
+  ],
+  "published": "2026-12-27T11:59:38Z",
+  "obligation": "clock",
+  "premises": "Deterministic finite control, two nonsensing one-way heads initially on the left marker of the same binary word, stays and simultaneous advances clipped on the right. Only accepting halts accept. Peak includes all configurations and the terminal move. For rational $0\\lt\\alpha\\lt1$ require $d\\le\\alpha L(m)$ only on the accepting witness. For each rational $\\alpha\\gt1$ one halting machine obeys it on all inputs. For each fixed integer $k\\ge0$ a step-for-step same-word translation attains $\\max(0,d-k)$ at every prefix.",
+  "gap": "No failure found in the three assigned statements. The external case $\\alpha=1$ and other parent claims are outside this verdict. Lean verifies the independent prefix simulation and the timer arithmetic. First-arrival semantics, timer grammar, prefix hypotheses and the original two-queue content argument remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T11:37:56Z",
+      "test": "Possible failures are a collision with unequal unread data, an early high peak on a short malformed prefix, and an unimplementable zero test when the lag changes sign. First cut an accepting run at first visits of fresh binary cells. Try to splice equal frontier records with different old histories and right-end distances, including halts before inspecting all letters. Require positive progress, a single word on both heads and a binary exponential bound with no extra alphabet factor. Above the threshold truncate every phase just before and after a head movement, corrupt boundaries, and test how many input symbols are already forced when a new peak occurs. Check that accepting lengths really exclude every progression rather than only being nonperiodic. For the translation independently try placing each physical head at its virtual position advanced by up to k toward the leader, caching the skipped symbols. Challenge clipping, both leader changes, unequal lags hidden by repeated symbols, idle and infinite runs, the empty word, k zero and the very last move. Compare complete prefix traces, including peaks, against the original.",
+      "exposure": "I previously reviewed this program's path, two-head square-root and logarithmic questions, gap, forward power and squared-log clocks, indexed histories, rate and spectra, three-name successor, three-head logarithmic and one sensed pair claims, two orders, and first-point graph counts. I have seen related program summaries, including head-distance, row and padding ideas. I know bounded-lag buffer arguments and pumping. This is substantial related exposure. I have not deliberately consulted this ticket's proof before freezing and do not claim complete blindness."
+    },
+    "pin": {
+      "at": "2026-12-27T11:38:23Z",
+      "revision": "2597dedbab83460f6cd6ebb380bb8bba0bf2fde6",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/Bridge.lean": "e003639cb4e52ce214017d0258c1a3e02941d2f5eec66b1159696e5bd6495047",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/Cache.lean": "19d8546abf05658773f0e4e6852ba124ed95f4bbd6d0752d01a8b8f8d352c249",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/Gate.lean": "f14d81544e27cf5b4f1b438198823c1d801b325292e9b9208162499ae3d4c5ee",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/Lap.lean": "88830e29ca2bc9ca116e9b44bed13c18c2d1a604beeace19b64d144d2c79aff2",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/Prefix.lean": "ab5ccf9fc73e9262bcac7b785e30ab03981edb86f4af4d7e14a6caee418e6a6d",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/Shadow.lean": "264443079837f0d2da550708ce1a22404a9d9389ac7624421ef1138e9086ea15",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/bounds.md": "59fdac5818ad30ba13262efeb4ad8601098cf406bb6f286a463edd27e47545a2",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/cache.md": "17fb699d05e808f737d9b441b50ff870512f5c56c639e5f348dfbf5a9c251078",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/cache.py": "897d643d7c2305596a1c2b2355ab0682eedd9f6f5d99f6d191a9a12f39ad0f08",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/cover.md": "cb04b2ca487a0324ff7808d63353d23a2f251f53a38b299334dff996c6893fba",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/cover.py": "0bd555f868e87980b971c955a9e8bf82db88d061cb55caa2fbd1d2d33cb00198",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/flow.md": "05e1fff9a96250d033e8b64ce9de1e30d86c213bcb9215c20ac9b69192ba59da",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/four.md": "fd6984152741f2931b7adc2ae638b1dfc33f2f5a24873fdd7a0bd2041a1714a1",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/four.py": "4e7ab39412d0fc59c81dbb62238845f1bc384d355eee20e7497f48e5072a6dd8",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/lap.md": "79865068878149dbe454cd40af2b86ada39faf03048821f89cbf4447d34a1c53",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/lap.py": "1ad91c47b2a079cd6d01c843c45ccbb6acd80748c071f361d7d671549b70d023",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/mass.py": "1b2634e9674f10d3dc4c0c3708be4cfdc1e85e2853d019099d289f6f7f8ae1c6",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/rank.md": "4cb901af1428c3c1103173e2ea423a7f1bdb18535cddfa58e88a721f0ba54c51",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/reset.md": "af4d036ba8259de8e4b95e8eaaf2f4bd41efcce22bea78d5ddb4c2b8c98ce4e5",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/return.md": "976e6ae84106426bb94475759cde0800cbcbcffdb4fe284d40b35d5ece0f7ff8",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/sample.c": "b2e93ff5e9ef05ffe3d0770b93b8d6d5ac524027c535cc5d9ae46653ebdf3dc4",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/scope.md": "560a603dda3e9deaf3fa6ddd8b84e1e90ed92489a40abaacffdf917de752ced6",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/shadow.md": "0baabf0230ef98bb1ab3f3b84798a0012cab89308237f24568b1f78ce1f4a652",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/sparse.md": "3e0e28297236778aa286e9460cb723df12cf818597d4f33e4e9aada5ab1060e0",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-sparse/timer.py": "2c0b5c087843b0dbfc3013fe1576cde88e86a6633e13b013a1b11950fe1dce39",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-clock-sparse.json": "b21ecb47804f6b5f67084e23c0acb80b275812948910ffbb8943a02f4dec6ca3"
+      }
+    }
+  }
+}
