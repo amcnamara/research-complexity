@@ -1,0 +1,50 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-linear-map",
+  "question": "Revised HOST. Return explicitly with --obligation compare. Use your exact fixed pair $S,W$ at 8c1c85e43fc00a8fef599ad47e9433627105573d and unchanged singleton charge. At equal graph order for every sufficiently large $v$, can a positive circuit of size $O(v)$ map all positives to positives and all negatives to negatives in either direction? Compare the available price with your triangle obstruction. Begin with functions reading two full input rows per target port, then allow arbitrary intermediate gates and sharing. Distinguish impossibility of a local map from the cost of arbitrary preprocessing. Identify exact additive slack at $P^8$, $P=16v$, and the effect on a hypothetical growing saving at some fixed exponent. Retain checked premises and separate earlier comparisons from new conclusions. Zero error, free gap answers, count all binary AND/OR and unary NOT physical gates including negated inputs and shared producers once, free fan-out, depth, constants, wires. No NOT in the additional positive preprocessing. Structural only. Protected through 20:40 UTC or decisive handback.",
+  "family": "HOST",
+  "test": "At equal order determine which active output rows can jointly depend on two source rows consistently for every coherent input and for the corresponding deleted-row tests. Quantify any loss before extending to linear gates.",
+  "verifies": null,
+  "summary": "At equal order on the fixed pair, monotone maps with two source rows per port are impossible in either direction. Arbitrary maps need linearly many AND and OR gates each.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-family-cost",
+    "uses=lift2-dec27/l2-attribution",
+    "uses=lift2-dec27/l2-uniform-host",
+    "uses=lift2-dec27/l2-check-uniform",
+    "uses=lift2-dec27/l2-escape",
+    "uses=lift2-dec27/l2-same-host",
+    "uses=lift2-dec27/l2-direct"
+  ],
+  "subjects": [
+    "monotone reductions",
+    "negation-limited circuits",
+    "promise separation"
+  ],
+  "significance": "The directional lower prices are $\\Delta/3$ and $\\Delta/7$ for triangle gap $\\Delta$. Each gate type separately costs linearly. Common strip compression removes at least a fifth of the vertices with at most $260P$ gates and a wire return. An equal-order linear map would transfer an entire growing saving at some fixed degree.",
+  "prior": "The earlier fixed pair admits a projection with constant order loss and excludes one-row functions at equal order. Its common triangle bound was $\\Delta/24$. Hall supplies the representative selection. Rank grouping and the affine path and charge constructions are prior.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-linear-map/result.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-linear-map/replay.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-linear-map/two.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-linear-map/pairs.cpp",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-linear-map/Count.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-linear-map/shared.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-linear-map/robust.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-linear-map/Slack.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-linear-map/types.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-linear-map/types.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-linear-map/Types.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-linear-map/strips.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-linear-map/strips.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-linear-map/Strips.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-linear-map/boundary.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-linear-map/triangle.py"
+  ],
+  "published": "2026-12-27T19:32:34Z",
+  "obligation": "compare",
+  "premises": "Same pinned pair $S,W$ at every large $v$, unchanged first-core singleton charge, $P=16v$. Exact map of both full closures, free gap answers. Count physical binary AND and OR once with no new NOT, arbitrary intermediate gates and sharing. Downstream unary NOTs include input complements. Two-row rigidity uses the finite C++ test. The earlier separator lower bound retains induced packing, fixed-alphabet Index lifting and connected rational Tseitin degree.",
+  "gap": "At equal order a map of size $t$ costs $t$ additive slack at $P^8$. The new lower bounds allow $t=O(v)$ and existence remains open in both directions. A three-row triangle partition breaks the counting inequality with normalized rejection $91/88$. Test joint consistency across target edges on the compressed pair. Independent review and priority remain open."
+}
