@@ -1,0 +1,29 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-target",
+  "question": "Use opposite decisions on the same exact De Morgan MCSP slice at fixed $k=2$, $N=2^n$. Supply row and column maps for one explicit witness. Price full rows, columns and unlabelled entries. Prove a bound uniform for every admissible positive shift or a factorization defeating that witness. Structural only. No cryptanalysis or solver development. Protect through hour 4 unless settled earlier.",
+  "family": "TARGET",
+  "test": "Compare Hrubeš’s rank criterion with the limit of arbitrarily small shifts. Separate a restricted witness from the full target.",
+  "verifies": null,
+  "summary": "Edited address trees against every rejecting column of exact $n^2$ MCSP have nonnegative rank at most $2N+o(N)$ at every admissible shift.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "nonnegative rank",
+    "hardness magnification"
+  ],
+  "significance": "Deleting this family of $2^{\\Theta(n^2\\log n)}$ accepting rows costs at most $2N+o(N)$ in the minimum. Even a witness touching the decision boundary can miss the size scale required for magnification.",
+  "prior": "Hrubeš (2020), Theorems 2.3 and 2.5 and Observation 3.8. MurTree (JMLR 2022), equation 1, and Martin, Rardin and Campbell (1990) supply precedents for node budgets and state prices. The edited-row obstruction on the exact slice is a deduction. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-target/witness.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-target/checks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-target/Factor.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-target/check.py"
+  ],
+  "published": "2026-12-27T04:24:03Z",
+  "obligation": "rank",
+  "premises": "Exact De Morgan MCSP at $N=2^n$ and threshold $n^2$ for sufficiently large $n$. All rejecting columns against address trees of depth $\\lfloor n/5\\rfloor$, at most $\\lfloor n^2/8\\rfloor$ splits and up to $\\lfloor n\\lfloor\\log_2 n\\rfloor/8\\rfloor$ arbitrary edits. The bound extends to the largest common accepting radius. Real factors cover every entry and every admissible positive shift.",
+  "gap": "The other accepting rows can still carry superlinear rank. No bound of this scale for the full minimum follows. Independently minimizing child errors fails under a common-output constraint. Lean covers the generic factorization for $\\epsilon\\le1$ and budget arithmetic. The application and minor are hand proofs."
+}
