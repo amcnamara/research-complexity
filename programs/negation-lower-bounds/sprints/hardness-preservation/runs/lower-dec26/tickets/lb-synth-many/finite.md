@@ -9,7 +9,7 @@ Take any finite number of bits in any finite partition, and let $Z$ be the indep
  H=\min_\lambda\mathbb E_Q[-\log_2 z(X)],\qquad
  z(x)=\sum_{v:x\in C_v}\lambda_v. \qquad (27)
 ```
-The minimum ranges over probability distributions on full choices. Uniform choices give $`H\le j`$. A minimizer exists by compactness with lower semicontinuity and has $`z(x)\gt0`$ throughout the support. This is graph entropy for the [compatibility graph](https://github.com/amcnamara/research-complexity/blob/df2b4199dee33efc11151886f36abde753041394/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-residuals/compatibility.md#one-entry-and-one-independent-set) by the [vertex-packing formula, Csiszár, Körner, Lovász, Marton and Simonyi, Lemma 8](https://www.renyi.hu/~simonyi/csklms.pdf#page=11). The arguments below use (27) directly. At an optimum, perturbing toward a point mass at each $v$ gives
+The minimum ranges over probability distributions on full choices. Uniform choices give $`H\le j`$. A minimizer exists by compactness with lower semicontinuity and has $`z(x)\gt0`$ throughout the support. This is graph entropy for the [compatibility graph](https://github.com/amcnamara/research-complexity/blob/df2b4199dee33efc11151886f36abde753041394/programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-synth-residuals/compatibility.md#one-entry-and-one-independent-set) by the [vertex-packing formula, Csiszár, Körner, Lovász, Marton and Simonyi, Lemma 8](https://www.renyi.hu/~simonyi/csklms.pdf#page=7). The arguments below use (27) directly. At an optimum, perturbing toward a point mass at each $v$ gives
 ```math
  \sum_{x\in C_v\cap\mathrm{supp}(Q)} Q(x)/z(x)\le1 . \qquad (28)
 ```
