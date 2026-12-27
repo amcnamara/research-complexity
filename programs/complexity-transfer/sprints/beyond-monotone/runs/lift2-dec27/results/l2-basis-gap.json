@@ -1,0 +1,46 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-basis-gap",
+  "question": "Revised SUPPORT. Finish explicitly with --obligation circuit. Use the revised local SPRINT.md and sprint.json. Fix the simultaneous four-regular family and singleton charge of l2-uniform-host pinned at 3b08d31999346ead42f6f26b64432e6cfdf6d510. To remove choices take the lexicographically first valid labelled construction at each sufficiently large order $v$ for one fixed set of admissible constants, before choosing any budget. Prefer proofs uniform in these choices. Keep the three checked premises explicit. Use $P=16v$, both full two-address closures, zero error and arbitrary other answers. Count physical binary AND and OR and unary NOT gates including inputs negated and all producers once. Reuse, wires, inputs, constants and depth are free. Write $K_a(P)$ at cap $P^a$. Compare first at $a=8$ for all large orders, then at general fixed exponents. State any exponent change and any subsequence separately. Structural only. No solver work or cryptanalysis. Does your fixed sparse matrix at b4a855b667c831804812cc37fd76022e6a57308a admit monotone binary circuits separating all bases from the prescribed hyperplanes at gap $g(n)\\to\\infty$ with one polynomial exponent? Attack the scalar promise itself on this matrix, or a structural bottleneck whose cost implies a decision on it. Return the exact size after threshold selection, storage, all auxiliary computations, sharing and any complements. Translate it into a NOT saving on the common family with a fixed numeric cap where possible. Keep separate from ESCAPE's direct use of partial witnesses. Protected through 20:25 UTC or decisive handback.",
+  "family": "SUPPORT",
+  "test": "First predict a scale of the gap. Test the fundamental exchanges from one basis and a hyperplane missing the target, including alternative exchanges chosen adversarially. Try the first growing gap you can price and check all intermediate overheads. A requirement to output every omitted response would need its own reduction.",
+  "verifies": null,
+  "summary": "At $g(n)=\\lceil\\log_2\\log_2 n\\rceil$, polynomial monotone size on the fixed sparse matrix is equivalent to inverse polynomial advantage against complementation for every law on the specified bases of identically self-dual binary matroids, at one polynomial size bound.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-windows",
+    "uses=lift2-dec27/l2-check-bases",
+    "uses=lift2-dec27/l2-check-uniform",
+    "uses=lift2-dec27/l2-uniform-host",
+    "uses=lift2-dec27/l2-check-cap",
+    "uses=lift2-dec27/l2-serial",
+    "uses=lift2-dec27/l2-escape"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "binary matroid bases",
+    "Hamming weight windows"
+  ],
+  "significance": "For $g=\\lceil\\log_2\\log_2 P\\rceil$, $B(P,g)=O(P^{6-\\epsilon})$ or the same bound on the prescribed dense endpoints at index $6P$ would give a growing NOT saving at $P^8$. A test of size $O(P^\\sigma)$ with advantage $\\Omega(P^{-\\eta})$ for every paired law suffices at each fixed $a\\gt\\max(3,2+\\sigma+2\\eta)$. Sparse supplies give only the corresponding subsequence. Review duality.md with price.md, especially the two endpoint orientations after augmentation and the use of flag-controlled trailing identities before amplification.",
+  "prior": "The earlier l2-windows inequalities were independently checked. Kardeş arXiv:2612.00464v1 Lemma 5.1 has a width-dependent direct cost. Cavalar et al. arXiv:2512.19515v1 Theorem 4.16 treats total rank. The new applications are the complementary endpoint reduction, the paired law obstruction and the shared prefix price. The l2-serial count transfer does not supply port-weight intervals without an extra hypothesis. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-basis-gap/duality.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-basis-gap/price.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-basis-gap/scores.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-basis-gap/dense.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-basis-gap/local.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-basis-gap/exchanges.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-basis-gap/remove.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-basis-gap/checks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-basis-gap/Prefixes.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-basis-gap/dual.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-basis-gap/prefixes.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-basis-gap/replay.py"
+  ],
+  "published": "2026-12-27T18:34:38Z",
+  "obligation": "circuit",
+  "premises": "Fix the lexicographically first ordered construction and singleton charge in price.md at each large order, $P=16v$, both full two-address closures, zero error, arbitrary other answers. Charge all physical binary AND/OR and unary NOT gates once, including input complements, producers and storage. The lower comparison keeps simultaneous induced packing, fixed-alphabet rational Index lifting and connected rational Tseitin degree. The transfer needs no hardness premise. On one fixed sparse matrix $B(n,g)$ separates all bases from weight $M+g$ sets spanning hyperplanes missing the target, $M=4n(4n-1)$. At $g=\\lceil\\log_2\\log_2 P\\rceil$, the weak test may depend on the law on positive bases of each specified identically self-dual matrix. Its advantage is the mean output difference against their complements. Only the numerical rank-test obstructions use the external unrestricted rank lower bound.",
+  "gap": "No inverse polynomial advantage is proved for unrestricted monotone tests with a common polynomial size exponent at growing gap. The short-relation construction misses the equivalent dense subpromise. The adverse law excludes separated comparisons and admits a small joint circuit. Clamping total full-threshold rank signals leaves a smaller scalar problem, without forcing arbitrary circuits to expose those signals. The existing checked $K_8(P)$ interval is unchanged. The new hand reductions require independent review."
+}
