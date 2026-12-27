@@ -1,0 +1,43 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-pairs",
+  "question": "Take $m=\\lceil(\\log_2 n)^3\\rceil$, $M=2^m$ and $0<\\theta<1$ fixed. Choose public sets of $M$ rows and $M$ balanced columns (each table has $\\lfloor m/2\\rfloor$ ones) of Boolean Index. Retain a non-Cartesian promise $P$ by independently keeping each pair with probability $M^{\\theta-1}$. Root covers $P$, all internal covers and each fixed sink label need hold only on $P$, exact binary rectangle DAGs with overlap and sharing. Can the same choice give, with high probability, $\\log_2 D_P=\\theta m+O(\\log n)$ for WIDTH's $R(n)$ at all large admissible lengths, conditional on the approved external inputs? Contrast arbitrary linear-width bounded-arity CNFs and distinguish whole-product validity. Test robustness to deletions. Give a finite criterion or obstruction, compare the counting literature and price both directions. Bounded structural probe until 11:24:45 UTC or decision, no cryptanalysis or solver development.",
+  "family": "TRACE",
+  "test": "Supervisor proposal from lift-sparse and reports/2026-12-27-052445-hour-two.md at 2bcec6518. Strengthen the two-sided transfer to arbitrary removal of a fixed small fraction of each sample. At an internal node the uncovered pairs are the union of constantly many empty rectangles, at a clause sink invalidity is covered by at most $nm$ such rectangles. If every empty submatrix has a small side, delete those sides globally once per physical node. For an upper control partition rows into about the maximum column degree many bins with logarithmically few neighbors per column per bin. Bob can name a short hash injective on these neighbors before Alice returns the color. Verify the translation to physical size. Check the limitation under adversarial pair deletions, and keep the earlier universal projection question independent.",
+  "verifies": null,
+  "summary": "Under the reviewed two-address inputs for $R(n)$, the same public samples give $\\log_2 D_P=\\theta m+O(\\log m)$ with high probability and $m+O(\\log m)$ on the whole product.",
+  "outcome": "conditional",
+  "links": [
+    "extends=lift-dec27/lift-sparse",
+    "uses=lift-dec27/lift-width",
+    "uses=lift-dec27/lift-regular",
+    "uses=lift-dec27/lift-check-regular",
+    "uses=lift-dec27/lift-localize",
+    "uses=lift-dec27/lift-check-range"
+  ],
+  "subjects": [
+    "rectangle DAGs",
+    "hardness condensation",
+    "communication complexity"
+  ],
+  "significance": "Identifies the leading logarithmic cost of retaining independent pairs on one sampled Index product and separates it from whole-product validity. Global recovery pays for each adversarial erasure at most once.",
+  "prior": "Extends the sparse-row domain count and the hour-two two-sided proposal. Compare Hrubeš Lemma 3 and Mackenzie Lemmas 3.2, 4.3 and 5.2 for matrix protocols, Orlitsky Theorem 4 for identification, and Gopalan, Meka and Reingold Theorem 1.1 for DNF approximation. Here local failures are charged once per physical vertex and the tree selects a legal occurrence. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pairs/result.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pairs/evidence.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pairs/recovery.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pairs/sampling.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pairs/selection.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pairs/erasures.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pairs/Trim.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pairs/trim_checks.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pairs/checks.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pairs/verify.sh"
+  ],
+  "published": "2026-12-27T09:22:42Z",
+  "obligation": "trace",
+  "premises": "For $m=\\lceil(\\log_2 n)^3\\rceil$, $M=2^m$, fix public sets of $M$ rows and $M$ balanced columns before Bernoulli retention at $p=M^{\\theta-1}$ for fixed $0\\lt\\theta\\lt1$. All sufficiently large multiples of three for $R(n)$. Count exact binary rectangle DAG vertices including fixed clause labels, with arbitrary sharing. Under the spectral and McGuire inputs of the reviewed two-address bound, one sample gives $\\Omega(M^\\theta/m^2)$ vertices and a tree with $O(M^\\theta m^3)$ vertices with high probability, even after deleting $M/16$ inputs per side.",
+  "gap": "For general bounded arity the promise log cost tracks $\\min\\{\\log_2 D_{\\rm bal},\\theta m\\}$ to $O(\\log n)$. Linear width alone leaves larger exponents open. A vanishing adversarial incident loss can cut the regular exponent in half. Its sharp threshold is unknown. Lean checks local recovery. The combined argument awaits independent review."
+}
