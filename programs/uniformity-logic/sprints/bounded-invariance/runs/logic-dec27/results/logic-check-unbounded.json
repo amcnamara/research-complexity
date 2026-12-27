@@ -1,0 +1,59 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-unbounded",
+  "question": "Review the following two assertions separately. An input is an ordinary first-order sentence $\\theta$ with two reusable variable names, equality, one simple undirected edge relation and one unary predicate interpreted as the singleton first point. Labels are invisible. Write $b_\\theta(G)$ for the number of vertices giving truth on a single finite graph $G$, one singleton at a time. First, a total algorithm decides whether for each $k\\ge1$ there exists a finite graph $G$ with $\\min(b_\\theta(G),|G|-b_\\theta(G))\\ge k$, allowing $G$ to depend on $k$. There is a computable bound from the sentence on the least impossible $k$ when any exists. Second, for each positive $n$ ask for that same inequality on some graph of exactly $n$ vertices at $k=\\lceil\\sqrt{\\lceil\\log_2(n+1)\\rceil}\\rceil$. A terminating compiler produces a finite table and a computable starting size for a constant tail. The tail is yes exactly in the unbounded case. One deterministic algorithm on the sentence and unary $n$ costs $C(\\theta)+O(n+1)$ on a multitape machine, all preparation and writing charged, with $C$ total computable. No small compilation bound is required. Structural only.",
+  "family": "CHECK",
+  "test": "Do the two assertions hold under their stated quantifiers and cost convention? Record the first unsupported implication if either fails.",
+  "verifies": "logic-proof-unbounded",
+  "summary": "Both confirmed. Unbounded mixing of singleton answers is decidable. The rounded count has a computable constant tail and unary time $C(\\theta)+O(n+1)$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=logic-dec27/logic-check-shorter"
+  ],
+  "subjects": [
+    "finite model theory",
+    "automata theory"
+  ],
+  "significance": "The all-count certificate makes a finite prefix and the bit for every later size computable from the sentence. A family of alternating singleton layers illustrates why a long successful prefix alone is insufficient.",
+  "prior": "The previous sublogarithmic review supplied finite selection and left effective startup open. Grädel, Kolaitis and Vardi Theorem 4.3 and Kopczyński and Tan Theorem 2.1 concern a fixed sentence. Haines Theorems 1–3 give regular closures and Zetzsche Theorem 1 assumes a full trio. Here a guessed support and palette can be checked at every length. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-unbounded/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-unbounded/Marked.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-unbounded/Startup.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-unbounded/JointSearch.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-unbounded/adverse.py"
+  ],
+  "published": "2026-12-27T15:35:50Z",
+  "obligation": "proof",
+  "premises": "Ordinary two-name sentences with equality, simple undirected adjacency and a singleton. At each positive count one finite graph must give both signs at least that often, changing only the singleton. The graph can vary with count. First, a verified all-length certificate or the first failed count yields a total decision and computable conditional bound. Second, for $k(n)=\\lceil\\sqrt{\\lceil\\log_2(n+1)\\rceil}\\rceil$ and positive $n$, the exact-size tail equals the decision. One deterministic multitape machine charges all table construction, writing and head positioning to total computable $C(\\theta)$, with constant work per unary symbol.",
+  "gap": "No missing implication found in these two claims at the pin. Substantial earlier exposure is recorded. Lean checks prescribed replacement, the search given its interfaces and the tail and pointer given their premises. The graph construction, regular validation and machine costs are hand proofs. Finite controls do not establish termination. No small compilation bound, general proof translation or verdict on variants or priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T15:00:36Z",
+      "test": "Competing explanation. The decreasing count predicate and homogeneous selection might only give a non-effective finite cutoff. Challenge the positive decision with descriptions surviving long finite prefixes but failing later, including a count attained only on a small exceptional graph. Try to force dependence on arbitrary long words, order endpoints or a nonlocal row of bits indexed by pairs of positions. In particular use the odd-cycle obstruction to independently choosing incidences, aliasing of exceptional points, forced bits, and witnesses that disappear if vertices rather than views are deleted. Demand a finite effective argument ruling out such delayed failures, without inferring finite models from an infinite one. Separately test the compiler on both sides of a rounded block boundary, a missing small size, and long unary inputs. Charge the entire finite prefix and any dependence on sentence length per input symbol against the claimed additive computable constant.",
+      "exposure": "This is a reused CHECK session with substantial exposure. I just reviewed the prescribed sublogarithmic threshold result. I know the existential-bit words, doubled projections, exceptional slots, whole-row mask computation, pruning, three pools, exponential envelope, homogeneous tables with at most four positions and increasing fallback. That result raised the question of effective boundedness. My prior formal work covered letter semantics, finite selection with retained vertices and row masks. I constructed an odd-cycle conflict for pairwise reasoning. I also reviewed inclusive minority and related graph, clock and threshold claims. I have not inspected the assigned parent for this test and do not recall a proof of the proposed effective cutoff."
+    },
+    "pin": {
+      "at": "2026-12-27T15:04:01Z",
+      "revision": "18edf5fefcd33bd04bb31260074106a2c962e965",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-unbounded/Colors.lean": "4b55e0ab3756426c1adf6663566d004d48aba9a5f66d5e714d94eb091827ab3a",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-unbounded/Update.lean": "dd0982a9228cc1460fafec633abe3ed7b9c96e8eb9722d86a3d02aedaeacbe04",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-unbounded/certificate.md": "674e371ee5f25948940aacf2892999d1cabb108bbdd3e8d0b2cbca21874cde47",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-unbounded/checks.py": "7d5f9fedbf763e5a531a4469f538585d42a42c1993728c750a1606076fec5309",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-unbounded/cutoff.md": "c04752337b2954142f95c857cb0344d80d5db10bc7ea2f4da07caa79e6e57ab1",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-unbounded/finite.md": "8e013c718dc54ac27b0939d3c8f2d3ddf1bb293fd5cbd1af1fb560f396cc7247",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-unbounded/fixtures.py": "7ae5d49134dbee8d93bb9a4c70db5c649eb0bb21c3d013682c171338ce004394",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-unbounded/rate.md": "d8d9d43891c0a892481e73f0be4d34b423a9e2fa52011d0bf298736d1a71afd7",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-unbounded/record.md": "752cf8affe27bf8f6fe89ac6efdb9c91e9b0c92ee2ab8c500888a7eb9a45d203",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-unbounded/rows.md": "82e9877a2aff9e2a0df45566fbea9d462e93a8f97ad1f2103e3f1bc2d34b8b40",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-unbounded/sources.md": "76b385b417698199823a67a52c17242ba775404ce6d7402641f96cd20f88a608",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-unbounded/tests.md": "328bdb4c66e525a4e2f1b5a271bcf1c097d37b9165308e351159b5e026fc5600",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-unbounded/updates.md": "2b171fe0d54a81f717e07a0a726cdc69c352604ba2c6cbde886adcc4a566dc0b",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-proof-unbounded.json": "c328333d914875b94f54961dac92e017f7023b12d8353793fd0dce984285f58e"
+      }
+    }
+  }
+}
