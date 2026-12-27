@@ -1,0 +1,40 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-oracle-intervals",
+  "question": "Under oracle and proof, test the missing implication in logic-oracle-length at 2878c1d025cb794979da6172160b850fbf03ebf7. At one recursive charged membership oracle $A$, can every unary $\\mathrm{NE}^A$ language be in $\\mathrm E^A$ yet some binary $\\mathrm{NE}^A$ language have no deterministic $A$-transducer returning its lexicographically first length-$h$ word or absence on $1^h$ in time $2^{O((h+1)^2)}$? All words include leading zeros. Use the prior common charging convention, all query, setup and output costs and every fixed machine. Prove a uniform implication at every oracle if that is forced, or identify a precise barrier. Ordinary graph syntax stays unchanged. No advice. Keep the scope explicitly relative. Preserve through 15:43 UTC unless resolved or decisively blocked. Structural only.",
+  "family": "ORACLE",
+  "test": "The unique-word control permits separate bit queries at unary lengths $h^2+j$. Test what breaks at multiple words when one membership bit may describe many incompatible witnesses. Distinguish a collapsed unary nondeterministic time test from the stronger unary deterministic space simulation at the earlier oracle. Include the corresponding final-interval decision test.",
+  "verifies": null,
+  "summary": "At one recursive oracle $A$, unary $\\mathrm{NE}^A$ lies in $\\mathrm E^A$ and a binary $\\mathrm{NE}^A$ final interval lacks $2^{O((h+1)^2)}$ first-word recovery.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-oracle-length",
+    "uses=logic-dec27/logic-proof-prescribed",
+    "uses=logic-dec27/logic-proof-shorter"
+  ],
+  "subjects": [
+    "relativization",
+    "tally languages",
+    "complexity of functions",
+    "census functions"
+  ],
+  "significance": "Unary collapse gives first-word time $2^{2^{O(\\sqrt{h+1})}}$ at every oracle, and $2^{2^{o(\\sqrt h)}}$ can fail. For computable caps $w(h)$ on slice size, quadratic-exponent recovery is guaranteed across such recursive oracles exactly when $\\log_2(w(h)+1)=o((\\log_2(h+2))^2)$.",
+  "prior": "Allender's Theorems 1 and 8 on upward separation use padded oracle answers and sorted census lists. The length ticket handles singleton slices. Here bounded changes across genuine extensions replace counting possible answer vectors. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-intervals/intervals.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-intervals/upper.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-intervals/census.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-intervals/Chain.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-intervals/Blocks.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-intervals/Census.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-intervals/checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-intervals/prior.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-intervals/verification.md"
+  ],
+  "published": "2026-12-27T14:48:57Z",
+  "obligation": "oracle",
+  "premises": "One charged membership oracle for all machines, empty query tape reset on each reply, full setup and output costs, fixed programs, leading zeros, no advice. Each nonempty slice of the main example has at least half the words but each accepted word has only one accepting path.",
+  "gap": "This disproves a relative language implication only. Ordinary graph syntax is unchanged. Independent review is due for adaptive extensions and the choice of decider before padding. Lean covers finite lemmas and a clock inequality. Machine realization remains in prose."
+}

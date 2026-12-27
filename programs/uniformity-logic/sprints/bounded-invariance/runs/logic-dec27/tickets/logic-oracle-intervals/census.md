@@ -96,7 +96,7 @@ Since $`4/b=1/(2s)\lt 1/s`$, and the address and probe conditions hold eventuall
 
 Stop the descending additions after the largest $`W(h)`$ words. Look at rows from $`W(h)/2`$ through $`W(h)`$. Their first words still have values $`2^h-i`$ at row $i$, so the required last bit alternates. The same [product bound](intervals.md#counting-resets-and-fixing-the-oracle) gives fewer runs than rows even after all resets. Retain an erroneous row and freeze the prefix. This keeps at most $w(h)$ words at every length and each selected slice is a final interval with one accepting path per word. All skipped lengths are empty. The oracle is recursive, and every deterministic quadratic-exponent bit procedure fails since one of its paired clocks covers its running time. First-word output and interval membership fail by the same charged reductions.
 
-The two directions quantify over **all** oracles for the guarantee. They make no assertion of a universal numerical coefficient within one fixed oracle. The main construction in [intervals.md](intervals.md) uses longer trials for its stronger time lower bound.
+The guarantee is universal over recursive oracles satisfying the collapse. Its failure needs just one such oracle for the specified bound. No single oracle is asserted to realize every negative case. The main construction in [intervals.md](intervals.md) uses longer trials for its stronger time lower bound.
 
 ## Relation to earlier census arguments
 
