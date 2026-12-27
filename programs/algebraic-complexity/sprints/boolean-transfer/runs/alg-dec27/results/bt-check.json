@@ -1,0 +1,41 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-check",
+  "question": "Take a finite rooted arithmetic DAG over $\\mathbb F_2$ with binary sum and product, variables and field constants. Let $V_v$ be the syntactic variable set below node $v$, and $O_v$ the intersection of the two child sets at a product, empty otherwise. Start $D_{\\rm root}=\\{\\emptyset\\}$. Propagate every $S\\in D_v$ to each child $u$ as $(S\\cup O_v)\\cap V_u$, keeping distinct sets only. The unique multilinear polynomial agreeing with the output on the Boolean cube has an arithmetic circuit with disjoint variable sets at every product and at most $4\\sum_v\\sum_{S\\in D_v}2^{|S\\cup O_v|}$ binary gates. Input nodes, constants, and reuse are free.",
+  "family": "CHECK",
+  "test": "Independent review of the stated claim alone.",
+  "verifies": "bt-context",
+  "summary": "For a supplied binary $\\mathbb F_2$ DAG, sharing by node, fixed set and assignment preserves disjoint products within the stated factor-four gate bound.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "syntactic multilinearity"
+  ],
+  "significance": "Verifies counting and propagation through multiple parents in the opening context estimate.",
+  "prior": "Allen and Darwiche, UAI 2003, Definition 2 and Algorithm 1 give tree context caching. Hakoniemi, Limaye and Tzameret, Fact 18 record cube uniqueness. Priority for the shared DAG estimate remains open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-check/review.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-check/audit.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-check/Product.lean"
+  ],
+  "published": "2026-12-27T04:01:16Z",
+  "obligation": "context",
+  "premises": "A supplied finite binary arithmetic DAG over $\\mathbb F_2$, exact on the entire Boolean cube. Count binary additions and products. Inputs, field constants and reuse are free. Cache by node, propagated syntactic set and assignment. The local product step is checked in Lean, the global proof by hand.",
+  "gap": "No gap found in the pinned gate bound. Equivalent implementations can change overlap cost. The formal transfer still needs control under redesign. Later parent results are outside this review.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T03:26:03Z",
+      "test": "Challenge whether merging inherited sets loses a path-dependent restriction or charges too few binary gates when only some local overlaps are fixed. Use a shared H=(x+y)(y+z) reached through xH, yH, zH and a second x context, then a repeated-child product. Build restricted outputs indexed by set and values, reconstruct free overlaps by low + variable times (low + high), audit wire supports and actual binary gates against the sum, and compare formal coefficients with Boolean finite differences. Seek a mismatch on reconvergence, empty overlap, full overlap or cancellation, then prove or break the general accounting.",
+      "exposure": "No prior exposure to this ticket, parent proof or results. I have seen the supplied instructions, GOAL, scoped skill and workflow and the blinded statement. Familiar with Boolean interpolation and syntactic multilinearity."
+    },
+    "pin": {
+      "at": "2026-12-27T03:30:45Z",
+      "revision": "e6cdacf44cc920e48bc3516375ea41f61ba6613d",
+      "files": {
+        "programs/algebraic-complexity/BASELINE.md": "136974aceaa18affb55f7e0f2799ecf58f38ab61944c7382f915a9f874dd35be"
+      }
+    }
+  }
+}
