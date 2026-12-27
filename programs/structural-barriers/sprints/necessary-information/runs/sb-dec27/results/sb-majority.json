@@ -1,0 +1,32 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-majority",
+  "question": "Use --obligation redesign. The nonlinear test left by sb-order at f54a0b4c57a232bb18f836f266e592ab3b928c1f goes beyond its affine classification. Let $h=2^n-1$, $n\\ge3$. A silent supplier, one row, arbitrary address pair $i_0,i_1\\in[h]$ known only to the reader. The observer has private adaptive probe access to the $h$ individual bits of an arbitrary table $V$. Output at the reader is $V_{i_c}$ with $c$ the strict majority of $V$. Public deterministic binary protocol tree, exact for every input, arbitrary turns, free local work and private rereads. Charge all visible control. The reader sends at most $n$ bits in total and none after all distinct table entries have been inspected. Minimize the maximum total observer bits. Determine the asymptotic order and in particular whether the $\\Theta(\\sqrt h)$ scale of the parity example persists. Full access without a deadline costs at most two observer bits. A smaller deadline cost or matching lower bound distinguishes the need for perfect balance on all partial histories from the need for an expensive final probe. Protect to 16:25 UTC or resolution. Structural only, no cryptanalysis or solver development. Use project math conventions.",
+  "family": "REDESIGN",
+  "test": "Test near-tie inputs against adaptive probe orders that certify a majority early. Keep the original reader and observer costs and the common decoder in any restriction. Worst-case decision tree depth by itself is insufficient. Compare to the prior parity and indexed membership controls. Stop on matching order, a strict asymptotic saving, prior resolution or a named bottleneck at review.",
+  "verifies": null,
+  "summary": "Majority still costs $\\Theta(\\sqrt h)$ observer bits with at most $n$ reader bits before full inspection and none afterward, even in adaptive probe order.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-order"
+  ],
+  "subjects": [
+    "communication complexity",
+    "adaptive probes",
+    "majority"
+  ],
+  "significance": "Early majority certificates and a privately chosen last probe leave the same square-root order as parity. Full access before a reader reply costs exactly two observer bits.",
+  "prior": "Miltersen, Nisan, Safra and Wigderson, JCSS 1998 manuscript, Section 3.2 and Lemma 13, give the membership and indexed controls. Sen and Venkatesh, JCSS 2008 Lemma 4, pay error. The earlier parity argument relies on balance after every incomplete history. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-majority/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-majority/majority.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-majority/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-majority/Ties.lean"
+  ],
+  "published": "2026-12-27T12:39:18Z",
+  "obligation": "redesign",
+  "premises": "One row, no supply, $h=2^n-1$, $n\\ge3$, arbitrary address pair, raw table and strict majority selector. Exact public deterministic tree, all control charged, at most $n$ reader bits before full inspection and none afterward. The optimum satisfies $\\sqrt{h/2}-2\\lt q_*\\le1+\\lceil h/\\lfloor\\sqrt{h+1}\\rfloor\\rceil$ for any private adaptive order.",
+  "gap": "The proof needs many tied executions with a flip preserving the compatible reader set and small pattern probabilities on either middle layer. Worst-case query depth alone supplies neither. The leading constant is open. Lean assumes the tie count, switch data and local message bounds. Independent review pending."
+}
