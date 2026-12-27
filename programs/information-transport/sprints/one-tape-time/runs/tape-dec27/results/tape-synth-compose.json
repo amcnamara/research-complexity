@@ -1,0 +1,37 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-synth-compose",
+  "question": "For SCALE test the missing composition step identified in tape-scale-stream. The prediction to test is that even linear individual times and a short fixed output stream do not license adding the times on a single work tape. Analyze a deterministic pausable one-way, one-blank-work-tape transducer followed by a separate deterministic decider of the same input and work convention. The channel is write-only to the producer and one-way to the consumer. Require one final bit and charge reset, buffering and head motion. Check the scope of the one-way two-tape simulation lower bound of Dvir and Wigderson, Corollary 1.5, against that one-way channel and a final decision. Seek a structural obstruction to near-linear single-tape composition on an explicit control, or isolate the first missing hypothesis with a cost-preserving special case. Keep this distinct from SCALE's bound for reducing to a small output catalogue. Report applicability and the first failed transfer to SCALE via supervisor. Use scale. Protect three hours from claim or until decisive evidence, within the original clock. Structural analysis only. No cryptanalysis or solver development.",
+  "family": "SYNTH",
+  "test": "A second independent head is not automatically a one-way channel. Test outputting a copy with one extra flag, repeated tape reuse, two tests that need different head schedules, and all output held to the marker. Compare fixed-rate and uneven schedules. No threshold solver or class claim.",
+  "verifies": null,
+  "summary": "There are two stages that each read one bit per step. The producer toggles at most one bit of its input, yet deciding the composition on one work tape takes $\\Theta(N^2)$ worst-case time.",
+  "outcome": "candidate",
+  "links": [
+    "uses=tape-dec27/tape-scale-stream",
+    "uses=tape-dec27/tape-reuse-order"
+  ],
+  "subjects": [
+    "one-tape time",
+    "stream composition",
+    "graph expansion"
+  ],
+  "significance": "A hard distribution forces quadratic work-head movement except on an exponentially small fraction, even with all output delayed. With a shorter fixed output of length $M$ under the stated hypotheses, a linear producer and consumer can force $\\Omega(NM/\\log^2 N)$ moves after one common prefix.",
+  "prior": "Dvir and Wigderson Corollaries 1.5 and 5.4, Galil, Kannan and Szemerédi Theorem 2 and Section 2, Dujmović, Sidiropoulos and Wood Theorem 1.3, and REUSE's ordered tape records. The annotated-history comparison and explicit channel obstructions are deductions. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-compose/compose.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-compose/short.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-compose/transfer.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-compose/checks.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-compose/Routes.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-compose/Crowded.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-compose/replay.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-compose/short_check.py"
+  ],
+  "published": "2026-12-27T08:34:27Z",
+  "obligation": "scale",
+  "premises": "Exact full-domain binary decisions with one pausable one-way input and one blank work tape per stage, local unit moves, a write-only forward channel with no feedback, and one final bit. Both stages are fixed. Dvir and Wigderson Corollary 5.4 supplies expanding unions of noncrossing matchings. For the short variant require $\\log N=o(M)$, $M\\log N=o(N)$ and length $M$ computable in polylogarithmic time from binary $N$.",
+  "gap": "The witness has a large YES image and gives no claim on a particular threshold reduction or on oracle replies. A bound on head separation at exchanges can suffice. Lean checks route costs and consequences of the concentrated-tile splice. The layout, tape implementations, splice realization and asymptotics are hand arguments pending independent review. The short-channel lower and general upper bounds differ by two logarithmic factors."
+}
