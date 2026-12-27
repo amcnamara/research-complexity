@@ -1,0 +1,30 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-oracle",
+  "question": "For exact MCSP on $N=2^n$ at fixed $k=2$ in the library basis, test one proposed lower measure under substitution of arbitrary local gates. Specify query count, arity, nesting, auxiliary outputs and wires. Pair a closure proof or explicit first failure with the matching oracle upper construction. Distinguish promise or search changes. Structural only. No cryptanalysis or solver development. Protect through hour 4 unless settled earlier.",
+  "family": "ORACLE",
+  "test": "Reconcile the published locality parameters with decision merging. Reject a contradiction unless parameters, resources and target agree.",
+  "verifies": null,
+  "summary": "Joint degree costs at most $r-1$ on $r\\ge1$ shared pins. Unit price fails on the bottom validity bit of the exact $n^2$ decision tree.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "locality"
+  ],
+  "significance": "The same exact decision forces nearly linear joint degree before a narrow cut yet uses sublinear bit queries. The comparison isolates the failing charge and rules out changing only the scalar score.",
+  "prior": "Chen et al., arXiv 1911.08297v1, Definition 11 and Proposition 63. McKay, Murray and Williams, STOC 2019, Lemma 3.1. CSLib decision specialization. The grouped degree and symmetry comparisons are hand deductions. Lean checks the abstract observation rule. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle/comparison.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle/degree.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle/transfer.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle/Substitution.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle/check.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle/checks.md"
+  ],
+  "published": "2026-12-27T04:27:45Z",
+  "obligation": "locality",
+  "premises": "Exact $N=2^n$ decision at $s=n^2$ in the charged De Morgan basis. One Boolean oracle, one gate per answer. Packed library states give $q=\\Theta(N/s)$, arity $\\Theta(s^3)$, nesting $\\Theta(n/\\log s)$ and $\\Theta(Ns^2)$ wires. The degree potential charges shared data pins once per parallel group, including correlated answers.",
+  "gap": "Unit price fails on the actual bottom validity bit. Any fixed scalar score lifted by unrestricted tests minus selected wire count gains at most $N-1$. A stronger charge must detect ordinary internal work under arbitrary redesign. No class premise or optimal size is established."
+}
