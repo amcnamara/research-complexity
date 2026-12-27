@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T21:35:51Z",
   "review": "2026-12-27T23:35:51Z",
   "status": "accepting",
-  "as_of": "2026-12-27T16:32:04Z",
-  "catalog_revision": 86,
+  "as_of": "2026-12-27T16:33:07Z",
+  "catalog_revision": 87,
   "tickets": [
     {
       "id": "sb-chain",
@@ -966,9 +966,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:02:43Z",
-      "expires_at": "2026-12-27T17:31:07Z",
+      "expires_at": "2026-12-27T17:32:30Z",
       "description": "Can a single reader handle a word of length $k$ on $4k/3$ symbols with report length $k+O(1)$ at the volume budget?",
-      "checkpoint_at": "2026-12-27T16:31:07Z"
+      "checkpoint_at": "2026-12-27T16:32:30Z"
     },
     {
       "id": "sb-check-reads",
@@ -1015,9 +1015,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:19:04Z",
-      "expires_at": "2026-12-27T17:31:27Z",
+      "expires_at": "2026-12-27T17:32:30Z",
       "description": "With $n^2$ address reads and at most $\\lceil n/\\log_2 n\\rceil$ table runs, what width is necessary for adaptive lookup?",
-      "checkpoint_at": "2026-12-27T16:31:27Z"
+      "checkpoint_at": "2026-12-27T16:32:30Z"
     },
     {
       "id": "sb-profile-access",
@@ -1041,9 +1041,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:22:20Z",
-      "expires_at": "2026-12-27T17:31:05Z",
+      "expires_at": "2026-12-27T17:32:44Z",
       "description": "Does read-once lookup with at most $\\lceil n/\\log_2 n\\rceil$ table runs on each path have width $\\Theta(n^2/\\log_2 n)$ for both exact and public-coin computation?",
-      "checkpoint_at": "2026-12-27T16:31:05Z"
+      "checkpoint_at": "2026-12-27T16:32:44Z"
     },
     {
       "id": "sb-square-reads",
@@ -1054,9 +1054,22 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:30:29Z",
-      "expires_at": "2026-12-27T17:30:43Z",
+      "expires_at": "2026-12-27T17:32:36Z",
       "description": "How many noisy reads must precede a late bit request on a square grid with only one directly readable site?",
-      "checkpoint_at": "2026-12-27T16:30:43Z"
+      "checkpoint_at": "2026-12-27T16:32:36Z"
+    },
+    {
+      "id": "sb-vanishing-loss",
+      "question": "Use --obligation reuse. Take any public family on $h$ rows consisting of all singletons and $h$ distinct batches of size $D\\to\\infty$, with each row in $D$ batches and each pair in at most one. Assume separately optimized exact deterministic report cost $h/2+o(h)$ for all co-occurring pairs and singletons. In both models the supplier privately sends $h$ bits about arbitrary $x\\in[h]^h$ before the demand. The observer sees these bits, an arbitrary binary table $V$ of length $h$ and the demand $S$. The reader gets $S$, all addressed entries and a fixed-length report including control. Free work and maps. Does there always exist $b=o(D)$ permitting reports of at most $h/2+o(h)$ bits with all $V_{x_u}$ for $u\\in S$ recovered up to $b$ wrong rows on a batch or none on a singleton, with probability at least $2/3$ for each fixed word, table and demand before public coins? Allow redesign. Protect to 20:35 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+      "family": "REUSE",
+      "test": "Compare the exceptional-set partition criterion of sb-partitions at 5cdf4f4f0da97c991fefea627ad780dbf0b62a26 with the growing batch obstruction and the explicit lift converse at fcc40e0e01ff9431ef93083d126b00e71a03c872. Test repeated letters and a request concentrating exceptional rows. Seek a uniform transfer with a quantitative tolerance or a counterfamily. Use project math conventions.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T16:32:41Z",
+      "expires_at": "2026-12-27T17:32:49Z",
+      "description": "Does exact pair cost $h/2+o(h)$ always allow reports of at most $h/2+o(h)$ bits if a vanishing fraction of rows may be wrong on each batch?",
+      "checkpoint_at": "2026-12-27T16:32:49Z"
     }
   ]
 }
