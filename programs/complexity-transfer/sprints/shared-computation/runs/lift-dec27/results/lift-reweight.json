@@ -1,0 +1,44 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-reweight",
+  "question": "For fixed $0<\\delta<1$ and $C>1$, let $E$ support a probability law on $N$ signs with each projection atom on $j\\le\\lfloor\\delta N\\rfloor$ sites at most $C2^{-j}$. For each $\\epsilon>0$ must there be $\\tau>0$ depending only on those constants such that some law on $E$ satisfies $\\|P\\|_2^2\\le 2^{\\epsilon d}\\|P\\|_{2,u}^2$ for every multilinear polynomial of degree at most $d=\\lfloor\\tau N\\rfloor$, with $u$ uniform and the left norm under that same chosen law? Distinguish a failure on one law from a support obstruction. Receive the conclusion in the two-rail formula test of lift-comparison, especially for small positive independent erasure rates. No block symmetry assumption. Give a proof, counterexample, or quantified partial decision by 11:24:45 UTC. Structural only. No cryptanalysis or solver development.",
+  "family": "SYNTH",
+  "test": "Compare the minimax dual involving one normalized sum of polynomial squares large everywhere on the support against the multiscale obstruction in barrier.md. Focus on simultaneous coverage of every supported word and quantify the degree dependence. MERGE retains its separate bounded projection, block symmetry and private-list test.",
+  "verifies": null,
+  "summary": "Even two-sided near-uniform projections through linear order permit a support forcing $2^{\\Omega(d)}$ squared norm loss under every reweighting, simultaneously from a constant degree through $N$ for fixed relative error.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-comparison",
+    "uses=lift-dec27/lift-completion"
+  ],
+  "subjects": [
+    "communication-complexity",
+    "monotone-complexity",
+    "lifting"
+  ],
+  "significance": "The starting degree matches the order of the log reciprocal error. A Hamming neighborhood of radius $c_1\\sqrt{kN}$ has mass $2^{-\\Omega(k)}$ under every exact $k$-wise law for $k\\ge C_1 b$. For a small-rate example every row law and every mask-independent diagonal kernel have only polynomial signed comparison strength, with an additional factor $2^{3q/2}$ for a depth $q$ decision tree selecting the whole low weight array.",
+  "prior": "The supervisor supplied the simultaneous dual test. SYNTH combined scales by products and conditional trimming, extending the earlier one-law example. MERGE supplied the exact partition comparison. The small-error distance upper estimate uses O’Donnell and Zhao. The event majorant principle appears in Benjamini, Gurel-Gurevich and Peled. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reweight/decision.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reweight/support.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reweight/degrees.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reweight/threshold.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reweight/distance.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reweight/transport.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reweight/sources.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reweight/Witness.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reweight/Append.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reweight/Trim.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reweight/Neighborhood.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reweight/finite.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reweight/masks.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reweight/phases.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reweight/verify.sh"
+  ],
+  "published": "2026-12-27T10:01:55Z",
+  "obligation": "compare",
+  "premises": "Fix $0\\lt\\delta\\lt1$. For large enough constant $b$ through a small linear range, a uniform sign set of size at most $2^{\\lfloor\\delta N\\rfloor+O_\\delta(b)}N^2$ has relative errors at most $2^{-c b}$ through $\\lfloor\\delta N\\rfloor$ positions. For each $ab\\le d\\le N$ a positive polynomial of degree at most $d$ and uniform squared norm one has minimum square at least $2^{\\lambda d}$ there. All constants depend only on $\\delta$.",
+  "gap": "With unrestricted $\\tau$ the stated bound is trivial for $\\tau=1+1/\\epsilon$. The obstruction applies within the cube degree range. At small positive erasure rates it rules out the row norm test. The stronger signed comparison assumes the specified disjunction, small projection and erasure rates, and restrictions on mask dependence. Arbitrary matrices and the general formula bound remain open. Hand proof with local Lean checks, no independent verdict."
+}
