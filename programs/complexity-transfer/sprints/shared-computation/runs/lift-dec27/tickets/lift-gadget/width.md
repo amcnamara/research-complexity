@@ -2,11 +2,9 @@
 
 **Known bound · independent derivation with a checked restriction lemma.** At the full product with $`m=\lceil(\log_2 n)^3\rceil`$ and linear Boolean subcube width, every binary rectangle DAG has at least $`2^{\Omega((\log n)^2)}`$ nodes. This follows from the printed exact-width theorem by passing to a face. The argument also works for triangle DAGs. It does not recover the full linear exponent.
 
-**Prior statement identified by SYNTH.** The [authors' 30-page full version, Theorem 2.1, equation (5)](https://derezende.github.io/index_files/colourful-sunflowers.pdf#page=6) explicitly permits any positive integer # Choosing the width in the index lower bound
+**Prior statement identified by SYNTH.** The [authors' 30-page full version, Theorem 2.1, equation (5)](https://derezende.github.io/index_files/colourful-sunflowers.pdf#page=6) explicitly permits any positive integer $`t\le w(S)`$ for triangle DAGs. Thus (1) and its squared-logarithm exponent already follow by choosing the parameter. The face proof below independently derives the same Boolean statement from the conference wording. The Lean file checks the face step only.
 
-**Known bound · independent derivation with a checked restriction lemma.** At the full product with $`m=\lceil(\log_2 n)^3\rceil`$ and linear Boolean subcube width, every binary rectangle DAG has at least $`2^{\Omega((\log n)^2)}`$ nodes. This follows from the printed exact-width theorem by passing to a face. The argument also works for triangle DAGs. It does not recover the full linear exponent.
-
-t\le w(S)`$ for triangle DAGs. Thus (1) and its squared-logarithm exponent already follow by choosing the parameter. The face proof below independently derives the same Boolean statement from the conference wording. The Lean file checks the face step only.
+**Equality check.** The [full proof in Appendix A.2, after (41)](https://derezende.github.io/index_files/colourful-sunflowers.pdf#page=27) ends with a simulated width **at most** $t$. Taken literally this contradicts $`w(S)\gt t`$, and gives no contradiction at $`w(S)=t`$. For equality here we invoke the published conference Theorem 11 on a face of exact width $t$, as detailed below. The full version receives credit for the statement. This note does not claim an independent audit of the conference theorem.
 
 ## Model and input to the argument
 
