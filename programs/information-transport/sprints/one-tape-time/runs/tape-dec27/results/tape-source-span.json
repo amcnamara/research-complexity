@@ -1,0 +1,45 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-source-span",
+  "question": "For source, keep the exact December order, catalogue $Y$, gate prices and hidden row changes of tape-source-orbit. Start at $S=2^{21}n^3$. On each schedule suppose the acceptance event by the deadline on all length-$N$ inputs is one arbitrary binary affine subspace or the empty set. The schedule law is fixed before the word and has acceptance at least $1/2$ on each transformed field donor. Is there one fixed word outside $Y$ with acceptance at least $2^{-O(n)}$? First establish or falsify the weaker $2^{-O(H/n)}$ with $|Y|\\le 2^H$, then test the stronger scale $H/(nK)$ or a counterexample. Distinguish closure under all linear tests from mere degree. State precisely which tape methods are excluded, with unrestricted branching as a control. This is a structural limitation of proof methods, no cryptanalysis or solver development. Protect three hours from claim or decisive evidence within the run.",
+  "family": "SOURCE",
+  "test": "Use the maximum binary degree and top coefficient calculation in tape-source-degree/rows.md. Test whether the orbit of a top power spans the full homogeneous quotient over the output field. Can a random translate of a basis bound the fraction of directions in any small subspace? Try odd sums of distinct independent orbit directions with uniform lane scalars. Affine acceptance is preserved, and full-dimensional sums seldom land in the catalogue. Keep the same sampled NO for the mixture. Test the stronger scale by seeking independent rank increments of order $K$ from whole translated spaces, with the common constants removed. A separate arbitrary affine test after observing the word would break the claim.",
+  "verifies": null,
+  "summary": "With one affine acceptance set per schedule and half coverage of every transformed donor, some fixed word outside the full catalogue passes with probability at least $1/2-4\\sqrt{n/N}-2^{-H}$ across the December window, and $1/2-O(n/N)$ at $S=2^{21}n^3$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-source-degree",
+    "extends=tape-dec27/tape-source-orbit",
+    "uses=tape-dec27/tape-source-carry"
+  ],
+  "subjects": [
+    "one-tape time",
+    "hard distributions",
+    "randomized error"
+  ],
+  "significance": "The leading constant is sharp for the abstract law. A single transformed seventh power with a linked scalar constant suffices at the minimum threshold eventually. Odd sums independently give both requested exponential scales. A fixed error gap requires $\\Omega(N/n)$ disjoint affine branches in this regime.",
+  "prior": "Alon, Goldreich, Håstad and Peralta Section 5 give the powering argument. CslibFrontier checks rank-independent affine fooling. Hou records irreducibility, and Breuillard and de Saxcé Lemma 2 gives the ratio argument. Here the multivariate coefficient polynomials, invertible changes and rank estimates keep the samples inside the December promise and price the whole catalogue. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-span/scope.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-span/span.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-span/affine.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-span/rank.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-span/finite.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-span/verification.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-span/literature.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-span/Grid.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-span/Flats.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-span/Mixtures.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-span/Digits.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-span/Rows.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-span/Frames.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-span/SpanTransfer.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-span/controls.py"
+  ],
+  "published": "2026-12-27T10:59:50Z",
+  "obligation": "source",
+  "premises": "Dyadic $n\\ge64$, $N=2^n$, $2^{21}n^3\\le S\\le N/(64n)$, December order and gate prices. The same law is fixed before the word and hidden basis. Each schedule accepts by its one-answer deadline on exactly one binary affine set or the empty set. All movement and stalls count in that event. Each transformed field donor passes with probability at least $1/2$. Uniform basis and scalar give small bias on a much larger degree family. The outside word is fixed for the law before a schedule is drawn.",
+  "gap": "Arbitrary branching permits a union of the donor spaces with zero false acceptance. A general time bound still needs a restriction on certificates or a charged cost of using them. No efficient refuter follows. Lean verifies the finite transfer on row tables. The binary interpretation, gate substitution, rank and branching arguments are by hand. The auxiliary $K/8$ rank guarantee fails at $n=64$ for some prior spaces, while $K/64$ works throughout. Independent review remains open."
+}
