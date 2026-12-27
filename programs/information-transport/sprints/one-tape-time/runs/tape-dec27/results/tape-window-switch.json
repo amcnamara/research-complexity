@@ -1,0 +1,38 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-window-switch",
+  "question": "For windows, distinguish a growing number of different references from the number of changes. In the positive experiment of tape-window-local, allow up to $r$ different supplied histories per batch as references at arbitrary cuts with unlimited interleaving, adaptive selection and iteration. Use one finite transition table independent of $N,Y,r$, a binary one-head work tape, one pausable input and one final answer. For all $1\\le r\\le |Y|$, $h=\\log_2|Y|$, $s=1+h+\\log_2 N$, is $O(s)$ contiguous common preparation and $N\\,\\mathrm{poly}(s,r)$ time sufficient for closure of the entire supplied histories? Price all work. Test control restrictions alone, and separately vertical transfers alone. Give a lower obstruction to any uniform $N\\,\\mathrm{poly}(s)$ bound for superpolynomially many distinct references, for instance at $h=\\lfloor\\sqrt N\\rfloor$. Preserve the unrestricted number of donors, as distinct from references. This locates a genuine ceiling for splicing methods even when the reference can vary. No soundness on arbitrary words is implied. Three hours from claim or decisive evidence within the schedule. Structural analysis only, no cryptanalysis or solver development.",
+  "family": "WINDOW",
+  "test": "Supervisor proposal. Separate one candidate pair of residue and block from $r$ different pairs via one Boolean test of a residue modulo a small integer. Apply the lcm bound to the product of their differences. Enumerate modulus and value in a fixed synchronized order, charging computation and measurement on the one tape. Test an unchanged marked cell during a full sequence of coordinate scans for the vertical rule. For a lower control use the fresh-reference support argument with $r$ variable histories and a disjoint common padding set to reach $|Y|$. Check exactly what survives if the rule permits both restrictions simultaneously, and when the witness lies across a batch boundary. Compare cover-free families, the previous fixed tuple construction and blank-start cost.",
+  "verifies": null,
+  "summary": "With $O(s)$ common bits for a chosen cap, one fixed machine preserves exact positive histories in $O(Ns^2r^2)$ steps despite unlimited changes among $r$ references per batch. At $h=\\lfloor\\sqrt N\\rfloor$, superpolynomially many distinct references defeat any universal $N\\,\\mathrm{poly}(s)$ bound.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-window-local",
+    "uses=tape-dec27/tape-window-joint"
+  ],
+  "subjects": [
+    "Interleaved references and paid tape movement"
+  ],
+  "significance": "Polynomially many reference histories preserve a polynomial positive-path ceiling even with unlimited changes. For larger caps the dependence on the number of references is sharp up to polynomial factors in $s$ at $h=\\lfloor\\sqrt N\\rfloor$ on $O(s)$ cells.",
+  "prior": "The local ticket handled fixed tuples. Eppstein, Goodrich and Hirschberg, section 2, Lemma 1, use residue tests. Bassalygo gives the disjunct matrix price. Hoory, Linial and Wigderson give the spectral bound. Priority open for the timed path applications.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-switch/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-switch/guard.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-switch/lower.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-switch/saturation.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-switch/motion.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-switch/checks.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-switch/Switch.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-switch/Bounds.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-switch/trace.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-switch/finite.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-switch/motion.py"
+  ],
+  "published": "2026-12-27T09:46:20Z",
+  "obligation": "windows",
+  "premises": "A fixed deterministic finite control, one binary work head, pausable input, one final bit. Common contiguous preparation can depend on length, catalogue and cap. For $s=1+\\log_2 |Y|+\\log_2 N$ allow $r$ distinct references per batch with arbitrary changes, unlimited donors, actual timed replay and either rule alone or both.",
+  "gap": "The machines accept outsiders. The argument supplies neither exact membership nor preparation from blank for one named family. For intermediate caps the best unrestricted motion cost remains open. Six Lean declarations and finite checks support parts of the hand proofs."
+}
