@@ -65,3 +65,28 @@ would suffice for a variant. For any fixed $`k\ge1`$, handle $`n\ge k+2`$ and ca
 | 12 | 9,485,257 | 18,970,538 | 25 | yes |
 
 This example was selected after small tests of several permutations. Neither the table nor the mere fact of bijectivity proves the required upper limit. Bijectivity by itself would also allow the identity permutation on the letters for every suffix, leaving a rotation cycle of length only $n$.
+
+
+## Further widths and an adverse return
+
+[sample.c](sample.c) counts the exact return using a single fixed-width integer and a test for the last nonzero being two. It also checks the path **backwards** directly from the exit for widths through twelve and at width nineteen. For a nonzero prefix $z$ in $`zb`$, its last nonzero is available from $z$ itself. Add the corresponding decrement back into $b$ modulo four and prepend the result to $z$. The reverse check demands a nonzero prefix before each step and exact return to $`I_n`$.
+
+| $n$ | $`J_n`$ | $`m_n`$ | $`L(m_n)`$ | Eligible without cache |
+|---:|---:|---:|---:|:---|
+| 13 | 61,083,402 | 122,166,830 | 27 | yes |
+| 14 | 192,660,398 | 385,320,824 | 29 | yes |
+| 15 | 559,201,739 | 1,118,403,508 | 31 | yes |
+| 16 | 4,106,324,536 | 8,212,649,104 | 33 | yes |
+| 17 | 4,496,257,006 | 8,992,514,046 | 34 | yes |
+| 18 | 47,195,163,200 | 94,390,326,436 | 37 | yes |
+| 19 | 2,836,372,519 | 5,672,745,076 | 33 | no |
+
+Thus the streak from five through eighteen ends sharply. Width nineteen needs 38 bits and gets 33. The ratio $`J_{19}/4^{19}`$ is just over one percent. The raw lengths need not even be increasing with width. The example requires only infinitely many qualifying widths, which the finite checks neither prove nor disprove.
+
+To reproduce from this directory, allow for 59,460,610,819 forward updates plus the reverse checks. No files containing the long words are needed.
+
+```sh
+file=$(mktemp)
+cc -std=c11 -O3 -Wall -Wextra -Werror sample.c -o "$file" && "$file"
+rm -f "$file"
+```
