@@ -1,0 +1,38 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-thresholds",
+  "question": "Use --obligation prediction. The return sb-overlap at c4dae6ffcc205ee7d218e7b04d5483c1ee72317e separates a local forecast from the operational question. For $n$ groups of arbitrary physical bits $(a,b,c)$, an observer uses adaptive independent reads of accuracy $3/4$ and produces one report of at most $\\lfloor3n(1-H_2(1/3)+\\eta)\\rfloor$ bits including all control. Only public randomness and this report reach a reader asked any single bit of $(a,a\\oplus b,b\\oplus c)$ in any group. Require error at most $1/3$ on every fixed input and question. Work and coins are free. Can a single code improve strictly on $46/27$ for the leading maximum reads per physical bit in units of $\\log_3(1/\\eta)$, taking $n\\to\\infty$ before $\\eta\\downarrow0$? In particular decide if the local order coupling can work across thresholds, or prove a quantified incompatibility. Freeze competing predictions and a new test before testing. Protect to 17:30 UTC or resolution. Keep work structural. No cryptanalysis or solver development.",
+  "family": "SYNTH",
+  "test": "Compare the one-threshold conditional laws at two nested depths under the same schedule and final reconstruction. Distinguish an analyst's view from what the observer can use. Price any communication of schedule or selection and test maximum reads and individual errors. Stop on a strict construction, stronger converse, prior resolution or quantified obstruction with precise surviving gap.",
+  "verifies": null,
+  "summary": "For $(a,a\\oplus b,b\\oplus c)$ at near-minimum rate, choosing the first bit to reach a near-full vote gap before probing either $a$ or $b$ forces coefficient $46/27$, even with private decisions based on other groups.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-overlap",
+    "uses=sb-dec27/sb-groups"
+  ],
+  "subjects": [
+    "noisy queries",
+    "indirect rate distortion",
+    "adaptive sampling"
+  ],
+  "significance": "With $e_k$ the majority error on $k$ reads, an order settled by $k$ pair reads forces coefficient at least $(128+20e_k)/81$. The local posteriors coexist across depths. Their independent-label realization needs at least $0.324$ extra report bits per group.",
+  "prior": "Kostina and Verdú (2015), (23), control conditional divergence. Gu, Li and Xu (2025) Lemma 4.1 simulate noisy trees in phases. Boda and Narayan v1 Theorems 5 and 6 separate sampler disclosure models. These controls do not price a prediction before revealing a loss orientation defined by one final report.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-thresholds/return.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-thresholds/prediction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-thresholds/bounds.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-thresholds/coupling.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-thresholds/pilot.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-thresholds/verification.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-thresholds/nested.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-thresholds/Thresholds.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-thresholds/formal.py"
+  ],
+  "published": "2026-12-27T13:59:25Z",
+  "obligation": "prediction",
+  "premises": "For $n$ arbitrary triples use adaptive independent physical reads of accuracy $3/4$. Only public coins and a single report of at most $\\lfloor3n(1-H_2(1/3)+\\eta)\\rfloor$ bits including control reach the late reader. Require error at most $1/3$ for every word and question. Charge maximum reads per bit in units of $\\log_3(1/\\eta)$ as $n\\to\\infty$ first. The same tree and reconstruction determine both vote thresholds.",
+  "gap": "The unrestricted interval remains $[128/81,46/27]$. A hidden order using a growing but sublogarithmic number of preliminary reads may evade the obstruction. The two-depth sampler reaches the lower read bound with $3n$ report bits, exceeding the required cap. Priority and independent review are open."
+}
