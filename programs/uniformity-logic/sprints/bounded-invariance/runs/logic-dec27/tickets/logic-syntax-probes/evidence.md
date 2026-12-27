@@ -82,6 +82,7 @@ From the repository root, using the pinned toolchain in `lean`,
 run the following checks.
 
 ```sh
+export PATH="$HOME/.elan/bin:$PATH"
 p=programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-probes
 python3 -B "$p/replays.py"
 python3 -B "$p/trials.py"

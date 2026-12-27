@@ -1,0 +1,38 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-syntax-probes",
+  "question": "Keep the one-pair model except that only designated control states request the equality of heads 1 and 2. Count every such instruction including repeated and failed requests on all inputs, loops and rejects. Under the all-input unit cap, determine whether a constant number, or at most $c\\lceil\\log_2(m+2)\\rceil$ requests per run for fixed $c$, still permits unbounded span. Give the strongest justified resource threshold and implications for global versus bounded inspection. Protect through 14:50 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "SYNTAX",
+  "test": "Test amplification between two requests with a free prefix versus a constrained returning queue. Include borrowed coincidences, end markers and all unsuccessful probes.",
+  "verifies": null,
+  "summary": "Under the all-input unit span cap, constant requests force bounded span, while $c\\lceil\\log_2(m+2)\\rceil$ requests to one fixed pair permit unbounded span for every fixed $c\\gt0$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-syntax-onepair",
+    "uses=logic-dec27/logic-syntax-three"
+  ],
+  "subjects": [
+    "three-head automata"
+  ],
+  "significance": "A short successful replay strictly decreases the oriented bit word. One final position check per width then suffices for undecidability of finite synchronization and global emptiness. With constant requests both become decidable under the promise. Inspection through a unary size is polynomial per fixed description in either regime.",
+  "prior": "Wang, Inoue, Ito and Okazaki (1998) study sensing uses on accepting computations of simple machines. Ibarra and Tran, section 7.1, and Holzer, Kutrib and Malcher, Theorem 21, treat wider synchronization or sensing models. Chee et al., section III, use related codewords. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-probes/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-probes/logarithmic.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-probes/replay.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-probes/stretch.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-probes/occupancy.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-probes/powers.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-probes/Replay.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-probes/Return.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-probes/Scale.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-probes/replays.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-probes/trials.py"
+  ],
+  "published": "2026-12-27T12:24:11Z",
+  "obligation": "syntax",
+  "premises": "Three fixed deterministic one-way heads read one binary word, starting at the left marker with simultaneous stay or right moves clipped at the right marker. Only designated states observe equality of positions of heads $1,2$. Every such instruction counts, including false, repeated and ignored answers. Charge $G(m)$ and requests on all words through rejection, loops, markers and halt. The upper construction has $G(m)\\le\\lceil\\log_2(m+2)\\rceil$ and halts on every finite input. Fixed additive span allowance is permitted in the lower bound.",
+  "gap": "Under the unit cap the unrestricted necessary cost is $\\Omega(\\log m/\\log\\log m)$ and the sufficient cost is $O(\\log m)$. The latter order is necessary when at least one sufficiently separated adjacent interval always omits some fixed-length pattern. Candidate awaiting independent review. Lean checks scale selection, arithmetic, replay order and cost composition under stated premises. Stream estimates, machine realization, density and the global reductions use written proofs. The two-head obligation remains separate."
+}
