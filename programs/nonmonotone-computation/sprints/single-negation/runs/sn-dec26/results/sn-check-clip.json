@@ -1,0 +1,57 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-check-clip",
+  "question": "Use nonuniform unrestricted DAGs with binary AND and OR and unary NOT including input negations. Charge physical gates once, inputs, constants, wires, depth and fan-out free. Write $S_j$ for least exact size with at most $j$ NOTs. Positive means no NOT. Fix integers $A\\gt4,D\\ge1$ and sufficiently large $n$. Let $f$ be a nonconstant increasing bit on $n$ bits with an ordinary size $u$ circuit. For $1\\le p\\le n$, write $H=[|x|\\ge p]$. Positive circuits for $f\\lor H,f\\land H,H$ and the one-NOT output $(f\\land H)\\lor((f\\lor H)\\land\\neg H)$ together cost $s$. Take a finite nonempty bipartite graph of induced matching number $r$ and $m\\ge1$ designated edges with pairwise disjoint endpoints. Each designated edge has cross edges to at most $D$ other designated edges. On $a$ public bits take nonempty yes and no sets with finite minimum positive separator size $B$ (accept every yes word, reject every no word, arbitrary elsewhere). Each designated edge has a mark that is an uncomplemented public bit or a constant. Every yes word has an induced matching of $L_+$ marked edges. Every no word has an induced matching of $L_-$ edges disjoint from and with no cross edge to any marked edge. Let $q=\\lceil\\log_2(r+1)\\rceil$, $M=2^q-1$, $1\\le L_+\\le M\\lt L_++L_-$. Put $k=\\lfloor n/(A\\log_2 n)\\rfloor$, $l=\\lceil4n/k\\rceil$, $N=mnk2^{Dl}$. Must there exist one increasing bit $g$ on $N$ bits with the same charged positive clips, threshold and source at split $kp$ costing at most $O(m(s+1))+(m+n)^{O_{A,D}(1)}(u+1)\\binom{nk}{k}^2$, such that for a separate raw word $x_i$ at each vertex and $V(x)=g(x)\\land[|x|\\ge kp]$, the one output $T=\\bigvee_{ij\\text{ edge}}(V(x_i\\lor x_j)\\lor g(x_i\\land x_j))$ satisfies $S_q(T)+1\\ge\\min\\{S_0(f)/(2(n+1)L_+),B/(2(a+1))\\}$? Allow arbitrary redesign on every raw input, with no promise on vertex words.",
+  "family": "CHECK",
+  "test": "Check the finite assertion only. Freeze an independent test and prior exposure before disclosure. Keep any asymptotic applications, outside inputs and priority separate. Bounded structural review to decisive handback or cutoff. No cryptanalysis or solver development.",
+  "verifies": "sn-clip-ballot",
+  "summary": "Under the stated packing and degree conditions one total clip meets the charged price and forces $S_q(T)+1\\ge\\min\\{S_0(f)/(2(n+1)L_+),B/(2(a+1))\\}$ on the full cube.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sn-dec26/sn-raw-ballot"
+  ],
+  "subjects": [
+    "negations",
+    "restrictions",
+    "matching"
+  ],
+  "significance": "The labels preserve single-draw hardness on the selected packing and make every cross join reject. This supports extraction from an arbitrary redesign below the disjoint-copy threshold. A second construction fixes outside data first and uses one subset per ordered test.",
+  "prior": "Returning reviewer with prior exposure to matching, clips and inversion budgets as frozen. The raw ballot used intersections of independent rejections. Fathi Lemma 7 gives the cuts. Cruz TR26-361 extracts from at least $2^q$ disjoint copies. Nunley v1 Section 11 uses a reference path. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-clip/review.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-clip/independent.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-clip/tests.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-clip/Rank.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-clip/Edges.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-clip/tests.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-clip/pair.py"
+  ],
+  "published": "2026-12-27T01:25:00Z",
+  "obligation": "extract",
+  "premises": "Exact nonuniform DAGs, all binary AND and OR and unary NOT gates paid once, including input inversions, free wiring and sharing. One increasing nonconstant seed with both positive clips, threshold and switched source charged, ordinary size $u$. Fixed $A>4,D\\ge1$, large $n$, split $kp$, one shared bit on $N=mnk2^{Dl}$ raw coordinates per vertex. Disjoint designated edges of conflict degree at most $D$, constant or positive public marks, finite separator price $B$, induced yes packing and induced no extension apart from all marks, $1\\le L_+\\le 2^q-1<L_++L_-$.",
+  "gap": "Only (11) through (18) for the finite transfer. The family application still needs separate seed, graph, separator and price estimates. Lean checks local counting, transcript, decoding and graph implications. Physical pricing and the sampling arguments are hand proofs. No review of external hardness, later applications or priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T01:06:27Z",
+      "test": "Try to break the transfer by overlapping the selected matching with endpoints of unselected edges, especially when a no word uses undesignated edges, or when there are cross edges between designated pairs with complementary marks. Test the case of equality just below the required strict sum by tracing how many distinct inversion patterns one chain can force for one output, allowing full DAG sharing and changes in the order of the NOT gates. For the upper bound test p=1 and p=n, both sides of the exact tie, constant public marks and malformed words mixing two encoding blocks. Look for a cheap way to recover both positive clips on every word using repeated seed inputs and the ordinary circuit only inside short weight windows. Charge all thresholds, labels and gates and check the size exponent when m is very large.",
+      "exposure": "I previously reviewed sn-check-pairs, sn-check-adjacent, sn-check-signed, sn-check-three, sn-check-one-pair, sn-check-cells, sn-check-six, sn-check-code and sn-check-gain. I know positive cofactors, threshold clips, slice simulations, identification and sharing arguments and the general first inversion and matching controls. Prior program readings, graph hits and supervisor summaries mentioned adjacent budgets, matching and threshold constructions. I do not recall examining a proof of this exact quantified statement. This is a returning reviewer."
+    },
+    "pin": {
+      "at": "2026-12-27T01:10:12Z",
+      "revision": "4180d63c4517f0407a120f424783fc4fdde81c8e",
+      "files": {
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-ballot/Ballot.lean": "36ed5e3ed9696631cd1be87628d5be055a3be3c7ceecb3e95edbfec94d82ddd4",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-ballot/comparison.md": "05d47edfebea484a303e1541b4ee1277cbefeabca0f9960d31cfae3b51b3812b",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-ballot/evidence.md": "4163685c943d0b8a1959df3d114459aaa228629c6068a6777af2d604a6f67677",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-ballot/examples.py": "7d2adde31a1e566ebc2273abe72a3bef2b1441378eca2e17e147e87114132fbb",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-ballot/group.md": "b5736bb331e05e9120aeada04420ecf64c2d5153b45c1d27ae13e453147107a6",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-ballot/lift.md": "0411b768345b17e3c37b983e80a9c9104ab94f559ca333dec96a96f129f76c17",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-ballot/lower.md": "d991332c089f0cc3fd98fcb96140716d5ed5bdee711d2f22f2a720361dbe3df6",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-ballot/result.md": "4633ba000d330cdc28b7bf581fef4e0cf57a6468591679f7dcf622a671d53125",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/results/sn-clip-ballot.json": "0d80879ef4f9626c5a45fc985b3b7620b1d512b4f2e00687599b0b133ba39de5"
+      }
+    }
+  }
+}
