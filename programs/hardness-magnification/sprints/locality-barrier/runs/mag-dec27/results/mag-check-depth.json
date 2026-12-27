@@ -1,0 +1,41 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-depth",
+  "question": "Let $w\\ge16$ be an integer, $m=2^w$, $b=2w$, $N=bm$. Let $D$ be all ordered lists of $m$ distinct $b$-bit words. A deterministic map $F:\\{0,1\\}^N\\to\\{0,1\\}^M$ for any fixed finite $M$ satisfies $F(D)\\cap F(D^c)=\\varnothing$. Each output bit has its own binary decision tree of worst-case depth at most $d$ using adaptive affine parity queries over all $N$ bits. There is no cost limit on the exact decoder. Put $K=|F(D)|$. For $1\\le d<b$, is $\\log_2 K\\ge\\lceil(m-1)/d\\rceil$? For $d=b$ and $t=b\\lfloor\\log_2 K\\rfloor<m/8$, put $P=\\binom{m-t}{2}$. Must at least $P$ output functions be nonaffine and pairwise distinct up to complementation, and must there be one input on which the paths of the given trees together query at least $bP$ distinct linear parts, counted once each regardless of additive constants? No requirement to compute those queries explicitly in a redesigned circuit is assumed.",
+  "family": "CHECK",
+  "test": "Independently decide the two assertions under their separate depth hypotheses. State any prior exposure and separate verification coverage.",
+  "verifies": "mag-local",
+  "summary": "Exact separation forces $\\log_2 K\\ge\\lceil(m-1)/d\\rceil$ for $1\\le d\\lt b$. At $d=b$ with $t\\lt m/8$, it forces $P$ nonaffine outputs distinct up to complement and $bP$ distinct linear parts on one input.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "adaptive parity queries"
+  ],
+  "significance": "An independent two-word proof forces the full equality leaf for each pair. Their paths meet at a single input, even with arbitrary affine offsets and overlapping observations.",
+  "prior": "Reviewed mag-local at d97dc44be4ede54f82eeac1534dcf4bd26ad01d6 after disclosing the earlier fixed-test review. Efremenko and Itsykson (CCC 2025, Theorem 17) give the representatives criterion. Besselman et al. (CCC 2025, Lemma 37) address separate copies. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-depth/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-depth/Punctured.lean"
+  ],
+  "published": "2026-12-27T05:05:02Z",
+  "obligation": "local",
+  "premises": "For integer $w\\ge16$, $m=2^w$, $b=2w$, $N=bm$, $D$ is the set of ordered distinct lists. One fixed finite output vector separates $D$ from its complement exactly, using its own adaptive affine parity tree of depth at most $d$ per bit. Put $K=|F(D)|$, $t=b\\lfloor\\log_2 K\\rfloor$, $P=\\binom{m-t}{2}$. The threshold count is for $d=b$ and $t\\lt m/8$. It counts nonaffine functions up to complement and linear parts of queries up to offsets on one input.",
+  "gap": "The common input can contain collisions. Distinct linear parts need not be linearly independent. The proof gives no query-materialization requirement for redesigned circuits. Lean checks the two-word flat lemma only.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T04:17:31Z",
+      "test": "Try to defeat the depth threshold by first fixing paths that isolate one accepting image using few output bits. Test whether, modulo these affine constraints, a rejecting leaf can be covered by several different collisions without forcing one. At depth b try to multiplex two pair equalities or reuse translated queries, particularly when a pivot equation touches many free words. Compare witnesses with a single collision to one common input having many collisions. Count only actual linear parts queried there, testing for identifications modulo the constraints and for complementary outputs.",
+      "exposure": "I previously reviewed the fixed affine-test result (mag-check) and wrote a simultaneous-avoidance and smaller-child argument. In that work I saw the opening sprint, program records, the general adaptive LOCAL assignment and the suggestion to compare two paths with different queries. I knew the adaptive question was open at launch. I have not read the proof of this depth or shared-query claim or its parent results. I know standard linear algebra, decision-tree and counting methods."
+    },
+    "pin": {
+      "at": "2026-12-27T04:24:03Z",
+      "revision": "d97dc44be4ede54f82eeac1534dcf4bd26ad01d6",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local/boundary.md": "53af02761544bb5b86799d1aad78fe4b941a788758196e702e5dc56d87a02499",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local/image.md": "b5adba499a7d07b7726aad94f17f3e725ed06f003e5a0ff792e091395146dbf5"
+      }
+    }
+  }
+}
