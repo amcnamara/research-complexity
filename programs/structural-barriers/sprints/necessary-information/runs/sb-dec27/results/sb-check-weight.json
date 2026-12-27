@@ -1,0 +1,50 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-weight",
+  "question": "Let $X,Y,Z$ be finite nonempty sets. On a nonempty legal domain specified by $P(x,z)\\land Q(y,z)$ let the Boolean function $f$ satisfy $f(x,y,z)=D_1(\\alpha(x),y,z)=D_2(\\beta(x,y),z)$ for every legal triple. All maps are public and deterministic, local computation is free, and the binary strings $\\alpha(x)$ and $\\beta(x,y)$ have fixed lengths $a\\ge0$ and $b\\ge1$ respectively, both integers. Give complete rectangles contained in $P$ nonnegative real weights so each pair of $P$ is covered to weight at least one. Let $w$ be the minimum total weight and $k=\\lceil\\sqrt w\\rceil$. Is it always possible to represent $f(x,y,z)=D(B(A(x),y),z)$ exactly on every legal triple by public deterministic maps with fixed binary lengths $p=a+bk$ for $A$ and $q=a+38bk\\le a+76b\\sqrt w$ for $B$, with padding permitted? Only the indicated arguments are available. The reader sees only the second message and $z$. There is no other communication. Values off the promise are arbitrary.",
+  "family": "CHECK",
+  "test": "Record your own first adverse test and prior exposure before release. Check the statement under all specified quantifiers and lengths.",
+  "verifies": "sb-weight",
+  "summary": "With factored legality, fractional rectangle weight $w$ suffices for one exact chain of lengths $`a+bk`$ and $`a+38bk`$ with $`k=\\lceil\\sqrt w\\rceil`$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "communication-complexity",
+    "combinatorics"
+  ],
+  "significance": "An ordered sequence of legal pairs accounts for every split. A separate discrete table construction handles blocks in which different questions need different cheap labels. Both arguments include all control bits without a domain-size penalty. Accept the upper bound for the cover obligation.",
+  "prior": "Watts Theorem 2.2 bounds the isolation number. Alrabiah and Guruswami Definition 8 and Lemma 10 identify the triangular size with visible rank. Hajiabolhassan and Moazami v2 Theorem 1 concerns incidence. Sefidgaran and Tchamkerten v2 Theorem 3 assumes tree Markov sources. Priority remains open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-weight/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-weight/Order.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-weight/Levels.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-weight/Tables.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-weight/audit.py"
+  ],
+  "published": "2026-12-27T13:31:23Z",
+  "obligation": "cover",
+  "premises": "Finite sets and nonempty legality $`P(x,z)\\land Q(y,z)`$. The same Boolean answer has public deterministic separate codes of $`a\\ge0`$ and $`b\\ge1`$ bits. Complete rectangles in $P$ cover each pair to weight one or more. One chain repeats the entire first message in the second, with padding to $`a+38bk\\le a+76b\\sqrt w`$. The reader gets only that report and $z$. Local work and public tables are free.",
+  "gap": "Confirmed only for the pinned universal upper statement. Constructing the actual tree, connecting the finite probability estimates to the protocol and packing the messages are hand arguments. A changed promise must still justify a single working label for the whole required part of each block. No conclusion on table storage, error, lower examples or priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T13:08:14Z",
+      "test": "Try to force a large second alphabet on every partition of an alpha fibre. Use partial Q to make many y pairs conflict on the union of a cell's z supports while each x alone has a small beta alphabet. Test the off-diagonal relation and subset incidence with a fractional versus integral rectangle gap. Independently characterize a cell by its graph on y and try splitting it using b-bit answers at selected public probe rows y. Track the weight of rectangles that can still witness a fresh conflict along a depth k branch. Check that the residual coloring has an explicit finite bound without a logarithm of the domain, that the reader needs no first message, and test zero a, unit b and ceiling boundaries with exact small examples.",
+      "exposure": "Reused CHECK session. I reviewed the deterministic opening, public-coin table, fractional cover and noisy allocation statements. I have seen the sprint brief, program records, earlier searches, proofs on related communication questions and some run records. These could have included leads about this claim. I do not recall a proof of this precise weighted statement. Treat this as an informed independent test."
+    },
+    "pin": {
+      "at": "2026-12-27T13:08:33Z",
+      "revision": "ffc59b865a02e3e4ae3c8f6e8fe86808e992e9b0",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-weight/Charge.lean": "d63c5bf281d7f03eae4c2df055d90f0e871712f1886504b138a45832d755a59a",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-weight/Leaf.lean": "df3ab5f3f5d368ac28dc79e2d138759c13f8f91ca21c810ce4e35d62e0a9fbe9",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-weight/check.py": "c648fb17b9fafe31bb9e701c4dbb3ae842a855bf71a9a31bd4eaf645702b9750",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-weight/comparison.md": "4fb5b76da5d3066fae8defe577f44fca42d671389fad130149530d8a78e1b098",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-weight/proof.md": "2016d288949ef40666b5228eb6ae23047ccaeca1ba7898c1e5b59d86971d36af",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-weight/result.md": "81f83bd78cbd6c0228180eece08cbd0bfeac407cdb45adc3dc76248451b81e65",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-weight.json": "07438b176dbdd506637653ee464d365419c2c6e411e2f7e1b4855d799486ffe6"
+      }
+    }
+  }
+}
