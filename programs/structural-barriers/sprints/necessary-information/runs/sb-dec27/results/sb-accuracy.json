@@ -1,0 +1,33 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-accuracy",
+  "question": "At what pointwise accuracy does a table-dependent request save a growing number of bits over a fixed reader hint? Work on the randomized redesign obligation with the access order of sb-order at 4d3c05be3b3055a801534dd30cd2d3073de72649, distinct from its exact probe schedules. Fix $k=2^\\ell$ addresses, $\\ell\\ge1$, $h=2^n\\ge\\ell$. A silent supplier has an arbitrary tuple $x\\in[h]^k$, the reader has $z=x$, and the observer sees only $V\\in\\{0,1\\}^h$. Partition the table publicly into $\\ell$ nonempty consecutive groups as evenly as possible. The vector of their parities selects $c\\in[k]$ in binary. Output $V_{z_c}$. Inputs fixed before shared public coins, success at least $(1+\\rho)/2$ for every legal input, $0\\lt\\rho\\le1$. Compare one $n$-bit reader message followed by one fixed-length observer reply of $q$ bits with a charged observer request before the same reader budget. Determine the optimal order of $q$ for fixed $k$, including accuracy approaching the thresholds $k\\rho=j$ for integers $j$. In particular decide if the two-address gap persists at error $1/3$ and if four addresses restore it. A matching converse or an explicit protocol invalidating the predicted transition changes whether to pursue this barrier with error. Cite sb-chain at eae10f8adb525e4a6c5db91cc6b6092ec32c4153 and sb-order as appropriate. Use --obligation redesign. Protect to 15:56:51 UTC unless resolved earlier. Structural only, no cryptanalysis or solver development. Follow project math conventions.",
+  "family": "NECESSITY",
+  "test": "For $h=4$ a uniform choice of one served address and a fair fallback gives success $3/4$ for two addresses and $5/8$ for four. Two served out of four give $3/4$ by splitting the hint. Check whether arbitrary correlated hints or weak predictions spread among addresses can beat this concentration, also just above a threshold. Charge all control and allow repeated indices. Compare Miltersen et al. JCSS 1998 Lemma 13 and Sen and Venkatesh JCSS 2008 Lemma 4. Their copy or error losses for a growing first message do not directly settle fixed $k$. Preserve prior overlap, limit and exact quantifiers.",
+  "verifies": null,
+  "summary": "At pointwise error $1/3$, a fixed reader hint needs just one observer bit for two addresses. Four addresses need $\\Theta(\\sqrt h)$ observer bits in that order and exactly two with a charged request for large $h$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-chain"
+  ],
+  "subjects": [
+    "communication",
+    "information"
+  ],
+  "significance": "At fixed $k$, an early request saves a diverging number of bits exactly when $\\sqrt h\\max(0,k\\rho-1)$ tends to infinity. Above each integer $1\\le j\\lt k$ the change of order occurs at excess $k\\rho-j$ of order $h^{-1/(2j)}$. A product bound handles arbitrary joint hints, even with prior addresses visible to the observer.",
+  "prior": "The exact order example at 4d3c05be3b3055a801534dd30cd2d3073de72649 and the earlier table bias bound at eae10f8adb525e4a6c5db91cc6b6092ec32c4153 overlap. Miltersen et al. (JCSS 1998, Lemma 13) need more copies. Sen and Venkatesh (JCSS 2008, Lemma 4) lose the bias when the first length grows at fixed $k$. Majority and transcript guessing are standard. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-accuracy/accuracy.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-accuracy/requests.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-accuracy/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-accuracy/Threshold.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-accuracy/Prefix.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-accuracy/replay.py"
+  ],
+  "published": "2026-12-27T12:16:01Z",
+  "obligation": "redesign",
+  "premises": "Silent supplier, arbitrary tuple of $k=2^\\ell$ addresses known to the reader, table of $h=2^n\\ge\\ell$ bits known to the observer, balanced group parities select the address. Inputs precede public coins. Require success at least $(1+\\rho)/2$ on every input. Count all observer bits at the same $n$ reader bits, with fixed hint and reply or an optional charged early request. Local work is free and $k$ is fixed.",
+  "gap": "The converse needs a silent supplier. A supplier message could reveal tuple information before the request. No bound here prices that change, table probes or unrestricted implementations. The eventual exact request count assumes fixed accuracy. The uniform order holds for moving accuracy. The information and protocol arguments await independent review."
+}
