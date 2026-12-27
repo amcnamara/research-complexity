@@ -176,3 +176,203 @@ end Test
 #print axioms Test.query_budget
 #print axioms Test.adaptive_lower
 end PathBlocks
+
+/- Lower bound when both orientations can be evaluated. A function of degree at
+   most d here is a mod-two sum of functions on at most d coordinates each. -/
+namespace PathBlocks.Exchange
+
+variable {X : Type}
+abbrev Fn (X : Type) := (X → Bool) → Bool
+
+inductive Degree : Nat → Fn X → Prop where
+  | localBit {n : Nat} {p : Fn X} (s : List X) (hs : s.length ≤ n)
+      (dep : ∀ a b : X → Bool, (∀ x ∈ s, a x = b x) → p a = p b) : Degree n p
+  | add {n : Nat} {p r : Fn X} (hp : Degree n p) (hr : Degree n r) :
+      Degree n (fun a => p a ^^ r a)
+
+variable {n k : Nat} {p r : Fn X}
+
+theorem Degree.raise (hp : Degree n p) (le : n ≤ k) : Degree k p := by
+  induction hp with
+  | localBit s hs dep => exact .localBit s (Nat.le_trans hs le) dep
+  | add _ _ ih jh => exact .add ih jh
+
+theorem Degree.mul (hp : Degree n p) (hr : Degree k r) :
+    Degree (n+k) (fun a => p a && r a) := by
+  induction hp with
+  | @localBit p s hs dep =>
+    induction hr with
+    | localBit t ht dep' =>
+      refine .localBit (s ++ t) (by rw [List.length_append]; omega) ?_
+      intro a b e
+      have e₁ := dep a b (fun x hx => e x (List.mem_append_left _ hx))
+      have e₂ := dep' a b (fun x hx => e x (List.mem_append_right _ hx))
+      simp only [e₁, e₂]
+    | @add g h _ _ ih jh =>
+      have e : (fun a => p a && (g a ^^ h a)) =
+          (fun a => (p a && g a) ^^ (p a && h a)) := by
+        funext a
+        cases p a <;> simp
+      rw [e]
+      exact .add ih jh
+  | @add f g _ _ ih jh =>
+    have e : (fun a => (f a ^^ g a) && r a) =
+        (fun a => (f a && r a) ^^ (g a && r a)) := by
+      funext a
+      cases r a <;> simp
+    rw [e]
+    exact .add ih jh
+
+theorem constant (b : Bool) : Degree n (fun _ : X → Bool => b) :=
+  .localBit [] (by simp) (by intro _ _ _; rfl)
+
+theorem depth_degree (t : Test X) : Degree t.depth (fun a => t.run a) := by
+  induction t with
+  | stop b => exact constant b
+  | ask x l h il ih =>
+    have on : Degree 1 (fun a : X → Bool => a x) :=
+      .localBit [x] (by simp) (fun a b e => e x (by simp))
+    have off : Degree 1 (fun a : X → Bool => !(a x)) :=
+      .localBit [x] (by simp) (fun a b e => congrArg Bool.not (e x (by simp)))
+    have e : (fun a => (Test.ask x l h).run a) =
+        (fun a => (!(a x) && l.run a) ^^ (a x && h.run a)) := by
+      funext a
+      cases ha : a x <;> simp [Test.run, ha]
+    rw [e, Test.depth]
+    exact .add ((off.mul il).raise (by omega)) ((on.mul ih).raise (by omega))
+
+def agree (ts : List (Test X × Test X)) (a : X → Bool) : Bool :=
+  ts.all (fun t => t.1.run a == t.2.run a)
+
+theorem degree_agree (ts : List (Test X × Test X)) (q : Nat)
+    (cap : ∀ t ∈ ts, t.1.depth ≤ q ∧ t.2.depth ≤ q) :
+    Degree (ts.length*q) (agree ts) := by
+  induction ts with
+  | nil => exact constant true
+  | cons t ts ih =>
+    obtain ⟨hl, hr⟩ := cap t (by simp)
+    have eq : (fun a => (t.1.run a == t.2.run a)) =
+        (fun a => true ^^ (t.1.run a ^^ t.2.run a)) := by
+      funext a
+      cases t.1.run a <;> cases t.2.run a <;> rfl
+    have front : Degree q (fun a => t.1.run a == t.2.run a) := by
+      rw [eq]
+      exact .add (constant true) (.add ((depth_degree _).raise hl) ((depth_degree _).raise hr))
+    have rest := ih (fun y hy => cap y (by simp [hy]))
+    rw [List.length_cons, Nat.succ_mul, Nat.add_comm]
+    exact front.mul rest
+
+variable [DecidableEq X]
+
+def setBit (a : X → Bool) (x : X) (b : Bool) : X → Bool :=
+  fun y => if y = x then b else a y
+
+/-- XOR on the subcube spanned by xs. -/
+def parity (p : Fn X) : List X → (X → Bool) → Bool
+  | [], a => p a
+  | x :: xs, a => parity p xs (setBit a x false) ^^ parity p xs (setBit a x true)
+
+private theorem parity_add (xs : List X) (a : X → Bool) :
+    parity (fun z => p z ^^ r z) xs a = (parity p xs a ^^ parity r xs a) := by
+  induction xs generalizing a with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [parity, ih]
+    exact (show ∀ b c d e : Bool, ((b ^^ c) ^^ (d ^^ e)) =
+        ((b ^^ d) ^^ (c ^^ e)) from by decide) _ _ _ _
+
+private theorem parity_congr (s xs : List X)
+    (dep : ∀ a b : X → Bool, (∀ x ∈ s, a x = b x) → p a = p b)
+    (a b : X → Bool) (h : ∀ x ∈ s, a x = b x) : parity p xs a = parity p xs b := by
+  induction xs generalizing a b with
+  | nil => exact dep a b h
+  | cons x xs ih =>
+    have step (bit : Bool) : ∀ y ∈ s, setBit a x bit y = setBit b x bit y := by
+      intro y hy
+      simp [setBit, h y hy]
+    rw [parity, parity, ih _ _ (step false), ih _ _ (step true)]
+
+private theorem parity_missing (s xs : List X)
+    (dep : ∀ a b : X → Bool, (∀ x ∈ s, a x = b x) → p a = p b)
+    (x : X) (hx : x ∈ xs) (miss : x ∉ s) (a : X → Bool) : parity p xs a = false := by
+  induction xs generalizing a with
+  | nil => simp at hx
+  | cons y ys ih =>
+    rcases List.mem_cons.mp hx with eq | ht
+    · subst y
+      have same : ∀ z ∈ s, setBit a x false z = setBit a x true z := by
+        intro z hz
+        have ne : z ≠ x := fun e => miss (e ▸ hz)
+        simp [setBit, ne]
+      rw [parity, parity_congr s ys dep _ _ same]
+      simp
+    · simp [parity, ih ht]
+
+theorem even_of_degree (xs : List X) (nd : xs.Nodup) (lt : n < xs.length)
+    (hp : Degree n p) (a : X → Bool) : parity p xs a = false := by
+  induction hp with
+  | localBit s hs dep =>
+    by_cases hit : ∃ x ∈ xs, x ∉ s
+    · obtain ⟨x, hx, miss⟩ := hit
+      exact parity_missing s xs dep x hx miss a
+    · have sub : ∀ x ∈ xs, x ∈ s := by
+        intro x hx
+        by_cases ok : x ∈ s
+        · exact ok
+        · exact False.elim (hit ⟨x, hx, ok⟩)
+      have h := Test.count_hits xs s nd sub
+      omega
+  | add _ _ ih jh => rw [parity_add, ih, jh]; rfl
+
+private theorem fixed_bit (xs : List X) (x : X) (hx : x ∉ xs)
+    (a : X → Bool) (b : Bool) (h : a x = b)
+    (e : ∀ z, z x = b → p z = r z) : parity p xs a = parity r xs a := by
+  induction xs generalizing a with
+  | nil => exact e a h
+  | cons y ys ih =>
+    have ne : x ≠ y := fun e => hx (List.mem_cons.mpr (.inl e))
+    have miss : x ∉ ys := fun h' => hx (List.mem_cons.mpr (.inr h'))
+    rw [parity, parity, ih miss _ (by simp [setBit, ne, h]), ih miss _ (by simp [setBit, ne, h])]
+
+def allZero (xs : List X) (a : X → Bool) : Bool := xs.all (fun x => !(a x))
+
+private theorem parity_zero (xs : List X) (a : X → Bool) :
+    parity (fun _ => false) xs a = false := by
+  induction xs generalizing a with
+  | nil => rfl
+  | cons x xs ih => simp [parity, ih]
+
+theorem single_zero (xs : List X) (nd : xs.Nodup) (a : X → Bool) :
+    parity (allZero xs) xs a = true := by
+  induction xs generalizing a with
+  | nil => rfl
+  | cons x xs ih =>
+    obtain ⟨hn, nd'⟩ := List.nodup_cons.mp nd
+    have no : parity (allZero (x :: xs)) xs (setBit a x false) =
+        parity (allZero xs) xs (setBit a x false) := by
+      apply fixed_bit xs x hn _ false (by simp [setBit])
+      intro z h
+      simp [allZero, h]
+    have yes : parity (allZero (x :: xs)) xs (setBit a x true) =
+        parity (fun _ => false) xs (setBit a x true) := by
+      apply fixed_bit xs x hn _ true (by simp [setBit])
+      intro z h
+      simp [allZero, h]
+    rw [parity, no, yes, ih nd', parity_zero]
+    rfl
+
+/-- On a cube where agreement of all pairs isolates the zero assignment,
+    the sum of the per-pair depth caps covers the dimension. -/
+theorem exchange_lower (ts : List (Test X × Test X)) (q : Nat)
+    (cap : ∀ t ∈ ts, t.1.depth ≤ q ∧ t.2.depth ≤ q)
+    (xs : List X) (nd : xs.Nodup)
+    (isolates : ∀ a, agree ts a = allZero xs a) : xs.length ≤ ts.length*q := by
+  by_cases le : xs.length ≤ ts.length*q
+  · exact le
+  have h := even_of_degree xs nd (Nat.lt_of_not_ge le) (degree_agree ts q cap) (fun _ => false)
+  rw [show agree ts = allZero xs from funext isolates, single_zero xs nd] at h
+  contradiction
+
+#print axioms degree_agree
+#print axioms exchange_lower
+end PathBlocks.Exchange
