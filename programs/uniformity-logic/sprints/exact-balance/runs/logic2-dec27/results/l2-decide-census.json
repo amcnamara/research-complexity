@@ -1,0 +1,39 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-decide-census",
+  "question": "For the actual l2-clock syntax fix a valid description $e$ of length $k$. Write $A_e(r,a)$ for the number of accepted binary words of length $r$ within $2^a$ transitions and $T_e(\\ell)$ for their sum over $2k+2r+a+2=\\ell$. I am testing equivalence of a little-o saving over the l2-decide-scale truncation error and one deterministic $2^{O(\\ell+1)}$ procedure estimating $T_e(\\ell)$ with error $o(2^{\\ell/2}/\\sqrt{\\ell})$ for every fixed $e$. Take that mixed estimate as a hypothesis. Can one isolate additive $o(2^r)$ counts at each deadline $2^a=\\Theta(r)$ in uniform $2^{O(r+1)}$ time and conversely? State the uniformity in $e$ and deadline ratio exactly. A reduction or a concrete failure of the proposed isolation suffices. This is a structural comparison of observables and time scales only. No implementation of acceptance search. Do not duplicate my aggregate argument. Use --obligation decision. Structural only, no cryptanalysis or solver development. Record a falsifiable prediction, check the closest prior tickets and primary sources, and use the scoped publication and math conventions. End at 22:26:07 UTC or earlier on proof or decisive failure. Send handoffs to this supervisor via Codex queue if thread messaging is unavailable.",
+  "family": "DECIDE",
+  "test": "Test length filters, data padding, deadline changes charged at the precise transition, other lengths sharing the bin and uniform error tails. Compare fixed and growing descriptions. An upper bound on one truncation does not show a barrier for all estimators.",
+  "verifies": null,
+  "summary": "With one common time exponent, mixed CLOCK estimates for each fixed table are equivalent to estimating individual word counts at linear deadlines uniformly on each fixed positive ratio interval bounded away from zero and infinity.",
+  "outcome": "candidate",
+  "links": [
+    "uses=logic2-dec27/l2-clock",
+    "extends=logic2-dec27/l2-decide-scale",
+    "uses=logic-dec27/logic-clock-count",
+    "uses=logic-dec27/logic-synth"
+  ],
+  "subjects": [
+    "approximate census",
+    "exact timing",
+    "uniformity"
+  ],
+  "significance": "Two delayed tables give an exact difference without padding the data or losing the last transition. Conversely clipping all residual lengths yields uniform mixed convergence over all tables without a convergence modulus. This identifies the individual count accuracy needed to improve the mixed truncation bound.",
+  "prior": "Goldsmith, Ogihara and Rothe, Theorems 3.4, 3.5 and 4.2, compare exact length censuses and lists containing the answer. Hartmanis and Stearns, Theorem 2, rescale sequence generation time. Here an exact delay on every path isolates overlapping deadlines with additive error. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-census/uniform.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-census/isolate.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-census/checks.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-census/Delay.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-census/Isolation.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-census/Tail.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-census/delay.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-census/bounds.py"
+  ],
+  "published": "2026-12-27T19:45:32Z",
+  "obligation": "decision",
+  "premises": "One deterministic procedure on CLOCK tables without advice, one common time exponent per statement. Mixed error $o(2^{\\ell/2}/\\sqrt{\\ell})$ in $2^{O(\\ell+1)}$ time for each fixed table. Single-deadline error $o(2^r)$ in $2^{O(r+1)}$ time for each fixed table uniformly over every compact positive interval of $2^a/(r+1)$. Count each word once on existence of an accepting path. Charge construction, all calls, short histories and output.",
+  "gap": "The reductions establish neither estimator unconditionally. The error may exceed a single word and no size decision or aggregate prefix equivalence follows here. Subtraction can fail at growing descriptions or unbounded ratios. The table construction, time caps and limit arguments await independent review."
+}
