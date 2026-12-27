@@ -1,0 +1,51 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-check-budget",
+  "question": "Fix $0\\lt\\epsilon\\lt1$. For $k\\ge2$ let $p=k^2$. After header $1^p0$, present $k$ consecutive blocks followed by a vector of $k$ selector bits. Each block first lists the five bits $z_0(v),\\ldots,z_4(v)$ at each vertex $v=(a,c)$ of $(\\mathbb Z/k\\mathbb Z)^2$ in row-major order, then one bit $y(v)$ per vertex in that order. Use $T_0(v)=v$, $T_{1+j}(a,c)=(a+2c+j,c)$ and $T_{3+j}(a,c)=(a,c+2a+j)$ for $j=0,1$. A block passes if $z_j(v)=y(T_jv)$ everywhere for $j$ in $\\{0,1,2\\}$ at selector zero and $\\{0,3,4\\}$ at selector one. Require the conjunction across blocks. Take one fixed finite control, finite work alphabet, one two-way work head and a separate one-way pausable input with permanent marker. Each step sees only the current state and scanned symbols, writes only the old work cell, moves its head by at most one and consumes zero or one bit. There is no clock, coordinate, reset or access to unconsumed choices. Allow one arbitrary prepared tape, head and state per header before the first data bit. Allow at most $\\lfloor(1-\\epsilon)k\\rfloor$ adaptive binary nondeterministic choices per path through halt, counting every binary alternative including timing choices. Every positive must have an accepting path, every accepting path must be sound on the stated format, and there is one verdict. Draw all $kp$ bits of the $y$ arrays independently uniformly, set all five ports by the prescribed equalities, and draw the selector vector independently uniformly. Must there be $a_*,c_*\\gt0$ depending only on the machine and $\\epsilon$ such that for all large $k$ the probability that some accepting path uses at most $a_*kp^2$ work moves after the delimiter through halt, including stalls and marker work, is at most $2^{-\\epsilon k/2}+2^{-c_*p}$?",
+  "family": "CHECK",
+  "test": "Review only the stated claim. Freeze prior exposure and an independent adverse test before receiving sources. Three hours from claim or decisive evidence within this run. Structural only, no solver development or cryptanalysis.",
+  "verifies": "tape-reuse-budget",
+  "summary": "With at most $(1-\\epsilon)k$ binary choices, the chance of any accepting path using at most $a_*kp^2$ work moves is at most $2^{-\\epsilon k/2}+2^{-c_*p}$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "one-tape movement"
+  ],
+  "significance": "A fixed deficit in adaptive choices forces movement on a single delayed verdict. The paired argument charges both complete paths together, including shared work and marker visits.",
+  "prior": "Maass (1985, Theorem 4.1) separates time by guessing a defect. Böckenhauer et al. (string guessing manuscript, Lemma 1 and Theorem 1) give the Hamming ball count. Hoory, Linial and Wigderson (Construction 8.1, Theorem 8.2) supply the grid comparison. The parent cites my earlier five-port estimate. My check bounds selector diameter for paired paths. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-budget/review.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-budget/proof.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-budget/Pair.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-budget/audit.py"
+  ],
+  "published": "2026-12-27T10:45:13Z",
+  "obligation": "reuse",
+  "premises": "Fixed $0\\lt\\epsilon\\lt1$, $p=k^2$, $k$ five-port grids, $kp$ independent fair targets, all ports set by the specified shears and $k$ independent fair late selectors. One common preparation per header, fixed finite control and alphabet, one two-way work head with unit steps, old-cell writes and one-way pausable input with permanent marker. No clock, position, reset or access to unconsumed choices. Count every binary alternative including timing through halt, at most $\\lfloor(1-\\epsilon)k\\rfloor$ per path. Soundness covers every formatted mixture, completeness every positive. All work moves after the delimiter count through halt. For sufficiently large $k$, constants $a_*,c_*\\gt0$ depend only on the machine and $\\epsilon$. Two far selectors under a common choice word would force many independent seed bits from one pair of records.",
+  "gap": "Only the assigned probability for a fixed choice deficit is confirmed. A bound on the number of accepting paths per completed input alone does not control histories across selectors. Transfers require soundness on mixed inputs. Lean checks finite separation, projection, prediction and covering steps with hypotheses. The tape replay, variance estimate and asymptotic probability arguments are by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T10:28:30Z",
+      "test": "Try guessing a compressed description of the selector vector, letting path lengths or the times of choices encode extra information, or deferring many checks until marker work can be shared across blocks. Fix a padded choice word and a data realization. Two well-separated cheap selectors for that word should share all pre-selector steps. Seek an inexpensive pair of boundaries or an interval capturing many vertices in some disagreeing block, with costs charged on both paths or on their common data phase. Test a two-future splice changing the unchecked ports at a split of a single block, including held bits, branch counters, duplicated ports, and old work left for later use. Check five-port expansion at all moduli, exceptional data mass after union over choices and pairs, and the Hamming ball radius giving the claimed selector exponent. Try a small finite parity or timing counterexample to each step.",
+      "exposure": "I previously checked alternating blocks, suffix movement, five-port order, the polynomial-source deadline, the late shifted inner product, the affine-line suffix, the late one-bit shuffle, erased adaptive replies and prepared address edits. In particular I know the five-port geometry, tape crossing and projection arguments, delayed selectors and free preparations. I have read earlier sprint and supervisor records and seen index hits. I do not recall reviewing this precise adaptive budget statement or its proof. On this assignment only the permitted startup material and addressed show and claim preceded the freeze."
+    },
+    "pin": {
+      "at": "2026-12-27T10:28:50Z",
+      "revision": "b1b9beba7e6d5191e05c774844f6c9837c53621f",
+      "files": {
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/Predict.lean": "cba884cbf7b2204c8cfc8b30c91387d54cce1791cbc1569ef5fc003b7f04f1f6",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/audit.py": "eb8d9b1ba0d482a21906adda351aa1293bed62a13e50ebcc3191fe251547a3ee",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/formal.py": "f2e940f03afd23404ce2fc2210342109b5302c156d6a3eefc8e387c5dcabfe9f",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/layout.md": "c91d44312b9bd958f04a8338edaee6b8d3d77d2648962fbb9cf0575835b272d6",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/layout.py": "7f00df2695b138b2b6d32108f4998b612f7819aead74cb7c803fbbe44aa31c53",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/prediction.md": "afd338d3688565fd0d71d3ad90f9fddd10b078c04eb87612555c616d3b2050da",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/result.md": "c23d7bff3f1b907a12969fd36dc2afe39cb4e6cd70a0d449d2a8435de1976631",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/transfer.md": "48dd4eb890b72344e2266b55ef0e9d8116fc2660adfccbdf6abe3c0893d245a0",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/transfer.py": "c980528a856334073300225a8a714ec93006de113e59b6963f00c67f62c563ba",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/results/tape-reuse-budget.json": "2e3284b0dcc6e05f3eedb0c99d8ea8c384700a5a2f18b7d42559c6b8e158793f"
+      }
+    }
+  }
+}
