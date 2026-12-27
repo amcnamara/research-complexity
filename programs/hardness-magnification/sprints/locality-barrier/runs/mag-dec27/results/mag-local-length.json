@@ -1,0 +1,37 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-local-length",
+  "question": "For $m=2^w$ ordered words of $2w$ bits and distinct lists $D$, determine the depth exponent needed to attain length $m^{1+o(1)}$ in a deterministic exact encoding with $\\log_2|F(D)|\\le w^4$. The decoder is unrestricted. Each output uses its own adaptive affine tree of worst-case depth $d$ on the whole list. Does the minimum depth have order $m^{1/2+o(1)}$ in the exponent sense? In particular test $\\Omega(m^2/d^2)$ distinct nonaffine outputs up to complement for $3w\\le d\\le m/w^5$, and compare with the best construction. Price output length, encoder gates and a nonuniform many-one transfer to the exact $n^2$ MCSP slice separately. This replaces the one-extra-query test by the near-linear transfer question. No approximate case. Local obligation, structural only. Protect through 09:24:44 UTC unless settled.",
+  "family": "LOCAL",
+  "test": "Supervisor calculation to stress-test after common-image restriction: in each rejecting leaf maximize rank loss on deleting a word set $S$ minus $|S|/3$. After fixing $S$, remaining singles and pairs should be uniform. If $S$ is clean distinct a completion should exist. Thus a clean singleton collision must be internal to $S$. Plant a random pair. Until the first query span containing a nonzero mask on that difference, probabilities along the path agree with the unplanted distribution. Bound all such first hits and the no-hit choices of $S$ without summing over leaves. Credit FIBER for independently identifying the first-hit step in mag-fiber-width. Test the arbitrary growth of depth against partitioning the list into groups.",
+  "verifies": null,
+  "summary": "For exact distinctness with $\\log_2|F(D)|\\le w^4$, length $m^{1+o(1)}$ requires and admits parity depth exponent $1/2$, also for nonuniform transfer to the $n^2$ MCSP slice.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-local",
+    "extends=mag-dec27/mag-local-extra"
+  ],
+  "subjects": [
+    "adaptive parity decision trees",
+    "element distinctness",
+    "sparse reductions"
+  ],
+  "significance": "Resolves the depth exponent for exact near-linear output length. Fixed observations need $\\Theta(w\\sqrt m)$ depth at length $O(m)$. The specific group-intersection map contains Boolean matrix multiplication by restriction.",
+  "prior": "The supervisor proposed rank pruning and planted pairs. FIBER independently identified first hits in mag-fiber-width. LOCAL supplies the common restriction via Rado. The proof here charges entire affine partitions. Murray and Williams Theorem 1.3 charges random-access time for parity. Teaching-set halving is standard. Gate sharing uses Yuster and Zwick section 3. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-length/result.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-length/encoding.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-length/gates.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-length/checks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-length/Cells.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-length/Mass.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-length/Isolate.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-length/checks.py"
+  ],
+  "published": "2026-12-27T05:45:48Z",
+  "obligation": "local",
+  "premises": "All ordered lists of $m=2^w$ words of $2w$ bits, $w\\ge64$. One deterministic map, $\\log_2|F(D)|\\le w^4$, unrestricted exact decoder. For $2w\\le d\\le m/w^5$, separate affine partitions of codimension at most $d$ per output force at least $(1/2-2/w)\\binom{m-dw^4}{2}/\\binom{d+1}{2}$ nonaffine functions up to complement. Every binary encoder also needs $2wm-1-w^4$ gates or more. Fixed observations achieve $O((mw/d)^2)$ length. At $d=O(w\\sqrt m)$ grouped flags use $\\Theta(m)$ bits and at most $m^{(3+\\log_2 7)/4+o(1)}$ gates. Isolating one accepted table preserves linear length at the exact $n^2$ threshold nonuniformly.",
+  "gap": "Adaptive logarithmic factors at linear length, optimal encoder gates and a uniform threshold construction remain open. A selective adaptive flag defeats a stronger individual planting estimate. The method charges the encoding and gives no MCSP decision lower bound. Lean checks rank selection, uniform fibers, the conditional mass count, isolation and projection. Geometry, circuit costs and asymptotics await independent review."
+}
