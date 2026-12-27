@@ -1,0 +1,41 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check",
+  "question": "For finite nonempty alphabets $X,Y,Z$ consider a partial Boolean function defined exactly where $P(x,z)\\land Q(y,z)$, with $P$ a union of $r\\ge1$ complete rectangles in $X\\times Z$. All maps are public, local work free, messages deterministic, exact on legal triples and of fixed binary length. Suppose $f=D_1(\\alpha(x),y,z)=D_2(\\beta(x,y),z)$ on this domain, with message lengths $a\\ge0,b\\ge1$ respectively. All parameters are integers. Then there is a chain $f=D(B(A(x),y),z)$ with lengths $p\\le a+48\\sqrt{rb}$ for $A$ and $q\\le a+b+48\\sqrt{rb}$ for $B$. Only the indicated arguments are available to each map.\n\nFor all integers $h\\ge2,b\\ge1$, set $t=bh$. The supplier has a word of length $t$ $x$ on $[h]$, the observer has $u\\in[t]$ and a table $V$ of $h$ arbitrary $b$-bit words, and the reader has $(u',i,j)\\in[t]\\times[h]\\times[b]$. Legality requires $u=u'$ and $x_{u'}=i$. Output $V_i[j]$. Here $[m]$ means integers from one to $m$. The supplier–reader relation admits $th$ disjoint rectangles and requires at least $t(h-1)$ rectangles even with overlap. The optimal separate lengths are zero and $b$. Every chain satisfies $q\\ge bh2^{-p/t}$ and $\\max(p,q)\\ge bh/2$. Replacing the output by $V_1[j]$ preserves both separate optima and permits $p=0,q=b$.",
+  "family": "CHECK",
+  "test": "Record separate verdicts on the two statements under exactly their hypotheses.",
+  "verifies": "sb-chain",
+  "summary": "Both deterministic claims hold. The factored chain admits $p\\le a+4\\sqrt{rb}$ and $q\\le a+b+5\\sqrt{rb}$. The table needs exactly $th$ rectangles and forces $q\\ge bh2^{-p/t}$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "communication-complexity"
+  ],
+  "significance": "The witness attains the deterministic square-root scale under factored legality. The control has the same domain and separate costs yet uses $p=0,q=b$.",
+  "prior": "The union count has a list-decoding precedent in Ngo (2011), Proposition 1.6, and arXiv:1401.0050v5, Proposition 1 (v6 withdrawn over Theorem 4). The proof is independent. Du et al. (2023), Theorems 3.1 and 4.1, Chen et al. (2022), §1.2.1, and Sundaresan (2025), Theorem 3, use different promises or costs. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check/Chain.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check/check.py"
+  ],
+  "published": "2026-12-27T11:57:11Z",
+  "obligation": "chain",
+  "premises": "Finite nonempty alphabets, legal exactly on $P(x,z)\\land Q(y,z)$, $P$ covered exactly by $r\\ge1$ complete rectangles. Given fixed codes with $a\\ge0,b\\ge1$ bits. Free public maps, exact deterministic private messages, repeated header charged. The table uses $h\\ge2,t=bh$ and arbitrary entries. Lean checks the union count, representative relay and integer table inequality. Iteration, bit accounting and rectangle mass are hand proofs.",
+  "gap": "The fixed domain and separate optima do not determine an individual optimum. The table has equal fractional and integral rectangle costs. Substitution requires the representative to remain legal with the same observer input. No review of later coin, interaction or redesign claims.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T11:37:16Z",
+      "test": "Fix one alpha class and make a conflict graph on y for each reader block, with edges only when both Q tests hold and outputs differ. A competing obstruction is many overlapping supplier masks, each cheaply colorable but forcing high chromatic number on the union of every large class, especially when Q hides different entries. Test the necessary union coloring condition with independent bits per block and sparse masks, then try a distributional cover of arbitrary mask families by unions of few actual masks, charging both the cover index and all colors including rounding. For the example, independently bound the mass a rectangle can capture by the number of coordinates it fixes, and count distinct observer messages at one fixed u on each supplier fiber, allowing collisions across u. Check the smallest alphabets and the constant-output-row control.",
+      "exposure": "No prior exposure to this claim, parent, or proof. I saw the assigned statement, the user instructions, GOAL.md and the scoped workflow and skill. I know general counting and communication arguments."
+    },
+    "pin": {
+      "at": "2026-12-27T11:40:58Z",
+      "revision": "1c13d1b9d550debd9ff2a4080578a3061b70d837",
+      "files": {
+        "programs/structural-barriers/BASELINE.md": "6e2a21a1635893ea640f23d66e6aefddba958b5344a5b417813395d50435e17b"
+      }
+    }
+  }
+}
