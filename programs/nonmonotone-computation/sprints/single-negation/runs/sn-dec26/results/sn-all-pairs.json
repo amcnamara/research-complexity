@@ -1,0 +1,38 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-all-pairs",
+  "question": "For every increasing bit $f(x)=H(x,\\neg G(x))$ on the full $n$-cube with positive $H,G$, $B$ binary gates charged jointly and one NOT, at each pivot $H(x,0)=0,H(x,1)=1$ test any two of the $n$ raw inputs. Replace only those two by the indicators that their corresponding signals of the same positive vector $T(x)$ are zero. Is there a fixed $c>0$ and a fixed polynomial in $n+B+1$ so every source admits a law preserving the supplied guard with probability at least $3/4+c$ at every test, within this mean joint cost? Choose the law independently of input and pair. Allow arbitrary positive redesign per draw with binary AND and OR, free constants, wires, sharing and fan-out. Separate maximum from mean.",
+  "family": "ELIMINATION",
+  "test": "Reuse. In sn-random-pairs at 68d862fbb9f14c33482534bfa714cb8c1caa25df the four positions are fixed before choosing the law. Here all pairs share the law even as $n$ grows. Test independent endpoint choices protecting either all insertions or all deletions per coordinate, then whether a gain persists with a polynomial implementation when signed labels are unbounded. Seek a uniform construction or a deletion transfer at vanishing excess allowing arbitrary redesign. A change of constant on another fixed number of positions is insufficient. Bounded structural probe to decisive handback or cutoff. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "For fixed $c>1/4$, universal success $3/4+c/N$ on all raw pairs at polynomial mean cost for large $N$ is equivalent to polynomial exact last-NOT deletion.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-random-pairs",
+    "uses=sn-dec26/sn-bipartite"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "shared negation",
+    "pointwise success"
+  ],
+  "significance": "The transfer applies even to $b_N+a/N^{2-\\eta}$ for fixed $a>0$ and $0<\\eta\\le1$. A separate linear-size lift suffices for $3/4+1066/(N+B+1)$. Exact deletion gives perfect agreement at polynomial maximum cost by broadcast.",
+  "prior": "The four designated positions in sn-random-pairs at 68d862fbb9f14c33482534bfa714cb8c1caa25df give $8/9$. The deterministic criterion in sn-bipartite at 21e4134853ff220859d9bb89e6c5089adfaff0f1 supplies conflicts. Growing labels and cover-free rows as in Bshouty and Gabizon, Definition 1, give the all-pair comparison. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-all-pairs/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-all-pairs/transfer.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-all-pairs/linear.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-all-pairs/score.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-all-pairs/markers.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-all-pairs/calibration.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-all-pairs/Markers.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-all-pairs/Counts.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-all-pairs/check.py"
+  ],
+  "published": "2026-12-27T00:27:34Z",
+  "obligation": "reuse",
+  "premises": "One total increasing output, positive guard and continuation, one shared NOT, $N$ raw inputs and $B$ joint binary gates. The same input-independent positive vector law must preserve the supplied guard at each pivot and pair separately. Allow arbitrary redesign and unrestricted support, with mean joint cost polynomial in $N+B+1$.",
+  "gap": "The fixed-excess question and exact deletion remain open. Balanced parts attain $b_N=1/2+\\lfloor N^2/4\\rfloor/(N(N-1))$ with at most $NB$ gates per draw. A bare strict gain can be exponentially small. The effect of an improvement of order $N^{-2}$ above $b_N$ is unresolved here."
+}
