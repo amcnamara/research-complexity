@@ -6,7 +6,9 @@
 * For $W$, deciding acceptance at **exactly** $n$ is outside deterministic polynomial time even with direct access to $A$. Every accepting run of $W$ at time $t$ visits at most $`\lceil\log_2(t+2)\rceil^2`$ cells on each tape, including query storage. Thus the same hard slice works with or without that test.
 * Quantitatively, put $`N=2^k`$, $`L=k^2+k+1`$ and $`R=2^{k^2}`$. For **each** correct deterministic procedure on this fixed slice, in every sufficiently large interval $`N\le n\lt 2N`$, more than half of the $N$ inputs cost more than $`LR/16`$ steps. Exhausting the row of $R$ candidates costs $`O(LR)`$ on every input in that interval.
 
-The same ordered transition table has both an exact and an inclusive interpretation. No machine or inspector is given a time degree, advice or an extra query-length bound. The construction also controls reductions given an additional inclusive decision interface.
+The same ordered transition table has both an exact and an inclusive interpretation. No machine or inspector is given a time degree, advice or an extra query-length bound.
+
+The [comparison with Allender](prior.md) derives the qualitative distinction from earlier results and shows how to retain a double-exponential collapse in the quantitative construction. See also the [sharp number of inclusive targets](targets.md), the [boundary just above logarithmic space](spacing.md) and the [verification record](verification.md).
 
 ## Oracle format
 
@@ -134,7 +136,7 @@ Take any correct direct inspector for the exact slice. For large $k$ it is one o
 
 If at least half the inputs finished by $T$, every timely prediction would be correct. This is the first forbidden event. Hence more than half require more time. The cap here is a test of speed applied to arbitrary programs. It is never a promise imposed on the inspector.
 
-The second forbidden event measures how many additional descriptions can be useful. In particular, direct oracle access cannot repair a reduction limited to a fixed finite set of inclusive targets. The full comparison also gives a matching construction when the target set grows.
+The second forbidden event measures how many additional descriptions can be useful. In particular, direct oracle access cannot repair a reduction limited to a fixed finite set of inclusive targets. The [full comparison](targets.md) gives a matching construction when the target set grows.
 
 ## Context
 

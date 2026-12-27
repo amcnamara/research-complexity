@@ -370,3 +370,39 @@ theorem increasing (h u v : Nat) (hlt : u < v) :
 #print axioms clock
 #print axioms increasing
 end ExactClock
+
+namespace ExactClock
+
+theorem spacedClock (k L j u r : Nat) :
+    (2*k+3) + (k+2)^10 + (L+2) + (2*ones u+r+1) + delay u + (j+1) =
+      ((k+2)^10 + L + 2*k + j + 7) + 4*u + r := by
+  have := compensated u
+  omega
+
+theorem withinBlock {x k j : Nat} (fit : x < 2^k) (wide : k < j) :
+    2^k + x < 2^j := by
+  have bound := Nat.pow_le_pow_right (by decide : 2 > 0)
+    (show k+1 ≤ j by omega)
+  rw [Nat.pow_succ] at bound
+  omega
+
+theorem splitPower {x y k j : Nat} (hx : x < 2^k) (hy : y < 2^j)
+    (eq : 2^k+x = 2^j+y) : k = j ∧ x = y := by
+  have same : k = j := by
+    by_cases lt : k < j
+    · have := withinBlock hx lt; omega
+    by_cases gt : j < k
+    · have := withinBlock hy gt; omega
+    omega
+  subst j
+  omega
+
+/-- Different rows have different padded times, even for nonmonotone widths. -/
+theorem uniqueRow {x y k l j m : Nat} (hx : x < 2^k) (hy : y < 2^l)
+    (wide : k < j) (wider : l < m) (eq : 2^j + (2^k+x) = 2^m + (2^l+y)) :
+    k = l ∧ x = y :=
+  splitPower hx hy (splitPower (withinBlock hx wide) (withinBlock hy wider) eq).2
+
+#print axioms spacedClock
+#print axioms uniqueRow
+end ExactClock

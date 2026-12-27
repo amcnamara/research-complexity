@@ -1,0 +1,35 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-oracle-exact",
+  "question": "Under oracle and clock, separate exact and inclusive inspection while keeping access and source descriptions fixed. Can one recursive membership oracle admit a deterministic inspector for unrestricted blank nondeterministic acceptance through unary $n$, polynomial in $n+1$ per fixed source, yet leave acceptance at exactly $n$ outside polynomial time even on one fixed source? All machines use that same oracle. Charge each written bit and the reply step. No extra bound on inspector query lengths, advice or supplied exponent. Use legal halts, initially blank one-sided tapes and the joint transition convention. Test whether the hard exact source can even meet $c\\lceil\\log_2(t+2)\\rceil^2$ visited cells per tape at acceptance, including query storage and terminal moves. Compare the SYNTH finite-target issue with direct oracle access. Identify prior results and the first failed premise if needed. Structural only, no cryptanalysis or solver development. Protect through 12:18 UTC unless resolved or decisively blocked.",
+  "family": "ORACLE",
+  "test": "An inclusive summary for a length-dependent machine can isolate an exact time. Test how many such descriptions a polynomial-time inspector can reach and whether repeated queries about one fixed source expose later acceptances.",
+  "verifies": null,
+  "summary": "One recursive oracle allows linear inclusive inspection per fixed description, yet exact inspection of one fixed machine using $\\lceil\\log_2(t+2)\\rceil^2$ cells per tape requires $2^{\\Omega(\\log^2 n)}$ time on over half of every sufficiently large dyadic block.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-synth"
+  ],
+  "subjects": [
+    "relativization",
+    "parameterized complexity"
+  ],
+  "significance": "Even with direct membership, a polynomial decision reduction using an additional inclusive service needs $D\\lceil\\log_2(B+2)\\rceil\\ge N-O(k^2)$ for $D$ distinct targets and largest unary bound $B$ on the block. Encoding groups by their earliest accepting time attains the leading factor. The space refinement separates checked superlogarithmic caps from the logarithmic configuration bound.",
+  "prior": "Allender (1991), Theorem 1, with Chen and Flum's coarse test argument (Proposition 6) and fixed exact-time coding already gives a qualitative route. Chen and Flum (CSL 2010), Theorem 6 and Proposition 9 concern bounded targets for witness production. Chen, Müller and Yokoyama (JSL), Theorem 3.9 and Lemma 3.14, treat exact time and a different space bound. Quantitative priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-exact/exact.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-exact/targets.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-exact/prior.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-exact/spacing.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-exact/verification.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-exact/Counts.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-exact/checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-exact/spacing.py"
+  ],
+  "published": "2026-12-27T08:52:28Z",
+  "obligation": "oracle",
+  "premises": "One shared membership set. Blank nondeterministic machines use one-sided tapes with joint legal transitions, charged bit writes and a separate reply clearing the query tape. The deterministic inspector gets a description and unary bound, with no advice, supplied exponent or query cap. At $N=2^k$ the fixed exact source encodes $N$ independent rows with $R=2^{k^2}$ potential payloads apiece. Threshold fields and first-hit counts control adaptive summaries and direct access. A second fixed source remains hard with any checked cap growing faster than logarithmic space.",
+  "gap": "Changing a target to isolate the requested time invalidates the finite-description premise. An inclusive answer sequence reveals only its first yes. The result is relativized, with no transfer to ordinary inspection or two-head machines. Lean covers the count and clock arithmetic. The machine realization, recursive table choice and reductions are hand proofs awaiting independent review."
+}
