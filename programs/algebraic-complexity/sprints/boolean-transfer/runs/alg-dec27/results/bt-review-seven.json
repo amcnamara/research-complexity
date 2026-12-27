@@ -1,0 +1,51 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-review-seven",
+  "question": "Let $N\\ge1$, $1\\le D\\le N$ and $s\\ge0$ be integers. Let a division-free arithmetic DAG over $\\mathbb F_2$ with $s$ binary sum and product gates compute a formal polynomial $P$ in $N$ variables of total degree at most $D$ after cancellation. Inputs, field constants and reuse are free, with no bound on intermediate degree. Let $L(P)$ be the unique multilinear polynomial agreeing with $P$ on every point of $\\{0,1\\}^N$. Do absolute constants $c,\\beta\\gt0$ exist such that for every such choice the formal polynomial $L(P)$ has an exact division-free arithmetic DAG over $\\mathbb F_2$ of at most $(N+s+2)^{c(1+D/(\\log_2(2+D))^\\beta)}$ binary gates in the same model? The conclusion concerns existence with unrestricted intermediate degree and sharing. No running time for finding the circuit is required.",
+  "family": "CHECK",
+  "test": "Independent review of the stated size guarantee only.",
+  "verifies": "bt-degree",
+  "summary": "For binary arithmetic DAGs over $\\mathbb F_2$ of formal output degree at most $D\\le N$, exact full-cube multilinearization uses at most $(N+s+2)^{c(1+D/(\\log_2(2+D))^\\beta)}$ gates for absolute $c,\\beta\\gt0$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Boolean multilinearization"
+  ],
+  "significance": "The degree of the formal output suffices for the stated saving even under unrestricted sharing and cancellation. The argument uses exact identities in characteristic two.",
+  "prior": "The pinned read-once matching argument and incidence construction supply the combinatorial reductions. Hrubeš, Lemma 4, gives a homogeneous extraction comparison. Zhou v3, Lemma 6.6, treats simultaneous factorizations. The elementary split is verified directly. Priority is unassessed.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-seven/review.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-seven/checks.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-seven/Slots.lean"
+  ],
+  "published": "2026-12-27T07:29:44Z",
+  "obligation": "formal",
+  "premises": "For all integers $N\\ge1$, $1\\le D\\le N$ and $s\\ge0$, the source is a division-free binary sum and product DAG over $\\mathbb F_2$ with $s$ gates and formal output degree at most $D$ after cancellation. Inputs, scalars and sharing are free. The target computes the unique full-cube multilinear representative exactly in the same model. The reduction uses a single pair of read-once formulas and a finite complete-graph contraction. No bound on intermediate degree or construction time is assumed.",
+  "gap": "This verifies equation (9) only. Arbitrary Boolean implementations have no supplied formal output degree bound. No sharper logarithmic saving, reverse implication or time bound is assessed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T07:12:09Z",
+      "test": "Attempt to break a sublinear degree exponent using products with a dense pattern of repeated variable identifications and DAG reuse, including a squared subexpression and cancellation of a term of enormous formal degree. Track whether each support contributes exactly once modulo two when collisions cross a split, with no division by a possibly even multiplicity. Independently test the cost in the sparse regime where enumerating all supports fails, check what happens if a step uses extension scalars or nonuniform choices, and derive one absolute exponent valid also at small degree and zero gates.",
+      "exposure": "I checked the opening shared-context multilinearization bound, the binary grid degree-slack result, the shifted parity certificate checks through arbitrary depth, and a simultaneous label approximation in this sprint. I know the program background, including Boolean reduction, Frobenius examples, grid lower bounds, and the Goldman and Tickman leads. I have only the new question for this assignment and have not opened its proof or verdict."
+    },
+    "pin": {
+      "at": "2026-12-27T07:12:36Z",
+      "revision": "73c8dc5e0a2591bed8745db29bd0b1fef1e2085a",
+      "files": {
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-degree/Costs.lean": "11d3809dee2538f2e4da2791c47ef308ec836cd6ac4b18f52f0749a5232ca6c0",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-degree/Crossing.lean": "7ebfcfba6857b9eaac89090f4a0e6f890a26ad527d933ae488f1cf5a6c70d016",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-degree/Markers.lean": "044af0e65f46b40c93a607a15a904bebfe3cac910b7b09dc5b95e050345150a2",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-degree/comparison.md": "636167a8c526bd302de75b87d68694bf82be801680e263de0ef900ef992a5ddf",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-degree/crossing.md": "fa57a038ad3d8a3f34fe0be88580526bef01562783a2ff79c8b7964ef5c64be0",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-degree/crossing.py": "c117c0562d81de548d77f300ea84909cad99356e314e1b61aa362b9f2dd5b38c",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-degree/markers.py": "8aa8329046fa487f3d1e04e8024a1b60cdadd9c138186667b708601751ffedf6",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-degree/receiving.py": "d631dd75fc572c4801e69a9af983c2feed8d820f949a07b8276a6f062268ef21",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-degree/reverse.py": "62caaa453075712596442fb7e82dae0911aa9abc2d1f59bebcf2cee77557f914",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-degree/transfer.md": "6bc376b35d80db9ab4e5999a22e00fe6bda96d2b9c8d830597a37da8c597782d",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/results/bt-degree.json": "7c70ddfab4bed28fe7e31f4d2276971c16875506b179e3adbed4813e2f7918f1"
+      }
+    }
+  }
+}
