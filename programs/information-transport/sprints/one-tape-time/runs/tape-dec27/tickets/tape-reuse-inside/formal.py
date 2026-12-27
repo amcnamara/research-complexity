@@ -28,7 +28,7 @@ def main():
     if not found:
         raise ValueError("mathlib missing")
     lean = pathlib.Path.home() / ".elan/bin/lean"
-    for args in (["--version"], *(["-t0", "-j2", "-DwarningAsError=true", str(HERE / f)] for f in ("Cones.lean",))):
+    for args in (["--version"], *(["-t0", "-j2", "-DwarningAsError=true", str(HERE / f)] for f in ("Cones.lean", "Predict.lean"))):
         subprocess.run([str(lean), *args], check=True, cwd=ROOT / "lean",
                        env=dict(os.environ, LEAN_PATH=os.pathsep.join(libs)))
 
