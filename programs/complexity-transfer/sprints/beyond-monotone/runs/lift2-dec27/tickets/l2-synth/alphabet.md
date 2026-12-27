@@ -41,7 +41,7 @@ For each possible selector $i$ at the first endpoint let $`U_{i,h}(x)`$ be the c
 U_{i,h}(x)+W_{j,h}(x)=[x=r_h].
 ```
 
-This is a two-summand representation of three unit vectors. Linear preprocessing was never assumed. Compare [Dvir, Golovnev and Weinstein, `4.3, Lemma 2](https://golovnev.org/papers/ds.pdf#page=9) on the sumset formulation of linear data structures. The specific conversion from arbitrary private maps uses the planted changes above.
+This is a two-summand representation of three unit vectors. Linear preprocessing was never assumed. Compare [Dvir, Golovnev and Weinstein, section 4.3, Lemma 2](https://golovnev.org/papers/ds.pdf#page=9) on the sumset formulation of linear data structures. The specific conversion from arbitrary private maps uses the planted changes above.
 
 For a test triple $s$, put $`a_h=U_{i,h}(s_h)`$, $`b_h=W_{j,h}(s_h)`$ and $`d_h=a_h+b_h`$. Over $`\mathbb F_2`$,
 
