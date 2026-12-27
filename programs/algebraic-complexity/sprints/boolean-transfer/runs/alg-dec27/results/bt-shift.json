@@ -1,0 +1,35 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-shift",
+  "question": "Fix an explicit Boolean predicate on $N$ bits and both input sets. Compare a fixed shift with $\\epsilon\\downarrow0$ in the ordinary Hamming matrix $M-\\epsilon J$ for $0<\\epsilon\\le1$. Seek a uniform certificate or a low-rank sequence refuting a proposed obstruction. State your prior prediction for SYNTH in the first checkpoint. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Protected through the hour-four review at 07:24:47 UTC unless resolved earlier.",
+  "family": "SHIFT",
+  "test": "Test a positive shift against a vanishing one, charging every nonnegative summand and retaining the same input sets. Distinguish submatrix and full predicate.",
+  "verifies": null,
+  "summary": "For full parity at every positive shift through one, $1.75527N-3\\lt\\mathrm{rank}_+(M-\\epsilon J)\\le4(N-2)$. Capping one factor rank at $N+1+d$ costs $\\Theta(k2^{N/k})$ for $k=\\min(d+1,N-2)$.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "nonnegative rank",
+    "extension complexity"
+  ],
+  "significance": "Quantifies the cost of restricting one factor space at arbitrarily small positive shifts and matches it for separators with a fixed number of auxiliary coordinates.",
+  "prior": "Hrubeš (2020), Theorem 2.3. Hrubeš and Talebanfard, Proposition 4. Ashburn v2, Proposition 1.4. Gillis and Glineur, Theorem 5. Mikhalev and Oseledets, Theorem 4.2. Priority of the combined parity tradeoff and signed correction is open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-shift/result.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-shift/parity.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-shift/tradeoff.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-shift/sensitivity.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-shift/replay.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-shift/blocks.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-shift/sensitivity.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-shift/Witness.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-shift/Conversion.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-shift/Repair.lean"
+  ],
+  "published": "2026-12-27T04:41:47Z",
+  "obligation": "shift",
+  "premises": "Full odd rows and even columns on $N\\ge3$ bits. Exact real nonnegative summands and every shift $0\\lt\\epsilon\\le1$. The tradeoff caps the ordinary rank of one factor at $N+1+d$ or permits $d$ extra real coordinates in one LP with a shared lift per odd word.",
+  "gap": "Parity has linear unrestricted width. The superlinear bound needs a sublinear excess dimension on one factor. No implication forces that cap on efficient Boolean realizations. A superlinear unrestricted target and independent review remain open."
+}

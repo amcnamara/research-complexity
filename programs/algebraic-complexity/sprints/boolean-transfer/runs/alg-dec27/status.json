@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T09:24:47Z",
   "review": "2026-12-27T11:24:47Z",
   "status": "accepting",
-  "as_of": "2026-12-27T04:39:40Z",
-  "catalog_revision": 11,
+  "as_of": "2026-12-27T04:41:47Z",
+  "catalog_revision": 12,
   "tickets": [
     {
       "id": "bt-context",
@@ -29,8 +29,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T03:25:58Z",
       "expires_at": null,
-      "description": "What is the cost of sharing restricted outputs across paths to a reused arithmetic gate?",
-      "checkpoint_at": "2026-12-27T04:34:42Z"
+      "description": "What is the cost of sharing restricted outputs across paths to a reused arithmetic gate?"
     },
     {
       "id": "bt-check",
@@ -50,10 +49,10 @@
       "family": "SHIFT",
       "test": "Test a positive shift against a vanishing one, charging every nonnegative summand and retaining the same input sets. Distinguish submatrix and full predicate.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T03:26:29Z",
-      "expires_at": "2026-12-27T05:35:18Z",
+      "expires_at": null,
       "description": "Which nonnegative rank obstruction survives all positive shifts of a Boolean distance matrix?",
       "checkpoint_at": "2026-12-27T04:35:18Z"
     },
@@ -154,9 +153,22 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T04:38:35Z",
-      "expires_at": "2026-12-27T05:39:04Z",
+      "expires_at": "2026-12-27T05:40:35Z",
       "description": "What output degree permits polynomial-size circuits on one-hot inputs of a square grid?",
-      "checkpoint_at": "2026-12-27T04:39:04Z"
+      "checkpoint_at": "2026-12-27T04:40:35Z"
+    },
+    {
+      "id": "bt-local",
+      "question": "For the same dense side-$n$ grid existence language as bt-decision, take $d=n^2$ sites and allow a bounded-error randomized adaptive observer to see only weighted witness sums over $\\mathbb F_{2^b}$. Each query may choose its own partition of sites into groups of size at most $B$ and any weight per group on the incident tuples, multiplied across groups. No direct input probes. Determine the tradeoff between $B$, field size and number of queries, including changing and nongeometric partitions. Does polynomial observation complexity have a threshold at field order $\\Omega(d/(B\\log n))$ or does the ability to regroup evade it? Seek sharp exponential dependence when below threshold. Compare the archived product-weight SAT result, which by itself does not address arbitrary regrouping on this fixed grid. Keep full dense and bounded-entry domains separate. Return a matched bound, counterexample, or the first obstacle to either. Charge the output bits and any use of an actual evaluator separately. No implementation of a decision algorithm. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Protected through the hour-four review at 07:24:47 UTC unless resolved earlier.",
+      "family": "DECISION",
+      "test": "Independent edge choices can carry random enabled subsets, with all other edge labels fixed. Test a sparse set of such choices against a partition unknown to the input distribution. Charge any dependence between groups sharing an edge.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T04:41:23Z",
+      "expires_at": "2026-12-27T05:41:33Z",
+      "description": "How does the scope of witness weights affect randomized detection of a nonempty grid support?",
+      "checkpoint_at": "2026-12-27T04:41:33Z"
     }
   ]
 }
