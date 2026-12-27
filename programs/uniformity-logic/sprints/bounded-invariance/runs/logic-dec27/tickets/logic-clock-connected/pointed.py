@@ -46,7 +46,7 @@ def depths(g, f, radius):
     return {x: codes[x] for x in g[f]}
 
 
-def voters(g, letters, local, *, discard_free=False):
+def voters(g, letters, local, *, discard_free=False, returns=False):
     """Return the set of all first choices passing the partial-move rule."""
     k = 10 + len(letters)
     c = 3 + 8 * (k + 1)
@@ -137,9 +137,27 @@ def voters(g, letters, local, *, discard_free=False):
         return dest
 
     @cache
+    def moves(root):
+        physical = neighbors(root)
+        if not returns:
+            return physical
+        # In the return variant, here.last marks the last column.
+        here = cell(root)[0]
+        out = physical.copy()
+        for d, flag, other, vertical in ((4, here.last, "x", 5), (7, here.x, "last", 8)):
+            far = physical[d]
+            require((far is not None) == (not flag or physical[vertical] is None))
+            if far is not None:
+                neighbors(far)
+                require(getattr(cell(far)[0], other) == flag)
+            if flag:
+                out[d] = None
+        return out
+
+    @cache
     def allowed(root):
         try:
-            ns = neighbors(root)
+            ns = moves(root)
             for u in ns.values():
                 require(u != root)
                 if u is not None:
@@ -148,12 +166,12 @@ def voters(g, letters, local, *, discard_free=False):
                 for j in (5, 8):
                     a, b = ns[i], ns[j]
                     if a is not None:
-                        require((neighbors(a)[j] is None) == (b is None))
+                        require((moves(a)[j] is None) == (b is None))
                     if b is not None:
-                        require((neighbors(b)[i] is None) == (a is None))
+                        require((moves(b)[i] is None) == (a is None))
                     if a is not None and b is not None:
-                        cross = neighbors(a)[j]
-                        require(cross == neighbors(b)[i])
+                        cross = moves(a)[j]
+                        require(cross == moves(b)[i])
                         neighbors(cross)
 
             # Convert endpoints to the flags used in the pinned payload test.
