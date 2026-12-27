@@ -1,0 +1,34 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-distinguish",
+  "question": "Use --obligation chain. Preserve the full finite factored model of sb-mixed at 184f5ea895a9a29d61ac4beb6ad51626dd0818c5. On $P(x,z)\\land Q(y,z)$ let the fractional rectangle weight for $P$ be $w\\ge1$. The first separate length is $a$ with pointwise error at most $1/3$, the second is one exact bit. Public randomness after fixed inputs, free local work, fixed charged lengths, no other channel. Must a chain with pointwise error at most $1/3$ always achieve $\\max(p,q)=O((a+\\sqrt w)\\log_2(2w))$? Resolve or sharpen the remaining universal gap, especially for $a=\\Theta(\\sqrt w)$. Protect to 17:34 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "NECESSITY",
+  "test": "Test whether the observer can locate a legal question distinguishing the two profiles with a much shorter description than a full sampled mask. Charge any false distinguishing question and the cost of transferring the report. Check both the matched control and hard family, and distinguish pointwise from simultaneous errors. Stop on proof, counterexample, prior resolution or quantified improvement or obstruction.",
+  "verifies": null,
+  "summary": "With pointwise error $1/3$, first cost $a=\\Theta(\\sqrt w)$ and one exact second bit, the optimal larger chain message can cost $\\Theta(w^{2/3})$ bits.",
+  "outcome": "refuted",
+  "links": [
+    "extends=sb-dec27/sb-mixed",
+    "uses=sb-dec27/sb-check-coins"
+  ],
+  "subjects": [
+    "communication",
+    "information"
+  ],
+  "significance": "A single randomized membership test covers many columns. Communication still has to preserve the requested table bit. Independent relabellings match both entire separate answer matrices to a control with optimal chain cost $\\Theta(\\sqrt w)$, a factor $\\Theta(w^{1/6})$ smaller.",
+  "prior": "Jain (one-way preprint v2, Theorems 5.1 and 5.2) studies success on a full product. Here many list hits on a fixed distribution must be bounded even though the supplier sees the original marks. Du et al. (Theory of Computing 2023, Theorem 5.7) assume product inputs. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-distinguish/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-distinguish/Tail.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-distinguish/Batch.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-distinguish/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-distinguish/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-distinguish/replay.py"
+  ],
+  "published": "2026-12-27T13:56:19Z",
+  "obligation": "chain",
+  "premises": "Finite $P(x,z)\\land Q(y,z)$, fixed lengths, free local work, public coins after input choice and no extra channel. For $K=2^m$ with $m$ a large power of two, select $K^3/m$ symbols per column in $[K^5]$ and mark $K^3$ tuples meeting the selection once in each of $K$ columns. The observer sees a tuple, column and table. The reader has the column and a common symbol. Return its table bit if marked and zero otherwise. Weight $w=K^6$.",
+  "gap": "Refutes $O((a+\\sqrt w)\\log_2(2w))$ in the noisy-first model. The universal upper bound is still $O(w)$ in this regime. Lean checks the adaptive tail, list capacity and joint counting given the posterior inequalities. Conditioning, transfer to actual marks and the full argument await independent review. Scope is the prescribed order."
+}
