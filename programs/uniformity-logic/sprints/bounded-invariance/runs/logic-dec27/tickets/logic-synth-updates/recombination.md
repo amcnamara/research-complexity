@@ -30,7 +30,7 @@ where $B$ is the surviving set and $G$ the number prescribed. Then
 |S|\le |B|2^{2sG}\le K^{mk-G}2^{2sG},\qquad sG\le R+3s .
 ```
 
-Furthermore prescribing **any** additional $f$ coordinates leaves at most $`|B|2^{-2sf}`$ arrays by maximality. This projection bound is important. Individual frequencies alone would permit many coordinates always to be identical. This step uses the density restriction principle of [Göös, Pitassi and Watson, §3.3, Lemma 3.5](https://courses.cs.washington.edu/courses/cse599i/24sp/papers/GoosPitassiWatson_2020_journal.pdf#page=6). Here both scores and the deficit calculation are given explicitly.
+Furthermore prescribing **any** additional $f$ coordinates leaves at most $`|B|2^{-2sf}`$ arrays by maximality. This projection bound is important. Individual frequencies alone would permit many coordinates always to be identical. This step uses the density restriction principle of [Göös, Pitassi and Watson, §3.3, Lemma 3.5](https://courses.cs.washington.edu/courses/cse599i/24sp/papers/GoosPitassiWatson_2020_journal.pdf#page=7). Here both scores and the deficit calculation are given explicitly.
 
 ## Repartition at every cut
 
