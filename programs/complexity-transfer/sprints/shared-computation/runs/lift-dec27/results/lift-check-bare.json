@@ -1,0 +1,51 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-check-bare",
+  "question": "For integer $n\\ge2$, use the sites $(i,t)$ with $0\\le i\\le t<n$. Children of $(i,t)$ for $t<n-1$ are $(i,t+1)$ and $(i+1,t+1)$. At every site $v$ Alice has a bit $a_v$ and Bob has a binary table $y_v$ on $\\{0,1\\}$. Set $w_v=y_v(a_v)$. Consider separately all tables and the tables $y_v(a)=a\\oplus b_v$ for arbitrary bits $b_v$. In each case allow all independent choices at all sites and all pairs. A legal answer is the apex condition if $w_{0,0}=0$, any internal site with value one and both children zero, or any bottom site with value one. There is no other output requirement. Over a field $K$ let $\\chi_K$ be the minimum number of terms $f(a)g(y)$ with arbitrary $K$-valued factors summing pointwise to one, each term having one legal answer everywhere on its nonzero support. Allow arbitrary overlap and cancellation. Let $D$ be the minimum number of physical vertices including sinks in a finite rooted binary rectangle DAG with full root, arbitrary product sets, child pairs covering each internal rectangle, and one common answer throughout each sink. Allow overlap, enlargement, arbitrary reuse and any depth. Require zero error in both models. Are there absolute $c,C>0$ and $n_0$ such that for every $n\\ge n_0$, every field $K$ and both domains, $2^{cn}\\le\\chi_K\\le 4^{2n-1}$ and $D\\le Cn^2$?",
+  "family": "CHECK",
+  "test": "Review this statement only. Freeze prior exposure and an independent adverse test before disclosure. Protect for three hours unless settled or invalidated earlier. Record exact scope and verification. Structural only. No cryptanalysis or solver development.",
+  "verifies": "lift-bare",
+  "summary": "On both bare pyramid products, every field satisfies $2^{n/(4H)}\\le\\chi_K\\le4^{2n-1}$ and $D\\le13n^2$ for $n\\ge42H$ with fixed layout cost $H$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Pyramid pebbling",
+    "Rank-one decompositions",
+    "Rectangle DAGs"
+  ],
+  "significance": "The two products separate exact field term count from the number of vertices of a reusable binary cover with the same answers. The rank test permits arbitrary field cancellation.",
+  "prior": "Earlier CHECK work included SIGNED, projections, Boolean Index and shared covers. The pinned argument draws on prior path and rail constructions. Pitassi and Robere use canonical output data, the ITCS 2019 comparison uses growing Index, and the cited general rank theorem assumes gadget rank at least four. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-bare/review.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-bare/audit.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-bare/formal.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-bare/FieldCount.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-bare/Ports.lean"
+  ],
+  "published": "2026-12-27T07:37:35Z",
+  "obligation": "signed",
+  "premises": "For every field $K$, use all pairs of sitewise independent inputs on $n$ levels of the bare binary pyramid. Bob has either arbitrary two-entry tables or only complementary tables. An answer is the apex-zero condition, an internal one with two zero children, or a bottom one. Each term has one common answer on its nonzero support. Arbitrary coefficients, cancellation and overlap are allowed. Binary rectangle covers may enlarge and reuse nodes, with sinks counted once. Both models have zero error. The separate nine-bit word maps have fixed dilation $H$ as specified in the review. Take $n\\ge42H$.",
+  "gap": "The assigned estimates follow by elementary rank and counting arguments. The resulting exponential bound starts at very large side lengths. Lean checks the field factorization and path arithmetic. Boundary counting, the global schedule and the fixed label map are hand arguments. No verdict on other parent claims.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T07:14:32Z",
+      "test": "Try to telescope the local violations on the opposite-table restriction in small characteristic. Separate arbitrary rank-one factors from disjoint protocols and integer rectangle sums. Test whether disjoint local failures, shared children and cancellation can make the minimum small. Seek a field-independent matrix witness by masking the all-ones identity, then check the rank of every possible monochromatic support including both local answers at the apex. Count terminals of a direct path protocol and separately construct a binary DAG sharing continuations at the same site. Check the first two heights, parameter convention, full-to-restricted direction and uniformity in the field.",
+      "exposure": "Earlier CHECK assignments in this run covered TRACE, SIGNED, two-address host bounds, Boolean range, the explicit regular family and the certificate-free Index estimate. I knew the sprint, prior related assignments and proof methods for rectangle DAGs, signed decompositions, projections, fixed-alphabet lifting, rank and width. This is a fresh adverse test with substantial related exposure. I have not audited the stated bare pyramid inequalities."
+    },
+    "pin": {
+      "at": "2026-12-27T07:15:06Z",
+      "revision": "e31188d28ab4d4057ea30893667b7fe9f825dc01",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-bare/Disagreement.lean": "d6328f4ee969f9f6da5d509944aa0fe832b451851ce63671e3dc0a367fa40e33",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-bare/Spare.lean": "de1bd153b0bb496832b24abd0e16a962c4d23e21c0f3814584ec47482b94ca12",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-bare/comparison.py": "64545a960632793d11a8f004e088324f3b73fd57af095713217cfc086361253a",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-bare/layout.py": "cca5d9a613aafdbffb279708d6b52aaa852587333c5225a7af1c05ed6b7dceb7",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-bare/result.md": "411da28b7c52cfaf621dff63580b3694cac0a54ed80ff7d5cdf08a1e8429795d",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-bare/words.md": "72e95013098fa543fffdf4e9e0e5c64f44efa4bf1506dc5ed8716a471662e97f",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/results/lift-bare.json": "e3114460fc3ab5fcb2e7a11b47d5c9747c0051aebefe6f4730c94f595aa3b61b"
+      }
+    }
+  }
+}
