@@ -1,0 +1,41 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-bands",
+  "question": "Resolve the missing premise in bt-sparse. Keep expression (4) on all Boolean inputs and the bounded horizontal or vertical widths and total extension dimension, but delete the per-table rank restriction (5). Can the varying local dependence on an entire interior table allow polynomial total dimension and degree $d+O(d)$ for any unbounded per-site cap $k$ in the same alphabet range? Try to prove an obstruction for the full model or show a genuine escape. Separate the actual grid from the pinned path restriction. Arbitrary gates, off-promise agreement, and a price for computing the local factors must be distinguished. If unrestricted rank changes the answer, identify and test the first gate-cost or locality condition restoring the implication. CONTEXT is handling Hasse extraction on full tables, stay on the sparse domain. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Protected through the hour-four review at 07:24:47 UTC unless resolved earlier.",
+  "family": "GRID",
+  "test": "Test shared tables used as selectors for many terminal pairs. Try randomized displacement of many disjoint paths so one dense interior interface cannot serve every terminal placement. Test both a single direction and overlapping bands with different directions.",
+  "verifies": null,
+  "summary": "Grid products of bounded band span and polynomial total extension dimension require $\\Omega(\\max\\{d,kr\\})$ excess degree without local rank bounds. Bounded average weight permits linear excess.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-sparse"
+  ],
+  "subjects": [
+    "functional arithmetic circuit lower bounds",
+    "grid state sums",
+    "sparse Boolean interpolation"
+  ],
+  "significance": "Excludes unbounded $k/r$ at linear excess. Bounded terminal access restores $\\Omega(kd)$ excess. Polynomial gate cost allows circuits that pass every summed separated path test and agree on bounded average weight yet fail on the sparse grid.",
+  "prior": "Extends bt-sparse (4) without (5). Goldman 24754647 Lemma 4.1 and Theorem 8.1 give subset inversion and a one-entry comparison. Cui et al. Theorem 3.8 routes equal labels. The total-weight construction uses mixed differences as in Chen and Schwab (3.3). Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-bands/return.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-bands/gap.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-bands/selectors.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-bands/moments.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-bands/allpaths.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-bands/cost.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-bands/geometry.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-bands/selectors.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-bands/moments.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-bands/allpaths.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-bands/cost.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-bands/Gap.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-bands/Average.lean"
+  ],
+  "published": "2026-12-27T07:11:49Z",
+  "obligation": "formal",
+  "premises": "Grid parity over $\\mathbb F_2$ with side $r$, $d=r^2$, alphabet $Q=q+2$, $\\log_2 q\\ge d^3$ and at most $k$ enabled tuples per table. Binary arithmetic DAG with free affine leaves, reuse and degree after cancellation. On all Boolean inputs the function must be a sum of projected products with factors on bounded-span horizontal or vertical bands and total extension dimension $Q^{O(1)}$. No per-table rank or factor gate bound.",
+  "gap": "Linear excess at unbounded $k=O(r)$ remains open for the per-table promise. All summed path identities together can lose individual sparse values. Gate count alone does not provide the band representation."
+}
