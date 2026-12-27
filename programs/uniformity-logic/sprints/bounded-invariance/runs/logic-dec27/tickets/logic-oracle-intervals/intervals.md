@@ -7,7 +7,7 @@
 
 The lower bound has many words per occupied length but just **one accepting path per accepted input**. All words have fixed width including leading zeros. No advice or random bits enter the statement. This is a candidate proof of relative language claims for the [oracle obligation](https://github.com/amcnamara/research-complexity/blob/49fcb59de98c6e56c8f17d8915f002ef51d44475/programs/uniformity-logic/OBLIGATIONS.md). They add no predicate to graph syntax.
 
-The [upper bound](upper.md) gives the matching order of the inner exponent at every oracle with the unary collapse. It also gives the singleton and space controls.
+The [upper bound](upper.md) gives the matching order of the inner exponent at every oracle with the unary collapse. It also gives the singleton and space controls. The [size criterion](census.md) determines exactly which computable bounds on the number of accepted words guarantee quadratic-exponent recovery across such oracles. See the [source comparison](prior.md).
 
 ## One charged interface
 

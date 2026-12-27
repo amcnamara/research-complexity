@@ -225,8 +225,69 @@ def slices():
     print(f"{total} slices, plus {intervals} final intervals")
 
 
+def compact(g, b, h, j, z):
+    ell = h.bit_length() - 1
+    a = ell.bit_length()
+    m = ell // 4
+    header = "1" + field(g) + field(bits(b)) + field(bits(ell))
+    return int(header + bits(h) + f"{j:0{a}b}{z:0{m}b}" + "0" * (b * j), 2)
+
+
+def census_checks():
+    code_rows = caps = 0
+    for ell in range(4, 257):
+        for h in (1 << ell, (2 << ell) - 1):
+            for b in (1, 2, 3, 7, 16):
+                m, r = ell // 4, ell // (4 * b)
+                prev = None
+                for j in range(r):
+                    lo, hi = (compact("01", b, h, j, z) for z in (0, (1 << m) - 1))
+                    assert h <= lo <= hi and hi.bit_length() == lo.bit_length()
+                    if prev is not None:
+                        assert (prev + 1) << (b - 1) <= lo
+                    if ell >= 128:
+                        assert hi <= h * h
+                    prev = hi
+                    code_rows += 1
+            for s in (1, 2, 3, 4):
+                if ell < 48 * s + 32:
+                    continue
+                for d in (1, 2, 17, 1024):
+                    R = d * (h + 1) ** 2
+                    height = 1 + (R.bit_length() - 1) // (8 * s)
+                    log_width = ell * ell // s
+                    assert 1 <= log_width <= h
+                    assert R.bit_length() * height < log_width - 1
+                    caps += 1
+    print(f"{code_rows} compact row ranges, {caps} restricted chain bounds")
+
+    # Capped count via the least reversed feasible size, then a complete
+    # increasing list. Saturation is never used to certify the first word.
+    trials = 0
+    for size in range(9):
+        for accepted in combinations(range(8), size):
+            lists = [tuple(combinations(accepted, t)) for t in range(size + 1)]
+            for m, r in ((1, 1), (1, 2), (2, 1), (1, 3), (2, 2), (3, 2)):
+                M = 1 << (m * r)
+                feasible = [M - 1 - t for t in range(min(M, size + 1)) if lists[t]]
+                prefix = 0
+                for j in range(r):
+                    shift = (r - 1 - j) * m
+                    z = next(z for z in range(1 << m)
+                             if any(x >> (shift + m) == prefix
+                                    and (x >> shift) % (1 << m) <= z for x in feasible))
+                    prefix = (prefix << m) + z
+                count = M - 1 - prefix
+                assert count == min(size, M - 1)
+                if 0 < count < M - 1:
+                    assert lists[count] == (accepted,)
+                trials += 1
+    print(f"{trials} reversed counts and list checks")
+
+
 if __name__ == "__main__":
     parameters()
     chain()
     lengths()
     slices()
+    census_checks()
