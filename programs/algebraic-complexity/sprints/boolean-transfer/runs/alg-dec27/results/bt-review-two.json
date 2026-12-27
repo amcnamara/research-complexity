@@ -1,0 +1,43 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-review-two",
+  "question": "Let $G$ be a simple graph on $n$ vertices and $m$ edges of maximum degree $\\Delta$, edge connectivity at least three and edge boundary at least $h|U|$ for all vertex sets $|U|\\le n/2$, with $h>0$ and $hn>2\\Delta$. Charge one vertex one and the others zero. Let $N$ be the least power of two at least $2m^2$. An input consists of $N$ Boolean data bits and one binary address in $[N]$ per edge, $K=N+m\\log_2 N$ bits in total. The DNF has one term for each unordered pair of distinct edges and location fixing their addresses to that location. It also has one term for each vertex, injection of its incident edges into locations and assignment to those locations of parity different from the charge, fixing just those incident addresses and corresponding data. For an input $a$ let $c(a)$ count satisfied terms. For $0<\\epsilon\\le1$ require the exact formal polynomial $\\sum_{a\\in\\{0,1\\}^K}(c(a)-\\epsilon)\\prod_{i=1}^K x_i^{a_i}$ where $x_i^0,x_i^1$ are distinct indeterminates. Does every formula of operation depth at most four over nonnegative reals with unbounded fan-in sums and products, either output gate, nonnegative scalar weights, variable or constant leaves and $S$ leaf occurrences satisfy $8S^2\\ge\\epsilon 2^{hn/6}/(n-\\epsilon)$? For bounded-degree graph families with fixed positive expansion, does this yield size $2^{\\Omega(\\sqrt K)}$ even for shared circuits of the same depth counting gates or wires, for some constant $b>0$ throughout $2^{-b\\sqrt K}\\le\\epsilon\\le1$?",
+  "family": "CHECK",
+  "test": "Independent verification of the exact stated lower bound and its scope.",
+  "verifies": "bt-depth",
+  "summary": "The bound $8S^2\\ge\\epsilon 2^{hn/6}/(n-\\epsilon)$ holds for both depth-four output types, with exponential size in $\\sqrt K$ for shared circuits in the stated shift window.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "algebraic monotone calculus"
+  ],
+  "significance": "Checks the unbounded fan-in case of Part’s depth-four question for the stated family and shift range. The circuit computes formal coefficients, while the DNF is tautological.",
+  "prior": "Part, arXiv:2611.01055v1, Lemma 2.8, §4.4 and §5 question 2. Lee, Zenodo 24668142, Theorem 1.1. Earlier binary address encoding at 87b3d504. Internal validity check only, priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-two/review.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-two/slices.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-two/charge.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-two/BlockCharge.lean"
+  ],
+  "published": "2026-12-27T04:36:51Z",
+  "obligation": "amc",
+  "premises": "Nontrivial simple graph of edge connectivity at least three with $hn>2\\Delta$ and the assigned edge expansion, one odd vertex, $N$ the least power of two at least $2m^2$. Exact formal coefficients for $0<\\epsilon\\le1$, nonnegative weighted sums and products of ordinary operation depth at most four, arbitrary fan-in, either root. Count leaf occurrences in formulas and gates or wires in shared circuits.",
+  "gap": "No gap found in the pinned estimate. For degree bounded by $D$ and common expansion $h>0$, $b=h/(24D)$ suffices. Smaller shifts, deeper proofs and Boolean circuit lower bounds remain open. The linear charge is a separate candidate outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T04:04:06Z",
+      "test": "Try to break the quadratic charge by a product of many disjoint small sums with exponentially many parses, including a product root, zero coefficients at unit shift and repeated wires. Fix injective addresses, then analyze the edge-label tensor by parity characters of cuts. Test a signed functional that treats each small shore as locally consistent, looking for a large negative contribution even from disjoint scopes. Compute the exact restricted tensor on K4 and a second graph, perturb one address into a collision, and challenge any restriction bound with adversarial fixed data blocks. Recompute normalization, the square-root rate and unfolding costs including parallel edges and constants.",
+      "exposure": "Returning CHECK. I reviewed the shared multilinearization baseline on bt-check, saw the program and sprint overview, earlier role descriptions and literature leads including Part on shift and depth and a reported Lee Tseitin threshold, and saw a supervisor commit title about shifted monotone extensions. I know the general parity obstruction and nonnegative support methods. No prior reading of a proof or evidence for this addressed statement."
+    },
+    "pin": {
+      "at": "2026-12-27T04:08:47Z",
+      "revision": "c89e257aa0511b5294e99b12158df450b0cb0e93",
+      "files": {
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-depth/Collision.lean": "81e1d8fb21abde47f630e77162dc9deadff7a0aaa50f4f5a4485213c64cf0fe0",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-depth/depth.md": "9af06a9e8f5d568ae61d4cb3bd595f8de7f5a743c09a224fa0ae8c48977a17b0"
+      }
+    }
+  }
+}
