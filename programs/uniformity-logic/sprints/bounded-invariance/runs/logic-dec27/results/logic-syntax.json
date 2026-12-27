@@ -1,0 +1,35 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-syntax",
+  "question": "Audit the original two-head candidate. Test the finite-state row verification, exact lag and end conventions against malformed and mixed-transition computations. Distinguish the checked $c\\lceil\\sqrt{\\ell+1}\\rceil$ reduction from the $c\\lceil\\log_2(\\ell+2)\\rceil$ reachability argument and compare the easy side to a globally decidable logical fragment. Mark any revised claim separately for review. Structural only. No solver development or cryptanalysis. Protect through 09:45:40 UTC unless resolved or a decisive obstruction.",
+  "family": "SYNTAX",
+  "test": "Try inconsistent annotations, an extra row at the old bound and crossing or stalled heads. Record a fixed compiler and explicit small cases.",
+  "verifies": null,
+  "summary": "With two one-way binary heads, checked square-root distance preserves full bounded inspection. Checked logarithmic distance permits polynomial time per fixed description.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "two-head automata",
+    "order invariance"
+  ],
+  "significance": "The bounded logarithmic test coexists with global undecidability under per-word checking. For an all-input promise the separate candidate gives decidable global invariance at coefficient one and undecidability for every fixed rational coefficient greater than one. Lean covers window agreement, replay identities and the adaptive count.",
+  "prior": "Chen and Flum give the proof-system equivalences. Holzer, Kutrib and Malcher, Example 9, compare histories. Ibarra and Tran, section 7, study constant synchronization. Bednarczyk and Grange, Theorem 3.7, give global decidability for two-variable logic. Priority for the quantitative results remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/comparison.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/rows.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/rows.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/windows.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/windows.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/Window.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/gap.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/Avoid.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/Replay.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/delay.py"
+  ],
+  "published": "2026-12-27T07:02:38Z",
+  "obligation": "syntax",
+  "premises": "Fixed finite-state compiler on one immutable word with an enabling path flag. Simultaneous unit moves or stays, charged markers and terminal gaps, repeated configurations reject. For a source run of $t$ steps the code has $b(t+1)(t+2)$ bits and peak $2b(t+1)$. Check the cap at the actual length and supply the cutoff in unary. Use Chen and Flum, Theorems 34 and 7, with one algorithm polynomial per description and no required computable degree.",
+  "gap": "Fresh review remains due for the original reduction and bounded window argument. Review the all-input logarithmic threshold separately, especially suffix replay, selection by exposed bits, high-window counts and the delayed growth test. The exponential delay has no polynomial unary transfer. Neither p-optimality itself nor a lower bound above logarithmic lag follows."
+}
