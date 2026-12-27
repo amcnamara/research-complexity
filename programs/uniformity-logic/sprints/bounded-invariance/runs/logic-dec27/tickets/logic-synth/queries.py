@@ -1,4 +1,4 @@
-"""Controls for a single query that changes its description with the length."""
+"""Controls for the exact clock and single length-dependent query."""
 from itertools import product
 from math import isqrt
 from pathlib import Path
@@ -43,7 +43,51 @@ def fixed_tables():
                for key in keys}
 
 
+def pulse_test():
+    """Run the marking, rewind and simultaneous tape moves from the note."""
+    cases = ticks = 0
+    for n, d in product(range(17), range(1, 5)):
+        # Select the branch with n internal marks. The clock tapes and
+        # unary data tape have identical setup, so record one copy.
+        tape = ["<"]
+        head = steps = 1
+        for _ in range(n):
+            tape.append("1")
+            head += 1
+            steps += 1
+        tape.append(">")
+        head -= 1
+        steps += 1
+        while tape[head] == "1":
+            head -= 1
+            steps += 1
+        assert head == 0 and tape[head] == "<"
+        steps += 1  # stay and enter the timed phase
+        assert steps == 2*n + 3
+        position = [head] * d
+        direction = [1] * d
+        for tick in range(1, (n + 2)**d + 1):
+            signal = True
+            for i in range(d):
+                if not signal:
+                    break
+                end = ">" if direction[i] == 1 else "<"
+                if tape[position[i]] == end:
+                    direction[i] *= -1
+                else:
+                    position[i] += direction[i]
+                    signal = False
+                assert 0 <= position[i] < len(tape)
+            assert signal == (tick == (n + 2)**d)
+            steps += 1
+            ticks += 1
+        assert steps == 2*n + 3 + (n + 2)**d
+        cases += 1
+    print(f"{cases} clock cases, {ticks} simultaneous steps")
+
+
 def main():
+    pulse_test()
     comparisons = positives = queries = 0
     for table in fixed_tables():
         for cap_at in (lambda k: 0, lambda k: isqrt(k) + 1, lambda k: k + 1):
