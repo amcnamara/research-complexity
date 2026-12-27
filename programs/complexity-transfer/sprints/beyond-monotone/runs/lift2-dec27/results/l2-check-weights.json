@@ -1,0 +1,57 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-check-weights",
+  "question": "Fix $\\alpha,a\\gt0$. Consider every sufficiently large simple undirected four-regular graph on $v$ vertices with at least $\\alpha s$ edges leaving every set of $s\\le v/2$ vertices. Give its vertices public bits with odd total. Use $P=16v$ input ports, one per vertex and tuple of incident binary edge addresses. A raw Alice word enables just the local tuples matching one global address assignment. Bob chooses two independent bits per edge and enables each tuple whose addressed bits sum modulo two to its vertex charge. Use every choice of assignments. A deterministic circuit accepts every superset of an Alice word and rejects every subset of a Bob word, exactly, arbitrary elsewhere. Count each binary AND, binary OR and unary NOT once, including shared producers and negated inputs. Inputs, wires, constants, depth and fan-out are free. No path meets two NOTs. Size is at most $P^a$. For $k$ of the NOTs the input to each equals on the entire cube a test $[\\sum_{i=1}^P w_i x_i\\ge\\theta]$ on the ports, with its own arbitrary nonnegative real weights and real threshold. The remaining $r$ NOTs have no additional restriction. Are there constants $c,C\\gt0$ depending only on $\\alpha,a$ such that $r\\le c v^{1/10}/\\log_2 v$ implies $k\\ge C P/\\log_2 P$? Give a separate verdict also for $r=0$. Identify any external mathematical assumptions.",
+  "family": "CHECK",
+  "test": "Freeze your prior exposure and independent first test before receiving any materials. Return distinct verdicts for the two stated cases.",
+  "verifies": "l2-parallel",
+  "summary": "Under the two cited lifting and degree premises, $k=\\Omega_{\\alpha,a}(P/\\log_2 P)$ weighted parallel NOTs are necessary both alone and with $r\\le c v^{1/10}/\\log_2 v$ arbitrary parallel exceptions.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift2-dec27/l2-support",
+    "uses=lift2-dec27/l2-check-circuit",
+    "uses=lift-dec27/lift-check-host"
+  ],
+  "subjects": [
+    "Negation-limited circuits",
+    "Weighted thresholds"
+  ],
+  "significance": "Shared regions support many alternative projections. Independent rank counting and a second-moment bound give at most $19$ expected hits per comparison. Each exceptional NOT can change at most once in each descending chain.",
+  "prior": "Prior CHECK exposure to search, GLOBAL, edit thresholds and the uniform host was frozen. Earlier conjunction restrictions and layer counts explain the descent. Cruz treats disjoint disjunctions and Kardeş gives a width-dependent band simulation. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-weights/review.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-weights/count.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-weights/Weights.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-weights/stress.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-weights/stars.py"
+  ],
+  "published": "2026-12-27T16:45:35Z",
+  "obligation": "circuit",
+  "premises": "Every sufficiently large simple four-regular graph of fixed edge expansion at least $\\alpha$ with any odd-total charge. Use $P=16v$ ports, full independent assignments and exact separation of both closures. Count physical binary gates and unary NOTs once including producers, with size at most $P^a$ and at most one NOT on any path. Each of $k$ negated producers agrees on the full cube with its own nonnegative weighted port comparison. The other $r$ are arbitrary. Assume the fixed-alphabet Index lifting and connected rational Tseitin degree statements at the cited external pin.",
+  "gap": "No gap found in either the pure or the mixed assigned claim under these two inputs. The estimates allow order $P/\\log P$ comparisons. The hit argument fails for general increasing tests. Larger arbitrary parallel layers, serial models and the window results are outside this verdict. The external project was not rebuilt. Lean covers local deductions.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T16:28:48Z",
+      "test": "Try the all-port sum centered at a densely occupied layer together with many disjoint dictators and geometric near-ties whose top weights are on ports sharing a vertex or an edge. Test whether every claimed fixing controls both extremal completions of a free subcube, or only a typical row. Charge all sacrificed stars, then test expansion and odd-charge transfer on the remaining graph. For the mixed claim try a single arbitrary monotone producer that changes exactly where a threshold restriction is tight, and many parallel producers on the same stars. Track the quantifiers over exceptional gates, freedom on the gap, ties, gate sharing and every logarithm. Derive the zero-exception case separately.",
+      "exposure": "Same CHECK session. Previously checked the historical two-address search statement, GLOBAL circuit and span, ESCAPE edit thresholds, and uniform HOST. I know the sprint, both promise closures, projections, lifting inputs, induced packing, guards, NOT path counting and the port sensitivity tail. I have seen mentions of support distributions and related investigations in run material and the earlier threshold examples. I have not deliberately read a proof of this assigned weighted assertion."
+    },
+    "pin": {
+      "at": "2026-12-27T16:33:29Z",
+      "revision": "903493fe28eaaf5d42519021a790070c2471d130",
+      "files": {
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/Prefix.lean": "684464055e282c5180e881ed68bf479e8e994f578282549421bda35c8248bcb6",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/edges.py": "1f13fbc1997460f791d0252feab73238843fc4df5a9234d9845431ff0a79db1f",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/evidence.md": "e9ad188e56937945f223106c267bd1265389294ead22217350ce462befdefeea",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/mixed.md": "36849f9570f40f36f2c90cd79f48953c1118bd59241ac7fec6c6c99330d541d8",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/range.md": "2697e4b80daac4adf8cdede351161dff8ce594e9c4a138627f8457359a1bcbfa",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/regions.md": "f21ea1c100014ba6be2f0f4e2e1bac93e480fab091362924115855e91b1a38a2",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/replay.py": "c315d4aa696638221760466a1176e263f82d27d8a64cd7d58914f11048cdab82",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/thresholds.md": "18a7ee5a271f5d6782a3df5eed2d2e52c91d2a79e9337c836cb52705ca4873aa",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/windows.md": "e34b55dae75b7b3c7b4577454f4fa075390dbcccc9ea40a053f4931c6288c36b",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/results/l2-parallel.json": "fb3f76ab40377fef10e4babdbb19484cd0e4062044bc17d6b9d94b93f2e481b2"
+      }
+    }
+  }
+}
