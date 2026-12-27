@@ -1,0 +1,30 @@
+# What the interval changes
+
+**Candidate, priority open.** The result identifies a language condition for [ordinary subcubic inspection](graphbands.md). It also gives a [two-query reduction](slice.md) to one particular sentence. For each fixed positive integer $d$, the ordinary consequences include
+
+```math
+ \mathrm E=\mathrm{NE}\ \Longrightarrow\ P_{d+1}\ \Longrightarrow\ P_d\ \Longrightarrow\ P_0 .
+```
+
+For the first arrow, decide nondeterministic membership on encoded tuples deterministically and enumerate all words for each index. The combined tuple length is linear in the word length for a fixed power. Enumeration and output stay within the linear exponent. For each downward arrow ignore extra indices. These arguments do not determine strictness.
+
+## Evidence in the run
+
+* The [exact square and timer review](https://github.com/amcnamara/research-complexity/blob/fc49d11bdf3fbabbffe70ac59fdcfda44104bbb5/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-squares/review.md) supplies the graph premise. It certifies a size set with no extra successes and an adjustable parallel timer. We need the entire set, including exclusion in the gaps. For this use the positive input adds $2j+3$ setup steps and the square includes one more unit. Omitting the latter would give a different polynomial. I found no correction needed to that formula.
+* The [interval comparison](https://github.com/amcnamara/research-complexity/blob/d28f7fd1e083dcbd69065436354cf0c9b2e2789d/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/reports/2026-12-27-144540-intervals.md) settles fixed power savings by isolating individual images, and doubling by carrying one extremum across a whole length. The new argument isolates $`n^d`$ separate sections at one length while allowing many successful inputs in a section. The adverse adjacent-section example in the [scope note](graphbands.md#scope-and-corrections) applies only to an unspaced variant.
+* The [ordinary part of the indexed band criterion](https://github.com/amcnamara/research-complexity/blob/862a7ccfb9473766600b60c0ebb087183ba825fb/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-bands/indices.md#equivalence-at-each-oracle) motivates the section count. The [earlier slice argument](https://github.com/amcnamara/research-complexity/blob/87f1db8bf0b914aab37c79a0bba67e709e592126/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/classes.md#one-sentence-suffices) motivates coding the parameter in the length. Our two queries use distances on opposite sides of a common cut. The caller knows the two thresholds before any inspection.
+* The [oracle evidence](https://github.com/amcnamara/research-complexity/blob/862a7ccfb9473766600b60c0ebb087183ba825fb/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-bands/indices.md#strictness-and-time) tests the reverse implications **between language assertions** at a common oracle. This proof has no implementation of a general oracle answer in the two-name graph syntax. In particular the relative obstruction to going from one first word to many gives no ordinary separation here.
+
+## Primary comparisons
+
+Chen, Müller and Yokoyama report the exact halting criterion for fixed-parameter tractability in [Theorem 3.7](https://arxiv.org/pdf/2211.06121v1#page=10) and describe the encoding of exact accepting times in ordinary spectra in the [proof of Proposition 7.7](https://arxiv.org/pdf/2211.06121v1#page=23). The present question allows a different polynomial at each sentence and combines many sizes in one answer. The theorem numbers here are from the preprint. I also checked the [journal identifier](https://doi.org/10.1017/jsl.2024.44).
+
+Dawar and Kopczyński, [Definition 2.3 and Theorem 2.4](https://lmcs.episciences.org/4050/pdf#page=4), transfer spectra with partial injections to degree-three spectra under an affine change of sizes. Their vocabulary permits unary colours and they use general first-order sentences. The graph premise here uses the varying singleton as its only unary predicate. Kopczyński and Tan, [Corollary 2.2](https://arxiv.org/pdf/1304.0829v4#page=4), give semilinearity for spectra of two-variable logic with counting. Our count compares separate singleton interpretations on the same underlying graph from outside the sentence.
+
+Goswami, Grønlund, Larsen and Pagh, [Lemmas 2 and 3](https://arxiv.org/pdf/1407.2907v1#page=4), use well-separated point sets and fixed-length covering intervals to recover information in a range-emptiness lower bound. Their model allows false positives. Here each left endpoint determines a variable width, inspection is exact and the points have undergone the square timer map. The separation estimate is proved directly for that map.
+
+## Search coverage
+
+On 27 December 2026 UTC I searched the program and historical indexes for singleton balance, interval spectra, clocks and indexed first words, and the academic sources for bounded-degree spectra, exact halting, counting, unary optimization, lexicographic outputs and range emptiness. Program and paper semantic searches were available. The local and DOI vectors were stale. I followed the published proof files and the primary versions linked above.
+
+I checked both directions of the academic citation graph under the preprint and publication identifiers of the four comparisons. The two halting records give different lists. Several sources lack older reference coverage. The local snapshot reports S2AG CS v2 of 10 November 2026 with computer science citation edges from citing papers since 2020 and abstracts since 2018, arXiv 316 updated through 25 December 2026, and the July 2026 Crossref to arXiv links with selected updates. External searches also covered size gaps, interval models and the published editions. This is a sampled literature check. Complete edition correspondence and independent novelty remain unresolved.
