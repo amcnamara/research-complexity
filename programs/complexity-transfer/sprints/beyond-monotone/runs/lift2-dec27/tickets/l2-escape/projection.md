@@ -23,7 +23,7 @@ No common assignment can lie under Bob by odd charge. The argument for failure u
 
 ## A projection of sparse binary span programs
 
-Take a list of binary columns $`a_i`$ with input labels $`x_i`$ (labels may repeat), and a nonzero binary target $`\tau`$. The predicate $h$ asks whether the enabled columns span $`\tau`$. Build a system with a flag bit $z$ and coefficient bits $`u_i`$:
+Take a list of binary columns $`a_i`$ with input labels $`x_i`$ (labels may repeat), and a nonzero binary target $`\tau`$. The predicate $h$ asks whether the enabled columns span $`\tau`$. Use a flag bit $z$ and coefficient bits $`u_i`$ satisfying
 
 ```math
 \sum_i a_i u_i=z\tau,\qquad

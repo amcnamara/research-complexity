@@ -9,7 +9,7 @@ Take the [two-address model](alice.md) with one charged vertex, $P=16v$. Let $`A
 | $`\downarrow B`$ | $`A_1`$ | $`O(v^3)`$ | $`A_2`$ | $`2^{\Omega(D)}`$ |
 | $`\uparrow A`$ | $`B_3`$ | $`O(v^3)`$ | $`B_4`$ | $`2^{\Omega(D)}`$ |
 
-Both rows hold on the **same** family, the prism over any simple cubic expander family of fixed positive edge expansion. The upper bounds and the first lower bound hold on every four-regular expander. I use the matching between the two layers for the second lower bound. Applicability of that sharp deletion threshold to arbitrary four-regular expanders is open here. At $k=0$ even the raw images have the same monotone minimum as the full closures, so the edit thresholds concern the gain from negations. The two rows vary the allowances separately. With both allowances small the cheap separators still work.
+Both rows hold on the **same** family, the prism over any simple cubic expander family of fixed positive edge expansion. The upper bounds and the first lower bound below hold on every four-regular expander. The second proof below uses the matching between the two layers. The [spacing argument](spacing.md) now extends that deletion bound to every four-regular expander too. At $k=0$ even the raw images have the same monotone minimum as the full closures, so the edit thresholds concern the gain from negations. The two rows vary the allowances separately. With both allowances small the cheap separators still work.
 
 ## One extra tuple in every Alice row
 

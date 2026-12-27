@@ -1,0 +1,42 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-escape",
+  "question": "Use the sprint's two-address vertex ports, fixed bounded degree and positive edge expansion, odd public charge and exact upward Alice and downward Bob closures. Take a simple four-regular expander with one charged vertex and $P=16v$ as common control. Count binary AND and OR and unary NOT gates once including producers, arbitrary depth and fan-out, free wires, inputs and constants. Vary each closure separately with the other raw. Price explicit shortcuts at zero, one and growing NOT budgets. Track which step first fails as the second closure is imposed. Give a complete separator, a violating pair or quantified obstruction, including the distinction from a fixed total extension. Keep research structural, exclude cryptanalysis and solver development. Protect to hour four or decisive proof or counterexample. Record prediction and adverse test before comparing constructions.",
+  "family": "ESCAPE",
+  "test": "Test all extreme words and interior legal modifications, counting each negated input. Compare to unrestricted span and the raw four-gate control.",
+  "verifies": null,
+  "summary": "With the opposite side closed, one NOT handles one addition per Alice row or three deletions per Bob row. Two additions or four deletions force $2^{\\Omega(v/\\log v)}$ gates on four-regular expanders under the stated premises.",
+  "outcome": "conditional",
+  "links": [
+    "extends=lift-dec27/lift-game",
+    "uses=lift-dec27/lift-check-host",
+    "uses=lift-dec27/lift-synth",
+    "extends=lift2-dec27/l2-global"
+  ],
+  "subjects": [
+    "negation-limited circuits",
+    "binary span programs",
+    "promise separation"
+  ],
+  "significance": "One NOT gives polynomial size for either one-sided closure. With the opposite side closed, one extra edit per row at either boundary forces $2^{\\Omega(v/(2^k\\log v))}$ gates at $k$ NOTs for sufficiently large $v/(2^k\\log v)$ under the external premises.",
+  "prior": "McGuire supplies the sparse binary span seed, Kardeş v1 the first-NOT argument and the weight bands. The archived affine terminal join precedes this use. Count the full exponent once with SUPPORT 100fb5b66 and GLOBAL 467830140. The four historical gates read clause ports. Priority for the sharp per-row comparisons is open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-escape/bounds.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-escape/alice.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-escape/bob.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-escape/projection.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-escape/radii.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-escape/spacing.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-escape/checks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-escape/replay.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-escape/padding.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-escape/AffineCover.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-escape/Spacing.lean"
+  ],
+  "published": "2026-12-27T15:32:29Z",
+  "obligation": "circuit",
+  "premises": "Simple four-regular expanders of fixed positive edge expansion, $P=16v$, any odd charge. Exact vertex-port separation. Vary additions to Alice or deletions from Bob per vertex, with the opposite set fully closed. Arbitrary sharing and depth, physical binary AND and OR plus unary NOT gates including producers and input negations. Unconditional constructions. Hardness assumes the Walsh results in McGuire 1c9f538 and Chuzhoy–Nimavat v2 Theorem 1.1.",
+  "gap": "The two thresholds are separate. The joint allowances of two additions and four deletions alone remain easy. An additive gap in the polynomial NOT budget remains for full closures. Lean checks the affine cover, triangle and spacing selection under explicit premises. Routing, gate counts and asymptotics are hand proofs. Independent review pending."
+}
