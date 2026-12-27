@@ -1,0 +1,40 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-total-deletions",
+  "question": "Circuit. On every simple four-regular expander with fixed positive expansion and one charged vertex use the two-address ports, $P=16v$. Accept every word above some Alice word and reject words obtained by deleting at most $b$ ports IN TOTAL from one raw Bob word. At most one unary NOT including input complements. Count physical binary AND, OR and NOT gates and their producers once, free fan-out, wires, depth, inputs and constants. Is size $v^{O(1)}2^{O(b)}$ sufficient with arbitrary redesign and zero error? Target at least $b=O(\\log_2 v)$ at polynomial size for each fixed constant, or prove a quantified obstruction to a proposed conversion. Compare the $v^{O(b)}$ exception enumeration in l2-escape/bob.md and l2-total-edits at 944e6796e851ff6e7956bae02ae1c7670a737e08. The supervisor is testing the lower bound with unedited internal path rows. Focus on the upper. Keep research structural. No cryptanalysis or solver development. Protected to 19:48 UTC or decisive handback.",
+  "family": "ESCAPE",
+  "test": "Record the prediction first. Test many isolated ambiguous rows joined by arbitrarily long chains of unedited live masks. A perfect hash can guess values cheaply if positions are known, but monotone gates cannot simply access both signs of an ambiguity flag. Check simultaneous correctness at fewer than the budget, when a row becomes unique, and when the witness uses an idle label. One paid negation must cover all counts. Distinguish total erasures from a per-row radius and test all legal outputs.",
+  "verifies": null,
+  "summary": "One NOT and $O(v^5 2^{2\\lfloor 3b/7\\rfloor})$ gates suffice for full upward Alice against $b$ total Bob deletions on every connected simple four-regular graph of odd charge.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-escape",
+    "uses=lift2-dec27/l2-total-edits",
+    "uses=sim-dec26/sim-band-converse"
+  ],
+  "subjects": [
+    "negation-limited circuits",
+    "promise separation",
+    "monotone circuits"
+  ],
+  "significance": "Polynomial size for every $b=O(\\log v)$ replaces enumeration of the exceptional positions. The same construction permits $k$ unknown exceptional rows and up to three deletions per other row at $O(v^5 64^k)$ cost. The component refinement can handle some patterns requiring $v$ deletions at constant component penalty.",
+  "prior": "Uses the ESCAPE affine cover and single inversion guard. Total additions isolated edges. Carter and Wegman Proposition 9, Andreev and Jukna preliminary Theorem 2.2 and the earlier panel construction provide hashing precedents. Here each fixed input has few live histories even when different histories query different rows. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-deletions/deletions.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-deletions/histories.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-deletions/components.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-deletions/checks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-deletions/Histories.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-deletions/Width.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-deletions/Isolation.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-deletions/gates.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-deletions/paths.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-deletions/components.py"
+  ],
+  "published": "2026-12-27T17:09:34Z",
+  "obligation": "circuit",
+  "premises": "Two addresses per edge and $P=16v$. One shared global address choice on each positive word and one collection of two-entry Bob tables per negative word, including all deletions up to the total budget $b$. Exact deterministic nonuniform circuits with binary AND and OR and at most one unary NOT including input complements. Count all physical gates and producers once, with free inputs, constants, depth, wires and fan-out. No expansion or hardness premise.",
+  "gap": "Independent review remains open. Lean checks the live history bound, aggregate price, merged wires under the transition contract and deterministic polynomial separation. The contract implementation, witness traversal, probabilistic list bound and full price are hand arguments. No lower bound on arbitrary redesign follows."
+}
