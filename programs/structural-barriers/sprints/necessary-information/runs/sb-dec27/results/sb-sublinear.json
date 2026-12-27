@@ -1,0 +1,37 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-sublinear",
+  "question": "Use --obligation chain. Keep the arbitrary finite Boolean task on nonempty $P(x,z)\\land Q(y,z)$ with fractional rectangle cover weight $w$ of $P$. Public coins drawn after each fixed legal triple, all control charged in fixed binary lengths and free public maps and local work. A separate first message $\\alpha(x)$ of $a\\le C\\sqrt w$ bits lets a receiver with $y,z$ answer with probability at least $2/3$, while $\\beta(x,y)$ of one bit lets the reader with $z$ answer exactly. For each fixed $C>0$ must every such task admit $\\max(p,q)=o(w)$ uniformly, with only the observer seeing $p$ bits from the supplier and only the reader seeing $q$ bits from the observer, at pointwise success $2/3$? Otherwise exhibit a linear obstruction. The polynomial gap in sb-distinguish at a47ffca4c18d68c417503767e23d35c703e4234e is a new control, pending independent review. Protect to 17:57 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "NECESSITY",
+  "test": "Try a protocol that never reconstructs the full supplier mask. On a sampled rectangle one distinguishing question for that observer input tests the label whenever the supplier belongs. Separate inputs admitting many such witnesses from sparse cases. Test a compact report covering the sparse case without naming a witness and account for all decoding side information. Challenge this with dense selections where every queried intersection is rare. Stop on a sublinear uniform conversion, a linear lower bound, prior resolution or a quantified failure changing the approach.",
+  "verifies": null,
+  "summary": "Even with a first code of $O(\\log_2 w)$ bits at pointwise error $1/3$ and an exact one-bit second code, the optimal larger chain message can cost $\\Theta(w)$ bits.",
+  "outcome": "refuted",
+  "links": [
+    "extends=sb-dec27/sb-distinguish",
+    "uses=sb-dec27/sb-mixed",
+    "uses=sb-dec27/sb-random-cover",
+    "uses=sb-dec27/sb-check-coins"
+  ],
+  "subjects": [
+    "communication",
+    "information"
+  ],
+  "significance": "Matches the sampled-mask upper bound in order. Dense sets can meet in one position even with a cheap test of that count. Independent relabellings preserve both separate matrices for a control with $O(\\log_2 w)$ first bits and one report bit.",
+  "prior": "Aaronson and Wigderson (Theorem 7.4) verify inner products with polynomial witnesses. Elkies (2002, Proposition 1 and Corollary 2) gives the Hankel structure. The extra step simulates the observer certificate after any short supplier message. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sublinear/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sublinear/simulation.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sublinear/Rank.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sublinear/Collision.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sublinear/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sublinear/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sublinear/replay.py"
+  ],
+  "published": "2026-12-27T14:24:38Z",
+  "obligation": "chain",
+  "premises": "Finite $P(x,i)\\land Q(y,i)$ means $i\\in S\\cap G$ on $w=hd$ positions. The supplier holds $S$ of size $w/4096$ and field columns. The observer holds $G$, fresh input columns, a proposed polynomial and a table. Return its entry at $i$ only for the true polynomial with middle coefficient one, otherwise zero. Independent public coins after fixed input, fixed charged messages, free local work and no extra channels. The fixed $h=1024$ corollary is in comparison.md.",
+  "gap": "Refutes the proposed uniform $o(w)$ conversion for every fixed $C\\gt0$ with $a\\le C\\sqrt w$. Lean checks the rank identity and collision-to-test estimate plus earlier list and counting lemmas. The common matrix, leaf partition, coset estimates, reduction and fixed-column corollary await independent review. The bounded first-length regime remains open here."
+}
