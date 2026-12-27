@@ -1,0 +1,52 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-check-alternating",
+  "question": "In exact nonuniform circuits, count each physical binary AND and OR once. Inputs, constants, wires, fan-out and depth are free. Positive circuits use only these operations. Let $S_0(f)$ be the least positive cost under arbitrary redesign for nonconstant increasing $f$ on the full $n$-cube. Let $F$ apply an increasing Boolean function $G$ to values of $f$ on $k$ independent $n$-bit words $X$. Suppose positive banks $P,Q$ on $X$ each output $m$ bits with arbitrary mixing of blocks and $U,V$ are positive circuits each on $m$ labels, with joint cost of the four circuits at most $c$. Identify words with their sets of ones and write bars for bitwise complement. For nonnegative integers $a,b,d$ with $a+b+1+d=m$, assume $Q(\\bar X)\\subseteq\\overline{P(X)}$ everywhere. For all sets $I,J$ of at most $a,b$ distinct labels respectively, $U(I)=V(J)=1$ implies $I\\cap J\\ne\\varnothing$, even off the image. Every true $X$ admits such a short $I\\subseteq P(X)$ with $U(I)=1$, and every false $X$ admits a short $J\\subseteq Q(\\bar X)$ with $V(J)=1$. Is $S_0(f)\\le 2c+2^d$ for $G(z)=\\bigvee_{i=1}^r\\bigwedge_{j=1}^r z_{ij}$ with $k=r^2$, integer $r\\ge 2$, and also for $G(z)=z_1\\lor(z_2\\land z_3)$? For every nonconstant increasing $G$ that is neither AND nor OR on a subset of coordinates, is $S_0(f)\\le\\max\\{c+2^d,(2n+1)(2c+1)\\}$? All claims are exact for each input length.",
+  "family": "CHECK",
+  "test": "Freeze an independent first test and prior exposure before requesting the revision. Return a separate verdict for each scope of the statement.",
+  "verifies": "sn-alternating-copies",
+  "summary": "With the supplied short proofs, the square and three-word cases cost at most $2c+2^d$. The stated bound also holds for every eligible outer function.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "disjoint copies",
+    "proof deficit"
+  ],
+  "significance": "A pair of errors confines the free copy to at most $d-1$ varying indices of one bank. Otherwise a finite list of one-sided tests suffices. At logarithmic deficit the price is polynomial in the supplied resources.",
+  "prior": "Kardeş v1 Lemma 2.1 and Remark 2.2 use the ternary restrictions for a NOT budget. Cruz TR26-361 treats an OR of copies. The general implication overlaps the supervisor's outer-functions argument and counts once. I had prior exposure to short proofs and a report subject about two minimal true sets. Priority remains open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-alternating/review.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-alternating/derivation.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-alternating/Choose.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-alternating/Projection.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-alternating/formal.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-alternating/adverse.py"
+  ],
+  "published": "2026-12-27T02:20:59Z",
+  "obligation": "saving",
+  "premises": "Exact full cube and unrestricted positive redesign for nonconstant increasing $f$. Pay at most $c$ for the four supplied positive circuits, allowing mixed blocks. Require $m=a+b+1+d$, disjoint opposite images on complemented raw words, both short coverages and intersection for all opposite short sets even off image. The $r$ by $r$ square for every $r\\ge2$ and $z_1\\lor(z_2\\land z_3)$ each give $S_0(f)\\le2c+2^d$. Every nonconstant increasing $G$ other than AND or OR on a subset gives $S_0(f)\\le\\max\\{c+2^d,(2n+1)(2c+1)\\}$.",
+  "gap": "No imported lower bound is needed. Obtaining these systems cheaply for arbitrary one-NOT sources is open. The review covers only the assigned revision and bounds. The physical DAG interpretation and passage from joint cost to separate caps are hand arguments.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T02:03:35Z",
+      "test": "Try to disprove extraction by making U and V accept extra long supports on the bank image, allowing slack in Q and repeated bank labels. Focus on d=0 and 1, the two-row square, the asymmetric three-variable minor, majority of three and irrelevant coordinates. Derive the exact interval of bank weights allowing a wrong positive or dual answer, then compare pivotal restrictions on shared versus independently set blocks. Try to force incompatible choices of short labels on the restrictions. Audit the count of copies, constants and physical gates under arbitrary mixing, including cases where no label changes or one budget is zero.",
+      "exposure": "Returning reviewer of pairs, adjacent budgets, signed lists, three, one pair, cells, six, code, gain, clip, sharing and misses. I have prior exposure to positive projections and duality, two-sided short certificates, budgets on distinct labels, outer compositions and general program reports. I saw a recent report subject mentioning positive extraction for compositions with two distinct minimal true sets. I do not recall reviewing the proofs of these particular finite inequalities. My earlier work on clips, support rectangles and weight cuts is background."
+    },
+    "pin": {
+      "at": "2026-12-27T02:05:29Z",
+      "revision": "3b8ac43697bb651373fdc06509e7a8b0f3c77249",
+      "files": {
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-alternating-copies/Interval.lean": "252fb0817efcaf821379d34b7f6351aaaefcd9e7fb5273a05e49fc5f4d44b803",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-alternating-copies/Outer.lean": "a38d957f70b2e46996d9dd902f23b3bb6b1523a8c9cb515fa6786331a7a1452d",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-alternating-copies/check.py": "b0b23172a7bdc0b526db1118b0bf035da6a04c9e3be0dd58a378167ede7cd65b",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-alternating-copies/checks.md": "2cfab1f1712356fb123fa69cb4b689ba96545292a552e1b1b0179e810b25c48e",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-alternating-copies/formal.py": "7db2352e72a9ecf1312f28c5b0336f58b116f9211d4af982d452779b8bee0582",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-alternating-copies/interval.md": "6a40043f5c379292f9ec18584626aa02ac4e51b14b7824a4feec7ecfcdf2104a",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-alternating-copies/outer.md": "c738e816a0f7b2a81518f985ac55302043df0a41276caf69c6f51fa7d33c38f4",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-alternating-copies/statement.md": "c82315addef3e008848b3d246aba0df14944ee88019724dd38d202da9604b299"
+      }
+    }
+  }
+}
