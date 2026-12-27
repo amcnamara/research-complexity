@@ -1,0 +1,34 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-transverse",
+  "question": "Use --obligation reuse. For primes $D\\to\\infty$ put $h=D^3$. Rows are triples over $\\mathbb F_D$. Batches consist of all lines with directions $(1,t,0)$ for nonzero $t\\in\\mathbb F_D$ and $(0,0,1)$. Include all singletons. In the model of sb-inverse-batches at e0e9dec9eb465aaeefa3b2a7d56d27dc7856f20a the supplier sends $h$ private bits for arbitrary $x\\in[h]^h$ before demand. The observer knows these bits, an arbitrary binary table, and the demand. The reader gets only the fixed-length report including control, demand and addressed letters. Free maps, independent public coins after inputs fixed. Require joint success at least $2/3$ per fixed input up to $b$ wrong rows per batch or none on a singleton. Determine the infimum over $b=o(D)$ of the limiting upper report rate in bits per table site. The first decision is whether $1/2$ is attainable to leading order. The earlier strict gap above $2^{-3/2}$ does not decide this. Protect through 21:23 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Independent lists covering a $2/3$ fraction each of layers and transversals suggest rate $2^{-3/4}$. Check all control, repetitions and arbitrary fixed words. Challenge this benchmark by coordinating the lists and use a permutation charging both directions simultaneously. If the optimum resists, target the half-table decision or an explicit smaller interval. Compare the existing uniform obstruction and the isolated-layer control. Use project math conventions.",
+  "verifies": null,
+  "summary": "With $h$ private bits, joint success $2/3$ and $b=o(D)$ on affine layers and transversals, the sharp report rate is $2^{-3/4}$, attained with zero allowed errors.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-inverse-batches",
+    "uses=sb-dec27/sb-vanishing-loss"
+  ],
+  "subjects": [
+    "communication complexity",
+    "permanents"
+  ],
+  "significance": "Replacing one of $D$ directions preserves regularity and pair uniqueness yet multiplies the optimal rate by $2^{3/4}$. At half a table the sharp common success is $1/2+o(1)$, even under joint redesign.",
+  "prior": "The pinned sb-inverse-batches obstruction gave a strict gap above $2^{-3/2}$. Barvinok v2 (5.2.3) credits Samorodnitsky for a sufficient weighted permanent bound. The joint communication law uses both affine averaging and separate column products. Priority is open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-transverse/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-transverse/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-transverse/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-transverse/Transverse.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-transverse/Weighted.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-transverse/replay.sh"
+  ],
+  "published": "2026-12-27T17:41:30Z",
+  "obligation": "reuse",
+  "premises": "For primes $D$ and $h=D^3$, one $h$-bit private message precedes demand. All nonzero horizontal slopes, all transversals and singletons use one arbitrary binary table. The reader sees the demand, addressed letters and fixed report including control. Independent public coins follow fixed inputs. Maps are free. One uniform permutation tests both families with $h+o(h)$ description bits.",
+  "gap": "The two directions share the same supplier message. The converse needs a growing number of horizontal slopes for the column error to vanish. With exactly two such slopes and the transverse direction, half is sharp. Three horizontal slopes remain open. Independent review and full formal verification are pending."
+}
