@@ -1,0 +1,57 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-shorter",
+  "question": "For every fixed nonnegative integer function $f$ computed in polynomial time on unary inputs and satisfying $f(n)=o(\\log(n+1))$, is there a single deterministic algorithm on an explicit sentence $\\theta$ and unary $1^n$, polynomial in $n+1$ for each fixed $\\theta$, for the following decision? At exactly $n\\ge1$ vertices, ask for one labelled simple undirected graph with at least $f(n)$ true and at least $f(n)$ false choices of a first vertex. At each choice mark just that vertex with the unary singleton, keeping the entire edge relation fixed. Use ordinary two-variable first-order syntax with equality, adjacency and this singleton only, with invisible labels, no degree cap and no further graph restriction. Reject size zero. The function need not be monotone. Include all setup and writing, with no supplied convergence rate, advice or effective choice of exponent. Include the instance $f(n)=\\lceil\\sqrt{\\lceil\\log_2(n+1)\\rceil}\\rceil$.",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze your own independent adverse test before any evidence access.",
+  "verifies": "logic-proof-shorter",
+  "summary": "Uniform exact-size inspection is polynomial per fixed two-variable sentence for every unary polynomial-time threshold $f(n)=o(\\log(n+1))$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "finite model theory",
+    "structural complexity"
+  ],
+  "significance": "One four-position colouring suffices to describe the tables. Deduplicating rows by covered obligations avoids a quadratic exponent, and increasing fallback needs no supplied first impossible count.",
+  "prior": "Earlier inclusive review covered smaller-size search. Grädel, Kolaitis and Vardi Theorem 4.3 treats uniquely typed points and witness groups. Lin, Lu and Tan Theorem 2.9 treats conflict-free graph systems. Ramsey Theorem B supplies finite selection. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-shorter/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-shorter/Letters.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-shorter/Masks.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-shorter/Selection.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-shorter/cycles.py"
+  ],
+  "published": "2026-12-27T14:56:33Z",
+  "obligation": "proof",
+  "premises": "One labelled simple undirected graph on exactly $n$ vertices, labels invisible, no degree bound. Ordinary first-order logic with two names, equality, adjacency and a singleton varied over that same graph. Require at least $f(n)$ true and $f(n)$ false first choices. Reject zero. For each fixed nonnegative polynomial-time unary sublogarithmic function, one deterministic algorithm pays all setup and writing. No monotonicity, advice, rate or effective exponent is assumed.",
+  "gap": "General threshold and rounded example confirmed. Lean covers the two-name semantics, mask bound and row equivalence, finite homogeneous selection and restriction. Assembly and fallback have separate conditional checks. Linking the interfaces and charging the implementation are hand arguments. Related exposure is recorded. No verdict on larger thresholds, first words, oracles or proof translation.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T14:39:33Z",
+      "test": "Competing explanation. Amalgamating many individually feasible marked starts into one simple graph may force a quadratic table of choices or factorial matching overhead. Try complementary constraints from two roots needing the same unique witness, root twins, almost universal vertices, and collisions of rare types under deletion or duplication. Check simultaneous truth and falsity under re-marking, including boundary sizes with no spare vertices and padding by one. Audit the actual search bound against spikes just below log n, for example log n divided by a very slowly growing iterated log on a sparse subsequence, zero elsewhere. A factor exponential in the square of the threshold or even its product with its logarithm could defeat the claim despite the square-root-log example. Test zero, impossibility by counts, arbitrary finite exceptions, rounding at powers of two, and any dependence on an unknown convergence modulus or nonuniform preprocessing.",
+      "exposure": "Reused CHECK session. Earlier reviews involved first-point order tests, one pair, sparse and balanced graph spectra, smaller minorities, rational powers, bounded-degree sublinear thresholds, exact half, slack and square clocks. I have related exposure to two-variable types, replication and shared-witness issues, clipping small classes and isolates, and the gap between bounded degree and arbitrary graphs. I know previous lower-bound constructions can use many distinct successful starts. This prior exposure limits independence. I do not recall seeing a proof of this specific sublogarithmic assertion and have not opened its parent for this test."
+    },
+    "pin": {
+      "at": "2026-12-27T14:40:09Z",
+      "revision": "3702f8f6fa4a9dbdc78269bd2ec6a2ff80d6db9c",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-shorter/Assembly.lean": "d6a5a3e02925686e5cb98c00fa43e413676d3322e8f306cc98b46b30c171f93f",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-shorter/Projection.lean": "76ee3379846e1a2a0416d17c2ae85aba6247479892eb42d54d297137cf6681c0",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-shorter/Uniform.lean": "eb8d3514588b3771bd33da8cad8853241831cb96dd317ddb938d4a05763ed7f9",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-shorter/clocks.md": "5e8427e04aa1abb9fcf58d7c990cd70a8e65d42eafa460e1d6b681e8146bf76f",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-shorter/comparison.md": "805272abfe75eeec65b622f877ac5f959a8b0b1f1a732468515b142e50b6855a",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-shorter/controls.md": "41cb86c318f2b955765f95e58928cfc8d28fc5e6c372e18d2e5235ce25766891",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-shorter/controls.py": "ee34b0ebfca4cb3a30082846959a1c759307f90d3f74a4cfbde2afd395b93a30",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-shorter/offsets.py": "7370a1a2e16948685a714f930a0cf2be818d5de885d269bec921c2a1b73aac29",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-shorter/oracles.md": "2d4973cd237e5f88d9dbe5f24f9f402346bd89c17223460b8386cf8fa0d71df8",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-shorter/projections.md": "fdf2de6a85af2b3e2d710ce0690f3ce74375bec9a7b56345a23eda91daa1af5f",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-shorter/ramsey.md": "19c033bd8d5f4711ad3c703f54ad8d9b7bc39ba6d1ba08f2916a526aa2176745",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-shorter/record.md": "b7b08019a80f8b73ca0b4c7e553ef8a7ccef183aa3173ea2b1593ba2384f0fbe",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-shorter/sources.md": "c3787ada986a837c66966b81dc91a73c58815a64b8e6cd5324c59d8ecac5b893",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-proof-shorter.json": "16ab19661695cbbc86d56ecb8396adfa38deec6002481552f1a33a3289e083dd"
+      }
+    }
+  }
+}
