@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T11:45:44Z",
   "review": "2026-12-27T13:45:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T06:48:25Z",
-  "catalog_revision": 8,
+  "as_of": "2026-12-27T06:49:04Z",
+  "catalog_revision": 9,
   "tickets": [
     {
       "id": "tape-reuse",
@@ -92,9 +92,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:49:36Z",
-      "expires_at": "2026-12-27T07:42:21Z",
+      "expires_at": "2026-12-27T07:48:40Z",
       "description": "What threshold dependence would beat every fixed simulator degree?",
-      "checkpoint_at": "2026-12-27T06:42:21Z"
+      "checkpoint_at": "2026-12-27T06:48:40Z"
     },
     {
       "id": "tape-source",
@@ -121,6 +121,18 @@
       "expires_at": "2026-12-27T07:41:20Z",
       "description": "Which machine and circuit hypotheses permit transferring a prefix bound to a tape-time bound?",
       "checkpoint_at": "2026-12-27T06:41:20Z"
+    },
+    {
+      "id": "tape-check-suffix",
+      "question": "All logs are binary. Let $N=2^n$, $S\\ge n^2$ integral with $S\\log S=o(N)$, $L=\\lfloor\\log S\\rfloor$, $H=\\lceil\\log L\\rceil$, $R=2^{\\lceil\\log(1024SH)\\rceil}$, $w=2^{3H}$, $D=w\\lfloor S(L-10H)/w\\rfloor$, $d=\\lfloor D/R\\rfloor$, and choose any integer $1\\le k\\le\\min(SH/(64L),N/(2R))$ at each sufficiently large length. A table in increasing binary address order is YES iff realizable with at most $S$ gates, binary AND and OR and unary NOT, unrestricted fan-out, free inputs and output selection. Consider free and unit-cost constants separately. Draw uniform $X$ of $D$ bits, with first $d$ consecutive disjoint rows $X_j$ of size $R$. Take the prefix $P_X=X0^{N-kR-D}$ and append $X_{J_1},\\ldots,X_{J_k}$ for independent uniform indices in $[d]$ independent of $X$. Only the table is input. Consider a fixed exact deterministic finite control with a separate pausable one-way binary input with permanent right endmarker, one two-way work tape of fixed finite alphabet, reading and writing its current cell before moving at most one, no absolute coordinates, clock, oracle or reset and one final bit. Allow arbitrary control, work contents and head location at arrival on the suffix, determined by the prefix and length alone, correct on every suffix for each such prefix. Count only work-head moves $T$ from arrival before the first suffix read through halt, zero after early return. Is every sampled table YES, and for every such machine is there $c_M>0$ such that eventually $\\Pr[T\\lt c_M kSL]\\le 2^{-\\Omega(R)}+(\\sqrt{3}/2)^k$ under this law with multiplicities?",
+      "family": "CHECK",
+      "test": "Independently test the stated distribution, model and bound within their exact scope.",
+      "verifies": "tape-update",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Does the stated work-head motion bound hold for the given distribution of input suffixes?"
     }
   ]
 }
