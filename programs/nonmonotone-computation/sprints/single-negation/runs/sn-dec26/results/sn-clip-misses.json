@@ -1,0 +1,42 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-clip-misses",
+  "question": "For any increasing bit $f$ on all $n$ inputs and $1\\le p\\le n$ put $H=[|x|\\ge p]$, $L=f\\lor H$, $U=f\\land H$. Charge $s$ for supplied positive circuits for $L,U,H$ and the one-NOT decision $U\\lor(L\\land\\neg H)$ with free inputs, wires, constants, depth, fan-out and arbitrary reuse. Count each physical binary AND or OR and unary NOT once. Let $C$ minimize $b+R$ over any positive producer of $L$ with $b$ gates and any support-only rule $K$ with $U\\lor J_K=f$. Here $J_K$ denotes existence of an enabled accepted proof, and $R$ is the sum of minimum accepting rectangle counts for every physical one-hole matrix including leaves. Is $S_0(f)\\le\\mathrm{poly}(n)(s+C+1)$ for one fixed polynomial, allowing full redesign of the positive decision?",
+  "family": "TRANSFER",
+  "test": "Reuse. Decide if the conditional calibration in sn-guard-domain at c01cf9ae50b63048da90229dfb929cb9d47038e7 survives the original miss cost. Try a cheap exact producer and language on the two weight children, or a price inequality against all such choices. A bound on $C$ below $S_0(f)$ by a superpolynomial factor in $n$ also needs the same saving in $s$ for a negative example. Keep the earlier sparse premise explicit. Test distinct labels against repeated occurrences. Separate fixed producers, default guard acceptance, arbitrary support rules and full decision cost. Bounded structural probe to decisive handback or cutoff. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Even at a full weight threshold, positive decision size can exceed the combined source and optimal miss price by more than any polynomial in the input count.",
+  "outcome": "refuted",
+  "links": [
+    "extends=sn-dec26/sn-guard-domain",
+    "uses=sn-dec26/sn-change-language",
+    "uses=sn-dec26/sn-sandwich",
+    "uses=neg-dec25/neg-check-price",
+    "uses=rep-dec25/cr-common-wire"
+  ],
+  "subjects": [
+    "proof-context rectangles",
+    "one-NOT removal",
+    "weight thresholds"
+  ],
+  "significance": "Refutes the linear price bound up to input-length factors. A fixed-power obstruction to a whole realization at guard-zero agreement survives paying for the original covers using the earlier transfer.",
+  "prior": "Fathi Theorem 30 and the earlier log comparison find weight splits. The new ingredient is a cheap witness before selecting the split. Sheshadri v2 Theorem 1 improves the attainable exponent to $\\sqrt{2}-o(1)$ on another family. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/transfer.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/controls.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/spread.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/length.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/consequence.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/Clip.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/Budget.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/replay.py"
+  ],
+  "published": "2026-12-27T01:33:46Z",
+  "obligation": "reuse",
+  "premises": "Total increasing bits, binary AND and OR, a charged NOT and all ancestors, free fan-out and unrestricted redesign. For the two positive weight children, double any exact lower producer with a single AND. Pairwise intersections of excluded sets below the minimum proof weight give a support-only rule with at most $n+1$ rectangles per physical node including leaves. The marker separator gives an exponent $2^{1/5}-o(1)$ on a scale $k$ with $s+C+1\\le k^{1+o(1)}$ and $n=k^{o(1)}$.",
+  "gap": "A fixed power of the full price can still suffice. The sparse matching premise used for the earlier exponent two gives no comparable miss price by itself. The default acceptance rule after unrestricted producer redesign remains separate. Independent review is pending."
+}
