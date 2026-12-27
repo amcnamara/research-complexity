@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T10:13:38Z",
-  "catalog_revision": 45,
+  "as_of": "2026-12-27T10:17:30Z",
+  "catalog_revision": 46,
   "tickets": [
     {
       "id": "mag-local",
@@ -520,9 +520,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T09:24:47Z",
-      "expires_at": "2026-12-27T11:11:13Z",
+      "expires_at": "2026-12-27T11:15:50Z",
       "description": "How much binary preprocessing lets a circuit decide membership with $O(N/B)$ queries reading one raw block each?",
-      "checkpoint_at": "2026-12-27T10:11:13Z"
+      "checkpoint_at": "2026-12-27T10:15:50Z"
     },
     {
       "id": "mag-check-mixing",
@@ -545,9 +545,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T09:46:07Z",
-      "expires_at": "2026-12-27T11:10:02Z",
+      "expires_at": "2026-12-27T11:16:52Z",
       "description": "How many rounds of choosing one endpoint per pair are needed to recover every local projection with $O(T\\log\\log n)$ advice bits?",
-      "checkpoint_at": "2026-12-27T10:10:02Z"
+      "checkpoint_at": "2026-12-27T10:16:52Z"
     },
     {
       "id": "mag-check-rounds",
@@ -555,12 +555,25 @@
       "family": "CHECK",
       "test": "Freeze prior exposure and an independent adverse test before source disclosure. Give the scope and separate verdicts under cost. Protected until 13:24:44 UTC or earlier settlement.",
       "verifies": "mag-charge-rounds",
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T10:03:30Z",
-      "expires_at": "2026-12-27T11:11:18Z",
+      "expires_at": null,
       "description": "How many advice bits are necessary and sufficient for exact block recovery with $R$ fixed rounds of one endpoint reading per pair?",
-      "checkpoint_at": "2026-12-27T10:11:18Z"
+      "checkpoint_at": "2026-12-27T10:17:30Z"
+    },
+    {
+      "id": "mag-synth-lists",
+      "question": "Locality and cost following mag-synth-sparse. Let $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log n)$, $L=N/B$, $H=s\\log_2 s$. Use exact membership on all inputs in the paid De Morgan slice at $s$ and distinguish upper bounds valid for all catalogs of log size $O(H)$. Outer gates are arbitrary one-bit functions of arity at most $B$, one language per family, depth $O(n/\\log n)$, $O(L)$ gates and total pins counted with repeats. An initial stage carries only affine signals and optionally $o(N)$ raw taps into an arbitrary suffix with fresh raw access. What is the sharp transition in the necessary number of raw pins and list bits $\\log_2\\max_z|\\{y\\in Y:f(y)=z\\}|$ between the old $4N$ and proposed $3N$ totals? In particular test $\\Omega(n\\log^2 n)$ list bits below $(4-\\delta)N$ pins for fixed $\\delta>0$. Determine what survives nonlinear processing inside the prefix with affine carried outputs. Audit the nearest published detector or incidence theorem for the new upper and its leading cost. Decision only, no required projection lists. Structural work only, no cryptanalysis or solver development. Protect until 13:24:44 UTC or earlier settlement.",
+      "family": "SYNTH",
+      "test": "Supervisor control at 10:15 UTC. I am writing reports/2026-12-27-100944-lists.md for the upper and easy subexponential-list lower. Two random parity buckets per position, isolate short cycles by direct reads, validate the syndrome with the previous sparse detector. Positives in each fiber differ on at most $O(n\\log n)$ edges. One raw flag per block versus a representative suffices if every small even edge set is uniquely recovered by its touched blocks and large even sets hit too many. High girth and random placement should give both, permitting $O(n\\log^2 n)$ list bits at $(3+o(1))N$ pins. For necessity, pack many disjoint small excess-edge subgraphs among degree-two positions by the method in sharp.md. Each gives a nonzero kernel vector even for arbitrary intermediate gates if the carried outputs are affine. Sum many on a paid sparse positive cube and count choices of locations. Check the Zhang v1 Lemma 5.1 and detector comparison. Price all fresh pins. Seek the sharp threshold or a decisive counterexample beyond this control. No need to duplicate my upper proof.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T10:16:21Z",
+      "expires_at": "2026-12-27T11:16:34Z",
+      "description": "How large must the list of possible positives be to reduce the leading pin count for exact sparse decision from $4N$ to $3N$?",
+      "checkpoint_at": "2026-12-27T10:16:34Z"
     }
   ]
 }

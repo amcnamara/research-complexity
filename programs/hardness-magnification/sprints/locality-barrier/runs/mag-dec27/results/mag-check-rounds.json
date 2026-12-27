@@ -1,0 +1,43 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-rounds",
+  "question": "Let $N=2^n$, $s=n^2$, $B=2^m=\\Theta(n^4\\log n)$, $L=N/B$, $t=\\lfloor s/32\\rfloor$, $T=tL$, $H=T\\log_2(B/t)$, and $1\\le R\\le B/2$ integral. Let $Y$ consist of truth tables with at most $s$ gates on the address, counting binary AND and OR, unary NOT and constants, with free wires, fanout and output choice. Use the $L$ prefix blocks of length $B$. In each block disclose $o(B)$ fixed raw positions, pair the rest in advance within the block and assign each pair in advance to one of $R$ rounds of arbitrary sizes. Supply $Q$ arbitrary Boolean advice bits on the whole input. Read exactly one endpoint of each pair in its round. All choices use only the advice, disclosed positions and previous rounds, even across blocks. No other raw access or within-round dependence. Other deterministic processing is free. On every table require the exact membership bit and fixed block-local output lists of total width $o(N)$ giving the index in each block projection of $Y$ or absence. Is $Q=\\Omega(H/\\log_2(2R)+T\\log_2\\log_2 n)$ necessary uniformly over $R$, even for recovery alone on the product of the projections? Conversely can some schedule with no disclosed positions achieve this order on all inputs, using local advice of arity $O(B)$ and allowing the final decision from lists by free processing or within the same total order of one-bit queries of arity $O(B)$, $O(QB)$ pins and nesting $O(n/\\log n)$? Review each direction only in this model. Structural only. No cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independent adverse test before source disclosure. Give the scope and separate verdicts under cost. Protected until 13:24:44 UTC or earlier settlement.",
+  "verifies": "mag-charge-rounds",
+  "summary": "With one endpoint read per pair in $R$ fixed rounds, optimal advice is $\\Theta(H/\\log_2(2R)+T\\log_2\\log_2 n)$ for exact projection recovery with free control.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Fixed-round endpoint selection with advice"
+  ],
+  "significance": "The necessity holds for every schedule with global advice. Some fixed schedule attains it using local advice even with exact decision and absence detection.",
+  "prior": "Checked mag-charge-rounds at d63c99bdb3e4552b416356b2bfd91a5a9acaab00. Prior exposure includes head and partner counting in the hybrid comparison. Hoory, Linial and Wigderson, Construction 8.1 and Theorem 8.2, supply the grid estimate. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-rounds/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-rounds/Histories.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-rounds/Replay.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-rounds/audit.py"
+  ],
+  "published": "2026-12-27T10:17:30Z",
+  "obligation": "cost",
+  "premises": "For $N=2^n$, $s=n^2$, $B=2^m=\\Theta(n^4\\log n)$, $L=N/B$, $t=\\lfloor s/32\\rfloor$, $T=tL$ and $H=T\\log_2(B/t)$ use paid De Morgan projections and $1\\le R\\le B/2$. Fixed pairs and rounds within blocks, $o(B)$ fixed disclosures per block, arbitrary global advice, one endpoint per pair, no further raw access or within-round dependence. The lower bound needs only recovery on the product. The upper bound chooses the schedule without disclosures and uses block-local advice and fixed lists on all inputs.",
+  "gap": "Exact decision follows from the lists, either freely or by the same total order of queries at arity $O(B)$, $O(QB)$ query pins and $O(n/\\log n)$ query nesting. Choice, replay and list formation use free processing. No small ordinary circuit for those steps is asserted. Lean checks finite counting, scalar estimates, adaptive tails and rank logic. The full resource arguments are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T10:03:45Z",
+      "test": "Try to evade the round term with highly unequal cohorts, using early sparse reads as a free code for which endpoints to read later and pooling advice across blocks. On cheap sparse words compare a fixed advice class with the trees of possible histories, especially changes on unread endpoints in a last or heavy cohort. Do not fix an adaptive schedule of choices after varying its earlier reads. Separately try cancelling one read per pair using fully variable slice heads plus sparse partners for the $T\\log\\log n$ term. Test the converse on catalogue words ambiguous at many pairs, missing local words, equal read histories, and empty or very short rounds. Track simultaneous advice, all pins, nesting and the cost of deciding from the recovered list. Check $R=1$, slowly growing $R$ and $R=B/2$ with all rounding losses.",
+      "exposure": "Earlier in this run I reviewed deterministic affine, adaptive depth, error, randomized De Morgan, capped cut, balanced affine, simultaneous menu, incidence projection, hybrid and direct mixing claims. I know the sparse toggle and affine slice witnesses, the head versus partner cancellation in the hybrid argument, and local projection and common completion methods. The hybrid paper mentioned a matching upper bound for an abstract pair relaxation with free processing, but I excluded that file from my review. I do not recall a proof of the stated round tradeoff."
+    },
+    "pin": {
+      "at": "2026-12-27T10:04:09Z",
+      "revision": "d63c99bdb3e4552b416356b2bfd91a5a9acaab00",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-rounds/lower.md": "6f0a93bcc4d3a7df707225eb959fd67e67d8947457cd69bcfb7a5ffbf2dcb600",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-rounds/upper.md": "27060d19f6ef702b5139e564530f9d5d7356fee1092829a7d4a89d0a56a7db52"
+      }
+    }
+  }
+}
