@@ -1,0 +1,41 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-check",
+  "question": "Let $F$ be an unsatisfiable CNF on $n$ bits with a resolution refutation DAG whose nodes are non-tautological clauses. Use only binary resolutions with both pivot signs absent from the resolvent. At node $u$ write $V_u$ for its variables and $i_u$ for its pivot if derived. Alice holds $a\\in A$ for any nonempty $A\\subseteq[m]^n$, Bob holds $b\\in(\\{0,1\\}^m)^n$, and $z_i=b_i[a_i]$. Put $p(S)=|\\pi_S A|$. A rooted binary rectangle DAG finding an input clause falsified by $z$ needs at most $\\sum_{u\\ \\mathrm{axiom}}p(V_u)+\\sum_{u\\ \\mathrm{derived}}(2p(V_u\\cup\\{i_u\\})-p(V_u))$ nodes including sinks. The root covers all pairs, each internal rectangle is covered by its two children, and the output must be valid on the entire sink rectangle. Reuse is free.",
+  "family": "CHECK",
+  "test": "Independent verdict for the exact statement alone. Freeze exposure and test before disclosure.",
+  "verifies": "lift-trace",
+  "summary": "The projection bound holds for arbitrary address sets. Each pivot fiber of size $k$ costs $2k-1$ nodes, even when several parents reuse a premise.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "rectangle DAGs"
+  ],
+  "significance": "Validates the cost of reusing a premise after dropping addresses. Lean covers the local step, with an independent 2048-pair replay and a hand proof of the global count.",
+  "prior": "Garg, Göös, Kamath and Sokolov (Theory of Computing, 2020), §§2–3 and Theorem 3.1 give the model and full-product comparison. Priority of the restricted projection count remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check/review.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check/diamond.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check/Reuse.lean"
+  ],
+  "published": "2026-12-27T03:51:45Z",
+  "obligation": "trace",
+  "premises": "For any nonempty $A\\subseteq[m]^n$, full Bob tables and a supplied binary resolution refutation with non-tautological clauses and pivot absent from each resolvent, count distinct rectangle nodes including sinks. Children may extend outside their parent. A fixed false clause must work on every pair at a sink.",
+  "gap": "No gap in the pinned upper bound. The count concerns one simulation. Optimality under arbitrary DAG redesign and later TRACE claims are outside this review.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T03:26:04Z",
+      "test": "A shared clause may need distinct rectangles for different histories, or a singleton pivot fiber may need an extra dispatch node. Resolve $x$ from $x\\vee t,x\\vee\\neg t$, reuse $x$ against $\\neg x\\vee y,\\neg x\\vee\\neg y$ to derive both units on $y$, then resolve. Take $(x,y,t)$ address rows $(1,1,1),(1,2,3),(1,3,1),(2,2,2)$. Independently construct and exhaustively check binary covers, merged entries, sink soundness on full products and exact node charge with uneven fibers. Generalize by testing whether projection to each premise loses any required Bob constraint after a pivot split and whether every fiber of size $k$ fits $2k-1$ nodes.",
+      "exposure": "No previous exposure to this proof, parent, or verdict. I have seen the statement, project instructions, GOAL and scoped workflow only. Familiar with resolution search and rectangle covers."
+    },
+    "pin": {
+      "at": "2026-12-27T03:41:41Z",
+      "revision": "e6cdacf44cc920e48bc3516375ea41f61ba6613d",
+      "files": {
+        "programs/complexity-transfer/BASELINE.md": "a13abc2b8072f074651dc9811ca59ced6a68d5dc46639b0304a52f42b80341b5"
+      }
+    }
+  }
+}
