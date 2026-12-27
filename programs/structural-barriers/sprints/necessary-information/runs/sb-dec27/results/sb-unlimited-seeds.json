@@ -1,0 +1,44 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-unlimited-seeds",
+  "question": "Use --obligation redesign. For integers $t\\ge2$, $n=2^{4t}$, $h=2^n$, $s=2^{n-t}-1$, compute $[x=i]V_i$ on every pair of $n$-bit addresses and every binary table of length $h$. A public seed fixes an acyclic binary branching program, one input wire per nonterminal gate, no extra state. All address wires read exactly once per path and at least $h-s$ table wires read with no repeats. Arbitrary order, no run or layer bound. Count total gates including terminals in the worst seed. Descriptions free. With independent public coins of unrestricted support after the input is fixed, can pointwise error at most $1/n^2$ be achieved at size $o(ht)$ or must order $ht$ return? Protect through 21:34 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REDESIGN",
+  "test": "At 9eab9d53cd3c8b62ac3d73db466125e209b26d73 small support or zero false positives costs exact order but one exceptional line per differing pair gives error $1/n$. An atom argument no longer suffices. Test whether any two differing positions must collide too often, first in the one-parity scan with arbitrary position sets, then consider different schedules and whether a near-diagonal mixed-prefix test survives. A bound on a selected scan alone must remain scoped. Compare the equality and program sources in the parent. Use project math conventions.",
+  "verifies": null,
+  "summary": "Pointwise error $1/n^2$ restores $\\Theta(ht)$ gates for arbitrary public seed support and adaptive order, versus $\\Theta(h)$ at error $1/n$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-rare-errors",
+    "uses=sb-dec27/sb-missing-wires",
+    "uses=sb-dec27/sb-layer-slack"
+  ],
+  "subjects": [
+    "adaptive read-once branching programs",
+    "error reduction",
+    "partial coverage",
+    "public coins"
+  ],
+  "significance": "Squaring the error can cost a factor $\\Theta(t)$ despite arbitrary rescheduling. On one table and seed, crossing nearby prefixes gives a packing bound conditional on each earlier history. Share ancestors to cover dense transitions and charge for selecting the future pivot bin. Review both the change of ancestor and the separation of conditioning from pivot choice.",
+  "prior": "The parent gives linear size at error $1/n$ and needs extra restrictions for its converse. Jacobs et al. FSTTCS 2025 Theorem 35 counts bits communicated between separate holders. Wegener 6.1.1 permits omissions. Bollig TR07-110 Theorem 1 uses one address. Bollig and Wegener TR99-048 Theorem 2 fixes order. Sauerhoff Definition 2 places random choices in one graph. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unlimited-seeds/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unlimited-seeds/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unlimited-seeds/local.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unlimited-seeds/checks.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unlimited-seeds/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unlimited-seeds/Packing.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unlimited-seeds/Cover.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unlimited-seeds/Tails.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unlimited-seeds/Transitions.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unlimited-seeds/Prediction.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unlimited-seeds/Prices.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unlimited-seeds/Delays.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unlimited-seeds/Total.lean"
+  ],
+  "published": "2026-12-27T19:11:14Z",
+  "obligation": "redesign",
+  "premises": "For integer $t\\ge2$, $n=2^{4t}$, $h=2^n$ and $s=2^{n-t}-1$, return $[x=i]V_i$ on every pair of addresses and binary table. Each independent public seed specifies an acyclic program with one wire per nonterminal gate and no extra state. Every path tests each address wire once and at least $h-s$ table wires without repeats. Arbitrary order, no layer or run restriction, descriptions free. Charge total gates including terminals in the worst seed. Require error at most $1/n^2$ on every fixed input with unrestricted support.",
+  "gap": "Candidate pending independent review and priority assessment. Lean checks the splice and packing, masked prediction counts, greedy cover, conditional tail, delay loss and endpoint pricing under finite hypotheses. Selecting the common seed and table, mapping graph histories to those hypotheses, constructing comparison witnesses and aggregating all losses are hand arguments. The interval between errors $1/n^2$ and $1/n$ remains open. No unrestricted class implication."
+}
