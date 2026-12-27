@@ -1,0 +1,53 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-check-address",
+  "question": "Fix a deterministic local machine with $Q$ states including terminal states and a fixed finite work alphabet. It has one work tape on the integer line, one work head and a separate one-way pausable binary input with persistent end marker. Each step sees only the current state and scanned symbols, writes only the scanned work cell, moves its head by at most one, and consumes zero or one input bit. Advancing on the marker consumes nothing. No clock, coordinate or reset is available. For each $d\\ge1$ let $A$ have $2^d$ independent uniform $d$-bit rows. A preparation $p$ specifies an arbitrary possibly infinite initial tape, initial state and head position as a function of $A,d$, common to every query before reading any input. It is exact if for every $d$-bit pair $i,z$ presented in that order the machine halts with one answer equal to $[z=A[i]]$. Let $E_p(i,z)$ count distinct work cells whose symbol changes at least once through the answer, including restored cells, with no time bound. Put $c=6Q+2$, $e=\\lfloor2^{d/(2c)}\\rfloor$, $r=\\lceil2^{3d/4}\\rceil$. Is it true for every such fixed machine and all sufficiently large $d$ that with probability at least $1-2^{-dr/2}$ over $A$, every exact $p$ satisfies $\\Pr_{i\\ \\mathrm{uniform}}[E_p(i,A[i])\\le e]\\lt 2^{-d/4}$?",
+  "family": "CHECK",
+  "test": "Review only the stated claim. Freeze prior exposure and an independent adverse test before receiving sources. Three hours from claim or decisive evidence within this run. Structural only, no cryptanalysis or solver development.",
+  "verifies": "tape-update-address",
+  "summary": "For a typical array, every exact deterministic preparation must change $2^{\\Omega(d)}$ distinct cells on all but a $2^{-d/4}$ fraction of positive queries.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "one-tape updates"
+  ],
+  "significance": "Even an unlimited initial tape and unlimited travel cannot generally replace changing many distinct sites. The proof uses exactness on negative queries while charging only positives.",
+  "prior": "Ďuriš et al. (MFCS 2020, Theorem 4) count active points on one-way advice. Carton and Dartois (2021 preprint, Definition 4 and Lemma 5) describe interval behaviors. Here the tape permits two-way travel, sparse changes and unlimited returns. The review counts only selected acceptances by signed ranks across spatial cuts. Priority remains open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-address/review.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-address/proof.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-address/Cuts.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-address/audit.py"
+  ],
+  "published": "2026-12-27T10:26:53Z",
+  "obligation": "update",
+  "premises": "Fixed deterministic local machine with $Q$ states including terminal states, a fixed finite work alphabet, one two-way work head and a separate pausable one-way binary input with permanent marker. No clock, coordinates or reset. One arbitrary initial state, head and possibly infinite tape shared across all queries to $2^d$ independent uniform $d$-bit rows. Halt and decide equality exactly on every pair of address and proposed row. Count distinct sites changed through the answer, even if restored, with unlimited time. For $c=6Q+2$, $e=\\lfloor2^{d/(2c)}\\rfloor$, $r=\\lceil2^{3d/4}\\rceil$ and all large $d$, outside array probability at most $2^{-dr/2}$, every exact preparation has strictly fewer than $2^{3d/4}$ positives of cost at most $e$. For $r$ distinct inexpensive positives, a common description of the selected histories fixes $r$ rows by exactness.",
+  "gap": "Single deterministic query, with one preparation for every continuation. No sum across separate runs, forced overwrite of particular data, or transfer to other decision problems. Reuse needs a proof that short descriptions of accepted continuations fix many bits of the preparation. Lean checks abstract walk coverage and the separate signed rank bound. The model translations, history replay and probability bound are by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T10:12:47Z",
+      "test": "Try to encode a full binary decision tree in a read-only bi-infinite preparation by arbitrarily long jumps on a held bit, and by repeatedly changing and restoring the same few cells to branch into new clean regions. Try to bound the union of all possible stopping, consumption and first-edit sites via fixed-state walks on untouched intervals, charging entries by the last special site and allowing infinite excursions. Check if this gives a polynomial-size description of the capped accepted language independent of absolute coordinates or elapsed time. A union bound must recover the random rows from positive accepts alone using exactness on negatives, allow a data-dependent set of cheap addresses and pay for every description, including syntax, tails, rounding of the strict threshold and the exponent involving Q. Look for a small transition system violating any proposed reach bound.",
+      "exposure": "In this run I previously checked alternating blocks, suffix movement, five-port order, a polynomial-source deadline, the late shifted inner product, the affine-line suffix, the late one-bit shuffle and erased adaptive replies. I know some sprint and supervisor records, earlier index results, one-tape crossing and projection arguments, and issues with free preparation. I do not recall reading the proof or verdict for this precise positive-query edit bound. For this assignment only the permitted startup files and addressed show and claim preceded this freeze."
+    },
+    "pin": {
+      "at": "2026-12-27T10:13:05Z",
+      "revision": "29149a4b945ab7e52f966b12ce6f75df042bd7f0",
+      "files": {
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/Address.lean": "13bffe396879eee44f0accc35e4c16b7a638c0d6cf81e1460ccd810f06dcb6f5",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/address.md": "8858722711b4e2cc0d930ce034ccb05cc2f2e5ccc7cbf4b524cdf5b8fcd3d041",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/advice.md": "4b766b479a1be718b990d5c517540f22bc4600ed235f9b1ad619c42320e1caec",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/checks.md": "556b2c7f58b3779f312284aee028471dfc46be4b076507259f98c5ca49517a15",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/comparison.md": "fcd7df4dbcb0118cf50ba4dd8899ece537654fcf9e6f2283a809580a8b8c91a7",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/counts.py": "ec2ca79b25e35a30fc90332036bac60f63f1bf7726982ff05ed03a603df5e1a6",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/replay.py": "36a4c4587d70d30595ce94d357f00e9d85068001e8191b0ee820c33716f334d0",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/shrink.py": "aeead99f9db69aca6231d29f16075f01ac0359e48ca257f3773eb5b76045d313",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/transfer.md": "047706f3623026030a5b32a6e40bea40e00b3b39f7d674a1d370cb73b1a23c65",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/tree.md": "67f856dfc6904df5d72115913af2aff17e4d5af089819ae3f3972661fb5612b9",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/tree.py": "41f1e85ebed4e351425f8fe58972c01cff7bb33d74df5a451ede120c4143e18c",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/results/tape-update-address.json": "446a91e3b9ca579daa1c83bad684619db63a03615eecbe09b8fc53783a33c38d"
+      }
+    }
+  }
+}
