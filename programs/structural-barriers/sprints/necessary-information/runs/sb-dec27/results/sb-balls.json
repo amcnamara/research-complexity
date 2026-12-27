@@ -1,0 +1,33 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-balls",
+  "question": "Use --obligation reuse. In sb-incidence at 6ca9000e077b4f0976e5b2f054eb5b7bcfc62ae1 use $h=2^d$ rows indexed by the binary cube. Take all singletons and all radius $r=r(d)$ Hamming balls, $1\\le r\\le d$. A supplier encodes arbitrary $x\\in[h]^h$ in $h$ private bits before the request. Observer sees these bits, the request and one arbitrary binary table. Reader sees requested rows and their entries in $x$ and after the report may choose any requested row to learn its table bit. Fixed lengths, exact deterministic answers, free computation. Is $Q=h/2+o(h)$ equivalent to $r=o(\\sqrt d)$? Quantify the gap at $r=\\lceil\\sqrt d\\rceil$, and compare the optimal report when requests are only singletons and all pairs contained in some ball. Decide whether cheap pairs predict cheap simultaneous requests. Protect to 17:34 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Supervisor prediction for verification. For the upper bound try labels centered at cube points with radius just below half the dimension by a slowly growing multiple of $\\sqrt d$. For the converse sum batch unions over centers, charging the whole $r$-neighborhood of the surviving support of each label. Test a vertex isoperimetric bound even after row deletion. Compare random coordinate projections for pairs. Seek an explicit constant excess at the critical radius and check small finite instances. Separate dependence on the candidate equivalence from independently checked steps. Stop on proof, counterexample, prior resolution or quantified gap.",
+  "verifies": null,
+  "summary": "On $h=2^d$ cube rows with $h$ private supplier bits, singletons and one binary table, exact $Q=h/2+o(h)$ holds for balls iff $r=o(\\sqrt d)$ and for their pairs iff $r=o(d)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-incidence",
+    "uses=sb-dec27/sb-partitions"
+  ],
+  "subjects": [
+    "communication complexity",
+    "vertex isoperimetry",
+    "Hamming cube"
+  ],
+  "significance": "At the critical radius, the report for whole balls exceeds the optimum for all their pairs by at least $(1/2-(\\ln 2)/3-o(1))h$ bits even with more reader side information. The converse directly bounds every protocol. The upper codes use a single public decoder. At $d=4096$ and $r=64$ rational bounds give a gap above $0.11h$.",
+  "prior": "Christofides, Ellis and Keevash 2013, Theorem 3 supplies the one-step cube inequality. Radhakrishnan 1997, pp. 161–164 gives the permanent argument. Panigrahy, Talwar and Wieder v1, Definition 1.1 and Theorem 1.4 use expansion for unique-neighbor queries and charge cell probes. This proof counts all centers exposed to each table index in a common supplier cell.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-balls/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-balls/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-balls/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-balls/Balls.lean"
+  ],
+  "published": "2026-12-27T13:48:23Z",
+  "obligation": "reuse",
+  "premises": "Binary cube rows $h=2^d$, $1\\le r\\le d$, all singletons and either all closed radius $r$ balls or all pairs occurring in those balls. Supplier encodes an arbitrary word in $[h]^h$ in $h$ private bits before the request. Observer sees these bits, the request and one arbitrary binary table. The reader sees the addressed entries and chooses a row after the report. Deterministic exact fixed lengths, public codes, free local work. Each optimum may redesign the supplier map and decoder.",
+  "gap": "At $r=\\lceil\\sqrt d\\rceil$ the ball cost fraction lies between $1-(\\ln 2)/3-o(1)$ and $1-\\Phi(-2)+o(1)$ for standard normal distribution function $\\Phi$. The exact critical constant is open. Lean checks the finite conversions from the permutation and expansion estimates or the pair path inequality. The protocol reduction, those inputs and the upper codes are hand arguments. Independent review and priority remain open."
+}
