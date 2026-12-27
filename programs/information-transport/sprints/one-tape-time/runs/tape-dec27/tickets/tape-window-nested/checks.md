@@ -8,6 +8,7 @@ python3 -B "$ticket/travel.py"
 cd lean
 export LEAN_PATH="$(printf '%s:' "$MATHLIB_PACKAGES"/*/.lake/build/lib/lean)"
 lean -j 2 -t 0 -DwarningAsError=true "$ticket/Nested.lean"
+lean -j 2 -t 0 -DwarningAsError=true "$ticket/Cover.lean"
 ```
 
 ## Formal coverage
@@ -19,6 +20,8 @@ lean -j 2 -t 0 -DwarningAsError=true "$ticket/Nested.lean"
 * `packed` takes a common block index $`\lfloor x/H\rfloor=\lfloor y/H\rfloor`$ and $`R\le H`$ or $`H\mid R`$. It proves the one-sided strict displacement bound by $`\min(R,H)`$ after reduction modulo $R$. Exchange the arguments for the other direction. Here $`H=D^i`$.
 
 `#print axioms` reports `propext`, `Classical.choice` and `Quot.sound` for `separate` and `packed`, and only `propext` for `charged`. Relating the recurrence and common block to the head trajectory, binary compilation, the assembly proof and the asymptotics remain on paper.
+[Cover.lean](Cover.lean) checks a step of the [restricted lower bound](limits.md) under the same pins. `WindowBoxes.cover` produces one target and a pool of other actual columns agreeing with it box by box whenever the number of columns exceeds the number of boxes times the restriction alphabet size. Its `#print axioms` report gives `propext`, `Classical.choice` and `Quot.sound`. Encode the selected digit values with padding to an alphabet of size $`P^t`$. The argument that this suffices for agreement, the choice of boxes and the cost deduction are by hand. The [larger-preparation comparison](tree.md) is also by hand.
+
 ## Local counter and trajectory checks
 
 [travel.py](travel.py) runs a single-head constant-alphabet transducer over logical cells. It imports the [shift and scan transitions](../tape-window-switch/motion.py) from `b662246dc2d4147d957cd72e06741aca34567fe9`. The continuation after a shift is changed to test the next reserved iteration, and after the slot loop to finish that trial. The first timing check detected the old automatic return after each slot loop. The nested version returns only after its last trial.
