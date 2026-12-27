@@ -1,0 +1,39 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-signs",
+  "question": "For the full two-address product and the singleton directed separator, can one fixed list of triple scopes on $N$ variables with four occurrences each have two signings that are both deletion-minimal contradictions, differ in only constantly many literal signs, have the identical positive image, and yield minimum binary monotone promise separator costs $O(N)$ versus $2^{\\Omega(N)}$? Give the induced cost for the common upward closure and the separation from the cheapest extension. Check whether two sign changes suffice or give a sharp limitation at small distance. Charge all physical nodes, legal outputs and actual port length. Structural work only.",
+  "family": "GAME",
+  "test": "Supervisor suggestion. Use a hard source from lift-projections/source.md with a disjoint constant-size binary block, keeping that block satisfiable on one signing and contradictory on the other. Pass both through the same simultaneous construction in lift-projections/transfer.md. Check that the scopes, order, supports and all helper clauses really align and how often one sign is used. A single literal change in a deletion-minimal contradiction makes it satisfiable. Check whether a pair of guarded sign changes can achieve the gap. The unrestricted promise images share all positives, so one fixed upward closure must also reject the hard negatives. Protect for three hours unless settled or invalidated earlier.",
+  "verifies": null,
+  "summary": "Under the Walsh bound, two sign flips on identical indispensable triple scopes change monotone cost from $\\Theta(N)$ to $2^{\\Theta(N)}$ at the same positive image.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-projections",
+    "uses=total-dec25/ge-surplus-minimal",
+    "uses=lift-dec27/lift-game",
+    "uses=lift-dec27/lift-synth"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "rectangle DAGs",
+    "minimal unsatisfiability"
+  ],
+  "significance": "The same positive map, all indispensable clauses and the same minimum terminal count allow an exponential gap. The common upward closure costs $2^{\\Theta(N)}$ against a cheapest monotone extension of size $\\Theta(N)$. One sign cannot work. Eight lost bits are sharp for replacements confined to the two edited blocks on the hard subset.",
+  "prior": "Pitassi and Robere, Definition 2.11, and Cavalar et al., CCC 2026, Definition 2.3, give the port model. SYNTH qualifies sampling. McGuire supplies the external Walsh bound. The signed filling and binary source come from ge-surplus-minimal and lift-projections. The supervisor proposed the block and chain heads. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signs/separator.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signs/pair.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signs/columns.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signs/evidence.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signs/Signs.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signs/Ports.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signs/align.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signs/masks.py"
+  ],
+  "published": "2026-12-27T06:47:28Z",
+  "obligation": "circuit",
+  "premises": "For every sufficiently large $N$ divisible by three, one ordered list of $4N/3$ triples uses every variable four times. Two deletion-minimal signings swap two signs of one variable. Full binary Index, exact directed labels, $L=32N/3$ ports, free shared fan-out, binary monotone gates. Directed DAG cost including terminals equals $g+L$ for minimum gate count $g$. The source uses the external fixed-alphabet Walsh rectangle bound at 1c9f5388.",
+  "gap": "The external Lean release was inspected without a local rebuild. Local Lean checks cover the edit obstruction, padding invariants, port logic and address changes. Construction, graph assembly and counts remain hand proofs. The conclusion concerns exact monotone separation on this family. One NOT permits a common constant-size promise separator."
+}
