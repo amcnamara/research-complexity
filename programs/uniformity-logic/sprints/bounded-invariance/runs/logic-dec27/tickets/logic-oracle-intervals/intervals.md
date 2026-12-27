@@ -7,6 +7,8 @@
 
 The lower bound has many words per occupied length but just **one accepting path per accepted input**. All words have fixed width including leading zeros. No advice or random bits enter the statement. This is a candidate proof of relative language claims for the [oracle obligation](https://github.com/amcnamara/research-complexity/blob/49fcb59de98c6e56c8f17d8915f002ef51d44475/programs/uniformity-logic/OBLIGATIONS.md). They add no predicate to graph syntax.
 
+The [upper bound](upper.md) gives the matching order of the inner exponent at every oracle with the unary collapse. It also gives the singleton and space controls.
+
 ## One charged interface
 
 Use linear exponents $`2^{O(n+1)}`$ at input length $n$ for $`\mathrm E`$ and $`\mathrm{NE}`$, deterministic and nondeterministic respectively. The [earlier convention](https://github.com/amcnamara/research-complexity/blob/eaa4402520b36eeb742822d662dc4bb589f2e7fb/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/oracle.md#a-common-encoding) applies throughout. All machines see the same membership bit for each string. A fresh query tape is empty. Each symbol costs at least one step to write. Submission and reply cost a step and clear the tape. No input or old query supplies a query for free. Charge all setup, simulation, copying, input generation for subcalls and output writing. Absence is distinct from any word. With a clock of $p$ steps there are at most $p$ probes, each of length at most $p$, even if later probes depend arbitrarily on replies.
@@ -96,3 +98,13 @@ Thus no such program is correct in time $`2^{2^{o(\sqrt h)}}`$. This includes $`
 ## Output and final-interval decision
 
 From first-word output one reads the last bit, using zero on absence and at length zero. Conversely, to refute a fast decider for this same $L$, run it first on $`1^h`$ as a **binary word**. A negative reply means absence. Otherwise binary search the $`2^h`$ words for the least yes using $h$ further calls, writing all $h$ bits each time even for value zero. At $h=0$ the first test suffices. In the other direction the first word or absence suffices for membership by comparison. Setup, calls, arithmetic, reading and producing the outputs take polynomial overhead in $h+1$ and the running time. Both time classes in the statement absorb this overhead. This is the [final-interval test](https://github.com/amcnamara/research-complexity/blob/eaa4402520b36eeb742822d662dc4bb589f2e7fb/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/classes.md#one-sentence-suffices) on the language side, with a common oracle only there.
+
+## Existence and parity on the same unary input
+
+On $`1^h`$ guess the word $x$ and run the raw verifier above. This unary nondeterministic linear-exponent machine has exactly
+
+```math
+ c(h)=\lvert L\cap\{0,1\}^h\rvert\le 2^h
+```
+
+accepting paths, by the one positive address per accepted word. At every nonempty slice the value of the first word is $`2^h-c(h)`$. As length zero is empty here, the last-bit test with its default agrees with $`c(h)\bmod 2`$ everywhere. Existence of an accepting path is in $`\mathrm E^A`$. Parity of the accepting paths of this **same** machine escapes even the larger deterministic time bound above. This deduction uses the final-interval property for the formula and per-word unambiguity for the path count. A single bit of length-dependent advice could supply that unary answer, so the no-advice hypothesis matters.
