@@ -1,0 +1,40 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-reuse-bit",
+  "question": "For reuse, test the minimum late information needed for a deterministic physical charge. For every even $m\\ge 2$ use $1^m0\\,x\\,y\\,b$ with $m$-bit strings $x,y$ and a single bit $b$. Let $\\pi_0(i)=i$ and $\\pi_1(i)=2(i\\bmod(m/2))+\\lfloor 2i/m\\rfloor$ on zero-based indices. Decide $\\bigoplus_{i=0}^{m-1} x_i y_{\\pi_b(i)}$ exactly, rejecting malformed inputs. Use a fixed deterministic local finite control, one blank two-way work tape, pausable one-way input with permanent marker, no reset, position query or external clock and one final answer. Test whether for $m=2^d$ on almost all uniform data pairs the larger of the two movement costs after the header through halt is $\\Omega_M(m^2/\\log^2 m)$, or isolate a counterexample or a weaker superlinear separation. Compare announcing $b$ just before $x$ and guessing and checking just one bit from blank, with total time charged for the controls. This asks what forces agreement across just two completions where the many-shift count is linear and the paid-guess product method cannot suffice. Separate the control language from any claim on circuit tables. Three hours from claim or decisive evidence within the scheduled window. Structural work only, no cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Supervisor proposal. On powers of two the shuffle rotates address bits. In addition to the two matchings, charge the consecutive pairs in the first word that differ in their low index bit. A label change on those pairs should require a real crossing or marking step, even on paused input. Route a uniform index to an independent one by rotating and replacing one bit at a time. Test the congestion against small labels, then signed rectangles on one matching. The two matchings alone form cycles. Test arbitrary encoded reuse and delayed output. Compare tape-check-late and tape-reuse-late, including early halt, and report what one checked guess evades.",
+  "verifies": null,
+  "summary": "With one late bit choosing identity or shuffle, exact deterministic inner product forces $\\Omega(m^2/(\\log m\\,\\log\\log m))$ moves on one completion for almost every data pair.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-reuse-late",
+    "uses=tape-dec27/tape-check-late",
+    "uses=tape-dec27/tape-reuse-order"
+  ],
+  "subjects": [
+    "deterministic one-tape movement",
+    "late selector",
+    "inner product"
+  ],
+  "significance": "One announced bit or a single paid guess checked at the end suffices in linear total time. Linear time with independent coins achieves success $3/4$ on every well-formed word. Any fixed advantage above that on average forces the movement scale with positive probability.",
+  "prior": "Maass Theorems 2.1 and 4.1 separate deterministic and nondeterministic one-tape time. Krause, Savický and Wegener use shifted inner product for fixed OBDD orders. REUSE late and CHECK late supply crossing and sign arguments. One binary selector here needs the adjacent-pair charge and a selective tile snapshot. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-bit/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-bit/bit.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-bit/controls.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-bit/layout.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-bit/progress.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-bit/error.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-bit/Route.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-bit/check.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-bit/layout.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-bit/replay.py"
+  ],
+  "published": "2026-12-27T09:35:10Z",
+  "obligation": "reuse",
+  "premises": "For every sufficiently large even $m$, two uniform independent $m$-bit words precede the selector. One exact deterministic machine, pausable one-way input, one local work head, single delayed answer. Both completions share the history past the data. Count the larger movement from the header through halt on that pair. Exceptional fraction $2^{-\\Omega(m/\\log m)}$.",
+  "gap": "An $O(m^2/\\log m)$ total-time layout matches the lower bound for data-independent movement and advance schedules. A $\\log\\log m$ factor remains for unrestricted adaptive progress. Lean proves the routing inequality. The machine and counting arguments await independent review. No mixed-class bound for circuit tables follows."
+}

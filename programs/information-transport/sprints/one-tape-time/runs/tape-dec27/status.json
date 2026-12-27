@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T11:45:44Z",
   "review": "2026-12-27T13:45:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T09:33:27Z",
-  "catalog_revision": 40,
+  "as_of": "2026-12-27T09:35:10Z",
+  "catalog_revision": 41,
   "tickets": [
     {
       "id": "tape-reuse",
@@ -425,8 +425,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T09:02:17Z",
       "expires_at": null,
-      "description": "Do the prescribed affine permutations always give small circuit tables, and what movement is necessary for exact decision after common preparation?",
-      "checkpoint_at": "2026-12-27T09:28:17Z"
+      "description": "Do the prescribed affine permutations always give small circuit tables, and what movement is necessary for exact decision after common preparation?"
     },
     {
       "id": "tape-reuse-bit",
@@ -434,10 +433,10 @@
       "family": "REUSE",
       "test": "Supervisor proposal. On powers of two the shuffle rotates address bits. In addition to the two matchings, charge the consecutive pairs in the first word that differ in their low index bit. A label change on those pairs should require a real crossing or marking step, even on paused input. Route a uniform index to an independent one by rotating and replacing one bit at a time. Test the congestion against small labels, then signed rectangles on one matching. The two matchings alone form cycles. Test arbitrary encoded reuse and delayed output. Compare tape-check-late and tape-reuse-late, including early halt, and report what one checked guess evades.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T09:09:39Z",
-      "expires_at": "2026-12-27T10:31:03Z",
+      "expires_at": null,
       "description": "Can one final bit selecting between identity and the perfect shuffle force superlinear travel even when either announced choice allows a linear scan?",
       "checkpoint_at": "2026-12-27T09:31:03Z"
     },
@@ -463,9 +462,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T09:20:11Z",
-      "expires_at": "2026-12-27T10:29:43Z",
+      "expires_at": "2026-12-27T10:33:50Z",
       "description": "Can adaptive calls drawn from many unrelated high-rank affine projections retain a fixed power saving on one work tape?",
-      "checkpoint_at": "2026-12-27T09:29:43Z"
+      "checkpoint_at": "2026-12-27T09:33:50Z"
     },
     {
       "id": "tape-window-switch",
@@ -476,9 +475,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T09:20:57Z",
-      "expires_at": "2026-12-27T10:30:30Z",
+      "expires_at": "2026-12-27T10:33:32Z",
       "description": "How many distinct interleaved references can a fixed local machine protect at polynomial cost in a positive-history splicing argument?",
-      "checkpoint_at": "2026-12-27T09:30:30Z"
+      "checkpoint_at": "2026-12-27T09:33:32Z"
     },
     {
       "id": "tape-online-replies",
@@ -489,9 +488,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T09:26:23Z",
-      "expires_at": "2026-12-27T10:30:34Z",
+      "expires_at": "2026-12-27T10:35:00Z",
       "description": "Can repeated erased queries with low vector factorization cost avoid the movement charge for one masked parity?",
-      "checkpoint_at": "2026-12-27T09:30:34Z"
+      "checkpoint_at": "2026-12-27T09:35:00Z"
     },
     {
       "id": "tape-update-choice",
@@ -502,9 +501,22 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T09:28:38Z",
-      "expires_at": "2026-12-27T10:31:42Z",
+      "expires_at": "2026-12-27T10:33:39Z",
       "description": "Can local random choices substitute for changes to a prepared tape when one address is disclosed and only one final bit is required?",
-      "checkpoint_at": "2026-12-27T09:31:42Z"
+      "checkpoint_at": "2026-12-27T09:33:39Z"
+    },
+    {
+      "id": "tape-check-bit",
+      "question": "For even $m\\ge 2$ and $x,y\\in\\{0,1\\}^m$, let $\\pi_0(i)=i$, $\\pi_1(i)=2(i\\bmod (m/2))+\\lfloor 2i/m\\rfloor$ for $0\\le i\\lt m$. On $1^m0\\,x\\,y\\,b$ with one last bit $b$, accept iff $\\bigoplus_{i=0}^{m-1}x_i y_{\\pi_b(i)}=1$. Reject malformed words. Use one fixed deterministic finite control, fixed finite work alphabet, one initially blank two-way work tape and a separate pausable one-way input with permanent marker. Each step reads the two scanned symbols, may write the scanned work cell, and moves each head by at most one, with no reset, clock, position query or supplied length. Give one verdict at halt. Let $M_b$ count unit work-head moves after the header delimiter advance through halt, including moves during stalls and marker work. Allow even an arbitrary common configuration depending only on $m$ at that cut before seeing data, requiring correctness on every continuation for that header. Write $d=\\lceil\\log_2 m\\rceil$, $L=\\lceil\\log_2(2d)\\rceil$. For every such machine do there exist $a,c\\gt0$ so that for all sufficiently large even $m$ independent uniform $x,y$ satisfy $\\Pr[\\max(M_0,M_1)\\lt a m^2/(d L)]\\le 2^{-c m/d}$? Separately is linear total time from blank on all inputs possible (i) deterministically if the selector is moved to immediately after the delimiter and (ii) on every branch with one binary guessed choice, sound acceptance and completeness on the original format?",
+      "family": "CHECK",
+      "test": "Independent review of the exact statements only. Freeze prior exposure and an independent adverse test before receiving sources. Protect three hours from claim or decisive evidence within the existing run. Structural only.",
+      "verifies": "tape-reuse-bit",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T09:35:03Z",
+      "expires_at": "2026-12-27T10:35:03Z",
+      "description": "What is the movement cost of exact inner product when a single last bit selects between two orders?",
+      "checkpoint_at": null
     }
   ]
 }
