@@ -14,8 +14,8 @@
   "cutoff": "2026-12-27T20:48:42Z",
   "review": "2026-12-27T22:48:42Z",
   "status": "accepting",
-  "as_of": "2026-12-27T16:53:02Z",
-  "catalog_revision": 18,
+  "as_of": "2026-12-27T16:54:55Z",
+  "catalog_revision": 19,
   "tickets": [
     {
       "id": "tape2-prefix",
@@ -208,9 +208,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:36:43Z",
-      "expires_at": "2026-12-27T17:49:49Z",
+      "expires_at": "2026-12-27T17:54:43Z",
       "description": "Can repetition of the field data force more early work than the bound from one occurrence per block?",
-      "checkpoint_at": "2026-12-27T16:49:49Z"
+      "checkpoint_at": "2026-12-27T16:54:43Z"
     },
     {
       "id": "tape2-scale-typical",
@@ -221,9 +221,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:36:58Z",
-      "expires_at": "2026-12-27T17:52:07Z",
+      "expires_at": "2026-12-27T17:53:58Z",
       "description": "Can a large set of legal completions survive on typical seeds when the core is built one point at a time?",
-      "checkpoint_at": "2026-12-27T16:52:07Z"
+      "checkpoint_at": "2026-12-27T16:53:58Z"
     },
     {
       "id": "tape2-layout-pins",
@@ -237,6 +237,19 @@
       "expires_at": "2026-12-27T17:52:57Z",
       "description": "How much ordinary tape work is needed to recognize a sound certificate for the wrong final bit?",
       "checkpoint_at": "2026-12-27T16:52:57Z"
+    },
+    {
+      "id": "tape2-check-shared",
+      "question": "Use binary logs and increasing binary addresses. For fixed rational $0\\lt\\mu\\lt1/8$, let $N=2^n$, $B=N/2$, $F=0^B$, $S=\\lfloor N^\\mu\\rfloor$, $L=\\lceil\\log_2 S\\rceil$, $Z=SL$, $Q=2^{\\lfloor(\\log_2 Z)/2\\rfloor-8}$. YES means the whole table has a circuit of at most $S$ binary AND, binary OR and unary NOT gates with free inputs, sharing and output, either free or unit-cost constants. On the suffix of length $B$ take the low $\\log_2 Q$ bits of the address as $x$ in the field of size $Q$ in a fixed polynomial basis. The remaining suffix address bits specify the coefficients of $p$ in successive field words with fixed zero padding. Put $y_{p,x}=U_{x,p(x)}$ for $Q^2$ independent uniform bits $U$.\n\nIn a fixed enumeration of finite deterministic machine descriptions consider machines with fixed finite control and alphabet, one initially blank two-way work tape, one local head, a separate pausable forward read-only input with permanent marker, one verdict through halt, no length, advice, reset, clock, position signal or feedback. A step inspects both current symbols, may rewrite the scanned work cell, moves that head by at most one, and consumes zero or one letter. Normalize early verdicts by draining without work motion or edits. For an integer $r=r(n)\\le n$ tending to infinity consider the deciders exact on all valid inputs among the first $r$ descriptions having at most $2^r$ states and at most $2^r$ work symbols after normalization. For $Fy,Fz$ let $P^+,P^-$ count work displacements from just after advancing off $F$ before inspecting the suffix through marker arrival, and $T^+,T^-$ count subsequent work displacements through halt. All earlier work is charged separately without a cap.\n\nFor each such sequence $r$ and all sufficiently large $n$, is there one law of pairs, fixed before selecting any individual decider, keeping the full uniform seed marginal, with $Fy$ YES, $Fz$ NO and Hamming distance at most $33Z$ for every pair, satisfying the following? Outside one exceptional set of seeds of mass at most $2^{-\\Omega(Z/r^{11})}$, simultaneously for every included machine on the same pairs, either $\\min(P^+,P^-)\\ge rB$ or $P^+=P^-\\lt rB$ and $\\min(T^+,T^-)\\ge \\lfloor B\\lfloor Q^2/r^8\\rfloor/r^{12}\\rfloor$. No efficient sampling requirement. Does the assertion also hold for sufficiently large constant $r$ fixed before $n$, so any fixed finite list and fixed linear read cap can be covered by taking $r$ large enough?",
+      "family": "CHECK",
+      "test": "Freeze prior exposure and an independent falsification test before any disclosure. Assess the stated law, bounds and quantifiers separately.",
+      "verifies": "tape2-source-pairs",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T16:53:41Z",
+      "expires_at": "2026-12-27T17:54:16Z",
+      "description": "Can a single law of nearby MCSP inputs with opposite labels force a simultaneous read or post-marker movement bound for a growing list of deciders?",
+      "checkpoint_at": "2026-12-27T16:54:16Z"
     }
   ]
 }
