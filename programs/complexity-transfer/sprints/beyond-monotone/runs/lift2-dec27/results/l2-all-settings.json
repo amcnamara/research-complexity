@@ -1,0 +1,40 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-all-settings",
+  "question": "Reuse. Keep the l2-rewire closed two-address four-regular expander family and physical cost convention with one public charged vertex and $P=16v$. Allow every old wire at every independent constant setting of all $t$ outgoing uses of the one NOT as free monotone inputs to the repair network. Count all new binary gates once, and report original circuit and library costs separately. Can some supplied correct circuits with $t=O(P)$ admit polynomial-cost repair with distinct replacements but require superpolynomial new cost for one common signal? Alternatively give a polynomial simulation, or a sharp limit on an explicit consolidation method. Distinguish arbitrary redesign and the full separator cost. The $2^t$ interpolation at 61478e07282fb7dc92070bb7043cd3d68915282a rules out logarithmically many uses, and two uniform settings no longer model this question. Structural only. Protect through 19:55 UTC or decisive handback.",
+  "family": "REVERSE",
+  "test": "Record a prediction, then test whether the interpolation leaves on one increasing sequence of settings suffice, allowing the best sequence chosen for the circuit. Challenge it with many incomparable patterns from actual replacements. Every saved gate at every mixed setting is available for free, including outputs that expose the monotone separator. Account for all such signals before any lower claim and test correctness on both complete closures.",
+  "verifies": null,
+  "summary": "Even with all settings of every wire free, some one-NOT circuits on closed expanders need zero new gates with $t=\\Theta(P)$ signals and superpolynomially many with $t-1$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-rewire",
+    "uses=lift2-dec27/l2-entries",
+    "uses=lift-dec27/lift-regular",
+    "uses=lift-dec27/lift-width",
+    "uses=lift-dec27/lift-check-product"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "circuit rewiring",
+    "shared negation"
+  ],
+  "significance": "For $1\\le j\\lt t$ any repair below $C_0(L)$ must access at least $2^t-2^j$ settings. A matching construction uses at most $2(2^t-2^j)$ new gates. On this sequence every superlogarithmic number of uses in range gives a superpolynomial jump even on losing one signal. The best single increasing chain already fails at two uses.",
+  "prior": "Extends the earlier uniform-library example and its mixed-setting interpolation. Compare Mishchenko et al. TRETS 2011 section 2.2 and Standardizing Boolean Transforms section IV on resubstitution. The chain cover uses de Bruijn, van Ebbenhorst Tengbergen and Kruyswijk 1951 Theorem 2. Simultaneous marker products force each split setting despite the internal signals. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-all-settings/access.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-all-settings/Support.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-all-settings/lean_check.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-all-settings/merge.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-all-settings/price.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-all-settings/Patterns.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-all-settings/cube.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-all-settings/prefix.py"
+  ],
+  "published": "2026-12-27T17:08:22Z",
+  "obligation": "reuse",
+  "premises": "Exact upward row and downward column closures on the explicit matched four-regular expanders with one charge, $P=16v$. Fix the supplied one-NOT circuit, $2\\le t\\le\\lfloor v/16\\rfloor$ uses and a static assignment of signals. Give one joint monotone network every input, constant and old wire at every independent constant setting for free. Count each new binary gate once. The original cost is at most $s+64v+21t-30$ for a masked body of size $s$. The standalone joint library costs at least $2^t C_0(L)$ on this construction and $\\Theta(2^t s)$ for the explicit ordered row disjunction. Published spectrum and CCC 2025 lifting suffice. The optional linear exponent uses additional fixed-alphabet preprint inputs.",
+  "gap": "The obstruction applies to a supplied circuit that already pays for a full monotone body. No argument forces these wire constraints for a minimum one-NOT circuit or under arbitrary redesign. Lean checks the support bound, saturation, projection implication and partition rule from supplied comparisons and port conditions. Graph instantiation, construction of the comparison inputs, function counts and asymptotics are by hand. Independent review remains open."
+}
