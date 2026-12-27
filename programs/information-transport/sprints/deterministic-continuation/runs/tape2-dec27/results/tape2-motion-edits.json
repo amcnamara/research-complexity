@@ -1,0 +1,38 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-motion-edits",
+  "question": "Use the exact blank-start model, marginal, symbols and maximal schedule of tape2-motion-density at 88b02dc751164c35f1865fda3d3afd40f1f328b7. Keep a single pre-machine law of genuine pairs at distance at most $33Z$, both $\\Omega_{\\mathcal M}(B\\sqrt S)$ actual moves from the cut, off original mass $2^{-\\Omega(H)}$. Under $P^+\\le AB$ for fixed $A$, does that same law force $\\Omega_{\\mathcal M,A}(B)$ distinct work sites to undergo real symbol changes strictly AFTER arrival on BOTH verdicts? Seek a common set of edited sites, with each in a constant-length block containing a common retained difference and with every incident edge crossed $\\Omega(H)$ times on each run. Allow a new simultaneous choice of negatives. Distinguish marker differences, later edits including restorations, repeated departures and costs on one run. If possible characterize what remains for increasing actual read load. A sharp obstruction to inferring edits from the density proof is useful. Structural only, no solver development. Protect through 20:45 UTC unless proof, counterexample or decisive dependency settles this test.",
+  "family": "MOTION",
+  "test": "Try a sweep leaving retained symbols untouched and using a separate track or alternating fresh sites. A block whose contents never change can be summarized by its stationary passage relation as in tape2-prefix-compress/return.md at f764294eae518ddf7e41a07f1ed1dfafe218ddff. Test whether this remains affordable jointly across all indices after clipping, especially when a boundary cuts a block or a late target overtakes the site target. Do not count the same transition twice or require the retained and the edited cell to coincide.",
+  "verifies": null,
+  "summary": "On one fixed MCSP pair law, a linear YES read forces both verdicts to edit $\\Omega(B)$ common sites after marker arrival. Each lies in a bounded block with a retained difference and $\\Omega(H)$ crossings on every incident edge.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape2-dec27/tape2-motion-density",
+    "extends=tape2-dec27/tape2-prefix-compress",
+    "uses=tape2-dec27/tape2-source-pairs",
+    "uses=tape2-dec27/tape2-prefix"
+  ],
+  "subjects": [
+    "one-tape MCSP",
+    "work tape edits",
+    "two-way automata"
+  ],
+  "significance": "This separates actual later changes from repeated motion. Below the read stop there are $\\Omega(B/a)$ edited sites within $O(a)$ of retained differences on each verdict. The spatial order is sharp with unrestricted charged preparation.",
+  "prior": "Carton and Dartois section 2.2 treats two-way word behaviors. PREFIX gives ordered edited symbols, gap tables and guarded accepting blocks. The weighted return and MOTION density give common paid regions. Here final symbols by rank allow physical handoff after relocation on a shared YES and NO law. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-edits/checks.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-edits/edits.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-edits/spacing.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-edits/Gap.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-edits/Score.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-edits/replay.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-edits/verify.py"
+  ],
+  "published": "2026-12-27T19:12:56Z",
+  "obligation": "update",
+  "premises": "Exact deterministic full-domain decider on one blank work tape with pausable forward input. Count real common preparation separately. Use the maximal density schedule, fixed rational $0\\lt\\mu\\lt1/8$, $N=2^n$, $S=\\lfloor N^\\mu\\rfloor$, $B=N/2$. Keep all planted seeds, genuine NO within $33Z$ bits, exceptional original mass $2^{-\\Omega(H)}$ and $\\Omega(B\\sqrt S)$ moves per verdict after the cut. Under $P^+\\le AB$ for fixed $A$, measure marker differences against the tape just after the zero half. Restorations after arrival count.",
+  "gap": "The law uses semantic selection and can reselect the NO. A prepared layout makes coincidence impossible in general and requires distance of order $a=1+\\lfloor P^+/B\\rfloor$ for growing reads. Optimal edit counts for growing load, stronger time and independent validation of the full replay remain open."
+}
