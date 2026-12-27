@@ -1,0 +1,48 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-permutation",
+  "question": "For any integer $n\\ge1$, take two arbitrary $n$-bit addresses $x,i$ and a binary table $V$ indexed by all $n$-bit addresses. Compute $[x=i]V_i$ on every input. A public seed is drawn independently after the input is fixed. Success must be at least $2/3$ per input. A permutation of all $N=2^n+2n$ individual wire positions is specified by $n$ and the seed before reading any data. Read exactly one bit per layer in this order, each once. The layer, permutation, public coins, descriptions and local work are free. A transition uses only these, current state and current bit. The final output uses only the public information and final state. Peak retained state, including control, is $s$ bits if each layer has at most $2^s$ states on every seed. There is no other memory. A table interval is a maximal consecutive run of reads from $V$. Let $J$ count them. For $1\\le K\\le2n+1$, compare one fixed permutation with $J\\le K$ allowing public randomized transitions, and public mixtures of permutations with $\\mathbb E J\\le K$. Is the minimum $s$ in each model $n-\\log_2 n-\\log_2 K+O(1)$ with a uniform absolute additive constant?",
+  "family": "CHECK",
+  "test": "Freeze your own adverse test and disclose previous exposure first. Wait for the source pin before consulting evidence. Restrict review to the statement as written. Protect to 17:53 UTC or resolution. Use project math conventions. Structural only. No cryptanalysis or solver development.",
+  "verifies": "sb-permutation",
+  "summary": "With pointwise error at most $1/3$, both fixed and public random bit orders cost $n-\\log_2 n-\\log_2 K+O(1)$ bits when the table has at most $K$ runs in expectation.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "streaming",
+    "branching programs",
+    "random access codes"
+  ],
+  "significance": "A fixed order attains the savings permitted by the expected number of table intervals up to an absolute additive constant. A seed with adequate accuracy need not meet the expected interval budget individually.",
+  "prior": "Reused reviewer with prior stream and table exposure. The independent proofs condition on outside bits and restore an address prefix in stages. Arunachalam and Podder Fact 8 treats a stationary protocol, Nayak Theorem 2.3 gives random access rates and Bollig Section 3 treats a single address. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-permutation/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-permutation/Local.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-permutation/Marker.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-permutation/rotate.py"
+  ],
+  "published": "2026-12-27T14:11:11Z",
+  "obligation": "redesign",
+  "premises": "All inputs to $[x=i]V_i$ are legal and fixed before the seed. The seed fixes the entire read-once permutation before any data. Layer, coins and descriptions are free. Peak state includes all control on every path. For $1\\le K\\le2n+1$, fix $J\\le K$ or allow $\\mathbb E J\\le K$. With $L=n-\\log_2 n-\\log_2 K$ the two optima satisfy $L-4\\le s_{\\rm mix}\\le s_{\\rm fixed}\\le L+9$. The fixed order uses two equality bits and restores one dropped address bit per gap.",
+  "gap": "No gap found in the assigned statement. Lean covers the local lower bound from a cut certificate and checks packed name selection. The permutation cuts, finite strategy reduction, payload, equality and full upper accounting are hand proofs. Data-dependent orders would require a new argument. Other parent claims lie outside this review.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T13:54:14Z",
+      "test": "Try to beat the lower bound with rare very fragmented public orders, huge and tiny table runs, and a state coding both an address and correlations with earlier table bits. Test on a uniform matched address and independent fair table fixed before the seed. For a fixed seed and each run freeze all outside table bits, group the addresses in that run by entry state, and give each address its whole continuation after the exit. Bound the sum of prediction biases by the squared correlations of the exit codebook and Cauchy across entry groups and runs, keeping only the first moment of the run count. For the upper bound try to break state reuse when the first and last table runs need the same address, enforce one fixed order and charge the simultaneously retained address, stored bits, equality check and control. Check small layers explicitly and the endpoint, rounding and intermediate run budgets.",
+      "exposure": "Reused CHECK session. I reviewed the deterministic opening, public-coin table, fractional, allocation, weighted and total-query statements, including very close exposure to the matched-address and squared-bias arguments. I have read the sprint and program records and seen related results and searches. The prior total-query parent included stream material and code that I read during its pin review. I have no clear recollection of a proof of this particular permutation and expected-run statement. This is an informed test."
+    },
+    "pin": {
+      "at": "2026-12-27T13:54:36Z",
+      "revision": "238dc87b7fc611279a2c05a40566246a0113923e",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-permutation/Intervals.lean": "3ceb686f13d81784a27e5bf772e67e7ce590270fd5f79634ece9429968d9a08e",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-permutation/README.md": "eb1d37dcc2095b76bd3f633bfedf4d725d447ef6ab1072f68201f098538c9761",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-permutation/permutation.md": "75570e2a16d632bb754482faaf38c199cc88384e09658a9143e231f43becbd47",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-permutation/replay.py": "0e1d08aa1d2f8af99d2b530faa77221b0f18676515e05ba3d8ac32e5915ab10d",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-permutation.json": "7f97d9ddad05b480c633d4ccbc5154d9feb5ad694281fa93dc2f6da30064753d"
+      }
+    }
+  }
+}
