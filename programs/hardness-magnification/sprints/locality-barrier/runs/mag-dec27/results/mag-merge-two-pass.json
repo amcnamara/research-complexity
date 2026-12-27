@@ -1,0 +1,31 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-merge-two-pass",
+  "question": "Merge and cost. Let $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log n)$, $L=N/B$, and take the exact paid De Morgan decision on all tables, with binary AND and OR, NOT and constants unit cost, other wires and inputs free. Two fixed partitions of positions each have $O(L)$ parts of size at most $B$. Read one parity of each first part. A gate per second part returns any bit of that part and the complete first vector. Decode arbitrarily from both vectors. Thus there are two raw reads per position and uncharged global control between passes. Is exact decision possible for some pair of partitions? Give a construction or a structural lower bound. A material alternative is to characterize an obstruction for a capable restricted second pass and demonstrate what fails with nonlocal feedback on the same input family. In particular test whether the one mismatch flag per part construction can work after only one parity partition. Quantify costs of any actual implementation separately from free control, including arity, nesting, internal pins and repeated raw readings. No assumed projection recovery, affine suffix or mandatory witness. Structural only, no cryptanalysis or solver development. Bounded probe to 13:24:44 UTC or earlier settlement.",
+  "family": "MERGE",
+  "test": "Supervisor contrast at 10:44 UTC. Hour 7 gives two versus three leading raw pins, and the three-pin flags in 062e28b93 use TWO parity partitions. At the zero first record compare even sets with the same touched second parts, including longer cycles. Every small even set is positive. Any negative with the same two vectors is decisive. Counting outside the true slice alone is insufficient. Try backgrounds near exact size from cap.md and test the support change under the common first record. A positive answer needs a price for routing the record. A negative answer should identify the missing third reading, or the first free-control assumption needed. The one-pass problem is separate. Follow GitHub math notation.",
+  "verifies": null,
+  "summary": "With two fixed partitions of $O(N/B)$ parts of size at most $B=\\Theta(n^4\\log n)$, one parity per first part followed by one parallel bit per second part cannot decide paid De Morgan size $\\le n^2$, even with the full parity vector and free decoding.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-merge-preprocess",
+    "uses=mag-dec27/mag-merge-feedback"
+  ],
+  "subjects": [
+    "Full parity feedback before parallel local decision bits"
+  ],
+  "significance": "One parity partition cannot replace two in the flag construction, even with arbitrary redesign of the parallel local bits. If common control also reads fixed extra raw positions, the two full passes and these rereads cost at least $(5/2-o(1))N$ raw pins. Test arbitrary first bits next.",
+  "prior": "The earlier MERGE saturation and context substitutions supply the path. The supervisor construction at 062e28b93 spends two parity readings before mismatch flags. Hsieh et al. Lemma 2.5 and the proof of Keevash et al. Theorem 1.7 supply the short colored walk method. Compare Zhang Section 5.2, McKay et al. Lemma 3.1 and Chen et al. Proposition 63. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-two-pass/result.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-two-pass/two-pass.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-two-pass/Blind.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-two-pass/twins.py"
+  ],
+  "published": "2026-12-27T11:22:05Z",
+  "obligation": "merge",
+  "premises": "For $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log n)$ and $L=N/B$, require exact decision on every table with paid binary AND, OR, unary NOT and constants inside the witness. Each fixed partition has $O(L)$ parts of size at most $B$. All first outputs are parities. Each parallel second bit sees its raw part and every parity. Decoding is free. Both full passes cost $2N$ raw pins. A positive of minimum size $s$ and a negative have identical records.",
+  "gap": "The argument needs a common first vector on even twin supports and no replies between second readers. It leaves arbitrary nonlinear first bits, unrestricted ordered feedback and ordinary circuit size open. Lean verifies the induced-color count and pair sampling bound. The remaining steps are by hand."
+}
