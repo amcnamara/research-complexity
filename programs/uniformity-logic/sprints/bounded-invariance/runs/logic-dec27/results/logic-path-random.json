@@ -1,0 +1,42 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-path-random",
+  "question": "Under path, change the target sampling rule of 867341d17871d6552ca64d5765f11ceae3d906cc. For a uniform labelled digraph with loops on $u\\ge2$ vertices and an independent uniform relabelling, let $\\Delta$ be the probability of unequal source bits. Put $k=\\min\\{j:j!\\ge 2^{u^2}\\}$. Sample two independent uniform labellings of the same directed path of $k+3$ vertices, without conditioning on a prefix or prescribing a swap. For each labelling compute one deterministic bit, zero off paths and unused sizes, using only nonadaptive calls at size $u$ fixed before the replies, no source code, advice or extra coins, and polynomial bit cost. Can the probability that these two bits differ be exactly zero iff $\\Delta=0$ and have worst-case relative error tending to zero otherwise? Decide whether any constant call budget suffices, and if needed whether a logarithmic budget per labelling suffices. Require one uniform compiler, increasing unary sizes and preservation of the inclusive test. Identify the first missing sampling or approximation step if the budget must be larger. Compare the independent-input premise of Mendo, arXiv 1612.08923, Theorem 1. Structural only, no cryptanalysis or solver development. Protect through 13:19 UTC unless resolved or decisively blocked.",
+  "family": "PATH",
+  "test": "Compare sparse and balanced orbit assignments and disjoint mixtures. The disagreement from independent path labellings is determined by one common acceptance fraction. Charge all random choices to the rank of one traversal.",
+  "verifies": null,
+  "summary": "Independent uniform path orders preserve zero and approximate relabelling disagreement with vanishing worst-case relative error using $O(\\log u)$ nonadaptive calls per order. Every constant budget fails",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-path-fidelity",
+    "uses=logic-dec27/logic-path-density",
+    "uses=logic-dec27/logic-path"
+  ],
+  "subjects": [
+    "bounded order invariance",
+    "query complexity",
+    "expander walks"
+  ],
+  "significance": "A cap $q(u)\\ge2$ suffices exactly when it tends to infinity. For $q\\le\\log_2 u$ relative error lies between $\\Omega(1/(q\\log(2q)))$ and $O(\\log^2(2q)/q)$. Zero equivalence and inclusive unary transfer hold at every size. Even $k+1$ vertices suffice.",
+  "prior": "Mendo v5, Theorem 1, uses i.i.d. Bernoulli inputs. Kassabov supplies uniform expansion and Hoory, Linial and Wigderson describe the torus walk. Earlier PATH work compares prescribed mates. Priority for the independent-order result remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-random/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-random/compiler.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-random/traversal.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-random/checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-random/finite.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-random/lower.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-random/Overlap.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-random/switches.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-random/scales.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-random/scales.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-random/scale_checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-random/Moments.lean"
+  ],
+  "published": "2026-12-27T10:10:01Z",
+  "obligation": "path",
+  "premises": "At $u\\ge2$ compare a uniform labelled digraph with loops allowed to an independent uniform relabelling. Use two independent uniform orders of one directed path on $k+3$ vertices, $k$ least with $k!\\ge2^{u^2}$. The same deterministic compiler on each order uses its rank alone, polynomial bit cost and a polynomial-time computable cap $q(u)\\ge2$ of nonadaptive calls at size $u$. No source code, advice or extra coins. Zero on nonpaths and gaps. Worst case over tables at each size.",
+  "gap": "The logarithmic factors in the error bounds and feasibility at length $k$ remain open. The operator estimates, rank accounting and probability arguments need independent review. The faster rate has very large constants and small inputs exercise its fallback. Lean checks finite identities and charges."
+}
