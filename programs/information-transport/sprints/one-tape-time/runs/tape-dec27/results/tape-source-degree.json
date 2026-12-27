@@ -1,0 +1,47 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-source-degree",
+  "question": "For source, test a ceiling on any lower bound requiring completeness only on low-degree rows. Use the December length-specific machine budget of tape-source-repeat, including the blank binary work tape, pausable ordered input, one answer and all movement charged. Keep dyadic $n$, $N=2^n$ and the full gate convention of tape-source-carry. For fixed integer $k\\ge 1$ consider every table whose $n$ output lanes are multilinear polynomials of total degree at most $k$ in the row bits over the binary field. Let $d=n-\\log_2 n$. At $S$ large enough for all these donors, can one common deterministic local transition table per length with at most $N$ states supply exact positive histories on the whole family in $O_k(N)$ time, accepting no word outside the catalogue? Check $k=2$ at $S=2^{21}n^3$ including the cubic orbit missed by the width test. Bound the dependence on $k$ enough to test growing degree if feasible. Identify the first obstruction for the full December family. A structural limitation of the donor method only. No solver development or cryptanalysis. Protect three hours from claim or decisive evidence in the existing run.",
+  "family": "SOURCE",
+  "test": "Supervisor prediction. Recursively group consecutive vector increments by the trailing zeros of their current index. Moving to the next occurrence within such a group reduces degree again. Check necessity and sufficiency via independent degrees of freedom, including each initial value. Following the low set bits of the current row may allow a local tape to store prior vectors in order of maximum index, with rare expensive accesses paid by geometric tails. Show the sum on one run, accounting for counters, starts, and no free layer number. Test an arbitrary binary row transformation and the first function of higher degree. Compare with the free-position model, plugged-in gate counts and actual one-head motion.",
+  "verifies": null,
+  "summary": "For fixed binary degree $k$, one deterministic table per length accepts exactly the donor family in $O_k(N)$ charged steps with at most $N$ states. In the December window, for every sound machine and feasible $k$, at most $1/N$ of uniform distinct donors admit any accepting path by $\\lfloor N4^k/2^{18}\\rfloor$ steps. Completeness therefore rules out a common linear factor for unbounded degrees.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-source-carry",
+    "uses=tape-dec27/tape-source-repeat",
+    "uses=tape-dec27/tape-source-orbit",
+    "uses=tape-dec27/tape-source"
+  ],
+  "subjects": [
+    "one-tape time",
+    "hard distributions",
+    "randomized error"
+  ],
+  "significance": "Completeness on fixed binary degree alone cannot force superlinear time in the length-specific model. For growing $k\\le n/32$ and exact family acceptance the upper and lower time factors agree to within $O(\\sqrt{k})$. The factors remain polynomial in the circuit threshold when all donors fit.",
+  "prior": "Abbe, Shpilka and Ye II-B and (3) give the code recursion and derivative. Kashyap and Thangaraj Proposition 6 concerns trelliswidth. Heijnen and Pellikaan Theorem 5.10 controls projection ranks via support weights. Khanukov v1.0.1 Theorem 2 and its row extension use full uniformity. Here we charge ordered record travel and count on free subsets while splicing all consumed bits. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-degree/scope.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-degree/rows.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-degree/tape.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-degree/converse.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-degree/Initials.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-degree/Catalogue.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-degree/Travel.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-degree/Control.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-degree/Profile.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-degree/Projection.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-degree/Volumes.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-degree/RowDensity.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-degree/Price.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-degree/Lanes.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-degree/DegreeTail.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-degree/controls.py"
+  ],
+  "published": "2026-12-27T10:21:30Z",
+  "obligation": "source",
+  "premises": "Dyadic $n\\ge64$, $N=2^n$, $d=n-\\log_2 n$, $2^{21}n^3\\le S\\le N/(64n)$. One length and degree dependent table with at most $N$ states, blank binary work tape, pausable ordered input and one answer. Charge all moves and the counter. Independent multilinear lanes of degree $\\le k$ fit the catalogue if $S\\ge7n\\sum_{j\\le k}\\binom dj$. The upper bound uses $1\\le k\\le n/32$ and actual inclusion. The lower bound draws a uniform distinct word before the machine, permits nondeterminism, requires soundness and applies for $1\\le k\\le d/2$.",
+  "gap": "At $k=2$ every transformed field cubic is included but $X^7$ is missed. At the degree required by all December field donors, independent binary coefficients already exceed the catalogue eventually. Additional coefficient constraints matter. The faster path exceptions can depend on the machine. No positive false acceptance allowance, efficient refuter or threshold independent gain follows. Lean checks the finite tail and auxiliary counts. The common local upper realization is by hand and independent review is pending."
+}
