@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T21:35:51Z",
   "review": "2026-12-27T23:35:51Z",
   "status": "accepting",
-  "as_of": "2026-12-27T16:12:05Z",
-  "catalog_revision": 80,
+  "as_of": "2026-12-27T16:13:18Z",
+  "catalog_revision": 82,
   "tickets": [
     {
       "id": "sb-chain",
@@ -968,9 +968,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:02:43Z",
-      "expires_at": "2026-12-27T17:10:33Z",
+      "expires_at": "2026-12-27T17:12:58Z",
       "description": "Can a single reader handle a word of length $k$ on $4k/3$ symbols with report length $k+O(1)$ at the volume budget?",
-      "checkpoint_at": "2026-12-27T16:10:33Z"
+      "checkpoint_at": "2026-12-27T16:12:58Z"
     },
     {
       "id": "sb-check-reads",
@@ -981,9 +981,35 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:06:50Z",
-      "expires_at": "2026-12-27T17:11:42Z",
+      "expires_at": "2026-12-27T17:13:18Z",
       "description": "What is the limiting maximum read cost for late bit recovery with singleton and pair measurements?",
-      "checkpoint_at": "2026-12-27T16:11:42Z"
+      "checkpoint_at": "2026-12-27T16:13:18Z"
+    },
+    {
+      "id": "sb-spaced-reads",
+      "question": "Use --obligation prediction. Let $0<\\eta\\le1/20$, $B=\\lceil 1/\\eta\\rceil$ and take $m$ through multiples of $B$. On an arbitrary binary word of length $m$ on a line, a unit read names either the parity of any adjacent pair, including across block boundaries, or the bit at a position $1+jB$ for $0\\le j<m/B$. Each reply has independent accuracy $3/4$. The observer may repeat reads and adapt freely before learning the index. One fixed report of at most $\\lfloor m(1-H_2(1/3)+\\eta)\\rfloor$ bits including control, public coins and one late index reach the reader. Require error at most $1/3$ per fixed word and index before coins and noise. Determine the leading coefficient of minimum worst-path reads divided by $m\\log_3(1/\\eta)$ as $m\\to\\infty$ first, then $\\eta\\downarrow0$. Compare with the all-singleton-locations case at 1f4d1f67605d8cc817076641e9b4fb6753084122. Protect to 20:13 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+      "family": "SYNTH",
+      "test": "Freeze the receiving family, forecast, rival and a disconfirming test first. Include a small exact test. Check what reading through the boundary can buy, and charge rare paths as well as the least favorable positions.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T16:13:01Z",
+      "expires_at": "2026-12-27T17:13:09Z",
+      "description": "With adjacent parity reads everywhere but singleton reads spaced $\\lceil1/\\eta\\rceil$ apart, what is the leading read cost for a late bit?",
+      "checkpoint_at": "2026-12-27T16:13:09Z"
+    },
+    {
+      "id": "sb-intermediate-loss",
+      "question": "Use --obligation reuse. Keep the explicit regular linear request families, lift parameter $m$ and input laws permitted at 51ff5a97f9727a85d2dce8303fa0671a7e9ed85d, on all sufficiently large $h$ for every diverging degree cap. Allow $m^2$ wrong rows per nonsingleton and none on singletons. The supplier privately sends $h$ bits about $x\\in[h]^h$ before learning the request. The observer sees these bits, the request $S$ and an arbitrary binary table of length $h$. The reader knows $S$, the addressed entries and a fixed-length report including control. Require all late answers simultaneously to meet the allowance with probability at least $2/3$ for every fixed word, table and request before the independent public tape. Can the optimal report be at most $(1-\\epsilon)h$ eventually for an absolute $\\epsilon>0$, or does a sequence still require $h-o(h)$? Permit free public maps, work and full redesign. Protect to 20:13 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+      "family": "REUSE",
+      "test": "Distinguish a limitation of the earlier witness selection from a converse for every code. Test where the missed-slot estimate loses strength, including actual multiplicities in a small lift. Compare the two established error regimes on the very same request family.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T16:13:01Z",
+      "expires_at": "2026-12-27T17:13:09Z",
+      "description": "On the regular lifted batch family, does allowing $m^2$ wrong rows permit a fixed fractional saving in the report?",
+      "checkpoint_at": "2026-12-27T16:13:09Z"
     }
   ]
 }
