@@ -1,0 +1,44 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-review-five",
+  "question": "For $N\\ge1$ let $H$ be the matrix of Hamming distances between all ordered pairs of binary words of length $N$ and $J$ the all-ones matrix. Fix $0\\lt\\alpha\\lt1$, put $n=2^{\\lceil\\log_2 N\\rceil}$, $\\beta=\\min(\\alpha,1/16)$, $s=\\lceil4/\\beta\\rceil$, and let $q$ be the smallest power of two at least $1+16/\\beta$. Does there exist a single real matrix $C$ of ordinary rank at most $1+(q-1)sn$ with $C(x,x)=1$, $0\\le C(x,y)\\le\\alpha$ for $x\\ne y$, and $C(x,y)=0$ whenever $H(x,y)=1$, together with a single list of at most $4(q-1)sn\\log_2 n+2N$ nonnegative real outer products, such that for every real $0\\lt\\epsilon\\le1$ the matrix $H-\\epsilon J+\\epsilon C$ is a nonnegative linear combination of that list? At $\\epsilon=1$ at most $4(q-1)sn\\log_2 n$ terms may have nonzero weight. The factors and $C$ must be independent of the shift and any choice of Boolean predicate. The same list must work by restriction to every predicate's full yes rows and full no columns. Size counts every nonzero outer product. No computational uniformity is required.",
+  "family": "CHECK",
+  "test": "Independent review of the stated claim only.",
+  "verifies": "bt-universal",
+  "summary": "A single correction and one nonnegative list meet both rank bounds for every $0\\lt\\epsilon\\le1$ and every predicate, including the smaller count at $\\epsilon=1$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Simultaneous Hamming approximations"
+  ],
+  "significance": "The same factors approximate every full yes/no rectangle through the unit shift and preserve all distance-one entries.",
+  "prior": "Independent statement check of bt-universal at 3ac7fd3c4666e987337caa63d5821bc6addb690e. The two oriented disagreements per coordinate and shift interpolation were prior exposure. Priority was outside the assignment.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-five/review.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-five/CommonDraw.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-five/Rank.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-five/rectangles.py"
+  ],
+  "published": "2026-12-27T06:44:42Z",
+  "obligation": "shift",
+  "premises": "All ordered pairs of binary words of length $N\\ge1$, $0\\lt\\alpha\\lt1$, $n=2^{\\lceil\\log_2 N\\rceil}$, $\\beta=\\min(\\alpha,1/16)$, $s=\\lceil4/\\beta\\rceil$ and $q$ the least power of two at least $1+16/\\beta$. One $C$ of ordinary rank at most $1+(q-1)sn$ has unit diagonal, zeros on neighbors and entries in $[0,\\alpha]$ off diagonal. One list of at most $4(q-1)sn\\log_2 n+2N$ nonnegative outer products realizes $H-\\epsilon J+\\epsilon C$ on the full cube and every yes/no restriction. At $\\epsilon=1$ the last $2N$ terms have zero weight.",
+  "gap": "The correction $\\epsilon C$ can be positive between distinct words. This gives no exact factorization of $H-\\epsilon J$ on every predicate rectangle. Selection is existential. The transformation law and tree induction are checked by hand. Only the specified revision and statement are covered.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T05:49:38Z",
+      "test": "At unit shift test whether a nonnegative rectangle leaks onto a diagonal or a distance-one entry. Start with N=1,2,3 and all predicate cuts, especially padded coordinates. Try an average of q-label equalities with no zero coordinate increments. Derive a telescoping disagreement deficit on a balanced tree and challenge its local factor count, since enumerating two child states can cost q squared. Test whether sharing random rows across leaves and levels leaves a simultaneous off-diagonal bound, including even differences and large supports. Count common rank directions and actual nonzero outer products separately. Verify a single coefficient path through both endpoints for every shift.",
+      "exposure": "Returning CHECK after bt-check and bt-review-two through bt-review-four. I know the sprint and program descriptions, the unshifted Hamming split into two oriented differences per bit, interpolation between shifts, the Hrubes and Ashburn leads, and my earlier context, grid and two depth reviews. I know standard Hamming, rank, character and probabilistic constructions. I have not read a proof or result for this correction statement."
+    },
+    "pin": {
+      "at": "2026-12-27T05:50:26Z",
+      "revision": "3ac7fd3c4666e987337caa63d5821bc6addb690e",
+      "files": {
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-universal/Merge.lean": "6c3f90809c60f42c56ddaefbfa3aeccaf313ea9e17721b7c30320633a501e9f9",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-universal/common.py": "f3debc273947e90f768b0ce8d7d17c3c9219ec6cad7b7602e73cde3b86154654",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-universal/tree.md": "3b4a9d47ee170891ef7715dba8f51b66d7b425b3be23a791680dacd6cf08226c"
+      }
+    }
+  }
+}
