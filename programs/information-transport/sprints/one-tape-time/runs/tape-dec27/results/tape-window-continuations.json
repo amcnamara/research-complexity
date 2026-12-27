@@ -1,0 +1,39 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-window-continuations",
+  "question": "For windows, take the fixed middle permutation $P_m$ of tape-reuse-order at 7537ff71260e96a50c3e106df94b4b73373e31ee. Promise $x\\in A\\subseteq\\{0,1\\}^m$ with $|A|=M=\\lfloor m^{1/3}\\rfloor$. Supply just $xy$, each half length $m$. One fixed finite deterministic local table, one pausable forward input with end marker and one initially prepared two-way work tape of fixed alphabet, one head at zero. Give $m$ and a common arbitrary binary description depending on $A$ in consecutive cells from zero with delimiters, rest blank. Charge all steps through one final answer. Require acceptance exactly when $y=P_m(x)$ on every promised prefix and every continuation. Is $o(mM)$ bits of description enough on every catalogue for $o(m^2)$ time? Compare full storage and the consequence of additionally requiring rejection of every incorrect pair even outside the promise. Test the exact necessity of prefix soundness in the timed path approach. Keep structural, no solver development or cryptanalysis. Return a decisive result or the precise obstruction by the scheduled review.",
+  "family": "WINDOW",
+  "test": "Can substitutions keep the first word promised? Test a large family sharing one description. Price locating the correct row on a single tape. Separate prefix sharing, a checked guess and all-path obligations. Identify what the physical transfer actually needs.",
+  "verifies": null,
+  "summary": "For the fixed middle permutation, $o(mM)$ bits cannot serve every catalogue in $o(m^2)$ time even with rejection confined to promised prefixes. Full storage attains optimal worst-case time $\\Theta(mM)$ and rejects incorrect pairs everywhere.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-reuse-order",
+    "uses=tape-dec27/tape-window-local",
+    "uses=tape-dec27/tape-window-clock",
+    "uses=tape-dec27/tape-window-joint"
+  ],
+  "subjects": [
+    "Promised prefixes and permuted continuations"
+  ],
+  "significance": "Switching only labels that preserve the prefix creates a dependency even when outside prefixes are unrestricted. Counting tapes by the reachable segment also forces movement with unlimited initial storage.",
+  "prior": "The pinned order proof uses Hoory, Linial and Wigderson Theorem 8.2. Gadouleau and Riis Corollary 1 gives the acyclic recovery count. Sleator and Tarjan Lemma 1 supplies tree halving. The clock and local tickets distinguish absolute matching from checking wrong continuations. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-continuations/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-continuations/lower.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-continuations/storage.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-continuations/timing.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-continuations/radius.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-continuations/checks.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-continuations/Promise.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-continuations/products.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-continuations/trie.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-continuations/filters.py"
+  ],
+  "published": "2026-12-27T11:49:48Z",
+  "obligation": "windows",
+  "premises": "One fixed local table, common binary description starting at zero, pausable input $xy$ with halves of length $m$, fixed work alphabet and one decision. For $M=\\lfloor m^{1/3}\\rfloor$ promised prefixes require the permuted continuation and reject every other continuation there. Count all moves through halt, even on just the cheapest accepting path per correct pair.",
+  "gap": "The lower bound ranges over catalogues and uses soundness under actual variable-duration visits. It survives verified guesses. No deterministic advantage on a fixed circuit family follows. Four Lean lemmas, finite checks and an explicit upper table cover parts of the hand proofs. Independent review pending."
+}
