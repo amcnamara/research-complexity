@@ -58,6 +58,8 @@ At a fixed attained stage, no nonempty union of blind choices, one per nonexcept
 
 ## A short path fact
 
+The following count specializes the weak rainbow walk method of [Hsieh, Kothari, Mohanty, Munhá Correia and Sudakov, Lemma 2.5](https://people.math.ethz.ch/~sudakovb/even-covers-edge-colored-graphs.pdf#page=5) to singleton edge colors. See also the endpoint comparison in the [proof of Theorem 1.7 of Keevash, Mubayi, Verstraëte and Sudakov](https://mathweb.ucsd.edu/~jverstra/rainbowturan.pdf#page=14). We apply the count to the subgraph of bad edges and give the details for multigraphs.
+
 In an edge-colored multigraph on at most $`m\le 2^n`$ vertices, suppose at most $`\Delta`$ edges of any one color are incident to a vertex. A good edge has a path of length at most $`2n`$ between its endpoints avoiding its color. Loops are good by the empty path. At most $`4n\Delta m`$ edges are bad.
 
 Indeed, if more edges were bad, the bad subgraph after iteratively deleting vertices of degree below $`4n\Delta`$ would have a nonempty remainder with at least this minimum degree. From a root take walks of length $n$ with distinct edge colors, allowing repeated vertices. There are at least $`(3n\Delta)^n`$ walks. Two walks ending at the same vertex must have identical color sets. Otherwise traversing one and returning on the other gives a closed walk with a color used just once. The remainder around its unique edge gives a path avoiding that color, contradicting badness. For one prescribed color set there are at most $`n!\Delta^n`$ walks from the root. Thus there are at most $`2^n n!\Delta^n\lt(3n\Delta)^n`$ walks, a contradiction. This proof needs only one unique color.
@@ -88,6 +90,8 @@ Choose each first part in $H$ independently with probability $`p_*=1/\sqrt{KD}`$
 ```
 
 The last inequality follows by Cauchy–Schwarz, including the zero case. Sum the probabilities over red parts and use $`\mathbb E|H|\le m p_*`$ to obtain (2). Neither estimate requires a uniform distribution of the pool over red parts.
+
+[Blind.lean](Blind.lean) verifies the induced-color inequality from absence of parity cancellation by injecting all masks of one pair per counted part into their incidence vectors on $H$. It then proves (2) for $`0\lt p_*\le1`$ under the stated first and neighbor moment bounds. Concretely, each part has $`r p_*^2\le 1`$ and each pair has at most $`2/p_*`$ others sharing one endpoint. The formal second-moment step uses $`8Z\le Z^2+16\mathbf{1}_{Z\gt0}`$. The implication from the decision problem to absence of cancellation is by hand.
 
 ## How to activate the two local collisions
 
