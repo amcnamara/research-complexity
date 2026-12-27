@@ -1,0 +1,47 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-linear",
+  "question": "At two addresses and full Bob tables, can one bounded-arity contradiction on $N$ variables have an exact polynomial-size binary rectangle DAG for all Alice rows in $E$ but require $2^{\\Omega(N)}$ physical vertices for rows in $H$, when both row spaces agree uniformly with multiplicity on every projection through $\\lfloor\\delta N\\rfloor$ for fixed $\\delta\\gt0$? Require every possible violated clause to be allowed, all helpers, arbitrary reuse, and charge every node including sinks. Prefer coordinate swaps, indispensable exact triples with four uses and a common terminal price as in lift-projections. Distinguish any relaxation. If this cannot be met, bound a class of graphs or domains in which hiding the full-product lower bound fails. Structural work only.",
+  "family": "MERGE",
+  "test": "Lift-projections pays for every parity vector, an exponential loss at linear order. Test whether one can certify a failed equality or predicted answer by sharing states without exposing that vector. Challenge with arbitrary mixtures of constant and nonconstant tables. As an adverse test, a hard source surviving when Alice varies only on a set of at most $\\delta N$ variables while other Bob tables are constant pulls back to every such space. Account for any such small hard restrictions on the chosen source. The decision is polynomial versus exponential at linear matching order, not just the previous exponential ratio. Protect for three hours unless resolved or invalidated earlier.",
+  "verifies": null,
+  "summary": "At linear projection order both sides of the earlier large-alphabet construction cost $2^{\\Theta(N)}$. On any formula an affine separation needs exponential row Fourier support at some vertex.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-projections",
+    "uses=lift-dec27/lift-synth",
+    "uses=lift-dec27/lift-check-host",
+    "uses=lift-dec27/lift-game",
+    "uses=lift-dec27/lift-sparse"
+  ],
+  "subjects": [
+    "communication-complexity",
+    "proof-complexity",
+    "lifting"
+  ],
+  "significance": "This resolves the adverse test on the earlier minimal family for arbitrary reuse. The active-edge lower bound is sharp across bounded-degree expanders at fixed sufficiently large alphabet. The independent mask and Fourier transfers constrain a redesign on any formula.",
+  "prior": "Uses the shared one-sided selector and data construction, the pinned signed filling, McGuire, and the host comparison. The fixed-column and translation methods also occur in GAME and TRACE. Compare Mehta and Reichman on local treewidth, Buss et al. on local multiplication, and the bounded independence and convex distance inputs in pieces.md. Priority and independent review remain open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-linear/verification.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-linear/obstruction.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-linear/walks.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-linear/sharp.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-linear/masks.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-linear/pieces.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-linear/fourier.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-linear/stability.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-linear/Address.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-linear/Join.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-linear/Paths.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-linear/Fourier.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-linear/verify.sh",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-linear/replay.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-linear/spectra.py"
+  ],
+  "published": "2026-12-27T07:22:29Z",
+  "obligation": "reuse",
+  "premises": "Two addresses, all Bob tables, every false clause including helpers, exact binary rectangle covers and every physical node charged once. Every domain projecting onto all patterns through $\\lfloor\\delta N\\rfloor$ on the lift-projections formula inherits exponential cost for the large fixed internal alphabet of the Walsh proof, using the pinned McGuire degree and rectangle statements. Separately, on any formula with affine easy rows at this order, a graph with $s$ vertices using $M$ distinct row Fourier characters over a field of characteristic different from two gives full cost at most $(s+1)(2M)^{O(1/\\delta)}$.",
+  "gap": "The general existence question on a different formula with unrestricted rectangles stays open. A singleton can have full spectrum. The matching upper bound on active edges is for a public restriction of the internal graph problem. The unspecified existential alphabet alternative at linear order gives $2^{\\Omega(N/\\log N)}$ via the reviewed host comparison. External results were inspected without rebuilding. The construction, probabilistic estimates and overall deduction are hand proofs with selected Lean lemmas and finite replay."
+}
