@@ -1,0 +1,41 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-path",
+  "question": "Let $r$ be a fixed positive integer and $B(x,y)$ a deterministic polynomial-time predicate supplied with a clock, for bit strings of lengths $m$ and $m^r$ with $m\\ge 1$. One can effectively build a fixed polynomial-time bit program on labelled digraphs, zero off directed paths, such that for every $n\\ge 1$ a path of at most $2(1+n+n^r)$ vertices has two labellings with different answers iff $B$ has an accepting pair for some $m\\le n$. In the positive case swapping just labels 1 and 2 at the first two path positions can witness the difference. At size $2(1+m+m^r)$ the acceptance fraction among uniform path labellings is the number of accepting pairs divided by $2^{1+m+m^r}$. No density or time lower bound is asserted.",
+  "family": "CHECK",
+  "test": "Review the assigned statement alone.",
+  "verifies": "logic-path",
+  "summary": "Confirmed the bounded path encoding, the swap of names $1$ and $2$ and the exact uniform labelling fraction for clocked predicates",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "bounded order invariance"
+  ],
+  "significance": "The two fixed names suffice for an existential witness while the count uses every labelling of one path per supported size.",
+  "prior": "Chen, Flum and Müller, Bulletin of the EATCS 138 (2022), author PDF pp. 6–7, compare pairs in an interpreted order with unary predicates for a string. Priority of the path restriction remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-path/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-path/check.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-path/Count.lean"
+  ],
+  "published": "2026-12-27T06:37:45Z",
+  "obligation": "path",
+  "premises": "For each fixed integer $r\\ge1$ and deterministic polynomial-time $B$ with a clock on lengths $m,m^r$ for $m\\ge1$, one compiled adjacency-matrix program works at every unary $n\\ge1$, vanishes off paths and uses at most one call to $B$. Disagreement through $2(1+n+n^r)$ is equivalent to an accepting pair at some $m\\le n$. A common tail supports the swap at the first two positions. With $A_m$ accepted pairs the fraction over all labellings at $2(1+m+m^r)$ is $A_m/2^{1+m+m^r}$.",
+  "gap": "Only the pinned opening statement is reviewed. Lean checks the labelling identity. The clock, traversal, bounded equivalence and prescribed exchange have hand proofs. The digraph extension and restricted evaluators need separate reviews. No density guarantee or time lower bound follows.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T05:46:58Z",
+      "test": "A rare witness may disappear or be miscounted if fixing labels 1 and 2 for a swap restricts the payload or is silently imposed on all accepted paths. For m=1 enumerate the 720 label orders of a directed path with one accepting pair at a time. Require exactly 90 successes per singleton and an opposite-answer pair with prefix 1,2 versus 2,1 and identical tail. Generalize by counting fibres with and without fixing that prefix. Challenge the converse with malformed paths, unsupported intermediate sizes and the first witness just beyond a cutoff. Check effective bit cost and uniformity of the size decoder.",
+      "exposure": "No previous exposure to this ticket, source, proof or verdict. I have seen the assignment statement, project goal and workflow instructions. I know the elementary symmetry of uniform permutations."
+    },
+    "pin": {
+      "at": "2026-12-27T05:51:52Z",
+      "revision": "799d9e9d8cf77f11fb5fb9f94508e085781276d3",
+      "files": {
+        "programs/uniformity-logic/BASELINE.md": "cddccc73292e3af1592920f151ad368da28d2d964b3f61db9f55018bf81c3046"
+      }
+    }
+  }
+}
