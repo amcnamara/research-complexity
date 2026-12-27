@@ -1,0 +1,33 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-adaptive",
+  "question": "Use --obligation redesign. Compare with sb-permutation at 238dc87b7fc611279a2c05a40566246a0113923e. For two arbitrary $n$-bit addresses $x,i$ and a binary table of size $2^n$, answer $[x=i]V_i$ with success at least $2/3$ for each fixed input before public randomness. Use a layered binary branching program, one input bit per layer, each path reads every wire exactly once. The wire name and transitions may depend on public seed, layer and current state only. No free seen set, external address, timing or other memory. Charge full peak state including control, free descriptions and local work. Does the optimum still require $\\Omega(n)$ bits or can a data-dependent order attain $o(n)$? Protect to 17:35 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REDESIGN",
+  "test": "Check whether paths coalescing at a layer must have identical sets of wires remaining. Test whether controlled delays can encode an address in the public layer without retaining the address. Reconcile the diagonal restriction and the equality check, and charge any routing. Stop on proof, explicit improvement, prior resolution or quantified gap.",
+  "verifies": null,
+  "summary": "An adaptive program computes $[x=i]V_i$ exactly in at most $6n+4$ states while reading every wire once and scanning the table in order.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-permutation",
+    "uses=sb-dec27/sb-order"
+  ],
+  "subjects": [
+    "adaptive read-once branching programs",
+    "direct storage access",
+    "streaming"
+  ],
+  "significance": "State falls from $n-2\\log_2 n+O(1)$ bits for public mixtures of fixed orders to $O(\\log n)$ with adaptive address reads even under exactness. There are at most $n+1$ table intervals per path but $2^n$ possible final starts, so one report for all queries cannot use the per-path interval count.",
+  "prior": "The sb-order table scan uses two tracks under a promise. sb-permutation proves a candidate lower bound when interval boundaries are input independent. Chen, Lyu, Tal and Wu ICALP 2023 Definition 6 matches the model and Section 4.1 gives the merge principle. Their illustrative reversal comparison admits a fixed width-16 order by grouping mirror pairs. Bollig TR07-110 Theorem 1 concerns node count.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-adaptive/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-adaptive/adaptive.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-adaptive/replay.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-adaptive/Scan.lean"
+  ],
+  "published": "2026-12-27T13:45:10Z",
+  "obligation": "redesign",
+  "premises": "Two arbitrary $n$-bit addresses and $2^n$ arbitrary table bits. Each of $2n+2^n$ layers reads one fresh wire. Only the free layer and charged state determine the wire and transitions, with the bit read used for the update. Exact deterministic output satisfies pointwise success $2/3$. A pending comparison skips precisely the unselected left half when going right. Every skipped cell is read once.",
+  "gap": "Independent review and priority pending. Lean checks the gate, complete paths, exact value and injective state encoding. The general merge observation and prior comparison are hand proofs. Whether constant width suffices remains open here. An unrestricted lower bound would require a separate transfer."
+}
