@@ -1,0 +1,42 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-masks",
+  "question": "For each fixed $0<\\gamma<1$ do there exist $0<\\rho<\\gamma/2$ and $c>0$ such that for all sufficiently large $n$ the following holds? Alice is uniform on $\\{0,1\\}^n$. Bob independently chooses a uniform set $C$ of exactly $\\lfloor\\rho n\\rfloor$ positions and a uniform $b\\in\\{0,1\\}^n$. His two entries are both $b_i$ on $C$ and $(b_i,1-b_i)$ elsewhere. For every rectangle of probability at least $2^{-cn}$, does its decoded image contain a subcube fixing fewer than $\\gamma n$ letters? A positive result forces $2^{\\Omega_\\gamma(n)}$ distinct terminals for every total Boolean search relation in which no answer is valid on any such subcube, even under full unrestricted two-address Index and arbitrary overlapping covers. A counterexample should quantify the obstruction for this law, keeping the actual terminal cost separate. No claim from subcube DAG width alone. Structural only. No cryptanalysis or solver development.",
+  "family": "GADGET",
+  "test": "The paired terminal argument at e584c0b0a saturates at fixed $m$. This instead targets minimum valid certificate size at fixed range. Compare LMMPZ Conjecture 1 and Beame–Koroth arXiv:2211.17211v2 Thm 1.2 as cited in lift-synth/comparison.md. Their many-constant obstruction to small codimension under uniform tables need not apply at this smaller prescribed density. All-mixed alone fails by parity. Supervisor control: for Alice an affine subspace of codimension at most $cn$, projection off $C$ has dual supported off $C$. Union bound the $2^{cn}$ dual words against random $C$, allowing Bob to discard all but $2^{-cn}$ of the masks. A subspace has support union at most twice the largest word weight, so a single remaining column gives codimension at most $\\rho n+O(cn/\\rho)$. Test arbitrary dense Alice via projection and addition of a dense set of Bob orientations on the same mask, or find a nonlinear obstruction. Check the source versions independently, preserve the quantifiers, and distinguish the balanced and sparse-row tests. Protect three hours unless settled or invalidated earlier.",
+  "verifies": null,
+  "summary": "For $0<\\rho<\\gamma<1$, two-address Index with exactly $\\lfloor\\rho n\\rfloor$ uniform constant positions forces a subcube fixing fewer than $\\gamma n$ letters in the image of every rectangle of probability at least $2^{-cn}$ for some $c>0$ and all large $n$.",
+  "outcome": "candidate",
+  "links": [
+    "uses=lift-dec27/lift-synth"
+  ],
+  "subjects": [
+    "lifting",
+    "communication-complexity",
+    "proof-complexity"
+  ],
+  "significance": "At just two addresses, a linear minimum valid certificate forces exponentially many terminals even in an arbitrary overlapping cover. All-mixed tables alone allow parity with four terminals. The small-codimension cubic rate is sharp to leading order for the specified one-coordinate induction.",
+  "prior": "The supervisor suggested the mask law and affine comparison. SYNTH pointed to LMMPZ full Conjecture 1 and the all-one block obstruction of Beame and Koroth v2 Theorem 1.2. Both use deficiency relative to the whole table space. Here constant positions have a prescribed count. The proof uses unions and intersections of sections and a weighted induction. The earlier GADGET paired estimate at growing range has a different width premise.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/proof.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/checks.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/Costs.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/Mass.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/Cubes.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/Weighted.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/Mode.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/Layer.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/Cover.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/controls.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/replay.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/rate.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/Sharp.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/prefix.py"
+  ],
+  "published": "2026-12-27T08:04:50Z",
+  "obligation": "gadget",
+  "premises": "Alice has $n$ uniform independent address bits. Bob has $n$ uniform orientation bits and an independent uniform set of $0<t<n$ constant pairs. If every face in the layer image of a rectangle fixes at least $k$ letters, its probability is at most $(n+1)(1-(t/n)^2)^{k-t}$. This gives the strict requested cutoff for every fixed $0<\\rho<\\gamma<1$ and $t=\\lfloor\\rho n\\rfloor$. On the full product of $n$ address bits and $2n$ table bits, if every face on which one label is valid fixes at least $h$ letters, then $\\ln L\\ge4h^3/(27n^2)$ for the number $L$ of distinct sinks, including overlaps and arbitrary reuse.",
+  "gap": "The premise concerns the minimum valid certificate across all labels and inputs. It does not follow from subcube DAG width or worst-case certificate complexity alone. Lean checks the weighted estimate, exact layer and physical sink bound at rational parameters. The asymptotic deductions and the sharpness comparison for prefix extensions are hand arguments with a separate Lean arithmetic check. The optimal rate for arbitrary rectangle images remains open, as do independent review and priority."
+}
