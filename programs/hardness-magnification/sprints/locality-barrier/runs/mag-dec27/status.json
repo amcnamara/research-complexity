@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T10:40:48Z",
-  "catalog_revision": 47,
+  "as_of": "2026-12-27T10:43:41Z",
+  "catalog_revision": 48,
   "tickets": [
     {
       "id": "mag-local",
@@ -568,9 +568,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T10:16:21Z",
-      "expires_at": "2026-12-27T11:39:12Z",
+      "expires_at": "2026-12-27T11:43:31Z",
       "description": "How large must the list of possible positives be to reduce the leading pin count for exact sparse decision from $4N$ to $3N$?",
-      "checkpoint_at": "2026-12-27T10:39:12Z"
+      "checkpoint_at": "2026-12-27T10:43:31Z"
     },
     {
       "id": "mag-check-lists",
@@ -582,8 +582,20 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T10:27:37Z",
       "expires_at": null,
-      "description": "Which lower bounds on the positive list at zero follow from raw pin budgets below $4N$ or $3N$ with an affine interface?",
-      "checkpoint_at": "2026-12-27T10:40:37Z"
+      "description": "Which lower bounds on the positive list at zero follow from raw pin budgets below $4N$ or $3N$ with an affine interface?"
+    },
+    {
+      "id": "mag-check-leading",
+      "question": "Let $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log_2 n)$ integral and $L=N/B$. Let $Y$ be the exact set of tables computed on the address by at most $s$ paid binary AND or OR, unary NOT and constant gates. Inputs, wires, fanout and output designation are free. A nonuniform fixed DAG of $O(L)$ arbitrary one-bit gates decides membership on all tables. The initial stage passes only some of its answers and $\\tau=o(N)$ distinct raw taps to the suffix. The entire transmitted vector $f$ is affine on all tables. Internal gates can be nonlinear. The suffix also has fresh raw access. Count raw pins $W$ with multiplicity over both stages, optionally exempting those named taps on transmission. Write $b_z=\\log_2|\\{y\\in Y:f(y)=f(z)\\}|$ for $z\\in Y$. For fixed $0<\\delta<1$, does $W\\le(4-\\delta)N$ imply $b_0\\ge(8-o(1))n\\log_2^2 n$ without further restrictions on depth? Conversely is $\\max_{z\\in Y} b_z\\le(8+o(1))n\\log_2^2 n$ attainable with $(3+o(1))L$ calls, arity at most $B$, total pins at most $(3+o(1))N$ including repeated, internal and tag pins, path length at most $(2+o(1))n/\\log_2 B$, one language for the family and two shared constants? Only the decision bit is required. Review both directions separately. Structural only, no cryptanalysis or solver development.",
+      "family": "CHECK",
+      "test": "Freeze exposure and an independent test before source disclosure. Separate the two verdicts under cost. Protected until 13:24:44 UTC or earlier settlement.",
+      "verifies": "mag-synth-lists",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T10:43:07Z",
+      "expires_at": "2026-12-27T11:43:33Z",
+      "description": "How small can the largest positive list be when a circuit transmits affine answers between stages and has a fixed saving below $4N$ pins?",
+      "checkpoint_at": "2026-12-27T10:43:33Z"
     }
   ]
 }
