@@ -1,0 +1,34 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-reuse",
+  "question": "Prove the exact alternating-block claim for every cut and malformed input. Then test a general criterion for reusing one representation over an interval or compelling fresh motion under arbitrary coding and duplication on one blank work tape. Structural work only. No solver development or cryptanalysis.",
+  "family": "REUSE",
+  "test": "Contrast a pausable input, late answer and reused cells with a family that violates the proposed condition. Identify a forced physical event on one run or refute its necessity.",
+  "verifies": null,
+  "summary": "Two languages have isomorphic cut matrices. One takes linear time. The other forces quadratic deterministic work-head movement on almost every legal three-block word",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "work-tape reuse",
+    "one-way input"
+  ],
+  "significance": "The unlabelled residual graph and all per-cut matrix shapes can agree across a linear versus quadratic motion gap. The single global record bound has a matching sparse example in the stated range.",
+  "prior": "Maass (1985), Theorems 2.1 and 4.1, already separates times for polydromes and a guessed error. Uses Justesen coding and the window ideas of Thistlethwaite and Khanukov. Ordered global records allow unequal durations. Priority for the paired comparison and ceiling is open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse/alternation.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse/scan.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse/motion.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse/Visit.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse/visits.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse/separation.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse/pairs.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse/ceiling.py"
+  ],
+  "published": "2026-12-27T06:58:51Z",
+  "obligation": "reuse",
+  "premises": "One fixed deterministic machine, separate pausable one-way input, blank two-way work tape, no clock, one final bit. At $k=3$ both languages have the same cut matrices up to independent permutations. In the changed family, for every allowed prefix $1^m0f$, all but a $2^{-\\Omega(N)}$ fraction of legal completions require $\\Omega(N^2)$ subsequent work-head moves through halt, allowing arbitrary copies. The historical alternating statement alone has independent confirmation.",
+  "gap": "The changed family has positive rate and linear distance after fixing the prefix. A single global record estimate for $2^a$ positives on $n$ bits is capped on either answer below $a^2/\\log_2(1+n/a)$. Local donor records may do better. The motion proof does not force a deadline before the final decision or improve an MCSP bound."
+}
