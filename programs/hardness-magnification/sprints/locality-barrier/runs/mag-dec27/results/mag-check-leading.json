@@ -1,0 +1,43 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-leading",
+  "question": "Let $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log_2 n)$ integral and $L=N/B$. Let $Y$ be the exact set of tables computed on the address by at most $s$ paid binary AND or OR, unary NOT and constant gates. Inputs, wires, fanout and output designation are free. A nonuniform fixed DAG of $O(L)$ arbitrary one-bit gates decides membership on all tables. The initial stage passes only some of its answers and $\\tau=o(N)$ distinct raw taps to the suffix. The entire transmitted vector $f$ is affine on all tables. Internal gates can be nonlinear. The suffix also has fresh raw access. Count raw pins $W$ with multiplicity over both stages, optionally exempting those named taps on transmission. Write $b_z=\\log_2|\\{y\\in Y:f(y)=f(z)\\}|$ for $z\\in Y$. For fixed $0<\\delta<1$, does $W\\le(4-\\delta)N$ imply $b_0\\ge(8-o(1))n\\log_2^2 n$ without further restrictions on depth? Conversely is $\\max_{z\\in Y} b_z\\le(8+o(1))n\\log_2^2 n$ attainable with $(3+o(1))L$ calls, arity at most $B$, total pins at most $(3+o(1))N$ including repeated, internal and tag pins, path length at most $(2+o(1))n/\\log_2 B$, one language for the family and two shared constants? Only the decision bit is required. Review both directions separately. Structural only, no cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Freeze exposure and an independent test before source disclosure. Separate the two verdicts under cost. Protected until 13:24:44 UTC or earlier settlement.",
+  "verifies": "mag-synth-lists",
+  "summary": "For fixed $0<\\delta<1$ an affine interface with $W\\le(4-\\delta)N$ forces $b_0\\ge(8-o(1))n\\log_2^2 n$. A matching bound on every positive list is attained with $(3+o(1))N$ total pins.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Affine interfaces and positive list size"
+  ],
+  "significance": "The same leading coefficient is forced over zero and attained uniformly over all positive records with three leading pins per input.",
+  "prior": "Pinned mag-synth-lists at 9ba1a87a3be04e6cdc96c05f2bfed920a771eba4 with the cited construction at 062e28b934dbd979a349f8a0d1d680cd782620d6. The earlier mag-check-lists review covered the weaker lower estimate. Sullivan (1967, DOI 10.1109/TIT.1967.1053953) and CSLib give the coset comparison. An independent retained-set average suffices here. Priority unresolved.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-leading/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-leading/Pairs.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-leading/Diameter.lean"
+  ],
+  "published": "2026-12-27T10:58:50Z",
+  "obligation": "cost",
+  "premises": "Let $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log_2 n)$ integral and $L=N/B$. Exact membership on every table of the paid binary AND, OR, unary NOT and constants slice, with free inputs, wires, fanout and output choice. A fixed nonuniform DAG of $O(L)$ arbitrary one-bit gates transmits only selected initial answers and $\\tau=o(N)$ raw taps, jointly affine on all inputs. Both stages may be nonlinear. The suffix may also read fresh inputs. Lower bound counts raw pins with multiplicity except optional tap transmission, for fixed $0<\\delta<1$ at unrestricted depth. Even changes give distinct positive tables over zero. Upper bound covers every positive record with at most $(3+o(1))L$ calls of arity at most $B$, $(3+o(1))N$ total pins including repeats, internal and tag pins, and $(2+o(1))n/\\log_2 B$ calls on a path. One language and two shared constants suffice for the decision bit.",
+  "gap": "No step missing for either assigned statement. Affinity translates each collision to zero. The upper construction uses unrestricted gate functions. Ordinary decision size and a necessity of such an interface remain open. No exact cap of $3N$ or varying deficit verdict. Material advance exposure to the supervisor summary was frozen. Lean checks finite sensitivity counting and the diameter inequality. Circuit interpretation, existence estimates, walk counting and asymptotics are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T10:43:22Z",
+      "test": "For the lower bound stress two-reader sites in a high-girth graph whose nonlinear gates reuse earlier answers. A simple cycle can be read injectively by projecting onto different incident bits. Try to force a sitewise alternative between many cheap invisible changes and a large class with an exact parity rule, testing that rule at the same history even under adversarial offsets, parallel edges and repeated pins. Count many distinct small supports directly rather than relying on the factor-three path packing. For the upper bound try to break the uniform bound using an off-center fiber, overlapping supports and far-apart positives. Independently count the surviving supports, check all exceptional probabilities over the whole catalog and test negative inputs with the same affine label. Audit arity, rounding, repeated internal and constant pins, language consistency across lengths and the longest dependency path at fixed slack.",
+      "exposure": "Prior exposure is material. I checked the earlier two bounds in mag-check-lists at d50aaf055e5e00b76cee37dda6ba41dac735e5aa, including the sparse ball, suffix charge and disjoint reader sets. I also reviewed the previous affine, incidence, mixing and cost assignments in this run. While locating the prior pin I saw the hour-seven report summarize the proposed coefficient eight, later reserve edges and common bases for sink histories, and an upper idea using diameter extremes and a weighted coset comparison. It named coefficient.md and upper.md at 9ba1a87a3be04e6cdc96c05f2bfed920a771eba4. I saw a search snippet about parity buckets, short cycles and raw flags. I have not opened the two later proof files. This is an independent test with advance knowledge of the claims and these ideas, not a blind first exposure."
+    },
+    "pin": {
+      "at": "2026-12-27T10:55:15Z",
+      "revision": "9ba1a87a3be04e6cdc96c05f2bfed920a771eba4",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-lists/coefficient.md": "b6ffe165297e47ab2793d5f17c1e3485e1c126ca756dc803d3e25631c250acdd",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-lists/lower.md": "8a53001de8d6bf4886c1f144b9a5bdc243548170979a91b0edc000147de7d255",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-lists/upper.md": "66d2c211c7f96d7dcb6653402494d260a1394d33f9e8cd1a2f95a972ccedbe9d"
+      }
+    }
+  }
+}
