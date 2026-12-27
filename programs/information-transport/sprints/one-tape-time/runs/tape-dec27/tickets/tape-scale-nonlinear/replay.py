@@ -145,6 +145,7 @@ def collapse():
     assert count > 0
     return len(vanishing), len(classes), count
 
+
 def patch():
     # Two rows, eight coarse columns, one fine bit. Two column bits
     # accompany the row in the key. Check every marked set of size four.
@@ -209,6 +210,31 @@ def grouping():
     return count, colors**owners
 
 
+def intervals():
+    # Each of the seven contributing visits writes one or two positions.
+    # In the second version there is also a fixed, already written prefix.
+    # Test every subset of at most q owners in the changing color.
+    s, q = 5, 2
+    cases = mixed = tight = 0
+    for route in product(range(4), repeat=7):
+        v = Counter(route)
+        charged = {p for p in v if 2 * q * v[p] > s}
+        assert len(charged) * s <= 2 * q * len(route)
+        slots = tuple(p for i, p in enumerate(route) for _ in range(1 + i % 2))
+        for length in range(q + 1):
+            for removed in combinations(v, length):
+                active = set(removed) - charged
+                mixed += int(bool(active and charged.intersection(removed)))
+                for prefix in ((), (-1, -1)):
+                    sources = [p if p in active else -1 for p in prefix + slots]
+                    changes = sum(a != b for a, b in zip(sources, sources[1:]))
+                    assert changes <= 2 * sum(v[p] for p in active) <= s
+                    tight += int(changes == s - 1)
+                    cases += 1
+    assert 0 < mixed and 0 < tight
+    return cases, mixed, tight
+
+
 def powers():
     for j in range(1, 257):
         sigma = Fraction(1, 2*j+2)
@@ -235,4 +261,5 @@ if __name__ == "__main__":
     print("clean and patched sparse tables", patch())
     print("weight histories", weighting())
     print("good colorings and total", grouping())
+    print("interval cases, mixed sets and four jumps", intervals())
     print("degrees", powers())

@@ -21,10 +21,10 @@ Put a word $`y`$ in $`\mathcal H`$ if for **every** nonzero vector of nonnegativ
 For a class $`\mathcal C`$ let $`\mathcal Q_{\mathcal C}`$ be the set of distinct words in that class actually submitted on the path. Fix any constant $`C`$ and any library $`\mathcal L`$ of at most $`N^C`$ full words. For sufficiently small constants $`c,c'\gt0`$, uniformly even **conditional on any fixed shift**,
 
 ```math
-\Pr[D\lt c n S^2,\ |\mathcal Q_{\mathcal H}\setminus\mathcal L|\le c'S/s\mid W]\le 2^{-\Omega(Sn)} . \qquad (17)
+\Pr[D\lt cNS,\ |\mathcal Q_{\mathcal H}\setminus\mathcal L|\le c'S/s\mid W]\le 2^{-\Omega(Sn)} . \qquad (17)
 ```
 
-This allows any call count. For every fixed $`\epsilon\gt0`$ we also have
+This allows any call count at the full movement scale. The key is to pay separately for packets contributing many intervals, even within a single query. For every fixed $`\epsilon\gt0`$ we also have
 
 ```math
 \Pr[G_j\le N^{2\mu-\epsilon},\ |\mathcal Q_{\mathcal H\cap\mathcal E}\setminus\mathcal L|\le c'S/s\mid W]\le 2^{-\Omega(Sn)} . \qquad (18)
@@ -41,17 +41,18 @@ Use the multiplicative weights argument underlying [boosting by weighted example
 Fix the shift and use [the packet fields and grouping](../tape-scale-affine/movement.md#local-records-on-a-fast-reference) at `be90b8b1520965cb5089e817bb0e3b55fd216cbe`. The number of visits and packets on either event satisfy
 
 ```math
-V_*\le 1+O(D/(Sn)+N/(Sn))\le O(cS)+o(S),\qquad P_*\le O(N/(Sn)).
+V_*\le 1+O(D/(Sn)+N/(Sn))\le O(cN/n)+o(N/n),\qquad P_*\le O(N/(Sn)).
 ```
 
-For (18) we have $`D=o(nS^2)`$. A named query crosses a visit boundary or enters pending at the common cut. Internal submissions follow their donor and cost nothing extra. Use tags of constant length, and the following rules for named queries.
+For (18) we have $`D=o(NS)`$. A named query crosses a visit boundary or enters pending at the common cut. Internal submissions follow their donor and cost nothing extra. Use tags of constant length, and the following rules for named queries.
 
 1. A library word may be identified at each nonempty incidence by its full index in $`O_C(n)`$ bits. For (18), any unexposed word outside the library can instead be preserved by [a negative certificate](../tape-scale-queries/polarity.md#another-price-for-unrestricted-negative-calls) at `69e938735126c4e58ee2eac0151020e14805ebc2`. Mark the actual positions and bits only where written, omitting the common pending prefix. The bill gives $`R=O(N^{1-\sigma-\epsilon})`$, so the total cost $`O(Rhn)=o(N)`$ fits. Even if all marks precede the cut, those bits are fixed.
-2. Among remaining names with more than $`s`$ contributing visits, use full positive projection labels at every incidence. There are at most $`2V_*/s`$ such names. Their total cost is $`O(snP_*V_*/s)=O(NV_*/S)=O(cN)+o(N)`$. This is the reason for the movement ceiling in (17).
-3. For each packet list once the distinct remaining words of $`\mathcal H`$ that it touches. In (18) all of these are exposed by step 1. Record their short descriptions and refer to the list by an index at each incidence. There are at most $`c'S/s`$ distinct such words on the path by hypothesis. The total description cost is $`O(snP_* c'S/s)=O(c'N)`$. Matching an index and the local list reproduces the reference fragment exactly, regardless of what other packets were used. Each local list size and each index costs $`O(n)`$ bits, since the number of names is at most $`1+2V_*`$. Empty lists are permitted. All tests of availability here are retrospective record choices.
-4. Every remaining named word has at most $`s`$ contributing visits and lies outside $`\mathcal H`$. Flag whether each actual whole fragment extends to a positive word, as in the earlier replay. Take a witnessing weighting on which every pattern has **more** than $`1/b`$ relative mismatch. Give positions to their writing packets, with a fixed dummy owner before the cut. Duplicate slots according to integer weights. By further duplication make every total equal to a common multiple $`R_*`$. No duplication enters the machine or its records.
+2. For each packet list once the distinct remaining words of $`\mathcal H`$ that it touches. In (18) all of these are exposed by step 1. Record their short descriptions and refer to the list by an index at each incidence. There are at most $`c'S/s`$ distinct such words on the path by hypothesis. The total description cost is $`O(snP_* c'S/s)=O(c'N)`$. Matching an index and the local list reproduces the reference fragment exactly, regardless of what other packets were used. Each local list size and each index costs $`O(n)`$ bits, since the number of names is at most $`1+2V_*`$. Empty lists are permitted. All tests of availability here are retrospective record choices.
+3. Every remaining named word lies outside $`\mathcal H`$. Flag whether each actual whole fragment extends to a positive word, as in the earlier replay. For query $`i`$ and packet $`p`$ let $`v_{ip}`$ count the visits of **this packet** writing at least one bit of this query. When $`2qv_{ip}\gt s`$, store the exact rank of its fragment if listed. Every visit contributes to at most two named queries, so $`\sum_{i,p}v_{ip}\le2V_*`$. Thus at most $`4qV_*/s`$ ranks are stored, costing $`O_j(nV_*)`$ bits. The visit fields determine which fragments are charged. There is no cap on the total visits contributing to one query.
 
-For step 4 color all the owners with $`m=\lceil N^\eta\rceil`$ colors by [the grouping lemma](../tape-scale-affine/Grouping.lean). For $`Q\le1+2V_*`$ such queries, its condition holds since
+For each step 3 query take a witnessing weighting on which every pattern has **more** than $`1/b`$ relative mismatch. Give positions to their writing packets, with a fixed dummy owner before the cut. Duplicate slots according to integer weights. By further duplication make every total equal to a common multiple $`R_*`$. No duplication enters the machine or its records.
+
+For step 3 color all the owners with $`m=\lceil N^\eta\rceil`$ colors by [the grouping lemma](../tape-scale-affine/Grouping.lean). For $`Q\le1+2V_*`$ such queries, its condition holds since
 
 ```math
 Q R_*^{q+1}\lt m^q \lceil R_*/b\rceil^{q+1}
@@ -59,9 +60,13 @@ Q R_*^{q+1}\lt m^q \lceil R_*/b\rceil^{q+1}
 
 provided $`Q b^{q+1}\lt m^q`$. This follows from $`Q=O(N)`$ and the chosen slack $`1+(q+1)\delta\lt q\eta`$. Skip the coloring when $`Q=0`$, using any assignment.
 
-Replace one color while retaining the complementary packet visits. In each step 4 call, after setting aside at most $`q`$ owners of that color, the remaining slots have total weight strictly less than $`R_*/b`$. If the assembled word were positive then the reference fragments of the set-aside owners would each extend to a positive word by the flags. Use those extensions on their intervals and the assembled positive elsewhere. This defines a pattern on the **original entire word**, including positions of weight zero. Its index changes at most $`s`$ times by the visit bound and the common pre-cut interval. It disagrees with the reference on at most the residual weight. This contradicts the chosen weighting. Such a reference is itself negative since every positive belongs to $`\mathcal H`$. Thus actual answers survive each one-color substitution.
+Replace one color while retaining the complementary packet visits. In each step 3 call, after setting aside at most $`q`$ owners of that color, the remaining slots have total weight strictly less than $`R_*/b`$. If the assembled word were positive then all reference fragments would be listed by the flags. For each real set-aside owner with $`2qv_{ip}\le s`$, use one positive extension of its reference fragment on all its intervals. Use the assembled positive at all other positions. In particular this works for every set-aside owner with $`2qv_{ip}\gt s`$, whose entire fragment is fixed by its rank. The pre-cut interval is fixed as well.
 
-The chosen weightings and the coloring depend on the reference only. Equal packet records supply all tags, flags, descriptions and ranks needed for the substituted fragments. A pending query submitted with no new writes is already fixed. Use the earlier name, pending count and reply fields, preserving the current symbol at pauses, the marker and the final decision as in [the earlier replay](../tape-scale-affine/movement.md#why-one-color-at-a-time-preserves-the-replies). List lengths and fixed or count-delimited fields keep records prefix-free. There are at most $`2V_*`$ incidences. Thus the ordinary fields and library references cost $`O_C(nV_*)=o(N)`$. The two copies of slab snapshots and the deficiency slack still cost at most $`3L/16+o(L)`$. Soundness for each color costs at most $`m\log|A|=o(L)`$ altogether.
+This defines a pattern on the **original entire word**, including positions of weight zero. Each contributing visit writes one interval because the buffer is append-only and unique. An index change requires entering or leaving a visit interval of one of the selected owners with unstored ranks. There are at most $`q`$ of these owners with at most $`s/(2q)`$ visits each. Even charging both ends gives at most $`s`$ changes. The initial common interval always uses the assembled word. Adjacent distinct extensions need only one change at their shared endpoint. The pattern disagrees with the reference on at most the residual weight. This contradicts the chosen weighting. Such a reference is itself negative since every positive belongs to $`\mathcal H`$. Thus actual answers survive each one-color substitution.
+
+[Intervals.lean](Intervals.lean) checks the aggregate cost in `ranks` and the change bound in `changes`. For `changes` take consecutive pairs for the edges, their endpoint owners for the two maps, and a distinct extension index for each active packet. Each visit contributes at most two boundary edges for its owner because its positions form an interval. Every other owner, including the dummy, uses index zero. [Majority.lean](Majority.lean) checks the weight update and resulting majority bound. For the zero weight vector its approximation hypothesis is automatic since the pattern set is nonempty.
+
+The chosen weightings and the coloring depend on the reference only. Equal packet records supply all tags, flags, descriptions and ranks needed for the substituted fragments. A pending query submitted with no new writes is already fixed. Use the earlier name, pending count and reply fields, preserving the current symbol at pauses, the marker and the final decision as in [the earlier replay](../tape-scale-affine/movement.md#why-one-color-at-a-time-preserves-the-replies). List lengths and fixed or count-delimited fields keep records prefix-free. There are at most $`2V_*`$ incidences. Thus the ordinary fields, library references and stored ranks cost $`O_{C,j}(nV_*)=O(cN)+o(N)`$. The two copies of slab snapshots and the deficiency slack still cost at most $`3L/16+o(L)`$. Soundness for each color costs at most $`m\log|A|=o(L)`$ altogether.
 
 For each fixed shift the independent polynomial rows give the same deficiency probability $`2^{-\Omega(Sn)}`$ before any event conditioning. A remaining reference would satisfy
 
@@ -70,6 +75,14 @@ L\le3L/16+O((c+c')N)+o(L).
 ```
 
 Choosing both constants sufficiently small proves (17) and (18).
+
+The improvement over charging full labels for **every** packet of a query with more than $`s`$ contributing visits is consequential. That earlier charge is $`O(N V_*/S)`$, which only gives (17) up to movement $`c n S^2`$. Here the rank fee is $`O_j(nV_*)`$ even with many short contributions to long-lived queries.
+
+### Combining (17) with the fixed menu
+
+There is a stronger version of (2). With the same law, menu, library and movement cutoff, the exception budget $`c'S/s`$ may count only **distinct unmatched words in** $`\mathcal H\setminus\mathcal L`$. Repetitions, library words and calls outside $`\mathcal H`$ are unrestricted. To see this, take indicator weights on a matching test's positions. If a matching word lies in $`\mathcal H`$, its value there is within $`h/b`$ errors of the projection of a whole pattern. Projection cannot increase the number of changes. Since $`1/b\le\gamma`$ eventually, (5) excludes this case except on mass $`2^{-3sn}`$. On the rest, every submitted word in $`\mathcal H\setminus\mathcal L`$ must be among the counted exceptions. Apply (17) averaged over the shift and add the two exceptional masses. This gives the same joint $`2^{-\Omega(sn)}`$ bound. It does not condition (17) on a successful test.
+
+### Consequence for the set of distinct words
 
 One consequence of (18) concerns the **actual set** of words. Let $`E_0`$ be the low-bill event there, of mass $`p\gt0`$. Given only $`W`$, any proposed value for $`\mathcal Q_{\mathcal H\cap\mathcal E}`$ has probability at most $`2^{-\Omega(Sn)}/p`$ of being correct conditional on $`E_0`$, averaged over $`W\mid E_0`$. The guessed set may be trimmed to size $`N`$ since $`R\le N`$ eventually on this event. Use the guess as the library for each fixed shift, average the joint bound, then divide by $`p`$. In particular the conditional Shannon entropy of this unordered set given the shift on $`E_0`$ is at least $`\Omega(Sn)+\log p`$, by Jensen's inequality. This cost is about the variability of the submitted words across the row seeds.
 
