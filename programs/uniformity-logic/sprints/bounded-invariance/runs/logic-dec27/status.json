@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T15:45:40Z",
   "review": "2026-12-27T17:45:40Z",
   "status": "accepting",
-  "as_of": "2026-12-27T09:16:24Z",
-  "catalog_revision": 39,
+  "as_of": "2026-12-27T09:17:14Z",
+  "catalog_revision": 40,
   "tickets": [
     {
       "id": "logic-path",
@@ -492,6 +492,18 @@
       "expires_at": "2026-12-27T10:16:01Z",
       "description": "Do the squared-logarithmic and fixed-root clocks preserve the exact multiplicity of accepting histories in both directions?",
       "checkpoint_at": "2026-12-27T09:16:01Z"
+    },
+    {
+      "id": "logic-check-rate",
+      "question": "Review this statement. A fixed deterministic finite automaton $A$ has two named heads on one immutable binary word of length $m$. Both start at the left marker at position zero. Each instruction reads their two current symbols and simultaneously keeps each head in place or advances it one step right, clipped at the right marker at $m+1$. No position or coincidence tests or additional storage. A terminal state halts and repeated configurations reject. Let $G_A(m)$ be the maximum absolute difference of positions over all words of length $m$ and all configurations, including both markers, rejection and halting. If $G_A$ is unbounded, there exist $\\epsilon_A>0$ and $m_A$ such that $G_A(m)\\ge (1+\\epsilon_A)\\log_2(m+2)$ for every $m\\ge m_A$. Neither parameter is required to be computable. Review only this assertion. Structural only, no cryptanalysis or solver development. Protect through 13:18 UTC unless resolved or decisively blocked.",
+      "family": "CHECK",
+      "test": "Record prior exposure and freeze a self-chosen adverse test before receiving sources.",
+      "verifies": "logic-syntax-rate",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Must the maximum unbounded head distance of a fixed binary two-head automaton eventually exceed the logarithm by a fixed positive factor?"
     }
   ]
 }
