@@ -1,0 +1,43 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-reuse-forecast",
+  "question": "For reuse, replace grid equality by a single bit. In the tape-reuse-budget format take independent fair bits at all six ports of every vertex in all $k$ blocks of size $p=k^2$. For selector $b_i$ in block $i$ take the XOR of $z_j(v)y(T_jv)$ over vertices and its three selected ports exactly as in that problem. Return the XOR across blocks. Allow one arbitrary joint law of the late selector vector $b$ and initial configuration $P$ independent of the data, with $\\mathbb E_P\\max_b\\Pr[b\\mid P]\\le 2^{-\\epsilon k}$ for fixed $0\\lt\\epsilon\\lt1$. Keep the one local work head, one pausable input with permanent marker, fresh independent coins, almost sure halting and one final answer. Count moves from the prepared cut through halt. Does success at least $1/2+\\eta$ on this law for fixed $\\eta\\gt0$ require $\\Omega_{\\epsilon,\\eta}(kp^2)$ expected moves for each fixed machine? Seek a bound on correlation restricted to low movement if valid. Compare an early selector from blank and the one-bit error threshold. Record the receiving decision on the distinct SYNTH layout result when available. Three hours from claim or decisive evidence in this window. Structural only, no cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Test the signed estimate of tape-reuse-bit/error.md on a single global record from tape-reuse-budget. At a split, disjoint selected edges need a rank bound despite bilinear terms sharing vertices. Work through the cursor log and heavy snapshots on one path, conditional prediction from the entire data before the first selector, an independent tile offset, and local coin coupling. A choice of a good offset separately for each run may bias the signed sum. Try a bounded weight depending on crossings or randomize the offset. Test rare concentrated preparations and near-complete disclosure.",
+  "verifies": null,
+  "summary": "For independent fair grid data and posterior guessing probability at most $2^{-\\epsilon k}$, fast runs have $2^{-\\Omega(k)}$ signed mass and fixed parity advantage requires $\\Omega(kp^2)$ expected moves.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-reuse-budget",
+    "uses=tape-dec27/tape-reuse-bit",
+    "uses=tape-dec27/tape-check-order",
+    "uses=tape-dec27/tape-synth-layout"
+  ],
+  "subjects": [
+    "one-tape movement",
+    "late selectors",
+    "parity"
+  ],
+  "significance": "At one independent fair selector the cheap accuracy threshold is $3/4$. With $k$ early bits or checked guesses, $O(p^2)$ time suffices. Conditional transfer to the ordered slot example gives linear early time on prescribed lengths and $\\Omega(N^2/\\log N)$ late expected movement by reusing both masks.",
+  "prior": "Krause, Savický and Wegener TR99-011 Lemma 5 uses separated pairs in a fixed order. Viola 2022 Theorem 6 certifies low-crossing boundaries. Here side totals preserve cancellation under an actual movement cap with a common forecast and arbitrary selector posteriors. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-forecast/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-forecast/forecast.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-forecast/distance.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-forecast/controls.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-forecast/slots.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-forecast/Sign.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-forecast/Offset.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-forecast/Distance.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-forecast/formal.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-forecast/filters.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-forecast/grid.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-forecast/slots.py"
+  ],
+  "published": "2026-12-27T10:50:20Z",
+  "obligation": "reuse",
+  "premises": "For $k$ grids of $p=k^2$ vertices, all $6kp$ fair data bits are independent and jointly independent of the late selector and prepared configuration $(b,P)$. Assume $\\mathbb E_P\\max_v\\Pr[b=v\\mid P]\\le 2^{-\\epsilon k}$. One fixed local work head, pausable forward input, permanent marker, fresh independent coins and almost sure halting with one parity answer. One forecast before any selector works across offsets. Count work displacements from preparation through halt.",
+  "gap": "The signed estimate controls unnormalized mass. Marginal independence and average Shannon entropy alone fail. A transfer to a different source needs cancellation and a cheap early algorithm for that same law. Lean verifies three finite implications. Tape coupling, expansion and accounting await independent review."
+}
