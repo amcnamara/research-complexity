@@ -1,0 +1,40 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-symmetry-unoriented",
+  "question": "Under symmetry and endpoint, remove orientation from both relations in the successor comparison. Use ordinary three-variable first-order logic with equality, one symmetric irreflexive graph relation $E$, and only the undirected adjacency $S$ of an auxiliary linear order. No labels, distinguished endpoints, counting, arithmetic or other predicates. Is one effective sentence per blank machine enough to be false on every nonpath $E$ and to have disagreement at precisely the strictly increasing polynomial unary image of accepting times? Require the same $E$ in both evaluations and handle reversal symmetries. Compare the nearby two-variable control on all graphs and separately on path inputs. Identify the first obstruction or the smallest additional orientation information needed if necessary. Structural only, no cryptanalysis or solver development. Protect through 12:22 UTC unless resolved or decisively blocked.",
+  "family": "SYMMETRY",
+  "test": "Independently reverse the direction of a single block, a whole path, or alternating chains. Test a detached cycle and the fact that an undirected order on two points admits only one adjacency relation.",
+  "verifies": null,
+  "summary": "Three variables over two undirected adjacencies reject nonpaths and give disagreement on the same path precisely at sizes $3K_M(t+1)(2t+1)$ for accepting times $t$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-symmetry-next",
+    "uses=logic-dec27/logic-symmetry-fo"
+  ],
+  "subjects": [
+    "successor-invariance",
+    "finite-model-theory",
+    "descriptive-complexity"
+  ],
+  "significance": "Three names over undirected adjacencies retain the full bounded inspection question on graphs and on paths. Two names permit global invariance tests on either domain.",
+  "prior": "Benedikt and Segoufin Proposition 3.1 and Manuel Theorem 4(b) use labelled directed string or text settings. Kopczyński and Tan Theorem 1.1 preserve variables under an affine bipartite graph encoding. The joint path, undirected adjacency and exact timing restriction has open priority. The two-variable comparison uses Figueira and the two-forest theorem of Charatonik et al.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-unoriented/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-unoriented/blocks.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-unoriented/control.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-unoriented/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-unoriented/lift.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-unoriented/check_blocks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-unoriented/check_machine.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-unoriented/check_counts.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-unoriented/check_control.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-unoriented/Roles.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-unoriented/Join.lean"
+  ],
+  "published": "2026-12-27T08:50:11Z",
+  "obligation": "symmetry",
+  "premises": "One fixed three-variable sentence per blank machine. The same finite simple graph $E$ is used twice. Each $S$ is the undirected adjacency of one whole linear order. The directed grid has isolated common forward steps. A fixed unary scale $3K_M$ and the synchronized clock give polynomial cost per fixed description with no effective exponent assumption.",
+  "gap": "Independent review is due for the fixed-graph interpretation and directed grid dependencies. A detached cycle in the auxiliary input invalidates the argument. Global two-variable decidability excludes this compiler format even with counting. Existence of the unrestricted bounded inspector remains open."
+}
