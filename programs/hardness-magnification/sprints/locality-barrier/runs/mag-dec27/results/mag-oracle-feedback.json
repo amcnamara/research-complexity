@@ -1,0 +1,41 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-oracle-feedback",
+  "question": "In exact paid De Morgan MCSP let $N=2^n$, $s=n^2$, $B=2^m=\\Theta(n^4\\log n)$, $L=N/B$, $t=\\lfloor s/32\\rfloor$, $T=Lt$. Keep the complete projection lists and exact decision of mag-oracle-incidence on every input, total fixed local width $o(N)$. Charge every physical ordinary gate once, allowing arbitrary binary functions, free fanout, $S\\le 2N+o(N)$, arbitrary one-bit queries of arity $O(B)$, nesting $O(n/\\log n)$ and $O(QB)$ query pins. Does $Q/T\\to\\infty$ remain necessary with arbitrary sharing and nonlinear gates whose raw ancestor sets can grow without bound? Or exhibit a bounded-ratio construction. A separating intermediate test must handle a linear number of nonlinear reused gates with growing ancestry, beyond the bounded ancestry report. Locality obligation. Structural work only. No cryptanalysis or solver development. Protect until 13:24:44 UTC or earlier settlement.",
+  "family": "ORACLE",
+  "test": "Compare 2389ddb54 and the supervisor extension 9595e720b. My control is a long recurrence with one fresh raw bit at every noninitial owner and two outgoing arcs. If each owner is reversible in that bit, write its output as the bit XOR a function of predecessors. Even a nonlinear function permits prescribed changes to be reset by changing only immediate successors. Investigate failure of this substitution at irreversible owners with highly correlated controls, including arbitrary answer feedback. Check whether the graph budget or the projection promise can force simultaneous resets. The old affine and small reuse cases alone cannot decide this. Record the first surviving countermodel, separate conditional consequences and keep query/ordinary prices explicit.",
+  "verifies": null,
+  "summary": "Full projections force $Q/T\\to\\infty$ for two-predecessor layered owners with ordered address bins, even with unbounded ancestry and arbitrary answers. Free processing permits $Q=O(T)$ with stable erasures in fixed triples at $h=\\Theta(n^{1/8})$ windows.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-oracle-incidence",
+    "uses=mag-dec27/mag-check-projection",
+    "extends=mag-dec27/mag-charge-hybrid",
+    "uses=mag-dec27/mag-check-hybrid"
+  ],
+  "subjects": [
+    "locality",
+    "cost"
+  ],
+  "significance": "The lower test tolerates linearly many reused nonlinear gates with growing ancestry and arbitrary feedback. Conditional resets, the switch support inequality and a cost for literal masks isolate ordinary steps. The free triple protocol shows the stable erasure premise alone can lose the divergence.",
+  "prior": "Zhang v1 Section 4.1 gives single-exit compression. Extends the supervisor count at 9595e720b and CHARGE pairing at 0345c16cb. Uses the conditioned walk at cadf3cfb1 and replay at d63c99bdb. The separate stable-window lower bound at 428ca324f is a candidate. No priority claim.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-feedback/checks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-feedback/layers.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-feedback/reset.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-feedback/sampling.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-feedback/cuts.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-feedback/causal.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-feedback/batches.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-feedback/private.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-feedback/triples.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-feedback/Feedback.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-feedback/replay.py"
+  ],
+  "published": "2026-12-27T10:13:13Z",
+  "obligation": "locality",
+  "premises": "Exact paid De Morgan MCSP at $s=n^2$, $N=2^n$, prefix blocks $B=\\Theta(n^4\\log n)$ and $T=(N/B)\\lfloor s/32\\rfloor$. One DAG supplies exact decision and full local projection lists on all inputs, of total width $o(N)$. Charge $S\\le 2N+o(N)$ arbitrary binary gates once and $Q$ one-bit queries of arity $O(B)$, nesting $O(n/\\log n)$ and $O(QB)$ pins. The layered obstruction uses ordered address bins and almost all owners with one private input, two incoming values and two exits. The separate triple control prices answers with free processing between readings.",
+  "gap": "The gate count supplies neither the layer placement nor the two predecessor slots. Scrambled graphs can defeat those deductions yet fail recovery. At polynomially many windows even stable erasures on fixed triples permit $O(T)$ answers with free control. Price the physical processing of mixed signals or obtain a bounded-ratio DAG. The unrestricted projection question and decision alone remain outside the proof."
+}
