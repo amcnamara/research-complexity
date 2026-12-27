@@ -1,0 +1,48 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-total",
+  "question": "Take integers $n,t\\ge1$, $h=2^n$, $[k]=\\{1,\\ldots,k\\}$. The supplier sees $x\\in[h]^t$, observer $(u,V)\\in[t]\\times\\{0,1\\}^h$, reader $i\\in[h]$. Every triple is legal, answer $[x_u=i]V_i$. Fix inputs before public randomness. All maps are deterministic given the coins, local work and descriptions free, lengths fixed in binary bits including control. Require success at least $2/3$ on every triple, or probability one when specified exact. A separate first cut sends $\\alpha(x)$ to a receiver with $(u,V,i)$, a separate second cut sends $\\beta(x,u,V)$ to the reader. In a chain only the observer receives $A(x)$ of $p$ bits and only the reader receives $B(A(x),u,V)$ of $q$ bits. No other communication or information. Is the following statement true? The separate costs are at most $t$ and one bit respectively, both optimally one when $t=1$, and the exact second cost is $n+1$. Every chain satisfies $q\\ge h2^{-3p/t}/(54\\ln2)$ and for $t=1$ also $q\\ge h2^{-p}/(18\\ln2)$. The minimum $\\max(p,q)$ is $\\Theta(n)$ for $t=1$ and $\\Theta(n^2)$ for $t=n$.",
+  "family": "CHECK",
+  "test": "Freeze your own falsification test and record prior exposure before inspecting evidence. Review only this statement after pinning the supplied revision. Protect to 17:30 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "verifies": "sb-random-cover",
+  "summary": "For the total query with pointwise public error at most $1/3$, the minimum $\\max(p,q)$ is $\\Theta(n)$ at $t=1$ and $\\Theta(n^2)$ at $t=n$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "communication",
+    "information"
+  ],
+  "significance": "The observer may learn very different amounts about different rows. Accounting for conditional index probabilities still bounds every chain. An exhaustive test finds a strict advantage for unequal groups on the matched distribution.",
+  "prior": "Reused reviewer with close exposure to the earlier partial table proof. The new density argument and Lean check use no earlier project lemma. Nayak Theorem 2.3 and Miltersen, Nisan, Safra and Wigderson Theorem 7 give related one-row bounds. Du and coauthors Theorem 5.7 assumes product inputs. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-total/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-total/Density.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-total/audit.py"
+  ],
+  "published": "2026-12-27T13:52:41Z",
+  "obligation": "chain",
+  "premises": "For $n,t\\ge1$ and $h=2^n$, every triple is legal and fixed before the coins. One shared protocol answers $[x_u=i]V_i$. Only the observer sees the fixed $p$-bit header and the reader sees only its index, the coins and the fixed $q$-bit report. All control bits count. The separate lengths are at most $t$ and one, both optimal at $t=1$. Exact second cost is $n+1$. Every chain has $q\\ge h2^{-3p/t}/(54\\ln 2)$ and at $t=1$ also $q\\ge h2^{-p}/(18\\ln 2)$.",
+  "gap": "No gap found in the isolated total statement. The chain bounds are formal for finite public strategy laws. Reduction from arbitrary tapes, separate costs and growth comparisons were checked by hand. The full tradeoff at other first lengths and the parent's cover arguments are outside this review.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T13:32:52Z",
+      "test": "Attack the chain by letting the first message concentrate almost all of its description on a random subset of addresses, with unequal cell sizes and highly biased decoders elsewhere. Restrict to matched indices chosen before the coins, and compare the real index law to a fresh uniform index given the same header, row and coins. Bound the sum of squared correlations with the table bits via an exponential moment of the report codebook. Try a relative entropy change of measure using the positive correlation as an acceptance probability, retaining the full one-third bias in the exponent. For one supplier coordinate check by counting fibres directly. Test small skew partitions and decoder tables exhaustively. Audit the one-bit protocols on empty and singleton answer sets including the equality boundary, zero-length impossibility, exact second-cut outcomes, and both growth regimes.",
+      "exposure": "Reused CHECK session. I reviewed the opening deterministic example, the public-coin table result, the fractional lower example, noisy allocation and weighted chain. I have seen the sprint and program records, related run leads and prior searches including random access coding and Chained Index. The partial table case and its information bounds are close prior exposure. I do not recall reading a proof of this particular total statement. This is an informed independent test."
+    },
+    "pin": {
+      "at": "2026-12-27T13:33:15Z",
+      "revision": "189b86e5dfcbbd1bf0571d997693b8305ea1e90b",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-cover/Counter.lean": "46e81985342cfe6123d0fe8970b17e5ad88718d15612476c93299d84d69d7bbe",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-cover/Sampling.lean": "98be4e18df5f9b459902515fa87abfa7191cdd3fac189da122bb004dbf131624",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-cover/comparison.md": "52079188810820fe31cef4290c1a5304bb5768e515875384d5ea43e609466caf",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-cover/proof.md": "4847bb6c850b78fd6ca5f645d8e43f4f9ac6fba91dd11cd8bdd06183a6ffacfc",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-cover/replay.py": "110192082f7e3587306a1e23074d62083d1d4e8308f5f39e6e834b5d1a80c63c",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-cover/verify.sh": "57fdd64cd1028f403cef853c808ee68029f6fc4f7796f7d71515298731eb3b4a",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-random-cover.json": "01a90b12223fa3d2a00e772cdd43dba6f8641dac4b1508b53d22ff17bc72a7e0"
+      }
+    }
+  }
+}
