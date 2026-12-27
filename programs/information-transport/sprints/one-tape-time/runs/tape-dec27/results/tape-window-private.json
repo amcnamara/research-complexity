@@ -1,0 +1,38 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-window-private",
+  "question": "Windows. Replace catalogue-specific preparation by private coins on a blank start in the timed common-reference experiment of tape-window-local. Give only the parameters $N$ and $h=\\lceil\\log_2 M\\rceil$ in a fixed binary format at zero, independent of $Y$. One fixed table, unit moves, binary work cells, one pausable input with persistent marker and one delayed verdict. For any fixed catalogue $Y$ of $M$ words draw one path per word independently, with fresh fair choices. All branches must halt accepting by $N(1+h+\\log N)^{O(1)}$ paid steps. For each fixed $Y$, with probability at least $0.99$ over this one draw, must every legal timed assembly using both rules, one supplied reference per batch and any changes, be an entire supplied history? Include all choices and initial steps in the histories. Resolve existence with only $O(h+\\log N)$ coin bits, in particular when $h=\\lfloor\\sqrt[3]N\\rfloor$ and when $M$ is polynomial. Seek a necessary coin count for subquadratic time in the sparse regime. Compare public random preparation, arbitrary deterministic guesses and the stronger demand covering every accepting path. This is a limit of positive closure only. Three hours from claim or decisive evidence within the remaining run. Structural only, no cryptanalysis or solver development.",
+  "family": "WINDOW",
+  "test": "Test unrelated random identifiers for donors, including splices during their generation and at the last visit, with no free secret memory. Try packing disjoint pairs witnessing a failure for one fixed choice string and ensure that their hybrids are absent from the chosen catalogue. Separate failure for some random choices from failure typically on a fixed input set.",
+  "verifies": null,
+  "summary": "For each fixed catalogue, $2h+6$ private bits per word suffice for entire-history closure with probability at least $127/128$ in $O(N(1+h+\\log N))$ time. Sparse catalogues require $\\Omega(h)$ bits with a fixed power saving in time.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-window-local",
+    "uses=tape-dec27/tape-window-joint",
+    "uses=tape-dec27/tape-window"
+  ],
+  "subjects": [
+    "Private choices and timed positive closure"
+  ],
+  "significance": "A single private sample per word can defeat the positive assembly test without catalogue preparation. Coordinated guesses, common seeds and universal path coverage have different requirements.",
+  "prior": "Thistlethwaite v1 and Khanukov v1.0.2 use timed substitutions. The local ticket used common preparation and balanced records. Pitassi Lecture 1 Example 5 gives polynomial comparison. GUV JACM Theorem 3.3 supplies the graph for coordinated guesses. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-private/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-private/paths.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-private/necessity.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-private/choices.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-private/selection.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-private/checks.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-private/Private.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-private/Selection.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-private/check.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-private/segments.py"
+  ],
+  "published": "2026-12-27T11:17:43Z",
+  "obligation": "windows",
+  "premises": "Fix a catalogue of $M$ words of length $N$ before sampling. Only $N,h$ initially, $h=\\lceil\\log_2 M\\rceil$. One fixed binary table, pausable input, one delayed decision, all steps and choices charged. Both timed rules use one supplied reference across the final scans. The lower bound uses $2\\le M$, $h\\le N/32$ and $T=o(N^2/\\log N)$.",
+  "gap": "The machine accepts outsiders. Positive closure does not imply soundness on unseen continuations or a fixed-language lower bound. The precise additive coin cost remains partly open. Seven Lean lemmas and finite checks cover parts of the hand proofs. Independent review pending."
+}
