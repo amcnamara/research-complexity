@@ -1,0 +1,34 @@
+# Scope and provenance
+
+The graph result concerns a variable number of successful choices of a **single unary singleton** on the same graph, with an external size-dependent degree cap. The singleton can be read again inside the two-variable formula. Each appearance of a rooted answer uses the same underlying graph. Neither a separate graph per start nor a single arbitrary coloring is sufficient.
+
+## Earlier work used in this checkout
+
+The following published files were compared byte for byte with the indicated revisions on main.
+
+| Evidence | Revision | What carries over |
+| --- | --- | --- |
+| [Fixed-degree sizes](../logic-synth-degree/sizes.md) and [locality](../logic-synth-degree/locality.md) | `19d696ed377e8dfcbc99e6f085cee1feb6da1e44` | Exact test at a constant degree and a sublinear threshold |
+| [Independent review](../logic-check-degree/review.md) | `99dcd500cdd93afb29bfef609abd23738844d0ed` | Rooted pattern enumeration and compatibility of sign choices at fixed degree |
+| [Minority small model](../logic-synth-minority/small.md) | `f38bdbf0abce50027f38075eff4eb6259878de41` | Rebuilding using unary flags and three witness pools, applied to a fixed number of marks in the seed |
+| [Square-root cap](../logic-path-cap/bands.md) and [transfer](../logic-path-cap/transfer.md) | `14d127f69bd5f817337595aed91909a56c2f8d0e` | High-degree hub as an adverse test, ordered rank comparison and filtering a positive query |
+| [Radix table](../logic-path-radix/grid.md) and [carry proof](../logic-path-radix/Carry.lean) | `cfad8bd783934af14f5aa207414ef4dde196b6a7` | Tile rule and carry. The tests import `syntax.py`, `language.py`, `tiles.py` and `fixtures.py` there |
+| [Counting words](../logic-symmetry-thin/words.md) | `cc6f9a8e4bf492ee32b51337698e48f5811e8fde` | Two population bounds can force all words to occur exactly once. Here the upper bound comes from degree and auxiliary slots |
+| [Padded translation](../logic-proof/proof.md) and [weaker clock](../logic-proof/prefix.md) | `235c62724940f62a51edc5a2fb3d2424e57edad8` | Universal verification, timed simulation and the need to specify the allowed translation cost |
+| [Charged oracle](../logic-oracle-joint/joint.md) | `6d00ff68bae78acc60c657146274d000c805b2f4` | Raw columns with fresh witnesses and a well-founded auxiliary service |
+
+The reviewed fixed-degree argument does not give a uniform cost estimate as the degree grows. The first extension charges all its pattern enumeration at the double logarithm. The two extra components then remove the need for that enumeration in the large-degree part of the subpower proof. The old high-degree hub cannot meet both new inequalities even with unlimited padding. Saturating a gate and the parents of words yields a different scale of clock. The present constructions, upper bounds and scope changes await independent checking.
+
+## Primary comparisons
+
+* [Kieroński and Otto, Proposition 4, pp. 5–6](https://www2.mathematik.tu-darmstadt.de/~otto/papers/fo2eq2011.pdf#page=6) replace a substructure with a bounded one preserving the required types in Scott normal form. That is a precedent for the finite seed argument. We do not assume such rebuilding preserves a prescribed degree cap or the number of successful unmarked starts.
+* [Kopczyński and Tan, introduction](https://arxiv.org/pdf/1304.0829#page=1) ([journal](https://doi.org/10.1137/130943625)) give semilinearity for the spectra of fixed sentences with two variables and counting. Here the number of starts and admissible degree vary with size. Applying the theorem separately to larger sentences that mark more roots would need a uniform cost analysis. [Berkholz, Krebs and Verbitsky, Theorem 7.1](https://arxiv.org/pdf/1212.2747v4#page=21) obtain a quantifier alternation collapse over **uncolored** graphs. The distinguished singleton provides a unary color.
+* [Dawar and Kopczyński, Section 5](https://lmcs.episciences.org/4050/pdf#page=11) bound the nondeterministic complexity of first-order spectra at fixed degree by using neighborhood types. They test a model of the prescribed order. We use the sum of shortest-path layer bounds explicitly and isolate a live part polynomial in the **bit length** when the fixed seed is absent. The original degree is allowed to grow.
+* [Chen and Flum, A Parameterized Halting Problem, Theorems 7 and 34](https://basics.sjtu.edu.cn/~chen/papers/3hal-fel.pdf#page=31) give the polynomial endpoint, with nonacceptance as the yes polarity. Their [bounded order paper, equation (4) and Theorem 7](https://basics.sjtu.edu.cn/~chen/papers/enum.pdf#page=5) supplies the bounded semantics. The [direct arity comparison](full.md) derives the precise slower guarantee with the size of the ordered universe as the time argument. Encoding computation by finite tables is classical. Compare [Grandjean's spectrum bounds](https://doi.org/10.1137/0213025) for the number of universal quantifiers, a different resource from input arity.
+* [Khaniki, Definition 2.3 and the discussion before Theorem 4.2](https://arxiv.org/pdf/1904.01362v2#page=14) ([journal](https://doi.org/10.1017/jsl.2021.99)) distinguishes translation from a length comparison and discusses subexponential and quasipolynomial simulation. The graph comparison uses deterministic translation at the input proof length. The [translation proof](translation.md) makes the common power across competitors explicit. [Egidy's jump-operator question](https://arxiv.org/abs/2606.01242) concerns strengthening systems by proof length. These are different quantifiers. No proof-length implication is substituted for a translation procedure.
+
+## Search limits
+
+Local work included the program and public semantic indexes, the academic graph, external searches and primary texts. Search terms covered two-variable graphs, first-point degree bounds, bounded-degree spectra, parameterized halting, p-optimal proof systems and subexponential simulation. Local reference and citation checks included the two Chen–Flum conference identifiers `10.1007/978-3-642-30891-8_17` and `10.1007/978-3-642-14162-1_27`, both the Kopczyński–Tan and Khaniki preprints and journal identifiers, and `arXiv:1212.2747`. For example, the local CS citation subsets for those two conference records contained just one and two incoming records respectively and no outgoing records.
+
+The local snapshot used arXiv 316 with changes through 25 December 2026, CS S2AG v2 dated 10 November 2026 with citing years from 2020 and abstracts from 2018, and July 2026 Crossref-to-arXiv data. Coverage of earlier works, other fields and version changes is incomplete. Some external report downloads were unavailable. The theorem locators refer to the specific linked texts. Journal versions were not compared line by line. No independent priority finding follows from this search.
