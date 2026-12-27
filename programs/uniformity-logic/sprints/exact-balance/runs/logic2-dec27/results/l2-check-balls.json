@@ -1,0 +1,44 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-check-balls",
+  "question": "Fix any nonempty finite vertex colour alphabet $A$. There is a computable $B(A)$ such that for every finite simple undirected graph $G$ of maximum degree at most three with a colouring $V(G)\\to A$, there exists a simple undirected graph $G^\\prime$ on the same vertex set with the same colour and degree at each vertex, every connected component of size at most $B(A)$, and the following property. For each vertex $v$, the induced rooted closed balls of radius two at $v$ in $G$ and $G^\\prime$ are isomorphic preserving the root, colours and whole-graph degrees. Include all edges between vertices at distance two from the root. The isomorphisms may differ at different centres and need not preserve other vertex identities. No connectivity hypothesis is imposed. Also assess whether the set of exact histograms of these ball types is effectively finitely generated under addition, and whether exact histogram feasibility and existence at a prescribed positive size of one graph with exactly half the vertices scoring one are decidable in deterministic polynomial bit time in unary size after fixed setup. Each score is a fixed function of the vertex type and fixed capped entries of the same graph histogram. For each such fixed score rule the positive balanced sizes are effectively ultimately periodic. Freeze an independent adverse test and prior exposure before disclosure. Obtain the designated revision from the supervisor after freeze. Report separate verdicts, scope and verification limits.",
+  "family": "CHECK",
+  "test": "Freeze the independent test and prior exposure before disclosure. Obtain and pin the exact revision after freeze. State the status and verification limits of each implication.",
+  "verifies": "l2-width-replace",
+  "summary": "Bounded components suffice to preserve every colored induced radius-two ball and ambient degree in subcubic graphs. Exact histograms are finitely generated and positive capped half sizes ultimately periodic",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "finite spectra",
+    "graph realization"
+  ],
+  "significance": "Removes the short-cycle width assumption at radius two and gives exact realization and a capped half test on a single graph.",
+  "prior": "Esselstein and Winkler §3 address sets of colored tree neighborhoods. Bordenave and Caputo Lemma 4.9 and Fichtenberger, Peng and Sohler Lemma 8 require tree balls or high girth. Here short cycles and absolute counts at the original size are preserved locally. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-balls/review.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-balls/checks.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-balls/Anchor.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-balls/geodesic.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-balls/balls.py"
+  ],
+  "published": "2026-12-27T19:22:02Z",
+  "obligation": "realization",
+  "premises": "Fixed nonempty finite alphabet, finite simple undirected graphs of maximum degree at most three. Same vertices, colors and degrees. Full induced rooted radius-two balls include boundary edges and all ambient degrees. Root isomorphisms may differ. One combined histogram determines fixed capped scores, with positive size for half. Deterministic polynomial bit time in unary size after effective fixed setup.",
+  "gap": "Only proof.md at 7bd9e92156e8085512f2dcb1de2c77b53924a1dc. Connectivity may change. No extension to radius three or a general score reduction is proved. Lean checks the token-walk replay with explicit hypotheses. Other implications are hand proofs supported by finite tests.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T19:03:26Z",
+      "test": "Rival explanation: a long chain of overlapping triangles, squares or pentagons forces a large component, or a cut changes a boundary edge or a degree label. Test long geodesics in the subgraph of edges on short cycles, with both flanks saturated, alternating pentagon offsets, a twisted ladder, marked ends and bridges outside. Try to obstruct separation at repeated cuts and to detect a new five-cycle after simultaneous reconnection. Compare actual types per vertex using independent rooted, coloured, degree-labelled induced isomorphism. Check separately that finite generation is justified beyond mere semilinearity, that relabelling preserves each vertex, and that capped scores, positive size, periodicity and bit costs use one exact vector.",
+      "exposure": "Reused CHECK session. I previously read the program and sprint records, reviewed the historical clock and then the assembly theorem with bounded treewidth of the short-cycle subgraph. I know its free-edge switches, exact ball reconstruction, exceptional types, Parikh argument, capped scores and several related papers. Earlier index snippets included a rank-three profile dropping boundary edges, density and realization summaries, and width leads. These are substantial related exposure. I do not recall inspecting a proof of this bounded-component assertion with colours, whole degrees and full radius two."
+    },
+    "pin": {
+      "at": "2026-12-27T19:03:51Z",
+      "revision": "7bd9e92156e8085512f2dcb1de2c77b53924a1dc",
+      "files": {
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-width-replace/proof.md": "e6fec9d0aafbfae0b89918e1338c203f049c76ca6c0692f27db2cad77aa54c5a"
+      }
+    }
+  }
+}
