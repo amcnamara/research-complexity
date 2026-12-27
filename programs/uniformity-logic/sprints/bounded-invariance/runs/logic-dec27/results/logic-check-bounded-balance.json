@@ -1,0 +1,61 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-bounded-balance",
+  "question": "For a fixed nonnegative integer $D$, a description is an ordinary first-order sentence with two reusable names, equality, adjacency and a unary singleton. At positive size $n$ ask whether on one labelled simple undirected graph of maximum degree at most $D$, exactly half the choices of the first vertex, named by that singleton, make the sentence true. No labels or order are available to the sentence. Ask for existence at some positive size through a unary bound. Evaluate two claims. For $D\\le2$ one deterministic computable algorithm decides this question in polynomial time per fixed sentence. For $D=3$ existence of such an algorithm is equivalent to existence of a deterministic computable algorithm polynomial per fixed description deciding whether a least fixed-point sentence with an auxiliary linear order differs on two orders of one finite relational structure at some positive size through a unary bound. Both existential queries reject zero. Check both implications with descriptions fixed before seeing the bound, setup and writing charged and no effective polynomial degree required. Structural only, no cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Record previous exposure and freeze an independently chosen adverse test before any evidence access.",
+  "verifies": "logic-symmetry-degree",
+  "summary": "Confirmed bounded exact half is polynomial per sentence for $D\\le2$. At $D=3$ a uniform inspector exists exactly when one exists for bounded order disagreement.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "order-invariance",
+    "finite-model-theory",
+    "bounded-degree"
+  ],
+  "significance": "A shared tip and an isolate fool the individual cell counts. Reciprocal checking prevents that overlap. One external half test on an uncoloured graph then forces a valid computation at degree three, while paths and cycles admit a direct component calculation.",
+  "prior": "Chen and Flum Definitions 5 and 6 give the bounded convention. Dawar and Kopczyński Theorem 2.4 uses unary colours and full first-order syntax. Bednarczyk et al. Theorem 6 allows repeated percentage tests. Kari and Siefken supply the multiplier technique. Earlier half, timer and degree exposure is recorded separately. Priority is open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-bounded-balance/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-bounded-balance/Arms.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-bounded-balance/Carries.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-bounded-balance/Diagonal.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-bounded-balance/contexts.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-bounded-balance/joins.py"
+  ],
+  "published": "2026-12-27T13:52:06Z",
+  "obligation": "symmetry",
+  "premises": "One labelled simple undirected graph of maximum degree at most $D$ must give $2b=n$ for $b$ true starts. The two reusable first-order names see only equality, adjacency and the singleton. Order disagreement uses two orders on one finite relational structure with one least fixed-point sentence. Both tests range from size one through the unary bound and reject zero. Descriptions are fixed first. Each algorithm is deterministic and computable with setup and writing charged, polynomial per fixed description, with no effective degree required.",
+  "gap": "The forward proof extracts one square within the bound. Extra squares can change the exact graph size. Lean covers local separation from checked incidences, coordinate cancellation, the diagonal and carry tests, and the parent's conditional count and size steps. Ordinary syntax, computation histories, composition of components, rank matching and full cost accounting remain hand proofs. Existence at degree three stays open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T13:36:20Z",
+      "test": "For degree at most two I will independently compose distributions of rooted answers over paths, cycles and isolates, testing whether long components or remote multiplicities change a vote. Check very short cycles, parity, mixtures whose surplus cancels only globally, and thresholds exactly at the horizon. For degree three I will try to defeat the hard direction with surplus and deficit cancellation on disconnected graphs, shared neighbors, folds, short cycles, spurious locally correct walks and noncanonical roots. Check any decoding of ordered structures or computations for global consistency, wraparound, witness size and the inclusive converse on every malformed graph. In the other direction test nullary and empty signatures, the two smallest sizes, accidental order dependence and whether both orders see the very same graph. For each transformation track fixed descriptions, unary length, setup, writing, zero, both cutoff directions and any reliance on an effective time exponent.",
+      "exposure": "Substantial prior sprint exposure. I checked earlier path, order, clock, spectra, simple-graph, first-point, exact-half, minority and other threshold arguments, most recently the bounded-degree sublinear result. I know two-variable singleton games, counts of isolates, graph encodings and the danger that undesignated votes spoil exact balance. The previous parent overview mentioned a degree-three cell encoding, a horizontal-letter example with 107 true and 321 false starts and a role for exact half in forcing coverage. I have seen program summaries and search listings. I have not deliberately opened the degree-three proof for this assignment before freezing. This is a new falsification test with related exposure, not a fresh session."
+    },
+    "pin": {
+      "at": "2026-12-27T13:36:53Z",
+      "revision": "65c92b2356fd6c203e4bb7815879cd642ee42c06",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/Cells.lean": "e1804287d938083eaeb2086025ab38a25d60b7024bc466933562b23eecbc1bb9",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/ClosedRows.lean": "a4325fc0ff1489d9fc50f7ac5c770552518ec58c3eba2474bfe81478a97a83ee",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/Inclusive.lean": "2ae380534826d57b21279977ca1e6a96a51d2c5a5248c669dc7ed9c89e167ea0",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/doubling.md": "fcaace2f0333da5d91e40b95a6aad080c8d02a928dc1aa663219d12788d43163",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/doubling.py": "fb1e3a135642993c02266d89c15f10b72280c749e932ee0aaa2bb4de50e83ccf",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/evidence.md": "c25c4c55a74f2ae6c6808be82d9f1b7ad64904fb409f7ffa1ddd854ed7b87ab7",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/histories.py": "0101548d6cf8c87897bacf53d8655075fc0edf848a66badc81b7bf948ed157a9",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/integration.py": "a831af94888eb708508c0584886ffd778baad4046355c6133147ce682696f310",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/paths.md": "682484282a9e768873de0437f710e764cafc2c01df36a51a72ab00da3726c183",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/paths.py": "347c07f84f15fcdb3f110fc985fc5f6a4ff4dcfab8876af2820ef31ad4135595",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/ports.md": "94a9d8f421acb259b134ba51ad90ab39658f56ad19693d942cb807cee99cab44",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/ports.py": "16e28bd0933705a6cadd44345012c3dc31d2a22a68a6797e33790836f56be456",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/result.md": "899d5be0a597f5e0de7720620db4666782288e9e1727c71a84bb403ab9e233b6",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/squares.md": "8414d8b6ac101f436346d9dd8384905304dbca697128f1f71d618865fa55ab80",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/squares.py": "5eba8ed90e0be63fccb9d8522f54795f8583b6a3dd794748b687a12993808b2c",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-symmetry-degree.json": "57a8c3e9b25b8d1ca1d51419e00d9b13dd671aebe52211dd1cd0b4cc030e89d7"
+      }
+    }
+  }
+}
