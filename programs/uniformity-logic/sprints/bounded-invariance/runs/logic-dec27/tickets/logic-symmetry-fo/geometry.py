@@ -125,6 +125,15 @@ def check():
         for j in range(n):
             assert grid.violations(n, edges ^ {(i, j)})
 
+    # Check malformed comparisons, and confirm the two descriptions of a swap.
+    order = {(i, j) for i in range(n) for j in range(i+1, n)}
+    assert not grid.violations(n, edges, order)
+    assert grid.violations(n, edges, swap(order)) == grid.violations(n, swap(edges))
+    assert "irreflexive" in grid.violations(n, edges, order | {(2, 2)})
+    assert "comparable" in grid.violations(n, edges, order - {(0, 1)})
+    cycle = (order - {(0, 2)}) | {(2, 0)}
+    assert "transitive" in grid.violations(n, edges, cycle)
+
     # A separate directed cycle, one extra isolated element and a partial block.
     assert grid.violations(2*n, edges | {(n+i, n+(i+1) % n) for i in range(n)})
     assert grid.violations(n+1, edges)

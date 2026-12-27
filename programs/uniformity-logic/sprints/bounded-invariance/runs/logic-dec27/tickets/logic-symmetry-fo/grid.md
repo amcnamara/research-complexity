@@ -16,6 +16,8 @@ The first subterm may locally rebind $j$ and the second may locally rebind $i$. 
 
 ## Reading the blocks
 
+The comparison is a strict linear order by the semantics of inspection. The sentence also checks irreflexivity, comparability of every distinct pair and transitivity directly, so it rejects a malformed comparison table. Each is a relation inclusion, using the square of the comparison relation for transitivity.
+
 Put $`S={\lt}\setminus({\lt}\,{\lt})`$, the immediate successor of the auxiliary order. Powers here mean repeated composition a fixed number of times, with $`S^0=I`$. Require $`E^{-1}E,EE^{-1}\subseteq I`$, so $E$ is a partial injection. Define the anchor diagonal $`A=d(E\cap S)`$. Require
 
 - every anchor to have a successor at distance $`K-1`$,
@@ -69,8 +71,8 @@ Without $`WV=VW`$, three rows admit $`w(0)=2`$ and $`w(1)=1`$. Row one forms a d
 
 With the equation, $N$ is one path in row order from the northwest corner. Expanding each block gives one spanning directed path with no other edges. Conversely order the blocks by column then row, take the prescribed walks and link them in row order. All equations hold, including for a single cell. The singleton test excludes the empty carrier.
 
-In this model the minimum vertex is offset $0$ in the northwest cell. Exchange just the first two ranks, leaving $E$ fixed. The new minimum, formerly offset $1$, points to a triple. Its new immediate successor is at old offset $0$. It cannot be an anchor. Coverage fails. No formula here talks about two orders simultaneously.
+In this model the minimum vertex is offset $0$ in the northwest cell. Exchange just the first two ranks, leaving $E$ fixed. The new minimum, formerly offset $1$, points to a triple. Its new immediate successor is at old offset $0$. Thus the new minimum cannot be an anchor. Coverage fails. No formula here talks about two orders simultaneously.
 
 ## Checks
 
-Run `python3 -B geometry.py` from this directory. It checks the walk pattern on 1,022 bit strings, every permutation of the row links on the 15 rectangles of heights one through five and widths one through three (102 tests), every single edge toggle on one minimal block (225 tests), and extra vertices, truncation, a cycle and the rank exchange. The only failed rule on each nonidentity permutation is the final commutation equation. The syntax test parses the fully expanded four-bit sentence (276,211 characters) against the term tree and checks the bound names. These finite tests complement the proof.
+Run `python3 -B geometry.py` from this directory. It checks the walk pattern on 1,022 bit strings, every permutation of the row links on the 15 rectangles of heights one through five and widths one through three (102 tests), every single edge toggle on one minimal block (225 tests), and extra vertices, truncation, a cycle, malformed comparisons and the rank exchange. It compares reranking the edge list with changing only the comparison table on the original vertices. The only failed rule on each nonidentity permutation is the final commutation equation. The syntax test parses the fully expanded four-bit sentence (276,462 characters) against the term tree and checks the bound names. These finite tests complement the proof.

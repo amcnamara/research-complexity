@@ -96,22 +96,28 @@ class Sentence:
             out.append(clause if positive else "not " + clause)
         return "(" + " and\n".join(out) + ")"
 
-    def violations(self, count, edges):
+    def violations(self, count, edges, order=None):
         """Evaluate the terms on ONE supplied model in its auxiliary order.
 
         Relations are tuples of row bitsets. This tests finite witnesses,
-        without searching for models or orders.
+        without searching for models or orders. By default the ranks are
+        in numerical order. Supply a comparison relation to test guards.
         """
         diag = tuple(1 << i for i in range(count))
         full = (1 << count) - 1
-        rows = [0] * count
-        for i, j in edges:
-            if not (0 <= i < count and 0 <= j < count):
-                raise ValueError("edge outside the carrier")
-            rows[i] |= 1 << j
+
+        def rows(pairs):
+            data = [0] * count
+            for i, j in pairs:
+                if not (0 <= i < count and 0 <= j < count):
+                    raise ValueError("pair outside the carrier")
+                data[i] |= 1 << j
+            return tuple(data)
+
         primitive = {
-            "diag": diag, "all": (full,) * count, "edge": tuple(rows),
-            "lt": tuple(full ^ ((1 << (i + 1)) - 1) for i in range(count)),
+            "diag": diag, "all": (full,) * count, "edge": rows(edges),
+            "lt": (rows(order) if order is not None else
+                   tuple(full ^ ((1 << (i + 1)) - 1) for i in range(count))),
         }
 
         def column_numbers(mask):
@@ -160,6 +166,10 @@ class Grid(Sentence):
         if bits < 4:
             raise ValueError("need four boundary bits")
         self.width = k = 3 * bits + 3
+        # Redundant on the order-invariance domain, useful on raw structures.
+        self.subset("irreflexive", LT & I, EMPTY)
+        self.subset("comparable", ALL, I | LT | ~LT)
+        self.subset("transitive", LT @ LT, LT)
         succ = LT - (LT @ LT)
         shift = [I]
         for _ in range(k):

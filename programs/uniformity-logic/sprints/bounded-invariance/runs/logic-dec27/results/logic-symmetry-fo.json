@@ -1,0 +1,43 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-symmetry-fo",
+  "question": "The gate-orbit obstruction does not constrain an arbitrary inspector. Test a restriction on the evaluator itself. Can three-variable first-order sentences with one binary digraph relation and an auxiliary linear order, with no arithmetic, extra predicates or fixed points, capture unrestricted bounded inspection? Seek one effective sentence per source machine, false off directed paths, with disagreement through a polynomial unary bound equivalent to acceptance through source time $n$. Verify both directions including malformed structures and orders, any variable reuse, dependence of clocks on the fixed description and a nearby decidable control. If three variables fail, identify the first obstruction and the smallest fixed variable bound you can justify. Distinguish existing finite satisfiability results from a bounded translation. Structural only, no solver development or cryptanalysis. Protect through 11:03 UTC unless resolved or decisively blocked.",
+  "family": "SYMMETRY",
+  "test": "Test a disjoint directed cycle or a spliced history as a false witness, and check whether identifying the same vertex across two orders needs an extra variable.",
+  "verifies": null,
+  "summary": "Three variables suffice for full bounded order inspection on digraphs. Every disagreement in the compiled family occurs on a path, with first failure at $K_M(t+1)(2t+1)$ for first acceptance at $t$. Two variables preclude this translation.",
+  "outcome": "candidate",
+  "links": [
+    "uses=logic-dec27/logic-syntax",
+    "uses=logic-dec27/logic-synth"
+  ],
+  "subjects": [
+    "order-invariance",
+    "descriptive-complexity",
+    "finite-model-theory"
+  ],
+  "significance": "The full bounded-invariance question survives a fixed variable cap and a single digraph relation. Two variables have a decidable global test and an explicit size bound when truth requires a path.",
+  "prior": "Benedikt and Segoufin Prop. 3.1 encode grids on colored strings. Manuel Thm. 4 gives finite satisfiability results for two successors. Chen and Flum Pr998 Prop. 14 connects unrestricted bounded inspection and acceptance. The combination of three names, forced uncolored path and exact clock has open priority.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-fo/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-fo/grid.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-fo/machine.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-fo/two.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-fo/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-fo/grid.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-fo/geometry.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-fo/machine.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-fo/replay.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-fo/chord.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-fo/Form.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-fo/Wrap.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-fo/Clock.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-fo/Two.lean"
+  ],
+  "published": "2026-12-27T07:45:06Z",
+  "obligation": "syntax",
+  "premises": "One effective $\\mathrm{FO}^3(E,\\lt)$ sentence per fixed blank-input nondeterministic multitape machine. Two strict orders on the same edge relation, one adjacent exchange sufficient. Unary inclusive bounds. One deterministic inspector with a polynomial per fixed description, no effective exponent required.",
+  "gap": "Independent review of the path reconstruction, joint transition rules and clock transfer is pending. No decision on the existence of the full inspector or on head-distance caps. The two-variable impossibility concerns one sentence per machine with unbounded cutoffs."
+}
