@@ -1,0 +1,53 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-check-choices",
+  "question": "For each fixed rational $0\\lt\\mu\\lt1/8$ and fixed $0\\lt\\epsilon\\lt1/2$, let $N=2^n$, $S=\\lfloor N^\\mu\\rfloor$, $L=\\lfloor\\log_2 S\\rfloor$, $m=\\lfloor(1-\\epsilon)SL\\rfloor$, $a=\\lceil\\log_2 m\\rceil$, $1\\le k\\le\\lfloor L/16\\rfloor$ integral, $R=2^{4k+5}$ and $b=m+(R/2)2^a$. Use all sufficiently large $n$. YES means a full truth table in increasing binary address order has a circuit of at most $S$ binary AND, binary OR and unary NOT gates, free inputs, fan-out and output choice, either free or unit-cost constants.\n\nThere are source families fixed before the machine, with a common random seed $U$, two experiments $\\beta\\in\\{0,1\\}$, and $k$ disjoint pairs of items. For each experiment and seed there are $2^{m+k}$ distinct prefixes $p_\\beta(U,u,A)$ of length $N-b$, one for each $m$-bit string $u$ and each choice $A$ of one item per pair. Common suffixes $s_\\beta(v,T)$ of length $b$ consist of the $m$-bit string $v$ followed by a word depending only on $\\beta$ and the subset $T$ of the $2k$ items, ending with bit $\\beta$. All columns within an experiment are distinct. In that experiment the full word is YES exactly when $v=u$ and $T\\subseteq A$. Changing just the last bit of any of these YES words gives NO. The seed is independent of uniform choices of $u,A,\\beta$. No labels between experiments are asserted.\n\nUse any fixed finite-control, finite-alphabet machine with one local work head on the integer line and a separate pausable forward read-only input with permanent marker. A step may rewrite the scanned work cell, move that head at most one and advance input by zero or one. Permit common initial configuration depending only on length and threshold. No advice channel, feedback, clock, position signal, oracle or reset. One verdict through halt, with early decisions drained without work moves. Require exact deterministic decision on every word, or allow local nondeterminism with all accepting paths sound on every word and at least one per YES. Except on seed mass at most $2^{-\\delta SL}$, simultaneously for both experiments, every row, every accepting path on any extension of its prefix to length $N$, and every cut after $i$ advances with $N-b\\le i\\le N$ before the next inspection, the following holds. Let $P$ count unit work moves through this cut, $I$ the edges between the two extreme work positions reached through the cut and $H_e$ the later crossings of edge $e$ through halt. Then $P/\\sqrt{SL}+\\sum_{e\\in I}\\min(SL,H_e)/(SL)\\ge cN/R$ for positive $c,\\delta$ depending only on the machine and the two fixed parameters, uniformly in $k$.",
+  "family": "CHECK",
+  "test": "Assess the statement as given, separating the verdicts on the labels and on the motion guarantee. Freeze prior exposure and your independent adverse test before any disclosure.",
+  "verifies": "tape2-source",
+  "summary": "The paired-choice labels and final flips hold for every seed, and outside seed mass $2^{-\\Omega(SL)}$ all accepting paths satisfy the clipped motion bound.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "MCSP",
+    "one-tape computation"
+  ],
+  "significance": "Wrong payloads and single final flips require at least $S+2k+1$ gates on the pinned construction. Under a linear prefix cap, every accepting continuation incurs $\\Omega(NSL/R)$ later moves on the earlier tape span for typical seeds.",
+  "prior": "Li v3 Lemma 5 extracts identity at a balanced cut. Thistlethwaite uses simultaneous substitutions and Khanukov v1.0.1 counts fast seeds. The earlier supervisor argument clips crossings. Here the review fixes the suffix during replay, dropping groups touched by later advances. Priority remains open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-choices/review.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-choices/labels.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-choices/visits.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-choices/Cover.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-choices/Raise.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-choices/replay.py"
+  ],
+  "published": "2026-12-27T16:08:46Z",
+  "obligation": "source",
+  "premises": "For fixed rational $0<\\mu<1/8$ and fixed $0<\\epsilon<1/2$, use the pinned thresholds and $1\\le k\\le\\lfloor L/16\\rfloor$. Binary AND/OR, unary NOT and free or unit constants. The source precedes the machine. Each fixed exact deterministic decider or sound locally nondeterministic recognizer uses a pausable forward input, one local work head, common initialization and no feedback. Outside seed mass $2^{-\\Omega(SL)}$ both experiments, every row, every accepting extension path and every specified cut obey $P/\\sqrt{SL}+\\sum_{e\\in I}\\min(SL,H_e)/(SL)\\ge cN/R$ uniformly in $k$.",
+  "gap": "An early investment of order $N\\sqrt{SL}/R$ can already meet the bound. The review covers labels, final flips and accepting paths only. It supplies no rejection bound, efficient exact-core sampler or advantage over guessed verification.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T15:43:57Z",
+      "test": "I will split the test into labels and path cost. Try a forbidden single item, an empty query, equal data but a last-bit flip, and a swapped data word at both extremes of k. Count distinct forbidden tails for a fixed seed and gate budget, checking whether repeated choices, constants or a cheap edit allow a false YES. For the bound let an accepting path guess the suffix and concentrate all later traffic on a sparse set of edges. Try to describe every violating prefix via two low-traffic boundaries, charging for boundary selection, cut offsets, state, and any raw outside or inside data. Test collisions by splicing at unequal times and with different continuations, including a halt in the middle or a cut at the marker. A splice must contradict soundness on an actual NO or yield a valid counting bound without determinism. Check the exceptional seed union simultaneously over rows, experiments, paths and cuts, with constants uniform at largest R.",
+      "exposure": "This is a reused CHECK session. I reviewed the historical last-bit retention argument and PREFIX (1) on common intervals, including guessed-path splicing, crossing transcripts, the support-marker comparison and their surrounding run briefs, records and reports. Those readings may have included summaries of related work. I remember those methods and the gap beyond linear prefix cost. I do not recall a proof of the present paired-choice statement and have opened no evidence for this assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-27T15:52:42Z",
+      "revision": "c84c83f65b2f928ee26f1b5ff192483c34b193fa",
+      "files": {
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source/Axes.lean": "ab84e06e4e8a6c0ba7825428100754d3aef13664b14a39da984114f86e749cf6",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source/Loss.lean": "a798a72de3fd4ea9b86caa35a796576d8a5e00ea5cb2c9da214258f3179cbc2b",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source/cross.py": "b4073004729fa54e03b5a15aa8e8c312164ad5b9540c2540bdf13fe40a5fa476",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source/crossed.md": "6c28bc303e7fd4be1a18ed24eb8c860c5513e2f3d05d28556d96fa8ab91608ec",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source/late.md": "feb296c61f2f22905ae4065a6f576ba32455f8729084d6ebb1367838a8f82db9",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source/late.py": "4c3cdc14bb4705fffbb81f46653f53091c60e35540b37a3ee7105c93c9f8648c",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source/proofs.py": "ddd7f567013279a1c910fdf28800bb88392d8a9b2e2254425f0ea6b7178c2b33",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source/verification.md": "f898414ac11a254fea6bb047737ecb3ce8012d062f3f99eeca9a2309cbf4e207",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/results/tape2-source.json": "62f7d3638eaf247fadcff6c1c5b336703919aa6fd59f28ec90f16cabb6814225"
+      }
+    }
+  }
+}
