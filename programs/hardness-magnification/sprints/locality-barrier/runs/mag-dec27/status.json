@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T10:43:41Z",
-  "catalog_revision": 48,
+  "as_of": "2026-12-27T10:49:25Z",
+  "catalog_revision": 50,
   "tickets": [
     {
       "id": "mag-local",
@@ -568,9 +568,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T10:16:21Z",
-      "expires_at": "2026-12-27T11:43:31Z",
+      "expires_at": "2026-12-27T11:49:25Z",
       "description": "How large must the list of possible positives be to reduce the leading pin count for exact sparse decision from $4N$ to $3N$?",
-      "checkpoint_at": "2026-12-27T10:43:31Z"
+      "checkpoint_at": "2026-12-27T10:49:25Z"
     },
     {
       "id": "mag-check-lists",
@@ -593,9 +593,35 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T10:43:07Z",
-      "expires_at": "2026-12-27T11:43:33Z",
+      "expires_at": "2026-12-27T11:48:37Z",
       "description": "How small can the largest positive list be when a circuit transmits affine answers between stages and has a fixed saving below $4N$ pins?",
-      "checkpoint_at": "2026-12-27T10:43:33Z"
+      "checkpoint_at": "2026-12-27T10:48:37Z"
+    },
+    {
+      "id": "mag-merge-two-pass",
+      "question": "Merge and cost. Let $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log n)$, $L=N/B$, and take the exact paid De Morgan decision on all tables, with binary AND and OR, NOT and constants unit cost, other wires and inputs free. Two fixed partitions of positions each have $O(L)$ parts of size at most $B$. Read one parity of each first part. A gate per second part returns any bit of that part and the complete first vector. Decode arbitrarily from both vectors. Thus there are two raw reads per position and uncharged global control between passes. Is exact decision possible for some pair of partitions? Give a construction or a structural lower bound. A material alternative is to characterize an obstruction for a capable restricted second pass and demonstrate what fails with nonlocal feedback on the same input family. In particular test whether the one mismatch flag per part construction can work after only one parity partition. Quantify costs of any actual implementation separately from free control, including arity, nesting, internal pins and repeated raw readings. No assumed projection recovery, affine suffix or mandatory witness. Structural only, no cryptanalysis or solver development. Bounded probe to 13:24:44 UTC or earlier settlement.",
+      "family": "MERGE",
+      "test": "Supervisor contrast at 10:44 UTC. Hour 7 gives two versus three leading raw pins, and the three-pin flags in 062e28b93 use TWO parity partitions. At the zero first record compare even sets with the same touched second parts, including longer cycles. Every small even set is positive. Any negative with the same two vectors is decisive. Counting outside the true slice alone is insufficient. Try backgrounds near exact size from cap.md and test the support change under the common first record. A positive answer needs a price for routing the record. A negative answer should identify the missing third reading, or the first free-control assumption needed. The one-pass problem is separate. Follow GitHub math notation.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T10:45:39Z",
+      "expires_at": "2026-12-27T11:48:05Z",
+      "description": "Can two partitions read once each decide the exact square slice when the first gives parities and the second can use their full vector?",
+      "checkpoint_at": "2026-12-27T10:48:05Z"
+    },
+    {
+      "id": "mag-oracle-simultaneous",
+      "question": "Locality. Use $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log n)$, $L=N/B$, and exact MCSP with inner binary AND and OR, NOT and constants unit cost, inputs, fanout and designation free. Take $Q=O(L)$ arbitrary simultaneous fixed Boolean observations of arity at most $B$ on raw positions only, then a free Boolean decoder on these answers. Decide membership on every table. Can any such family work, or does every constant fail? The supervisor is proving a three-pin lower bound when most readers have small ancestry, including this model. Seek a distinct obstruction for bounded higher incidence or a construction. Test regular degree three with no short excess sets as the first missing case. A useful narrower test is a sharp local factor condition or a countermodel showing why the tested argument cannot exceed three. Measure pins, count, local arity and any extra computation needed for an all-query implementation separately. No full projection list, no adaptive raw readers, no per-wire affinity. Structural only, no cryptanalysis or solver development. Bounded probe to 13:24:44 UTC or earlier settlement.",
+      "family": "ORACLE",
+      "test": "Supervisor control at 10:44 UTC. Choose cheap affine activation on a fraction $C/B$ of positions. For degree at most two, retain many short excess pieces in the induced multigraph. A separate cheap random table uniform on each piece and its active reader neighborhood gives many independent switches at one positive input, violating sparse membership. I am writing this test. For degree three a small excess is not automatic. Test whether local ambiguity is still forced using exact decision on cheap projected backgrounds or whether a family can be locally rigid while leaving large inconsistent global fibers. Compare the parity detector in mag-synth-sparse, the simultaneous cost distinction in audit.md and the feedback construction 062e28b93. Preserve the GitHub math convention. MERGE has a different two-pass question.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T10:45:59Z",
+      "expires_at": "2026-12-27T11:46:07Z",
+      "description": "Do arbitrary simultaneous local observations need more than a constant number of raw pins per position for exact square decision with a free decoder?",
+      "checkpoint_at": "2026-12-27T10:46:07Z"
     }
   ]
 }
