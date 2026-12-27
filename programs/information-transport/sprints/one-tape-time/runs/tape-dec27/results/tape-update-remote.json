@@ -1,0 +1,39 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-update-remote",
+  "question": "UPDATE, physical location of edits. In the same one-head array model with arbitrary common random preparation and per-query error at most $1/3$, suppose each query uses at most $2^{d^2}$ unit moves. Count distinct actual changes outside a radius $\\lfloor 2^{\\gamma d}\\rfloor$ around the initial head and ignore all central edits. For some fixed $\\gamma,\\beta>0$, do typical arrays force acceptance with at least $\\beta d$ exterior edits with probability $1/3-o(1)$ on most positive addresses, or can reusable central storage refute this? Keep all fresh fair coins free. Distinguish rare transitions, guesses, and delayed output. Three hours from claim or decisive evidence in this run. Structural only, no cryptanalysis or solver development.",
+  "family": "UPDATE",
+  "test": "Supervisor is recording the zero-exterior-edit case via rare excursions, so target growing budgets. Try summarizing the exterior independently of arbitrary central changes, conditioning on a first consumption or new edit before return. Bound the accuracy needed for many silent returns separately. Check whether updates to old exterior sites can destroy the savings or pass information back into the core.",
+  "verifies": null,
+  "summary": "For fixed $M$ using at most $2^{d^2}$ moves, on most positives of typical arrays the probability of acceptance with $\\Omega_M(d)$ changed sites outside radius $\\lfloor 2^d/d^5\\rfloor$ and pairwise at distance at least $2^{\\lfloor d/2\\rfloor}$ is at least $1/3-2/d$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-update-choice",
+    "uses=tape-dec27/tape-update-travel",
+    "uses=tape-dec27/tape-update-address"
+  ],
+  "subjects": [
+    "distinct work cells changed",
+    "location of exterior edits"
+  ],
+  "significance": "A free writable center and unlimited fresh coins still force separated real changes. For unlimited travel the result persists outside radius $\\lfloor 2^{\\gamma d}\\rfloor$ for each fixed $0\\lt \\gamma\\lt 1$ with a radius-dependent coefficient. At the larger radius $\\lfloor 2^d/d^5\\rfloor$, unlimited travel permits $O(\\log d)$ exterior changes.",
+  "prior": "Uses the density argument of tape-update-choice and the supervisor notes on spread and scratch. The interval verdict covers ranked support alone. Junges et al. give fixed-graph rational reachability. Goldberg and Jerrum give polynomial sign counts. The new count permits reusable live blocks while limiting real parameters. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-remote/comparison.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-remote/remote.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-remote/interface.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-remote/radius.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-remote/controls.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-remote/blocks.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-remote/checks.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-remote/Remote.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-remote/replay.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-remote/locations.py"
+  ],
+  "published": "2026-12-27T11:09:10Z",
+  "obligation": "update",
+  "premises": "Fix a single finite local table $M$ and alphabet before choosing the coefficient. The $2^d$ rows are independent uniform $d$-bit strings. One arbitrary array-dependent law of initial tape, head and control serves every query. One work head, pausable one-way input, free fresh fair coins, no clock or reset, almost sure halt, one answer and error at most $1/3$ per pair. Only actual exterior changes count, including restoration. The separated sites and all spread scales hold on the same accepting run.",
+  "gap": "Candidate hand proof. Independent tests of the density application, shared sampling with pauses and block activation remain due. Lean checks the score bound and compensation only. The first missing transfer is a short ordinary circuit membership continuation enforcing this comparison under one preparation. Total time across continuations and the threshold target remain open."
+}
