@@ -1,0 +1,41 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-comparison",
+  "question": "Receive TRACE's projection hypothesis in MERGE's completion model. For fixed $0<\\delta,\\eta,c<1$ and $C>1$, suppose a law on $N$ bits has probability at most $C2^{-|I|}$ for every pattern on any $|I|\\le\\lfloor\\delta N\\rfloor$ positions. A monotone binary AND/OR formula on two rails per position accepts the singleton words of its support. A uniform word with both rails enabled at a uniform independent set of $\\lfloor\\eta N\\rfloor$ positions is accepted with probability at most $2^{-cN}$. Must formula size be $2^{\\Omega(N)}$? Compare exact independence, the word-dependent erasure version and the first implication for the physical gate test. Seek proof, counterexample, or a quantified limitation with a nontrivial regime. No credit for merely rederiving the exact case. Structural only. No cryptanalysis or solver development.",
+  "family": "SYNTH",
+  "test": "Receiving decision for MERGE, lift-completion/kernel.md and size.md, at 410de1ec66438bdaa7aee8272edc8a611e67811c. TRACE lift-order/bound.md uses only the factor upper bound, with a different alphabet. MERGE uses exact orthogonality. Supervisor prediction: projecting a degree $d$ homogeneous polynomial onto a random $\\lfloor\\delta N\\rfloor$-set loses the reciprocal inclusion probability in the squared norm via Jensen. It can suffice when $1-\\eta<\\delta$ with small $d/N$. The low-erasure regime is decisive. Compare actual literature on bounded independence and the signed kernel. Keep acceptance on rare columns separate from the signed error. Preserve a receiving prediction before communicating findings. Record uptake or an obstruction. Bounded probe protected through 11:24:45 UTC unless settled earlier. Preserve the other owner's work.",
+  "verifies": null,
+  "summary": "For capped projections with low moments invariant within $o(N)$ blocks, exponentially rare acceptance after linear random erasures forces $2^{\\Omega(N)}$ formula leaves and $\\Omega(N\\log N)$ physical gates. The cap alone can defeat every diagonal signed-integral test using the given law.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-completion",
+    "uses=lift-dec27/lift-order",
+    "uses=lift-dec27/lift-linear"
+  ],
+  "subjects": [
+    "communication-complexity",
+    "monotone-complexity",
+    "lifting"
+  ],
+  "significance": "The formula result applies even to a sparse middle-layer support admitting no pairwise-uniform law. The stronger adaptive premise suffices. With a bounded number of blocks, a separate masked estimate also gives $g\\mu_*=\\Omega(N^2)$ for mean distinct labels on common input wires. Ordinary and signed acceptance differ.",
+  "prior": "TRACE supplies the cap, MERGE the exact kernel, graph protocol and label marking. The supervisor predicted the projected loss and proposed using the stronger protocol. SYNTH derived the orbit bounds, low-erasure obstruction and local-mixture comparison. The latter uses a hypothesis of Cavalar et al. Search leaves priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-comparison/decision.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-comparison/comparison.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-comparison/barrier.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-comparison/physical.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-comparison/sources.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-comparison/Bridge.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-comparison/Counts.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-comparison/orbits.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-comparison/paths.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-comparison/counts.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-comparison/verify.sh"
+  ],
+  "published": "2026-12-27T09:17:46Z",
+  "obligation": "compare",
+  "premises": "Two rails per sign, binary monotone gates, all singleton support accepted. Each specified pattern through linear order costs at most a constant times uniform. Acceptance is exponentially rare for independent uniform signs and a uniform positive fraction of stars. Low moments through linear order are invariant within $o(N)$ blocks, allowing exponentially small errors per character. Use the partition simulation from MERGE under Dymond–Tompa for gates. Extra uses have the same lower bound for subexponential size.",
+  "gap": "The cap alone remains open. At $0\\lt\\delta\\le10^{-9}$ and $0\\lt\\eta\\le10^{-6}$, even adaptive rarity allows polynomial strength for every mask-dependent diagonal signed integral on a supplied law. The same support has a better row witness. Test whether every admissible support admits a law satisfying the norm bound. No unrestricted circuit conclusion or independent review."
+}
