@@ -96,7 +96,11 @@ The total number of labeled simple cubic graphs, even before conditioning, is at
 
 Since $`s=O_M(n)`$ and $`N=O_\rho(n\log N)`$, this proves the lower bound in (3). One can also read the count with $`s=O(nM^3)`$ for growing $M$ whenever the base fits. It does not match (1) uniformly for such alphabets.
 
-## Finite check
+## Recovery and finite check
+
+[Recovery.lean](Recovery.lean) checks that two pairings with the same record must be identical. Use the stubs for $S$, and order the two alternatives at a stub by a fixed binary choice `turn`. Split each stored word into its traversal bits and last bit. The proof of `path` compares the two walks assuming agreement only at the stubs read by the first walk. For `unique` give retained stubs rank zero and both stubs of the edge deleted at step $i$ rank $`t+1-i`$. Every lookup for its word is at a smaller rank, since the alternate path was present just after that deletion. **Only the first pairing needs to furnish this order.** The involution property recovers the partners at the end stubs. In `count` one can take $F$ to consist of the pairings admitting $t$ deletions and $C$ to be all records, with arbitrary padding on unused fields determined by the record. The conclusion bounds the first cardinality by the second without storing ranks. The construction from short cycles and the explicit number of descriptions in (4) remain hand steps.
+
+The three printed theorems use only `propext`, `Classical.choice` and `Quot.sound` or a subset, using the [formal replay](formal.md#replay) with `Recovery` in the file list.
 
 [paths.py](paths.py) enumerates all 10,395 pairings of twelve labeled stubs. For $`L=3,4,5`$ it deletes successive pivots using a shortest alternate path and checks recovery after every deletion, trying unread starts in both increasing and decreasing order. It makes 167,832 reconstruction checks. There are 24,138 reads blocked by a missing edge before another read succeeds. This tests the dependency issue. Counting, asymptotic conditioning, expansion and the router construction remain hand arguments.
 
