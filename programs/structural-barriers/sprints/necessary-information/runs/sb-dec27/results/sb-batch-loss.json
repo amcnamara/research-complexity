@@ -1,0 +1,36 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-batch-loss",
+  "question": "Use --obligation reuse. Keep the full regular linear families and model at 4aa73d30032665ec000f1333b3e6d69c0807d9c0, including all singletons, $h$ private supplier bits, arbitrary $x\\in[h]^h$, binary length-$h$ table $V$, fixed report length and reader access to all addressed entries in $S$. For every fixed input before the independent public tape require probability at least $2/3$ that at most $\\lfloor |S|/16\\rfloor$ rows $u\\in S$ have an incorrect $V_{x_u}$ on that tape, counting repeated indices by row. Is there a family under every degree cap $s(h)\\to\\infty$ with optimum $(1-H_2(1/16)+o(1))h$ bits, or do the private bits or worst-case multiplicities change the leading constant? Preserve regularity, no repeated pair and all original freedoms of redesign. Protect to 19:20 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Compare a uniform random covering of table bits with a batch having a few highly repeated indices. Failure probability for every input is required, so mean distortion alone is insufficient. For a converse, compare the loss from a bound on pairwise disagreements with one-sided failure tests on sampled subbatches. Check whether the obstruction already holds for permutation words. Include a small exact control and a proof target. Stop at resolution, prior coverage or a quantified obstruction. Use project math conventions.",
+  "verifies": null,
+  "summary": "With $h$ private bits and public coins, allowing $1/16$ row loss at success $2/3$ reduces the batch rate to about $0.19789003$ bits per table position on the same regular linear families.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-batch-error",
+    "uses=sb-dec27/sb-linear-batches",
+    "uses=sb-dec27/sb-partitions"
+  ],
+  "subjects": [
+    "communication complexity",
+    "rate-distortion theory",
+    "entropy inequalities"
+  ],
+  "significance": "Prices a private message shared across many overlapping demands under a worst-input loss tail. A public schedule spends nearly $3/2$ bits per active row. The converse agrees even on permutation words. Highly repeated table indices can be protected for $o(h)$ bits.",
+  "prior": "Martinian, Wornell and Zamir (2008), Theorem 2 and Section IV-E, treat weighted Hamming loss with given encoder information. Block and Polyanskiy (2023) supply rejection sampling with a likelihood cutoff. Here the supplier must create the weights before learning the batch. See result.md for permutation and subset comparisons. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-batch-loss/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-batch-loss/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-batch-loss/bounds.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-batch-loss/rates.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-batch-loss/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-batch-loss/BatchLoss.lean"
+  ],
+  "published": "2026-12-27T15:50:19Z",
+  "obligation": "reuse",
+  "premises": "For all large $h$ under each integer cap $s(h)\\to\\infty$, keep all singletons and $h$ distinct regular linear batches of size and degree $D\\to\\infty$ at most $s(h)$, with exact pair cost $h/2+o(h)$. Independent public tape. Supplier sends $h$ private bits about the word before request and table. Observer knows these bits, tape, request and binary table. Reader has tape, request and addressed entries. One fixed-length report must give at most $\\lfloor \\lvert S\\rvert/16\\rfloor$ incorrect rows with probability at least $2/3$ per fixed input. Counts include repeats. Descriptions and local work are free.",
+  "gap": "The pinned projection supplies the upper bound directly. Extension to all families with the stated exact pair cost uses the partition theorem in sb-partitions. The permutation lower bound uses $D=o(h)$. The construction needs fixed positive error slack. A sublinear error allowance could be exhausted by rows outside the chosen block. Independent review is pending."
+}
