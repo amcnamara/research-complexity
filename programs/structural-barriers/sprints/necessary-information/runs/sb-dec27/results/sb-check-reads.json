@@ -1,0 +1,52 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-reads",
+  "question": "For a positive integer $m$ and $0<\\eta\\le1/20$ let $q=\\lfloor m(1-H_2(1/3)+\\eta)\\rfloor$, with $H_2$ binary entropy in bits. A fixed but arbitrary word $x\\in\\{0,1\\}^m$ is hidden. An observer, without the requested position, can adaptively read either any bit or the XOR of any two distinct bits. Each unit read has an independent chance $1/4$ of a flipped reply. Repeats are permitted. It sends one fixed binary report of at most $q$ bits including all control. The reader sees only the report, public coins and a position $i\\in[m]$ and must output $x_i$ with error at most $1/3$ for every word and position fixed before noise and coins. Public and private coins are independent of inputs and read errors. Work and descriptions are free, with no side channel. Let $T_m(\\eta)$ be the minimum maximum read count over all inputs, noise paths and coin choices, infinite if infeasible. Is it true that the inner limit exists for each such $\\eta$ and $\\lim_{\\eta\\downarrow0}\\lim_{m\\to\\infty}T_m(\\eta)/(m\\log_3(1/\\eta))=1$?",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze your own adverse test before receiving the revision. Review the statement as written. Use project math conventions. Protect for four hours or until resolution, respecting cutoff. Structural only. No cryptanalysis or solver development.",
+  "verifies": "sb-pair-reads",
+  "summary": "For a late bit at error $1/3$ with report rate $1-H_2(1/3)+\\eta$, the worst-path cost of noisy singleton and pair reads divided by $m\\log_3(1/\\eta)$ tends to one with $m\\to\\infty$ first.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "noisy queries",
+    "indirect rate distortion",
+    "adaptive sampling"
+  ],
+  "significance": "The report budget forces evidence about individual flips even with overlapping pair reads. Testing the edges of an anchored cycle and repeating inconsistent blocks meets the leading bound with one fixed report.",
+  "prior": "Informed review after eleven related checks. Yun and Proutière (NeurIPS 2019, Theorems 1–2) target clustering mistakes. Kim and Chung (v2, Theorem 1) address strong recovery with randomly generated XOR queries. Kipnis, Rini and Goldsmith (v2, equation (20)) study a fixed observation channel. Priority remains open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-reads/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-reads/ReadGap.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-reads/audit.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-reads/stops.py"
+  ],
+  "published": "2026-12-27T16:21:04Z",
+  "obligation": "prediction",
+  "premises": "For $0\\lt\\eta\\le1/20$ the hidden word and index precede the coins and noise. Each adaptive singleton or distinct-pair XOR is independently correct with probability $3/4$, including repeats. The observer lacks the index. Only a fixed report of at most $\\lfloor m(1-H_2(1/3)+\\eta)\\rfloor$ bits including control, public coins and index reach the reader. Work and descriptions are free. Error is pointwise and every read path is capped.",
+  "gap": "No failed implication in the pinned unrestricted statement. The inner limit exists even though some short lengths are infeasible. Lean checks the conditional log-moment charge given the product moment and odds. The probability model, acquisition and coding arguments and limits are hand proofs. No verdict on joint limits or restricted pair menus.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T16:07:12Z",
+      "test": "First try to beat the proposed leading constant by letting one reliable parity comparison help two endpoint estimates, with a rough pilot, sequential tests and a hard cap on exceptional paths. Check whether errors shared by endpoint tests break the amplification or whether errors concentrated on a few positions survive symmetrization. For the converse, use a uniform word and try to vary one bit conditional on the others. Track its stopped likelihood ratio and the total evidence charged to the two endpoints per read. Test whether near equality in the entropy bound on the report actually forces accurate local decisions by the observer, including correlated errors and a decoder restricted by the code. Check the inner limit separately by concatenating feasible blocks with the floor budget, and test small lengths where no report is possible.",
+      "exposure": "This is a reused CHECK session. I reviewed eleven earlier statements in this run, through the polynomial private pair construction, and saw program materials and searches. I know the table prediction, entropy and public coin arguments, including the earlier permutation, tuple and restriction checks, and have prior context on the sprint's noisy information and reuse questions. I have no identified prior review of this exact noisy bit and pair read limit. Only the addressed statement was opened for this ticket before freezing."
+    },
+    "pin": {
+      "at": "2026-12-27T16:07:59Z",
+      "revision": "8c88e37de08123fb8dfe77db6c79d35b0d45ee7d",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pair-reads/PairReads.lean": "b541a81e162b190065cac1e75a0c9c04e09540c917235b121e53251402c1155a",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pair-reads/construction.md": "ef4bc36d6e4038314c4e4baaa2524dfa1e711151025431cc17b2966a4dfeadef",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pair-reads/control.py": "d1bbe6407b9fe27c131ad71e7930e6e08eeef71be6bfdb9dba903fbc7a9d2bd2",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pair-reads/converse.md": "d12372264b2d60f865e56155327ca2b8243292a6662f9e0d30937d929a4e1017",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pair-reads/formal.py": "d94a0f44b71d8e06caf916506bbef007994f3e91a400d31c37fd372a211b2d31",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pair-reads/prediction.md": "b61a7cb4b29feab1e2710e2f98b4dcf48e12344e600fe932f6edbb7f71c32afd",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pair-reads/return.md": "a525d54303b84aa175179c374cd6f5e87f677ef7fd65ab35941a5afef14deb0b",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pair-reads/verification.md": "1c7639ed03e1d160b1494ec55a21ded76a08daa96cc7b458b2e3502a9889038a",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-pair-reads.json": "09a3fe0634832a449df3f0712f6ae8872a1c04fe66f11578be80b49525afa372"
+      }
+    }
+  }
+}
