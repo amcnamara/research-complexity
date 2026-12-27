@@ -1,0 +1,40 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-pyramid",
+  "question": "For the original isolated regular pyramid $P_n^*$ of lift-signed, decide whether the exact labelled rank-one term count is $2^{\\Omega(n)}$ over every field at $m=2,3$, with full unrestricted inputs, every auxiliary bit and any violated clause allowed. Test the bare pyramid separately. A cheaper exact partition, a field-specific separation or a quantitative barrier to a proposed transfer changes the decision. Preserve the original formulas. Structural only. No cryptanalysis or solver development.",
+  "family": "SIGNED",
+  "test": "The path test at 988086fc9d6a487dba20df829b85a6fce635d4ea stops at three on the bare instance. Try keeping both parity positions in the regular input. In odd characteristic their XOR has a nonzero degree-two term, potentially giving the same effective $m^2$ rank gain as the OR grouping. Price the endpoint switches explicitly and test characteristic two. Alternatively try a different polynomial or a direct embedding using several layers of a larger bare pyramid. No inference from real mass alone. Protect three hours unless resolved or the proposed premises are invalidated.",
+  "verifies": null,
+  "summary": "Every field needs $2^{\\Theta(n)}$ terms on the original regular pyramid at $m=2,3$ and the bare pyramid at $m=3$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-signed",
+    "uses=total-dec25/ge-check-twelve",
+    "uses=total-dec25/ge-unary-three"
+  ],
+  "subjects": [
+    "Index lifting",
+    "algebraic partitions",
+    "pyramid pebbling"
+  ],
+  "significance": "The original four-occurrence pyramid already separates algebraic partition count from covering DAG size at the smallest nontrivial Index alphabet, including in characteristic two.",
+  "prior": "Extends the full-table calculation in lift-signed. Compares GKRS Theorem 6, Pitassi and Robere on canonical outputs, and de Rezende et al. on reversible pebbling and rank. The earlier grouped formulas changed the input. Priority unresolved.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pyramid/result.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pyramid/rails.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pyramid/rails.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pyramid/Rails.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pyramid/barrier.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pyramid/stacks.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pyramid/Stacks.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pyramid/Patch.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pyramid/prices.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-pyramid/xor.py"
+  ],
+  "published": "2026-12-27T06:06:30Z",
+  "obligation": "signed",
+  "premises": "Unchanged isolated four-occurrence pyramid $P_n^*$ and bare $P_n$, all addresses and all table entries including every helper, exact rank-one sum over any field, any falsified input clause. For constant $M$, separate maps take side $s$ bare Index of size $M$ to $P_n^*$ at $m=2$ and $P_n$ at $m=3$ for $n\\ge C_M s$. The elementary $M=256$ contour estimate suffices. Cover DAGs cost $O(n^2)$ at fixed alphabet.",
+  "gap": "The count on the bare binary pyramid remains open. Every block test depending only on decoded bits has polynomial rank ratio there, and an exact idle binary exchange cannot cross the two independent signals. These limits leave other tests and graph encodings open. No independent review or unrestricted circuit conclusion."
+}
