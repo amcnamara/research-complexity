@@ -99,7 +99,7 @@ class Block:
     hubs: tuple
 
 
-def reader(g, k):
+def reader(g, k, rule=None):
     c = size(k)
 
     @cache
@@ -190,12 +190,16 @@ def reader(g, k):
     @cache
     def checks(root):
         step = strong(root)
-        # Control rule: commuting permutations, colour constant on each orbit.
+        # Commuting permutations with the requested local colour rule.
         need(strong(step[4])[7] == strong(step[7])[4])
         for i in step.values():
             strong(i)
-            need(weak(root).color == weak(i).color)
         strong(strong(step[4])[7])
+        color = weak(root).color
+        if rule is None:
+            need(all(weak(i).color == color for i in step.values()))
+        else:
+            rule(color, *(weak(step[i]).color for i in (5, 4, 8, 7)))
         return weak(root)
 
     def read(f):
@@ -212,6 +216,7 @@ def reader(g, k):
             return None
 
     return read, weak
+
 
 def check(g, expect=None, k=12, quick=False):
     read, weak = reader(g, k)

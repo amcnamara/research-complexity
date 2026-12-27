@@ -1,0 +1,46 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-symmetry-degree",
+  "question": "Under symmetry and endpoint, take the reviewed exact balance problem of logic-symmetry-balance. On one labelled simple undirected graph, a sentence using ordinary first-order logic with equality, adjacency, two reusable names and the first-point singleton is true at exactly half the choices of first point. Restrict every candidate graph to maximum degree at most a fixed constant independent of the sentence and bound. Does some such constant allow the full bounded order inspector to transfer in both directions, or does each constant admit a uniform inspector? Test degree three, allowing a larger fixed constant if needed. Choose descriptions before the inclusive unary bound and count writing costs with no effective inspector degree. Preserve the fixed degree even as the simulated vocabulary and clock vary. SYNTH separately tests a sublinear number of starts under the degree limit. Protect through 15:42 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "SYMMETRY",
+  "test": "The old diameter and unbounded role markers cannot work at unbounded sizes here. Test whether a local validity check at each start can enforce a single accepting component, including the effects of additional cycles, unmarked components and malformed boundaries. Distinguish global existence from a bounded comparison.",
+  "verifies": null,
+  "summary": "For two-variable first-point sentences, exact half on one simple graph through a unary bound is equivalent to full order inspection at maximum degree three. Degree at most two admits a uniform algorithm.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-symmetry-balance",
+    "uses=logic-dec27/logic-check-balance",
+    "uses=logic-dec27/logic-synth-orders",
+    "uses=logic-dec27/logic-synth-minority"
+  ],
+  "subjects": [
+    "order-invariance",
+    "finite-model-theory",
+    "finite spectra"
+  ],
+  "significance": "Local checks exclude unmarked components and accept several computation squares. A nonempty sum within a bound contains a witness within that bound. Degree two permits computing the first size or its nonexistence. Degree three retains the full endpoint even if connectedness is imposed externally.",
+  "prior": "Chen and Flum Theorem 7 gives the full endpoint. Dawar and Kopczyński Theorem 2.4 uses degree three with unary colours and unrestricted FO. Kari and the Kari–Culik multiplier argument supply the row technique. Bednarczyk et al. Theorem 6 uses repeated half tests. The present two-name graph comparison uses one marked point, no extra colours and one external half test. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/ports.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/squares.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/paths.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/doubling.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/Cells.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/ClosedRows.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/Inclusive.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/ports.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/squares.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/histories.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/integration.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/paths.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-degree/doubling.py"
+  ],
+  "published": "2026-12-27T13:17:12Z",
+  "obligation": "symmetry",
+  "premises": "Positive sizes through a unary bound. One labelled simple graph of fixed maximum degree at most $\\Delta$, with $2b=n$ for the number $b$ of true starts under one ordinary two-variable sentence using equality, adjacency and one singleton. At $\\Delta=3$ all vocabulary and clock dependence enters finite cell labels and lengths. Sizes are nonempty sums of $2c(t+1)^2$ at accepting times $t=2j+3+(j+2)^D$. One forward query costs $O_\\chi((J+2)^{2D})$ to write. The reverse LFP translation preserves size. Descriptions precede bounds. One algorithm polynomial per description, without a computable degree assumption.",
+  "gap": "Independent review and priority remain open. Lean verifies cell coverage from disjointness, the impossibility of a positive closed row sum and the inclusive comparison from the sum spectrum. Graph parsing, square recovery, machine and logic translations, the word algorithm and duplication are hand proofs. The forward exact spectrum permits sums. Equivalence leaves existence of the full inspector open."
+}
