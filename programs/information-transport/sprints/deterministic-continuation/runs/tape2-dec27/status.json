@@ -14,8 +14,8 @@
   "cutoff": "2026-12-27T20:48:42Z",
   "review": "2026-12-27T22:48:42Z",
   "status": "accepting",
-  "as_of": "2026-12-27T19:35:16Z",
-  "catalog_revision": 43,
+  "as_of": "2026-12-27T19:40:21Z",
+  "catalog_revision": 44,
   "tickets": [
     {
       "id": "tape2-prefix",
@@ -470,9 +470,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T19:05:16Z",
-      "expires_at": "2026-12-27T20:32:53Z",
+      "expires_at": "2026-12-27T20:40:05Z",
       "description": "Can different YES witnesses for different suffixes force more than $\\Theta(DB/K)$ moves on every rejection of the same modified prefix?",
-      "checkpoint_at": "2026-12-27T19:32:53Z"
+      "checkpoint_at": "2026-12-27T19:40:05Z"
     },
     {
       "id": "tape2-scale-fanout",
@@ -483,9 +483,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T19:05:10Z",
-      "expires_at": "2026-12-27T20:34:12Z",
+      "expires_at": "2026-12-27T20:40:19Z",
       "description": "Can changing two groups of uses in one minimum guarded circuit generate superpolynomially many distinct supported answers?",
-      "checkpoint_at": "2026-12-27T19:34:12Z"
+      "checkpoint_at": "2026-12-27T19:40:19Z"
     },
     {
       "id": "tape2-motion-timing",
@@ -496,9 +496,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T19:15:36Z",
-      "expires_at": "2026-12-27T20:29:28Z",
+      "expires_at": "2026-12-27T20:36:04Z",
       "description": "Must a linear number of real edits on both verdicts have $\\Omega(H)$ local crossings before and after the edit?",
-      "checkpoint_at": "2026-12-27T19:29:28Z"
+      "checkpoint_at": "2026-12-27T19:36:04Z"
     },
     {
       "id": "tape2-check-edits",
@@ -509,9 +509,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T19:24:45Z",
-      "expires_at": "2026-12-27T20:32:49Z",
+      "expires_at": "2026-12-27T20:38:21Z",
       "description": "Does one distribution of nearby opposite MCSP decisions force both runs of each exact decider after a linear positive read to edit $\\Omega(B)$ common sites in heavily crossed blocks?",
-      "checkpoint_at": "2026-12-27T19:32:49Z"
+      "checkpoint_at": "2026-12-27T19:38:21Z"
     },
     {
       "id": "tape2-source-preparation",
@@ -522,9 +522,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T19:23:42Z",
-      "expires_at": "2026-12-27T20:33:43Z",
+      "expires_at": "2026-12-27T20:37:32Z",
       "description": "Can a fixed list rule out nearby simultaneous replay at arbitrarily small fractions of $BQ$ when the entire preparation also fits that budget?",
-      "checkpoint_at": "2026-12-27T19:33:43Z"
+      "checkpoint_at": "2026-12-27T19:37:32Z"
     },
     {
       "id": "tape2-layout-draw",
@@ -538,6 +538,18 @@
       "expires_at": "2026-12-27T20:29:59Z",
       "description": "Can $O(H)$ extra random bits protect one designated late cut against every unlisted comparison rule fixed before a negative is drawn?",
       "checkpoint_at": "2026-12-27T19:29:59Z"
+    },
+    {
+      "id": "tape2-check-menus",
+      "question": "Fix rational $0\\lt\\mu\\lt1/8$. For large $n$ put $N=2^n$, $B=N/2$, $S=\\lfloor N^\\mu\\rfloor$, $Z=S\\lceil\\log_2 S\\rceil$, $Q=2^{\\lfloor(\\log_2 Z)/2\\rfloor-8}$ and $w=Q/4096$. A YES is a full table in increasing binary address order computed with at most $S$ binary AND, binary OR and unary NOT gates, free primary inputs, fan-out and output designation, and either free or unit-price constants. Use a base table $P$ with first half all zero. The suffix consists of consecutive rows of $Q$ bits. Use a fixed polynomial basis for the field of size $Q$. The low $\\log_2 Q$ bits give the argument $x$ and the high suffix address bits, zero padded and grouped in a fixed order into fields of $\\log_2 Q$ bits, give the coefficients of a polynomial $p$. The entry is $U_{x,p(x)}$ for any fixed array of $Q^2$ bits. Fix any set of whole suffix rows totalling $32Z\\le M\\le33Z$ bits. Consider all $2^M$ words obtained by XOR of $P$ with masks supported there.\n\nUse a deterministic exact decider on the full domain with at most $2^i$ states and at most $2^i$ work symbols, $1\\le i\\le n$. One finite-control head on a blank two-way work tape may write only on the scanned cell and move at most one cell per step. The separate forward input may hold or advance. There is a permanent endmarker, no supplied length, feedback, position, clock, reset or advice. Normalize early verdicts by draining without writes or work moves. Charge everything through one verdict, with no cap on earlier preparation or reading.\n\nFor each target mask use any list of at most $\\lceil33Z/Q\\rceil$ distinct suffix rows containing all its changed rows, possibly including unchanged rows outside the support. Fix their mask weights. The comparison inputs are all arrangements at those weights, with other rows unchanged from $P$. Prescribe a rule giving each comparison input at most $2^{Z/4096}$ actual configurations on its run from marker arrival through halt. The rule may depend on the machine, base, row names, weights and comparison input. It is fixed before counting targets and supplies no information to the machine.\n\nA target uses one such point. Allow disjoint consecutive work strips of $Q$ cells, each storing one named mask row in order or reversed, with zero to $\\lfloor Q/n^2\\rfloor$ copies per row, arbitrary strip order and gaps and a separate pair of symbols for the two bit values at every site. Use offsets from the current head. All remaining sites are exterior. The target may pin at most $\\lfloor Z/4096\\rfloor$ actual mask literals on named rows. For each common cyclic shift of the partition of named rows into width-$w$ blocks, predeclare at most $2^{Z/64}$ Cartesian products of allowed block strings, one set per block. These families may depend on the machine, base, row names, weights and shift. The full unconstrained product is allowed. For each shift the target chooses a product containing it. Every comparison input in that product agreeing on the pins must have a single menu point with the target's state, relative strip placements, assignments, orientations and code pairs applied to that input's own mask, and the same initial exterior symbols on every exterior cell scanned by the target after its point. This includes positive comparisons. The witness may depend on the shift and target, but the target uses the same point, layout, codes, pins and run for all shifts. Unvisited exterior symbols are free. Subsequent computation is unrestricted.\n\nFor every such choice of fixed rule and families, is the number of distinct genuine NO words in the cube for which some eligible point leaves fewer than $Zw/(4096i)$ unit work moves through halt strictly less than $2^{M-Z/32}$? Count the union over all permitted row lists, weights, layouts and witnesses. Require uniformity for all $1\\le i\\le n$ at sufficiently large $n$.",
+      "family": "CHECK",
+      "test": "Record prior exposure and freeze a new adverse test on the isolated statement before disclosure. Give a verdict on the count with these quantifiers.",
+      "verifies": "tape2-layout-pool",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Do fewer than $2^{M-Z/32}$ negative inputs admit a short rejection from a compatible configuration in a prescribed menu?"
     }
   ]
 }
