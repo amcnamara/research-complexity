@@ -1,0 +1,43 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-check-intervals",
+  "question": "Let $N=2^n$, $\\ell=\\lceil\\log_2 n\\rceil$ and $256n\\ell\\le S\\le n^2$ integral. YES means a length-$N$ table in increasing binary address order has a circuit of at most $S$ binary AND, binary OR and unary NOT gates, with free inputs, fan-out and output choice, and either free or unit-cost constants. Set $k=\\lfloor (S/(256n))^{1/3}\\rfloor$, $a=2^{\\lceil\\log_2(nk/\\ell)\\rceil}$, $q=2^{\\lceil\\log_2(k\\ell)\\rceil}$. Use fixed polynomial bases over the binary field for the fields of orders $a,q$. Split each address into high word $u$ and low fields $x,y$ of $\\log_2 a,\\log_2 q$ bits. Treat successive groups of $\\log_2 a$ bits of $u$ as coefficients, padding the high end with zeros. Evaluate the polynomial at $x$. Regroup its value likewise in $\\log_2 q$-bit coefficients and evaluate at $y$, obtaining $c_u(x,y)$. The random table $z$ has entry $U_{x,y,c_u(x,y)}$ for independent fair bits $U_{x,y,v}$. This law precedes the machine.\n\nUse a fixed deterministic finite control and alphabet, one work head on the integer line and a separate pausable forward input with permanent marker. Each step reads both symbols, may replace the scanned work symbol, moves the work head by at most one and advances input by zero or one. Allow an arbitrary initial configuration common to the length and threshold. No clock, position signal, reset or other storage. Require exact decision on every input, one verdict and all work through halt. Normalize early decisions by draining without work movement or changes. Optionally give one bit of exact support membership only at the marker.\n\nCut after advancing past the penultimate symbol before testing the final bit. Let $V$ be the work span through that cut including the initial and landing cells. Allow either last bit in the ordinary model, and only the flipped last bit $1-z_{N-1}$ in the model with the marker signal (zero-based indexing). For every such machine and fixed $A>0$, do there exist $c,\\delta>0$ such that for all sufficiently large $n$ uniformly over these thresholds, outside seed mass at most $2^{-\\delta S}$, if prefix work moves are at most $AN$ then there are at least $cN/S$ pairwise disjoint intervals of $V$, each of length between $cS$ and $S/c$, with the following simultaneous properties? Number the work alphabet cyclically and subtract the initial tape symbol by symbol at the cut. Each interval has at least $cS$ unequal adjacent pairs in that difference tape. For every allowed final bit, on its own subsequent execution from the common cut each of those same intervals has at least $cS$ distinct sites whose symbol changes after the cut, even counting restored sites, and every internal edge of each interval is traversed at least $cS$ times after the cut. No claim of identical edited sites across choices.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independent adverse test. Review only the stated simultaneous spatial guarantee in the two indicated models.",
+  "verifies": "tape2-prefix",
+  "summary": "After at most $AN$ prefix moves, the same intervals force $\\Omega(NS)$ later moves on each final bit except on seed mass $2^{-\\Omega(S)}$. With support feedback the guarantee covers the flip only.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=tape2-dec27/tape2-check"
+  ],
+  "subjects": [
+    "Common intervals of repeated work after the penultimate input advance"
+  ],
+  "significance": "A linear copy followed only by bounded sweeps cannot suffice on typical capped prefixes. The later moves on each allowed execution separately total $\\Omega(NS)$ on the same disjoint intervals.",
+  "prior": "Pighizzini (2009, p. 5) describes crossing sequence substitution. Carton and Dartois (CSL 2015, p. 164) give directional word behaviors. Thistlethwaite and Khanukov use simultaneous splicing and record counts for MCSP. The one-width review pairs low edges across tiles for a fixed final choice. Priority remains open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-intervals/review.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-intervals/Visits.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-intervals/audit.py"
+  ],
+  "published": "2026-12-27T15:40:11Z",
+  "obligation": "update",
+  "premises": "For $N=2^n$ and all large $n$ uniformly in integral $256n\\lceil\\log_2 n\\rceil\\le S\\le n^2$, use the specified two-level fair-bit table law fixed before the machine, increasing binary order and either stated constant convention. Fix an exact deterministic full-domain decider with finite control and alphabet, a local work head, pausable forward input, arbitrary common initial configuration, one verdict and fixed $A>0$. Except on original seed mass at most $2^{-\\delta S}$, if at most $AN$ work moves precede the final bit, at least $cN/S$ disjoint intervals in the prefix span of lengths in $[cS,S/c]$ have at least $cS$ unequal residual edges at the cut, at least $cS$ distinct sites subsequently changed per allowed choice, and at least $cS$ later traversals per internal edge per choice. Both final bits are allowed without feedback, only the flipped one with the marker signal. The constants $c,\\delta>0$ depend on the machine and cap.",
+  "gap": "Only the pinned spatial claim under the linear prefix cap was checked. The changed sites may differ between choices. Both completions are YES. A faster total-time exclusion still needs to handle larger prefix costs. Lean covers labelled post-cut exchanges and read-only gap replay. Physical reduction, gate counts, probability and geometry are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T15:16:33Z",
+      "test": "Attack simultaneity using a copy followed by two different sweeps. In each candidate region put one cheap edge at an adversarial offset, or keep the contents read-only except for a few scattered moving marks. Alternate the obstruction between final choices so separate lower bounds need not overlap. Try to splice at a cheap edge using the full post-cut crossing sequence without charging a timestamp per visit. For sparse changed sites try replacing immutable runs by their two-sided finite-state behavior, including marker timing, loops, repeated excursions, entry inside a run, and a halt there. Check whether all failing regions can be exchanged on just one continuation with the true signal, without assuming the same partition on donors. Test clipping, atypical locations, and the exponential loss after accounting for the prefix records.",
+      "exposure": "I reviewed the earlier pre-final retention statement as tape2-check. I have read the sprint and scoped program records, historical last-bit, chunks, observed boundaries, grouping and separate-cut reports, and prior splicing comparisons. I proved a single-tile retention version with aligned replay and tested a restoring sweep. I know the flipped YES, repeated coordinate and support arguments and saw earlier task descriptions about subsequent work. I have not read the proof of this new interval claim or a verdict on it."
+    },
+    "pin": {
+      "at": "2026-12-27T15:20:33Z",
+      "revision": "2314ea47bf190742ada296cf53fb3d2025854276",
+      "files": {
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix/result.md": "274c659d27ac92a9a626f20cc44d1eb28329cc1d12a83b2bad44294a574e1bfc"
+      }
+    }
+  }
+}
