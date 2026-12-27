@@ -1,0 +1,35 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-context",
+  "question": "For the binary $\\mathbb F_2$ DAG in BASELINE.md, compare distinct propagated sets and assignments with the union of all ancestor overlaps. Can restricted outputs be shared more cheaply? Give a costed bound or separation and distinguish presentation from function. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Protected through the hour-four review at 07:24:47 UTC unless resolved earlier.",
+  "family": "CONTEXT",
+  "test": "Compare a shared node reached with incomparable contexts against a cheap high-overlap presentation. Charge interpolation and fan-out.",
+  "verifies": null,
+  "summary": "On an explicit binary $\\mathbb F_2$ DAG for odd primes $n$, the best split and join table storing all distinct restrictions needs $2^{n/4+o(n)}$ gates. The root alone admits $O(n^2)$ gates with disjoint products.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "syntactic multilinearity",
+    "evaluation dimension"
+  ],
+  "significance": "Separates storing distinct restrictions, even after choosing extra splits, from computing only the root. The proof also prices local linear bases and simultaneous projections.",
+  "prior": "Waack 2001, Theorem 3.2 and Anderson et al. CCC 2016, Theorem 2.4 treat fixed orders. Andrews et al. ITCS 2026, Lemmas 21–22 use matching cuts. Here a path forces either a large cut or many selectors, and paired matching components bound simultaneous rows. Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-context/return.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-context/proof.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-context/schedules.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-context/equalities.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-context/omissions.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-context/replay.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-context/equalities.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-context/omissions.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-context/Rows.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-context/Reverse.lean"
+  ],
+  "published": "2026-12-27T04:39:40Z",
+  "obligation": "context",
+  "premises": "Explicit binary $\\mathbb F_2$ DAG with $n$ selectors per bank, cyclic matchings with equality factors, $n$ an odd prime. Exact whole cube. Minimize over schedules of single-bit splits and original joins after fixing product overlaps. Require a wire for every distinct row at every reached state. Inputs, constants and fan-out are free. Count binary gates.",
+  "gap": "This is a table requirement on a fixed presentation. Linear bases need intermediate ranks and nonuniform coordinates in general. The explicit redesign exploits an affine factor. No bound from Boolean size to the best disjoint-product realization follows."
+}
