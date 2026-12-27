@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T21:35:51Z",
   "review": "2026-12-27T23:35:51Z",
   "status": "accepting",
-  "as_of": "2026-12-27T14:42:24Z",
-  "catalog_revision": 61,
+  "as_of": "2026-12-27T14:45:07Z",
+  "catalog_revision": 62,
   "tickets": [
     {
       "id": "sb-chain",
@@ -665,8 +665,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T14:27:28Z",
       "expires_at": null,
-      "description": "Can regular batches with each pair of rows co-occurring at most once force $h-o(h)$ report bits while the pairs need $h/2+o(h)$?",
-      "checkpoint_at": "2026-12-27T14:41:44Z"
+      "description": "Can regular batches with each pair of rows co-occurring at most once force $h-o(h)$ report bits while the pairs need $h/2+o(h)$?"
     },
     {
       "id": "sb-constant",
@@ -677,9 +676,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T14:27:31Z",
-      "expires_at": "2026-12-27T15:41:34Z",
+      "expires_at": "2026-12-27T15:44:17Z",
       "description": "Does a constant-length first code with pointwise error and an exact one-bit second code force a sublinear chain in fractional cover weight $w$?",
-      "checkpoint_at": "2026-12-27T14:41:34Z"
+      "checkpoint_at": "2026-12-27T14:44:17Z"
     },
     {
       "id": "sb-fraction",
@@ -690,9 +689,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T14:28:43Z",
-      "expires_at": "2026-12-27T15:35:07Z",
+      "expires_at": "2026-12-27T15:44:17Z",
       "description": "Does spending a fixed fraction of the triangular length on a private supplier message always permit a constant-size exact report?",
-      "checkpoint_at": "2026-12-27T14:35:07Z"
+      "checkpoint_at": "2026-12-27T14:44:17Z"
     },
     {
       "id": "sb-check-gate",
@@ -703,9 +702,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T14:39:15Z",
-      "expires_at": "2026-12-27T15:41:32Z",
+      "expires_at": "2026-12-27T15:44:57Z",
       "description": "What are the separate and sequential communication costs of the gated table task with a fixed number of columns?",
-      "checkpoint_at": "2026-12-27T14:41:32Z"
+      "checkpoint_at": "2026-12-27T14:44:57Z"
     },
     {
       "id": "sb-reread",
@@ -716,9 +715,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T14:38:46Z",
-      "expires_at": "2026-12-27T15:41:36Z",
+      "expires_at": "2026-12-27T15:44:50Z",
       "description": "Can $n^2$ address reads reduce adaptive width for $[x=i]V_i$ to order $n/\\log n$ with one full table scan?",
-      "checkpoint_at": "2026-12-27T14:41:36Z"
+      "checkpoint_at": "2026-12-27T14:44:50Z"
     },
     {
       "id": "sb-zero-runs",
@@ -729,9 +728,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T14:39:12Z",
-      "expires_at": "2026-12-27T15:39:20Z",
+      "expires_at": "2026-12-27T15:42:47Z",
       "description": "Can grouping forced zeros preserve linear one-head movement when individual insertion decisions are expensive?",
-      "checkpoint_at": "2026-12-27T14:39:20Z"
+      "checkpoint_at": "2026-12-27T14:42:47Z"
     },
     {
       "id": "sb-plans",
@@ -742,9 +741,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T14:40:24Z",
-      "expires_at": "2026-12-27T15:40:55Z",
+      "expires_at": "2026-12-27T15:44:51Z",
       "description": "Can a private plan chosen after a growing pilot lower the noisy read cost if paths with no threshold hit are exempt?",
-      "checkpoint_at": "2026-12-27T14:40:55Z"
+      "checkpoint_at": "2026-12-27T14:44:51Z"
     },
     {
       "id": "sb-joint",
@@ -758,6 +757,18 @@
       "expires_at": "2026-12-27T15:42:18Z",
       "description": "Can the integer obstruction to a common decoder with 32 private labels coexist with all three other axes on the same residue?",
       "checkpoint_at": "2026-12-27T14:42:18Z"
+    },
+    {
+      "id": "sb-batch-error",
+      "question": "Use --obligation reuse. Retain the family requirements and information channels of sb-linear-batches at 0d8d6c9b51ad2d2a7eb083e44a423a5013a25ebd. For each integer $s(h)\\to\\infty$, all large $h$, require all singletons and exactly $h$ distinct nonsingletons, common size and nonsingleton row degree $D\\to\\infty$ at most $s(h)$, each pair together at most once. The pair-and-singleton family must still admit exact deterministic $h/2+o(h)$ report bits. Does some such family require $h-o(h)$ batch report bits when the code has independent public randomness? Fix any word $x\\in[h]^h$, common binary table and allowed batch before the draw. Supplier knows only $x$ and the tape and sends $h$ private bits. Observer sees that message, tape, batch and table. With probability at least $2/3$ the reader given one fixed-length report, tape, batch and requested supplier entries must answer correctly for every post-report choice in that batch simultaneously. Free local work and descriptions. Protect to 18:45 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+      "family": "REUSE",
+      "test": "Test uniform permutations, uniform requests and a random independent table fixed before the seed. Exact distinguishability on the union of supported entries can break when errors depend on the supplier inside a cell. Seek a strong converse on large subsets of the cell or exhibit how a public schedule exploits exceptional rows. Keep the success event distinct from fixing just one row in advance. Stop at resolution, prior coverage or a quantified obstacle. Use project math conventions.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can regular batches with no repeated pairs still force nearly a full table when public randomness may fail on a whole batch with probability $1/3$?"
     }
   ]
 }
