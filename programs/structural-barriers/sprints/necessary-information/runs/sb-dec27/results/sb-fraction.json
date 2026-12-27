@@ -1,0 +1,36 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-fraction",
+  "question": "Use --obligation cover. In the exact finite model of sb-header at cd94f4db18fa88ac237aea671fe0907b2fd12d5f let $b=1$, separate budgets $0,1$ and triangular length at most $R$. For each fixed $0<\\delta<1$, does $p=\\lfloor\\delta R\\rfloor$ imply $W(R,1,p)=O_\\delta(1)$, or can the optimal report diverge at some such fixed fraction? Keep one reader with just report and question. Allow both encoders to be redesigned and every report bit to depend on the supplier message. Separate any result that gives the first message to the reader. The current uniform bound here is $O_\\delta(1+\\log\\log(R+2))$. Protect to 18:28 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "EQUIVALENCE",
+  "test": "First test a graph on $R$ vertices with all independent sets as supplier supports, vertices as questions, and each observer specifying a single edge with oppositely labelled endpoints. A common report library induces a global coloring by the answer vectors at each vertex. Each class can leave an edge unresolved only across different colors. Can few colors and the allowed supplier classes handle every graph? For the general model check whether the supplier can absorb the remaining sparse conflicts in the removed sets of sb-header. Distinguish a list for one partition from a lower bound for the optimum. Stop on proof, prior resolution or a quantified obstruction. Use project math conventions.",
+  "verifies": null,
+  "summary": "For separate budgets $0,1$ and every fixed $0\\lt\\delta\\lt1$, the private optimum satisfies $W(R,1,\\lfloor\\delta R\\rfloor)=\\Theta_\\delta(1)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-header",
+    "uses=sb-dec27/sb-triangular"
+  ],
+  "subjects": [
+    "communication-complexity",
+    "combinatorics"
+  ],
+  "significance": "The report can be bounded independently of every alphabet and of $R$ at every fixed positive fraction. The second neighborhood test controls an obstruction that persists even with first neighborhood length four.",
+  "prior": "Fabiański et al., STACS 2019 Section 2, give the complementary semi-ladder parameter. Erdős et al., 1986 Definition 1.3, give the local coloring graph. Samotij, 2015 Section 2, describes the independent-set encoding. The second neighborhood split and the use of two incidence lengths for a common report need separate verification. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-fraction/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-fraction/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-fraction/Types.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-fraction/graph.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-fraction/local.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-fraction/example.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-fraction/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-fraction/check.py"
+  ],
+  "published": "2026-12-27T15:14:27Z",
+  "obligation": "cover",
+  "premises": "Exact Boolean product promise on unbounded finite alphabets with separate budgets $0,1$, triangular length at most $R$, fixed $0\\lt\\delta\\lt1$ and $p=\\lfloor\\delta R\\rfloor$. Both encoders may change. Two neighborhood tests, globally recorded question sets and one final label give one deterministic reader with just the report and its question.",
+  "gap": "The fixed-fraction question is resolved by the candidate. As $\\delta$ decreases the upper bound is $O(\\delta^{-4}\\log^4(4/\\delta))$ versus an indexing lower bound of order $1/\\delta$ for large $R$. Optimal dependence, growing label budgets and the earlier sublinear test remain open."
+}
