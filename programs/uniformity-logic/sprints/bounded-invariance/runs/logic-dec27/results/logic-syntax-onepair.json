@@ -1,0 +1,32 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-syntax-onepair",
+  "question": "Under syntax, interpolate between the nonsensing model and sensing.md at d68e9910d951af4f923ad27930edfe81718a9a8e. Three fixed named heads on the same binary word, simultaneous stay or move right clipped at the right marker, all starting on the left marker. Add just one observation at each step, equality of positions of heads 1 and 2. No other sensing, no renaming the physical pair. Let $G(m)$ charge largest minus smallest position on all words of length $m$ through all configurations, including markers, loops, rejection and halt. Does $G(m)\\le\\lceil\\log_2(m+2)\\rceil+b$ at every length force bounded span for each fixed nonnegative integer $b$? Distinguish $b=0$ if needed. Determine any consequence for global emptiness under this promise separately from finite inspection. This tests whether both equality observations are essential for the global boundary. Do not modify the parent under review. Structural only, no cryptanalysis or solver development. Protect through 14:20 UTC unless resolved or decisively blocked.",
+  "family": "SYNTAX",
+  "test": "Test a return that uses only one observable meeting. In a shortcut proof check whether the modified word changes the time of the next sensed equality, especially during an exchange of the extremes.",
+  "verifies": null,
+  "summary": "For three one-way binary heads, sensing one fixed pair allows unbounded span under the all-input cap $G(m)\\le\\lceil\\log_2(m+2)\\rceil$. Boundedness and global emptiness are both undecidable.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-syntax-three"
+  ],
+  "subjects": [
+    "three-head automata"
+  ],
+  "significance": "One repeatedly observed physical pair suffices to time the traversal and restore the measuring head. Even machines halting on every word and accepting at most one word have undecidable boundedness and global emptiness under the cap.",
+  "prior": "Ibarra and Tran (2012), section 7.1, Theorems 14 and 16 treat synchronization without the unit promise. Holzer, Kutrib and Malcher, Theorem 21 treats sensing. Bidirectional ballot counts are known from Zhao and Hackl et al. The fixed-pair timing and forced reset under this promise require additional arguments. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-onepair/onepair.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-onepair/global.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-onepair/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-onepair/Scan.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-onepair/Delay.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-onepair/check.py"
+  ],
+  "published": "2026-12-27T10:46:46Z",
+  "obligation": "syntax",
+  "premises": "Three deterministic one-way heads on a single binary word, observing only symbols and the equality of positions of heads $1,2$. Simultaneous stay or right moves from the left marker are clipped at the right marker. Charge every cut on every length-$m$ word, including rejection, marker arrival, halt and loops. For each fixed integer $b\\ge0$ the promise is $G(m)\\le\\lceil\\log_2(m+2)\\rceil+b$ at every length. All reductions work with $b=0$. Inspection through a unary bound is polynomial per fixed promised description.",
+  "gap": "Candidate awaiting independent review. Lean covers the edits, return, physical tick and a quantitative counting bound. The finite traversal, correspondence with the counted visits, global all-input induction, histories and inspection use written arguments. The general bounded invariance question and the nonsensing review are separate."
+}
