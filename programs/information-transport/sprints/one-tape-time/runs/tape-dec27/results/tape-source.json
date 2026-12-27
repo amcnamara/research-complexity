@@ -1,0 +1,35 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-source",
+  "question": "Analyze the fixed donor distribution before the machine in Khanukov v1.0.1. State the exact soundness, time budget and exceptional-set quantifiers. Determine what survives seed multiplicity, one-sided error and a request for an efficient refuter. Structural work only. No solver development or cryptanalysis.",
+  "family": "SOURCE",
+  "test": "Test disjoint machine exceptions, nonuniform fibers and fast individual paths. Separate one source per length from a common hard table and from efficient output.",
+  "verifies": null,
+  "summary": "At the original deadline each sound machine accepts at most an $N^{-128}$ fraction of distinct donor tables. A short public list works with a fresh random index, but no one table works against all machines.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "one-tape time",
+    "hard distributions",
+    "constructive separations"
+  ],
+  "significance": "Lean checks the deadline and simultaneous upper bounds and the absence of a common hard table. At error $1/N$ a public list of fewer than $2N^3/n$ entries suffices. Any distribution on YES needs at least $N^2/64$ distinct words once $L_0\\ge4nN$. The short index excludes setup cost.",
+  "prior": "Khanukov v1.0.1, Adaptive.universalSource and rowTail, supply the seed bound and adjustable charge. The image transfer, deadline clock, explicit tail tradeoff and public list application are deductions. Compare Thistlethwaite Corollary 3, Newman sampling and Chen et al. Definition 1.1. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source/refuters.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source/source.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source/paths.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source/lists.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source/SourceTail.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source/Deadline.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source/Scanner.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source/PublicList.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source/checks.py"
+  ],
+  "published": "2026-12-27T07:01:06Z",
+  "obligation": "source",
+  "premises": "Khanukov v1.0.1, $N=2^n$, $n\\ge8$, $2^{21}n^3\\le S\\le N/(64n)$, binary order, free inputs and constants. One pausable input, one blank semi-infinite binary work tape and at most $N$ states. No accepting path on a NO by $L_0=\\lfloor NS\\lfloor\\log_2 S\\rfloor/(2^{28}n^2)\\rfloor$. Uniform polynomial coefficients or uniform distinct image. Public setup precedes machine selection and a fresh uniform index. The list theorem counts time-independent relations.",
+  "gap": "The bound concerns fast acceptance. A fixed table fails against its own sound singleton scanner. A polynomial-time sampler refutes sound deadline predicates on constructible schedules, while deterministic selection for a supplied machine and arbitrary dense unsound competitors remain open. No improvement to the time exponent. The list support lower bound is by hand for $L\\ge4nN$."
+}
