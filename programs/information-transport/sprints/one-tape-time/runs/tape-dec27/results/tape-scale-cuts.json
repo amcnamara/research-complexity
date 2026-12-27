@@ -1,0 +1,32 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-scale-cuts",
+  "question": "For scale take the full two-level source, soundness on the full domain, one erased query, fixed control and common preparation of tape-scale-width at c7825181d94bad0b3149360a8c7a291029c1aaa1. Replace the width premise by covers of size at most $N^C$ for each reply at every prefix cut of every submitted length through $N^C$, for a fixed constant $C$. May an accepting path with $o(N(S/n)^{1/3})$ movement under these length limits now exist on more than $2^{-\\Omega(S)}$ YES mass? Decide the actual movement implication, including arbitrary query pauses and local choices. If unresolved, test a single completed submission over the whole path, still with unbounded interruptions, and isolate the first unpriced physical operation. Structural only, no cryptanalysis or solver development. Return at decisive evidence or scheduled review.",
+  "family": "SCALE",
+  "test": "A failure of simultaneous labels for arbitrary query words is already known. Test realizable acceptance on the fixed source. Check the effect of requiring both replies, polynomial query length, one delayed verdict and common preparation before claiming a counterexample.",
+  "verifies": null,
+  "summary": "Polynomial covers for both replies at every prefix cut permit one query and $o(N(S/n)^{1/3})$ moves on an accepting path for every table in the two-level source.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-scale-width"
+  ],
+  "subjects": [
+    "one-tape time",
+    "oracle queries",
+    "rectangle covers"
+  ],
+  "significance": "The exceptional mass can be one. A tape can enforce consistency of two copies by paying for two sweeps per block. The oracle can compare their first disagreements with many intervening input bits in one submission.",
+  "prior": "The supervisor's two-level law and tape-scale-width supply the source and the ordered-witness comparison. Göös, Kiefer and Yuan, ICALP 2022 Lemma 8, give the one-cut implication. ONLINE used one matching submission. Here physical readback enforces identical ends while unequal ends keep both prefix covers cheap. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-cuts/cuts.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-cuts/audit.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-cuts/First.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-cuts/replay.py"
+  ],
+  "published": "2026-12-27T11:46:24Z",
+  "obligation": "scale",
+  "premises": "For $N=2^n$ and $256n\\lceil\\log n\\rceil\\le S\\le n^2$, use one fixed local nondeterministic machine, common preparation, full-domain soundness and a single final verdict. One erased word of length at most $N^2$ contains repeated forward and reverse readbacks of the same guessed seed. For each positive query length $m$, each reply has covers of size at most $m$ at every prefix cut. Actual movement is $O(N(1+S(\\log n)^2/n^2))$ on the short paths.",
+  "gap": "The counterexample uses existential acceptance, with separate full-domain completeness. It covers every fixed $C\\gt1$. It does not give a deterministic time bound or affect the theorem with a single ordered witness for each reply. A joint cover for the middle against both ends must handle an identity restriction."
+}
