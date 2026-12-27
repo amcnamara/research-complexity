@@ -1,0 +1,32 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-batches",
+  "question": "Use --obligation reuse. Extend sb-partitions at 5cdf4f4f0da97c991fefea627ad780dbf0b62a26. On $h$ rows fix any public family of nonempty sets including all singletons. A supplier sees any $x\\in[h]^h$ and privately sends $h$ bits before the set is known. An observer receives the message, arbitrary binary table $V$ of length $h$ and a permitted set $S$. The reader knows $S$ and all its entries $x_u$, receives a fixed $Q$-bit report, and may then select any $u\\in S$ and must output $V_{x_u}$ exactly. Deterministic, one public decoder, free local work, worst case. Is optimal $Q=h/2+o(h)$ equivalent to a fixed $o(h)$ exceptional set $Z$ and one distribution on partitions of remaining rows with every block of size $o(h)$ on every draw, such that uniformly each $S$ has $S\\setminus Z$ meeting two or more blocks with probability $o(1)$? No arity or family size restriction. This tests when pairwise savings survive shared acquisition of many possible answers. Protect through 16:59 UTC or resolution. Structural only. No cryptanalysis or solver development. Use project math conventions.",
+  "family": "REUSE",
+  "test": "Test unbounded set sizes. The graph argument bounds each pair separately. A simultaneous split may accumulate over many small losses, and exceptional rows may need a joint list. Keep all original demands and charge the same supplier budget. Compare the thin distributions in Romero, Wrochna and Živný v4 with the changing block cap here. Seek an equivalence or a concrete hypergraph separating it. Stop on a proof, a counterexample, prior resolution or a sharp regime and a precise obstruction.",
+  "verifies": null,
+  "summary": "Rare splitting suffices for exact $Q=h/2+o(h)$, but growing batches can attain this cost even when every partition into sublinear blocks splits almost all large batches after any $o(h)$ row deletion.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-partitions"
+  ],
+  "subjects": [
+    "communication complexity",
+    "hypergraph partitions",
+    "set systems"
+  ],
+  "significance": "Overlapping labels keep the union of required answers small while every partition into sublinear blocks splits almost every large batch even after a sublinear deletion. Controlling each pair does not control a growing batch.",
+  "prior": "Romero, Wrochna and Živný v4, Definitions 4.1 and 4.2 and Lemma 4.3 supply thin distributions and their weight dual. The block cap can grow here. Louis and Makarychev v1 Definition 2.1 and Appendix D compare hyperedge cuts with pairwise distortion for random separators. This counterexample prices an exact common report. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-batches/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-batches/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-batches/Batches.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-batches/check.py"
+  ],
+  "published": "2026-12-27T13:14:27Z",
+  "obligation": "reuse",
+  "premises": "Public nonempty batches including singletons, arbitrary $x\\in[h]^h$, private $h$ supplier bits before the request, one arbitrary binary table. The reader knows the batch and all addressed entries and selects one bit after a fixed report from a common decoder. Deterministic, exact, free local work. Exceptional rows remain legal. Rows are $k$-subsets and a large batch contains all rows inside one $(k+\\lceil k^{2/3}\\rceil)$-set, with singleton padding.",
+  "gap": "Partition sufficiency holds without a size bound and bounded-size necessity follows from the earlier pair criterion. For growing batches necessity fails. Whether overlapping label sets also give a necessary condition is open. Formal checks cover redraws, incidence, correlation and the last estimate given layer bounds. Independent review is pending."
+}
