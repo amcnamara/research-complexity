@@ -1,0 +1,41 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-check",
+  "question": "For $m\\ge1$ and $k\\ge3$, take the header $1^m0$ and $k$ blocks of length $m$ alternating a free string $x$ and its reversal, starting with $x$. Write $N=m+1+km$. At every symbol cut from the end of the first block through the start of the last, the fixed-header, fixed-length membership matrix has an identity submatrix of order $2^m$. There are exactly $2^m$ distinct nonempty sets of accepting suffixes. Yet one deterministic finite-control machine decides the union over all $m,k$ in $O(N)$ time, including malformed inputs, with one separate, pausable, one-way input and one initially blank two-way work tape over a fixed finite alphabet.",
+  "family": "CHECK",
+  "test": "Independently assess the exact statement within its stated scope.",
+  "verifies": "tape-reuse",
+  "summary": "Each specified cut has an identity of order $2^m$ and exactly $2^m$ nonempty residuals. One fixed tape machine decides all inputs of length $n$ in at most $2n+2$ steps.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "work-tape reuse"
+  ],
+  "significance": "An independently checked control for attempts to charge fresh tape motion to multiple input cuts.",
+  "prior": "Faigle, Schrader and Turán (1992), p. 21, compare distinct rows and columns. Li, Longpré and Vitányi (1992), §3.2, discuss one delimited reversal. No priority claim.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check/review.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check/Check.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check/replay.py"
+  ],
+  "published": "2026-12-27T06:47:51Z",
+  "obligation": "reuse",
+  "premises": "Binary header $1^m0$, $m\\ge1$, $k\\ge3$ alternating blocks, fixed $N=m+1+km$, cut after $m\\le j\\le(k-1)m$ data bits. One deterministic eight-state control sees a pausable one-way input with an end marker and one blank two-way work tape over three symbols. No length advice. Single final answer, all pauses and the halt charged.",
+  "gap": "The pinned alternating-block claim is established. The same cells serve every cut, so the distinct residuals alone do not force fresh work at each cut. No verdict on later parent claims or other languages.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T05:47:35Z",
+      "test": "A cut inside a reversed block might allow a mixed splice to be parsed differently, or the uniform machine might need an extra length counter or costly repositioning on partial words. Derive residuals from both projections of accepted words and splice all mismatched pairs at every eligible offset for small parameters, including $m=1$ and $k=3$. Independently construct a local transition simulator with fixed symbols, no stored $m,k$, and explicit end tests. Compare to direct parsing on short binary inputs and stress doubled endpoints, early EOF, incomplete final blocks and long unary headers. Bound steps by charging to input advances even on rejects.",
+      "exposure": "No previous exposure to the parent, its proof, the sprint brief or its results. I read the assignment, GOAL, scoped workflow and skill. General familiarity with communication matrices and tape machines. No searches."
+    },
+    "pin": {
+      "at": "2026-12-27T05:52:12Z",
+      "revision": "799d9e9d8cf77f11fb5fb9f94508e085781276d3",
+      "files": {
+        "programs/information-transport/BASELINE.md": "6cd5e4dc9ad5708ef553a1766554bc00253b0f171b27445cebdba1960099dff1"
+      }
+    }
+  }
+}
