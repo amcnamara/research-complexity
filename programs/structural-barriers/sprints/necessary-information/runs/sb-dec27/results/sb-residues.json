@@ -1,0 +1,44 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-residues",
+  "question": "Use --obligation decoder. In the exact single-coordinate model of sb-array at 853ec9cb59cd920eed4b55772bd551c810bd13a5, fix $t,p,b$ and allow $h$ to grow. Cover $[h]^t$ by at most $2^p$ boxes before the requested coordinate is known. Let $K$ be the least maximum side size. The observer with the box, coordinate and unrestricted table of $h$ words of $b$ bits sends a fixed length report. One decoder given only the report, coordinate, actual supplier index there and bit number must answer exactly. Let $Q$ minimize the required bits over all partitions. Determine whether $Q=bK$ eventually for every fixed triple, or there is a strict gap on an infinite residue class. The previous progression of equality and eventual periodicity leave precisely this issue. A positive answer retires asymptotic gaps at fixed budget. A negative answer must survive all layouts. Compare Kopparty–Sha v1 Theorem 3.6 and the bounded varying-column result in sb-array. Protect to 16:24 UTC or resolution. Structural arguments only, no cryptanalysis or solver development. Follow the project math convention.",
+  "family": "MINIMALITY",
+  "test": "First separate scalable column multiplicities from bounded remainder columns in a width-optimal pattern. At $p=t=3$ two balanced parts per axis already attain the volume bound after rounding. The first live case at $p=3$ is $t=4$, $b=1,2$. Test whether the finite residual obstruction can persist there. A bad chosen partition or equality on one progression does not suffice. Stop at a theorem, a forced residue gap, prior resolution or a precisely delimited remaining obstruction.",
+  "verifies": null,
+  "summary": "The common decoder costs $Q=bK$ for every sufficiently large $h$ when $p\\le4$. At any fixed budget the two eventual prices reduce to bounded arrays on groups of tight labels",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-array"
+  ],
+  "subjects": [
+    "small shadow partitions",
+    "covering arrays",
+    "rainbow matchings"
+  ],
+  "significance": "Improves the iterated one-dimensional projection bounds from $5/7$ to the sharp $3/4$ at seven parts in four dimensions and from $4/5$ to $9/11$ at ten parts in six dimensions. Finite routing restrictions can force a persistent bit gap even with optimal rounded width.",
+  "prior": "Kopparty and Sha v1 Theorem 3.6 gives iterated slice counts. Kuang and Wang v1 Lemma 2.2 gives ternary covers. The parent localizes a prescribed array and proves periodicity. The new comparison extracts bounded lists and separately prices groups agreeing throughout an optimal face. Priority unresolved.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-residues/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-residues/faces.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-residues/Base.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-residues/switch.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-residues/four.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-residues/Slice.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-residues/slices.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-residues/eight.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-residues/Eight.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-residues/eight.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-residues/restriction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-residues/Remainder.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-residues/restriction.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-residues/traces.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-residues/traces.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-residues/prior.md"
+  ],
+  "published": "2026-12-27T13:02:11Z",
+  "obligation": "decoder",
+  "premises": "Fix $t,b\\ge1$ and $p\\ge0$. The supplier covers all words using $M=2^p$ labels before the coordinate is known. Only the observer sees the label, requested coordinate and arbitrary table together. One reader gets the report, coordinate, index and bit number. Deterministic public maps, free local work, fixed lengths and zero error. Optimize individual width $K$ and common array bits $Q$ separately over all covers. The explicit onset for both offset formulas depends only on $M$.",
+  "gap": "Unrestricted eventual equality for all $p\\ge5$ remains open. A negative residue must obstruct every profile minimizing width, with at least $2q+2$ tight labels and $q+2$ incomparable exceptional traces for $q=2^b$. First remaining case $p=5,t=4,b=1$. The one-bit progression imposes extra routing conditions. Independent review remains open and Lean checks selected steps."
+}
