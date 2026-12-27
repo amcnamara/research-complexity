@@ -1,0 +1,36 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-counted-inputs",
+  "question": "In the full model of sn-all-pairs at 49b3e588e7c0e8241f9cc8b35f9ed10fbb80b09e count all $N$ raw coordinates, including data and controls, in $b_N=1/2+\\lfloor N^2/4\\rfloor/(N(N-1))$. Suppose one fixed polynomial in $N+B+1$ bounds mean joint binary cost of a positive vector law with success at least $b_N+c/N^k$ on every pair and pivot of every sufficiently long increasing one-NOT source, with fixed $k\\ge2$ and $c>0$. Does polynomial positive deletion follow? Preserve the one law independent of input and pair, arbitrary nonuniform redesign and sharing, no extra uncounted positions, unrestricted support and independent cost accounting for a maximum cap.",
+  "family": "ELIMINATION",
+  "test": "Reuse. Test the missing regime beyond (17) in markers.md. A separate data block alone consumes the entire promised gain. Try using every position in the comparison while retaining projections of arbitrary seed inputs, or prove a universal gain in the missing regime without exact deletion. A constant improvement at the old exponent, a change only of padding, or a lower bound only against the given construction is insufficient. If this obstruction persists, give a sharp limitation on the projections and park it. Bounded structural probe until handback or cutoff. No solver development or cryptanalysis.",
+  "verifies": null,
+  "summary": "With every input counted, any fixed inverse-polynomial gain above $b_N$ on all raw pairs at polynomial mean cost implies polynomial exact last-NOT deletion.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-all-pairs"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "shared negation",
+    "pointwise success"
+  ],
+  "significance": "Either mean or maximum cost suffices at every fixed inverse power. The seed predictor has advantage at least $c/(2N^k)$ and adds at most one gate per draw. The guard can be forced even when a pair changes decoded data. Exact deletion gives perfect success by broadcast.",
+  "prior": "The separate data and marker positions in sn-all-pairs at 49b3e588e7c0e8241f9cc8b35f9ed10fbb80b09e lose the inverse-square margin. Here disjoint OR-of-AND squares encode them using tested cells. The projection operation is standard, as in Rossman, Servedio and Tan, Definition 4. Priority remains open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-counted-inputs/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-counted-inputs/projections.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-counted-inputs/coverage.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-counted-inputs/deletion.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-counted-inputs/Raw.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-counted-inputs/Overlap.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-counted-inputs/replay.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-counted-inputs/conditional.py"
+  ],
+  "published": "2026-12-27T00:47:12Z",
+  "obligation": "reuse",
+  "premises": "For fixed $k\\ge2$ and $c>0$, assume every sufficiently long total increasing one-NOT source admits one law of positive vectors at polynomial mean joint cost in $N+B+1$. Require pointwise agreement of the actual guard at each pivot and raw pair with probability at least $b_N+c/N^k$, where $b_N=1/2+\\lfloor N^2/4\\rfloor/(N(N-1))$. The draw is independent of the input and pair. Allow unrestricted support, sharing and redesign.",
+  "gap": "The equivalence leaves existence of such laws and polynomial exact last-NOT deletion open. A bare strict gain can be exponentially small. The conditional order estimates, size bounds and amplification need independent review."
+}
