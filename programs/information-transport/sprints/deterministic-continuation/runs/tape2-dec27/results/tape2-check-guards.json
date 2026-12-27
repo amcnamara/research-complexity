@@ -1,0 +1,51 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-check-guards",
+  "question": "Use binary logarithms, increasing binary address order, fixed rational $0\\lt\\mu\\lt1/8$ and fixed $0\\lt\\epsilon\\lt1/2$. Put $N=2^n$, $S=\\lfloor N^\\mu\\rfloor$, $L=\\lfloor\\log S\\rfloor$, $B=SL$, $k=\\lfloor L/16\\rfloor$, $R=2^{4k+5}$, $m=\\lfloor(1-\\epsilon)B\\rfloor$, $a=\\lceil\\log m\\rceil$, $b=m+(R/2)2^a$ and $q=2^{\\lfloor(\\log(\\epsilon B/8))/2\\rfloor}$. Let $C$ be minimum size with unit binary AND and OR and unary NOT gates, free inputs, use of wires and output choice, either constant convention. YES means $C\\le S$.\n\nFor all sufficiently large $n$ are there families fixed before the machine with uniform $q^2$-bit seed $U$ and two experiments $\\beta\\in\\{0,1\\}$ as follows? Within each experiment and seed there are $2^{m+k}$ distinct prefixes $p_\\beta(U,u,A)$ of length $N-b$ for $m$-bit strings $u$ and choices $A$ of one bundle from each of $k$ disjoint pairs. Each of the $2k$ bundles comprises two consecutive bits of a $4k$-bit field $X$. Common columns $s_\\beta(v,T)$ consist of $m$ bits $v$ followed by the table of $E_\\beta(p)\\land X_T$ in order $X,D_1,D_2,r_1,r_2,p$, with four single bits after $X$, then $a$ bits $p$. Here $T$ is any subset of the bundles, $X_T$ conjoins their variables, the empty conjunction is one, and $E_\\beta$ is one except for value $\\beta$ at the last address. The concatenation is YES exactly for $v=u$ and $T\\subseteq A$, has cost exactly $S-1$ at $v=u,T=A$, and flipping the last bit of any displayed YES gives NO. No cross-experiment labels are required.\n\nUse one fixed exact full-domain deterministic machine or a locally nondeterministic recognizer sound on all accepting paths and complete on YES. Finite control and finite alphabet, one initially blank integer work tape with one local head, a separate pausable forward read-only input with permanent marker. A step reads both scanned symbols, may change only the current work cell, moves the work head at most one and consumes zero or one input letter. No length information, reset, clock, advice, position signal or feedback. Charge all steps through one verdict and drain early decisions without work motion. For each such machine do constants $\\eta,\\delta\\gt0$ exist such that outside original seed mass $2^{-\\delta B}$, simultaneously for both experiments, all $u,A$, every accepting path on every length-$N$ extension of the prefix and every cut just after $N-b\\le i\\le N$ advances before inspecting the next symbol, the following holds? Write $P$ for work moves through the cut, $I$ for internal edges of the span so far including the initial and landing sites, $H_e$ for later crossings through halt and $X_B=\\sum_{e\\in I}\\min\\{B,H_e\\}$. Then $P/q+R X_B/B\\ge\\eta N$. In particular does $O(RB)$ remaining time force $\\Omega(N\\sqrt B)$ earlier moves on that path?",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and your first independent adverse test before any disclosure. Give separate verdicts for the family, costs and motion quantifiers.",
+  "verifies": "tape2-prefix-guards",
+  "summary": "The guarded labels and matched cost $S-1$ hold, and outside seed mass $2^{-\\Omega(B)}$ every accepting path with $O(RB)$ steps left at a late cut has already made $\\Omega(N\\sqrt B)$ work moves.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=tape2-dec27/tape2-source",
+    "uses=tape2-dec27/tape2-prefix-density"
+  ],
+  "subjects": [
+    "one-tape MCSP"
+  ],
+  "significance": "Releasing the first half preserves the common columns and makes the repeated field occupy constant volume. A direct count of disjoint crossing times recovers the clipped inequality without assigning independent bits to repeated copies.",
+  "prior": "The earlier paired choices and density calculation are dependencies. Jukna, Theorems 1.28 and 1.29, and the majority selector use related gate elimination. Thistlethwaite develops the splicing product and Khanukov the projection argument. The comparison and incomplete citation coverage are in review.md. Priority is open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-guards/review.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-guards/Copies.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-guards/audit.py"
+  ],
+  "published": "2026-12-27T18:00:17Z",
+  "obligation": "update",
+  "premises": "Fix rational $0\\lt\\mu\\lt1/8$, fixed $0\\lt\\epsilon\\lt1/2$ and the binary address order. Use unit AND, OR and NOT, free fan-out, either constant convention. Fix the cores of cost $S-2k-3$ before the machine. Use one exact deterministic decider or a locally nondeterministic recognizer sound on all words and complete on YES, with one blank local work tape and pausable forward input. Outside one exceptional set of original uniform seeds, $P/q+RX_B/B\\ge\\eta N$ simultaneously for both experiments, all rows, all accepting paths on all extensions to length $N$ and all cuts after $N-b$ through $N$ advances. Count earlier work moves and later crossings clipped at $B$ on the old span, including the cut landing, on the same path.",
+  "gap": "The proof forces earlier motion on accepting paths. It leaves open how to force further time on a specified rejection after expensive preparation. Lean covers conditional circuit restrictions and a finite sum over grids. Exact saturation, row witnesses, compatible substitutions, seed counting and asymptotics are hand proofs. Scope ends at the earlier-motion implication of (5) at the pin. No control language, optimality or later revisions were reviewed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T17:40:32Z",
+      "test": "Try to break the labels by paying for a wrong payload or a forbidden bundle with the gates saved by omitting selected bundles. Check the address immediately before the column, last-bit neighbors including the empty set and both last-address masks, and the exact one-gate slack by independent restrictions and counts. Stress the almost full payload packing with rounded non-power lengths. For motion try to encode the seed in the choice of payload, suffix, path or cut and exploit arbitrary returns outside the old span. Pick one offending witness per original seed instead of taking a union over payloads. Test mixed accepting trajectories with holds and landing writes, localized high crossings and sparse independent coordinates. Recompute the factor R, clipping and the remaining-time implication at the parameter extremes.",
+      "exposure": "Reused CHECK session. I previously reviewed last-bit retention, simultaneous intervals, paired choices, a one-machine joint bound, the common-list law and the read tradeoff. I know the earlier bundle and circuit restriction ideas, polynomial chunk projections, held-symbol exchanges, catalogue and clipped crossing arguments. I have read supervisor comparisons and seen run titles and summaries on wrong columns, read scales and control machines. I have not consulted evidence for this assignment before this freeze."
+    },
+    "pin": {
+      "at": "2026-12-27T17:41:18Z",
+      "revision": "5c7b66a1619ec5eb7a5687129f8af64e00191fdf",
+      "files": {
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-guards/Guard.lean": "5ae6e720bf5590d38e8e103fef3fba09b643ca3cbbffe3ebe02c910b60719be3",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-guards/control.md": "8dea264a9f23c9b14081aa83f159a643cc0d6f88b3084d3d723ae8e701ceb836",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-guards/corners.py": "e9cd7064d989f8e0c997ec67edb18105485ff3e9d4209d3926c459be82d06e18",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-guards/decision.md": "ec4c4d2cbabdc8f49cfef5be3d6a0ba263167bdf8f73efa2665ee082fe244d61",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-guards/formal.py": "481fb09b60cff334f67f7ffade8cc8fb1e4945f811fe8e4a336f0c9011e1a620",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-guards/guards.md": "ea23fdacfb757b475083d07655aeba9e37870184bc202ccdac1774aa2d53c1a8",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-guards/trials.py": "a518354a0eebda8cae327f0060f9e88fb33826419b09b08f00c1b4c3d08d9fce",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/results/tape2-prefix-guards.json": "4b69f8c5d792c2ed086f2f6dfb74d1f3b300ce6030d536af44b58da930477f3f"
+      }
+    }
+  }
+}
