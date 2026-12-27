@@ -1,0 +1,38 @@
+{
+  "program": "monotone-simulation",
+  "sprint": "conditional-simulation",
+  "run": "sim-dec26",
+  "id": "sim-limit-two-selectors",
+  "question": "Bounded final probe for obstruction. Use sim-limit-yes at 5da4a8f3fe0f8ea428aeb1866db8a74762420d17 with its direct placement, hidden law, weight-only disclosure, costs and notation. Fix just two selectors $e_1,e_2$ on weights, valued in $[0,1]$. Write $A_j(Z)=W^{-1}\\sum_w e_j(w)P_Z(w)$ and $c_j=\\max_{Z\\ {\\rm no}} A_j(Z)$. Assume every yes source has $\\max_j(A_j(Z)-c_j)\\ge g$ with $b^2g/R\\to\\infty$. Can two separately corrected positive thresholds followed by an OR yield growing exact native bands without assuming a common score? Test the placement and correction step of sim-limit-averages (8)–(10) only. A precise obstruction there or a sufficient condition strictly weaker than a common selector is enough. Keep all choices independent of the eventual input. Stop the probe at cutoff or decisive evidence, then preserve the handback. Structural nonuniform size only, no solver development or cryptanalysis.",
+  "family": "LIMIT",
+  "test": "Compare choosing the better selector on each placed yes graph against choosing after averaging over placements. Account for simultaneous soundness on no graphs and for signed correction before taking a maximum. Separate a table mismatch from an actual HC consequence.",
+  "verifies": null,
+  "summary": "Two corrected thresholds and an OR suffice for a gap after placement against separate no maxima. Pointwise coverage can lose both margins against the original ceilings.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sim-dec26/sim-limit-yes",
+    "extends=sim-dec26/sim-limit-averages",
+    "uses=sim-dec26/sim-limit-support",
+    "uses=sim-dec26/sim-limit-hidden",
+    "uses=sim-dec26/sim-limit-scattered",
+    "uses=sim-dec26/sim-limit-raw"
+  ],
+  "subjects": [
+    "native HALF-CLIQUE",
+    "weight selectors",
+    "signed correction",
+    "positive bands"
+  ],
+  "significance": "Under growing supplied bands an actual HC law has $H=0$ and pointwise gap $\\Theta(DR/N)$. The two original no ceilings both fail after placement. Calibrating to attainable negative means or using fixed pool count filters restores the rate.",
+  "prior": "The averages transfer uses a single selector on every placement. Rossman Section 4.1 states switching estimates relevant to the inherited guard argument. Here one must average each fixed branch before taking a maximum and remove two different offsets. Priority remains open.",
+  "evidence": [
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-two-selectors/result.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-two-selectors/placement.md",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-two-selectors/Selectors.lean",
+    "programs/monotone-simulation/sprints/conditional-simulation/runs/sim-dec26/tickets/sim-limit-two-selectors/selectors.py"
+  ],
+  "published": "2026-12-27T00:04:37Z",
+  "obligation": "obstruction",
+  "premises": "Direct hidden HC with $N=\\binom V2$, $R=(\\log_2 N)^{3/2}$ and $b=\\lfloor\\delta V\\rfloor$ for sufficiently small fixed $\\delta\\gt0$. Only weight visible. One finite input-independent law per order with polynomial mean actual size and total frozen depth-two positive guard description size, including unreachable prefixes. Binary AND and OR, at most $\\lfloor\\log_2 N\\rfloor$ unary NOTs per draw including input negatives. Two fixed weight selectors. In each branch average over the same smaller input placement, allowing a precommitted auxiliary count filter. Compare every yes with each separate maximum over placed no means. Require $\\Gamma\\ge C/b^2$ and $(d-1)R\\le c b^2\\Gamma$. The strict native witness uses supplied growing positive bands at all starts with one polynomial degree.",
+  "gap": "Pointwise coverage only bounds an expectation of a maximum. The native example loses both margins against the global no ceilings, but its attainable no ceilings are lower. Pointwise coverage alone has not been shown sufficient or impossible after recalibration. A winner chosen on the inserted graph lacks the independence used by the signed correction. The general placement, probability and circuit arguments remain hand proofs."
+}
