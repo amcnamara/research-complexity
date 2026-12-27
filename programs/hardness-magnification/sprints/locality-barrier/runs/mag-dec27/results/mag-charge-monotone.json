@@ -1,0 +1,41 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-charge-monotone",
+  "question": "Exact paid De Morgan decision at $N=2^n$, $s=n^2$, $L$ prefix blocks of size $B=\\Theta(n^4\\log n)$ as in mag-charge-weight. Except on $u=o(N)$ rows a fixed vector of $d=o(N)$ actual signals has a sublist per block equal to $M_p(x,z_p(y))$, where $x$ is local data, $y$ is the entire exterior and $z_p$ is an arbitrary coordinatewise nondecreasing Boolean function, possibly different for every block. Equal messages at each fixed exterior imply equal decisions. Does the vector cost $(3-o(1))N$ ordinary gates under arbitrary sharing? Stress-test the supervisor construction, then test what fails for private input polarities or a second monotone bit. Quantify the price for unrestricted one-bit oracle answers and distinguish the result from a decision bound. Structural only, no cryptanalysis or solver development. Protect through 11:24:44 UTC unless settled.",
+  "family": "CHARGE",
+  "test": "Supervisor prediction. Use two disjoint coordinate groups encoding $a\\in\\mathbb F_q^k$ with $q$ a power of two near $n^3$ and $k=\\lceil 8\\log_2 n\\rceil$. Mark the union over nonzero $t$ of images of $a\\mapsto a+t a^2$ coordinatewise, density at most $q2^{-k}$. Fix blocks marked in the first group alone to ones, second alone to zeros. For a typical unmarked prefix lift either whole line to coordinate permutations by swaps with unused opposite bits, leaving the other group fixed. For an actual selector value zero repeat the sparse row on the first line, zero off it. Every transported exterior, after any subset of changes on other line blocks, lies below the actual exterior. For value one reverse the order and use the second line with ones off it. Test cheap membership of the lifted line, simultaneous application on the capped face and distinct endpoints. Credit this argument separately. General exterior extendibility defeats the same price. Use one gate charge on the joint vector.",
+  "verifies": null,
+  "summary": "At $s=n^2$, sufficient block signals with one increasing exterior bit cost $(3-o(1))N$ gates under arbitrary sharing when both total observed width and omitted rows are $o(N)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-charge-semantic",
+    "uses=mag-dec27/mag-charge-weight",
+    "uses=mag-dec27/mag-synth",
+    "uses=mag-dec27/mag-merge",
+    "uses=mag-dec27/mag-oracle-balanced"
+  ],
+  "subjects": [
+    "Shared cost with increasing exterior selectors"
+  ],
+  "significance": "For any fixed $0\\lt\\delta\\le1$, at most $(2-\\delta)N$ paid De Morgan gates require $\\Omega_\\delta(N/n^2)$ unrestricted one-bit answers for these lists. Projection queries match this order. A single query can answer just the decision.",
+  "prior": "The supervisor proposed punctured lines and the transported exterior comparison. Saraf and Sudan, Section 3, Theorem 8 give a related characteristic-two image. Zhang v1, Section 4.4 supplies the graph method behind the earlier capped cut. The new selector and oracle arguments have no independent verdict. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-monotone/proof.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-monotone/two.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-monotone/signs.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-monotone/oracle.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-monotone/decision.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-monotone/checks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-monotone/Lines.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-monotone/Cylinder.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-monotone/Blocking.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-monotone/controls.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-monotone/pins.py"
+  ],
+  "published": "2026-12-27T08:01:39Z",
+  "obligation": "cost",
+  "premises": "Exact $s=n^2$ paid De Morgan MCSP. One joint list of $d=o(N)$ actual signals covers all but $u=o(N)$ rows in prefix blocks of size $B=\\Theta(n^4\\log n)$. Each sublist depends on its block and one increasing exterior bit. Equality at fixed exterior preserves decision. Counting ancestors once, $S\\ge 3(N-u)-4d-O(N\\sqrt{(1+Q/L)/n})$ ordinary gates for $Q=o(Ln)$ arbitrary Boolean answers and $L=N/B$.",
+  "gap": "One private unate bit can collapse the whole image. For two increasing bits the sharp worst-case log image on a prescribed capped set of $P$ positions with $P/L\\to\\infty$ is $(1/4+o(1))P$ after the best filling. Their gate cost remains open. A redesign can require $(1-o(1))N$ old observations or added binary gates. No extraction for minimum decision circuits or unrestricted magnification bound follows."
+}
