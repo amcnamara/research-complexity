@@ -1,0 +1,46 @@
+# What transfers to projected disagreement?
+
+**Decision for symmetry.** Use the indexed history count from SYNTH on a canonical first order. The [projection](projection.md) stores two decoded orders but exposes only one ordinary binary table to the inspector. The varying path supplies one point. Counting every assignment of the path would lose the argument that subtracts all defective tables just once.
+
+## Pinned local inputs
+
+* The [exact history construction](https://github.com/amcnamara/research-complexity/blob/1c40eff9c4cafd828760b547b0fee358d5b69715/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/trace.md), [pure encoding](https://github.com/amcnamara/research-complexity/blob/1c40eff9c4cafd828760b547b0fee358d5b69715/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/blocks.md) and [fixed count](https://github.com/amcnamara/research-complexity/blob/1c40eff9c4cafd828760b547b0fee358d5b69715/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/pairs.md) are at `1c40eff9c4cafd828760b547b0fee358d5b69715`. The [clock calculation](clock.md) takes the true-order count directly. Its first version doubles the pure domain size. The second keeps transition labels on the events and moves their bits into the single table. This avoids the internal block representation for that version. In both versions an automaton transition is individually indexed and the accepting run for a given history is unique.
+* [Ordered disagreements](https://github.com/amcnamara/research-complexity/blob/88062acbc222962832b00c4aa91fa92ba4283fd3/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-pairs/result.md) at `88062acbc222962832b00c4aa91fa92ba4283fd3` and [the extension with a visible order](https://github.com/amcnamara/research-complexity/blob/f831dc68d16e8a1dbdd23e09aadc05941498dc89/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-visible/result.md) at `f831dc68d16e8a1dbdd23e09aadc05941498dc89` count actual tuples, preserving the ordinary facts between the two evaluations. Ignoring the visible order and taking a single varying successor fits both. Positivity gives exactly the requested existence test. The special case where the sentence reads only the first point has a separate [direct pair calculation](result.md#three-different-complexity-statements).
+* The [starting question](../../results/logic-symmetry-support.json) changes only what is counted in this specialized signature. Before testing, the prediction was to identify bad tuples by ranks and reserve a start of the other loop type as a switch. A switch requiring a fresh point after marking an arbitrary tuple could fail on a small side. A single pinned point works as both the enabled start and the argument of an equation. Its mate is recoverable even for an assignment whose two source variables coincide. The forced entries for inner quantified formulas remove the need to keep three free points.
+
+## External comparisons
+
+* [Kuželka, Accepting-Path Counting, v1, Theorem 1(ii), p. 2](https://arxiv.org/pdf/2609.32959v1#page=2) gives universality of a **fixed** unary accepting-path count, with parsimonious polynomial tally maps. The [proof on pp. 5–6](https://arxiv.org/pdf/2609.32959v1#page=5) develops the earlier universal counting construction of Beame et al. We need only polynomial time. The additional step here is to extract a count from tables with a disagreement, after forcing an exact blank duration. The shorter labelled construction uses the direct padding so the input length can clear a chosen constant.
+* [Kuželka, Unary Functions, Automorphisms, and Unlabeled First-Order Model Counting, v2, Theorem 4, p. 14](https://arxiv.org/pdf/2608.30580v2#page=14) already has a rigid linear order, indexed rules and **factorial normalization** for a labelled count in two variables. See also [Section 8.3](https://arxiv.org/pdf/2608.30580v2#page=36) and [v1, p. 43](https://arxiv.org/pdf/2608.30580v1#page=43). There a unary function term can shift an argument while preserving the other name, and extra relations store a tableau. The target here has only one shared binary table, a varying **relational** path and an external projection. The factorial arises from two matched lists of actual labels.
+* [Bednarczyk, Kojelis and Szymański, Two Variables and Two-Dimensional Structures, v1, Observation 4.2, p. 9](https://arxiv.org/pdf/2610.20937v1#page=9) test invariance by adjacent exchanges. Their connectivity argument works on each fixed base at each size, also when the sentence ignores comparison. It gives a witness, with no control of how many such exchanges occur per table. Here an exposing first point followed by any unlooped point suffices. More precisely, if $b$ starts give true then $`a_E=b(n-1)!`$. For $`n\ge2`$ there are $`b(n-b)(n-2)!`$ true traversals becoming false under the first exchange. Both this multiplicity and $`2a_E(n!-a_E)`$ can vary among supported tables.
+* [Kuang et al., v1, Theorem 3.5, p. 13](https://arxiv.org/pdf/2508.11515v1#page=13) and [Tóth et al., v1, Theorem 3, p. 31](https://arxiv.org/pdf/2608.10877v1#page=31) prove hardness of weighted two-order counting. [Corollary 4.3, p. 18](https://arxiv.org/pdf/2508.11515v1#page=18) and [Corollary 4, p. 36](https://arxiv.org/pdf/2608.10877v1#page=36) give polynomial counting with one order, its own successor and another successor. For the ordinary pair count take unit weights, and expand one spanning successor by its uniquely determined order. See the [prior semantic check](https://github.com/amcnamara/research-complexity/blob/f831dc68d16e8a1dbdd23e09aadc05941498dc89/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-visible/transfer.md) concerning the successor axiom. The two decoded orders used in the complement are imposed through checks at all pins. None of these external results directly counts projections onto ordinary tables.
+* [Kuusisto and Lutz, LICS 2018](https://doi.org/10.1145/3209108.3209168), [preprint, Proposition 5.1, pp. 23–24](https://arxiv.org/pdf/1804.10185v1#page=23) find hardness already at length-three prefixes for symmetric weighted counting. Their weighted transformations do not immediately imply a fixed unweighted, single-table identity. [Aziz et al., SAT 2015](https://doi.org/10.1007/978-3-319-24318-4_10), [Section 1](https://arxiv.org/pdf/1507.07648v1#page=1) give the standard projected model counting question over propositional assignments. Counting a projection is an established operation. The specific issue here is implementing the count with one fixed sentence on a unary size.
+
+## Checks and coverage
+
+[Replay of the transfer controls](checks.md) includes the Lean statements and their limits. For the additional controls run the following from the checkout root, using SYNTH's files at the revision above.
+
+```sh
+set -e
+base=programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets
+src=$base/logic-synth-orders
+git diff --exit-code 1c40eff9c4cafd828760b547b0fee358d5b69715 -- "$src"
+python3 -B "$base/logic-symmetry-support/timing.py"
+for f in rows blocks adverse
+do
+  python3 -B "$src/$f.py"
+done
+(
+  cd lean
+  for f in Ranks Inverse
+  do
+    ~/.elan/bin/lean --trust=0 -DwarningAsError=true -j1 "../$src/$f.lean"
+  done
+)
+```
+
+[timing.py](timing.py) compares the labelled alternating test with equality of projections and the unique expected physical order for every word over two sides and two cell symbols through six events, every second order included. At lengths two, four and six it finds 4, 24 and 160 word and order pairs. Odd lengths have none. Without same-side monotonicity, two repeated identical cells per side allow four orders and even unequal projections can pass. The script checks 48 delimiter timers and 36 examples of arithmetic with supplied history counts. The universal interpreter is a hand construction.
+
+The pinned row replay covers 17 indexed examples, 2,098 prefix or deletion cases and 10,490 two-copy field corruptions. The block control found one intended permutation among 24, with spurious matches when comparison was dropped. The adverse controls also replayed. The four named Lean declarations in `Ranks` and `Inverse` reported `propext` and `Quot.sound`. The latter file checks a different inversion used only for comparison. No review verdict or full formalization transfers.
+
+Searched the shared local, program, library and paper collections for projections, successor invariance, pair counts, spectra, binary orders, two-variable weighted counting and labelled bijections. Checked title, reference and citation records for the main comparisons under preprint and available published identifiers, and read primary statements separately. The local computer science S2AG v2 snapshot is dated 10 November 2026 with citing years from 2020, arXiv release 316 with metadata through 25 December 2026 and July 2026 Crossref links. Some records had no indexed references or citations. Historical local vectors were stale. The v1 clock and adjacent-exchange sources are the consulted preprints. No separate final editions of those two were verified. Priority remains open.

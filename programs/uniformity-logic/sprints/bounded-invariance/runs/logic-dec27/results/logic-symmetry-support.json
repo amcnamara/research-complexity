@@ -1,0 +1,39 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-symmetry-support",
+  "question": "Under symmetry change what is counted at f831dc68d16e8a1dbdd23e09aadc05941498dc89 and 88062acbc222962832b00c4aa91fa92ba4283fd3. On $[n]$ for unary $n\\ge1$ use one ordinary binary relation $E$ with loops allowed, equality and one varying genuine spanning successor $T$ with no visible order or extra predicates. For a fixed ordinary two-variable sentence count each labelled $E$ once if there exist two choices of $T$ giving opposite answers. Can this count be $\\#\\mathrm P_1$-hard by one polynomial-time unary query with polynomial-time arithmetic on the answer, even though the unprojected pair count is polynomial per sentence? Separate membership, hardness, and zero testing. Start with finitely many arbitrary binary tables if necessary, then charge the precise cost of reducing to one. Compare the exact history clock of 1c40eff9c4cafd828760b547b0fee358d5b69715, Kuželka v1 Theorem 1(ii) and Bednarczyk et al. v1 Observation 4.2. Count real labels and all malformed tables and trace the role of a fixed description. Structural only, no cryptanalysis or solver development. Protect through 14:35 UTC unless resolved or decisively blocked.",
+  "family": "SYMMETRY",
+  "test": "Test whether ranks of an auxiliary traversal can witness a local defect while every erroneous base still has a traversal giving the other bit. Check assignment multiplicities, equal indices, coincident vertices, automorphisms, complements and small sizes. A failure to recover support from a single pair sum does not prove hardness.",
+  "verifies": null,
+  "summary": "For one fixed $\\mathrm{FO}^2$ test reading only the start of $T$, counting labelled binary tables admitting disagreement is $\\#\\mathrm P_1$-complete by one query and arithmetic. Zero occurs only at $n=1$.",
+  "outcome": "candidate",
+  "links": [
+    "uses=logic-dec27/logic-synth-orders",
+    "extends=logic-dec27/logic-symmetry-pairs",
+    "uses=logic-dec27/logic-symmetry-visible"
+  ],
+  "subjects": [
+    "successor-invariance",
+    "finite-model-theory",
+    "model-counting"
+  ],
+  "significance": "Projection onto a single binary table can encode a universal tally count even when one varying point detects each defect. Two decoded orders cost twice the source size. For every $n\\ge2$ the support is positive.",
+  "prior": "SYNTH 1c40eff9 supplies exact histories. Kuželka 2609.32959v1 Theorem 1(ii) supplies fixed unary universality. His 2608.30580v2 Theorem 4 uses factorial normalization with a unary function. Bednarczyk et al. 2610.20937v1 Observation 4.2 gives adjacent witnesses with varying multiplicities. None directly counts shared tables once here. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-support/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-support/projection.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-support/clock.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-support/checks.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-support/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-support/Columns.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-support/tables.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-support/names.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-support/timing.py"
+  ],
+  "published": "2026-12-27T10:56:56Z",
+  "obligation": "symmetry",
+  "premises": "On $[n]$ for unary $n\\ge1$ share a single labelled $E\\subseteq[n]^2$, loops allowed. Vary one genuine directed spanning successor $T$. No visible order or other predicates. A fixed ordinary two-variable sentence tests the first point only. Subtract support from $(2^n-2)2^{n(n-1)}$ and divide by $n!$ at $n=4K(t+1)(2t+1)$ for fixed $K$ and exact padded time $t$. One polynomial tally query per function and polynomial arithmetic on $O(n^2)$ bits.",
+  "gap": "Independent review and priority remain open. Lean checks local and inductive lemmas. The clock, syntax transfer and labelled count use hand arguments. General support membership for arbitrary uses of $T$ is unresolved here. Pair counts and zero testing remain polynomial per description. No decision lower bound follows."
+}
