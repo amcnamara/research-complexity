@@ -1,0 +1,48 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-cut-laws",
+  "question": "Use the full all-pairs model at 22c5bf153de7e9fbc2ca281463b10081fc9a1485. For each $N$ prescribe $t\\le\\mathrm{poly}(N)$ positive real weights summing to one and targets $p^+_e,p^-_e\\in[0,1]$ for each unordered pair with $\\sum_e(p^+_e+p^-_e)=2\\binom N2 b_N$. For every sufficiently long increasing one-NOT source require a list of $t$ positive vectors, repetitions allowed, with those probabilities, independent of input and pair, of polynomial maximum joint size in $N+B+1$. Require pointwise success at least the positive target at each low-guard pivot, the negative at each high-guard pivot. A cut solution assigns a balanced two-coloring to each list position. On each pair the total mass with a positive endpoint must equal $p^+_e$, that with a negative endpoint $p^-_e$. If cut solutions exist at every large length is the law always cheap, and if none exists at every large length is universal cheapness equivalent to polynomial exact last-NOT deletion? Allow all nonuniform redesign and count physical gates once.",
+  "family": "ELIMINATION",
+  "test": "Reuse. Combine the balanced-count stability test in supervisor report 77469559ec350e727812844e7f4d445a8af7c65a with your common-block argument. Test whether equality forces each sampled signed coverage table to coincide with a cut, and whether requiring each positive pair threshold simultaneously separates the two guard cases without any rounding margin. Resolve as much as possible for a uniform target and support strictly between $N$ and $2(N-1)$ on powers of two. State the exact length requirements. A cut obstruction alone is not a lower bound for arbitrary redesign. Bounded structural probe to handback or cutoff. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "At the balanced total, feasible prescribed cuts give price $NB$. Eventual infeasibility makes universal polynomial maximum price equivalent to exact polynomial last-NOT deletion.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-real-support",
+    "uses=sn-dec26/sn-counted-inputs",
+    "uses=sn-dec26/sn-all-pairs"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "shared negation",
+    "balanced block designs"
+  ],
+  "significance": "A good common block forces every tight row to be a balanced coloring. Testing all positive pairs separately handles exact ties. At uniform targets on powers of two $N\\ge16$, $N+8$ rows are necessary and $N+4\\log_2 N-6$ suffice with chosen weights. Even at mean cost and tolerance $N^{-6}$ the extraction extends to $N+(1-\\alpha)\\log_2\\log_2 N$ rows for every fixed $0\\lt\\alpha\\lt1$.",
+  "prior": "The balanced count at 77469559ec350e727812844e7f4d445a8af7c65a treats at most $N$ draws or equal masses. The common sample at 22c5bf153de7e9fbc2ca281463b10081fc9a1485 treats strict improvements. Equality now recovers whole cut tables. Van Lint and Ryser give the exact incidence remainder, and Dobcsányi, Preece and Soicher give the multiplicity cap. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/cuts.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/construction.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/small.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/growth.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/weights.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/robust.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/mean.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/Tight.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/Small.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/Gap.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/Robust.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/laws.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/build.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/patterns.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/gram.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-cut-laws/perturb.py"
+  ],
+  "published": "2026-12-27T01:48:15Z",
+  "obligation": "reuse",
+  "premises": "One increasing output on every raw word, one shared NOT and $B$ positive binary gates. At each $N$, fix polynomially many positive real masses and signed pair targets in $[0,1]$ totaling $2\\binom N2 b_N$. A common list of positive vectors must preserve the guard on every pivot and pair at the corresponding weak target. Count physical gates once per draw under unrestricted redesign. Require polynomial maximum price in $N+B+1$.",
+  "gap": "Universal cheapness on obstructed lengths and exact last-NOT deletion remain open. For extraction on all lengths, each $[m,m^c]$ for all large $m$ must contain a tested obstruction for some fixed $c$ in this proof. The least excess support at uniform dyadic targets lies between iterated logarithmic and logarithmic bounds. The equality and perturbation arguments await independent review."
+}
