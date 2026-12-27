@@ -37,7 +37,7 @@ function earlierUI(id,part){
 }
 const workHref=t=>'#work/'+t.key;
 const statusOf=t=>outcomeNames[t.warning||t.outcome||t.state]||t.outcome||t.state;
-const labelOf=t=>t.summary||t.question;
+const labelOf=t=>t.label||t.summary||t.description;
 const scopeOf=r=>r.run||r.program+'/'+r.sprint;
 const workRows=library.runs.flatMap(r=>r.tickets.map(t=>{
  workByKey.set(t.key,t);
@@ -71,7 +71,7 @@ function runGroups(run){
    }
    for(const [,other] of relationPairs(t))sources.set(other.key,workNode(other,'left'));
   }
-  const branch={key,role,run,tickets,title:run.directions[role]||role,question:current.question,active:current.state==='active',
+  const branch={key,role,run,tickets,current,title:run.directions[role]||role,description:current.description,active:current.state==='active',
    href:'#investigation/'+key,sources:[...sources.values()],rows:tickets.map(t=>workNode(t))};
   branchById.set(key,branch);
   if(!groups.has(title))groups.set(title,[]);
@@ -101,7 +101,7 @@ function graphSets(){
     notes:link('Evidence log',fileUrl('metrics/information-dec20b/README.md'))+' · '+link('Evidence through '+latestRev(),gitUrl(treeModel.through)),
     groups:portfolio().map(g=>({title:g.title,branches:g.branches.map(b=>({...b,
      href:directionHref(b.key),title:programObjectives[b.key]?.[0]||b.root.title,
-     question:programObjectives[b.key]?.[1]||b.root.reason}))}))});
+     description:programObjectives[b.key]?.[1]||b.root.reason}))}))});
   }
  }
  return result;
@@ -176,10 +176,10 @@ function wirePicker(){
 }
 function researchTree(){
  function branch(b){
-  const recent=b.rows.filter(e=>e.title!==b.question||!b.sources.length).slice(-3);
+  const recent=b.rows.filter(e=>e.title!==b.description||!b.sources.length).slice(-3);
   return '<section class="map-group"><a class="map-heading" href="'+esc(b.href)+'"><h3>'+esc(b.title)+
    (b.run?' <small class="staffed">'+esc(b.role)+(b.active?' · In progress':'')+'</small>':'')+'</h3><span aria-hidden="true" class="map-arrow">→</span>'+
-   '<p class="map-objective">'+esc(b.question)+'</p></a><ul class="map-nodes">'+
+   '<p class="map-objective">'+esc(b.description)+'</p></a><ul class="map-nodes">'+
    [...b.sources,...recent].map(e=>'<li>'+graphNode(e)+'</li>').join('')+'</ul></section>';
  }
  area.innerHTML='<div class="portfolio">'+graphHeader('tree')+graphSets().map(s=>
@@ -190,11 +190,16 @@ function researchTree(){
   branches.map(branch).join('')+'</section>').join('')+'</div></section>').join('')+'</div>';
  wirePicker();
 }
+function fullAssignment(t){
+ if(t.question===t.description)return '';
+ return '<details class="assignment"><summary>Full assignment</summary><p>'+esc(t.question)+'</p></details>';
+}
 function investigation(key){
  const b=branchById.get(key);
  if(!b){area.textContent='Unknown investigation.';return}
  area.innerHTML='<p class="crumb">'+link('Research graph','#tree')+' '+link('Sprint brief',fileUrl(b.run.brief))+'</p>'+
-  '<h1>'+esc(b.run.title)+' · '+esc(b.role)+'</h1><p>'+esc(b.question)+'</p>'+
+  '<h1>'+esc(b.title)+' · '+esc(b.role)+'</h1><p>'+esc(b.description)+'</p>'+
+  fullAssignment(b.current)+
   '<h2>Investigations and findings</h2><ul class="map-nodes">'+[...b.rows].reverse().map(e=>'<li>'+graphNode(e)+'</li>').join('')+'</ul>'+
   (b.sources.length?'<h2>Earlier work</h2>'+b.sources.map(graphNode).join(''):'');
 }
@@ -207,7 +212,8 @@ function workDetail(key){
  for(const path of t.evidence||[])paths.push(link(path,fileUrl(path)));
  area.innerHTML='<div class="work-item"><p class="crumb">'+link('Research graph','#tree')+' '+link('Research archive','#archive')+' '+
   link(t.scope.title+' · '+t.family,'#investigation/'+scopeOf(t.scope)+'/'+t.family)+'</p><span class="badge">'+esc(statusOf(t))+'</span>'+
-  '<h1>'+esc(t.question)+'</h1>'+[t.summary,t.test,t.prior,t.significance].filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join('')+
+  '<h1>'+esc(t.description)+'</h1>'+fullAssignment(t)+
+  [t.summary,t.test,t.prior,t.significance].filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join('')+
   (t.obligation?'<p>Proof obligation · '+link(t.obligation,claimHref(t.scope.program,t.obligation))+'</p>':'')+
   (t.premises?'<p>Assumptions · '+esc(t.premises)+'</p>':'')+
   (t.gap?'<p>Remaining test · '+esc(t.gap)+'</p>':'')+reviewDetail(t)+
@@ -229,7 +235,7 @@ function archiveIndex(decisionRows){
  const returned=workRows.filter(t=>t.state==='done'||t.outcome||t.state==='parked');
  for(const t of returned.sort((a,b)=>(b.published||'').localeCompare(a.published||''))){
   add(labelOf(t),workHref(t),statusOf(t)+' · '+t.scope.run+' · '+t.family,outcomeStyles[t.warning||t.outcome]||'park',
-   [t.key,t.question,t.summary,t.test,t.outcome,t.obligation,t.premises,t.gap,t.review?.pin?.revision,t.prior,t.significance,t.subjects,t.evidence,t.edges,t.scope.program,t.scope.title]);
+   [t.key,t.description,t.question,t.summary,t.test,t.outcome,t.obligation,t.premises,t.gap,t.review?.pin?.revision,t.prior,t.significance,t.subjects,t.evidence,t.edges,t.scope.program,t.scope.title]);
  }
  add('What does it cost to learn the question later?','#sensor','Interactive sensor example','record',
   ['four reports','one sixth','finite decision comparison']);

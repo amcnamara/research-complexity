@@ -69,6 +69,16 @@ Only PDFs belong in the tracked `preprints/` directory. The [December attributio
 
 Use `python3 -m research dashboard` for a local copy in `.research-cache/programs.html`. Pages builds the same atlas from published snapshots, preserving the original evidence viewer and bookmarks. Run reports and result links point to the deployed revision. Optional `groups`, `directions` and `starting_points` in a sprint brief's JSON supply graph headings and links to earlier work. The representation program owns the historical information graph.
 
+### Research tree descriptions
+
+The green heading asks one short question about the current or latest assignment. Open it and choose **Full assignment** to read the original statement. The archive searches both texts.
+
+* Supervisors supply `--description` on each ticket. Use one line, ideally under 160 characters, with a maximum of 220. Keep proof instructions and the complete hypotheses in `--question`. Write a neutral question for CHECK without disclosing sources, hints or outcomes.
+* Researchers use the `finish` summary for a short finding on the linked result card. Put technical details in the evidence and scope fields.
+* Use inline LaTeX between single dollar signs for every formula. Quote shell arguments with single quotes, for example `--description 'Can $P(x)=\sum_j f_j(x)^2$ hold on one tree of polynomial size?'`. The dashboard escapes HTML and renders explicit math only.
+
+For old records, [dashboard.descriptions.json](dashboard.descriptions.json) supplies short questions and selected result labels by `RUN/ID`. Preserve the published questions, summaries and review pins. An assignment without display text can fall back to the proof register or sprint brief.
+
 ## Prepare a sprint
 
 Use [Representation complexity](../programs/representation-complexity/README.md) and its [first sprint](../programs/representation-complexity/sprints/consistent-representations/SPRINT.md) as examples. A new program needs a README and `program.json` with a title and repository-relative history paths. Under `programs/PROGRAM/sprints/SPRINT/` write the scientific brief in `SPRINT.md` and supply `sprint.json` with a title, positive integer `admission_hours`, later `review_hours` and distinct uppercase roles. Define one independent decision per role. Reserve CHECK for independent verification of a named ticket. Preserve earlier evidence at its original paths.
@@ -103,7 +113,7 @@ Use `python3 -m research list` to inspect all local runs. Each command uses CODE
 The supervisor accepts the scheduled token, reads `ticket RUN list --all`, uses its current revision, and assigns an addressed question. A CHECK ticket additionally requires `--verifies PARENT` in the same run. For cross-team replication keep the receiving question local and cite the published source. Assign only when the recipient is ready. Check its first checkpoint. Use `receipt RUN TOKEN SUMMARY` after the action.
 
 ```sh
-python3 -m research ticket RUN add ID --seen REVISION --family ROLE --question QUESTION --test TEST
+python3 -m research ticket RUN add ID --seen REVISION --family ROLE --description 'SHORT QUESTION' --question QUESTION --test TEST
 python3 -m research assign RUN ID
 python3 -m research ticket RUN show ID
 python3 -m research ticket RUN claim ID

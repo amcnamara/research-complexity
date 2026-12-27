@@ -4,6 +4,16 @@ const assert = require('node:assert/strict');
 const {md, context, check, audit, archivePack} = require('./github_math.cjs');
 const fence = tex => '```math\n' + tex + '\n```';
 
+test('the research tree descriptions and result labels use valid inline math', () => {
+  const display = require('../research/dashboard.descriptions.json');
+  for (const group of [display.descriptions, display.labels]) {
+    for (const [key, text] of Object.entries(group)) {
+      const delimiters = text.match(/\$/g) || [];
+      assert.equal(check(key, text), delimiters.length / 2, key);
+    }
+  }
+});
+
 test('the bundled highlighter preserves source text and recognizes evidence languages', () => {
   for (const [language, source, token] of [
     ['py', 'def check(x):\r\n    return x < 2 and x > 0\r\n', 'keyword'],

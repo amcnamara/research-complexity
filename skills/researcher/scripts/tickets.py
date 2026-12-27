@@ -115,6 +115,7 @@ def arguments(argv=None):
     add.add_argument("id", help="stable lowercase scope slug")
     add.add_argument("--seen", type=int, required=True, help="catalog revision last reviewed")
     add.add_argument("--question", type=nonempty, required=True)
+    add.add_argument("--description", type=nonempty, help="short public question for the research tree")
     add.add_argument("--family", type=nonempty, required=True)
     add.add_argument("--test", type=nonempty, required=True)
     add.add_argument("--verifies", help="parent ticket for a deliberately independent check")
@@ -389,6 +390,9 @@ def run(db, args, now, families=PROGRAM_FAMILIES):
                    (args.id, args.question, args.family, args.test, args.verifies))
         row = ticket(db, args.id)
         event(db, row, now, action, args.owner, "")
+        if args.description:
+            event(db, row, now, "description", args.owner, args.description)
+            row["description"] = args.description
         return report(row, now)
     if not args.owner or not args.owner.strip():
         raise ValueError("set --owner to a stable researcher/session ID or set RESEARCHER_ID")

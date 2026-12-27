@@ -6,6 +6,58 @@ from .test_board import Fixture
 
 
 class Portfolio(Fixture):
+    def test_description_is_distinct_from_the_review_statement(self):
+        self.issue("one")
+        statement = "For every input, " + "check the full bound. " * 20
+        description = r"Can $P(x)=\sum_j f_j(x)^2$ hold exactly?"
+
+        def assign(text):
+            return self.op(
+                "one", "onelead", "add", "review", "--family", "CHECK",
+                "--verifies", "same", "--seen", "1", "--description", text,
+                "--question", statement, "--test", "private test",
+            )
+
+        for invalid in ("a" * 221, "first line\nsecond line"):
+            with self.assertRaisesRegex(ValueError, "description"):
+                assign(invalid)
+        assign(description)
+        for action in ("show", "claim"):
+            review = self.op("one", "onecheck", action, "review")
+            self.assertEqual(review["question"], statement.strip())
+            self.assertNotIn("description", review)
+            self.assertNotIn(description, str(review))
+        live = board.status(self.root, "one", self.start)
+        self.assertEqual(live["tickets"][-1]["description"], description)
+        folder = board.plan(self.root, "one", "test") / "runs/one"
+        board.save(folder / "status.json", live)
+        for source in (None, {"one": live}):
+            data = dashboard.collect(self.root, source)
+            row = next(r for r in data["runs"] if r["run"] == "one")["tickets"][-1]
+            self.assertEqual(row["question"], statement.strip())
+            self.assertEqual(row["description"], description)
+        self.assertNotIn("description", live["tickets"][0])
+        self.assertNotIn("basis", live["tickets"][-1])
+
+    def test_tree_backfill(self):
+        root = Path(dashboard.__file__).resolve().parents[1]
+        overrides = dashboard.read(root / "research/dashboard.descriptions.json")
+        rows = {
+            t["key"]: t for run in dashboard.collect(root)["runs"]
+            for t in run["tickets"]
+        }
+        for field, group in (("description", "descriptions"), ("label", "labels")):
+            for key, text in overrides[group].items():
+                with self.subTest(ticket=key):
+                    self.assertEqual(rows[key][field], text)
+                    self.assertTrue(0 < len(text) <= 220)
+                    self.assertEqual(len(text.splitlines()), 1)
+        example = rows["rep-dec25/cr-contrast-review"]
+        self.assertIn(r"$P(x)=\sum_j f_j(x)^2$", example["description"])
+        self.assertIn("$1+2^{-32}$", example["description"])
+        self.assertIn("P(x)=sum_j f_j(x)^2", example["question"])
+        self.assertIn("1+2^(-32)", example["question"])
+
     def test_published_highlights(self):
         from graph.update_research_tree import read_model
 

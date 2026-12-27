@@ -5,6 +5,7 @@ import csv
 import json
 import os
 import re
+from copy import deepcopy
 from pathlib import Path
 
 if __package__:
@@ -21,6 +22,12 @@ def collect(root, live=None):
     runs = []
     programs = []
     live = live or {}
+    # Reviewed display text for historical tickets, keyed by run and ticket.
+    # Apply it only to the atlas, never to the board or the pinned evidence.
+    presentation = root / "research/dashboard.descriptions.json"
+    display = read(presentation) if presentation.is_file() else {}
+    descriptions = display.get("descriptions", {})
+    labels = display.get("labels", {})
     for manifest in sorted(root.glob("programs/*/program.json")):
         program = read(manifest)
         program["id"] = manifest.parent.name
@@ -52,7 +59,7 @@ def collect(root, live=None):
             }
             for key, row in live.items():
                 if (row["program"], row["sprint"]) == (program["id"], path.name):
-                    saved[key] = row
+                    saved[key] = deepcopy(row)
             if not saved:
                 saved[""] = {
                     "status": "planned",
@@ -104,6 +111,18 @@ def collect(root, live=None):
                             spec.get("obligations", {}), t, by_id
                         ),
                     )
+                    # An unannotated rotation inherits the research question,
+                    # never another ticket's mathematical statement.
+                    claim = program["claims"].get(t["obligation"], {}) if key else {}
+                    t["description"] = (
+                        t.get("description")
+                        or descriptions.get(t["key"])
+                        or claim.get("question")
+                        or questions.get(t["family"])
+                        or t["family"]
+                    )
+                    if t.get("summary") and t["key"] in labels:
+                        t["label"] = labels[t["key"]]
                 runs.append(snapshot)
     programs.sort(key=lambda program: program.get("order", 100))
     return {"programs": programs, "runs": runs}

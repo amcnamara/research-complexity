@@ -88,9 +88,18 @@ def snapshot(db, config, now):
     status = phase(db, config, now)
     result = {k: config[k] for k in ("program", "sprint", "run", "roles")}
     result.update({k: tickets.utc(config[k]) for k in ("start", "cutoff", "review")})
+    # Keep descriptions distinct from private notes without migrating live boards.
+    descriptions = dict(
+        db.execute(
+            "SELECT ticket, note FROM events WHERE action='description' AND owner=?",
+            (config["roster"]["supervisor"],),
+        )
+    )
     rows = []
     for item in db.execute("SELECT * FROM tickets ORDER BY rowid"):
         row = tickets.report(item, now)
+        if item["id"] in descriptions:
+            row["description"] = descriptions[item["id"]]
         if item["state"] == "active":
             last = db.execute(
                 """SELECT max(at) FROM events WHERE ticket=? AND epoch=?
@@ -275,6 +284,10 @@ def operate(root, run, owner, argv, now=None, *, capture=None):
             supervisor(config, owner)
             if not accepting:
                 raise ValueError("admissions closed")
+            if args.description and (
+                len(args.description) > 220 or len(args.description.splitlines()) != 1
+            ):
+                raise ValueError("use one dashboard description line up to 220 characters")
         elif write:
             item = tickets.ticket(db, args.id)
             if config["roster"][item["family"]] != owner:
