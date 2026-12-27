@@ -1,0 +1,57 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-check-product",
+  "question": "Let $\\alpha>0$. For every sufficiently large simple undirected four-regular graph on $v$ vertices with at least $\\alpha s$ edges leaving every set of $s\\le v/2$ vertices, assign public charge bits $c_u$ of odd sum. Each edge independently has one Alice bit and one Bob bit. The $P=16v$ ports are pairs $(u,z)$ with $z$ a bit for each incident edge at $u$. The Alice image enables just the actual incident tuples. The Bob image enables exactly those tuples satisfying $\\sum_{e\\ni u} z_e b_e=c_u$ modulo two for the global Bob bits $b$. A deterministic Boolean circuit accepts every word containing one Alice image and rejects every word contained in one Bob image. Other answers are arbitrary. All pairs of assignments are allowed and there is zero error. Count every physical binary AND, binary OR and unary NOT once, including any producer gates and any input complements. Constants, wires, inputs, depth and fan-out are free. With at most one NOT of unrestricted support, must the total size be at least $2^{d v/\\log_2 v}$ for some $d>0$ and size threshold depending only on $\\alpha$, in each case separately? (i) Exactly one vertex has charge one, at any location. (ii) Girth at least $(\\log_2 v)^{2/3}$ with any odd charge. Identify all external mathematical assumptions.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independent adverse test from the statement alone before disclosure. Return distinct verdicts on the two cases.",
+  "verifies": "l2-product",
+  "summary": "Confirmed $2^{\\Omega_\\alpha(v/\\log_2 v)}$ for one NOT with a singleton anywhere and separately for any odd charge at girth at least $(\\log_2 v)^{2/3}$, under fixed Index lifting, degree and minor premises.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift2-dec27/l2-host",
+    "uses=lift2-dec27/l2-support",
+    "uses=lift-dec27/lift-products",
+    "uses=lift2-dec27/l2-check-circuit"
+  ],
+  "subjects": [
+    "negation-limited circuits",
+    "one-bit product vertex search"
+  ],
+  "significance": "A single shared NOT preserves the lower exponent in both cases even though Bob has no freely chosen constant term. The independent Euler tour argument counts distinct segments despite repeated visits. The charge obstruction needs only a raw inactive row.",
+  "prior": "Exposure recorded in the freeze. The earlier product search and two-address descent allow different resources. Compared Kardeş v1 Lemma 2.1, the indexed Cruz disjunction bound, the irregular Moore estimate and Kriesell on a fixed subdivision. This partial conjunction uses one exterior mask per active negative choice. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-product/review.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-product/independent.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-product/Product.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-product/controls.py"
+  ],
+  "published": "2026-12-27T17:24:01Z",
+  "obligation": "circuit",
+  "premises": "On every sufficiently large simple four-regular graph of fixed expansion at least $\\alpha>0$, $v$ vertices, $P=16v$, one address and one Bob bit per edge, full Cartesian inputs, exact upward Alice and downward Bob closures with arbitrary answers elsewhere. Both witnesses use one assignment on all edges. Count physical binary AND and OR and unary NOT gates including producers and input complements once each, at most one NOT of unrestricted support, with free depth, inputs, constants, wires and reuse. For a singleton anywhere or, separately, any odd charge at girth at least $(\\log_2 v)^{2/3}$, use McGuire fixed Index lifting at $q=2^{32784}$ and connected rational Tseitin degree at 1c9f5388 plus Chuzhoy and Nimavat v2 Theorem 1.1. Constants depend only on expansion.",
+  "gap": "These two claims leave arbitrary odd charges without the girth condition unresolved. A short cycle can defeat the segment count and a disconnected exterior can violate a necessary projection condition. Neither failure gives a cheap separator. No verdict on the ternary comparison, exceptional-vertex extension, simultaneous chosen family, further NOT budgets or unrestricted circuits. External results were checked at statement level. Embedding and asymptotics remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T17:07:42Z",
+      "test": "Try to break a reduction at the missing constant term of each Bob table. On a projected negative, take the linear span of the enabled local tuple equations and seek a dependency with odd charged sum, especially a zero tuple at a charged vertex or an inactive relay with incompatible endpoints. Compare a singleton charge on an occupied vertex versus outside, then nearly all charges one and a charged cut. Check if a single fixed background address per edge can carry the required offsets without disabling the hard edges, and test whether the girth condition alone pays for all routing losses. Separately challenge the one-inversion step by putting the same cut signal at many consumers and varying both input blocks.",
+      "exposure": "Same CHECK session. I previously reviewed the historical search, GLOBAL, per-row edits, uniform HOST, weighted parallel and total Alice budgets. I know the two-entry table masks and offsets, hard odd-component and sparse matching projections, expander minors, disjoint restrictions and single-NOT elimination. I have seen related product, small gadget and girth references in the run and the earlier regular graph analysis, including comparisons in prior reviews. I have not deliberately read the proof of these one-bit product assertions. My first test is informed by the earlier proofs."
+    },
+    "pin": {
+      "at": "2026-12-27T17:09:22Z",
+      "revision": "551ecf0dd8e90359ac5b4b8c725d84baaed4ff23",
+      "files": {
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/Exterior.lean": "7d02f526a6b37adb298628c6b9b11b4fa650f3b3a4ed11e35534dabca15fc7f9",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/Routing.lean": "01085b835cf59560c5d8f1011acd349f8eeccefd2e9c4b2d5fa64d8d134ba98c",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/checks.md": "fe8e572e42a1b8c78a38a42797a2f162328317167e22e68096caaa98ef23b2bc",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/dense.md": "596e10a3b88ddf9d8d5ddde36d1337801a25ceb66fe1ca8c9ebaa9738abb075e",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/girth.md": "94b6f2127ddce71717da23eccd725492de2bfc77dd0cc23dacf96615a41ae3d5",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/product.md": "9c58fdcca8cca1b8fb6a1c5c13ac67d333fcb845d00b3991ed10ef89be35a9da",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/reserve.py": "df29ea12192977e34dbeb6aa1e51d44cc003bbac1945abf26a1b9f0fd48e256c",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/result.md": "072f2384c0786073deae3ab24791379da246adbbdf2d52e403fa7e04deaa93e0",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/verify.py": "a7a168dae85c1bf2fa999eafa55a17e3d0e55250f4581ed09a80118cb319b003",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/results/l2-product.json": "acc849e4a4881ebf77c7f9e356b2e8793683adae47d3bdacbd77f67e7b829871"
+      }
+    }
+  }
+}
