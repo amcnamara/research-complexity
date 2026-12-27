@@ -88,6 +88,46 @@ theorem anchor {A : Type} (path : ℕ → A) (ordinal : ℕ → ℕ) (last : ℕ
     obtain ⟨a,b⟩ := ih (by omega)
     exact ⟨p.trans a,q.trans (congrArg Nat.succ b)⟩
 
+/-- The two cut labels are determined by their sum, since they
+increase together in the weak order on cuts. -/
+theorem grids {x y c v : ℕ} (eq : x / c + x / v = y / c + y / v) :
+    x / c = y / c ∧ x / v = y / v := by
+  rcases Nat.le_total x y with h | h
+  · have hc := Nat.div_le_div_right (c := c) h
+    have hv := Nat.div_le_div_right (c := v) h
+    omega
+  · have hc := Nat.div_le_div_right (c := c) h
+    have hv := Nat.div_le_div_right (c := v) h
+    omega
+
+/-- Equal slots in a lifted traversal at distinct trials force at
+least one full guard cycle. -/
+theorem reuse {a b i j g : ℕ} (pos : 0 < g) (lt : i < j)
+    (slot : g*a + i % g = g*b + j % g) : a = b ∧ i + g ≤ j := by
+  have u := Nat.mod_lt i pos
+  have v := Nat.mod_lt j pos
+  have same : a = b := by
+    rcases lt_trichotomy a b with left | e | right
+    · have h := Nat.mul_le_mul_left g (Nat.succ_le_of_lt left)
+      rw [Nat.mul_succ] at h
+      omega
+    · exact e
+    · have h := Nat.mul_le_mul_left g (Nat.succ_le_of_lt right)
+      rw [Nat.mul_succ] at h
+      omega
+  subst b
+  have x := Nat.mod_add_div i g
+  have y := Nat.mod_add_div j g
+  have cmp : i / g < j / g := by
+    by_contra! no
+    have := Nat.mul_le_mul_left g no
+    omega
+  have large := Nat.mul_le_mul_left g (Nat.succ_le_of_lt cmp)
+  rw [Nat.mul_succ] at large
+  exact ⟨rfl, by omega⟩
+
+#print axioms grids
+#print axioms reuse
 #print axioms splitBound
 #print axioms laterBin
 #print axioms anchor

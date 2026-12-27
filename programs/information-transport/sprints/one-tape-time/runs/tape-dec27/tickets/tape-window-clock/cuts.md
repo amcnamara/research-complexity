@@ -59,3 +59,33 @@ N\,\mathrm{poly}_\epsilon(s)\, r^\epsilon G
 One can always take the better of this bound and [the step-only estimate](slots.md). The additional factor at intermediate caps comes from the timed parent. A polynomial-factor match for **this stronger convention** at all caps would also solve the outstanding $`L=1`$ case of the parent. Conversely a polynomial-factor timed construction satisfying the movement and trial hypotheses would give that match here. For example the [binary tree comparison](../tape-window-nested/tree.md) there has $`D+P=r\,\mathrm{poly}(s)`$, but costs $`O(s+s\log_2 r/\log_2(2s))`$ preparation. Allowing that increase gives the polynomial-factor match because this is still $`o(N)`$ at the sparse scale and (2) of [the record proof](records.md) still vanishes.
 
 For an explicit contrast take $`h=\lfloor\sqrt N\rfloor`$, $`r=2^{\lfloor h/5\rfloor}`$, $`L=1`$. Timing donor steps alone forces $`\Omega(r^2/(N+1))`$ universally. Timing the relevant reference cuts as well permits $`N\,\mathrm{poly}(s)r^{3/2}`$ and even $`N\,\mathrm{poly}_\epsilon(s)r^{1+\epsilon}`$. Thus the two conventions differ by more than any polynomial in $s$ on this schedule.
+## Which labels are actually needed?
+
+One can vary the three clocks independently. Let $L$ be the donor step width, $`K_c`$ the control witness cut width, $`K_v`$ the cell witness cut width. Use the same cut conventions as above on their respective grids. Use infinity for an unrestricted clock or an omitted rule, meaning that the corresponding bin index is zero everywhere. Write
+
+```math
+K=\min(K_c,K_v),\qquad
+Z=\min\{J,\sqrt{JK},\sqrt{ML}\}.
+```
+
+**Lower.** Run the [two-cover proof](records.md) with these two supports of each history.
+
+1. For supplying steps retain the record and the step bin of width $L$.
+2. For supplying links retain the record and the **sum** of the two bin indices of the cut immediately following the step, on grids $`K_c,K_v`$.
+
+The sum determines both indices since each is nondecreasing in the cut time. This is [WindowClock.grids](Clock.lean). In particular the count for links is at most
+
+```math
+C(N+1)H\big(1+\lfloor T/K_c\rfloor+\lfloor T/K_v\rfloor\big).
+```
+
+If the first support is covered by all other columns and the second by at most $r$ of them, use the latter occurrences for the cuts. Their step bins are immaterial. Each following cut has exactly the correct two cut labels, including the first permissible one for the vertical link. Hence either the step count is at least $`M/2`$ or the link count is at least $`J/2`$. This proves $`T+1=\Omega(Z/(N+1))`$ outside the same exception, by splitting at each relevant width as before. In particular one never multiplies the numbers of control bins and cell bins.
+
+**Upper.** The serial and whole-catalogue options in [the construction](slots.md) achieve the first and third terms up to polynomial factors when those terms are minimal. For $`K\le J`$ use the lifting above with $`g=\lceil\sqrt K\rceil`$ for the link rule attaining the minimum. **No step bins at all are required for this lift.** Here is the extra argument.
+
+* The proof excluding matching reference cuts is unchanged. A supporting scan can now start in another trial at the very same physical position. Nonetheless its start state is a measured start, its cursor fixes the batch and all the following steps must be consecutive on that same history. Every trial on that history reads its unchanged pair in full.
+* Likewise an opening zero-to-one mark transition can come from another trial. Every such transition at that bit starts a full active list on the donor, with exactly the same relative visits through the clearing transition. The prescribed mark track has no other zero-to-one writes. The donor selected at the opening must supply **all** these visits consecutively. Its scan tags recover its pair, whichever trial it used.
+
+This proves the $`\sqrt{JK}`$ option within $`N\,\mathrm{poly}_\epsilon(s) r^\epsilon`$ when $`r\le\sqrt M`$. For $`r\ge\sqrt M`$ use the whole-catalogue addresses in a different layout. There are only $O(s)$ trials. For each trial use a displacement range $R$ of order $`\sqrt{MK}`$ and $`V/R`$ time slots as in [the step-only construction](slots.md), putting $K$ guard ticks before each slot and using a whole active scan list with a marked bit in the selected slot. Separate physical positions by stride $`B+2`$. Within one slot different outputs imply either a different position or an inactive reference. Distinct slots have disjoint cut bins throughout their lists. The preceding two arguments allow supporting steps from anywhere. The cost is $`N\,\mathrm{poly}(s)\sqrt{MK}`$, including all moves to and from the origin. This uses no step labels.
+
+Thus a fine clock on one required link type can suffice even if every donor step is free to shift in time. In contrast, a fine clock on donors alone can still require the full untimed price when $`ML\ge J^2`$. At the stated sparse scale the bounds on the requested cases with no cut labels match up to polynomials in $s$ even with the original preparation budget.

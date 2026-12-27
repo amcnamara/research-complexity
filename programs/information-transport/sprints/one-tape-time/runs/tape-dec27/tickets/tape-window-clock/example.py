@@ -136,13 +136,13 @@ def admits_on_last_cursor(path, donors, ref, rule):
     return all(allowed)
 
 
-def feasible(path, donors, ref, rule, width, terminal_only):
-    """Both steps and cuts are binned. An unsupported link requires the
+def feasible(path, donors, ref, rule, width, terminal_only, time_steps=True):
+    """Cuts and optionally steps are binned. An unsupported link requires the
     actual successor occurrence, a partial bijection in either direction.
     Thus one occurrence fixes the whole connected component.
     """
     options = [{(w, t) for w, d in donors.items() for t, record in enumerate(d.steps)
-                if t//width == j//width and record == step}
+                if record == step and (not time_steps or t//width == j//width)}
                for j, step in enumerate(path.steps)]
     if not all(options):
         return False
@@ -272,8 +272,10 @@ def run():
                 continue
             for y in donors.values():
                 assert not feasible(p, donors, y, rule, 1, True)
+                assert not feasible(p, donors, y, rule, 1, True, time_steps=False)
                 if "cell" in rule:
                     assert not feasible(p, donors, y, rule, 27, True)
+        print('  same exclusions with unlabelled donor steps and exact cut times')
         assert feasible(target, donors, ref, rule, 26, False)
 
     print("width 26 admits 000 with both rules. Width 27 excludes all outsiders by cell.")
