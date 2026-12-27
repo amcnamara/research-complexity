@@ -1,0 +1,39 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-replies",
+  "question": "Bridge DECISION and GRID directly. Use the binary grid of side $r$ with $d=r^2$, alphabet $Q=r$, cap $k\\to\\infty$ on enabled rows per site including blanks, and target existence. Consider randomized adaptive observers with error at most $1/3$ per mask, no direct probes. Each bit depends on the witness set, with arbitrary nonlinear dependence allowed. At each transcript and fixed coins its bit must agree on every legal mask reaching that question with an arithmetic DAG of output degree $O(d)$ after cancellations. The DAG on the full cube has the sum of products on mixed bands of fixed span and total extension dimension $R$ of bt-bands (1). Can one force expected sum of $R$ over the empty-witness transcript to be $Q^{\\Omega(d)}$? Price repeated replies and possible sharing explicitly. Include the effect on evaluating the nine interleaved queries. State a self-contained implication under the weakest moment hypothesis needed. Compare the finite constant, the all-cube representation premise and any direct-query or shared-circuit limitations. Use bt-sparse barrier.md (69dc3e1d7), bt-interleaved (f93fa022e), bt-restriction/Projection.lean (ad2d6e848) and bt-moments/interpolation.md (08c513c86). GRID has a pending stronger construction. Treat it as a separate dependency unless verified, and leave its proof to GRID. Return a transfer or first failure and attribution. This is a bounded structural probe through 09:10 UTC unless resolved. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Preserve the existing run and clock.",
+  "family": "SYNTH",
+  "test": "Supervisor test. Fix the separated paths from bt-sparse and independent masks on internal vertices. Off-diagonal terminal labels always give no witness. On a diagonal the witness set is empty or a single fixed labeling. With coins fixed, assign a diagonal to its first difference from the empty transcript. For every such new diagonal all sparse settings reach that stage regardless of the branch behavior on earlier diagonals. Test whether masking blankets and the joint moments force a nonzero diagonal entry for each new label and zero off-diagonal even with unrestricted later outputs. Sum the rank charges and couple coins. Check if a shared representation could be charged only once. Keep the contribution distinct from GRID's construction and DECISION's projection.",
+  "verifies": null,
+  "summary": "Adaptive grid observers without probes need $Q^{\\Omega(d)}$ expected shared band dimension at growing cap, fixed span and linear output degree.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-moments",
+    "uses=alg-dec27/bt-bands",
+    "uses=alg-dec27/bt-sparse",
+    "uses=alg-dec27/bt-interleaved",
+    "uses=alg-dec27/bt-matrix",
+    "uses=alg-dec27/bt-restriction"
+  ],
+  "subjects": [
+    "functional lower bounds",
+    "adaptive queries",
+    "tensor networks"
+  ],
+  "significance": "Even nine observations with small matrix width have expensive evaluation in this model. Earlier divergent diagonals and changed linear maps on shared products do not evade the charge.",
+  "prior": "Cui et al. Theorem 3.8 routes labels. Goldman Lemma 4.1 gives subset inversion. DECISION supplies the empty transcript and nine queries, GRID the sparse paths and finite moments. Supervisor proposed first differences and common left coordinates. Column selection across questions, terminal sums and simultaneous prices are the comparison here. Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-replies/comparison.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-replies/charge.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-replies/Charge.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-replies/check.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-replies/nine.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-replies/signatures.py"
+  ],
+  "published": "2026-12-27T08:47:04Z",
+  "obligation": "formal",
+  "premises": "Grid existence for edge labelings at $Q=r$, $d=r^2$, cap $k\\to\\infty$ including blanks, independent coins, per-mask error at most $1/3$, no probes. Each bit of the witness set agrees on every reaching legal mask with a binary DAG of uniform output degree $O(d)$ after cancellation. Its whole-cube function is a sum of fixed-span mixed band products with binary-linear projections. Charge each shared product once by its extension degree. For $m$ paths and $T$ joint settings from GRID (14), $\\mathbb E R_*\\ge Q^m/(3\\cdot 2^{d-2m}T)$. For $k\\ge Q$ the loss besides the error factor is one.",
+  "gap": "No conversion bounds the common span and degree under general circuit sharing or redesign. Agreement of an unrelated band expression only on legal masks fails even for a successful three-reply test. Direct input probes need a different transcript argument. The nine-query prices use the singleton law alone. General-mask success, GRID support and this hand proof have separate review status."
+}
