@@ -1,0 +1,43 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-hybrid",
+  "question": "Let $N=2^n$, $s=n^2$, $B=2^m=\\Theta(n^4\\log_2 n)$, $L=N/B$, $t=\\lfloor s/32\\rfloor$ and $T=Lt$. Let $Y$ consist of truth tables on $n$ variables realizable with at most $s$ paid De Morgan gates, charging each binary AND or OR, unary NOT and constant. Inputs, wires, fanout and output designation are free. Partition the table into $L$ blocks by the first $n-m$ address coordinates. Write $P_i$ for all restrictions of members of $Y$ to block $i$. An acyclic deterministic outer circuit must decide membership in $Y$ on all inputs and expose fixed lists of actual wires for the blocks. Each list depends only on its own block and determines its exact index in $P_i$ or absence, with arbitrary additional information permitted and free decoding. The lists together use $d=o(N)$ distinct wires. The circuit has ordinary binary AND and OR gates, unary NOTs and constants, and $Q$ arbitrary one-bit Boolean gates of unrestricted arity and nesting. Sharing, wires and fanout are unrestricted. Count each physical gate once. For every fixed $0<\\delta<1$, does an upper bound of $(3-\\delta)N$ on the number of ordinary AND and OR gates alone imply $Q=\\Omega_\\delta(T\\log_2\\log_2 n)$ for all sufficiently large $n$? Assess only this structural assertion. No cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Freeze previous exposure and an independent test of the statement before disclosure. Record the scope of the verdict and the verification limits.",
+  "verifies": "mag-charge-hybrid",
+  "summary": "Exact block recovery on $d=o(N)$ wires with at most $(3-\\delta)N$ binary AND and OR gates forces $Q=\\Omega_\\delta(T\\log_2\\log_2 n)$ for fixed $0<\\delta<1$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Exact block recovery with arbitrary one-bit gates"
+  ],
+  "significance": "Heads absorb the full intercept budget, leaving the partner choices to be distinguished by the actual answers even with shared gates and controls.",
+  "prior": "Checked mag-charge-hybrid (4) in pairs.md and the input from sampling.md at 0345c16cba57bc4415808b39d9eb3345cea0df74. Zhang v1 section 4.1 treats fixed outputs. Hoory, Linial and Wigderson Theorem 8.2 supports the walk estimate. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-hybrid/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-hybrid/Hybrid.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-hybrid/checks.py"
+  ],
+  "published": "2026-12-27T09:34:40Z",
+  "obligation": "cost",
+  "premises": "For fixed $0<\\delta<1$ and large $n$, use $N=2^n$, $s=n^2$, $B=2^m=\\Theta(n^4\\log_2 n)$, $t=\\lfloor s/32\\rfloor$, $T=Nt/B$. The inner De Morgan budget pays for constants and NOTs too. A shared acyclic deterministic circuit decides membership and exposes fixed block-local lists identifying the exact projection word or absence, using $d=o(N)$ distinct actual wires. Count physical binary AND and OR gates once and allow unrestricted nesting of $Q$ arbitrary one-bit gates. One product of projected words tests all true answer strings.",
+  "gap": "The count requires joint injectivity on the product of projected words. The decision output alone supplies no such recovery. This CHECK excludes sharpness, other bases and the separate relaxation. Lean covers five finite lemmas, with circuit, sampling and asymptotic premises checked by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T09:15:23Z",
+      "test": "Try to adapt the incidence lists with shared AND/OR logic, cheap complements and a few global answers to evade the bound, especially for $d/N$ tending to zero arbitrarily slowly. Test mixed polarities, repeated predecessors, chains of branching raw inputs and query-controlled forcing values. If fixing the query transcript is used, check whether the same large hard family or counting loss works across all transcripts and whether the selection of live patterns can itself depend on an answer. Stress many blocks sharing rare gates, and require an explicit loss of order $T\\log\\log n$ after the per-block cap, free unary paths and constant costs are accounted for.",
+      "exposure": "I previously reviewed the deterministic affine, adaptive depth, one-sided error, randomized De Morgan, capped cut, balanced affine, simultaneous menu and incidence projection statements in this run. I have seen sparse literal patches, graph compression, the binary XOR incidence upper bound, and its comparison paragraph referring to forcing pins below $(2-\\delta)N$ and query advice. I saw the fixed-output comparison in Zhang. I do not recall a proof of this hybrid assertion."
+    },
+    "pin": {
+      "at": "2026-12-27T09:15:50Z",
+      "revision": "0345c16cba57bc4415808b39d9eb3345cea0df74",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-hybrid/causal.md": "f943a54e782e7ae05cdd79d654f58ef0b235cbc2465a4502692397bf2c668c2e",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-hybrid/pairs.md": "b5c73f9e8cb52640790cefdce4546eaa9448d6514739c22ff9ed670168112455",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-hybrid/sampling.md": "a12d0e51c81e9841b4b89d8d2d6012e7b6a1a5f93f234c3b47f9786ae45455bc"
+      }
+    }
+  }
+}
