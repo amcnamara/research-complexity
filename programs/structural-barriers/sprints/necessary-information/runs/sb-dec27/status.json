@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T21:35:51Z",
   "review": "2026-12-27T23:35:51Z",
   "status": "accepting",
-  "as_of": "2026-12-27T11:58:30Z",
-  "catalog_revision": 9,
+  "as_of": "2026-12-27T11:59:23Z",
+  "catalog_revision": 10,
   "tickets": [
     {
       "id": "sb-chain",
@@ -65,9 +65,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T11:37:37Z",
-      "expires_at": "2026-12-27T12:55:37Z",
+      "expires_at": "2026-12-27T12:58:49Z",
       "description": "Can an observer request make a reader reply more useful than a fixed hint of the same length?",
-      "checkpoint_at": "2026-12-27T11:55:37Z"
+      "checkpoint_at": "2026-12-27T11:58:49Z"
     },
     {
       "id": "sb-reuse",
@@ -91,9 +91,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T11:38:23Z",
-      "expires_at": "2026-12-27T12:56:23Z",
+      "expires_at": "2026-12-27T12:58:35Z",
       "description": "At one supplier budget, does minimizing over every partition remove the extra cost of using one decoder?",
-      "checkpoint_at": "2026-12-27T11:56:23Z"
+      "checkpoint_at": "2026-12-27T11:58:35Z"
     },
     {
       "id": "sb-method",
@@ -133,6 +133,19 @@
       "expires_at": "2026-12-27T12:57:19Z",
       "description": "How accurate must a public-coin answer be for an early observer request to beat a fixed reader hint?",
       "checkpoint_at": "2026-12-27T11:57:19Z"
+    },
+    {
+      "id": "sb-check-coins",
+      "question": "For integers $h\\ge2,b\\ge1,p\\ge0$ put $t=bh$ and $[m]=\\{1,\\ldots,m\\}$. A supplier sees $x\\in[h]^t$, an observer sees $u\\in[t]$ and an arbitrary table $V$ of $h$ binary words of length $b$, and a reader sees $(u',i,j)\\in[t]\\times[h]\\times[b]$. The legal inputs are exactly those with $u'=u$ and $i=x_u$. For each legal input fixed before independent public coins $R$, require $\\Pr_R[D_R(B_R(A_R(x),u,V),u',i,j)=V_i[j]]\\ge 2/3$. Only the indicated arguments and public coins are available to each map. Local work and public descriptions are free. The first and second messages have fixed binary lengths $p$ and $q$ with padding, with no feedback, side communication or shared transcript. Let $q_*(p)$ be the least such $q$. Write $H_2$ for binary entropy in bits and $\\ln$ for natural logarithm. For all the specified parameters the assertion is $\\max\\{(1-H_2(1/3))b,(bh/(128\\ln 2))2^{-3p/t}\\}\\le q_*(p)\\le 9b\\max\\{1,h2^{-3p/t}\\}$.",
+      "family": "CHECK",
+      "test": "Independently check the two inequalities under the stated access, cost and error conventions. Record prior exposure and the test before pinning.",
+      "verifies": "sb-chain",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T11:59:08Z",
+      "expires_at": "2026-12-27T12:59:08Z",
+      "description": "Do both bounds on the minimum report length hold at pointwise success at least $2/3$ for every supplier budget?",
+      "checkpoint_at": null
     }
   ]
 }
