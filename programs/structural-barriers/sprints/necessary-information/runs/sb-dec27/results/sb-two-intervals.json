@@ -1,0 +1,49 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-two-intervals",
+  "question": "Use --obligation redesign. For all pairs of $n$-bit addresses $x,i$ and all $2^n$-bit tables $V$, compute $[x=i]V_i$ with success at least $2/3$ per input fixed before public coins. One fresh wire at every layer, every wire exactly once on every input, arbitrary adaptive scheduling, all control in maximum layer width across seeds, layer and description free. Each path has at most two nonempty maximal runs of table reads. Determine the optimal width up to constant factors including the polynomial factor in $n$. In particular, can it be $o(2^{n/2})$? Compare with two globally fixed starting layers and exact controls. Protect to 19:50 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REDESIGN",
+  "test": "Test whether the remaining read set and the layer can carry part of an address across a waiting period. Use the finite count in reports/marked_layers.md at 268afee125d8b30dc3c20886c472c831c001a216 and compare all small legal schedules that can be checked cheaply. Distinguish a bound on report descriptions from an achievable implementation.",
+  "verifies": null,
+  "summary": "With two table runs allowed per read-once path, exact and public-coin lookup of $[x=i]V_i$ have width $\\Theta(\\sqrt{2^n/n})$. Two globally fixed starts cost $\\Theta(2^n/n)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-path-intervals",
+    "uses=sb-dec27/sb-width",
+    "uses=sb-dec27/sb-check-coins",
+    "uses=sb-dec27/sb-adaptive",
+    "uses=sb-dec27/sb-random-width",
+    "uses=sb-dec27/sb-permutation"
+  ],
+  "subjects": [
+    "adaptive branching programs",
+    "random access codes"
+  ],
+  "significance": "Encoding one reply per known gate and one exit per cut state costs $O(nW^2)$ bits. Waiting on a digit and saving a block attain the resulting width. Path-dependent starts halve the leading storage cost even when the table order stays fixed. Seek independent review of cut states, the address suffix and the saved first cell.",
+  "prior": "The marked-layer count gives only $\\Omega(2^{n/2}/n)$ here. The fixed-start estimate already prices the union of possible starts. Chen et al. ICALP 2023 Definition 6 fixes the machine model. Bollig TR07-110 Theorem 1 prices nodes with omissions. Beame and Vee STOC 2002 Proposition 3.1 uses oblivious alternations. Nayak Theorem 2.3 prices random access codes. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-intervals/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-intervals/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-intervals/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-intervals/small.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-intervals/scan.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-intervals/replay.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-intervals/Budget.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-intervals/Jump.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-intervals/Frame.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-intervals/Fixed.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-intervals/Score.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-intervals/Width.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-intervals/Gates.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-intervals/Code.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-intervals/Timing.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-intervals/Selection.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-intervals/Parameters.lean"
+  ],
+  "published": "2026-12-27T16:16:48Z",
+  "obligation": "redesign",
+  "premises": "For $n\\ge2$, two arbitrary $n$-bit addresses and one $2^n$-bit table. Read one fresh wire each layer and exhaust all wires. Charge all control in maximum width over seeds and layers. Layer and descriptions are free. Each input is fixed before public coins with success at least $2/3$. One uniform common address and one independent uniform table suffice for both converses. Global starts may vary by seed. Both constructions are exact.",
+  "gap": "Independent review and priority are open. Lean verifies both finite lower bounds and the adaptive exact trace and width. The fixed-start upper bound has a hand proof and gate replay. Identifying the two wire models and grouping arbitrary tapes by description are hand steps. No conversion from unrestricted computation is supplied."
+}
