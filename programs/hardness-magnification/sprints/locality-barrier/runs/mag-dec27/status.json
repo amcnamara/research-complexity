@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T08:02:45Z",
-  "catalog_revision": 32,
+  "as_of": "2026-12-27T08:03:27Z",
+  "catalog_revision": 33,
   "tickets": [
     {
       "id": "mag-local",
@@ -406,6 +406,19 @@
       "expires_at": "2026-12-27T09:01:00Z",
       "description": "How many different lists of output wires can share one ordinary circuit while preserving the cost of identifying sparse patterns?",
       "checkpoint_at": "2026-12-27T08:01:00Z"
+    },
+    {
+      "id": "mag-rank-period",
+      "question": "At exact paid De Morgan $s=n^2$, $N=2^n$, consider all rows $f(x)=T(Ax)\\oplus {\\bf1}_{x\\in E}$ with arbitrary binary linear $A$ of at most $k=\\lfloor\\log_2(n^2\\log_2 n/16)\\rfloor$ rows, arbitrary Boolean table $T$, and $|E|\\le t=\\lfloor n\\log_2 n/8\\rfloor$. Against every rejecting column, can a real affine threshold separator of $2^{n/2}\\mathrm{poly}(n)$ gates imply deletion at cost $4N+o(N)$ in minimum shifted nonnegative rank? Test the actual threshold budget, exact entries, tiny common interval and unrestricted negative columns. Distinguish gate count from precision and total wires. Compare with the earlier edited cubic-tree class and state what remains open. Structural only. End review at 11:24:44 UTC or earlier resolution.",
+      "family": "TARGET",
+      "test": "Supervisor prediction for rank. Positive via alg-dec27/bt-threshold (1) at 71b757648e634c9f00911385f871d300d56ea915, programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-threshold/gates.md. Check the cancellation independently and record your uptake. My construction splits addresses in halves. For a true center recover its period space using polynomially many fixed directions spanning every codimension-at-most-k period subspace, with universal sample pairs testing change versus 2t noise, then recover the quotient table by sample majorities. Use a fixed polynomial hitting set of first-half addresses meeting every affine fiber more than t times. Verify these full rows directly, so each inferred high type must have a clean representative. Compare each raw row to every potential representative up to distance t+1 via a polynomial family of hash partitions isolating any t+1 disagreements, maximizing numbers of unequal buckets. A bucket equality uses two real thresholds on differences of binary-coded raw subvectors. Test adversarial columns with more errors in one row or biased inferred types. Sum the exact clipped counts. Four dense parities on disjoint quarters and their product test strict escape from depth n/5 trees plus cubics. Credit supervisor and peer result. Reuse this ticket through closure, no mask-degree continuation.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T08:03:17Z",
+      "expires_at": "2026-12-27T09:03:27Z",
+      "description": "Can real threshold gates certify edited truth tables of arbitrary functions of a few parities at linear cost in the minimum shifted Hamming rank?",
+      "checkpoint_at": "2026-12-27T08:03:27Z"
     }
   ]
 }
