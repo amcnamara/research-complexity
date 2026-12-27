@@ -16,5 +16,5 @@ toolchain=$(cat lean/lean-toolchain)
 run_lean() {
     "$HOME/.elan/bin/lean" +"$toolchain" --trust=0 -DwarningAsError=true "$@"
 }
-run_lean "$here/PairViews.lean"
+(cd "$here" && run_lean -o "$tmp/PairViews.olean" PairViews.lean && run_lean Step.lean)
 (cd "$tmp" && run_lean Charge.lean && run_lean -o Choice.olean Choice.lean && run_lean Lists.lean)
