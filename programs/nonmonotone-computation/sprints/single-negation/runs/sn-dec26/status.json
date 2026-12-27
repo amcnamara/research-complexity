@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T02:13:46Z",
   "review": "2026-12-27T04:13:46Z",
   "status": "accepting",
-  "as_of": "2026-12-27T00:22:21Z",
-  "catalog_revision": 42,
+  "as_of": "2026-12-27T00:23:21Z",
+  "catalog_revision": 45,
   "tickets": [
     {
       "id": "sn-pairs",
@@ -441,8 +441,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-26T23:53:53Z",
       "expires_at": null,
-      "description": "What are the joint positive circuit costs of updating five or six tested pairs while preserving the value of one fixed guard at every pivotal input?",
-      "checkpoint_at": "2026-12-27T00:22:19Z"
+      "description": "What are the joint positive circuit costs of updating five or six tested pairs while preserving the value of one fixed guard at every pivotal input?"
     },
     {
       "id": "sn-overlap",
@@ -478,9 +477,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T23:59:11Z",
-      "expires_at": "2026-12-27T01:13:56Z",
+      "expires_at": "2026-12-27T01:22:55Z",
       "description": "Do published bounds on intersecting short proofs give a polynomial total majority extension when the unused label budget grows?",
-      "checkpoint_at": "2026-12-27T00:13:56Z"
+      "checkpoint_at": "2026-12-27T00:22:55Z"
     },
     {
       "id": "sn-common-box",
@@ -520,6 +519,42 @@
       "expires_at": "2026-12-27T01:20:41Z",
       "description": "Do weight-clipped seeds admit a shared circuit for the full ballot at the intermediate negation budget?",
       "checkpoint_at": "2026-12-27T00:20:41Z"
+    },
+    {
+      "id": "sn-two-copies",
+      "question": "Let $f$ be an increasing bit on the whole $n$-cube with a supplied circuit of size $s$ using at most one NOT. Suppose $f(x)\\lor f(y)$ on disjoint copies has the second representation of sn-total-code at 66995a67ec90014b9763ae37f09b6998597a6203 with $m$ labels, $a+b=m-1-d$, $0\\le d\\le\\lceil\\log_2 m\\rceil$, cost $c$ and global intersection of all accepting short supports. Can one bound $S_0(f)$ by a fixed polynomial in $n+s+m+c+1$? Allow every positive test to mix the two blocks with arbitrary sharing and a completely new output circuit. Count each binary AND or OR and each unary NOT once with free inputs, wires, depth, constants and fan-out.",
+      "family": "COMPOSITION",
+      "test": "Saving. For fixed deficit the total-code conversion and the exact disjoint OR restriction (Cruz, as used in sn-four-corners) suffice. For growing deficit try direct restriction of the two label banks rather than converting the entire function first. As receiver record actual use or the first mismatch for SYNTH 73f69b713fddab51e65a8b6b0d1e73a7f3e99d73 band.md (1) through (4), preserving the distinction between a supplied one-NOT source and arbitrary ordinary witnesses. If unresolved give a quantitative criterion for eliminating the middle case and test independent inputs against shared features. No general growing-layer simulation assignment. Bounded structural probe to handback or cutoff. No cryptanalysis or solver development.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Do intersecting proofs with logarithmic slack for the OR of two independent copies force a polynomial positive circuit for one copy?"
+    },
+    {
+      "id": "sn-check-code",
+      "question": "Fix any constant integer $d\\ge0$. For a total increasing bit $f$ on $n$ inputs compare two minimum costs. Use exact nonuniform DAGs with unrestricted depth, redesign and sharing, free constants, inputs, wires and fan-out. Count each binary AND, OR and unary NOT once including input NOTs. Positive means no NOT. (I) Pay for $r$ ports and all gates in a positive map $E(x)=(x,P(x))$ and a circuit $F(z)=A(z)\\lor(B(z)\\land\\neg[2|z|\\ge r])$ using positive $A\\le B$ and the full threshold cost. Require $F$ increasing on all independent port words and $F(E(x))=f(x)$. (II) Pay $n+m$ plus all positive gates. Choose $m$ labels, nonnegative integers $a+b=m-1-d$ and two banks of positive tests $P_i,Q_i$ on separate abstract $n$-bit inputs with $P_i(x)Q_i(\\bar x)=0$ for every label and input, where the bar denotes bitwise complement. Give positive circuits $U,V$ on the $m$ labels. Identify sets with indicators. Every true word admits $S\\subseteq P(x)$ with $|S|\\le a$ and $U(S)=1$. Every false word admits $T\\subseteq Q(\\bar x)$ with $|T|\\le b$ and $V(T)=1$. All sets with $U(S)=V(T)=1$, $|S|\\le a$, $|T|\\le b$ must intersect, even outside both images. Do fixed polynomials depending only on $d$ bound each cost by a polynomial in the other plus one? Does this also hold if $Q_i(\\bar x)=1-P_i(x)$ is required? No complementary inputs are provided to the encoder.",
+      "family": "CHECK",
+      "test": "Check just these two comparisons. Freeze prior exposure and the first independent test before any source disclosure. Separate mathematical scope, verification and priority. Bounded structural review through handback or cutoff. No cryptanalysis or solver development.",
+      "verifies": "sn-total-code",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Are the costs of a total majority encoding and two positive circuits with intersecting short supports polynomially equivalent?"
+    },
+    {
+      "id": "sn-guard-domain",
+      "question": "Let $f(x)=H(x,\\neg G(x))$ be an increasing bit on the entire cube with positive $H,G$, size $s$ and one paid NOT. Put $A=H(x,0),B=H(x,1)$. Use the physical proof matrices and support-only languages of sn-overlap. Given an exact positive producer of $B$ of cost $b$ and a language $K$ with $A\\lor J_K=f$ and total cover count $R$, may one always choose a positive producer $Q$ with $Q(x)=B(x)$ whenever $G(x)=0$ and a support-only language $L$ giving $J_L=f$ everywhere, with gates and total cover count polynomial in $s+b+R+1$? Allow arbitrary nonuniform redesign, no branch tags or fresh inputs. Pay once for each binary AND and OR, including all ancestors, free wires, depth, constants and sharing.",
+      "family": "TRANSFER",
+      "test": "Reuse. Compare 54b4e8525fda1ce5e7d4d20fcfc61798b007e0d0 with the reversed-guard comparison at 6f04c334d1d8b8fe52f00103b441de39416cf5cd programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/reports/2026-12-26-090558-guard.md. A cheap positive decision trivially passes now. Do not assume that price in the bound. Seek a transformation or a transfer pricing the missing assumption, distinguishing physical rectangle covers from prime tables. The fixed exact producer obstruction alone is retired. Structural probe to decisive handback or cutoff. No cryptanalysis or solver development.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can small covers realize the whole target when the new producer need only agree on inputs where the guard vanishes?"
     }
   ]
 }
