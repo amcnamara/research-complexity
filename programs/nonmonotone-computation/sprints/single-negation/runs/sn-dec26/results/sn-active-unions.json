@@ -1,0 +1,43 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-active-unions",
+  "question": "Support REDESIGN on sn-layer-unions at the transition from a local query to a total increasing answer. For independent words $X,Y$ of length $m$, $D=[|X|\\ge k][|Y|\\ge k]$, $2\\le k\\le m$, let $A\\le D$ and $G$ be arbitrary shared positive circuits. Assume $f=A\\lor(D\\land\\neg G)$ is increasing everywhere. On exact $k$-sets impose $A=0$ and let $K(p,q)=1-G(p,q)$ be an OR of membership tests in each variable separately when the other is fixed. Does $f$ have positive size bounded by one polynomial in $m$ and total source price? Tests need distinguish only $D=1,A=0,G=0$ from $D=1,A=0,G=1$ and may change the answer elsewhere before recombination. Charge every physical binary AND, OR and unary NOT once, free sharing, constants and arbitrary nonuniform redesign. Assess how this affects transfer of any lower bound for the unmasked existential query. A bounded new criterion or precise obstruction is useful.",
+  "family": "SYNTH",
+  "test": "Reuse. Get or record the receiving prediction before disclosing a proof. REDESIGN is already testing whether a cheap completion can absorb a particular hard example. Do not duplicate that construction. Test the opposite direction on arbitrary supplied positive cofactors. A single accepted pair forces the whole upper cone into the answer, so any mixed word with an enabled rejected pair must already trigger $A$. Can this information be used positively, allowing unconstrained behavior at $A=1$? Separate a genuine missing hypothesis from a proof by restricted representation. Check relevant primary comparisons. Structural bounded probe, no cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "A bounded Helly number for guard truth sets above each accepted pair suffices for polynomial positive size, even when iterated insertion fails through linear depth.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-support-overlap",
+    "uses=sn-dec26/sn-layer-unions",
+    "uses=sn-dec26/sn-all-pairs",
+    "uses=sn-dec26/sn-guard-prior",
+    "extends=neg-dec25/neg-band-guard"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "Boolean circuit complexity"
+  ],
+  "significance": "A positive circuit of size $(m+s)^{O(t)}$ suffices under the intersection condition even with unbounded negative surplus. Conditionally, every polynomial positive classifier in the cited example needs large proof overlaps on most of its specified tests.",
+  "prior": "The earlier dual guard update in neg-band-guard (10) already works under bounded local lists. Simultaneous requirements of width two can succeed when both recursions through linear depths and short lists of section tests together fail. The two-budget support argument extends sn-support-overlap. The probability estimate uses the unpadded sn-layer-unions candidate once. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-active-unions/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-active-unions/guard.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-active-unions/lift.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-active-unions/controls.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-active-unions/sections.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-active-unions/matched.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-active-unions/sources.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-active-unions/Guard.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-active-unions/Lift.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-active-unions/controls.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-active-unions/matched.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-active-unions/check.py"
+  ],
+  "published": "2026-12-27T02:14:57Z",
+  "obligation": "reuse",
+  "premises": "Two independent $m$-bit words, $D$ requiring at least $k$ labels per side, positive $A\\le D$ vanishing on exact pairs, positive $G$, and increasing $f=A\\lor(D\\land\\neg G)$. Above each accepted exact pair consider the gate truth sets on extensions with $A=0$. Each empty intersection of at most $t+1$ sets has an empty subintersection of size at most $t$. The gate test needs no OR sections. Charge every binary AND, OR and unary NOT once with free sharing and nonuniform redesign.",
+  "gap": "The OR sections give no proved constant $t$ for a polynomial guard. Exact union hardness transfers to a positive gate lower bound by (8) only with a further bound on proof records. A cheap completion can accept the unmasked negatives where $A=1$. Universal simulation and separation remain open."
+}
