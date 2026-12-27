@@ -1,0 +1,36 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-intermediate-loss",
+  "question": "Use --obligation reuse. Keep the explicit regular linear request families, lift parameter $m$ and input laws permitted at 51ff5a97f9727a85d2dce8303fa0671a7e9ed85d, on all sufficiently large $h$ for every diverging degree cap. Allow $m^2$ wrong rows per nonsingleton and none on singletons. The supplier privately sends $h$ bits about $x\\in[h]^h$ before learning the request. The observer sees these bits, the request $S$ and an arbitrary binary table of length $h$. The reader knows $S$, the addressed entries and a fixed-length report including control. Require all late answers simultaneously to meet the allowance with probability at least $2/3$ for every fixed word, table and request before the independent public tape. Can the optimal report be at most $(1-\\epsilon)h$ eventually for an absolute $\\epsilon>0$, or does a sequence still require $h-o(h)$? Permit free public maps, work and full redesign. Protect to 20:13 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Distinguish a limitation of the earlier witness selection from a converse for every code. Test where the missed-slot estimate loses strength, including actual multiplicities in a small lift. Compare the two established error regimes on the very same request family.",
+  "verifies": null,
+  "summary": "Allowing $m^2$ wrong rows still costs $h-o(h)$ report bits on the regular lift with $h$ private bits and joint success $2/3$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-one-miss",
+    "uses=sb-dec27/sb-batch-error",
+    "uses=sb-dec27/sb-linear-batches",
+    "uses=sb-dec27/sb-batch-loss"
+  ],
+  "subjects": [
+    "communication complexity",
+    "random access codes",
+    "dispersers"
+  ],
+  "significance": "The full asymptotic cost survives growing errors even on a family permitting compression with a fixed error fraction. Counting actual multiplicities replaces the earlier loss proportional to the error allowance.",
+  "prior": "Chen, arXiv 1510.05137v1 Definition 1.1 gives the disperser condition. Wullschleger, arXiv 1012.2291v2 Corollary 2 covers independent uniform queries. The table encoder here knows the slot and a private message about the indices. The same lift fails the averaging condition of Zuckerman, Definition 2.1. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-intermediate-loss/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-intermediate-loss/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-intermediate-loss/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-intermediate-loss/IntermediateLoss.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-intermediate-loss/replay.sh"
+  ],
+  "published": "2026-12-27T16:29:16Z",
+  "obligation": "reuse",
+  "premises": "Use the pinned regular lift and completion for every diverging cap and all large $h$. The supplier privately describes the word in $h$ bits before demand. The observer sees these, the binary table and request. The reader gets the addressed entries, request and fixed-length report including control. All late answers share one independent public tape. Require success at least $2/3$ on each fixed input with at most $m^2$ wrong rows on the requested slot or none on a singleton. Allow arbitrary redesign and free computation.",
+  "gap": "The fixed-tape bound is formal given the neighborhood and ball estimates. Their instantiation, public averaging and limit are hand proofs. The argument covers $b=o(e^m)$ and leaves the transition to a fixed positive fraction of $D$ open. Independent review remains pending."
+}
