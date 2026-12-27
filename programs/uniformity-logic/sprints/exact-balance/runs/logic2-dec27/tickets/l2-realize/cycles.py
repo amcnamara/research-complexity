@@ -82,7 +82,7 @@ def closures(m):
     assert len(adj) == 2 * m and m % 2 and m % 4
 
 
-def paired(period):
+def paired(period, framed):
     # A stand-in raw code for a machine accepting only zero strings.
     # Arithmetic test only. The exponent 3 does not time a universal machine.
     d = "10101"
@@ -92,12 +92,14 @@ def paired(period):
     def field(s):
         return "1" * len(s) + "0" + s
 
+    suffix = field(tail) if framed else tail
+
     def integer(x):
-        return int("1" + field(d) + field(x) + tail, 2)
+        return int("1" + field(d) + field(x) + suffix, 2)
 
     a = integer("0" * length)
     b = integer(format(period, f"0{length}b"))
-    assert b - a == period * 2 ** len(tail)
+    assert b - a == period * 2 ** len(suffix)
 
     def size(j):
         return 2 * 99 * (2 * j + 4 + (j + 2) ** 3) ** 2
@@ -110,6 +112,7 @@ if __name__ == "__main__":
     for m in range(5, 104, 2):
         closures(m)
     for p in range(1, 257):
-        paired(p)
+        for frame in False, True:
+            paired(p, frame)
     print("Subcubic labelled graphs by order", counts, "total", sum(counts))
-    print("50 incompatible incidence cycles and 256 congruence pairs checked.")
+    print("50 incompatible incidence cycles and 512 congruence pairs checked.")
