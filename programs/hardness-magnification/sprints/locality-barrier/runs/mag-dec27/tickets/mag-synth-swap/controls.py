@@ -92,19 +92,59 @@ def parity_path():
         assert all(address[out[i]][5] for i in high_rows)
         maps[k] = out
 
+    # The unequal-arm test takes the even address class instead.  A
+    # transposition of c and d fixes e, a, b and the reserved coordinates.
+    swap_cd = [index[a, b, d, c, e, *r] for a, b, c, d, e, *r in address]
+    p, q, ell = (1, 0, 0), (0, 1, 0), (0, 0, 1)
+    special = {p, q, ell}
+    marks = {p, ell}
+    unequal_pool = [p for p in words(3) if sum(p) % 2 == 1]
+    moves = {index[0, 1, *x, *target] for x in (p, q)}
+    switches = {index[0, 1, *x, *target] for x in marks}
+
+    def variant(support, arm):
+        first = support ^ marks if arm else support
+        values = []
+        for a, b, c, d, e, *r in address:
+            if a == b:
+                values.append(0)
+            elif r[0]:
+                values.append(r[1])
+            else:
+                row = first if b else support
+                values.append(int(tuple(r) == target and (c, d, e) in row))
+        return values
+
+    for arm in (False, True):
+        empty = variant(set(), arm)
+        for bits in words(len(unequal_pool)):
+            s = {x for bit, x in zip(bits, unequal_pool) if bit}
+            v = variant(s, arm)
+            diff = {i for i, bit in enumerate(v) if empty[i] != bit}
+            assert diff == {index[a, 1-a, *x, *target] for a in range(2) for x in s}
+            assert all(sum(address[i]) % 2 == 0 for i in diff)
+            assert all(v[m[i]] == v[i] for m in maps.values() for i in low_rows)
+    for m in maps.values():
+        assert all(m[swap_cd[i]] == swap_cd[m[i]] for i in range(len(address)))
+
     terms = list(combinations(range(1, 5), 2))
     stages = 0
     for chosen in words(len(terms)):
         f = fixed
+        base, arm = variant(special, False), variant(special, True)
         for bit, term in zip(chosen, terms):
             if bit:
                 for k in (0, *term, 5):
                     f = [f[i] for i in maps[k]]
                     assert {i for i in range(len(f)) if f[i] != f[perm[i]]} == edits
+                    base = [base[i] for i in maps[k]]
+                    arm = [arm[i] for i in maps[k]]
+                    assert {i for i in range(len(f)) if arm[i] != arm[swap_cd[i]]} == moves
+                    assert {i for i in range(len(f)) if arm[i] != base[i]} == switches
                     stages += 1
         endpoints.add(bytes(f[i] for i in high_rows))
     assert len(endpoints) == 64
-    print(f"support sets {len(supports)}, paths {len(endpoints)}, steps {stages}")
+    print(f"support sets per family {len(supports)}, paths {len(endpoints)}, steps {stages}")
 
 
 def rewiring():
