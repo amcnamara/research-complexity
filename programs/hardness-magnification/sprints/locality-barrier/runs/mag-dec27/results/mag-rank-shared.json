@@ -1,0 +1,34 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-rank-shared",
+  "question": "At the same exact $n^2$ MCSP threshold take the edited-tree family of mag-target at its explicit radius $t$, now XOR each center with any one of all $2^n$ address parities. Use one common parity across all leaves, all rejecting columns, and the minimum over $0<\\epsilon\\le1$. Can these rows be removed at additive cost $N$ times a fixed polynomial in $n$, or does the compatibility issue obstruct such an argument? Seek a factorization or a separator with full costs. Isolate the first failed premise on this slice if blocked. Structural only, no cryptanalysis or solver development. Protect through hour 4 unless settled.",
+  "family": "TARGET",
+  "test": "Test a genuine coupling of the shared choice. Charging a separate dynamic program per parity exceeds the budget. If relaxing to independently chosen leaf parities, prove the enlarged set stays accepted or exhibit a rejecting member. Distinguish a fixed-shift obstruction from a bound on the minimum. Compare with Hrubeš 2020 Theorems 2.3 and 2.5, and the earlier $2^{n/16}$ translation bound.",
+  "verifies": null,
+  "summary": "For exact $n^2$ MCSP, removing edited trees with any of the $2^n$ shared parities costs $O(N)$ in the minimum shifted nonnegative rank.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-target"
+  ],
+  "subjects": [
+    "nonnegative rank",
+    "hardness magnification"
+  ],
+  "significance": "Disjoint address pairs reduce all $2^n$ common choices to a list of $2^{O((\\log n)^2)}$ corrections. Charging for the altered columns gives a linear removal cost even when the minimizing residual shift is large.",
+  "prior": "Hrubeš (2020), Theorems 2.3 and 2.5 and Observation 3.8. The parent charged copies for up to $2^{n/16}$ translations. The block test uses Dotterrer, Proposition 8.2.1, and adapts the coloring argument of Matdinov, Theorem 1.1. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-rank-shared/shared.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-rank-shared/blocks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-rank-shared/checks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-rank-shared/Pullback.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-rank-shared/lean_check.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-rank-shared/check.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-rank-shared/cube.py"
+  ],
+  "published": "2026-12-27T05:14:37Z",
+  "obligation": "rank",
+  "premises": "For sufficiently large $n$, put $N=2^n$ and $b=\\lfloor\\log_2 n\\rfloor$. Use all rejecting columns and address trees with at most $\\lfloor n^2/8\\rfloor$ splits and depth at most $\\lfloor n/5\\rfloor$, one shared parity and at most $t=\\lfloor nb/8\\rfloor$ point edits. Real factors have width $O(N)$ at $0\\lt\\epsilon\\le(t+1)/(1+N/2)$ and $O(Nb^2)$ at every $0\\lt\\epsilon\\le1$.",
+  "gap": "The remaining accepted rows can still carry superlinear rank. Independent leaf parities include rejecting tables. With at most $b$ blocks, nonnegative vote slack at gap at least $N/n^2$ forces $2^{n-O(b^2)}$ corrections in a block. This limits the large-gap construction only. Lean checks the block factorization and width under explicit assumptions. Sampling, budgets, the application and the block obstruction are hand proofs."
+}
