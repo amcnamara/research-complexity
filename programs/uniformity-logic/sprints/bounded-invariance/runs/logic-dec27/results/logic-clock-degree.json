@@ -1,0 +1,38 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-clock-degree",
+  "question": "Under clock, revisit the exponent paid by the all-input unit squared-logarithmic translation in 3352be8b3eb7c38c18ca76192e0b9983cd5e2000. Fix blank one-sided tapes with finite cell alphabets $\\Gamma_i$ and budget $cL(t)^2$ visited cells per tape at accepting time $t$, including origins and terminal moves, where $L(t)=\\lceil\\log_2(t+2)\\rceil$. Let $\\sigma=c\\sum_i\\log_2 |\\Gamma_i|$. Can a fixed effective two-head bit verifier per description preserve all eligible times with a strictly increasing exact length map $G(t)=O((t+2)^\\rho)$ for every fixed rational $\\rho>\\max(1,\\sqrt{\\sigma})$, keeping distance at most $L(m)^2$ on every length-$m$ input? Include the time to write unary output. Seek a matching obstruction for a precisely specified history representation if the general question is out of reach. Distinguish encoding costs from the unrestricted inspector. Structural only, no cryptanalysis or solver development. Protect through 12:25 UTC unless resolved or decisively blocked.",
+  "family": "CLOCK",
+  "test": "Charge sparse head marks, delimiters, time digits and every block header at growth. Compare a source with a nearly full tape of arbitrary data to a constant-alphabet source with long idle periods. Check truncation just before the first peak.",
+  "verifies": null,
+  "summary": "Exact histories at unit squared-logarithmic distance admit every fixed rational unary exponent $\\rho>\\max(1,\\sqrt{c\\sum_i\\log_2|\\Gamma_i|})$. This infimum is sharp for histories separating unequal joins.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-clock-square",
+    "uses=logic-dec27/logic-check-square",
+    "uses=logic-dec27/logic-syntax",
+    "uses=logic-dec27/logic-clock"
+  ],
+  "subjects": [
+    "two-head automata",
+    "parameterized halting",
+    "squared logarithmic head distance"
+  ],
+  "significance": "The symbol cost per column controls the limiting degree for explicit histories. A checked cut forces the necessary prefix length even with arbitrary later padding.",
+  "prior": "Holzer, Kutrib and Malcher, Example 9, on adjacent configurations. Yao and Rivest, Theorem 1, on multihead patterns. Glaister and Shallit, Theorem 1, on separating pairs. Extends the reviewed square schedule with grouped digits and joint ranks. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-degree/degree.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-degree/obstruction.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-degree/Packing.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-degree/Roles.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-degree/Cut.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-degree/packing.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-degree/tests.py"
+  ],
+  "published": "2026-12-27T08:54:38Z",
+  "obligation": "clock",
+  "premises": "For fixed blank one-sided tapes, positive integer $c$ and fixed rational $\\rho>\\max(1,\\sqrt{\\sigma})$ with $\\sigma=c\\sum_i\\log_2|\\Gamma_i|$, one effective deterministic binary two-head verifier checks a single joint history and its actual time $t$. The per-tape budget $cL(t)^2$ includes origins and terminal moves, with $L(u)=\\lceil\\log_2(u+2)\\rceil$. The strictly increasing map preserves exact and inclusive queries, costs $O((t+2)^\\rho)$ including unary output and keeps distance at most $L(m)^2$ on every word of length $m$.",
+  "gap": "The verifier may change with $\\rho$. Fresh review of the partial blocks, tape checks and splice premises is needed. The matching infimum requires representations rejecting unequal data joined at equal cuts. The raw length set alone need not separate histories. No general endpoint or inspector lower bound follows."
+}
