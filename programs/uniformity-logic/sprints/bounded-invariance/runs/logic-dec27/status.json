@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T15:45:40Z",
   "review": "2026-12-27T17:45:40Z",
   "status": "accepting",
-  "as_of": "2026-12-27T07:36:05Z",
-  "catalog_revision": 18,
+  "as_of": "2026-12-27T07:36:25Z",
+  "catalog_revision": 19,
   "tickets": [
     {
       "id": "logic-path",
@@ -187,8 +187,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T07:04:19Z",
       "expires_at": null,
-      "description": "Which restriction on proof translation corresponds to bounded acceptance with squared-logarithmic tape space?",
-      "checkpoint_at": "2026-12-27T07:26:36Z"
+      "description": "Which restriction on proof translation corresponds to bounded acceptance with squared-logarithmic tape space?"
     },
     {
       "id": "logic-synth-text",
@@ -241,6 +240,18 @@
       "expires_at": "2026-12-27T08:35:52Z",
       "description": "Does the squared-logarithmic space separation persist if query bits cost time but the write-only oracle tape is excluded from space?",
       "checkpoint_at": "2026-12-27T07:35:52Z"
+    },
+    {
+      "id": "logic-check-power",
+      "question": "Let $d\\ge2$ be a fixed integer. Let $M$ be any finite-branching nondeterministic machine with finitely many initially blank tapes, heads at zero, a finite alphabet, and simultaneous reads, writes and moves by at most one per transition. Count transitions until a legal accepting stop, allowing zero and respecting forced halts. Can one effectively construct, independently of the unary bound, an integer $b\\ge1$ and a deterministic one-way finite automaton on one binary word with two named heads, starting together at the left marker, reading only state and the two scanned symbols, with independent simultaneous stays or single advances clamped at the right marker, no extra storage or position tests, and repeated nonterminal configurations rejecting, with these guarantees? On every length-$\\ell$ word, including rejections, the greatest absolute head separation $g$ satisfies $g^d\\le\\ell$ including markers and terminal positions. With $C=(16b)^d$ and $G(t)=C+Cb\\sum_{s=1}^{t+1}(2s)^{d-1}$ the accepted lengths are exactly the $G(t)$ for legal accepting times $t$, with peak distance $2b(t+1)$ on encodings of such runs. In particular $G$ gives the exact inclusive unary cutoff for every $n\\ge0$, computable in polynomial time per fixed $(M,d)$. Review these assertions only, recording previous exposure. Structural only, no solver development or cryptanalysis.",
+      "family": "CHECK",
+      "test": "Independently assess the stated model, length and distance guarantees. Freeze exposure and a competing explanation and adverse test before disclosure.",
+      "verifies": "logic-clock",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can two binary heads meet a unit root distance bound on every word while preserving all accepting times at exact polynomial lengths?"
     }
   ]
 }
