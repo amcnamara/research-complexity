@@ -1,0 +1,42 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-parallel",
+  "question": "Circuit. Keep simple four-regular expanders of fixed positive expansion with one charged vertex, $P=16v$ ports and both closures. No directed path may contain two NOTs. Count physical binary gates and NOTs, including producers, with unrestricted sharing and depth. Is some such family separable with polynomial size and $o(P)$ NOTs? A first specific test is whether global weight comparisons in one layer can do this, with arbitrary monotone postprocessing. Seek a separator using fewer negations or a stronger lower bound, including a quantitative obstruction for that restricted design. Specify host and budget quantifiers, both closure checks and the size cap. Structural only. Protect to 19:48 UTC or decisive resolution.",
+  "family": "SUPPORT",
+  "test": "Compare the layer bound and complement control at 1c24fffd0. A separator can avoid complementing every coordinate. Test which legal words of the same or nearby weights a monotone continuation must handle with the same comparison outcomes. Count the distinct thresholds required if such bands hide hard instances, or give an explicit shared construction. Do not infer a lower bound from complementing the entire input.",
+  "verifies": null,
+  "summary": "At polynomial size on every four-regular expander in the test, the cited leaf bound forces $\\Omega(P/\\log P)$ parallel NOTs when their inputs are nonnegative weighted port thresholds.",
+  "outcome": "conditional",
+  "links": [
+    "extends=lift2-dec27/l2-support",
+    "uses=lift2-dec27/l2-check-circuit",
+    "uses=lift2-dec27/l2-escape",
+    "uses=lift-dec27/lift-check-host",
+    "uses=lift-dec27/lift-game",
+    "uses=sim-dec26/sim-limit-padding"
+  ],
+  "subjects": [
+    "negation-limited circuits",
+    "monotone projections",
+    "Hamming weight windows"
+  ],
+  "significance": "The bound tolerates $r\\le c v^{1/10}/\\log v$ arbitrary parallel exceptions. One monotone continuation covers only $O(\\log v)$ scattered interior weights. Sublinear global cuts on some sequence are equivalent to one polynomial exponent for all fixed windows of binary span predicates with one column per bit on some sequence.",
+  "prior": "The layer comparison at 1c24fffd0 gives $\\Omega(P/\\log^2 P)$ arbitrary parallel NOTs. Kardeş v1 Lemma 5.1 gives a width-dependent exponent. This deduction combines the earlier AND descent and affine projection with many alternatives on shared regions, counting hits via optional padding and random address flips. External priority and independent review remain open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/evidence.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/regions.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/thresholds.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/mixed.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/windows.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/range.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/Prefix.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/replay.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/edges.py"
+  ],
+  "published": "2026-12-27T16:09:51Z",
+  "obligation": "circuit",
+  "premises": "Every sufficiently large simple four-regular host with fixed positive edge expansion and one charge, $P=16v$. Both port closures, exact deterministic circuits of size at most $P^a$ for fixed $a\\gt0$, counting all binary gates, NOTs and shared producers once. The weighted lower bound assumes the cited cubic leaf estimate from McGuire’s degree and lifting statements. Every negated producer except the stated exceptions computes a nonnegative linear threshold of the original ports.",
+  "gap": "The host and averaging arguments are hand proofs. Lean covers the finite prefix count. The lower bound still allows $\\Theta(P/\\log P)$ weighted comparisons. A single arbitrary monotone producer can change on every sampled full-cube restriction. The existence of polynomial separators with $o(P)$ parallel NOTs remains open even for global comparisons."
+}

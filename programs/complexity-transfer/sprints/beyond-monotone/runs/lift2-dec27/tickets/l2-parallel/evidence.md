@@ -1,0 +1,48 @@
+# Parallel negations on the closed port promise
+
+**SUPPORT · circuit · 27 December 2026.** The new obstruction is conditional on the stated external hard leaf. The graph and averaging lemmas, the equivalence for global comparisons and the monotone upper tails have separate hand proofs. No independent verdict on this ticket.
+
+## Decision
+
+Keep the two closures, the same single-charge four-regular expanders and the full physical gate count. Even allowing a small number of exceptions, negating unrelated weighted counts at polynomial size needs $`\Omega(P/\log P)`$ comparisons. This excludes $`o(P/\log P)`$ for the indicated designs. For unrestricted parallel producers the earlier $`\Omega(P/\log^2 P)`$ bound remains the comparison used here. Neither bound decides the existence of $`o(P)`$ parallel NOTs. No inference uses a requirement to invert the input.
+
+| Record | Claim to test |
+|---|---|
+| [Regions](regions.md) | Simultaneous linear supply of disjoint three-arm centers to shared regions for $`R\le v^{1/10}`$ |
+| [One layer](thresholds.md) | One nonnegative weighted test hits at most 24 alternatives in expectation, regardless of weight ratios and shared supports |
+| [Mixed](mixed.md) | With $r$ arbitrary increasing auxiliary tests, the whole NOT transcript still needs $`\Omega(P/\log P)`$ weighted observations at polynomial size when $`r\le c v^{1/10}/\log v`$ |
+| [Windows](windows.md) | Sublinear global cuts are equivalent to a common polynomial exponent on all fixed widths for binary span predicates with one column per input, with the specified order quantifiers |
+| [Range](range.md) | One continuation handles only logarithmically many whole interior layers at polynomial size, with different upper bounds available at the ends |
+
+Two adverse cases determine the scope. Using different filler bits on positive and negative images could make a filler alone a separator. All actual projections use the same filler assignment or the same monotone substitution. An unrestricted increasing test can distinguish a mandatory tuple together with a variable tuple by their mutual Hamming distance, changing on every candidate block. The paired-weight proof cannot count this test like a threshold. The mixed proof counts its changes inside each alternative instead.
+
+The first missing step toward a linear lower bound for global cuts is a family of hard **fixed-width** tests as quantified in [the equivalence](windows.md#consequence-for-further-tests). A positive resolution would follow from a common polynomial exponent across fixed widths on those span predicates. The stronger unrestricted question separately requires control of many arbitrary producers. For review, challenge the incidence loss when connecting colored tiles, all charges at the distinguished labels with several simultaneous leaves, and whether the prefix estimate really tolerates a deficit chosen after the random flips.
+
+## Checks
+
+From the repository root, put the ticket path in a shell variable and run
+
+```sh
+ticket=programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel
+python3 -B "$ticket/replay.py"
+python3 -B "$ticket/edges.py"
+(cd lean && "$HOME/.elan/bin/lean" --trust=0 -DwarningAsError=true "../$ticket/Prefix.lean")
+node graph/github_math.cjs "$ticket"/*.md
+node --test graph/test_markdown_math.cjs
+```
+
+* [Prefix.lean](Prefix.lean) uses Lean 4.19.0 with `Std.Tactic`. Both `Padding.anyPrefix` and `Padding.average` report only `propext` and `Quot.sound`. The recursion for `peak` prepends an increment of $+1$ for a failure and $-7$ for a success, truncating at zero. The area estimate bounds its sum over all four-symbol words with one good symbol. This is the exact prefix part of the finite averaging proof. The sampling law, vertex construction, embedding, gate accounting and asymptotic bounds remain hand arguments.
+* [replay.py](replay.py) builds a simple four-regular graph with 3,732 vertices, 216 centers, three alternatives and two leaves per alternative. Regions are paths and the arms are subdivided. The actual charge sits on a completion vertex. The small leaf uses two addresses on a subdivided complete graph of order four. For every alternative and all eight block flip patterns, bit masks cover all pairs of raw address assignments for acceptance and every two-entry table assignment for either witnessing leaf for rejection. Other leaves in that negative alternative can be entirely on. This gives 393,216 positive and 786,432 negative cases. Empty optional padding is tested on positives and full optional padding on negatives, covering intermediate choices by closure. The check concerns wiring and masks. It does not establish asymptotic expansion or source hardness.
+* The same script checks 737,280 permutation, flip, insertion and stopping cases and 7,680 terms for integration over the random density using exact fractions. It tests zero and tied weights, one weight $`10^{25}`$, geometrically separated scales and thresholds correlated with the flips. Each experiment checks its own averaging law. The two probability distributions need not coincide.
+* [edges.py](edges.py) enumerates all 65,536 assignments of binary tuple relations on a four-cycle. Exactly 32,377 admit a global choice. The unmarked local test also accepts eight inconsistent assignments. Marking one vertex and allowing all its prescribed choices removes all eight errors. This tests the feedback step in a tiny graph. The script also checks 82,578 strict offset bounds, finds 24 failures at equality and checks 8,164 scattered padding patterns. It does not estimate a girth threshold or settle larger windows.
+* The supervisor's [layer control](https://github.com/amcnamara/research-complexity/blob/1c24fffd0d411e7ca08f80817fd18daacab3ecef/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/reports/layers.py) replayed 336 profiles and 826,820 distinguished-bit cases. This checks the comparison for complementing all inputs.
+
+## Prior evidence and limitations
+
+The external hard-leaf assumptions and exact source locations are in [the comparison proof](thresholds.md#source-used-for-one-block). I inspected the source statements of McGuire's 26 December release and the earlier degree accounting without rebuilding the release. [Kardeş v1, Lemma 5.1 and Theorem 5.2](https://arxiv.org/pdf/2612.00464v1#page=10) supply the width-dependent upper comparison. The [Cslib sparse-window record](https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Circuit/Boolean/SparseWindow.html) also addresses low and high weights via shared masks and a condition on distance from an end. The interior lower bound here and the girth-dependent upper tail use the structure of the port promise. The [Cruz report endpoint](https://eccc.weizmann.ac.il/report/2026/361/) returned an outage on this check. See the [prior source comparison](../../reports/packing.md#checks-and-attribution) for the disjoint disjunction method.
+
+The mixed test uses a conjunction and a decreasing sequence as in the [independent AND restriction](https://github.com/amcnamara/research-complexity/blob/6deaff91df3926bfde60f5a72becebff2ea52d1a/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-circuit/descent.md). The new ingredient is the choice among alternative conjunctions using the same regions, together with the bound on how many alternatives one weighted test can affect. Compare also the [dependency-graph criterion](https://github.com/amcnamara/research-complexity/blob/ced9308d926552ac8bc2299f93a186d533e376c9/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-synth/contexts.md) for changes of arbitrary negations. The affine representation and padding precedents are linked at the steps using them. The proofs do not assume the arbitrary-guest minor theorem.
+
+The derivative calculation is the standard [Russo–Margulis identity, O'Donnell's lecture 24, Theorem 1.1](https://www.cs.cmu.edu/~odonnell/boolean-analysis/lecture24.pdf#page=1) specialized to the optional sets. The prefix count handles the extra dependence of the deficit on all choices. The high-girth estimate uses the nonreturning walk method of [Alon, Hoory and Linial, Theorem 1 and proof](https://web.math.princeton.edu/~nalon/PDFS/ahl1.pdf#page=2) applied after suppressing degree-two paths, retaining their lengths. For completeness, the binary sample bound used there follows from the log moment generating function of a centered indicator. Its value and first derivative vanish at zero and its second derivative is a tilted Bernoulli variance at most $1/4$. Bound the function by $`\lambda^2/8`$, multiply moments for independent trials and use the exponential Markov bound at $`\lambda=4\epsilon`$ for deviation $`\epsilon`$ of the mean, then also apply it to the complements.
+
+The comparison used the shared local and semantic index, scoped published files and original evidence, with some stale local vectors. The academic graph search included negation-limited circuits, large minors in expanders, and citation and reference queries on `arXiv:2612.00464` and `arXiv:1901.09349` and DOI records, including `10.1145/225058.225276`. Coverage included the CS subset of S2AG v2 dated 10 November 2026, Crossref to arXiv from July, arXiv metadata through 25 December and partial OpenAlex updates on 26 December. Live searches also covered parallel negations, monotone windows, weighted thresholds and expander minors. The recent preprint lacked a resolved S2AG record and the search does not establish completeness, a definitive published edition, or priority.
