@@ -163,3 +163,88 @@ theorem excess (fs : List (X → Bool)) (center : X → Bool)
 #print axioms centroid_budget
 #print axioms excess
 end PathDensity
+
+/- Projection bounds in slack.md. These use the same finite sums as the cuts. -/
+namespace PathDensity
+variable {X : Type} [DecidableEq X]
+
+def Covers (xs ys : List X) (p : X → X) (T : Nat) :=
+  (∀ x ∈ xs, p x ∈ ys) ∧ (∀ y ∈ ys, total xs (fun x => if p x = y then 1 else 0) ≤ T)
+
+private theorem occurs (ys : List X) (f : X → Nat) (z : X) (hz : z ∈ ys) :
+    f z ≤ total ys (fun y => f y * (if z = y then 1 else 0)) := by
+  induction ys with
+  | nil => simp at hz
+  | cons y ys ih =>
+    change f z ≤ f y * (if z = y then 1 else 0) + total ys _
+    rcases List.mem_cons.mp hz with h | h
+    · subst y
+      simp
+    · exact Nat.le_trans (ih h) (Nat.le_add_left _ _)
+
+/-- A comparison charged once per preimage pays at most the fibre bound. -/
+theorem pullback (xs ys : List X) (p : X → X) (T : Nat)
+    (hp : Covers xs ys p T) (f : X → Nat) :
+    total xs (fun x => f (p x)) ≤ T * total ys f := by
+  have h := mono xs (fun x => f (p x))
+    (fun x => total ys (fun y => f y * (if p x = y then 1 else 0)))
+    (fun x hx => occurs ys f (p x) (hp.1 x hx))
+  rw [commute] at h
+  apply Nat.le_trans h
+  rw [← scale]
+  apply mono
+  intro y hy
+  rw [scale, Nat.mul_comm T]
+  exact Nat.mul_le_mul_left _ (hp.2 y hy)
+
+def changeAt (f : X → Bool) (R : X → X) (z : X) := (f z != f (R z)).toNat
+
+private theorem via (a b c d : Bool) :
+    (a != d).toNat ≤ (a != b).toNat + (b != c).toNat + (d != c).toNat := by
+  cases a <;> cases b <;> cases c <;> cases d <;> decide
+
+/-- The paths to marked vertices and one majority bit per grid control W_i. -/
+theorem projection_cost (xs marked : List X) (q R : X → X) (f majority : X → Bool)
+    (T C H B : Nat) (hq : Covers xs marked q T) (hR : Covers xs marked R T)
+    (same : ∀ z ∈ xs, majority (q z) = majority (R z))
+    (chains : total xs (changeAt f q) ≤ T * C)
+    (hubs : total marked (fun y => (f y != majority y).toNat) ≤ B * H) :
+    total xs (changeAt f R) ≤ T*C + 2*(T*(B*H)) := by
+  let m := fun y => (f y != majority y).toNat
+  have h := mono xs (changeAt f R)
+    (fun z => changeAt f q z + m (q z) + m (R z)) (by
+      intro z hz
+      simp only [changeAt, m, same z hz]
+      exact via _ _ _ _)
+  rw [add, add] at h
+  have u := Nat.le_trans (pullback xs marked q T hq m) (Nat.mul_le_mul_left T hubs)
+  have v := Nat.le_trans (pullback xs marked R T hR m) (Nat.mul_le_mul_left T hubs)
+  exact Nat.le_trans h (Nat.le_trans (Nat.add_le_add (Nat.add_le_add chains u) v) (by omega))
+
+private theorem perm_sum (xs ys : List Nat) (p : xs.Perm ys) : xs.sum = ys.sum := by
+  induction p with
+  | nil => rfl
+  | cons _ _ ih => simp [ih]
+  | swap => simp only [List.sum_cons]; omega
+  | trans _ _ ih jh => exact Eq.trans ih jh
+
+/-- Compare first on representatives for a permutation commuting with R. -/
+theorem outside_cost (xs reps : List X) (R σ : X → X) (f : X → Bool)
+    (T : Nat) (hR : Covers xs reps R T) (perm : (xs.map σ).Perm xs)
+    (comm : ∀ z ∈ xs, σ (R z) = R (σ z)) :
+    total xs (changeAt f σ) ≤ 2 * total xs (changeAt f R) + T * total reps (changeAt f σ) := by
+  have h := mono xs (changeAt f σ)
+    (fun z => changeAt f R z + changeAt f σ (R z) + changeAt f R (σ z)) (by
+      intro z hz
+      simp only [changeAt, comm z hz]
+      exact via _ _ _ _)
+  have reindex : total xs (fun z => changeAt f R (σ z)) = total xs (changeAt f R) := by
+    simpa [total, List.map_map, Function.comp_def] using perm_sum _ _ (perm.map (changeAt f R))
+  rw [add, add, reindex] at h
+  have middle := pullback xs reps R T hR (changeAt f σ)
+  omega
+
+#print axioms pullback
+#print axioms projection_cost
+#print axioms outside_cost
+end PathDensity

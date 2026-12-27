@@ -1,0 +1,39 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-path-density",
+  "question": "Existence of an exchange in logic-path need not preserve its frequency. At each size $u\\ge2$ let $\\delta(E)$ be the minimum fraction of entries to change in the full Boolean table of the $2^{u^2}$ labelled digraphs with loops to make it invariant. With $k$ the least integer satisfying $k!\\ge 2^{u^2}$, can a single uniform compiler make a path of $k+O(1)$ vertices whose exchange frequency lies between $a\\delta(E)$ and $b\\delta(E)$ for universal $0<a\\le b$? Here the first two names are fixed to $1,2$ and the suffix is sampled uniformly. Compare against swapping those two names. Require zero off that prefix and off paths, at most two fixed nonadaptive calls per labelling to $E$ at size $u$, and polynomial work in $u$ apart from charged calls. No source code or advice. Preserve the inclusive size transfer. In particular decide whether $k+2$ vertices suffice eventually or one extra is necessary. Compare Kassabov, Symmetric Groups and Expander Graphs, Theorem 3, and check the effective cost of generating the permutations. No density claim for arbitrary programs without these hypotheses. Structural only, no solver development or cryptanalysis. Protect through 11:20 UTC unless resolved or decisively blocked.",
+  "family": "PATH",
+  "test": "Test singleton changes at both the highest and lowest degree points in an orbit, and a near-minimum factorial capacity where an almost-tree may be forced. Distinguish mass in the fixed-prefix experiment from mass among all orders.",
+  "verifies": null,
+  "summary": "With two fixed queries and zero outside the prescribed prefix, $k+3$ path vertices preserve distance from invariance up to constant factors in the exchange probability. At most $k+2$ vertices fail infinitely often",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-path"
+  ],
+  "subjects": [
+    "bounded order invariance",
+    "query complexity",
+    "expansion"
+  ],
+  "significance": "On an unbounded set of sizes the shorter length works eventually exactly when $\\liminf k!/2^{u^2}>1$ there. With fixed fractional excess $\\eta\\in(0,1]$ the best lower factor has order $\\eta$ for an absolute upper factor. Indexed comparisons avoid enumerating the relabelling orbits.",
+  "prior": "Kassabov, Symmetric Groups and Expander Graphs, Theorem 3 and preprint Theorems 2.3 and 3.1 supply expansion. Dinur, The PCP Theorem by Gap Amplification, Lemma 4.1 in the cited version, uses expander equality tests. The earlier PATH ticket supplies factorial approximation. Priority of this capacity criterion is open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-density/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-density/compiler.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-density/compiler.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-density/generators.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-density/generators.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-density/necessity.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-density/obstruction.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-density/slack.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-density/slack.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-density/slack_checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-density/Cuts.lean"
+  ],
+  "published": "2026-12-27T08:12:54Z",
+  "obligation": "path",
+  "premises": "Labelled digraphs with loops, $u\\ge2$, $k$ least with $k!\\ge2^{u^2}$. Distance is over all table entries. Use one uniform compiler, no advice or source access beyond at most two nonadaptive queries per labelling at size $u$, polynomial overhead and charged calls. Output zero off paths and outside the prefix $1,2$. Sample the suffix uniformly and exchange the first two names. The strictly increasing size map preserves every inclusive unary bound.",
+  "gap": "Complementary cut counting uses zero off the ordered prefix and two fixed queries. It gives no restriction on inspectors reading the source or on unrestricted path programs. The hand proofs of the factorial lemma, indexed expansion and grid construction need independent review. Lean verifies selected counting and projection steps."
+}
