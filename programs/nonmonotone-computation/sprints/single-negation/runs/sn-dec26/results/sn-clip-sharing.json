@@ -1,0 +1,38 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-clip-sharing",
+  "question": "Use the model and conclusions 1–3 of sn-clip-ballot lift.md at 4180d63c4517f0407a120f424783fc4fdde81c8e. For arbitrary nonconstant increasing $f$ on $n$ raw bits with supplied positive clips, threshold and full one-NOT source of cost $s$, and an $m$-vertex graph of bounded degree, can one choose a single increasing bit on $N=\\mathrm{poly}(n+m)$ raw bits and a weight split with both positive clips and the one-NOT source together costing $\\mathrm{poly}(n+m+s)$? For each law on rejections require a joint drawing rejecting every vertex and every adjacent join, independent on each independent set, and a projection at each vertex independent of its original sample that preserves $f$ on the full cube. Uncomplemented inputs or constants only in projections. Count every physical gate once, including threshold, binary AND and OR and input or internal NOT.",
+  "family": "SEPARATION",
+  "test": "Extract. Close the active-length gap left by (12)–(14), where exponentially many choices were absorbed by the old price. Allow new positive tests and a different lift. Include arbitrary partial and inconsistent raw words in the proof, and distinguish the projection promises from full-cube correctness. If blocked, identify a restricted positive bound or an obstruction to sharing that survives a changed test. Keep it structural. No new seed or graph lower bound, no cryptanalysis or solver development. Bounded probe to decisive handback or cutoff.",
+  "verifies": null,
+  "summary": "Shared positive parity checks give one weight split with polynomial length and cost, preserving every required projection and joint law even at unbounded degree.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-clip-ballot",
+    "uses=sn-dec26/sn-raw-ballot",
+    "uses=sn-dec26/sn-pattern-rank",
+    "uses=neg-dec25/neg-check-price"
+  ],
+  "subjects": [
+    "negations",
+    "restrictions",
+    "matching"
+  ],
+  "significance": "The old exponential validation term disappears. With the complete matching bound, polynomial price at the induced matching NOT budget for all clipped ballots is equivalent to polynomial positive deletion for weight clips. The sparse two-child example rules out every price exponent below two on this raw family.",
+  "prior": "Li and Mao v2 equation (4) uses graph concatenation from Guruswami and Indyk. Di et al. Lemma 1.1 treats residual erasures. Here positive gates retain contradictory reports and must provide signs on every sufficiently occupied input while staying exact on partial codewords. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-sharing/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-sharing/recovery.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-sharing/lift.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-sharing/transfer.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-sharing/evidence.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-sharing/Recovery.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-sharing/checks.py"
+  ],
+  "published": "2026-12-27T01:24:34Z",
+  "obligation": "extract",
+  "premises": "For any nonconstant increasing bit on $n$ inputs with paid clips, threshold and one-NOT source of cost $s$, and any simple graph on $m\\ge1$ vertices with $d=\\max(1,\\Delta)$, the same bit for all vertices has length $O(md n^{258})$ and joint price $O(md^2 n^{260}+m^2+(m+|E|)(n+s))$. Exact nonuniform binary gates, paid unary NOTs, free wiring and sharing. One draw for each law, rejecting adjacent joins, independence on independent sets and full positive projections independent of their own samples.",
+  "gap": "The existence and circuit proofs await independent review. Lean checks propagation given coverage and the small-set condition. A polynomial bound for removing the last NOT on clipped sources remains open. The transferred exponent $2-o(1)$ assumes the reviewed sparse host input and gives no superpolynomial loss at fixed starting power."
+}
