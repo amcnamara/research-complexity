@@ -1,0 +1,47 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-two",
+  "question": "Let $X,Y,Z$ be nonempty finite alphabets. A partial Boolean function $f$ has nonempty domain exactly $P(x,z)\\land Q(y,z)$. Let $w$ be the minimum sum of nonnegative weights on complete rectangles $L\\times R\\subseteq P$ covering every pair in $P$ to weight at least one. Assume $D_1(\\alpha(x),y,z)$ computes $f$ with error at most $1/3$ on each legal input, $|\\alpha|\\le2$, and $D_2(\\beta(x,y),z)$ computes $f$ exactly, $|\\beta|\\le1$. In all protocols only the indicated arguments and public randomness independent of the already fixed input are available. Descriptions and local work are free, binary message lengths are fixed maxima counting control and padding, and there are no other channels. For every $\\epsilon>0$ does there exist $w_0$ depending only on $\\epsilon$ such that for every such task with $w\\ge w_0$ there is a chain $D(B(A(x),y),z)$ computing $f$ with probability of error at most $1/3$ on each legal input and $\\max(|A|,|B|)\\le\\epsilon w$?",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and your independent test before the source is supplied. Return a verdict on the stated claim. Use project math conventions. Protect through 21:25 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "verifies": "sb-two-bits",
+  "summary": "Two first bits at error $1/3$ and one exact second bit suffice for a chain of uniform cost $o(w)$ per message at pointwise error $1/3$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "communication complexity",
+    "public coins"
+  ],
+  "significance": "Four first labels rule out linear cost in $w$ under factored legality and one exact second bit. The independent tests check conditional selection and retention of true tiles through overlap. The next decision is whether a quantitative rate holds in this model.",
+  "prior": "Du et al. (2023), Theorems 3.1 and 4.1, separate players on a coupled promise and simulate total symmetric functions. Sundaresan (2025), Definition 9 and Theorem 3, requires matching selected bits. Tao, Theorem 2.11, gives coarse and fine regularity without the chain accounting. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-two/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-two/FourLabels.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-two/Midpoint.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-two/adverse.py"
+  ],
+  "published": "2026-12-27T17:44:00Z",
+  "obligation": "chain",
+  "premises": "Finite partial Boolean task with nonempty domain $P(x,z)\\land Q(y,z)$ and fractional rectangle cover weight $w$ of $P$. The separate codes send $\\alpha(x)$ to a decoder with $y,z$ and $\\beta(x,y)$ to one with $z$. Inputs precede public coins. Only $A(x)$ and $B(A(x),y)$ pass to the next player. The exact bit gives a common sign on informative questions. After tabulating all coarse replies, ranking both sparse sets and amplifying, each message costs at most $\\epsilon w$ bits including control and padding for large enough $w$ depending only on $\\epsilon$.",
+  "gap": "Confirmed by hand for the five files at 734ece42794c8ff009d05d7b5554677a3df28e31. The later script additions, both additional Lean builds, link edits and extensions are outside the verdict. Lean covers selected inequalities and finite conditional arguments. Prior exposure includes fifteen earlier reviews. An explicit power saving and an unrestricted transfer remain unproved.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T17:25:27Z",
+      "test": "Try to falsify uniform sublinearity with a sparse-set supplier and an observer that gates a table lookup on a single common legal index. Test both the equal proposal and all false proposals after reducing the exact one-bit decoder to two public answer patterns. Challenge the two-bit cut using four message values and the score for redrawing a hidden coordinate, including the case where many different indices share a single certificate. In the other direction try sampling weighted rectangles and repeating the two-bit message to separate components. Check whether information spent excluding the wrong components can be bounded independently of the alphabets and whether an ambiguous intersection can be sent cheaply. Watch the order of the input and coins, the exact one-third endpoints and any missing control bits.",
+      "exposure": "This reused session has fifteen previous CHECK reviews in the run through vanishing batch loss. I have seen the opening chain, fractional covers, public coins, gate, restriction and ordered-pair arguments including a three-bit separate protocol and a six-message lower bound for its particular task. I know related program material and searches. This is substantial overlap. I have no identified previous review of the precise universal two-bit question. For this ticket I consulted only the goal, scoped skill, workflow and addressed statement before freezing."
+    },
+    "pin": {
+      "at": "2026-12-27T17:25:51Z",
+      "revision": "734ece42794c8ff009d05d7b5554677a3df28e31",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-bits/Reversal.lean": "0bc540e01ac21847af607087fbb8eba49e7fe7528e004be2be6f29b15b84359c",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-bits/proof.md": "05e7509e616cce53e4ad273f8bce8c84dabb184d07d57e8f463166deb228b6a4",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-bits/refinement.md": "fea0a98e33d1aa25b585c93c84c89d27e99c8ee7047727f7a88097d3a33d570c",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-bits/resampling.md": "5445ba18fa4af0f16b984f5caf8c5a8ce80bae216e4b8125183e3448a540409f",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-bits/verify.sh": "5c49375fff9c92fdc1adcdda1f418beade61946182c8c4d3fe740b0507f9c65f"
+      }
+    }
+  }
+}
