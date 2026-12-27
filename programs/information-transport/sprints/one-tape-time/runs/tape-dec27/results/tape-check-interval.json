@@ -1,0 +1,55 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-check-interval",
+  "question": "Let $I_0$ be a finite integer interval, $W\\ge1$ an integer, $O$ a finite set, and $\\mu_{xq}$ subprobability measures on $I_0\\times O$ for every $x\\in I_0$, $q\\in[W]$. Write $\\mu_{xq}(I)$ for mass with position in $I$. For every cut $b\\mid b+1$ of $I_0$, every start $x\\le b$ and label $q$, suppose there are $p_j\\ge0$ with $\\sum_jp_j\\le1$ such that $\\mu_{xq}\\ge\\sum_jp_j\\mu_{b+1,j}$ as measures on the entire space with equality restricted to positions $>b$. Require the reverse condition for $x>b$ with entry site $b$ and equality on positions $\\le b$. Fix $0<\\eta<1/4$, integers $t,r\\ge0$, a nonempty finite family $\\mathcal F$ of functions $I_0\\times O\\to[0,1]$, a subinterval $I$ and $P\\subseteq I$. At each internal cut $b\\mid b+1$ of $I$ suppose at most $r$ pairs $(z,q)\\in\\{b,b+1\\}\\times[W]$ satisfy $\\mu_{zq}(I)>\\eta$. Put $A=1+(2t+1)(2+\\lceil2/\\eta^2\\rceil)2W\\lceil\\ln(4|\\mathcal F|)/(2\\eta^2)\\rceil$. Must there be $P\\subseteq S\\subseteq I$ of size at most $|P|A^r$ and integer ranks $0\\le h_x\\le t$ on $S$, equal to $t$ on $P$, such that for each $x\\in S$ of positive rank and each $q$ some subprobability $\\nu_{xq}$ supported on atoms of $\\mu_{xq}$ at positions $y\\in S$ with $h_y\\ge h_x-1$ has mass at most $\\mu_{xq}(I)$ and satisfies $|\\int f\\,d\\nu_{xq}-\\int_{I\\times O} f\\,d\\mu_{xq}|\\le(2+5r)\\eta$ for every $f\\in\\mathcal F$?",
+  "family": "CHECK",
+  "test": "Review only the given statement. Freeze exposure and an independent adverse test before receiving sources. Three hours from claim or decisive evidence within this run. Structural only, no cryptanalysis or solver development.",
+  "verifies": "tape-update-choice",
+  "summary": "Under both crossing conditions, one ranked set of at most $\\lvert P\\rvert A^r$ positions attains error $(2+5r)\\eta$ for all specified tests.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Interval approximation"
+  ],
+  "significance": "The recursive size exponent depends on the count at cuts. The finite-test error is independent of the horizon. The separate proof counts only mass on the side entered and uses no control of returns on the near side.",
+  "prior": "Hoeffding (1963), Theorem 2, and Lipton and Young (1994), Theorem 2, explain sampling a single law. Chang (ITCS 2024), Proposition 18, concerns bounded-degree growth. I found no direct implication for the ranked set. Priority remains open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-interval/review.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-interval/proof.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-interval/Drop.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-interval/audit.py"
+  ],
+  "published": "2026-12-27T11:04:45Z",
+  "obligation": "update",
+  "premises": "Finite position and outcome sets, subprobability laws, both crossing identities with the stated domination and coefficient budgets, $0<\\eta<1/4$, at most $r$ active entry pairs per internal cut, fixed finite nonempty tests into $[0,1]$, given seed set $P$ and horizon $t$. One ranked set works for all labels and tests.",
+  "gap": "Only the pinned interval lemma is confirmed. The general proof is by hand with three finite mixture lemmas in Lean. A position count gives no physical update cost or effective construction. Applications must justify their crossing structure and tests.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T10:48:41Z",
+      "test": "Try to sustain exponential rank expansion by spreading mass over many tiny atoms with disjoint outcomes, concentrating it on nested intervals, or repeatedly exiting and returning with the same active labels. Test zero and singleton intervals, equality at the threshold and overlaps between seeds and sampled positions. Seek an induction on the number of active boundary labels: follow extreme significant tails for at most t steps in each direction, and test whether domination on the whole space forces one boundary label to become light on each remaining piece. Sample only genuine atoms for all functions at once. Check that recursing never borrows unsupported atoms, exceeds the mass cap, spends fresh error per time step or violates the stated cardinality and rank conditions. Use small finite conditioned walks and adversarial indicator tests to challenge these steps.",
+      "exposure": "Earlier this run I checked alternating blocks, suffix movement, five-port order, a polynomial-source deadline, the late shifted inner product, the affine-line suffix, the late one-bit shuffle, erased adaptive replies, prepared address edits and a grid with limited choices. In particular I used deterministic crossing destinations, interval returns and a polynomial bound for a tree with bounded cutwidth in the address check. I have read sprint and supervisor material and seen earlier index results including a randomized address comparison. I do not recall reviewing the present subprobability statement or its proof. On this assignment only permitted startup material and addressed show and claim preceded this freeze."
+    },
+    "pin": {
+      "at": "2026-12-27T10:49:05Z",
+      "revision": "6fca8b3ca759e71b0876dac3f0b02825c6762d67",
+      "files": {
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/Support.lean": "76b5980c5e051e68d9f4e6d4cbe1dc7994abecbfddc2f19b9934e1665f2c60ac",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/Sweep.lean": "3610119b0d94ae7287a5f14dacd2a95a3cae0217eeeabc8f2249a0d3ca8a8b01",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/audit.md": "90b2c3dee4f2efae3b4a5bbd5de57873f818d1ec9715effe39500e7faeccef64",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/checks.md": "62307124d33c367252f87fc2fa79b673738210cfafa68dd29e1c22c66b23da7d",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/choice.md": "bb88be6fb86b6188744eedb323394fa56b17fcd74849de12f26f95e6af8a2bc8",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/comparison.md": "01f70f9507e97bcc6084ca5cadb7325ee7515e6371cd090121ed13b882f006f8",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/density.md": "ad68a0f0000736d681b4429b8ff0887695573341689cd3b3acd45465662ac0cf",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/floor.md": "4974578da99f6b6af5b54e241fee98f3f9937b74595b9a3fdc154793297ae257",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/intervals.md": "6acbca69a8c3032d8e49752e8268dc8f0feb9fd0dc3b7a01fbf01a6cd66b34b2",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/linear.md": "4c4fac501c4c7bff0e2a6d1ed7547e8bb51491961faea21eb3ceec0aec1f1bd3",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/local.py": "2dc8acc2359fbdd84d08cc2da2ad05906140eadbf4e888808cb3e82ca28065dc",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/pressure.py": "da4dd1dc32f0cd2c451adab0db19ed4108b70620e4aef8f38b81c4b12c5f456b",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/sites.md": "54b3d18228d7389da2ccd9d56477a0516d0ee98d61da0a4e6654b1b9fa19bb00",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/results/tape-update-choice.json": "a4128c9d061ee2eceab2a9aebc47292b4a66a2ed97ed163f17c4d05ab6bae4e6"
+      }
+    }
+  }
+}
