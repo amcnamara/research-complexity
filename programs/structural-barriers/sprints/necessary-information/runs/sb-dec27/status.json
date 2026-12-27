@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T21:35:51Z",
   "review": "2026-12-27T23:35:51Z",
   "status": "accepting",
-  "as_of": "2026-12-27T12:44:30Z",
-  "catalog_revision": 21,
+  "as_of": "2026-12-27T12:45:29Z",
+  "catalog_revision": 25,
   "tickets": [
     {
       "id": "sb-chain",
@@ -184,9 +184,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T12:24:15Z",
-      "expires_at": "2026-12-27T13:43:10Z",
+      "expires_at": "2026-12-27T13:45:28Z",
       "description": "Can every exact factored chain be implemented using $O(a+b\\sqrt{w})$ bits at each boundary for fractional cover weight $w$?",
-      "checkpoint_at": "2026-12-27T12:43:10Z"
+      "checkpoint_at": "2026-12-27T12:45:28Z"
     },
     {
       "id": "sb-residues",
@@ -197,9 +197,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T12:24:31Z",
-      "expires_at": "2026-12-27T13:44:06Z",
+      "expires_at": "2026-12-27T13:45:25Z",
       "description": "For fixed supplier budget, can a common decoder require extra bits for arbitrarily large table alphabets?",
-      "checkpoint_at": "2026-12-27T12:44:06Z"
+      "checkpoint_at": "2026-12-27T12:45:25Z"
     },
     {
       "id": "sb-advice",
@@ -271,9 +271,58 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T12:43:24Z",
-      "expires_at": "2026-12-27T13:44:11Z",
+      "expires_at": "2026-12-27T13:44:48Z",
       "description": "What joint bounds hold for adaptive noisy reads and report bits for a finite family of late parity questions?",
-      "checkpoint_at": "2026-12-27T12:44:11Z"
+      "checkpoint_at": "2026-12-27T12:44:48Z"
+    },
+    {
+      "id": "sb-random-cover",
+      "question": "Use --obligation chain. For finite private chains on $P(x,z)Q(y,z)$ with a fractional rectangle cover of $P$ of weight $w\\ge 1$, suppose the separate messages of lengths $a\\ge0,b\\ge1$ each attain success at least $2/3$ for every fixed legal triple over public coins. Can a public-coin chain with success at least $2/3$ on each such triple always have both lengths $O(a+b+\\sqrt{wb})$? Treat the case of exact separate messages first and distinguish which assumption is essential. Same public maps, free local work, no feedback, fixed binary lengths and no side channels. The confirmed deterministic obstruction in sb-cover concerns exact comparison. Decide whether this changes the worst bound beyond that example. Protect to 16:45 UTC or resolution. Structural research only. No cryptanalysis or solver development. Use project math conventions.",
+      "family": "NECESSITY",
+      "test": "Test sampling weighted rectangles against the need for correctness only on a fixed triple. In the noisy case identify whether a representative chosen using one random transcript biases decoding on another. Compare the converse and amplification losses to sb-chain. Stop at a proof, witness, prevailing prior result or a quantified missing step.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T12:45:25Z",
+      "expires_at": "2026-12-27T13:45:25Z",
+      "description": "Does pointwise bounded error restore the square-root chain bound for fractional covers when the separate codes also use public coins?",
+      "checkpoint_at": null
+    },
+    {
+      "id": "sb-deadline",
+      "question": "Use --obligation redesign. Let $h=2^n$, $n\\ge2$, arbitrary binary table $V$ and a reader pair $(i_0,i_1)\\in[h]^2$ with repeats permitted. Silent supplier. Output at the reader is $V_{i_c}$ with $c$ parity of all entries. Public coins after input choice, private adaptive probes of individual entries, arbitrary rereads and local work. Public binary protocol tree with any number of turns. The reader may send at most $n$ bits and none after all distinct entries have been inspected. Charge all observable control. Determine the largest pointwise success compatible with bounded total observer bits on every path as $h$ grows. For any fixed success strictly above that threshold determine whether the exact $\\Theta(\\sqrt h)$ scale survives. This changes the deterministic majority test to arbitrary randomized interaction under a deadline, beyond the fixed hint in sb-accuracy. Protect to 16:45 UTC or resolution. Structural research only. No cryptanalysis or solver development. Use project math conventions.",
+      "family": "REDESIGN",
+      "test": "Compare serving one random address against shifting the unread location as a function of prior conversation. A converse must allow the observer to transmit before the deadline and must respect the worst-case budget. Stop at threshold and scaling, a separating protocol, prior resolution or precise unresolved range.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "What is the pointwise success threshold for cheap interactive access before the last table probe when parity chooses one of two addresses?"
+    },
+    {
+      "id": "sb-partitions",
+      "question": "Use --obligation reuse. In the exact deterministic graph problem from sb-separators at fc85fc04dd5717f04f7c34986c4560a976406f1c, $h$ private supplier bits encode an arbitrary word in $[h]^h$. One common binary table, ordered equal or adjacent rows, late reader choice. For arbitrary graph sequences does $Q=h/2+o(h)$ imply that after deleting a fixed $o(h)$ rows one can randomly partition the remaining rows into blocks of maximum size $o(h)$ on every draw with the maximum separation probability over remaining edges $o(1)$? This would replace the failed treewidth necessity by an exact structural criterion. Preserve one decoder at the charged cost. Protect to 16:45 UTC or resolution. Structural research only. No cryptanalysis or solver development. Use project math conventions.",
+      "family": "REUSE",
+      "test": "Test whether a near-maximal first-message cell and its row sets can yield the partition, or whether one needs a distribution on cells satisfying a cardinality or entropy constraint. Distinguish uniform per-edge control from an average fraction. Stop at equivalence, a counterexample, prior resolution or an explicit gap.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Does near-minimal cost for two late requests force a distribution of small row blocks that rarely separates each edge?"
+    },
+    {
+      "id": "sb-groups",
+      "question": "Use --obligation prediction. Keep the exact sb-basis contract at e8f125d1d0c22786460b53284892b51e3cc63e44. On disjoint groups of a fixed size $g$, questions are the individual coordinates after one fixed invertible binary linear transformation within each group. Physical bit reads have independent correctness $3/4$. Pointwise error at most $1/3$, late question, no extra retained control, worst path reads, report rate $1-H_2(1/3)+\\eta$ in bits, first take the number of groups to infinity then let $\\eta\\downarrow0$. Characterize when the leading coefficient per physical bit of $\\log_3(1/\\eta)$ is strictly below two. Decide whether the pair saving predicts a general criterion or fails once coordinates overlap. Freeze competing predictions and a fresh falsifying group before testing it. Protect to 16:45 UTC or resolution. Structural research only. No cryptanalysis or solver development. Use project math conventions.",
+      "family": "SYNTH",
+      "test": "Test whether information about other coordinates sufficient to choose what to skip can actually be acquired before reading the affected bit. Require a joint code under the original per-question contract. Stop at a criterion, a separating bounded group, matching prior result or first missing implication.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Which fixed invertible changes of the requested bits reduce the leading number of noisy physical reads near the minimum report rate?"
     }
   ]
 }
