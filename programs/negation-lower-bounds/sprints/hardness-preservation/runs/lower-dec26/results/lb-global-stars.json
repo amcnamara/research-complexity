@@ -1,0 +1,39 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-global-stars",
+  "question": "For global use the pair (39) in lb-global-adjacent/result.md at 93172083582ec39e036140112832a2e16ed3f341, for fixed $h\\ge1$. One test receives one real score per vertex, each an arbitrary increasing function of the set of that vertex's neighbours, then applies any coordinatewise increasing Boolean decision to these scores. Allow different scores by test and vertex. Charge one per test, granting scores and the decision for free in this relaxation. At each scale can an OR of polynomially many terms, each an AND of polynomially many such tests, accept every labeling of $A_z$ and reject every labeling of $B_z$? Nonuniform, arbitrary sharing, no symmetry requirement. A negative answer excludes an entire type of separation. A positive answer needs separate positive gate accounting to imply a polynomial circuit. Keep the exact graph promises and the two prices distinct.",
+  "family": "GLOBAL",
+  "test": "My single-conjunction barrier switches two triples of a random $B_z$ to three edges by pairing two leaves, each ranking its new mate below its old centre, and shortens $z-1$ other triples. A constant fraction of random four-label choices work for any fixed score system by the two endpoint ranks, giving exponentially small rejection when one test accepts all of $A_z$. With a top OR the common accepting family can have just inverse polynomial density. Can one still find a common upper labeling for which each test dominates some lower labeling from that same family? The lower labeling may depend on the test. Compare with the case of fixed required edges. Check prior work and give the first obstruction if the full question stays open. Keep work strictly on structural circuit price and barriers.",
+  "verifies": null,
+  "summary": "On the path pair (39) polynomially many one-score tests need $n^{\\Omega_h(1)}$ terms. Covering the lower orbit by whole level sets of additive component statistics, each accepted by one term, needs $n^{\\Omega_h(\\log n)}$ level sets.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-global-adjacent"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "orbit separation",
+    "set cover",
+    "anti-concentration"
+  ],
+  "significance": "Quantifies the loss at the outer OR, proves a common upper witness for additive fibres even with unbounded alphabets, and rules out inferring a whole large fibre from a general term.",
+  "prior": "The supervisor supplied the four-label comparison and the one-conjunction obstruction. Ferber, Jain and Zhao, Theorem 1.10, supplies the rank estimate in (8). The arbitrary-group proof uses a separate counting argument for short sums. Greedy covering is classical. Priority and independent review remain open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-stars/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-stars/shadow.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-stars/Shadow.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-stars/shadow.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-stars/signatures.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-stars/Signatures.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-stars/signatures.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-stars/sums.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-stars/Sums.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-global-stars/sums.py"
+  ],
+  "published": "2026-12-27T00:29:59Z",
+  "obligation": "global",
+  "premises": "Use the exact labelled path pair (39), fixed $h\\ge1$, $M=2^{hz}$ and $n=6M+3z+3$. Each test has one increasing real score on each vertex neighbourhood and an arbitrary increasing Boolean decision, both free. Count distinct tests once and bound the number of OR terms separately. Within a term one common upper labelling may dominate different lower witnesses from the same accepting family. No invariance, depth or uniformity assumption.",
+  "gap": "The density bound only forces a fixed power of $n$ in the term count. The stronger bound needs whole fibres accepted by a term. Two extra tests can split every term so neither part contains any large whole fibre. Equations (17)–(18) leave the extremum for arbitrary inverse-polynomial-density lower families open. General positive decision gate costs and the sprint NOT budgets remain open."
+}
