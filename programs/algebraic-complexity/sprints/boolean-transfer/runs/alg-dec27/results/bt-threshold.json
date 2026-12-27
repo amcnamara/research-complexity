@@ -1,0 +1,33 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-threshold",
+  "question": "Rotate to the direct Boolean shift question. Test a comparison for SHIFT beyond linear label lists. For any nonconstant Boolean $f$ on $N$ bits computed by a shared DAG of unrestricted real linear threshold gates with $W$ input wires counted with multiplicity, is the minimum ordinary shifted nonnegative rank $O(N+W)$? Compare Hrubeš Theorems 2.3 and 2.5, classification of individual thresholds and the closest known threshold simulation. Price the size, actual positive shift, weight precision and depth loss separately. I predict a local inequality between weighted input disagreements and a small positive multiple of the output disagreement. Split by both output bits and use the threshold margin or pay input differences. Sum across the DAG with backward weights. Test also whether the wire price is necessary for this transfer or gate count is available by a known result. Return the precise effect on SHIFT's proposed sparse sign and inner product controls to me. No separate review of bt-gram. Protected through 07:24:47 UTC unless resolved earlier. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Preserve the existing run and clock.",
+  "family": "SYNTH",
+  "test": "Check ties, signed weights, repeated parents, huge fan-in and exponentially small margins. Distinguish an exact implication from a lower bound for any particular predicate. Scan prior comparisons for duplication.",
+  "verifies": null,
+  "summary": "A real threshold DAG on $N$ bits with $G$ gates gives exact shifted Hamming width at most $4(N+G)-2$ for all sufficiently small positive shifts.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-gram"
+  ],
+  "subjects": [
+    "nonnegative rank",
+    "threshold circuits",
+    "linear separation complexity"
+  ],
+  "significance": "Charging all uses of each parent together removes fan-in from the width. Decoding an exact product on representatives improves the correction price at the previous shift, with a second tradeoff at a smaller shift.",
+  "prior": "Hrubeš Theorems 2.3 and 2.5 cover Boolean circuits and separators. Single thresholds already have one-inequality separators. Atserias, Dawar and Ochremiak Lemma 1 gives a polynomial symmetric lift for cardinality thresholds. Goldmann and Karpinski Corollary 12 gives polynomial majority simulation. Earlier local vote and SHIFT fiber comparisons are credited in the evidence. Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-threshold/comparison.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-threshold/gates.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-threshold/Threshold.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-threshold/gates.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-threshold/decoder.md"
+  ],
+  "published": "2026-12-27T07:17:56Z",
+  "obligation": "shift",
+  "premises": "Full Boolean yes/no cut, ordinary Hamming distance, exact nonnegative real factors. Use one shared trace of a finite real threshold DAG, with both tie conventions. A backward path budget $T$ supplies all shifts through $1/T$. For correction, use an exact product at shift $\\eta$ and an answer-preserving tuple of binary-linear letters.",
+  "gap": "The construction need not reach any prescribed large shift. An explicit superlinear lower bound against arbitrary redesign at every positive shift is missing. Gate, separator and decoder conclusions await separate review."
+}
