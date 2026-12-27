@@ -107,9 +107,38 @@ def controls():
     assert comb(6, 3) == 20 and valuation(comb(6, 3)) == 2
 
 
+def residues():
+    # Tollisen-Lengyel, section 3 (4), with period 2*k. The source's
+    # quotient is floor(n/(2*k)), whereas here q is floor(n/k).
+    comparisons = systems = cases = 0
+    for k in (2, 4, 8, 16, 32, 64, 128):
+        for n in range(2*k, 6*k):
+            q, a = divmod(n, k)
+            period = 2*k
+            left = [0] * period
+            for j in range(n+1):
+                left[j % period] += comb(n, j)
+            right = [0] * period
+            for mask in range(k):
+                if mask & a == mask:
+                    for high in (0, k):
+                        right[(mask + high + (k//2)*(q % 2)) % period] += 1 << (q-1)
+            assert [c % (1 << q) for c in left] == right
+            required = k + a
+            for pattern in range(2*k):
+                if pattern & required == pattern:
+                    weight = sum(left[j] for j in range(period) if j & required == pattern)
+                    assert valuation(weight) == q-1
+                    systems += 1
+            comparisons += period
+            cases += 1
+    print("lengths, congruence coefficients, prescribed patterns", cases, comparisons, systems)
+
+
 if __name__ == "__main__":
     random = Random(12272026)
     controls()
     dense(random)
     partial_symmetry(random)
     partitions()
+    residues()

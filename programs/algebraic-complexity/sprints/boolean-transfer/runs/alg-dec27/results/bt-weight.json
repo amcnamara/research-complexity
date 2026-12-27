@@ -1,0 +1,38 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-weight",
+  "question": "Bounded comparison for compare, protected to 10:55 UTC unless resolved. On the full Boolean cube count binary ANDs with affine operations and sharing free. For elementary symmetric $e_k$ on $n\\ge 2k$ bits and $k=2^s\\ge2$, does $\\min_{\\deg E<k} M(e_k+E)\\ge\\lfloor n/2\\rfloor+k-2$ hold under arbitrary redesign, with equality through $n=2k+3$? Reconcile prior scalar bounds, simultaneous weight bits and unrestricted lower layers. Return a precise match or first failed hypothesis, independently of the selector review. Preserve scope and credit. Structural only, no solver development or cryptanalysis.",
+  "family": "SYNTH",
+  "test": "Receiving owner is the supervisor. Record my prior before comparing. I predict yes via reports/carry.md at be9ee18aa4f39716d877c0aeb74b979185213370. The top layer should pull back as Pfaffians of the alternating form of $e_2$. Each affine cut killing an AND loses at most two ranks until a $2k$-dimensional nonsingular restriction remains. Check naturality in characteristic two and whether a cheaper lower-layer choice defeats the count. I found agreement on all hyperplane bases for $k=4$ at $n=10,11$ using the first nonzero pivot. Compare with the carry upper bound $\\sum_{j=1}^s\\lfloor n/2^j\\rfloor$ and the first gap. Return through supervisor only. This comparison gives no independent verdict on CONTEXT.",
+  "verifies": null,
+  "summary": "For $k=2^s\\ge2$ and $n\\ge2k$, every $e_k+E$ with $\\deg E<k$ needs $\\lfloor n/2\\rfloor+k-2$ ANDs or more. Equality in the minimum holds through $2k+3$.",
+  "outcome": "candidate",
+  "links": [
+    "uses=alg-dec27/bt-selector"
+  ],
+  "subjects": [
+    "multiplicative complexity",
+    "symmetric Boolean functions"
+  ],
+  "significance": "The circuit comparison distinguishes one weight bit under redesign from the simultaneous low outputs. It closes all lengths for degree four and the first four residues for every power of two.",
+  "prior": "Tsang, Xie and Zhang arXiv:1508.02158v1, proof of Claim 9, Lemma 16 and Claim 17, with Chistopolskaya and Podolskii Lemma 5 and Theorem 6 imply the scalar bound by charging cuts. Rosenbaum ePrint 2026/3158 Corollary 1.3 gives the unchanged vector. The selected count also follows from Tollisen and Lengyel (4) and Katz 1.0. Priority for the combinations remains open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-weight/comparison.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-weight/prior.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-weight/weight.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-weight/counts.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-weight/outputs.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-weight/Pullback.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-weight/Fibre.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-weight/check.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-weight/counts.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-weight/outputs.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-weight/prior.py"
+  ],
+  "published": "2026-12-27T10:02:56Z",
+  "obligation": "compare",
+  "premises": "Full Boolean cube with binary ANDs and free affine gates, constants and reuse. For $k=2^s\\ge2$ and $n=qk+a$ with $q\\ge1$ and $0\\le a<k$, every scalar $e_k+E$ with $\\deg E<k$ requires at least $q(k-1)+\\lfloor a/2\\rfloor$ gates. Asking for the places in $a$ as well, each with arbitrary lower terms, forces $n-q-\\mathrm{wt}(a)$, attained with all changes zero.",
+  "gap": "At $n=2k+4$ the scalar price is nine for $k=4$. For $k\\ge8$ the scalar interval is $[2k,2k+1]$. A circuit need not expose the lower outputs used in the simultaneous bound. The formal checks cover determinant and counting arithmetic. No selector verdict."
+}
