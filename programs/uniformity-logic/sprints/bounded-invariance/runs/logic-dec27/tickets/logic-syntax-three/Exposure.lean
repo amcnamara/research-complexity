@@ -38,6 +38,49 @@ theorem stake_mono {x y n a b : Nat} (h : y ≤ x)
   rw [← Nat.mul_assoc]
   exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left h _))
 
+def rowValue (m h b n a s : Nat) :=
+  m ^ (a-s) * h ^ s * b ^ (n-a)
+def colValue (p b n v : Nat) := stake p b n v
+
+-- a attempts, s different reserved columns, v columns with row hits.
+-- Any matching has size at most a+s. A matching of size at least 4t
+-- forces one large score on a word pair avoiding simultaneous hits.
+theorem score_bound {m h b p n a s v t : Nat}
+    (byPay : b ≤ p) (byMiss : b ≤ m) (paired : h*p = m*b)
+    (sa : s ≤ a) (an : a ≤ n) (sv : s ≤ v) (vn : v ≤ n)
+    (cover : 4*t ≤ a+s) :
+    stake m b n t ≤ rowValue m h b n a s ∨
+    stake m b n t ≤ colValue p b n v := by
+  have product : stake m b (n+n) a =
+      rowValue m h b n a s * colValue p b n s := by
+    unfold stake rowValue colValue
+    unfold stake
+    rw [show n+n-a = (n-a)+(n-s)+s by omega,
+        show m ^ a = m ^ (a-s) * m ^ s by
+          rw [← Nat.pow_add, Nat.sub_add_cancel sa],
+        Nat.pow_add, Nat.pow_add]
+    have pair := congrArg (fun x : Nat => x ^ s) paired
+    simp only [Nat.mul_pow] at pair
+    calc
+      _ = m ^ (a-s) * (m ^ s * b ^ s) *
+          b ^ (n-a) * b ^ (n-s) := by ac_rfl
+      _ = _ := by rw [← pair]; ac_rfl
+  have lower : stake m b n t * stake m b n t ≤
+      rowValue m h b n a s * colValue p b n v := by
+    calc
+      _ = stake m b (n+n) (t+t) := by
+        unfold stake
+        rw [show n+n-(t+t) = (n-t)+(n-t) by omega, Nat.pow_add, Nat.pow_add]
+        ac_rfl
+      _ ≤ stake m b (n+n) a := stake_mono byMiss (by omega) (by omega)
+      _ ≤ _ := by
+        rw [product]
+        exact Nat.mul_le_mul_left _ (stake_mono byPay sv vn)
+  by_cases h : stake m b n t ≤ rowValue m h b n a s
+  · exact Or.inl h
+  · exact Or.inr (Nat.le_of_mul_le_mul_left
+      (Nat.le_trans lower (Nat.mul_le_mul_right _ (Nat.le_of_not_ge h))) (by omega))
+
 def rowScore (w n a s : Nat) :=
   miss w ^ (a-s) * hit w ^ s * base w ^ (n-a)
 def colScore (w n v : Nat) := stake (pay w) (base w) n v
@@ -55,35 +98,44 @@ theorem large_score {w n a s v t : Nat}
     unfold base miss
     simp only [Nat.mul_add, Nat.add_mul, Nat.one_mul, Nat.mul_one, Nat.mul_two]
     omega
-  have product : stake (miss w) (base w) (n+n) a =
-      rowScore w n a s * colScore w n s := by
-    unfold stake rowScore colScore
-    unfold stake
-    rw [show n+n-a = (n-a)+(n-s)+s by omega,
-        show miss w ^ a = miss w ^ (a-s) * miss w ^ s by
-          rw [← Nat.pow_add, Nat.sub_add_cancel sa],
-        Nat.pow_add, Nat.pow_add]
-    have pair := congrArg (fun x : Nat => x ^ s) (local_sums w).2.2
-    simp only [Nat.mul_pow] at pair
-    calc
-      _ = miss w ^ (a-s) * (miss w ^ s * base w ^ s) *
-          base w ^ (n-a) * base w ^ (n-s) := by ac_rfl
-      _ = _ := by rw [← pair]; ac_rfl
-  have lower : stake (miss w) (base w) n t * stake (miss w) (base w) n t ≤
-      rowScore w n a s * colScore w n v := by
-    calc
-      _ = stake (miss w) (base w) (n+n) (t+t) := by
-        unfold stake
-        rw [show n+n-(t+t) = (n-t)+(n-t) by omega, Nat.pow_add, Nat.pow_add]
-        ac_rfl
-      _ ≤ stake (miss w) (base w) (n+n) a := stake_mono byMiss (by omega) (by omega)
-      _ ≤ _ := by
-        rw [product]
-        exact Nat.mul_le_mul_left _ (stake_mono byPay sv vn)
-  by_cases h : stake (miss w) (base w) n t ≤ rowScore w n a s
-  · exact Or.inl h
-  · exact Or.inr (Nat.le_of_mul_le_mul_left
-      (Nat.le_trans lower (Nat.mul_le_mul_right _ (Nat.le_of_not_ge h))) (by omega))
+  exact score_bound byPay byMiss (local_sums w).2.2 sa an sv vn cover
+
+-- Integer weights for unequal degrees. At least r of k row letters
+-- succeed and at least k-c of k column letters are forbidden.
+def den (k r c : Nat) := r*c + (k-r)*k
+
+theorem dense_factors {k r c g l : Nat}
+    (rg : r ≤ g) (gk : g ≤ k) (lc : l ≤ c) (ck : c ≤ k) :
+    let L := den k r c
+    let M := k*k*c
+    let H := k*c*c
+    let B := L*c
+    let P := k*L
+    L + r*(k-c) = k*k ∧ B ≤ P ∧ B ≤ M ∧ H*P = M*B ∧
+    g*H + (k-g)*M ≤ k*B ∧ l*P ≤ k*B := by
+  have eq : den k r c + r*(k-c) = k*k := by
+    unfold den
+    rw [Nat.add_right_comm, ← Nat.mul_add, Nat.add_sub_of_le ck,
+        ← Nat.add_mul, Nat.add_sub_of_le (Nat.le_trans rg gk)]
+  have cmp : g*c + (k-g)*k ≤ den k r c := by
+    have idem : den k g c + g*(k-c) = k*k := by
+      unfold den
+      rw [Nat.add_right_comm, ← Nat.mul_add, Nat.add_sub_of_le ck,
+          ← Nat.add_mul, Nat.add_sub_of_le gk]
+    have := Nat.mul_le_mul_right (k-c) rg
+    change den k g c ≤ den k r c
+    omega
+  dsimp only
+  refine ⟨eq, ?_, Nat.mul_le_mul_right c (by omega), ?_, ?_, ?_⟩
+  · rw [Nat.mul_comm k]
+    exact Nat.mul_le_mul_left _ ck
+  · ac_rfl
+  · calc
+      _ = k*((g*c + (k-g)*k)*c) := by
+        rw [Nat.add_mul, Nat.mul_add]
+        congr 1 <;> ac_rfl
+      _ ≤ _ := Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ cmp)
+  · exact Nat.le_trans (Nat.mul_le_mul_right _ lc) (Nat.le_of_eq (by ac_rfl))
 
 variable {α : Type}
 
@@ -115,6 +167,8 @@ theorem tail_bound (children : α → List (Nat × α)) (limit : Nat)
     exact Nat.le_trans (sumBound (children x))
       (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (budget x)))
 
+#print axioms dense_factors
+#print axioms score_bound
 #print axioms local_sums
 #print axioms large_score
 #print axioms tail_bound

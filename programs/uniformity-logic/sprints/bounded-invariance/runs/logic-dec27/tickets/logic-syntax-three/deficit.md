@@ -1,5 +1,8 @@
 # A smaller logarithmic correction for unrestricted placements
 
+> This is an intermediate result. See [unit.md](unit.md) for the
+> subsequent argument at the full unit bound.
+
 **Candidate under `syntax`.** In the [specified three-head model](windows.md),
 let $`q\ge1`$ count the states and put $`S=8q`$, $`\delta=1/(32S)`$. If the
 span is unbounded, then for every sufficiently large $m$,

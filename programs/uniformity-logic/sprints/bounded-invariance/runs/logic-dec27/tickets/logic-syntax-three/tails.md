@@ -1,5 +1,8 @@
 # An exponential tail is necessary in the independent graph
 
+> The later [unit theorem](unit.md) treats the remaining exponential
+> case by using the rate in both directions.
+
 **Candidate under `syntax`.** Suppose a [three-head machine](windows.md)
 has unbounded span and satisfies the all-input unit cap, with any fixed
 allowance. Take the simple live path of [placements.md](placements.md)
@@ -55,8 +58,9 @@ with a marked matching of size $r$ at most
 2B^2(1-p^2/4)^{\lfloor r/(4B^2)\rfloor}. \qquad (1)
 ```
 
-The integer Lean check in [matching.md](matching.md) concerns the
-single-pair version. This variation is a hand proof.
+The original integer check in [matching.md](matching.md) concerns the
+single-pair version. See [critical.md](critical.md) for a later
+strengthening and its formal checks.
 
 ## Work by the smaller adjacent gap
 

@@ -1,5 +1,8 @@
 # When the additive allowance can be removed
 
+> The later [unit theorem](unit.md) handles all fixed allowances
+> directly. This earlier argument compares constant delays.
+
 **Conditional normalization under `syntax`.** Write
 $`L(m)=\lceil\log_2(m+2)\rceil`$. For a fixed machine obeying the cap
 with allowance $b$, put

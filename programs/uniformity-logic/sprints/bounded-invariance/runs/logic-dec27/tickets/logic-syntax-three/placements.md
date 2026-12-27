@@ -1,5 +1,8 @@
 # When each span admits only a bounded number of placements
 
+> The [unit theorem](unit.md) uses the single-placement estimate
+> proved here, then handles unbounded placement multiplicity.
+
 **Candidate under `syntax`.** In the [three-head model](windows.md), a
 placement is the triple of named positions minus their common minimum.
 Order, ties and the exact middle offset are part of it. Suppose some

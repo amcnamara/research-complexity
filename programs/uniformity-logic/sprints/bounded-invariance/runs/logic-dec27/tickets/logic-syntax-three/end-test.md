@@ -1,5 +1,8 @@
 # A conditional reduction for promised global emptiness
 
+> The [unit theorem](unit.md) rules out the interval hypothesis below
+> if the candidate proof is correct. This earlier transfer is conditional.
+
 **Candidate under `syntax`.** The [bounded inspection algorithm](windows.md)
 is unconditional in the stated promise model. Here is a separate
 implication for **global** emptiness. It is conditional on where a

@@ -199,7 +199,36 @@ most $`2(1-\alpha\beta)^t`$. Finally one residue pair and one class
 contain at least $`r/(B^2(B+1))`$ edges of the given matching. Sum the
 bounds over the choices to obtain (B).
 
-Both estimates here are mathematical proofs. [Exposure.lean](Exposure.lean)
-verifies the paired score comparison and tree tail count for the
-earlier single-pair version. The density classes and the general
-weights here are separate.
+## Formal checks and their scope
+
+[Prefixes.lean](Prefixes.lean) proves a dyadic version of the rectangle
+bound used in (A). With $`A=2^n`$ strings on each side, `f` and `G`
+are indicators of $E$ and a set of pairs each admitting a certifying
+prefix rectangle. The scaled average `avg` counts completions, doubling
+once per exposed bit. The argument of `box` is $A$ times the indicator,
+so a rectangle threshold $t$ represents conditional probability $`t/A^3`$.
+If $`2^m\Pr(E)\ge1`$, `PrefixMax.two_prefixes` proves
+
+```math
+(t/A^3)\Pr(G)\le (1+2m)\Pr(E).
+```
+
+It counts over both finite strings and permits a different certifying
+rectangle at every pair. Equal horizons suffice by padding with unused
+bits. Taking $`m=\lceil\log_2(1/\Pr(E))\rceil`$ gives the same logarithmic
+loss up to constants. The sharper integral formula above, its application
+to path events and the rate argument are by hand.
+
+[Exposure.lean](Exposure.lean) verifies the two score estimates in (B)
+given the letter counts and the cover inequalities. Use an alphabet
+of $k$ letters, allowing a dummy doubling to make $`\beta k`$ an integer.
+Take $`r_0=\lceil\alpha k\rceil`$ and $`c=k-\beta k`$. Then
+$`L=k^2-r_0(k-c)`$ and the baseline integer weight per step is $Lc$.
+The row miss, reservation and nonzero column factors in these units
+are $`k^2 c,k c^2,k L`$, using $`r_0/k`$ in place of $`\alpha`$.
+`PrefixPairs.dense_factors` bounds the local sums and checks the
+pairing identity. `score_bound` gives the large score implication,
+and `tail_bound` counts paths above a threshold given the local sums.
+Pad a shorter scan by inert slots. The choices of classes, scans,
+cover argument and application to machine paths are by hand. Neither
+file formalizes the entire synchronization theorem.

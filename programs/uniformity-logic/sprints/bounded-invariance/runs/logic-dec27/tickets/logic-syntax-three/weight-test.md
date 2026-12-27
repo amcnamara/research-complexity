@@ -1,5 +1,8 @@
 # A finite sufficient condition allowing arbitrary changes of placement
 
+> This is an intermediate result. See [unit.md](unit.md) for the
+> subsequent argument at the full unit bound.
+
 **Candidate under `syntax`.** Work in the [three-head model](windows.md).
 Here is a separate sufficient condition for the **unit** implication.
 It tests the control on independent streams. It allows any number of

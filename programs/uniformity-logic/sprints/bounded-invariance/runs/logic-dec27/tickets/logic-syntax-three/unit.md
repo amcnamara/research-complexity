@@ -283,6 +283,29 @@ below this fixed scale contribute $o(T)$ by the single-placement
 estimate. This contradicts the median advance lower bound. The theorem
 follows.
 
+## Even an infinite subsequence suffices
+
+In fact if $G$ is unbounded then
+$`G(m)-\log_2(m+2)\to+\infty`$. Suppose instead there are arbitrarily
+large $m$ with $`G(m)\le\lceil\log_2(m+2)\rceil+b`$ for one fixed $b$.
+For each use $`d=\lfloor\log_2(m+2)\rfloor-2`$, $`T=2^d`$ and
+$`D=d+b+3`$. Every bit prefix used in the ceiling argument extends
+to this particular length $m$. A bounded head along the infinite
+simple path would give a linear lower bound at these same lengths
+by extending its first hits, so the path still reaches bits.
+
+For clarity the small-gap count also works along this subsequence.
+If a single placement at some $`g\in[d-H,D]`$ accounted for a fixed
+positive fraction of the first $T$ cuts along a subsequence, apply
+the proof in [placements.md](placements.md) to those cuts with gain
+$`K=H+b+4`$. The intergroup gaps still diverge after extracting constant
+or divergent adjacent gaps. The test there uses only a fixed number
+of extra steps. A successful alternative would reach at least $`g+K\gt D`$
+on a bit prefix extendible to length $m$. The same forbidden column
+count excludes that fraction, and the lower levels sum as before.
+The rest of the proof uses just the ceiling on each selected prefix,
+giving the contradiction.
+
 ## Consequences for inspection
 
 Under the all-input promise, enumerate constant spans and test for a
@@ -300,3 +323,12 @@ per fixed description using the absolute-position graph in
 The replacement arguments above require a promise on **all** inputs,
 including rejected words. They make no assertion that the global
 procedure works for a cap imposed only on selected witnesses.
+
+For a **supplied** $b$ one can even decide the all-input cap property.
+In parallel enumerate finite violations by increasing word length and
+search for an absolute synchronization bound as above. On each fixed
+word the finitely many configurations make halts and loops decidable.
+If a constant is certified first, only the finite initial lengths
+where the cap is smaller than that constant still need checking. The
+theorem guarantees that at least one search ends. This does not test
+the existential choice of $b$ on arbitrary descriptions.
