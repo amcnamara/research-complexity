@@ -1,0 +1,44 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-review-six",
+  "question": "Let simple three-edge-connected graphs with $n$ vertices and $m$ edges grow with fixed maximum degree bound $\\Delta$ and $|\\partial U|\\ge h|U|$ for $|U|\\le n/2$, where $0\\lt h\\le\\Delta$ is fixed. Charge one vertex one and all others zero. Use $N$ data bits and one private $r$-bit word per edge, $K=N+mr$. In the binary case take $N$ the least power of two at least $2m^2$, $r=\\log_2 N$, and index an address directly by each word. In the redundant case take $N=\\Theta(m^2)$ a power of two at least $2m^2$, $r=8\\log_2 N$ and decode each address with $r/8$ fixed binary linear forms whose every nonzero linear combination has Hamming weight greater than $r/8$. Include one DNF term fixing each pair of distinct edges' words for every pair of specific words with equal addresses, counting unordered edge pairs once. Include one term for every vertex, choice of incident words with distinct addresses and incident data pattern of parity different from its charge, fixing those words and data bits. Write $C(a)$ for the number of terms satisfied by word $a$. For every $2^{-hn/12}\\le\\epsilon\\le1$, consider computing the exact formal polynomial $\\sum_{a\\in\\{0,1\\}^K}(C(a)-\\epsilon)\\prod_{i=1}^K x_{i,a_i}$ on two independent variables per bit by a nonnegative real arithmetic DAG with weighted sums and products, arbitrary fan-in and sharing, nonnegative constants, either root and unlimited depth. For all sufficiently large members, must the number of operation gates $g$ satisfy $\\log_2 g=\\Omega(m)$ for redundant addresses and $\\log_2 g\\ge m\\exp(-120\\sqrt{\\ln m})$ for binary addresses? Do the same bounds hold counting wires?",
+  "family": "CHECK",
+  "test": "Independent review of the specified claim only.",
+  "verifies": "bt-dense",
+  "summary": "For $2^{-hn/12}\\le\\epsilon\\le1$ and arbitrary depth, the addressed parity certificate requires $\\log_2 s=\\Omega(m)$ for redundant words and $\\log_2 s\\ge m\\exp(-120\\sqrt{\\ln m})$ for binary words, counting gates or wires.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Nonnegative arithmetic circuits"
+  ],
+  "significance": "The prescribed shift forces large exact certificates even when gates can be shared at arbitrary depth. The finite comparison tolerates dependence among retained hits.",
+  "prior": "Lee, Theorem 1.1 proof (Zenodo 24668142), supplies the cut comparison. Martens and Medabalimi, Theorem 38, addresses balanced products. Part, arXiv 2611.01055v1, sections 2.1–2.2, fixes the certificate convention. No priority verdict.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-six/review.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-six/controls.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-six/Retained.lean"
+  ],
+  "published": "2026-12-27T07:09:31Z",
+  "obligation": "amc",
+  "premises": "For sufficiently large simple three-edge-connected graphs of fixed degree bound $\\Delta$ and edge expansion $h>0$, one charged vertex, the stated binary or redundant shared pool and $2^{-hn/12}\\le\\epsilon\\le1$. Exact formal coefficients $C(a)-\\epsilon$ on paired variables. Nonnegative real weighted sums and products, free constants, any depth, sharing, fan-in and either root. Count operations or wires. A single law of injective slices tests all summands.",
+  "gap": "Below $2^{-hn/12}$ the stated conclusion has not been checked. The free choice of any positive shift in AMC and a transfer to general Boolean circuits remain separate issues.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T06:48:47Z",
+      "test": "I will try to defeat a single planted restriction across the varying cuts of a shared DAG. First extract data-balanced products from live gates and try repeated uses, unary roots and free unbounded fan-in against a charge to gates alone. For each data cut split the word adversarially, including data halves defined by one shared binary address coordinate. Test whether enough independent opposite-side switches survive simultaneously after enforcing distinct addresses, or conditioning loses the exponent. Then test whether one signed witness still gives the required margin for exponentially small shifts on all those cuts. Track natural versus binary logs, constants in both losses and the wire conversion.",
+      "exposure": "I have checked the opening overlap bound, the depth-four and depth-five shifted Tseitin results, the binary grid slack result and the simultaneous label approximation earlier in this run. I know the sprint and program background, the Lee base argument, planted address restrictions, collision and thinning arguments, product cuts and leaf charges from those checks. I have the new statement only for this assignment and have not inspected a new proof or verdict for it."
+    },
+    "pin": {
+      "at": "2026-12-27T06:49:21Z",
+      "revision": "a9d72b53e57aee7d5900ce9d4f34eee2c1955c91",
+      "files": {
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-dense/charge.md": "44b0f802408d831c19c885b294eed82387e9580c557e3856266d14e2a22a36b7",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-dense/dag.md": "aba745e2a1d4ac4a7477f99840f81fb3ca892c4f3793a8d3c1b5f548989a4d05",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-dense/dag.py": "2a06e5de831c7c67c8f87df0101d10ef3665db47a37705dfb402519864ec5f9b",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-dense/proof.md": "bf56be59b30e0df1a81d128a1e1832b4f3e6c64a4a2d9e84c2554d71d6a77531"
+      }
+    }
+  }
+}
