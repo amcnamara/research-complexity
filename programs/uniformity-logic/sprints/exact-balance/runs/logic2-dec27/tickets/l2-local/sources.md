@@ -18,6 +18,14 @@ If the inner cap binds there are still at least $t$ left. Counts of types contai
 
 The naive substitution of $t$ for $`t+V_r`$ in this arithmetic fails already at $`d=1,c=t+1`$. A two-name example is the test that two different unmarked isolates exist, with isolation expressed by negating a neighbour quantifier using the other name. From a marked isolate, two versus three total isolates give different results, even with many disjoint edges. Before marking both isolate counts cap to two. This illustrates the subtraction error, without claiming that every choice of normal form needs the full additional volume. The isolate example already appears in the earlier degree work below.
 
+## Moving the mark on one graph
+
+Run `python3 -B saturation.py` in this directory with the [same pinned prerequisite](verification.md). The [control](saturation.py) compares full marked radius-one histograms capped at two against updates from the unmarked totals capped at six and the induced radius-two ball at each new mark. It traverses the vertices in both directions. The live test components are $`K_{3,3}`$, the cube and their disjoint union, each accompanied by a three-vertex path and three isolates. All 92 marked tables agreed.
+
+Here is an actual saturation failure. Each vertex in the cubic part has an unmarked induced radius-one star before the move. Marking one of them changes four such types. In $`K_{3,3}`$ exactly two unmarked stars remain. Clipping six to five before subtracting four gives just one. All 56 moves inside the cubic parts failed with that smaller cap. This proves tightness for the indicated update of the whole capped histogram. A particular sentence may ignore this coordinate.
+
+For the two-name test above, take eight disjoint edges with two, three or four isolates. Move the mark to each possible vertex. With two isolates, every endpoint succeeds and both isolates fail. With three or four isolates every mark succeeds. Direct evaluation, full updates and the smaller isolate cap of three give the same totals of 16, 19 and 20 respectively.
+
 ## What was available
 
 * [Kuske and Schweikardt, v1, Theorem 3.2 and Corollary 5.3](https://arxiv.org/pdf/1703.01122v1#page=12) ([LICS 2017](https://doi.org/10.1109/LICS.2017.8005133)) give a more general effective normal form and Hanf locality for a logic with arithmetic. Replacing a flag test by equality to a fresh free parameter gives a unary query. Its truth can use the tuple neighbourhood and global counts. Arbitrary arithmetic on exact counts need not respect fixed thresholds. The argument above uses the ordinary first-order sentence case.
