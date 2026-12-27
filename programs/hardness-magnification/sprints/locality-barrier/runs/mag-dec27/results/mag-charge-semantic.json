@@ -1,0 +1,34 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-charge-semantic",
+  "question": "Take exact MCSP on $N=2^n$ rows with paid De Morgan inner threshold $s=n^2$, YES set $Y$ and binary outer DAG. Fix $h=n-m$ address bits with $B=2^m=\\Theta(n^4\\log n)$ rows per prefix. For every prefix $p$ with $\\binom{h}{|p|}>\\log_2 |Y|$, a designated list of signals is, as functions only, $M_p(x,\\bigoplus y)$ where $x$ is its block and $y$ the other rows. At each fixed $y$, equal messages imply equal decisions. Total listed width is $o(N)$. Remove all physical cone and stop assumptions of mag-oracle-selector. Arbitrary mixing and sharing are permitted and the parity need not be a wire. Does the joint observed vector cost at least $(3-o(1))N$ gates counted once? Prove a bound or quantify the first failure. Separate a bound on messages from one on exact decision. Structural only. No cryptanalysis or solver development. Protect until 09:24:44 UTC unless settled.",
+  "family": "CHARGE",
+  "test": "Compare the parity chain and paired cancellations against the physical argument at 0ea94556b. Supervisor test: for two sparse block patterns repeat each on one side of a prefix bit, adjust total parity on an exceptional row, then swap disjoint equal-weight copy pairs. Even when the two patterns differ in parity, after the first change the second copy sees the original outside parity. Check the margin in the qualifying orbit count. For joint injection at prescribed block parities, test a Zhang v1 Theorem 4.6 face extraction capped at $t=\\Omega(n^2)$ positions per block, paying one bit of ambiguity per block. Can saturated blocks be discarded during extraction? Do not sum independently specialized circuits.",
+  "verifies": null,
+  "summary": "At $s=n^2$, sufficient block signals with one exterior parity and $o(N)$ total width cost at least $(3-o(1))N$ gates in one binary DAG, even with arbitrary sharing.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-oracle-selector",
+    "uses=mag-dec27/mag-synth"
+  ],
+  "subjects": [
+    "Sparse injection with a per-block cap"
+  ],
+  "significance": "A joint cut gives a gate lower bound for correlating messages even when outside parity has no wire. The charge survives cancellations. One unit-price high-arity answer can violate the binary pin count.",
+  "prior": "Zhang, Zenodo 25438060 v1, Sections 4.1–4.4 and Theorem 4.6, gives total subcube loss. We retain incoming edges at excluded owners to enforce per-block caps. The previous selector bound required physical stops. The redesign specializes the earlier fixed-wire guard. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-semantic/cost.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-semantic/parity.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-semantic/decision.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-semantic/checks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-semantic/Capped.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-semantic/Swaps.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-semantic/controls.py"
+  ],
+  "published": "2026-12-27T05:49:00Z",
+  "obligation": "cost",
+  "premises": "Exact MCSP at $s=n^2$ paid De Morgan gates, $N=2^n$ rows, $B=2^m=\\Theta(n^4\\log n)$ per prefix. On every qualifying block, the listed signals depend only on that block and exterior parity, and equality at each fixed exterior preserves decision. One binary DAG of arbitrary depth, each gate counted once. With $D$ counting listed bits and uncovered rows together, $S\\ge 3N-4D-O(N/\\sqrt n)$. Lean checks the abstract swaps, cap and cut accounting.",
+  "gap": "An arbitrary exact decider need not expose these signals. For prescribed width $o(N)$, adding $N+o(N)$ gates can hide a same-parity pair from every such set of wires. Necessity or normalization for a minimum decider remains open, as does the all-powers size premise."
+}
