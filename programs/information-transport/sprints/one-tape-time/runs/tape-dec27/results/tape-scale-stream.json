@@ -1,0 +1,38 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-scale-stream",
+  "question": "Decide how far an exact one-way reduction can move a large MCSP threshold to a smaller one without consuming the time gain. Model a deterministic transducer reading the original raw table in order with pauses, a single work tape and a write-only output stream of fixed length, allowing uneven output, delay, and many-to-one behavior. Compare the source at $S=\\lfloor N^\\mu\\rfloor$ for fixed rational $1/2<\\mu<1$ with a target length $M$ and threshold $s$. Seek a necessary tradeoff among stretch, target catalogue size, retained memory and real travel after a cut. State which padding or streaming transfers are excluded and where a larger-workspace transducer could escape. Follow the scale obligation and the CHMY STACS Theorem 16 and Remark 19 comparison. Use Hongmin Li v3, 8 November, middle-cut identity as an external input only after matching its model, or give an independent substitute. Three hours from claim or earlier decisive evidence. Structural lower bounds only. No solver development or cryptanalysis.",
+  "family": "SCALE",
+  "test": "Challenge the inference from the source cut using unequal emitted lengths, the same output prefix with different tape contents, arbitrary buffering through the endmarker, and a fixed run that reuses the same cells. Compare the exact exponent and rounding costs without assuming an injective reduction or free composition of two tapes. Distinguish a width exclusion from a time exclusion.",
+  "verifies": null,
+  "summary": "At $S=\\lfloor N^\\mu\\rfloor$ with $1/2\\lt\\mu\\lt1$, an exact deterministic one-way reduction on one work tape with polynomial output length and YES image of log size $o(S\\log S)$ requires $\\Omega(NS)$ work moves after three quarters of the input on some YES run.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-scale",
+    "uses=tape-dec27/tape-reuse",
+    "uses=tape-dec27/tape-window",
+    "uses=tape-dec27/tape-source"
+  ],
+  "subjects": [
+    "one-tape time",
+    "threshold transfer",
+    "streaming reductions"
+  ],
+  "significance": "One common YES run pays both retention and late movement. At $s=\\lfloor M^\\nu\\rfloor$ with fixed $0\\lt \\nu\\lt \\mu$ the conversion costs $\\Omega(\\max(M,\\min(NS,N^{\\mu/\\nu})))$. The finite cut, packet and joint counting steps pass Lean with explicit replay premises.",
+  "prior": "Li ordered width v3 (8 November), Lemma 5 and (9), and materializer v3 and v4, Theorem 3.1 and Corollary 3.3, already cover middle identity and exponent $2\\mu$ for low target powers. CHMY STACS Theorem 16 and Remark 19 concern oracle decision. The proof uses Khanukov v1.0.1 local records and Thistlethwaite v1 row circuits, grouping entire pieces to amplify the fixed-word tail. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-stream/cut.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-stream/travel.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-stream/scale.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-stream/audit.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-stream/Cut.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-stream/Packets.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-stream/replay.py"
+  ],
+  "published": "2026-12-27T07:56:16Z",
+  "obligation": "scale",
+  "premises": "Fixed rational $1/2\\lt \\mu\\lt 1$, binary address order, binary AND and OR and unary NOT, exact gates, a pausable one-way raw input, one fixed-alphabet work tape and bounded append per step without feedback. Global exactness and fixed output length. The same run revisits at least $(1-\\varepsilon)S\\log S$ bits of middle-cut capacity for any fixed $0\\lt \\varepsilon\\lt 1$ with a movement constant depending on $\\varepsilon$. The sharp source uses Ballet et al. Corollary 8.10. An elementary version gives $\\Omega(NS/\\log N)$ moves for $\\log K=o(S)$.",
+  "gap": "This bounds explicit materialization. A large late output image can evade the counting test. No free simulation of two work tapes follows, and the charge is one power of the threshold above input length. A deterministic gain exceeding every fixed simulator power remains open. The source, replay and asymptotics are paper arguments pending independent review."
+}

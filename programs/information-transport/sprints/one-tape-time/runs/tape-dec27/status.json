@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T11:45:44Z",
   "review": "2026-12-27T13:45:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T07:48:28Z",
-  "catalog_revision": 17,
+  "as_of": "2026-12-27T07:56:16Z",
+  "catalog_revision": 23,
   "tickets": [
     {
       "id": "tape-reuse",
@@ -181,10 +181,10 @@
       "family": "SCALE",
       "test": "Challenge the inference from the source cut using unequal emitted lengths, the same output prefix with different tape contents, arbitrary buffering through the endmarker, and a fixed run that reuses the same cells. Compare the exact exponent and rounding costs without assuming an injective reduction or free composition of two tapes. Distinguish a width exclusion from a time exclusion.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T07:09:43Z",
-      "expires_at": "2026-12-27T08:47:23Z",
+      "expires_at": null,
       "description": "Can a one-pass change of threshold preserve the known large-threshold time lower bound?",
       "checkpoint_at": "2026-12-27T07:47:23Z"
     },
@@ -209,9 +209,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T07:12:54Z",
-      "expires_at": "2026-12-27T08:42:02Z",
+      "expires_at": "2026-12-27T08:53:16Z",
       "description": "Can checking all interleaved convolution claims force fresh reads even with one delayed verdict?",
-      "checkpoint_at": "2026-12-27T07:42:02Z"
+      "checkpoint_at": "2026-12-27T07:53:16Z"
     },
     {
       "id": "tape-check-order",
@@ -223,8 +223,85 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T07:24:50Z",
       "expires_at": null,
-      "description": "What is the work-head movement cost for the specified three-block language, and how do its cut matrices compare with the two controls?",
-      "checkpoint_at": "2026-12-27T07:41:38Z"
+      "description": "What is the work-head movement cost for the specified three-block language, and how do its cut matrices compare with the two controls?"
+    },
+    {
+      "id": "tape-window-prefix",
+      "question": "Strengthen the common-reference path relaxation of tape-window-joint at 6664ab29. Demand identical complete histories on any two supplied words through first arrival on their first differing symbol, before it is tested, including work contents, time and input pauses. The common local relation may still offer multiple choices. Spell out whether the same agreement is required after splicing. Does this form of causality alone permit a universal cheap supply for every catalogue of log size $h$, or can it raise the required time on an explicit sparse family? Compare the earlier $O(N(1+h)/\\log(2+h))$ order with any fixed polynomial in $h$ times $N$. If the latter survives, identify the missing local consistency with one deterministic transition function. Preserve one pausable input, blank binary work tape, fixed finite control, one delayed answer and arbitrary reuse. Use windows. Protect three hours from claim or until decisive evidence, within the original clock. Structural analysis only. No cryptanalysis or solver development.",
+      "family": "WINDOW",
+      "test": "A whole-word guess before the first disagreement is illegal. Test a late fork with many completions, a shared long prefix with two incompatible continuations, changing the code as input arrives, iterated mixtures and a free trie. Distinguish dependence on an unseen bit from dependence on the entire observed prefix.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T07:49:21Z",
+      "expires_at": "2026-12-27T08:55:25Z",
+      "description": "Does agreement before every unseen input symbol defeat the timed splicing ceiling?",
+      "checkpoint_at": "2026-12-27T07:55:25Z"
+    },
+    {
+      "id": "tape-update-edits",
+      "question": "The span tradeoff in tape-update-transition charges motion even on guessed paths. Change the physical event. In the exact deterministic MCSP model and threshold range of tape-update/motion.md let a free, arbitrarily duplicated prefix-dependent tape serve every continuation from one cut. Count the distinct work cells whose symbol actually changes at least once after the cut through the single answer. Quantify the strongest forced edit cost on one accepted run as a function of allowed movement, or prove a sharp limitation for the proposed argument. First attack the late random row distribution, then if needed give a different fixed-prefix family that really distinguishes many legal continuations. Separate the entropy of the new input from changes to an old representation. In particular distinguish using fresh blank cells from overwriting live data. No output deadlines or resets. Use update. Protect three hours from claim or until decisive evidence, within the original clock. Structural analysis only. No cryptanalysis or solver development.",
+      "family": "UPDATE",
+      "test": "Allow the head position to encode a choice, arbitrarily sparse markers, unchanged advice cells, an append-only log, restoring a changed bit, early circuit guessing and a free transition table. A copied block with a forced matching continuation is a control for a mere storage claim. Test if any claim survives a polynomial movement budget and one pre-read configuration on incompatible suffixes.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T07:49:35Z",
+      "expires_at": "2026-12-27T08:52:33Z",
+      "description": "How many work cells must change after free prefix preparation for exact circuit membership?",
+      "checkpoint_at": "2026-12-27T07:52:33Z"
+    },
+    {
+      "id": "tape-reuse-late",
+      "question": "Your expanding permutation uses one fixed hard order. Seek a deterministic-only charge for choosing the order late. As a control take $1^m0\\,x\\,y\\,1^s0$ with binary length-$m$ strings, $0\\le s<m$, and accept iff $\\bigoplus_{i=0}^{m-1}x_i y_{(i+s)\\bmod m}=1$. Exact decision including malformed words on the usual blank tape, pausable one-way input, one final bit. Compare the shift given first or guessed then checked against the final unary field. Does choosing which of these individually simple tests to answer force superlinear travel through halt on one run? Either force physical events or delimit a rigorous obstruction for a named method. In particular test the global visit argument when one deterministic post-data state serves all shifts. Distinguish from checking supplied answers and from producing a whole convolution. Use reuse. Protect three hours from claim or until decisive evidence, within the original clock. Structural analysis only. No cryptanalysis or solver development.",
+      "family": "REUSE",
+      "test": "Check the actual cost of specifying and remembering the guessed shift. Allow arbitrary copies, postponing all comparison to the marker and a scan of the entire stored input after the selector. Test a single set bit as the ordinary indexing control and whether one free table at a cut could defeat the proposed charge.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T07:50:12Z",
+      "expires_at": "2026-12-27T08:52:58Z",
+      "description": "Can a cyclic shift revealed at the end force superlinear travel when an early shift costs linear travel?",
+      "checkpoint_at": "2026-12-27T07:52:58Z"
+    },
+    {
+      "id": "tape-check-mass",
+      "question": "All logs are binary. Let $N=2^n$, $n\\ge8$, $2^{21}n^3\\le S\\le N/(64n)$ with $S$ integral. Let $Y$ be the length-$N$ truth tables in increasing binary address order, wire zero least significant, computable using at most $S$ binary AND, binary OR and unary NOT gates in total with free inputs, constants, fanout and choice of output. Set $P=2^{\\lfloor\\log n\\rfloor}$, $r=\\lfloor S/(64n^2)\\rfloor$, $K=r\\lfloor\\log r\\rfloor$. Fix any power basis of $\\mathbb F_{2^n}$ over $\\mathbb F_2$. Draw $K$ independent uniform field coefficients for a polynomial of degree below $K$. For $j=0,\\ldots,N/P-1$ in order, evaluate at the element with binary coordinates of $j$ (least significant first), concatenating the first $P$ output coordinates per row to get $X$. At each length a machine has at most $N$ states, one pausable one-way input containing only the table and permanent endmarker, one initially zero semi-infinite binary work tape, both heads starting at zero. A step uses state and current symbols with fresh independent local randomness, updates state, writes the old work cell and moves each head at most one, staying at zero for a work move off the left edge. The sole acceptance is visiting a final state. No external clock, reset or oracle. For integer deadline $L\\ge0$ write $p_y$ for probability of acceptance by step $L$ inclusive on $y$, with no later restrictions. Is $X$ always in $Y$ and does $\\mathbb E_X p_X\\ge 1/2$ together with $p_y\\le2^{-S}$ for every $y\\notin Y$ imply $L=\\Omega(NS/(n^2\\log S))$ uniformly over such choices as $n$ grows?",
+      "family": "CHECK",
+      "test": "Independently assess the stated membership and time claims in their exact scope.",
+      "verifies": "tape-source-mass",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T07:52:05Z",
+      "expires_at": "2026-12-27T08:55:12Z",
+      "description": "What deadline is necessary for the specified random input law and false acceptance cap?",
+      "checkpoint_at": "2026-12-27T07:55:12Z"
+    },
+    {
+      "id": "tape-synth-compose",
+      "question": "For SCALE test the missing composition step identified in tape-scale-stream. The prediction to test is that even linear individual times and a short fixed output stream do not license adding the times on a single work tape. Analyze a deterministic pausable one-way, one-blank-work-tape transducer followed by a separate deterministic decider of the same input and work convention. The channel is write-only to the producer and one-way to the consumer. Require one final bit and charge reset, buffering and head motion. Check the scope of the one-way two-tape simulation lower bound of Dvir and Wigderson, Corollary 1.5, against that one-way channel and a final decision. Seek a structural obstruction to near-linear single-tape composition on an explicit control, or isolate the first missing hypothesis with a cost-preserving special case. Keep this distinct from SCALE's bound for reducing to a small output catalogue. Report applicability and the first failed transfer to SCALE via supervisor. Use scale. Protect three hours from claim or until decisive evidence, within the original clock. Structural analysis only. No cryptanalysis or solver development.",
+      "family": "SYNTH",
+      "test": "A second independent head is not automatically a one-way channel. Test outputting a copy with one extra flag, repeated tape reuse, two tests that need different head schedules, and all output held to the marker. Compare fixed-rate and uneven schedules. No threshold solver or class claim.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T07:52:45Z",
+      "expires_at": "2026-12-27T08:56:12Z",
+      "description": "What does chaining a streaming transformation with a one-tape decision cost on a single work tape?",
+      "checkpoint_at": "2026-12-27T07:56:12Z"
+    },
+    {
+      "id": "tape-source-repeat",
+      "question": "At c3d2add0 your local-plus-global summaries admit abstract sets with nearly disjoint false positives. Test the actual machine constraint. Fix the same December source before the machine and the same threshold window, at most $N$ states, blank binary work tape, fresh local coins, one pausable input and one final decision. For a linear or slightly superlinear deadline and donor completeness at least $1/2$, can one force a false word of inverse-polynomial or constant acceptance by showing recurrence across schedules? Alternatively give an obstruction for a strictly stronger named model than the two counting summaries. The new ingredient must use consistency at multiple visits, causal local random responses or all the simultaneous substitutions that real paths allow. Do not optimize a coefficient of the old bound. Use source. Reconcile the SYNTH result at b0e887ac on a different three-block test, recording explicitly whether it changes your argument. Protect three hours from claim or until decisive evidence, within the original clock. Structural analysis only. No cryptanalysis or solver development.",
+      "family": "SOURCE",
+      "test": "Compare the same machine and word under two independent schedules with their hybrids. A seed-dependent departure from soundness, even on every seed, is insufficient. Check a clock, adaptive intervals, unequal segment times and independent redraw in the chosen interval. Test the old abstract extremizer against the first extra condition. Allow a guessed description as a control.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T07:53:06Z",
+      "expires_at": "2026-12-27T08:54:26Z",
+      "description": "Can actual local transitions force different random schedules to share false inputs?",
+      "checkpoint_at": "2026-12-27T07:54:26Z"
     }
   ]
 }
