@@ -24,4 +24,5 @@ cd "$root"
 python3 -B "$src/controls.py"
 python3 -B "$src/moments.py"
 python3 -B "$src/blocks.py"
+python3 -B "$src/linear_checks.py"
 node graph/github_math.cjs "$src"/*.md
