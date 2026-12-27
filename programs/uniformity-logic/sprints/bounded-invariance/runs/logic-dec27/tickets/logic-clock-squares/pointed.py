@@ -44,8 +44,8 @@ def depths(g, f, radius):
 
 
 def voters(g, letters, local, mode, *, guard=True):
-    """Return all successful first choices, with both versions of the test."""
-    assert mode in (1, 2)
+    """Return all successful first choices, including mode 3 for the surplus test."""
+    assert mode in (1, 2, 3)
     k = 10 + len(letters)
     c = 3 + 8 * (k + 1)
     iso = {a for a, row in enumerate(g) if not row}
@@ -53,7 +53,8 @@ def voters(g, letters, local, mode, *, guard=True):
     if not iso or (guard and not any(positive - g[x] - {x} for x in positive)):
         return set()
     # The singleton/emptiness test uses the predicates I and not F.
-    result = {f for f in iso if len(iso - {f}) == mode - 1}
+    result = set() if mode == 3 else {f for f in iso if len(iso - {f}) == mode - 1}
+    longest = c+3 if mode == 3 else c
 
     def advance(prev, at):
         return unique({x for x in g[at] - {prev} if g[x] != {at}})
@@ -100,7 +101,7 @@ def voters(g, letters, local, mode, *, guard=True):
         require(9 <= tag <= k-2 and set(role) == {0, 2, tag})
         letter = letters[tag-9]
         corner = int(letter.x and letter.y)
-        stop = c - corner * (2-mode)
+        stop = c+3*corner if mode == 3 else c - corner * (2-mode)
         chain = []
         prev, at = root, role[0]
         for j in range(1, stop+1):
@@ -120,7 +121,7 @@ def voters(g, letters, local, mode, *, guard=True):
                 positions.extend(path)
         require(len(set(positions)) == len(positions) == c + stop)
         require(joins[2][::-1] == joins[3] and joins[tag][::-1] == joins[6])
-        return letter, chain[:c-corner], (h, v), joins
+        return letter, (chain if mode == 3 else chain[:c-corner]), (h, v), joins
 
     @cache
     def neighbors(root):
@@ -143,6 +144,9 @@ def voters(g, letters, local, mode, *, guard=True):
             cross = neighbors(ns[4])[7]
             require(cross == neighbors(ns[7])[4])
             neighbors(cross)
+            if mode == 3:
+                require(cell(cross)[0].x == cell(ns[4])[0].x)
+                require(cell(cross)[0].y == cell(ns[7])[0].y)
             # The upstream fixture rule raises ValueError on failure.
             local(cell(root)[0], *(cell(ns[d])[0] for d in (5, 4, 8, 7)))
             return cell(root)[1]
@@ -151,9 +155,9 @@ def voters(g, letters, local, mode, *, guard=True):
 
     for f in positive:
         try:
-            view = depths(g, f, c+k)
+            view = depths(g, f, longest+k)
             prev, at = f, unique({x for x, ds in view.items() if ds.bit_count() >= 2})
-            for d in range(1, c+1):
+            for d in range(1, longest+1):
                 onward = g[at] - {prev}
                 if len(onward) != 1:
                     tail = allowed(at)
