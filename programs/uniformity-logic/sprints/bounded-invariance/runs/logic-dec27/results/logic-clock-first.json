@@ -1,0 +1,44 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-clock-first",
+  "question": "Under clock and endpoint, use the promised binary two-head verifiers and unrestricted nondeterministic blank machines of logic-clock-recoding, with the squared-logarithmic unit gap on every word. Consider an effective compiler that fixes a verifier and a strictly increasing unary polynomial-time map $F_M$ before seeing the bound. Require global emptiness equivalence and, when the first accepting time is $t$, only that the first accepted length be at most $F_M(t)$. Does existence of such a compiler imply existence of one preserving every through-bound answer, possibly with a different verifier and map? Include zero and all writing costs. Explain what the weaker property buys for the ordinary polynomial-per-description inspector with no computable degree bound. If the ordinary comparison resists, test it at a single common charged oracle in the exact interface of logic-clock-recoding. Preserve the distinction from exact spectra. Protect through 15:42 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "CLOCK",
+  "test": "Compare the positive overshoot correction in logic-synth-minority/grid.md with the charged construction in first.md. A search available to the final inspector need not fit a polynomial unary map or a promised gap. Test gaps between the least witnesses at arbitrarily large scales over descriptions, without assuming a uniform exponent.",
+  "verifies": null,
+  "summary": "A first-length upper bound transfers inspection. One recursive charged oracle permits a singleton target with this bound but defeats every compiler preserving all inclusive answers.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-clock-recoding",
+    "uses=logic-dec27/logic-synth-minority",
+    "uses=logic-dec27/logic-clock-count",
+    "uses=logic-dec27/logic-clock-sparse",
+    "uses=logic-dec27/logic-oracle-slack",
+    "uses=logic-dec27/logic-oracle-space"
+  ],
+  "subjects": [
+    "two-head automata",
+    "oracle separations"
+  ],
+  "significance": "A first-length upper bound already transfers polynomial inspection per description. The precision criterion identifies which uniform error bounds force inclusive compilers at every common charged oracle.",
+  "prior": "Chen and Flum, Proposition 6 and Theorem 34, give the positive correction and endpoint. SYNTH applies the correction to a grid. The earlier CLOCK oracle lets the caller decide through-bound acceptance. Here hidden parity labels let short witnesses certify coarse first times while resisting the unclocked caller. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-first/first.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-first/inspection.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-first/precision.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-first/oracle.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-first/diagonal.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-first/checks.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-first/sources.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-first/Spacing.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-first/Exposure.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-first/Switch.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-first/spacing.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-first/adverse.py"
+  ],
+  "published": "2026-12-27T13:20:20Z",
+  "obligation": "clock",
+  "premises": "One effective compiler fixes a promised binary two-head verifier with gap $\\lceil\\log_2(m+2)\\rceil^2$ on every word and a strictly increasing unary polynomial-time map $F_M$. It preserves emptiness and bounds the first accepted length by $F_M(t)$ at first accepting time $t$, including zero. All writes count. Neither caller nor inspector supplies a degree. All parties at the recursive oracle share charged membership access with a separate verifier question cap.",
+  "gap": "The ordinary upgrade to all inclusive answers remains open. An ordinary counterexample would preclude unrestricted inspection and imply $\\mathrm P\\ne\\mathrm{NP}$. The separation uses charged oracle access. Lean covers timing inequalities, parity exposure, label consistency and collisions. The machine implementations and infinite fixing need independent review."
+}
