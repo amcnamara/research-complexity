@@ -1,0 +1,38 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-clip-ballot",
+  "question": "Let $g$ be increasing on $n$ bits. Let $f$ agree through weight $b$ and be one above it. For $1\\le p\\le b$ use $U=g_{[p,b]}$ and $L=g_{[0,p-1]}$ from sn-meet-laws (3), so $f=U\\lor(L\\land\\neg[|x|\\ge p])$. Pay $s$ for both positive clips and the full threshold source. On any nonempty bipartite pattern with $t$ edges and maximum induced matching size $r$, give each vertex a raw $n$-bit word. Can the OR over edges $ij$ of $U(x_i\\lor x_j)\\lor f(x_i\\land x_j)$ be computed on all inputs with at most $q=\\lceil\\log_2(r+1)\\rceil$ NOTs and size at most $\\mathrm{poly}(n+t+1)(s+1)$? Allow arbitrary nonuniform redesign with binary AND and OR, paid unary NOTs, free constants, wires and sharing.",
+  "family": "SEPARATION",
+  "test": "Extract. At 7221a0b77fa483496de67a498862ce8a5deca1e9 the fixed-power controls exclude this linear price from trivial positive deletion. Test the actual circuit rather than prescribing ranks. With every join override off, a meet passing $L$ cannot have one endpoint above the split and one below it. Test whether this supplies a polynomial joint count or comparison avoiding the arbitrary tag obstruction at deb0411ca509979189a16bdc53f79a333640c507. A positive result would test the competing common-wiring explanation of (13). Retain an explicit size exponent for partial progress. No new seed or graph lower bound. Bounded structural probe to decisive handback or cutoff. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Under sparse matching, weight clips can violate every fixed polynomial in block length and edge count times $s+1$ at $q$ NOTs, even with full redesign.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-meet-laws",
+    "uses=sn-dec26/sn-raw-ballot",
+    "uses=sn-dec26/sn-pattern-rank"
+  ],
+  "subjects": [
+    "negations",
+    "restrictions",
+    "matching"
+  ],
+  "significance": "On the same patterns the original prefix controls admit a joint count. For the enlarged clip, $S_q$ recovers the old positive price up to polynomial factors. Cheap covers still reject almost all independent meets for every law, yet each packing survives cheap covers under the joint drawing.",
+  "prior": "Fathi v1 Lemma 7 gives the cuts and Proposition 11 sums ranks on shared inputs. Cruz TR26-361 extracts from at least $2^q$ disjoint copies. The diagonal packing here is smaller. The new labels preserve the one-draw law on each packing while enforcing rejecting joins on conflicts. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-ballot/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-ballot/group.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-ballot/lift.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-ballot/lower.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-ballot/comparison.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-ballot/evidence.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-ballot/Ballot.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-ballot/examples.py"
+  ],
+  "published": "2026-12-27T01:03:50Z",
+  "obligation": "extract",
+  "premises": "Assume the reviewed degree-three matching theorem and ordinary polynomial matching. Use a single enlarged increasing bit with both clips and full threshold paid at each vertex format, the same two-verifier pattern, and joint labels fixed before public input. All binary AND and OR and unary NOT gates count once with free wiring, constants and sharing. For active length $n$, block length and edge count polynomial in $n$, old price $K\\ge2^{cn/2}$ and fixed $\\rho>1$, the new source and $S_{q+1}$ cost at most $Kn^{O(1)}$, while $S_q\\ge K^\\rho/n^{O(1)}$.",
+  "gap": "A fixed power remains. Padding permits polynomial sources with varying starting exponent. A universal higher power of the price and superpolynomial loss for one fixed starting exponent both remain open. The explicit validation enumerates pairs of cell sets. Making this step cheap on all partial inputs for polynomial active sources is unresolved. Independent review pending."
+}
