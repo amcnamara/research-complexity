@@ -1,0 +1,36 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-synth-text",
+  "question": "SYMMETRY on logic-symmetry-fo is the receiver. Its prior prediction uses a direct history grid and a permutation of each fixed block. Test a distinct transfer from Manuel, Two Variables and Two Successors, Theorem 4(b). For arbitrary three-variable first-order sentences on nonempty finite coloured sets with the successors of two linear orders, can one effectively compile three-variable first-order sentences with only one digraph edge and one auxiliary linear order, false off directed paths, so model sizes correspond exactly to disagreement sizes under a fixed positive linear scale per source? Prove the generic interpretation or give the first failed premise. Do not rebuild the receiver’s computation grid. Check the published version, finite semantics, colour convention, successor versus order, and what extra timed input a bounded hardness claim would still require. Compare the two-variable order-successor control separately. Give the receiver a checkable interface and record its decision or pending response. Structural only, no solver development or cryptanalysis. Protect through 11:08 UTC unless resolved or decisively blocked.",
+  "family": "SYNTH",
+  "test": "Try omitted colours, duplicate positions, a detached cycle, and an expansion of a binary atom that inadvertently captures the third variable. Check both directions at the first nonempty source size.",
+  "verifies": null,
+  "summary": "Three-variable text model sizes $n$ become exactly the disagreement sizes $Kn$ on uncoloured paths. The two-head schedule gives $2K(t+1)(t+2)$ vertices at each accepting time $t$, with $K$ fixed per alphabet.",
+  "outcome": "candidate",
+  "links": [
+    "uses=logic-dec27/logic-check-heads",
+    "uses=logic-dec27/logic-synth"
+  ],
+  "subjects": [
+    "bounded order invariance",
+    "finite model theory"
+  ],
+  "significance": "A single three-variable sentence, false off paths, preserves bounded inspection via two symbol streams with gaps at most four. Only the first two ranks need be exchanged. The two-variable control uses global decidability. No inspector lower bound is inferred.",
+  "prior": "Manuel, MFCS 2010, Theorem 4(b) states global text undecidability. His 2011 thesis, Theorem 5.4.6(b), matches two projections. Kopczyński and Tan, LMCS 2018, Theorem 1.1 preserves variables with an affine spectrum on bipartite graphs. The path construction and bound by machine time are deductions here. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-text/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-text/interpretation.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-text/streams.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-text/Names.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-text/Path.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-text/Streams.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-text/blocks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-text/streams.py"
+  ],
+  "published": "2026-12-27T07:47:59Z",
+  "obligation": "syntax",
+  "premises": "Nonempty finite texts carry two successor relations of linear orders and one letter per point. For $q$ letters use $K=m+2$ with $m$ least positive satisfying $m!\\ge q$. Both target orders refer to the same digraph. The timed application uses the published full-symbol scan with one joint machine transition per step, a trailing rear drain, and one fixed sentence across unary bounds.",
+  "gap": "Independent review is needed for the interpretation and the conversion of the checked schedule into a regular trace. Check the common-word replay through the final drain before any external distance test. Lean checks the three-name compiler, path lemma and matching arithmetic separately. The guard interpretation and clock applications remain hand arguments. Receiver uptake pending."
+}
