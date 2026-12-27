@@ -1,0 +1,52 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-log",
+  "question": "Review three assertions separately. A deterministic finite automaton $A$ has two named heads on one binary word of length $m$, both starting on the left marker. Each instruction reads the two current symbols and moves each head simultaneously by zero or one to the right, clipped at the right marker. No extra storage or position tests. A repeated configuration rejects and terminal states halt. Distance is absolute position difference at every configuration, including endmarkers and halts. Put $h(m)=\\lceil\\log_2(m+2)\\rceil$. First, for any positive integer $c$, a single deterministic algorithm given $(A,c,1^n)$ decides in polynomial time per fixed $(A,c)$ whether some accepted word of length $0\\le m\\le n$ has distance always at most $c h(m)$ on that word. Second, existence of any such word without a length bound is undecidable already at $c=1$. Third, for each fixed rational $\\alpha>1$, existence of any accepted word is undecidable even on the promise that all configurations on every length-$m$ word, including all rejects, satisfy distance at most $\\alpha h(m)$. No prescribed degree or complexity of testing the promise. Record previous exposure. Structural only, no cryptanalysis or solver development. Protect through 12:23 UTC unless resolved or decisively blocked.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independent adverse test before disclosure.",
+  "verifies": "logic-syntax",
+  "summary": "Checked logarithmic distance gives polynomial bounded search per fixed $(A,c)$. Global existence is undecidable at $c=1$ for the checked cap and for each rational $\\alpha\\gt 1$ under the all-word promise.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "logarithmic head separation"
+  ],
+  "significance": "An unrestricted suffix can make one word eligible. To guarantee distance on every rejection, the verifier requires enough copies of the previous row before allowing growth.",
+  "prior": "Holzer, Kutrib and Malcher, Example 9, give the history comparison. Ibarra and Tran, section 7.1, distinguish constant synchronization questions. Prior exposure to the interval algorithm, unit-log gap, row and timer arguments was frozen. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-log/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-log/Rate.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-log/counts.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-log/delayed.py"
+  ],
+  "published": "2026-12-27T08:40:05Z",
+  "obligation": "syntax",
+  "premises": "One binary word, two named one-way heads, simultaneous clipped unit moves or stays, finite deterministic control, repetitions rejecting. Include all markers and terminal arrivals. With $h(m)=\\lceil\\log_2(m+2)\\rceil$ check $c h(m)$ on the actual witness length $m$ through the unary bound. Without a bound check one word at $c=1$, or ask ordinary nonemptiness with every run promised distance at most $\\alpha h(m)$, for a fixed rational $\\alpha\\gt 1$.",
+  "gap": "All three assigned statements confirmed. The formal results cover window consistency and conditional integer estimates. The finite-control schedules, reachability costs and reductions are hand arguments. No claim about testing the promise, a degree uniform over descriptions, or other variants.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T08:24:13Z",
+      "test": "For bounded search compare exact-length reachability to full short-word runs and try to splice incompatible suffixes after overlaps, ties, clamping, early acceptance and loops. Check the cap at the actual length, witness completion, and dependence on the input coefficient. At coefficient one try padding a history to delay EOF and distinguish an existential check from the prior all-input result. For every rational coefficient above one try to break any all-input proof at a truncated expansion, forged delimiter, timer wrap or last rejected bit. Independently derive whether the bits available per row can cover both the history and enough delay as the coefficient tends to one. Require effective constants independent of halting time and a single witness.",
+      "exposure": "Substantial overlap. I previously saw the opening logarithmic interval search, and used relative intervals myself while checking the all-word unit-logarithm gap. I also reviewed the path, checked square-root, all-word power and squared-logarithm history constructions. I know delayed EOF, padding, digit timers, joint rows and related program summaries. I have seen mentions of later variants. I do not recall reading the linked proofs of both undecidability claims, but the algorithm and several possible ingredients are familiar."
+    },
+    "pin": {
+      "at": "2026-12-27T08:25:09Z",
+      "revision": "67d8475a9213b4ebd6daa32dff8320f42f3defee",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/Avoid.lean": "7e4b98bd7a1ec887fce538e66434df23cc7919c0e5e1f0f890af383ab5d9bb8c",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/Replay.lean": "b98b30daf7ad5170c11b3758bb4a57bace86b38a1ab9f285691b23f7e5baadc8",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/Window.lean": "1959c01f43d90d3f5ee162bf9627cc53582247d675d23d29a5120c8553e95dbe",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/comparison.md": "9950b7838c5e07e2f93b7d7e9881d15a2c2d2fc2dc5e00d108246fada33f26d9",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/delay.py": "50eed574e6bd60cecb201a4c6930f59d0089074195e9662791a132911e9f7897",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/gap.md": "94eb0f9cff62bb38f48c4b22cf3f2b7d40854e8d551e9c6f877bacd52869e8a3",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/rows.md": "c58333d8f702aabf976d4a1a408f0aeaf4e7df69e0cd2acd0ccaffcd271e7fd6",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/rows.py": "e6b2faaac8fe0c8db0472e837952359561d3126cc86f10c4b4f56b02a48897ca",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/windows.md": "813e82d349d73c01cd28233479d666222a074f80a40289f2559b2ce6d9857b01",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax/windows.py": "20eb98ad22360120903518164f9815d14760dac6e7bae5bcc83d87805a4477a9",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-syntax.json": "0bd0228375db00f4e315cad97eebbc2234d87d059f08d052b8148d156e9f4655"
+      }
+    }
+  }
+}
