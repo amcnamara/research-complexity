@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T08:43:35Z",
-  "catalog_revision": 36,
+  "as_of": "2026-12-27T08:48:37Z",
+  "catalog_revision": 38,
   "tickets": [
     {
       "id": "mag-local",
@@ -436,9 +436,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T08:23:02Z",
-      "expires_at": "2026-12-27T09:43:07Z",
+      "expires_at": "2026-12-27T09:46:55Z",
       "description": "Can $2N+o(N)$ arbitrary binary gates reduce the one-bit oracle cost of exact block projections and square-threshold decision to $o(N/n^2)$?",
-      "checkpoint_at": "2026-12-27T08:43:07Z"
+      "checkpoint_at": "2026-12-27T08:46:55Z"
     },
     {
       "id": "mag-charge-hybrid",
@@ -449,9 +449,34 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T08:23:14Z",
-      "expires_at": "2026-12-27T09:43:12Z",
+      "expires_at": "2026-12-27T09:47:58Z",
       "description": "Below $(3-\\delta)N$ paid De Morgan gates, do exact block projection messages still need $\\Omega_\\delta(N/n^2)$ arbitrary one-bit queries?",
-      "checkpoint_at": "2026-12-27T08:43:12Z"
+      "checkpoint_at": "2026-12-27T08:47:58Z"
+    },
+    {
+      "id": "mag-check-projection",
+      "question": "Let $N=2^n$, $s=n^2$, $B=2^m=\\Theta(n^4\\log_2 n)$ and $L=N/B$. Set $Y$ to the truth tables of size at most $s$ on $n$ input variables, charging one per binary AND or OR, unary NOT and constant, with free inputs, wires, fanout and output choice. Fix any $n-m$ address coordinates to define the $L$ blocks. Let $P_i$ be the set of restrictions to block $i$ of members of $Y$. For every integer sequence $D\\to\\infty$ with $D\\le\\sqrt n$, is there for all sufficiently large $n$ a nonuniform acyclic Boolean circuit computing membership in $Y$ on all $N$-bit inputs with the following simultaneous resources? Each block has a fixed list of actual wires depending only on that block. Their values must determine its index in $P_i$ or absence, allowing extra information and free decoding. The summed list width is $O(N/\\sqrt n)$. The circuit uses at most $2N+O(N/D)$ ordinary gates, each an arbitrary function of at most two bits including constants, and $Q=O(Ls\\log_2 D)$ arbitrary one-bit queries of arity $O(B)$ with at most $O(n/\\log_2 n)$ queries on any path and $O(QB)$ total query pins including repetitions. Wires and fanout are free. Count each physical gate once. Also assess the following pin restriction separately. Delete all incoming arcs to queries and retain just the ancestors of the listed wires, including the wires. Of the remaining ordinary input pins, at most $O(N/D)$ take values from a query answer or an ordinary gate driving at least two retained ordinary pins. No limit on reuse of raw inputs. All claims are deterministic and exact.",
+      "family": "CHECK",
+      "test": "Locality obligation. Freeze the first independent test and prior exposure before requesting the revision. Review the resource claim, recording separately the pin restriction and exact scope of formal verification. End review by 12:24:44 UTC or earlier verdict. Structural only.",
+      "verifies": "mag-oracle-incidence",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T08:44:08Z",
+      "expires_at": "2026-12-27T09:47:49Z",
+      "description": "Can exact square-threshold decision and every block projection use $2N+O(N/D)$ binary gates and $O(Ln^2\\log D)$ one-bit queries within the stated pin limits?",
+      "checkpoint_at": "2026-12-27T08:47:49Z"
+    },
+    {
+      "id": "mag-merge-mixing",
+      "question": "Fix $s=n^2$, $N=2^n$, $L$ prefix blocks of size $B=\\Theta(n^4\\log n)$ and $H=s\\log_2 s$. Decide exact membership of the whole table in the inner paid De Morgan class. Use only arbitrary one-bit gates of arity $O(B)$ with nesting $O(n/\\log n)$, total pins $O(QB)$, and no ordinary preprocessing. Query pins may carry raw table bits or earlier answers. Each gate may read raw positions in at most $r$ distinct blocks. No local projection outputs are required. Can $Q=O(L)$ hold at $r=\\lceil H\\rceil$, or is strictly more direct mixing necessary? Give quantitative bounds between that test and $r=B$. Fixed topology, count a physical gate once. Merge obligation. Structural only. No solver development or cryptanalysis. Protect until 12:24:44 UTC or earlier settlement.",
+      "family": "MERGE",
+      "test": "My decision-only construction in delivery uses $O(L)$ gates with $r=B$. Assign a random color bit to each block word, compress colors to $O(H)$ bits distinguishing positives differing in more than $O(H)$ blocks. Against a fixed reference, send one change flag per block and collect the sparse addresses. Hall-route changed blocks with constant-degree neighbors among groups of size $B$, selecting one word per bucket bit by bit. Then use a projection tree on changed words only. Lower control: for two blocks never read together, put the same near-full $H$-bit payload there and zero elsewhere. Equal transcripts give all crossed acceptances. Summing over pairs forces $Qr\\ge(1/2-o(1))LH$. Check both arguments, then attack the remaining mixing gap. Removing the local projection outputs is essential. Keep any obstruction to the construction distinct from a lower bound.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "For exact square-threshold decision, how many one-bit queries are needed if each query reads raw positions in at most $r$ different prefix blocks?"
     }
   ]
 }
