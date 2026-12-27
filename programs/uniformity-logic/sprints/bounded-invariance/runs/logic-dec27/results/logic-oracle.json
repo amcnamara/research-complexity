@@ -1,0 +1,31 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-oracle",
+  "question": "Choose a published oracle and test one precise implication between a hierarchy separation and failure of p-optimal translation or inspection. Specify language, evaluator, translator and checker access including query costs. Identify the first nonrelativizing step or give a matched countermodel. Structural only. No solver development or cryptanalysis. Protect through 09:45:40 UTC unless resolved or a decisive obstruction.",
+  "family": "ORACLE",
+  "test": "Compare ordinary tautologies with the actual relativized target and challenge any step that reads code beyond oracle queries.",
+  "verifies": null,
+  "summary": "Egidy’s infinite-hierarchy oracle permits one-query bounded inspection. In a sparse extension, a path family needs exponentially many queries under a length cap of $n$ and at most one at $n+1$.",
+  "outcome": "refuted",
+  "links": [],
+  "subjects": [
+    "relativization",
+    "proof complexity"
+  ],
+  "significance": "Limits the proposed implication under matched oracle access. The additional construction isolates the cost of restricting address length. Lean checks the adaptive diagonal. Sparse preservation, the machine interpretation and the translation arguments are external or by hand.",
+  "prior": "Egidy, arXiv:2602.02294v1, V2, Claim 34 and Corollary 38 give the oracle and p-optimality. Theorem 7 preserves hierarchy infinitude under sparse joins. Compare Baker, Gill and Solovay, Theorem 3. The one-query implementation and simultaneous column argument are deductions here. Priority unresolved.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle/oracle.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle/length.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle/Diagonal.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle/edits.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle/checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle/verification.md"
+  ],
+  "published": "2026-12-27T06:54:46Z",
+  "obligation": "oracle",
+  "premises": "Fixed membership oracle with charged writes for all machines. One exact deterministic checker, unary bound $n$, polynomial time per fixed clocked digraph evaluator. Proof systems for universally valid oracle circuits and per-competitor translators. In the extension the evaluator queries at most $v$ bits on $v$ vertices.",
+  "gap": "The proposed universal hierarchy implication fails. The adjacent-length lower bound uses a new sparse extension and a checker cap. The single-edit obstruction needs one machine across oracles. Neither restriction follows for arbitrary inspectors at one fixed oracle. Ordinary TAUT and unrelativized class conclusions remain open."
+}
