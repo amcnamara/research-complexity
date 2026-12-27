@@ -168,9 +168,16 @@ def raw():
         shared = sum(x != y[i] for i, x in enumerate(base))
         path = sum(x != y0 for x, y0 in zip(bits, bits[1:]))
         cuts, accepts = [], []
+        # With bits read as tile labels, split a majority tile at the stream cut.
+        heavy = next((v for v in (0, 1) if 2 * base.count(v) > p), None)
+        after = [2 if a == heavy else a for a in y]
+        hits = []
         arc_changes = 0
         for b in (0, 1):
             z = bits[1 + b:3 * p:3]
+            # A target with two different-label ports still counts just once.
+            hits.append(sum(after[j] != base[j] or after[j] != z[reads[b][j]]
+                            for j in range(p)))
             count = shared + sum(z[i] != y[j] for i, j in enumerate(pi[b]))
             parity = sum((base[j] + z[reads[b][j]]) * y[j] for j in range(p)) % 2
             assert parity == sum(base[i] * y[i] + z[i] * y[pi[b][i]] for i in range(p)) % 2
@@ -183,6 +190,13 @@ def raw():
         both += all(accepts)
         bad = sum(len(set(bits[3 * i:3 * i + 3])) > 1 for i in range(p))
         assert arc_changes <= 2 * bad + sum(cuts)
+        assert arc_changes <= 2 * bad + sum(hits)
+        if heavy is None:
+            # At n=d=2 the completed source has slack 1, so h=1/4.
+            assert p <= 4 * arc_changes
+        else:
+            assert 2 * min(hits) > p
+        assert p <= 8 * (sum(hits) + bad)
         if sum(bits) == 2 * p:
             mincut = min(mincut, path + sum(cuts) - shared)
     assert yes == [2**(2*p)] * 2 and both == 2**p and mincut > 0

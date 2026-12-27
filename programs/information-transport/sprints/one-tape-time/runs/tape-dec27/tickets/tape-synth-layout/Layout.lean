@@ -1,5 +1,7 @@
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Logic.Function.Iterate
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -100,6 +102,78 @@ theorem slot_expansion (hl : Cycles L T d) (hr : Cycles R U d)
 #print axioms size_over
 #print axioms contains_fibers
 #print axioms slot_expansion
+
+section Labels
+variable {J : Type} [DecidableEq J]
+
+def changes (T : V → V) (col : V → J) : Finset V :=
+  univ.filter fun v ↦ col v ≠ col (T v)
+
+open scoped Classical in
+noncomputable def hits (T : V → V) (col port y : V → J) : Finset V :=
+  univ.filter fun j ↦ col j ≠ y j ∨ ∃ v, T v = j ∧ port v ≠ y j
+
+/-- Count distinct targets. Either the identity or the incoming port is split. -/
+theorem charge (col port y : V → J) (bad : Finset V) (inj : Function.Injective T)
+    (clean : ∀ v, v ∉ bad → port v = col v) :
+    (changes T col).card ≤ (hits T col port y).card + bad.card := by
+  have bound : (changes T col \ bad).card ≤ (hits T col port y).card := by
+    apply card_le_card_of_injOn T _ inj.injOn
+    intro v hv
+    obtain ⟨hc,hb⟩ := mem_sdiff.mp hv
+    have diff := (mem_filter.mp hc).2
+    refine mem_filter.mpr ⟨mem_univ _, ?_⟩
+    by_cases heq : col (T v) = y (T v)
+    · right
+      refine ⟨v, rfl, ?_⟩
+      rw [clean v hb, ← heq]
+      exact diff
+    exact Or.inl heq
+  exact card_le_card_sdiff_add_card.trans (Nat.add_le_add_right bound _)
+
+variable [Fintype J]
+
+omit [DecidableEq V] in
+theorem sum_over (col : V → J) :
+    Fintype.card V = ∑ j, (over col {j}).card := by
+  have maps : (univ : Finset V).toSet.MapsTo col (univ : Finset J) := fun _ _ ↦ mem_univ _
+  simpa [over] using card_eq_sum_card_fiberwise maps
+
+theorem sum_out (T : V → V) (col : V → J) :
+    (changes T col).card = ∑ j, (out T (over col {j})).card := by
+  have maps : (changes T col).toSet.MapsTo col (univ : Finset J) := fun _ _ ↦ mem_univ _
+  rw [card_eq_sum_card_fiberwise maps]
+  refine sum_congr rfl fun j _ ↦ ?_
+  apply congrArg Finset.card
+  ext v
+  simp only [out, changes, over, mem_filter, mem_univ, true_and, mem_singleton]
+  constructor
+  · rintro ⟨hne, rfl⟩
+    exact ⟨rfl, Ne.symm hne⟩
+  · rintro ⟨rfl, hne⟩
+    exact ⟨Ne.symm hne, rfl⟩
+
+/-- Light case of the receiving test. Use slot_expansion for the small-set premise. -/
+theorem light_bound (col port0 port1 y : V → J) (bad : Finset V)
+    (injT : Function.Injective T) (injU : Function.Injective U)
+    (clean0 : ∀ v, v ∉ bad → port0 v = col v)
+    (clean1 : ∀ v, v ∉ bad → port1 v = col v)
+    (light : ∀ j, 2 * (over col {j}).card ≤ Fintype.card V)
+    (D : ℕ) (expand : ∀ S : Finset V, 2 * S.card ≤ Fintype.card V →
+      S.card ≤ D * ((out T S).card + (out U S).card)) :
+    Fintype.card V ≤ D * ((hits T col port0 y).card + (hits U col port1 y).card +
+        2 * bad.card) := by
+  have step := sum_le_sum (s := univ) (fun j _ ↦ expand (over col {j}) (light j))
+  rw [← sum_over, ← mul_sum, sum_add_distrib, ← sum_out, ← sum_out] at step
+  refine step.trans (Nat.mul_le_mul_left D ?_)
+  have aux := Nat.add_le_add (charge col port0 y bad injT clean0)
+    (charge col port1 y bad injU clean1)
+  rw [add_add_add_comm, ← two_mul] at aux
+  exact aux
+
+#print axioms charge
+#print axioms light_bound
+end Labels
 
 def level (A B C D n i j : ℤ) : ℤ := n * (A*i + B*n) - j * (C*i + D*n)
 
