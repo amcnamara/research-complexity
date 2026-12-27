@@ -1,0 +1,52 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-allocation",
+  "question": "Let $m\\ge1$ be integral, $\\mathcal F$ a nonempty family of nonempty subsets of $[m]$ with union $U$ and binary incidence rank $d$. For each $S$ fix $0\\lt\\epsilon_S\\le1/3$. Fix $0\\lt\\delta\\le1/2$. A word $x$ of $m$ bits and $S\\in\\mathcal F$ are fixed before independent public and private coins and noise. An observer ignorant of $S$ can only access $x$ by adaptively reading individual coordinates with repetitions and independent correctness probability $(1+\\delta)/2$ per read. Local work is free. After at most $T$ reads on every history, only a fixed $q$-bit message and public coins reach a reader given $S$. All retained control counts. No feedback or further access. The parity on $S$ must have error at most $\\epsilon_S$ on each pair. Define $\\Phi=\\min\\{\\sum_{i\\in U}\\ln(1/e_i):e_i\\gt0,\\ \\sum_{i\\in S}e_i\\le\\epsilon_S\\ \\text{for all } S\\}$. Is it true that every such procedure has $q\\ge(1-H_2(1/3))d$ for binary entropy in bits and expected reads under uniform input and all randomness at least $\\Phi/(80\\delta^2)$, and that a single procedure achieves $q\\le d$ and $T\\le 3\\Phi/\\delta^2$?",
+  "family": "CHECK",
+  "test": "Record your own first adverse test and prior exposure before release. Review each assertion separately.",
+  "verifies": "sb-noise",
+  "summary": "For late parity queries with independent noise, the report bound and joint construction hold, and expected reads under uniform input are at least $`\\Phi/(72\\delta^2)`$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "noisy queries",
+    "random access codes"
+  ],
+  "significance": "A shared random skip makes marginal bit errors violate a row cap even when every requested parity succeeds within budget. Clipping before averaging gives one feasible vector despite these correlations. Accept the pinned family statement for the prediction obligation.",
+  "prior": "Nayak v3 Theorem 2.3 gives the random access factor. Evans and Pippenger equations (3.1)–(3.4) and Theorem 5.1 treat product posteriors and one parity. Zhu et al. v1 Lemma A.3 gives the adaptive divergence identity. Gu, Li and Xu (2026) v1 Theorem 1 treats a single function at fixed noise. Priority for the simultaneous allocation remains open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-allocation/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-allocation/Clip.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-allocation/Posterior.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-allocation/audit.py"
+  ],
+  "published": "2026-12-27T13:03:52Z",
+  "obligation": "prediction",
+  "premises": "A capped adaptive observer reads single bits with fresh correctness probability $`(1+\\delta)/2`$ for $`0\\lt\\delta\\le1/2`$. The question is hidden during acquisition. Only $q$ fixed bits and public coins reach the reader. Pointwise error is at most $`\\epsilon_S`$ with $`0\\lt\\epsilon_S\\le1/3`$. Every protocol satisfies $`q\\ge(1-H_2(1/3))d`$. A single optimal allocation and the basis parities of one estimated word give $`q=d`$ and $`T\\le3\\Phi/\\delta^2`$.",
+  "gap": "The three assigned claims are confirmed. The passage from protocols to finite tree mixtures, the combination of the Lean lemmas, the report argument and the construction are proved by hand. Transfer to other observations would require a new check of posterior factorization. Other parent claims and priority remain outside the verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T12:43:46Z",
+      "test": "Try to beat the allocation by skipping all expensive coordinates on correlated rare histories, with nested or overlapping questions of very unequal errors. Under the uniform prior factor each stopped transcript likelihood and price each coordinate by its expected signed log odds, auditing repeats and stopping. Turn that price into a lower quantile of the posterior error. Test whether a truncated linear bound on the parity error can aggregate these quantiles for every set at once without assuming a single good transcript, with explicit constants at error one third and near zero. Enumerate small adaptive trees and a randomized skip mixture with exact probabilities. Independently check the rank bound under private decoding and public mixtures, and integer repetition rounding against the same allocation including dependent queries and irrelevant coordinates.",
+      "exposure": "Reused CHECK session. I reviewed the deterministic opening, public-coin table and fractional cover results. I have seen the sprint's noisy-observation assignment, program state, prior work on random access bounds, research searches and some run records. Those could include earlier leads. I do not recall reading a proof or code for this allocation statement. Treat this as an informed independent test."
+    },
+    "pin": {
+      "at": "2026-12-27T12:44:11Z",
+      "revision": "66d8c5ba3576b0421f23155bc7e284fe23dda9b2",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noise/Allocation.lean": "7a06c5f9aae403131989e4f7b54437b738748c4e8d0be3de202df760b1dd5f96",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noise/check.py": "c70177c21d1dcd6d2bc4302e48f751bff4bcb5ecd3cff3645bb94e3313d9ce76",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noise/entropy.md": "7f0d1f6c9ac75277217ce3bb5f4fb51699e94439d4e695bef00b025afe493453",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noise/formal.py": "dfd177204cebaf4ae27efd793f51f6804c21be13d22503d66bb59b1f6f4eabb0",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noise/prediction.md": "27fa981fed41e36f66dc4d9031c55f9d8da84d9f54a74593d711b7b237d4fb07",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noise/proof.md": "39f729d2c3e654f4b4ccbbb6c7eb4872d319166fe5b218a621d0bbdba7a67f26",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noise/return.md": "e83e0ebdf3bbbea3d978736d79a9047a4b5a5e9a993eea9a711c0639135406cc",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noise/tolerances.py": "a3acb462f9759f4f32e23de6b8ffb168c546690810f8b738d6537e8da8ffa3ea",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noise/verification.md": "403d2abd473e9a4d21e89e6063a1dd8d4ac3f7581d9f97646e87b91c6eaaebfa",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-noise.json": "0e33a2ce3912d9555218b7d0075ec4c848b9e3f723e9ac6a6643cef57b9e67e2"
+      }
+    }
+  }
+}
