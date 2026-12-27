@@ -1,0 +1,55 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-degree",
+  "question": "For each fixed integer $D\\ge0$ and each fixed nonnegative integer function $f$ computable in deterministic polynomial time on unary inputs with $f(n)=o(n)$, decide the following assertions. Use an ordinary first-order sentence with just two reusable variable names, equality, simple undirected adjacency and a unary singleton naming the first vertex. At positive size $n$, ask whether on one labelled graph of maximum degree at most $D$ at least $f(n)$ different choices of first vertex give each truth value. Labels are unavailable to the sentence. Both the exact size question and existence at any positive size through the bound admit one computable deterministic algorithm on the sentence and unary input, polynomial per fixed sentence including all setup and writing. Reject the zero input in each case. No monotonicity or supplied convergence rate and no effective polynomial degree are assumed. Further, for fixed $D$ and sentence the exact answers for $f(n)=\\lceil\\log_2(n+1)\\rceil$ and $f(n)=\\lceil\\sqrt n\\rceil$ are eventually constant with the same value. Structural only, no cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and your independently chosen adverse test before reading any evidence.",
+  "verifies": "logic-synth-degree",
+  "summary": "Confirmed exact and inclusive inspection under a fixed degree cap for every polynomial-time unary threshold $f(n)=o(n)$, even with dips.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "order-invariance",
+    "finite-model-theory",
+    "bounded-degree"
+  ],
+  "significance": "For fixed cap and sentence, the exact answers for $\\lceil\\log_2(n+1)\\rceil$ and $\\lceil\\sqrt n\\rceil$ eventually equal the same computable bit. Rare isolates explain why parity can still matter for small counts at degree one.",
+  "prior": "Berkholz, Krebs and Verbitsky Lemma 7.2 treats uncolored replies. Dawar and Kopczyński Theorems 5.1–5.2 use truncated local counts and give a nondeterministic spectra bound. Kopczyński and Tan Theorem 2.1 handles fixed counting sentences. Growing numbers of marked starts need a uniform size transfer. Prior sprint exposure is recorded. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-degree/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-degree/Ball.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-degree/Reserve.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-degree/Inspector.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-degree/assignments.py"
+  ],
+  "published": "2026-12-27T13:34:03Z",
+  "obligation": "symmetry",
+  "premises": "Fix $D\\ge0$ and nonnegative integer $f(n)=o(n)$ computable in polynomial time on unary input. Use two first-order variable names, equality, simple undirected adjacency and one singleton, with invisible labels. On one graph of maximum degree at most $D$, require $f(n)$ distinct starts per sign. Both queries reject zero. One deterministic procedure per fixed $D,f$ takes the sentence and unary size or bound, with all costs polynomial per fixed sentence. No modulus or effective degree is assumed.",
+  "gap": "Graph assembly, realization of the comparison hypotheses, translation from ordinary syntax and the complexity bound are hand proofs. Lean checks moves, reserves, copied layers and arithmetic, including inspection given transfer. Finite tests are separate. Other vertices may vote freely, so this gives no exact-half guarantee or simulation of the full inspector.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T13:17:20Z",
+      "test": "Try to falsify eventual constancy by degree-induced parity, gaps or witnesses with an unbounded but sublinear number of exceptional starts. Test degree zero, matchings with and without isolates, paths, cycles, highly imbalanced disjoint unions and graphs with a few distinguished points. Try a sentence seeing uniqueness globally while using the singleton as an extra parameter locally. A local similarity test need not be enough to realize both signs on one graph of every large size. Check any padding or replication against remote witnesses, equality, nonneighbors, short cycles, degree overflow, and exact label counts. Probe arbitrary late spikes, zeros, dips and small impossible sizes. Require a single terminating exact-size procedure without a modulus or oracle for realizability, then verify inclusive scanning, the two specified ceilings, eventual common value and all unary costs including preprocessing.",
+      "exposure": "Substantial exposure in this sprint. I previously checked the simple first-point, half, quarter, sublogarithmic and logarithmic minority and rational power claims, plus related history, order, clock and counting work. I know the two-name type and singleton counting arguments and graph layouts. The prior power evidence explicitly suggested a bounded-degree follow-up and noted the fixed-diameter obstruction to its parser. I have seen program summaries and search listings. I know standard bounded-degree locality and two-variable small-model ideas. I have not deliberately read this degree proof for this assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-27T13:17:54Z",
+      "revision": "19d696ed377e8dfcbc99e6f085cee1feb6da1e44",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/Sizes.lean": "97fc3d3c358f4b611f386392bd328696a6e23d15edd5e96e88987f456c7a433c",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/TwoNames.lean": "720e4d7623c97df2865c0bf166f3e25960d14c22c1352ea118a89d720bd30c7b",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/balance.md": "f9a4b82bc66d3949308c7092df49c13966ebf6f58e76594cb5585b848bb7e0ff",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/cells.py": "36c21f1c61cb922a6ffb2b5cbeef98d1ec80830eb63e47e170b180cc2b42b13c",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/local.py": "5bc444abc1b08c1b4d0560a7a9c616f12e87e85cb952ab5f198fb6e98cd1cc8d",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/locality.md": "048fbca9d5804df37e3b37ce2a5455fc3c9a2ddc5babbd6082bd12c228a78f6a",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/result.md": "293e2253a3dc74f255ed937bfd1fb97575e44d42c8009f62d3df89ade99afca5",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/sizes.md": "b5a90a3bfc8471a1e91eb9dbaee8fde91a4e1cb4fbe046dec4bf3a2c10bf1031",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/sources.md": "819b488b144511e79c16a8a2dd96256b7b667e758d725e081e2ca8317a3a4e48",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/transfer.py": "1646bc498168698d683376c9b5e093f2586a5546d936f4cabe2381f629812f4a",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-synth-degree.json": "7dfa3e3be57b442bd277bf9c358cc1548f0394d7be67b2497bfba6d92a4c0e96"
+      }
+    }
+  }
+}
