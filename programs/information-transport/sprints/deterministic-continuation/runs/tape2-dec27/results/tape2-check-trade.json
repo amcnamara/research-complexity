@@ -1,0 +1,51 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-check-trade",
+  "question": "Use binary logs and increasing binary addresses. For fixed rational $0\\lt\\mu\\lt1/8$, let $N=2^n$, $B=N/2$, $F=0^B$, $S=\\lfloor N^\\mu\\rfloor$, $L=\\lceil\\log_2 S\\rceil$, $Z=SL$, $Q=2^{\\lfloor(\\log_2 Z)/2\\rfloor-8}$. YES means the whole table has a circuit of at most $S$ binary AND, binary OR and unary NOT gates with free inputs, sharing and output, either free or unit-cost constants. On the suffix of length $B$ take the low $\\log_2 Q$ bits of the address as $x$ in the field of size $Q$ in a fixed polynomial basis. The remaining suffix address bits specify the coefficients of $p$ in successive field words with fixed zero padding. Put $y_{p,x}=U_{x,p(x)}$ for $Q^2$ independent uniform bits $U$.\n\nIn a fixed enumeration of finite deterministic machine descriptions consider machines with fixed finite control and alphabet, one initially blank two-way work tape, one local head, a separate pausable forward read-only input with permanent marker, one verdict through halt, no length, advice, reset, clock, position signal or feedback. A step inspects both current symbols, may rewrite the scanned work cell, moves that head by at most one, and consumes zero or one letter. Normalize early verdicts by draining without work motion or edits. For $Fy,Fz$ let $P^+,P^-$ count work displacements from just after advancing off $F$ before inspecting the suffix through marker arrival, and $T^+,T^-$ count subsequent work displacements through halt. All earlier work is charged separately without a cap.\n\nTake any integer sequence $t=t(n)\\to\\infty$ with $t\\le Q/\\sqrt n$, and let $H=Q\\lfloor Q/t\\rfloor$. In a fixed enumeration padded so normalized machine $i\\ge1$ has at most $2^i$ states and work symbols each, include each exact decider with $i\\le n$ and $j^{13}\\le t$, where $j=Ci$ and $C$ is a sufficiently large fixed positive integer depending only on the exponent and encoding. For each such sequence and all sufficiently large $n$, is there one law of pairs before selecting any particular machine, with the entire uniform seed marginal, $Fy$ YES, $Fz$ NO and distance at most $33Z$ on every pair, such that outside one seed set of mass $2^{-\\Omega(H)}$ the following holds simultaneously for every included decider? Either $\\min(P^+,P^-)\\ge R_i=\\lfloor Bt/j^{12}\\rfloor$ or $P^+=P^-\\lt R_i$ and $\\min(T^+,T^-)\\ge\\lfloor BH/j^{10}\\rfloor$. No efficient sampler is required. In particular for $t=\\lfloor Q/\\sqrt n\\rfloor$ does each actual execution of every fixed exact decider incur $\\Omega(B\\sqrt S)$ moves from the common cut, outside seed mass $2^{-\\Omega(n\\sqrt S)}$, without a read cap?",
+  "family": "CHECK",
+  "test": "Freeze exposure and a first independent adverse test before any disclosure. Assess the statement and its quantifiers separately.",
+  "verifies": "tape2-source-pairs",
+  "summary": "One shared law forces $\\Omega(B\\sqrt S)$ moves on each verdict from the common cut for every fixed exact deterministic decider on typical seeds.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=tape2-dec27/tape2-check-shared"
+  ],
+  "subjects": [
+    "one-tape MCSP"
+  ],
+  "significance": "Taking $t=\\lfloor Q/\\sqrt n\\rfloor$ gives $\\Omega(B\\sqrt S)$ moves on each verdict from the cut for each fixed exact decider, outside seed mass $2^{-\\Omega(n\\sqrt S)}$ without a read cap.",
+  "prior": "Thistlethwaite uses simultaneous windows on an accepting run. Khanukov v1.0.2 fixes a YES law. The earlier shared-list check supplies the adaptive counting method. This check varies the tile width and verifies both sums of duplicated crossing charges with integer floors. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-trade/review.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-trade/Charges.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-trade/budgets.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-trade/holds.py"
+  ],
+  "published": "2026-12-27T17:34:19Z",
+  "obligation": "source",
+  "premises": "Fix rational $0\\lt\\mu\\lt1/8$, $N=2^n$, $B=N/2$, $S=\\lfloor N^\\mu\\rfloor$, $Z=S\\lceil\\log_2 S\\rceil$ and the specified field source after $0^B$. A schedule $t\\to\\infty$, $t\\le Q/\\sqrt n$ fixes one law, $H=Q\\lfloor Q/t\\rfloor$. Preserve uniform seeds with opposite labels within $33Z$ on every draw. For exact deterministic machines in the padded list with $i\\le n$, $j=Ci$, $j^{13}\\le t$, use one blank work tape, a pausable forward input and separately charged prefix work. Outside one seed mass $2^{-\\Omega(H)}$, simultaneously for each included machine both reads reach $\\lfloor Bt/j^{12}\\rfloor$ or match below it and both later costs reach $\\lfloor BH/j^{10}\\rfloor$.",
+  "gap": "The law can depend on the schedule and semantically filtered list. Constants at the largest $t$ may depend on the fixed decider. No efficient sampler, prescribed error, or necessity of the $\\sqrt L$ loss follows. This review excludes the separate span hypothesis.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T17:18:21Z",
+      "test": "Try to break the shared law when the read cap for low indices grows very large and machine widths grow at the high end. Seek incompatible read partitions or costly returns on new tiles, allowing long holds at the cap and distinct stop letters. Use an independent summable budget by index, choosing tile and snapshot sizes from the ratio of the read cap to the interval length. Test at the maximal t where ordinary read fields can cost a constant fraction and the slowest t where all side exposures accumulate. Bound discarded advances, private coordinates across all machines, greedy conflicts and integer floors at both extremes. Check whether one adaptive bad-seed encoding suffices without conditioning on records, and whether the claimed last specialization pays on each execution with no cheap-read hypothesis.",
+      "exposure": "This CHECK session previously reviewed the last-bit, interval, paired-choice, one-machine joint and common-list statements. I know the field source, stopped exchanges, header qualification for read tiles, snapshot argument against repeated use of a tile, joint records and the side-coordinate deletion test on the earlier list law. I have also seen supervisor comparisons and run summaries or commit subjects. I have not opened the evidence for this assignment before the freeze."
+    },
+    "pin": {
+      "at": "2026-12-27T17:20:06Z",
+      "revision": "00a6203de16fc16c67f955a248179fc6786e8963",
+      "files": {
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source-pairs/Joint.lean": "141b1d472ef7749341ed6039629deb2154de34728e7e2204ef8d698e4851c401",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source-pairs/checks.md": "57b348056606a411ff05696c3189ec6d38eca67c1e9dd662bc98487bd3ffc8c7",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source-pairs/counts.py": "cf9539120a047ab698c14ca23db771ad270fe9ff8babd014671cb1138b0ff593",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source-pairs/joint.md": "62f7609e258b6165e363f543e11f3b64af719fd66b94a76a00c4ad51f856ad48",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source-pairs/spans.md": "b8b3878bceb5385f47c434ce20f51253ff698ba235d518833344759a64dcc068",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source-pairs/traces.py": "6a31745c82074ac058bf2520a43389824f490d1de329b25b7ef1a4e2be4b2389",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source-pairs/trade.md": "028a579030555f275a9fc9dcb48238e422e4a6b4b034c5cf5189d8cacbefee33",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/results/tape2-source-pairs.json": "4554dd85e863a2747a629db76b3419e4f4256d9abf4f029b971da556010df203"
+      }
+    }
+  }
+}
