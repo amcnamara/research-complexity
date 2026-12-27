@@ -1,0 +1,45 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-ternary",
+  "question": "Gadget. Seek one family of simple connected graphs of maximum degree three, with $n$ vertices, one charged vertex and order scales of bounded ratio, needing $2^{\\Omega(n)}$ physical binary rectangle DAG vertices on the full product. Each party independently gives one nonempty subset of $\\{0,1\\}$ per edge. Output any edge without singleton intersection or any vertex where all incident intersections are singletons whose bits sum modulo two to the wrong charge. Full root, covering children, arbitrary enlargement and reuse, fixed answer at each sink, zero error. As a first test, can such a bound be transported through arbitrary subdivisions and two disjoint copies to the exact one-NOT claim of l2-product/dense.md at 551ecf0dd8e90359ac5b4b8c725d84baaed4ff23? Then target the missing single-cell lower bound, an upper barrier, or a quantified limit to one direct proof. Distinguish circuit and search. Structural only. Protected to 19:55 UTC or decisive handback.",
+  "family": "HOST",
+  "test": "Before comparing, record a prediction. Allow a failure anywhere in the product. Challenge use of fixed exterior letters when surplus ports are enabled on the inactive block. The previous lift-dec27/lift-products bundle.md uses many cells per logical edge, and rigidity.md and one-row.md limit fixed lists in degree reduction. Test a direct low-degree argument or a genuinely different transfer. A high-degree lower bound or charging descendants twice cannot by itself supply the claimed source.",
+  "verifies": null,
+  "summary": "Subcubic ternary search reduces to edge failures on the same graph at quadratic cost. Section parity blocks the two-copy argument and a Bob test limits direct degree recovery. Exponential hardness remains open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-products",
+    "extends=lift2-dec27/l2-product",
+    "uses=lift2-dec27/l2-check-circuit",
+    "uses=lift2-dec27/l2-host",
+    "uses=lift-dec27/lift-synth"
+  ],
+  "subjects": [
+    "Ternary intersection search",
+    "Partial assignments to parity equations",
+    "Polynomial calculus degree recovery",
+    "Private carving width"
+  ],
+  "significance": "The needed source is equivalent to edge failure on a restricted product on the same graph, and to partial star conflicts with arbitrary degree at combined vertex and edge cost. The closed conversions preserve each NOT cap. A linear exponent must survive on a product with private high-width odd components on both sides.",
+  "prior": "The earlier product comparisons price subdivision and parallel ternary bundles with fixed-list degree barriers. The product and two-address descent proofs use an inactive copy. The new section parity test rules out that transfer for the ternary closures. The degree test and conflict reduction are separate from the earlier rigidity claims. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-ternary/result.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-ternary/transport.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-ternary/degree.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-ternary/partial.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-ternary/failure.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-ternary/width.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-ternary/checks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-ternary/Parity.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-ternary/Stars.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-ternary/verify.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-ternary/normal.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-ternary/lists.py"
+  ],
+  "published": "2026-12-27T17:34:05Z",
+  "obligation": "gadget",
+  "premises": "Connected simple subcubic graph with $n$ vertices, $m$ edges and odd charge. Private letters are nonempty subsets of the two bits. Full Cartesian product, every failed edge or wrong entirely passing star, physical binary rectangle DAG count with arbitrary reuse, exact answers. Closed circuits count shared binary gates and unary NOTs including producers. The structural comparisons are unconditional. Only the conditional expander consequence imports the minor theorem.",
+  "gap": "No $2^{\\Omega(n)}$ family or universal subexponential solver is known here. The direct degree obstruction assumes recovery of a specified partition at a fixed Alice row. The two-copy obstruction applies to the ordered slices. A search lower bound still needs a different step at one NOT. The global proofs await independent review."
+}

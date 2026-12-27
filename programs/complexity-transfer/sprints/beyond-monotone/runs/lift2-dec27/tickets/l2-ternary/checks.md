@@ -1,6 +1,6 @@
 # Verification record for one ternary cell
 
-The [section and subdivision results](transport.md), [direct degree obstruction](degree.md) and [partial assignment comparisons](partial.md), [same-graph failure reduction](failure.md) and [width bound](width.md) are mathematical arguments. The following checks isolate their local premises and adverse cases.
+The [section and subdivision results](transport.md), [direct degree obstruction](degree.md), [partial assignment comparisons](partial.md), [same-graph failure reduction](failure.md) and [width bound](width.md) are mathematical arguments. The following checks isolate their local premises and adverse cases.
 
 ## Lean declarations
 
@@ -26,6 +26,10 @@ All fifteen `#print axioms` statements were inspected. `sameBit` uses no axioms.
 * At every odd charge on complete graphs of orders two, three and four, and at a singleton endpoint of a six-vertex path, check a visit separately on every row and column at every vertex. This gives 25,122 visits per side. It then runs the full guarded update schedule starting from each generator. There are 10,946 early stops and 1,432 final marginal tests. The reverse edge-to-star calculation tests 332 stable negative generators.
 * Use the same complete graphs and the complete bipartite graph with two parts of size three and one charge. Check all 68,677 reduced pairs for at least one edge failure and absence of vertex answers. For each of the 567 private inputs compute an optimal carving of the first odd wildcard component by subset recursion. Check the component reconstruction by fixed edges. Generate rectangles from **all** descendant sets and boundary bits with odd mismatch, allowing multiple rows at one state and choosing a canonical witness when necessary. On every one of 93,813 pairs in these 2,059 public states, check either a terminal failure or a transition into the rectangle with strictly smaller size. There are 67,833 interior answers, 15,528 singleton answers and 10,452 transitions. Among the states, 58 with nonempty column sets have distinct private shores in use, and 240 destinations have visits from multiple parent states. This tests the ternary construction in (16). It does not certify the general asymptotic counts.
 
+## Additional controls
+
+[lists.py](lists.py) checks the two handback controls. For the complete graphs of orders two to four with a singleton charge, enumerate all 262,664 words of the edge-port cubes, including words with zero or three allowed letters at an edge. Compare the pruning and binary elimination algorithm and its dual against the closures computed directly from all stable generators. Check the one-NOT switch at each possible tie weight, with both outputs allowed from the simulated circuit away from its specified layer. For these graphs, the complete bipartite graph with three vertices per part, and two triangles joined by a bridge, test the odd component disclosure against every stable column. The chosen vertex sets give 56,944 cases with a common wildcard and 12 with differing boundary parity.
+
 ## Replay
 
 From the repository root with the indicated Mathlib build available, run
@@ -36,6 +40,7 @@ set -eu
 d=programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-ternary
 python3 -B "$d/verify.py"
 python3 -B "$d/normal.py"
+python3 -B "$d/lists.py"
 node graph/github_math.cjs "$d"/*.md
 test "$(git -C "$HOME/Workspace/math/.lake/packages/mathlib" rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
 export LEAN_PATH="$(printf '%s:' "$HOME"/Workspace/math/.lake/packages/*/.lake/build/lib/lean)"
