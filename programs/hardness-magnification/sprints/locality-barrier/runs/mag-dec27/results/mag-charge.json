@@ -1,0 +1,32 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-charge",
+  "question": "Test one published unrestricted size argument against correlated inputs in shared DAGs, with the exact $n^2$ De Morgan MCSP slice as destination. Give a valid once-per-gate inequality or two implementations separating the charge from gate count. Record your prediction on basis and exponent before SYNTH, compare both sparse coefficients and test composition before any refinement. Structural only. No cryptanalysis or solver development. Protect through hour 4 unless settled earlier.",
+  "family": "CHARGE",
+  "test": "Use an ordinary linear-size parity chain as control and check whether restrictions preserve the same family after reuse.",
+  "verifies": null,
+  "summary": "At fixed parameters one linear-size circuit accepts both probe families with sparse edits and rejects every NO of the $n^2$ slice. It misses other YES tables.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "gate charging",
+    "hardness magnification"
+  ],
+  "significance": "Rules out superlinear growth from the two fixed probe families alone even with every genuine NO rejected. Overlapping restrictions require a per-gate load bound.",
+  "prior": "Artsemyeu v2 §2 gives the two-corner trace. Thistlethwaite v3 covers the square threshold and its companion supplies the menu degree bound. Zhang 2611.03452 Lemma 2.8 gives the degree criterion. The sparse split list and the deterministic upper bound inside the exact YES set are candidate deductions. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge/obstruction.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge/charge.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge/Split.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge/Votes.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge/Charge.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge/tests.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge/traces.py"
+  ],
+  "published": "2026-12-27T04:31:20Z",
+  "obligation": "cost",
+  "premises": "One shared deterministic De Morgan DAG, $N=2^n$, inner threshold $n^2$, every NOT and constant paid. For fixed sampler order $K$, mask rank $r$ and $0<\\epsilon<1$, allow arbitrary quadratic replacements on mask fibers and up to $(1-\\epsilon)n\\log_2 n$ edits. Uses Thistlethwaite v3 Theorem 3.3(ii) for the inner field sampler cost.",
+  "gap": "A degree-$D+1$ monomial is a YES missed by the constructed circuit, where $D=\\max(2,K-1)+r$. A stronger lower bound needs additional exact decision constraints. Lean checks the split, vote, expansion and packing lemmas under their hypotheses. The overall proof awaits independent review."
+}
