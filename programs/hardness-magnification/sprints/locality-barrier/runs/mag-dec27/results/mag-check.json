@@ -1,0 +1,40 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check",
+  "question": "Take $w\\ge16$, $m=2^w$, $N=2wm$ and an integer $1\\le r\\le w/2$. Let $D$ be the set of lists of $m$ distinct words of $2w$ bits. Let $F$ map $N$ bits to any finite number of bits, each an arbitrary function of at most $r$ affine parity tests on the input, chosen separately for that output. If membership in $D$ is determined by $F$, then $\\log_2 |F(D)|\\ge (N-2w)/(4r2^r)$. This is a deterministic exact statement. No bound on the complexity of the final membership test is assumed.",
+  "family": "CHECK",
+  "test": "Review only the stipulated deterministic statement under its full quantifiers.",
+  "verifies": "mag-local",
+  "summary": "Confirmed $\\log_2 |F(D)|\\ge (N-2w)/(4r2^r)$ for exact decoding from fixed affine tests per output bit.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "affine observations"
+  ],
+  "significance": "Exact encodings have many accepting outputs even when a parity reads every input bit. Simultaneous collision avoidance and a smaller-child count give an independent proof.",
+  "prior": "Pinned BASELINE.md at e6cdacf44cc920e48bc3516375ea41f61ba6613d. Murray and Williams (Theory of Computing, 2017), Definition 1.1 and Theorem 1.3, charge uniform time per output bit in a different reduction model. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check/Splits.lean"
+  ],
+  "published": "2026-12-27T04:15:40Z",
+  "obligation": "local",
+  "premises": "For $w\\ge16$, $m=2^w$, $N=2wm$, $1\\le r\\le w/2$, $D$ consists of ordered lists of $m$ distinct $2w$-bit words. One deterministic fixed-length map uses at most $r$ fixed affine tests per output bit and any exact decoder on the full cube. Tests may overlap or span the entire input.",
+  "gap": "Only the launch statement is checked. Adaptive tests and errors require new pairing estimates. Image size gives no ordinary gate cost. Lean checks the tree inequality only.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T03:25:55Z",
+      "test": "Try to hide many independent directions behind a shared rare affine switch, with each output changing on as few test patterns as possible. Full parity rank alone need not give image size on D. Strip translation periods from each output, choose a direction fixing previous outputs and changing the next, and test whether simultaneous distinctness of a list and its translate can be too rare on the changing patterns to pay the required conditional entropy. Check forced collisions, the common translation symmetry, and constants at the maximum allowed rank.",
+      "exposure": "No prior exposure to this claim or its proof known to me. I have read the statement and startup instructions only. I know standard linear algebra and entropy arguments."
+    },
+    "pin": {
+      "at": "2026-12-27T03:26:32Z",
+      "revision": "e6cdacf44cc920e48bc3516375ea41f61ba6613d",
+      "files": {
+        "programs/hardness-magnification/BASELINE.md": "aed8289606879a926516cc2f65fdf242839af117d7f0c73c0686d20c3cadf943"
+      }
+    }
+  }
+}
