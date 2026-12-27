@@ -7,3 +7,5 @@ test "$(git -C "$pkgs/mathlib" rev-parse HEAD)" = c44e0c8ee63ca166450922a373c740
 export LEAN_PATH="$(find "$pkgs" -type d -path '*/.lake/build/lib/lean' -prune | paste -sd: -)"
 toolchain=$(cat lean/lean-toolchain)
 "$HOME/.elan/bin/lean" +"$toolchain" --trust=0 -DwarningAsError=true "$here/Reversal.lean"
+"$HOME/.elan/bin/lean" +"$toolchain" --trust=0 -DwarningAsError=true "$here/Pruning.lean"
+"$HOME/.elan/bin/lean" +"$toolchain" --trust=0 -DwarningAsError=true "$here/Energy.lean"
