@@ -1,0 +1,47 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-signed",
+  "question": "Match the signed degree, support and mass controls on the same formula, full index inputs, arbitrary helper assignments, and clause outputs. Quantify a valid cost conversion or an explicit cheap shared cover DAG defeating it. Distinguish a partition from a routing graph and real mass from integer cost. Structural only. No cryptanalysis or solver development.",
+  "family": "SIGNED",
+  "test": "Use the four-occurrence narrow refutation as a hostile control and compare the field-sensitive partition theorem. Identify exactly which class of conversions is excluded.",
+  "verifies": null,
+  "summary": "A four-occurrence formula has exponential real partition mass at $m=2$ and a polynomial covering DAG. Its isolated pyramid forces exponentially many terms over every field at $m=4$.",
+  "outcome": "candidate",
+  "links": [
+    "uses=total-dec25/ge-unary-three",
+    "uses=total-dec25/ge-check-twelve",
+    "uses=total-dec25/ge-check-sixteen",
+    "extends=total-dec25/ge-lift",
+    "extends=total-dec25/ge-lift-allfields"
+  ],
+  "subjects": [
+    "Index lifting",
+    "algebraic partitions",
+    "rectangle DAGs"
+  ],
+  "significance": "Quantifies where a conversion from overlapping covers to signed partitions fails on identical full Index inputs. Small alphabets already witness the obstruction.",
+  "prior": "GKRS Theorem 6 and Pitassi–Robere distinguish field partitions from resolution width at growing alphabets. Uses the earlier regular family and marginal laws, the opening simulation, and published oriented site growth. The supervisor supplied the OR grouping. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/result.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/comparison.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/regular.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/descent.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/fibres.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/Contraction.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/paths.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/paths.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/Crossing.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/binary.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/binary.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/Rows.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/groups.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/groups.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/Hits.lean"
+  ],
+  "published": "2026-12-27T05:03:21Z",
+  "obligation": "signed",
+  "premises": "All $m\\ge2$ addresses, unrestricted tables including helpers, exact pointwise identities and any violated clause. On the same four-occurrence $F_n$, width-six resolution gives $O(n^2m^7)$ nodes with sinks while real partition mass and integer units cost $2^{\\Theta(n+\\log m)}$. The isolated regular pyramid has $\\chi_K=m^{\\Theta(n)}$ for all fields at $m\\ge4$. The site crossing input can be replaced by an elementary contour bound at $m>81$. A separate address encoding gives four-occurrence triples with exponential field count at $m=2$.",
+  "gap": "No polynomial charge per reusable state for the specified costs. The full formula has polynomial field count for polynomial $m$. The count at $m=2,3$ on the original isolated pyramid remains open here. No large resolution width or unrestricted circuit conclusion. Written proofs and selected Lean lemmas await independent review."
+}
