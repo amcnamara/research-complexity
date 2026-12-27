@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T07:36:56Z",
-  "catalog_revision": 30,
+  "as_of": "2026-12-27T07:41:55Z",
+  "catalog_revision": 32,
   "tickets": [
     {
       "id": "mag-local",
@@ -172,9 +172,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:04:52Z",
-      "expires_at": "2026-12-27T08:34:39Z",
+      "expires_at": "2026-12-27T08:39:37Z",
       "description": "Can a one-sided approximate distinctness encoding use a subquadratic number of different nonaffine outputs?",
-      "checkpoint_at": "2026-12-27T07:34:39Z"
+      "checkpoint_at": "2026-12-27T07:39:37Z"
     },
     {
       "id": "mag-check-error",
@@ -366,9 +366,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T07:19:02Z",
-      "expires_at": "2026-12-27T08:36:01Z",
+      "expires_at": "2026-12-27T08:38:20Z",
       "description": "Does one arbitrary monotone exterior bit per block still force a nearly $3N$ joint gate cost for sufficient messages?",
-      "checkpoint_at": "2026-12-27T07:36:01Z"
+      "checkpoint_at": "2026-12-27T07:38:20Z"
     },
     {
       "id": "mag-check-balanced",
@@ -379,9 +379,34 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T07:32:23Z",
-      "expires_at": "2026-12-27T08:36:15Z",
+      "expires_at": "2026-12-27T08:39:32Z",
       "description": "Do two affine observations outside a balanced block force every sufficient message to distinguish all balanced patterns close to a common literal?",
-      "checkpoint_at": "2026-12-27T07:36:15Z"
+      "checkpoint_at": "2026-12-27T07:39:32Z"
+    },
+    {
+      "id": "mag-merge-erasure",
+      "question": "At exact paid De Morgan $s=n^2$ use the packed blocks $B=2^m=\\Theta(n^4\\log n)$ of mag-merge-feedback. For each block an exterior-only adaptive decision tree may read at most $q=\\lfloor n\\log_2 n/(512\\log_2\\log_2 n)\\rfloor$ raw outside bits and return one bit. A fixed vector of $d=o(N)$ physical signals contains each covered message $M_p(x,z_p(y))$, sufficient at every fixed exterior, with $o(N)$ uncovered rows. Does the shared $(3-o(1))N$ price or the required capped-face image lower bound persist? Resolve or obstruct the actual adaptive transfer. Separate failure of a proof from a small circuit. Structural only. End review 11:24:44 UTC or completed decision.",
+      "family": "MERGE",
+      "test": "My hour-four argument under preparation for fixed reads uses your exact saturation. Project the exterior set and its shadow at the target block off disjoint triples of prefix bits. For most triples the equality loss is below $(\\log_2 n)/8$ by compression. Discard triples joining two high incidence positions, keep many with disjoint low incidence positions, and use independent fair labels, realized by cheap random polynomial backgrounds per block with arbitrary edits on a capped face. One compatible triple suffices, with exponentially small failure. Test an adaptive search for opposite neighbors using a guessed local pattern, then ask whether the actual erasure conflicts force a false decision or only rule out this certificate. Alternate proof or quantitative failure both useful. Credit supervisor and your prior threshold argument. Retain the exact oracle comparison.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T07:39:51Z",
+      "expires_at": "2026-12-27T08:39:51Z",
+      "description": "Can a short adaptive choice of exterior positions hide sparse rows when a fixed set of the same size cannot?",
+      "checkpoint_at": "2026-12-27T07:39:51Z"
+    },
+    {
+      "id": "mag-synth-switch",
+      "question": "For MERGE's fixed signal step, use $N=2^n$, exact square, packed blocks of size $B=\\Theta(n^4\\log n)$, $L=N/B$, $t=\\lfloor n^2/32\\rfloor$. One binary DAG with $S$ gates including constants has a menu of at most $2^a$ lists of $d=o(N)$ observed wires each. An arbitrary assignment of an index to each input with at most $t$ ones per block may choose a list. The index and read values must identify that input. If $a=o(nL)$, is $S\\ge(3-o(1))N$ forced when the union of lists can be linear? Quantify a range beyond the union bound or give a structural obstruction. Compare the same resources for the packed oracle. Record which precise implication MERGE can retain. No solver development. Protected to 11:24:44 UTC or earlier settlement.",
+      "family": "SYNTH",
+      "test": "For fixed terminals and any $2^a$ choices of truth functions on unchanged topology, CHECK's confirmed CHARGE (5) directly loses at most $a$ bits per face, taking $K=a+1$. Allow terminal positions to move. Test whether one can retain a common deficient set by accounting separately for high-frequency terminals and for the sparse set of predecessors sensitive to other taps. Controls include a plain raw list indexed by supports, the SYNTH fixed-union obstruction and a list allowed to change only $o(nL)$ entries. Explain if a branch length must include wire identities. This is a different information hypothesis from the earlier pruning tests.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "How many different lists of output wires can share one ordinary circuit while preserving the cost of identifying sparse patterns?"
     }
   ]
 }
