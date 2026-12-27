@@ -1,0 +1,34 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-two-strip-reads",
+  "question": "Use --obligation reuse. On $\\mathbb F_D^3$ for growing primes $D$, $h=D^3$, allow all singleton requests and lines of slopes $1,2,3$ in horizontal layers and all vertical lines. The supplier encodes any word in $[h]^h$ into $h$ bits before demand. The observer has the request and an arbitrary binary table on letters, and may read at most two contiguous intervals of the supplier message, each of length at most $u=o(h)$. Addresses may depend on the table, request and public tape, the second also on the first reply. The reader gets only a fixed $q$-bit report including control, request, addressed letters and public tape. For every fixed word, table and request, independent public coins must give probability at least $2/3$ of at most $b=o(D)$ wrong table answers jointly per line and none per singleton. Descriptions and work free. Can some such $u,b$ and arbitrary redesign give $\\limsup q/h<2^{-6/7}$, or must $\\liminf q/h\\ge 2^{-6/7}$? Protect through 21:34 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Contrast one interval at aae99be6696798671b207dc0ce2d59ca3be3a11d with three at aec596f3a3c602438d35ee9b69e6816ac5f9db4c. The count at 5d68fea7c02b801f1c61a7293b1bbaf4212007c8 rules out two short intervals for recovering the original three exclusion indices on a positive average fraction of triple points, even with arbitrary joint storage. That is a representation obstacle only. Test a direct redesign of the reports or a converse without recovering those indices. Preserve primary comparisons and project math conventions.",
+  "verifies": null,
+  "summary": "With $h$ supplier bits, two adaptive intervals of $o(h)$ bits each have sharp four-direction report rate $2^{-6/7}$ even with $b=o(D)$ line errors. Three reads improve it.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-beat-planes",
+    "uses=sb-dec27/sb-four-directions"
+  ],
+  "subjects": [
+    "communication complexity",
+    "local decoding",
+    "correlation rounding"
+  ],
+  "significance": "Three is the first number of sublinear interval reads that permits a strict improvement in this model. Even a redesigned supplier and a joint reader on the actual word obey the two-read lower bound.",
+  "prior": "The one-interval supplement attains $2^{-6/7}$ and sb-beat-planes gives $0.55199$ with three. The index and fresh sample tests concern specific representations. Barak, Raghavendra and Steurer v1 Lemma 5.2 links variance and correlation. Here a signed sample of pairs bounds conditional covariances at actual incidences under one storage budget. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-strip-reads/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-strip-reads/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-strip-reads/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-strip-reads/TwoReads.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-strip-reads/replay.sh"
+  ],
+  "published": "2026-12-27T19:18:17Z",
+  "obligation": "reuse",
+  "premises": "Prime $D$, $h=D^3$, all verticals, horizontal slopes $1,2,3$ and singletons. One arbitrary $h$-bit encoding before demand. The observer has the request and binary table and reads two intervals of $o(h)$ bits each, the second adaptive. The reader has the fixed report with control, request, addressed letters and public tape. For each fixed input require joint success $2/3$ within $b=o(D)$ errors per line and none per singleton.",
+  "gap": "The two-read converse matches the one-read construction. A third window can be frequent in a third strip direction, so the assignment argument no longer bounds the exception count. The exact three-read and unrestricted rates, the cost of occasional third reads, independent verification and priority remain open."
+}
