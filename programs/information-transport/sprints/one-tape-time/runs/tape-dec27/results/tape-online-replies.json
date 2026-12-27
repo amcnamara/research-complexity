@@ -1,0 +1,39 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-online-replies",
+  "question": "For online, replace a single irreversible materialization by many adaptive one-bit replies in the erased-buffer model of tape-scale-queries. Use the same independent pair stream, dyadic-lag parity, fixed deterministic control, one work head and exact answer at halt as tape-online-mask. Permit an arbitrary stateless Boolean predicate for each query length, unbounded round count and either polarity. All queries on the counted paths have length at most $n^C$ for fixed $C$. For every partition of a query's positions between two parties suppose the indicator matrix of each possible reply admits real vectors $u_x,v_y$ with entries $\\langle u_x,v_y\\rangle$ and $\\max_x\\|u_x\\|\\max_y\\|v_y\\|\\le G$. Can polynomial $G$ still force $\\Omega(n^2/\\log^{3/2} n)$ work moves through one verdict except on exponentially small mass in $n/\\sqrt{\\log n}$? Give explicit dependence on the price, or a decisive counterexample to this charge. Compare equality of two halves with its complement on arbitrary splits, including mixed local and separated pairs. Explain what a count of small-circuit positive words alone buys. Identify the first unmatched premise for the SCALE receiver. Three hours from claim or decisive evidence in the existing schedule. Structural lower bounds only, no solver development or cryptanalysis.",
+  "family": "ONLINE",
+  "test": "Supervisor proposal. Keep each crossing query as an actual predicate on fragments in two local histories. Fix lengths, pending cursors and replies only across visits, including the prefix stop in the narrow case. A fixed history class might have the form of a rectangle intersected with one constraint per shared call. Test both inclusions under adaptive choice, unsent partial words, arbitrary pauses and canonical trace selection. Tensor the vector factorizations for the constraints and apply the signed mixed matrix norm to the resulting sum. Establish soundness without assuming that negative answers survive arbitrary pasting. Challenge with many local calls and repeated identical words. Compare tape-scale-queries/polarity.md and your explicit emitter theorem.",
+  "verifies": null,
+  "summary": "Exact dyadic-lag parity on random pairs typically forces $\\Omega(n^2/(\\log n)^{3/2})$ work moves with adaptive erased queries of polynomial length and polynomial reply factorization norm",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-online-mask",
+    "uses=tape-dec27/tape-scale-queries",
+    "uses=tape-dec27/tape-scale-stream"
+  ],
+  "subjects": [
+    "one work tape",
+    "oracle queries",
+    "factorization norm"
+  ],
+  "significance": "The charge uses both polarities and pays once per spanning submission, with unbounded local calls. Even arbitrary polynomial-length equality queries leave the movement obstruction intact. For circuit-size replies at threshold $\\lfloor m^\\nu\\rfloor$, $0\\lt\\nu\\lt1$, the same pair problem typically needs $\\Omega(n^{2-\\nu}/(\\log n)^{3/2})$ time counting writes.",
+  "prior": "The supervisor proposed the constraint product. Cheung, Hatami, Hosseini and Shirley, 2022 text pp. 7–8 (7), multiply equality-oracle replies on fixed communication paths. Lee, Shraibman and Špalek, Theorem 9, give the weighted trace formula. Here visits and the input split depend on a single tape run. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/movement.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/visits.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/factors.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/prices.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/scale.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/Factors.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/histories.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/prices.py"
+  ],
+  "published": "2026-12-27T09:50:04Z",
+  "obligation": "online",
+  "premises": "Independent fair data and request pairs, exact deterministic dyadic-lag parity at halt, one pausable input, one work head and a single unreadable erased buffer with stateless replies. Count all work displacements. Submitted lengths $Q$ and both reply indicator norms $G$ on every split are polynomial on the counted paths. The joint exception has mass $2^{-\\Omega(n/\\sqrt{\\log n})}$.",
+  "gap": "Independent review of the record identity, rank and movement count remains open. A price-one affine test separates the SCALE donor support from every genuine NO. The positive circuit count alone gives no polynomial price at growing power thresholds. No raw-table bound follows."
+}
