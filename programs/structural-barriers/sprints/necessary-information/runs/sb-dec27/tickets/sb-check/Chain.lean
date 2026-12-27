@@ -1,6 +1,6 @@
 import Std
 
-/-! Two implications in the deterministic chain review. No shared transcript. -/
+/-! Finite implications in the deterministic chain review. No shared transcript. -/
 namespace ChainCheck
 
 /-- Once the public lists cover the masks, the reader can make the choice
@@ -203,7 +203,59 @@ theorem tableBound {h t b p q : Nat} (hb : 0 < b)
   rw [agree _ _ hm, agree (dec j) _ rfl] at same
   exact congrArg Subtype.val (Classical.choose_spec (ranks (A (dec j)) u) _ _ same)
 
+/-- If all lists of k masks covered at most d of the n indices, a k-tuple
+    could be stored using r union bits and k digits in base d. -/
+theorem largeUnion {n r k d : Nat} (S : Fin n → Fin r → Prop)
+    (many : 2 ^ r * d ^ k < n ^ k) :
+    ∃ (s : Fin k → Fin n) (e : Fin (d + 1) → Fin n),
+      (∀ a b, e a = e b → a = b) ∧
+      ∀ a i, S (e a) i → ∃ j, S (s j) i := by
+  classical
+  let U (s : Fin k → Fin n) (i : Fin r) : Fin 2 :=
+    if ∃ j, S (s j) i then 1 else 0
+  let bucket (u : Fin r → Fin 2) :=
+    {x : Fin n // (∃ s, U s = u) ∧ ∀ i, S x i → u i = 1}
+  apply Classical.byContradiction
+  intro none
+  have code (u) : Emb (bucket u) (Fin d) := by
+    rcases small (bucket u) d with ok | ⟨e, he⟩
+    · exact ok
+    obtain ⟨s, hs⟩ := (e 0).property.1
+    apply False.elim
+    apply none
+    refine ⟨s, fun a => (e a).val, fun a b h => he a b (Subtype.ext h), ?_⟩
+    intro a i h
+    have bit := (e a).property.2 i h
+    rw [← hs] at bit
+    by_cases t : ∃ j, S (s j) i
+    · exact t
+    · simp [U, t] at bit
+  let member (s : Fin k → Fin n) (j : Fin k) : bucket (U s) :=
+    ⟨s j, ⟨s, rfl⟩, fun _ h => if_pos (Exists.intro j h)⟩
+  obtain ⟨bits, hbits⟩ := wordCode 2 r
+  obtain ⟨base, hbase⟩ := wordCode d k
+  obtain ⟨tuples, ht⟩ := words n k
+  let rank (s : Fin k → Fin n) (j : Fin k) :=
+    Classical.choose (code (U s)) (member s j)
+  let pack (s) := pair (bits (U s)) (base (rank s))
+  have inj : Inj pack := by
+    intro s s' eq
+    obtain ⟨a, b⟩ := pair_eq eq
+    have same := hbits _ _ a
+    funext j
+    have digit := congrFun (hbase _ _ b) j
+    have align (t : Fin k → Fin n) (u : Fin r → Fin 2) (h : U t = u) :
+        rank t j = Classical.choose (code u) (h ▸ member t j) := by subst u; rfl
+    rw [align s _ same, align s' _ rfl] at digit
+    have e := congrArg Subtype.val (Classical.choose_spec (code (U s')) _ _ digit)
+    have val (t : Fin k → Fin n) (u : Fin r → Fin 2) (h : U t = u) :
+        (h ▸ member t j : bucket u).val = t j := by subst u; rfl
+    exact (val s _ same).symm.trans (e.trans (val s' _ rfl))
+  exact (Nat.not_le.mpr many)
+    (fin_le (fun i => pack (tuples i)) (fun i j e => ht i j (inj _ _ e)))
+
 #print axioms relay
 #print axioms tableBound
+#print axioms largeUnion
 
 end ChainCheck
