@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T09:24:12Z",
-  "catalog_revision": 41,
+  "as_of": "2026-12-27T09:28:32Z",
+  "catalog_revision": 42,
   "tickets": [
     {
       "id": "mag-local",
@@ -448,9 +448,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T08:23:14Z",
-      "expires_at": "2026-12-27T10:19:58Z",
+      "expires_at": "2026-12-27T10:26:47Z",
       "description": "Below $(3-\\delta)N$ paid De Morgan gates, do exact block projection messages still need $\\Omega_\\delta(N/n^2)$ arbitrary one-bit queries?",
-      "checkpoint_at": "2026-12-27T09:19:58Z"
+      "checkpoint_at": "2026-12-27T09:26:47Z"
     },
     {
       "id": "mag-check-projection",
@@ -485,9 +485,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T08:49:09Z",
-      "expires_at": "2026-12-27T10:18:48Z",
+      "expires_at": "2026-12-27T10:28:00Z",
       "description": "Does the compressed decision construction apply in the published locality models at the same query size, depth and oracle assumptions?",
-      "checkpoint_at": "2026-12-27T09:18:48Z"
+      "checkpoint_at": "2026-12-27T09:28:00Z"
     },
     {
       "id": "mag-check-hybrid",
@@ -498,9 +498,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T09:15:10Z",
-      "expires_at": "2026-12-27T10:23:38Z",
+      "expires_at": "2026-12-27T10:25:44Z",
       "description": "How many arbitrary one-bit queries must a De Morgan circuit use to recover every block projection?",
-      "checkpoint_at": "2026-12-27T09:23:38Z"
+      "checkpoint_at": "2026-12-27T09:25:44Z"
     },
     {
       "id": "mag-oracle-feedback",
@@ -514,6 +514,19 @@
       "expires_at": "2026-12-27T10:24:05Z",
       "description": "Can shared nonlinear gates with long dependencies achieve $O(Lt)$ queries for all block projections?",
       "checkpoint_at": "2026-12-27T09:24:05Z"
+    },
+    {
+      "id": "mag-merge-preprocess",
+      "question": "Use mag-merge-mixing with exact paid De Morgan $s=n^2$, $N=2^n$, prefix blocks $B=2^m=\\Theta(n^4\\log n)$, $L=N/B$, direct raw block limit $r=1$, no projection output. Add a preliminary stage of $S$ arbitrary binary gates with unrestricted sharing on the raw table, before all queries. Queries can read these outputs and earlier query answers freely within arity $O(B)$; direct raw pins of each query must be confined to one block. Count pins, $Q=O(L)$ one-bit queries, nesting $O(n/\\log n)$, exact on all tables. What is the minimum ordinary price? In particular test $S=N/2$ via independent random pairs and the sharp possible deficit below $N/2$ including whether it exceeds $O(L)$. A negative answer about pairs should isolate the first resource that breaks. Merge obligation. Structural work only. No cryptanalysis or solver development. Protect until 13:24:44 UTC or earlier settlement.",
+      "family": "MERGE",
+      "test": "Supervisor proposal after 584f270cc. If $S\\le(1/2-\\epsilon)N$, untouched raw suffix sets in some two blocks have constant overlap, so try your accepted crosses there. For sufficiency match the $N$ positions uniformly, pay one XOR per edge. Verify the matched word and recover its positive-image identifier using ec67df955 with no direct raw pins. Any two positives with equal matched word should differ on only $O(n\\log n)$ edges by a union bound. Flag changed blocks against a common positive representative using one query per block and collect the addresses as in 7aa97e4a4. Each difference is a union of matching edges internal to these blocks. Try a simultaneous constant density bound on every small induced multigraph of blocks, including loops. Assign edges to endpoints in constant capacity, read them by block queries on fixed pins with the list as control, pack the replies and check the full table. Keep all negative inputs in the test. Explore how many unpaired positions the construction can leave and what prevents a larger saving.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T09:24:47Z",
+      "expires_at": "2026-12-27T10:24:57Z",
+      "description": "How much binary preprocessing lets a circuit decide membership with $O(N/B)$ queries reading one raw block each?",
+      "checkpoint_at": "2026-12-27T09:24:57Z"
     }
   ]
 }
