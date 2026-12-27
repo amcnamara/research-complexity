@@ -1,0 +1,43 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-review-three",
+  "question": "Let $G$ be an $r$ by $r$ square grid, $r\\ge2$, $d=r^2$, $Q=q+2$, $q$ integral and $d\\le(\\log_2 q)^{1/3}$. Give each vertex $v$ an independent variable for every tuple of labels on its incident edges $E(v)$. Let $N$ be the total number of variables and $Z=\\sum_{a\\in[Q]^{E(G)}}\\prod_v X_{v,a|_{E(v)}}$ over $\\mathbb F_2$. Exact one-hot means precisely one variable is set to one at each vertex and the others are zero. At-most-one also allows empty tables. An arithmetic DAG has $s$ binary addition, subtraction or multiplication gates, no division, free constants, affine input forms and reuse. Only total degree of the output polynomial after cancellation is capped, by $d+h$ for a nonnegative integer $h$. Assume the following for all sufficiently large $q$ in this regime. The array indexed by one local tuple per vertex over $q$ labels, equal to one just for agreement along every edge, is written as a sum over $\\mathbb F_2$ of at most $2^d$ arrays. If each has matrix rank at most $R$ across its own vertex cut crossing at least $b$ edges, $1\\le b\\le |E(G)|$, then $\\log_q R\\ge\\sqrt b/2$. Does agreement on every exact one-hot input for $0\\le h\\le d/512$ imply $\\log_q(s+1)\\ge\\Omega(\\min\\{\\sqrt r,(d/h)^{1/3}\\})$, using only $\\sqrt r$ at $h=0$? For each integer $L\\ge1$ is there unconditionally an at-most-one construction of degree at most $d+d/L$ and size $d^{O(1)}Q^{O(L)}$ counting formation of linear forms? As $r\\to\\infty$, does the conditional polynomial-size threshold in $N$ on each of these two domains hold exactly for $h=\\Omega(d)$?",
+  "family": "CHECK",
+  "test": "Independent review of the stated scope only.",
+  "verifies": "bt-grid",
+  "summary": "Under the varying-cut hypothesis, polynomial size on either grid promise is equivalent to $h=\\Omega(d)$. The at-most-one strip construction is unconditional.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Grid state sums on one-hot inputs"
+  ],
+  "significance": "The two promises have the same conditional polynomial-size threshold despite coefficient aliases on exact one-hot inputs.",
+  "prior": "Goldman, Theorems 4.2, 5.1 and 8.1 and Corollary 7.1, gives the at-most-one projection, a smaller conditional range and a construction at excess $|E(G)|$. The pinned argument uses a selected region per tree and variable strip widths. Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-three/review.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-three/Difference.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-three/GroupRank.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-three/adverse.py"
+  ],
+  "published": "2026-12-27T05:17:28Z",
+  "obligation": "formal",
+  "premises": "Square grid over $\\mathbb F_2$ with $d=r^2$, $Q=q+2$ and $d\\le(\\log_2 q)^{1/3}$. One division-free binary DAG with $s$ gates, free affine inputs, constants and reuse agrees on all exact one-hot inputs. The output degree after cancellation is at most $d+h$. For $0\\le h\\le d/512$ assume the assigned varying-cut rank inequality on at most $2^d$ arrays over $q$ labels. The strip circuit counts linear inputs, works on at-most-one tables and needs no rank premise.",
+  "gap": "The quantitative varying-cut hypothesis is assumed. The threshold concerns the two promises as $r\\to\\infty$. A degree bound for arbitrary Boolean realizations is missing. The Lean proofs cover padded support extraction given an expansion, tree selection and grouped rank given a local split. Only the two pinned files are assessed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T04:38:54Z",
+      "test": "Try to break the lower bound with exact-one-hot lower-degree aliases, a low output degree obtained by canceling high-degree shared gates, and all extra occurrences concentrated in one parse subtree. Test an alternating difference using two incompatible padding labels at opposite endpoints; then try to extract a whole family of disjoint pieces at a chosen scale, select low repetition per parse, and check that selection preserves factorization, cut count and rank when many parses share gates. Compare area versus boundary and optimize the repetition loss. For the upper bound test overlapping strips at integral endpoints L=1, L=r and nondivisors; empty and inconsistent seam rows must still reject. Recheck affine input cost and an oscillating slack sequence for the threshold.",
+      "exposure": "Returning CHECK from bt-check and bt-review-two. I know the opening overlap/interpolation proof, depth-four restriction work, the sprint and program descriptions, and general grid separation, degree-cap and one-hot leads including Goldman and Tickman. I have seen the title about local restriction ranks. I have not read a proof or results for this statement. I know set-multilinear projection, separator arguments and flattening rank."
+    },
+    "pin": {
+      "at": "2026-12-27T04:40:35Z",
+      "revision": "5b7f53320c7dd8c530994dafef3f2588453e819a",
+      "files": {
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-grid/Region.lean": "b8c1c062e0149392df96cddd8962843709b0084556cc3ba048d8e28af4068b00",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-grid/threshold.md": "0dde393a41e5a31ad6164f402e5a306977cd958f5ed1cff130f3cfe0d5e9b579"
+      }
+    }
+  }
+}
