@@ -2,6 +2,10 @@
 
 **Yes.** The oracle can be chosen before the space policy. The conclusion holds even for noncomputable policies. The same fixed template defeats a given purported inspector for every policy of unbounded ratio on which that inspector is polynomial on the template.
 
+The proof uses three steps. The [component lemma](component.md) transfers many short accepting paths to a random colorable graph. The [history lemma](refresh.md) handles adaptive choices of those paths. [Choosing recursive data](#choosing-recursive-data) protects the resulting answers for every later decision, so the [final time argument](#why-every-spike-policy-fails-on-the-same-oracle) can use spikes that are learned arbitrarily late.
+
+See the [adverse controls](controls.md), [verification and open checks](verification.md) and [source comparisons](prior.md).
+
 ## The precise quantifiers
 
 Keep the [pinned interface](https://github.com/amcnamara/research-complexity/blob/147c20fe4973ff7b9a3ca8c94540833011c55b2b/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-cubic/cubic.md#model-and-quantitative-statement). A nondeterministic source with an explicit transition list starts blank with ordinary one-sided tapes, heads at zero, moving at most one cell per step. A single unreadable append-only query tape takes at most one bit per step. A separate charged transition submits the word for a membership reply and clears the tape. There is no feedback about its length. Nondeterminism is allowed while writing. Acceptance halts.

@@ -1,0 +1,38 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-oracle-simultaneous",
+  "question": "Under oracle, resolve the quantifier order in logic-oracle-cubic/boundary.md at 147c20fe4973ff7b9a3ca8c94540833011c55b2b. Use its charged membership interface, nondeterministic blank machines and inclusive unary bounds. Put $L(t)=\\lceil\\log_2(t+2)\\rceil$. At actual accepting time $t$ cap pending and submitted words in both problems at $cL(t)^2$ and charge origins and terminal moves. Is there one recursive oracle allowing a deterministic inspector polynomial per fixed description for ordinary per-tape limit $cL(t)^2$, while for every total computable integer function $s(t)\\ge L(t)^2$ of unbounded ratio to $L(t)^2$ no such inspector exists for $cs(t)$? Allow the competing inspector to depend on $s$, without requiring an effective degree. This asks if the obstruction can be independent of the clock policy, including arbitrarily sparse spikes. If necessary distinguish efficiently evaluable policies from all computable ones. Preserve through 15:43 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "ORACLE",
+  "test": "Compare a delay in learning the next high-ratio time against the permanence of all previously answered words. Test a policy computed after fixing the recursive oracle. Check totality when a proposed policy never supplies a new spike. Keep the known individual separations as controls.",
+  "verifies": null,
+  "summary": "One recursive oracle permits polynomial inspection per description at $cL(t)^2$ cells and rules it out at $cs(t)$ for every $s\\ge L^2$ of unbounded ratio $s/L^2$, under the same $cL(t)^2$ word cap.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-oracle-cubic"
+  ],
+  "subjects": [
+    "relativization",
+    "space complexity",
+    "branching programs"
+  ],
+  "significance": "The obstruction survives arbitrarily late or sparse spikes and even noncomputable policies. For each inspector one description works across all policies. If correct on it, the inspector takes at least $n^{d/3}$ steps infinitely often for every integer $d\\ge4$ on that all-no slice.",
+  "prior": "The pinned individual construction used the policy to select stages. Rossman, Theorem 1.4 transfers pure cliques for monotone circuits. Bennett and Gill, Theorem 1 preserve paths when changing random oracle data. Here short signed paths transfer to colorable components and a refresh controls adaptive summaries across settings. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-simultaneous/simultaneous.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-simultaneous/component.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-simultaneous/refresh.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-simultaneous/controls.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-simultaneous/Mix.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-simultaneous/Refresh.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-simultaneous/Windows.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-simultaneous/checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-simultaneous/verification.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-simultaneous/prior.md"
+  ],
+  "published": "2026-12-27T13:41:56Z",
+  "obligation": "oracle",
+  "premises": "Blank nondeterministic sources and deterministic exact inspectors share a charged append-only membership interface. Actual acceptance $t\\le n$ at unary horizon $n$ fixes all limits with $L(t)=\\lceil\\log_2(t+2)\\rceil$. Count each ordinary tape including origin and terminal move, all submitted words and pending prefixes. The oracle is fixed before $s$. The inspector may depend on $s$, has no extra query restriction and may have arbitrary polynomial degree per description.",
+  "gap": "Candidate relativized proof. Lean verifies the weighted selection and adaptive history bounds under stated hypotheses and the final contradiction given switch invisibility, finite use and machine properties. Independent review remains, especially the component distribution, fresh conditional law, computable data selection and charged implementation. No unrelativized separation follows here."
+}
