@@ -1,0 +1,37 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-oracle-setup",
+  "question": "Under oracle test sharpness of the sufficient setup bound in auxiliary.md at aaba142e6bd5d70ffab28385f9f78297d4e56960. Keep that explicit binary state list, blank nondeterministic sources, inclusive unary horizon $n$, one common charged membership oracle and deterministic inspectors correct on all pairs. Write $L=|M|+2$. Given a nondecreasing unbounded positive integer $g(L)$ computable in polynomial time on unary $L$ and at most $L$, is there a recursive oracle with at most one member per length such that one inspector takes $2^{O(Lg(L))}(n+L)^{O(1)}$ on globally empty sources but no correct inspector has time $(n+L)^{f(M)}$ everywhere for any total computable $f$? Start with $g(L)=\\lceil\\log_2 L\\rceil$. If sparse encoding prevents the comparison, isolate its precise cost and separate it from the common-oracle implication. Compare with the single exponential conversion and maintain correct quantifiers, no ordinary lower bound. Structural only, no cryptanalysis or solver development. Protect through 14:21 UTC unless resolved or decisively blocked.",
+  "family": "ORACLE",
+  "test": "Charge small horizons as well as large ones. Check how many summary addresses an adaptive proposed inspector can reach on descriptions encoding part of its horizon. Preserve the fixed-degree cost on empty sources.",
+  "verifies": null,
+  "summary": "For each admissible unbounded $g$, a sparse recursive oracle permits $2^{Lg(L)}$ setup on empty sources while defeating every computable polynomial exponent on all pairs.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-oracle-empty"
+  ],
+  "subjects": [
+    "relativization",
+    "parameterized complexity"
+  ],
+  "significance": "A single exponential setup always converts to an all-pairs clock by compiling the binary bound. The separation survives every prescribed unbounded factor in the exponent, including the logarithmic case. At a fixed recursive oracle, allowing every such factor even with different inspectors forces the single exponential all-pairs bound. The oracle must vary with the rate.",
+  "prior": "Chen and Flum, Infinity Project text p. 156, Lemma 2.14 and Proposition 2.15, compare effective clocks on non-halting machines without a setup threshold. The earlier empty-source construction has computable setup. This proof controls changes along successive raw insertions, using charged dependency lengths to handle short descriptions. See prior.md for sources and search limits.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-setup/setup.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-setup/linear.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-setup/quantifiers.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-setup/prior.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-setup/verification.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-setup/Setup.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-setup/Layout.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-setup/Weighted.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-setup/checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-setup/weighted.py"
+  ],
+  "published": "2026-12-27T10:45:34Z",
+  "obligation": "oracle",
+  "premises": "Explicit binary state lists, $L=\\lvert M\\rvert+2$, blank nondeterminism, inclusive unary $n$, deterministic inspectors correct everywhere, one charged membership oracle with at most one member per length. Fix nondecreasing unbounded $1\\le g(L)\\le L$ computable in polynomial time on unary inputs. The strengthened construction gives $O_{g,\\varepsilon}(2^{Lg(L)}+(n+1)^{1+\\varepsilon})$ on empty sources simultaneously for every fixed $\\varepsilon\\gt 0$.",
+  "gap": "Relativized candidate only. The proof does not imply an ordinary lower bound. Lean checks finite diagonal, address, weight and clock lemmas under explicit hypotheses. Compilation, machine semantics, growth and the recursive construction are on paper. Independent review and priority remain open. A description-independent linear coefficient at this setup would require another argument."
+}

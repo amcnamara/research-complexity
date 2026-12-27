@@ -7,6 +7,10 @@
 
 Here $`L=|M|+2`$. In particular the construction works with $`g(L)=\lceil\log_2 L\rceil`$ on the relevant lengths $L\ge 2$. The argument is relativized. It gives no ordinary lower bound.
 
+The [linear variant](linear.md) strengthens the first estimate to $`O_{g,\varepsilon}(2^{Lg(L)}+(n+1)^{1+\varepsilon})`$ for every fixed $`\varepsilon\gt 0`$ simultaneously, with linear time in $n$ on each fixed empty source. [Quantifier order](quantifiers.md) shows that **one fixed recursive oracle cannot do this for every admissible growth function**, even allowing the inspector to vary. A bounded factor always permits the single-exponential conversion.
+
+[Prior results](prior.md) · [Proof coverage and replay](verification.md)
+
 ## Model
 
 Use the [binary state lists of the auxiliary construction](https://github.com/amcnamara/research-complexity/blob/aaba142e6bd5d70ffab28385f9f78297d4e56960/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-empty/auxiliary.md#one-short-auxiliary-with-explicit-accounting). A list with $S$ states uses state names of width $`\lceil\log_2(S+1)\rceil`$, a fixed tape alphabet and a unary tape count. Interpret malformed sources as rejecting. A source $M$ is blank and nondeterministic with one-sided tapes, each head initially at zero and moving at most one cell per step. Write at most one query bit per step. A separate membership step takes the reply branch, clears the question and resets the query head. There is no space test. Inspectors get $M$ and unary $n\ge 0$ and pay for their entire computations, including oracle writes. They have no advice.
