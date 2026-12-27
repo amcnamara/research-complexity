@@ -1,0 +1,44 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-check-range",
+  "question": "Let $n,m$ be positive integers, let $S$ be any total search relation on $\\{0,1\\}^n$ with finite output set, and let $w$ be the minimum width of a finite rooted binary subcube DAG solving it. A node is a subcube, the root is full, each internal node is contained in the union of its two children, and every sink has one answer valid throughout its subcube. Width is the largest number of fixed positions at any node including sinks. Alice holds $x\\in[m]^n$, Bob holds $y\\in(\\{0,1\\}^{m})^n$, with all pairs legal. Solve $S$ on $z_i=y_i[x_i]$ by a finite rooted binary rectangle DAG on these pairs, with the same cover and sink rules, full root and arbitrary product sets. Both models allow enlargement, overlap and unrestricted reuse, and require exact answers with zero error and no distributional or depth restriction. Count each rectangle vertex once including sinks. Does an absolute $C>0$ exist such that for all such $n,m,S$ and all positive integers $t,d$ with $t\\le w$ and $m\\ge C(\\log_2(2n)+t+d)2^{d/t}$, every such rectangle DAG has more than $2^d$ vertices?",
+  "family": "CHECK",
+  "test": "Review only this statement. Freeze exposure and your independent falsification test before disclosure. Record exact premises and scope separately. Structural only. No cryptanalysis or solver development.",
+  "verifies": "lift-localize",
+  "summary": "For $t\\le w$ and $m\\ge192K(\\log_2(2n)+t+d)2^{d/t}$, every exact full Boolean Index rectangle DAG has more than $2^d$ vertices.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Boolean Index",
+    "subcube width",
+    "rectangle DAGs"
+  ],
+  "significance": "The proof controls the entire deleted column set once per vertex and retains one common row for all compatible next memories, even at a shared child.",
+  "prior": "Before freezing I had reviewed TRACE, SIGNED and the two-address host bound and seen related synthesis and degree material. The closest published comparison is de Rezende–Vinyals, CCC 2025, Theorem 11. The pin uses ambient decision lists to control all exceptional columns together. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-range/review.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-range/checks.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-range/Memory.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-range/adverse.py"
+  ],
+  "published": "2026-12-27T05:45:03Z",
+  "obligation": "gadget",
+  "premises": "Every positive integer $n,m,t,d$ with $t\\le w$ for the minimum binary subcube width of a total Boolean-input search relation with finite answers. Full Cartesian Index inputs, exact binary product covers and one common answer per sink. Charge each physical vertex once. The pinned proof uses Lovett–Wu–Zhang decision list estimates and de Rezende–Vinyals Lemma 13 with binary-log constant $K\\ge1$. One child support works for every completion before changing memory.",
+  "gap": "Confirmed for the assigned Boolean rectangle implication at the pinned revision. Local Lean checks the strict width transition and rank induction given the stored cells. Counting, range and establishment of the cell invariant are hand arguments. No other claim or later revision assessed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T05:27:05Z",
+      "test": "Test the contrapositive on relations with many competing answers, short common-answer certificates but larger binary width, and covers whose children enlarge and meet again. Challenge any simultaneous row and column restriction by highly correlated tables and a row set with distinct large marginal projections but few joint words. Track how exceptional pairs are charged across shared vertices rather than paths. Check the strict width cutoff at t, the exact size endpoint 2^d, and scaling separately at t=1, d much smaller than t, and d/t large with n far larger than the address range. Try to force a missing logarithm or a coefficient above one in the exponent. Distinguish total search from CNF search, and width from degree.",
+      "exposure": "Earlier in this run I reviewed TRACE, SIGNED and the two-address host bound. I know the sprint and its GGKS and de Rezende–Vinyals lifting background, size-width issues, and saw the launch report, fixed-alphabet degree evidence, and portions of the synthesis comparison. I saw a range filename and digest in the previous parent pin and related ticket and commit text. I have no recollection of auditing a proof of this precise parameter statement. This review has prior exposure to neighboring results and techniques."
+    },
+    "pin": {
+      "at": "2026-12-27T05:27:24Z",
+      "revision": "48b9a1ba46f191c0d22847420851adaa68f4d7a7",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-localize/bound.md": "058da5afb0d2f93424335b949c7ba9eb14ab1e9464a232b65f4319d2e473d616"
+      }
+    }
+  }
+}
