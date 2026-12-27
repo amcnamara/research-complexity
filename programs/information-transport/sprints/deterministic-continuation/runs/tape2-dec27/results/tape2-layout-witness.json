@@ -1,0 +1,50 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-layout-witness",
+  "question": "Use tape2-layout-uniform/masks.md and recovery.md at 44be4971d64a023100ee5077a932cabe68416fc1. Fix the planted word, chunk names and all discrepancy counts for free. Measure the fewest literal mask entries whose actual values leave no MCSP YES agreeing with those data. Determine the sharp order of this minimum over all genuine NOs on the allowed chunks, uniformly per seed where possible. Does one need a positive fraction of $D=S\\lceil\\log_2 S\\rceil$ revealed entries even with arbitrary adaptive choice? If yes, locate the fraction or the profile dependence for a high entropy class, and identify the precise consequence and limitations for local access to the recovered mask on one actual run. Compare to actual paired negatives without assuming they are uniform within a profile. Keep the assigned one-head model and both gate conventions. Structural only, no solver development. Protect to 20:45 UTC unless a proof, counterexample or decisive dependency settles this decision.",
+  "family": "LAYOUT",
+  "test": "After any selection of entries, try to complete each row to its prescribed count by a prefix followed by sparse corrections. Price corrections jointly with the seed, including when a row is nearly full. Compare a counting obstruction for larger revelations and separate a restriction certificate from the cost of computing a nonlocal summary.",
+  "verifies": null,
+  "summary": "Every NO on the allowed chunks needs more than $D/10$ literal entries even with all counts given. After recovery into ordered homogeneous mask rows with fixed exterior, each rejection costs $\\Omega(DL)$ further moves.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape2-dec27/tape2-layout-uniform",
+    "uses=tape2-dec27/tape2-source-pairs",
+    "uses=tape2-dec27/tape2-check-intervals",
+    "extends=tape2-dec27/tape2-source-flip"
+  ],
+  "subjects": [
+    "one-tape MCSP",
+    "certificate complexity",
+    "motion after mask recovery"
+  ],
+  "significance": "The sharp typical minimum is about $0.10231D$. At half weight it becomes $(D-T)/2+o(D)$ on typical bases while blind adaptive access to a uniform arrangement requires $D-T-o(D)$ probes. After normalized recovery repeated crossing is forced on each true NO even with duplicate rows.",
+  "prior": "Byramji defines slice certificates. The earlier partial synthesis bound allows arbitrary extensions. Here counts survive completion. Hennie and the interval assembly lemma supply local replay. Short records also select wires in a circuit for the hybrid. No priority claim.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/result.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/literals.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/fill.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/Fill.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/volume.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/volume.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/Volume.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/profiles.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/profiles.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/Order.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/adaptive.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/budgets.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/blocks.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/motion.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/motion.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/Grid.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/tags.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/recovery.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-witness/formal.py"
+  ],
+  "published": "2026-12-27T18:31:56Z",
+  "obligation": "reuse",
+  "premises": "For fixed rational $0\\lt\\mu\\lt1/8$, use the planted word and at most $k=\\lceil33D/Q\\rceil$ altered chunks, $D=SL$, $L=\\lceil\\log_2 S\\rceil$, both constant conventions. The literal test fixes all counts. One actual rejection pays $\\Omega(D)$ moves during these input reads. The $\\Omega(DL)$ marker bill requires ordered homogeneous mask strips and a small literal certificate for control, placement and used exterior contents.",
+  "gap": "An unrestricted read could compute a nonlocal summary before the last advance. The proof does not force the literal layout or bound that earlier computation. Uniform arrangements cannot replace the first qualifying paired negative."
+}
