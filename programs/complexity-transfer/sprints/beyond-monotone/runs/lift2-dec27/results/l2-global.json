@@ -1,0 +1,37 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-global",
+  "question": "Use the sprint's two-address vertex ports, fixed bounded degree and positive edge expansion, odd public charge and exact upward Alice and downward Bob closures. Take a simple four-regular expander with one charged vertex and $P=16v$ as common control. Count binary AND and OR and unary NOT gates once including producers, arbitrary depth and fan-out, free wires, inputs and constants. Decide whether the full one-NOT circuit admits a costed monotone conversion on this promise or a cheap separator. Expose the monotone producer and both monotone continuations, allowing arbitrary reuse and redesign. Compare prior deletion results for total functions. Keep research structural, exclude cryptanalysis and solver development. Protect to hour four or decisive proof or counterexample. Record prediction and adverse test before comparing constructions.",
+  "family": "GLOBAL",
+  "test": "Test both orientations of disagreement on all legal pairs and account for the price of handling the entire reverse region.",
+  "verifies": null,
+  "summary": "Under fixed-alphabet lifting and the expander minor theorem, one shared NOT still costs $2^{\\Omega(v/\\log v)}$ gates on the closed two-address promise.",
+  "outcome": "conditional",
+  "links": [
+    "uses=lift-dec27/lift-check-host",
+    "uses=lift-dec27/lift-synth",
+    "extends=lift-dec27/lift-game"
+  ],
+  "subjects": [
+    "negation-limited circuits",
+    "monotone projections",
+    "binary span programs"
+  ],
+  "significance": "For $2^k$ copies the lower exponent is $\\Omega(v/(2^k\\log v))$ when that ratio is large. A chosen four-regular family with $P=16v$ gives $\\Omega(v)$ in the exponent at one NOT without the minor premise.",
+  "prior": "Cruz TR26-361 Lemma 1 and Theorem 2 give disjoint OR extraction. The earlier host transfer and McGuire supply the routing and span predicate. The shared charge tree forces exact span OR inside the closures. Count the common all-host exponent once with the supervisor packing argument. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-global/projection.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-global/span.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-global/Restriction.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-global/Trees.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-global/check.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-global/pairs.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-global/evidence.md"
+  ],
+  "published": "2026-12-27T15:18:56Z",
+  "obligation": "circuit",
+  "premises": "Every sufficiently large simple bounded-degree edge expander, any odd charge, two-address vertex ports, exact upward Alice and downward Bob closures. Physical binary gates and one arbitrary shared unary NOT, free depth, wires and fan-out. One shared charge tree forces a total OR of independent span predicates. Uses McGuire 1c9f538 fixed-alphabet lifting and rational degree and Chuzhoy–Nimavat v2 Theorem 1.1 for arbitrary hosts.",
+  "gap": "Extraction keeps the binary budget on a smaller source. The general same-host redesign costs $(C_1+1)^{O(\\log v)}$. A polynomial comparison and a linear lower exponent for every host remain open here. Lean covers the restriction and tree certificates, with host realization and asymptotics by hand. Independent review pending."
+}
