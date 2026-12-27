@@ -1,0 +1,34 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-depth",
+  "question": "Pin the proof model, shift and parameters of a depth-three or mixed-product bound. Test one further unbounded product layer, or exhibit a small circuit with many contributions. Charge sharing separately. Check the cited threshold deposit before investing in that regime. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Protected through the hour-four review at 07:24:47 UTC unless resolved earlier.",
+  "family": "DEPTH",
+  "test": "Check the actual shift, expansion and depth prerequisites against a shared product. Separate proof cost, arithmetic gate cost and ordinary Boolean size.",
+  "verifies": null,
+  "summary": "Planted Tseitin needs monotone certificate size $2^{\\Omega(\\sqrt K)}$ at depth four for $2^{-c\\sqrt K}\\le\\epsilon\\le1$ with small fixed $c>0$, and at depth five with redundant shared addresses.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "proof"
+  ],
+  "significance": "Candidate answer to Part §5 question 2. Shared addresses also give a depth-five lower bound, while private tables permit a smaller depth-five certificate at the same shift.",
+  "prior": "Part arXiv:2611.01055v1 §5 question 2, Lee Zenodo 24668142 Theorems 1.1 and 1.4, and the prior binary planting in 87b3d50 supply the problem, base bounds and encoding. The common restriction and dense factor argument are candidate deductions. Priority unresolved.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-depth/depth.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-depth/Collision.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-depth/unary.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-depth/check.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-depth/selectors.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-depth/binary.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-depth/Retain.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-depth/tables.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-depth/tables.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-depth/evidence.md"
+  ],
+  "published": "2026-12-27T04:48:57Z",
+  "obligation": "amc",
+  "premises": "Explicit polynomial-size tautological DNFs on $K$ bits with a single shift $2^{-c\\sqrt K}\\le\\epsilon\\le1$ for sufficiently small fixed $c>0$. Monotone arithmetic certificates for the full count minus that shift, either output gate, unrestricted fan-in and reuse via fixed-depth unfolding. One shared data pool with redundant selectors for the full depth-five exponent. A separate comparison uses private tables at both depths.",
+  "gap": "Independent review of the dense selector experiment, the overloaded factors and the private-table comparison falls outside the original pin. No bound on the minimum over all shifts, unrestricted depth or ordinary Boolean circuits."
+}
