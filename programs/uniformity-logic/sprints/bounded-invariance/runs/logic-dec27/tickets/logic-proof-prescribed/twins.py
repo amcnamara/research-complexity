@@ -8,12 +8,11 @@ def colors(g, root, depth):
     # record just which color/adjacency tests have an existential witness.
     kinds = [int(i == root) for i in range(len(g))]
     for _ in range(depth):
-        ids = {}
         nxt = []
         for i, row in enumerate(g):
             obs = frozenset((j in row, t) for j, t in enumerate(kinds) if i != j)
-            key = (kinds[i], obs)
-            nxt.append(ids.setdefault(key, len(ids)))
+            # Keep the observations themselves for cross-graph equality.
+            nxt.append((kinds[i], obs))
         kinds = nxt
     return kinds
 
@@ -44,7 +43,7 @@ def instance(g, roots, depth, counters):
             i = next(i for i, a in enumerate(permitted) if False not in a)
             j = next(i for i, a in enumerate(permitted) if True not in a)
             assert all(v == p or types[i][v] != types[i][p] or types[j][v] != types[j][p]
-                       for v in candidates)
+                       for v in range(len(g)))
             counters[0] += 1
             counters[1] += int(all(permitted))
             continue

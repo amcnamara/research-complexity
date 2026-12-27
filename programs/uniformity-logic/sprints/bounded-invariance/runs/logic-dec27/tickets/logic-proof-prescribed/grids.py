@@ -355,6 +355,24 @@ def controls():
         graph[x] ^= {y}
         graph[y] ^= {x}
     print(len(changes), "rejected individual edge edits")
+
+    # Mark the middle level as bad by detaching its B points above a
+    # cutoff. With 8 lower residues every preceding A has a target.
+    # With 7, just that immediate predecessor loses the additional test.
+    for role, previous in (("B", 2), ("b", 4)):
+        marker = lab["M", 3]
+        for keep in (8, 7):
+            detached = [lab[role, 4, w] for w in range(keep, 16)]
+            for b in detached:
+                graph[b].remove(marker)
+                graph[marker].remove(b)
+            roles, tags, _ = parse(graph, lab["I", 0])
+            failed = {i for i in range(M) if not passes(graph, roles, tags, lab["I", i])}
+            assert failed == ({3} if keep == 8 else {3, previous}), (role, keep, failed)
+            for b in detached:
+                graph[b].add(marker)
+                graph[marker].add(b)
+            print(role, keep, "residues at bad marker, failed selectors", sorted(failed))
     for z in (0, 1):
         new = len(graph)+1
         graph[new] = graph[lab["A", M, z*T*T]].copy()

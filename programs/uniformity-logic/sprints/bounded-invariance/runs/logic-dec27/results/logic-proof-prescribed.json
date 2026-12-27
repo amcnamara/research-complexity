@@ -1,0 +1,46 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-proof-prescribed",
+  "question": "Under proof and endpoint, test the missing converse for exact size in logic-synth-minority. Use ordinary two-variable first-order sentences with equality, simple undirected adjacency and a unary singleton naming the first vertex. On one labelled graph of exactly $n\\ge1$ vertices require $\\lceil\\log_2(n+1)\\rceil$ starts of each truth value. Is a single deterministic decision algorithm polynomial in unary $n$ for each fixed sentence equivalent to $\\mathrm{E}=\\mathrm{NE}$? Test both directions. Distinguish the exact-size problem from bounded inspection, polynomial proof translation and mere length. If undecided isolate the exact obstruction. Preserve through 15:43 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "PROOF",
+  "test": "Test how to supply a varying binary input at prescribed graph sizes while reserving enough room for the history and maintaining the population equalities. For the upper implication charge uniform evaluation of a variable sentence and all padding.",
+  "verifies": null,
+  "summary": "Prescribed size is equivalent to $\\mathrm E$ deciding all $\\mathrm{NE}$ languages that form a final interval at each length. A recursive oracle separates this condition from $\\mathrm E=\\mathrm{NE}$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-synth-minority",
+    "uses=logic-dec27/logic-symmetry-balance",
+    "uses=logic-dec27/logic-synth",
+    "uses=logic-dec27/logic-proof"
+  ],
+  "subjects": [
+    "finite model theory",
+    "proof translation",
+    "structural complexity"
+  ],
+  "significance": "One fixed sentence suffices. The condition gives a computable polynomial proof translator bound and isolates the precise gap between monotone unary tests and unrestricted ones.",
+  "prior": "Chen and Flum on exact acceptance and bounded order, Kopczyński and Tan on fixed counting spectra, Krentel on optimal transcripts, Allender Theorem 1 on upward separation and Köbler, Messner and Torán Theorem 37 on super-tally tests. The graph result adds a two-view copying bound, binary charges and intact replicas to the minority grid. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/record.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/tail.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/Twin.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/twins.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/price.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/history.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/Price.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/grids.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/cycles.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/classes.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/translation.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/oracle.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/sources.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/Diagonal.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/clocks.py"
+  ],
+  "published": "2026-12-27T13:41:43Z",
+  "obligation": "proof",
+  "premises": "One labelled simple graph at exactly $n$ vertices must realize $\\lceil\\log_2(n+1)\\rceil$ starts per sign for an ordinary two-variable sentence using equality, adjacency and a singleton. The algorithm is deterministic, polynomial in unary size per sentence, with no supplied exponent. The reduction pays for both prefix orders, all padding and one whole intact history. The equivalent joint monotone test bound is $2^{C\\,2^r}(s+2)^C$ for $r$ raw description bits and unary limit $s$.",
+  "gap": "The remaining implication is from deterministic linear-exponent computation of the first word of every $\\mathrm{NE}$ language at each length to arbitrary membership in $\\mathrm{NE}$ within $\\mathrm E$. A recursive oracle blocks a relativizing argument. Ordinary equality and the reverse direction from proof translation remain open. Partial Lean coverage, independent review pending."
+}
