@@ -1,0 +1,47 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-general",
+  "question": "Revised LOSS, general hosts, finish explicitly with --obligation gadget. For every sufficiently large simple graph of order $v$, bounded maximum degree $\\Delta$, fixed positive edge expansion $\\alpha$ and any odd total charge, can the two-address full order-closed separator cost obey $\\log_2(2C_k+1)=\\Omega_{\\Delta,\\alpha}(\\log_2 v+v/2^k)$ simultaneously for all $k$? Count physical binary AND and OR and unary NOT gates including inputs negated and shared producers once, free constants, wires, input bits, reuse and depth, zero error, unrestricted gap values. Separate the zero-NOT search lower bound from the cost of obtaining many residual instances. Target a direct argument or a new transport outside the embedding class ruled out in your handback 158080e3498fadf170316059ebd41a21755dee1d. State the dependence on expansion and the strongest exponent verified. General-host comparison only, keep the fixed-family comparison on its unchanged graph and charge. Structural only, no solver work or cryptanalysis. Protected to 20:25 UTC or decisive handback.",
+  "family": "LOSS",
+  "test": "Predict the first loss before testing. Start with a high-girth graph and $k=0$. Compare direct inference from the two-address full rectangle DAG to the fixed-alphabet route. Condition on linear zero-NOT cost separately to test whether the many-block step would still lose a logarithm. Do not infer a circuit upper bound from a failed map.",
+  "verifies": null,
+  "summary": "Assuming linear two-address search, disjoint residual tests give a sharp worst-host exponent of order $\\log_2 v+v/(2^k(1+k))$ including port sensitivity",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-advice",
+    "extends=lift-dec27/lift-dense",
+    "extends=lift2-dec27/l2-same-host",
+    "uses=lift2-dec27/l2-total-edits",
+    "uses=lift2-dec27/l2-check-circuit"
+  ],
+  "subjects": [
+    "Tseitin vertex search",
+    "expander subdivisions",
+    "nonlinear table maps"
+  ],
+  "significance": "Disjoint expanding subdivisions attain the scale $v/(r\\log_2(2r))$ on every bounded-degree expander. Some four-regular expanders also cap the total order in the specified nonlinear large-alphabet comparisons at $O(v/(\\log_2 v)^{63/127})$, even with shared blocks.",
+  "prior": "Extends the earlier marked projection and histogram counts to arbitrary nonlinear table choices at large fixed alphabet and to higher degree. The return-walk argument chooses the guest at each scale. It combines with the earlier disjoint restriction, address saving and local sparsity estimate. Independent priority is unresolved.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-general/result.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-general/residual.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-general/packing.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-general/transport.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-general/path.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-general/hosts.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-general/verification.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-general/Count.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-general/Stars.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-general/Returns.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-general/Orient.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-general/channels.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-general/walks.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-general/orient.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-general/replay.sh"
+  ],
+  "published": "2026-12-27T18:02:34Z",
+  "obligation": "gadget",
+  "premises": "Simple hosts of order $v$, bounded degree $\\Delta$, edge expansion at least $\\alpha\\gt0$, one odd charge for every budget. Exact two-address order closures, arbitrary gap, unrestricted reuse and depth, free inputs, constants and wires. Count physical binary AND, OR and unary NOT gates including producers once. For $r=2^k$ the packing implication assumes linear log size for full two-address rectangle DAGs on expanders at explicit absolute parameters. The earlier general bound retains the fixed-alphabet lifting, degree and minor premises. The nonlinear ceiling uses fixed $M=2^{32784}$, connected subcubic sources with fixed positive middle-cut fraction and order at least $\\log_2 v$, separate deterministic maps, fixed bounded lists and one common Bob witness for OR or one common Alice witness for AND.",
+  "gap": "The linear zero-NOT lower bound is open. Even granting it, the disjoint extraction can lose $1+k$. Neither the extraction ceiling nor the nonlinear comparison on selected hosts bounds the actual host circuit from above. Lean checks named steps. The asymptotic arguments, probability bounds and circuit consequences await independent review."
+}
