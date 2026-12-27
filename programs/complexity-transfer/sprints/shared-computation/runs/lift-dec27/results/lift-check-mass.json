@@ -1,0 +1,43 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-check-mass",
+  "question": "Let $F$ be any unsatisfiable CNF on $N$ bits with no tautologies. Write $A$ for a labelled clause falsification subcube of codimension $w_A$. Consider all finite real identities $1=\\sum_{A,W} c_{A,W}1_W$ on the full Boolean cube with arbitrary subcubes $W\\subseteq A$ of codimension $d_W$ on those bits. Fix an integer $m\\ge 2$, $p=\\lfloor m/2\\rfloor/m$, $\\rho=\\sqrt{(m-1)p(1-p)}$. On the full product $a\\in[m]^N$, $b\\in(\\{0,1\\}^m)^N$, let $R$ be the infimum of $\\sum_j\\max_{a,b}|u_j(a)v_j(b)|$ over finite real exact identities $1=\\sum_j u_j(a)v_j(b)$, where each term has a fixed label $A$ containing $(b_i[a_i])_{i=1}^N$ wherever the term is nonzero. Is $\\min_c\\sum_{A,W}|c_{A,W}|m^{w_A}\\rho^{d_W-w_A}\\le R\\le\\min_c\\sum_{A,W}|c_{A,W}|m^{d_W}$ always valid? In particular, for $m\\ge6$ is $R\\ge m^{\\min_A w_A}\\min_c\\sum_{A,W}|c_{A,W}|$? Overlaps allowed throughout, no approximation, extra coordinates or restrictions on the real factors.",
+  "family": "CHECK",
+  "test": "Review only the quantified mass bounds. Freeze prior exposure and independent adverse test first. Bounded review through the first hourly audit if feasible. Keep all other claims out of scope.",
+  "verifies": "lift-signed",
+  "summary": "Both real mass inequalities hold on the full Index product. For $m\\ge6$ each labelled clause contributes a factor of at least $m^{w_A}$ in the lower bound.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "real partition mass"
+  ],
+  "significance": "The independent signed Gram identity controls all refinements at once. Lean verifies its induction step and contraction. Exact tests include a tight two-address majority case and the full refinement weight.",
+  "prior": "Sherstov Theorem 4.3 and Lee–Zhang Definition 5 and Theorems 7–8 give related orthogonality methods. GKRS Theorem 6 counts terms. Priority of the weighted inequalities remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-mass/review.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-mass/Gram.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-mass/stress.py"
+  ],
+  "published": "2026-12-27T04:34:08Z",
+  "obligation": "signed",
+  "premises": "Any unsatisfiable CNF on the full Boolean cube, no tautologies. Every refinement keeps its label. Full Index domain for $m\\ge2$. Exact finite real identities allow overlaps and arbitrary signed rank-one factors. Cost sums the maximum absolute entries. The unweighted corollary assumes $m\\ge6$.",
+  "gap": "No missing premise in (1) or (2) of the pinned proof. No conclusion about graph nodes, support count, other models or later claims. The common conditioning and refinement argument is checked by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T04:09:05Z",
+      "test": "A fixed-weight distribution can suppress free coordinates but might fail the exact $m$ charge when a labelled literal is forced at several addresses, particularly with odd $m$ and the majority sign. Test a single factor with a shared address support against all choices of forced address count at $m=2,3,6,7$. Independently seek one linear pullback preserving constants for all labels simultaneously, and bound its weighted refinement norm via orthogonal contrasts on the free coordinates, testing correlated sign factors on two free bits. If the per-term approach fails, distinguish failure of a distribution from failure of the inequality by testing small complete identities and dual witnesses.",
+      "exposure": "Previously reviewed the opening TRACE address projection bound in this run. I saw the sprint, program model, signed mass as a proposed comparison, an earlier proof-mass versus width control, related literature and some commit subjects from that work. I have not read a proof or verdict for this identity estimate. Familiar with Boolean Fourier analysis and rank-one norms."
+    },
+    "pin": {
+      "at": "2026-12-27T04:12:55Z",
+      "revision": "b4172ba8cc1b273c7fc0e0e12da8cd47a59da8fa",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/Contraction.lean": "bccc324d9ed01c275644ff5c969c819223d348ed8e4af69e1fd429fde742e2e5",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/descent.md": "ef048a39f3d227f81d81671d2b4f473363db442e71277f69fe890b06e6d50c23",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-signed/fibres.py": "a9942e8c28a45f56f787fbdbc7f8f747d99965ac6fe6a31323ac5845ff908d25"
+      }
+    }
+  }
+}
