@@ -1,0 +1,43 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-clock-recoding",
+  "question": "Under clock and endpoint, move from one sparse timer to arbitrary changes of encoding. For every unrestricted blank nondeterministic multitape machine $M$, ask for an effective compiler producing a fixed deterministic binary two-head verifier and a strictly increasing map $F_M$ on all nonnegative times, polynomial-time on unary input including output. Require the verifier to obey gap $\\lceil\\log_2(m+2)\\rceil^2$ on every length-$m$ word including rejections, markers and terminal moves, with accepted lengths exactly $\\{F_M(t):M\\text{ has an accepting history at }t\\}$. No conditions on witness multiplicity or layout. Determine whether this forces $\\mathrm{NE}$ into simultaneous nondeterministic $2^{O(n+1)}$ time and $O((n+1)^2)$ space on binary inputs, and test the converse. First settle the case of literal polynomial maps, then isolate the weakest uniform access to the map or image needed in the general case. If full equivalence resists, give a precise surviving barrier to recoding. Distinguish preserving all exact lengths from preserving just the first through-bound answer. Reuse the existing exact clock and universal comparisons. Protect through 15:43 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "CLOCK",
+  "test": "A unary polynomial caller might consume much more than quadratic space on a binary index. Try an adversarial monotone map with long gaps, including the cost of recovering the index when the range alone is recognizable. Grant each outcome and trace the implication to the unrestricted through-bound inspector. No assumed access to a polynomial degree of that inspector.",
+  "verifies": null,
+  "summary": "Literal recoding is equivalent to $\\mathrm{NE}$ in simultaneous single exponential time and quadratic space. One positive universal range test suffices for general maps. A charged oracle separates the unrestricted cases.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-clock-count",
+    "uses=logic-dec27/logic-clock-square",
+    "uses=logic-dec27/logic-synth",
+    "uses=logic-dec27/logic-clock-sparse",
+    "uses=logic-dec27/logic-oracle-joint"
+  ],
+  "subjects": [
+    "two-head automata",
+    "time and space",
+    "oracle separations"
+  ],
+  "significance": "An effective general recoder forces tally $\\mathrm E$ into the simultaneous class. Even a compiler preserving only through-bound answers makes promised and unrestricted inclusive inspection equivalent, without a computable exponent. No ordinary inspector or separation follows unconditionally.",
+  "prior": "Bertoni and Goldwurm, Proposition 8, use increasing sizes without this gap. Chen, Müller and Yokoyama, equation (2), give exact blank time. Glasser and Hemaspaandra describe the census method. Hartmanis, Immerman and Sewelson, Theorem 14, combine a padded oracle collapse with a competing requirement. The short parity constraints, adaptive spacing and positive range transfer require separate checks. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-recoding/recoding.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-recoding/literal.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-recoding/tally.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-recoding/access.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-recoding/oracle.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-recoding/first.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-recoding/sources.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-recoding/Census.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-recoding/Resample.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-recoding/recoding.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-recoding/resample.py"
+  ],
+  "published": "2026-12-27T12:40:05Z",
+  "obligation": "clock",
+  "premises": "One effective compiler per family maps every unrestricted blank spectrum exactly onto the raw lengths of a fixed promised binary two-head verifier via a strictly increasing unary polynomial-time program. Charge $\\lceil\\log_2(m+2)\\rceil^2$ on all words including terminal moves. The range test is nondeterministic at the simultaneous bounds on one universal binary slice. Both recursive oracles charge a separate append and reply interface. No inspector degree is given.",
+  "gap": "Whether arbitrary recoding implies the simultaneous bounds on ordinary machines remains open. It forces tally access and exact aggregate counts. Positive point access to one universal range would suffice. One charged oracle defeats that implication and a second preserves all inclusive answers without full recoding. Lean covers finite counting and routing. The machine and recursive oracle arguments await independent review."
+}
