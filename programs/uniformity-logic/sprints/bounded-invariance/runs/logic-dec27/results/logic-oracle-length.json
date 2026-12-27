@@ -1,0 +1,42 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-oracle-length",
+  "question": "Under oracle and proof, test a barrier for logic-proof-shorter. Let $h$ be word length. With one recursive charged membership oracle shared by all machines as in logic-proof-prescribed at eaa4402520b36eeb742822d662dc4bb589f2e7fb, can every unary $\\mathrm{NE}$ language be decided in deterministic $2^{O((h+1)^2)}$ time while some binary $\\mathrm{NE}$ language has no deterministic algorithm in that time on $1^h$ writing its lexicographically least accepted length-$h$ word or absence? Include leading zeroes, actual query costs, every fixed machine, and any stronger simultaneous unary guarantee your argument supplies. Test also whether the unary quadratic exponent can hold at that same oracle with some unary $\\mathrm{NE}$ language outside $\\mathrm E$. The graph vocabulary remains ordinary. Keep scope explicitly relativized. Protect through 15:43 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "ORACLE",
+  "test": "Bound how many smaller unary answers an inspector with a quadratic exponent can expose. Control the information in all those answers at once even if the unary language can amplify one bit by padding. Test against the two oracles already constructed for the linear-exponent comparison.",
+  "verifies": null,
+  "summary": "One recursive oracle puts unary $\\mathrm{NE}$ strictly above unary $\\mathrm E$ and within deterministic $2^{O((h+1)\\log(h+2))}$ time, and rules out deterministic $2^{O((h+1)^2)}$ first-word output for some binary $\\mathrm{NE}$ language.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-proof-prescribed",
+    "extends=logic-dec27/logic-proof-shorter"
+  ],
+  "subjects": [
+    "relativization",
+    "tally languages",
+    "complexity of functions",
+    "advice complexity"
+  ],
+  "significance": "Unary length decisions alone cannot supply first words by a relativizing argument. At the same oracle unary tests of both signs in unambiguous $O((h+1)\\log(h+2))$ time can evade $\\mathrm E$. Quadratic-exponent recovery can save any fixed multiple of $h/\\log(h+2)$ advice bits, while a multiple tending to infinity fails for the hard language.",
+  "prior": "Extends the pinned linear-exponent oracle trials and overlaps the parallel logic-proof-shorter comparison. Allender, Theorem 1 uses padded answers and vectors. The present construction adds simultaneous unary space simulations, unambiguous short tests, a cumulative width criterion and advice bounds. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-length/length.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-length/summaries.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-length/short.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-length/advice.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-length/width.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-length/order.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-length/controls.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-length/prior.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-length/verification.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-length/Budget.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-length/Schedule.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-length/checks.py"
+  ],
+  "published": "2026-12-27T14:19:48Z",
+  "obligation": "oracle",
+  "premises": "All machines share the same charged membership oracle $A$. A fixed binary $\\mathrm{NE}^A$ language has at most one word at each length. On $1^h$ the output includes all leading zeros or a separate absence flag. All input, query and output writing counts. Constants in the exponent may vary with the machine. One common assignment of reachable summaries serves every length in each trial. The graph vocabulary stays ordinary.",
+  "gap": "Independent review remains. Lean checks the counting budgets, delayed schedule and a pinned finite trial lemma. The machine implementation, address interpretation, recursive construction and width converse are hand arguments. Oscillating advice savings are not classified. The barrier is explicitly relativized and leaves ordinary graph implications open."
+}

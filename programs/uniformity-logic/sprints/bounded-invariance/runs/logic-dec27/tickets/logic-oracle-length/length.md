@@ -2,6 +2,10 @@
 
 **Yes to both questions at one recursive oracle.** A unary answer can be stored for every fixed machine at a much smaller cost than the list of least words. The difference survives allowing time exponential in a quadratic for the list entries.
 
+For the basic proof use [the summary count](summaries.md) with width one and then the stages below. For the stronger single example take [the quantitative widths and advice rule](advice.md) and [the short witnesses](short.md) together. The [width boundary](width.md) and [order of choices](order.md) specify the limits of this strengthening.
+
+See also the [two older oracles and graph scope](controls.md), [parallel result and published sources](prior.md) and [verification record](verification.md).
+
 ## Statement
 
 Use the [charged membership model](https://github.com/amcnamara/research-complexity/blob/eaa4402520b36eeb742822d662dc4bb589f2e7fb/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-prescribed/oracle.md#a-common-encoding) throughout. Put $`r(h)=(h+1)^2`$. Write $`\mathrm E^A`$ and $`\mathrm{NE}^A`$ for deterministic and nondeterministic $`2^{O(h+1)}`$ time with oracle $A$, respectively. The unary string for length zero is empty. At length $h$ use the lexicographic order on **all** $h$-bit words, including leading zeros. An output is the whole word or a separate absence flag.
