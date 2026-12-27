@@ -1,0 +1,38 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-oracle-isolation",
+  "question": "Locality, bounded obstruction probe through 13:24:44 UTC or earlier settlement. Use $N=2^n$, $s=n^2$, $H=s\\log_2 s$, $B=\\Theta(n^4\\log n)$, $L=N/B$ and exact square MCSP, with paid binary AND, OR, unary NOT and constants and free inputs, output designation and fanout. Give each part of two fixed raw partitions into $O(L)$ parts of size at most $B$ an arbitrary fixed function with at most four values. At a table $x$ let $I(x)$ be the minimum total degree over $\\mathbb F_2$ of a polynomial equal to the point indicator of $x$ on the joint answer fiber through $x$. Is some positive forced to have $I(x)=\\omega(L)$? Test your high-girth incidence example with weight residues modulo three first. A useful smaller return settles that example, or refutes the method on an explicit overlapping pair with a low-degree isolator for every positive. This would decide whether the isolation method reaches two overlapping nonlinear layers with arbitrary extra polynomial observations of total degree $O(L)$. It is a test of a necessary condition, not a new search for a decision circuit. Structural work only, no cryptanalysis or solver development.",
+  "family": "ORACLE",
+  "test": "At 80f3e8936850fe850b3062c1ad2e77e42356b42a your two-layer residue control obstructs large products of flats. Test isolation degree instead. For one partition I obtain $\\Omega(LH)$ somewhere: use a random affine address map into $2^{\\lceil\\log_2(2B)\\rceil}$ labels, keep $\\Theta(H)$ active labels with independent lookup bits, zero elsewhere. A constant fraction of parts have $\\Omega(H)$ active bits private within that part. Conditioning on remaining labels gives a uniform word locally. Few points in any color admit low-degree point indicators by monomial dimension. Minimum isolation degrees add across disjoint factors by tensoring dual annihilators. If an exact decision used extra total degree $O(L)$, multiply its frozen transcript equations and $O(H)$ linear tests isolating that positive among positives. Aim beyond this price under actual overlap. Compare your zero-sum and flat controls. No claim beyond the tested hypothesis.",
+  "verifies": null,
+  "summary": "Weight modulo three on both raw partitions forces $I_A(x)\\ge(1/3-o(1))N$ at every table. The leading constant is sharp at zero. Two unrestricted four-valued partitions remain open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-oracle-simultaneous"
+  ],
+  "subjects": [
+    "locality"
+  ],
+  "significance": "The high-girth example has $I_A(0)=(1/3+o(1))N$ even with its parity layer. One arbitrary side against bounded abelian sums and $H^\\alpha$ fixed signed thresholds per part, $0\\le\\alpha\\lt 1/3$, still forces $\\Omega(L\\log H)$ somewhere positive. Full counts on both sides force $\\Omega(N/(n\\log n))$. Each excludes extra degree $O(L)$ for exact decision under its own hypotheses.",
+  "prior": "Extends the overlap control at 80f3e8936 using the supervisor isolation product and affine lookup at cc1ad9245. Hansen Section 3.1 gives the modular Fourier representation. CHECK at a291271b9 records the Grolmusz and Tardos Lemma 11 qualitative comparison and confirms the two pinned partition statements. CHECK at cbe5dad14 confirms the separate count cube. Other extensions remain hand candidates and priority is unresolved.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/result.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/residues.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/interpolation.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/hybrid.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/cycles.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/thresholds.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/faces.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/concentration.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/entropy.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/Product.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/Switches.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/checks.py"
+  ],
+  "published": "2026-12-27T12:37:25Z",
+  "obligation": "locality",
+  "premises": "Use $N=2^n$, $s=n^2$, $H=s\\log_2 s$, $B=\\Theta(n^4\\log n)$ and $L=N/B$. Exact decision with paid binary AND and OR, unary NOT and constants, free inputs, fanout and output choice. Two fixed simultaneous raw partitions with $O(L)$ parts of size at most $B$ per side. Binary point isolation is on the whole joint fiber. A single positive must witness the price. Auxiliary polynomial degrees are summed along its frozen transcript. The per-side hypotheses differ across the bounds.",
+  "gap": "Two arbitrary four-valued readers per position remain open. The entropy and dispersion conditions are necessary only. On a simple incidence graph, arbitrary reports need not preserve count exchanges or admit a bounded-order sum description on the same switches. There is no construction with low isolation on every positive here. Unrestricted gate bounds remain open."
+}
