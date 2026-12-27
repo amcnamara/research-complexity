@@ -58,7 +58,7 @@ The empty parity has zero error. The averaging coefficient cancels the number of
 
 ## A shift for fixed and logarithmic degree
 
-Use [Viola, 15 April 2009, Definition 1 and Theorem 2, p. 2](https://www.khoury.northeastern.edu/home/viola/papers/d.pdf#page=2), [journal publication](https://doi.org/10.1007/s00037-009-0273-5). In the binary case the theorem bounds the absolute **sign expectation difference** for degree at most $`d`$ by $`16\varepsilon^{1/2^{d-1}}`$ on the sum of $`d`$ independent distributions, each having that difference at most $`\varepsilon`$ for linear polynomials. The inequality has explicit parameters in $`d`$. Take an integer degree ceiling $`d\ge\max(1,k)`$, and set
+Use [Viola, 15 April 2009, Definition 1 and Theorem 2, pp. 2–3](https://www.khoury.northeastern.edu/home/viola/papers/d.pdf#page=2), [journal publication](https://doi.org/10.1007/s00037-009-0273-5). In the binary case the theorem bounds the absolute **sign expectation difference** for degree at most $`d`$ by $`16\varepsilon^{1/2^{d-1}}`$ on the sum of $`d`$ independent distributions, each having that difference at most $`\varepsilon`$ for linear polynomials. The inequality has explicit parameters in $`d`$. Take an integer degree ceiling $`d\ge\max(1,k)`$, and set
 
 ```math
 t=n+2^{d-1}(7sn+4),\qquad \varepsilon=2^{n-t}.
