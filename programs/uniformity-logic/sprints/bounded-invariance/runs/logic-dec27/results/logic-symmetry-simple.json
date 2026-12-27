@@ -1,0 +1,40 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-symmetry-simple",
+  "question": "Restrict the common binary relation to an irreflexive symmetric relation. Keep ordinary two-variable logic, equality, and only the unary first-point test of a varying genuine successor. No colours, built-in constants or counting. Can a single fixed sentence still give $\\#\\mathrm P_1$-complete counts of labelled common graphs admitting disagreement by a polynomial-time unary query and arithmetic? Compare the ordered-pair count and the zero test. If orientation is essential, separate its loss from loss of diagonal marks by testing the loopless directed case. Preserve multiplicities explicitly. Structural only, no cryptanalysis or solver development. Protect through 14:58 UTC unless resolved or decisively blocked.",
+  "family": "SYMMETRY",
+  "test": "Test homogeneous neighbourhoods and indistinguishable copies of a designated point. Check whether removing a direction or diagonal introduces uncounted end choices or destroys the enforced projected table.",
+  "verifies": null,
+  "summary": "One fixed $\\mathrm{FO}^2$ sentence reading only the start makes counting labelled simple graphs with disagreement $\\#\\mathrm P_1$-complete by one query and arithmetic. Pairs and zero tests stay polynomial.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-symmetry-support",
+    "uses=logic-dec27/logic-synth-orders",
+    "uses=logic-dec27/logic-check-orders"
+  ],
+  "subjects": [
+    "successor-invariance",
+    "finite-model-theory",
+    "model-counting"
+  ],
+  "significance": "Projecting onto the simple graph retains unary counting hardness with just one marked point. For this construction the support vanishes only at $n=1,2$. The ordered-pair algorithm applies to every fixed sentence in the fragment.",
+  "prior": "Kopczyński and Tan v5 Theorem 1.1 encode spectra with at least three variables. Berkholz et al. v4 Section 7 treat unpointed graphs. Alecu et al. v1 give the chain graph framework. The directed projection b6b8b3e1 used loops and opposite edges. Here pointed distances and two rigid incidence blocks replace both. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/transfer.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/layout.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/incidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/Incidence.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/incidence.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/layout.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/transfer.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/accounting.py"
+  ],
+  "published": "2026-12-27T11:15:16Z",
+  "obligation": "symmetry",
+  "premises": "At unary $n\\ge1$ keep one labelled irreflexive symmetric graph fixed. Only the singleton first point of the varying spanning successor is visible. No other predicates or counting. A fixed two-order source on $m$ points gives $n=3m+s$ with fixed $s$. Subtract graph support from the one-isolate class with nonempty remainder and divide by $n!$. One polynomial unary query per tally function, $O(n^2)$-bit arithmetic.",
+  "gap": "Independent review and priority remain open. Lean checks the cut bijection and relative extrema. Recovering the common layout, the two-name compilation, clock application and label count remain hand proofs. This gives no decision lower bound. Requiring both the graph and its complement connected needs another argument."
+}
