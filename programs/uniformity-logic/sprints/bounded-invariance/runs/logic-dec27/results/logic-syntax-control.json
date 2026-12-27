@@ -1,0 +1,36 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-syntax-control",
+  "question": "Under syntax, quantify the dependence on the finite control in the fixed-machine rate. For at most $q$ states and unbounded maximum distance over all words, bound the infimum of $\\liminf_{\\ell\\to\\infty}G_A(\\ell)/\\log_2(\\ell+2)-1$ from below and above explicitly in $q$. Derive effective estimates if possible, with the cost of simulating any macro instruction on the original bit heads. Test whether a computable margin implies any effective bound on the onset, or helps decide the global cap promise. This is a quantitative family question separate from the fixed-control argument. Structural only, no cryptanalysis or solver development. Protect through 11:51 UTC unless resolved or decisively blocked.",
+  "family": "SYNTAX",
+  "test": "Contrast a long delay before any growth with a small limiting excess. Charge states for markers, transient row tests and the finite alphabet decoder.",
+  "verifies": null,
+  "summary": "For $q\\ge11$, the infimum of the liminf logarithmic excess over unbounded deterministic binary one-way two-head machines with at most $q$ states lies between $2^{-2^{52q}}$ and $4/(r2^r)$ for $r=\\lfloor(q+1)/6\\rfloor$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-syntax-rate",
+    "uses=logic-dec27/logic-syntax"
+  ],
+  "subjects": [
+    "two-head automata"
+  ],
+  "significance": "Compliance with an all-length logarithmic cap of supplied positive rational coefficient at most $1+2^{-2^{52q}}$ and given nonnegative integer allowance is decidable for $q$ states. An existential allowance or start gives undecidable finite synchronization.",
+  "prior": "Ibarra and Tran, section 7.1, distinguish constant synchronization questions. Steinberg, Proposition 3.11, gives the minimum-image permutation method. Kiefer and Ryzhikov require unambiguous paths. Priority for the quantitative estimates remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-control/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-control/lower.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-control/upper.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-control/onset.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-control/caps.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-control/profiles.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-control/counter.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-control/Digit.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-control/Bands.lean"
+  ],
+  "published": "2026-12-27T08:33:11Z",
+  "obligation": "syntax",
+  "premises": "Deterministic stay or advance on one binary tape, counting every configuration through rejections and halts. The lower estimate uses the earlier shortest-path argument with a bounded random-length comparison to select one fixed block length. The upper counter uses $6r-1$ states with the decoder, initialization and terminal included.",
+  "gap": "Independent review and the sharp dependence on $q$ remain open. The onset approximation has at most $24q^2$ revisions. A terminating cutoff for the small margin promised only on actual unbounded machines remains unresolved. The profile counterexample only concerns abstract functions. Lean verifies digit rules and the revision argument given covering heights. No polynomial-time bounded inspection conclusion follows."
+}

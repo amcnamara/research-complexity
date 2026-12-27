@@ -172,7 +172,8 @@ $1-4/(np)$ there are $`b\ge np/2\ge2^{7D-1}`$ selected frames by the
 binomial variance bound.
 
 For this next argument **do not condition on total length**. Reveal
-the selected positions and all unselected frames, including their lengths.
+only the selected frame indices and all unselected frames, including
+their lengths. Keep the absolute bit offsets hidden.
 The selected slots are still independent fair choices between their two
 words. Each selected frame has relation $e$. Fix endpoints and the entry
 index in the first selected frame. Each intervening revealed word $z$
