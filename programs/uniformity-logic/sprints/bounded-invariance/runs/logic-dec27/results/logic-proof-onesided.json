@@ -1,0 +1,42 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-proof-onesided",
+  "question": "Under proof, test the converse from a common unrestricted target for cubic-gap producers to one for logarithmic crossings in 0680d819f24d71937e4f461a48c2f61a5ae88648. In spatial rewrites relax exactness on every successful representation. Require refutability of the original to imply refutability of every successfully joined auxiliary output. For tautological outputs require just one polynomial-time selectable successful representation giving a tautology. Test whether the split-table barrier survives this asymmetry, allowing other representations of the same tautology to fail. If the example collapses, give a replacement or a precise limitation of that barrier. Track the extra verification possible in the final unrestricted target, on all inputs including unsound descriptions. Separate finite tests, proof writing and length. Preserve all other charges. Structural only, no cryptanalysis or solver development. Protect through 14:00 UTC unless resolved or decisively blocked.",
+  "family": "PROOF",
+  "test": "Identify exactly which negative pairs must avoid the second cover after fixing the first record. Test whether the previously chosen negative diagonal still forces a large second cost. Account for local nondeterministic paths as well as records.",
+  "verifies": null,
+  "summary": "The one-sided rule defeats the split-table barrier. Every source even with arbitrary rereads has a selectable forward history, but that history need not come from a globally sound producer.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-proof-cubic",
+    "uses=logic-dec27/logic-proof-logcross",
+    "uses=logic-dec27/logic-proof-rereads"
+  ],
+  "subjects": [
+    "proof translation",
+    "communication complexity",
+    "oracle separation"
+  ],
+  "significance": "For $2^d$ entries the sharp abstract assignment cost falls to $d+1$ bits, and a polynomial writer uses $d+2$. A fixed test of pairwise agreement on proofs of forward readers already recovers arbitrary rereads at polynomial row width. One shared oracle separates that stronger requirement from the two original budgets.",
+  "prior": "The split-table argument at 0680d819f used exactness on every representation. Sağlam and Tardos Section 1.2 study exists-equal. Rectangle covers now apply to negatives after a separating subset is named. Adjacent histories follow Holzer, Kutrib and Malcher Example 9. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-onesided/record.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-onesided/tables.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-onesided/history.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-onesided/guards.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-onesided/relative.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-onesided/Joins.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-onesided/Code.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-onesided/History.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-onesided/Scale.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-onesided/tables.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-onesided/history.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-onesided/walk.py"
+  ],
+  "published": "2026-12-27T10:23:30Z",
+  "obligation": "proof",
+  "premises": "Keep the charged final moves, clocks, squared work and name bounds, length track, exact common branch and original host. For each input, every successful joined auxiliary output must preserve a refutation and one polynomial-time selectable path must preserve truth. Account for independent local paths and assignment messages at a fixed record. The final unrestricted system validates the link on arbitrary frames. The oracle comparison shares one charged oracle in every role and assumes the pinned short path lemma.",
+  "gap": "The ordinary implication $P(Q)\\Rightarrow P(C)$ remains open for cubic gap $Q$ and logarithmic crossings $C$. One selected history may be true while other histories make the intermediate producer unsound. A proof writer for the canonical outputs of sound $C$ sources already gives $P(C)$. Neither equal finite tests nor polynomial representation length supply that writer. The oracle obstruction covers a stronger inference, with both original translation assertions true. Lean checks components. Machine and oracle arguments are hand proofs."
+}
