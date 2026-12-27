@@ -1,0 +1,44 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-clock-cycle",
+  "question": "For $n\\ge2$ on nonzero four-letter strings rotate $az$ to $z(a-[p=2]\\bmod 4)$, where $p$ is the last nonzero letter of $z$, with no subtraction if $z$ is zero. Let $J_n$ be the first hitting time from $0^{n-1}2$ to $20^{n-1}$. Decide whether $\\limsup J_n/4^n>0$, or establish a new return criterion with a rigorous consequence for the unit checked binary gap. Use the actual physical return, not separately initialized scans. Look for a recursive decomposition by cuts or a controlled variation with a proof of the single-path bound. The earlier work on the union of short windows and sparse changes is parked. Preserve the distinction between this candidate and a general negative result. Structural only, no cryptanalysis or solver development. Protect through 15:18 UTC unless resolved or decisively blocked.",
+  "family": "CLOCK",
+  "test": "Test any induction on the failed width nineteen threshold and the nonconstant extra lap increment. Prove the link to a single productive run including the end condition. Avoid large numerical sweeps.",
+  "verifies": null,
+  "summary": "For trigger two, some fixed cache gives infinitely many eligible lengths iff a positive fraction of the $\\mathbb F_3$ corrections work at infinitely many widths. Both other triggers fail. The fraction is open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-clock-sparse"
+  ],
+  "subjects": [
+    "two-head automata",
+    "logarithmic head separation",
+    "sparse accepting lengths"
+  ],
+  "significance": "A seed-free consistency test on short overlaps is equivalent to the sparse unit example for this family. No bounded-state regular cover of the visited queues can certify vanishing density at the original trigger.",
+  "prior": "Extends the four-letter path in logic-clock-sparse. Zheng, Kingsford and Marçais relate local selections to universal hitting sets. Dalfó, Fiol and Širáň treat finite lifts. Here a second moment transfers one cycle and trigger residues isolate it. See scope.md. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cycle/cycle.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cycle/cuts.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cycle/marks.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cycle/lift.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cycle/prefix.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cycle/pair.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cycle/scope.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cycle/cuts.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cycle/cut.c",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cycle/lift.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cycle/prefix.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cycle/pair.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cycle/Cut.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cycle/Marks.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cycle/Active.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cycle/Pair.lean"
+  ],
+  "published": "2026-12-27T12:03:21Z",
+  "obligation": "clock",
+  "premises": "Completed four-digit rotation with trigger two. One unbroken path to first exit, one raw word of length $2(n+J_n)$ per width, peak $2(n-k)$ with fixed cache $k$ and $n\\ge k+2$. The unit cap is checked externally on that word including both markers. Marks select $\\Theta(4^n/n)$ states with returns within $n$ moves.",
+  "gap": "It is open whether a positive fraction of coordinate corrections work for infinitely many widths. Both other single triggers fail for every fixed cache. Failure for trigger two would leave the general unit question open. Hand proofs with partial Lean coverage."
+}
