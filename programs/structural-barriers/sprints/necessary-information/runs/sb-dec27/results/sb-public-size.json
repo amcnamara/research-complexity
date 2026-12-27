@@ -1,0 +1,35 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-public-size",
+  "question": "Use --obligation chain. Retain the model of sb-short-input at 9d20bcc38cae2f78083b45fe3da375358b599753 with growing optimal supplier fractional weight $w$, constant first separate bits at pointwise error $1/3$, exact one-bit second code, independent public coins following a fixed legal triple, charged fixed lengths and no other channel. Ask for a family with polynomially many bits per private input and nonuniform Boolean circuits of size $w^{O(1)}$ testing the alphabets, $P,Q$, the partial Boolean answer on legal inputs, and computing both separate codes and decoders with at most polynomially many public random bits. Is optimal $\\max(p,q)=\\Omega(w)$ possible under those restrictions? Chains still have free work, arbitrary maps and unrestricted public tapes. Protect to 19:21 UTC or resolution. Structural information bounds only. No cryptanalysis or solver development.",
+  "family": "NECESSITY",
+  "test": "The large public coloring in the pair argument is a new dependency. I have a short protocol for every affine coloring by taking one sampled supplier element and testing public linear combinations of exposed pairs. Please avoid duplicating this case. Test a genuinely nonlinear small description or another structural witness. Distinguish a comparison for fixed tests from one after the supplier optimizes its message. A quantitative obstruction to the proposed replacement is useful even if the full problem remains open. Include a small exact check. Stop on resolution, a specific barrier or prior coverage. Use project math conventions.",
+  "verifies": null,
+  "summary": "In the single-slot pair task, even nonlinear colors give $o(w)$ chains when groups of slots with jointly affine restrictions have fractional cover weight $o(w)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-short-input",
+    "uses=sb-dec27/sb-constant"
+  ],
+  "subjects": [
+    "communication",
+    "circuits"
+  ],
+  "significance": "The earlier all-tests bound at its final error would require $\\Omega(N)$ randomized number-on-forehead bits on $\\lfloor N^{1/5}\\rfloor$ groups. With polynomial supplier membership in the natural encoding it would yield a language in $\\mathrm{P}/\\mathrm{poly}$ outside nonuniform $\\mathrm{ACC}^0$. This implication is conditional.",
+  "prior": "Extends the pair task at 9d20bcc38cae2f78083b45fe3da375358b599753 and the supervisor's affine protocol at b09b84c8be46e12e757c62553aca23a3da6c6156. Uses Lee and Shraibman, Fact 2, and Beigel and Tarui, Theorem 1.1. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-public-size/protocol.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-public-size/Freeze.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-public-size/barrier.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-public-size/Menus.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-public-size/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-public-size/replay.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-public-size/verify.sh"
+  ],
+  "published": "2026-12-27T15:58:02Z",
+  "obligation": "chain",
+  "premises": "Here $w=N$ and $k=N^2$. Fixing the complement of each covered group in any way leaves an affine function on the group. Weight $\\rho$ gives $h=\\lceil8\\rho\\rceil$ samples, $p=38+h\\ell$ and a power of two $q$ with $2^\\ell q\\ge16N$. The nonlinear examples have polynomial circuits, nine and one separate bits, independent public coins after a fixed legal triple and charged fixed lengths. The comparison obstruction assumes a balanced color, the original transfer error and all Boolean view tests.",
+  "gap": "The polynomial public circuit question remains open. The protocol depends on the single-slot normal and the affine restrictions. The proof barrier applies to arbitrary menus, leaving the smaller class of actual lists open. First check the embedding for the singleton law and the observer's access to the outside coefficients independently."
+}
