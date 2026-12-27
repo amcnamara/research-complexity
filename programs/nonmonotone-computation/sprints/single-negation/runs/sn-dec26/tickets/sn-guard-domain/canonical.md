@@ -1,0 +1,41 @@
+# A consequence for the single missed product
+
+**Receiving test.** Keep the exact class of the [opening review](../../../../SPRINT.md#opening-independent-review). The [independent check](https://github.com/amcnamara/research-complexity/blob/ed7a621cf464679bcccc2da3aae79fa97da82eea/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-pairs/review.md) confirmed an equivalence for that class based on [identifying pairs](https://github.com/amcnamara/research-complexity/blob/89c7b5c21b038e656f417e72c55e2bb2dc55deec/programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-one-product/pairs.md). Here is a third equivalent universal bound. This extension needs its own review.
+
+For an increasing one-NOT circuit on all inputs use its actual positive continuation at one, without simplifying. The canonical language accepts iff the guard is low on the support. At each node choose actual prime rows or actual prime columns, with one choice for all occurrences. Bound the chosen count by $`w\ge1`$. Require row gates to have row children. For an AND with column parent and two column children count one miss per prime parent column whose accepting pairs are not a union of products of prime child columns. Use at most one miss overall, as in [the definitions](https://github.com/amcnamara/research-complexity/blob/89c7b5c21b038e656f417e72c55e2bb2dc55deec/programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-common-wire/transfer.md#two-kinds-of-table) and [the counting rule](https://github.com/amcnamara/research-complexity/blob/89c7b5c21b038e656f417e72c55e2bb2dc55deec/programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-common-wire/price.md).
+
+The following bounds are equivalent. Each uses one polynomial in $`s+w+1`$, where $s$ charges the whole circuit including its NOT. Adding one to the binary-only price makes no difference.
+
+1. Every such source has a positive decision of polynomial size.
+2. After any simultaneous identification of disjoint input pairs, there is a polynomial-size one-NOT rewrite with polynomial physical rectangle counts for its own canonical language.
+3. On the **original inputs**, every such source admits a positive producer agreeing with its one cofactor where its guard vanishes, and a support-only rule realizing the whole function, with polynomial gates and total physical rectangle count. No prime condition is imposed on the new rule.
+
+The cited review gives the equivalence of 1 and 2. For 1 to 3 take a positive decision and accept all proofs. We prove 3 to 1. In 3 one can even ask for the polynomial bound in the ticket's parameter using the canonical old witness. Indeed the canonical language covers every miss of $A$, since any proof enabled at a low input has low support. Every accepted support is true. A prime row supplies a rectangle of its one positions times all rows containing those positions, and finite descent covers every one. The column version is symmetric. So $`b\le s`$ and $`R\le(2s+1)w`$ in a connected cone, including leaves.
+
+## Keeping the chosen tables
+
+Simply changing the circuit to the truth table in [the lift](lift.md) does not specify its canonical proof syntax. Instead take the bank, bonus and clipped guard of [the linear construction](linear.md), and take a producer $D$ computing $B$ with the default low-support rule. For 3 to 1 use exactly the original continuation pinned to one for $D$. Build this positive continuation with a single input $z$ for the paid negation.
+
+```math
+ \widehat G=P B G,\qquad
+ H_*(x,y,z)=P(y)\land\big((z\land D(x))\lor
+       (G(x)\land (A(x)\lor(B(x)\land W(x,y))))\big).
+```
+
+Its one cofactor is $`PB`$. At low old guard the answer is $`PB`$, since $`f=B`$ there. At high old guard the answer is $`P(A\lor BW)`$. For $`PB=0`$ it vanishes in both cases. Thus its full target is again $`F=P(f\lor BW)`$. Its **zero cofactor has changed** on some low inputs. This change is allowed when constructing another instance of the universal assertion. The [extraction](extract.md) uses the guard, one cofactor and whole target only. The number of gates is $`O(s+b+E_t)`$ with separate internal copies for $D$, for the branch containing $G$, for the final $P$ and for the guard. Copying an old circuit preserves internal sharing. All these copies are charged. The new source has exactly one NOT.
+
+In the pinned continuation, every complete proof already implies $`PB`$ on its support. Consequently the new canonical test on such a proof evaluates just the old $G$. Each proof on the branch with an explicit $G$ factor is rejected. On the other branch it has **exactly** the old answer on $D$, since the only added labels come from the disjoint bank.
+
+* Inside $D$ each old context gains a choice of a complete bank proof. The old matrix has its columns repeated, each at least once because $P$ has a proof. The rows are unchanged as proof objects. Equality, inclusion and union of their accepting sets are preserved and reflected. Prime columns as sets of proofs are unchanged. At an old AND, the pair relation for any such column is unchanged on the very same two child proof sets, even on a repeated wire. This preserves every product test that is still required.
+* Give every shared leaf a row table. A leaf has at most one proof and this can only remove product tests. The old internal choices remain valid. Empty matrices need no primes. Give the final $P$ and all its internal gates row tables. In each fixed context, acceptance is independent of the subproof there, giving at most one prime row.
+* Give all internal gates of the explicitly guarded branch column tables. These matrices have no ones even if the same raw labels occur in $D$ or $P$. Take columns at the product with $z$, the joining OR and the final AND. Each has at most one distinct nonempty column since outside bank proofs do not change acceptance. Each new AND with a nonempty column has a row child, either the pinned $z$ or $P$.
+
+Thus the width stays at most $w$ and the number of misses does not increase. Taking $`t=O(n+1)`$, assertion 3 on this **single** new instance and the [restriction argument](linear.md#what-the-language-must-pay) yield assertion 1. This argument preserves any given cap on misses. The equivalence with assertion 2 invoked above concerns the single-miss class only.
+
+## Scope and adverse tests
+
+The construction also works when $D$ is a separately supplied exact producer with default prime tables, at the stated price including $b$. More generally, suppose a positive $D$ agrees with $B$ only for $`G=0`$ and has such default tables. First use the continuation $`(zD)\lor(GA)`$ with guard $G$. It still decides $f$. Its exact one cofactor is now $`D\lor GA`$. The same rejected branch and pinned-leaf reasoning give canonical tables without increasing width or misses. Hence a universal positive simulation in the canonical class also covers this formulation, charging $b$. No extra claim about the cost of finding $D$ is used.
+
+The $G$ factor matters. Dropping it can make an added proof on a low support accepted by default. Also, for an arbitrary old language a high support can already have an accepted proof. For example take $`A=B=G=x`$, $`D=x`$ and accept its sole proof. The answer is $x$. Rejecting every proof of $`GA`$ while keeping the old answer on $`zD`$ assigns two answers to the same support after pinning. The argument for the general ticket uses [a different producer for its premise](lift.md#transporting-the-hypothesis).
+
+The [finite replay](tables.py) uses the [six-label control](https://github.com/amcnamara/research-complexity/blob/89c7b5c21b038e656f417e72c55e2bb2dc55deec/programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-common-wire/transfer.md#controls). Two three-way disjunctions choose indices, the guard detects equal indices, and the target detects an unequal pair. With both children using columns the product misses all six off-diagonal pairs in one required column. The test tracks this precise failure through the added branch. A failure of these selected tables is compatible with a cheap positive decision.
