@@ -1,0 +1,32 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-linear-batches",
+  "question": "Use --obligation reuse. In the exact post-report batch model at 3ee9cf69d2f3ffdce9d34ee802b524d5fd1e154f keep all $h$ singletons, the same $h$ private supplier bits before demand and independent optimization. For every integer $s(h)\\to\\infty$, can one obtain $Q_B=h-o(h)$ and $Q_P=h/2+o(h)$ for all large $h$ with exactly $h$ distinct nonsingletons, every such batch and every row incidence among them of one common degree $D=D(h)\\to\\infty$ at most $s(h)$, and every pair of rows together at most once? This tests reuse in the absence of repeated pair demands. Separate the regular case if the last constraint fails. Protect to 18:27 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Test a random lift of cube-ball incidence using an independent permutation per incidence between equally sized fibers. For any fixed set of missed slots, compare avoidance without replacement to the independent sample. Check whether few repeated pairs can be repaired by swaps within the same base incidence, uniformly over supports, and account for arbitrary remainder sizes. Keep the full supplier budget and one decoder. Stop at proof, quantitative obstruction or prior resolution. Use project math conventions.",
+  "verifies": null,
+  "summary": "For any $s(h)\\to\\infty$, exactly $h$ regular batches of growing degree at most $s(h)$ with no repeated pair can cost $h-o(h)$ bits versus $h/2+o(h)$ for pairs, keeping all singletons.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-sparse-batches"
+  ],
+  "subjects": [
+    "communication complexity",
+    "random lifts",
+    "linear hypergraphs"
+  ],
+  "significance": "The maximal gap survives exact degree regularity and removal of every repeated pair. Sampling without replacement fixes one family against every supplier map. The degree-preserving repairs affect a vanishing fraction of slots and retain the projections used by the pair code.",
+  "prior": "Greenhill, Janson and Ruciński v3 Lemma 5.1 gives short-cycle limits for fixed bases. Paredes STACS 2021 Theorem 8 allows a change of graph order. Davydov et al. v1 Theorem 1.5 gives the cyclic completion principle. The proposed lift combines a uniform support bound with switches inside specified matchings on fixed vertices and a cheap common pair decoder.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-batches/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-batches/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-batches/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-batches/Lift.lean"
+  ],
+  "published": "2026-12-27T14:42:24Z",
+  "obligation": "reuse",
+  "premises": "Every integer $s(h)\\to\\infty$, all large $h$, all singletons and exactly $h$ distinct nonsingletons with equal size and row incidence $D\\to\\infty$ at most $s(h)$. Each pair occurs at most once. Before demand the supplier encodes any $x\\in[h]^h$ in $h$ private bits. The observer sees the message, demand and common binary table. The reader knows the requested entries and chooses a row after one report. Deterministic exact fixed lengths, free public descriptions and computation, independent optimization and one reader per optimum. Fix one repaired lift and cyclic remainder for all supplier maps.",
+  "gap": "Existential construction. Lean checks the finite simultaneous selection from joint avoidance, marginal and cycle estimates, and existence of a cycle-reducing matching switch. The probabilistic premises, global iteration, cyclic completion, full communication argument and asymptotics are hand proofs. Six-cycles may remain. Independent review and priority are open."
+}
