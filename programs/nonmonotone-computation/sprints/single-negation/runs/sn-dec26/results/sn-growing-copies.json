@@ -1,0 +1,46 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-growing-copies",
+  "question": "Use the hypothesis of sn-two-copies at c4e391bcf5346eee13e381044f1a531678558a84 with $r=1+\\lceil\\sqrt{d+1}\\rceil$ independent copies instead of two. For an increasing bit $f$ on the full $n$-cube with size $s$ at most one NOT, assume the OR on the $r$ blocks has positive banks and positive proof circuits of cost $c$ on $m$ labels with $a+b=m-1-d$, $0\\le d\\le\\lceil\\log_2 m\\rceil$, both coverages and global intersection of opposite short proofs. Tests may mix all blocks. Is $S_0(f)$ bounded by a fixed polynomial in $rn+s+m+c+1$? Keep free inputs, wires, sharing, fan-out and constants. Count each physical binary AND or OR and unary NOT once with arbitrary redesign.",
+  "family": "COMPOSITION",
+  "test": "Saving. The fixed-copy conversion (9) pays exponentially in the number of copies in its degree. Supervisor baseline to test: fix false words successively leaving later blocks at zero. Once the count enters the middle band, charge each step the maximum number of new labels on a false input. A step adding at most $h$ may permit direct enumeration of true outside sets up to size $h$ and thresholding larger sets. This should give polynomial cost for $r$ proportional to $d$ and an exponent depending on $d/(r-1)$ in general. Try to improve at the square-root scale or show that the anchored argument needs more. A failed fixed coding does not preclude global redesign. Bounded structural probe to handback or cutoff. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "For an OR of $r$ independent copies with globally intersecting short proofs of deficit $d$, a positive copy costs $(m+c+1)^{O(1+\\lfloor d/r\\rfloor)}$. At the square-root copy count, mixed tests can be separated by block at polynomial cost.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-two-copies",
+    "uses=sn-dec26/sn-total-code",
+    "uses=sn-dec26/sn-proof-deficit",
+    "uses=sn-dec26/sn-check-code"
+  ],
+  "subjects": [
+    "disjoint copies",
+    "proof deficit",
+    "ordinary separation"
+  ],
+  "significance": "At the prescribed growing copy count the mixed tests admit separate block tests with a fixed polynomial price. A joint verifier preserves the witness bound for many sparse images. At $h=\\lfloor d/r\\rfloor$, even all false anchors and prunings of depth below $h$ can require $m^{h-1-o(1)}$ terms in the stated signed list method.",
+  "prior": "The supervisor proposed the successive false restrictions. Uses sn-total-code pruning, the sn-two-copies interval, SYNTH omission witnesses and the pruned dual in fixed (9). Compare Cruz Lemma 1 on disjoint OR with a negation budget. The list control uses Graham and Sloane Theorem 1. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-growing-copies/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-growing-copies/statement.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-growing-copies/axes.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-growing-copies/layer.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-growing-copies/joint.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-growing-copies/product.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-growing-copies/Axes.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-growing-copies/Layer.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-growing-copies/Joint.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-growing-copies/Product.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-growing-copies/formal.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-growing-copies/axes.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-growing-copies/layer.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-growing-copies/joint.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-growing-copies/product.py"
+  ],
+  "published": "2026-12-27T01:41:57Z",
+  "obligation": "saving",
+  "premises": "An exact increasing bit on the full cube has a size $s$ source using at most one NOT. Its OR on $r$ independent inputs has positive tests and proof circuits of joint size $c$ on $m$ labels, both coverages, global intersection of opposite short proofs and $a+b=m-1-d$. Charge each physical binary gate and unary NOT once. The estimate holds for all $r\\ge2$ even without the source. The equivalence of presentations uses $d\\le\\lceil\\log_2m\\rceil$ and $r=1+\\lceil\\sqrt{d+1}\\rceil$.",
+  "gap": "At the stated square-root count no fixed polynomial for unrestricted positive redesign follows. A separator on one retained block would suffice. Its universal cost entails ordinary separation on one coordinate of a product with a short joint negative verifier. The explicit list lower bound allows an easy positive redesign."
+}
