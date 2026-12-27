@@ -1,0 +1,41 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-window-prefix",
+  "question": "Strengthen the common-reference path relaxation of tape-window-joint at 6664ab29. Demand identical complete histories on any two supplied words through first arrival on their first differing symbol, before it is tested, including work contents, time and input pauses. The common local relation may still offer multiple choices. Spell out whether the same agreement is required after splicing. Does this form of causality alone permit a universal cheap supply for every catalogue of log size $h$, or can it raise the required time on an explicit sparse family? Compare the earlier $O(N(1+h)/\\log(2+h))$ order with any fixed polynomial in $h$ times $N$. If the latter survives, identify the missing local consistency with one deterministic transition function. Preserve one pausable input, blank binary work tape, fixed finite control, one delayed answer and arbitrary reuse. Use windows. Protect three hours from claim or until decisive evidence, within the original clock. Structural analysis only. No cryptanalysis or solver development.",
+  "family": "WINDOW",
+  "test": "A whole-word guess before the first disagreement is illegal. Test a late fork with many completions, a shared long prefix with two incompatible continuations, changing the code as input arrives, iterated mixtures and a free trie. Distinguish dependence on an unseen bit from dependence on the entire observed prefix.",
+  "verifies": null,
+  "summary": "Even with identical histories up to each unseen bit, iterated common-reference splicing permits $O(N(1+h)/\\log(2+h))$ steps for every catalogue of log size $h$",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-window-joint",
+    "uses=tape-dec27/tape-window",
+    "uses=tape-dec27/tape-update-transition"
+  ],
+  "subjects": [
+    "Causal path selection and timed splicing"
+  ],
+  "significance": "The same order is necessary after a shared prefix on an explicit sparse family. The universal ceiling still gives $O_\\mu(NS)$ at fixed threshold exponent $\\mu$. All catalogue-dependent choices can wait until the marker. On accepting examples alone even agreement at equal time, positions, state and scanned symbols permits the same order.",
+  "prior": "The earlier timed construction selected a whole-word label before input. Thistlethwaite v1 and Khanukov v1.0.2 give timed replay. Thistlethwaite already delays guessing until after copying. Guha et al. §10 separate positional from local resolution on pushdown automata. The matching lower calibration adapts the published UPDATE evaluation example. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-prefix/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-prefix/prefix.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-prefix/Prefix.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-prefix/sharpness.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-prefix/bounds.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-prefix/deferred.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-prefix/replay.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-prefix/paths.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-prefix/checks.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-prefix/deferred.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-prefix/carry.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-prefix/Carry.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-prefix/carry.py"
+  ],
+  "published": "2026-12-27T08:36:11Z",
+  "obligation": "windows",
+  "premises": "One fixed finite nondeterministic relation, one pausable input, one blank binary work tape and a single delayed decision. Paths of equal duration per length. Prefix agreement and exact closure on time-aligned common-reference splices, including after iteration. The all-input variant permits free selection by whole configuration. The stronger timed local comparison is on accepting paths only and uses reference cell transfers. Lean checks the frame implication, label composition and conditional donor induction.",
+  "gap": "No soundness on unselected branches beyond the required closure. A selected update can use distant bits or vary with time and head positions. An actual deterministic decider must use one action for each control state and pair of scanned symbols across all occurrences and reject every outside word. No new MCSP bound or independent verdict."
+}
