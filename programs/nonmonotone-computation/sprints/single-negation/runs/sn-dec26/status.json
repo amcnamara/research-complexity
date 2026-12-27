@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T02:13:46Z",
   "review": "2026-12-27T04:13:46Z",
   "status": "accepting",
-  "as_of": "2026-12-27T01:49:04Z",
-  "catalog_revision": 64,
+  "as_of": "2026-12-27T01:49:30Z",
+  "catalog_revision": 65,
   "tickets": [
     {
       "id": "sn-pairs",
@@ -717,9 +717,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T01:26:44Z",
-      "expires_at": "2026-12-27T02:45:41Z",
+      "expires_at": "2026-12-27T02:49:09Z",
       "description": "Can freely chosen weight clips with a positive input map represent every increasing one-NOT source at polynomial cost?",
-      "checkpoint_at": "2026-12-27T01:45:41Z"
+      "checkpoint_at": "2026-12-27T01:49:09Z"
     },
     {
       "id": "sn-layer-unions",
@@ -785,6 +785,18 @@
       "expires_at": "2026-12-27T02:49:01Z",
       "description": "Can an OR of disjoint ANDs spread a proof deficit over all leaves instead of just one row?",
       "checkpoint_at": "2026-12-27T01:49:01Z"
+    },
+    {
+      "id": "sn-three-at-once",
+      "question": "For a total increasing bit $f(x)=H(x,\\neg G(x))$ with positive $H,G$, one NOT and $B$ shared binary gates on $N$ inputs, draw one positive vector before seeing the input or tested set. At each pivot $H(x,0)=0,H(x,1)=1$ replace the three bits of any distinct raw triple simultaneously by the complements of their three signals on the original word. Success means preserving the original guard. Is a universal polynomial mean cost law achieving at least $1/2+1/N^2$ on every such test for all sufficiently large $N$ equivalent to exact polynomial positive deletion? Count each physical gate once with free wires, inputs, constants, depth and fan-out. Allow arbitrary support and nonuniform redesign. Test the same implication under mere strict excess with polynomial support and polynomial maximum cost if the mean case is resolved.",
+      "family": "ELIMINATION",
+      "test": "Reuse. Change the test cardinality after sn-cut-laws at b2c7d06b944ab6ec369ee903c197d216de389709. A fair choice of all-deletion or all-insertion replies achieves one half. One safe endpoint leaves two wrong changes, unlike pairs. Test whether three absent or present endpoints with any two changes forcing the guard can project both signs of one seed into a common source without losing order on the remaining inputs. Count every raw position and all projection and amplification costs. Do not infer deletion from the ordinary cut obstruction alone. Structural probe only, no cryptanalysis or solver development.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Does beating one half on every simultaneous three-position replacement suffice for exact positive deletion?"
     }
   ]
 }
