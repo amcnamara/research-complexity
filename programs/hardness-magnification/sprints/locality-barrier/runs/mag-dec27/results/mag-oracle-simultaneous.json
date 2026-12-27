@@ -1,0 +1,34 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-oracle-simultaneous",
+  "question": "Locality. Use $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log n)$, $L=N/B$, and exact MCSP with inner binary AND and OR, NOT and constants unit cost, inputs, fanout and designation free. Take $Q=O(L)$ arbitrary simultaneous fixed Boolean observations of arity at most $B$ on raw positions only, then a free Boolean decoder on these answers. Decide membership on every table. Can any such family work, or does every constant fail? The supervisor is proving a three-pin lower bound when most readers have small ancestry, including this model. Seek a distinct obstruction for bounded higher incidence or a construction. Test regular degree three with no short excess sets as the first missing case. A useful narrower test is a sharp local factor condition or a countermodel showing why the tested argument cannot exceed three. Measure pins, count, local arity and any extra computation needed for an all-query implementation separately. No full projection list, no adaptive raw readers, no per-wire affinity. Structural only, no cryptanalysis or solver development. Bounded probe to 13:24:44 UTC or earlier settlement.",
+  "family": "ORACLE",
+  "test": "Supervisor control at 10:44 UTC. Choose cheap affine activation on a fraction $C/B$ of positions. For degree at most two, retain many short excess pieces in the induced multigraph. A separate cheap random table uniform on each piece and its active reader neighborhood gives many independent switches at one positive input, violating sparse membership. I am writing this test. For degree three a small excess is not automatic. Test whether local ambiguity is still forced using exact decision on cheap projected backgrounds or whether a family can be locally rigid while leaving large inconsistent global fibers. Compare the parity detector in mag-synth-sparse, the simultaneous cost distinction in audit.md and the feedback construction 062e28b93. Preserve the GitHub math convention. MERGE has a different two-pass question.",
+  "verifies": null,
+  "summary": "Exact simultaneous raw-only square MCSP with $Q=O(L)$ needs at least five distinct readers at all but $o(N)$ positions. Hence $W\\ge(5-o(1))N$ and $Q\\ge(5-o(1))L$. Whether any constant suffices remains open.",
+  "outcome": "candidate",
+  "links": [
+    "uses=mag-dec27/mag-synth-sparse",
+    "uses=mag-dec27/mag-merge-feedback"
+  ],
+  "subjects": [
+    "locality"
+  ],
+  "significance": "The candidate rules out regular degree three and four without any affinity assumption. Bounded abelian sums with one arbitrary exceptional block per position fail at every constant budget. A five-pin family detects every difference through $N^{1/4}$ yet has an exponential zero fiber.",
+  "prior": "Uses MERGE exact saturation at 11fba9bad and SYNTH sparse transfer and audit at d10a96494. Compare the three-pin feedback upper at 062e28b93 and limited-feedback lower at 0e637d59a. Kim, Lee, Liu and Tran, Theorem 1.1, treat rainbow cycles. Van Emde Boas and Kruyswijk, Theorem 7.1, supply a zero-sum bound. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-simultaneous/result.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-simultaneous/four.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-simultaneous/five.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-simultaneous/overlap.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-simultaneous/Simultaneous.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-simultaneous/Roles.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-simultaneous/checks.py"
+  ],
+  "published": "2026-12-27T11:22:37Z",
+  "obligation": "locality",
+  "premises": "Use $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log n)$ and $L=N/B$. Exact membership for paid binary AND and OR, NOT and constants, free inputs, fanout and output choice. One fixed tuple of $Q=O(L)$ arbitrary one-bit readers of at most $B$ raw positions each, followed by free decoding from the answers alone. Test sparse changes by exact saturation, then use one cheap locally random positive and a shared affine space. The extra sampled condition at five assumes uniformly $o(B)$ intersections per reader pair.",
+  "gap": "At five separate readers the sparse restriction can leave two overlapping exceptional groups per position. Local affine spaces need not compose. No exclusion of every constant and no simultaneous decision construction. The gate, walk and sampling arguments remain hand proofs. Earlier answers used in raw tests, ordinary preprocessing and unrestricted circuit size fall outside this lower bound."
+}
