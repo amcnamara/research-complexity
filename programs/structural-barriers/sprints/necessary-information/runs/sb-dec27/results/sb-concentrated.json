@@ -1,0 +1,32 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-concentrated",
+  "question": "Use --obligation barrier. Under the exact model of sb-layout-count at e3d79c2e9a8a14403bd77d9e9376c38f98975aac, set $m=2^a$, $w=a^2$, $k=\\lfloor a/2\\rfloor$. Two sequences of signed decisions have the same full profiles, linear paid gate cost and at most $a$ changed data columns. Assume the first has an $O(m)$ movement reader under the order condition of sb-profile-access/transfer.md at b681e04a050a302e7a4c9d8df8ec89e16e7f1d24, without a distribution restriction on first requests or on work head visits. Does the second always have some $o(ma)$ movement implementation? Optimize over all layouts for the target, counting work moves through halt on every finite input. A proof would remove the dispersion hypothesis. A separation would establish a limit of the live correction. Protect to 21:11 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "BARRIERS",
+  "test": "Test a source countdown at one busy interval against alternating busy and sparse regions. Compare placing corrections by address with placing them by the simulated head. Require proof for all supplied readers with this order or a counterexample at the optimum. A failure to replicate a directory in one prescribed placement is insufficient. Keep actual length validation. Compare the live transfer and compact lookup at the parent. Pighizzini, arXiv:0905.1271v1, pp. 4–5, treats one off-line tape. Price the separate live input here. Use project math conventions.",
+  "verifies": null,
+  "summary": "At $k=\\lfloor a/2\\rfloor$ with matching full profiles and at most $a$ changed columns, every ordered linear reader transfers to $o(ma)$ movement in the same layout, regardless of request concentration.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-profile-access",
+    "uses=sb-dec27/sb-layout-count"
+  ],
+  "subjects": [
+    "Exact movement with live selectors",
+    "Prepared configurations and local corrections"
+  ],
+  "significance": "Grouping the zero history by fresh requests plus work moves removes the distribution hypothesis even when all earlier slots are requested at one work cell. A linear versus $\\Theta(ma)$ optimum gap in this regime would exclude every ordered linear source.",
+  "prior": "Bennett (1989), Theorem 1, replays saved configurations in reversible simulation. Pighizzini (2009), pp. 4–5, splices crossing sequences on an off-line tape. Here the separate live input selects a prepared configuration from one common prefix. The price includes traversal to that copy and exact synchronization at the hit. Same researcher as the parent transfer and compact lookup. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-concentrated/transfer.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-concentrated/Restart.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-concentrated/traces.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-concentrated/comparison.md"
+  ],
+  "published": "2026-12-27T17:29:36Z",
+  "obligation": "barrier",
+  "premises": "For $m=2^a$, $w=a^2$, $k=\\lfloor a/2\\rfloor$, identical full signed profiles and at most $a$ changed data columns, fix any exact $O(m)$ reader with rows, columns then payload and the prescribed lexicographic earlier slots. The target uses fixed control, the same layout, one common prepared tape per size, a pausable one-way input and one local writable head. Using the parent local description, the construction costs $O(m a^{7/8}(\\log a)^{3/2})$ work moves through halt on every finite input. Gate bounds are unused.",
+  "gap": "The order condition still supplies a short interval of earlier ranks meeting few digit blocks. Arbitrary row permutations and interleaving of the three parts remain open. The local description and full machine bounds await independent review. No unrestricted class consequence."
+}
