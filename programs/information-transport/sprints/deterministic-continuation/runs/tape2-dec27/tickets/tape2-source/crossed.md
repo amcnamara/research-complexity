@@ -4,7 +4,7 @@
 
 ## The cut and the labels
 
-Take $N=2^n$, increasing binary address order, and every integer
+Take $`N=2^n`$, increasing binary address order, and every integer
 $`256n\lceil\log_2 n\rceil\le S\le 2^{n/8}`$ for all sufficiently large $n$.
 The circuit for the table pays one per binary AND, binary OR or unary NOT. Inputs, output selection and fan-out are free. Constants may cost zero or one. All logs are binary. Set
 
@@ -49,7 +49,7 @@ Indeed, one can compute $`P=\bigwedge_i H_i`$ with $h-1$ AND gates and OR it int
 
 Discard unused gates. Fixing $w=0$ must lose exactly one gate. Two direct readers would both disappear. A NOT or AND reading $w$ would become constant, removing also a successor, or making the output constant. An OR with both pins $w$ fails for the same reason. Thus the sole reader is $`w\lor a`$, for a wire $a$ independent of $w$. Bypassing it gives an optimal circuit for $f$. At $w=1$ exactly the previously redirected uses of $a$ instead receive one. This proves the rule even with arbitrary sharing. In particular a different $q$ can use no input ignored by $f$, and if nonconstant has $`C(q)\le C-1`$ because that OR and at least one successor disappear at one. If the OR is the output then $q$ is constant.
 
-This proves every NO in the table. An unselected $X_i$ or the ignored $D$ would be a new essential input. Distinct row indices give different functions of exactly equal cost, as seen by fixing all $X$ to one to recover $u$ and then fixing $z$ at a one of $g_u$ to recover $A$. Repeating a matching block uses $S-h$ gates. For $`T\subseteq A`$ use
+This proves every NO in the table. An unselected $`X_i`$ or the ignored $D$ would be a new essential input. Distinct row indices give different functions of exactly equal cost, as seen by fixing all $X$ to one to recover $u$ and then fixing $z$ at a one of $`g_u`$ to recover $A$. Repeating a matching block uses $S-h$ gates. For $`T\subseteq A`$ use
 
 ```math
 X_T\land\big((g_u\land X_{A\setminus T})\lor P\big).
