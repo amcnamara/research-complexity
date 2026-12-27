@@ -1,0 +1,47 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-capped-reread",
+  "question": "Use --obligation redesign. For all pairs of $n$-bit addresses $x,i$ and all $2^n$-bit tables $V$, compute $[x=i]V_i$ for $n\\ge2$. Each layer reads one wire without jumps. On every input and seed cover both addresses in exactly $n^2$ address probes and read every table wire exactly once, in at most $\\lceil n/\\log_2 n\\rceil$ nonempty maximal table runs. Order adaptive, all control in maximum width across seeds and layers, layer and descriptions free. Determine optimal width to constants with pointwise public-coin success at least $2/3$ on each input fixed before coins, and compare exact control. Can rereads save an unbounded factor over $n^2/\\log_2 n$ states with this cap? Protect to 20:30 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REDESIGN",
+  "test": "Check small merged histories for consistency of run and probe counts. Compare the cover in reports/interval_cover.md at b5181a4c3640bdc0265590c440cef74754e6fe21 with the uncapped shortest prefix argument in sb-reread at c3d5a28b33a7af5513a99d3e753a6229c2467d1d. Seek a converse on real paths or a schedule exploiting the gap.",
+  "verifies": null,
+  "summary": "With $n^2$ address probes and at most $\\lceil n/\\log_2 n\\rceil$ table runs per path, exact and public-coin lookup both need $\\Theta(n^2/\\log_2 n)$ states.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-reread",
+    "extends=sb-dec27/sb-path-intervals",
+    "uses=sb-dec27/sb-random-width",
+    "uses=sb-dec27/sb-width",
+    "uses=sb-dec27/sb-adaptive",
+    "uses=sb-dec27/sb-check-coins"
+  ],
+  "subjects": [
+    "adaptive branching programs",
+    "semantic read bounds",
+    "random access codes"
+  ],
+  "significance": "Weight each address probe by one and each completed address block by an additional $n^2$. Minimum-weight prefixes keep all real tests while controlling the block count after incompatible histories merge. Quadratic address rereads permit no unbounded width saving under this cap. Seek independent review of the last mark, the layer cut and the restoration of omitted edges.",
+  "prior": "The read-once cover requires graph path bounds. The uncapped shortest-prefix argument counts probes alone. Beame, Jayram and Saks JCSS Section 10 distinguish consistent paths under per-variable limits. Beame and Vee STOC Proposition 3.1 uses oblivious alternations. Bollig TR07-110 Theorem 1 prices total nodes. Nayak Theorem 2.3 supplies coding context. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-capped-reread/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-capped-reread/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-capped-reread/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-capped-reread/merges.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-capped-reread/replay.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-capped-reread/Weighted.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-capped-reread/Count.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-capped-reread/Actual.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-capped-reread/Restore.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-capped-reread/Bias.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-capped-reread/Lower.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-capped-reread/Cap.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-capped-reread/Uniform.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-capped-reread/Padding.lean"
+  ],
+  "published": "2026-12-27T16:40:59Z",
+  "obligation": "redesign",
+  "premises": "On all pairs of $n$-bit addresses and all $2^n$-bit tables, $n\\ge2$, compute $[x=i]V_i$ one wire per layer without jumps. Cover both addresses in exactly $n^2$ probes and read all cells once in at most $K=\\lceil n/\\log_2 n\\rceil$ table runs on every path. Charge all control in maximum width over layers and seeds. Time and descriptions are free. Inputs precede independent coins with pointwise success at least $2/3$. The lower bound needs only average success on uniform common addresses and independent uniform tables. The upper bound is deterministic and exact.",
+  "gap": "Independent review and priority remain open. Lean verifies $n(K+1)\\le7W$ for $n\\ge1024$ and the padded exact trace of width at most $16nK$. Identifying wire encodings, grouping public tapes and interpreting the asymptotic coefficient are hand steps. The count uses a per-path cap before averaging and gives no lower bound on unrestricted computation."
+}

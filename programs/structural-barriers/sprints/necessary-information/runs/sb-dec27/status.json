@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T21:35:51Z",
   "review": "2026-12-27T23:35:51Z",
   "status": "accepting",
-  "as_of": "2026-12-27T16:40:41Z",
-  "catalog_revision": 88,
+  "as_of": "2026-12-27T16:40:59Z",
+  "catalog_revision": 89,
   "tickets": [
     {
       "id": "sb-chain",
@@ -1011,10 +1011,10 @@
       "family": "REDESIGN",
       "test": "Check small merged histories for consistency of run and probe counts. Compare the cover in reports/interval_cover.md at b5181a4c3640bdc0265590c440cef74754e6fe21 with the uncapped shortest prefix argument in sb-reread at c3d5a28b33a7af5513a99d3e753a6229c2467d1d. Seek a converse on real paths or a schedule exploiting the gap.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:19:04Z",
-      "expires_at": "2026-12-27T17:40:18Z",
+      "expires_at": null,
       "description": "With $n^2$ address reads and at most $\\lceil n/\\log_2 n\\rceil$ table runs, what width is necessary for adaptive lookup?",
       "checkpoint_at": "2026-12-27T16:40:18Z"
     },
@@ -1081,6 +1081,18 @@
       "expires_at": "2026-12-27T17:38:40Z",
       "description": "Can a noisy two-bit first code and an exact one-bit second code force a linear cost in fractional cover weight for every chain?",
       "checkpoint_at": "2026-12-27T16:38:40Z"
+    },
+    {
+      "id": "sb-check-three",
+      "question": "In both questions use one fixed binary message including all control, arbitrary encoding and decoding, free work and public descriptions, no side channels, independent public coins after the input is fixed and error at most $1/3$ on every legal input. (i) For all finite binary vector spaces $D,B$, a sender knows a linear map $R:D\\to B$. A receiver knows any hyperplane $H\\subset D$ and any linear map $W:H\\to B$. Can the receiver decide $W=R|_H$ with at most three bits? (ii) Let $N$ be a sufficiently large power of two, $k=N^2$, $J=[N]^2$, $F=\\mathbb F_2^{10N}$, $D=\\mathbb F_2^{[k]\\times J}$ with unit vectors $e_{v,j}$, $B=F^J$, and $E(A)$ all ordered pairs of distinct members of $A$. Fix any public $c:F^k\\to\\{0,1\\}$ with equal fibers. The sender knows an $N/4096$-element set $S\\subseteq[N]$ and any linear $R:D\\to B$ satisfying $c((R(e_{v,j})_j)_{v\\in[k]})=[j\\in E(S)]$ for each $j\\in J$. The receiver has any $u\\in[k]$, $G\\subseteq[N]$, $V\\in\\{0,1\\}^N$, $i\\in S\\cap G$ and linear $W:H\\to B$ with $H=\\{z:\\sum_{l\\notin E(G)}z_{u,l}=0\\}$. It must output $[W=R|_H]V_i[\\forall j\\in E(G),\\ c((W(e_{v,j})_j)_{v\\in[k]})=0]$. Is the minimum bit length exactly three for each such $N,c$?",
+      "family": "CHECK",
+      "test": "Record prior exposure and freeze your own adverse test before receiving the revision. Give separate verdicts on the two questions. Use project math conventions. Protect through 20:40 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+      "verifies": "sb-first-three",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Do three bits suffice for testing a binary hyperplane restriction, and are three bits optimal in the restricted ordered-pair problem?"
     }
   ]
 }
