@@ -1,4 +1,4 @@
-"""Compile pinned inputs and the sparse cubic rank file outside the working tree."""
+"""Compile pinned inputs and the sparse cubic rank files outside the working tree."""
 import os
 from pathlib import Path
 import subprocess as sp
@@ -26,4 +26,5 @@ with tempfile.TemporaryDirectory() as folder:
         file.write_bytes(sp.check_output(["git", "show", f"{commit}:{source}"], cwd=root))
         sp.run([*lean, f"--root={folder}", "-o", tmp / f"{name}.olean", file],
                env=env, cwd=math, check=True)
-    sp.run([*lean, here / "Clip.lean"], env=env, cwd=math, check=True)
+    for name in ("Clip.lean", "Overflow.lean"):
+        sp.run([*lean, here / name], env=env, cwd=math, check=True)
