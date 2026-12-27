@@ -1,0 +1,37 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-oracle-incidence",
+  "question": "Use exact MCSP with $N=2^n$, $s=n^2$ inner paid De Morgan gates including NOT and constants, $L$ prefix blocks of $B=\\Theta(n^4\\log n)$ bits each. Put $t=\\lfloor n^2/32\\rfloor$, $T=tL$, $H=T\\log_2(B/t)=\\Theta(N/n^2)$. At each block require a fixed list of actual wires whose values depend only on that block and determine its exact projection index in the set of YES tables, or absence. Extra local information is allowed. Across blocks observe $d=o(N)$ wires in one DAG, counting shared gates once, with free references and fanout. Require the exact decision on every input as well. With arbitrary binary outer truth functions and at most $2N+o(N)$ ordinary gates, can $Q=o(H)$ arbitrary one-bit queries suffice at arity $O(B)$, nesting $O(n/\\log n)$ and $O(QB)$ total query pins? Locality obligation. Quantify the best supported tradeoff in the incidence construction, in particular whether $Q=O(T)$ is attainable there or obstructed. Keep actual projections distinct from the sparse product alone. Structural work only, no cryptanalysis or solver development. Protect until 12:24:44 UTC or earlier settlement.",
+  "family": "ORACLE",
+  "test": "Supervisor proposal after mag-synth-switch and mag-charge-monotone. Use one graph per block with $B$ edges, about $B/D$ vertices, $D$ growing very slowly. Two endpoint XOR trees per input in total. A random choice of endpoints suggests few small even edge sets by first moments up to a large constant times $t$. Test the probability of vanishing parity on much larger differences among all positive projections, then query local membership and the ordinal within the residue class. Dense collisions are the threat. At the first merge group order $D$ blocks before re-encoding, then resume the packed tree. At 08:22 UTC my complete graphs on five, seven and eight vertices at caps two, three and four had maximum sparse fiber sizes 4, 36, 267. This checks neither asymptotics nor dense inputs. A positive answer changes the price of the oracle comparison. Preserve any obstruction and separate construction cost from necessity. CHARGE has the paid basis only.",
+  "verifies": null,
+  "summary": "Exact decision and all local projections admit $2N+o(N)$ binary gates and $Q=o(H)$ packed bit queries. For incidence summaries $Q/T$ can diverge arbitrarily slowly but cannot stay bounded.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-synth-switch",
+    "uses=mag-dec27/mag-merge",
+    "uses=mag-dec27/mag-charge-semantic",
+    "uses=mag-dec27/mag-charge-monotone"
+  ],
+  "subjects": [
+    "locality"
+  ],
+  "significance": "Distant live pairs avoid collision while short even sets bound the ordinal. A second XOR map reduces the first merge cost. Recording colored Euler trails gives the matching $\\Omega(T\\log D)$ answer bound through $O(N/D)$ fixed incidence parities. At $D=\\lceil\\log n\\rceil$ the upper uses $E=o(N)$ and beats the conditional paid De Morgan projection price.",
+  "prior": "Supervisor incidence proposal and hour-five pin comparison at e51036c73. Zhang v1 uses incidence and high girth. MERGE supplies projection indices, SYNTH the answer comparison, and CHARGE the owner count and affine hash control. The lower proof uses last exits in the BEST theorem. Hand arguments, finite checks and partial Lean coverage. Independent review and priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-incidence/incidence.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-incidence/trails.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-incidence/affine.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-incidence/reuse.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-incidence/checks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-incidence/Incidence.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-incidence/checks.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-incidence/structure.py"
+  ],
+  "published": "2026-12-27T08:59:37Z",
+  "obligation": "locality",
+  "premises": "Exact MCSP at $N=2^n$, $s=n^2$ paid inner De Morgan gates. For $L=N/B$ blocks of $B=\\Theta(n^4\\log n)$ bits, require fixed local wires determining each full projection index or absence on every input. Set $t=\\lfloor n^2/32\\rfloor$, $T=tL$, $H=T\\log_2(B/t)$. Shared ordinary binary size $2N+O(N/D)$, width $O(N/\\sqrt n)$, query arity $O(B)$, nesting $O(n/\\log n)$ and $O(QB)$ pins suffice for $Q=O(T\\log D)$ with $D\\to\\infty$ and $D\\le\\sqrt n$. The construction uses XOR and exact live ordinals. Count shared gates once.",
+  "gap": "At $2N+o(N)$ ordinary gates, $Q=O(T)$ is obstructed for incidence summaries, for $o(N)$ non-affine gates with arbitrary reuse, and for arbitrary binary gates with $E=o(N)$ counted pins. The case with both linear reuse or answer feedback and linearly many non-affine gates remains open. The comparison to the supervisor De Morgan estimate requires $E=o(N)$ and full projection recovery. A lone decision output does not supply the lists."
+}
