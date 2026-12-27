@@ -1,0 +1,43 @@
+# A full seed per position after a linear copy
+
+**SCALE · application to [PREFIX's window calculation](https://github.com/amcnamara/research-complexity/blob/dbc4640bce7f24ff86a42c920a4cd3e0e1a48716/programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix/windows.md).** On the two-level law with low coefficient bits first at both levels, the proposed post-copy lower scale has a matching **unconditional deterministic upper bound**. Use the [raw model and computable schedules](suffix.md#exact-scope-and-two-unconditional-controls), in the historical range or at a fixed rational $`0\lt\mu\lt1/8`$. Use the polynomial bases of the source. The machine need not know the moduli. It copies through the last symbol in one pass with one move per symbol. On every seed and either final bit its time through halt is
+
+```math
+O(NH),\qquad H=\Theta(S\lceil\log_2 n\rceil).
+```
+
+There is also a second machine taking $`O(Nq)`$ overall and constant time from the last-bit cut on these inputs, with $q$ below. For the historical range this follows already from [LAYOUT's stronger result](https://github.com/amcnamara/research-complexity/blob/c89de60c286406b50d4c2b3a4cd2728862156210/programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout/layout.md). The [concurrent delayed check](https://github.com/amcnamara/research-complexity/blob/648257313f76e2c995a4ccec645a713a9b1e6581/programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout/defer.md) also gives the historical copy bound, with additional errors and either coefficient order, using paired spans. Count the shared scales once. The fixed-exponent versions follow from the translation test below. Both machines decide exactly on every table, with unrestricted fallback cost outside the indicated positives. The conclusions do not require the proposed lower bounds to hold.
+
+## Translations in an aligned window
+
+In the [source](https://github.com/amcnamara/research-complexity/blob/1ae9ef5f800ba2efa2b2a06691c092dcbf8a1a58/programs/information-transport/sprints/one-tape-time/runs/tape-dec27/reports/2026-12-27-104544-chunks.md), put
+
+```math
+\ell=\lceil\log_2 n\rceil,\quad k=\lfloor(S/(256n))^{1/3}\rfloor,\quad
+a=2^f=2^{\lceil\log_2(nk/\ell)\rceil},\quad
+q=2^j=2^{\lceil\log_2(k\ell)\rceil},\quad t=aq,\quad H=tq .
+```
+
+There are $t$ slots $`v=(x,y)`$ and $q$ possible values in each slot. The address is $`(z,s,x,y)`$ with $s$ the low $j$ bits of the high word from the source. Since $`f\ge j`$ eventually, these are low bits of the outer constant and enter the inner constant unchanged. At fixed $v$ both evaluations are binary linear in their coefficients. Thus the output has form $`V_v[s\oplus B_v(z)]`$ with $`B_v`$ binary linear. In particular the $`z=0`$ window gives **all** $H$ independent bits, so the law is uniform on $`2^H`$ distinct tables. Conditional on that first window, the rest is determined, before any optional last-bit flip. The [constant-coefficient observation](https://github.com/amcnamara/research-complexity/blob/c7825181d94bad0b3149360a8c7a291029c1aaa1/programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-width/polarity.md) is prior work. Here the unit-window test resolves ambiguity in the unknown moduli.
+
+To check the positive shortcut, Horner evaluation uses at most $`14(nf+fj)`$ gates by convolution and binary linear reduction. In the historical range $`f,j\le2\ell`$ eventually, and at fixed exponent this cost is $`O(n^2)=o(S)`$. Decode the slot and symbol by binary trees. As in the source, form every subset OR within groups of $`\lceil\ell/2\rceil`$ symbol indicators. Combine one chosen value per group at each slot, mask by the slot and OR. This costs at most $`24nk^3+O(t+q+f+j+k\sqrt n)`$ more gates, since $`q\lt2k\ell`$ and $`t\lt4nk^2`$. Include a shared zero. The leading costs in the historical range sum to at most $`52S/256`$ and the remaining terms are $`o(S)`$. In both ranges there is room for the $`n+3`$ gates of a final-address toggle. The machine may check the first $`N-1`$ bits only, requiring one more real bit and the marker. An input failing this **sufficient** test gets exact fallback.
+
+## The cost on the old copy
+
+Use [the probe and copy rules](diagonal.md#copy-first) with $H$ in place of the single-level block size. The anchor and all power-of-two windows finish before the last bit. Fetching them costs $`O(NH)`$ by the geometric sum of their starting positions, with an $`O(H)`$ frame. The pair of moduli has at most $`aq=t`$ possibilities. Test every possible pair on the probes, retaining any survivor. Agreement over all $s$ on each probe gives the same substitution rule as [Probes.lean](Probes.lean). The number of these short tests including all entries is at most $`ntH`$. Even allowing quadratic shuttling over the entire archive per entry gives $`O(H^5\,\mathrm{poly}(n))`$ setup, including the elementary search for irreducible polynomials. This is $`o(N)`$ throughout the stated schedules.
+
+The historical range needs a tighter **repeated** cost than an unspecified polynomial in $n$. To form one translated list per slot in one window, these bounds suffice.
+
+* Carry $`O(n)`$ bits of parameters and counters between consecutive slots separated by $q$ cells, by moving one cell per $`O(n)`$ sweep. This costs $`O(nq)`$ per slot. Carry on separate tracks even when $`n\gt q`$.
+* Compute $`B_v(z)`$ in $`O(nf+fj)`$ local steps. At field width $r$, use a constant number of aligned tracks for a product. For each marked multiplier bit add the current multiple if selected, shift that multiple once and reduce the leading bit by XOR with the saved modulus. Each iteration costs a constant number of length-$`O(r)`$ sweeps, including advancing the bit mark. In Horner order carry the running value, point and modulus by one adjacent coefficient per stage, also within $`O(r^2)`$. The two lists have $`O(n/f)`$ and $`O(f/j)`$ coefficients. Initialization, the final partial coefficient and returning along the lists fit these bounds. No second head is held on a parameter.
+* Permute the slot by the computed XOR in $`O(q^2)`$ by the [halves calculation](diagonal.md#comparing-predicted-blocks-on-a-single-tape), using counters of width $j$ for that operation. Delimiters cost $`q\,\mathrm{poly}(j)=O(q^2)`$.
+
+Each of $`nq,nf+fj,q^2`$ is $`O(H)`$. Indeed $`t\ge n`$, $`t\ge q`$ and $`nf+fj=O(S)`$. The $t$ slots cost $`O(H^2)`$ together, including a final return with the counters. Now shuttle one predicted bit at a time to the marked raw position in the window, and advance the whole frame by $H$ work cells using $H$ sweeps. This costs $`O(H^2)`$ per window and proves the first bound. No visit to a distant archive during this loop is required.
+
+## Earlier work at fixed small exponents
+
+Use [the unknown-length trials](diagonal.md#predict-without-an-advance-length) with the single unconstrained last bit in place of the two tags. In a trial at address width $r$, $q$ grows exponentially in $r$. The per-slot cost above is now $`O(q^2)`$, so setup and $q$ sweeps take $`O(tq^2)`$ per $H$ true input bits. Each true bit of an uninterrupted block therefore costs $`O(q)`$ amortized. Hold the advance off the penultimate bit until ready to read the last bit and check the next marker. If a longer row follows, that one bit can be stored literally.
+
+The comparison of two generators fixes at most $t$ choices of the larger low slot and tests at most $`q^2`$ pairs of translated indices by simultaneous binary equations. There are at most $t$ new bases to try, giving $`t^2 q^2=H^2`$ combinations before polynomial factors in $r$. Both slot widths and $H$ are eventually nondecreasing between trials. Indeed $k$ grows by ratio tending to $`2^{\mu/3}\gt1`$, and the ratio of consecutive $`\ell`$ tends to one. Earlier high words are padded with zeros and the fixed low bits determine the slot in both trials. The archive, partial windows and probe changes again cost at most $`O(H^5\,\mathrm{poly}(r))`$ per trial. This proves $`O(Nq)`$ total. Neither this extension nor the copy bound covers arbitrary coefficient permutations.
+
+**Verification.** [calibrate.py](calibrate.py) compares 40,960 small two-level translation values to direct polynomial evaluation. The substitution logic is the same [checked identity](Probes.lean) as for the tag comparison. Physical timing, the fields, gates and asymptotic estimates are hand arguments. The time comparison on the given inputs has no general worst-case implication.

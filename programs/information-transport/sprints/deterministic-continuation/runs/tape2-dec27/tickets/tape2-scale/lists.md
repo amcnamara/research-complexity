@@ -1,0 +1,56 @@
+# Few completions and common guesses
+
+**SCALE · two limits on a proposed charge.** Use the [same raw machine, thresholds, cost and timing](suffix.md). Fix any integer $`a\ge0`$ and $`K=S^a`$. Bounds count all steps, including any work after the input. There is no advice, support bit or additional storage.
+
+## A deterministic machine with few possible completions
+
+At a prefix $p$ of a valid length $N$ input, let $`L=N-|p|`$ and let $`Y_p`$ be **all** YES suffixes of that length. One fixed exact machine has the following guarantee, unconditionally if preparation time is unrestricted. It applies at every cut strictly past halfway, on every run.
+
+```math
+\min(|Y_p|,2^L-|Y_p|)\le K
+\quad\Longrightarrow\quad
+T_M(x,L)=O_a((L+1)K\log_2(K+2)). \qquad (1)
+```
+
+Under the conditional simulation premise the machine can also satisfy the bound $`O_S((L+1)S^d)`$ at **all** cuts for some fixed $d$ chosen after $a$ but before the schedule. In particular its total is then $`O_S(NS^d)`$. The slow unconditional and efficient conditional implementations need not be identical. No linear bound on earlier moves is asserted in either case.
+
+### Detect the first small side
+
+Use the moving representative and dyadic replay of [the suffix calculation](suffix.md#unknown-length-and-all-cuts-on-the-same-run), omitting its final small table. After each update strictly past halfway and before advancing the input, test (1)'s left side until it first holds. One can always enumerate exhaustively. Here is why a fixed polynomial per test suffices under $`P=NP`$.
+
+* For the YES side ask for $`K+1`$ circuits agreeing with the representative on the prefix, with a distinguishing tail address for every pair. This excludes duplicates of the same table. Test the prefix by a universal address. A dead prefix has zero YES completions. If there are at most $K$, determine their count and choose a witnessing list by prefix search on its encoding. A zero count uses an empty list.
+* For the NO side let $`B=(n+S+2)(3(n+S+2)^2)^S`$, an upper count of YES tables by padded gate descriptions. If $`2^L\gt B+K`$ there are more than $K$ NO completions. Compare via bit lengths first. Otherwise $`L=O_a(S\log(S+2))`$, so the possible exceptional suffixes themselves have short descriptions. With a live representative, ask for distinct literal suffixes for which **every** proposed legal circuit has **some** address of disagreement with the representative on the prefix or the literal data on the tail. A dead prefix is already handled. Count up to $`K+1`$ and find the list if small as before.
+
+Each fixed test has bounded quantifier depth and polynomial lengths in the padded record size. For the NO test one can universally select a list index and a circuit, then existentially supply the address. Calculating each count or writing an entire short list costs a fixed polynomial under the premise. There is no assumption that an arbitrary negative suffix has a succinct circuit.
+
+### Place the exceptional list once
+
+At the first successful test, store the side bit. Sort its $`r\le K`$ suffixes lexicographically and prepare a column of their predicted bits for each remaining position. Evaluate YES circuits on the corresponding addresses. This can use $`O((L+1)\,\mathrm{poly}_a(S))`$ steps at that update. Compare each pair by scanning addresses with local counters, then emit each column with the record shifted alongside it. Return to the first column **before** the input advance. The long setup is done at most once in a row. Any cut before it has at least that many bits remaining, so its cost fits the conditional suffix comparison at that earlier cut.
+
+Following the trigger, carry the interval of surviving row indices. It starts full, and rows with a given prefix form an interval. For each input bit scan the current column, retaining the first and last matching indices within the old interval or the empty indication. No update can revive an eliminated row. The endpoints, scan index and new endpoints fit in a fixed number of parallel binary tracks of width $`O(\log(K+2))`$ cells. Update and shift them a cell at a time by aligned sweeps. Pad the columns to $K$ entries with flags, mark the last column and store one raw input bit per column. Work is $`O(K\log(K+2))`$ per input bit, including crossing to the next column. At the end return the side bit for a hit and its complement otherwise. Handle $`L=0`$ directly. Earlier markers give a malformed length. Thus (1) holds even at cuts later than the trigger.
+
+A longer input requires the raw history again. Keep the raw bits marked at their actual spacing, including those separated by the $K$ cells of each column. During the next dyadic replay carry the record over the intervening cells, advancing its logical address only at a marked bit. Neither compaction nor a second head is needed. For an exponential schedule the past spacing is bounded by $`O(1+S^a)`$ at the new row. For the historical schedules it is $`O_S(1+S^{2a})`$ by $`S(j)\le j^2`$ at earlier large rows. The replay still costs length times a fixed polynomial. The earlier unrestricted version only needs finite work. A new provisional row starts its own trigger test strictly past its own halfway point.
+
+**Application to a genuine crossed family.** [SOURCE's identity diagonal](https://github.com/amcnamara/research-complexity/blob/f18ebdcd05c150313fe1afac74c09d9b35ffb4ba/programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source/crossed.md) has a unique accepting suffix at every cut with $`1\le L\le 2^{\lfloor n/2\rfloor-1}`$, by the unchanged first half of the final block. Taking that candidate gate argument as input, $`K=1`$ gives **one** exact machine spending $`O(L+1)`$ on every continuation from each such prefix, YES or NO. It can do so without knowing the source, its minimum circuits or the cut. Balanced final-bit labels across prefixes and exponentially many distinct residuals are consistent with this. Uniqueness only within a promise matrix would not suffice. This test leaves the longer projection queries and any restriction on earlier time open.
+
+## A shared list in the sound guessed comparison
+
+The [guessed-circuit control](https://github.com/cubicexpression/one-tape-mcsp-lean/blob/d180ebbdd7ab4cb47267519ec069c0de32581879/RESEARCH_NOTE.md#L39-L44) is already known. The following order of quantifiers matters for using it here. Put $`H=\lceil\log_2(S+n+2)\rceil`$. For each schedule and $a$ there is a single fixed locally nondeterministic recognizer. For every sufficiently large valid length, **any** set of at most $K$ YES words can share one sequence of binary choices that accepts all of them and rejects **every** NO. This sequence can be chosen after the set. Soundness holds for every sequence. No arbitrary YES outside the set is required to succeed on that sequence. As a recognizer with existential choices the machine is complete on the full domain.
+
+1. **Guess only at the marker.** Copy exactly as in [the copy control](diagonal.md#copy-first). On each input all paths have identical histories up to the marker. Count, construct the threshold and guess $K$ padded descriptions with enable bits, validating all syntax. For each compare the entire table with the proposed circuit. Accept iff any enabled valid description matched. All branches cost $`O_S(N K S^2 H^2)`$. Choose the same list of witnesses for the designated set, filling unused slots as disabled. One can fix all choices before seeing which tested word is submitted. With $`K=1`$ this already covers a YES against arbitrarily many alternative NO words. With $`K\ge2`$ it includes comparing two YES continuations and every rejecting mixture.
+2. **Guess before the late cuts.** A variant has a witnessing run on each of those same words with remaining time $`O_S((L+1) K S^2 H^2)`$ at every cut. Copy and count until choosing to commit, allowed only on a real bit just beyond a power of two. Commit to the next power as the total length. Form the list, verify against the stored half during a replay, then update the live comparisons on the real input. Reject on either length mismatch, including extra data, and if no trial is selected. Handle initial exceptional lengths with finite control. For the asserted paths commit exactly at $`N/2+1`$, using identical decisions and descriptions across the test. The prefix history is then shared for common prefixes and the rest is deterministic. The replay and one-time threshold calculation belong to cuts with at least $`N/2`$ bits remaining. All paths halt. Wrong early commitments on nonmonotone schedules are not needed for the stated suffix cost.
+
+**Local costs.** One candidate occupies $`O(SH)`$ cells in gate order. Include its input wires, temporary values and flags. For each of at most $S$ gates, retrieve each operand by scanning at most $`O(SH)`$ cells carrying an $`O(H)`$-bit index and counting down on wire boundaries. Use a marked destination and return with one bit. Aligned tracks allow a shift, decrement or comparison in $`O(H)`$ steps per cell. Thus one evaluation costs $`O(S^2 H^2)`$. Copy an $`n`$-bit address into each record by shuttling or carry it across the list at $`O(n)`$ per cell. Move the list one cell per raw bit if needed. These operations, scanning all candidates including invalid ones and resetting value fields, all fit $`O(K S^2 H^2)`$ per position. A marker guess can be made on a blank side before returning to the copy. Padding gives the same choice count for every word. A guessed description is never an external tape or a unit-time oracle.
+
+A lower bound that carries unchanged to the **cheapest acceptance** of each YES on the signal-free machine has a numerical ceiling at $`K=1`$. The first control even shares deterministic configurations throughout reading and admits a linear prefix move cap. The second addresses late charges without that cap. Common configurations alone do not rule these out. The local transition relation at a guess is multivalued, and a single fixed list need not be complete on a larger family chosen in response to it. A proof can exploit either distinction. Neither control supplies a fast deterministic decider on the whole domain.
+
+## Verification
+
+[Interval.lean](Interval.lean) proves the interval update invariant from the sorted order and the verdict rule from exact coverage on the chosen side. Lean 4.19.0 reports `propext` and `Quot.sound` for `interval` and only `propext` for `verdict`. [calibrate.py](calibrate.py) tests 4,096 instances of the interval rule over all predicates on three-bit words, then 768 first-trigger decisions at the sprint's three-variable, three-gate example, including both polarities. It tests two-element menus, an overlap counterexample and rational scale comparisons. The source gate proofs, machine simulations, physical cost and asymptotics are hand arguments. No independent confirmation or priority is claimed.
+
+```sh
+dir=programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale
+python3 -B "$dir/calibrate.py"
+here="$PWD/$dir"
+(cd lean && "$HOME/.elan/bin/lean" -t0 -j2 -DwarningAsError=true "$here/Interval.lean")
+```
