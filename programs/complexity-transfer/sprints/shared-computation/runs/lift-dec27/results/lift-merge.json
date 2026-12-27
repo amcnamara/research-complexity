@@ -1,0 +1,36 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-merge",
+  "question": "Give a physical-node charge valid for all binary covers in a specified feasible-pair relation, or two DAGs for that relation defeating the proposed charge. Allow arbitrary incoming histories, enlargement and overlapping children. State exactly which lower-bound argument survives or fails and how it bears on lifting. Structural only. No cryptanalysis or solver development.",
+  "family": "MERGE",
+  "test": "Test a split and rejoin with a common output against the unrolled tree. Count the maximum multiplicity per physical node and distinguish equivalent relabellings. Protect through hour four unless resolved earlier.",
+  "verifies": null,
+  "summary": "The two-address index lift of an $n$-bit implication chain needs exactly $10n-3$ physical nodes, including $4n$ sinks, under arbitrary binary rectangle covers.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "rectangle DAGs",
+    "sharing"
+  ],
+  "significance": "Two optima have exponentially different maximum history counts. An extension distinguishes two equal-sized row sets with identical pair projections and the same minimum answer cover. Costs are $12m^2-1$ versus at least $13m^2-1$.",
+  "prior": "GGKS 2020 §§2.1–2.2 give the cover model. TRACE Forced.bound supplies the private-sink baseline and its separate construction matches all proper projections. The new argument charges routing by sibling exclusion. See verification.md for pinned sources, differences and search limits. Independent review and priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-merge/chain.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-merge/scopes.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-merge/verification.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-merge/Charge.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-merge/Line.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-merge/Unrestricted.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-merge/Optimal.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-merge/Scopes.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-merge/verify.sh",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-merge/replay.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-merge/fibers.py"
+  ],
+  "published": "2026-12-27T04:40:46Z",
+  "obligation": "reuse",
+  "premises": "Full index lift of the $n$-position implication chain with $n\\ge1$, any violated clause, exact answers on whole sink rectangles. Arbitrary binary covers with overlap, enlargement and unrestricted incoming degree. Size includes all sinks. For $m\\ge2$, with $L=(n-1)m^2+2m$, surplus sinks $d$ above $L$ and indegree excess $r$, the charge gives $(n-1)m^2\\le2r+3d$. Lean checks the exact two-address optimum and the general scope criterion.",
+  "gap": "The chain has width at most two. The charge needs private outputs and directional exclusion. Local pattern counting alone cannot give general width lifting. Sharpness for $m>2$ and optimal size on the second correlated family remain open. Path multiplicities and the two explicit correlated domains have hand proofs and finite checks."
+}
