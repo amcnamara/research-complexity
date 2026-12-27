@@ -1,0 +1,38 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-support",
+  "question": "Use the sprint's two-address vertex ports, fixed bounded degree and positive edge expansion, odd public charge and exact upward Alice and downward Bob closures. Take a simple four-regular expander with one charged vertex and $P=16v$ as common control. Count binary AND and OR and unary NOT gates once including producers, arbitrary depth and fan-out, free wires, inputs and constants. Audit the pruning and port clamping of CONTROL.md including the reduced expansion parameter. Find a criterion for simultaneously forcing the NOT values on legal hard images that strictly improves the common-support condition and covers a global producer. Keep research structural, exclude cryptanalysis and solver development. Protect to hour four or decisive proof or counterexample. Record prediction and adverse test before comparing constructions.",
+  "family": "SUPPORT",
+  "test": "Test a first crossing over half the graph, arbitrary charges and exterior vertices, then give a family separating the proposed criterion from the old one.",
+  "verifies": null,
+  "summary": "Two ordered comparisons can fix every shared NOT on one hard restriction even when both legal sides have exponentially many NOT patterns.",
+  "outcome": "conditional",
+  "links": [
+    "uses=lift-dec27/lift-check-host",
+    "uses=lift-dec27/lift-synth",
+    "extends=lift-dec27/lift-game"
+  ],
+  "subjects": [
+    "negation-limited circuits",
+    "monotone projections",
+    "transcript comparisons"
+  ],
+  "significance": "When $v/((d+1)\\log v)$ is sufficiently large the size is $2^{\\Omega(v/((d+1)\\log v))}$. Since $d<2^k$ this covers every $k$-NOT circuit at that scale. Two cuts suffice even with exponentially many patterns on each sign and every port essential to every producer.",
+  "prior": "Kardeş v1 Lemma 2.1 and Remark 2.2 give the recursive gate test. Fathi Lemma 7 gives the fixed transcript comparison. The historical host proof supplies the leaf. Count the overlapping all-host rate with packing, GLOBAL and ESCAPE once. Priority of the comparable-pair forcing criterion remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-support/proof.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-support/regular.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-support/ports.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-support/rank.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-support/rank.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-support/Force.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-support/exterior.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-support/verification.md"
+  ],
+  "published": "2026-12-27T15:28:38Z",
+  "obligation": "circuit",
+  "premises": "Simple bounded-degree edge expanders with any odd charge, binary-address vertex ports and both exact order closures. Count physical binary gates and unary NOTs once. For lexicographic NOT inputs $t$, let $d$ count the largest packing of disjoint nonempty intervals $(t(y),t(x)]$ from comparable legal negatives $y\\le x$ and positives $x$. A single read-once formula projection forces all NOTs simultaneously if each selected monotone cut costs less than a hard leaf. Uses McGuire 1c9f538 lifting and rational degree and Chuzhoy–Nimavat v2 Theorem 1.1 for arbitrary hosts.",
+  "gap": "Lean checks the transfer given projection, leaf hardness and cut hypotheses. Constructing the graph and establishing those hypotheses remain hand or external arguments. A producer already separating the promise need not be forceable. Linear exponent on every host and polynomial deletion on the same input remain open. Independent review pending."
+}
