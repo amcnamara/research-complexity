@@ -1,0 +1,39 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-synth-adaptive",
+  "question": "Consider exact MCSP with $N=2^n$ truth-table inputs, threshold $s=n^2$ and paid De Morgan gates at both levels. In any exact decision DAG with $S$ gates let $D$ be the minimum depth of a decision tree reading one actual wire value at a time, including raw bits, such that every leaf contains at most one accepted input. The inspection tree is nonuniform and otherwise unpriced. Does $S=N n^{O(1)}$ force $D\\le\\sqrt N n^{O(1)}$ even after arbitrary redesign? Test sharpness by a change costing $O(N)$ gates to any decider and compare with fixed taps in your previous return. Identify precisely which step ordinary bounded fan-in supplies and whether any fixed-output sparse injection result applies. The receiving decision for ORACLE and MERGE is which recovery condition survives redesign. Cost obligation. Structural inequalities only, no solver development or cryptanalysis. Protect through 09:24:44 UTC unless resolved.",
+  "family": "SYNTH",
+  "test": "Supervisor control to test: if every wire barely splits the remaining accepted possibilities, compare each full trace to its coordinatewise majority. Charge a differing gate input on either operand as a touch. Can many disjoint changes be combined freely, contradicting the log catalogue bound? Check mixtures where some raw bits coincide. For an adverse example test one-hot tables with pairwise conflicts among groups. Distinguish observation depth from compiling a decoder and separate the number of different wires used over all paths.",
+  "verifies": null,
+  "summary": "For exact $s=n^2$ MCSP with $S$ paid De Morgan gates, adaptive inspection isolates accepted inputs within $O(\\sqrt{(N+S)n^2\\log n})$ reads. Adding fewer than $5N$ gates to any decider forces $\\Omega(\\sqrt{Nn\\log n})$ reads and $N$ distinct wires across paths.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-synth",
+    "uses=mag-dec27/mag-oracle"
+  ],
+  "subjects": [
+    "Adaptive identification of accepted inputs",
+    "Physical wire sets and packed bit oracles"
+  ],
+  "significance": "A square-root exponent survives redesign in both models. A packed oracle redesign preserves query, arity, depth and pin orders while defeating an analogous bound using only total pins. The physical cost of selecting the questions remains separate.",
+  "prior": "Bshouty and Makhoul, ISAAC 2018, study coordinate identification. Chicano et al., GECCO 2018, describe component recombination. Zhang v1, Theorems 1.1 and 4.6, prices fixed physical outputs. Priority of the weighted depth bound and guards is open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-adaptive/transfer.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-adaptive/adaptive.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-adaptive/formal.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-adaptive/Inspect.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-adaptive/redesign.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-adaptive/Taps.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-adaptive/controls.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-adaptive/batches.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-adaptive/batches.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-adaptive/packed.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-adaptive/packed.py"
+  ],
+  "published": "2026-12-27T05:53:20Z",
+  "obligation": "cost",
+  "premises": "Exact decision on $N=2^n$ table bits, $s=n^2$, paid De Morgan gates at both levels. One complete evaluation per accepted input. The nonuniform tree reads one actual wire per step, including raw inputs. Branch choice, tree size and postprocessing are free. Each physical gate is counted once. The oracle example changes only the outer basis and charges one bit per query.",
+  "gap": "Sharpness among near-linear ordinary deciders assumes one exists. Lean covers the finite local depth theorem and tap inequalities. The circuit applications and oracle redesign are hand proofs. A short path does not supply a cheap fixed output circuit. The cost obligation for arbitrary exact decision remains open."
+}
