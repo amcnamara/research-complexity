@@ -1,0 +1,48 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-power",
+  "question": "Let $d\\ge2$ be a fixed integer. Let $M$ be any finite-branching nondeterministic machine with finitely many initially blank tapes, heads at zero, a finite alphabet, and simultaneous reads, writes and moves by at most one per transition. Count transitions until a legal accepting stop, allowing zero and respecting forced halts. Can one effectively construct, independently of the unary bound, an integer $b\\ge1$ and a deterministic one-way finite automaton on one binary word with two named heads, starting together at the left marker, reading only state and the two scanned symbols, with independent simultaneous stays or single advances clamped at the right marker, no extra storage or position tests, and repeated nonterminal configurations rejecting, with these guarantees? On every length-$\\ell$ word, including rejections, the greatest absolute head separation $g$ satisfies $g^d\\le\\ell$ including markers and terminal positions. With $C=(16b)^d$ and $G(t)=C+Cb\\sum_{s=1}^{t+1}(2s)^{d-1}$ the accepted lengths are exactly the $G(t)$ for legal accepting times $t$, with peak distance $2b(t+1)$ on encodings of such runs. In particular $G$ gives the exact inclusive unary cutoff for every $n\\ge0$, computable in polynomial time per fixed $(M,d)$. Review these assertions only, recording previous exposure. Structural only, no solver development or cryptanalysis.",
+  "family": "CHECK",
+  "test": "Independently assess the stated model, length and distance guarantees. Freeze exposure and a competing explanation and adverse test before disclosure.",
+  "verifies": "logic-clock",
+  "summary": "For every fixed $d\\ge2$, one binary two-head verifier per machine realizes exactly the lengths $G(t)$ of legal accepting times, with $g^d\\le\\ell$ on every word and exact inclusive cutoff $G(n)$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "two-head computation histories"
+  ],
+  "significance": "Verified repetitions precede each expansion, so even an early rejection on a truncated history respects the distance cap. The same compiled description works for every inclusive unary bound.",
+  "prior": "Holzer, Kutrib and Malcher, Example 9 (2009), compare adjacent single-tape configurations with two heads. Prior exposure to the checked square-root history, path and logarithmic gap reviews and padding discussion was frozen. No priority verdict.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-power/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-power/Prefix.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-power/controls.py"
+  ],
+  "published": "2026-12-27T07:59:28Z",
+  "obligation": "clock",
+  "premises": "Fix an integer $d\\ge2$ and a finite nondeterministic machine $M$ on blank tapes with simultaneous unit steps, legal zero-time stops and forced halts respected. One fixed binary verifier uses state and two scanned symbols, with two named one-way heads and no position tests. For block width $b$, let $C=(16b)^d$ and $G(t)=C+Cb\\sum_{s=1}^{t+1}(2s)^{d-1}$. The same word witnesses the joint history and the peak $2b(t+1)$. Include markers and terminal configurations on rejections as well. Unary output costs polynomial time for fixed $(M,d)$.",
+  "gap": "All assigned forward claims confirmed. The row update, physical schedule and machine-to-word equivalence are hand arguments. Lean checks the digit, prefix and length claims under stated hypotheses. No verdict on the reverse compiler, other cap criteria or priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T07:38:03Z",
+      "test": "Try to violate the all-word bound by cutting every phase at its first separating move, immediately before a complete payment, inside a bit code and on the right marker. Forge short or repeated padding and locally consistent resets to make a later expansion happen too early. Independently account for the completed prefix that licenses each new distance for arbitrary fixed powers, especially at the first two widths. Check that the extra passes can be enforced by finite control on one word with no coincidence or counter test. Test mixed transition choices across tapes, zero steps, forced halts, boundary motion, trailing garbage and the exact peak and unary cutoff separately.",
+      "exposure": "In this session I checked the flagged path statement, the earlier two-head square-root history reduction with a checked cap, and the all-word logarithmic gap. I know the row comparison, interval search and bit-motion ideas and have seen startup discussion of padding, program summaries and CLOCK ticket mentions in receipts. I do not recall seeing a proof of this exact all-word power and length assertion. The earlier exposures overlap the history and motion parts."
+    },
+    "pin": {
+      "at": "2026-12-27T07:40:17Z",
+      "revision": "1adb9660b57cfce23be8cfee0a02012f03d060d9",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock/Clock.lean": "f055df9e7bb3f518a84aaa17b5973823cfae0a7e50d97947d42028ee13666ed3",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock/Counter.lean": "00986ef20fd7fd9958702a967bbc85e9541ab48c3ef6af7638323163322d7ffe",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock/Envelope.lean": "c2446cbc1e6a7dd72fe213a0a37a59668f6b69aedf8bfede8ff2db017d7f3da7",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock/caps.md": "ba731862a6bf3658b93b7e71d1718284cd935fd8046ea5ac4655824e9336c64b",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock/clock.md": "0005b9422dc9c8d5e721a2f3f63d1f471e1da5f6a387ecec77e043c278300a1e",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock/interface.py": "36943928560e9c75e6c071edead8798a452bdba18a9ff439b08ca3b77c991b83",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock/padding.py": "bd2c126c0242e18b8a99ebf1ccd2f3e5565603a5568ecf637cd797e8725ee253",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-clock.json": "fca06ab40ce3395fd74d5ba9b56e35ae235e9d723a2122f298770307227b6123"
+      }
+    }
+  }
+}
