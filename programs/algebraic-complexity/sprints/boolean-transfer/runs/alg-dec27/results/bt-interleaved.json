@@ -1,0 +1,33 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-interleaved",
+  "question": "In the grid witness observation model of bt-matrix, keep arbitrary adaptively ordered width-$w$ matrices over $\\mathbb F_2$, one occurrence per site and one output bit per query, no mask probes and error at most $1/3$. For even $n$, suppose there exists a perfect matching of grid edges such that projection onto its labels is injective on the witnesses. The matching is not given to the observer and can vary with the input. Does width $O(\\sqrt{\\log n})$ still give polynomially many replies? A positive answer for unrestricted masks via the two checkerboard halves also suffices. A negative result on independent two-label switches on an unknown domino tiling would already separate public and hidden data. Check if arbitrary nestings across the checkerboard split lead to a block sum $\\sum_{a,b}U_a Y_{ab} V_b$ with the usable rank potential, or identify a realizable obstruction. Preserve the distinction between a bad potential and a lower bound, and charge actual coverage over all orders. No solver or evaluator development. Protected through 08:24:47 UTC unless resolved. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Preserve the existing run and clock.",
+  "family": "DECISION",
+  "test": "Test incompatible horizontal and vertical tilings with the same query distribution, shared randomness across different suffixes, and the effects of two undetectably different completions. Compare the promised and arbitrary two-row cases.",
+  "verifies": null,
+  "summary": "Width $O(\\sqrt{\\log n})$ suffices for nine binary matrix replies on every grid mask, matching the width scale necessary for polynomial cost even on public domino switches.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-matrix"
+  ],
+  "subjects": [
+    "matrix product weights",
+    "rank condensers"
+  ],
+  "significance": "The width threshold drops from $\\Theta(\\log n)$ for commuting observations to $\\Theta(\\sqrt{\\log n})$ for general products on the full grid. A stopped prefix supplies two incompatible cross entries and a rank gain without assuming independent suffixes.",
+  "prior": "The public matching argument in bt-matrix needs an injective known projection. Meyer, Swartworth and Woodruff Theorem 19 uses Kronecker probes. Forbes and Guruswami Definition 2.4 describes lossless rank condensation. Numerical tensor train injection bounds use other fields and guarantees. Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-interleaved/README.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-interleaved/block.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-interleaved/controls.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-interleaved/Potential.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-interleaved/Exposure.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-interleaved/controls.py"
+  ],
+  "published": "2026-12-27T07:55:33Z",
+  "obligation": "language",
+  "premises": "Even $n$ by $n$ grid, $n$ labels, existence of an edge assignment consistent with all enabled tuples. Only one scalar bit per sum of ordered binary matrix products, each vertex read once per product. No mask probes. One distribution of orders and weights independent of the mask, no matching supplied. Error at most $1/3$ per input. Lower bound allows classical adaptation. The price excludes the evaluator.",
+  "gap": "Check the stopped edge order and two conditional rank estimates independently. Lean covers the trial recurrence, site count and combination of moment and gain bounds. The exact constants in the width exponent are open. A Boolean circuit transfer still needs a costed link to direct access and evaluation."
+}
