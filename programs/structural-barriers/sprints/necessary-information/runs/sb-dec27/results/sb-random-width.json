@@ -1,0 +1,39 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-random-width",
+  "question": "Use --obligation redesign. In the full domain of sb-width at baafb0a7a88536c643a2e229730a9315e2312640, allow public randomness independent of the fixed input. For two $n$-bit addresses $x,i$ and all $2^n$ table bits, compute $[x=i]V_i$ with probability at least $2/3$ on every input. Conditional on each seed, the layer and transition description are free, each path queries every wire once in any data-dependent order, one per layer. Count all state and control in maximum layer width over seeds. Does constant width suffice for all $n$, or can one force growing width? Protect to 18:10 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REDESIGN",
+  "test": "Test whether simultaneous address histories can be made robust to error with a common distribution on full inputs. Check whether different seeds can sacrifice different comparisons and keep most diagonal table queries, and allow arbitrary adaptive changes to table order. Separate this from choosing an order by coins alone. Stop at construction, growth, prior resolution or a quantified obstruction.",
+  "verifies": null,
+  "summary": "Adaptive full reads for $[x=i]V_i$ need $\\Theta(n)$ states even with public coins and pointwise error $1/3$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-width",
+    "uses=sb-dec27/sb-adaptive",
+    "uses=sb-dec27/sb-check-coins"
+  ],
+  "subjects": [
+    "adaptive read-once branching programs",
+    "random access codes",
+    "decision tree rank"
+  ],
+  "significance": "Allowing each seed to lose different queries and every field to change order adaptively still costs $\\log_2 n+O(1)$ retained bits. The bound covers any number of intervening deterministic layers under the same address test budget.",
+  "prior": "Chen, Lyu, Tal and Wu, ICALP 2023 Definition 6 give the model. Ehrenfeucht and Haussler give the rank and size relation. Beame et al. v1 Proposition 7.1 bypass fixed variables. Nayak v3 Theorem 2.3 prices random access. We count only reachable tests after each table restriction using width and branch depth, retaining all original merges for replay.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-width/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-width/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-width/Reach.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-width/Report.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-width/FixedTable.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-width/Random.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-width/Linear.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-width/replay.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-width/verify.sh"
+  ],
+  "published": "2026-12-27T14:29:45Z",
+  "obligation": "redesign",
+  "premises": "For arbitrary $n$-bit addresses and a $2^n$-bit table, output $[x=i]V_i$ with success at least $2/3$ per fixed input before public coins. Each deterministic path reads every wire once, one per layer. Layer and descriptions are free. Charge peak states including control over layers and seeds. One uniform diagonal address and independent uniform table suffice. A single report per seed and table replays all diagonal requests. Lean proves $W\\ge 1+n/6-\\log_2(468n^2)/3$ even at average diagonal success. The exact scan gives $W\\le6n+4$.",
+  "gap": "Independent review and priority remain open. Finite grouping of public tapes and correspondence with the earlier scan encoding are hand deductions. Jumping across layers can break simultaneous occupancy. Additional address reads change the path budget. No unrestricted class inference."
+}
