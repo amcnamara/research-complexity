@@ -4,19 +4,7 @@ We need two finite-size estimates to bound the cost of searching an XOR componen
 
 ## Statement
 
-On the centered lattice # Upper crossing estimates for critical oriented sites
-
-We need two finite-size estimates to bound the cost of searching an XOR component at the critical probability. This note gives the site versions used here. The argument adapts the topmost-path conditioning, reflection and finite-size arguments of [Duminil-Copin, Tassion and Teixeira, sections 2 and 3](https://www.ihes.fr/~duminil/publi/2016oriented.pdf#page=7) for **bond** percolation. We only need the upper half of their box-crossing conclusion and growth over widely separated scales. The conditioning below specifies the endpoint convention for independent **sites**.
-
-## Statement
-
-On the centered lattice x\equiv t\pmod 2`$ with steps # Upper crossing estimates for critical oriented sites
-
-We need two finite-size estimates to bound the cost of searching an XOR component at the critical probability. This note gives the site versions used here. The argument adapts the topmost-path conditioning, reflection and finite-size arguments of [Duminil-Copin, Tassion and Teixeira, sections 2 and 3](https://www.ihes.fr/~duminil/publi/2016oriented.pdf#page=7) for **bond** percolation. We only need the upper half of their box-crossing conclusion and growth over widely separated scales. The conditioning below specifies the endpoint convention for independent **sites**.
-
-## Statement
-
-On the centered lattice $``x\equiv t\pmod 2`$ with steps (\pm1,1)`$, independently open vertices at the [site critical probability](blocks.md#percolation-inputs-and-small-probabilities) $`p_c`$. All vertices of an open path, including both endpoints, must be open. In $`[0,w]\times[0,h]`$ let $`V(w,h)`$ be the probability of a directed bottom-to-top crossing and $`H(w,h)`$ that of a directed left-to-right crossing. A path stays in the box. Its endpoints on the named sides are free. The coordinates used for translation below are even integers.
+On the centered lattice $`x\equiv t\pmod 2`$ with steps $`(\pm1,1)`$, independently open vertices at the [site critical probability](blocks.md#percolation-inputs-and-small-probabilities) $`p_c`$. All vertices of an open path, including both endpoints, must be open. In $`[0,w]\times[0,h]`$ let $`V(w,h)`$ be the probability of a directed bottom-to-top crossing and $`H(w,h)`$ that of a directed left-to-right crossing. A path stays in the box. Its endpoints on the named sides are free. The coordinates used for translation below are even integers.
 
 **Claim.** There are absolute $`\delta>0`$ and $D$ such that for each sufficiently large multiple $h$ of 24 a positive multiple $`W(h)`$ of 200 satisfies
 
