@@ -1,6 +1,6 @@
 # Confident reversals under conditional resampling
 
-This is an intermediate test for the [chain obligation](../../../../../OBLIGATIONS.md). It extends the [erased-symbol test](https://github.com/amcnamara/research-complexity/blob/1c82382ee9d5fcaa24cb3bfdec61486b562eeaf9/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/reports/erased_symbol.md#at-least-six-messages) to an arbitrary joint law and a choice among many tests. In particular it applies beyond the restriction examples. It does not by itself simulate a chain.
+This is an intermediate test for the [chain obligation](../../../../../../OBLIGATIONS.md). It extends the [erased-symbol test](https://github.com/amcnamara/research-complexity/blob/1c82382ee9d5fcaa24cb3bfdec61486b562eeaf9/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/reports/erased_symbol.md#at-least-six-messages) to an arbitrary joint law and a choice among many tests. In particular it applies beyond the restriction examples. It does not by itself simulate a chain.
 
 ## A bound for an observer-selected test
 

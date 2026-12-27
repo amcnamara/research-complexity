@@ -1,0 +1,41 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-two-bits",
+  "question": "Use --obligation chain. Consider arbitrary finite Boolean tasks defined exactly on nonempty $P(x,z)\\land Q(y,z)$, where the optimal fractional cover weight $w$ of $P$ by complete rectangles tends to infinity. Suppose $D_1(\\alpha(x),y,z)$ has pointwise error at most $1/3$ with $|\\alpha|\\le2$ and $D_2(\\beta(x,y),z)$ is exact with $|\\beta|\\le1$. Must there be a chain $D(B(A(x),y),z)$ of pointwise error at most $1/3$ with $\\max(|A|,|B|)=o(w)$ uniformly, or can some family force $\\Omega(w)$? Inputs fixed before independent public coins, free local work and descriptions, fixed maximum binary lengths including control, no other channels. Permit arbitrary redesign of the task for a counterexample. Protect to 20:40 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "NECESSITY",
+  "test": "The three-bit result at ef31cfb99cff70ebb94736a3347a342b72641640 leaves this threshold open across tasks. The six-value lower bound rules out both existing restriction examples at two bits. Test a small alternate promise or a structural obstruction imposed by four messages, separating an encoder limitation from necessity across all encoders. Keep the exact second code and give a control. Use project math conventions.",
+  "verifies": null,
+  "summary": "Two first bits at pointwise error $1/3$ and one exact second bit give a uniform $o(w)$ chain on every factored domain.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-first-three",
+    "uses=sb-dec27/sb-random-cover",
+    "uses=sb-dec27/sb-chain",
+    "uses=sb-dec27/sb-short-input"
+  ],
+  "subjects": [
+    "communication",
+    "probability"
+  ],
+  "significance": "Together with the three-bit lower-bound family this identifies the first bit length permitting linear chain cost when the second bit is exact. The same estimates exclude five first values. The two-bit controls have chain costs of order $\\sqrt{w}$ and one on a common domain.",
+  "prior": "The three-bit ordered-pair example at ef31cfb99cff70ebb94736a3347a342b72641640 and the erased-symbol comparison at 1c82382ee9d5fcaa24cb3bfdec61486b562eeaf9 left the uniform statement open. Sundaresan, ITCS 2025, Theorem 3 has a coupled promise. Grigorescu, Nasa and Seth, RANDOM 2026, Section 1.2.1 describes graph containers for an independent set. Here two different graphs allow a sparse set of errors. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-bits/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-bits/refinement.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-bits/resampling.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-bits/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-bits/labels.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-bits/slack.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-bits/replay.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-bits/Energy.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-bits/Pruning.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-bits/Reversal.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-two-bits/verify.sh"
+  ],
+  "published": "2026-12-27T17:33:09Z",
+  "obligation": "chain",
+  "premises": "Finite Boolean task defined exactly on $P(x,z)\\land Q(y,z)$ with fractional rectangle weight $w$ for $P$. The first code has at most four values, independent public coins and pointwise error at most $1/3$. The second code uses one exact bit. Local maps are free, binary message lengths include all control, and only the observer sees the supplier message. The same four-label vector supports every question. Only the coarse transcript is simulated.",
+  "gap": "Independent review of the coarse and fine conditional means, the simultaneous singleton and pair return argument in (5), then the selection test and pruning under overlapping tiles. The Lean declarations verify parts of the argument. No sharp growth rate or unrestricted computation bound follows."
+}
