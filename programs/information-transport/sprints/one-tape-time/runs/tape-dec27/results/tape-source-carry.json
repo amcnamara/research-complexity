@@ -1,0 +1,44 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-source-carry",
+  "question": "For source, isolate the effect of a causal state whose preimage need not be locally certified. Use exactly the December lane order and gate catalogue $Y$ of tape-source-orbit, $n$ dyadic, $N=2^n$, $d=n-\\log_2 n$, $2^{21}n^3\\le S\\le N/(64n)$. Require acceptance at least $1/2$ for every identity donor with row $i$ equal to the padded $d$-bit vector $A u_i$ for arbitrary undisclosed invertible binary $A$. Do not assume acceptance of other donors. Let each fixed random schedule specify a one-pass local observation of one input bit per step with at most $N$ possible carried states, one answer at the end, transition tables allowed to depend on the position and schedule, no second access. Can a distribution of such schedules keep the acceptance of each fixed word outside the whole $Y$ at $N^{-\\omega(1)}$? Seek a sharp obstruction or example under this precise relaxation of the one-threshold rule. Compare with fresh independent transition coins instead of a common random schedule. Charge any cross-position information and distinguish a time-indexed model from any legal one-head realization. The goal is the boundary of a proof method, not general circuit decision. Three hours from claim or decisive evidence within the existing schedule. Structural arguments only. No solver development or cryptanalysis.",
+  "family": "SOURCE",
+  "test": "Supervisor proposal. Compare consecutive row differences grouped by the number of trailing zeros in the new index. On the identity orbit differences in each group coincide. Count changes between consecutive occurrences in that group. Test whether few changes allow a small circuit via a common linear part plus per-change corrections determined by the row index. Test a shared random binary projection for each adjacent comparison, with one carried bit per group plus workspace for the rows in progress. Distinguish arbitrary schedules from schedules realizable without hidden memory. Specify the first failure when a full polynomial replaces the identity. Earlier trade and identification proofs and the repeated donor counterexample are controls.",
+  "verifies": null,
+  "summary": "In the December window, ordered width $N$ with free position tables permits perfect completeness on all hidden identity donors and fixed NO error $N^{-\\Omega(\\log n)}$ even with one fresh coin per bit. With shared schedules the optimal negative log error is $\\Theta(H/\\log_2(N/H))$ for the catalogue bound $H=(2\\lfloor\\log_2 S\\rfloor+6)S+\\lfloor\\log_2 S\\rfloor+2$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-source-orbit",
+    "uses=tape-dec27/tape-source-repeat",
+    "uses=tape-dec27/tape-synth-error"
+  ],
+  "subjects": [
+    "one-tape time",
+    "randomized error",
+    "hard distributions"
+  ],
+  "significance": "A state with a nonlocal preimage defeats the earlier local score conclusion on the identity family. Shared labels attain the converse exponent up to absolute factors, and independent transition coins still permit superpolynomial decay. Candidate awaiting independent review.",
+  "prior": "Khanukov v1.0.1 supplies the row and gate model. The assignment proposed grouped differences and shared projections. Public equality and binary linear distance are classical. The rStation ordered width result of 8 November 2026, v3, uses exact computation on the full catalogue. Here many segments and average completeness on shears suffice for the converse. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-carry/scope.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-carry/changes.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-carry/shared.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-carry/fresh.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-carry/GrayRows.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-carry/GateBudget.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-carry/Capacity.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-carry/Periods.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-carry/FixedWord.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-carry/Thresholds.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-carry/Bands.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-carry/Crowd.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-carry/Cubic.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-carry/controls.py"
+  ],
+  "published": "2026-12-27T09:43:44Z",
+  "obligation": "source",
+  "premises": "For sufficiently large dyadic $n$, let $N=2^n$, $2^{21}n^3\\le S\\le N/(64n)$, $f=\\lfloor\\log_2 S\\rfloor$ and $H=(2f+6)S+f+2$. One law per length and threshold sees each bit in December order once, with free position tables, at most $N$ carried states and one answer. Require probability at least $1/2$ on every padded identity donor under an undisclosed invertible binary row change. Error is the maximum over fixed words outside the whole gate catalogue. Common schedules grant reuse of random labels across positions. With one fresh independent fair bit per observed bit all surviving random information is charged to the width.",
+  "gap": "The cubic donor already defeats completeness for both laws. The optimal exponent for fresh coins is open here. A legal tape must account for position, table access and motion. The gate wiring, interpretations of cut states and probability products include hand proofs. The results supply neither full decision nor a tape time bound."
+}
