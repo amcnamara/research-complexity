@@ -1,0 +1,40 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-windows",
+  "question": "Circuit. Follow the global-comparison equivalence at 903493fe28eaaf5d42519021a790070c2471d130. For every collection of $n$ binary vectors and a target in dimension at most $n+1$, accept when the enabled vectors span the target. Require exact answers only on a prescribed interval of $d$ consecutive Hamming weights, arbitrary elsewhere. Does a constant $b$ suffice for monotone binary size $C_d n^b$ for every fixed $d$, uniformly over all data, windows and orders? Test a structural upper bound or a lower bound with exponent growing in $d$. If needed, isolate the first obstruction for a concrete natural restriction or a weaker quantified exponent improvement. Spell out the implication for sublinear global weight cuts at the same host and cost quantifiers. This is structural complexity only. No cryptanalysis or solver development. Protected until 19:48 UTC or decisive handback.",
+  "family": "SUPPORT",
+  "test": "At admission give a prediction about dependence on $d$ and test adjacent layers, both near a tail and through the middle. Check whether a common rank identity survives shared gates and one use of each column as a label. Keep any serial comparison for SYNTH's later receiving test separate.",
+  "verifies": null,
+  "summary": "All binary span windows reduce to separating bases from hyperplanes missing one target on a fixed sparse matrix, with $2^{d-1}\\mathrm{poly}(n)$ overhead for $d$ layers.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-parallel",
+    "extends=sim-dec26/sim-root-margin",
+    "uses=lift2-dec27/l2-support",
+    "uses=lift-dec27/lift-check-host"
+  ],
+  "subjects": [
+    "Hamming weight windows",
+    "binary span predicates",
+    "monotone circuits"
+  ],
+  "significance": "One exponent on the fixed test for all fixed $g$ on one unbounded sequence is equivalent to polynomial size with $o(P)$ global weight cuts on some expanding four-regular sequence with $P=16v$ ports and both closures. The all-orders form corresponds to polynomially dense expanding orders. A common exponent holds for subpolynomial boundary parameters with efficient local counts. Even adjacent layers can require exponentially many nested rank profiles in a single weighted readout.",
+  "prior": "Kardeş arXiv:2612.00464v1 Lemma 5.1 gives a width-dependent exponent. CslibFrontier SparseWindow handles tail distance. The short witness construction in sim-root-margin handles sparse certificates. Here boundary dimension and a monotone residual replace physical witness length, and a separate reduction makes one fixed sparse two-set test sufficient for every configuration. The host quantifiers come from l2-parallel at 903493fe28eaaf5d42519021a790070c2471d130. Priority unresolved.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/bases.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/boundary.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/scores.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/omissions.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/checks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/Bases.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/Windows.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/check.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/finite.py"
+  ],
+  "published": "2026-12-27T17:11:19Z",
+  "obligation": "circuit",
+  "premises": "One binary column per bit, fixed target, arbitrary order, nonuniform exact answers on $g+1$ consecutive weights. Count binary AND/OR gates once with free fan-out. On a fixed matrix with $2M$ columns of weight at most three, $M=4n(4n-1)$, let $B(n,g)$ separate bases from sets of size $M+g$ spanning a hyperplane missing the first source. For $1\\le g<n$, $B(n,g)\\le H(2M,g+1)$ and $H(n,g+1)\\le 2^g(n+1)^c(B(n,g)+1)$ with absolute $c$. The same enabled input feeds every minor, with one bit per column in each call. Lists of linear tests and completions are fixed for all promised words. The main reduction and restricted bounds are hand proofs. Lean checks the logical steps under explicit hypotheses and Python checks finite instances. Only the examples of unrestricted hardness use external lower bounds.",
+  "gap": "The minimum binary monotone size for this fixed pair of sets still needs a common exponent for all fixed $g$ or a growing exponent lower bound. The score obstruction allows one threshold of nested rank profiles. The omission obstruction demands simultaneous neighbor responses. Neither applies to all circuits. Independently check the fixed-matrix reduction, then test whether the $g+1$ independent relations on a negative set permit a direct circuit for this pair."
+}
