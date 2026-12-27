@@ -1,0 +1,47 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-review-eight",
+  "question": "Let $N,M\\ge1$ and $G,d\\ge0$ be integers. A finite acyclic circuit on $N$ Boolean inputs computes a nonconstant Boolean function $f$. Each noninput gate tests whether a real affine form of at most $M$ predecessor bits is positive or nonnegative, with a fixed choice per gate. Repeated inputs, arbitrary real coefficients and arbitrary reuse are allowed. There are at most $G$ gates and at most $d$ gates per path. The output may be a primary input. Let $H$ have all accepting inputs as rows, all rejecting inputs as columns and ordinary Hamming distances as entries. Let $J$ be all ones on this rectangle. For every real $0\\lt\\epsilon\\le (M(M+1)!)^{-d}$, is $H-\\epsilon J$ exactly a sum of at most $4(N+G)-2$ nonnegative real outer products? Count only the number of summands, with no restriction on the dependence of the factors on the circuit or the shift.",
+  "family": "CHECK",
+  "test": "Independent review of the stated claim only.",
+  "verifies": "bt-threshold",
+  "summary": "For threshold DAGs, the ordinary Hamming matrix on accepting rows and rejecting columns satisfies $\\mathrm{rank}_+(H-\\epsilon J)\\le4(N+G)-2$ for every $0\\lt\\epsilon\\le(M(M+1)!)^{-d}$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Shifted Hamming distance"
+  ],
+  "significance": "A single depth estimate covers the total weight at the inputs despite arbitrary reuse. The product count accommodates each real shift in the interval without an extra term.",
+  "prior": "The integer representation argument is classical (Goldmann and Karpinski, Theorem 1, citing Muroga). The factorial estimate in the specified bit convention is checked directly. No priority finding.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-eight/review.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-eight/checks.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-eight/Allocation.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-eight/Products.lean"
+  ],
+  "published": "2026-12-27T07:52:01Z",
+  "obligation": "shift",
+  "premises": "Nonconstant Boolean function of $N\\ge1$ inputs, at most $G$ real affine threshold gates, at most $d$ gates per path, at most $M\\ge1$ predecessor bits per gate. Both tie conventions, repeated inputs, unrestricted sharing and primary outputs allowed. All accepting rows and rejecting columns with ordinary Hamming distance. Count exact nonnegative real outer products for each stated shift, with no cost for factor descriptions.",
+  "gap": "This is an upper bound on the specified interval. Optimality, larger shifts, evaluation cost of the factors and lower bounds for any explicit predicate were outside the review.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T07:34:12Z",
+      "test": "Try to exhaust the available input disagreement at a shared predecessor feeding many paths of unequal depths, including positive and negative weights and duplicate wires. Derive an independent backward allocation and require exact nonnegative outer products on the full rectangle with the claimed constant, checking whether the endpoint shift can be reached without one extra constant summand. Separately test the unit gap and coefficient budget for real gates on ties, near ties, constants and unary inputs by a finite separation and determinant argument. Check primary outputs and depth zero.",
+      "exposure": "I know the sprint and its shifted Hamming background, including the Hrubeš shifted rank comparison for Boolean circuits, oriented versus ordinary distance, and earlier simultaneous label approximations. I checked the opening context bound, the grid threshold, shifted parity certificates through arbitrary depth and the degree conversion in this run. I have read the present question but have not inspected a new proof or verdict for it."
+    },
+    "pin": {
+      "at": "2026-12-27T07:34:43Z",
+      "revision": "71b757648e634c9f00911385f871d300d56ea915",
+      "files": {
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-threshold/Threshold.lean": "af458e94e7e0c8cdcf5f41536079c8a086aad1a526c8844cb8990496c443916a",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-threshold/comparison.md": "e4566fe05acb8e614dfe4e130d65f571cf9ac9bd2f09de1ac0f470ac9bbc45d2",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-threshold/decoder.md": "0dd7bae27f6c35701fed7bad04c9f62d2e2db8c7d3e0dc1c2e16a1d0d33ce650",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-threshold/gates.md": "005e6503afa7c8461068ee75801a2ab3f37252e7c9deb65430f5bf6da8193b66",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-threshold/gates.py": "5b92095a954d92f347f8c1d7c76837ed9d1ec0bbde46a6858d201385b7d1e384",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/results/bt-threshold.json": "13415f183f3f9e8c93dc1a14d036fad919de38da1e3b088922a0419d72f32aba"
+      }
+    }
+  }
+}
