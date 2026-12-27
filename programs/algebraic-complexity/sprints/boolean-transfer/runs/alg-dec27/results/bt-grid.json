@@ -1,0 +1,35 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-grid",
+  "question": "Pin a specific grid state sum and field. Compare the one-hot slice and full cube under a precise degree or overlap bound. Test Boolean-preserving powers and identify what changes beyond the cited low-degree transfer. Record a prior prediction for SYNTH at first checkpoint. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Protected through the hour-four review at 07:24:47 UTC unless resolved earlier.",
+  "family": "GRID",
+  "test": "Check degree after specialization and whether the same target polynomial is enforced. Bound any conversion from context control. Route duplicate comparisons through supervisor to SYNTH.",
+  "verifies": null,
+  "summary": "Conditional on Euclidean pricing, growing grids with large alphabets admit polynomial-size one-hot evaluation at degree at most $d+h$ exactly when $h=\\Omega(d)$ for $d$ vertices",
+  "outcome": "conditional",
+  "links": [
+    "uses=alg-dec27/bt-check"
+  ],
+  "subjects": [
+    "functional arithmetic circuit lower bounds",
+    "grid state sums"
+  ],
+  "significance": "Addresses the polynomial-size threshold in Goldman Section 10 question 1, subject to the stated geometric premise. The high-degree whole-cube question remains open.",
+  "prior": "Goldman 24754647, Sections 4–8 and 10, gives the earlier excess simulation and slice construction. Huang 25536683 v2.1.0 Theorem A improves the incoming formal estimate. Tickman 24810625 Proposition B gives power erasure. The proposed advance uses small regions with few repeated leaves and a common placement for unbalanced cuts.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-grid/return.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-grid/threshold.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-grid/local.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-grid/cube.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-grid/Region.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-grid/Rank.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-grid/replay.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-grid/placement.py"
+  ],
+  "published": "2026-12-27T04:34:53Z",
+  "obligation": "formal",
+  "premises": "Square grid over $\\mathbb F_2$, $d=r^2$ vertices, $r\\to\\infty$, $q+2$ labels per edge, $\\log_2 q\\ge C d(\\ln(2d))^{3/2}$ for sufficiently large $C$. Binary arithmetic DAGs with free affine inputs, exact on all one-hot choices, total output degree after cancellation at most $d+h$. Lower bound assumes the pinned Euclidean price theorem. Strip upper bound is unconditional. The lower bound also covers the full cube. For arbitrary degree, the overlap estimates charge all contexts or every state and intermediate rank of a nonuniform restriction schedule.",
+  "gap": "At linear excess the strip construction fails on the full cube with one extra active entry. No ordinary Boolean size bound follows without further control on equivalent implementations. Lean checks tree selection and separated products, with the circuit expansion and geometric transfer still by hand. Independent review and priority remain open."
+}
