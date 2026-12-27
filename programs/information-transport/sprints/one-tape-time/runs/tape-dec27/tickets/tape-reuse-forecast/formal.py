@@ -1,4 +1,4 @@
-"""Check the signed and sampling lemmas using the sibling math checkout."""
+"""Check the signed, sampling and distance lemmas using the sibling math checkout."""
 import json
 import os
 import pathlib
@@ -28,7 +28,7 @@ def main():
     if not found:
         raise ValueError("mathlib missing")
     lean = pathlib.Path.home() / ".elan/bin/lean"
-    for args in (["--version"], *(["-t0", "-j2", "-DwarningAsError=true", str(HERE / f)] for f in ("Offset.lean", "Sign.lean"))):
+    for args in (["--version"], *(["-t0", "-j2", "-DwarningAsError=true", str(HERE / f)] for f in ("Offset.lean", "Sign.lean", "Distance.lean"))):
         subprocess.run([str(lean), *args], check=True, cwd=ROOT / "lean",
                        env=dict(os.environ, LEAN_PATH=os.pathsep.join(libs)))
 
