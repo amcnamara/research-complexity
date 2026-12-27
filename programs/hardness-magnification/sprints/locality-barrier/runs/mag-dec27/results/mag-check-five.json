@@ -1,0 +1,47 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-five",
+  "question": "Independently assess this assertion under locality. Let $N=2^n$, $s=n^2$, integral $B=\\Theta(n^4\\log_2 n)$ and $L=N/B$. The positive tables are exactly those computable on the address bits by at most $s$ gates with binary AND, binary OR, unary NOT and constants charged one each. Inputs, fanout and output designation are free. Take $Q=O(L)$ fixed simultaneous one-bit readers. Each is any Boolean function of at most $B$ fixed raw positions, with arbitrary overlaps and no preprocessing or dependence on other answers. A free deterministic decoder of just their answer vector decides membership exactly on every table. The assertion is that the number of positions read by at most four distinct readers is $o(N)$ for every such family. Consequently raw pins $W$ counted with repeats satisfy $W\\ge(5-o(1))N$ and $Q\\ge(5-o(1))L$.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and a distinct adverse test before source disclosure. Review through 13:24:44 UTC or earlier settlement.",
+  "verifies": "mag-oracle-simultaneous",
+  "summary": "With $Q=O(L)$ fixed simultaneous readers, exact decision requires at least five distinct readers on all but $o(N)$ positions. Thus $W\\ge(5-o(1))N$ and $Q\\ge(5-o(1))L$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Fixed simultaneous Boolean readers"
+  ],
+  "significance": "Even three parity readings with a fourth arbitrary test per position cannot protect a positive density of low-degree positions from an exact decision collision.",
+  "prior": "I previously checked the identical four.md dependency. Kim et al., arXiv:2211.03291v1, Section 2, gives related cycle methods. Here adjacent equal colors are allowed in two roles. Compare Geelen and Nelson, arXiv:1210.4522v1, Theorem 1.1, for dense affine sets. The binary through-point lemma is proved directly. Priority is open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-five/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-five/Flat.lean"
+  ],
+  "published": "2026-12-27T11:54:29Z",
+  "obligation": "locality",
+  "premises": "For $N=2^n$, $s=n^2$, integral $B=\\Theta(n^4\\log_2 n)$ and $L=N/B$, positives are exactly tables of minimum address circuit size at most $s$ with unit-cost binary AND and OR, unary NOT and constants, free inputs, fanout and output selection. The $Q=O(L)$ fixed simultaneous Boolean readers each see at most $B$ raw positions, with arbitrary overlap and no preprocessing or feedback. A free deterministic decoder sees just the answers and decides every input exactly. Raw pins include repetitions. The common affine restriction goes through a single positive table.",
+  "gap": "For five separate incidences, excluding three simultaneous misses can still leave two nonlinear groups sharing a position. Their flats need not combine by direct product. This check establishes necessity only. It gives no construction at five, no adaptive or ordinary circuit bound and no priority verdict. Lean covers the finite flat and fiber lemmas.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T11:34:44Z",
+      "test": "Stress the case of three high-girth parity incidences plus one arbitrary blocking test per site. Such a system may be injective on small sparse inputs and isolate zero, so neither fact alone gives a decision obstruction. Test if a positive background can force many independent collisions despite the blocking tests. In particular, try to classify sites by how many readers can miss a flip in compatible local contexts, and test whether sites with at most one miss allow a large class of identical outputs on a cube around a cheap positive input. Challenge any reduction from four to two readers on distinct witnesses that interfere, repeated reader pairs and arbitrary high-degree neighbors. Check the size budget, distinct counts and raw pin convention separately.",
+      "exposure": "I checked earlier questions in this run including image size, ordinary and hybrid costs, incidence, affine lists, the four-reading simultaneous result and the two-pass parity result. I know the sibling and exact-threshold extension for sparse injectivity, the parity restriction and erasure method, rainbow cycle arguments, and the remaining difficulty with three endpoints after a single erasure. I also developed a common cheap input and repeated-trials proof for degree three and a fixed-partner check for the two-pass result. I have seen the single-name four-pin reference and summaries about feedback. I have not seen the proof of the assigned five-reading assertion."
+    },
+    "pin": {
+      "at": "2026-12-27T11:39:05Z",
+      "revision": "80f3e8936850fe850b3062c1ad2e77e42356b42a",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-simultaneous/Roles.lean": "f41cdff6261f23c92152a9b54dd98dbe74e06fa6b415f17e7f228d5905dc1be1",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-simultaneous/Simultaneous.lean": "4203124dc24d4a1e61a39071d6cdffbddd10faafdfcd8a47de9b494b43913c07",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-simultaneous/checks.py": "9dd4a70bbab015bbd8930f3c22a7bd7959528c4bfbe44e9d84d3abdbdad905e9",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-simultaneous/five.md": "4e27fa6beb322cdca145c28e8041dbca746c52db061e2622674c2a19c5782b28",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-simultaneous/four.md": "bf7c51fb12499b59dfdc6a22450f8b22c6daa5f536826d77acc84f9f152765de",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-simultaneous/overlap.md": "b9c931492fc8f6e9564e6b8350590932329ce893aca6205de85b0e33e7909dbc",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-simultaneous/result.md": "45267892ab6313c6243e0c00f213c7354e24987da1d9098436172d3120689867",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/results/mag-oracle-simultaneous.json": "538640a609e6763d0570badba54e075cb770167386c792077a9b51620273cffb"
+      }
+    }
+  }
+}
