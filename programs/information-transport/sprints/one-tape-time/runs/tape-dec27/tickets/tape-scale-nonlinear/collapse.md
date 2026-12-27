@@ -90,6 +90,12 @@ Draw $`h`$ independent members of $`\mathcal V`$ as the outputs of $`F`$. Each n
 
 Since $`h=8sn=o(Sn)`$, this is exponentially smaller than $`2^{-h}`$, and the fiber cap (1) holds. All $`h`$ outputs vanish on the entire $`E`$. This proves (11), with a test independent even of which YES law is chosen. Its positions can be any $`h`$ distinct query coordinates. The argument uses no bound on the description length of a polynomial.
 
+### A menu covering every exposed word
+
+Fix just one list $`I`$ of $`h`$ query positions. Take the translates $`F\oplus v`$ for **all** $`v\in\pi_I(B)`$, where $`F`$ is the map just constructed and $`\pi_I`$ projects onto the list. Translation preserves both degree and (1). The menu has at most $`|B|\le2^{(\sigma+o(1))sn}\lt2^{sn}`$ entries. On every YES donor it covers every word whose projection there agrees with any positive word. This includes all positives and all [exposed words](choices.md#a-condition-on-entire-submitted-words), even exposed negatives. Every remaining word has a negative certificate of size $`h`$ on this very list.
+
+Consequently a high-degree extension allowing unmatched calls with short certificates at their usual price would, for this menu, already have to handle **all** calls at any fixed proposed power saving. Indeed the total fee $`O(Rhn)`$ is then $`o(N)`$ by the bill, as in (18). The original event that every call matches can still omit these remaining calls. This comparison pinpoints a failure of the donor exclusion step without exhibiting a fast exact machine.
+
 For exact balance at unrestricted degree, use $`m=h+\lceil\log |E|\rceil\lt L`$ arbitrary tail coordinates. The projection of $`E`$ contains at most $`2^{m-h}`$ strings. Place all of them in one cell labeled zero, fill that cell and partition the remainder into the other cells of equal size $`2^{m-h}`$. The cell label is an exactly uniform $`h`$-bit output under the uniform cube. Each component is a binary polynomial of degree at most $`m`$ by multilinear interpolation. This gives an exact version already at degree $`O(Sn)`$.
 
 ## A related obstruction for a single list of possible values
