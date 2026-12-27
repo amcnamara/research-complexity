@@ -1,0 +1,38 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-oracle-slack",
+  "question": "Keep charged oracle membership, explicit blank nondeterministic descriptions and correctness on every unary through-bound pair. Require a computable polynomial exponent outside $|t_M-n|\\le s(n)$, including globally empty sources, allowing slow work inside on either polarity. Compare $s(n)=\\lceil n^{99/100}\\rceil$ with $s(n)=\\lceil n/2^{\\lfloor\\sqrt{\\log_2(n+2)}\\rfloor}\\rceil$. Does this imply some computable polynomial exponent on all pairs at every oracle, or is there a sparse recursive counterexample? Match prior models and distinction from approximate answers. Structural only, no cryptanalysis or solver development. Protect through 14:50 UTC unless resolved or decisively blocked.",
+  "family": "ORACLE",
+  "test": "Check a polynomial rescaling with exact gaps, including zero and malformed descriptions. Test how many monotone horizon summaries remain accessible per column, charging all writes and adaptive changes.",
+  "verifies": null,
+  "summary": "A slow window of radius $\\lceil n^{99/100}\\rceil$ can be removed at every oracle. For radius $\\lceil n/2^{\\lfloor\\sqrt{\\log_2(n+2)}\\rfloor}\\rceil$ a sparse recursive oracle separates the two clocks.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-oracle-empty",
+    "extends=logic-dec27/logic-oracle-setup"
+  ],
+  "subjects": [
+    "relativization",
+    "parameterized complexity"
+  ],
+  "significance": "For unary polynomial-time slack with $s(v)\\le C(1+s(Y))$ for $1\\le v\\le Y$, removal at every oracle is equivalent to a fixed power saving somewhere in every sufficiently large interval $[x,x^h]$ for some fixed $h$. A finite family of compiled delays suffices. Failure allows a sparse recursive counterexample even for an exact inspector with a shrinking relative gap in the stated example. No ordinary lower bound follows.",
+  "prior": "Chen and Flum, A Parameterized Halting Problem, Lemma 5 and Proposition 6, allow arbitrary slice dependence and approximate answers inside a multiplicative gap. Here computable exponents and exact answers are separated by a finer monotone grid. Fortnow and Santhanam, Definition 1, supply the robust-set comparison. See prior.md for versions and search limits.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-slack/slack.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-slack/sparse.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-slack/criterion.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-slack/packing.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-slack/prior.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-slack/verification.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-slack/Delay.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-slack/Grid.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-slack/checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-slack/packing.py"
+  ],
+  "published": "2026-12-27T11:11:55Z",
+  "obligation": "oracle",
+  "premises": "Explicit blank nondeterministic machines and deterministic inspectors share one charged membership oracle. Correctness holds at every inclusive unary bound. A total computable exponent is required on empty sources and when $\\lvert t_M-n\\rvert\\gt s(n)$. The negative example has at most one word per length and linear time plus computable setup outside the window.",
+  "gap": "Relativized candidate. Lean checks integer gaps, finite degree selection, grid bounds and conditional finite diagonal lemmas. Realization by machines, asymptotics and the infinite oracle construction are on paper. Independent review and priority remain open. Sufficiency of disjoint window packing for unrestricted oscillations is unresolved."
+}

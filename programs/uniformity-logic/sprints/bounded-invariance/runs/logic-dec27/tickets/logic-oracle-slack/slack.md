@@ -7,6 +7,8 @@
 
 These are relativized statements. They give no ordinary lower bound. The exponent is computable in the ordinary sense. A computable exponent on codes yields one on code lengths by finite maxima.
 
+[General criterion](criterion.md) · [Irregular windows](packing.md) · [Comparison with approximation](prior.md) · [Verification](verification.md)
+
 ## Conventions
 
 Use the [explicit binary lists](https://github.com/amcnamara/research-complexity/blob/aaba142e6bd5d70ffab28385f9f78297d4e56960/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-empty/auxiliary.md#one-short-auxiliary-with-explicit-accounting) with binary state names of width $`\lceil\log_2(S+1)\rceil`$ for $S$ states, fixed finite alphabet and unary tape count. Machines have finitely many one-sided tapes, with heads initially at zero, moving at most one position per transition. The source is blank and nondeterministic. Its $`t_M`$ is the least number of transitions to acceptance on any branch, counting the initial configuration at zero. It is infinite if no branch accepts, including for malformed codes, which we treat as rejecting. The inspector receives $`(M,1^n)`$, $`n\ge0`$, and answers yes exactly for $`t_M\le n`$. The two polarities have the same time requirements.
