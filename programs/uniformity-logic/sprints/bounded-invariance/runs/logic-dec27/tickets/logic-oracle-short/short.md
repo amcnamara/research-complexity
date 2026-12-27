@@ -2,7 +2,7 @@
 
 **Yes.** A single recursive membership oracle permits polynomial inspection per description with the ordinary tape bound and prevents it without that bound, even though both sources are limited to the same squared-logarithmic query lengths. The result holds for nondeterministic writing. Even the hard unrestricted sources write deterministically after making their guesses. No ordinary class separation is assumed.
 
-The [path lemma](splice.md) handles a succession of short probes, including negative replies and arbitrary replays. The [controls](controls.md) describe the logarithmic boundary and a background where polynomial time equals nondeterministic polynomial time. [Comparisons](prior.md) and [verification](verification.md) separate prior results and checks from the argument.
+The [path lemma](splice.md) handles a succession of short probes, including negative replies and arbitrary replays. The [controls](controls.md) describe the logarithmic boundary and a background where polynomial time equals nondeterministic polynomial time. [Ordinary workspace bounds](workspace.md) give a smaller hard-side budget and a unary consequence. [Comparisons](prior.md) and [verification](verification.md) separate prior results and checks from the argument.
 
 ## Exact models and claim
 
