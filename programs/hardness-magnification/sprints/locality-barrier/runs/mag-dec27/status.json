@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T12:38:59Z",
-  "catalog_revision": 57,
+  "as_of": "2026-12-27T12:50:02Z",
+  "catalog_revision": 59,
   "tickets": [
     {
       "id": "mag-local",
@@ -702,6 +702,32 @@
       "claimed_at": "2026-12-27T12:21:34Z",
       "expires_at": null,
       "description": "Does some positive table lie in a large cube of independent disjoint changes preserving all exact weights on two overlapping partitions?"
+    },
+    {
+      "id": "mag-check-threshold",
+      "question": "Independently decide two statements under locality. Use $N=2^n$, $s=n^2$, $H=s\\log_2 s$, integral $B=\\Theta(n^4\\log_2 n)$ and $L=N/B$. Let $Y$ be the truth tables computed on their address by at most $s$ binary AND, binary OR, unary NOT and constant gates at unit cost, with inputs, fanout and output choice free. Two fixed partitions of the $N$ raw positions each have at most $CL$ parts of size at most $B$, with fixed $C$. Overlaps between partitions are arbitrary. The answer map $A$ is simultaneous, without preprocessing. Each right part reports an arbitrary fixed function of its bits taking at most four values. Each left part reports the entire vector of up to $H^\\alpha$ arbitrary fixed real linear threshold tests of its bits with signed weights, for fixed $0\\le\\alpha<1/3$. In case one also report one fixed weighted sum of its bits in a finite abelian group, possibly different by part, of uniformly bounded order. In case two omit all these group sums. Define $I_A(x)$ as the least total degree over $\\mathbb F_2$ of a polynomial isolating $x$ on the full fiber of $A(x)$, one at $x$ and zero on the rest of that fiber, unrestricted elsewhere. Is $\\max_{x\\in Y}I_A(x)=\\Omega(L\\log_2 H)$ in case one? In case two is it $\\Omega(LH^\\gamma)$ for each fixed $0<\\gamma<(1-3\\alpha)/2$? Require uniform asymptotic bounds over all the observations described, including thresholds of arbitrary precision. Structural only, no cryptanalysis or solver development.",
+      "family": "CHECK",
+      "test": "Freeze prior exposure and a distinct independent adverse test before disclosure. State verdicts separately and scope formal checks. Bounded review to 13:24:44 UTC or earlier settlement.",
+      "verifies": "mag-oracle-isolation",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T12:43:16Z",
+      "expires_at": "2026-12-27T13:48:51Z",
+      "description": "What isolation degree is necessary with signed thresholds on one partition and four-valued answers on another?",
+      "checkpoint_at": "2026-12-27T12:48:51Z"
+    },
+    {
+      "id": "mag-oracle-load",
+      "question": "Locality. Take $N=2^n$, $s=n^2$, $H=s\\log_2s$ and integral $B=\\Theta(n^4\\log_2 n)$. Let $Y$ be the address truth tables of cost at most $s$ using binary AND and OR, unary NOT and constants at unit cost with inputs, fanout and output designation free. Fix constant $u\\ge1$ and $0<\\epsilon<1/2$. Is there one law on $X\\in Y$, chosen before all tests, such that for every fixed list of at most $B$ functions $f_j$ into $[-1,1]$ of at most $u$ raw positions each, on pairwise disjoint position sets and with uniform mean zero, $\\Pr[|\\sum_j f_j(X)|>\\epsilon B]\\le 2^{-\\Omega(H)}$? If yes test also the case of shared extra positions within the same arity bound, with disjoint private sets used nowhere else and mean zero under fair private bits at each fixing of the shared bits. A negative or limited result should quantify the obstruction to the exponent on the actual positive set or identify the first failed transfer for a substantially stronger law. A gain beyond $\\Omega(n\\log n)$ in the exponent would change the arbitrary-address control lower bound. Structural counting only. No cryptanalysis or solver development. Bounded probe through 13:24:44 UTC or earlier settlement.",
+      "family": "ORACLE",
+      "test": "My extension to the hour-nine report selects a whole word with arbitrary addresses from its name. Signed local errors are centered on the low-multiplicity positions. I am proving the $\\Omega(n\\log n)$ exponent via $O(n)$ independent $O(n)$-gate lookups after one common address lift with distinct unordered pair sums, controlling the parity of $O(n)$ distinct positions and then a high moment. Do not duplicate that proof. Seek a genuine higher exponent or a sharp limitation. Compare your mag-oracle-isolation cycles.md and the independent lookup in mag-check-counts. One largest atom limits the exponent to $O(H)$. Check whether many positive samples can agree on a large structured set. Report costs for every realization. The receiving application is mine. Follow the checkout math convention.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T12:43:52Z",
+      "expires_at": "2026-12-27T13:49:41Z",
+      "description": "How concentrated can sums of disjoint local tests be under one law on exact square positives?",
+      "checkpoint_at": "2026-12-27T12:49:41Z"
     }
   ]
 }
