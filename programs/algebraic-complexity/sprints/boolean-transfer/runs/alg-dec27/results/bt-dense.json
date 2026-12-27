@@ -1,0 +1,35 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-dense",
+  "question": "Test the first missing step after bt-nested, in the exact nonnegative certificate model of Part Section 5 Q2. The dense obstruction there leaves a cheap charge even when rank is large. For normalized dense subblocks that are mixtures of unary products, can one bound the expected charge of the joint marginal on several sampled locations by a mean-density budget and the size of the mixture? Price conditioning on selectors and on the rest of a product. Seek a proof for ordinary depth seven or a recursive bound usable for all fixed depths. A precise obstruction to the charge step under appropriate size, density and shift restrictions also resolves this test. Protect the original graph and certificate conventions. Keep the direct proof at b98083d4d unchanged for separate CHECK. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Protected through the hour-four review at 07:24:47 UTC unless resolved earlier.",
+  "family": "DEPTH",
+  "test": "Test a product with a tiny but positive background, separately a distribution with a rare forbidden pattern and many unbiased singletons. Compare revealing the mixture label to revealing only sampled data bits. Track an exact nonnegative decomposition or direct signed functional, including the mass paid for labels.",
+  "verifies": null,
+  "summary": "Shared-pool Tseitin with redundant selectors requires monotone certificate size $2^{\\Omega(\\sqrt K)}$ at arbitrary depth for $2^{-c\\sqrt K}\\le\\epsilon\\le1$ and small fixed $c>0$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-nested"
+  ],
+  "subjects": [
+    "algebraic monotone calculus"
+  ],
+  "significance": "The candidate removes the depth restriction at prescribed shifts. A common density budget accounts for dense mixtures even when unary rank is large.",
+  "prior": "Part arXiv:2611.01055v1 section 5 question 2, Lee Zenodo 24668142 Theorem 1.1, Martens and Medabalimi Theorem 38 and de Colnet and Mengel Theorem 2. The depth-six comparison at b98083d4d supplies the pair argument. The two scales of splitting and the retained-label budget are candidate deductions. Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-dense/proof.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-dense/dag.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-dense/charge.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-dense/evidence.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-dense/controls.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-dense/dag.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-dense/mixtures.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-dense/Flow.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-dense/Labels.lean"
+  ],
+  "published": "2026-12-27T06:36:55Z",
+  "obligation": "amc",
+  "premises": "Exact formal count minus the specified shift for explicit polynomial-size tautological DNFs on $K=\\Theta(m^2)$ bits, with one shared pool, redundant addresses and a simple bounded-degree expander of edge connectivity at least three. Odd total charge, $2^{-hn/12}\\le\\epsilon\\le1$ for fixed expansion lower bound $h>0$. Nonnegative real gates, arbitrary depth, fan-in, output gate and reuse, counting gates or wires. A weaker exponent also covers the original binary addresses.",
+  "gap": "Independently verify recursive complement sizes in (D) and the retained-only density cutoff and conditional order in (E). This does not bound the minimum over arbitrary positive shifts or ordinary Boolean decision complexity."
+}
