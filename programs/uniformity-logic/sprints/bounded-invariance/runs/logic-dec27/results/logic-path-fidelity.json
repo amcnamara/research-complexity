@@ -1,0 +1,43 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-path-fidelity",
+  "question": "Under path, replace the distance to invariance by the actual probability $\\Delta$ that a uniformly sampled labelled digraph with loops on $u$ points and an independent uniform relabelling of it have different outputs. Let $k$ be least with $k!\\ge 2^{u^2}$. Can one uniform compiler with $k+3$ path vertices achieve relative error tending to zero for every nonzero $\\Delta$ and exact zero otherwise? Keep the first labels $1,2$, uniform random suffix, zero outside the prefix and off paths, two fixed nonadaptive calls per labelling at size $u$, polynomial bit cost and no source code or advice. Seek an explicit error rate in the number of slots per table entry and a lower bound for all such compilers. Distinguish approximation from exact equality and check the inclusive transfer. Compare the constant-factor minority result and full graph-permutation cost. Structural only, no cryptanalysis or solver development. Protect through 12:18 UTC unless resolved or decisively blocked.",
+  "family": "PATH",
+  "test": "Test a free orbit and cuts with two or a balanced number of minority entries. Account for the distribution change when the number of suffixes is not a multiple of the list length.",
+  "verifies": null,
+  "summary": "Two fixed queries on $k+3$ path vertices approximate uniform relabelling disagreement with worst-case relative error $r^{-1/2+o(1)}$ for $r$ suffixes per graph. Exact equality requires more vertices",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-path-density",
+    "uses=logic-dec27/logic-path"
+  ],
+  "subjects": [
+    "bounded order invariance",
+    "cut sparsification",
+    "operator amplification"
+  ],
+  "significance": "The error exponent $1/2$ is optimal. Singleton and balanced cuts on a free orbit force relative error at least $1/(48\\sqrt r)$ eventually. Exact equality for all tables is possible precisely when $2^{u^2}u!/2$ divides the number of suffixes. This needs $u^2+u+O(\\log u)$ vertices.",
+  "prior": "Kassabov, Theorem 3, and Jeronimo, Mittal, Roy and Wigderson, v2 Theorems 1.2 and 4.19, supply expansion and the near-optimal amplification benchmark. Chen, Shi and Trevisan discuss clique cut approximation. Earlier PATH work covers lossless rank codes and constant-factor minority estimates. Priority is open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-fidelity/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-fidelity/compiler.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-fidelity/fidelity.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-fidelity/moment.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-fidelity/checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-fidelity/Budget.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-fidelity/walk.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-fidelity/amplify.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-fidelity/walk_checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-fidelity/lower.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-fidelity/cuts.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-fidelity/Paired.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-fidelity/exact.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-fidelity/exact.py"
+  ],
+  "published": "2026-12-27T09:12:05Z",
+  "obligation": "path",
+  "premises": "Labelled digraphs with loops, $u\\ge2$, $k$ least with $k!\\ge 2^{u^2}$, $M=(k+1)!$ and $r=M/2^{u^2}$. Zero off directed paths starting with $1,2$. Compare with the swapped mate on a uniform suffix. Two fixed nonadaptive queries at size $u$, no source code or advice, polynomial bit cost plus charged calls. Exact zero on invariant tables and inclusive unary transfer for a single compiler.",
+  "gap": "The subpolynomial factor in the upper error bound remains. The lower bound is worst-case over tables at each size and assumes the fixed prefix and query model. It gives no decision lower bound for unrestricted inspectors. Lean covers finite identities and error aggregation. The operator, probabilistic and factorial arguments and their implementation need independent review."
+}
