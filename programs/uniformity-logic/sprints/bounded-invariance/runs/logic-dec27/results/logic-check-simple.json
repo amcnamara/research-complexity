@@ -1,0 +1,59 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-simple",
+  "question": "Review under symmetry. For $n\\ge1$ in unary, take all labelled irreflexive symmetric graphs on $[n]$. An ordinary first-order sentence $\\theta$ has equality, two reusable variable names, adjacency, and a unary predicate true at the first point of a varying permutation. There are no other observations of that permutation, other predicates, constants, counting quantifiers or arithmetic. Disagreement uses two permutations of the same graph on the same labelled carrier with opposite truth values. Let $S_\\theta(n)$ count graphs admitting disagreement, once per graph. Let $D_\\theta(n)$ count triples of one graph and an ordered pair of disagreeing permutations, both orientations allowed. Results are in binary. The claims are that one effective algorithm computes $D_\\theta$ in polynomial bit time per fixed sentence, and that a single fixed sentence has $S_\\theta$ complete for $\\#\\mathrm P_1$ by one polynomial-time unary query and polynomial-time arithmetic, with $S_\\theta(n)=0$ exactly for $n=1,2$. Here $\\#\\mathrm P_1$ counts accepting branches of nondeterministic polynomial-time machines on unary inputs. Protect through 15:17 UTC unless resolved or decisively blocked. Structural only.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independently chosen adverse test before disclosure. Give separate verdicts within the assigned scope.",
+  "verifies": "logic-symmetry-simple",
+  "summary": "With two names and one visible start on simple graphs, $D_\\theta$ is polynomial per fixed sentence and one $S_\\theta$ is $\\#\\mathrm P_1$-complete by one query and arithmetic, zero only at $n=1,2$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=logic-dec27/logic-check-orders",
+    "uses=logic-dec27/logic-synth-orders",
+    "uses=logic-dec27/logic-symmetry-support"
+  ],
+  "subjects": [
+    "model-counting",
+    "finite-model-theory",
+    "successor-invariance"
+  ],
+  "significance": "The same graph can have many ordered disagreement witnesses. Counting its presence once retains unary counting hardness even though the ordered count is polynomial per fixed sentence and the example has positive support at every $n\\ge3$.",
+  "prior": "Malhotra and Serafini, AAAI 2022, Theorem 2 give signed two-variable counting. Kopczyński and Tan, Theorem 1.1 transfer spectra using at least three variables. Kuželka, Theorem 1(ii) gives a universal unary count. These comparisons leave labelled graph reconstruction to check. Prior exposure includes the indexed two-order history proof. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-simple/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-simple/moments.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-simple/damage.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-simple/Center.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-simple/Signed.lean"
+  ],
+  "published": "2026-12-27T11:35:28Z",
+  "obligation": "symmetry",
+  "premises": "Unary $n\\ge1$, binary outputs, one labelled irreflexive symmetric graph, equality and only the unary first point of a varying permutation in ordinary $\\mathrm{FO}^2$. Both orientations count for $D_\\theta$, each graph at most once for $S_\\theta$. The fixed construction uses $n=s_r+3m$ and recovers the tally count by subtracting support from the one-isolate class with nonempty remainder and dividing by $n!$. One polynomial unary query per input and $O(n^2)$-bit arithmetic.",
+  "gap": "No unresolved step found in the assigned statements. Lean covers center recovery under metric hypotheses and signed pair factorization under a witness table. The interpretation in graphs, syntax, label bijection, clock and bit bounds are hand arguments. No decision lower bound or priority finding.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T11:18:47Z",
+      "test": "A plausible obstruction is that symmetry collapses intended role or direction tests, or allows many decodings of one unpointed graph. First quotient permutations by their first vertex and check the ordered second moment against direct labelled enumeration through small rigid and nonrigid cases, including disconnected graphs, twins, and the two smallest sizes. Independently test the proposed counting construction under swapping equal-neighborhood vertices, reversing a simulated relation, and duplicating or deleting marker vertices. Demand a reverse reconstruction or exact subtraction with fibre counts per carrier, including malformed and all-good or all-bad roots. Check whether the two-name formulas can really retest a role while retaining the needed endpoints. Audit the one-query arithmetic for contamination from other sizes, orientations or dummy structures, the uniform bit bound, and positivity at every size from three.",
+      "exposure": "Earlier CHECK work in this program exposed me to flagged path, head, gap, clock, logarithm and rate arguments, indexed history counting, two-variable spectra, three-name successor, the two-order encoding and hidden-comparison counting, and one sensed pair. I have also seen related program summaries and know the general two-variable model-counting approach. This is related exposure, especially on projection and counting. I have not deliberately opened the present proof for this assignment before freezing. No claim of complete blindness."
+    },
+    "pin": {
+      "at": "2026-12-27T11:19:25Z",
+      "revision": "b5914b18711a853d4f231497f9ed9d8000cf1228",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/Incidence.lean": "a11851b9fa1113ee40959f5e1fd845536fe169416271a61624dff28fca7ed700",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/accounting.py": "55ab2268e9215086561ca8538a70c9cea4e4bcc343f229505a4d41ef5310e234",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/evidence.md": "f7abb2b0baeb2d19a3d14b2f133bab4dcaf1e1ba08ff1b7f927890dff2ebf791",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/incidence.md": "d67983c163a0fdfa37f412ae0dcd392b16b1ac8acf675cd01623bb0fba41092f",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/incidence.py": "f01c1b28b6de456c9c99e4f4f2291d715ddb16dcc52abd66228140a970b10b17",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/layout.md": "3459dd942935491585cc9b1fd5d972716b1401b23edae643cb9db5be82fa98a8",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/layout.py": "03adce6f3d547340a594a95c58215030172907438d0b667e66b187f9c19b7548",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/result.md": "86796919d913ee79366ed43557b4ed69acedda85ac12f8d9ba9363b4feaed647",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/transfer.md": "801dbf41a8a5368674f525d39d24db910bc5e6aed9fa749cf24ee5cf9cda3691",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/transfer.py": "03c6ab6b8305cdbfe4057fd7f1fe62e6f3a68a5641fc59869ac3bc3a43bb55b9",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-symmetry-simple.json": "5190c2f76b3e0a105f02c128a37e1b5df3f27ea5ef22f4a7d7c0ce94c8bf0e30"
+      }
+    }
+  }
+}
