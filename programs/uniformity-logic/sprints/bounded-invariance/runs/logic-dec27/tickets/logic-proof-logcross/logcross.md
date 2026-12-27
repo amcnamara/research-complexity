@@ -6,7 +6,7 @@
  H_3\ \Longleftrightarrow\ S(C)\ \Longrightarrow\ P(C)\ \Longrightarrow\ H_2.
 ```
 
-The first equivalence counts **every** crossing, including returns. It holds for the lower reduction even with crossing multiplier one and two possible custom outputs. Neither converse involving $P(C)$ is established for ordinary machines. With shared charged oracle access, the exact finite test has a cubic work cap and a **squared** query cap. This distinction matters for the reverse implications.
+The first equivalence counts **every** crossing, including returns. It holds for the lower reduction even with crossing multiplier one and two possible custom outputs. Neither converse involving $P(C)$ is established for ordinary machines. With shared charged oracle access, the exact finite test has a cubic work cap and a **squared** query cap. The [three oracle constructions](oracles.md) separate all three one-way implications in reverse. See the [verification record](record.md) for scope and review tests.
 
 ## Conventions
 

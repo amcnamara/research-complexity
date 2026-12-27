@@ -1,0 +1,38 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-proof-logcross",
+  "question": "Under proof, use the conventions of 0586ba6aa2219ad8ef1d533ebe930dd4ecc35860 with $L(m)=\\lceil\\log_2(m+2)\\rceil$. Change only the number of crossings allowed per proof cut to $bL(m)$ in both directions combined, $b$ fixed per description. Keep work and variable retreats squared logarithmic, the same clocks, exact strings and common complete branch. For $j=2,3$ let $H_j$ denote one inspector polynomial per fixed description for blank acceptance through unary $n$ with at most $cL(t)^j$ visited cells per one-sided tape at actual accepting time $t$. Does the crossing cost give an exact $H_3$ characterization of finite soundness, and what does the same model imply for translation from sound competitors into a single TAUT system? Isolate the first failed implication for translation, or a separating model, if only a sandwich survives. Keep the ordinary and shared-oracle questions separate. Structural only, no cryptanalysis or solver development. Protect through 12:19 UTC unless resolved or decisively blocked.",
+  "family": "PROOF",
+  "test": "Try two internally correct scans with inconsistent data at a proof cut or variable boundary. A proof supplied by the translator cannot be silently substituted for an assignment chosen only to witness falsity. Test time zero and partial return sweeps.",
+  "verifies": null,
+  "summary": "With $bL(m)$ crossings per proof cut, finite soundness is equivalent to $H_3$. Translation satisfies $H_3\\Rightarrow P(C)\\Rightarrow H_2$, with separate shared oracles refuting the two converses.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-proof-rereads",
+    "uses=logic-dec27/logic-proof-space",
+    "uses=logic-dec27/logic-oracle-space"
+  ],
+  "subjects": [
+    "proof translation",
+    "bounded space",
+    "oracle separation"
+  ],
+  "significance": "One transition stream can be checked in logarithmically many passes. Under shared oracle access, translation from sound producers separates from both adjacent inspection conditions.",
+  "prior": "Chen and Flum Theorems 3 and 7, Chen, Flum and Müller pp. 5–7, Hennie Theorem 1, Göös, Pitassi and Watson Lemma 3.5, Baker, Gill and Solovay Theorem 3 and Egidy Definition 17 supply precedents. Independent partitions of the original paths remove the recursive depth loss in the pinned reread argument. Priority is open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-logcross/record.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-logcross/logcross.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-logcross/mixing.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-logcross/oracles.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-logcross/Slices.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-logcross/Mixing.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-logcross/Weights.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-logcross/controls.py"
+  ],
+  "published": "2026-12-27T08:46:46Z",
+  "obligation": "proof",
+  "premises": "Keep the pinned binary length track, polynomial clock, common complete branch and $kL(m)^2$ work and name retreat. Count both directions and partial returns together within $bL(m)$. One inspector works in polynomial time per fixed description with visited cells charged at actual acceptance. A shared joint transition stream supplies the lower bound. One total target must match exact strings via a polynomial-time translator per sound competitor. Oracle queries cost each bit, and custom oracle atoms have at most $kL(m)^2$ arguments.",
+  "gap": "Ordinary $H_2\\Rightarrow P(C)$ and $P(C)\\Rightarrow H_3$ remain open. The transition stream is supplied on the proof, while a refutation alone can choose assignment bits. Direct cubic rows exceed the name window. Relative finite soundness equals $H_{3,2}$ with squared query space. A third oracle satisfies $H_{3,2}$ and fails full $H_3$. Lean checks projections, crossing counts, conditional path weights and deterministic recombination. Machine compilation and oracle diagonalization remain hand proofs."
+}
