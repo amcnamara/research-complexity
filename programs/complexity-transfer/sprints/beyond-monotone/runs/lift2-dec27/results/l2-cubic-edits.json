@@ -1,0 +1,36 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-cubic-edits",
+  "question": "Circuit. On every sufficiently large simple cubic expander of fixed positive edge expansion with one public charge, take two addresses and $P=8v$. Accept any word containing a raw Alice row at each vertex for a single global address choice with at most two added ports per vertex. Reject any word obtained from a raw Bob word by at most two deletions per vertex. Charge all physical binary gates and unary NOTs including shared producers. Is polynomial size possible with one arbitrary NOT, or can one still prove $2^{\\Omega(v/\\log v)}$? Treat arbitrary redesign. If the full test resists, determine the least deletion allowance for the lower bound with Alice fully closed or rule out a named projection. Structural only. Protect to 19:48 UTC or decisive resolution.",
+  "family": "ESCAPE",
+  "test": "At cubic degree a ternary sum has no spare edge to force a nonzero dual mask. Compare that case to the four-regular spacing proof. Test idle masks and variable pins on all source inputs, plus a genuine small separator or negative pair for the proposed route. The supervisor is treating simultaneous per-row edits for degree at least four. Focus on degree three.",
+  "verifies": null,
+  "summary": "On cubic expanders, two additions per Alice row and two deletions per Bob row together force $2^{\\Omega(v/\\log v)}$ gates with one shared NOT, conditional on sparse matching separation and the minor theorem.",
+  "outcome": "conditional",
+  "links": [
+    "extends=lift2-dec27/l2-escape",
+    "extends=lift2-dec27/l2-support",
+    "uses=lower-dec26/lb-host",
+    "uses=lower-dec26/lb-copy-matching"
+  ],
+  "subjects": [
+    "negation-limited circuits",
+    "odd factors",
+    "promise separation"
+  ],
+  "significance": "With $k$ NOTs the same wiring gives $2^{\\Omega(v/(2^k\\log v))}$ gates for large $v/(2^k\\log v)$. Dropping either allowance to one gives a polynomial one-NOT circuit even with the opposite side fully closed. The cubic threshold is sharp under the premises.",
+  "prior": "Babai–Gál–Wigderson and Cavalar et al. compare matching and odd factor. Cruz TR26-361 Theorem 2 and Corollary 6 already treat disjoint copies and odd factor. The pinned sparse matching surplus gives the exponential seed. The earlier equality triangle is reused. The full-closure exponent overlaps SUPPORT and ESCAPE. Priority for the simultaneous cubic projection remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-cubic-edits/bound.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-cubic-edits/projection.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-cubic-edits/checks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-cubic-edits/replay.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-cubic-edits/Cubic.lean"
+  ],
+  "published": "2026-12-27T16:03:00Z",
+  "obligation": "circuit",
+  "premises": "Every sufficiently large simple cubic graph of fixed positive edge expansion and any odd-total public charge. Two addresses, $P=8v$. Exact separation with at most two edits in each row on both sides simultaneously. One global address assignment or one collection of two-entry edge tables per word. Physical binary AND and OR and unary NOT, including all producers and negated inputs. Free sharing, depth, wires and constants. The external inputs are Cslib Frontier exists_hard_graph at 377e003c and Chuzhoy–Nimavat v2 Theorem 1.1.",
+  "gap": "Independent review pending. The projected whole cube has two or three tuples per row and nonzero Bob masks on negative words. This allows edits at many vertices at once. Lean verifies the cut alternative, local rules and table conversion with boundary premises. Routing, witness assembly, circuit reduction and asymptotics are hand proofs. No unrestricted circuit lower bound."
+}
