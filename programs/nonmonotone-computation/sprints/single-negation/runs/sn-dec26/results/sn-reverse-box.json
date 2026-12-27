@@ -1,0 +1,37 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-reverse-box",
+  "question": "For a nonconstant total increasing bit $h$ on $m$ raw bits let $s=S_1(h)$ and $M=S_0(h)$ with exact nonuniform binary AND and OR, each NOT including input NOT paid once, free constants, depth, wires and sharing. On the minimal winners $Y$ and maximal losers $Z$ take any positive tests $P_i$ on the raw inputs with nonnegative weights $w_i$ of price $T=\\sum_i w_i(s+1+S_0(P_i))$ and $g(y,z)=\\sum_i w_i(P_i(y)-P_i(z))\\ge1$ on $Y\\times Z$. Put $B(y,z)=\\sum_i w_i(1-P_i(y))P_i(z)$. For $b\\ge1$ let $R_b$ be the largest minimum positive separator size of any nonempty $U\\times V\\subseteq Y\\times Z$ on which every $B>bg$, zero if none. Is $M\\le\\mathrm{poly}(m)(1+b)(T+R_b)$ universally? Allow all new tests and gates. A hard rectangle must force cost on its own inputs. Keep the price of extending any separator back to the full bit.",
+  "family": "RANDOM",
+  "test": "Saving. New decision beyond sn-reverse at a33ddcf932b8f380013be616967ee01561fd107b. A supervisor count argument under audit handles few vertices on one side of every such rectangle via weighted Hamming distances through low-gap anchors and correcting exceptional points. Test actual separator price in place of counts. Separate a product promise from the full bit, test off-support extension on your tag example, and identify the obstruction if cheap individual rectangles cannot compose. Protect this bounded probe to decisive handback or cutoff. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Unit gap on the extremal inputs implies $S_0(h)\\le O((m+1)^3)((1+b)T+R_b)$, charging actual positive separators on products with $B\\gt bg$ throughout.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-reverse",
+    "uses=sn-dec26/sn-slack",
+    "uses=sn-dec26/sn-margin-prior",
+    "uses=sn-dec26/sn-check-three"
+  ],
+  "subjects": [
+    "Randomized NOT budgets"
+  ],
+  "significance": "If $S_0(h)/T$ grows faster than every polynomial then for polynomial $b$ one such product eventually has both sides of size $\\Omega(S_0(h)/m)$ and needs $\\Omega(S_0(h)/(m+1)^3)$ gates on its own labels.",
+  "prior": "The count estimate at f890db8 uses low-gap anchors. Equation (8) adapts its deletion step. The price proof uses permutation partitions as in Krauthgamer, Lee, Mendel and Naor, Lemma 1.7, and one-sided local oracle semantics as in Krajíček and Oliveira, Claim 2.2. Comparator counts use Ajtai, Komlós and Szemerédi. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse-box/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse-box/proof.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse-box/large.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse-box/tags.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse-box/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse-box/Box.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse-box/Pads.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-reverse-box/controls.py"
+  ],
+  "published": "2026-12-27T00:08:40Z",
+  "obligation": "saving",
+  "premises": "Total increasing $h$ on $m$ raw bits, binary AND and OR, unary NOT, free wires and sharing. For every nonnegative positive-test list with price $T=\\sum_i w_i(S_1(h)+1+S_0(P_i))$ and gap $g\\ge1$ on all extremal pairs, take $b\\ge1$. The price $R_b$ is the largest minimum positive separator size on a product with reverse weight $B\\gt bg$ throughout, zero if absent. All tests and separators admit full redesign.",
+  "gap": "A cheap unit solution alone gives no bound here on $R_b$ relative to $T$. The tag obstruction is on a promise. Replacing its tests on the full cube recovers the base problem. No unrestricted penalty comparison or single-NOT deletion theorem follows."
+}
