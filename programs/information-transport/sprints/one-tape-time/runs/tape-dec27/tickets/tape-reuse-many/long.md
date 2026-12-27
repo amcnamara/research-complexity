@@ -52,7 +52,7 @@ On the whole domain, at most $`2\delta`$ of the maps fail surjectivity. Indeed u
 For the bound keep the factor $`1/2`$ and lower-bound the remaining product by one minus the sum of the omitted probabilities. Fix **one** $`V`$ for which more than $`1/5`$ of all $`z`$ have $`F_z V`$ invertible, by expectation. Call these $`z`$ good. The columns of $`V`$ are independent, so extend them to a basis $`[V\ J]`$ of $`\mathbb F_2^p`$. Use the following seed coordinate, written high bits first.
 
 ```math
-(v,z)\text{ in slot }j\quad\longmapsto\quad\begin{cases}(F_z(Vv+Jj),z)&z\text{ good},\\[0pt](v,z)&\text{otherwise}.\end{cases}
+(v,z)\text{ in slot }j\quad\longmapsto\quad\begin{cases}(F_z(Vv+Jj),z)&z\text{ good},\\[0pt] (v,z)&\text{otherwise}.\end{cases}
 ```
 
 Every slot is a permutation, by fixing $`z`$ first. For any $`K`$ chunks, the corresponding vectors $`Vv+Jj`$ are distinct, also when some slot numbers are unused. Take them as $`E`$ in (9). Take $`A`$ to be the union of their routed seed coordinates, swapping the order of the two components for the test. For every good $`z`$ the test accepts all these $`x`$ **on the original maps**. Thus $`|A|/m\gt1/5-\delta\gt1/8`$. This tolerates all the replacements at the other $`z`$.
@@ -61,7 +61,7 @@ Hardwire the composed binary matrices for each $`z`$, using projection onto $`v`
 
 ## Proof of the linear family
 
-This part uses Trevisan's construction with the weak designs of Raz, Reingold and Vadhan. Compare [MIT-LCS-TM-585, Lemmas 8–9 and Proposition 15](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TM-585.pdf#page=8) and [De, Portmann, Vidick and Renner, Definitions 4.1–4.2, Lemma 5.1 and Corollary 5.3](https://arxiv.org/pdf/0912.5514#page=12). We give the short classical argument to make linearity, the arbitrary set test and all parameter losses explicit.
+This part uses Trevisan's construction with the weak designs of [Raz, Reingold and Vadhan](https://doi.org/10.1006/jcss.2002.1824). Compare [Vadhan, MIT-LCS-TM-585, Lemmas 8–9 and Proposition 15](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TM-585.pdf#page=8) and [De, Portmann, Vidick and Renner, Definitions 4.1–4.2, Lemma 5.1 and Corollary 5.3](https://arxiv.org/pdf/0912.5514v3#page=12). We give the short classical argument to make linearity, the arbitrary set test and all parameter losses explicit.
 
 **One bit.** For an index of length $`l`$ use the first half as $`\alpha`$ in the field of order $`2^{w_0}`$ and the second as a binary vector $`\beta`$ of length $`w_0`$. Treat $`x`$ as the coefficient list of a polynomial of degree below $`p`$ with binary coefficients in that field. Evaluate it at $`\alpha`$, write the result in a fixed binary basis and take the inner product with $`\beta`$ modulo two. Denote this bit by $`C(x,\alpha,\beta)`$. It is linear in $`x`$. For distinct $`x,x'`$ the sign functions $`c_x=(-1)^{C(x,\cdot)}`$ and $`c_{x'}`$ have normalized inner product at most
 
