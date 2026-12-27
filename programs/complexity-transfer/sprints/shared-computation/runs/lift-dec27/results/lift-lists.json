@@ -1,0 +1,45 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-lists",
+  "question": "For an arbitrary total relation on Boolean words lifted by full Index, take arbitrary separate binary maps whose images always differ. Assign to every coordinate and sign a fixed list of at most $t$ labels. Every permitted differing bit and sign must have at least one legal answer in its list on that pair, with no further communication. Characterize the minimum $t$ at $m=2$ and $m\\ge3$, bound port cost, and compare clause and vertex outputs on a bounded-degree expander with odd charge. Price the weakness of the list guarantee separately from single-output decoding and monotone gates. Structural only. No cryptanalysis or solver development.",
+  "family": "GAME",
+  "test": "Challenge the supervisor's candidate in .tasks/research/runs/lift-dec27/checkpoints/supervisor-lists.md from first principles, including forced positions, inconsistent parity comparisons, arbitrary constant or mixed tables, and vertex deletions with bridges. Give a self-contained proof or a failed implication, with minimal assumptions and small checks. A list does not by itself select an answer. Protect three hours unless resolved earlier or invalidated.",
+  "verifies": null,
+  "summary": "Below the global cover size, fixed lists work exactly at $m=2$ with inconsistent forced parities. Even lists of two can leave exponential selection cost.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-game",
+    "uses=lift-dec27/lift-check-host",
+    "uses=lift-dec27/lift-synth"
+  ],
+  "subjects": [
+    "communication complexity",
+    "rectangle DAGs",
+    "monotone circuits"
+  ],
+  "significance": "Two labels and three ports can leave exponential single-answer cost on one encoded pair for every representation below the global list price. Binary list savings on bounded-degree edge expanders are bounded by a constant over the critical count.",
+  "prior": "The supervisor proposed the forced-position criterion and robust graph cases from lift-game. Harary covers balance. GGKS give the directed cover reduction. Göös and Pitassi give path flips, and Itsykson et al. record 2-connected minimality. Priority of the sharp costs, general graph formula and selection gaps remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-lists/evidence.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-lists/lists.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-lists/graph.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-lists/examples.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-lists/selection.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-lists/rows.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-lists/Port.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-lists/Pair.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-lists/Threshold.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-lists/Recovery.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-lists/lean-check.sh",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-lists/ports.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-lists/graphs.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-lists/selection.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-lists/rows.py"
+  ],
+  "published": "2026-12-27T05:35:32Z",
+  "obligation": "circuit",
+  "premises": "Full Index, arbitrary separate binary maps, all signed differences and fixed lists hitting the legal labels. For $m=2$ a shortest inconsistent cycle of length $k$ needs at most $k+\\lceil k/2\\rceil$ ports, sharp in the worst case. Counts for connected odd-charge graphs use critical labels. Recovery counts all nodes of exact binary rectangle covers with free sharing.",
+  "gap": "Hitting a list does not select one label. Every encoded pair can be easy after linear disclosure on the robust cubic family. The optimal disclosure budget remains open. Only the numerical host exponent uses external degree, lifting and graph-minor results. No unrestricted circuit lower bound."
+}

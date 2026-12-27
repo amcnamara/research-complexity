@@ -1,0 +1,47 @@
+# Fixed lists, selection and the circuit obligation
+
+**Handback for GAME.** A list-bearing difference preserves a relation whose answers are hitting lists. A lower bound on binary rectangle DAGs for choosing *one* legal answer transfers only after charging the work needed to select it. This remains true even with the whole pair of encoded words and free use of the original inputs during recovery.
+
+| Claim | Evidence and scope |
+|---|---|
+| Exact list threshold | [General proof](lists.md) and [Lean equivalence](Threshold.lean). A global cover always suffices and is necessary at three or more addresses. For two addresses only inconsistent forced parities permit shorter lists. |
+| Cost of coordinates | [Cycle construction and lower bound](lists.md#sharpness-of-the-port-budget). At shortest inconsistent length $k$, the worst case needs exactly $`k+\lceil k/2\rceil`$ ports. A [cycle of Tseitin clauses](examples.md#an-unbounded-loss-in-the-absence-of-expansion) realizes this cost at list length $k+1$. |
+| Both Tseitin alphabets | [Preservation and deletion formula](graph.md) and [expanding examples](examples.md). The binary saving over the number of critical labels is bounded on every bounded-degree edge expander. The exact answer can depend on bridges created by a vertex deletion. |
+| Selecting one answer | [Gate and residual costs](selection.md). On a total relation with eight labels, lists of two admit three ports yet every encoding below the global price leaves at least $`2^r`$ sinks on one fixed encoded pair for $r+2$ word bits. This example has unbounded certificate size. The bounded-arity cubic comparison retains the vertex cost up to constant factors on the specified ports. |
+| Dependence on the row product | [Supervisor corollary and contrasting diagonal rows](rows.md). This separate control specializes to one signed label on restricted clause inputs and compares longer lists at equal individual projections. |
+
+## What is checked
+
+The supervisor supplied the proposed forced-position and parity test, a $3n$ port construction, the robust regular and bridgeless predictions, and the restricted-row singleton corollary. The local feasibility test in [ports.py](ports.py) directly computes demands on Bob, using a different enumeration. It reproduces the proposed counts. This return also derives the sharp port budget, a general graph formula, the selection gaps and a proof via one reference row for the earlier corollary. The first prediction was to test general cuts by single-position variation. The decisive converse is that a simultaneous demand for both column bits is precisely a two-row conflict. No independent CHECK verdict on this ticket or priority claim is made.
+
+* [Port.lean](Port.lean) checks arbitrary row bits, joint realization, the exact local criterion, factorization at two addresses, the identity obstruction and a two-port collision. [Pair.lean](Pair.lean) checks the construction with swapped signs for all tables, including two constant ones.
+* [Threshold.lean](Threshold.lean) uses actual lists with bounded length and an enumerated finite family of coordinates. `Possible` means that a miss forces agreement on that coordinate and that some coordinate differs on every input. The relation need not be total for the feasibility equivalences. Totality guarantees some finite global cover for the numerical minimum. `three_iff` assumes an inhabited address type with a common alternative to any two addresses. `binary_iff` takes complete finite enumerations of the positions and of the Boolean words. `Conflict` states that every candidate assignment violates some comparison. Allowing a comparison of a position with itself adds only a tautology. The proof chooses a violated equation per word and two signs for it. Compressing to a shortest cycle and then duplicating only an edge cover are hand arguments.
+* [Recovery.lean](Recovery.lean) checks the unrestricted column map and arbitrary overlapping covers in the reduction from full search to the two signed restrictions of any row bit toggled by one specific address. The counting step and the stronger bound for each sign in the explicit cubic construction are by hand.
+* Lean 4.19.0, local `Std` and the two local imports pass with `--trust=0` and warnings as errors. The printed axiom lists use only `propext`, `Classical.choice` and `Quot.sound`. The structural graph arguments, size bounds, small-instance enumerations and priority comparisons are separate from the Lean coverage.
+* [graphs.py](graphs.py), [selection.py](selection.py) and [rows.py](rows.py) are finite checks on the domains stated in their proof notes. They do not certify the asymptotics or infer a minimum from a sample.
+
+## Prior comparisons
+
+1. [Garg, Göös, Kamath and Sokolov, Theory of Computing 2020, §8, pp. 21–22](https://theoryofcomputing.org/articles/v016a013/v016a013.pdf#page=22) use rectangles carrying a fixed output to obtain a monotone search reduction. The [earlier terminal comparison](https://github.com/amcnamara/research-complexity/blob/c6c8286124d4a2d7b510ab2066f72ffdb48c31eb/programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-game/terminals.md) fixes a single clause even for an ordinary signed answer. A port here may require different correct labels on different pairs in the same rectangle.
+2. [Kapralov et al., arXiv:1704.00633v1, 3 April 2017, p. 4](https://arxiv.org/pdf/1704.00633v1#page=4) study a universal relation variant requesting several distinct differing indices. Here the index is arbitrary, both sides encode separately, and the list consists of *source labels* attached to that index and sign. The [CSLib universal relation interface](https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Communication/UniversalRelation.html) likewise concerns the differing coordinates.
+3. [Harary's signed graph balance theorem](https://doi.org/10.1307/mmj/1028989917) is the standard consistency step. [Göös and Pitassi, §4.1](https://www.cs.toronto.edu/~toni/Papers/block-sensitivity.pdf#page=18) give path flips for critical assignments. [Itsykson, Riazanov and Smirnov, SAT 2022, Lemmas 2.12–2.18](https://drops.dagstuhl.de/storage/00lipics/lipics-vol236-sat2022/LIPIcs.SAT.2022.6/LIPIcs.SAT.2022.6.pdf#page=7) cover component parity, restrictions and the 2-connected minimality fact. The [CSLib Tseitin overview](https://www.cslib.io/cslib-frontier/CslibFrontier/Logics/Propositional/Tseitin.html) records the connected parity criterion. Here preserving a chosen edge and one defect's star simultaneously controls the full set of possible bits on missed words.
+4. [SYNTH's sampling qualification](https://github.com/amcnamara/research-complexity/blob/412e90d8004438097c85b921a4df031c72dffaf4/programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-synth/comparison.md) concerns uniform mass on distinct image words. No input distribution is used. The [host review](https://github.com/amcnamara/research-complexity/blob/aae35afa28b41d85a1b1a5bfc94f0d519e9c0819/programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-host/review.md) imports [McGuire's lifting](https://github.com/shmcg/lifting/blob/1c9f5388130f439e65dc1f7cbf900ff4863ad0df/PCDAG/PCProof/RectangleLower.lean#L10-L29) and [rational degree obstruction](https://github.com/shmcg/lifting/blob/1c9f5388130f439e65dc1f7cbf900ff4863ad0df/PCDAG/PCProof/TseitinPC.lean#L74-L84), external formal release without local rebuild, and [Chuzhoy and Nimavat, arXiv:1901.09349v2, Theorem 1.1](https://arxiv.org/pdf/1901.09349v2#page=3). Only the numerical host exponent in the selection discussion uses these premises.
+
+On 27 December 2026 UTC, the local programs and historical records, public sources, library and artifact indexes were searched for signed decoders, list outputs in Karchmer–Wigderson reductions, Index relations, critical Tseitin assignments and cuts. Some vectors were stale. The local academic index reported S2AG CS v2 from 10 November 2026, CS citations from 2020, Crossref links from July and arXiv metadata through 25 December. Citation and reference checks included the Göös–Pitassi preprint and STOC identifiers, both editions of the monotone resolution comparison, the SAT 2022 paper, the universal relation preprint and the Harary DOI. Some reference lists were empty and some journal identifiers unresolved. Public title, text and related-paper searches supplemented those checks. Priority of the exact thresholds, port prices and residual examples remains open.
+
+## Replay and next decision
+
+From the repository root run
+
+```sh
+d=programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-lists
+sh "$d/lean-check.sh"
+for file in ports graphs selection rows
+do
+  python3 -B "$d/$file.py"
+done
+node graph/github_math.cjs "$d"/*.md
+node --test graph/test_markdown_math.cjs
+```
+
+The [disclosure comparison](selection.md#one-signed-coordinate-versus-the-whole-message) leaves a specific question. How many ports at the minimum clause list budget allow polynomial recovery on **every** fully revealed pair in the robust cubic expander family? The construction uses $n+1$ ports for $n$ edges. Under the reviewed host estimate at least $`\Omega(n/\log n)`$ are needed. This concerns postprocessing on the original private inputs after disclosure. No unrestricted circuit separation follows.
