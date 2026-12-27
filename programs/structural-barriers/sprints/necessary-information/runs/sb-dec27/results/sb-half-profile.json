@@ -1,0 +1,39 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-half-profile",
+  "question": "Use --obligation barrier. Keep the full decisions, observations and malformed inputs of sb-layout-count at e3d79c2e9a8a14403bd77d9e9376c38f98975aac with $m=2^a$, $w=a^2$, now $k=\\lfloor a/2\\rfloor$. Can the same named profile contain a linear-movement decision and one requiring $\\Omega(ma)$ worst-case work moves through halt for every fixed control, common preparation and arbitrary layout, while both have linear gate cost? If the counting argument fails, bound the ambiguity in the full profile at this threshold and distinguish consequences for arbitrary layouts from those for a fixed implementation. Protect to 19:46 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "BARRIERS",
+  "test": "Test the central level including simultaneous constraints on several data columns and the digits. Separate insufficiency of a profile-size argument from an actual transfer of movement cost.",
+  "verifies": null,
+  "summary": "At $k=\\lfloor a/2\\rfloor$ and $w=a^2$, every profile has $o(ma)$ bits of ambiguity, so its size alone cannot force $\\Omega(ma)$ work moves.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-layout-count",
+    "uses=sb-dec27/sb-closure",
+    "uses=sb-dec27/sb-correction",
+    "uses=sb-dec27/sb-live-copy",
+    "uses=sb-dec27/sb-zero-runs"
+  ],
+  "subjects": [
+    "Named marginal counts and conditional covariance",
+    "Prepared work-head movement and displacement"
+  ],
+  "significance": "The entropy of every profile drops below the earlier counting threshold at exactly half the address length. A displacement gap survives arbitrary layouts in a family with linear movement.",
+  "prior": "Golovnev et al. (2024), Corollary 1.4, supply a static rank bound used in the older ceiling. Ghorbani et al. (2020), Lemma 4, give the minimum trade volume. Potapov (2019), Theorem 1, gives a comparable scale for one column. Here the upper bound amortizes conditional losses over simultaneous columns. Same researcher as the preceding layout count. Priority unresolved.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-half-profile/half.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-half-profile/radius.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-half-profile/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-half-profile/Half.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-half-profile/Moments.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-half-profile/controls.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-half-profile/projections.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-half-profile/supports.py"
+  ],
+  "published": "2026-12-27T16:20:38Z",
+  "obligation": "barrier",
+  "premises": "Keep the signed input, all named observations and rejection rules at $m=2^a$, $w=a^2$, $k=\\lfloor a/2\\rfloor$. Joint base counts alone bound the bits of choice by $O(m a^{26/27}(\\log a)^2)$ in every profile. Reveal the columns in order. Multiplying a revealed column by low-degree digit characters removes dimensions available to later differences. Two central Walsh estimates and a weighted sum of projection losses control the clipped covariance trace. A matched subfamily has $k^{2^{a-k-1}}$ members, all with linear gates and movement. One needs work radius $\\Theta(\\sqrt m\\log a)$ across arbitrary layouts for fixed machine bounds. Another uses polynomial radius in $a$. Allow free common preparation, one pausable input and one local work head through halt on every finite word.",
+  "gap": "Comparing profile size with all interval strings cannot force $\\Omega(ma)$ movement even with known layout. A short index need not support fast access. The proposed optimal movement gap remains open. The displacement bound is sublinear and a lower bound on a prescribed simulation does not constrain redesign. Lean checks finite projection, trace, masked loss and moment lemmas. The band estimates, entropy, asymptotics and implementations remain hand arguments pending independent review."
+}
