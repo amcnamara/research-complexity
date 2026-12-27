@@ -1,0 +1,38 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-local-reverse",
+  "question": "For $m=2^w$ ordered words of $2w$ bits let $D$ mean distinctness. Reverse the polarity excluded in mag-local-length. Use one deterministic nonuniform map $F$ to a full $2^n=m^{1+o(1)}$ truth table. Each output has its own depth-$d$ adaptive affine parity tree on the entire list. Membership at the exact paid De Morgan threshold $n^2$ must hold precisely on $D^c$. Determine the depth exponent and obtain a quantitative tradeoff. Compare an arbitrary separating decoder with $K=|F(D^c)|$ against the actual threshold. Distinguish gate charges and encoder length. Can depth $o(m)$ occur? A partial bound with a precise remaining obstacle is a valid handback. This changes which side must compress. Structural only, no cryptanalysis or solver development. Local obligation. Protect until 09:24:44 UTC unless settled.",
+  "family": "LOCAL",
+  "test": "Supervisor control: slot $i$ for $0\\le i<m$ can range over all submasks of its binary index padded by zeros. One distinct assignment survives on a cube of dimension $mw/2$. Use a short binary linear hash to isolate that image from $K$ colliding images. Test the resulting degree cost over $\\mathbb F_2$ (parity-tree comparison in arXiv:1810.08668, p.2). For the converse, restrict a minimal-support hard table to subsets of its support controlled by grouped collision flags. Charge all flags including many simultaneous collisions. Check the radius in the previous zero-table comparison. Avoid repricing decision itself as a lower bound.",
+  "verifies": null,
+  "summary": "Mapping exactly the colliding lists to YES at the $n^2$ MCSP threshold with $m^{1+o(1)}$ output bits requires depth exponent $1$. Nonuniform parity depth $O(m/\\sqrt{\\log w})=o(m)$ suffices.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-local-length",
+    "uses=mag-dec27/mag-fiber"
+  ],
+  "subjects": [
+    "adaptive parity decision trees",
+    "element distinctness",
+    "MCSP projections"
+  ],
+  "significance": "Reversing which lists must compress changes the near-linear depth exponent from $1/2$ to $1$. The exact slice admits an OR projection of optimal order $\\Theta(n^2\\log n)$, enough for sublinear depth even at $n=w$.",
+  "prior": "The supervisor suggested the submask cube, linear isolation and minimal-support deletion. FIBER supplies the reachable-gate count. Compare Chistopolskaya and Podolskii p. 2, Moran and Rashtchian Lemma 3.1 and Golovnev et al. Theorem 2.2. The block proof covers all smaller weights. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-reverse/result.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-reverse/degree.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-reverse/support.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-reverse/gates.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-reverse/checks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-reverse/Odd.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-reverse/Ball.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-reverse/Support.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-reverse/checks.py"
+  ],
+  "published": "2026-12-27T07:04:33Z",
+  "obligation": "local",
+  "premises": "All lists of $m=2^w$ ordered $2w$-bit words, distinct set $D$. One deterministic map $F$, separate adaptive affine parity trees of depth $d$. Any exact decoder with $K=|F(D^c)|$ requires $d\\lfloor\\log_2(K+1)\\rfloor\\ge mw/2$. Shattering and interpolation strengthen this to $\\log_2 K\\ge(0.76026-o(1))mw/d$ when $mw/d$ diverges. For $n=w+o(w)$, paid De Morgan size at most $n^2$ exactly on collisions forces $d\\ge(0.38013-o(1))m/(w\\log_2 w)$. A single nonuniform minimal rejecting support in a short address block gives $\\Theta(w^2\\log w)$ varying positions in the full table. Computing it with shared group sorts and merges takes $O(mw^3\\sqrt{\\log w})$ binary and unary gates including constants.",
+  "gap": "A logarithmic gap in depth remains. Try a faster family of flags constant on distinct lists. The hard table is advice. The encoder charges give no decision lower bound. Lean checks odd fibers, interpolation and simultaneous deletions under explicit premises. Geometry, degree, shattering, circuit counts and asymptotics await independent review."
+}
