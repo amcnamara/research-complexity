@@ -18,8 +18,8 @@
   "cutoff": "2026-12-28T03:56:07Z",
   "review": "2026-12-28T05:56:07Z",
   "status": "accepting",
-  "as_of": "2026-12-27T18:55:02Z",
-  "catalog_revision": 22,
+  "as_of": "2026-12-27T18:58:24Z",
+  "catalog_revision": 24,
   "tickets": [
     {
       "id": "l2-clock",
@@ -202,9 +202,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T18:38:53Z",
-      "expires_at": "2026-12-27T19:53:36Z",
+      "expires_at": "2026-12-27T19:55:14Z",
       "description": "What can be recovered if accurate estimates of prefix counts occur at only a positive fraction of dyadic horizons?",
-      "checkpoint_at": "2026-12-27T18:53:36Z"
+      "checkpoint_at": "2026-12-27T18:55:14Z"
     },
     {
       "id": "l2-local-four",
@@ -215,9 +215,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T18:39:50Z",
-      "expires_at": "2026-12-27T19:50:54Z",
+      "expires_at": "2026-12-27T19:56:38Z",
       "description": "Which six-cycle identifications can ordinary two-variable sentences of rank four detect with one moving mark?",
-      "checkpoint_at": "2026-12-27T18:50:54Z"
+      "checkpoint_at": "2026-12-27T18:56:38Z"
     },
     {
       "id": "l2-decide-scale",
@@ -254,9 +254,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T18:46:04Z",
-      "expires_at": "2026-12-27T19:52:41Z",
+      "expires_at": "2026-12-27T19:57:43Z",
       "description": "Can fixed linear tests of local consistency avoid false positives on the actual clock queries?",
-      "checkpoint_at": "2026-12-27T18:52:41Z"
+      "checkpoint_at": "2026-12-27T18:57:43Z"
     },
     {
       "id": "l2-check-balls",
@@ -293,6 +293,30 @@
       "claimed_at": null,
       "expires_at": null,
       "description": "Does a power saving in mean prefix-count error characterize exact unary decision for the specified spectrum, and does failure force a common complexity core?"
+    },
+    {
+      "id": "l2-check-count",
+      "question": "Consider all labelled simple undirected graphs on $\\{1,\\ldots,n\\}$ of maximum degree at most three. Unmarked type at depth zero is constant. At depth $i+1$ take the multiset of depth-$i$ types of the neighbours in the whole graph. For fixed $s\\ge2$ define a profile at each root by keeping all vertices of distance at most two, exactly the edges with an endpoint of distance at most one, and the depth-$s$ unmarked type at each retained vertex, up to rooted isomorphism. Let $h$ be the vector of exact profile counts in one graph. For a sentence on adjacency, equality and one unary predicate with two reusable variable names, the score is the number of vertices for which the sentence holds when that predicate names just that vertex, with the same underlying graph. Allow ordinary counting quantifiers with binary thresholds, each counting as one quantifier level.\nAssess these claims separately. Given $1^n$, the number of labelled graphs for each $h$ is computable in deterministic polynomial bit time for fixed $s$. With $s=2$ the histogram determines all scores for any list of sentences of quantifier rank at most three. The nonzero rows of the joint distribution of these scores with their exact labelled graph counts are computable in polynomial bit time in the combined size of the list and $1^n$. For any one such fixed sentence the number $a_m$ of graphs on $2m$ vertices with score $m$, taking $a_0=0$, satisfies a nontrivial homogeneous linear recurrence with polynomial coefficients for all sufficiently large $m$. If the set of positive balanced sizes is infinite, its successive gaps are bounded. Independently, the set of realizable $h$ over all sizes for fixed $s$ is effectively semilinear, a graph realizing a feasible vector can be constructed in polynomial time in its unary size, and the set of positive sizes admitting exact half for each fixed such sentence is effectively ultimately periodic. No graph or advice is supplied to the counting procedure. Freeze an independent adverse test and prior exposure before disclosure. Obtain the designated revision after freeze. State the precise scope and verification limits of each verdict.",
+      "family": "CHECK",
+      "test": "Freeze independent test and prior exposure. Pin only the revision designated after freeze. Report the decisions separately.",
+      "verifies": "l2-count",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Do exact rank-three singleton counts admit polynomial enumeration, a recurrence for balanced graph counts and ultimately periodic balanced sizes?"
+    },
+    {
+      "id": "l2-check-suffix",
+      "question": "For a binary string $w$ put $s(w)=1^{|w|}0w$ and write $\\beta$ for canonical positive binary notation. Valid words have form $Y=s(e)1^a0s(\\beta(|w|+1))w$ with $a\\ge0$. Here $e$ explicitly lists a one-sided multitape nondeterministic machine, its states, alphabet, tapes and joint transitions, with tape count and instruction lengths at most $|e|+1$. Start all heads at zero, input $w$ on the first tape and blanks elsewhere. A joint transition reads and writes the scanned cells and moves each head by at most one, with left exits illegal. The bit $U(Y)$ tests acceptance by any branch within $2^a$ transitions including zero. Ill-formed codes, extra bits, noncanonical lengths and invalid tables reject.\nAssume a fixed sentence on simple subcubic graphs with size bit $B(n)$ for existence on one graph of positive order $n$ of exactly half the singleton choices satisfying that ordinary two-name sentence. For fixed positive integers $c,d$, $S(j)=2c(2j+4+(j+2)^d)^2$ and $B(S(j))=U(y)$ when $j\\ge1$ and $\\beta(j)=1y$. All other sizes reject. Write $p=2d$ and $C(N)=\\sum_{1\\le n\\le N}B(n)$. Assess the equivalence of the following three assertions for this one fixed order and sentence. First, one deterministic machine decides $B$ in polynomial unary time. Second, one deterministic estimator on $1^X$ outputs all binary integer estimates $H_X(N)$ for $0\\le N<X$ with mean absolute error against $C$ of $O(X^{1/p-\\epsilon})$ for some fixed $\\epsilon>0$ on every sufficiently large dyadic $X$. Third, some such estimator for fixed $\\epsilon,\\delta>0$ has fewer than $X^{1-\\delta}$ entries erring by at least $X^{1/p-\\epsilon}$ at every sufficiently large dyadic $X$. All estimators use polynomial time in $X$ including output, may share computation without restriction and may change all entries with the horizon. No graph, advice or exponent is supplied. The sentence, test and constants $c,d$ are independent of accuracy and input. Assess also whether the reverse implications can use horizons of bit length linear in the source word length plus one, with constants depending on accuracy. Freeze a separate independent adverse test and declare any prior exposure before disclosure. Obtain the exact revision after freeze. Report the scope and verification limits for each direction.",
+      "family": "CHECK",
+      "test": "Freeze a separate test and record prior exposure. Pin only the revision designated after freeze. Report the scope and costs for each direction.",
+      "verifies": "l2-decide",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "For a universal word ending in its data field, is a power saving in mean prefix error equivalent to exact polynomial unary decision?"
     }
   ]
 }
