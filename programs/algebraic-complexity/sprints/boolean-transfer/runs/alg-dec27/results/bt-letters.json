@@ -1,0 +1,41 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-letters",
+  "question": "Test the exact forward shift price left by bt-gram (1), bt-linear and the supervisor weighted comparison. For $N$ input bits, $L$ binary-linear letters $P_i$ of sizes $q_i=2^{d_i}$, total alphabet $D=\\sum_i q_i$, and $K=L^{-1}\\sum_i[P_i x\\ne P_i y]$, is the nonnegative rank of ordinary Hamming distance $H_N-K$ on all ordered pairs at most $(N+D)\\log^{O(1)}(2N+2D)$? This preserves the full shift when correcting these lists. At half the coefficient a weighted endpoint already suffices by giving each character mass $1/(Lq_i)$. Independent letter prefixes cost $O(ND)$ at one. Test one large letter by the supervisor control below, then the first genuinely joint case of many arbitrary four-symbol letters. Give a uniform bound, a separation, or a precise obstruction for simultaneous lift methods. Track gate cost separately and check existing affine and metric comparisons for overlap. Protected to 09:10 UTC unless resolved. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Preserve the existing run and clock.",
+  "family": "SHIFT",
+  "test": "Supervisor control verified through alphabet size 32. For one letter merge equal nonzero columns by prefix parity and ignore zero columns. Partition distinct nonzero columns $c$ into at most four classes of size at most $q/4$ for $q\\ge4$. Within each class greedily choose disjoint pairs $(a_c,a_c+c)$. For each character $u$ take four score lifts of its binary support with signs $(-1)^{u\\cdot a_c}$ times a Walsh sign of the class on four rows. Orthogonality follows from disjoint pairs within a class and the four signs between classes. Fold, charging the exact diagonal. Test the common cost when equal columns for one letter split for the others.",
+  "verifies": null,
+  "summary": "For arbitrary binary-linear letters of total alphabet size $D$, the full comparison $H_N-K$ has nonnegative rank $O((N+D)\\log(2N))$ on all ordered pairs.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-gram",
+    "uses=alg-dec27/bt-linear",
+    "uses=alg-dec27/bt-threshold"
+  ],
+  "subjects": [
+    "nonnegative rank",
+    "Boolean circuits",
+    "Hamming distance"
+  ],
+  "significance": "Sharing half-sized score increments among four characters and merging eight states preserves the unit coefficient on arbitrary letter lists. A typical square list of four-symbol letters still requires $\\Omega(N^2/\\log N)$ two-input gates even for the scalar count.",
+  "prior": "The supervisor gave the one-letter pairing, the signed completion and the weighted binary comparison, which by characters yields the half coefficient. Hrubeš Lemma 6 supplies the folding precedent. The prior independent review covers only the uniform binary endpoint. Priority remains open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-letters/result.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-letters/unit.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-letters/joint.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-letters/Letters.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-letters/Round.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-letters/control.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-letters/control.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-letters/products.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-letters/costs.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-letters/application.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-letters/Costs.lean"
+  ],
+  "published": "2026-12-27T08:46:16Z",
+  "obligation": "shift",
+  "premises": "All ordered pairs of $N$-bit words, ordinary Hamming distance and prescribed binary-linear letters of total alphabet size $D$. The nonnegative weights sum to one. One list of two-bit projections, signs and rounded integer rows works simultaneously on every pair. Equal weights allow rational factor entries of $O(\\log(2D))$ bits. On any full Boolean cut a correction for $K-\\delta J$ preserves $\\delta$ exactly.",
+  "gap": "The existence of the sign lists and the total cost are hand proofs pending independent review. Producing a correction or a lower bound against arbitrary redesign is separate. Typical two-input Boolean evaluation cost does not prove a shifted lower bound for an explicit predicate."
+}
