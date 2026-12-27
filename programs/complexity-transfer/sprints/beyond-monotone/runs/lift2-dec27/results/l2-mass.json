@@ -1,0 +1,45 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-mass",
+  "question": "Circuit. In the closed two-address model on every bounded-degree expander of fixed positive expansion with any odd charge, let $N=C_1(G)+1$. Consider canonical columns with connected slope support, arbitrary law on the support and uniform odd demands conditional on it. Is there for every such law a deterministic monotone test with at most $N^a$ binary gates accepting all raw rows and rejecting at least $N^{-b}$ of this law, for constants depending only on expansion and degree? Focus on dense overlapping supports in the distributional criterion from 72dc226a251f243d061c39d56b994baff7cd64f8. Seek a uniform mass guarantee, further necessary structure of a hard law, or a quantitative limit on an explicit family of tests. Keep the law outside circuit execution and the original physical cost convention. Separate this from fixed regional recombination. Structural only. Protected through 19:48 UTC or decisive handback.",
+  "family": "GLOBAL",
+  "test": "Record the predicted obstruction first. Test a mixture with many distinct connected supports, none heavy, retaining uniform odd demands. A separate cheap test for each support needs an explicit account of how much of the law one test rejects.",
+  "verifies": null,
+  "summary": "On one dense connected support law, every monotone test accepting all rows rejects mass at most $e^{-\\Omega(v)}(P+sK^2)$ for $s$ gates and maximum row Fourier sparsity $K$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-same-host",
+    "uses=lift2-dec27/l2-global",
+    "uses=lift2-dec27/l2-escape"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "Fourier sparsity",
+    "connected slope supports"
+  ],
+  "significance": "Even column-dependent binary implications need exponentially many available frequencies for substantial mass on this law. On a different law with full variation rank and exponentially many supports, one cubic-size test rejects all demands. The hand proofs have finite replays and partial Lean coverage.",
+  "prior": "Grigoriev, Section 3, Corollary 1, and the earlier SW-TSEITIN argument control degree or local width. Here a fixed operand frequency difference must realize a balanced cut in a sampled support. The signed rule is classical. Priority for the distributional application is unresolved.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-mass/evidence.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-mass/spectrum.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-mass/reasons.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-mass/stars.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-mass/ports.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-mass/routing.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-mass/groups.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-mass/lists.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-mass/Count.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-mass/Rank.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-mass/Signed.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-mass/stars.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-mass/routing.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-mass/spectrum.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-mass/lists.py"
+  ],
+  "published": "2026-12-27T16:53:46Z",
+  "obligation": "circuit",
+  "premises": "Any odd charge on sufficiently large two-vertex-connected expanders of bounded degree $\\Delta$ and fixed positive expansion. A single law thins separated stars and uses uniform odd demands. Count $s$ physical binary AND and OR gates once with free wires, constants, depth and reuse. The test accepts every raw row. Write $v$ for order, $P$ for ports and $K$ for maximum Walsh support size on raw rows with zero adjoined. The law is external to execution.",
+  "gap": "Even an AND of address predicates can have exponentially many nonzero coefficients at linear cost. No simulation by explanations with a polynomial set of frequencies is known. The inverse-polynomial mass guarantee for every connected support law at cost polynomial in $N=C_1(G)+1$ and the unrestricted same-host comparison remain open."
+}
