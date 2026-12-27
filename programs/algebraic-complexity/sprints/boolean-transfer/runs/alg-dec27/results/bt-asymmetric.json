@@ -1,0 +1,35 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-asymmetric",
+  "question": "After the many-order obstruction, retire the list construction. Test a different obstruction to transferring the oriented hard matching face. Rows are all perfect matchings $x$ of $K_n$ for even $n$, columns all simple graphs $y$ with at least one odd-order component. At unit shift use $|x\\setminus y|+\\lambda |y\\setminus x|-1$ for $0\\le\\lambda\\le1$. Can nonnegative rank be polynomial at any explicit $\\lambda=o(1)$, preferably inverse polylogarithmic, or does every vanishing price leave superpolynomial cost? Count exact nonnegative terms on the full rectangle. Compare the extreme two-clique columns with a mobile small odd component and arbitrary common matching outside. For a cover with $n/2+b$ edges the reverse price pays for large $b$ and only $O(b)$ vertices are off isolated pairs. Can one share their tests across placements? A rigorous interval or obstruction to a proposed universal transfer, including the later optimization over shifts, changes the decision. Check Braun and Pokutta v6 and subsequent small-set matching comparisons. Keep separate from the ordinary all-shifts optimum, which is already cheap on these rows. Bounded probe through 08:24:47 UTC unless resolved earlier. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Preserve the existing run and clock.",
+  "family": "FACE",
+  "test": "Compare an odd triangle pair, a padded balanced odd cut and a sparse reject. Check whether the additive reverse payment erases the hard part and whether the sparse certificate depends on seeing the row.",
+  "verifies": null,
+  "summary": "At unit shift the matching rectangle has polynomial nonnegative rank exactly for reverse prices $\\lambda=\\Omega(1/\\log n)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-face"
+  ],
+  "subjects": [
+    "geometry",
+    "nonnegative rank"
+  ],
+  "significance": "The full matching rectangle and its padded two-clique subfamily have different unit-shift thresholds. Sparse columns keep the hard scale. Optimizing the shift removes it for every positive reverse price.",
+  "prior": "Braun and Pokutta v6, Sinha Theorem 3.3, Claude December 2026 Theorem 5.3(a) and Proposition 6.2, and Alon, Goldreich, Håstad and Peralta Construction 3. The sparse preprint supplies the external lower input.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-asymmetric/result.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-asymmetric/cuts.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-asymmetric/sparse.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-asymmetric/cliques.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-asymmetric/sources.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-asymmetric/factors.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-asymmetric/embed.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-asymmetric/Counts.lean"
+  ],
+  "published": "2026-12-27T07:40:10Z",
+  "obligation": "face",
+  "premises": "All perfect matchings on even $n$ vertices against every graph with an odd component. Exact nonnegative real factors, $N=\\binom n2$ bits, reverse price $\\lambda$ and shift $t$. Shared cut-count features give $N+N(n/2+1)s$ terms with $s$ cuts. The matching lower scale uses the external degree-three shifted PSD theorem.",
+  "gap": "At every positive reverse price the minimum over shifts is at most $N$. At zero price the minimum at exponentially small shifts remains open. No full ordinary Boolean lower bound. Independent review and priority open."
+}
