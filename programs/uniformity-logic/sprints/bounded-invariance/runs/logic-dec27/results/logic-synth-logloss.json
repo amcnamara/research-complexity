@@ -1,0 +1,43 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-synth-logloss",
+  "question": "For the receiver logic-symmetry-probability under symmetry and endpoint, test the missing regime of logic-synth-slack at b4173980cd93c3cbe330ade64c3b9e4a1fb37823. Keep the two-name first-order graph sentence, one first-point singleton, maximum degree three and inclusive unary horizon. Require $\\max(1,\\lceil n/2\\rceil-\\lfloor n/\\lceil\\log_2(n+1)\\rceil\\rfloor)$ distinct starts per sign at a positive size $n$ on one graph. Can this capture full bounded order inspection with both directions or admit a uniform inspector? Keep setup and writing polynomial per fixed description with no effective degree. If unresolved, seek a concrete obstruction on every fixed product dimension, stating what it implies for the receiver's attempts to tolerate sparse errors. Avoid duplicating its fixed probability comparison. Protect through 15:43 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "SYNTH",
+  "test": "Try approximate periodic configurations assembled from a large finite patch for a never-accepting machine. Compare the density of failed seams with the allowed loss for fixed dimension, and test whether any repair would require dimension or the size exponent to grow with the unary horizon.",
+  "verifies": null,
+  "summary": "At maximum degree three, requiring $\\max(1,\\lceil n/2\\rceil-\\lfloor n/\\lceil\\log_2(n+1)\\rceil\\rfloor)$ starts of each sign for a two-variable sentence captures full bounded order inspection with a rounded forward query and positive-answer search.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-synth-slack",
+    "uses=logic-dec27/logic-symmetry-probability",
+    "uses=logic-dec27/logic-synth-minority",
+    "uses=logic-dec27/logic-check-slack"
+  ],
+  "subjects": [
+    "finite-model-theory",
+    "bounded-degree",
+    "order-invariance"
+  ],
+  "significance": "A logarithmic transition bound on damaged graphs and a binary forest account for the shortfall on correct instances. Removing two vertices at one computation root changes the integer threshold. Sparse seams alone cannot pay for false computations under the new rules.",
+  "prior": "Reingold, Vadhan and Wigderson Sections 3 and 4 give the zig-zag product. Adler, Köhler and Peng Theorem 3.1 uses exact local models. The probability receiver supplied clean-root and port tests. The reviewed square-root product fails here by periodic patches. Chen and Flum Theorem 7 supplies the endpoint.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-logloss/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-logloss/entropy.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-logloss/local.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-logloss/graph.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-logloss/patches.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-logloss/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-logloss/Score.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-logloss/Cuts.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-logloss/Ledger.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-logloss/counts.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-logloss/walks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-logloss/hubs.py"
+  ],
+  "published": "2026-12-27T14:45:22Z",
+  "obligation": "symmetry",
+  "premises": "One labelled simple undirected graph, equality, adjacency and the first-point singleton. One deterministic algorithm polynomial per fixed description on inclusive unary horizons. Both compilers are fixed before the bound. Forward costs include the mask search, graph compiler, unary writing and a conditional scan bounded by the first disagreement when one exists. Reverse preserves each size. No effective degree assumed.",
+  "gap": "The new transition, forest and vote arguments need independent review, particularly the exceptional rows and arbitrarily small label classes. Lean covers scalar bounds, finite cuts and arithmetic. Geometry, operator interpretation and the reductions remain hand proofs. A direct comparison without filtering, existence of an inspector and priority remain open."
+}
