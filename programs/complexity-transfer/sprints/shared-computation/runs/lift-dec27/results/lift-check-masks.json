@@ -1,0 +1,59 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-check-masks",
+  "question": "Let $n\\ge2$ and $1\\le t<n$ be integers. Alice has $x\\in\\{0,1\\}^n$. Bob has a set $C\\subseteq[n]$ of size $t$ and $b\\in\\{0,1\\}^n$. All three choices are independent and uniform. Decode $z_i=b_i$ on $C$ and $z_i=b_i\\oplus x_i$ elsewhere. For every nonempty rectangle $R=A\\times B$ with $B$ a set of such pairs $(C,b)$, let $k$ be the minimum number of coordinates fixed in a subcube contained in its decoded image. Is $\\Pr[R]\\le(n+1)(1-(t/n)^2)^{k-t}$ always true? Also consider unrestricted two-address Index on all Alice words and all Bob tables of two bits per coordinate, with $z_i$ the entry selected by $x_i$. Let a total search relation on decoded words have no answer valid throughout any subcube fixing fewer than $h$ coordinates, $1\\le h\\le n$. Must any cover of the whole unrestricted product by $L$ rectangles, each with one fixed answer valid at every pair in it, satisfy $\\ln L\\ge4h^3/(27n^2)$? Arbitrary overlap and reuse are permitted. Count distinct terminal rectangles, with zero error.",
+  "family": "CHECK",
+  "test": "Review precisely these two statements. Freeze exposure and an independent adverse test before disclosure. Preserve three hours unless settled or invalidated earlier. Distinguish hand arguments from formal checks. Structural only. No cryptanalysis or solver development.",
+  "verifies": "lift-masks",
+  "summary": "For two addresses, $\\Pr[R]\\le(n+1)(1-(t/n)^2)^{k-t}$ on the uniform layer. Minimum valid face codimension $h$ forces $\\ln L\\ge4h^3/(27n^2)$ on the full product.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Subcube dispersers",
+    "Index gadget",
+    "Rectangle covers"
+  ],
+  "significance": "The fixed-mask subcube bound alone implies the unrestricted terminal count by taking $3r$ copies and one global layer. This removes the polynomial penalty and avoids rounding the optimizing mask size.",
+  "prior": "Substantial exposure from prior Index, range, certificate and shared protocol reviews was frozen before disclosure. Lovett et al. ITCS 2022 Conjecture 11 and Beame and Koroth ITCS 2023 Theorem 1.2 use entropy deficiency on the full table space. The layer law changes the measure. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-masks/review.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-masks/Bounds.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-masks/LogCost.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-masks/rebuild.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-masks/audit.py"
+  ],
+  "published": "2026-12-27T08:27:18Z",
+  "obligation": "gadget",
+  "premises": "For $1\\le t\\lt n$, the row and orientation are independent uniform bit strings, independent of a uniformly chosen set of $t$ constant positions. The layer uses the minimum pins $k$ of a face in the actual decoded image. For the second statement cover all two-address inputs by rectangles with one answer valid throughout each. Every face valid for a single answer fixes at least $h$ bits, $1\\le h\\le n$. Count distinct rectangles once, allowing overlap, repeated answers and reuse.",
+  "gap": "No external premise for either inequality. Lean checks the finite weights and the real logarithm bound for integer $h$ with the pinned definitions. Identification of the uniform probability and minimum, rounding a real threshold up, and the independent product argument are by hand. No assessment of other parent claims.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T08:07:59Z",
+      "test": "Try dense parity classes, Hamming balls and correlated Bob fibers that omit different faces for each mask. Compute exact maximum free dimension from all faces on small inputs, including a variable choice of outside constants. Challenge any compression that moves decoded words while preserving mass. Test fixed cardinality against independent masks and track each change-of-measure factor. For the cover claim attack the loss of n+1, rounding near two thirds of h, tensor powers of a terminal and whether a common larger face can appear after taking products. Check h=1, h=n and n=2 separately and allow arbitrary overlap.",
+      "exposure": "Prior CHECK work here covered TRACE, SIGNED, two-address hosts, Boolean range, the regular family, the certificate-free estimate, the bare pyramid and literal maps. I have seen closely related full Index rectangle, degree, address, table and subcube arguments, shared protocol models, sprint context, related assignments and commit text. The exposure is substantial. I have not independently audited this pair of masked and unrestricted bounds."
+    },
+    "pin": {
+      "at": "2026-12-27T08:08:25Z",
+      "revision": "55fb30d1931791936b93a5bb50ffe35de5e3cae6",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/Costs.lean": "eb3bd6f1e29908b731f13a823c0061ee6f23b2aadb66fcfe78decafecba8ac0c",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/Cover.lean": "812088be46ca0dad2feef979f3a71b5171b11009643614de0656ec8db95ae2f8",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/Cubes.lean": "ef781d71852a83ce24636ee7ae3fbdcd87cb6be5e71efa3a07405528b63a6ff6",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/Layer.lean": "cddec13077a0cf51b02cc97976ff87c150f3826ba7ca8078dbe478751392eb77",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/Mass.lean": "42bda47410c73ca172426dc8b3118ce23be6308a06d0dff61e0ce4ad92b26d94",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/Mode.lean": "337eda636f721f1e537f7aeb48f3168aff215ae6e160219ad86b8847a4bb4740",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/Sharp.lean": "977306af481b5a356ae990d0db7fb7b40ae3c38cd0966e07f3580c65cc2f69a8",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/Weighted.lean": "0d885bb32c45b22bdff935e5e3180685dc205ec6ea73829cfa66f493bd3ec6d9",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/checks.md": "b8f45f07e44f45a2bb482b17494a7e0bcc9cc441ab506f2c21b245b74238b763",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/controls.py": "4f1086944e8b79df68466787dd723721cd9f70ca8845992709807aa6bee5827e",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/prefix.py": "a0b24590395e217ec3a0a3c7151e5fe60fb4ed7ef55ae5a3cd65622d4660a04f",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/proof.md": "c179c80d51dac010acb7e9aa392fa74ecf284e8c84e8a88a3fff30206b735c20",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/rate.md": "190fc9fb1e2440dfeec7195770b39c47babf636e1b264c1175c165c093aa1977",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-masks/replay.py": "37746a1c429df04dd41b822cc7eddd4d297fffc851f0505ce90ea87272fe713f",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/results/lift-masks.json": "82016388c352c50f373e7cae5dcd88969bed13fa509913daae8af103598c1838"
+      }
+    }
+  }
+}
