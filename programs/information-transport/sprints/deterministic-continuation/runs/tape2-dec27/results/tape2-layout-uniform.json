@@ -1,0 +1,43 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-layout-uniform",
+  "question": "For the actual marginal in tape2-source-pairs/trade.md at 527111a8c with $N=2^n$, $B=N/2$, $F=0^B$, $S=\\lfloor N^\\mu\\rfloor$ for fixed rational $0\\lt\\mu\\lt1/8$, $D=S\\lceil\\log_2 S\\rceil$, decide if one uniform blank-start deterministic full-domain decider can spend $O(N)$ steps through the advance off $F$ and $O(B\\sqrt D)$ further steps through halt on all planted YES inputs except at most $2^{-\\Omega(D)}$ seed mass, without a supplied length, reset, feedback or advice. Pay for initialization, pauses and every failed length trial. Describe the actual work on the paired NO up to fallback without claiming fast exact rejection on the strength of a disagreement. If successful, determine whether reordering the layout or chunking can actually save the remaining $\\sqrt{\\log S}$ factor on the YES marginal, or give a quantitative barrier. If impossible, identify precisely which resource obstructs it. Protect to 20:25 UTC unless settled or blocked by a decisive dependency. Structural only, no solver development.",
+  "family": "LAYOUT",
+  "test": "The earlier fixed-ending control at 75a39f9cf used exponential preparation and bought fast marker answers on particular NOs. Here no forbidden pattern, prepared schedule, or promise of input length is free. Test learning the size from the first nonzero batch after streaming the zero prefix, retaining all data on failure and preserving a one-head realization. Compare your fold.md and batch.md to the projection convention in the actual law. SOURCE owns the lower tradeoff on pairs. The upper price on one genuine verdict is the decision here.",
+  "verifies": null,
+  "summary": "One uniform exact decider spends $O(N)$ steps through the zero half and $O(B\\sqrt D)$ more to halt on every planted YES. This order is sharp on typical seeds. Paired NOs reach fallback with all changes recovered.",
+  "outcome": "candidate",
+  "links": [
+    "uses=tape2-dec27/tape2-source-pairs",
+    "extends=tape2-dec27/tape2-layout",
+    "uses=tape2-dec27/tape2-motion",
+    "uses=tape2-dec27/tape2-check-joint",
+    "extends=tape2-dec27/tape2-prefix-density"
+  ],
+  "subjects": [
+    "one-tape MCSP",
+    "deterministic continuation",
+    "planted field marginal"
+  ],
+  "significance": "All setup is paid and every planted YES meets the marginal lower order. Greedy conflict matching even retains all actual changes on the paired NO. Every such negative changes more than $D/10$ bits, yet no profile of counts suffices for rejection.",
+  "prior": "The reviewed large-field charge already lower bounds YES moves. The prepared fixed endings and the earlier affine fold supply different controls. Thistlethwaite research note sections 2–3 compares guessed verification and planted recognition. Chashkin section 5.4 gives the Lupanov weight bound. Independent review and priority remain open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-uniform/result.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-uniform/machine.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-uniform/recovery.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-uniform/Cover.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-uniform/replay.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-uniform/clusters.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-uniform/clusters.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-uniform/masks.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-uniform/Packing.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-uniform/packing.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-uniform/formal.py"
+  ],
+  "published": "2026-12-27T17:41:13Z",
+  "obligation": "reuse",
+  "premises": "Fixed rational $0\\lt\\mu\\lt1/8$, $S=\\lfloor N^\\mu\\rfloor$, $D=S\\lceil\\log_2 S\\rceil$, $F=0^B$, $B=N/2$. One blank local work tape, pausable forward input, no length or signals, exact on every word. All trials and holds count. The same configuration serves each pair. Through marker arrival the actual paired NO also costs $O(B\\sqrt D)$ after the cut with $O(D)$ cells and the mask recoverable.",
+  "gap": "Exact fallback on the paired NO is unrestricted. Every per-chunk discrepancy profile has a positive realization. Sound fast rejection must use further information about the arrangement. The concentration refinement concerns the planted YES alone. The machine and asymptotic estimates are hand arguments."
+}
