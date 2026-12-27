@@ -1,0 +1,41 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-merge-erasure",
+  "question": "At exact paid De Morgan $s=n^2$ use the packed blocks $B=2^m=\\Theta(n^4\\log n)$ of mag-merge-feedback. For each block an exterior-only adaptive decision tree may read at most $q=\\lfloor n\\log_2 n/(512\\log_2\\log_2 n)\\rfloor$ raw outside bits and return one bit. A fixed vector of $d=o(N)$ physical signals contains each covered message $M_p(x,z_p(y))$, sufficient at every fixed exterior, with $o(N)$ uncovered rows. Does the shared $(3-o(1))N$ price or the required capped-face image lower bound persist? Resolve or obstruct the actual adaptive transfer. Separate failure of a proof from a small circuit. Structural only. End review 11:24:44 UTC or completed decision.",
+  "family": "MERGE",
+  "test": "My hour-four argument under preparation for fixed reads uses your exact saturation. Project the exterior set and its shadow at the target block off disjoint triples of prefix bits. For most triples the equality loss is below $(\\log_2 n)/8$ by compression. Discard triples joining two high incidence positions, keep many with disjoint low incidence positions, and use independent fair labels, realized by cheap random polynomial backgrounds per block with arbitrary edits on a capped face. One compatible triple suffices, with exponentially small failure. Test an adaptive search for opposite neighbors using a guessed local pattern, then ask whether the actual erasure conflicts force a false decision or only rule out this certificate. Alternate proof or quantitative failure both useful. Credit supervisor and your prior threshold argument. Retain the exact oracle comparison.",
+  "verifies": null,
+  "summary": "At $s=n^2$, one bit from $q$ adaptive exterior probes permits a fixing on every capped face with image loss at most $qL/(q+1)+o(L)$. With uniform deferral probability at most $\\delta=o(1)$ the sharp worst loss is $L\\max\\{1,t\\delta\\}+o(L)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-merge-feedback",
+    "uses=mag-dec27/mag-merge",
+    "uses=mag-dec27/mag-synth",
+    "uses=mag-dec27/mag-charge-semantic",
+    "uses=mag-dec27/mag-check-cap",
+    "extends=mag-dec27/mag-charge-weight",
+    "uses=mag-dec27/mag-oracle-balanced"
+  ],
+  "subjects": [
+    "Adaptive exterior probes for exact MCSP",
+    "Conditional circuit size and fixed physical messages"
+  ],
+  "significance": "A search for opposite neighbors defeats coordinate erasure. Disjoint swaps preserve the adaptive branch and a random order replays it. This retains every prescribed free position even with a rare unrestricted zero path. The shared ordinary price remains $(3-o(1))N$ for mean deferral $o(1/n)$.",
+  "prior": "The supervisor hours one and four, MERGE guarded substitutions, CHARGE capped cut and its CHECK review, CHARGE exterior feasibility and ORACLE projection costs supply the internal comparisons. Tamo and Barg Lemma 2.1 uses fixed recovery sets. Rashtchian and Raynaud Theorem 8 counts all nearby pairs. Zhang v1 Theorems 1.1 and 4.6 are external preprint results. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-erasure/result.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-erasure/image.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-erasure/swaps.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-erasure/limits.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-erasure/Star.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-erasure/Trace.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-erasure/stars.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-erasure/faces.py"
+  ],
+  "published": "2026-12-27T08:17:23Z",
+  "obligation": "merge",
+  "premises": "Exact paid De Morgan $s=n^2$ and $L=N/B$ packed blocks of $B=\\Theta(n^4\\log n)$ positions. A fixed $d=o(N)$ signal vector contains each message sufficient at fixed exterior via one bit with $q=\\lfloor n\\log n/(512\\log\\log n)\\rfloor$ adaptive raw probes. Append $u=o(N)$ uncovered inputs. Cap $t=\\lfloor n^2/32\\rfloor$ per block. Each selector may defer with probability $\\delta$ under its uniform exterior. Charge ordinary ancestors once.",
+  "gap": "No proof that arbitrary exact deciders expose this fixed vector. The sharp tail obstruction concerns the image estimate only. Concentration, graph estimates, circuit application and entropy remain hand proofs with partial Lean checks."
+}
