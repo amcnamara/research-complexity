@@ -1,0 +1,36 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-layout-count",
+  "question": "Use --obligation barrier. Return to the exact decisions, full matched observations, arbitrary fixed layout, all finite inputs and prepared single work head in sb-closure at e4180948485b2484826cf739bcfc5386f9481363. For every fixed $0<\\delta<1/2$ take $m=2^a$, $k=\\lfloor\\delta a\\rfloor$, $w/a\\to\\infty$, $w\\le a^2$. Can one named profile contain both a linear-movement member and one requiring $\\Omega_\\delta(ma)$ worst-case moves through halt for every layout and fixed control, with both decisions having linear gate cost? Retain the agreed fields, signs, complement observations and rejection rules. If possible show a constant positive fraction of accepting tests among digit and active columns leave a linear-in-$ma$ radius, even with fixed signs and nonpivot payload. Protect to 19:15 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "BARRIERS",
+  "test": "The earlier profile-count proof at $1/8$ paid for a whole slot permutation. At larger fractions try $\\lambda a$ active columns for small $\\lambda>0$ with $(1+\\lambda)H_2(\\delta/(1+\\lambda))<1$. Encode the locations of payload and column positions, but recover the hidden row names from the cheap accepting words themselves by probing digit columns. Can one recover enough signed pairs of positions from their common occurrence and pay only for the missing digit and active bits on incomplete rows? Keep the decoding order public and charge all extra advice. This tests the boundary complementary to the small correction space above half, independently of literal zero-run replay. Include a small exact control and proof target. Stop on resolution, prior coverage or a quantified obstruction. Use project math conventions.",
+  "verifies": null,
+  "summary": "For fixed $0\\lt\\delta\\lt1/2$, a profile at $k=\\lfloor\\delta a\\rfloor$ has linear gates throughout and optimal movement from $\\Theta(m)$ to $\\Theta(ma)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-closure",
+    "uses=sb-dec27/sb-marginals",
+    "uses=sb-dec27/sb-live-copy",
+    "uses=sb-dec27/sb-correction"
+  ],
+  "subjects": [
+    "Prepared work-head movement and circuit size",
+    "Named marginal counts and hidden row permutations"
+  ],
+  "significance": "An optimal movement gap survives arbitrary input reordering below half the address length. The conditional tail bound also gives a tight average over accepting words, which can be linear at the largest width.",
+  "prior": "Uçan and Say (2022), Lemma 2, count complete language slices under bounded advice. Küçük, Say and Yakaryılmaz (2013), Lemma 1, count classes with one-way advice. Shin, Heckel and Shomorony (2020), Theorem 1, treat random erasures and shuffling. Here the partial observations come from a writable interval with an arbitrary hidden permutation, with all erasures and layouts charged. Same researcher as the earlier block construction. Priority unresolved.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layout-count/layout.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layout-count/average.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layout-count/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layout-count/Layout.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layout-count/decode.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layout-count/routing.py"
+  ],
+  "published": "2026-12-27T15:42:29Z",
+  "obligation": "barrier",
+  "premises": "Use the exact signed decision and full profile with $m=2^a$, $k=\\lfloor\\delta a\\rfloor$, fixed $0\\lt\\delta\\lt1/2$, $w/a\\to\\infty$ and $w\\le a^2$. Allow arbitrary fixed input orders and free common preparation. Charge one local work head through halt on every finite input with pausable one-way access. Take $r=\\lfloor(1-H_2(\\delta))a/2\\rfloor$ active columns and force padding by block counts. A repeated member is linear. For the same hard sequence, every exact control with at most $a$ states and $2\\le g\\le a$ symbols eventually has $E_R+(2R+1)\\log_2 g\\gt mr-18m$ for every radius and every slice of fixed signs and nonpivot payload. Here $E_R$ counts digit and active positives escaping the interval. Fill one bit per missing probe, then read the rows by their recovered names. All members have linear gate cost.",
+  "gap": "Constants for optimal movement use sufficiently large fixed machine bounds. The positive fraction applies jointly to digit and active tests. A reader keeping all digit tests local attains the limiting escape fraction for linear radius. Over all positives the hard mean is $\\Theta_\\delta(m+ma^2/(a+1+w))$. The choice of the hard table is existential. The entropy argument stops at $\\delta=1/2$. Lean verifies finite probe recovery, completion and counting. The physical simulation, entropy, costs and asymptotics remain hand arguments pending independent review."
+}
