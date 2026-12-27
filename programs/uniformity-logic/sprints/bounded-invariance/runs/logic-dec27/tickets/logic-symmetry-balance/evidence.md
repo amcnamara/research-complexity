@@ -1,0 +1,55 @@
+# Comparison and verification
+
+## Prior results and scope
+
+* [Bednarczyk, Orłowska, Pacanowska and Tan, FSTTCS 2021, Theorem 6, p. 36:8](https://drops.dagstuhl.de/storage/00lipics/lipics-vol213-fsttcs2021/LIPIcs.FSTTCS.2021.36/LIPIcs.FSTTCS.2021.36.pdf#page=8) ([preprint](https://arxiv.org/abs/2106.15250)) prove undecidability of finite satisfiability for two-variable logic with global percentage quantification even using only the exact-half percentage. The formulas on pp. 36:7–8 use multiple applications, including under an ordinary quantifier, and auxiliary predicates. Here the comparison is one external operation on the first points of the **same simple graph**. If written as quantification over vertices, substitution of $`x=z`$ for $`F(x)`$ introduces the frozen parameter $z$ alongside the two ordinary names. The theorem here concerns this different syntax and fixed-description labelled counts.
+* [Beame, Van den Broeck, Gribkoff and Suciu, v3, Theorem 3.1](https://arxiv.org/pdf/1412.1505v3#page=5) and [Lemmas 3.8 and 3.9](https://arxiv.org/pdf/1412.1505v3#page=7) ([PODS](https://doi.org/10.1145/2745754.2745760)) already give a fixed three-variable relational model count complete for $`\#\mathrm P_1`$, a universal machine and factorial normalization. A parameter frozen by the external test cannot be rebound like a third ordinary variable. A general relational vocabulary also permits explicitly recording the run. [Kuželka, v1, Theorem 1(ii)](https://arxiv.org/pdf/2609.32959v1#page=2) gives universal unary path counting even with a one-tape time bound. Our reduction needs only polynomial simulation but does need an exact accepting time and a unique representation of each indexed history. [Kuželka, v2, Theorem 4](https://arxiv.org/pdf/2608.30580v2#page=14) uses a unary function and auxiliaries. No such function is available here.
+* [Malhotra, Bizzaro and Serafini, v5, Theorems 2 and 3](https://arxiv.org/pdf/2308.11738v5#page=13) ([journal](https://doi.org/10.1016/j.artint.2025.104310)) review transfer of cardinality constraints to model counting and polynomial data complexity for two variables with counting. [Sun et al., v1, Theorem 2](https://arxiv.org/pdf/2605.03391v1#page=20) ([journal](https://doi.org/10.1016/j.ijar.2026.109832)) extend the latter to modulo counting. The easy pair calculation can count two designated predicates of cardinality one. For balance the set whose cardinality matters is the set of **all** successful singleton substitutions. Naming that set and checking its defining equivalence simultaneously for every point inside the two-name fragment is the missing step in a direct application of these algorithms. Simply guessing a unary predicate of size $`n/2`$ imposes no such equivalence.
+* [Bednarczyk, Kojelis and Szymański, v1, Observation 4.2](https://arxiv.org/pdf/2610.20937v1#page=9) use adjacent exchanges for invariance. For a first-point test even exchange of the first two positions suffices to exhibit disagreement if both answers occur. That existential criterion accepts a single exceptional start and does not give the threshold statistic.
+* The [previous simple graph analysis](https://github.com/amcnamara/research-complexity/blob/b5914b18711a853d4f231497f9ed9d8000cf1228/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/evidence.md) covers the broader comparisons with unpointed graphs, graph spectra and chain graphs. It also records the failure of an earlier attempt to get connectedness on both sides by merely complementing a graph with an isolate. The present construction uses no isolate and forces diameter greater than two on success.
+
+The shared local, program, library and paper searches covered the earlier graph results, projection, counting, invariance, two-variable logic and percentage quantification. Checked the offline academic title, citing and reference indexes, including preprint and published identifiers for the percentage, symmetric counting and lifted inference comparisons. The local partial collections include S2AG CS v2 dated 10 November 2026 with citing years from 2020, arXiv release 316 through 25 December 2026 and Crossref links from July 2026. Some vectors were stale. Several identifiers returned empty or missing lists, including gaps for recent journal records. Consulted primary texts directly at the linked locators. No exhaustive journal revision, citation or novelty determination follows. **Priority remains open.**
+
+## Pinned inputs
+
+* [Simple graph transfer](https://github.com/amcnamara/research-complexity/blob/b5914b18711a853d4f231497f9ed9d8000cf1228/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/transfer.md), `b5914b18711a853d4f231497f9ed9d8000cf1228`, supplies the two-name bit equations, the unpadded incidence method and the pair calculation. The old projection examined whether there was **any** failure away from an isolate. Here private groups enforce all checks at balance. The arm lengths, data roles and acceptance condition change.
+* [Clock and labelled orders](https://github.com/amcnamara/research-complexity/blob/b6b8b3e10e682a0015316a7bc9e0d23ee7a76fd6/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-support/clock.md), `b6b8b3e10e682a0015316a7bc9e0d23ee7a76fd6`, supply the fixed unary coding, strict timer and direct letter version. Only its source count is used. The previous binary graph representation and its complement subtraction are unnecessary.
+* [Exact indexed trace](https://github.com/amcnamara/research-complexity/blob/1c40eff9c4cafd828760b547b0fee358d5b69715/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/trace.md), `1c40eff9c4cafd828760b547b0fee358d5b69715`, supplies the regular scan, rectangle and effective timer method. [Review](https://github.com/amcnamara/research-complexity/blob/04bc5a11bd82c246c0b99aba36e031b081b86152/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-orders/review.md) at `04bc5a11bd82c246c0b99aba36e031b081b86152` concerns that earlier assignment on orders. The present graph construction, partial-selection bound, letters application and bounded balance equivalence need their own review.
+
+## Replay from the repository root
+
+```sh
+set -e
+d=programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets
+t=$d/logic-symmetry-balance
+for file in stars threshold layout pairs inspection
+do
+  python3 -B "$t/$file.py"
+done
+for file in Votes Tail
+do
+  (cd lean && ~/.elan/bin/lean --trust=0 -DwarningAsError=true -j1 "../$t/$file.lean")
+done
+node graph/github_math.cjs "$t"/*.md
+
+git diff --exit-code b5914b18711a853d4f231497f9ed9d8000cf1228 -- "$d/logic-symmetry-simple"
+git diff --exit-code b6b8b3e10e682a0015316a7bc9e0d23ee7a76fd6 -- "$d/logic-symmetry-support"
+git diff --exit-code 1c40eff9c4cafd828760b547b0fee358d5b69715 -- "$d/logic-synth-orders"
+python3 -B "$d/logic-synth-orders/rows.py"
+python3 -B "$d/logic-symmetry-support/timing.py"
+python3 -B "$d/logic-symmetry-simple/incidence.py"
+python3 -B "$d/logic-symmetry-simple/transfer.py"
+(cd lean && ~/.elan/bin/lean --trust=0 -DwarningAsError=true -j1 "../$d/logic-symmetry-simple/Incidence.lean")
+```
+
+[Private partners](stars.py) enumerated primary sides of size one through three, partner sorts of sizes zero through three, up to ten potential edges, all edge choices and primary verdicts. For $`Q=2,3,4,5`$ the checks covered respectively 5,050, 31,022, 115,418 and 365,390 cases. A direct enumeration of private tuples agreed at every start with designation through the partner edge. All eligible $p$ passed the cap test. The script also checks 1,900 arm lists and all count fractions through $`n=100`$.
+
+[Graph tests](layout.py) used 192,908 pointed evaluations with shuffled labels, including padding, cloned vertices, reverse incidence orders and all 2,556 single-edge flips of one 72-vertex balanced instance. All flips lost balance. These are controls on the layout, private groups and incidence conditions using a trivial source, plus the case with column stars alone passing. [Pair controls](pairs.py) evaluated all ordered pairs of permutations on each of the 64 four-vertex graphs for both example sentences. Each gave 1,728 contrary pairs, yet the graph histograms differed.
+
+[Threshold tests](threshold.py) checked 23,374 target and cutoff cases including 11,960 odd selected sizes and 258 equalities, both comparison conventions where admissible. Moving down one size when possible also worked. An initial search for a counterexample to this rounding rule failed, leading to the inequality in [the proof](threshold.md#sentence-and-query). Moving down two while respecting the lower size bound admitted a smaller count in 768 cases. These are arithmetic tests on start counts, before divisibility constraints. The script also checked 340,272 restrictions of partial selections in two incidence matrices including 72 restricted ties with both column sets nonempty. It checked 9,603 individual error estimates at small abstract parameters and 54 indices at large parameters incorporating the full structural cost.
+
+[Inspection tests](inspection.py) checked 695,482 masks with orders through seven points and 24,192 horizons at and adjacent to clock images. The pinned controls passed again, including 17 indexed histories, 10,490 consistent two-copy mutations, 48 timer settings, 74,954 incidence matrices and 4,096 two-row free blocks for the earlier composition fixture.
+
+With Lean 4.19.0 and `Std`, [Votes](Votes.lean) checks scaling, strict increase, the cap equivalence and the adjacent-size inequality. [Tail](Tail.lean) checks the bound on the square, edge loss, margin, per-part estimate, geometric sum and quotient given the combinatorial estimate. All printed declarations report `propext` and `Quot.sound`. `Tail.recover` also reports `Classical.choice`. The [old incidence file](https://github.com/amcnamara/research-complexity/blob/b5914b18711a853d4f231497f9ed9d8000cf1228/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-simple/Incidence.lean) again checked the two cut statements with those three axioms, and uniqueness and relative extrema with none. These checks leave the formula compilation, common interpretation, labelled enumeration, partial-order counting argument, history application and description translations as hand proofs. The tests do not generate the full universal sentence.
+
+**Next decision.** Review the exact no-remainder spectrum and bounded equivalence separately from the uniform cutoff estimate. The first particularly sensitive point in the latter is that same-side comparisons on the selected rows must hold on their **full** neighborhoods. A distinct question suggested by the positive remainder example is whether a weak cutoff such as $`1/4`$, with irrational boundary fractions, admits a reduction preserving zero at every image size.

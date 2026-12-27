@@ -1,0 +1,43 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-symmetry-balance",
+  "question": "Keep the simple undirected graph, ordinary two-variable sentence, equality and singleton first point of logic-symmetry-simple. At unary size $n$ count each labelled graph once if exactly half its $n$ possible starts make the sentence true. Equivalently require maximal disagreement probability for two independent uniform traversals of that graph. Can a single fixed sentence give a $\\#\\mathrm P_1$-complete count by one polynomial unary query and arithmetic? Also test a fixed positive lower threshold strictly below the maximum if this changes the verdict. Compare with counting ordered pairs. This challenges reliance on a rare failing start. Structural only, no cryptanalysis or solver development. Protect through 15:19 UTC unless resolved or decisively blocked.",
+  "family": "SYMMETRY",
+  "test": "Audit the contribution of malformed graphs and arbitrary multiplicities of indistinguishable starts. Check odd sizes, role reversal and the precise density of each comparison before summing over shared graphs.",
+  "verifies": null,
+  "summary": "One fixed first-point sentence gives $\\#\\mathrm P_1$-complete counts of labelled simple graphs at exact balance and every fixed positive rational disagreement cutoff below $1/2$ by one query and arithmetic.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-symmetry-simple",
+    "uses=logic-dec27/logic-symmetry-support",
+    "uses=logic-dec27/logic-synth-orders",
+    "uses=logic-dec27/logic-check-orders"
+  ],
+  "subjects": [
+    "successor-invariance",
+    "finite-model-theory",
+    "model-counting"
+  ],
+  "significance": "At exact balance a separate construction preserves accepting sizes and gives $\\mathrm{NP}_1$-complete exact positivity. Across descriptions, bounded existence of balance is equivalent to the full order inspector. Existence of any disagreement and ordered-pair counts remain polynomial per fixed first-point sentence.",
+  "prior": "Bednarczyk et al. FSTTCS 2021 Theorem 6 allow repeated exact-half quantification with auxiliary relations. Beame et al. v3 Theorem 3.1 and Lemmas 3.8–3.9 use three names and general relations. The earlier simple graph transfer counted existence of any disagreement. Here one external comparison over all singleton substitutions tests each common graph. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-balance/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-balance/stars.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-balance/threshold.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-balance/inspection.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-balance/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-balance/Votes.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-balance/Tail.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-balance/stars.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-balance/layout.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-balance/threshold.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-balance/pairs.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-balance/inspection.py"
+  ],
+  "published": "2026-12-27T11:50:17Z",
+  "obligation": "symmetry",
+  "premises": "Use each labelled simple graph on $n\\ge1$ once. An ordinary $\\mathrm{FO}^2$ sentence sees equality, adjacency and the singleton first point. With $b$ true starts compare $2b(n-b)/n^2$ per graph. One fixed sentence works for every fixed rational $0\\lt\\lambda\\le1/2$ with weak comparison and strict comparison below $1/2$. One polynomial unary query and integer quotient with $O(n^2)$ bits. A separate exact construction preserves positivity at $n=s+6m$ with $m$ trace events.",
+  "gap": "Independent review and priority are open. Lean verifies arithmetic given the combinatorial estimate. Common decoding, partial incidence counts, indexed-history application and bounded translations are hand proofs. The padded quotient has positive remainders even for zero source counts. No class separation follows."
+}

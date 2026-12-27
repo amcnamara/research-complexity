@@ -1,6 +1,6 @@
 # One sentence for every fixed rational cutoff
 
-There is **one** first-point sentence on simple graphs for which every one of these counts of labelled graphs is $`\#\mathrm P_1`$-complete under a polynomial unary query and polynomial-time arithmetic:
+For **one fixed** first-point sentence on simple graphs, both families of labelled graph counts below are $`\#\mathrm P_1`$-complete under a polynomial unary query and polynomial-time arithmetic.
 
 * $`D_G\ge\lambda`$ for any fixed rational $`0\lt\lambda\le 1/2`$,
 * $`D_G\gt\lambda`$ for any fixed rational $`0\lt\lambda\lt 1/2`$.
@@ -39,9 +39,9 @@ If $`b_G\lt QV`$, then
  \frac{b_G}{n}\le\frac{QV-1}{n}\lt\frac{QV}{n+1}\lt\frac12.
 ```
 
-The disagreement probability is strictly increasing on this range of fractions, so it is below the test value at $`n+1`$, which fails. See [Votes.adjacent](Votes.lean). This works for either comparison. Consequently every counted graph has a layout and at least $V$ disjoint good stars. We **do not** assume the graph lies on the increasing side of the probability curve when it passes. This lower bound covers the reflected fraction as well.
+The disagreement probability is strictly increasing on this range of fractions, so it is below the test value at $`n+1`$, which fails. See [Votes.adjacent](Votes.lean). This works for either comparison. Consequently every counted graph has a layout and at least $V$ disjoint good stars. This lower bound also covers passing graphs on the decreasing side of the probability curve, including the reflected fraction.
 
-There is even an all-even query convention available. If the largest $n$ is odd, replacing it by $`n-1`$ keeps the target density above the same cutoff (or at it when allowed). No smaller true count can pass there either, since $`(QV-1)/(n-1)\lt QV/(n+1)`$ follows from $`2QV\lt n+1`$. The estimates below use only that the query is at least $`2QV`$ and the target is the least passing true count. In contrast, rounding down by two can fail this arithmetic condition. For instance with a target count of $5$ and weak cutoff $`12/25`$, the largest size is $12$ where $`70/144\gt12/25`$, while at $10$ even $4$ passes with equality. This example concerns counts of starts before imposing any divisibility by $Q$.
+We can always query an even size. If the largest $n$ is odd, replacing it by $`n-1`$ keeps the target density above the same cutoff (or at it when allowed). No smaller true count can pass there either, since $`(QV-1)/(n-1)\lt QV/(n+1)`$ follows from $`2QV\lt n+1`$. The estimates below use only that the query is at least $`2QV`$ and the target is the least passing true count. Rounding down by two can fail this arithmetic condition. For instance with a target count of $5$ and weak cutoff $`12/25`$, the largest size is $12$ where $`70/144\gt12/25`$, while at $10$ even $4$ passes with equality. This example concerns counts of starts before imposing any divisibility by $Q$.
 
 ## The contribution with the most padding
 
