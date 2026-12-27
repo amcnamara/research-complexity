@@ -1,0 +1,32 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-reuse",
+  "question": "On the deterministic exact table family take a single supplier word and one common table $V$. The observer receives the two row addresses and the reader knows those addresses and corresponding supplier entries, then chooses which bit of which entry after the report. For fixed supplier budget compare the marginal worst-case report cost for equal rows, disjoint possible indices and overlap. Bound the union required by every supplier partition. Charge each retained value once and check that the common decoder can attain any proposed upper bound. Use only structural arguments, no cryptanalysis or solver development. Compare the nearest primary statement and version, report prior overlap and follow the project math convention. Protected to 15:35:51 UTC unless resolved earlier.",
+  "family": "REUSE",
+  "test": "Within a cell allow correlated address pairs, including ones never jointly realized. Test whether one shared entry can be charged twice or whether different cells obstruct the proposed saving. Give a quantitative warranty or a tight failure with scope.",
+  "verifies": null,
+  "summary": "With one supplier bit per row and $t=bh$, two late demands cost about $0.717706$ of the table asymptotically. Keeping the one-row optimum raises this to $0.75$.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "communication complexity",
+    "covering arrays"
+  ],
+  "significance": "Identical within-cell union families can hide a bit of decoder cost. At one supplier bit per row, optimizing overlap beats both preserving the one-row optimum and charging unions across different supplier messages. The hand proof gives matching asymptotic costs with a single decoder per task.",
+  "prior": "Meng and Ramamoorthy v4 p. 5 give the single-instance coloring convention. Moura et al. v2 Definition 1.1 and Theorem 1.3 treat prescribed edges. Schwartz and Tamo (2011) p. 1762 count supported permutations. Harangi et al. v3 Theorem 2.15 fixes the set system and permits exceptional words. The joint-support example and optimized tradeoff have open priority.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-reuse/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-reuse/pairs.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-reuse/tradeoff.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-reuse/pairs.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-reuse/counts.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-reuse/Pairs.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-reuse/Moments.lean"
+  ],
+  "published": "2026-12-27T12:02:39Z",
+  "obligation": "reuse",
+  "premises": "Exact deterministic chain with arbitrary public codes, one supplier word, one independent arbitrary table of $h$ entries of $b$ bits each and fixed maxima $p,q$. The observer sees two addresses. The reader sees both addresses and indices, then selects one position and bit. The simultaneous limit uses $t=bh$, $h\\to\\infty$ and $p/t$ tending to a finite constant. The disjoint control restricts the supplier alphabet by row group.",
+  "gap": "The limiting formula leaves finite integer effects, including nondivisible sparse regimes. Three Lean lemmas check the union injection, pair incidence and log-moment implication. The permanent application and matching construction await independent review. No implication for early disclosure or unrestricted implementations."
+}
