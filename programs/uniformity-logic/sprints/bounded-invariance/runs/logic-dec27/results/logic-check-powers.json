@@ -1,0 +1,60 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-powers",
+  "question": "For each fixed rational $0<r<1$, decide the following equivalence. A single deterministic computable algorithm given an ordinary two-variable first-order sentence with equality, adjacency and a unary first-point singleton, and a unary horizon $N$, decides whether at some $1\\le n\\le N$ one labelled simple undirected graph has at least $\\lceil n^r\\rceil$ distinct first vertices giving each truth value. Such an algorithm exists if and only if a deterministic computable algorithm decides whether a given least fixed-point sentence with auxiliary order takes different values under two orders of one relational structure at some positive size through a supplied unary horizon. Both queries reject the empty range. Both algorithms must be polynomial per fixed description with setup and writing charged, no computably bounded degree required. Test both directions with fixed target descriptions before seeing bounds, including all rounding and unary costs. Structural only, no cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze an independently chosen adverse test before any access to evidence.",
+  "verifies": "logic-symmetry-thin",
+  "summary": "Confirmed both bounded translations for every fixed rational $0<r<1$ with at least $\\lceil n^r\\rceil$ first vertices of each sign on one simple graph.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=logic-dec27/logic-synth-orders",
+    "uses=logic-dec27/logic-symmetry-support",
+    "uses=logic-dec27/logic-symmetry-simple",
+    "uses=logic-dec27/logic-symmetry-quarter"
+  ],
+  "subjects": [
+    "order-invariance",
+    "finite-model-theory"
+  ],
+  "significance": "For $r=2/3$ a forged row and one duplicate on $219$ vertices would reach all $37$ needed votes without address uniqueness. The actual test allows only $35$. This checks why a growing minority of vertices can certify the full order test without allowing duplicate votes.",
+  "prior": "Chen and Flum, Definitions 5–6 and (4), give the bounded endpoint. Zeume and Harwath, Theorem 6.1, treat ordinary two-variable order-invariance. Kopczyński and Tan, Corollary 2.2, cover counting spectra. Bednarczyk et al., Theorem 6, allow repeated exact-half tests. Exposure includes my earlier order, simple graph, balance, quarter and logarithmic minority reviews. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-powers/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-powers/Slots.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-powers/Trace.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-powers/Horizon.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-powers/Matching.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-powers/Rounding.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-powers/duplicates.py"
+  ],
+  "published": "2026-12-27T13:14:52Z",
+  "obligation": "symmetry",
+  "premises": "For fixed integers $0<a<d$ set $r=a/d$. Use ordinary two-name first-order logic with equality, adjacency and a singleton on one labelled simple undirected graph. The least fixed-point evaluations share one relational structure and vary only the auxiliary order. Positive sizes through a unary bound, false at zero. The forward map uses $t=2J+3+(J+2)^D$ and $(M+2(t+1)(2t+1))^d$ marks, bounded by $(M+56)^d(J+2)^{2Dd}$. The reverse preserves size. Descriptions and evaluator clock are fixed before bounds. One computable deterministic algorithm, polynomial per fixed description with setup and writing charged. No effective inspector degree assumed.",
+  "gap": "No open implication within this equivalence. Existence of either inspector remains open. Lean checks slot and vote implications, rounding, word populations, projection alignment, timer arithmetic, inclusive transfer, rank matching and the toggle under the listed hypotheses. Realization in two names, graph parsing, machine compilation, tuple enumeration and time accounting still use hand proofs. No verdict on multiplicities, exact-size completeness, other thresholds or priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T13:01:49Z",
+      "test": "For r=p/q in lowest terms I will compare integer powers of each actual sign count to n^p. Test sizes t^q and t^q plus or minus one, small impossible sizes, nonintegral q/p and p=q-1 where slack might pay for a missing test. Challenge the full-to-graph construction by shortening, merging or duplicating roles, leaving some vertices unchecked, exploiting failed starts or excessive bonus starts, and counting permutations instead of first points. Check two-name definability with only symmetric adjacency and a singleton, consistency across starts and whether any qualifying size through the translated bound certifies a real history. Try both undershoot and overshoot, including when the first real disagreement is just beyond the original horizon. For the reverse check both counts on one graph, arithmetic exceeding single-element ranks, order independence and an actual pair of opposing orders. Account for descriptions fixed before the horizon, effective preprocessing, unary writing, empty ranges and per-description time without a degree oracle.",
+      "exposure": "Extensive prior exposure in this sprint. I reviewed path, syntax, clock, history, order, spectrum and counting claims, including simple first points, one pair, sparse tests, balance, quarter and most recently the sublogarithmic and exact logarithmic minority result. I know the arm parser, incidence tests, saturated population arguments, binary prefix grids, fixed-point rank arithmetic and filtering a rounded probe. I saw earlier program summaries and search listings and have seen closely related threshold questions. I have not deliberately opened a proof of this rational-powers assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-27T13:02:17Z",
+      "revision": "cc6f9a8e4bf492ee32b51337698e48f5811e8fde",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/Words.lean": "9b686bbe75a335c90eb63e5e2a7ea572f83b4c90adce6d219db25c7b6f883d37",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/evidence.md": "3bf538b1b548e9bcfc5bd8f8f31498ea22c44f8d04e8469879a41929c0cf13b1",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/flips.py": "302b7156e943a65f4a7e3600bb6dc88b1f92cf2ab3dffd9db0453e5fc5a5a277",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/graphs.py": "ab925f80ae905d250c18aefa4c12f195e690f77021dbbeb6cbce86a2370cba96",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/inspection.py": "7432b9785c3074861066b33512135e1b4d81d942d291d810cf1f366859a94ca5",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/layout.md": "94da38d4bf70b57909444b9afcfb9e671bc32ecd0b93076227f0b1a5b81e9916",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/powers.py": "965a32549e60d921e4e8ebcbda47c7a4e6a7fc43a79474bffb93ab8b05cc5ee8",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/result.md": "c6013bb033295f7f91a87c5125b8b476298afecc25ac8dcd6d3d05bac6db1254",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/words.md": "7f0b1e96ceac0731352b3bab922febdcca4153c1ec778c58e3708e1d9ab93bc8",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-symmetry-thin.json": "b26271c2247ba40fb940b01e95342d6f499a91950027406aa3fcd4f088cfab85"
+      }
+    }
+  }
+}
