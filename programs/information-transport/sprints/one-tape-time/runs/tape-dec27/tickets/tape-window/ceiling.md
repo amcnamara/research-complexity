@@ -6,7 +6,7 @@
 \left\lceil N/c\right\rceil\max\{c,\lceil H\rceil\}
 ```
 
-passes **every** test below, even with fractional ownership chosen after seeing the schedule. This bounds what the numerical comparison can rule out. It does not construct a decider. With the explicit prices in [both December arguments](comparison.md) this gives a ceiling of $O(NS)$ at fixed rational threshold exponents. Even reducing the price to one bit gives $`O(NS\log S)`$ when $`S\ge n`$.
+passes **every** test below, even with fractional ownership chosen after seeing the schedule. This bounds what the numerical comparison can rule out. It does not construct a decider. The [converse and sparse example](calibration.md) give the matching order in the specified range. With the explicit prices in [both December arguments](comparison.md) this gives a ceiling of $O(NS)$ at fixed rational threshold exponents. Even reducing the price to one bit gives $`O(NS\log S)`$ when $`S\ge n`$.
 
 ## Which inference is bounded?
 

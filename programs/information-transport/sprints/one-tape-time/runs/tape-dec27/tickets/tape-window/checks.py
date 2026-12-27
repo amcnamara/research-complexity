@@ -139,9 +139,39 @@ def check_tiles():
     print(f"{count} short paths and {long} strict reverse tests")
 
 
+def record_prices():
+    """Check both ends of the finite range, floor boundaries and powers of two."""
+    probes = 0
+    for n in (*range(8, 160), 256, 512, 1024, 4096):
+        N = 1 << n
+        low, high = (1 << 17)*n, N//64
+        budgets = {low+i for i in range(65)} | {high-i for i in range(65)}
+        budgets |= {1 << i for i in range(20, min(n, 130))}
+        for h in sorted(budgets):
+            if not low <= h <= high:
+                continue
+            b = h//32
+            k, limit = 16*b, N*b//(4096*n)
+            steps = limit + N
+            u, v = steps//b, N//k
+            W = 3*n
+            bill = 6*W+n+1 + 2*(11*W+n+1)*(u+v) + 2*(W+b)*v
+            assert b >= 4096*n and k <= h//2 and h//2 >= n+2
+            assert (1 << W) >= max(N+1, steps+1, b, 3)
+            assert N*(steps+1)*(N+1) <= 1 << (3*W)
+            assert 4096*n*u <= 2*N and 4096*n*v <= N and 16*b*v <= N
+            assert 4096*(h+bill) <= 812*N and h+bill < N
+            assert (limit+1)*(1 << 18)*n > N*h
+            probes += 1
+            if n == 32 and h == 1 << 25:
+                assert (h+bill, limit, u, v) == (651322465, 8*N, 36864, 256)
+    print(f"{probes} finite price checks")
+
+
 if __name__ == "__main__":
     joint_choices()
     deletions()
     exhaustive(3, 2, 2, 2)
     exhaustive(2, 2, 3, 2)
     check_tiles()
+    record_prices()
