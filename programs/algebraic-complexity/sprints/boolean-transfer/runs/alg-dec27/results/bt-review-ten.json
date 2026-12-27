@@ -1,0 +1,44 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-review-ten",
+  "question": "Decide all the following finite bounds. A single-output Boolean DAG on $N\\ge1$ bits uses $g$ binary AND gates, free XOR, constants and arbitrary reuse. Let $P$ be its canonical multilinear polynomial on the whole cube over $\\mathbb F_2$ and $P_d$ its homogeneous layer of degree $d=g+1-h$, $0\\le h\\le g$. Put $B=[t^h](1+2t)(1+3t)^g$ over the integers, $L=3g+3$ and $D=2h+1$. Let $C$ count binary additions and multiplications in a division-free formal circuit over $\\mathbb F_2$ with free inputs, constants and reuse. Write $R_k$ for the dimension over $\\mathbb F_2$ of the span of all order $k$ mixed formal partial derivatives of $P_d$, including order zero. Without any restriction on higher layers, $C(P_d)\\le100(N+L)L^3D^2 B$ and $R_k\\le\\binom{d}{k}B$ for $0\\le k\\le d$. If all layers above $d$ vanish, $\\sum_{k=0}^d R_k\\le2^d\\sum_{j=0}^h\\binom gj2^{h-j}$. Freeze your prior exposure and independent first test, and checkpoint before disclosure. Keep the work structural, no cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Choose your independent test and freeze it with prior exposure before requesting a source revision.",
+  "verifies": "bt-exterior",
+  "summary": "For $d=g+1-h$, the canonical layer satisfies $C(P_d)\\le100(N+L)L^3D^2B$ and $R_k\\le\\binom dk B$ even with higher layers present. Their vanishing gives the sharper total in (3).",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Boolean degree and shared multilinearization"
+  ],
+  "significance": "The finite bounds allow arbitrary reuse and account for repeated variables that contribute to lower layers. The sharper sum still applies when higher terms cancel between products.",
+  "prior": "Reviewed the pinned argument in exterior.md. The independent check uses one pivot per shared value and counts the subproducts surviving successive finite differences.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-ten/review.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-ten/checks.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-ten/Band.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-ten/Differences.lean"
+  ],
+  "published": "2026-12-27T08:36:33Z",
+  "obligation": "context",
+  "premises": "Single output on the full $N$-bit cube with $N\\ge1$, $g$ binary ANDs, free XOR, constants and reuse. For $0\\le h\\le g$, $d=g+1-h$, $L=3g+3$, $D=2h+1$ and $B=[t^h](1+2t)(1+3t)^g$ over the integers. Count binary additions and multiplications in a division-free formal circuit over $\\mathbb F_2$ with free inputs, constants and reuse. The sharper total $\\sum_k R_k\\le2^d\\sum_{q=0}^h\\binom gq2^{h-q}$ assumes all higher layers vanish.",
+  "gap": "The estimates price one layer at a given $h$. They give no general low cost across all layers. The full circuit and joint rank arguments are hand proofs. Priority and further claims were outside scope.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T08:17:20Z",
+      "test": "Try to violate the order-by-order bound one degree below the top by letting a dense XOR of prior AND outputs enter both factors repeatedly. Compare exact cube coefficients with ordinary formal products, retaining the collisions that fall from higher degrees. Check mixed derivative matrices by independent binary row reduction, including vanishing and cancelling top layers. Track a reverse elimination of the last AND through a product of affine forms, checking whether rank and circuit costs for the lost degrees stay uniform in the input dimension, and test the stronger total separately with the upper layers zero.",
+      "exposure": "I reviewed earlier overlap and degree conversions, the grid threshold, shifted parity and Hamming label estimates including arbitrary DAG reuse, real threshold circuits and the binary linear map endpoint. I know the sprint background, Boolean multilinearization, characteristic-two determinants and partial derivative measures. This assignment disclosed only the statement. I have not sought its parent proof or verdict."
+    },
+    "pin": {
+      "at": "2026-12-27T08:17:37Z",
+      "revision": "da7a3ee3fedc35dc327f750c27d99968164e7f29",
+      "files": {
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-exterior/Loss.lean": "d92827e3258b4c9ee7773a8da54447a748e7490d2fc9766ca4e3e71dc2e6ffbd",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-exterior/exterior.md": "d7b1ff6d94fec957f3df676511638dae88dca1d8631a38e4d878d39583baf39e",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-exterior/exterior.py": "ed6153ea450dbd9ed0214479be1eedbda7a6aa015d17f64b70299f9e9e452d7c"
+      }
+    }
+  }
+}
