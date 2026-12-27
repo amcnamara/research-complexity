@@ -1,0 +1,44 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-early-parity",
+  "question": "Use --obligation prediction. For $0<\\eta\\le 1/20$ let $B=\\lceil1/\\eta\\rceil$, $m=2nB$. On $n$ disjoint open $2\\times B$ ladders an arbitrary binary word is observed by reads of adjacent parities or the upper left bit with independent accuracy $3/4$, repeats allowed. Per public tape fix a first list and a menu of at most $2^{\\lfloor m\\sqrt\\eta\\rfloor}$ second lists including stops. Alongside first replies, receive once per ladder the XOR of the top endpoints flipped independently with probability $\\eta^\\alpha/2$, fixed $\\alpha\\ge0$. Choose a second list, then receive both exact endpoint parities and its replies. These side observations are free, with no other closing reads. Only the observer sees replies. The reader sees public coins, one fixed report of at most $\\lfloor m(1-H_2(1/3)+\\eta)\\rfloor$ bits including control and a late index. Require pointwise error at most $1/3$ for every word and index fixed before coins and noise. Work and descriptions are free. For which $\\alpha$ does the optimal maximum path read cost divided by $m\\log_3(1/\\eta)$ drop strictly below the open coefficient as $n$ grows first and then $\\eta\\downarrow0$? Protect through 21:34 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "SYNTH",
+  "test": "The direction in sb-circular-menu at 31c1472666f2d06408606a4431f8c928f026d211 survived in the author proof. The numerical interval $[3,4]$ failed. Before testing freeze exposure, a numerical prediction for the threshold or coefficient at a specified intermediate reliability, a rival and a disconfirming test. Contrast the early and late controls in timing.md. Return the decision to the supervisor and retain primary comparisons and project math conventions.",
+  "verifies": null,
+  "summary": "With a late question near the minimum report rate and $\\lfloor m\\sqrt\\eta\\rfloor$ menu bits, early endpoint crossover $\\eta^\\alpha/2$ lowers the leading ladder read cost exactly for fixed $\\alpha\\gt0$. Full savings begin at $\\alpha\\approx0.149549613$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-circular-menu",
+    "uses=sb-dec27/sb-ladder-menu",
+    "uses=sb-dec27/sb-grid-menu",
+    "uses=sb-dec27/sb-grid-rounds"
+  ],
+  "subjects": [
+    "noisy queries",
+    "limited feedback",
+    "side information",
+    "indirect rate distortion"
+  ],
+  "significance": "The forecast interval $[4.15,4.20]$ at $\\alpha=1/10$ survives with coefficient $4.1724557697\\ldots$. Revealing a replacement flag of vanishing entropy before choice yields the full saving at every positive exponent. Late disclosure is simulable.",
+  "prior": "Saad and Nosratinia, IEEE JSTSP 2018, Theorems 1–4, and Esmaeili et al., IEEE TNSE 2021, arXiv v1 Theorems 1–4, compare noisy and partially revealed vertex labels for exact graph recovery. Here a single row parity can guide a bounded menu and later becomes known exactly. Lalitha and Javidi, ISIT 2016, Theorem 1, bound rare scalar continuation. Menu size constrains information across positions.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-early-parity/return.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-early-parity/prediction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-early-parity/scale.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-early-parity/converse.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-early-parity/construction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-early-parity/timing.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-early-parity/experiments.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-early-parity/control.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-early-parity/EarlyParity.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-early-parity/formal.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-early-parity/verification.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-early-parity/sources.md"
+  ],
+  "published": "2026-12-27T19:24:11Z",
+  "obligation": "prediction",
+  "premises": "Arbitrary $m=2nB$ bits on disjoint open two-row ladders, $B=\\lceil1/\\eta\\rceil$, $0\\lt\\eta\\le1/20$. Independent accuracy $3/4$ per adjacent parity or upper left bit read. Per public tape fix one first list and at most $2^{\\lfloor m\\sqrt\\eta\\rfloor}$ second lists including stops. First replies and one top endpoint XOR per ladder independently flipped with probability $\\eta^\\alpha/2$ select a second list. Then receive both exact endpoint parities per ladder and the second replies. Side information free, no other closing reads. The observer alone sees replies. One fixed report of at most $\\lfloor m(1-H_2(1/3)+\\eta)\\rfloor$ bits including control supports every late index with public coins. Error at most $1/3$ per fixed word and site. Computation and descriptions free. Minimize maximum path reads divided by $m\\log_3(1/\\eta)$, first $n\\to\\infty$ then $\\eta\\downarrow0$.",
+  "gap": "One report gives interval votes. Two separated groups on the same first record retain risk weighted by at least the larger of early flip odds and outside parity risk. Rereading paths on small gaps and controlling false alarms matches within $O(1)$ reads per site. Lean checks the weighted inequality. Independent review of the probability, selection and construction proofs and a priority assessment remain open. The result does not address a joint limit or unrestricted computation."
+}
