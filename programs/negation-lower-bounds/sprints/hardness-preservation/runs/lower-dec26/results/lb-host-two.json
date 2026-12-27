@@ -1,0 +1,45 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-host-two",
+  "question": "For family keep the strip, promises, partitions per term and price of lb-host-regions/result.md at b0d6c991f088a62f03dbc905e6a73a78a16bcc36. Each clause can now be a disjunction of arbitrary predicates on two distinct regions of that term's partition, with unbounded reuse of regions and arbitrary choice of the pair per clause. Allow one-region clauses too. Can an OR of these CNFs of price $n^A$ for fixed $A$ satisfy both promises? For an obstruction allow arbitrary Boolean predicates even with free local computation. For an upper direction separate unrestricted predicates from the actual price of allowed subset-count tests and wiring.",
+  "family": "HOST",
+  "test": "Try the case where the interaction graph of one term has an independent set of regions containing a positive fraction of the positions. Can one fix the exterior, localize the clauses there and still pay the conditioning cost for a pivotal exchange? Then test dense interaction including overlapping pairs with cyclic dependence. Distinguish simultaneous two-region consistency from choosing different short observations at each failure. Do not assume low rank or closure under permutations.",
+  "verifies": null,
+  "summary": "Force $\\Omega(G\\log m)$ ordered pairs of VC dimension at least $m^{1/2-\\xi}$ in a term of any polynomial two-region cover on the K3 strip for fixed $0\\lt\\xi\\lt1/2$",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-host-regions",
+    "uses=lower-dec26/lb-host-unmasked"
+  ],
+  "subjects": [
+    "K3 seed"
+  ],
+  "significance": "Even after a small constant fraction of positions is deleted, pairs with VC dimension at least $m^{1/2-\\xi}$ for fixed $0\\lt\\xi\\lt 1/2$ must retain a strongly connected component on $\\Omega(m)$ positions. This excludes covers with only sparse high-dimension interaction in the stated ordering test.",
+  "prior": "Kardeş v1 section 3 and CKR v2 Lemma 2.5 and Theorem 2.19 give the seed and interpolation estimate. Compare Gottlob v6 page 16 on projection joins and Bottesch, Gavinsky and Klauck v1 Theorem 37 on one-way product error. The joint resampling, exterior cost and graph deductions are hand arguments. Priority and independent review remain open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/Cycles.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/Expansion.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/Exterior.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/Fibers.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/Shattering.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/conditioning.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/conditioning.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/cycles.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/cycles.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/expansion.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/expansion.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/exterior.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/exterior.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/fibers.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/fibers.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/shattering.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-host-two/shattering.py"
+  ],
+  "published": "2026-12-27T00:49:11Z",
+  "obligation": "family",
+  "premises": "K3 polynomial image seed at parameter one with $L=\\log_2 n$, $\\ell=\\log_2 L$, $m$ the least prime at least $L^2\\ell^3$. At each $m/32\\le p\\le m/16$ cover pivotal true words and reject false words missing at most $\\lceil 2k/\\log_2\\ell\\rceil+\\lfloor L/\\ell^6\\rfloor$ points of a witness. Each term has a fixed partition into $G=O(\\ell^5)$ regions of size at most $\\lfloor L\\rfloor\\lfloor L/\\ell^2\\rfloor$. Allow all unary and binary constraints with arbitrary overlap. For the graph obstruction even arbitrary pair relations are free given at most $n^A$ terms. Actual sources charge all subset tests and wiring.",
+  "gap": "Left open are arbitrary positive independent fractions with large exposed complements and general high-dimension cycles. No unrestricted two-region cover or impossibility proof, and no increase in the unrestricted K3 negation budget. The priced cyclic example concerns a different relation."
+}
