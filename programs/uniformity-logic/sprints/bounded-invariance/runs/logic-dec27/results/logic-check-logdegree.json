@@ -1,0 +1,77 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-logdegree",
+  "question": "Review the equivalence of the following three existence assertions. (1) One deterministic algorithm on an ordinary first-order sentence $\\theta$ with two reusable variable names, equality, one adjacency relation and one unary predicate, and a unary horizon $U$, decides whether there exists a finite simple undirected graph of size $1\\le n\\le U$ with maximum degree at most $k=\\lceil\\log_2(n+1)\\rceil$ and at least $k$ singleton choices making the sentence true and at least $k$ making it false on this graph. Labels are invisible. The time is polynomial in $U+1$ per fixed $\\theta$. (2) One deterministic algorithm on a one-sided nondeterministic blank tape machine $P$ and a positive unary deadline $t$ decides existence of an accepting computation through step $t$, including initial acceptance. The same algorithm takes $2^{O_{P,\\varepsilon}((t+1)^\\varepsilon)}$ for every fixed $\\varepsilon>0$. (3) There is a polynomial-time surjection $Q$ from bit strings to propositional tautologies such that for every such surjection $D$ some deterministic translator maps every $u$ to $v$ with $Q(v)=D(u)$ in time $2^{o(|u|)}$ per fixed $D$. Reject zero horizons separately. All decisions and translations are exact, on standard Turing machines including preparation, simulation and writing. No effective constants, degrees or map from competitors to translators are supplied. Record each implication separately. Structural only.",
+  "family": "CHECK",
+  "test": "Assess both directions for each comparison under exactly the given assumptions. Identify any first unsupported implication.",
+  "verifies": "logic-path-logdegree",
+  "summary": "Confirmed. Polynomial inspection with logarithmic degree and votes, the uniform halting bounds and $2^{o(|u|)}$ proof translation are equivalent.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=logic-dec27/logic-path-radix"
+  ],
+  "subjects": [
+    "finite model theory",
+    "proof complexity",
+    "computational complexity"
+  ],
+  "significance": "The degree cap forces the selector and address tests simultaneously. Conversely, preserving balls around all chosen starts gives a certificate polynomial in the bit length of the size, allowing a uniform clock comparison without a computed running time degree.",
+  "prior": "Chen and Flum, A Parameterized Halting Problem, Theorem 7, give the polynomial comparison. Khaniki, Definition 2.3 and the discussion before Theorem 4.2, separates deterministic simulation from length bounds and specifies the subexponential scale. This review checks the growing degree and vote constraints on a shared graph. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-logdegree/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-logdegree/replacement.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-logdegree/Preserve.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-logdegree/Addresses.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-logdegree/Deadline.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-logdegree/gate_test.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-logdegree/controls.py"
+  ],
+  "published": "2026-12-27T16:03:25Z",
+  "obligation": "symmetry",
+  "premises": "One deterministic inspector on sentences and unary horizons, polynomial per fixed ordinary two-name sentence with equality, adjacency and one first singleton. One simple undirected graph through unary $U$, invisible labels, degree at most $k=\\lceil\\log_2(n+1)\\rceil$ and at least $k$ singleton votes of each sign. One deterministic bounded acceptance test on blank one-sided nondeterministic machines, including initial acceptance through positive unary $t$, in $2^{O_{P,\\varepsilon}((t+1)^\\varepsilon)}$ for every $\\varepsilon>0$. Reject zero horizons. One polynomial-time surjection from bit strings onto propositional tautologies, one deterministic exact translator per competitor in $2^{o(|u|)}$ time. All costs charged, no supplied constants, exponents, rates or translator selection.",
+  "gap": "All four direct implications and both compositions hold under the stated quantifiers. No unconditional existence or polynomial upgrade follows here. Prior exposure recorded. Lean covers semantic preservation under geometric hypotheses, address uniqueness from the graph checks and abstract timing bounds. The constructions, interpretation and machine costs are hand proofs. Finite tests are controls only. Other caps, oracles and priority are outside the verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T15:38:49Z",
+      "test": "Competing explanation. Rounding the degree together with both sign counts may leave too few incidences at selected vertices for a sound encoding, or may allow spurious smaller witnesses. Test tight degrees, repeated neighbors, disconnected padding and the first and last sizes in a block. Demand both directions at a finite horizon, including initial acceptance and computations just beyond the deadline. For the reverse simulation try a graph whose size is exponential in its degree and check whether nondeterministic witness length actually reduces enough for every fixed sentence. Separately audit proof translation in both directions. Stress a slow polynomial clock, a late first unsound output, small and malformed descriptions, and competitors requiring arbitrarily slow subexponential rates. Require one uniform decision procedure across exponents and programs, with no access to a hidden translator or modulus. Charge setup, padding, simulation and writing. Record every direction and its first unsupported premise separately.",
+      "exposure": "Reused CHECK session with substantial prior exposure. I have reviewed many earlier graph, degree, logarithmic count, endpoint, clock and proof-system comparisons in this run. I know the general bounded halting and proof translation questions, the danger of hidden exponents and changes of encoding, and two-variable graph arguments based on singleton views, degree restrictions, shared witnesses and padding. I just confirmed an unrestricted-degree unboundedness and rounded square-root result via words, exceptional cells and finite certificates. I retain this background even where details of earlier checks are no longer in context. I have not opened the new linked evidence for this assignment and do not recall a proof of this precise three-way equivalence."
+    },
+    "pin": {
+      "at": "2026-12-27T15:39:55Z",
+      "revision": "d71ba02d019e1eaa89e27bab4b6a0248ff1c23ac",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/Gate.lean": "b8c2b27a16daa6b72dd7b56f9a3aeeafb274636c25fa0b91ffb85055742812d9",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/Lift.lean": "ec2285c4afccfe58de5af1d452bb7408e1c95aa1ee33effcedf73f6fa2711c21",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/Schedule.lean": "403bf322d126b87cafc8300aea1231f6454f5b2cc4d82384fd06f745e360c65b",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/Slots.lean": "fdff5cc0da631ff9b472c4c6401113de3d6d89818b59a455f108a93a902139f4",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/arity.py": "85a4ff5cae561c6c6f5eb5e0b6f96ff1b2bb34bc2aa85dba89c064ea563db786",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/barrier.md": "4965017fcc14884b3495ff93a3d34af01809e8d125f556f2a7fa6cab1869122d",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/cases.py": "473d65a4d2ed79bddcda55d5b2805bd7bb4b0440c6867e054216ea910904bc80",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/checks.md": "d9688ec2aa55b1349e3f050840eb86a990465dd408d158a9184f3cb8699fc295",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/clocks.md": "39ecb359c63bc4f1d4af8a4d1e4dd96de44b607e74281ae06d61e3ba1851eab9",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/compiler.py": "f30bb36e1c4ddfb25a878fc540b46e500288c6c91186559233f8576fc5b1b5a4",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/control.md": "6c0aa8ff860cdd1842a6413441e4d1688936e124edd862e5aae0c9e8920f46e2",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/full.md": "192a3482f98da7dc1ad0ebfe122a4bbda4c977e583b74e2c8bc1cf9d3a0a7900",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/grid.md": "30e83cf5940e8bd0afad68dedb556bcb1d2f4ce987e10a008aa35d0b6c867a49",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/layout.md": "f6d21ea6e05327b9a9d9b385f8f15966b5c3b7ba9aa91804f22bbd19f613f538",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/lift.py": "6f2932ce00e472ce791defae079be4b3a392c0e932b6a971115eac3427722ce0",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/rational.md": "176e2cf3a893a7f93ff87a675829378682060ef4b489f5af0ef883c1b97b0442",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/rational.py": "35ec881eec321640a51cc166d692d04ad732647963326e3fa2e20d1cbfa61429",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/result.md": "7921d24ad3a11dd4edf2e1b5cc3d31b4f4f92053cb350b74dcefcebcc2be4d3d",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/rootcaps.py": "7282b2cf77942484d4ba7e59e170ca1ebdf87ddf479608b40144b3f873520b07",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/roots.md": "58ca21a6ee04c8ebc090448f2b6e0c223bbc8fd78628c997a86758b8330d4f7a",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/schedule.py": "ab2d33ddd51b1f3096dbcfc3f62007269a6c9cc448304f64a2b77b5bca58a187",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/sources.md": "3861e1bc764020593891c630e3c3e66508c5399a55bf099ab78abc1017878a3e",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/steps.md": "fc6eb872ac772fb866227b722858ced923a05b21ba440db09a60ba8581023eca",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/times.py": "2a3fe63553182c0645be1b32ef4e3cb6f2821551c0a661a898441dd8106d7e30",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/translation.md": "7309571e58327019cc4898973dc48b689e989be96b1ad52a68afefe4eb5a2a53",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/upper.md": "593009632530894b3ebe71e238d729b791e93a57845c497ebc2d2df0538bdd7a",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/upper.py": "dc537fa337c20fdf2ba710bb6d1e98f2863eb0d8018f18b27270a64b0dd53243",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-logdegree/witness.py": "f5c14e289def49a7112356c82c63e68f4a8053be81a160f316d728297eb44aff",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-path-logdegree.json": "c8183d0ab048b9b462437608a39439338fe185281b9f52087de1a7df1fd365d4"
+      }
+    }
+  }
+}
