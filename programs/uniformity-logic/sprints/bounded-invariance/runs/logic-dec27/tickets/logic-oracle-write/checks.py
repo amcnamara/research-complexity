@@ -127,6 +127,45 @@ def counts():
     print(f"3072 restricted bit counts, 2033 stages, {controls} nonvacuous history bounds")
 
 
+def toggled_by_replay(length, read):
+    """Decide the background bit using only indexed replay and counters."""
+    if length == 0 or read(0) != "0":
+        return False
+    start = 1
+    while start < length and read(start) == "1":
+        start += 1
+    start += 1
+    remaining = length - start
+    if remaining <= 0 or remaining % 2:
+        return False
+    return any(read(start + j) != read(length - 1 - j)
+               for j in range(remaining // 2))
+
+
+def masks():
+    # Generate the unequal pairs by the raw encoding, without a parser.
+    limit = 12
+    unequal = set()
+    for i in range(limit):
+        for width in range(1, (limit - i - 2) // 2 + 1):
+            strings = ["".join(w) for w in product("01", repeat=width)]
+            for x, y in product(strings, repeat=2):
+                if x != y:
+                    unequal.add("0" + "1" * i + "0" + x + y[::-1])
+    total = 0
+    for length in range(limit + 1):
+        for word in product("01", repeat=length):
+            # Replay to an index by restarting, dropping previous output.
+            def read(j):
+                return next(bit for pos, bit in enumerate(word) if pos == j)
+            toggle = toggled_by_replay(length, read)
+            assert toggle == ("".join(word) in unequal)
+            for old in (False, True):
+                assert (old ^ toggle) ^ toggle == old
+            total += 1
+    print(f"{total} replayed words, {len(unequal)} unequal pairs")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions by running without -O.")
@@ -134,3 +173,4 @@ if __name__ == "__main__":
     generators()
     stacks()
     counts()
+    masks()

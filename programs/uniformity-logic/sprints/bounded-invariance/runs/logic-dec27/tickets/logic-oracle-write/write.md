@@ -2,6 +2,8 @@
 
 **Yes.** There is one recursive membership oracle $A$ for which the squared-logarithmic test on ordinary tapes admits a single polynomial-per-description inspector and unrestricted acceptance does not. This holds even with nondeterministic query writing. The same oracle gives the separation when both source models must write deterministically.
 
+[Removing the unequal pairs](mask.md) gives a second, sparse oracle. At that oracle restricted inspection is polynomial per description with deterministic writing and fails with nondeterministic writing. One call and linear time translate membership in either direction between the two oracles.
+
 The earlier [charged-storage construction](../logic-oracle-space/separation.md) at `4e7190926f5841639eacff992f2045ea54719a8f` cannot simply drop its query-tape charge. Its witness guesses an arbitrary column word while writing it, using only finite control. For **every** oracle that witness would now pass the cell test. Instead, the decisive word below has two related halves. A short summary may involve arbitrarily many long words. What matters is whether it can isolate one particular matching pair.
 
 ## Model and bounds
@@ -28,7 +30,13 @@ d(M)=
 * One query suffices in time $`O_{M,c}(2^{\sqrt{n/d(M)}})`$.
 * Every correct unrestricted inspector for mode $F$ takes $`\Omega(2^{\sqrt{n/2}})`$ time on one fixed description for **all sufficiently large** $n$. For each fixed $`b\ge1`$, the same conclusion holds for mode $D$ with $`d=2+1/b`$ in place of 2, on a fixed machine of branching parameter $b$. Even correctness just on that branching class suffices.
 
-These are uniform inspection statements. On a single description in isolation one can hardwire the first accepting bound, if any. The numerical constants in $d$ use the specified bit and transition charges.
+These are uniform inspection statements. On a single description in isolation one can hardwire the first accepting bound, if any. The numerical constants in $d$ use the specified bit and transition charges. [Verification and scope](verification.md) gives the formal and finite checks.
+
+## The old oracle fails in mode $F$
+
+Keep the earlier oracle itself, calling it $`A_0`$. Suppose $J$ decides the new restricted problem in mode $F$ relative to $`A_0`$. Form a deterministic program in the old enumeration that passes the input to $J$ with the mode tag and the same bound. Let $i$ be its index. Only its behavior on the old witness $`M_i`$ with $c=1$ matters. That machine writes $`0\,1^i0`$, guesses an arbitrary nonempty payload during writing and accepts exactly on a yes reply. It need never leave the first cell of any ordinary tape. Its unrestricted answer is therefore exactly its new restricted answer at **every** bound, including on the negative inputs used in the old diagonal.
+
+By the [one-sided consequence of the earlier construction](../logic-oracle-space/sharpness.md#one-machine-forces-growing-polynomial-degrees), column $i$ is empty and the program cannot give a timely negative for any sufficiently large bound $n$. It must answer no, so its time is at least $`2^{\lceil\sqrt{n-1}\rceil}`$. The wrapper uses at most linear overhead in $n$ and the running time of $J$ on this fixed machine. Thus even the new **restricted** problem at $`A_0`$ needs $`\Omega(2^{\sqrt n})`$ time on a fixed description for each correct inspector. This is a failure of that oracle. The following construction chooses a different one.
 
 ## Raw words and coded answers
 
@@ -88,7 +96,7 @@ If $`X\cap Y`$ is a singleton, exclude its unique member. Otherwise exclude noth
 * If a formerly negative query $`(x,x)`$ becomes positive, the pair $`(z,z)`$ still supplies a negative reply because only one mark is allowed here.
 * If a formerly positive query $`(x,x)`$ becomes negative, $`(x,z)`$ supplies a positive reply using the unequal background.
 
-Both substitutions preserve the complete record. They preserve the ordinary configuration just after the reply too, since that step consumes the word and sees only its membership bit. The proof needs both signs. Merely counting how often an arbitrary word can be guessed would give no useful bound.
+Both substitutions preserve the complete record. They preserve the ordinary configuration just after the reply too, since that step consumes the word and sees only its membership bit. The exception is exact for this record. If the intersection contains just $x$, marking $x$ removes its only possible negative reply. Forgetting the middle configuration would also be unsafe. For instance a relation consisting only of the two pairs $`(0,0)`$ and $`(1,1)`$ can gain its first positive reply on one mark, since the crossed pairs are absent.
 
 The record takes at most $`3ac\ell(n)^2+4\ell(n)\le e_S^2`$ bits, using fixed widths at this header. As $`e_S\le k-1`$, at most $`2^{(k-1)^2}`$ payloads are excluded by this header, even with arbitrary nondeterminism during the write.
 
@@ -103,7 +111,7 @@ r+2k^2\le n\le(2+1/b)(k-1)^2,
 \qquad br\le (k-1)^2.
 ```
 
-There are at most $`2^{br}`$ histories of length $r$, counting prior replies among the alternatives. Each such entry into a writing phase determines at most one finished word. Summing the geometric series over all eligible $r$ gives fewer than $`2^{(k-1)^2+1}`$ exclusions. This last argument would fail in mode $F$, where a single entry permits many continuations. It is used only to sharpen the control's unrestricted time bound.
+There are at most $`2^{br}`$ histories of length $r$, counting prior replies among the alternatives. Each such entry into a writing phase determines at most one finished word. Summing the geometric series over all eligible $r$ gives fewer than $`2^{(k-1)^2+1}`$ exclusions. Even if the first bit may be chosen on the transition entering the phase, count that transition in $r$. Both full halves remain to be written because there is a prefix. This last counting argument would fail in mode $F$, where a single entry permits many continuations. It is used only to sharpen the control's unrestricted time bound.
 
 ### Total exclusions and nested calls
 
@@ -166,4 +174,4 @@ The construction uses the single pending unreadable word and the charge for each
 
 The closest precursor is [Ladner and Lynch (1976), sections 1–2 and Theorem 2.2](https://doi.org/10.1007/BF01683260). Their [proof on page 26](https://www.academia.edu/25899413/Relativization_of_questions_about_log_space_computability) counts edges uniquely supported by a query. Here cutting a timed edge a second time supplies the unequal-pair alternative as well, protecting both replies simultaneously across all short coded questions. Their all-path halting condition does not hold by assumption here. Finite bounds replace it.
 
-The control uses the query convention of [Ruzzo, Simon and Tompa (1984)](https://doi.org/10.1016/0022-0000%2884%2990066-7), as spelled out by [Hartmanis, Chang, Kadin and Mitchell, page 4](https://redirect.cs.umbc.edu/~chang/papers/log/l-book.pdf#page=4). See also [Baker, Gill and Solovay, Theorems 1, 3 and 5](https://doi.org/10.1137/0204037) for coding by length, an unseen word and future reservations. These are methodological precedents. No external theorem is required as a premise. Priority and independent review remain open.
+The control uses the query convention of [Ruzzo, Simon and Tompa (1984)](https://doi.org/10.1016/0022-0000%2884%2990066-7), [section 4, definition after Example 1, pp. 224–225](https://www.academia.edu/80787546/Space_bounded_hierarchies_and_probabilistic_computations). Their Lemma 7 permits replacing the oracle by a reducible one for a short-query normal form. Here the same set answers every question. See also the [comparison of three conventions](https://redirect.cs.umbc.edu/~chang/papers/log/l-book.pdf#page=4) by Hartmanis, Chang, Kadin and Mitchell and [Baker, Gill and Solovay, Theorems 1, 3 and 5](https://doi.org/10.1137/0204037) for coding by length, an unseen word and future reservations. These are methodological precedents. No external theorem is required for the new construction. Priority and independent review remain open.
