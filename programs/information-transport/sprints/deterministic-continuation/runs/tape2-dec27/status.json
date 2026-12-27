@@ -14,8 +14,8 @@
   "cutoff": "2026-12-27T20:48:42Z",
   "review": "2026-12-27T22:48:42Z",
   "status": "accepting",
-  "as_of": "2026-12-27T15:15:14Z",
-  "catalog_revision": 6,
+  "as_of": "2026-12-27T15:17:02Z",
+  "catalog_revision": 7,
   "tickets": [
     {
       "id": "tape2-prefix",
@@ -26,9 +26,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T14:50:17Z",
-      "expires_at": "2026-12-27T16:14:11Z",
+      "expires_at": "2026-12-27T16:16:38Z",
       "description": "What must a deterministic decider retain before seeing the final input bit, even if it can keep a full copy?",
-      "checkpoint_at": "2026-12-27T15:14:11Z"
+      "checkpoint_at": "2026-12-27T15:16:38Z"
     },
     {
       "id": "tape2-check",
@@ -51,9 +51,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T14:50:49Z",
-      "expires_at": "2026-12-27T16:14:54Z",
+      "expires_at": "2026-12-27T16:16:51Z",
       "description": "Can the same late suffixes give different exact MCSP answers across a large family of prefixes?",
-      "checkpoint_at": "2026-12-27T15:14:54Z"
+      "checkpoint_at": "2026-12-27T15:16:51Z"
     },
     {
       "id": "tape2-motion",
@@ -64,9 +64,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T14:51:04Z",
-      "expires_at": "2026-12-27T16:12:54Z",
+      "expires_at": "2026-12-27T16:16:27Z",
       "description": "Which work moves must one actual MCSP continuation pay for after the prefix is stored?",
-      "checkpoint_at": "2026-12-27T15:12:54Z"
+      "checkpoint_at": "2026-12-27T15:16:27Z"
     },
     {
       "id": "tape2-layout",
@@ -77,9 +77,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T14:50:47Z",
-      "expires_at": "2026-12-27T16:12:45Z",
+      "expires_at": "2026-12-27T16:16:47Z",
       "description": "Can one cheap tape layout answer every late choice on the proposed MCSP families?",
-      "checkpoint_at": "2026-12-27T15:12:45Z"
+      "checkpoint_at": "2026-12-27T15:16:47Z"
     },
     {
       "id": "tape2-scale",
@@ -93,6 +93,19 @@
       "expires_at": "2026-12-27T16:12:36Z",
       "description": "How large must a one-run time charge be to beat every fixed polynomial in the MCSP threshold?",
       "checkpoint_at": "2026-12-27T15:12:36Z"
+    },
+    {
+      "id": "tape2-check-intervals",
+      "question": "Let $N=2^n$, $\\ell=\\lceil\\log_2 n\\rceil$ and $256n\\ell\\le S\\le n^2$ integral. YES means a length-$N$ table in increasing binary address order has a circuit of at most $S$ binary AND, binary OR and unary NOT gates, with free inputs, fan-out and output choice, and either free or unit-cost constants. Set $k=\\lfloor (S/(256n))^{1/3}\\rfloor$, $a=2^{\\lceil\\log_2(nk/\\ell)\\rceil}$, $q=2^{\\lceil\\log_2(k\\ell)\\rceil}$. Use fixed polynomial bases over the binary field for the fields of orders $a,q$. Split each address into high word $u$ and low fields $x,y$ of $\\log_2 a,\\log_2 q$ bits. Treat successive groups of $\\log_2 a$ bits of $u$ as coefficients, padding the high end with zeros. Evaluate the polynomial at $x$. Regroup its value likewise in $\\log_2 q$-bit coefficients and evaluate at $y$, obtaining $c_u(x,y)$. The random table $z$ has entry $U_{x,y,c_u(x,y)}$ for independent fair bits $U_{x,y,v}$. This law precedes the machine.\n\nUse a fixed deterministic finite control and alphabet, one work head on the integer line and a separate pausable forward input with permanent marker. Each step reads both symbols, may replace the scanned work symbol, moves the work head by at most one and advances input by zero or one. Allow an arbitrary initial configuration common to the length and threshold. No clock, position signal, reset or other storage. Require exact decision on every input, one verdict and all work through halt. Normalize early decisions by draining without work movement or changes. Optionally give one bit of exact support membership only at the marker.\n\nCut after advancing past the penultimate symbol before testing the final bit. Let $V$ be the work span through that cut including the initial and landing cells. Allow either last bit in the ordinary model, and only the flipped last bit $1-z_{N-1}$ in the model with the marker signal (zero-based indexing). For every such machine and fixed $A>0$, do there exist $c,\\delta>0$ such that for all sufficiently large $n$ uniformly over these thresholds, outside seed mass at most $2^{-\\delta S}$, if prefix work moves are at most $AN$ then there are at least $cN/S$ pairwise disjoint intervals of $V$, each of length between $cS$ and $S/c$, with the following simultaneous properties? Number the work alphabet cyclically and subtract the initial tape symbol by symbol at the cut. Each interval has at least $cS$ unequal adjacent pairs in that difference tape. For every allowed final bit, on its own subsequent execution from the common cut each of those same intervals has at least $cS$ distinct sites whose symbol changes after the cut, even counting restored sites, and every internal edge of each interval is traversed at least $cS$ times after the cut. No claim of identical edited sites across choices.",
+      "family": "CHECK",
+      "test": "Freeze prior exposure and an independent adverse test. Review only the stated simultaneous spatial guarantee in the two indicated models.",
+      "verifies": "tape2-prefix",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T15:16:15Z",
+      "expires_at": "2026-12-27T16:16:45Z",
+      "description": "Under a linear prefix move cap, must all allowed final bits force repeated crossings and edits in the same work-tape intervals?",
+      "checkpoint_at": "2026-12-27T15:16:45Z"
     }
   ]
 }
