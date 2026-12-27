@@ -1,0 +1,33 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-incidence",
+  "question": "Use --obligation reuse. In the deterministic batch model at 3220c18a65d2f4ee33a5ea690d46bc106a4537a6 take all singletons and any other public requests, $h$ private supplier bits on $[h]^h$, one common binary table, exact post-report choice and free computation. For arbitrary sequences, is $Q=h/2+o(h)$ equivalent to the following deterministic condition? Delete a fixed $o(h)$ rows, then give each remaining row exactly $t\\ge1$ labels in a common finite universe, with each label on $o(h)$ rows and every permitted batch having at most $(1+o(1))t$ distinct labels on its remaining rows, uniformly. All quantities may vary with $h$. Nothing is deleted from the actual protocol. This would replace the failed partition necessity with a criterion permitting overlap. Verify the proposed implication and recheck sufficiency with one decoder. Protect to 17:16 UTC or resolution. Structural only. No cryptanalysis or solver development. Follow project math conventions.",
+  "family": "REUSE",
+  "test": "Supervisor deduction to verify and record. Use (1) of sb-partitions at 5cdf4f4f0da97c991fefea627ad780dbf0b62a26. Labels are paths of indices, not partitions. At each prefix with live rows $W$ use its own witnessing supplier cell. Child $i$ keeps rows whose projection contains $i$. Discard children above $3|W|/4$. For $|W|\\le\\epsilon h$ give all survivors the same $Q$ children. Set $\\epsilon=(L/h)^{1/4}$. Test that at each large node the fractional loss of row incidences relative to $Q|W|$ is $O(L/(h\\epsilon^2))$ by the variance bound. After $k=\\lceil\\log_{4/3}(1/\\epsilon)\\rceil$ steps total incidence should be near $hQ^k$. Meanwhile a given batch can follow at most $Q$ children at every prefix by the whole union bound on that cell. Delete rows of high deficit once and trim the rest equally. Test repeated paths, rounding, and exceptional original demands. Stop at equivalence, first valid obstruction or earlier resolution.",
+  "verifies": null,
+  "summary": "For arbitrary batches including singletons, exact $Q=h/2+o(h)$ with $h$ private supplier bits and one binary table is equivalent to sparse overlapping labels with uniform batch union at most $(1+o(1))t$ after one fixed $o(h)$ row deletion.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-batches",
+    "uses=sb-dec27/sb-partitions"
+  ],
+  "subjects": [
+    "communication complexity",
+    "set systems",
+    "covering arrays"
+  ],
+  "significance": "A single deterministic assignment characterizes negligible extra report cost even for growing batches where every small-block partition can fail. Counting full paths controls the entire batch through changes of supplier cell. The reverse code includes exceptional indices within the original supplier budget and uses one public decoder.",
+  "prior": "Radhakrishnan 1997, pp. 161–164 gives the permanent bound in the earlier subset estimate. Louis and Makarychev 2016, Definition 2.1 controls hyperedge cuts by vector distances. Moura, Raaphorst and Stevens v2, Theorem 1.3 bounds arrays for given edges. The new step extracts simultaneous labels from any near-minimal exact protocol using the supervisor proposal for index paths.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-incidence/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-incidence/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-incidence/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-incidence/Incidence.lean"
+  ],
+  "published": "2026-12-27T13:32:48Z",
+  "obligation": "reuse",
+  "premises": "Public nonempty batches including every singleton, arbitrary $x\\in[h]^h$, private $h$ supplier bits before the request, one arbitrary binary table, exact deterministic fixed reports and free local work. The reader knows all addressed entries and chooses a row after the report. One fixed set of $o(h)$ rows is set aside for the criterion only. Each other row has $t\\ge1$ distinct labels, each label occurs on $o(h)$ rows, and every original batch uses at most $(1+o(1))t$ labels on remaining rows, uniformly. All parameters may vary.",
+  "gap": "The candidate covers arbitrary sequences under this contract. The subset estimate and the reverse code are hand arguments. Lean checks the finite conversion given the local bounds. Independent review and priority remain open. No matching finite rate, efficient construction or transfer to unrestricted access is shown."
+}
