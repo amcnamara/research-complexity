@@ -1,0 +1,47 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-check-assembly",
+  "question": "Fix integers $R\\ge1$ and $k\\ge0$. For a finite simple undirected graph $G$ of maximum degree at most three let $H_R(G)$ have the same vertices and exactly the edges lying on simple cycles of length at most $2R+1$. Let $h_R(G)$ count vertices by isomorphism type of the induced rooted uncoloured closed ball of radius $R$, without outside degrees. The set of exact histograms $h_R(G)$ with $\\mathrm{tw}(H_R(G))\\le k$ is effectively semilinear. For fixed $R,k$ membership and construction of one realizing graph when feasible take deterministic polynomial time in the prescribed unary size $n=\\sum_T h_T$, with no width restriction on $G$ itself. A fixed table assigning a zero or one score to each type conditional on fixed capped histogram entries can simultaneously impose that the total score be exactly half the positive size. All scores are computed on the same graph.",
+  "family": "CHECK",
+  "test": "Freeze an independent adverse test and prior exposure before disclosure. Obtain the exact pin from the supervisor. Report verdict by implication, scope and verification limits.",
+  "verifies": "l2-realize",
+  "summary": "For fixed $R,k$ with $\\mathrm{tw}(H_R(G))\\le k$, exact ball histograms are effectively semilinear. Unary polynomial time suffices to construct one graph satisfying a feasible histogram and capped half test",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "finite spectra",
+    "graph realization"
+  ],
+  "significance": "Confirms that pairing away from short cycles preserves exact overlaps and one graph for every vote under the stated width restriction.",
+  "prior": "Bordenave and Caputo Lemma 4.9, Fichtenberger, Peng and Sohler Lemma 8 and Adler and Harwath Lemma 13 cover tree balls, high-girth exchanges and bounded-width histograms respectively. The review permits retained cycles and bounds width only on their edges. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-assembly/review.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-assembly/independent.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-assembly/Bridge.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-assembly/overlap.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-assembly/exchanges.py"
+  ],
+  "published": "2026-12-27T19:00:39Z",
+  "obligation": "realization",
+  "premises": "At fda63f108146d58972ecd70d0e871322379d5183 fix $R\\ge 1$, $k\\ge 0$ and any capped score table. The graph is finite, simple, undirected and subcubic. Only edges on cycles of length at most $2R+1$ count toward the width bound. Count exact induced uncoloured rooted balls without outside degrees. Deterministic time polynomial in unary $n$ after fixed setup. Exact half requires positive size.",
+  "gap": "The first open step is realizing the marked short-cycle subgraph at unrestricted width. No bound for general size decision follows. Four Lean walk lemmas supplement hand proofs. The pin covers the assembly claim only. The auxiliary obstructions.md and cycles.py have changed on main.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T18:25:40Z",
+      "test": "Rival explanation: pairing compatible loose ends after counting a bounded-width part creates short cycles, identifies nearby vertices or adds an induced boundary edge. Try a single diamond with its two degree-two tips forced to be adjacent, sparse versus abundant repeated types, and paths of lengths 2R and 2R+1 closed by one edge. Test simultaneous switches against mixed and repeated-edge cycles and independently reconstruct what a radius-R ball can see through a free edge. Check whether any exceptional pairings, type refinement, witness extraction and capped half test really preserve exact counts, the width bound on H alone and effective polynomial unary cost.",
+      "exposure": "Reused CHECK session. On l2-review I read this sprint brief, program state and register, literature and search notes, the historical clock and square review, and related index hits. I therefore know the shared-graph requirement, overlap and local type questions, and that bounded-width tree automata and Parikh counts were proposed as controls. I have not previously reviewed this assembly claim or seen its proof to my knowledge. General familiarity with bounded-treewidth logic and graph switchings."
+    },
+    "pin": {
+      "at": "2026-12-27T18:43:46Z",
+      "revision": "fda63f108146d58972ecd70d0e871322379d5183",
+      "files": {
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize/assembly.md": "0b67889990f82e51aa22203c96643abd4b5b51a3016f6e5e92607eac03072bb5",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize/cycles.py": "80fc042eab12a82cf36cbba5005e437e2eaa107e74a74edd08425f7874493ce2",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize/glue.py": "940696a579165912bf90809f87106fd2652c6f59cc32f9ec03a90674b7878f88",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize/obstructions.md": "e35d1cc22b47ed1036b6404695d7d59a0ecd81646be6495ca0e202240697c64f"
+      }
+    }
+  }
+}
