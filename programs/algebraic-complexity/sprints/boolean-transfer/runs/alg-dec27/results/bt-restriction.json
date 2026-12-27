@@ -1,0 +1,33 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-restriction",
+  "question": "Assess the structural cost of the bt-interleaved observations. Fix the nine independent queries before seeing any masks, at the stated width $w=\\Theta(\\sqrt{\\log n})$, conditional on nonzero boundary vectors. With high probability over the queries, can one projection to constants and positive input variables turn all nine bits simultaneously into the same unweighted full-cube grid parity on side $\\Omega(n)$ and alphabet $n^{1-o(1)}$? Test the exact formal state sums too. Charge the grid and alphabet blowup, variable occurrences, effect of sharing and hardwiring, and separate fixed typical queries from a restriction for every distribution or the averaged existence decision. Check prior reductions. This is a structural polynomial projection only. Protected to 09:05 UTC unless resolved. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Preserve the existing run and clock.",
+  "family": "DECISION",
+  "test": "Supervisor control for constant alphabet on the same side. Prescribe nonzero intermediate row vectors in every product so the final bit is one. Use a separate label set on each edge of one perfect matching. Try disjoint candidate labels until all tuple transitions at both ends have the assigned rows in all nine queries. For large alphabets, subdivide the logical grid at constant spacing. Give each data site a choice of a private extra index along one incident wire. The receiving relay need only check the logical label if a separate dangling edge and leaf can realize every needed relay transition. Check simultaneous uniqueness, boundary and unused sites, and whether a read-once coordinate restriction suffices.",
+  "verifies": null,
+  "summary": "With high probability one read-once restriction sends all nine fixed random matrix sums to grid parity on side $\\lfloor n/3\\rfloor$ with $n^{1-o(1)}$ labels, even as formal polynomials.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-interleaved",
+    "uses=alg-dec27/bt-decision"
+  ],
+  "subjects": [
+    "grid parity",
+    "matrix product weights"
+  ],
+  "significance": "Typical exact observations contain full-cube parity at input length $N^{1-o(1)}$ even with sharing. The restriction preserves the orientation of both kinds of bands and separates the mask support for correctness from that for the representation.",
+  "prior": "The November 2026 grid preprint projects ordinary subgraphs and minors by routing labels. Here private tags and leaf choices enforce simultaneous nonzero coefficients in independently ordered weighted products. Read-once refers to coordinate substitutions. Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-restriction/README.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-restriction/bands.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-restriction/costs.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-restriction/Projection.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-restriction/controls.py"
+  ],
+  "published": "2026-12-27T08:23:38Z",
+  "obligation": "formal",
+  "premises": "Even side $n$, nine independent binary queries of width $\\Theta(\\sqrt{\\log n})$, uniform invertible tuple matrices and nonzero boundaries. For each fixed order, a draw-dependent common substitution uses constants and positive coordinates. Every edge labeling has one extension. The same axes at spacing three preserve bounded band span. Internal relays use up to $n$ fixed ones.",
+  "gap": "Transfer to a fixed exact hardwiring does not give a lower bound for the averaged existence decision. A small physical cap below the logical alphabet misses the internal relay rows. Off-promise band identities need the image of the logical cube. The explicit superpolynomial formal exponent uses an external preprint premise."
+}
