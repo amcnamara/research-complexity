@@ -1,0 +1,40 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-synth-slack",
+  "question": "Under symmetry and endpoint, for the receiver logic-symmetry-degree test the necessity of exact saturation. On one labelled simple undirected graph of maximum degree at most three use ordinary two-variable first-order sentences with equality, adjacency and a singleton naming the first vertex. At positive size $n$ require at least $\\max(1,\\lceil n/2\\rceil-\\lfloor\\sqrt n\\rfloor)$ distinct starts of each truth value. Is existence through an inclusive unary bound equivalent to full bounded order inspection, or uniformly inspectable? Require both directions for an equivalence, fixed translations before the bound, setup and unary writing charged, one deterministic algorithm polynomial per fixed description with no effective degree assumed. If this remains open, establish the sharpest control for fixed additive slack and exhibit the first family invalidating the transfer with increasing slack. Relate your result to the receiver's coverage argument and your sublinear minority algorithm. Protect through 15:43 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "SYNTH",
+  "test": "Test whether many local successes on one component can hide a small set of missing votes that invalidates every history. Charge every auxiliary vertex and test the unbounded sizes of false positives even for a globally empty source. Distinguish a flaw in the port construction from a barrier for arbitrary translations.",
+  "verifies": null,
+  "summary": "At degree at most three, requiring $\\max(1,\\lceil n/2\\rceil-\\lfloor\\sqrt n\\rfloor)$ first vertices of each sign for a two-variable graph sentence is equivalent to full bounded order inspection through inclusive unary bounds.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-symmetry-degree",
+    "uses=logic-dec27/logic-synth-degree",
+    "uses=logic-dec27/logic-synth-orders"
+  ],
+  "subjects": [
+    "finite-model-theory",
+    "bounded-degree",
+    "order-invariance"
+  ],
+  "significance": "One wrong read defeats the original grid at arbitrarily large sizes. Four grid views force a short accepting computation despite missing votes. The bounded-degree algorithm for a sublinear minority pays for separate neighborhoods and does not reach this threshold.",
+  "prior": "Durand, Romashchenko and Shen v7 Theorem 2 supplies self-similar tiles. Becker and Mosheiff Theorem 1.16 concerns permutation stability. Dawar and Kopczyński Theorem 2.4 uses unary colors and unrestricted first-order syntax. The receiver supplied disjoint cells under exact balance. Chen and Flum Theorem 7 gives the endpoint. No priority claim.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-slack/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-slack/packing.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-slack/windows.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-slack/seam.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-slack/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-slack/Packing.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-slack/Transport.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-slack/seam.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-slack/bundles.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-slack/stress.py"
+  ],
+  "published": "2026-12-27T13:41:20Z",
+  "obligation": "symmetry",
+  "premises": "One labelled simple graph, equality, adjacency, one first-point singleton, no other labels. The full test varies two orders on one relational structure. One deterministic algorithm polynomial per fixed description, with no effective exponent assumed. The compiler fixes the tile search, clock, eight directions and $2B$ vertices per bundle before the bound. Forward output $2B(\\tau(J)+1)^8$ charges unary writing. Reverse preserves size. Both complement once.",
+  "gap": "No decision on existence of the full inspector. The finite tile argument, port interpretation, clock and translations need independent review. Lean checks clean transport, counting and size inequalities given the local hypotheses. The entire compiler has not been formalized. Priority and receiver uptake remain open."
+}
