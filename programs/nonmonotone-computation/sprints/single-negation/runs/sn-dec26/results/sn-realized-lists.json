@@ -1,0 +1,44 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-realized-lists",
+  "question": "In the exact total increasing model of sn-total-price with positive size $M$, charge $a=S_1(h)+1$, $m$ raw inputs, $t$ prescribed positive unit-gap lists, total price $T$ and common strict reverse product price $R$ as in its result.md, test whether realizability of exceptional pairs by those lists gives a fixed exponent below $4/3$ on $(T+R)/a$ for $M/a$ up to polynomial loss in $m+1$. Work first on sparse residual incidences after grouping. Price the signal needed to cause them or preserve one expensive product despite them. A counterexample needs actual lists and source cost. Keep the one output, arbitrary redesign and the order of quantifiers. Structural only, no cryptanalysis or solver development.",
+  "family": "RANDOM",
+  "test": "Compare the matching control in sn-total-price at both price scales with actual weighted positive circuits. Identify the first step that fails on abstract graphs and separate promise claims from total ones. Preserve any new inequality with its assumptions.",
+  "verifies": null,
+  "summary": "Predicting one exceptional neighbor at the rate in (6), or ranking spread edge laws as in (30), gives $M/a\\le\\mathrm{poly}(m+1)((T+R)/a)^{6/5}$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-total-price",
+    "uses=sn-dec26/sn-common-box",
+    "uses=sn-dec26/sn-margin-prior",
+    "uses=sn-dec26/sn-reverse",
+    "uses=sn-dec26/sn-reverse-box",
+    "uses=sn-dec26/sn-slack"
+  ],
+  "subjects": [
+    "Randomized NOT budgets"
+  ],
+  "significance": "An obstruction to $6/5$ must support one law spread at both ends of the remaining exceptional edges. The positive comparison accepts it surely and almost never accepts the independent version. One matching of individual inputs can require the full positive price up to length factors on the tagged promise.",
+  "prior": "Extends the total-price assembly and reversed comparison at d415880. Uses the directed score of SYNTH at a9706a6 with disagreement on the actual coupling, the earlier hard set and shared corrections, and the signed character lists. Compare Ben-David and Blais Theorem 7.1 and the positive carries of Beimel and Weinreb. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-realized-lists/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-realized-lists/signals.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-realized-lists/sampling.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-realized-lists/coupling.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-realized-lists/pivotal.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-realized-lists/blocks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-realized-lists/ties.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-realized-lists/diagonal.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-realized-lists/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-realized-lists/Signals.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-realized-lists/Rank.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-realized-lists/check.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-realized-lists/rank_check.py"
+  ],
+  "published": "2026-12-27T02:11:31Z",
+  "obligation": "saving",
+  "premises": "One increasing bit on $m$ raw inputs, exact unrestricted redesign, $M=S_0(h)$, $a=1+S_1(h)$. Prescribe $t$ lists with gaps $g_i\\ge1$ on all extremal pairs. Use $T=(1+b)\\sum_i T_i$ at charge $a+S_0(P)$ and the maximum separator price $R$ on one product with $B_i>b g_i$ for all lists. For $6/5$ assume (6) with $K\\le\\mathrm{poly}(m+1)t$ and polynomial relative map cost, or (30) on the residual edge laws.",
+  "gap": "No proof that genuine lists give the required predictions or directed scores on all residual laws. Neither calibration on the tagged promise supplies gaps on all extrema. The general exponent below $4/3$ remains open."
+}
