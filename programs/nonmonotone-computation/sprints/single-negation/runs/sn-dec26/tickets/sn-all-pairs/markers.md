@@ -13,7 +13,7 @@ on every pivot and pair, polynomial exact last-NOT deletion follows. In particul
 
 ## A short encoding of the tests
 
-Take $m$ positions $R$ and $`\ell=\lceil1024\ln m\rceil`$ as in [the coverage bound](score.md). Use a family of rows $`F_r\subseteq R`$ such that for every pair $e$ and every disjoint $`\ell`$-set $X$, there is a row containing $e$ and avoiding $X$. These are the rows of a [cover-free family](https://arxiv.org/pdf/1507.07368#page=1). The row property also holds for smaller forbidden sets by extending them.
+Take $m$ positions $R$ and $`\ell=\lceil1024\ln m\rceil`$ as in [the coverage bound](score.md). Use a family of rows $`F_r\subseteq R`$ such that for every pair $e$ and every disjoint $`\ell`$-set $X$, there is a row containing $e$ and avoiding $X$. These are the rows of a [cover-free family, Definition 1](https://arxiv.org/pdf/1507.07368#page=2). The row property also holds for smaller forbidden sets by extending them.
 
 For large $m$ it suffices to take
 
