@@ -1,0 +1,47 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-common-cut",
+  "question": "Revised GLOBAL. Finish explicitly with --obligation circuit. Keep the fixed four-regular family and singleton charge of e638109d5b122b70c97ec46d6c94e7b47d3d9ee6, $P=16v$, both full closures exact and arbitrary outputs elsewhere. Let $p$ be the actual NOT-input word in topological order, compared lexicographically. For a separator of size at most $P^8$ with $2^k=o(P)$, does every binary span window of some growing width on $n=\\lfloor P^\\epsilon\\rfloor$ variables for some fixed $\\epsilon\\gt0$ admit a positive substitution to these closures and one cut $a$ with $p\\ge a$ on every yes image and $p\\le a$ on every no image? No ties required within either side. This would allow the same comparison circuit across the window. First test true wire substitutions with the two-vertex product coverage in span.md. Allow different substitutions for different matrices or intervals. A barrier must state the exact class of substitutions, whether the producer counterexample has a legal continuation and the first obstruction to arbitrary circuits. Compare the bounded exceptional-prefix proof at 79f99408b301807cfc9377cbc7cce6b34a8452cb. Price every binary AND/OR and unary NOT including input complements and all shared producers once. Wires, constants, depth and fan-out free. Preserve the three checked premises and distinguish any minor hypothesis. Structural only. Protected through 20:40 UTC or decisive handback.",
+  "family": "GLOBAL",
+  "test": "Test whether opposite extreme transcript values on the two sides can always be made to meet in the correct order with one cut across the entire image. Separate witness-dependent arguments from one positive input map.",
+  "verifies": null,
+  "summary": "With $2^k=o(P)$, a different subset-count threshold at every prefix still permits one wire map and one cut on growing binary span windows for each $0\\lt \\epsilon\\lt 1/4$. A cheap producer blocks all wire assignments in a fixed paired subcube. Arbitrary circuits and placement remain open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-residual",
+    "uses=lift2-dec27/l2-check-uniform",
+    "extends=lift2-dec27/l2-direct",
+    "uses=lift2-dec27/l2-parallel",
+    "uses=lift2-dec27/l2-escape",
+    "uses=lift2-dec27/l2-basis-gap"
+  ],
+  "subjects": [
+    "limited negation",
+    "monotone circuits",
+    "binary span",
+    "Tseitin"
+  ],
+  "significance": "At the literal $P^8$ cap, a different subset-count comparison at every prefix still yields one monotone circuit on a growing window for every $\\epsilon\\lt 1/4$. Whole transcript thresholds allow separate real weights at $\\epsilon\\lt 1/6$. A middle-layer count blocks all wire assignments in a linear subcube. The rank test separates the cost of global ordering from the placement issue. Nine Lean declarations and four finite replays check parts of the deductions.",
+  "prior": "The earlier bounded-exception argument uses equal observations. The wire span routing gives six equal-weight witnesses per word. Amireddy, Jayasurya and Sarma query successive producers, and Kardeş v1 Section 5 gives width-dependent layer bounds. Here two stopping directions and one fixed permutation handle changing score lists. Use corrected dormant future copies in commit e98980003. Independent review and priority remain open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-common-cut/evidence.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-common-cut/scores.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-common-cut/adaptive.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-common-cut/prefix.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-common-cut/pairs.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-common-cut/rank.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-common-cut/maps.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-common-cut/Cut.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-common-cut/Rigidity.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-common-cut/trials.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-common-cut/bank.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-common-cut/mux.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-common-cut/rank.py"
+  ],
+  "published": "2026-12-27T19:44:45Z",
+  "obligation": "circuit",
+  "premises": "Fixed four-regular family and singleton charge, $P=16v$, both full closures exact, free answers elsewhere. Count physical binary AND, OR and unary NOT once including all producers. One map per matrix and window, one cut of the actual NOT-input transcript. The main transfer assumes short conditional certificates and (10)–(11), or short adjacent-boundary certificates (7). These need expansion alone. The checked baseline retains simultaneous induced packing, fixed Index lifting and connected rational degree. The fixed-menu variant and stronger rank scale use a separate minor premise. The rank cost exclusion uses Cavalar et al. v1 Theorem 4.16.",
+  "gap": "No implication from arbitrary small producer networks to the required path lists is known. The cheap obstruction permits repetitions but fixes a physical subcube. It has an exponential continuation, and a capped continuation conditional on a separator with $4P^2$ slack. The rank obstruction permits arbitrary locations with few repeated labels, but its ordering is too costly. Unrestricted wire placement and the general NOT question remain open. Positive circuits with no added-size bound can evaluate the answer directly."
+}
