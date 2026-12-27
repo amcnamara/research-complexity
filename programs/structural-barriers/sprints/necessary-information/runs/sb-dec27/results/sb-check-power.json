@@ -1,0 +1,56 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-power",
+  "question": "Let $X,Y,Z$ be finite and $f$ Boolean with nonempty domain exactly $P(x,z)\\land Q(y,z)$. Let $w$ be the minimum total nonnegative weight of complete rectangles inside $P$ covering each pair of $P$ to weight at least one. Suppose $D_1(\\alpha(x),y,z)$ with at most two binary bits for $\\alpha$ computes $f$ with pointwise error at most $1/3$, and $D_2(\\beta(x,y),z)$ with at most one binary bit for $\\beta$ computes $f$ exactly. Is it true that there exist absolute constants $C,\\gamma>0$ such that every such task admits $D(B(A(x),y),z)$ with pointwise error at most $1/3$ on every legal triple and both lengths at most $Cw^{1-\\gamma}$? Only displayed arguments and independent public coins after inputs are fixed. Work and descriptions free, binary lengths fixed maxima counting all control and padding.",
+  "family": "CHECK",
+  "test": "Freeze exposure and an independent first test before disclosure. Return a verdict on the stated uniform claim. Protect through 21:34 UTC or resolution. Use project math conventions. Structural only. No cryptanalysis or solver development.",
+  "verifies": "sb-power-saving",
+  "summary": "Two first bits at pointwise error $1/3$ and one exact second bit give both chain lengths $O(w^{1-\\gamma})$ for an absolute $\\gamma>0$ on factored domains.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "communication",
+    "probability",
+    "fractional rectangle covers"
+  ],
+  "significance": "Retain the restricted power saving. A five-tile test defeats one unamplified comparison sample. Fresh repetitions and a common surviving transition set avoid a union over all questions. The four-label estimate is tight at $1/6$ and reaches $1/5$ on five labels. A larger first alphabet would need a new argument.",
+  "prior": "Prior review of the qualitative two-bit conversion and related fractional cover results. Aaronson Theorems 5 and 6 concern scalar agreement, Tao Theorem 2.11 coarse and fine approximations, and Sundaresan Definition 9 couples the first two inputs. None provides this pointwise chain conversion with the reverse table charged. Citation and edition coverage is incomplete.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-power/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-power/Energy.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-power/Overlaps.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-power/Transcript.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-power/checks.py"
+  ],
+  "published": "2026-12-27T19:20:58Z",
+  "obligation": "chain",
+  "premises": "Nonempty finite Boolean domain exactly $P(x,z)\\land Q(y,z)$. The minimum fractional weight $w$ covers every pair of $P$ by complete rectangles inside it. The separate messages depend on $x$ and on $(x,y)$ respectively. For $D(B(A(x),y),z)$ require pointwise error at most $1/3$ with public coins independent of the fixed inputs. Both messages have fixed maximum binary lengths with every control bit and all padding. Work and descriptions are free.",
+  "gap": "Confirmed for the stated budgets at the immutable pin. Lean checks a uniform stage bound from the energy inequalities, graph and overlap implications, and recovery and size of the table of forward replies. Interpreting the hypotheses, conditional projections, sketches, probability estimates, minimax and compilation retain hand steps. No verdict on the optional sharper stage count or extensions. Optimal exponent and priority remain open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T18:52:56Z",
+      "test": "Try to force linear cost with many possible last questions under a small fractional cover and incompatible local answers. First normalize the exact one-bit second decoder on nonconstant questions to an orientation of one shared bit. For a fixed middle input, try a cycle of overlapping supported rectangles and two first inputs that force opposite bits on an overlap. Test whether fixing a good first seed or a representative middle input per question silently requires simultaneous accuracy on an arbitrarily large family. Conversely try to use sparse public samples and a fixed input error budget to prevent this obstruction. Audit every sample index, coverage miss, amplification and control bit in worst-seed lengths, including unit weight and arbitrarily many duplicate or rare questions.",
+      "exposure": "I am the returning CHECK reviewer for eighteen earlier statements in this run through the partial read-coverage check. I have substantial exposure to the opening deterministic chain and witness, the earlier public-coin and fractional-cover reviews, allocation, weighted and total settings, pooled decoding, request families, read-once gate and prediction arguments, and related literature searches. This overlaps the present topic. I have only consulted the allowed startup material and isolated question for this assignment. I have not seen this parent proof for the test."
+    },
+    "pin": {
+      "at": "2026-12-27T18:53:13Z",
+      "revision": "06a1247a5bb35474337ad29bba7773ad28218f24",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-power-saving/Costs.lean": "438d2087f0c1b63cea323df97255c3d2717ed2b2d11081950c0160a03fcb1d5b",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-power-saving/Direction.lean": "ba5dccf4ea1d85c0f3bb89fe9224ce501423a9360716e4f1cae1507fde2006bb",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-power-saving/Returns.lean": "c0447874bdde49cbd75d647cfdc61b1da5f35625786b8dbf707978852ddf48af",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-power-saving/comparison.md": "23d31f2c33eafc80b81ba36637ef740e438e931c48162a0bbe97dc1c2c30f191",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-power-saving/controls.md": "de696cc920120e49e68c3c8bc0b207df0892f43de977b2857f8ecdce55171173",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-power-saving/proof.md": "ccd12e0b9d8eb9a271b58e23c8dabbf7a8b1ddf92dec02afb4705065e34e72ab",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-power-saving/replay.py": "5359b631ed05bcf472b7e7627bf43f70cf793756c4e3b4f3ad4cea5ddfb35082",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-power-saving/stages.md": "9e1ca6bc2f3b0be19926046f8f67e548ee44b5d073a2883ff705587858909627",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-power-saving/stages.py": "cb626de3edb3b2b89c7036dc52fe64f511155eb3efc4bea3c3c5fe8e04fbd653",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-power-saving/tails.md": "39cd0b9cce5275a97b0037819a2ab08b71151295bea50cafd3b4fa0a0fd1329f",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-power-saving/verify.sh": "530ba36be0bffc3718b83cb88b1067d283b84f628d69a9295b240d1010e0eaf5",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-power-saving.json": "bc3410f5ba7398ba98f5ffc372162ce2cd5b4097b0d527b9d0d6cbdc3863f824"
+      }
+    }
+  }
+}
