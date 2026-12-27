@@ -1,0 +1,35 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-rank-quadratic",
+  "question": "Fix $N=2^n$, exact charged De Morgan MCSP at threshold $n^2$, and the tree and edit parameters of mag-rank-shared at $t=\\lfloor n\\lfloor\\log_2 n\\rfloor/8\\rfloor$. Allow one arbitrary polynomial over $\\mathbb F_2$ of degree at most two in the address bits, shared across the entire tree and XORed into its output. This gives $2^{\\Theta(n^2)}$ possible masks. With all rejecting columns and real nonnegative factors, is the cost of deleting all these rows from the minimum over $0<\\epsilon\\le1$ still $O(N)$? Verify containment and every translation in the inner budget. Separate what holds on the full shift interval from a bound at small positive shifts. If a transfer fails, identify the quantitative obstruction and test the matching-only subfamily. This is the rank obligation, distinct from a bound on ordinary size. Structural only. Protect to 09:24:44 UTC unless settled.",
+  "family": "TARGET",
+  "test": "Use the supervisor transfer sent after ca060b22d. Weight the XOR slacks in the shared coefficient expansion of mag-charge by downstream path counts instead of enumerating masks. Test disjoint second-difference faces against a deep exceptional path and simultaneous first-degree correction, including the effect of a wrong coefficient on later estimates. Do not assume a large-gap bound on every column or independent masks in different leaves. Check the joint gate budget at the original edit radius.",
+  "verifies": null,
+  "summary": "At exact $n^2$ MCSP, deleting edited trees with any shared quadratic costs $O(N)$ in minimum shifted rank and $O(N(\\log n)^2)$ at every shift through one.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-rank-shared",
+    "uses=mag-dec27/mag-charge"
+  ],
+  "subjects": [
+    "nonnegative rank",
+    "hardness magnification"
+  ],
+  "significance": "Shared expansion pays for $2^{\\Theta(n^2)}$ masks without enumerating them. Disjoint triples prevent wrong quadratic guesses from spoiling the linear estimates. Grouped votes recover the full shift interval with $O((\\log n)^2)$ row blocks.",
+  "prior": "Hrubeš (2020), Theorems 2.3 and 2.5 and Observation 3.8. Uses the CHARGE table recurrence with the supervisor’s path weights and the TARGET parity pullback. Reed (1954) supplies a majority precedent and Samorodnitsky and Trevisan the four-point test. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-rank-quadratic/quadratic.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-rank-quadratic/uniform.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-rank-quadratic/checks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-rank-quadratic/Expansion.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-rank-quadratic/lean_check.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-rank-quadratic/check.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-rank-quadratic/groups.py"
+  ],
+  "published": "2026-12-27T05:47:22Z",
+  "obligation": "rank",
+  "premises": "For sufficiently large $n$, $N=2^n$ and $b=\\lfloor\\log_2 n\\rfloor$. Use all rejecting columns, one global polynomial of degree at most two, a tree of depth at most $\\lfloor n/5\\rfloor$ with at most $\\lfloor n^2/8\\rfloor$ splits, and $t=\\lfloor nb/8\\rfloor$ arbitrary edits. Real nonnegative width is $O(N)$ for $0\\lt\\epsilon\\le(t+1)/(1+N/2)$ and $O(Nb^2)$ for $0\\lt\\epsilon\\le1$. The inner budget covers even $2t$ edits.",
+  "gap": "The residual still has $2^{\\Theta(n^2\\log n)}$ rows and its rank is open. Separate coefficient votes fail to pay for shift one even on matching rows. The uniform result groups coefficients and imposes a margin on row flags only. Lean checks the weighted expansion, nearest-word slack and opposite influence inequality. The disjoint samples, gate counts, full application and residual are hand proofs."
+}
