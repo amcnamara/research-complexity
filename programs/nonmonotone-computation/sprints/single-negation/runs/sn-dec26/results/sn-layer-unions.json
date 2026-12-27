@@ -1,0 +1,40 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-layer-unions",
+  "question": "For $2\\le k\\le m$, let $K(p,q)$ on two $k$-subsets of $[m]$ have an ordinary Boolean circuit of size $s$ on their indicators. Each slice at fixed $q$ is the OR of membership in a subset of left positions, and likewise with sides reversed. On arbitrary independent words $X,Y$ ask whether some $p\\subseteq X,q\\subseteq Y$ of size $k$ has $K(p,q)=1$. Does one polynomial in $m+s$ bound exact positive size under arbitrary nonuniform redesign on the entire cube? Count distinct binary AND, OR and unary NOT gates including input negations, free sharing, constants and wiring. Apply the result to the single-output one-miss model when prime membership patterns cover these full layers and a classifier on individual pairs is supplied at polynomial price. Trace the two slice substitutions, including arbitrary unions from shared gates. If unresolved, obtain an inequality for unbounded rejecting gaps or a sharp barrier to the proposed projected families that survives both orientations. Keep structural, no cryptanalysis or solver development.",
+  "family": "REDESIGN",
+  "test": "Reuse. Test the projected-hit rule of sn-two-labels at ef095a7fd949fa08b3545f4cdc909b8045f247a8 on one growing block with $m=2k$ and $K=[p\\ne q]$. A strict subset of a right witness omitting $i$ fits a left $k$-set containing $i$. Check the resulting forced hits and deficits, despite a cheap threshold rewrite. That control still has zero rejecting gap in sn-pairs. Go beyond both tests. Allow large overlapping rejecting families, keep the classifier price, and distinguish failure of projected lists from any lower bound for arbitrary positive circuits. Bounded probe for this admission window.",
+  "verifies": null,
+  "summary": "Even at $m=2k$, a polynomial classifier with OR slices can require superpolynomial positive size for exact evaluation on unions.",
+  "outcome": "candidate",
+  "links": [
+    "uses=rep-dec25/cr-common-wire",
+    "uses=sn-dec26/sn-pairs",
+    "uses=sn-dec26/sn-two-labels"
+  ],
+  "subjects": [
+    "Boolean circuit complexity",
+    "monotone circuits",
+    "sunflowers"
+  ],
+  "significance": "Exact positive reconstruction of the missed query sometimes requires $2^{\\Omega(m^{1/8}/\\sqrt{\\log m})}$ gates even on attainable child words. A separate family needs $2^{\\Omega(m^{1/12}/\\sqrt{\\log m})}$ gates with one NOT for the query itself. A whole-output redesign can exploit the low cofactor.",
+  "prior": "The sn-two-labels projected witnesses and sn-pairs selected tests are sufficient conditions. Cavalar et al. Theorem 3.3 (2512.19515) and Theorem 2.3 (2611.23109), and Sheshadri Corollary 3 (2608.07611v2) give the approximation, moment and core comparisons. Conflicting labels at one point violate bitwise independence. Priority unresolved.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-layer-unions/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-layer-unions/lower.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-layer-unions/application.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-layer-unions/rectangles.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-layer-unions/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-layer-unions/Overlap.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-layer-unions/Cofactors.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-layer-unions/moments.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-layer-unions/layers.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-layer-unions/rectangles.py"
+  ],
+  "published": "2026-12-27T02:08:43Z",
+  "obligation": "reuse",
+  "premises": "Two complete $k$-layers on $m$ positions per side, both acceptance slices ORs of positions and ordinary classification of size $s=O(m^4)$. Exact evaluation on arbitrary independent unions. One output, all binary gates and unary NOTs counted once, unrestricted nonuniform DAGs. The examples permit $m=2k$ and exponentially many overlapping maximal rejecting rectangles.",
+  "gap": "Independent review remains due for the hitting estimate, per-gate error accounting, thinned graph comparison and realization. A small source with one forced miss can have a hard missed bit yet a cheap positive output. Universal one-miss deletion, input stability and last-NOT separation remain open."
+}
