@@ -1,0 +1,68 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-check-sharing",
+  "question": "Fix $0<\\delta,\\eta,\\beta<1$. Put $K=\\lfloor\\delta N\\rfloor$ and $h=\\lfloor\\eta N\\rfloor$. Let a probability law on $N$ sign bits project uniformly onto every set of at most $K$ coordinates. Encode a word by two input bits per position with only the bit of the given sign on. A finite acyclic circuit with one output, arbitrary fan-out, binary AND and OR gates, these inputs and optional constants accepts every encoded word in the support without error. For an independent uniform word choose a uniform independent $h$-subset of positions, turn both inputs on there and keep the other positions encoded as before. The output is zero with probability at least $\\beta$. Discard unused vertices. Let $g$ be the number of physical binary gates and $e$ the sum over binary gates of their fan-out minus one when positive, counting wire occurrences with multiplicity and excluding primary inputs and constants. Is there $c>0$ depending only on the three fixed constants such that for all sufficiently large $N$, $g\\ge cN\\log_2 N$ and either $g\\ge 2^{cN}$ or $e\\ge cN\\log_2 N$?",
+  "family": "CHECK",
+  "test": "Declare exposure and freeze a self-chosen adverse test before disclosure. Review only the stated claim through 11:24:45 UTC or decision. Structural only. No cryptanalysis or solver development.",
+  "verifies": "lift-completion",
+  "summary": "Under the Dymond–Tompa lemma, the stated mask test forces $g\\ge cN\\log_2 N$ and either $g\\ge2^{cN}$ or $e\\ge cN\\log_2 N$, with one uniform $c\\gt0$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "communication-complexity",
+    "monotone-complexity",
+    "lifting"
+  ],
+  "significance": "The compressed graph has at most $19e+1$ vertices. Only the selected private formula incurs a final descent. Free use of primary rails and constants is compatible with a superlinear lower bound on reuse of binary gate outputs at subexponential size.",
+  "prior": "Substantial exposure to the mask and literal setting and previous CHECK work is recorded in the freeze. Compare Høyer, Lee and Špalek on signed partitions, Karchmer and Wigderson on monotone communication, and Dymond and Tompa on adaptive pebbling. Priority unresolved.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-sharing/review.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-sharing/Game.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-sharing/Compress.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-sharing/Cost.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-sharing/audit.py"
+  ],
+  "published": "2026-12-27T09:36:00Z",
+  "obligation": "reuse",
+  "premises": "Fixed $0\\lt\\delta,\\eta,\\beta\\lt1$. The sign law has uniform projections through $\\lfloor\\delta N\\rfloor$. An exact two-rail binary monotone circuit accepts its entire support and rejects with probability at least $\\beta$ on a fresh uniform word with an independent uniform mask of $\\lfloor\\eta N\\rfloor$ positions set to both signs. Count used binary gates and excess uses of binary gate outputs with wire multiplicity. Uses Dymond and Tompa, CS-83-08, section 2, Lemma 1 on total placements for bounded indegree.",
+  "gap": "No missing implication found for the assigned bounds under the graph lemma. Local Lean checks cover the game transition to a disjoint partition, retained-tree compilation and cost inversion. The physical decomposition, instantiation of orthogonality, counting of fixed-size masks and final private descent are hand arguments. No verdict on further parent claims.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T09:20:01Z",
+      "test": "Try to refute the sharing bound by chains of reconverging diamonds, duplicate child wires and free literal or constant fan-out. Unfolding a linear number of shared gates can already be exponential, so check independently how the additional logarithm is forced across scales without counting a physical gate twice. Test small parity supports, nonuniform weights with uniform low projections, repeated and opposite literals, and fixed-size masks at the boundary where every completion can come from the support. Check singleton gates, unused vertices, both floors, the same positive constant in both conclusions, and any replacement of fixed-size sampling by independent noise.",
+      "exposure": "My earlier CHECK work here covered TRACE, SIGNED, two-address hosts, Boolean range, the regular family, certificate-free estimates, the bare pyramid, literal maps, masks, one-bit products and restricted address order. I have seen program state, related assignments, search hits and commit text. In particular I know the literal encoding and mask setting, bounded projections, monotone circuit and DAG conventions, related lower-bound arguments and their cost distinctions. Prior exposure to this area is substantial. I have not audited this exact gate and excess fan-out statement as a whole."
+    },
+    "pin": {
+      "at": "2026-12-27T09:20:17Z",
+      "revision": "3f43759cd3e9d1570f22db493886a18b62ac1db9",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/Kernel.lean": "3c77d510cd7dbc999ca5a7c16839d773c6d016542b2eed28153c640dea626a63",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/Scores.lean": "251c6f7cda4e6bfa4c46174f136976fc1e2c74abd47629d83464e7b8846300ed",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/ambiguity.md": "62157742321847149ae3f0b9188f7a62e15818d601fb57866ffac5d44ccdf3d1",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/average.md": "08f376c2ee6a151dde86b8dfced6a2e3dd83cd5dcbbd5b2f3927599204f5cae7",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/blocks.md": "5faad39354e222f7aff51a3cf252e960b7a612b682e357af2eaa488561f7c217",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/checks.md": "c9d1c2f1299e43d74551120e0c6de84cb89b923ad02c81d06343238608bdc484",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/costs.py": "093cbe88628152262c52bda6ed473b3c8e914679b25b667ca7dcc6c29039c038",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/gates.md": "89862bec1c80b1208dc2a8a6964deb424d5a477b76c5c4d939afd130f29afafe",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/guards.py": "aeb63c487f9610a4cb74e0373f5498032e627b240eb46d58a35cedd9c2ec90e2",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/history.md": "cfaf7ada8e512cbbffa831f5ed49c78d6d4f30776caea6fa1933eab48f988b34",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/kernel.md": "402e70dc771a49f6e2e5338fc0c2da105d62444d86a9aa1299942a89f54ca7a8",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/labels.md": "1bfe4373cffaae40ca98275f3924097ece820ccc5b4ab4f125b4879984a75791",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/local.md": "d2810688436040c1ac331664d85e3d736b56b1c88dd47778a41c871f3e1fac1c",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/masks.md": "58dd06cd8fd327b1f27950af816040b3c40a3404b906f6344f9e1841a72092f2",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/overlap.py": "21b30e822e898cf0eb30a23412120e204e6d4210ed1862f78a49850ee78092a2",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/paths.md": "f7caebbfbaec65eea04d87702205efbc46c418d6e5d02c79762c6600659acd2e",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/prior.md": "0f9fdce5c4037ba71801ec572b7358809790fb66c926c5e0f05097f5c0d80e22",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/replay.py": "1adf7b96b3b245ba1abf215154dcb2a3b5a088189f8405dad69e28e8398f20d6",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/result.md": "e2b1dba96ff6b1726cd9034a433a3bc21479a5489b7fa7ee51f5f0e955a26378",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/reuse.md": "8b595c3a876b430c5da627f48e9c37c292f792e854ed10d89088f76c9fbbdadd",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/sharing.md": "87587d3564d383071e20e5b042067706e0a984d6162204c1c902465f1d142e5d",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/size.md": "37dad55c8dff703e90d2ba62e4bf5d63e41b9c3ed12cb114e54cf315a9ef9fcd",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/verify.sh": "59547c324fea49174702deacf974413ae2459f103a45cf403de12888293c0946",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/results/lift-completion.json": "155cac94cd70e410124b0584c0d4c36fa6e0c7f5173f23cbe7bea2c6ce0f9659"
+      }
+    }
+  }
+}
