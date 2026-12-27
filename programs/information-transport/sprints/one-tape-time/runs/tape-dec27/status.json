@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T11:45:44Z",
   "review": "2026-12-27T13:45:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T09:00:04Z",
-  "catalog_revision": 33,
+  "as_of": "2026-12-27T09:01:19Z",
+  "catalog_revision": 34,
   "tickets": [
     {
       "id": "tape-reuse",
@@ -353,9 +353,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T08:33:27Z",
-      "expires_at": "2026-12-27T09:59:34Z",
+      "expires_at": "2026-12-27T10:00:39Z",
       "description": "Does the order of writes on one tape prevent many long oracle queries from using almost every packet at low total cost?",
-      "checkpoint_at": "2026-12-27T08:59:34Z"
+      "checkpoint_at": "2026-12-27T09:00:39Z"
     },
     {
       "id": "tape-source-orbit",
@@ -421,6 +421,18 @@
       "expires_at": "2026-12-27T09:57:50Z",
       "description": "Does a single delayed parity of interleaved binary convolution queries force superlinear work-head movement without supplied answers?",
       "checkpoint_at": "2026-12-27T08:57:50Z"
+    },
+    {
+      "id": "tape-check-lines",
+      "question": "Use binary logs. Let $N=2^n$, $S\\ge n^2$ integral, $L=\\lfloor\\log S\\rfloor$, $H=\\lceil\\log L\\rceil$, $w=2^{3H}$, $D=w\\lfloor S(L-10H)/w\\rfloor$, $m=2^{\\lfloor\\log D\\rfloor}$, $b=D-m$, $q=2^{\\lfloor(\\log m)/2\\rfloor}$, $r=q^2$ and $b+rm\\le N$. Let $Y$ be the set of truth tables in increasing binary address order, bit zero least significant, of circuits on $n$ bits using at most $S$ binary AND, binary OR and unary NOT gates in total. Input wires, fanout and output choice are free. Consider both free constants and no supplied constants. Fix any $X\\in\\{0,1\\}^b$, $P=X0^{N-b-rm}$ and any polynomial basis of the field of $q$ elements. Let $U$ be a uniform $m$-bit string. Form a suffix $Z(U)$ of $r$ consecutive slots of $m$ bits, indices starting at zero. Split each slot index into equal high and low halves representing $(a,s)$ over that field. For each offset less than $q^2$ split the padded $2\\log q$ offset bits similarly into $(v,y)$. Its bit is the bit of $U$ indexed by $(v+s+ay,y)$ in that same encoding. For offsets from $q^2$ through $m-1$ use the unchanged bit of $U$ at the offset. A fixed deterministic finite control has a separate pausable one-way input with permanent marker, one two-way work tape with fixed finite alphabet and one work head. It reads the two scanned symbols, may write the scanned work cell and moves each head at most one place per step, without clock, coordinate readout or reset. Give arbitrary common state, head and work tape preparation from $n,S,P$ before testing any suffix symbol. From this same configuration it must halt with one correct bit for membership of $Pz$ in $Y$ on every $rm$-bit continuation $z$. Count work-head unit moves $T$ from this cut through halt, including all work after input ends, with early verdicts permitted. Is every $PZ(U)$ in $Y$, and for each such fixed machine is there $c_M\\gt 0$ such that for all sufficiently large $n$, all admissible parameters, prefixes, bases and exact preparations, $\\Pr_U[T(Z(U))\\lt c_M m^{5/2}/\\log m]\\le 2^{-\\lfloor m/64\\rfloor}$?",
+      "family": "CHECK",
+      "test": "Independent review of the stated membership and movement claims only. Freeze exposure and an independent adverse test before obtaining sources. Preserve both constant conventions. Allow three hours from claim or a decisive verdict, within the existing run.",
+      "verifies": "tape-reuse-many",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Do the prescribed affine permutations always give small circuit tables, and what movement is necessary for exact decision after common preparation?"
     }
   ]
 }
