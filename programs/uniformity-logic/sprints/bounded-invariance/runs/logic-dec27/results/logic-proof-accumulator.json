@@ -1,0 +1,48 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-proof-accumulator",
+  "question": "In the exact register and writer model of logic-proof-sweeps keep $O(L)$ write-only registers, a polynomial cubic-space checked path, the same squared-work forward decoder and all soundness conventions. Allow unboundedly many joins within the clock, but each only appends an entire other register to one fixed accumulator and empties the donor. The accumulator is never a donor. Test whether the unrestricted exact writer requirement for the join-free class implies that for this class, and whether the latter already recovers arbitrary consuming joins. Test the decisive case of long operands carrying varying boundary assignments. Use a globally sound competitor and authenticate all release frames, including mixed and malformed histories. Keep direct simulation, existence of short proofs, and writer implications distinct. Structural only, no cryptanalysis or solver development. Protect through 15:19 UTC unless resolved or decisively blocked.",
+  "family": "PROOF",
+  "test": "Can the nested joins be flattened in chronological order without copying or widening the pending information? Check even two interleaved donor streams and test any lower bound against a release verifier allowed to discard the assignment information.",
+  "verifies": null,
+  "summary": "One accumulator suffices for any fixed number under unrestricted exact writing. Separate shared oracles give $P(B_0)$ with $\\neg E(A_1)$ and $P(A_1)$ with $\\neg E(B_{\\ast})$. The two ordinary implications remain open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-proof-sweeps",
+    "uses=logic-dec27/logic-proof-logcross",
+    "uses=logic-dec27/logic-proof-cubic"
+  ],
+  "subjects": [
+    "proof translation",
+    "streaming string transducers",
+    "oracle separations"
+  ],
+  "significance": "At the original crossing budget, both oracle examples grant actual writers for sweeping and cubic-gap competitors yet defeat even unrestricted polynomial-length simulation of all local walks. Ordinary release covers fixed accumulators and the joint bounded-budget regime.",
+  "prior": "Baschenis et al. ICALP 2016 Proposition 3 concerns finite-state passes. Göös, Pitassi and Watson Lemma 3.5 restores density. Egidy ICALP 2026 Corollary 33 excludes jumps in a different oracle. Here the positive and negative classes differ by consuming joins in one oracle language. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/record.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/direct.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/Freeze.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/direct.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/transfer.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/Boundary.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/transfer.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/mixing.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/diagonal.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/Twice.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/mixing.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/threshold.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/Incidence.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/threshold.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/length.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/Length.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/Selection.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-accumulator/jump.md"
+  ],
+  "published": "2026-12-27T12:16:45Z",
+  "obligation": "proof",
+  "premises": "One polynomial cubic-space checked path, $O(L)$ consuming registers, squared-work forward decoder and squared name retreat, common fallback and completeness. Use $B_0$ for no joins, $A_1$ for a single accumulator and $B_{\\ast}$ for arbitrary consuming joins. The target is unrestricted. $P$ requires deterministic polynomial-time exact writing on every full proof of each globally sound producer. $E$ asks only polynomial length. Two separate recursive oracles charge all roles including formula atoms. Both mixing orders certify the same refutation.",
+  "gap": "Both ordinary reverse implications remain open. The direct targets and proofs valid with arbitrary charged oracle atoms are obstructed. Check the two mixing orders, support and timestamp restoration and the unmarked short-proof selection before independent credit. The probability hypotheses and machine encodings are hand proofs."
+}
