@@ -1,0 +1,47 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-rare-errors",
+  "question": "Use --obligation redesign. For integer $t\\ge2$, $n=2^{4t}$, $h=2^n$, $s=2^{n-t}-1$, compute $[x=i]V_i$ for all pairs of $n$-bit addresses and all binary tables of length $h$. Every independent public seed fixes an acyclic branching program with binary edges, one wire per nonterminal and no other state. Every path reads all address wires once and at least $h-s$ distinct table wires with no repeats, arbitrary order and no run or layer cap. Count total gates including terminals in the worst seed, free descriptions. With pointwise error at most $1/n$ after inputs fixed, is size $o(ht)$ attainable or does an order $ht$ lower bound return? Protect through 21:34 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REDESIGN",
+  "test": "At a66bf941472ee92715a34b725cf758d95d13d45d the exact order is $ht$ and constant error costs only order $h$. The latter scan keeps two parity checks through table gates. Inspect the price of reducing false positives, including redesigns that check agreement at other times. As a control test whether the mixed-prefix obstruction returns on successful diagonals when false positives are forbidden. Distinguish per-seed validity from accuracy on fixed inputs. Preserve the closest comparisons in the parent. Use project math conventions.",
+  "verifies": null,
+  "summary": "Pointwise error $1/n$ permits $\\Theta(h)$ gates with $n$ public seeds. Forbidding false positives or allowing fewer seeds restores $\\Theta(ht)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-missing-wires",
+    "uses=sb-dec27/sb-layer-slack",
+    "uses=sb-dec27/sb-width"
+  ],
+  "subjects": [
+    "adaptive read-once branching programs",
+    "partial coverage",
+    "one-sided error",
+    "public coins"
+  ],
+  "significance": "One parity through the rejected buckets suffices when sampled positions lie on a public line and all other pairs are compared exactly. Each fixed input can fail on at most one of $n$ seeds. Fewer seeds force an exact program. Forbidding false positives restores the general exact order even allowing false-negative probability $1/3$. Review fresh arrivals grouped by untouched coordinates and the shared table chains after redirection.",
+  "prior": "The parent gives the exact and constant-error endpoints. Wegener 6.1.1 allows omissions. Bollig TR07-110 Theorem 1 prices direct storage. Sauerhoff Definition 2 places random tests within a graph. Roughgarden Theorem 3.1 uses parity checks. Jacobs et al. FSTTCS 2025 Theorem 35 charges communication between holders of separate words. This program interleaves most pairs after its rejection scans. Priority unresolved.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/upper.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/control.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/scan.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/merges.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/Lines.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/Layout.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/Coverage.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/Program.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/Assertion.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/Typical.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/Splice.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/Exits.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/Early.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/OneSided.lean"
+  ],
+  "published": "2026-12-27T18:29:46Z",
+  "obligation": "redesign",
+  "premises": "For integer $t\\ge2$, $n=2^{4t}$, $h=2^n$ and $s=2^{n-t}-1$, compute $[x=i]V_i$ on every address pair and binary table. Fix inputs before the independent public seed. Each acyclic binary program tests every address wire once and at least $h-s$ distinct table wires with no repeats or other state. Arbitrary order, no layer or run cap, free descriptions. Charge all gates including terminals in the worst seed. Require pointwise error at most $1/n$.",
+  "gap": "Independent review and priority remain open. Lean verifies the line family, error count, scan coverage and inventory under a chunk encoding and representative laws. The encoding and compilation into gates are hand steps. The sound converse uses a hand reduction to path and splicing hypotheses, then Lean proves the bound for one sound seed with mean diagonal acceptance at least $1/3$. The control needs zero false positives on all inputs. No unrestricted class implication."
+}
