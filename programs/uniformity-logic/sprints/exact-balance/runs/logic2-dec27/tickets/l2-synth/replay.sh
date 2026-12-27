@@ -7,5 +7,9 @@ test "$(git -C "$pkgs/mathlib" rev-parse HEAD)" = c44e0c8ee63ca166450922a373c740
 export LEAN_PATH="$(find "$pkgs" -type d -path '*/.lake/build/lib/lean' -prune | paste -sd: -)"
 toolchain=$(cat lean/lean-toolchain)
 "$HOME/.elan/bin/lean" +"$toolchain" --version
-"$HOME/.elan/bin/lean" +"$toolchain" --trust=0 -DwarningAsError=true "$here/Cuts.lean"
-python3 -B "$here/profile.py"
+for source in Cuts Window; do
+    "$HOME/.elan/bin/lean" +"$toolchain" --trust=0 -DwarningAsError=true "$here/$source.lean"
+done
+for source in profile common packing; do
+    python3 -B "$here/$source.py"
+done

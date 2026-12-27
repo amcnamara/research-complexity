@@ -10,6 +10,8 @@ Taking a complete $A$ gives the comparison on a complete sentence. It is a varia
 
 Both spectra use one simple undirected graph of maximum degree three at the prescribed positive size. Each counts singleton marks satisfying its own fixed two-name first-order sentence on that graph and requires exactly half of them to succeed. Both reject zero. The decision input is just the unary size, with no horizon, decomposition, table or witness supplied.
 
+The [transfer comparison](transfer.md) strengthens the first measurement to one common optimal-width merge rule. It also distinguishes a cost of encoding from a necessary cost of decision.
+
 ## One state for every cut
 
 Use the following restricted measurement of a unary predicate $f$. Fix a public horizon $M$. Distribute nonnegative block lengths of total at most $M$ across any fixed finite tree with at least two leaves. A leaf sees its own length. Each edge toward the root carries one fixed-length message. Internal vertices combine incoming messages and the root returns $f$ of the total. Zero lengths are legal. Each side of a measured cut contains at least one leaf. The maps are deterministic, exact on every legal tuple, free to compute and allowed to depend on $f,M$. The same cost applies to a serial scan in which each party adds a length and the last party answers. Lengths describe pieces of the same unary word. A cut receives no free absolute time stamp or head position.
@@ -20,7 +22,7 @@ Write $K$ for the least $`j\in[1,M+1]`$ for which there exists $`0\le i\lt j`$ w
 f(i+z)=f(j+z)\quad\text{for every integer }0\le z\le M-j. \qquad (1)
 ```
 
-The empty comparison at $M+1$ guarantees existence. Equivalently subtract the length of the longest suffix of $`f(0)\dots f(M)`$ occurring earlier, allowing overlap, from $M+1$.
+The empty comparison at $M+1$ guarantees existence. Equivalently subtract the length of the longest suffix of $`f(0)\dots f(M)`$ occurring earlier, allowing overlap, from $M+1$. This is the known formula for deterministic unary automaticity in [Pomerance, Robson and Shallit, Lemma 2](https://cs.uwaterloo.ca/~shallit/Papers/auto2.pdf#page=4).
 
 **Claim.** Each edge needs $K$ distinct labels. One construction uses $K$ on every edge. Thus the minimum per edge in bits is $`w_f(M)=\lceil\log_2 K\rceil`$, including zero for $K=1$.
 
@@ -82,6 +84,8 @@ L+2 & r\ge g.
 ```
 
 This proves equality of the bit costs **for every horizon**, with no independence assumption on the insertions. In particular (6) for the baseline, and a fixed finite initial table, suffice to compute the common bit cost using polynomial time in the binary length of $M$. By (4) the error in reporting $M+1$ is less than $`8dk\le8\sqrt{dM}`$ for $`k\ge6`$.
+
+[Lean](Cuts.lean) checks both counts and return indices in (6) given explicit spacing hypotheses. In `shortTail` every earlier peak at an index at least $h$ has a predecessor within $h$ positions, since the first peak is at $4d\lt h$ and all gaps before $g$ are at most $h$. In `longTail` every block of length $g$ starting by $L$ hits a peak, since $4d\lt g$ and each gap through $L$ is at most $g$.
 
 **Adverse control.** At $d=262$ insert just root $129$, outside (3). At $M=4359942$ the baseline and changed counts are $4161609$ and $4292609$, straddling $`2^{22}`$. This is a numerical test of the window condition.
 

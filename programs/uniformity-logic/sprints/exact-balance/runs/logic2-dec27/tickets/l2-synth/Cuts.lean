@@ -131,3 +131,65 @@ theorem gapBound (first : First f M K) {a g : ℕ} (fit : a+g ≤ M)
 #print axioms attain
 #print axioms gapBound
 end UnaryCuts
+
+namespace UnaryCuts
+
+variable {f : ℕ → Bool} {M K : ℕ}
+
+/-- Any valid earlier return bounds the size of the common state set. -/
+theorem viaReturn (first : First f M K) {i j : ℕ}
+    (lt : i < j) (same : Same f M i j) : K ≤ j := by
+  by_contra! bad
+  exact first.2 i j lt bad same
+
+/-- With the last two isolated peaks, no earlier peak has h preceding
+zeros. Their preceding gaps are respectively h and g, and M-L < g. -/
+theorem shortTail (first : First f M K) (L g h : ℕ)
+    (pos : 0 < h) (hg : h < g) (room : g+h ≤ L)
+    (hit : L ≤ M) (short : M < L+g)
+    (last : ∀ x, L-g < x → x ≤ M → (f x = true ↔ x = L))
+    (prev : ∀ x, L-g-h < x → x < L → (f x = true ↔ x = L-g))
+    (dense : ∀ y, h ≤ y → y < L → f y = true →
+      ∃ t, 0 < t ∧ t ≤ h ∧ f (y-t) = true) :
+    K = L+1-h ∧ Same f M (L+1-h-g) (L+1-h) := by
+  have same : Same f M (L+1-h-g) (L+1-h) := by
+    intro z _ hz
+    apply Bool.eq_iff_iff.mpr
+    rw [prev _ (by omega) (by omega), last _ (by omega) hz]
+    omega
+  have upper := viaReturn first (by omega) same
+  refine ⟨?_, same⟩
+  by_contra ne
+  obtain ⟨i, hi, eq⟩ := first.1
+  let y := i + (L-K)
+  have copy : ∀ t, t ≤ h → (f (y-t) = true ↔ t = 0) := by
+    intro t ht
+    have matchAt := eq (L-K-t) (by omega) (by omega)
+    rw [show i+(L-K-t) = y-t by omega, show K+(L-K-t) = L-t by omega] at matchAt
+    rw [matchAt, last _ (by omega) (by omega)]
+    omega
+  have yes : f y = true := (copy 0 (by omega)).mpr rfl
+  obtain ⟨t, ht, th, ht'⟩ := dense y (by omega) (by omega) yes
+  exact ht.ne' ((copy t th).mp ht')
+
+/-- If the final zero run has length at least g and no earlier run does,
+the first return is the second position in that run. -/
+theorem longTail (first : First f M K) (L g : ℕ) (long : L+g ≤ M)
+    (zeros : ∀ x, L < x → x ≤ M → f x = false)
+    (dense : ∀ x, x ≤ L → ∃ z, z < g ∧ f (x+z) = true) :
+    K = L+2 ∧ Same f M (L+1) (L+2) := by
+  have same : Same f M (L+1) (L+2) := by
+    intro z h1 h2
+    rw [zeros _ (by omega) h1, zeros _ (by omega) h2]
+  have upper := viaReturn first (by omega) same
+  refine ⟨?_, same⟩
+  by_contra ne
+  obtain ⟨i, hi, eq⟩ := first.1
+  obtain ⟨z, zg, hz⟩ := dense (i+(L+1-K)) (by omega)
+  have matchAt := eq (L+1-K+z) (by omega) (by omega)
+  rw [← Nat.add_assoc, hz, zeros _ (by omega) (by omega)] at matchAt
+  contradiction
+
+#print axioms shortTail
+#print axioms longTail
+end UnaryCuts
