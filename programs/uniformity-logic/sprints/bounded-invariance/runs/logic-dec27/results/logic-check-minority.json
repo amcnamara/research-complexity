@@ -1,0 +1,50 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-minority",
+  "question": "Review under symmetry and endpoint. At each positive size $n$ an ordinary first-order sentence $\\theta$ on one labelled simple undirected graph on $[n]$ uses only equality, adjacency, two reusable variable names and a unary predicate naming the first vertex of a varying permutation. Let $b$ count the distinct choices of first vertex giving true. Given $\\theta$ and unary $N$, ask whether some such graph at $1\\le n\\le N$ has $\\min(b,n-b)\\ge f(n)$. For every fixed nonnegative integer function $f$ polynomial-time computable on unary inputs with $f(n)=o(\\log(n+1))$, the claim is a deterministic uniform inspector, without assuming monotonicity. For $f(n)=\\lceil\\log_2(n+1)\\rceil$, the claim is equivalence of inspector existence in both directions with the full problem asking, given a least fixed-point sentence $\\chi$ and a unary horizon, whether some positive-size finite relational structure through that horizon admits two auxiliary linear orders giving opposite truth values on the same structure. Both existential answers at zero are false. Each inspector is one computable deterministic algorithm on description and bound with polynomial time per fixed description including all work and writing, with no computability assumption on the degree. Translated descriptions are fixed before the bound. Protect through 15:43 UTC unless resolved or decisively blocked. Structural only.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independent adverse test before disclosure. Give separate verdicts and precise coverage for each assertion.",
+  "verifies": "logic-synth-minority",
+  "summary": "Confirmed uniform inspection for fixed unary polynomial-time $f=o(\\log(n+1))$ and equivalence to full bounded disagreement at $f(n)=\\lceil\\log_2(n+1)\\rceil$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=logic-dec27/logic-symmetry-balance"
+  ],
+  "subjects": [
+    "order-invariance",
+    "finite-model-theory"
+  ],
+  "significance": "The sublogarithmic search needs no rate and one fixed auxiliary size handles late dips. At the exact logarithmic threshold every failed selector would cost one vertex too many, forcing all address and history tests to pass. This places the restricted question at the full bounded endpoint.",
+  "prior": "Grädel, Kolaitis and Vardi, Theorem 4.3, give the witness construction. Kopczyński and Tan, p. 17:3, note the fixed two-variable spectrum dichotomy. Tobies, Lemmas 3.4–3.6, uses binary grid addresses. Chen and Flum, Definitions 5–6 and (4), give the bounded endpoint. Prior exposure includes earlier first-point, half, quarter, history and counting checks and a minority assignment listing. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-minority/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-minority/Cutoff.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-minority/Clone.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-minority/Ranks.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-minority/Probe.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-minority/fixtures.py"
+  ],
+  "published": "2026-12-27T12:59:28Z",
+  "obligation": "symmetry",
+  "premises": "Positive sizes through a unary horizon. One labelled simple undirected graph with two reusable first-order names, equality, adjacency and a singleton for the first point. Require at least $f(n)$ vertices of each sign for a fixed nonnegative integer function, with no monotonicity assumption. Full disagreement uses one relational structure and two orders for a least fixed-point sentence. Both existential queries reject zero. One computable deterministic algorithm, polynomial per fixed description including preprocessing and writing, with translations fixed before the bound and no effective degree required. The forward probe at $N=2^{d+2a}-1$ uses $a=\\lceil\\log_2(P_\\chi(J)+1)\\rceil$ for an effective evaluator clock and filters positive answers by a scan through $J$. The reverse preserves size.",
+  "gap": "No unresolved implication within the frozen statements. A rounded positive answer alone may overshoot. Existence of either endpoint inspector remains open. Lean checks local cloning and routing, the abstract cutoff, prefix arithmetic and coverage under stated hypotheses, rank closures and filtered search. Graph reconstruction, formula expansion, machine tiles, evaluator and time costs still use hand proofs. No verdict on exact-size algorithms, counting, other thresholds or priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T12:38:54Z",
+      "test": "The easy claim may hide a noncomputable cutoff for a slowly growing or oscillating function. Check how a single algorithm stops on negative instances without an oracle for the little-o rate. For k successful and k unsuccessful first points, test simultaneous witnesses on the identical simple graph, extraction or resizing at every larger exact size, and any exponential dependence on k, including formula encodings, type counts, singleton uniqueness and failure of naive cloning with equality. Try jumps to zero, long spikes, impossible small sizes, a finite witness gap, and nonmonotone dips. For the logarithmic case test powers of two and their neighbors, vacuous small cases, and malformed or shortened graphs that can lower the required minority. Challenge the direction from full disagreement for hidden exponential writing, off-image or early witnesses, a guessed smaller history, or a description depending on the horizon. For the reverse, test how both polarities, rounding and a genuine order toggle on one structure are enforced. Track total time per fixed description without computing an inspector degree.",
+      "exposure": "Substantial exposure across this sprint. I reviewed simple first-point graphs, exact half and quarter, two-order traces, indexed histories, sparse clocks, spectra, counts and other path, syntax and clock checks. I know the distance parser, partner groups, incidence and truth-bit tests, two-name model counting and fixed-point rank comparisons. The earlier index search for quarter exposed a short minority assignment listing. I have seen program summaries and know standard two-variable small-model ideas. I have not deliberately read a proof of this minority claim for this assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-27T12:39:31Z",
+      "revision": "6c14778e0aa70738424b09380870198b53a5283f",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-minority/Prefixes.lean": "931a3c8297bf43671c438a3b613eb86b13352745a560b2c7fd905a6b45b6f458",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-minority/grid.md": "bc639bfd0f778c867ea5fbcbb0da3c19bf96fd3a34c725fc5f199987875077d5",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-minority/prefix.md": "b6a6dbdde8cf14c6e4091ba408cfc967f80613f154db692205f98fede40ef224",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-minority/small.md": "931a76f4638cbc168e2208882f0468645d1562ef77817636f82717b1f71936b6"
+      }
+    }
+  }
+}
