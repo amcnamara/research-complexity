@@ -20,6 +20,31 @@ The [earlier chosen-host result](https://github.com/amcnamara/research-complexit
 
 **Next decision.** Independently test the order of quantifiers, the induced subgraph when unused sockets retain unused tuple vertices, the public charge when the core is exterior to every block, and the physical gate count. The remaining general-host question would require a way to transfer hardness without prescribing this host geometry. This example gives no impossibility for other embeddings.
 
+## Corollary for circuits of bounded NOT depth
+
+**Conditional hand derivation added after the original handback.** Combine the [supervisor's path count](https://github.com/amcnamara/research-complexity/blob/1c24fffd0d411e7ca08f80817fd18daacab3ecef/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/reports/layers.md#count-changes-of-the-not-outputs) with [the fixed family and packing](https://github.com/amcnamara/research-complexity/blob/541af4c54e9304889177e286acea3a6a7deac39b/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-uniform-host/proof.md#extract-from-disjoint-pieces-without-paying-for-copies-of-a-gate). The premises, graph and single charge stay fixed. This corollary is outside the scope of the earlier independent reviews and the local Lean checks.
+
+For any exact separator of physical size $s$, use the NOT gates in its output cone. Draw one arc $`j\to i`$ if a wire path from NOT $j$ to NOT $i$ has no intervening NOT, regardless of how many such wire paths exist. Let $Q$ be one plus the number of nonempty directed paths in this graph, counting single gates. Then
+
+```math
+\log_2(2s+1)=\Omega\!\left(\log_2 v+\frac{v}{Q}\right).
+```
+
+On an increasing input chain let $`f_i`$ count falls of NOT output $i$. Between consecutive falls it must rise. Its input is monotone in the primary inputs and direct NOT predecessors, so some such predecessor must fall in that interval. These intervals are disjoint, so $`f_i\le1+\sum_{j\to i}f_j`$. The equality recursion counts paths ending at $i$. At any change of the topologically ordered NOT word $b$, the first changed bit falls. Hence the word changes at most $`Q-1`$ times.
+
+Use the [saved positives](https://github.com/amcnamara/research-complexity/blob/1c24fffd0d411e7ca08f80817fd18daacab3ecef/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/reports/layers.md#why-a-chain-suffices-on-this-partial-promise) in (5), **starting with the all-ones positive and threshold $`b(\mathbf 1)`$**. Both images at each step lie below the last saved positive. Earlier tuple indicators agree and future vertices were saturated. Thus all current words are lexicographically at least the threshold. If a positive has a different word, save it and use its word as the new threshold. Reversing this descending chain, including its initial point, bounds the number of failed steps by $`Q-1`$. On success the positives tie and the negatives tie or exceed the threshold, so the original comparison still costs at most $s$ gates and yields at most $`2s+1`$ rectangle nodes.
+
+Consequently $Q$ disjoint pieces suffice. Take $`t=\lfloor\rho n/Q\rfloor`$ on the same skeleton. When $`t\ge\lceil\log_2 n\rceil`$, (4) gives the term of order $`v/Q`$. Otherwise $`v/Q=O(\log v)`$, covered by the essentiality of all $`P=16v`$ ports. This includes $`Q=1`$ for no NOTs and $`Q\gt n`$ at the opposite extreme.
+
+For $`s\le P^a`$ with fixed $`a\gt0`$ we obtain $`Q=\Omega_a(P/\log_2 P)`$. At NOT depth at most a fixed $`d\ge1`$, layer the $k$ relevant NOTs by longest path ending there, with widths $`h_1,\ldots,h_d`$ allowing empty layers. A path chooses at most one gate per layer, so including the empty path gives
+
+```math
+Q\le\prod_{i=1}^d(1+h_i)\le(1+k/d)^d,\qquad
+k=\Omega_{a,d}\!\left((P/\log_2 P)^{1/d}\right).
+```
+
+Only the argument counting changes uses paths. Each shared gate is still paid for once, with unrestricted binary depth.
+
 ## Prior work and coverage
 
 The [public benchmark](https://opengoat.com/c/pnp/t/3100e2def1a84a373b68133b22b63686b9ea3fc79191038f1f65e294a3a13b11) concerns rectangle DAG lifting on four-regular expanders. The [earlier provenance](https://github.com/amcnamara/research-complexity/blob/a7cc520868373e0d428b4efe73a7ab5ebcced460/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-host/proof.md#provenance) records the public subcubic comparison, charge correction and the local tuple source. [Kardeş, v1, Lemma 2.1](https://arxiv.org/pdf/2612.00464v1#page=4) extracts a monotone lower bound through recursive majority. The [supervisor comparison](https://github.com/amcnamara/research-complexity/blob/dbcffb5f0ed855d9d5763413ebbcb9ba0c6f4892/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/reports/packing.md#checks-and-attribution) discusses Cruz on disjunctions of disjoint copies. The [ECCC report page](https://eccc.weizmann.ac.il/report/2026/361/) returned a temporary outage on this check. The present argument uses disjoint connected induced pieces with potentially different charge masks and sink names, under both closures.
