@@ -1,0 +1,50 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-volume",
+  "question": "Use --obligation decoder. In the exact binary problem at 3a4ae9fde8aa3e089bf265ecde6f2ecad06cecbf, let $k$ grow through multiples of three. A supplier maps each word in $[4k/3]^k$ to a private message of $p=\\lceil k\\log_2(4/3)\\rceil$ bits before learning the axis. The observer has this message, the axis and an arbitrary binary table of length $4k/3$. The reader gets only the fixed report, axis and actual word entry there, and must return the corresponding table bit. All maps are deterministic and exact, with free public descriptions and work and charged fixed control. Does the minimum report length satisfy $Q\\le k+O(1)$ after unrestricted redesign? Distinguish failure of a constant-density box cover from an extra cost of decoding. Protect to 20:02 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "MINIMALITY",
+  "test": "Test the first nonintegral fixed ratio left open in sb-extra-bits. Check exact small covers. Count actual joint choices if using a product, and price a common decoder for every side. Bound the independently optimized width $K$ separately if you find a lower bound on $Q$.",
+  "verifies": null,
+  "summary": "For multiples of three $k\\ge6$, the exact binary costs satisfy $k+1\\le K\\le Q\\le k+\\lceil\\ln k\\rceil+10$ with one common reader for the upper bound.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-extra-bits",
+    "uses=sb-dec27/sb-array"
+  ],
+  "subjects": [
+    "covering arrays",
+    "fractional covers",
+    "small shadow partitions",
+    "random linear network coding"
+  ],
+  "significance": "The natural logarithm term is necessary up to a constant for independent identically distributed boxes with nonvanishing success. At fixed slack the optimal order of the local incidence counts and a common reader already fit a near-volume fractional solution. Every actual cover then requires linearly many separated axes.",
+  "prior": "Bollobás, Janson and Riordan, Corollary 3.2, and Hollmann and Tolhuizen, Theorem 2.3, supply the cyclic comparison. Barnes and Jaffe v1, Theorem 3.2, still needs the side-three case. Tsimbalo et al. v3, (14) and (15), fail on the exhibited fixed reception pattern. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/prior.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/upper.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/Extend.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/sampler.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/batches.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/geometry.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/Prices.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/small.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/counts.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/Stem.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/weights.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/decoder.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/Relations.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/probability.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/integral.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/Integral.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/integral.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/alignment.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-volume/alignment.py"
+  ],
+  "published": "2026-12-27T17:06:08Z",
+  "obligation": "decoder",
+  "premises": "Exact binary table lookup on $k$ axes for $3\\mid k$ with $h=4k/3$ and $p=\\lceil k\\log_2(4/3)\\rceil$. Only the observer learns the supplier label. One list of at most $2^p$ products and one public matrix work together for the upper bound. Free local work and fixed report lengths with all control charged. Optimize width $K$ and report $Q$ separately.",
+  "gap": "Whether $Q\\le k+O(1)$ remains open. For every fixed positive integer slack the signed family fits the fractional budget with one common reader. Selecting at most $2^p$ actual products remains unproved. The sampling barrier allows rare coordinated covers. A repeated-side obstruction alone does not show $Q>K$. Partial Lean coverage and no independent review."
+}
