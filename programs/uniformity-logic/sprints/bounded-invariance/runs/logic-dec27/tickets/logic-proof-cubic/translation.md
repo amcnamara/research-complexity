@@ -1,0 +1,83 @@
+# What transfers to one unrestricted system?
+
+Use the [ordinary syntax, charges and branches](compiler.md#precise-costs) and the [pinned inspection conventions](../logic-proof-logcross/logcross.md#conventions). For a class $D$ write
+
+- $S(D)$ for one deterministic test of whether **all** custom outputs at lengths from zero through unary $n$ are tautologies. Include unsound descriptions. Time is polynomial in $n+1$ for each fixed description.
+- $P(D)$ for existence of one unrestricted total polynomial-time surjection $V$ onto TAUT such that every globally sound member $A$ has a deterministic polynomial-time translator $`T_A`$ with $`V(T_A(z))=A(z)`$ as strings on every proof. Include the cost of writing the result. There is no selector of translators or common polynomial.
+- $`H_j`$ for one deterministic inspector deciding whether some branch of a blank nondeterministic machine first accepts at an **actual** time $`t\le n`$, using at most $`cL(t)^j`$ visited cells per one-sided tape. Count the origin, enforce the given left boundary rule and charge final moves. The bound $n$ is unary and time is polynomial in $n+1$ per fixed machine and positive integer $c$.
+
+The candidate implications are
+
+```math
+ H_3\ \Longleftrightarrow\ S(Q)\ \Longleftrightarrow\ S(C)\ \Longrightarrow\ P(C)\ \Longrightarrow\ P(Q)\ \Longleftrightarrow\ P(C_{\mathrm{live}})\ \Longrightarrow\ H_2.
+```
+
+Here $`C_{\mathrm{live}}`$ allows all the logarithmic crossings but bounds the **union** of names whose values must persist at those crossings, as defined below. The reverse implication from $P(Q)$ to $P(C)$ remains open. The other two one-way arrows are also left open in reverse for ordinary machines.
+
+## Finite tests
+
+The [compiler](compiler.md) gives $`S(C)\Rightarrow S(Q)`$ by inspecting through $2n$. For every original bad proof there is a corresponding bad certificate, and every bad certificate comes from an original word at half its custom length. The [logarithmic crossing result](../logic-proof-logcross/logcross.md#from-a-crossing-limit-to-inspection) at `8627d01fc3c12ba8393d468b09c9858f52a77487` gives $`H_3\Leftrightarrow S(C)`$. Its upper reduction guesses a single proof bit per cell, checks two adjacent lists of at most $`bL(m)`$ crossing configurations each, and charges $`O(L(m)^2)`$ per configuration including live assignments. A strictly increasing polynomial clock gives a unary query at which to complement acceptance.
+
+For $`S(Q)\Rightarrow H_3`$, let $`s=cL(t)^3`$. A constant-size block per cell position encodes the symbols and head indicators on all the tapes, with a header for state and a joint transition choice where needed. Choose fixed $b$ so rows of width $`W=b(s+1)`$ suffice, requiring zero spare bits. Choose an integer $D$ effectively so that
+
+```math
+ M(t)=(t+2)^D\ge(t+1)W,\qquad L(M(t))^3\ge W
+```
+
+for every $t$. This follows from $`L(t)\le2\log_2(t+2)`$ and polynomial domination with base at least two. Invert the length on the track before moving. A custom proof must be zeros then exactly $t+1$ rows at this width. Verify the padding with heads together and check the initial row with the leader alone. Check the $t$ adjacent pairs in lockstep at gap $W$. The shared row in successive comparisons is literally the same proof interval.
+
+For each pair check canonical blocks and exactly one head per tape, retaining the states, scanned symbols, head positions, writes at scanned cells and specified joint choice. Compare every unscanned symbol directly. Enforce that one joint instruction explains all updates, including the boundary rule and all new positions inside the row. Rows preceding the last may not halt. The initial row must be blank with heads at the origin. Require acceptance on the final row, testing both endpoints on the same row if $t=0$. Check the end marker. No row-sized work tape is required. Counters, symbols and formatting fit logarithmic work, with a fixed polynomial clock. Malformed lengths and checks fail with stationary heads. The gap is intrinsic through halt. Print $`\rho=\neg((X_0))`$ exactly on success and $`\tau`$ otherwise. Complement finite soundness through $M(n)$, using strict increase and rejection of untyped lengths.
+
+This finite lower bound uses just two custom outputs. For **sound** members of that two-output subclass the custom branch must be constant $`\tau`$. A trivial system already translates every such member by identity. Thus this finite reduction supplies no converse about $P$.
+
+## Translation implications with all inputs accounted for
+
+1. From $S(C)$ use the [timed guard](../logic-proof-space/proof.md#from-inspection-to-one-total-system). In a self-delimited frame give the description, supplied proof and unary fuel. On a custom proof check soundness through its length before computing and releasing its filtered output. Handle the fixed branches as specified. Cap the **whole** computation, returning $`\tau`$ on incomplete work, bad frame or failed test. This is a single polynomial-time sound map. A trivial sound producer with the fixed common branch supplies surjectivity. For each sound producer, run the computation and measure its time to write a sufficient frame in polynomial time. This needs no effective degree bound.
+2. From $P(C)$ use the same target for $Q$ and compose the translator with $J$ from [the compiler](compiler.md). Its soundness clause applies to **all** target certificates. Its output identity applies even to a source proof discarded very late. This step uses the proof writer itself.
+3. For $`P(Q)\Rightarrow H_2`$ use the [stationary reflection](../logic-proof-space/proof.md#reflection-with-only-the-length-as-input) at `7be3c90d3bfa98fcb51e232a3c2546e0284ea21c`. Keep both heads on the left marker. At length $t$ print $`R_t`$, the negation of the CNF of eligible runs at exactly $t$ with $`cL(t)^2`$ slots per tape. The consecutive variable blocks for two adjacent rows fit the retreat. The time-zero row has both endpoint conditions. A joint selector enforces reads, writes, copies and movements through the final row. If any eligible time exists, a search in increasing time finds the first after a description-dependent constant time, then compares it to $n$. In parallel at stage $u$ run the first $u$ programs for $u$ steps each on each $`10^t`$ through $n$. Give a negative answer if every such $t$ has some completed result $y$ with $`V(y)=R_t`$. Target soundness justifies that answer in all cases. If no time exists the stationary competitor is sound, so one program works for all $t$, within polynomially many stages per description. Each stage has polynomial cost in $n+u+1$ per description. No program selector is required.
+
+The cubic row history above puts the branch in the **proof**, so trying a single such proof cannot replace the negative test in step 3. Moving all its slots into a chronological two-row formula instead takes cubic name retreat in the literal layout. For example, naming all the initial cells and then returning to the first already exceeds the cap. Polynomial padding leaves this order gap unchanged.
+
+## A precise partial converse
+
+Consider a successful custom run of a $C$ producer. Attach a literal occurrence to completion of its token by a fixed incremental parser, processing any newly completed token before recording the post-step configuration. At a proof crossing a name is **live** if it has occurred by then and occurs again strictly later. For a spatial cut $e$ let $`U_e`$ be the union of these live sets over all crossings of $e$, in either direction. Let $`C_{\mathrm{live}}`$ consist of the descriptions in $C$ with some fixed positive integer $p$ satisfying
+
+```math
+ |U_e|\le pL(m)^2
+```
+
+at every cut of **every successful custom run**. This is a condition on competitors. No new host test is supplied, and membership need not be decidable. Each individual live set lies in the current name window, since a forgotten name could never recur legally. All fixed-crossing producers qualify. Logarithmically many crossings reusing the same window also qualify, as do those with disjoint but sufficiently small live subsets.
+
+The compiler into $C$ has silent dry sweeps and at most one emitting traversal, or stationary output. It lands inside $`C_{\mathrm{live}}`$ even for failures. Hence $`P(C_{\mathrm{live}})\Rightarrow P(Q)`$ by composition. We prove the other direction via a different, equisatisfiable inner CNF and a final unrestricted comparison.
+
+### A useful history construction
+
+A nondeterministic ordinary emitter given parameter $m$ in binary, with polynomially many steps, $`O(L(m)^3)`$ cells per work tape, and a write-only stream with the required squared name bound and polynomial index bound, can have its **successful paths** represented by a $Q$ producer. A supplied successful path yields a proof in polynomial time. All other proofs yield a successful path output or $`\tau`$.
+
+Use the adjacent-row test above at a strictly increasing length $`(m+2)^D`$ with $D$ enlarged for the space coefficient and number of rows. Encode the initial parameter on a work tape or in a checked length track. Pad to the polynomial time bound by silent accepting self-loops. Annotate each row by the outgoing joint transition, including its emitted bit if any. Verify and print the bit on validation of the pair. Require successful termination and no output in padding. On **any** later failure suspend all head movement and run silently to timeout for host discard. This use of discard protects an already printed prefix. The cubic gap itself holds on every proof. Given a path, a polynomial-time writer records the actual rows and choices, including the padding. No table of all possible paths is generated.
+
+### Check the original run in order of proof cells
+
+For a fixed $C$ source and a proposed constant $p$, make such an emitter. It guesses a legal custom run on one proof of length $m$ using the [chronological cut test](../logic-proof-rereads/rereads.md#a-local-test-with-one-consistent-proof) at `0586ba6aa2219ad8ef1d533ebe930dd4ecc35860`. **Do not guess a refuting assignment.**
+
+- Guess the terminal time and cell. At each cut guess at most $`bL(m)`$ records in strictly increasing post-step time. Include direction, producer configuration with work, positions, elapsed time, extents and the incremental syntax and name parser. Share the list across the two incident cells. Use empty lists outside the markers.
+- Visit cells left to right. Choose one symbol per cell for all visits, respecting markers. Merge the two incident lists with initial arrival at time zero and virtual terminal departure one tick after halt where applicable. Require alternating arrival and departure, no ties within the merge. Simulate each visit from its arrival, stationary until its leaving step, matching its entire outgoing record. On a terminal visit allow zero steps after the final move, enforce halt at the declared time, legal complete syntax and no earlier fault. Test the original work, clock and name charges. Every event except the start has a predecessor of smaller time, and every nonterminal event has one successor. Thus there is exactly one chronological run. All guesses can be computed from a supplied legal run.
+- Attach three possible statuses to each name in the parser window. Start unseen. On an occurrence the name must be unseen or live. Guess whether this is its last use, setting it to finished if so and live otherwise. Admit only unseen or finished names on eviction and at the end. Initialize newly entered names unseen. A completed occurrence can neither follow a declared last use nor evade an outstanding promise to recur. The retreat test prevents any later use of an evicted number. Hence the statuses on a successful path are uniquely determined by the run. They require constant bits per window slot, also in crossing records.
+
+At a cut compute $`U_e`$ from its annotated list. Reject if the proposed bound fails. Enumerate the names in increasing order, retaining a dictionary if convenient. Two dictionaries of $`O(L(m)^2)`$ names with $`O(L(m))`$ bits each fit the cubic work budget, as do both incident record lists. All loops use polynomial time per fixed description, including on bad guesses.
+
+### Make the refuting assignment a variable of the new formula
+
+Write $`A(1x)=\neg F`$ on a successful run. Emit $`\Phi=\neg D`$. The following Boolean constraints define the inner CNF $D$ in the order of the **spatial** checks.
+
+1. At each cut use one Boolean slot per distinct name in $`U_e`$. All crossing records there use that slot for the name when live. Also give each crossing its own flags for the disjunction in progress and the conjunction of completed clauses. These flags depend on truth values. The syntax and sign state is already fixed by the checked run.
+2. For one cell keep the two incident sets of slots and flags available throughout all its visits. Start each visit by binding the active names and flags to the arrival record, or to the empty initial state with flags false and true respectively. Within a visit keep current live-name bits and flags. At a literal use the existing value if live and a fresh free bit if unseen. Feed its signed value to the disjunction. Keep its bit through the next occurrence exactly when declared live. Copy other live values. At clause end conjoin the disjunction to the accumulated flag and reset the disjunction. Bind departing values and flags by equality to the departure record, including for left moves. Require true final conjunction at the terminal. Do the parser's final flush if needed before that test.
+3. Implement every copy and Boolean operation by its constant-size CNF truth table, and every fixed bit by a unit. Carry the slots of the next cut by equality to the next cell. Use fresh consecutive blocks of $`O(L(m)^2)`$ names, one per elementary update, copying all still needed wires between successive blocks. This includes both cut interfaces throughout a long visit and across changes of visit. There are only $`O(L(m))`$ crossing flags per cut. Reserve a constant number of visit windows and temporary slots. Each constraint uses at most two adjacent blocks. Use a dummy tautological clause if needed to make the list nonempty. Fixed polynomial time covers every copy, emitted digit and fresh index. The largest retreat is less than twice the chosen block width. The cubic work of the **producer** describes the wiring, and no configuration list is placed in the assignment.
+
+If $F$ has a satisfying assignment, use it on every occurrence of each name and evaluate the flags chronologically. This satisfies every equality including aliases at different visits to one cut. Conversely, a solution of $D$ threads values and flags through the unique chronological run. All occurrences between first and last are joined by equalities, so each original name has one value. The flags force every clause of $F$ true. [Live.lean](Live.lean) proves the sharing equivalence after contraction of the copy wires. Hence $`\Phi\in\mathrm{TAUT}`$ iff $`A(1x)\in\mathrm{TAUT}`$. A sound $A$ yields a sound $Q$ producer even if $p$ is too small, since rejected paths yield only $`\tau`$.
+
+### Recover the exact original string
+
+Assume $P(Q)$ with target $V$. Construct one new unrestricted target. Retain the empty and common branches. On a framed custom input with description, $p$, original word $x$, proof $y$ and unary fuel, simulate the original filtered function. On a successful legal run reconstruct the canonical lists, last-use information and auxiliary formula by the procedure above. Check all bounds including the union test. Release $`A(1x)`$ only if completed and $`V(y)=\Phi`$ exactly. Otherwise return $`\tau`$. As in the timed guard, cap the whole frame computation. For arbitrary descriptions even one successful comparison suffices for soundness by the proved equivalence on **that run**. The common branch ensures surjectivity.
+
+For any sound member of $`C_{\mathrm{live}}`$ choose a sufficient $p$. Its translator evaluates the supplied proof, sends fallback results to the empty proof and copies the common branch. Otherwise it computes the canonical successful emitter path, writes its padded $Q$ history, applies the translator promised for that one sound $Q$ producer and measures enough frame time. All this is polynomial per source and chosen translator. It prints a frame releasing the exact original formula. This proves $`P(Q)\Rightarrow P(C_{\mathrm{live}})`$. The use of an unrestricted final target is essential to this proof. In particular the [two-sweep obstruction](bounds.md#the-reverse-direction-costs-exponential-in-a-cube-root) lies inside this subclass.
