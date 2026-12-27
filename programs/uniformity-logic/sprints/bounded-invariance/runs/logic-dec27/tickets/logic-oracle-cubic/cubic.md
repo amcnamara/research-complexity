@@ -2,6 +2,8 @@
 
 **Yes.** There is a single recursive membership oracle $A$ with a uniform deterministic inspector running in polynomial time per description for the smaller space bound and no such inspector for the larger bound. No unrelativized separation is assumed. The [finite path argument](prefix.md) is the new step. It permits a witness with just $h$ vertex labels of $`O(h)`$ bits apiece, even against short computations of width $`2^{h^2}`$ using either sign of any edge any number of times.
 
+The [space boundary](boundary.md) includes sparse increases of the hard limit and a converse under explicit computability assumptions. The [unary consequence](unary.md) uses one additional type of summary. See the [formal coverage](formal.md), [finite tests](checks.md) and [prior results](prior.md). Independent review should check in particular the translation at reply boundaries and the two inductions on summary addresses.
+
 ## Model and quantitative statement
 
 Use [the pinned model](https://github.com/amcnamara/research-complexity/blob/5e677cf7ab7de36df80febc5e870dfad6536a9a7/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-short/short.md#exact-models-and-claim). A source has a finite explicit transition list, blank one-sided ordinary tapes starting at cell zero and no input. Each head moves by at most one. Each step may write at most one bit onto a single unreadable append-only query tape. A separate charged step submits its contents for a membership reply and clears it. There is no length feedback or nesting on that tape. Writing may be nondeterministic. Acceptance halts the branch.
@@ -83,7 +85,7 @@ Begin with no frozen block literals. Process the summaries in the stated order, 
 
 For either tag, if some such graph supports an accepting path in its program, record yes and freeze all its current-block literals. This costs at most $T$ literals and leaves that graph as a legal extension. Otherwise record no. The invariant follows by induction since only shorter summaries can be queried. All tests are finite. After processing, put every unassigned edge to zero to obtain $G$. Its positive edges are a subgraph of a legal extension. Fewer than $`T^2`$ literals have been frozen.
 
-In addition protect any at most $`T^2`$ direct block probes at their answers on $G$. Remove from consideration all vertices incident with a protected or frozen question of **either** sign. Fewer than $`4T^2`$ vertices are lost. Of the $`2^{16h+1}`$ labels per part choose $`D=T^{16}`$ fresh ones. These vertices are isolated in $G$.
+In addition protect any list of at most $`T^2`$ direct block probes at their answers on $G$. Remove from consideration all vertices incident with a protected or frozen question of **either** sign. Fewer than $`4T^2`$ vertices are lost. Of the $`2^{16h+1}`$ labels per part choose $`D=T^{16}`$ fresh ones. These vertices are isolated in $G$.
 
 For each recorded no, hardwire the recorded earlier answers and fix all edges except the pairs within these fresh pools to their values in $G$. This program rejects every $`(h-1)`$-colorable graph on the pools. The union with $G$ would be colorable by disjointness of positive supports and would extend the assignment when the no was recorded. The [finite bound](prefix.md#parameters-for-the-oracle) now puts the fraction of pure transversal cliques on the pools that this program accepts below $`T^{-4}`$.
 

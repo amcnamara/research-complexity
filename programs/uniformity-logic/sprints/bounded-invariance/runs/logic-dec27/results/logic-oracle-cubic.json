@@ -1,0 +1,38 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-oracle-cubic",
+  "question": "Under oracle and clock, use the exact common membership interface and nondeterministic blank sources of logic-oracle-short at 5e677cf7ab7de36df80febc5e870dfad6536a9a7. Put $L(t)=\\lceil\\log_2(t+2)\\rceil$. At actual acceptance $t\\le n$ limit every submitted and pending word to $cL(t)^2$ on both sides. Compare the ordinary tape limits $cL(t)^2$ and $cL(t)^3$ per tape, counting origins and terminal moves. Does one recursive oracle permit a deterministic uniform inspector for the smaller limit and preclude it for the larger limit? Keep the unrestricted charged inspectors, with a polynomial per fixed description and arbitrary dependence of the degree. The previous result for $cL(t)^3 g(t)$ uses an unbounded factor. Decide whether it can be removed or give a precise obstruction to doing so and the surviving scope. Protect through 15:43 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "ORACLE",
+  "test": "Test the finite path length, width and number of common vertices simultaneously. Check whether the cost of recording fixed labels at every level is actually incurred, and whether an altered summary can import an accepting path through nested queries. Preserve the actual-time test, even at sparse lengths, and keep ordinary consequences separate.",
+  "verifies": null,
+  "summary": "One recursive oracle permits polynomial inspection per description at $cL(t)^2$ cells per ordinary tape and rules it out at $cL(t)^3$ cells under the same $cL(t)^2$ query cap.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-oracle-short",
+    "uses=logic-dec27/logic-oracle-packing"
+  ],
+  "subjects": [
+    "relativization",
+    "space complexity",
+    "branching programs"
+  ],
+  "significance": "The unbounded multiplier above cubic space is removed. On the cubic problem every correct inspector takes at least $2^{\\lfloor\\sqrt{L(n)^3}\\rfloor}$ steps infinitely often on a fixed slice. At the common word cap the separation extends to each computable ordinary bound $cs(t)$ with $s(t)/L(t)^2$ unbounded.",
+  "prior": "The earlier short-query construction paid for one state per bisection level. Göös, Pitassi and Watson (2020), Lemma 3.5 restore density. De Rezende and Vinyals (2025), Theorem 3 concerns monotone circuits. The present argument transfers signed prefixes at one state and allows rereads within the time bound. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-cubic/cubic.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-cubic/prefix.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-cubic/boundary.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-cubic/unary.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-cubic/formal.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-cubic/Prefix.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-cubic/checks.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-cubic/checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-cubic/prior.md"
+  ],
+  "published": "2026-12-27T13:03:20Z",
+  "obligation": "oracle",
+  "premises": "Blank nondeterministic sources and exact deterministic inspectors share one charged unreadable append-only membership interface. With $L(t)=\\lceil\\log_2(t+2)\\rceil$, actual acceptance $t\\le n$ sets all submitted and pending word limits and the per-tape limits including origins and terminal moves. Inspectors have no extra query cap. Each polynomial degree may depend arbitrarily on the fixed description.",
+  "gap": "The comparison is relativized. Lean checks the signed path bound and numerical specialization assuming a subcube count on the input family. Its interpretation, the charged machine translation, nested summary stability and the recursive diagonal are hand proofs. Independent review and the unrelativized transfer remain open."
+}
