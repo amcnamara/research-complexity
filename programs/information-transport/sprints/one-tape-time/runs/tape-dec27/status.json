@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T11:45:44Z",
   "review": "2026-12-27T13:45:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T10:19:37Z",
-  "catalog_revision": 53,
+  "as_of": "2026-12-27T10:20:44Z",
+  "catalog_revision": 54,
   "tickets": [
     {
       "id": "tape-reuse",
@@ -593,9 +593,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T09:56:17Z",
-      "expires_at": "2026-12-27T11:19:30Z",
+      "expires_at": "2026-12-27T11:20:28Z",
       "description": "Does late motion persist under nonlinear query projections that have small fibers only on uniform input?",
-      "checkpoint_at": "2026-12-27T10:19:30Z"
+      "checkpoint_at": "2026-12-27T10:20:28Z"
     },
     {
       "id": "tape-synth-layout",
@@ -606,9 +606,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T09:59:37Z",
-      "expires_at": "2026-12-27T11:18:52Z",
+      "expires_at": "2026-12-27T11:20:31Z",
       "description": "Can two individually linear tape layouts force a quadratic common layout on one last choice?",
-      "checkpoint_at": "2026-12-27T10:18:52Z"
+      "checkpoint_at": "2026-12-27T10:20:31Z"
     },
     {
       "id": "tape-reuse-budget",
@@ -619,9 +619,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T10:03:34Z",
-      "expires_at": "2026-12-27T11:17:48Z",
+      "expires_at": "2026-12-27T11:19:41Z",
       "description": "How many guessed bits can save repeated travel when all the selectors arrive after the data?",
-      "checkpoint_at": "2026-12-27T10:17:48Z"
+      "checkpoint_at": "2026-12-27T10:19:41Z"
     },
     {
       "id": "tape-update-travel",
@@ -658,9 +658,21 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T10:13:46Z",
-      "expires_at": "2026-12-27T11:17:09Z",
+      "expires_at": "2026-12-27T11:19:56Z",
       "description": "Can sound guesses evade the one-head movement bound for delayed dyadic parity when the only external test compares pairs of bit positions for equality?",
-      "checkpoint_at": "2026-12-27T10:17:09Z"
+      "checkpoint_at": "2026-12-27T10:19:56Z"
+    },
+    {
+      "id": "tape-window-clock",
+      "question": "For windows, isolate the time labels assumed in tape-window-nested. Use the same fixed binary one-head machine, common $O(s)$ preparation, $s=1+\\log_2 N+\\log_2 M$, $M=|Y|$, $r$ references per batch, pausable input, one final answer. First remove all absolute time tags. Each replay step may use any actual supplied occurrence with matching before and after ports (state, work position, input cursor, exposed symbol), reads, writes and action. Require one legal accepting replay from the common start. A control link must have a matching reference cut unless the two supporting steps were consecutive steps on the same path. A vertical link must have the same transferred bit in that cell on a reference at a cut with cursor in the intervening closed cursor interval unless the supporting visits were consecutive visits to that cell on one path. Allow independent witnesses within the pool, reuse of occurrences and any number of changes. Use batches defined by cursor during protected tests. Can one match the universal lower and upper dependence on $J=\\min(r^2,M)$ up to polynomials in $s$ at $\\log_2 M=\\lfloor\\sqrt N\\rfloor$? Test each rule and their conjunction. Compare a finite resolution where only the step bin $\\lfloor t/L\\rfloor$ must also match, $L$ fixed before preparation. Distinguish closure from deciding negatives. Three hours from claim or decisive evidence in this window. Structural only, no cryptanalysis or solver development.",
+      "family": "WINDOW",
+      "test": "Prediction before testing. The disjunct support should lose its absolute time factor, forcing extent proportional to $J$ up to polynomials regardless of repeated travel. Try placing trial and value pairs in disjoint physical slots visited in monotone order. Separate active scan states and isolate a marked bit with one full run of visits per position per batch to prevent misaligned donors. Check reuse of steps, vertical gaps and the last cursor. With bins the support may have size proportional to extent times $1+T/L$. Is there a matching interpolation or does synchronizing physical loops fail? A restricted result should name exactly what the time labels buy.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "How much additional movement is forced when donors can supply the same local step at different times?"
     }
   ]
 }
