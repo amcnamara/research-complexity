@@ -1,0 +1,36 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-excess",
+  "question": "Move from canonical products to a direct quantitative recovery for GRID. Over $\\mathbb F_2$ with $d$ disjoint table slots and $N$ variables, let a binary DAG of size $s$ agree on the whole cube with an arbitrary homogeneous polynomial choosing one variable per slot, at formal output degree at most $d+h$ after cancellation. Can one recover the exact polynomial at cost $(N+s+2^d)^{o(h)}$ as $h$ grows under Zhou's upper premise? Seek a priced improvement over the naive excess exponent, with the precise consequence and limitation for Goldman. Supervisor suggestion to credit and test: mask whole tables first so every monomial hits every slot. At most $2h$ occurrences belong to repeated identifiers. Expand by Hasse coefficients at $x$ using the correction $B_j(x)=x(1+x)^j+(1+x)x^j$, so $B_0=1$ and $B_1=0$. Compress the marked paths, sort variable and position pairs, count each run and force its full multiplicity even across boundaries. Try for charged finite widths. SYNTH also reports for total degree $D$ that upper-shift matrix substitution with distinct flags per position gives a multilinear factor of degree $D$ after padding. A second read-once factor takes the product over identifiers of $1+(x_i-1)(1-\\prod_j(1-y_{ji}))$. Lowest flag degree after canonicalizing their product gives the support monomial. Send adoption or limitation for this alternate idea, avoiding duplicate work with SYNTH. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Protected through the hour-four review at 07:24:47 UTC unless resolved earlier.",
+  "family": "CONTEXT",
+  "test": "Use one variable with many copies, high actual support within a single slot, and equal operands. Can the argument survive sparse agreement, or does it require full-cube agreement? State actual dependence on source size and avoid a Boolean conclusion from extraction alone.",
+  "verifies": null,
+  "summary": "Under Zhou’s graph upper bound, an $s$-gate binary DAG over $\\mathbb F_2$ of output degree at most $d+h$ agreeing with a transversal polynomial on at-most-one inputs admits exact recovery in $(N+s+2^d)^{o(h)}$ gates. The intermediate simulation costs $(2N)^{\\epsilon h}(s+2)^{K_\\epsilon}$ for any fixed $\\epsilon>0$.",
+  "outcome": "conditional",
+  "links": [
+    "extends=alg-dec27/bt-product"
+  ],
+  "subjects": [
+    "multilinearization",
+    "degree excess",
+    "graph state sums"
+  ],
+  "significance": "Conditionally improves the excess exponent for Goldman’s intermediate circuit when $s=N^{o(h)}$ and transfers a formal lower exponent $a$ through excess $O(a)$ when slot extraction is negligible.",
+  "prior": "Goldman’s draft of 2 December 2026, Theorems 4.2, 5.1, 8.1 and Section 10 question 3, gives an $N^h$ circuit simulation and sparse checks. The supervisor supplied the Hasse correction. SYNTH proposed position flags. We defer slot masks, track counts across intervals and sum gate states inside tree pieces. Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-excess/return.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-excess/correction.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-excess/width.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-excess/comparison.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-excess/correction.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-excess/width.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-excess/incidence.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-excess/Truncation.lean"
+  ],
+  "published": "2026-12-27T06:43:14Z",
+  "obligation": "formal",
+  "premises": "There are $N$ variables and $d$ disjoint slots. Degree is measured after cancellation. Every nonzero correction term preserves support. Marks through $2h$ suffice for all supports of size at least $d$. Theorem 6.32 of Zhou v3 is used at fixed order. A separate quantitative bound uses Lemma 6.6 and the finite graph argument in bt-product. Extraction costs at most $2^d((d+1)^2 C(Q)+1)$. The graph lower comparisons use separate premises.",
+  "gap": "The power of source size depends on $\\epsilon$. This leaves open a uniform linear dependence on $s$ at sublinear excess exponent. The examples forcing a simulation cost fail on an extra active entry. No unrestricted Boolean lower bound follows. The graph inputs and gate estimates await independent review."
+}
