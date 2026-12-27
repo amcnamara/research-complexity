@@ -1,0 +1,50 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-islands",
+  "question": "Use the side-$n$ bare pyramid with the same full private-bit product, all legal labels and arbitrary exact field terms as lift-oriented. Put $w=a\\oplus b$ on a public set $T$ of $t$ sites, $w=1-ab$ everywhere else. Does the worst placement have log term count $\\Theta(\\log n+\\sqrt t)$ uniformly over fields? Seek a placement-sensitive criterion. In particular compare adversarial concentration, scattered components and sites chosen independently with fixed probability $p$. Is the cost polynomial at small fixed $p$ and exponential in $n$ at some fixed $p<1$ with high probability? Separate an actual bound from a failed embedding, and keep the shared DAG control. Bounded structural probe through 11:24:45 UTC or decision. No cryptanalysis or solver development.",
+  "family": "SIGNED",
+  "test": "Compare lift-oriented/scan.md and junction.md at 932bebebfe97e8fe20bbe8c67997cdcc45a1b29a and the lift-bare XOR control. This changes the background polarity. Supervisor prediction: partition by a deepest complemented-product one with all earlier scanned normal sites zero at rank one. Descend only inside the reachable induced XOR graph. Test a converse restriction fixing an incoming path to one, the other sites zero. For an elementary worst-case upper, sample a level residue modulo $\\lceil\\sqrt{t+1}\\rceil$ with few XOR sites, partition by the deepest one on these levels, then descend one band. A packed subpyramid tests sharpness. Challenge the random high-density case via disjoint directed crossings or a quantitative barrier. Keep the unrestricted all-positive question separate.",
+  "verifies": null,
+  "summary": "For $t$ XOR sites amid complemented products the worst log field count is $\\Theta(\\log(n+1)+\\sqrt t)$. Independent placement has polynomial cost through $p_c$ and $2^{\\Theta_p(n)}$ above it with high probability, uniformly over fields.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-oriented",
+    "uses=lift-dec27/lift-bare",
+    "uses=lift-dec27/lift-signed"
+  ],
+  "subjects": [
+    "algebraic partitions",
+    "pyramid pebbling",
+    "oriented percolation"
+  ],
+  "significance": "Worst and best placements differ even at fixed density. The minimum logarithm has order $\\log(n+1)+N/(N-t+n)$. Under independent placement the polynomial and exponential regimes meet at the oriented site transition, with polynomial cost at equality.",
+  "prior": "Uses the bare XOR layout and the earlier complemented scan. De Rezende et al., Theorem A.8 requires rank at least four. Hartarsky and Szabó v3 give decay and edge speeds. The site argument adapts Duminil-Copin, Tassion and Teixeira for bonds and uses van den Berg and Kesten, Theorem 3.3. No priority claim.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/result.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/placement.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/Placement.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/placement.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/holes.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/Holes.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/holes.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/blocks.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/Blocks.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/blocks.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/boxes.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/Boxes.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/boxes.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/critical.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/Critical.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/critical.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/extremes.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/Extremes.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/extremes.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-islands/render.cjs"
+  ],
+  "published": "2026-12-27T09:41:22Z",
+  "obligation": "signed",
+  "premises": "Side $n$ bare pyramid with $N=n(n+1)/2$ sites, full private bit product, XOR on a public set of $t$ sites, $w=1-ab$ elsewhere. Exact labelled rank-one terms over any field with cancellation. Same-product binary covering DAG has $\\Theta(N)$ nodes including sinks. For independent placement use the oriented site threshold $p_c$.",
+  "gap": "Independent review remains open for the transfer with holes, coarse paths and critical separators. The Lean lemmas cover selected finite steps. The optimal polynomial powers and the unrestricted positive-product case remain open. This separation does not force large shared cost from large field count."
+}
