@@ -1,0 +1,37 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-universal",
+  "question": "Move from repairs preserving a supplied product to unrestricted refactorization on the full ordinary yes by no Hamming matrix. For arbitrary $N$-bit predicates and $0<\\alpha<1$, compare width at uniform entrywise error $\\alpha\\epsilon$ around $M-\\epsilon J$ to exact minimum over all positive shifts. Supervisor observation to credit: for all ordered unequal words at once, average $H-[\\pi_A(x)\\ne\\pi_A(y)]$ over a short sample of subset parities. A telescoping nonnegative product for each mask and uniform convergence suggest a polynomial universal approximation at $\\epsilon=1/2$, even for inverse polynomial $\\alpha$. Can this reach unit shift and near-linear width for fixed error or can near-linear width be ruled out for one common approximant? Include a separation from the exact predicate-specific minimum for some predicates via a rigorously priced counting bound, if justified. Quantify the common-off-diagonal versus individual-predicate distinction, dependence on error, term count and error rank. Compare earlier sensitivity and shifted distance literature. A proved transfer limitation or a costed improvement ends this block. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Protected through the hour-four review at 07:24:47 UTC unless resolved earlier.",
+  "family": "SHIFT",
+  "test": "Allow arbitrary diagonal entries when the matrix must serve all cuts. Test pairwise distance one, simultaneous unit loss at larger distances, and whether a two-state prefix price can be replaced by a larger hash state. Never infer exact hardness from requiring a universal approximant.",
+  "verifies": null,
+  "summary": "A common Hamming approximation at error $\\alpha\\epsilon$ costs $O(N\\log(2N)/\\alpha^2)$ terms at every $0\\lt\\epsilon\\le1$. Most predicates need exact width $\\Omega(2^{N/3})$ even after optimizing the shift.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-shift",
+    "uses=alg-dec27/bt-repair"
+  ],
+  "subjects": [
+    "nonnegative rank",
+    "Boolean circuits",
+    "approximation"
+  ],
+  "significance": "Uniform approximation at inverse polynomial relative error always has polynomial width, even when exact width is exponential at every positive shift. Small error rank would supply additional information.",
+  "prior": "Hrubeš (2020) Theorem 2.3 and CCC 2024 Theorem 13. Hrubeš and Talebanfard Theorems 10 and 16. Alon Theorem 2.1. Supervisor suggested the half-shift parity-mask baseline.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-universal/result.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-universal/tree.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-universal/limits.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-universal/density.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-universal/common.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-universal/limits.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-universal/Merge.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-universal/Limits.lean"
+  ],
+  "published": "2026-12-27T06:38:28Z",
+  "obligation": "shift",
+  "premises": "Ordinary Hamming distance on all ordered unequal words. One list of nonnegative factors with weights depending only on $0\\lt\\epsilon\\le1$, maximum absolute error $\\alpha\\epsilon$, $0\\lt\\alpha\\lt1$, and ordinary error rank $O(N/\\alpha^2)$. Restrict to all yes and all no words. The exact count permits new factors and shift for each predicate.",
+  "gap": "Nonconstructive choice of lists and hard predicates. No new explicit exact lower bound or circuit lower bound. Common width remains open up to logarithmic factors. Independent verification and priority remain open."
+}
