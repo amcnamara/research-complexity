@@ -1,0 +1,38 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-erasure",
+  "question": "Full two-address Index on a deletion-minimal unsatisfiable triple formula with exactly four occurrences per variable. Keep every singleton positive unchanged. Allow a fixed arbitrary map on the negative words that turns at most one 1 into a 0 per word. Does some family with $N$ variables need $2^{\\Omega(N)}$ binary monotone gates with shared fan-out even after the best such erasure? Decide first on the hard family of lift-signs, or give a general cheap extension. If one bit always suffices there, characterize why and seek a robust family. Quantify any intermediate threshold. All legal input pairs, common map on equal negative images and zero error. No unrestricted implication. Structural only. No cryptanalysis or solver development.",
+  "family": "GAME",
+  "test": "Your b6f7cbf99 erasure price concerns fixed positions, whereas seven adaptive erasures suffice anywhere. Test six as a control. A block with two zeros can be completed. When every nonempty zero block is a singleton, some two of these cylinders must conflict, otherwise one simultaneous point does not yet give a contradiction so check the actual covering premise. Split on an opposed common position and complete each half on its own block to obtain a small local certificate. For one adaptive bit, test restricting to a large set of columns with a common erased port. Establish what hardness survives the restriction instead of assuming full tables. Preserve the Walsh source premise or explicitly distinguish a new one. Protect for three hours unless settled or invalidated earlier.",
+  "verifies": null,
+  "summary": "Under the Walsh bound, some indispensable four-occurrence triples still need $2^{\\Omega(N)}$ monotone gates after three adaptive erasures per negative. Four give linear cost on that family.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-signs",
+    "uses=lift-dec27/lift-projections",
+    "uses=total-dec25/ge-surplus-minimal",
+    "uses=lift-dec27/lift-game",
+    "uses=lift-dec27/lift-synth"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "rectangle DAGs",
+    "adaptive erasure"
+  ],
+  "significance": "One adaptive loss preserves exponential cost on a specialization of the previous hard family. On a second family costs are exponential for $k\\le3$, linear for $4\\le k\\le7$ and seven gates for $k\\ge8$. Six always suffice for a linear circuit. All original terminals decode after choosing rows that avoid the announced mask.",
+  "prior": "Extends the fixed-position and restricted adaptive results of lift-signs. Uses the two-address selector construction of lift-projections, the earlier private assignments, the canonical tuple label of Pitassi and Robere and the support model of Cavalar et al. The supervisor suggested opposed tuples for six. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-erasure/four.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-erasure/one.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-erasure/evidence.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-erasure/Transfer.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-erasure/Threshold.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-erasure/replay.py"
+  ],
+  "published": "2026-12-27T07:16:52Z",
+  "obligation": "circuit",
+  "premises": "For each sufficiently large multiple $N$ of three, full two-address Index, deletion-minimal triples with four uses per variable, $32N/3$ ports, all positives fixed, one arbitrary common loss map per distinct negative, zero error, binary AND and OR with free shared fan-out. The Walsh bound at 1c9f5388 is external. Pay one physical graph per loss mask and the binary branching nodes.",
+  "gap": "The exact threshold four is for the second family. Whether four or five losses always suffice for a cheap separator remains open. The external Lean release was inspected without rebuilding. Local Lean checks graph assembly and local invariants. The global constructions and counts are hand proofs. No unrestricted implication."
+}
