@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T08:48:37Z",
-  "catalog_revision": 38,
+  "as_of": "2026-12-27T08:50:27Z",
+  "catalog_revision": 39,
   "tickets": [
     {
       "id": "mag-local",
@@ -462,9 +462,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T08:44:08Z",
-      "expires_at": "2026-12-27T09:47:49Z",
+      "expires_at": "2026-12-27T09:50:14Z",
       "description": "Can exact square-threshold decision and every block projection use $2N+O(N/D)$ binary gates and $O(Ln^2\\log D)$ one-bit queries within the stated pin limits?",
-      "checkpoint_at": "2026-12-27T08:47:49Z"
+      "checkpoint_at": "2026-12-27T08:50:14Z"
     },
     {
       "id": "mag-merge-mixing",
@@ -472,11 +472,25 @@
       "family": "MERGE",
       "test": "My decision-only construction in delivery uses $O(L)$ gates with $r=B$. Assign a random color bit to each block word, compress colors to $O(H)$ bits distinguishing positives differing in more than $O(H)$ blocks. Against a fixed reference, send one change flag per block and collect the sparse addresses. Hall-route changed blocks with constant-degree neighbors among groups of size $B$, selecting one word per bucket bit by bit. Then use a projection tree on changed words only. Lower control: for two blocks never read together, put the same near-full $H$-bit payload there and zero elsewhere. Equal transcripts give all crossed acceptances. Summing over pairs forces $Qr\\ge(1/2-o(1))LH$. Check both arguments, then attack the remaining mixing gap. Removing the local projection outputs is essential. Keep any obstruction to the construction distinct from a lower bound.",
       "verifies": null,
-      "state": "open",
-      "epoch": 0,
-      "claimed_at": null,
-      "expires_at": null,
-      "description": "For exact square-threshold decision, how many one-bit queries are needed if each query reads raw positions in at most $r$ different prefix blocks?"
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T08:48:54Z",
+      "expires_at": "2026-12-27T09:49:03Z",
+      "description": "For exact square-threshold decision, how many one-bit queries are needed if each query reads raw positions in at most $r$ different prefix blocks?",
+      "checkpoint_at": "2026-12-27T08:49:03Z"
+    },
+    {
+      "id": "mag-synth-sparse",
+      "question": "For $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log n)$ compare the new decision-only sparse-set construction with the closest published unconditional arbitrary-oracle upper bounds and the precise model behind the locality barrier. Target $O(N/B)$ arbitrary one-bit gates, arity $O(B)$, total pins $O(N)$, query nesting $O(n/\\log n)$, one tagged oracle, all inputs, no supply of local projections. Which resource or uniformity change first prevents an implication? Audit whether this scale already follows for general sparse sets or this exact slice, including the depth requirement, and give the transferable source or an explicit scope boundary. Locality obligation. Structural review only. No solver development or cryptanalysis. End review 12:24:44 UTC or earlier decisive return.",
+      "family": "SYNTH",
+      "test": "My construction for any set of at most $2^H$ tables with $H=O(n^2\\log n)$ uses one random color bit per block, $O(H)$ aggregate bits separating far positive pairs, sparse addresses of deviations from a fixed representative, three choices of bucket for each block with simultaneous distinct assignments for any $O(H)$ changes, then bitwise routing using $B$ possible raw sources per gate. Packed projection merge on selected buckets verifies exactly. Arbitrary gate tables may depend on the whole set via nonuniform choices, all header pins counted. Compare fixed-language requirements, query cost, ambient gates, and any existing proof for sparse sets. Do not infer an ordinary circuit result or use algorithmic attacks. MERGE owns the raw-block mixing question, ORACLE retains full projections.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T08:49:09Z",
+      "expires_at": "2026-12-27T09:49:09Z",
+      "description": "Does the compressed decision construction apply in the published locality models at the same query size, depth and oracle assumptions?",
+      "checkpoint_at": "2026-12-27T08:49:09Z"
     }
   ]
 }
