@@ -1,0 +1,38 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-update-travel",
+  "question": "For update, decide a joint resource question left open by tape-update-choice. One fixed finite local table and alphabet across lengths, one unit-speed work head on a line, one pausable one-way input with permanent marker, and one common deterministic work tape, state and head preparation per array before any query. The $2^d$ rows of $A$ contain $d$ bits each. Test $z=A[i]$ for two $d$-bit fields in order, with one answer at halt, at most $1/3$ error on each query, fresh independent fair local coins, no position, clock or reset. Can every array have such a preparation with both $O(d)$ distinct cells changed including restoration and $2^d d^{O(1)}$ local steps, including all travel and stays, on every path? Isolate compulsory movement from repetition costs and give a precise restriction if only a restricted tradeoff survives. Compare deterministic and free-table controls. Three hours from claim or decisive evidence within this run. Structural only, no cryptanalysis or solver development.",
+  "family": "UPDATE",
+  "test": "Price physical rescans of child bodies, including failures, in the existing argument. Try a hierarchy with no growing control, accounting for how a local scan recognizes its own level and any edits spent on that distinction. Separate an information bound on the accessible preparation from an additional cost caused by updating it.",
+  "verifies": null,
+  "summary": "One fixed table answers every array with fresh coins and one-sided error, changing $O(d)$ distinct cells in $2^d d^{O(1)}$ local steps on every path.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-update-choice",
+    "uses=tape-dec27/tape-update-address",
+    "uses=tape-dec27/tape-check-address"
+  ],
+  "subjects": [
+    "distinct work cells changed",
+    "work-head travel"
+  ],
+  "significance": "Geometrically placed scratch areas and a distributed sweep counter allow random pivots within polynomial factors of the information travel bound. Full sweeps that require a prescribed divider to win have an additional exponential cost. A single accepting run can pay for widely separated choices at all the required scales. Lean checks selected estimates.",
+  "prior": "The supervisor spread note at revision 9d61c3754 supplies the union of block descriptions. Dimitrijevs and Yakaryılmaz 2018 Lemma 3.1 reads bits of a supplied bias. Here repeated fair comparisons with a marked slot generate the bias and the machine pays for each trip. The earlier divider search is used only in small directories. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-travel/comparison.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-travel/travel.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-travel/cost.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-travel/spread.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-travel/formal.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-travel/Travel.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-travel/replay.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-travel/scans.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-travel/checks.py"
+  ],
+  "published": "2026-12-27T10:36:52Z",
+  "obligation": "update",
+  "premises": "One arbitrary deterministic preparation per array precedes the $2d$ query bits. With a single unit-speed work head, a pausable one-way input, fresh fair coins and no clock or reset, test $z=A[i]$ once at halt with error at most $1/3$ per query. The array has $2^d$ rows of $d$ bits. Count all stays and travel, and count a restored site once. Exact checks of the bracket size guard the sweep budget even on erroneous paths.",
+  "gap": "The accessible portion of the tape forces $\\Omega(d2^d)$ travel on typical arrays. The best polynomial overhead remains open. Independent review covers the earlier exact deterministic edit obstruction only. A short MCSP residual enforcing the address test is missing. No total-time lower bound for circuit membership follows."
+}
