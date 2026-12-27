@@ -1,0 +1,53 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-check-gain",
+  "question": "Fix constants $c>0$ and $k\\ge2$. On the full $N$-cube let $f(x)=H(x,\\neg G(x))$ be increasing with positive $H,G$, $B$ binary gates jointly and one additional unary NOT, including any input complement. Use exact nonuniform DAGs with free constants, inputs, wires, fan-out, arbitrary sharing, depth and redesign. Count every physical binary AND or OR once. Positive circuits have no NOT. Compare two universal assertions. (I) One polynomial in $N+B+1$ bounds the minimum positive size for $f$ for all such sources. (II) For every sufficiently large $N$ and every such source one can choose an input-independent and pair-independent distribution on positive vectors $T$ of $N$ bits on the same raw inputs, with expected joint size bounded by one fixed polynomial in $N+B+1$. No restriction on support or on maximum size. At each $x$ with $H(x,0)=0,H(x,1)=1$ and for each unordered pair of distinct raw positions $e$, replace both positions $i\\in e$ simultaneously by $1-T_i(x)$, leaving all others fixed. The probability that the original guard $G$ has equal values before and after this change must be at least $1/2+\\lfloor N^2/4\\rfloor/(N(N-1))+c/N^k$. All raw coordinates count in $N$. Are (I) and (II) equivalent for each such fixed $c,k$?",
+  "family": "CHECK",
+  "test": "Check both universal implications in the stated model only. Freeze your first independent test and prior exposure before disclosure. Distinguish coverage, hand proof, verification and priority. Bounded structural review to handback or cutoff. No cryptanalysis or solver development.",
+  "verifies": "sn-counted-inputs",
+  "summary": "For fixed $c>0$ and $k\\ge2$, universal success $b_N+c/N^k$ on every raw pair at polynomial mean cost is equivalent to polynomial positive size for all increasing one-NOT sources.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sn-dec26/sn-all-pairs"
+  ],
+  "subjects": [
+    "simultaneous pair replacements",
+    "expected positive size"
+  ],
+  "significance": "Counting data and marker positions in the tests preserves the finite baseline. A second-moment proof recovers the coverage bound. An example shows why order must hold against a fixed realization to use this argument.",
+  "prior": "Earlier reviews and exposure are in the freeze. The earlier all-pairs count used fewer tested coordinates than raw inputs. The pinned construction uses cover-free sets as in Bshouty and Gabizon, Definition 1. Priority remains open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-gain/review.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-gain/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-gain/Pair.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-gain/Moment.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-gain/baseline.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-gain/moment.py"
+  ],
+  "published": "2026-12-27T01:05:08Z",
+  "obligation": "reuse",
+  "premises": "One total increasing bit $H(x,\\neg G(x))$ with positive $H,G$, $B$ joint binary gates and one unary NOT. Exact nonuniform DAGs with unrestricted sharing and redesign. One input- and pair-independent law per sufficiently large source, polynomial mean joint price in $N+B+1$, unrestricted support. Simultaneous replacements use the original vector at each pivot. All $N$ raw positions count. The baseline is $b_N=1/2+\\lfloor N^2/4\\rfloor/(N(N-1))$.",
+  "gap": "The existence of either universal bound remains open. No verdict on smaller margins, support restrictions, later extensions or priority. Lean checks local semantics and coverage inequalities under explicit moment bounds. Deriving the bounds, selecting a cheap list and pricing physical circuits are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T00:45:47Z",
+      "test": "Try to defeat the gain using opposite pivot words with the same frozen outside values, a balanced cut of the positions and a distribution on cuts. For each outcome count the largest number of simultaneous pair tests that can succeed while the two positive responses fail to separate the opposite cases. Check parity and rounding of the proposed threshold on small complete graphs, including degenerate constant or singleton guards. Try a source with repeated copies or an extra positive guard to force a common pair comparison. For the converse direction test a single positive guess against both pivot signs and the large-N probability ceiling. Audit amplification over all inputs, including distributions with rare huge DAGs, and track whether one distribution and one polynomial cover every required test.",
+      "exposure": "Returning reviewer of sn-check-pairs, sn-check-adjacent, sn-check-signed, sn-check-three, sn-check-one-pair, sn-check-cells, sn-check-six and sn-check-code. I know the cofactor pivot test, the earlier strict success and four-draw comparisons and deterministic simultaneous pair tests including graph and pin arguments. I have seen run summaries and search hits about randomized guard preservation, changes of coordinates and thresholding positive votes. This is related prior exposure. I do not recall inspecting a proof of this exact finite gain assertion."
+    },
+    "pin": {
+      "at": "2026-12-27T00:54:14Z",
+      "revision": "57c0d05c9cb1321c177bc565ddd29b4af20d4320",
+      "files": {
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-counted-inputs/Overlap.lean": "74da1aac606bf623773c2d54df852b60c4289932d0f8852150d35360bba698d5",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-counted-inputs/Raw.lean": "d73e8106cfd998afc9162ff2f5ae5ee61d948227cf369b0744e1cda925a8f07d",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-counted-inputs/conditional.py": "c13f6dbd14b42700e7bffe98705db1d000d06ce193d6a9c03dc7761b3b1fa86d",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-counted-inputs/coverage.md": "e0d68ef1c5ab304808a019a231a72c45312c153efc4fef6dcd050a293270d6a0",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-counted-inputs/deletion.md": "0be9816b6365e4f10d788fcefa1aaabae6ac7152f93a22d97d7da56fbe1d919f",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-counted-inputs/projections.md": "da9e94a3dfbbb100cb60f01587e9294f31cf4fe598e7cd8a0160af6eb6e5b83a",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-counted-inputs/replay.py": "c91d56fc7ffc44fe228b0ec21b3c51949f0cd5ad06169388804be0584014dd2a"
+      }
+    }
+  }
+}
