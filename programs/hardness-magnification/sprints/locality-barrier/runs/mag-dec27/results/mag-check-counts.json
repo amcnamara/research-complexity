@@ -1,0 +1,43 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-counts",
+  "question": "Independently decide the following assertion under locality. Put $N=2^n$, $s=n^2$, integral $B=\\Theta(n^4\\log_2 n)$ and $L=N/B$. The positives $Y$ are exactly the tables computed on their address by at most $s$ unit-cost binary AND and OR, unary NOT and constant gates. Inputs, fanout and output choice are free. For every pair of fixed partitions of the $N$ raw positions into at most $CL$ parts each, with $C$ fixed and each part of cardinality at most $B$, let $A$ return the exact integer Hamming weight of every part of both partitions. Is there always one $x\\in Y$ and $m=\\Omega(N/(n\\log_2 n))$ nonempty disjoint sets of positions such that independently flipping all bits of any subcollection of those sets preserves $A(x)$? Equivalently the fiber through this positive must contain a binary affine cube through it with that many disjointly supported directions. Only the starting table must be positive. No uniformity requirement. Review this statement alone for all sufficiently large $n$. Structural work only, no cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independent adverse test before disclosure. Give the scoped verdict for locality. Review through 13:24:44 UTC or earlier settlement.",
+  "verifies": "mag-oracle-isolation",
+  "summary": "For any two fixed raw partitions with at most $CL$ parts per side of size at most $B$, one positive table admits $\\Omega(N/(n\\log_2 n))$ disjoint nonempty flips. Every subcollection preserves all exact integer part weights.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Exact part counts"
+  ],
+  "significance": "At a single positive table, even full integer counts for both partitions permit a large family of independently reversible changes. One orientation defeats every order, so the packing argument survives removal of earlier cycles.",
+  "prior": "Naor and Naor, Lemmas 4.1 and 4.2, and Mohanty, O’Donnell and Paredes, Proposition 3.3, give related bias and signed trace methods. Seymour and Even, Naor, Schieber and Sudan, conference Theorem 3, support the girth step via the directed line graph. The cheap address circuit and common positive require separate checks. Earlier related reviews disclosed. Priority unresolved.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-counts/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-counts/Growth.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-counts/probe.py"
+  ],
+  "published": "2026-12-27T12:32:00Z",
+  "obligation": "locality",
+  "premises": "For all sufficiently large $n$, $N=2^n$, integral $B=\\Theta(n^4\\log_2 n)$, $L=N/B$ and fixed $C$. Arbitrary overlap, exact counts, no preprocessing. One common starting table is computed on the address with $o(n^2)$ unit-cost binary AND and OR, unary NOT and constant gates, with free inputs, fanout and output choice. The witness may depend on the partitions. Other cube points have no size constraint.",
+  "gap": "An arbitrary report of ordered bits can change when exchanging a zero and a one within a part. A transfer would have to preserve those reports simultaneously on the same positive. Only the exact-count cube is reviewed. No decision or gate lower bound follows here. Lean covers ball growth, conditional split costs and final arithmetic. The full proof is by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T12:21:49Z",
+      "test": "Orient the bipartite multigraph of positions by the starting word. Check directly whether disjoint exact-count flips coincide with packing directed cycles, including parallel pairs. Stress high-girth graphs, a layered nearly balanced acyclic orientation and a long directed cycle of dense layers, where small local imbalance or many undirected cycles could mislead. Test whether one paid cheap word can force short directed cycles even after deleting previously packed cycles, or whether a family of adverse orderings blocks all such words. Audit any randomness requirement against circuit size and the log loss in the number of disjoint directions. Compare small exact fibers with cycle packings independently.",
+      "exposure": "I reviewed earlier claims in this run including simultaneous four and five readers and most recently binary point isolation for two residue partitions or one arbitrary side with bounded-order group sums. I know the incidence graph picture, cheap affine masks and lookup tables, and the difference between degree and a packing of disjoint changes. I tested small complete bipartite examples for residues and have seen references to a high-girth control. Exact integer counts are stronger than those residues. I have not seen a proof of the present packing estimate."
+    },
+    "pin": {
+      "at": "2026-12-27T12:23:17Z",
+      "revision": "ccec1445f87b2a549af43513b32a58ef7c1762ff",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/cycles.md": "fc913d7a08edc9e672bfcfdea3e8d57c5ce207e39cbd27dfab25e74058ac8f60",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/hybrid.md": "da731230738076181ec0cb9ce7826b4ee2af68826380370917062fa054dba9eb",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/residues.md": "235fe630a49b05f49643790a3f9d7e2479e09de27b34f14436f01d2bcd9688f2"
+      }
+    }
+  }
+}
