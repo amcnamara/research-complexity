@@ -1,0 +1,39 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-uniform-host",
+  "question": "Circuit and gadget. Choose ONE sequence of simple four-regular edge expanders with one public charged vertex before choosing the NOT budget. For the closed two-address promise on $P=16v$ ports, is $\\log_2(2C_k+1)=\\Omega(v/2^k)$ simultaneous in $k$ for all sufficiently large $v/2^k$? As a first target improve the all-host logarithmic loss to $(\\log_2 v)^\\epsilon$ for every fixed $\\epsilon\\gt0$, keeping constants uniform in $k$. Price every port, edge and shared gate. Isolate the obstruction to going further if only a weaker bound survives. Structural only. Protect the owner until 19:48 UTC or decisive resolution, with handback by cutoff if possible.",
+  "family": "HOST",
+  "test": "Test disjoint hard induced pieces at different scales reusing the same host. Check whether the published neg-dec25/neg-host-scales simultaneous expander slices support your fixed-gadget conversion with one constant-degree skeleton for all scales. Their matching claim alone gives no transfer. Test the smallest and largest scales, varying degree reductions, and whether the charge is really fixed. Distinguish from GLOBAL on arbitrary given hosts and LOSS on high girth.",
+  "verifies": null,
+  "summary": "Under the packing, lifting and degree premises, one charged four-regular expander per order gives $\\log_2(2C_k+1)=\\Omega(\\log_2 v+v/2^k)$ for all $k$ on the closed two-address promise.",
+  "outcome": "conditional",
+  "links": [
+    "extends=lift2-dec27/l2-global",
+    "extends=lift2-dec27/l2-support",
+    "uses=lift2-dec27/l2-host",
+    "uses=neg-dec25/neg-host-scales",
+    "uses=neg-dec25/neg-host-induced",
+    "uses=neg-dec25/neg-check-packings"
+  ],
+  "subjects": [
+    "Negation budgets on closed vertex promises",
+    "Simultaneous induced expander packings"
+  ],
+  "significance": "One fixed sequence and charge witness the full tradeoff simultaneously, with no routing loss on this chosen family. Essentiality of all $16v$ ports covers scales below the packing threshold.",
+  "prior": "The earlier GLOBAL and SUPPORT constructions can choose the graph after the budget. The supervisor disjoint restriction argument supplies extraction. The earlier simultaneous slices alone allow every fixed logarithmic power loss. The stronger graph premise was independently reviewed in neg-check-packings. The new step is one ambient socket and tuple construction for overlapping scales. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-uniform-host/result.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-uniform-host/proof.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-uniform-host/slices.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-uniform-host/checks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-uniform-host/Skeleton.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-uniform-host/Guards.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-uniform-host/replay.py"
+  ],
+  "published": "2026-12-27T15:59:17Z",
+  "obligation": "circuit",
+  "premises": "For every sufficiently large $v$, choose one simple four-regular edge expander and one public charged vertex before $k$. Use exact upward address and downward table closures on $P=16v$ ports, binary AND and OR and at most $k$ unary NOTs, physical gates counted once. Assume the reviewed simultaneous induced expander packing and the pinned external Index lifting and connected rational degree statements. Each active induced piece supports every adjusted odd charge.",
+  "gap": "The combined construction awaits independent review. The Lean checks cover local implications. The argument requires choosing the host and allows short cycles. It gives no linear exponent at fixed budget on every prescribed expander or in the high-girth regime."
+}
