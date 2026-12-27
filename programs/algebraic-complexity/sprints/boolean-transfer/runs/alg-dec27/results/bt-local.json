@@ -1,0 +1,30 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-local",
+  "question": "For the same dense side-$n$ grid existence language as bt-decision, take $d=n^2$ sites and allow a bounded-error randomized adaptive observer to see only weighted witness sums over $\\mathbb F_{2^b}$. Each query may choose its own partition of sites into groups of size at most $B$ and any weight per group on the incident tuples, multiplied across groups. No direct input probes. Determine the tradeoff between $B$, field size and number of queries, including changing and nongeometric partitions. Does polynomial observation complexity have a threshold at field order $\\Omega(d/(B\\log n))$ or does the ability to regroup evade it? Seek sharp exponential dependence when below threshold. Compare the archived product-weight SAT result, which by itself does not address arbitrary regrouping on this fixed grid. Keep full dense and bounded-entry domains separate. Return a matched bound, counterexample, or the first obstacle to either. Charge the output bits and any use of an actual evaluator separately. No implementation of a decision algorithm. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Protected through the hour-four review at 07:24:47 UTC unless resolved earlier.",
+  "family": "DECISION",
+  "test": "Independent edge choices can carry random enabled subsets, with all other edge labels fixed. Test a sparse set of such choices against a partition unknown to the input distribution. Charge any dependence between groups sharing an edge.",
+  "verifies": null,
+  "summary": "Allowing a fresh partition of $d=n^2$ grid sites into groups of at most $B$ per query, bounded-error detection from weighted witness sums alone has query cost $T$ with $\\log(1+T)=\\Theta(1+d/(B2^b))$ over $\\mathbb F_{2^b}$, even with at most two enabled rows per site.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-decision"
+  ],
+  "subjects": [
+    "weighted witness sums",
+    "tensor zero testing"
+  ],
+  "significance": "The polynomial threshold $2^b=\\Omega(d/(B\\log n))$ survives arbitrary regrouping. One sparse distribution of legal three-site paths works against every partition. Lean verifies the isolation moment. A matching gives $\\log T=\\lfloor d/2\\rfloor\\log(2^b/(2^b-1))+O(1)$ for singleton groups on the full cube.",
+  "prior": "Meyer, Swartworth and Woodruff, ICML 2025, Theorems 18 and 19 give the collision and fiber methods on fixed tensor factors. Archive family 408 treats unary SAT queries. Neither comparison supplies isolated factors for varying grid partitions. Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-local/README.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-local/Isolation.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-local/controls.py"
+  ],
+  "published": "2026-12-27T05:22:16Z",
+  "obligation": "language",
+  "premises": "Side and alphabet size $n$. One compatible edge labeling per witness. Full dense cube or at most $C\\ge2$ enabled rows per site. Error at most $1/3$ per input. Classical adaptive queries with arbitrary products over groups, free coins and computation, no mask probes. Each exact reply costs $b$ bits. Short addresses allow fixed field advice. Evaluations are charged separately.",
+  "gap": "No efficient evaluator or simulation of direct input access follows. At cap two, existence with visible tables is in polynomial time. The leading constant for $B\\gt1$ and independent verification of the grid and transcript arguments remain open."
+}
