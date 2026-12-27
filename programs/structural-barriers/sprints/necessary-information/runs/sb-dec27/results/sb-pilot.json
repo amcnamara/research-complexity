@@ -1,0 +1,41 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-pilot",
+  "question": "Use --obligation prediction. Take the exact timing convention in sb-thresholds at 3685cc770a1d2a788af6a72f8407f0309ffcac66 for which of $a,b$ first reaches vote gap $\\lfloor L-\\sqrt L\\rfloor$, $L=\\log_3(1/\\eta)$. On $n$ arbitrary triples $(a,b,c)$ allow adaptive independent reads of physical bits correct with probability $3/4$, free coins and work, and a single report of at most $\\lfloor3n(1-H_2(1/3)+\\eta)\\rfloor$ bits including control. Only public coins and the report reach a reader asking any individual coordinate of $(a,a\\oplus b,b\\oplus c)$. Error at most $1/3$ per fixed word and question. Require the observer to settle that private order for each pair by $k(\\eta)$ local pair reads, where $k\\to\\infty$ and $k=o(L)$. Can any such schedule achieve a strictly smaller limiting upper coefficient than $46/27$ for maximum reads divided by $3nL$, taking $n\\to\\infty$ first? Freeze predictions and a discriminating test before testing. Protect to 18:00 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "SYNTH",
+  "test": "Test one global report chosen after the pilot. A useful converse must survive vanishing majority error. Check whether the backward distribution on the report and pilot histories can accommodate a private label deterministic given the histories but hidden from the reader. Compare all-unmeasured local orders and the longer-report sampler. Pay all branch information and preserve maximal reads and every error. Stop on a strict code, a uniform obstruction, prior resolution or a quantified failure. Park variants limited to a fixed pilot size.",
+  "verifies": null,
+  "summary": "With a finite read cap and default $a$ if neither gap hits, settling the actual winner after at most $k=o(L)$ pair reads forces $a$ in every group. The sharp coefficient at near-minimum report rate is $46/27$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-thresholds",
+    "uses=sb-dec27/sb-overlap",
+    "uses=sb-dec27/sb-groups"
+  ],
+  "subjects": [
+    "noisy queries",
+    "indirect rate distortion",
+    "adaptive sampling"
+  ],
+  "significance": "At every early prefix a continuation avoiding both hits has probability at least $4^{-T}$ for finite read cap $T$. Thus only $a$ can be settled exactly. Measuring $a,c$ first matches the charge. Even with no-hit exceptions, a fixed saving requires $\\Omega(1/\\eta)$ intervening contacts on a positive fraction of groups.",
+  "prior": "Kostina and Verdú (2015), (23), compare backward and actual laws. Gu, Li and Xu (2025), Lemma 4.1, simulate noisy decisions by revealing selected truths. Neither comparison fixes a no-hit label under exact commitment. The parent read charge and two-list upper code supply the rate and read accounting.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pilot/return.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pilot/prediction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pilot/exact.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pilot/pilots.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pilot/delay.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pilot/feedback.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pilot/controls.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pilot/verification.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pilot/replay.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pilot/Pilot.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-pilot/formal.py"
+  ],
+  "published": "2026-12-27T14:37:57Z",
+  "obligation": "prediction",
+  "premises": "For $n$ arbitrary triples use independent physical reads correct with probability $3/4$. Only public coins and one report of at most $\\lfloor3n(1-H_2(1/3)+\\eta)\\rfloor$ bits including control reach the late reader of any coordinate of $(a,a\\oplus b,b\\oplus c)$. Each word and question has error at most $1/3$. Settle the actual first absolute gap $\\lfloor L-\\sqrt L\\rfloor$ winner by $k$ local pair reads, with $a$ on neither hit, $L=\\log_3(1/\\eta)$, $k\\to\\infty$ and $k=o(L)$. Normalize maximum reads by $3nL$ and take $n\\to\\infty$ first.",
+  "gap": "Allowing plans to disagree on no-hit paths leaves the optimum open. The positive probability of a default can vanish with length. Long delays after reading third bits and feedback from completed pairs can evade the secondary bounds. Independent review and priority are open."
+}
