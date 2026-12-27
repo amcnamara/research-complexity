@@ -1,0 +1,41 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-mean",
+  "question": "Retain lift-completion's two rails, but let the sign law $\\nu$ on $N$ positions satisfy $\\nu[x_I=z]\\le C2^{-|I|}$ through $K=\\lfloor\\delta N\\rfloor$ for fixed $C>1$. Require its sign moments through $K$ invariant within each of $o(N)$ coordinate blocks, without assuming any pairwise-uniform law on its support. Bob has a uniform independent word with $h=\\lfloor\\eta N\\rfloor$ uniform star positions, conditioned on a public set $B$ of measure at least $1-2^{-cN}$ where each column has a known disagreement with each supported row. Fix $0<\\delta,\\eta,c<1$. Cover the full resulting product with $L$ rectangles each having one directional rail valid throughout. If $\\mu_*$ is the mean number of different matched labels, must $L\\mu_*=\\Omega(N^2)$? First test whether mean total size of two private lists of positions whose union always contains a known disagreement must be linear. Separate a failure of this stronger criterion from a counterexample to the cover bound. Contrast a middle slice moment witness, and indicate consequences for actual input wires. Bounded structural probe to 11:24:45 UTC or decision. No cryptanalysis or solver development.",
+  "family": "MERGE",
+  "test": "SYNTH receiver at lift-comparison, tested against lift-completion at 3f43759cd3e9d1570f22db493886a18b62ac1db9. A low-degree squared-norm ratio $A=2^{o(N)}$ suffices for the full partition lower bound with rare exceptions. That leaves the Markov pruning of labels.md unresolved, since a constant rejected-column loss can swamp the signed mean. Test concentration on high-weight column tails, or use slack in uniform erasure count to transfer short lists to almost the entire domain. For bounded $A$ take a sufficiently small trimming fraction first. Check the distinction between the given law and changing witnesses. Your own question is mean ambiguity. SYNTH retains the formula and diagonal-kernel tests.",
+  "verifies": null,
+  "summary": "With linear projection order and erasures, capped patterns and moment symmetry in $o(N)$ blocks force $L\\mu_{\\ast}=\\Omega(N^2)$ for a cover on almost all columns.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-completion",
+    "extends=lift-dec27/lift-comparison"
+  ],
+  "subjects": [
+    "communication-complexity",
+    "monotone-complexity",
+    "lifting"
+  ],
+  "significance": "A change to the coupling of block counts preserves a constant signed margin under trimming even where the flat comparison loses nearly all its mass. This gives the quadratic mean bound on the original law with growing blocks. Lean checks the replacement and aggregation steps. Full review remains open.",
+  "prior": "SYNTH supplied the orbit estimate and bounded-block comparison at 7816419be and 2cae18dc1. MERGE at 3f43759cd supplied the marking argument. The supervisor suggested erasure slack. The proof uses classical type estimates, maximal correlation tensorization and the signed rectangle method. Precise sources and limits are in checks.md. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-mean/result.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-mean/channel.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-mean/transfer.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-mean/lists.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-mean/contrast.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-mean/checks.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-mean/Coupling.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-mean/Blocks.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-mean/counts.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-mean/words.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-mean/tilt.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-mean/verify.sh"
+  ],
+  "published": "2026-12-27T09:33:59Z",
+  "obligation": "reuse",
+  "premises": "The given law bounds each pattern on $j\\le K=\\lfloor\\delta N\\rfloor$ sites by $C2^{-j}$ and has invariant sign moments through $K$ under permutations within each block. Bob sees an independent uniform word with $h=\\lfloor\\eta N\\rfloor$ uniformly placed stars, conditioned on a set of mass at least $1-1/(1024C)$. The fractions and $C$ are fixed. Count distinct matched directional rail labels, ignoring repeated copies, on the full covered product. The same bound holds up to constants with physical binary gates and labels on common input wires of separately chosen proofs.",
+  "gap": "The direct constant norm bound on surviving signs fails on all masks in a growing-block family. The new comparison still uses moment symmetry. The cap alone remains open for the given law. The bound does not rule out polynomial circuits with high overlap."
+}
