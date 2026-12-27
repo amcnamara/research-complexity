@@ -1,0 +1,37 @@
+# When copies can be joined
+
+CLOCK · [connected squares](squares.md) · candidate
+
+Fix an ordinary two-variable sentence of rank $q$ with adjacency, equality and the first singleton. Put
+
+```math
+ R=q+1,\qquad K=5+\sum_{j=0}^{R}3^j .
+```
+
+In connected subcubic graphs with at least $K$ vertices, the **induced** ball of radius $R$ at a vertex determines its answer. This is a sufficient condition from [SYNTH's comparison](../logic-synth-degree/locality.md#a-useful-one-root-consequence) at `19d696ed377e8dfcbc99e6f085cee1feb6da1e44`. All vertices are nonisolated. With $i$ moves left, match points within distance $i$ by the ball map and keep all others outside that radius. On moving one name only the other is retained. A nearby point can be copied. A far neighbor can be copied if the retained point is near and otherwise any neighbor works. A far distinct nonneighbor exists on either side since the reserve of five exceeds a closed neighborhood. This proves the comparison by induction as in the linked argument. There is no claim that losing ball isomorphism forces a change of answer.
+
+## A precise test for finite covers
+
+Take $m$ copies of the vertices and for each oriented edge choose a permutation of the $m$ sheets, using its inverse for the other orientation. Connect the copies along these bijections. The result is simple, preserves degrees, and covers the original graph. It is connected exactly when walks closed at one base vertex act transitively on its sheets. Indeed paths between lifts of that vertex project to such walks, and a fixed path from there to any other vertex induces a bijection.
+
+Projection gives all induced isomorphisms on balls of radius $R$ exactly when every closed walk of length at most $2R+1$ acts as the identity. This is the odd radius convention of [Diestel, Jacobs, Knappe and Kurkofka, v4, Section 4.2 and Lemma 4.2](https://arxiv.org/pdf/2207.04855v4#page=15). To see it directly, such a walk stays within radius $R$ of its start, so an isomorphism forces it to lift closed. Conversely lift shortest paths from a center. All paths of length at most $R$ to the same point give one lift, by closing up in at most $2R$ steps. Every edge of the ball lifts between the prescribed points by closing up in at most $2R+1$ steps. The extra step checks edges between boundary points. It suffices to test simple cycles of those lengths. Split a repeated-vertex walk at a repetition, cancelling immediate reversals. An identity action on the closed subwalk lets one delete it.
+
+* If some nonbridge edge belongs to no cycle of length at most $2R+1$, use a cyclic shift of the sheets on just this edge. A cycle through it realizes the shift up to direction and all short cycles act trivially. On large graphs this gives **every positive multiple**, connected, with all first-point answers copied.
+* A switch on a bridge alone never works. Relabel sheets on one side by the switch. This leaves disjoint copies, whatever the length of the path to the next cycle.
+* For a double, a connected ball-preserving cover exists exactly when the short cycles fail to span the binary cycle space, here defined as the span of all simple cycle incidence vectors. A switch assignment is a bit vector on edges. Closure on a cycle means zero dot product. If some cycle is outside the short span, extend a basis of that span by this cycle and then to a basis of the entire edge space. A linear functional zero on the short span and one on the added cycle is given by its values on the coordinate vectors. This supplies switches giving a transposition on that cycle. Conversely if the spans agree all cycles, hence all closed walks, act trivially.
+
+## The actual short cycles of the clock
+
+Write $L=2k+1$ for the [hub path length](ports.md). For side at least two the girth is $8L$. Each grid face lifts to a cycle with four external paths of length $L$. At the bottom left, both use the outgoing hub. At the top right, both use the incoming hub. In the two remaining cells one must go from one hub to the other through the root, costing $2L$ each.
+
+For the lower bound a simple cycle projects, on contracting the cell trees, to a nonempty closed grid trail with no repeated edge. A four-edge trail is a face. A longer one has at least six edges and must use an internal change of hubs at least once. Otherwise it alternates forward and backward grid steps. It would stay in two consecutive levels of the coordinate sum. Their induced graph is a union of paths, as the lower level points in increasing column order can connect through the upper level only to successive such points. This excludes a closed trail. Thus the longer case costs at least $6L+2L$. Side one gives a tree.
+
+If $2R+1$ reaches $8L$, preserving the balls forces **every** cover to split into copies. First relabel the sheets to make all edges in the cell trees, all horizontal joins and all vertical joins in the left column carry the identity. These edges form a spanning tree, so the relabelling is defined uniquely once fixed at one vertex. Every face must act trivially. Induct on the columns, using each face to force the vertical join on its right. There are no remaining edges. Below that threshold any edge on a face admits the cyclic switch. Thus $R=4L$ is exactly the first obstructed integer radius for the covers of these graphs, for every side at least two. This statement is geometric and independent of the rank estimate.
+
+## The obstruction for the answers themselves
+
+Forbid continuing through a cut. The [previous total-permutation rules](../logic-symmetry-degree/squares.md) test from one cut to the next. Two identical squares can be joined by exchanging all horizontal returns across their cuts, row by row. Vertical steps commute with the exchange. Both copies still carry legal data and their original tail votes survive. In the new construction joining across a free boundary changes the availability bits. Joining just one row can break vertical agreement. Continuing all rows makes an actual longer line whose signs cannot restart. Crossing a single internal grid edge in a double spoils the equality of the two routes around an incident face. Crossing both horizontal edges of the only face of a side-two square merely relabels the two sheets on one side. See [the finite tests](checks.md).
+
+There is a stronger obstruction than failure of a particular switch. Choose one fixed machine allowed to stop at every time. By [the spectrum equality](squares.md), for arbitrarily large balanced connected witnesses of size $`2cs^2`$ there is **no** balanced connected witness of twice the size. Equality $`u^2=2s^2`$ with $s$ positive is impossible by the parity of the exponent of two. Any connected double preserving all answers would be balanced. This excludes even constructions that are not covers. Disjoint doubling still works. The external connectedness condition is doing essential work.
+
+For a single example excluding each fixed multiplier $`m\gt1`$ eventually, use the same increasing timer as in [the inspector comparison](inspection.md), accepting only indices $`j=2^{2^a}`$ for integers $`a\ge0`$. The index test is polynomial on unary input by repeated halving. Successive indices are squares, so the ratios of successive times, and hence of successive graph sizes, tend to infinity. All sufficiently large accepted sizes then have no accepted $m$-fold multiple for that fixed $m$.
