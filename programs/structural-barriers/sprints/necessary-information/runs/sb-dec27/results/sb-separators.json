@@ -1,0 +1,32 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-separators",
+  "question": "Use --obligation reuse. In the exact sb-neighbors problem at 7f5b5f22e3b90c30f0d1876357830d02d11e1701 remove the bounded-degree hypothesis. For a public simple graph $G_h$ on $h$ rows allow equal addresses and every ordered edge. Supplier has $x\\in[h]^h$ and sends $h$ bits privately before addresses. The observer with the message, ordered pair and arbitrary common binary table sends a fixed binary report. The reader sees the ordered pair and corresponding entries of $x$ but no cell identifier, and must be able to recover either table bit. Deterministic, exact, free local work. Let $Q(G_h)$ be the optimum over partitions and common decoders. Is $Q(G_h)=h/2+o(h)$ equivalent to $\\mathrm{tw}(G_h)=o(h)$ on unrestricted graph sequences? Determine whether the bounded-degree restriction is intrinsic. Compare Böttcher et al. v1 Theorem 4, which needs no degree bound for the separator direction. Protect until 16:25 UTC or resolution. Structural only, no cryptanalysis or solver development. Use project math conventions.",
+  "family": "REUSE",
+  "test": "Small sets of high-degree vertices make edge counts unreliable. Test a star against a graph with no small balanced vertex separator, for example a growing power of a cube. Charge every edge even off a typical input. Separate vertex removal from edge deletion. A converse needs a vertex argument or a new invariant. Stop at a proof, an explicit counterexample with both costs, prior resolution or a precise remaining obstruction.",
+  "verifies": null,
+  "summary": "Powers of the cube have $\\mathrm{tw}(G_h)\\ge h/6-1$ yet admit exact late-pair reports of $h/2+o(h)$ bits after $h$ private bits.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-neighbors"
+  ],
+  "subjects": [
+    "communication complexity",
+    "graph separators",
+    "treewidth"
+  ],
+  "significance": "A graph with no small balanced vertex separator can admit an exact second query at sublinear extra cost. Using distinct partitions across table indices protects all edges simultaneously.",
+  "prior": "Böttcher et al. v1, Theorem 4 gives the separator direction for every graph. Romero, Wrochna and Živný v4, Definitions 4.1 and 4.2 and Lemma 4.4 use a uniform cap for fractional fragility. Harangi et al. v3, Theorems 2.10 and 2.15 permit exceptional probability for set system covers. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-separators/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-separators/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-separators/Blocks.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-separators/check.py"
+  ],
+  "published": "2026-12-27T12:39:50Z",
+  "obligation": "reuse",
+  "premises": "Exact deterministic fixed lengths, private $h$ bits for $x\\in[h]^h$ before addresses, one arbitrary binary table, equal rows and both orders of every edge. The reader gets both actual entries and addresses, then chooses either answer from one report without a cell identifier. Local work is free. A fixed cover uses independent row partitions per table index in its existence proof.",
+  "gap": "Sublinear treewidth still suffices. Necessity fails on unrestricted graphs. Whether a distribution on sublinear blocks separating each edge with probability $o(1)$ after setting aside $o(h)$ rows is necessary remains open. Independent review and an efficient implementation are outside this proof."
+}
