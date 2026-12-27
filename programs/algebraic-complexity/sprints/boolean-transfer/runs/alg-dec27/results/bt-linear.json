@@ -1,0 +1,42 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-linear",
+  "question": "Use the ordinary Hamming distances on binary words. For every binary linear map $A$ from $N$ bits to $m$ bits, is there some $\\delta>0$ for which the matrix $H(x,y)-\\delta H(Ax,Ay)$ on ALL ordered pairs has nonnegative real rank $O(N+m)$? Test the supplied multi-output comparison with bt-threshold at c02bde197 and the letter decomposition in bt-gram. A scalar prefix price gives $O(Nm)$, and simultaneous threshold extraction suggests $O(N+m\\log(2N))$ at small shift. A linear bound for arbitrary dense maps or a structural obstruction would change whether affine preprocessing can be free in the shifted Boolean test. Track whether the price actually transports an exact factorization across an affine input map and whether it applies to sums of parities with shared inputs. Separate the all-pair bound from the minimum for an individual predicate cut. Do not assume that a forward-layer estimate pays for reuse across layers. Protected through 08:24:47 UTC unless resolved. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Preserve the existing run and clock.",
+  "family": "SHIFT",
+  "test": "Test many unrelated parities versus prefixes with common subexpressions. Preserve diagonal zeros and price the surviving shift. Check the effect of repeating output bits and of selecting only one output.",
+  "verifies": null,
+  "summary": "Every binary affine map has all-pair width $O((N+m)\\log(2m))$ at the sharp universal shift $1/m$. Translation symmetry and separate score losses obstruct linear width on typical square maps.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-gram",
+    "uses=alg-dec27/bt-threshold"
+  ],
+  "subjects": [
+    "nonnegative rank",
+    "Boolean circuits",
+    "symmetry"
+  ],
+  "significance": "Affine preprocessing transports an existing exact product at the sharp universal multiplier. On typical square maps, one-sided translation closure costs quadratic width up to a logarithm. Reused scalar parity losses or separately paid sublinear groups of integer lifts cannot supply linear width.",
+  "prior": "Hrubeš Lemma 6 gives dyadic distance folding. SYNTH provided the collected threshold prices and the supervisor supplied the signed averaging and rounded completion for fixed fractions of $1/m$. Complementing heavy columns reaches the endpoint. The symmetry and score obstructions have separate proofs. Priority remains open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/result.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/endpoint.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/endpoint.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/Endpoint.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/orbits.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/orbits.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/Orbits.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/prices.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/prices.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/Support.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/transfer.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/transfer.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/Transfer.lean"
+  ],
+  "published": "2026-12-27T08:11:28Z",
+  "obligation": "shift",
+  "premises": "All ordered pairs of $N$-bit inputs, ordinary Hamming distance, exact nonnegative real factors and $m\\ge1$ binary affine outputs. A common control parity complements heavy columns. The same signed lifts and rounded completion serve every pair. Pullback takes an exact cut product at shift $\\eta$ to shift $\\eta/m$ with additive width. The lower bounds restrict factor symmetry or how score losses are grouped.",
+  "gap": "Unrestricted $O(N+m)$ width at some positive shift remains open. An arbitrary factorization can break translation symmetry and combine all output losses. The universal endpoint $1/m$ can be below the endpoint of an individual map. No individual Boolean predicate lower bound follows. Independent review remains open."
+}
