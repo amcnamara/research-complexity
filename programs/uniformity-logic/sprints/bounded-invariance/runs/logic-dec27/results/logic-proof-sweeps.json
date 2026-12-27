@@ -1,0 +1,49 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-proof-sweeps",
+  "question": "Under proof, isolate the input-dependent reversals of the walk test at 90abfb181bc76e009188dbe6e6b5b4f8da8e0b75. In class $C$ at 0680d819f24d71937e4f461a48c2f61a5ae88648 keep the one immutable proof, polynomial clock, binary length track, squared-logarithmic work and name retreat, final moves, exact outputs, host fallback and common branch. Define $W$ by restricting the proof head to at most $b\\lceil\\log_2(m+2)\\rceil$ alternating sweeps with stays. Start at the left marker, reverse only at endmarkers, allow a final partial sweep, count both directions. Can a common unrestricted target with polynomial-time writers for every sound $W$ producer serve every sound $C$ producer, possibly after changing the target? Test direct exact compilation with polynomial proof length first. Identify which hypothesis of any obstruction actually survives unrestricted release checks. Compare separately finite inspection and the cubic-gap compiler. SYNTH is testing supplied data and the length-only criterion, not this writer question. Structural only, no cryptanalysis or solver development. Protect through 14:25 UTC unless resolved or decisively blocked.",
+  "family": "PROOF",
+  "test": "Use many disjoint intervals with different local reversals, global chronological output, and immutable contents. Test whether spatially sorted certificates preserve output order and are harmless on every malformed proof. Compare the dry sweeps for cubic gap with the full walk.",
+  "verifies": null,
+  "summary": "Exact simulation of $C$ by $W$ costs $2^{\\Theta(((m+2)L)^{1/4})}$ bits in the worst case. The unrestricted writer question reduces to joining two growing strings.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-proof-onesided",
+    "extends=logic-dec27/logic-proof-cubic",
+    "uses=logic-dec27/logic-proof-logcross",
+    "uses=logic-dec27/logic-proof-rereads"
+  ],
+  "subjects": [
+    "proof translation",
+    "sweeping transducers",
+    "bounded space"
+  ],
+  "significance": "Direct simulation is polynomial through cubic logarithmic retreat in logarithmically many stretches, with matching failure at an unbounded factor. A checked release extends the positive result using unions of live names at moving block boundaries. Finite inspection stays equivalent for both classes.",
+  "prior": "Baschenis, Gauwin, Muscholl and Puppis, Proposition 3 and Theorem 9, compare registers with passes on finite transductions. Guillon, Theorem 5.3, separates transducer relations. Here the entire proof may change. The cubic-gap compiler at 0680d819f fits the sweep rule. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/record.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/direct.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/Splice.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/direct.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/writers.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/Phases.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/phases.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/projection.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/Projection.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/projection.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/retreat.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/Center.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/retreat.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/joins.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/Joins.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/joins.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/reuse.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-sweeps/reuse.py"
+  ],
+  "published": "2026-12-27T11:09:31Z",
+  "obligation": "proof",
+  "premises": "Set $L=\\lceil\\log_2(m+2)\\rceil$. Keep the immutable proof, binary length track, polynomial clock, squared work and name retreat, terminal moves, fallback and common branch. Charge $bL$ total crossings per cut in $C$ or $bL$ sweeps counting returns in $W$. Direct bounds use one fixed sound target and permit arbitrary replacement proofs. For unrestricted release, $P$ requires one total system and a polynomial-time exact writer per sound source on every full proof. One checked history supplies all output streams. The relative control assumes the pinned shared oracle construction.",
+  "gap": "The ordinary implication $P(W)\\Rightarrow P(C)$ remains open. The direct splice and local assignment projection routes are blocked. Release may reject mixed histories and discard assignment information. A writer still needs proofs from a globally sound competitor. In the register formulation the missing step removes the bound on joins of two long strings without reusing the consumed operand. Growing reuse is a different model. Lean verifies components only. The machine and asymptotic proofs await independent review."
+}
