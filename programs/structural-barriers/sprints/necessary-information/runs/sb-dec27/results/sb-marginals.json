@@ -1,0 +1,33 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-marginals",
+  "question": "Use --obligation barrier. In sb-distances at 7bc7b7b47a8dc045ec0bbbc401a016506cd3ac33 a named triple reads a table entry because two indicator columns isolate a row. Change only the internal row checks and width. Put $m=2^a$ and use $a$ binary digit columns of the row index, one constant zero column and $w$ further binary columns in place of the three groups. Keep signed one-hot row and column addresses, the $m$-bit payload, mirrored fields and wrong-length rejection. Require distinct base columns up to complementation. Keep both earlier coherent cut and raw recovery observations, and now give every named pattern count on up to $k$ base columns including address checks, complements and the row-doubled version. For every prescribed $2\\le k=k(a)=o(a)$ can one choose $w/a\\to\\infty$ with $w\\le a^2$ so that identical observations still permit an $O(m)$ implementation and a second decision requiring $\\Omega(mw/a)$ binary gates and $\\Omega(mw)$ prepared work-head moves on the same hard sequence? Preserve the original models, every fixed layout in the lower bounds, all visible inputs and a single fixed finite control per machine. Contrast with order $a+1$ and distinguish reconstruction of the table from implementing it. This tests whether bounded-order evidence is intrinsically inadequate, beyond a constant increase in the number of moments. Protect to 16:54 UTC or resolution. Structural only, no cryptanalysis or solver development. Follow project math conventions.",
+  "family": "BARRIERS",
+  "test": "Supervisor suggestion for testing. Split the row index into a block number and a local index. Count local arrays grouped by all small named patterns including local digits. Try repeating one member cheaply versus varying members independently by block. Check the number of profiles when $k$ grows, column degeneracies, addressing overhead on a single tape, and whether input permutations defeat counting. Compare Ghorbani et al., arXiv:1810.02296v2 Lemma 4 on the volume of trades. It bounds the size of a differing population but supplies no such cheap and hard pair. Include a finite control. Stop on a proof, an obstruction with the best order attained, or prior resolution.",
+  "verifies": null,
+  "summary": "For every $2\\le k=o(a)$, matching all named counts through $k$ and the earlier observations still allows optimal gate and movement ratios $\\Theta(w/a)$ and $\\Theta(w)$ on the same pair, with $m=2^a$, $w/a\\to\\infty$ and $w\\le a^2$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-distances"
+  ],
+  "subjects": [
+    "Named marginal counts and binary trades",
+    "Exact circuit size and one-tape movement",
+    "Table reconstruction"
+  ],
+  "significance": "Replacing two indicator groups by binary row digits permits a growing order of exact observations. Even conditioning on the whole block name leaves enough freedom for both gaps. A specified count at order $k+1$ can differ by one while either value remains compatible with linear cost.",
+  "prior": "Ghorbani et al., arXiv 1810.02296v2, Lemma 4 bounds the number of changed rows and its equality case implies reconstruction at order $a$ here. Finding one large common profile with a cheap repeated member and simultaneous cost lower bounds requires separate arguments. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-marginals/marginals.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-marginals/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-marginals/Profiles.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-marginals/finite.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-marginals/reader.py"
+  ],
+  "published": "2026-12-27T13:11:37Z",
+  "obligation": "barrier",
+  "premises": "For every prescribed $2\\le k=o(a)$, choose $m=2^a$, $w\\le a^2$ with $w/a\\to\\infty$ and $a+1+w$ distinct base columns up to complement. Keep the coherent cuts, hidden pivot labels, conditional counts and all raw recovery bits. Include all named orders through $k$ with address digits, complements and doubled rows. One repeated member costs $\\Theta(m)$ in both models. One hard sequence forces $\\Theta(mw/a)$ paid De Morgan gates with free fanout and $\\Theta(mw)$ moves through halt on a single prepared work tape. Exact decision, arbitrary fixed layouts, pausable one-way input, fixed finite control and alphabet, common preparation and wrong-length rejection.",
+  "gap": "At order $a$ the table is determined for $w\\ge2$. Ambiguity at $a-1$ alone gives no cost gap. Growing ratios for a fixed positive fraction of $a$ remain open. The hard sequence is by counting. Lean covers the finite profile and rank arguments. The asymptotics and implementation bounds are hand proofs without independent review or a class implication."
+}
