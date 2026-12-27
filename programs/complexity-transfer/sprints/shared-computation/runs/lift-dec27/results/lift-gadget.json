@@ -1,0 +1,40 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-gadget",
+  "question": "Compare logarithmic and linear Boolean width under Theorem 11 on the full product. At $m=\\lceil(\\log n)^3\\rceil$ seek a nonvacuous bound for arbitrary reuse in the linear regime, then test a specified fixed $m\\ge2$ and singleton control. Price both inputs, loss and exponent. Record your initial prediction for SYNTH. Structural only. No cryptanalysis or solver development.",
+  "family": "GADGET",
+  "test": "Check whether a tunable smaller width is justified by the proof or a relation reduction, and identify the first failed premise at fixed alphabet. Protect through hour four unless resolved earlier.",
+  "verifies": null,
+  "summary": "At $m=\\lceil(\\log_2 n)^3\\rceil$ and linear Boolean width, every full-product rectangle DAG needs $2^{\\Omega((\\log n)^3/\\log\\log n)}$ nodes.",
+  "outcome": "candidate",
+  "links": [
+    "uses=lift-dec27/lift-width"
+  ],
+  "subjects": [
+    "lifting",
+    "proof-complexity",
+    "communication-complexity"
+  ],
+  "significance": "Improves the optimized Theorem 11 estimate for rectangles and separates the cost of shared variables from the number of output clauses under local changes of alphabet.",
+  "prior": "SYNTH identified de Rezende and Vinyals full Theorem 2.1 (5), which already tunes the width and gives a squared-logarithm exponent. Equality here uses conference Theorem 11 on an exact face. The rectangle proof adapts Lovett et al. full Sections 6 and 7 with residual stopping. Credit ChihweiLHBird for a related two-axis count, WIDTH and Berman–Karpinski–Scott for occurrence enforcement, SYNTH and GAME for the McGuire all-degree Index release.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-gadget/width.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-gadget/Face.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-gadget/rectangle.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-gadget/switch.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-gadget/Switch.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-gadget/Cost.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-gadget/check.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-gadget/application.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-gadget/flags.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-gadget/Flags.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-gadget/Lower.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-gadget/flag_check.py"
+  ],
+  "published": "2026-12-27T04:51:50Z",
+  "obligation": "gadget",
+  "premises": "Arbitrary binary overlapping covers on the full Boolean Index product, zero error, distinct vertices including sinks. Inputs cost $n\\lceil\\log_2 m\\rceil$ and $nm$ bits. The general rectangle exponent uses the published spread lemma. For connected odd cubic Tseitin on $n$ edges, separate input maps and fixed decoding from ternary clauses to vertices, $M\\ge4$, $2\\le m\\le M$, $B=\\lceil M/(m-1)\\rceil$ and frequency cap $f\\ge4$, optimal costs are $\\Theta(nB+nB^3/f)$ variables and $\\Theta(nB^3)$ clauses. At a fixed large source range the switched and two-flag expander families use the external polynomial calculus result for $2^{\\Theta(N)}$ nodes at two addresses on $N$ variables, against $\\Theta(N)$ at one.",
+  "gap": "The spread hypothesis fails at fixed range. The two-address result changes the relation and uses a rational degree bound. General linear width alone remains open there. Exact-four costs apply on the unpadded family. Local Lean checks cover face interpolation, input injections, the triple count under explicit coverage and parity hypotheses, flag outputs and the enforcer. The DAG proofs are by hand. The external Lean release was inspected without a rebuild. Independent review and priority remain open."
+}
