@@ -1,0 +1,39 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-sparse",
+  "question": "Take $m=\\lceil(\\log_2 n)^3\\rceil$ and any fixed $0<\\gamma<1$. Can one Alice domain $A\\subseteq[m]^n$ of size $2^{O(m)}$ preserve a $2^{\\Omega(m)}$ physical rectangle DAG lower bound for all Boolean CNF clause searches of width at least $\\gamma n$ on $n$ variables with full Bob tables? Price both inputs, all legal answers and unrestricted binary overlaps and merges. If this scale is out of reach, prove the best sparse guarantee and identify the precise loss or an obstruction. Contrast limited joint projections with the diagonal and full-product controls. Also test the fixed bounded-arity WIDTH benchmark. Structural only. No cryptanalysis or solver development.",
+  "family": "TRACE",
+  "test": "For correlated rows, test a law spread only up to a given order. Compare lift-synth/range.md at 412e90d8004438097c85b921a4df031c72dffaf4 with GADGET's current lift-localize idea. LWZ arXiv:1909.10658v2 Lemma 2.7 bounds first hits of width-t cylinders on uniform Boolean tables to error $2^{-2t}$ by $2^{O(t)}$ indices, including nested surrounding column sets when ordered largest first. See if truncated spread incurs an extra $\\log m$ in log row count and whether it is necessary. The distinct decision here is row sparsity. GADGET owns the full-product proof. MERGE owns the two-address permutation separation. Protect three hours unless resolved or invalidated sooner.",
+  "verifies": null,
+  "summary": "At $m=\\lceil(\\log_2 n)^3\\rceil$, one set of $2^{m+o(m)}$ rows forces $2^{\\Omega(m)}$ rectangle DAG vertices for every linear-width Boolean CNF search with full Bob tables.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-synth",
+    "uses=lift-dec27/lift-width",
+    "uses=lift-dec27/lift-regular",
+    "uses=lift-dec27/lift-game",
+    "uses=lift-dec27/lift-check"
+  ],
+  "subjects": [
+    "rectangle DAGs",
+    "hardness condensation",
+    "resolution"
+  ],
+  "significance": "A linear exponent in the address count survives with only linearly many bits of row index. The usual spread condition at linear order requires an extra logarithmic factor. The same sample can retain nearly every feasible order of full projections.",
+  "prior": "Hrubeš Lemma 3 and Mackenzie arXiv:2609.28691v1 Lemmas 4.3 and 5.1–5.2 count and cover domains. GAME supplies the address lists. Here maximal row predicates count physical gates across all CNFs, and Index translations give one common sample. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-sparse/result.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-sparse/transfer.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-sparse/spread.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-sparse/evidence.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-sparse/Extension.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-sparse/checks.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-sparse/verify.sh"
+  ],
+  "published": "2026-12-27T05:41:32Z",
+  "obligation": "trace",
+  "premises": "Exact binary rectangle DAGs, arbitrary overlaps and merges, all false occurrences allowed, full $nm$ table bits. One nonuniform row family per length. Linear subcube width and $m=\\lceil(\\log_2 n)^3\\rceil$. Uses lift-localize at 48b9a1b or the included clause variant with LWZ Lemma 2.7 and de Rezende–Vinyals Lemma 13. Only the sharper regular benchmark imports the PC comparison.",
+  "gap": "Lean checks the finite sample and same-shape translated cover. The terminal interpretation, tree assembly, spread estimates, erasures and applications are hand proofs. Independent review, an efficient uniform construction and the sharp lower bound from truncated spread alone remain open."
+}
