@@ -1,0 +1,39 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-online-sparse",
+  "question": "For online, test whether the deterministic exponent $2-\\nu$ survives arbitrary sound local nondeterminism and arbitrary numbers of erased queries. Keep tape-online-guess's uniform independent pair stream and delayed dyadic parity, one blank work tape and the exact local model of tape-online-replies. All accepting paths sound on all inputs, each positive has an accepting path, no bound on ambiguity or binary choices. One append-only unreadable word, stateless Boolean submissions with erasure, no length signal or resets apart from erasure. At every positive integer query length $m$, one polarity has at most $2^{C m^\\nu\\log_2(m+2)}$ words for fixed $C$ and $0\\lt\\nu\\lt1$. Allow either polarity to be the rare one depending on length. Let $D$ count work moves through the verdict and $L$ the sum of all submitted lengths, allowing an unrestricted abandoned tail. Can the fraction of inputs having any accepting path with $\\max(D,L)$ below $n^{2-\\nu}$ divided by a fixed power of $\\log_2(n+2)$ be bounded by $2^{-\\Omega(n/\\sqrt{\\log n})}$? Include actual circuit catalogues as an oracle and test a joint movement versus length bound. Contrast the cheap equality example and the price upper construction. Three hours from claim or decisive evidence within the existing window. Structural only, no cryptanalysis or solver development.",
+  "family": "ONLINE",
+  "test": "Can each spanning word be priced once, after fixing a record and a split? For a sparse polarity isolate each word. For its complement test a rectangle per occupied row plus the remaining rows together. A mixed accepting path need only exist. Check that multiple names merged across handovers, crossed lengths, guesses, empty submissions and negative replies respect the same joint cut. Sum the logarithmic costs by the actual number of spanning submissions and their total length. Look for an obstruction when a dense untouched pattern is covered by few local violations.",
+  "verifies": null,
+  "summary": "Under sound guessing and adaptive sparse replies, every acceptance on typical positives needs $\\max(D,L)=\\Omega(n^{2-\\nu}/(\\log n)^{3/2})$ for delayed parity",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-online-replies",
+    "extends=tape-dec27/tape-online-guess",
+    "uses=tape-dec27/tape-online-mask",
+    "uses=tape-dec27/tape-online-price",
+    "uses=tape-dec27/tape-scale-queries"
+  ],
+  "subjects": [
+    "one work tape",
+    "sparse oracle",
+    "nondeterministic communication complexity"
+  ],
+  "significance": "The exceptional mass is $2^{-\\Omega(n/\\sqrt{\\log n})}$ even allowing arbitrary ambiguity and genuine circuit catalogues as oracles. At the matching exponent many distinct rare completions are needed across query splits, even on paths using only common replies.",
+  "prior": "The supervisor suggested occupied rows and charging each submission once. Maass (1985), Theorem 3.3, treats nondeterministic one-tape time. Karchmer, Kushilevitz and Nisan (1995), Definition 2.3, give fractional covers. Here all adaptive replies must survive one simultaneous mixture of histories. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-sparse/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-sparse/replay.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-sparse/joint.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-sparse/controls.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-sparse/Capture.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-sparse/mix.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-sparse/controls.py"
+  ],
+  "published": "2026-12-27T10:56:26Z",
+  "obligation": "online",
+  "premises": "Independent uniform pair stream, one final dyadic parity verdict, one blank work tape, unrestricted sound local choices. Each length $m$ has a reply with at most $2^{C m^\\nu\\log_2(m+2)}$ words for fixed $0\\lt\\nu\\lt1$. Charge work moves $D$ and submitted bits $L$ on the same accepting path. Each owner uses a single donor across all visits.",
+  "gap": "Independent review of the live word at the strip handover and sharing across splits remains open. The movement-only consequence assumes all branches halt. The upper examples change the oracle. The raw membership target lacks the independent source and mixed-rank argument."
+}
