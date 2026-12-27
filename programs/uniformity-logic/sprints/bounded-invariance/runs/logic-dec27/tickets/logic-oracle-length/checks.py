@@ -212,6 +212,48 @@ def check_clocks():
             raise AssertionError("sample scale too small")
 
 
+def prefix_bits(m):
+    # Sum floor(i/bit_length(i)) over 1..m by ranges of fixed bit length.
+    def total(top, divisor):
+        q, r = divmod(top, divisor)
+        return q*(q-1)//2*divisor + q*(r+1)
+
+    count = 0
+    for b in range(1, m.bit_length()+1):
+        count += total(min(m, (1 << b)-1), b) - total((1 << (b-1))-1, b)
+    return count
+
+
+def check_savings():
+    direct = 0
+    for k in range(1, 10001):
+        direct += k//k.bit_length()
+        assert prefix_bits(k) == direct
+    # Use the upper envelope over the two types of machine in place of H.
+    # This only increases the computed q, tightening the fit requirement.
+    for D in (1, 3, 7):
+        cases = []
+        for log_n in (128, 256, 512):
+            n = 1 << log_n
+            S = 3*n*(n+1)//2
+            R = D*(2*n+1)**2
+            H, y = 0, R
+            while y:
+                y >>= 1
+                H += 2*(prefix_bits(isqrt(y))+num_small(y))
+            J = prefix_bits(2*n+1)-prefix_bits(n)
+            q = 1+(H+n+1)//J
+            B = S+n+1-q*J
+            assert H+B < S
+            assert H+S+R+n.bit_length() < (n+1)**2*(n+1).bit_length()
+            if q < (n+1).bit_length():
+                # q <= bit_length(h+1)-1 ensures q*v(h) <= h.
+                assert 0 <= B
+                cases.append((log_n, q))
+        assert cases
+        print("savings upper envelope", D, cases)
+
+
 def positive_density():
     def width(k):
         return k+1 if k % 3 == 2 else 1
@@ -272,5 +314,6 @@ if __name__ == "__main__":
     trials(False)
     trials(True)
     check_clocks()
+    check_savings()
     positive_density()
     chunks()

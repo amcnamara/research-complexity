@@ -242,6 +242,44 @@ theorem short (n D j p v g : Nat) (branch : j = 1 ∨ j = 2)
   rw [← Nat.pow_add,← Nat.pow_add] at pad
   exact Nat.lt_of_le_of_lt pad (Nat.pow_lt_pow_of_lt (by decide) (by omega))
 
+/-- On square arguments, the width sum W and the count A at the other
+    scale give F. A genuinely sublinear A preserves the lower limit. -/
+theorem squares (W A : Nat → Nat) (eq : ∀ m, F (m^2) = W m + A (m^2))
+    (width : ∀ L N, ∃ m, N ≤ m ∧ L * W m < m^2)
+    (second : ∀ L, ∃ n, ∀ k, n ≤ k → L * A k ≤ k) : thin F := by
+  intro L M
+  obtain ⟨n,hn⟩ := second (2*L)
+  obtain ⟨m,big,b⟩ := width (2*L) (n+M+1)
+  have l : m ≤ m^2 := by
+    rw [Nat.pow_two]; exact Nat.le_mul_of_pos_left _ (by omega)
+  have a := hn (m^2) (by omega)
+  refine ⟨m^2,by omega,?_⟩
+  rw [eq,Nat.mul_add]
+  rw [Nat.mul_assoc] at a b
+  omega
+
+def multiplier (h n J : Nat) := 1 + (h+n+1)/J
+
+/-- Integer advice rule using the actual address count h, total width J
+    and target size S on the chosen interval. -/
+theorem savings (h n J S : Nat) (pos : 0 < J) (fit : multiplier h n J * J ≤ S) :
+    h + (S+(n+1)-multiplier h n J * J) < S := by
+  have l := Nat.div_add_mod (h+n+1) J
+  have r := Nat.mod_lt (h+n+1) pos
+  rw [Nat.mul_comm J] at l
+  unfold multiplier at *
+  rw [Nat.add_mul, Nat.one_mul] at fit ⊢
+  omega
+
+theorem bounded (h n J C : Nat) (pos : 0 < J) (price : h+n+1 ≤ C*J) :
+    multiplier h n J ≤ C+1 := by
+  have a := Nat.le_trans (Nat.div_mul_le_self (h+n+1) J) price
+  have b := Nat.le_of_mul_le_mul_right a pos
+  unfold multiplier; omega
+
+#print axioms squares
+#print axioms savings
+#print axioms bounded
 #print axioms short
 #print axioms thinCount
 #print axioms cheapScale
