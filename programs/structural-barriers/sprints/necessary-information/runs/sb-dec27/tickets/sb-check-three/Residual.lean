@@ -73,6 +73,71 @@ theorem strictGap (a b : ℚ) (yes : 2/3 ≤ a)
     5 + 1/768 ≤ 24*a - 32*b := by
   linarith only [yes, refresh]
 
+/-- Conditional centering on a slice. Zero mass needs no division. -/
+lemma center {A : Type*} [Fintype A] (w μ f : A → ℚ)
+    (cond : ∀ a, w a = (∑ b, w b) * μ a) :
+    ∑ a, w a * (f a - ∑ b, μ b * f b) = 0 := by
+  simp_rw [mul_sub]
+  rw [Finset.sum_sub_distrib, ← Finset.sum_mul, sub_eq_zero, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [← mul_assoc, ← cond a]
+
+variable {M : Type*} [Fintype M] [DecidableEq M]
+
+def original (p : X → Y → ℚ) (code : X → M) (d : M → Y → ℚ) :=
+  ∑ x, ∑ y, p x y * d (code x) y
+
+def refreshed (p next : X → Y → ℚ) (draw : Y → X → ℚ)
+    (code : X → M) (d : M → Y → ℚ) :=
+  ∑ x, ∑ y, p x y * ∑ v, next x v * ∑ z, draw v z * d (code z) y
+
+/-- Given (x,y), use a new conditionally independent view v of x to
+redraw z. The decoder still sees y. Bound the two actual acceptance
+rates for every fixed encoder and binary decoder. -/
+theorem fixedSeed (p next : X → Y → ℚ) (draw : Y → X → ℚ)
+    (code : X → M) (d : M → Y → ℚ)
+    (nonneg : ∀ x y, 0 ≤ p x y) (mass : ∑ x, ∑ y, p x y = 1)
+    (givenX : ∀ x y, p x y = (∑ v, p x v) * next x y)
+    (givenY : ∀ y x, p x y = (∑ z, p z y) * draw y x)
+    (hd : ∀ m y, d m y * d m y = d m y) :
+    24 * original p code d - 32 * refreshed p next draw code d ≤
+      (Fintype.card M : ℚ) := by
+  let f (m : M) (x : X) : ℚ := if code x = m then 1 else 0
+  let r (m : M) (y : Y) := ∑ x, draw y x * f m x
+  let g (m : M) (x : X) := ∑ y, next x y * r m y
+  have bin : ∀ m x, f m x * f m x = f m x := by
+    intro m x
+    dsimp [f]
+    split <;> norm_num
+  have bound := capacity p f g r d nonneg mass bin hd
+    (fun m y => center (fun x => p x y) (draw y) (f m) (givenY y))
+    (fun m x => center (p x) (next x) (r m) (givenX x))
+  have actual (x : X) (y : Y) : ∑ m, d m y * f m x = d (code x) y := by
+    simp [f]
+  have fresh (x : X) (y : Y) :
+      ∑ m, d m y * g m x = ∑ v, next x v * ∑ z, draw v z * d (code z) y := by
+    dsimp [g, r]
+    simp_rw [Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun v _ => ?_
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun z _ => ?_
+    rw [← actual z y, Finset.mul_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun m _ => ?_
+    ring
+  apply le_trans (le_of_eq _) bound
+  unfold original refreshed score
+  rw [Finset.sum_comm (f := fun m x => ∑ y, p x y * (24 * d m y * f m x - 32 * d m y * g m x))]
+  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun x _ => ?_
+  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib, Finset.sum_comm (s := (Finset.univ : Finset M))]
+  refine Finset.sum_congr rfl fun y _ => ?_
+  rw [← actual x y, ← fresh x y]
+  simp only [Finset.mul_sum, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun m _ => ?_
+  ring
+
+#print axioms fixedSeed
 #print axioms identity
 #print axioms capacity
 #print axioms strictGap
