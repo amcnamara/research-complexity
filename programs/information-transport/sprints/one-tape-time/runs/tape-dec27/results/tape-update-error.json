@@ -1,0 +1,37 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-update-error",
+  "question": "For update, test robustness of the physical edit charge on the padded address table $X$ at $S=n^2$, $N=2^n$, same blank local model and gate conventions as tape-update-rewrites at 605d92b8b1945a8719f9a3c55f83373006c5dfaa. Replace existential guesses by independent fresh fair coins, allow arbitrary pauses and require almost sure halt and one verdict. For all sufficiently large $n$ accept each YES with probability at least $2/3$ and each NO with probability at most $1/3$. Does $\\mathbb E_X W$ on this fixed input have to be $N^{1-o(1)}$ or larger, counting actual changes including restorations? If unresolved, test the same conclusion allowing false acceptance at most $2^{-n^4}$ and isolate the missing probability transfer. This is a bounded structural probe through decisive evidence or the original soft review. No solver development or cryptanalysis.",
+  "family": "UPDATE",
+  "test": "Separate path existence from mass on one false word. Try reversible swaps with random stopping times, moving input cuts and pauses, then test the obstruction from randomized labels. A rare false path alone is insufficient. Compare arbitrary time with a polynomial time cap and distinguish a singleton verifier from full-domain soundness.",
+  "verifies": null,
+  "summary": "At $S=n^2$ a full-domain machine with error at most $1/4$ makes $O(2^{5n/8} \\mathrm{poly}(n))$ changes on every path on the padded address table, while false acceptance at most $2^{-n^4}$ forces $\\Omega_M(N/n^2)$ changes in expectation.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-update-rewrites",
+    "uses=tape-dec27/tape-update-remote",
+    "uses=tape-dec27/tape-synth-error"
+  ],
+  "subjects": [
+    "total work symbol changes",
+    "two-sided error"
+  ],
+  "significance": "Repeated labels allow an exact fallback on detecting the first unequal chunk, so the obstruction survives full-domain correctness. At tiny error a short description fixes one false word across many stopped paths without a time cap. Neither result settles the total-time objective.",
+  "prior": "The sound path argument in tape-update-rewrites permits changing blank walk durations. Here the actual coin segments and an inverse preserve mass. Roughgarden Theorem 3.1 treats equality. Hyde and Kjos-Hanssen Theorem 16 permutes loops. CHMY STACS Theorem 16 charges time at larger thresholds. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-error/comparison.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-error/labels.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-error/tiny.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-error/checks.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-error/Recovery.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-error/Mass.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-error/labels.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-error/swaps.py"
+  ],
+  "published": "2026-12-27T12:03:56Z",
+  "obligation": "update",
+  "premises": "One fixed control, a blank two-way work line with one local head, a separate pausable one-way input, fresh independent fair coins and one verdict with almost sure halt. Count every symbol change including restorations on $X$ of length $N=2^n$. The upper bound allows unrestricted fallback time. The lower bound needs acceptance at least $2/3$ on $X$ and the stated bound for each NO word.",
+  "gap": "The reversible transfer costs a factor $2^{O_M(n^3\\log n)}$. Intermediate error scales remain open. A polynomial cap on every input is preserved only given an existing bounded-error polynomial-time recognizer, possibly increasing the degree. The trajectory inverse and physical layout are hand arguments. Lean checks two abstract steps. Independent review remains open."
+}
