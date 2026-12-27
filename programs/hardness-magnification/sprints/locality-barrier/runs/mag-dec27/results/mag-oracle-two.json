@@ -1,0 +1,36 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-oracle-two",
+  "question": "Fix the exact charged De Morgan inner threshold $s=n^2$ and packed prefix block size $B=2^m=\\Theta(n^4\\log n)$ on $N=2^n$ rows. For typical prefixes, a message $M(x,z(y))$ is sufficient for decision at every fixed complement $y$. Here $x$ is the local block and $z$ consists of two arbitrary affine bits of the outside rows. There is no physical stop or locality condition on the implementation. Must every attainable branch distinguish all patterns of weight at most $\\lfloor n^2/16\\rfloor$? Give a bound or a failure with exact decision preserved. Separate this semantic issue from the known multiple physical ports result and from CHARGE on extraction. Relate the outcome to the packed oracle price and the effect of redesign. Structural only, no cryptanalysis or solver development. Protect to 09:24:44 UTC unless settled.",
+  "family": "ORACLE",
+  "test": "The supervisor one-bit test uses disjoint prefix swaps, a low-cost small-bias starting distribution and an orbit of decision-preserving conditional flips. One affine selector makes each flip affine. Two can create nonlinear group elements, so test whether the entropy averaging survives. One unrestricted outside OR can collapse the zero branch. Compare the adaptive oracle redesign from SYNTH separately. The supervisor hour-two proof will be provided after delivery.",
+  "verifies": null,
+  "summary": "For exact $s=n^2$ MCSP, every attainable pair of affine exterior bits forces sufficient packed-block messages to separate all patterns of weight at most $\\lfloor n^2/16\\rfloor$ outside polynomially many rows.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-oracle-selector",
+    "uses=mag-dec27/mag-charge-semantic",
+    "uses=mag-dec27/mag-synth",
+    "uses=mag-dec27/mag-merge"
+  ],
+  "subjects": [
+    "locality"
+  ],
+  "significance": "A prescribed successful walk imposes affine tests on the start even when each conditional generator is nonlinear. Counting these events gives per-branch separation. A packed oracle uses $O(N/n^2)$ queries, and a redesign at the same orders can force $B-1$ raw taps per covered block.",
+  "prior": "Supervisor hour-two affine orbit test. Forbes, Saptharishi and Shpilka Lemma 3.10 and Fredman, Komlós and Szemerédi Section 2 underlie the wider range. Lovett Theorem 1.7 supplies a separate stronger probability estimate. CHARGE equation (5) and the MERGE and SYNTH comparisons enter only the price analysis. Candidate hand proof with partial Lean checks. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-two/branches.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-two/range.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-two/law.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-two/price.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-two/Walk.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-two/controls.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-two/checks.md"
+  ],
+  "published": "2026-12-27T06:41:58Z",
+  "obligation": "locality",
+  "premises": "Exact charged De Morgan MCSP at $s=n^2$, $N=2^n$, $B=2^m=\\Theta(n^4\\log n)$. Each fixed exterior admits a sufficient message depending on the block and two affine exterior bits. Both prefix symbols occur at least a fixed constant number of times. No physical stops. A fixed vector of $D$ actual signals supporting these messages gives $3N-4(D+u)-O(N/\\sqrt n)$ shared ordinary gates by the separate CHARGE inequality, with $u$ exceptional rows.",
+  "gap": "The argument requires affine fibers or a suitable contained flat. An outside OR can merge the entire sparse ball at zero. Existence of a narrow fixed vector in a minimum implementation remains open. An ordinary redesign at $N+o(N)$ overhead avoids every vector within a prescribed sublinear budget. Adaptive identification does not supply fixed messages."
+}

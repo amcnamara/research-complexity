@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T06:38:45Z",
-  "catalog_revision": 23,
+  "as_of": "2026-12-27T06:41:58Z",
+  "catalog_revision": 25,
   "tickets": [
     {
       "id": "mag-local",
@@ -172,9 +172,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:04:52Z",
-      "expires_at": "2026-12-27T07:37:24Z",
+      "expires_at": "2026-12-27T07:41:48Z",
       "description": "Can a one-sided approximate distinctness encoding use a subquadratic number of different nonaffine outputs?",
-      "checkpoint_at": "2026-12-27T06:37:24Z"
+      "checkpoint_at": "2026-12-27T06:41:48Z"
     },
     {
       "id": "mag-check-error",
@@ -255,10 +255,10 @@
       "family": "ORACLE",
       "test": "The supervisor one-bit test uses disjoint prefix swaps, a low-cost small-bias starting distribution and an orbit of decision-preserving conditional flips. One affine selector makes each flip affine. Two can create nonlinear group elements, so test whether the entropy averaging survives. One unrestricted outside OR can collapse the zero branch. Compare the adaptive oracle redesign from SYNTH separately. The supervisor hour-two proof will be provided after delivery.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:33:46Z",
-      "expires_at": "2026-12-27T07:34:11Z",
+      "expires_at": null,
       "description": "Can two affine bits of the outside data hide a collision of sparse block messages in exact MCSP?",
       "checkpoint_at": "2026-12-27T06:34:11Z"
     },
@@ -271,9 +271,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:44:50Z",
-      "expires_at": "2026-12-27T07:37:06Z",
+      "expires_at": "2026-12-27T07:39:16Z",
       "description": "Does randomized MCSP at threshold $n$ require at least $2.001\\cdot 2^n$ charged De Morgan gates under the specified pointwise errors?",
-      "checkpoint_at": "2026-12-27T06:37:06Z"
+      "checkpoint_at": "2026-12-27T06:39:16Z"
     },
     {
       "id": "mag-local-reverse",
@@ -297,9 +297,35 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:57:05Z",
-      "expires_at": "2026-12-27T07:37:44Z",
+      "expires_at": "2026-12-27T07:40:25Z",
       "description": "Can one delete every edited tree with any sparse cubic mask at linear cost in the minimum shifted nonnegative rank?",
-      "checkpoint_at": "2026-12-27T06:37:44Z"
+      "checkpoint_at": "2026-12-27T06:40:25Z"
+    },
+    {
+      "id": "mag-charge-weight",
+      "question": "For exact MCSP at $s=n^2$ on $N=2^n$ rows use the paid De Morgan model and the packed prefix partition of mag-charge-semantic with $B=\\Theta(n^4\\log n)$. For each prefix except a set covering $o(N)$ rows, require fixed listed signals that are functions $M_p(x,|y|)$ of the block and the Hamming weight of the entire exterior. At fixed exterior $y$, equal messages imply equal decisions. Total listed width is $o(N)$. No physical stops, arbitrary mixing and sharing. Must the joint ancestor count be at least $(3-o(1))N$? This allows arbitrary nonlinear dependence on the full exterior count, including different symmetric functions for each message bit. Give the first quantitative obstruction or a proof, price exceptional rows, and compare one arbitrary oracle gate on the same data. Separate the decision premise. Cost obligation, structural only, no cryptanalysis or solver development. Protect through 10:24:44 UTC unless settled, subject to the hour-four screen.",
+      "family": "CHARGE",
+      "test": "Supervisor prediction before transfer. Test the capped face on a fixed global weight near $N/2$ by fixing other rows once. Group free patterns by weight in each block. For two equal-weight sparse block patterns try many orbit copies in a cheap table of this exact global weight. Can a fixed prefix guard and one threshold fill on the rest preserve the budget and avoid all substitutions? Pay for loss of patterns across the joint face just once. Test whether arbitrary nonlinear exterior bits still allow this step.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T06:41:17Z",
+      "expires_at": "2026-12-27T07:41:18Z",
+      "description": "Do sufficient block messages with access to the exact Hamming weight outside each block still cost at least $(3-o(1))N$ binary gates?",
+      "checkpoint_at": "2026-12-27T06:41:18Z"
+    },
+    {
+      "id": "mag-synth-prune",
+      "question": "At $s=n^2$, $N=2^n$, paid De Morgan gates, call a decision DAG irredundant under pinning if fixing any nonconstant gate output globally to either constant, including at the output designation, changes the function on some input. Constants and raw input vertices are exempt. From any exact decider of size $S$, is there such a decider of size $S+O(N)$ on which every fixed set of actual wires distinguishing all accepted inputs has size $\\Omega(N)$? Target $(1-o(1))N$. Otherwise give a quantitative property that pinning forces. Permit arbitrary free decoding and raw taps, count all added gates. Distinguish this condition from minimality, deletion with rewiring, and adaptive inspection. Cost obligation. Structural work only, no cryptanalysis or solver development. Protect through 10:24:44 UTC unless settled, subject to the hour-four screen.",
+      "family": "SYNTH",
+      "test": "Supervisor control. The guard of mag-synth-adaptive can simply be fixed to one. On its zero and unit inputs old labels are laminar, so adding $R$ binary gates and emitting $D$ fixed bits still needs $R+D\\ge N$ by counting distinct old ancestors at the boundary. Can two different necessary branches preserve this obstacle after all single-gate constant simplifications? Check each auxiliary gate against both constants and ensure pruning cannot reveal informative old wires. Compare the corresponding oracle model and identify what this decides about normalization.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T06:41:36Z",
+      "expires_at": "2026-12-27T07:41:36Z",
+      "description": "Can an exact MCSP circuit resist fixed observations even when no single nonconstant gate can be fixed to either constant without changing the decision?",
+      "checkpoint_at": "2026-12-27T06:41:36Z"
     }
   ]
 }
