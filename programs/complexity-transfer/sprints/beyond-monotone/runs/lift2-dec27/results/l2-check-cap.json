@@ -1,0 +1,48 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-check-cap",
+  "question": "Fix integer $\\Delta\\ge3$, $q=2^{32784}$, $L=\\Delta+1$, $A=(4L+2)q^3$, $J=1000\\Delta$. For each sufficiently large $v$, take a simple skeleton on $n=\\lfloor v/(10A)\\rfloor$ vertices of degree at most $\\Delta$. Replace vertices by cycles of $L$ sockets, one reserved per cycle. Assign incident edges to distinct other sockets as links. Make one vertex per tuple of $[q]$ entries on incident edges at each socket. For each cycle edge or link and each value join precisely the tuples at either endpoint with that value by a tree with these leaves and fresh trivalent interiors. At each reserved socket similarly join its tuples and one new anchor. Add at most four disjoint filler edges and isolates to this graph so its order plus its total degree deficit from four equals $v$. For deficit $r$ form a disjoint cubic core from a simple skeleton of degree at most $\\Delta$ on $\\lfloor r/(J+1)\\rfloor$ vertices replaced by cycles of lengths between $J$ and $J+3$ totalling $r$, linking skeleton edges at distinct cycle positions and pairing remaining positions by chords within cycles. Match each deficit unit to a distinct core vertex by an edge. Fix all choices before budgets and charge only the first core vertex one. At $P=16v$, accept every superset of tuple indicators of any global binary edge assignment. Reject every subset of the word marking all tuples where incident two-entry bit tables common per edge sum at the selected addresses modulo two to the local charge. Other answers free. Require exact deterministic circuits counting binary AND and OR and unary NOT including input complements and shared producers once each, with free constants, inputs, wires, depth and fan-out. Is the least NOT count at total size at most $P^8$ bounded above by $\\lceil\\log_2 P\\rceil-6$ for all allowed matchings and by $\\lceil\\log_2 P\\rceil-11$ for the ordered matching? Here order deficit units by original skeleton vertices in consecutive blocks, assigning link tree interiors to the earlier endpoint, then by filler vertex, with each vertex's units consecutive. Match in order to consecutive core vertices in cycle order. Include whether lexicographically first adjacency lists impose this matching when those labels are fixed and core vertices follow the others. Identify any external premises.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and your independent first test before disclosure. Give separate verdicts for the stated claims.",
+  "verifies": "l2-direct",
+  "summary": "At size $P^8$, confirmed at most $\\lceil\\log_2 P\\rceil-6$ NOTs for every matching and $\\lceil\\log_2 P\\rceil-11$ for the ordered matching.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift2-dec27/l2-uniform-host"
+  ],
+  "subjects": [
+    "negation budgets",
+    "circuit size"
+  ],
+  "significance": "The same size cap works for all sufficiently large orders without any expansion condition. The count separates a bound valid for all matchings from the additional guarantee of the specified labeling.",
+  "prior": "Kardeş arXiv:2612.00464v1 Lemma 5.1 and Theorem 5.2 allow fixed savings with a width-dependent exponent. The supervisor rank construction at 0a2da9124592e0ddc1f568b36a2af4256162a328 saved five at this cap. The new partition uses the fixed cycles and ordering to lower the boundary dimension. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-cap/review.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-cap/independent.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-cap/checks.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-cap/Cap.lean"
+  ],
+  "published": "2026-12-27T18:03:54Z",
+  "obligation": "circuit",
+  "premises": "Fixed integer $\\Delta\\ge3$, $q=2^{32784}$ and $J=1000\\Delta$, all sufficiently large $v$, fixed allowed skeletons and completed graph, one charged core vertex, $P=16v$. Exact separation on both closures counts each binary AND and OR, unary NOT including input complements, and shared producer once. Group rank has at most $D+1$ levels for $D$ boundary incidences. One shared rank selector and width five give $O(P^7)$ size, eventually at most $P^8$. Sorted adjacency lists force ordered matching with the fixed consecutive labels, modulo units at a single vertex. No external assumptions for these upper bounds.",
+  "gap": "The two savings are fixed. The stronger bound uses the ordered matching, and a growing saving at one fixed polynomial degree remains open. This review does not cover separate lower comparisons or the restricted return counts. Graph and gate implementation are hand proofs. Lean verifies the window logic under explicit hypotheses and numerical implications.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T17:43:11Z",
+      "test": "Try to defeat the saved bits by concentrating all inconsistency at one anchor, by interleaving arbitrarily matched deficits across many blocks, and by distributing holes or extra tuple indicators adversarially at the two closures. Count independent changes on a rising chain of local words and the actual gates for producing and sharing complemented information, allowing no free complemented input. Independently round every ceiling near powers of two at P=16v, check the eighth-power budget under large fixed constants and test that the core and tuple counts give the claimed fractions. For fixed labels exchange two crossed partners and enumerate tiny matchings to test whether first adjacency lists really force order. Separate this from any assumption about which labels are fixed.",
+      "exposure": "Same CHECK session as the historical search, GLOBAL, per-row edits, uniform HOST, weighted parallel producers, total Alice edits, one-bit products and sparse basis comparisons. I know the closed tuple promises, host and global weight arguments, general inversion and layer ideas, and may have seen related statements, reports, counts or commit subjects. The ordered matching question and exact constants are being tested from this assignment. I have not intentionally consulted its proof in preparing this test."
+    },
+    "pin": {
+      "at": "2026-12-27T17:47:02Z",
+      "revision": "52da50d3059db28908fdd0e65b20b7160a72b097",
+      "files": {
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-direct/Returns.lean": "fb01676cee292ade48849ebc86507dbd4a64eb4ba75be9fbca0486365fb18b25",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-direct/groups.md": "fb2ef339ce8a3258f2a988c65b5b096988322aa26177ab7cb240ff0e264e9da1",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-direct/groups.py": "e18a9a776826a3801cb236e57c5123b50729035014339ff2d07ed571959bb9d9",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-direct/returns.md": "86843b18510b77ca58afdd2409057b98179868f95e5ef6d4371ca304b7af5075"
+      }
+    }
+  }
+}
