@@ -1,0 +1,39 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-three-at-once",
+  "question": "For a total increasing bit $f(x)=H(x,\\neg G(x))$ with positive $H,G$, one NOT and $B$ shared binary gates on $N$ inputs, draw one positive vector before seeing the input or tested set. At each pivot $H(x,0)=0,H(x,1)=1$ replace the three bits of any distinct raw triple simultaneously by the complements of their three signals on the original word. Success means preserving the original guard. Is a universal polynomial mean cost law achieving at least $1/2+1/N^2$ on every such test for all sufficiently large $N$ equivalent to exact polynomial positive deletion? Count each physical gate once with free wires, inputs, constants, depth and fan-out. Allow arbitrary support and nonuniform redesign. Test the same implication under mere strict excess with polynomial support and polynomial maximum cost if the mean case is resolved.",
+  "family": "ELIMINATION",
+  "test": "Reuse. Change the test cardinality after sn-cut-laws at b2c7d06b944ab6ec369ee903c197d216de389709. A fair choice of all-deletion or all-insertion replies achieves one half. One safe endpoint leaves two wrong changes, unlike pairs. Test whether three absent or present endpoints with any two changes forcing the guard can project both signs of one seed into a common source without losing order on the remaining inputs. Count every raw position and all projection and amplification costs. Do not infer deletion from the ordinary cut obstruction alone. Structural probe only, no cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "For $N\\ge4$, simultaneous triples always admit success $1/2+3/(N(N-1))$ at maximum price $NB$ and polynomial support. Both requested laws hold unconditionally.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-cut-laws",
+    "uses=sn-dec26/sn-all-pairs",
+    "uses=sn-dec26/sn-counted-inputs"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "shared negation",
+    "affine lines"
+  ],
+  "significance": "One ordered pair protects simultaneous insertions. Mixing with the dual takes at most $2N(N-1)$ choices. For any fixed $\\kappa\\gt0$, success at least $1/2+(84+\\kappa)/N$ at polynomial mean cost is equivalent to polynomial exact deletion by comparing two majority tests sharing one endpoint.",
+  "prior": "The pair law at 49b3e588e7c0e8241f9cc8b35f9ed10fbb80b09e protects single moves. The counted projection at b94c8dde58a4333e0ce430f9dbae0533cf80c0b6 supplies the guard. The supervisor extension at 5e3bccc49129fc7388707c00e3a7325e7fa1f55b uses the first publication of this triple law. The intersecting bound and affine line design are classical. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-three-at-once/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-three-at-once/ordered.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-three-at-once/transfer.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-three-at-once/controls.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-three-at-once/linear.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-three-at-once/Replies.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-three-at-once/Overlap.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-three-at-once/triples.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-three-at-once/projections.py"
+  ],
+  "published": "2026-12-27T02:14:30Z",
+  "obligation": "reuse",
+  "premises": "Total increasing answer on $N$ raw bits with one NOT and $B$ shared binary gates. Draw a positive vector before the input and triple. On each pivot change the three tested bits simultaneously to the complements of the respective signals on the original word. Require guard preservation with the given pointwise probability. Charge each physical gate once per draw. Universal prices are polynomial in $N+B+1$, with arbitrary nonuniform redesign.",
+  "gap": "Since both requested laws exist unconditionally, either converse is equivalent to exact polynomial last-NOT deletion itself. This remains open. The sufficient loss $24/(M-1)$ for $M$ affine tags exceeds the requested gain. Tightness under reweighting covers just the two ordered rules. The proof awaits independent review."
+}
