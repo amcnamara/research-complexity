@@ -1,0 +1,36 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-clusters",
+  "question": "Replace the prescribed prefixes of bt-tiny by arbitrary accessible summands of an exact shifted certificate, for the same shared pool, both encodings and every $0<\\epsilon\\le1$. On injections each summand is a fixed real function of the selected edge bits alone, independent of the addresses. It vanishes whenever all constraints in its own chosen set of at most $(1-\\eta)n$ vertices hold, for fixed $\\eta>0$. Collision-only summands are allowed. On collisions test first dependence on addressed bits alone, then invariance under permutations of unused data as in bt-tiny (4). No required local formula or vertex order. Does some summand necessarily project to a permanent of order $\\Omega_\\eta(\\sqrt m)$? Price the total size with outputs sharing a DAG and distinguish the exact additional premise from general AMC. Test the almost-full vertex limit. Keep size consequences conditional on their source. Protected through 08:24:47 UTC unless resolved. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Preserve the existing run and clock.",
+  "family": "DEPTH",
+  "test": "I predict the signed small-shore functional must see one summand. If all its Fourier terms have edge weight below $h\\eta n/2$, group them modulo the cuts of subsets of its own vertex set. Two contributing small shores cannot differ by the complement of such a subset. Does vanishing on the local satisfying subspace force zero signed sum, hence a high coefficient? Pin all roles outside that coefficient to fresh addresses and average their bits before the two-array projection. Check leakage from collisions and the case when the address-independence premise is removed.",
+  "verifies": null,
+  "summary": "For address-independent cluster summands omitting a fixed fraction of vertices, unused-data symmetry lets one output yield a permanent of order $\\Omega(\\sqrt m)$ at every admissible shift.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-tiny",
+    "uses=alg-dec27/bt-dense"
+  ],
+  "subjects": [
+    "algebraic monotone calculus"
+  ],
+  "significance": "The minimum largest Fourier degree equals the maximum of graph degree and block cutwidth. The unrestricted-depth reduction works for every positive admissible shift and does not assume prescribed prefixes. Only the accessible local model is covered.",
+  "prior": "Part arXiv:2611.01055v1 Lemma 3.27, Lee Zenodo 24668142 Theorem 1.1, Cullen October 20 draft section 6 for a single toggle, Fomin and Thilikos 2003 Theorem 6 for bounded block cutwidth, and OpenAI November 24 permanent Theorem 1.1. The semantic cluster characterization and the two extraction tests are the comparisons here. Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-clusters/clusters.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-clusters/projection.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-clusters/affine.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-clusters/Shore.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-clusters/checks.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-clusters/ratios.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-clusters/addresses.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-clusters/Columns.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-clusters/evidence.md"
+  ],
+  "published": "2026-12-27T07:54:17Z",
+  "obligation": "amc",
+  "premises": "Both shared-pool encodings, every $0\\lt\\epsilon\\le1$, fixed $\\eta\\gt0$ and accessible summands sharing a real arithmetic DAG. Each has one edge table on injections, zero when its own cluster of at most $(1-\\eta)n$ vertices is satisfied. On collisions, using only addressed data yields one projection, while unused-data symmetry yields polynomially many evaluations of the same output. The gate and wire lower bounds use the external permanent theorem over the reals.",
+  "gap": "General AMC need only compute the sum. Extracting the stated pieces efficiently is open. Under the external exact bound a single affine substitution can fail with unused-data symmetry, and even repeated linear access to one output can fail for address-dependent tables. Near-full clusters can have low-degree outputs with small signed circuits."
+}
