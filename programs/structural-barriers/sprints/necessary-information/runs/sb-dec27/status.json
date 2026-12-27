@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T21:35:51Z",
   "review": "2026-12-27T23:35:51Z",
   "status": "accepting",
-  "as_of": "2026-12-27T12:23:11Z",
-  "catalog_revision": 13,
+  "as_of": "2026-12-27T12:28:03Z",
+  "catalog_revision": 20,
   "tickets": [
     {
       "id": "sb-chain",
@@ -161,8 +161,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T12:08:38Z",
       "expires_at": null,
-      "description": "How many noisy coordinate reads are necessary when a late report has almost the minimum number of bits?",
-      "checkpoint_at": "2026-12-27T12:23:01Z"
+      "description": "How many noisy coordinate reads are necessary when a late report has almost the minimum number of bits?"
     },
     {
       "id": "sb-check-cover",
@@ -173,9 +172,100 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T12:22:40Z",
-      "expires_at": "2026-12-27T13:22:59Z",
+      "expires_at": "2026-12-27T13:27:56Z",
       "description": "Do the claimed cover costs and exact message lengths hold for all allowed parameters of the excluded-position task?",
-      "checkpoint_at": "2026-12-27T12:22:59Z"
+      "checkpoint_at": "2026-12-27T12:27:56Z"
+    },
+    {
+      "id": "sb-weight",
+      "question": "Use --obligation cover. The excluded-position task at 334664b7673381040ed5daff4fd39aa21c23e341 suggests a different universal envelope. Take arbitrary finite sets, nonempty legality $P(x,z)\\land Q(y,z)$ and public maps giving the same Boolean output $D_1(\\alpha(x),y,z)=D_2(\\beta(x,y),z)$ on every legal triple. Lengths $a\\ge0,b\\ge1$ are in bits. Let $w$ be the minimum total nonnegative weight on complete rectangles of $P$ covering every legal supplier-reader pair to weight at least one. Exact deterministic private messages $A(x), B(A(x),y)$, one decoder given only the second and $z$, maximum fixed binary lengths, free local work. Prove or refute a domain-independent upper bound $C(a+b\\sqrt{w})$ on the larger length with an absolute constant. This decides whether the stronger cost of the excluded-position example is the entire loss. Compare the integer proof, the one-row control in sb-cover and the distinction from incidence costs in Hajiabolhassan–Moazami v2 Theorem 1. Protect until 16:24 UTC or resolution. Structural only, no cryptanalysis or solver development. Use project math conventions.",
+      "family": "EQUIVALENCE",
+      "test": "Control: a greedy list adding a supplier with a still uncovered legal question spends at least one new unit of weight per step within each first separate class. Improve the linear bound or force a larger actual report by a new family. A lower bound on representative lists alone is insufficient. Test arbitrary weighted supports with small $b$ and large $b$ separately. Stop on a universal proof, a counterexample, prior resolution or an explicit obstruction at review.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T12:24:15Z",
+      "expires_at": "2026-12-27T13:24:22Z",
+      "description": "Can every exact factored chain be implemented using $O(a+b\\sqrt{w})$ bits at each boundary for fractional cover weight $w$?",
+      "checkpoint_at": "2026-12-27T12:24:22Z"
+    },
+    {
+      "id": "sb-residues",
+      "question": "Use --obligation decoder. In the exact single-coordinate model of sb-array at 853ec9cb59cd920eed4b55772bd551c810bd13a5, fix $t,p,b$ and allow $h$ to grow. Cover $[h]^t$ by at most $2^p$ boxes before the requested coordinate is known. Let $K$ be the least maximum side size. The observer with the box, coordinate and unrestricted table of $h$ words of $b$ bits sends a fixed length report. One decoder given only the report, coordinate, actual supplier index there and bit number must answer exactly. Let $Q$ minimize the required bits over all partitions. Determine whether $Q=bK$ eventually for every fixed triple, or there is a strict gap on an infinite residue class. The previous progression of equality and eventual periodicity leave precisely this issue. A positive answer retires asymptotic gaps at fixed budget. A negative answer must survive all layouts. Compare Kopparty–Sha v1 Theorem 3.6 and the bounded varying-column result in sb-array. Protect to 16:24 UTC or resolution. Structural arguments only, no cryptanalysis or solver development. Follow the project math convention.",
+      "family": "MINIMALITY",
+      "test": "First separate scalable column multiplicities from bounded remainder columns in a width-optimal pattern. At $p=t=3$ two balanced parts per axis already attain the volume bound after rounding. The first live case at $p=3$ is $t=4$, $b=1,2$. Test whether the finite residual obstruction can persist there. A bad chosen partition or equality on one progression does not suffice. Stop at a theorem, a forced residue gap, prior resolution or a precisely delimited remaining obstruction.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T12:24:31Z",
+      "expires_at": "2026-12-27T13:27:07Z",
+      "description": "For fixed supplier budget, can a common decoder require extra bits for arbitrarily large table alphabets?",
+      "checkpoint_at": "2026-12-27T12:27:07Z"
+    },
+    {
+      "id": "sb-advice",
+      "question": "Use --obligation redesign. Combine the explicit missing supplier in sb-accuracy at 1ff0ac4327f1eb83042dcfba4f56650a7e9b5282 with the public-coin row budget of sb-chain at eae10f8adb525e4a6c5db91cc6b6092ec32c4153. Let $h=2^n$, $n\\ge2$, $t=h$. The supplier sees $x\\in([h]^4)^t$. Privately send $p$ bits before seeing a row. The observer sees this message, $u\\in[t]$ and arbitrary $V\\in\\{0,1\\}^h$. The reader sees only $(u,x_u)$ and the public coins before sending an $n$-bit hint. The observer then sends $q$ bits to the reader who must return $V_{(x_u)_{c(V)}}$ with $c$ the two parities of the equal halves, interpreted as one of four positions. Fixed binary lengths and no other traffic. Every input fixed before the public coins, pointwise success at least $2/3$, free local work. Determine the optimal exponent of $q$ in $h$ for $p=\\lfloor\\lambda nt\\rfloor$, fixed $0\\le\\lambda\\le1$, and the threshold for bounded $q$. Early disclosure of a selector half still costs only two observer bits. This decides how much private advice destroys that timing advantage. Price the original lengths separately. Protect until 16:25 UTC or resolution. Structural only, no cryptanalysis or solver development. Use project math conventions.",
+      "family": "NECESSITY",
+      "test": "Try concentrating advice on a public subset of rows against distributing partial index bits uniformly. A converse has to charge every joint supplier function without granting the reader its message for free in the construction. Reuse the previously checked round-elimination comparisons only with matching hypotheses. Stop at the sharp transition, a protocol separating the benchmarks, prior resolution or a precise open range.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T12:25:39Z",
+      "expires_at": "2026-12-27T13:26:49Z",
+      "description": "How much private information from a supplier erases the four-address communication gap at pointwise success $2/3$?",
+      "checkpoint_at": "2026-12-27T12:26:49Z"
+    },
+    {
+      "id": "sb-separators",
+      "question": "Use --obligation reuse. In the exact sb-neighbors problem at 7f5b5f22e3b90c30f0d1876357830d02d11e1701 remove the bounded-degree hypothesis. For a public simple graph $G_h$ on $h$ rows allow equal addresses and every ordered edge. Supplier has $x\\in[h]^h$ and sends $h$ bits privately before addresses. The observer with the message, ordered pair and arbitrary common binary table sends a fixed binary report. The reader sees the ordered pair and corresponding entries of $x$ but no cell identifier, and must be able to recover either table bit. Deterministic, exact, free local work. Let $Q(G_h)$ be the optimum over partitions and common decoders. Is $Q(G_h)=h/2+o(h)$ equivalent to $\\mathrm{tw}(G_h)=o(h)$ on unrestricted graph sequences? Determine whether the bounded-degree restriction is intrinsic. Compare Böttcher et al. v1 Theorem 4, which needs no degree bound for the separator direction. Protect until 16:25 UTC or resolution. Structural only, no cryptanalysis or solver development. Use project math conventions.",
+      "family": "REUSE",
+      "test": "Small sets of high-degree vertices make edge counts unreliable. Test a star against a graph with no small balanced vertex separator, for example a growing power of a cube. Charge every edge even off a typical input. Separate vertex removal from edge deletion. A converse needs a vertex argument or a new invariant. Stop at a proof, an explicit counterexample with both costs, prior resolution or a precise remaining obstruction.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T12:27:45Z",
+      "expires_at": "2026-12-27T13:27:53Z",
+      "description": "Does sublinear treewidth characterize negligible extra report cost for arbitrary graphs of permitted row pairs?",
+      "checkpoint_at": "2026-12-27T12:27:53Z"
+    },
+    {
+      "id": "sb-majority",
+      "question": "Use --obligation redesign. The nonlinear test left by sb-order at f54a0b4c57a232bb18f836f266e592ab3b928c1f goes beyond its affine classification. Let $h=2^n-1$, $n\\ge3$. A silent supplier, one row, arbitrary address pair $i_0,i_1\\in[h]$ known only to the reader. The observer has private adaptive probe access to the $h$ individual bits of an arbitrary table $V$. Output at the reader is $V_{i_c}$ with $c$ the strict majority of $V$. Public deterministic binary protocol tree, exact for every input, arbitrary turns, free local work and private rereads. Charge all visible control. The reader sends at most $n$ bits in total and none after all distinct table entries have been inspected. Minimize the maximum total observer bits. Determine the asymptotic order and in particular whether the $\\Theta(\\sqrt h)$ scale of the parity example persists. Full access without a deadline costs at most two observer bits. A smaller deadline cost or matching lower bound distinguishes the need for perfect balance on all partial histories from the need for an expensive final probe. Protect to 16:25 UTC or resolution. Structural only, no cryptanalysis or solver development. Use project math conventions.",
+      "family": "REDESIGN",
+      "test": "Test near-tie inputs against adaptive probe orders that certify a majority early. Keep the original reader and observer costs and the common decoder in any restriction. Worst-case decision tree depth by itself is insufficient. Compare to the prior parity and indexed membership controls. Stop on matching order, a strict asymptotic saving, prior resolution or a named bottleneck at review.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T12:25:41Z",
+      "expires_at": "2026-12-27T13:27:47Z",
+      "description": "Does a majority selector force expensive observer messages when all reader bits must arrive before the final table probe?",
+      "checkpoint_at": "2026-12-27T12:27:47Z"
+    },
+    {
+      "id": "sb-distances",
+      "question": "Use --obligation barrier. At 0385798b75050bc3a9aedd7df16428c85517311c the extra cut at the end of sb-method/recovery.md distinguishes the displayed pair. Strengthen those same allowed observations, including raw recovery tests, by giving all named column weights and every pairwise Hamming distance of the signed base columns of the orientation array, including the address checks. Fix this test before constructing witnesses. Are there still two total Boolean decisions with identical enlarged observations and a growing ratio of optimal costs in both binary gate count and prepared one-work-tape movement? Keep arbitrary fixed input layouts, common preparation, rejection of wrong lengths and free circuit fanout as there. First seek the original orders at $m=b^2$. If needed allow more rows with a stated size law, charge every new address check and require both gaps to diverge on the same pair. Matching the labelled distances is the new decision. Compare orthogonal array counts in Kuperberg, Lovett and Peled arXiv:1302.4295 Theorem 1.2. Its size hypothesis needs checking, and it does not by itself supply a cheap realization. Protect to 16:27 UTC or resolution. Structural only, no cryptanalysis or solver development. Use project math conventions.",
+      "family": "BARRIERS",
+      "test": "Try to match all one- and two-column patterns including the fixed address checks. Separately verify the easy implementation and a simultaneous hard lower bound. If an additional statistic forces a conversion, specify the precise cost it certifies. Stop on a matched growing separation, a sufficiency theorem, prior resolution or the first irreducible loss at review.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T12:27:07Z",
+      "expires_at": "2026-12-27T13:27:17Z",
+      "description": "Can a decision remain cheap or expensive in both models when all pairwise distances of the hidden columns are also known?",
+      "checkpoint_at": "2026-12-27T12:27:17Z"
+    },
+    {
+      "id": "sb-basis",
+      "question": "Use --obligation prediction. Combine the basis control in sb-noise at 66d8c5ba3576b0421f23155bc7e284fe23dda9b2 and the singleton law of sb-slack at cd100aae043fd13d7907224606e8ec32d3579684. For $m$ even split the binary word into pairs $(a_i,b_i)$. Replace the two singleton questions per pair by $a_i$ and $a_i\\oplus b_i$. Keep only these $m$ questions and permit only physical singleton reads with independent correctness $3/4$, adaptive repeats, free coins and computation. Charge worst-case reads. Only public coins and a report of at most $\\lfloor m(1-H_2(1/3)+\\eta)\\rfloor$ bits reach the reader before one question, pointwise error at most $1/3$ for every fixed word and question. Take $m\\to\\infty$ first then $\\eta\\downarrow0$. Freeze competing predictions and a falsifier before any new test. Is the leading read cost per physical bit still $2\\log_3(1/\\eta)$, or can the invertible change of questions alter that coefficient? Price the optimum or exhibit a strict separation. This tests transfer across identical clean answer spaces, with different posterior dependence. Compare the fixed-channel references in sb-slack under these exact hypotheses. Protect to 16:27 UTC or resolution. Structural only, no cryptanalysis or solver development. Follow project math conventions.",
+      "family": "SYNTH",
+      "test": "Distinguish posterior independence in the physical coordinates from independence in the requested answers. Test both a fixed observation allocation and adaptive history-dependent allocation against a simultaneous near-rate code. Keep the maximum cap and pointwise error. Stop on matching asymptotic cost, a strict change in leading coefficient, prior resolution or a specific remaining gap at review.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T12:27:21Z",
+      "expires_at": "2026-12-27T13:28:02Z",
+      "description": "Does changing disjoint pairs of requested bits into a bit and a parity change the leading read cost near minimum report length?",
+      "checkpoint_at": "2026-12-27T12:28:02Z"
     }
   ]
 }
