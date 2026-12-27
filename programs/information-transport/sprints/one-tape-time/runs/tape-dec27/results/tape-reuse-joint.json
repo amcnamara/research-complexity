@@ -1,0 +1,41 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-reuse-joint",
+  "question": "For reuse, move from signed parity on independent data to an exact charge supported entirely on shared YES inputs. For $m=2^d$ use $1^m0\\,x_0z_0\\cdots x_{m-1}z_{m-1}\\,y\\,b$, with $x,z,y$ binary words of length $m$ and selector bit $b$. Put $\\pi(i)=2(i\\bmod (m/2))+\\lfloor 2i/m\\rfloor$. For zero require $x_i=y_i$ for all $i$. For one require $z_i=y_{\\pi(i)}$ for all $i$. Reject malformed words. Keep the exact deterministic machine of tape-reuse-bit, one delayed answer, arbitrary common preparation at the delimiter. Let $M_b$ count work moves thereafter through halt. Draw uniform $y$ and set both other words to obey both tests. Is $\\max_b M_b=\\Omega_M(m^2/(d\\log(2d)))$ except on $2^{-\\Omega(m/d)}$ of these seeds? More importantly, test the same charge for any two acceptance sets containing these common positives and having intersection of size at most $2^{m+\\delta m/d}$ at that header and length for a small absolute $\\delta\\gt0$. Establish a meaningful tolerance or isolate its first failure. Compare one early selector or one verified guess from blank for the exact language. Identify the missing common-positive and intersection bounds for raw circuit tables. Three hours from claim or decisive evidence within the existing schedule. Structural work only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Supervisor proposal. Use the same labels on data visits before the last bit and compare both completed records, including marker work. Interleaving prices a mismatch of the first two labels. The two alignments and adjacent input pairs may force many distinct seed coordinates to straddle a partition. Count distinct mixed data words accepted on BOTH selector continuations, even if the coordinates are duplicated and each tape configuration is reused. Test adaptive pauses, crossing steps and concentrated visits. A full catalogue bound on each answer could be much looser than a bound on their intersection. Confront repeated copies already learned for free and a selector implemented by changing one actual table bit.",
+  "verifies": null,
+  "summary": "A single late bit forces $\\Omega(m^2/(d\\log(2d)))$ deterministic motion on typical common positives even with $\\delta m/d$ extra intersection bits for fixed $\\delta\\lt1$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-reuse-bit",
+    "uses=tape-dec27/tape-reuse-many",
+    "uses=tape-dec27/tape-synth-image",
+    "uses=tape-dec27/tape-update-edits"
+  ],
+  "subjects": [
+    "deterministic one-tape movement",
+    "late selector",
+    "common positive inputs"
+  ],
+  "significance": "The bound survives arbitrary individual acceptance sets under the intersection limit. Every fixed $\\delta\\gt2$ admits a faster example. One early bit or one verified guess suffices in $O(m\\log m)$ time from blank on strict powers, linear for the even-header extension.",
+  "prior": "Maass 1985 Theorem 4.1 separates deterministic and nondeterministic time by guessing a defect. Thistlethwaite and Khanukov v1.0.2 splice multiple windows into one catalogue. Here both completed histories admit the same mixed data and the intersection alone pays for them. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-joint/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-joint/joint.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-joint/Projection.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-joint/formal.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-joint/replay.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-joint/controls.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-joint/controls.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-joint/groups.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-joint/groups.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-joint/tables.md"
+  ],
+  "published": "2026-12-27T10:01:34Z",
+  "obligation": "reuse",
+  "premises": "Use $m=2^d$, interleaved identity and shuffle copies before uniform $y$, one late selector, both completions YES, and intersection size at most $2^{m+\\delta m/d}$ for fixed $0\\le\\delta\\lt1$. One exact deterministic local machine with one two-way work head, pausable one-way input, one delayed bit and arbitrary common preparation. The larger motion through halt pays except on a $2^{-\\Omega(m/d)}$ fraction.",
+  "gap": "The range $1\\le\\delta\\le2$ is open. The natural packed raw tables admit all common positives but also a faster exact continuation on them, with log intersection excess $\\Theta(S\\log\\log S)$ for typical prefixes. A different fresh source and a way past threshold-polynomial gains are missing. Lean covers the finite projection lemma. Independent review pending."
+}
