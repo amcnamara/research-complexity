@@ -1,0 +1,61 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-check-monomials",
+  "question": "Let $m$ be the least prime at least $(\\log_2 n)^2(\\log_2\\log_2 n)^3$. Fix the program seed parameters $k=\\Theta(\\sqrt m)$ and $c=\\Theta(k/\\log m)$ with the same admissible rounding and constant throughout. For $x\\subseteq\\mathbb F_m$ let $h(x)=1$ exactly when $x$ contains the values at $1,\\ldots,k$ of a polynomial of degree below $c$ over $\\mathbb F_m$ having at least $\\lceil k/2\\rceil$ distinct values there. Fix integers $r\\ge1,t\\ge1$ and constants $\\sigma,A\\gt0$. Let $g\\le h$ on the full cube have a nonuniform positive circuit of at most $n^A$ binary AND and OR gates, unlimited depth and free constants, wires and fan-out. Each $F_j$ for $1\\le j\\le t$ is an arbitrary increasing Boolean function of at most $m-\\sigma k$ bits. Each bit is constant or $[\\sum_{e\\subseteq\\mathbb F_m,\\,1\\le |e|\\le r}w_e[e\\subseteq x]\\ge b]$, with arbitrary real $w_e\\ge0$ and real $b$. Coefficients, thresholds and functions may vary separately at each position and length. There is no cost bound on the bits or the readouts. At every sufficiently large $n$, must there be $P,N\\subseteq\\mathbb F_m$ with $h(P)=1$, $h(N)=g(P)=g(N)=0$ and $F_j(P)\\le F_j(N)$ simultaneously for every $j$?",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze your own first test before receiving the revision. Review the stated claim only.",
+  "verifies": "lb-residual-quadratic",
+  "summary": "For fixed $r,t$, increasing readers of at most $m-\\sigma k$ nonnegative polynomial thresholds of degree at most $r$ each admit a common winner $P$ and loser $N$ with $g(P)=g(N)=0$ and $F_j(P)\\le F_j(N)$ for all $j$",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lower-dec26/lb-residual-local",
+    "uses=lower-dec26/lb-residual-full",
+    "uses=lower-dec26/lb-residual-thresholds",
+    "uses=lower-dec26/lb-residual-weighted",
+    "uses=lower-dec26/lb-check-induced",
+    "uses=lower-dec26/lb-check-hypergraphs"
+  ],
+  "subjects": [
+    "nonnegative polynomial thresholds",
+    "fractional matching",
+    "weighted monomials"
+  ],
+  "significance": "A compact maximum gives an independent real weight split. Checked both residual assignments, exact ties, adaptive witness tails, list independence and answer coloring. Lean verifies finite components. The probability bounds and limiting argument were checked by hand.",
+  "prior": "Kardeş v1 section 3 supplies the seed. Stevens and de Zeeuw v4 Theorem 4 supplies grid incidences. Beimel and Weinreb Theorem 3.1 gives circuits for linear thresholds. Earlier weighted, graph and hypergraph comparisons were known before the freeze. Priority open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-monomials/review.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-monomials/estimates.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-monomials/checks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-monomials/Maximum.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-monomials/Allocation.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-monomials/Quota.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-monomials/replay.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-check-monomials/stress.py"
+  ],
+  "published": "2026-12-27T00:01:35Z",
+  "obligation": "residual",
+  "premises": "Fixed seed, all sufficiently large lengths, fixed integers $r,t\\ge1$ and constants $\\sigma,A>0$. Each increasing Boolean reader uses at most $m-\\sigma k$ constants or thresholds of nonnegative real monomial sums of degree at most $r$, with arbitrary real quotas, overlaps and no size or precision charge. The full-cube control $g\\le h$ has at most $n^A$ nonuniform positive binary gates with unrestricted depth and sharing, free constants, wires and fan-out. Uses private polynomial rows, the simultaneous affine embedding, positive transfer for fixed unions, the Cartesian incidence theorem and bounded differences.",
+  "gap": "No gap found in (19)–(20). Order holds on final answers. Signed coefficients, growing degree or reader count, the physical application and general hardness preservation are outside the verdict. All seven pinned files were unchanged in the later parent handback.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T23:37:08Z",
+      "test": "Attack a single quota with a hierarchy of weights. Mix dominating singleton terms, heavy pairs sharing one endpoint, many disjoint matched pairs, and a tiny diffuse tail of higher monomials. Make the gap to quota zero or smaller than every exposed scale. Test whether deleting either member of a heavy core, or a later singleton after an earlier near miss, forces losses under one common background. Check equalities, zero coefficients, superincreasing ratios, rank one, and nested supports. Demand bounds independent of dynamic range or denominator, including the number of exposed coordinates and loss of candidate positions near m minus sigma k. Stress a witness selected after the background, a shared affine map and independent deletion lists, disjoint reader omissions, and a control leaving very few winners. Require one losing word for all answers.",
+      "exposure": "Returning CHECK reviewer. I reviewed K3, subset and weighted prefix comparisons and most recently induced graph and bounded rank hypergraph comparisons. I know the private row, joint affine embedding, transfer, prefix deficit, incidence, core, singleton protection, list sampling and coloring arguments, including their scope warnings. Prior search matches may have been visible. I have opened no new evidence, brief, program state or broader search for this assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-26T23:37:30Z",
+      "revision": "cbd4ec67a8a76535e53845d64e0587b5f46802d1",
+      "files": {
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-quadratic/Cap.lean": "70dead9246a51b835ea547e280b69a97a35fa97316741bbf6d43ccfa733ff8c4",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-quadratic/Common.lean": "bd1e047437e5dbf20b16a2c37e5a6af21eac29e9fb13a4f87af9a5dd10386a4e",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-quadratic/Levels.lean": "5b4ab622c446ddf98f36052b30d1b343bc6eac52b6a3205ebd22e9ac78213e44",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-quadratic/comparison.md": "f2cb6a6d02ca0b0dadf52d65ac44e0593dc7c2cdbf64b9fe1a3576fffd607f37",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-quadratic/deletion.md": "0e0426430e805965a1af4f3e06cf0255ee4693405c66cb630b3e7d939d5d79b1",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-quadratic/replay.py": "6f0773e9142d6d3bf0d8c21e2a6e49c213bdf083d95937e1bcb2db7dee996f23",
+        "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-quadratic/split.md": "be5021ee969cf40bf49000460ec5c89330d5b5f721fde012877547ee39f0127f"
+      }
+    }
+  }
+}
