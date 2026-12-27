@@ -1,0 +1,34 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-mixed",
+  "question": "Use --obligation chain. Resolve the remaining mixed-error case of sb-random-cover at 189b86e5dfcbbd1bf0571d997693b8305ea1e90b. Finite nonempty legal domain $P(x,z)Q(y,z)$, fractional supplier–question rectangle weight $w$. The first separate code gives $D_{1,R}(\\alpha_R(x),y,z)$ with pointwise success at least $2/3$ for each fixed legal triple, using $a$ bits. The second gives $D_2(\\beta(x,y),z)$ exactly in $b\\ge1$ bits for the same Boolean function. All maps public, free local work, no feedback or uncharged control. Can a public-coin chain $D_T(B_T(A_T(x),y),z)$ always achieve pointwise success $2/3$ after input choice with both fixed lengths $O(ab+b+\\sqrt{wb})$ independently of all alphabet sizes? The reader has only its indicated arguments. Distinguish a joint obstruction from the two separate terms. Protect to 17:09 UTC or resolution. Structural only. No cryptanalysis or solver development. Use project math conventions.",
+  "family": "NECESSITY",
+  "test": "The first cost is already needed at weight one. The opening table forces a square-root term. The full sampled mask upper bound leaves a gap as weight grows. Test whether a short description of legal questions suffices to distinguish the exact second profiles without applying a noisy prediction off its promise. Compare the exact-first argument and the correlated diagonal test with the prior Du et al. comparison. Stop on a proof, counterexample, prior resolution or a quantified regime with the first obstruction isolated.",
+  "verifies": null,
+  "summary": "With a noisy first code of $\\Theta(\\sqrt w)$ bits and an exact one-bit second code, the optimal larger chain message can be $\\Theta(\\sqrt w\\log_2 w)$ bits.",
+  "outcome": "refuted",
+  "links": [
+    "extends=sb-dec27/sb-random-cover",
+    "uses=sb-dec27/sb-check-coins"
+  ],
+  "subjects": [
+    "communication",
+    "information"
+  ],
+  "significance": "At first cost $O(\\sqrt w)$ the report alone needs $\\Omega(w)$ bits. Sending all selected positions instead permits one report bit. The matched control has the same two separate matrices under independent relabellings and a chain costing $O(\\sqrt w)$.",
+  "prior": "Pătraşcu (arXiv:1010.3783v1, Theorem 4) gives a related asymmetric tradeoff for deciding disjointness. Du et al. (Theory of Computing 2023, Theorem 5.7) use a product input law. Here the supplier sees all marks and every tested pair has a common element. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-mixed/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-mixed/Charge.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-mixed/Lists.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-mixed/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-mixed/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-mixed/replay.py"
+  ],
+  "published": "2026-12-27T13:33:19Z",
+  "obligation": "chain",
+  "premises": "On $N=k^2$ positions the supplier chooses a $k$-set $S$ and marks one set per member, meeting $S$ only there. The observer sees any set $G$ and table $V$. The reader sees only the report and $i$. Legality requires $i\\in S$ and $i\\in G$. Output $V_i$ for marked $G$ and zero otherwise. The cover weight is $w=N$. Charge both padded lengths, public coins after fixed inputs, pointwise success at least $2/3$, no feedback or side channels.",
+  "gap": "Refutes the proposed mixed bound $O(ab+b+\\sqrt{wb})$. The dependence on $w$ in a universal upper bound with $b=1$ remains open. Lean verifies list extraction and the weighted counting step. The fresh-set experiment, tail bounds, codes and matched control await independent review. The conclusion concerns this access order."
+}
