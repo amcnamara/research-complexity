@@ -1,0 +1,41 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-projection",
+  "question": "Let $N=2^n$, $s=n^2$, $B=2^m=\\Theta(n^4\\log_2 n)$ and $L=N/B$. Set $Y$ to the truth tables of size at most $s$ on $n$ input variables, charging one per binary AND or OR, unary NOT and constant, with free inputs, wires, fanout and output choice. Fix any $n-m$ address coordinates to define the $L$ blocks. Let $P_i$ be the set of restrictions to block $i$ of members of $Y$. For every integer sequence $D\\to\\infty$ with $D\\le\\sqrt n$, is there for all sufficiently large $n$ a nonuniform acyclic Boolean circuit computing membership in $Y$ on all $N$-bit inputs with the following simultaneous resources? Each block has a fixed list of actual wires depending only on that block. Their values must determine its index in $P_i$ or absence, allowing extra information and free decoding. The summed list width is $O(N/\\sqrt n)$. The circuit uses at most $2N+O(N/D)$ ordinary gates, each an arbitrary function of at most two bits including constants, and $Q=O(Ls\\log_2 D)$ arbitrary one-bit queries of arity $O(B)$ with at most $O(n/\\log_2 n)$ queries on any path and $O(QB)$ total query pins including repetitions. Wires and fanout are free. Count each physical gate once. Also assess the following pin restriction separately. Delete all incoming arcs to queries and retain just the ancestors of the listed wires, including the wires. Of the remaining ordinary input pins, at most $O(N/D)$ take values from a query answer or an ordinary gate driving at least two retained ordinary pins. No limit on reuse of raw inputs. All claims are deterministic and exact.",
+  "family": "CHECK",
+  "test": "Locality obligation. Freeze the first independent test and prior exposure before requesting the revision. Review the resource claim, recording separately the pin restriction and exact scope of formal verification. End review by 12:24:44 UTC or earlier verdict. Structural only.",
+  "verifies": "mag-oracle-incidence",
+  "summary": "Confirmed exact block lists and decision with $2N+O(N/D)$ ordinary gates and $O(Ls\\log D)$ queries. The same wiring satisfies the separate $O(N/D)$ pin bound.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Exact block projections and retained ordinary pins"
+  ],
+  "significance": "Arbitrarily slow growth of $D$ is compatible with the query count because the second parity map permits a first merge of order $\\sqrt n$.",
+  "prior": "Reviewed mag-oracle-incidence incidence.md at bc19100059a6b24fb5176e7b0ce732dbb5e0c7b1. Zhang v1 Lemma 5.1 supplies the high-girth incidence comparison. The construction tolerates short even differences, pays for live-class ordinals and compresses only distinct live residues before the first merge.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-projection/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-projection/Projection.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-projection/checks.py"
+  ],
+  "published": "2026-12-27T09:04:06Z",
+  "obligation": "locality",
+  "premises": "For all sufficiently large $n$, take $N=2^n$, $s=n^2$, $B=2^m=\\Theta(n^4\\log_2 n)$, $L=N/B$ and any $n-m$ block address coordinates. The inner basis charges binary AND and OR, unary NOT and constants. For integer $D\\to\\infty$ with $D\\le\\sqrt n$, one nonuniform deterministic outer DAG with binary XOR allowed gives exact membership on all tables and fixed block-only wires determining a live projection index or absence. The summed width is $O(N/\\sqrt n)$, with at most $2N+O(N/D)$ ordinary gates and $Q=O(Ls\\log D)$ one-bit queries of arity $O(B)$, nesting $O(n/\\log n)$ and $O(QB)$ total pins including repetitions. Wires and fanout are free. With disjoint XOR trees per bin, at most $4L\\lceil B/D\\rceil$ retained ordinary pins are charged after cutting incoming query arcs.",
+  "gap": "The additional pin verdict uses the fresh-tree implementation on this same DAG. Lean checks shifted counts, fiber and ordinal capacity, leaf decoding, one merge and the finite pin model. Map existence, wiring realization, full tree induction and asymptotic estimates are hand proofs. No lower-bound or novelty verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T08:44:24Z",
+      "test": "Stress both ends of the $D$ range, especially $D$ growing much slower than any power of $n$. Try to force a block sketch collision using arbitrary sparse patches of a literal, then try an absent block matching a present one. Compare the resulting information demand to the small number of query bits and require fixed physical block wires on all inputs. Separately trace the global membership step on incompatible but individually present projections, accounting for state growth, every repeated query pin and query depth. Test the extra pin condition on the retained graph after severing query inputs, counting all pins of each reused ordinary driver, including its first use, and distinguish fanout into queries or outside the retained graph.",
+      "exposure": "Earlier CHECK work here covered deterministic affine images, adaptive depth, one-sided error, randomized De Morgan size, capped faces and cuts, balanced affine observations, and simultaneous cuts for lists of taps. I have seen the program and sprint background, sparse patches around literals at the square threshold, and limited-output graph arguments. I do not recall seeing the construction for this projection assertion."
+    },
+    "pin": {
+      "at": "2026-12-27T08:45:00Z",
+      "revision": "bc19100059a6b24fb5176e7b0ce732dbb5e0c7b1",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-incidence/incidence.md": "376d921be86128442fa34c371a365963c1dacce891d01c1ff69797e312b2236e"
+      }
+    }
+  }
+}
