@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T21:35:51Z",
   "review": "2026-12-27T23:35:51Z",
   "status": "accepting",
-  "as_of": "2026-12-27T13:46:06Z",
-  "catalog_revision": 43,
+  "as_of": "2026-12-27T13:46:25Z",
+  "catalog_revision": 45,
   "tickets": [
     {
       "id": "sb-chain",
@@ -473,9 +473,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T13:32:26Z",
-      "expires_at": "2026-12-27T14:45:38Z",
+      "expires_at": "2026-12-27T14:46:24Z",
       "description": "How large must the two messages be for a chain to answer whether $x_u=i$ and $V_i=1$ under pointwise error?",
-      "checkpoint_at": "2026-12-27T13:45:38Z"
+      "checkpoint_at": "2026-12-27T13:46:24Z"
     },
     {
       "id": "sb-balls",
@@ -540,6 +540,30 @@
       "expires_at": "2026-12-27T14:43:14Z",
       "description": "For exact chains with triangular length $R$ and a private supplier budget above $b\\sqrt R$, how much can the common report shrink?",
       "checkpoint_at": "2026-12-27T13:43:14Z"
+    },
+    {
+      "id": "sb-faces",
+      "question": "Use --obligation decoder. In sb-exchange at 68eac39344992fa698214bdafd932ac4de642957 take $p=5,t=4,b=1$. With arbitrary words in $[h]^4$, private supplier label before the coordinate, arbitrary binary table, exact public maps, free work and a single decoder seeing only report, axis and index, decide whether $Q=K$ eventually, optimizing over all layouts. Test the unresolved interval $469/1000\\lt\\lambda\\lt15/31$. Can every feasible optimal face with a potentially obstructing group of six or more tight labels be replaced by a simultaneous routable optimum on the same residue? Protect to 17:46 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+      "family": "MINIMALITY",
+      "test": "Work at the level of unrestricted optima rather than local repair. Fix an obstructing tight group and bound all projections on the other three axes by removing those labels together when their common type is absent. Compare the cyclic endpoint, the minimum support conditions and equality in the projection bound. Require either an eventual conclusion or an explicit smaller obstruction beyond the previous interval. Park local moves without a new implication.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can one common decoder attain the optimal width for every sufficiently large alphabet at five private bits, four coordinates and binary entries?"
+    },
+    {
+      "id": "sb-width",
+      "question": "Use --obligation redesign. For the full domain and exact deterministic model of sb-adaptive at efed0836d760da8d2e23002878329ee6597da2ae, decide whether a fixed constant width suffices for all $n$, or prove a growing width lower bound. Two $n$-bit addresses and $2^n$ table bits, one fresh wire per layer, each path uses every wire, layer-dependent transitions free, count the entire current state and control. Any adaptive order allowed. A growing bound for fixed within-table order only must be labelled as such. Protect to 17:46 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+      "family": "REDESIGN",
+      "test": "Supervisor test. Counting possible table start layers across inputs gives only $2^n=O(W(n+\\log W)L)$ for width $W$ and union size $L$, useless when $L$ is comparable with $2^n$. Try the simultaneous occupancy of layers by address histories with unequal remaining wire sets instead. Compare a decision to pause an address read with one that reads it immediately. A lower bound needs to allow arbitrary table order, inconsistent addresses and partial use of earlier table answers. Stop on constant construction, growth, prior resolution or a quantified restriction changing the available argument.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Does exact adaptive read-once evaluation of $[x=i]V_i$ require unbounded width when every layer may choose its next wire from the current state?"
     }
   ]
 }
