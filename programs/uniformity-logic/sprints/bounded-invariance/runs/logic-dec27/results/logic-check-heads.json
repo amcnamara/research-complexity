@@ -1,0 +1,42 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-heads",
+  "question": "A deterministic one-way two-head finite automaton $A$ reads a binary word of length $\\ell$ between two endmarkers. Both heads start at the left marker, independently stay or advance one, and stop advancing at the right marker. There is no workspace or coincidence test. A repeated nonterminal configuration rejects. The path evaluator must be effective and polynomial-time per fixed description. For a positive integer $c$ count an accepting word only if the head distance never exceeds $c\\lceil\\sqrt{\\ell+1}\\rceil$, including at termination. Ask whether some such word has length at most $L$, with zero allowed and $L$ unary. On a directed path of $2(1+\\ell)$ vertices use relative label order in consecutive disjoint pairs for one enable bit followed by the word. Output one exactly for an enabled counted acceptance, zero on other inputs. The claims are that disagreement through $2(1+L)$ vertices is equivalent to this existence test, and that one deterministic decision algorithm polynomial in $L+1$ for each fixed $(A,c)$ exists iff TAUT admits a p-optimal Cook–Reckhow proof system with polynomial-time translations per competitor. No computable assignment of exponents is required. Specifically for every nondeterministic Turing machine $M$ with finitely many tapes on empty input with initially blank tapes, heads at zero and unit moves or stays, there is an effectively constructed fixed $A$ and positive integer $b$ depending only on $M$, with $c=10b$. The accepted lengths correspond exactly to accepting run lengths $t\\ge0$ via $F_M(t)=b(t+1)(t+2)$, with peak distance at most $b(2t+8)$ on accepting histories. Hence the inclusive bound $F_M(n)$ represents acceptance through $n$ steps for every $n$. This is a checked per-word cap. No bound on rejected runs or separate smaller-cap statement is asserted.",
+  "family": "CHECK",
+  "test": "Independently review only the stated reduction, model and quantitative guarantees.",
+  "verifies": "logic-syntax",
+  "summary": "Confirmed the checked square-root two-head equivalence to p-optimality with peak separation $2b(t+1)$ on the verified schedule",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "two-head finite automata",
+    "bounded order invariance"
+  ],
+  "significance": "The checked per-word cap preserves the p-optimality equivalence even with one directed path per size. The synchronized transition check rules out mixing choices across tapes.",
+  "prior": "Holzer, Kutrib and Malcher (2009), Example 9, already compare successive configurations. Chen and Flum (2010), Theorem 7, and (2012), Theorem 34, supply the external equivalences. Priority for the precise cap and length map is open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-heads/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-heads/trace.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-heads/Lag.lean"
+  ],
+  "published": "2026-12-27T06:59:23Z",
+  "obligation": "syntax",
+  "premises": "Deterministic one-way two-head finite control without coincidence tests, with markers, independent stays and a checked $c\\lceil\\sqrt{\\ell+1}\\rceil$ gap through termination. Words include the empty word. A single decision algorithm has polynomial cost in unary $L+1$ per fixed $(A,c)$ without a computable exponent requirement. Disagreement through $2(1+L)$ vertices uses one path and one enable pair. For each fixed blank-input finite-tape machine, $b$ is an effective block width, $c=10b$, and $F_M(t)=b(t+1)(t+2)$ exactly for accepting lengths, including $t=0$.",
+  "gap": "Only the pinned square-root statement is reviewed. Lean checks the successful bit schedule, cap and inclusive cutoff. The finite-control compilation, path encoding and theorem transfers have hand proofs. No verdict on a logarithmic cap, rejected-run promises or subsequent variants. The existence of a p-optimal system remains open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T06:40:18Z",
+      "test": "A local verifier may let separated heads on different tapes use incompatible nondeterministic choices. Force two heads to opposite moving frontiers, allow only two correlated write/move tuples, and splice a hybrid next row which is locally plausible but globally impossible. Check whether bounded finite memory really excludes it and can enforce growing widths at both edges. Independently trace the two input pointers at individual bit boundaries, including zero steps, a truncated final block, trailing padding and the step onto the right marker. Test the exact length and lag inequalities against these cases. Trace each implication to the external theorem for a single algorithm, uniform compilation, unary inclusive times and the direction of the answer.",
+      "exposure": "Previous CHECK logic-check-path in this session covered the disjoint-pair path flag. During that assignment I saw the sprint and program summaries, literature leads, and the SYNTAX task mentioning adjacent computation rows, malformed histories, mixed transitions, end conventions, the square-root cap and a logarithmic comparison. I did not read the two-head proof, implementation or a SYNTAX return. I know the standard history-comparison idea. This is a separate check with that background, not a fresh session."
+    },
+    "pin": {
+      "at": "2026-12-27T06:40:42Z",
+      "revision": "799d9e9d8cf77f11fb5fb9f94508e085781276d3",
+      "files": {
+        "programs/uniformity-logic/TWO-HEADS.md": "00ef53193ee8c52ec3372c2d2ca8396a03734ba3fad298728cb705da73476090"
+      }
+    }
+  }
+}
