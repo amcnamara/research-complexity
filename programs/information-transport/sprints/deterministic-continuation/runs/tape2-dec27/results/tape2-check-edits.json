@@ -1,0 +1,54 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-check-edits",
+  "question": "Fix rational $0<\\mu<1/8$. For all sufficiently large $n$, let $N=2^n$, $B=N/2$, $F=0^B$, $S=\\lfloor N^\\mu\\rfloor$, $L=\\lceil\\log_2 S\\rceil$, $Z=SL$, $Q=2^{\\lfloor(\\log_2 Z)/2\\rfloor-8}$, $t=\\lfloor Q/\\sqrt n\\rfloor$, $H=Q\\lfloor Q/t\\rfloor$. A YES is any table in increasing binary address order computed with at most $S$ binary AND, binary OR and unary NOT gates, free inputs, fanout and output choice, either free or unit cost constants. Use $Q^2$ independent uniform bits $U_{x,y}$ indexed by pairs over the binary field of size $Q$ in a fixed polynomial basis. In the suffix of length $B$, use the low $\\log_2 Q$ address bits for $x$ and the remaining suffix address bits padded into blocks of $\\log_2 Q$ bits for the coefficients of a polynomial $p$ in a fixed order. The suffix $y$ has entry $U_{x,p(x)}$ there.\n\nConsider any fixed exact deterministic decider on all inputs with one initially blank two-way work tape, finite control and alphabet, a separate pausable forward input, permanent marker, one verdict, no length information, position signal, advice, feedback, reset or clock. A step reads the two letters, may write only at the scanned work site and moves each head by at most one. Drain early decisions without edits or work head motion. Count unit work moves, including during holds. Charge preparation through the advance off $F$, which defines the common cut before suffix inspection. Write $P^+,P^-$ for moves from there through first arrival at the endmarker on the two inputs, with later work counted separately through halt.\n\nDoes one law for each length, fixed before the individual machine and retaining the full uniform seed marginal, assign every seed a genuine YES $Fy$ and a genuine NO $Fz$ at Hamming distance at most $33Z$ with the following guarantees? For every fixed such decider, off original seed mass $2^{-\\Omega_\\mu(H)}$ each of the two executions uses $\\Omega_{\\mathcal M,\\mu}(B\\sqrt S)$ work moves from the common cut. On the same good event, for any fixed $A>0$ and sufficiently large $n$, if $P^+\\le AB$ then $P^-=P^+$ and there are $\\Omega_{\\mathcal M,A,\\mu}(B)$ pairwise disjoint blocks of consecutive sites of bounded length in the read span common to the two executions. In each block one site bears the same symbol at marker arrival in both runs, different from its symbol at the cut. Also in that block one common site undergoes a genuine change from the same old to the same new symbol in both runs strictly after marker arrival. The sites can be different. A restoration and a change during a stationary step count, an unchanged write does not. Every internal and both bounding edges of each block have $\\Omega_{\\mathcal M,A,\\mu}(H)$ post-arrival crossings in each run. The blocks and chosen sites can depend on the machine, cap and seed. Elapsed times need not agree. No efficient sampler is required.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and a fresh adverse test on the isolated statement before disclosure. Give a verdict on the joint statement with its stated quantifiers.",
+  "verifies": "tape2-motion-edits",
+  "summary": "Both runs pay $\\Omega(B\\sqrt S)$ moves. A linear YES read forces common genuine later edits near marker differences in $\\Omega(B)$ disjoint, heavily crossed bounded blocks.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=tape2-dec27/tape2-source-pairs",
+    "uses=tape2-dec27/tape2-motion-density",
+    "uses=tape2-dec27/tape2-prefix-compress"
+  ],
+  "subjects": [
+    "one-tape MCSP",
+    "crossing sequences"
+  ],
+  "significance": "Long read-only scans with all edits displaced to fresh tape cannot explain this pair under the linear read condition. The power gain $\\mu/2$ still shrinks with $\\mu$.",
+  "prior": "Carton and Dartois section 2.2 gives two-way passage relations. Thistlethwaite and Khanukov supply related splicing and counting. Earlier PREFIX work gives unchanged block and gap codes. I found no external implication of common actual edits in bounded blocks on both labels of a single law. Prior density and persistence exposure disclosed. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-edits/review.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-edits/Blocks.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-edits/blocks.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-edits/budget.py"
+  ],
+  "published": "2026-12-27T19:47:20Z",
+  "obligation": "update",
+  "premises": "Fixed rational $0<\\mu<1/8$, maximal schedule, deterministic exact full-domain one-work-tape MCSP with pausable forward input and one verdict. One law preserves every seed and pairs opposite labels within $33Z$. Outside original mass $2^{-\\Omega_\\mu(H)}$, each run pays from the true cut. For fixed $A>0$, $P^+\\le AB$ implies equal read costs and the same bounded blocks, with $\\Omega(H)$ later crossings on every incident edge and identical old and new symbols at each chosen edit.",
+  "gap": "The two sites in a block may differ. Block length can depend on the machine, cap and exponent. Lean checks finite transfer, completion and disjoint movement charges under explicit trace assumptions. Execution, coding, probability and asymptotics are hand proofs. Scope is the two assigned claims at d65c868.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T19:24:59Z",
+      "test": "Try a permanent read-only copy after the marker with all scratch edits moved to fresh tape or to sparse holes. Attempt a constant-size summary of a segment with no genuine edit, despite arbitrarily many traversals, long pauses, reversals and endpoints inside, and try to force leakage through sparse exceptional segments. Test the distinct roles of the arrival witness and the edit witness by separating them, including a stationary restoration and an unchanged write. Check that bounding edges, disjointness, a length independent of n, old and new symbols, and the strict time cut survive the SAME negative substitution in each run. Reprice any summary over the full machine list and verify read ties, distance and unconditional exceptional mass.",
+      "exposure": "Reused CHECK session. I checked last-bit retention, intervals, choices, joint motion, common negatives, the read tradeoff, guards, reader families, density and persistence. I know the clipped transfer, first-sparse stops, projection, substitution and conditioning issues and had seen previous comparisons. I saw edits claims named as excluded from the preceding review, and the distinction between movement and edits. I have not opened this assignment's evidence or searched for its proof before freezing."
+    },
+    "pin": {
+      "at": "2026-12-27T19:25:44Z",
+      "revision": "d65c8685777ba022b76bdd6428acfd1d6456d38f",
+      "files": {
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-edits/Gap.lean": "79124a6e10738d425a2023cf3158f23c0ab296bede7f7cb232bc484ce1888284",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-edits/Score.lean": "f95dc2bfaae3e7505a4f6ce1b32a1b2b4cc0a87be4d48a5c17030ad8cb000ce2",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-edits/checks.md": "d3a21aa6c834f300726473e013c13e1c2b10f638c0391b609055c34931b32922",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-edits/edits.md": "e6aba7bccc5669a2323d2b3e453df27a48ac0fbd9e01f29671a526a7b0d1f794",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-edits/replay.py": "500778a49f34ce0a0e509c6db5f406eb9d3eb3c92122cebb66e2af0a046090f3",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-edits/spacing.md": "56ea30db407080594367a05602205243c8c5ee2d11d374045316a998f09a5ff6",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-edits/verify.py": "a046b39e4479795094de5bae2779a21020e53b36a50a937fc5d32509275d403d",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/results/tape2-motion-edits.json": "f0c3b9ea223c60e3b35ac9d158d8556eb2b764cfdd25c4114c6b6cf53474755c"
+      }
+    }
+  }
+}
