@@ -1,0 +1,33 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-local",
+  "question": "For $m=2^w$ distinct $2w$-bit words among all ordered lists, let each output bit use a parity decision tree of worst-case depth $d$ with its own adaptive affine queries. Bound the log image on distinct lists for any exact decoder or give an encoding defeating the bound. Price shared queries separately and identify the excluded depths for polynomial-length yes-to-yes transfer to the $n^2$ threshold. Structural only. Protect through hour 4 unless settled earlier.",
+  "family": "LOCAL",
+  "test": "Test what remains of the cell-pair estimate when the two paths ask different questions. Separate observation depth from implementation cost.",
+  "verifies": null,
+  "summary": "Exact polynomial-length transfer to the $n^2$ slice needs depth $2w$ per bit in the worst case. That depth suffices nonuniformly and forces $(1-o(1))\\binom{m}{2}$ distinct nonaffine outputs.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "adaptive parity decision trees",
+    "element distinctness"
+  ],
+  "significance": "Identifies the sharp parity depth for a polynomial-length exact many-one transfer to the $n^2$ slice and forces quadratic encoder size at that depth even with shared gates.",
+  "prior": "Rado (1942) and Efremenko–Itsykson CCC 2025 Theorem 17 give separate pivot blocks. Murray–Williams Theorem 1.3 charges random-access time. Li Theorem 1 counts threshold fibers and Vasiurin Theorem B charges completion label reads. No priority claim for the isolated collision or boundary rigidity.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local/image.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local/boundary.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local/scaling.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local/certificates.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local/verification.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local/Image.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local/Projection.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local/checks.py"
+  ],
+  "published": "2026-12-27T04:29:49Z",
+  "obligation": "local",
+  "premises": "All ordered lists of $m=2^w$ words of $b=2w$ bits, $w\\ge16$. Deterministic, one fixed-length map, exact arbitrary decoder, separate worst-case affine parity trees of depth $d$. For $1\\le d<b$ even two-sided affine certificates give $\\log_2|F(D)|\\ge\\max\\{\\lceil(m-1)/d\\rceil,m(b-d)/(128d)\\}$. At $d=b$, put $t=b\\lfloor\\log_2|F(D)|\\rfloor<m/8$. Trees force at least $P=\\binom{m-t}{2}$ nonaffine outputs up to complement and $bP$ distinct query masks on one input. The matching depth construction is nonuniform.",
+  "gap": "Gate count concerns the encoder. The mask count assumes actual path evaluations. One extra query may constrain parked words. Uniform construction, arbitrary redesign of the composite decision, approximation and the MCSP lower bound remain open. Lean checks the affine codimension lower bound and the image argument given cubes. Embeddings and boundary rigidity are hand proofs."
+}
