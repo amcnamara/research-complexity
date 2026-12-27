@@ -1,0 +1,36 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-two",
+  "question": "Let $h=\\lfloor\\gamma n\\rfloor$, $0<\\gamma<1/4$ fixed, and let $U,V$ be disjoint subsets of the Boolean cube, each meeting every face that fixes fewer than $h$ coordinates. The total relation permits answer zero off $U$ and answer one off $V$. Alice holds an unrestricted binary address per bit and Bob unrestricted two-bit tables. What is the least possible logarithm of exact terminal cover size over these choices? Can it be $o(\\gamma^2 n)$ in rate as $\\gamma$ tends to zero after $n$ tends to infinity, or is a quadratic lower rate universal? Compare physical binary DAGs including sinks, unrestricted overlaps and reuse. If unresolved, quantify the rate in a meaningful subclass or a new obstruction for covers. Use actual covers on all tables, not the density of a single rectangle. Bounded structural probe until 11:24:45 UTC or decision. No cryptanalysis or solver development.",
+  "family": "GADGET",
+  "test": "Change the target from a one-rectangle induction to a whole two-label cover after lift-quadratic. Supervisor prediction for disjoint opposite balls of radius $h-1$: Alice picks a center at distance at most $\\lfloor n/2\\rfloor-h$ from her row using a covering code, Bob uses the nearer extreme of the decoded center to avoid the other ball. Check the costs by concentration on mixed tables. Contrast a parity pair where the all-mixed restriction can be easy, and test whether a collection of differently masked restrictions, or unequal shapes of $U,V$, changes the optimal rate. The mask result only gives a cubic universal rate. Report any dependence of constants on $\\gamma$ and compare the literature.",
+  "verifies": null,
+  "summary": "For opposite balls the optimal two-address terminal cover has log size $(8/7+o(1))\\gamma^2 n$ in nats. The same minimum holds over independently unate pairs.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-masks",
+    "uses=lift-dec27/lift-quadratic"
+  ],
+  "subjects": [
+    "lifting",
+    "communication-complexity",
+    "proof-complexity"
+  ],
+  "significance": "A single walk gives the cover size within a polynomial factor. The leading coefficient changes from $1$ for mixed tables to $8/7$ for unrestricted tables. Requiring coverage of only forced words, with global validity, gives $9/8$. For opposite parities the full game needs exactly $2^{n+1}$ terminals. The orbit optimization and uniform polynomial approximation constrain any cheaper pair.",
+  "prior": "The supervisor proposed opposite balls and the one-way center protocol. The mask and adaptive induction tickets supplied the cubic bound and a limitation of one-rectangle induction. Frankl, Lee, Siggers and Tokushige (2014) Lemma 2.3 concerns classical shifts. Here masks and rows move jointly. Dodos and Karamanlis (2025) Theorem 1.1 gives the external intersection input. Sherstov Definition 4.1 gives the selector a separate XOR word.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-two/balls.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-two/shapes.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-two/checks.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-two/Shift.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-two/Walk.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-two/walk.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-two/masks.py"
+  ],
+  "published": "2026-12-27T09:29:39Z",
+  "obligation": "gadget",
+  "premises": "Exact two-label covers on unrestricted binary addresses and all two-bit tables, arbitrary overlap, $h=\\lfloor\\gamma n\\rfloor$. First take large $n$ and then small $\\gamma$. For opposite balls of radius $h-1$ the leading coefficient of $\\gamma^2 n$ in log terminal count is $8/7$ in nats, with binary DAG log size between coefficients $8/7$ and $2$. Opposite balls attain the minimum among pairs that are each unate in their own directions. One translated sphere of radius in $[H,n-H]$ with $H=\\Omega(h)$, or sufficiently many matched moments, also forces a quadratic lower bound.",
+  "gap": "For unrestricted disjoint sets meeting every face fixing fewer than $h$ positions, the general log lower bound remains $4h^3/(27n^2)$. It remains open whether $o(\\gamma^2 n)$ is attainable, and the binary DAG coefficient for opposite balls need not follow from the cover. Lean checks the local shifts, generic preservation, stable prefix and cost inequality. The other arguments are hand proofs, with the sphere case using Dodos and Karamanlis. Independent review and priority remain open."
+}
