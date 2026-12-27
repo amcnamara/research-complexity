@@ -1,0 +1,38 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-array",
+  "question": "In the exact table family with arbitrary $t,h,b$, compare the minimum over supplier partitions into at most $2^p$ cells of the largest individual edge cost in bits with the minimum, over the same feasible partitions, of the common covering-array bit cost. Start with nondivisible block sizes. Prove equality in a new regime or certify a strict bit gap against every partition. Specify where integer ceilings apply. Use only structural arguments, no cryptanalysis or solver development. Compare the nearest primary statement and version, report prior overlap and follow the project math convention. Protected to 15:35:51 UTC unless resolved earlier.",
+  "family": "MINIMALITY",
+  "test": "Try redesigning the partition to avoid the costly subhypergraph. A fixed-partition example or an increase in row count absorbed by the bit ceiling does not suffice. Compare the closest array results.",
+  "verifies": null,
+  "summary": "Optimizing the supplier partition removes all extra decoder bits for $t=2$, for $p\\le2$, and for $2^p=t+3$ with $t\\ge5$, including nondivisible alphabets",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "covering arrays",
+    "small shadow partitions"
+  ],
+  "significance": "At six coordinates and eight labels the exact continuous one-dimensional projection width is $11/13$ versus $5/6$ from iterated slicing. At $h=13$ a common decoder costs $11b$ bits while cyclic intervals require $12b$. The bounded residual formula implies eventual periodicity of $Q-bK$ in $h$ for fixed $p$.",
+  "prior": "The starting transfer note prices a fixed partition. Kopparty and Sha v1, Theorems 3.5 and 3.6, give projection bounds. Hollmann and Tolhuizen v1, Corollary 2.2 and Theorem 2.3, give cyclic bases. The square proof combines those ingredients. Priority of the stronger projection and residual array results is open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-array/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-array/square.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-array/Square.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-array/square.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-array/triangles.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-array/triangles.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-array/crossings.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-array/Crossings.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-array/exchange.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-array/local.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-array/Glue.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-array/glue.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-array/prior.md"
+  ],
+  "published": "2026-12-27T12:14:17Z",
+  "obligation": "decoder",
+  "premises": "Positive integers $t,h,b$ and nonnegative $p$. Exact deterministic private chain with one legal query, arbitrary table, fixed binary lengths and free public maps. The observer alone gets the supplier label. Use at most $2^p$ boxes covering all words. One array per coordinate must serve every label in that cover, with shared row numbers. Compare optimal common bits $Q$ with $bK$ for optimal maximum side size $K$.",
+  "gap": "A strict bit gap would require incompatible arrays in every width-optimal cover. Equality in all dimensions remains open. At $p=3$ the remaining tests are $t=3,4$ and $b=1,2$. Independent review of the omission converse and simultaneous lifting is pending. Lean covers named steps only."
+}
