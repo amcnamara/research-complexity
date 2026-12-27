@@ -1,0 +1,65 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-omissions",
+  "question": "For integer $n\\ge1$, $h=2^n$, and integer $0\\le s<h$, compute $[x=i]V_i$ on all pairs of $n$-bit binary addresses and all binary tables $V$ indexed by these addresses. A finite acyclic branching program tests a single input wire at each nonterminal gate with two outgoing edges and uses no other state. Each path reads every address wire once and at least $h-s$ distinct table wires, without repeated reads. Orders are arbitrary, with no level or run bound. Count all gates including terminals. Descriptions are free. Write $E$ for the least count of an exact deterministic program and $U$ for the least worst-seed count when independent public coins select a program, subject to success at least $2/3$ on each input fixed before the coins. For $m=n-\\lfloor\\log_2(s+1)\\rfloor$ and $b=\\min\\{j\\in\\mathbb Z_{\\ge0}: n\\le2^j\\max(1,m)\\}$, are $E=\\Theta(h(1+m))$ and $U=\\Theta(h(1+m/(1+b)))$ uniformly over $n,s$ with absolute constants?",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independent test before disclosure. Return separate verdicts for both costs and both directions. Protect to 21:34 UTC or resolution. Use project math conventions. Structural only. No cryptanalysis or solver development.",
+  "verifies": "sb-missing-wires",
+  "summary": "Both directions hold for read-once paths with at most $s$ omissions. Exact size is $\\Theta(h(1+m))$ and pointwise public-coin size is $\\Theta(h(1+m/(1+b)))$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "adaptive branching programs",
+    "partial coverage",
+    "direct storage access",
+    "public coins"
+  ],
+  "significance": "Retain the restricted redesign result. For $n=2^t$ and $s=h/n-1$, exact size has order $ht$ while public size has order $h$. Five incoming pasts disprove a common history. A per-path budget, mixed continuations and an independent entropy bound on selected exits support the converses. Any transfer to rereads must replace suffix avoidance.",
+  "prior": "Bollig TR07-110 Theorem 1 and Bollig and Wegener TR99-048 p. 4 concern one address with unrestricted omissions or complete ordered paths. Amarilli et al. Lemma 8.4 gives a general completion overhead. De Colnet et al. (2026) Theorem 1 separates ordered widths. None gives this adaptive gate tradeoff. Indexed report text and incomplete historical citation data leave priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-omissions/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-omissions/Cut.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-omissions/Redirect.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-omissions/checks.py"
+  ],
+  "published": "2026-12-27T18:50:56Z",
+  "obligation": "redesign",
+  "premises": "Compute $[x=i]V_i$ on every address pair and binary table. Let $n\\ge1$, $h=2^n$, $0\\le s\\lt h$, $m=n-\\lfloor\\log_2(s+1)\\rfloor$ and take $b$ least nonnegative with $n\\le2^b\\max(1,m)$. Each path queries every address wire and at least $h-s$ table wires without repeats. Charge all gates including terminals of an acyclic binary program with one query per nonterminal, no extra state, arbitrary order, free descriptions and no layer or run cap. Require deterministic exactness or success at least $2/3$ on each input fixed before independent coins, charging the largest seed.",
+  "gap": "All four directions confirmed for the pinned statement. Lean verifies consequences of the path interfaces, the graph cut budget and the redirected lookup with its pointwise error. Full interface extraction, seed averaging, the alternative entropy proof and graph assembly and counting retain hand steps. Repeated queries can break suffix avoidance. No unrestricted transfer or priority conclusion.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T18:21:26Z",
+      "test": "First try to break a lower bound by merging prefixes that reach the same gate after reading different sets of table wires. In a small diamond with s=1, vary which wire was skipped on each incoming path. Splice each suffix onto every prefix and test exactly which union, intersection or per-prefix loss is forced. A common completed-read set or a total of at most s exceptional labels across all prefixes must be justified. Then test whether adaptive omissions and public seeds concentrate the losses on the selected diagonal wire, distinguish a fixed input from a seed-dependent witness, and audit both upper counts including rejected paths at s=0, power-of-two jumps of s+1, and s=h-1.",
+      "exposure": "I have previously served as CHECK on the seventeen earlier assignments in this run through the grid menu. Substantial related exposure includes the same address/table setting, read and gate bounds, restrictions, permutations, pairs, tuples, intervals, public coins, vanishing loss, two-bit prediction and the grid, as well as earlier communication, cover and allocation arguments and literature searches. I am a returning reviewer, not blind to that background. For this assignment I have seen the startup rules and statement only. I have not consulted its parent or proof for this test."
+    },
+    "pin": {
+      "at": "2026-12-27T18:21:42Z",
+      "revision": "a66bf941472ee92715a34b725cf758d95d13d45d",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Blocks.lean": "0fae483f3f2ae110c2ec3c31db502004bfd57b493c94b331c92e83ba0f372d57",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Buckets.lean": "7c1882a5891e38529eb8330aa356d267db23f7efc1cfaf70fa4d0bd1fbd95d1f",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Direct.lean": "ad189118a6c81ba91f5b42ac2e6b8288903e024e98b4df5c2b2c2ac18c902e7b",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/ExactPrices.lean": "63108b716459dcf5b7d350d3d30def48e44dfd7af589855f2dcc9cc3da844893",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Forecast.lean": "3fee03bbdc11e343cc151c4786fdeb9912b8079a47a17053b2bd9773d585d6aa",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Gaps.lean": "3e927facdc7c8b556e1b692331a61f4c7237294528b1c3bd49f7d599ab1ee004",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Grid.lean": "713419ed7f9db7e03afcd021c517f97ce67b87acefbb37c5b5d9fb88aba42de9",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Lower.lean": "cca86dedbdf69d39b5d94edaaaabd780d78a2ea380a35167f446de8c4a9b4d72",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Merging.lean": "e290d5786deaab149c7840f8347b6ed4832b62a1a292d068df6039b8153de0ac",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Paths.lean": "24f96a883c7d23783d785115d1d721a7e8f91a5b0fdf4d65414f67fdffa50fda",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/README.md": "3c9c404e200d23b0384d36a8c3d3f09b3091bb0a1dca5256d7f73fb162d6d2cd",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/ScaleUses.lean": "8656afb50822744fe5e442d559397141c62f82134654b536ecd8f559756e78b9",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Score.lean": "d8ea5dba8b5c3b3f2572e446d50d5eb9219a77ee2e6643dfc70ce2c20c4f274f",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/SparseTrace.lean": "319adc86218c1892c4d9f0aef6b863b780dfb8cb1cc4c5d4c6038838ce9cede3",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Uniform.lean": "ba221e784a04ddb8528833f929cb4c2b8b2f8b2de6952e57f445c57493ddc0da",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/diagrams.py": "b3b78132113b3e5fc0a2f485cba318fe69d23a1ad93309e8108efb001b35b86c",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/merges.py": "c2aa9f3841c0fd7256b8e2d2c8d646e3f4286c5d94e7a267a37dfe0965e9e12d",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/proof.md": "d528869285c552c7b74e276f6ea70c225ff2c6993d0f9e2575d901c25d848b11",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/upper.md": "7bb2dafa658d44ea75f205b254876c144eeb2e76aa01e8a96d3c5bd139cd7115",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/verify.sh": "3022637999b0e23d583b3971fd946c1021b31e3a127ba491dce8bec2ae2d6f29",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-missing-wires.json": "50e4dce57824d54d1c193afcafd407160deb5c9423c248b0e62f95e6f590a5e1"
+      }
+    }
+  }
+}
