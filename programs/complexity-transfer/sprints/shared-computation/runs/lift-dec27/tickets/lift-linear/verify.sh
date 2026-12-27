@@ -15,11 +15,11 @@ for path in "$math"/.lake/packages/*/.lake/build/lib/lean; do
 done
 "$lean" --version
 if (( $# == 0 )); then
-  set -- Pullback Address Join Paths replay
+  set -- Pullback Address Join Paths Fourier replay spectra
 fi
 for file in "$@"; do
-  if [[ "$file" == replay ]]; then
-    python3 -B "$ticket/replay.py"
+  if [[ "$file" == replay || "$file" == spectra ]]; then
+    python3 -B "$ticket/$file.py"
   else
     src="$ticket"
     if [[ "$file" == Pullback ]]; then src="$synth"; fi
