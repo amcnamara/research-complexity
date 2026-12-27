@@ -1,0 +1,30 @@
+# Adverse tests and formal scope
+
+## Why we choose a realization
+
+Consider the sentence $`\exists x\exists y\,(F(y)\land E(x,y))`$. At $m$ paired positions make the false roots isolates and give each pair $`i\lt j`$ of positive roots a common neighbor $`c_{ij}`$ seeing precisely those two roots. Use a point $x$ seeing just the pair points $`c_{i,i+1}`$ and a spare isolated point. For $`m\ge4`$ the two-view names identify exactly the roots and all pair points. In fact a point seeing two distinct positives names the corresponding pair point uniquely, while one positive-neighbor bit alone occurs at least three times. Flags name the roots. Zero patterns without flags have at least the two spare unmarked realizations $x$ and the isolate. The word of $x$ does not depend on its edges to pair points.
+
+The row of this **specific** $x$ requires at least $`m-1`$ position colors. For $`i\lt j\lt m`$ with positions numbered from one, compare the name of $`c_{i,j+1}`$ and that of $`c_{j,j+1}`$. Each uses the same positive signs, the same pair of letters and increasing order. The second bit is one and the first zero. Thus colors at $i$ and $j$ must be different. There is no general bound for all supplied rows by a constant independent of length.
+
+Now make $2m$ paired positions in this construction. Keep every other position and **all vertices**. Every unflagged pair of retained positive views still names its common neighbor when both neighbor bits are one. Every other capped cell count is unchanged from the $m$-position construction, as are its named letters and edges under reindexing. The row of $x$ to the retained exceptional points is now zero. If we want the bit to $`c_{p,p+1}`$ to be one, use consecutive representatives for just that gap and step by two elsewhere. This produces a row needing at most three colors. Distinguish the two marked places and give the rest a common color. It realizes both ordered names of the pair consistently. Requiring the original row to compress in place would have failed this test.
+
+[checks.py](checks.py) builds the cells by reading the flags, neighbor bits and closed answers from the actual graph. It compares all capped counts, name identifications, named words and named edges under restriction, for lengths four through nine. It tests every possible collision among the first $`m-1`$ colors, the zero row, and all 33 single prescribed incidences. Its check of the [gap construction](rows.md#step-1-a-bounded-number-of-fixed-positions) ranges over 4,262 words through length six avoiding six specified subsequences. Two letters serve as optional marks. It checks the unchanged final state, increasing indices, letters and retained marks, with 845 positions reusing a color key. This is a finite check on embeddings. The Ramsey assertion is a theorem used separately.
+
+## Why one deletion round does not certify support
+
+In an abstract system at length $k$, index $k+1$ proposed words by the number of initial zeros before a suffix of ones. Give word $j$ one request that only word $`j+1`$ can pay, with no target for the last word. Add two words of a separate alphabet which pay each other's requests. After one round, all but the last word in the chain are still present. After $k+1$ strict rounds only the two-cycle survives. This illustrates the logical gap between an initial choice of rows and a [closed support](certificate.md#why-repeated-deletion-cannot-invalidate-the-test). The script checks 80 chains. These are abstract dependency examples. No realization of these chains by one fixed graph sentence is claimed.
+
+I reran [the parent preservation lemma](../logic-proof-shorter/Projection.lean) at `3702f8f6fa4a9dbdc78269bd2ec6a2ff80d6db9c`. It applies to any row type, including the bounded-color restriction, with the witness conditions already encoded in the relations. The [parent assembly lemma](../logic-proof-shorter/Assembly.lean) then proves simultaneous realization of the remaining requests given the legal pairs, internal simple graph and supplied rows. The new exact capped counts and necessity of support are hand arguments.
+
+## The two graph families
+
+[fixtures.py](fixtures.py) checks the [coordinate constructions](updates.md) on relabelled graphs. It recovers the center, chains, marker incidence and data roles starting at every vertex, then applies the indicated tests using only those roles, adjacency and the current singleton. It obtains these sizes.
+
+| Family | Parameters | Numbers of vertices |
+|---|---|---|
+| Bounded by $r$ | $`r=1,2,3,4,5`$ | 59, 90, 132, 194, 296 |
+| Digits of width $r$ | $`(r,k)=(1,1),(1,4),(2,2),(2,3),(3,2)`$ | 61, 157, 134, 393, 340 |
+
+The bounded examples check the adjacent transpositions generating the selector and padding symmetries on the data. All data points of each role have the same structural attachment, so these permutations extend by fixing the arms. An extra owner breaks both affected checks. The digit examples recover every required vector from the graph. Deleting a marker incidence and adding a transition changing a different selector's coordinate each break exactly the expected tests. The 1,280 length calculations check extraction of the two parameters in the [rate example](rate.md#a-single-polynomial-time-example-without-a-computable-rate) and its strict inequality. They do not test halting.
+
+[Update.lean](Update.lean) verifies that the local ownership, existence and digit equalities of the second family provide a common three-edge walk writing any digit and preserving every other selected digit. It derives surjectivity onto digit vectors by induction on a list covering the selected indices. Its list bound compares distinct vectors with the list of available rows and its logarithm lemma covers the rate inequality including zero count. The construction of the roles, syntax expansion, number of possible vectors and computability argument are by hand. The list argument follows the counting lemma in [Diagonal.lean](../logic-proof-prescribed/Diagonal.lean) at `eaa4402520b36eeb742822d662dc4bb589f2e7fb`.
