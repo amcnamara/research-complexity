@@ -2,6 +2,8 @@
 
 **No in general relative to a recursive oracle.** There are two examples. In the first, even a single linear degree suffices on every fixed source, yet no correct inspector has a computable exponent valid on every pair. In the second, one inspector still runs in polynomial time for each fixed source, yet even the eventual degrees of a correct inspector cannot be bounded computably. Each oracle has **at most one member of each length**.
 
+[Proof translation](translation.md) · [Bounded paths and prior results](scope.md) · [Checks and remaining scope](verification.md)
+
 ## The two clocks
 
 Let $`U^A(M,n)`$ mean that some branch of a blank nondeterministic machine $M$ first accepts by time $n$, including time $n$. A deterministic inspector gets the description $M$ and unary $`n\ge 0`$. There are finitely many initially blank one-sided work tapes, one head per tape starting at cell zero, unit moves, a blank query tape with at most one bit written per step and a separate membership step giving the answer and clearing and resetting the tape. The same oracle answers all parties. There is no space test, advice, or free preprocessing.

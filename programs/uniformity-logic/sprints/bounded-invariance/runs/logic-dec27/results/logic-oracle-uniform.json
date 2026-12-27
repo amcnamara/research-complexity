@@ -1,0 +1,35 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-oracle-uniform",
+  "question": "Under oracle and endpoint, isolate the dependence on the description in Chen and Flum, 3hal-fel pp. 6–7, Proposition 6 and Theorem 34. For a common recursive membership oracle use blank nondeterministic machines, one-sided tapes, charged query writes, a clearing reply, no space test and first acceptance through unary $n$. Does there exist one deterministic inspector correct for every pair, polynomial in $n+1$ for each fixed source, while no correct inspector admits an everywhere computable exponent bound $f(M)$ giving time at most $(n+2+|M|)^{f(M)}$ on every pair? Distinguish a failure to bound the whole polynomial from failure of an eventual degree bound with noncomputable offsets. Either a construction or a general effective conversion changes the clock comparison. Check the closest prior work on parameterized halting and uniformity. Use the same oracle for all parties, no advice, and test the role of sparse membership if helpful. The ordinary unrestricted inspector still allows arbitrary polynomials per description. Structural only, no cryptanalysis or solver development. Protect through 13:24 UTC unless resolved or decisively blocked.",
+  "family": "ORACLE",
+  "test": "Test whether coarse threshold information plus search for the first witness forces an effective bound even if a fixed source has a very long finite exceptional prefix. Control adaptive access to summaries for other descriptions.",
+  "verifies": null,
+  "summary": "Two sparse recursive oracles allow polynomial inspection per source. One permits eventual linear time yet excludes every computable all-input exponent. The other excludes even computably bounded eventual degrees.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-oracle-space",
+    "extends=logic-dec27/logic-proof"
+  ],
+  "subjects": [
+    "relativization",
+    "parameterized complexity",
+    "proof translation"
+  ],
+  "significance": "The clock distinctions transfer to bounded path invariance for explicitly clocked oracle programs. At both oracles, tautologies of oracle circuits have a $p$-optimal proof system with a computable translator selector but no effectively $p$-optimal system. Repeated trials defeat even computable bounds on the degrees of alternative translators.",
+  "prior": "Chen and Flum, A Parameterized Halting Problem, Lemma 5, Proposition 6 and Theorem 34, use arbitrary slice clocks. Their Infinity Project text, Lemma 2.14 and Proposition 2.15, isolates effective bounds on non-halting machines. Baker, Gill and Solovay and Egidy supply oracle precedents. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-uniform/uniform.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-uniform/translation.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-uniform/scope.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-uniform/verification.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-uniform/Uniform.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-uniform/checks.py"
+  ],
+  "published": "2026-12-27T09:47:23Z",
+  "obligation": "oracle",
+  "premises": "One common recursive membership oracle per example, at most one member per length. Blank nondeterministic one-sided machines, inclusive unary $n$, charged query writes and clearing replies, no space test. A single deterministic inspector gets no advice. The whole bound is $(n+2+\\lvert M\\rvert)^{f(M)}$ for total computable $f$. Eventual degrees allow arbitrary finite multipliers and cutoffs.",
+  "gap": "The examples are relativized. Both deny effective clocks even on globally empty sources, leaving open a conversion from that weaker premise to fully effective inspection. Lean checks the conditional diagonal argument. The oracle construction, upper bounds and transfers are paper proofs awaiting independent review."
+}
