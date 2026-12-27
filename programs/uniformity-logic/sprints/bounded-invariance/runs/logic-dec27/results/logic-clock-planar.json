@@ -1,0 +1,44 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-clock-planar",
+  "question": "Under clock and symmetry test the planarity obstruction after logic-clock-connected at f7531c6fe49f247d65cfa2838e578a4c18265f39 and logic-clock-cubic at 3de535068cbeadb1d0d4fb7a66a988201ad43e3f. Use one connected planar simple undirected graph with degree at most three and no visible embedding. Ordinary two-variable equality, adjacency and the first singleton only. Exactly half the starts must succeed at prescribed positive unary size, reject zero. Is uniform inspection equivalent to $\\mathrm E=\\mathrm{NE}$? Charge all writing and setup polynomial per fixed description, no supplied degree. Fix the transformation before the size. A precise obstruction to the current compiler is valuable if transfer fails. Protect this probe until 15:44 UTC unless resolved or blocked, hand back before soft review. Structural only.",
+  "family": "CLOCK",
+  "test": "Inspect whether cyclic port order and the free boundary of the accepting square admit a planar drawing at fixed cost. Do not assume that local planarity of each gadget suffices. Separate recognition from realization.",
+  "verifies": null,
+  "summary": "At a prescribed unary size, two-variable exact-half inspection on connected planar graphs of maximum degree at most three is equivalent to $\\mathrm E=\\mathrm{NE}$, also for cubic graphs.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-clock-connected",
+    "extends=logic-dec27/logic-clock-cubic",
+    "uses=logic-dec27/logic-symmetry-regular",
+    "uses=logic-dec27/logic-symmetry-degree",
+    "uses=logic-dec27/logic-synth-orders"
+  ],
+  "subjects": [
+    "finite spectra",
+    "finite-model-theory",
+    "order-invariance",
+    "planarity"
+  ],
+  "significance": "A single opposite split forces a $K_{3,3}$ minor. The actual free and cubic splits both preserve the exact size $K(t+1)^2$. Planarity also lets two short-walk checks replace the digit, multiplier and carry fields. One fixed sentence suffices for the hard direction.",
+  "prior": "CLOCK connected already sketched a planar drawing of the free-tip cells. CLOCK cubic and SYMMETRY supply the clipped permutations and diamonds. Dawar and Kopczyński Section 6 and Theorem 6.4 use planarity to exclude periodic components and adapt incidence order with unary relations. Esperet and Lévêque Section 3.2 gives the rotation test. The fixed split, half of all singleton choices and carry removal are checked here. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-planar/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-planar/planarity.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-planar/inspection.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-planar/euler.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-planar/checks.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-planar/sources.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-planar/Geometry.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-planar/Euler.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-planar/certificate.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-planar/layouts.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-planar/closed.py"
+  ],
+  "published": "2026-12-27T15:28:07Z",
+  "obligation": "clock",
+  "premises": "One connected planar simple undirected graph of maximum degree at most three, one common graph for all first vertices. Ordinary two-variable first-order equality, adjacency and a singleton, with no visible order or drawing. Exactly half true at prescribed positive unary size, zero rejected. One deterministic algorithm polynomial per fixed description, including all setup and unary writing. Compilation precedes the size and no exponent is supplied.",
+  "gap": "Independent review is needed for the transfer from checked cells on arbitrary balanced graphs to the planar quotient and the fixed-sentence clock. Lean checks local drawing inequalities, the cyclic parity rule and square cardinality under the logical tests and Euler face hypotheses. Derivation of the face data, physical decoding, machine histories and inspection still use hand arguments. The external equality and novelty remain open."
+}
