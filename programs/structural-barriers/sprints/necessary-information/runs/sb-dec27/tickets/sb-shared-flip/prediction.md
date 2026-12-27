@@ -1,0 +1,15 @@
+# Forecast for two ladders sharing a hidden flip
+
+Before testing, starting at `5cad6e79777236b68b9a83ea64e03263b038a24b`. I wrote the [open](https://github.com/amcnamara/research-complexity/blob/a9d740bec439c4fb971e64123040d2c3f85c67df/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-ladder-menu/return.md), [circular](https://github.com/amcnamara/research-complexity/blob/31c1472666f2d06408606a4431f8c928f026d211/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-circular-menu/return.md) and [independent-flip](https://github.com/amcnamara/research-complexity/blob/d6d6c78e1423a5b60b4fc7868c0fd497917ae8a4/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-early-parity/return.md) arguments. The receiving supervisor computed $`4.17246`$ at exponent $`1/10`$ from the last author result at `d6d6c78e1423a5b60b4fc7868c0fd497917ae8a4`, pending independent review. They ask if the coupling changes the price at these same marginals. They gave no numerical prediction for the shared case.
+
+## Experiment
+
+Fix even $n$, $`0\lt\eta\le1/20`$, $`B=\lceil1/\eta\rceil`$, $`m=2nB`$ and $`L=\log_3(1/\eta)`$. Put arbitrary bits on $n$ disjoint open two-row ladders of width $B$ in fixed known pairs. A unit read of an adjacent parity or the upper left bit is independently correct with probability $`3/4`$ including repeats. For each public tape fix a first list and at most $`2^{\lfloor m\sqrt\eta\rfloor}`$ possible second lists including stops. Alongside the first replies get a top endpoint XOR per ladder. The two hints in each pair share one hidden flip of probability $`\eta^{1/10}/2`$. Flips are independent across pairs and of all coins and reads. Select a second list before receiving its replies and both rows' exact endpoint parities on every ladder. The side bits are free.
+
+Only the observer sees observations. The reader gets public coins, one fixed report of at most $`\lfloor m(1-H_2(1/3)+\eta)\rfloor`$ bits including control and a late site. Error is at most $`1/3`$ per word and site fixed before coins and noise. Work and descriptions are free. Price the optimal maximum total reads over paths divided by $`mL`$, first $`n\to\infty`$ through even integers, then $`\eta\downarrow0`$.
+
+## Competing predictions
+
+**My prediction** is a strict saving to the perfect early coefficient $`4.099653774\ldots`$. Score the numerical prediction against $`[4.09965,4.09966]`$. I expect the parity constraint common to a pair to suffice. **Rival** pricing by each hint's marginal alone predicts $`4.1724557697\ldots`$. A partial saving could reject both numerical predictions.
+
+**Test.** Try a weak position on the other ladder as the partner of a surviving wrong displacement. Check hidden simultaneous mistakes across the two ladders, the number of requests at selection, all path and report caps, and the converse with both early truths granted for free. Equality with the independent price defeats the direction. A value outside the stated interval separately defeats the numerical forecast.
