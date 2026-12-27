@@ -1,6 +1,6 @@
 # Fractional covers can underestimate the cost of an exact chain
 
-**EQUIVALENCE · [cover obligation](../../../../../OBLIGATIONS.md) · counterexample.** In the [fixed-length model](../../../../../BASELINE.md#contract), the proposed bound $`O(a+b+\sqrt{wb})`$ fails. Even with $a=0$, the optimum can grow as $`b\sqrt{w}`$. The example needs only one bit of output.
+**EQUIVALENCE · [cover obligation](../../../../../../OBLIGATIONS.md) · counterexample.** In the [fixed-length model](../../../../../../BASELINE.md#contract), the proposed bound $`O(a+b+\sqrt{wb})`$ fails. Even with $a=0$, the optimum can grow as $`b\sqrt{w}`$. The example needs only one bit of output. See the [prior argument and controls](comparison.md) and [verification record](result.md).
 
 The supplier picks one position per row. The reader can exclude up to $d$ positions in a requested row. Two different tables agree at most $d$ times. The reader can therefore hide every agreement between them. A supplier message that leaves more than $d$ positions possible in that row forces the observer to distinguish **all** the tables, even though each individual comparison needs just one unexcluded entry.
 

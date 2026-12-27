@@ -1,0 +1,35 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-cover",
+  "question": "For the factored promise and exact separate codes of lengths $a,b$, let $w$ be the minimum total weight covering each legal supplier–question pair to weight at least one by complete rectangles. Determine if the larger deterministic chain cost is $O(a+b+\\sqrt{wb})$ regardless of alphabet size. Improve on the supplied independent rounding control or give a task with a provable communication penalty. Distinguish fractional cost from a chosen integral cover. Use only structural arguments, no cryptanalysis or solver development. Compare the nearest primary statement and version, report prior overlap and follow the project math convention. Protected to 15:35:51 UTC unless resolved earlier.",
+  "family": "EQUIVALENCE",
+  "test": "Try a large integrality gap with few representatives per supplier class. Test whether every partition forces a costly joint report, or can avoid covering all pairs by one sample. A set cover gap alone does not decide this.",
+  "verifies": null,
+  "summary": "Fractional weight $w$ fails to replace the integer count. With $a=0$ the optimal exact chain can cost $\\Theta(b\\sqrt{w})$ bits.",
+  "outcome": "refuted",
+  "links": [
+    "uses=sb-dec27/sb-check"
+  ],
+  "subjects": [
+    "communication-complexity",
+    "combinatorics"
+  ],
+  "significance": "At $n=2^d$ the optimum is $d(d+1)$ against a proposed $O(d^{3/2})$. A common reader question forces separate reports for every pair of tables in one large projection. The gap survives arbitrary supplier partitions.",
+  "prior": "Efremenko, Kol, Saxena and Zhang, ICALP 2026, Definition 19, Lemma 20 and Claims 21–22 already avoid agreements of colliding tables. Their reader requires the exact intersection. Hajiabolhassan and Moazami, arXiv:1008.3691v2, Theorem 1 and Section 4 cover the incidence block. The combined factored statement has open priority.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cover/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cover/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cover/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cover/Chain.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cover/Cover.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cover/Tables.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cover/Instance.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cover/check.py"
+  ],
+  "published": "2026-12-27T12:16:31Z",
+  "obligation": "cover",
+  "premises": "Finite alphabets, product legality at each reader question, exact deterministic fixed lengths, free local work, one decoder and no shared transcript. For $d\\ge2$, $n\\ge d^2$, $t=2(d+1)$, exclude at most $d$ positions per question. Separate lengths $0,\\lceil3\\log_2 n\\rceil$ suffice. The minimum fractional weight satisfies $td\\le w\\le4td$, and the optimal larger message costs $\\lceil(d+1)\\log_2 n\\rceil$ bits over all partitions.",
+  "gap": "The integer theorem survives. The optimum universal dependence on $w,b$ remains open, including whether $O(a+b\\sqrt{w})$ suffices. Lean checks the finite counterexample with the fractional upper bound. The fractional lower bound, integral costs, rounding to bits and asymptotics are hand deductions. Independent review is open."
+}
