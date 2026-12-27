@@ -1,0 +1,51 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-spectra",
+  "question": "Review the following assertion. A first-order sentence $\\theta(E,S)$ uses at most two reusable variable names, equality, ordinary quantifiers and counting quantifiers with fixed nonnegative integer thresholds. The only nonlogical symbols are the binary relations $E,S$. For each class $\\mathcal C$ below, take all positive sizes $n$ such that on one carrier of size $n$ there exist one $E$ in $\\mathcal C$ and two directed immediate successors $S_0,S_1$ of linear orders of the entire carrier, with $\\theta(E,S_0)$ and $\\theta(E,S_1)$ of different truth values. No order comparison or closing edge is provided. Use the identical $E$ for both evaluations. It can vary with $n$. The three choices for $\\mathcal C$ are arbitrary directed graphs allowing loops, directed spanning paths, and simple undirected perfect matchings. From $d=(\\theta,\\mathcal C)$ one can compute a threshold $h$, period $p\\ge1$ and membership bits through $h+p$ such that membership repeats with period $p$ for every $n\\ge h$. One deterministic algorithm decides disagreement at exactly unary $n$ and through $n$ in time $c_d(n+1)$ including preprocessing. Review only these claims. Structural only, no cryptanalysis or solver development. Protect through 13:38 UTC unless resolved or decisively blocked.",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze your independent adverse test before any source disclosure.",
+  "verifies": "logic-synth-spectra",
+  "summary": "For two-variable counting with an auxiliary successor, disagreement sizes on digraphs, directed paths and perfect matchings are effectively ultimately periodic, with exact and inclusive unary tests in $c_d(n+1)$ time.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "successor invariance",
+    "finite spectra"
+  ],
+  "significance": "The common graph survives as a single witness for both evaluations at every admitted size. Separate root representatives can miss a shared cycle. The pinned joint condition passes this test and yields the full repeating table, including isolated missing sizes.",
+  "prior": "Prior exposure included adjacent exchanges, global decidability, directed successor encodings and Presburger spectra. Bednarczyk et al., Observation 4.2 gives the exchange principle. Charatonik et al., Lemma 9 and section 2.6 give the cycle method. Kopczyński and Tan, Theorem 2.1 supplies the effective ordinary spectrum. Priority is open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-spectra/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-spectra/Switch.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-spectra/checks.py"
+  ],
+  "published": "2026-12-27T09:53:22Z",
+  "obligation": "symmetry",
+  "premises": "Positive size, equality, two reusable names and fixed nonnegative integer counting thresholds. Both traversals are spanning directed successors with no order test or closing edge on the same $E$ at each size. The combined sentence uses joint root witnesses and preserves size under repair. The ordinary $C^2$ spectrum theorem and Presburger decision supply the table. Preprocessing and table scans count toward the description-dependent bound.",
+  "gap": "No gap found in the assigned statement. Repair can change an ordinary edge table. The argument does not preserve a prescribed graph across repairs. Lean covers local switches and related identities. The full translation and time bound were checked by hand. Other parent claims are outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T09:39:06Z",
+      "test": "Try to break the reduction by allowing two different base graphs, changing a wrap edge at an endpoint swap or letting auxiliary labels name extra elements. Test exact sizes one and two, odd matching sizes, loop-dependent formulas, threshold zero and equalities of counts. Challenge any argument that jumps from global decidability to a periodic spectrum. Try to realize the same local type counts with a detached cycle or incompatible edge assignments in the two orders. Check the converse for each graph class, whether the arithmetic gives an effective threshold and the full finite prefix, and whether the single unary algorithm charges preprocessing and handles the inclusive bound.",
+      "exposure": "Earlier I checked the path, square-root, gap, power, squared-logarithmic, logarithmic and fixed-machine rate claims and the three-name directed successor construction. In that successor review I saw a summary of two-variable global decidability even with counting, the adjacent transposition idea and citations on two successors, texts and forests. I am familiar with the general idea of Presburger spectra for two-variable counting. I do not recall checking this effective periodicity proof for the three graph classes. My prior exposure to adjacent results is material."
+    },
+    "pin": {
+      "at": "2026-12-27T09:39:37Z",
+      "revision": "e69c2d00561f7628ec8eb31fb38f6752b8ca2402",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/Rooted.lean": "c59a988e5357a30208c1982f8674eda2921884de82a84ff9c15b8e828674b3ca",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/Splice.lean": "78cc6b05d871959598af8caa95e48993fd611b7549a876041cf4b0ada799749c",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/branch.py": "45e2c7308736bc6d0bc4c312fa9429c2e4e781c82d917e7e4501712825044ddf",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/controls.py": "d1353ca8a1bf2334ae764d649631723dc9639378af7ab3880c87b5e4f55e364e",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/evidence.md": "0b5c628b7ccadf0da6bb8ff5d5fdbde03e5cf3e1ee3e3d29694af9572e528974",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/forests.md": "4b7a300ca124bff1d7ee486e73ce4ff7168b6c756d00642b32feaf15a7ce2ca8",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/paths.md": "37f077fdc7d48aa71ff6a5c18fc497e1e4fa4b78c7ca820cc320ea12c0a4cac2",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/result.md": "1b2bce850db23320e49767f01d63cd3054979c35326f050a201a966809ea31be",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/supports.md": "7eace3f23e476c03b9ce3c3d187699ef4ec21ea5bb8305956c3231021b350a99",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-synth-spectra.json": "afaf66095406b93910d3198f7bcae2d0d0f00286d253f1914b9309e94985d055"
+      }
+    }
+  }
+}
