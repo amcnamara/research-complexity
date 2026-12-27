@@ -1,0 +1,61 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-squares",
+  "question": "Assess the following statements separately. Use a labelled simple undirected graph with maximum degree at most $3$, with labels invisible. Use ordinary first-order syntax with two reusable variable names, equality, adjacency and the singleton naming the first vertex. Exactly half of all first choices must satisfy the sentence on this one graph. Given any finite nondeterministic machine $M$ on finitely many initially blank one-sided tapes with heads at zero, can one effectively fix a sentence and integer $c_M>0$ so the positive sizes admitting a balanced graph are exactly $2c_M(t+1)^2$ for legal accepting times $t$? One simultaneous read, choice, write, state update and move by at most one per head costs one step. Left exits are illegal. An accepting stop including at time zero costs no step, and continuation at optional stops takes an actual instruction. Require unary map cost $O_M((t+1)^2)$ including writing. Separately, does a single deterministic algorithm deciding existence of a balanced graph on exactly a prescribed positive unary size for any such sentence, rejecting zero, exist iff $\\mathrm E=\\mathrm{NE}$ for binary languages in deterministic and nondeterministic time $2^{O(h)}$ at input length $h$? Check both directions, polynomial time per fixed description including setup and writing, descriptions fixed before size, no effective exponent supplied.",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze your own independent adverse test before any evidence access.",
+  "verifies": "logic-clock-squares",
+  "summary": "Exact half on a subcubic graph realizes precisely $2c_M(t+1)^2$ for accepting times. Uniform prescribed-size inspection exists iff $\\mathrm E=\\mathrm{NE}$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "finite spectra",
+    "finite-model-theory",
+    "order-invariance"
+  ],
+  "significance": "The voting cells alone force coverage and one corner. Requiring a corner in every orbit then excludes extra components. The exact-size equivalence survives arbitrary per-sentence polynomial degrees.",
+  "prior": "Dawar and Kopczyński, Theorem 2.4, allow colours and full first-order syntax. Bednarczyk and coauthors, Theorem 6, allow repeated half tests. Chen, Müller and Yokoyama, Theorem 3.7, address fixed-parameter exact halting. Earlier degree-three half constructions allowed sums. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-squares/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-squares/Coverage.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-squares/Cuts.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-squares/Timer.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-squares/adverse.py"
+  ],
+  "published": "2026-12-27T14:37:02Z",
+  "obligation": "clock",
+  "premises": "One labelled simple undirected graph of maximum degree at most three, labels invisible. Ordinary first-order equality and adjacency with two names and a varying first-point singleton. Exactly half of all first choices succeed on that graph. Fix the sentence and $c_M>0$ before the size. Count joint transitions on blank one-sided tapes, including a possible stop at time zero. Unary writing costs $O_M((t+1)^2)$. One deterministic inspector rejects zero and pays all setup, with polynomial time per fixed sentence and no supplied exponent.",
+  "gap": "Both assigned statements confirmed by hand. Lean checks coverage from the graph boundary assumptions, corner predecessors from finite local fields and exact timer arithmetic. The syntax, graph decoder, machine implementation and complexity reductions remain hand arguments. Prior exposure to adjacent results is recorded. No verdict on other variants or on the class equality itself.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T14:19:42Z",
+      "test": "Competing explanation: balancing controls an additive total over components, admitting disjoint copies or junk rather than one exact time. Start with a machine stopping only initially: double a least model, then remove or identify any unique background witness and try to restore half by an imperfect or twisted component. Track the signed contribution of every vertex, especially nondecoding sites, lost ports, repeated origins and zero origins. Test a nonsquare sum of unequal legal costs, periodic covers and a splice of incompatible nondeterministic head choices. Check that every forced test uses only two names and a single shared graph. Check both reductions independently: defeat rounding or optional idle steps with an illegal left exit and sparse stop times, and challenge the unary encoding with leading zeroes, empty input, exact clock overhead and nonuniform setup or hidden exponents.",
+      "exposure": "Reused CHECK session. Earlier checks included paths, clocks, orders, one pair, graph thresholds and balance, minority, powers, bounded degree, degree-three half and square-root slack. I know singleton locality and clipped isolates, the duplicate-component obstruction with one isolate, coded arms, three hubs and eight arms, finite commuting actions with cuts and diagonal, row-sum exclusion, accepting squares giving additive sums, and the slack construction with redundant planes. Earlier summaries or search snippets mentioned testing a unique computation corner for sparse exact spectra, a possible unit allowance for defects or extra components and a squares ticket. This is related exposure. I have not deliberately read the assigned parent proof for this test."
+    },
+    "pin": {
+      "at": "2026-12-27T14:20:34Z",
+      "revision": "96da699cad6b69a26b11155aaf0a87ba2b5b401c",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/Balance.lean": "90b47eb21a6a8929d0c1f2d97d2247353b92660c392c610b787fb8030a136587",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/Failures.lean": "54795a771edd692179b7724de73a975bfd751e8b71845403537d3d534c74f14e",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/Grid.lean": "7f7135d3000b7c9804473a4e5b132f5fb35032a766bc5ad7331b2e0853a5a027",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/Multiples.lean": "6ed762a8a10c4b709febff5394027eebd6133bbda099c28e9eb54d9c130aa647",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/boundary.md": "f03616786409eb1139136be4c0a5f3533772dcdcac23c82df3c48679688bf41e",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/boundary.py": "5dfa66019b18a60d8b88caf36d912cb841bfc02d9f4795ca92fdb03df0921a48",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/checks.md": "aa13e2c8fd7ca7aa41612c4bb28e747988626fd0ff1bcbc649121b1d7b3b8a2d",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/corner.md": "70b4ccf46ce7cd020ba0cd9e60fded573ae770b3ceb5f00e7758b67c0e0fe73c",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/failures.md": "b03333bb3256395cfb6c5f2be1fa73aa4588a2eeeaf4bec82d61182f31fde788",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/inspection.md": "177e7aa697c8232f8ff8819d4a287d49022c4bf07e5ae3da94034704b4fcdb13",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/partial.py": "3be33415fec827f069dd2f1f485889d5e384cfda882de038762c8413520d0919",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/pointed.py": "6b46a8c73b647fab7add5e50482c51a9070661d7c2565e3a117b1e2a8e171565",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/replay.py": "41a1921e6d76802a5478d8f53781a438df3962a733fdaba9a7423a1792ed392a",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/result.md": "73732a6a7692fc43d966e61c4f2e54452f06062e414c90d8d0c611508d3d9a00",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/sources.md": "84bf1544af97804db7322d9e26120250265a1c0dafad54da36964f99aaea87ae",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/squares.md": "1ab0dc2a9ff1722330e731b6e28883397f481b61dee3197ebf35953b3e44c7d0",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-clock-squares.json": "c15eba0ad6660f8a6cf121883db08eb806ac2ebe324d35e2a98b41a7bb2ab69a"
+      }
+    }
+  }
+}
