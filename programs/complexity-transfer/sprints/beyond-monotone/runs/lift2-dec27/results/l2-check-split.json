@@ -1,0 +1,52 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-check-split",
+  "question": "Fix integer $\\Delta\\ge3$, $q=2^{32784}$, $L=\\Delta+1$, $A=(4L+2)q^3$, $J=1000\\Delta$. For each sufficiently large $v$, take a simple skeleton on $n=\\lfloor v/(10A)\\rfloor$ vertices of degree at most $\\Delta$. Replace vertices by cycles of $L$ sockets, one reserved per cycle. Assign incident edges to distinct other sockets as links. Make one vertex per tuple of $[q]$ entries on incident edges at each socket. For each cycle edge or link and each value join precisely the tuples at either endpoint with that value by a tree with these leaves and fresh trivalent interiors. At each reserved socket similarly join its tuples and one new anchor. Add at most four disjoint filler edges and isolates to this graph so its order plus its total degree deficit from four equals $v$. For deficit $r$ form a disjoint cubic core from a simple skeleton of degree at most $\\Delta$ on $\\lfloor r/(J+1)\\rfloor$ vertices replaced by cycles of lengths between $J$ and $J+3$ totalling $r$, linking skeleton edges at distinct cycle positions and pairing remaining positions by chords within cycles. Match each deficit unit to a distinct core vertex by an edge. Fix all choices before budgets and charge only the first core vertex one. At $P=16v$, accept every superset of tuple indicators of any global binary edge assignment. Reject every subset of the word marking all tuples where incident two-entry bit tables common per edge sum at the selected addresses modulo two to the local charge. Other answers free. Require exact deterministic circuits counting binary AND and OR and unary NOT including input complements and shared producers once each, with free constants, inputs, wires, depth and fan-out. On a link between cycles require each value tree to consist of a full rooted binary tree on each end's tuple leaves, joining their two roots by an edge. Each original skeleton vertex owns its cycle's tuples, anchor, local trees and its halves of the incident link trees. Order deficit units consecutively by owner, then by isolated filler, then by filler edge and endpoint. Match them in order to consecutive core cycles in cycle order. Write $H=\\lceil\\log_2 P\\rceil$. Determine separately whether budgets $H-14$ and $H-16$ suffice at the exact total size cap $P^8$ for all sufficiently large $v$, uniformly over these choices at fixed $\\Delta$. For a connected graph let $F$ reject precisely the downward Bob closure. Let $C_k$ and $S_k(F)$ be minimum separator and total function size respectively at most $k$ NOTs. Does $C_k\\le S_k(F)\\le C_k+1185v$ for every $k$ on every connected simple four-regular graph with odd charge? Identify any external premises.",
+  "family": "CHECK",
+  "test": "Freeze your independent test and prior exposure from the quantified statement before disclosure. Give separate verdicts for each claim.",
+  "verifies": "l2-attribution",
+  "summary": "Confirmed $H-14$ and $H-16$ NOTs at size $P^8$ for the ordered split host. The additive total-output cost on connected hosts is at most $434v$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift2-dec27/l2-check-cap",
+    "uses=lift2-dec27/l2-same-host"
+  ],
+  "subjects": [
+    "negation budgets",
+    "binary affine hulls"
+  ],
+  "significance": "The same split host permits both fixed-cap upper bounds. Every separator on a connected odd-charge graph computes the exact total bit after a local positive transformation, with no extra NOTs.",
+  "prior": "Kardeş v1 Lemma 5.1 and Theorem 5.2 allow fixed savings with degree depending on the saving. The earlier grouped rank test and local affine completion are reused. The additional checks count blocks of consecutive core cycles and share linear-form tests across local hull outputs. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-split/review.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-split/independent.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-split/Split.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-split/Batches.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-split/verify.py"
+  ],
+  "published": "2026-12-27T18:36:12Z",
+  "obligation": "compare",
+  "premises": "Exact deterministic binary AND and OR, unary NOT including input complements and all shared producers once, free fan-out and wires. For every sufficiently large order at fixed $\\Delta\\ge3$, use the prescribed split halves, consecutive owner requests, cycle order and singleton charge fixed before budgets. Width four gives $O(P^6)$ size for both savings on the full closures. The fourteen-saving and total-output claims are in the pinned parent. The sixteen-saving uses the separate hour-three equation $(1)$ at 76ade5f30716fcf83726aa5f753b6155c06051d0. All six parent files match that revision. For any connected simple four-regular host of odd charge and every $k\\ge0$, $C_k\\le S_k(F)\\le C_k+434v\\le C_k+1185v$. No external assumptions.",
+  "gap": "These are fixed savings. Existence of a growing saving at one degree on one family remains open. An additive transfer need not preserve a saturated exact cap. No verdict on separate lower bounds, other host families, subsequences or priority. Graph and circuit instantiation are hand proofs. Lean checks duality, the local implications and the numerical bounds under explicit counting hypotheses.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T18:06:52Z",
+      "test": "First try to break the total-function transfer at a missing row, an even local selection in a span certificate, or a gap word whose rows need five terms to fill their affine hulls. Use parity of the coefficients along edges and exact synthesis on all 65536 local masks to price the added positive gates, including k zero. Independently charge split-tree roots, the worst possible scatter of unit intervals across long cycles, all short fillers and the maximum core skeleton density. Stress the two tighter budgets separately at powers of two. The rival is an extra factor in interval width or selection costs that consumes the entire eighth-degree cap, or a hidden dependence on a favorable matching or on the sign of an off-promise answer.",
+      "exposure": "Same CHECK session reviewed historical search, GLOBAL, row edits, uniform hosts, weighted parallel, total Alice edits, one-bit products, sparse bases and the fixed-cap comparison. In particular I know the earlier grouped affine-rank proof, its guest and core counts, ordered matching and fixed-window recursion, and the span interpretation of the full Bob closure. I may have seen related report summaries, filenames or commit subjects. I have not deliberately consulted the proof of these new savings or the additive constant for this test."
+    },
+    "pin": {
+      "at": "2026-12-27T18:14:41Z",
+      "revision": "e0b873fdfa455122e08e43bb92f1775770b38df8",
+      "files": {
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-attribution/Caps.lean": "316308181fe4266dfc6dd95599ab321538cc1b54096a6af7ded9fd0c9cce6dc2",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-attribution/comparison.md": "2c963355442097e9b17d4fe3dc5b56ebfa20b8a17799e50d5c2fa5e15d4e6b85",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-attribution/replay.py": "e7ece8532a5b910bfb02645ab318209e67ebb2025c529e2100118dfc532bba75",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-attribution/result.md": "60c501923d3efb3377cb73fca5af5903a46c11a3e3a77f227e59d542163eafa1",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-attribution/sources.md": "f21b360337e7f2defc76b434b88a43b62cc2d0b8da19909df25467bfa7d43366",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/results/l2-attribution.json": "ac9734708235b6a978c0bfd590c49cb812d1f161e8ed77b515edede3e6733bdc"
+      }
+    }
+  }
+}
