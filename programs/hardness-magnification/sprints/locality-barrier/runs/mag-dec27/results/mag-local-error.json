@@ -1,0 +1,45 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-local-error",
+  "question": "Take $m=2^w$ ordered words of $2w$ bits and $n=w+o(w)$. One randomized nonuniform reduction outputs a length $2^n$ table using a separate affine parity tree of depth $d$ per output bit at each input-independent seed. Test the exact paid De Morgan size cutoff $n^2$ once. Every distinct list must give NO at every seed. Each colliding list must give YES with probability at least $1-m^{-3}$. Is $d\\ge m^{1-o(1)}$ still forced, or can some fixed exponent below one work? Separate the case of an arbitrary decoder accepting at most $2^{w^4}$ images per seed. Quantify any error threshold that preserves a lower bound and charge preprocessing separately. This reverses FIBER's sparse side. Local obligation. Structural work only, no solver development or cryptanalysis. Protect through 11:24:44 UTC unless settled, subject to the hour-four screen.",
+  "family": "LOCAL",
+  "test": "Your exact reverse argument still works at the submask identity if the map never misses a collision and only needs to reject that one distinct list sometimes. Test the other error direction. As a control, intersect the submask cube with a binary linear isolation test of the accepted images. A nonzero degree-$D$ polynomial is nonzero on fraction at least $2^{-D}$ of the cube. Compare this weak bound to planting many collisions at once and to FIBER on the opposite polarity. The issue is which cost survives losing exact coverage of that cube.",
+  "verifies": null,
+  "summary": "With collisions mapped to YES, near-linear length and miss probability $m^{-3}$ require parity depth at least $m^{1/6-o(1)}$. Exponent one survives when the log inverse error dominates the accepted image budget in bits plus $w$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-local-reverse",
+    "uses=mag-dec27/mag-fiber",
+    "uses=mag-dec27/mag-local-length"
+  ],
+  "subjects": [
+    "adaptive parity decision trees",
+    "one-sided error",
+    "element distinctness",
+    "sparse images"
+  ],
+  "significance": "The reverse gate lower bound survives inverse-cubic error on almost all seeds. A multiple-plant comparison preserves the depth exponent at smaller error and exposes a limitation of short output tests.",
+  "prior": "Supervisor suggested submask isolation and multiple plants. FIBER supplied the earlier partition and mag-fiber-width spectral comparison at 9d02e7ee7. This proof sums over accepted fibers and complements. Uses Sherstov and Thaler Theorem 3.3. Compare Byramji and Impagliazzo Proposition 15, Wigderson and Yehudayoff Theorem 1.7, and Spalek section 3. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-error/result.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-error/spectral.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-error/planting.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-error/scores.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-error/obstruction.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-error/bounds.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-error/sharing.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-error/activity.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-error/gates.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-error/checks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-error/Plants.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-error/Scores.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-error/Recovery.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-error/checks.py"
+  ],
+  "published": "2026-12-27T08:10:36Z",
+  "obligation": "local",
+  "premises": "All lists of $m=2^w$ ordered $2w$-bit words. An independent shared seed fixes one map and separate depth-$d$ adaptive affine parity trees. Every seed rejects all distinct lists. Each collision is accepted except with probability $\\varepsilon$. One exact paid $n^2$ MCSP decision with $n=w+o(w)$ gives $k=O(w^2\\log w)$ bits for the accepted image index. An arbitrary decoder at the same length may use $k=w^4$. At $\\varepsilon=m^{-3}$ both require $(d+w)\\sqrt{2^n(k+w)}=\\Omega(m^{2/3}w^{1/3})$. Shared encoder cost is at least $2wm-k-1$ gates outside a seed set of mass at most $1/(2\\sqrt m)$. Multiple planted collisions force exponent one if $\\log_2(1/\\varepsilon)/(k+w)$ diverges.",
+  "gap": "At $\\varepsilon=m^{-3}$ the full depth exponent lies between $1/6$ and $1$. Matching short output marginals alone is insufficient. The signed laws lack a local realization. Bounded supports, short identification and a single distinct-side reference with few changes admit stronger bounds. Nine Lean lemmas check parts of the hand arguments. No independent review or MCSP decision lower bound."
+}
