@@ -1,0 +1,37 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-online-stack",
+  "question": "For online, retain the dyadic parity, one blank work tape, binary length header, one delayed verdict, sound guesses, all paths halting and sparse or co-sparse reply bound of tape-online-ring at 7fde29964, with $\\alpha=\\nu=1/2$. Replace the ring by an initially empty stack. At each paid step with ordinary local work and input action, either do nothing extra, push a fresh empty word, append one bit only to the top word or submit and pop only the top word for the same stateless reply. No peek, depth, empty or length signal. All paths must avoid underflow and respect depth $\\lceil\\sqrt n\\rceil$. Does any allowed fixed reply family admit a fixed machine with worst-case time $O(n^{3/2-\\epsilon})$ for some fixed $\\epsilon>0$? If unresolved, test a single large lag between two equal halves and isolate the first point where nesting changes the attainable exponent or the proof. Structural work only. No cryptanalysis or solver development. Bounded probe through decisive evidence or the scheduled review.",
+  "family": "ONLINE",
+  "test": "Test a common time cut with many incomplete words against the opposite return order, permitting free reuse of the tape contents but charging every move. Compare the earlier synthetic upper family and Aehlig, Cook and Nguyen Section 2.2 with the same choice permissions. Keep one head and one final answer.",
+  "verifies": null,
+  "summary": "With sparse or co-sparse replies, a stack of height $\\lceil\\sqrt n\\rceil$ attains the sharp delayed parity time exponent $5/4$",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-online-ring",
+    "uses=tape-dec27/tape-online-mask",
+    "uses=tape-dec27/tape-online-sparse",
+    "uses=tape-dec27/tape-online-price"
+  ],
+  "subjects": [
+    "one work tape",
+    "oracle stack",
+    "sparse oracle"
+  ],
+  "significance": "Nesting preserves the unrestricted ring exponent. At height $H$ up to $\\lceil\\sqrt n\\rceil$ the sharp scale is $n\\sqrt{n/H}$ up to logs. Near that time many nonempty frames must survive across actual work moves.",
+  "prior": "Wilson introduced oracle stacks. Aehlig, Cook and Nguyen Section 2.2 restrict height and work space. The assignment suggested testing return order. Here translated blocks are visited in reverse order with short paid resets on a single tape. Priority remains open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-stack/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-stack/reverse.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-stack/Batch.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-stack/sweeps.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-stack/frontier.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-stack/frontier.py"
+  ],
+  "published": "2026-12-27T11:56:33Z",
+  "obligation": "online",
+  "premises": "Binary length header, independent fair pairs, one blank work tape, one delayed parity verdict, all branches halt within depth and all accepting paths are sound. Push, append and submit with pop each take a step. At each length $m$ one reply has at most $2^{C\\sqrt m\\log_2(m+2)}$ words. Whole donor visits preserve stack minima and all shared submissions on one path. The lower tail permits interior choices and the matching worst-case example is deterministic.",
+  "gap": "Independent verification of the variable stop, buried levels, replacement at the same height and the one-head sweeps is open. The upper family is synthetic. The tape copy takes linear space. No fast upper bound for a genuine circuit predicate follows."
+}
