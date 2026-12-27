@@ -14,10 +14,10 @@ for path in "$math"/.lake/packages/*/.lake/build/lib/lean; do
 done
 "$lean" --version
 if (( $# == 0 )); then
-  set -- Kernel replay
+  set -- Kernel Scores replay overlap costs
 fi
 for file in "$@"; do
-  if [[ "$file" == replay ]]; then
+  if [[ "$file" == replay || "$file" == overlap || "$file" == costs ]]; then
     python3 -B "$ticket/$file.py"
   else
     src="$ticket"
