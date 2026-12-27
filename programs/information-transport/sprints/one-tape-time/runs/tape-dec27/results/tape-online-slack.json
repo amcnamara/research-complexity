@@ -1,0 +1,43 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-online-slack",
+  "question": "Consider the exact pair model of tape-online-claims at 68205afc. Instead of requiring that precisely the $2^n$ honest words are accepted, allow any fixed accepted set containing them with size at most $2^{n+\\Delta}$. Count real movement on uniformly sampled honest words with one final verdict. The import obstacle is that an entire ambient YES catalogue can contain invalid mixtures. Determine when a lower bound survives this enlargement, and whether requiring closure across many cut records on one path tolerates more slack than a single balanced cut. Separate the strongest guarantee from a ceiling for the method. State the first missing hypothesis for an application to raw tables. Use online. Pure structural counting and lower bounds only. No algorithms for recognition, no continuation of interrupted implementation work. Protect three hours from claim or until decisive evidence, within the original clock. Structural analysis only. No cryptanalysis or solver development.",
+  "family": "ONLINE",
+  "test": "For one balanced set of pair positions, bound the largest fiber of mixing two honest words using its cross rank. Test the product of the two full projections as an adverse enlargement. Then allow incompatible partitions across cuts, reusing the same enlargement. Price the strip and the final snapshot separately, retain all stalls and the guessed-path control.",
+  "verifies": null,
+  "summary": "Even with $2^{\\delta n}$ times as many accepted words, almost every honest pair stream costs $\\Omega(n^{2-\\delta}/\\log^3 n)$ moves for fixed $0\\le\\delta<1$",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-online-claims",
+    "uses=tape-dec27/tape-reuse",
+    "uses=tape-dec27/tape-window-joint"
+  ],
+  "subjects": [
+    "online",
+    "one work tape",
+    "simultaneous splicing",
+    "cut rank"
+  ],
+  "significance": "Separate tests for entire chains of cuts can fit inside one enlargement with $\\Delta=O(n/\\sqrt{\\log n})$. Simultaneous substitutions on one path give a superlinear guarantee even for $\\Delta=\\delta n$ with fixed $\\delta<1$ and no output deadlines.",
+  "prior": "Clifford, Jalsenius and Sach (2019) §4.2, Cam et al. v2 Theorem 3, Kashyap §II, Gavinsky et al. Corollary 2.8, Thistlethwaite §3 and Khanukov v1.0.1. The movement claim uses projection ranks of supplied pairs and local conditioning. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-slack/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-slack/boundary.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-slack/mixtures.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-slack/projections.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-slack/projections.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-slack/Pivots.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-slack/Minority.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-slack/joint.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-slack/adaptive.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-slack/Binary.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-slack/ceiling.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-slack/packing.py"
+  ],
+  "published": "2026-12-27T08:38:54Z",
+  "obligation": "online",
+  "premises": "Uniform honest data with supplied dyadic XOR claims, one fixed set $E$ containing every honest word with $|E|\\le 2^{(1+\\delta)n}$ for fixed $0\\le\\delta<1$. All accepting paths stay within $E$. Count work moves through one verdict on a separate pausable one-way input and a blank two-way work tape. One reference path permits independent matching donors with individually charged visits and snapshots.",
+  "gap": "Independent review of simultaneous pasting and the input-dependent entropy comparison is open. The price and arbitrary-partition ceilings concern this method. Raw tables lack a charged embedding with enough distinct YES inputs and controlled YES preimage. Sound guesses are still covered. No MCSP or class result."
+}
