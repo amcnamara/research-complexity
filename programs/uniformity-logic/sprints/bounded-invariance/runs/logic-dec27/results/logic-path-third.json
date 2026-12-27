@@ -1,0 +1,38 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-path-third",
+  "question": "Under path keep the public rank partition, two uniform marginals with conditional independence, exact zero for ordinary and correlated disagreement, positive-size transfer through every unary bound, and polynomial bit costs of logic-path-shared at a960b41edc1e033ff9b7106d605be5c38185d9e9. For digraph size $u\\ge2$, keep $k+3$ path vertices for the least $k$ with $k!\\ge 2^{u^2}$. Permit at most three adaptive bit calls per rank on every table, including repetitions. For vanishing worst-case relative error on all noninvariant tables, is $(1-o(1))2^{u^2}/u!$ still a necessary lower bound on the number of nonempty parts? Test a strict leading saving or prove it impossible. Keep entropy separate from part count and distinguish these rank requirements from any inspector lower bound. Protect through 15:43 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "PATH",
+  "test": "A first probe in a different orbit can choose which two addresses to compare. Test random constant backgrounds on the free orbits and couple isolated and simultaneous near-balanced changes. Check where a shared selector makes the second moments diverge even if the averaged responses add. Require the ordinary zero test on every invariant table.",
+  "verifies": null,
+  "summary": "Three adaptive calls still require $(1-o(1))2^{u^2}/u!$ shared parts and $(1-o(1))\\log_2(2^{u^2}/u!)$ shared bits of entropy. Two calls attain both scales.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-path-shared",
+    "uses=logic-dec27/logic-path-adaptive"
+  ],
+  "subjects": [
+    "bounded order invariance",
+    "shared randomness",
+    "adaptive query complexity"
+  ],
+  "significance": "An extra selector defeats direct addition of disagreements. Derivatives at zero still add and force the same leading count for every fixed query cap. At three calls the total mass exceeding the orbit scale vanishes even for arbitrarily uneven partitions.",
+  "prior": "Kaniewski, Lee and de Wolf, ICALP 2015, Theorem 9 gives the decision tree polynomial. Bavarian et al., Theory of Computing 2020, Definition 1.1 prescribes output marginals. Kumar, Li and El Gamal, ISIT 2014, equation (1) prescribes the joint law. Here one partition must preserve a disagreement statistic to relative accuracy for every unknown table. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-third/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-third/selectors.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-third/selector.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-third/slopes.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-third/Curve.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-third/Cuts.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-third/weights.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-third/Replies.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-third/tests.py"
+  ],
+  "published": "2026-12-27T12:56:14Z",
+  "obligation": "path",
+  "premises": "Boolean tables on labelled digraphs with loops at $u\\ge2$. Use a public polynomial-time partition of the $(k+3)!$ path ranks for least $k$ with $k!\\ge2^{u^2}$. Two uniform ranks independent given their part run the same deterministic compiler separately. At most three charged adaptive probes per rank and table, including repeats. Exact ordinary and correlated zero, vanishing worst-table relative error for correlated disagreement. The inherited two-call construction preserves witnesses and every unary bound, with polynomial bit overhead and two uniform input ranks for exact sampling.",
+  "gap": "Independent review remains due for the common frozen set, the summed error over isolated orbits and the separate three-call entropy estimate. At four calls the complementary cancellation fails on a leaf requiring two ones and two zeros. The entropy question with many tiny parts stays open there. No general inspection time bound follows."
+}
