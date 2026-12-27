@@ -1,0 +1,34 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-one-miss",
+  "question": "Use --obligation reuse. With $h$ private supplier bits, all singletons, exactly $h$ distinct nonsingletons of size and row degree $D\\to\\infty$, no repeated pair, and optimal independently redesigned exact deterministic pair-and-singleton cost $h/2+o(h)$, take the task of sb-batch-loss at 81b1c4a8b50342c12f5ab42e696bda5bfd9c8d1f. Allow one wrong row on each nonsingleton and none on a singleton. On each fixed word in $[h]^h$, binary table and request, the event that all late answers meet this allowance on the same independent public tape must have probability at least $2/3$. Observer sees report from supplier, table and request. Reader sees request, addressed word entries, tape and fixed-length observer report only. Charge all control, allow free work and full redesign. Is there an absolute $\\epsilon>0$ giving report length at most $(1-\\epsilon)h$ eventually on every such family, or can some sequence force $h-o(h)$? Protect to 19:54 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Compare your fixed positive loss construction with zero loss on explicit small batches. Test off-block exceptions and repeated rows together. Price the entire family and arbitrary supplier partitions.",
+  "verifies": null,
+  "summary": "With $h$ private bits, one wrong row at success $2/3$ still costs $h-o(h)$ report bits on regular linear families with exact pair cost $h/2+o(h)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-batch-error",
+    "uses=sb-dec27/sb-linear-batches",
+    "uses=sb-dec27/sb-batch-loss"
+  ],
+  "subjects": [
+    "communication complexity",
+    "random access codes"
+  ],
+  "significance": "A constant number of wrong rows preserves the full asymptotic cost of simultaneous access on the same family where a fixed positive error fraction permits compression. Any fixed saving forces average success to vanish even on permutation words.",
+  "prior": "Wullschleger, arXiv 1012.2291v2, Corollary 2 gives exponential decay on uniform independent subsets, which also covers one mistake by guessing a correction. Here the encoder knows a private message about the queried positions and the slot. The shared group of avoided indices extends sb-batch-error. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-miss/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-miss/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-miss/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-miss/OneMiss.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-miss/replay.sh"
+  ],
+  "published": "2026-12-27T16:10:03Z",
+  "obligation": "reuse",
+  "premises": "For any cap $s(h)\\to\\infty$, use the regular linear lift on all large $h$ with all singletons and $h$ distinct slots of size and row degree $D\\le s(h)$ tending to infinity. A word in $[h]^h$ gives $h$ private supplier bits before demand. The observer sees these, the binary table and request. The reader has the request, addressed entries and one fixed-length report including control. On every fixed input one independent public tape must give at most one wrong row on the requested slot or none on a singleton with probability at least $2/3$. Free work and full redesign, including independent optimization of exact deterministic pairs and singletons.",
+  "gap": "The finite fixed-tape converse is formal given the miss and ball counts. Its instantiation, construction, averaging and limits are hand proofs. The allowance extends to $1\\le b=o(m)$ for lift parameter $m$. The transition to a fixed positive error fraction and independent verification remain open."
+}
