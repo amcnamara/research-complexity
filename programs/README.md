@@ -1,6 +1,6 @@
 # How the research programs connect
 
-Five programs study what happens when a short description has to do more work. A probability model must give consistent answers, a circuit must share intermediate values, and a proof must justify an answer on every input. The common question is **what happens to cost when one object has to work everywhere?**
+Eight programs study what happens when a short description has to do more work. A probability model must give consistent answers, a circuit must share intermediate values, and a proof must justify an answer on every input. The common question is **what happens to cost when one object has to work everywhere?**
 
 [Research graph](https://amcnamara.github.io/research-complexity/#tree) · [Proof paths](https://amcnamara.github.io/research-complexity/#proof-paths) · [Shared archive](https://amcnamara.github.io/research-complexity/#archive) · [Running independent teams](../research/README.md)
 
@@ -29,7 +29,38 @@ flowchart TB
 
 The arrows between programs are **proposed tests**. The last two implications use [Kardeş, Corollary 6.4](https://arxiv.org/pdf/2612.00464v1), where $F=\lceil\log_2(n+1)\rceil$ for $n$ input bits, and the inclusion of P in P/poly. No program has established the premise. A restricted lower bound can be valuable even when the transfer fails.
 
-## Two independent 12-hour sprints
+## Three new routes to circuit lower bounds
+
+The [December 27 literature search](2026-12-27-search.md) informs three independent sprints. Each team measures elapsed time from its own launch and reserves the last two hours for finishing work and review.
+
+| Program and brief | New tickets through | Review at | First decision |
+|---|---:|---:|---|
+| 6 · [Hardness Magnification and Meta-Complexity](hardness-magnification/sprints/locality-barrier/SPRINT.md) | Hour 10 | Hour 12 | Can a method see a cost that disappears when a gate may compute any small function? |
+| 7 · [Communication Complexity and Proof-to-Circuit Lifting](complexity-transfer/sprints/shared-computation/SPRINT.md) | Hour 6 | Hour 8 | Does the width argument survive merging different histories at the same node? |
+| 8 · [Algebraic and Tensor Complexity](algebraic-complexity/sprints/boolean-transfer/SPRINT.md) | Hour 6 | Hour 8 | Which part of the formal obstruction can a Boolean implementation evade? |
+
+```mermaid
+flowchart TB
+    accTitle: Proposed tests linking the three new programs
+    accDescr: Proof width can be tested by lifting, while tensor and rank bounds have to survive Boolean evaluation. Both routes could supply the circuit bound needed by magnification if the target and cost agree.
+    P["Guaranteed existence"] -->|Refutations and counterexamples| L["7 · Proof-to-circuit lifting"]
+    C["Nonmonotone computation"] -->|Shared gates and reversed answers| L
+    R["Representation complexity"] -->|Examples with different ranks| A["8 · Algebraic and tensor complexity"]
+    L -->|Every valid output and arbitrary reuse| T{"Ordinary Boolean lower bound<br/>on the exact target?"}
+    A -->|Every positive shift or a valid Boolean reduction| T
+    T -->|Check lengths and exponents| H["6 · Hardness magnification"]
+    H -->|Only if the full decision premise is proved| B["NP outside P/poly"]
+```
+
+The first common test uses the Minimum Circuit Size Problem. On a truth table of length $N=2^n$, the question is whether some circuit of size at most $n^k$ computes it, for one fixed $k$. A transfer has three costs to check.
+
+* **Magnification · TARGET** owns the decision predicate and maps to yes and no instances. Count the entire table length after any padding.
+* **Algebraic complexity · SHIFT** owns the rank estimate uniform over positive shifts. A lower bound at just one shift leaves the minimum open. Start with a general shift argument or an independently chosen control while the exact instance maps are unknown.
+* **Lifting · GAME** owns the translation of a different search problem to this decision game. The reduction must decode every permitted differing coordinate in either direction and retain a useful bound after sharing.
+
+The last two are alternative approaches. Neither has established the [decision premise](hardness-magnification/STATE.md). For a transfer between teams, compare the same published instances and record the first hypothesis lost before claiming an improvement.
+
+## The December 26 negation comparison
 
 [Hardness preservation](negation-lower-bounds/sprints/hardness-preservation/SPRINT.md) and [conditional simulation](monotone-simulation/sprints/conditional-simulation/SPRINT.md) compare the same monotone NP-complete families. The [opening scoreboard](negation-bounds.md) defines the two budgets, their assumptions and the input lengths on which the implications can meet. Each supervisor records its own evidence and compares published revisions. Neither run needs the other to start first.
 

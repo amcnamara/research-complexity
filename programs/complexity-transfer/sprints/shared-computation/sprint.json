@@ -1,0 +1,90 @@
+{
+  "title": "When does a proof lower bound survive shared computation?",
+  "admission_hours": 6,
+  "review_hours": 8,
+  "roles": [
+    "TRACE",
+    "WIDTH",
+    "GADGET",
+    "MERGE",
+    "GAME",
+    "SIGNED",
+    "CHECK",
+    "SYNTH"
+  ],
+  "obligations": {
+    "TRACE": "trace",
+    "WIDTH": "width",
+    "GADGET": "gadget",
+    "MERGE": "reuse",
+    "GAME": "circuit",
+    "SIGNED": "signed",
+    "CHECK": "trace",
+    "SYNTH": "compare"
+  },
+  "review_sources": {
+    "TRACE": [
+      "programs/complexity-transfer/BASELINE.md"
+    ]
+  },
+  "starting_points": {
+    "TRACE": {
+      "Projection bound": "programs/complexity-transfer/BASELINE.md",
+      "Joint restrictions": "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/reports/2026-12-27-015217-closeout.md"
+    },
+    "WIDTH": {
+      "Earlier proof costs": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/reports/2026-12-26-122058-closeout.md",
+      "Low-width control": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-twelve/review.md"
+    },
+    "GADGET": {
+      "Primary statements": "programs/complexity-transfer/LITERATURE.md",
+      "Comparison model": "programs/complexity-transfer/STATE.md"
+    },
+    "MERGE": {
+      "Shared protocol example": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-synth-intersection/prefix.md",
+      "Evidence model": "programs/complexity-transfer/STRATEGY.md"
+    },
+    "GAME": {
+      "Circuit interpretation": "programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-sign-tribes/proof.md",
+      "Historical transfer": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift/transfer.md"
+    },
+    "SIGNED": {
+      "Previous transfer": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift/transfer.md",
+      "Signed-proof evidence": "programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/reports/2026-12-26-122058-closeout.md",
+      "Extraction with supplied proofs": "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/reports/2026-12-27-021346-cutoff.md"
+    },
+    "CHECK": {
+      "Review standard": "metrics/2026-12-20-external-benchmarks.md"
+    },
+    "SYNTH": {
+      "Source comparison": "programs/complexity-transfer/LITERATURE.md",
+      "Decision rules": "programs/complexity-transfer/FRONTIER.md"
+    }
+  },
+  "groups": {
+    "From a proof to a communication game": [
+      "TRACE",
+      "WIDTH",
+      "GADGET"
+    ],
+    "From communication to shared gates": [
+      "MERGE",
+      "GAME",
+      "SIGNED"
+    ],
+    "Independent checks": [
+      "CHECK",
+      "SYNTH"
+    ]
+  },
+  "directions": {
+    "TRACE": "Dependence among addresses",
+    "WIDTH": "Width versus coefficient mass",
+    "GADGET": "Alphabet size and lifting",
+    "MERGE": "Sharing through a merge",
+    "GAME": "A circuit with the same outputs",
+    "SIGNED": "Limits of signed witnesses",
+    "CHECK": "Independent verification",
+    "SYNTH": "External benchmark comparison"
+  }
+}

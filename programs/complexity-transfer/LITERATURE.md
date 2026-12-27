@@ -1,0 +1,31 @@
+# Lifting and shared computation · evidence and ticket priorities
+
+[Opening questions](sprints/shared-computation/SPRINT.md) · [Search coverage](../2026-12-27-search.md) · [Bibliographic leads](sources.tsv)
+
+## The external question
+
+**GADGET and SYNTH.** [Garg, Göös, Kamath and Sokolov, §§2–3](https://theoryofcomputing.org/articles/v016a013/v016a013.pdf#page=6) lift resolution width into a lower bound on reusable protocols with a large index gadget. Their discussion of smaller gadgets motivates the first comparison. Use the [CSLib lifting declarations](https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Communication/Lifting/DagLifting/Lifting.html) to separate triangle DAGs, rectangle DAGs and protocols with a communication budget at each node. The formal example uses a particular growing alphabet. Check every parameter before instantiating it.
+
+The comparison to beat is [Lifting with Colourful Sunflowers, Theorem 11](https://drops.dagstuhl.de/storage/00lipics/lipics-vol339-ccc2025/LIPIcs.CCC.2025.36/LIPIcs.CCC.2025.36.pdf#page=6). For a relation $S$ on $n$ letters over $\Sigma$ with width $`w=w(S)>0`$, the lower bound on triangle DAG size for its index lift of alphabet size $m$ is
+```math
+\left(\frac{m}{A\,|\Sigma|\,w\log(mn)}\right)^w
+```
+for a sufficiently large absolute constant $A$. This also applies to rectangle DAGs. The base falls below one for fixed $m$ and growing $n$. A theorem about that range would need an additional argument. At $m=1$ Bob sees the entire decoded word, so start the positive test with a specified $m\ge2$. A new *sufficient* smaller gadget on a named family can be valuable even if a general lifting theorem fails.
+
+[Beame and Koroth](https://arxiv.org/abs/2211.17211) test disperser properties used in such arguments. [Iyer](https://arxiv.org/abs/2503.24351) gives a lifting result for arbitrary gadgets in a different communication model. [Lifting Dichotomies](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CCC.2024.9) is another comparison for small gadgets. Check whether the conclusion bounds bits in a protocol or distinct states in an overlapping cover DAG. A loss in an intermediate disperser lemma alone gives no upper bound on the latter.
+
+An intermediate target comes from [Lovett, Meka, Mertz, Pitassi and Zhang](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2022.104), who propose polylogarithmic gadget size. Separate easy and hard regimes before assessing progress. With fixed outer alphabet, width of order $\log n$ and $m=\lceil(\log n)^3\rceil$, Theorem 11 already has a base growing at least as fast as a constant times $\log n$. At linear width and the same $m$, the base tends to zero. Try a linear-width family with bounded initial arity here before demanding a constant gadget. Verify the scope and present status of the conjecture independently.
+
+## How to try to falsify a transfer
+
+**TRACE and WIDTH.** Compare the [opening simulation](BASELINE.md) to the full product before trying correlated addresses. Measure the number of patterns on each resolvent and on the resolvent plus its pivot. Equal one-coordinate projections can coexist with radically different joint patterns. Credit the underlying resolution simulation to the lifting literature. [Alexandrov's resolution width paper](https://arxiv.org/abs/2612.19438) supplies a computational comparison for finite width witnesses. The [local four-occurrence control](../guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-check-twelve/review.md) has a narrow resolution proof even though another proof resource is expensive.
+
+**MERGE and GAME.** Use the [Krajíček translations in CSLib](https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Circuit/DagProtocol.html). With $k$ inner nodes and $t$ local communication bits the count can be as large as $(k2^t+1)2^{t+1}$ in that translation. The terminal predicates for ordinary and monotone circuits differ. Require the decoder to work for every legal differing coordinate. Compare the precise feasibility conditions in [Folwarczny](https://arxiv.org/abs/2201.05662) and the alternative proof language of [Saraiva and Haeusler](https://arxiv.org/abs/2607.20186). Test any purported invariant under a merge where children include pairs arriving from other parents.
+
+**SIGNED.** [Adventures in Monotone Complexity and TFNP](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2019.38) and the [local field comparison](../guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-lift/transfer.md) make sharp distinctions between partition models. Audit [Song's cover-preserving transport](https://zenodo.org/records/23256112) for the conditions on reuse and arbitrary relabelling. An inexpensive list of correct rectangles still needs a routing graph. [Sheshadri's preprint](https://arxiv.org/abs/2607.23471) and its [deposited version](https://zenodo.org/records/25225536) concern a different proof system and count as one line of evidence.
+
+## Nearby results with additional resources
+
+Compare [Atserias and Dalmau's width characterization](https://doi.org/10.1016/j.jcss.2007.06.025) with the hypothesis used by the lifting theorem. [Resolution over parities at CCC 2026](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CCC.2026.13) uses constant-size gadgets such as majority on three bits, with separate size and depth conclusions. It is a good place to test the cost of revisiting states. [Pitassi and Robere](https://www.cs.toronto.edu/~toni/Papers/pr-stoc18.pdf) lift Nullstellensatz to monotone span programs over arbitrary fields. Test that destination separately before trying to replace it by a Boolean circuit.
+
+[KRW composition](https://arxiv.org/abs/2007.02740) and the two [monotone](https://arxiv.org/abs/2411.14268) and [proof-system](https://arxiv.org/abs/2411.14267) tradeoff papers motivate tests involving depth. [Separations above TFNP](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CCC.2026.37) uses Sherali–Adams. Retain any depth, communication or proof-system restriction in a receiving claim. A result for unrestricted shared Boolean circuits needs an explicit further reduction.

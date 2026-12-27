@@ -17,6 +17,9 @@ The same question arises when several parts of a circuit need a shared answer, o
 | [Guaranteed existence](programs/guaranteed-existence/README.md) | How expensive is it to certify a guarantee or find a witness through queries? |
 | [Negation-Limited Circuit Lower Bounds](programs/negation-lower-bounds/README.md) | How many NOT gates can a circuit use before a known size lower bound stops applying? |
 | [Efficient Monotone Simulation](programs/monotone-simulation/README.md) | Assuming small circuits exist, how few NOT gates would suffice for the same problem? |
+| [Hardness Magnification and Meta-Complexity](programs/hardness-magnification/README.md) | When would a modest circuit lower bound for one problem imply a major separation? |
+| [Communication Complexity and Proof-to-Circuit Lifting](programs/complexity-transfer/README.md) | Can a proof lower bound survive the reuse of intermediate results in a circuit? |
+| [Algebraic and Tensor Complexity](programs/algebraic-complexity/README.md) | When does the cost of a polynomial or tensor force a Boolean decision to be expensive? |
 
 The [program map](programs/README.md) shows how the teams can test each other’s results and what a circuit lower bound would have to establish to settle P versus NP. The repository contains mathematical arguments, executable experiments and formal proofs in Lean.
 
