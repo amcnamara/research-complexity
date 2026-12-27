@@ -1,0 +1,54 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-linear",
+  "question": "For each integer $n\\ge48$ let $N=2^n$. A complete $N$-bit truth table is YES exactly when its Boolean function on $n$ inputs is computed by a deterministic De Morgan DAG of size at most $n$. In both the inner and outer circuits count binary AND, binary OR, unary NOT and each constant gate once per physical gate, with inputs, output designation and unrestricted fan-out free. A randomized outer decision is an input-independent distribution on deterministic single-output DAGs, each of size at most $g$, reading all $N$ table bits as the input. Sampling the circuit and describing the distribution are free. For every YES table the rejection probability is at most $1/128$. For every NO table the acceptance probability is at most $2^{-36}$. Must $g\\ge(2+1/1000)N$ hold? Review this finite assertion alone. Structural only, no cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Independently decide the stated bound and range. Freeze prior exposure and an adverse test before receiving the source. Separate verification coverage and any unresolved assumptions.",
+  "verifies": "mag-synth",
+  "summary": "Confirmed $g\\ge(2+1/1000)N$ for $n\\ge48$ at inner size $n$ with YES and NO errors bounded by $1/128$ and $2^{-36}$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Randomized De Morgan circuit size"
+  ],
+  "significance": "The two-flip sphere controls omitted inputs even for seed-dependent bypasses. An independent rerouting argument checks the charge for shared gates.",
+  "prior": "Artsemyeu v2, Theorem 1 and Appendix A, supplies the deterministic two-corner method at cutoff at least $12n+8$. Thistlethwaite v3, Corollary 1.4, uses a higher threshold and perfect NO rejection. Priority remains open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-linear/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-linear/Reroute.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-linear/audit.py"
+  ],
+  "published": "2026-12-27T06:44:59Z",
+  "obligation": "cost",
+  "premises": "For integer $n\\ge48$, $N=2^n$, the inner deterministic cutoff is $n$. Both levels pay once per physical binary AND, binary OR, unary NOT and constant. Inputs, fan-out and output selection are free. The outer law selects a single-output DAG independently of the table with every size at most $g$, with free sampling and description. Pointwise YES rejection is at most $1/128$ and NO acceptance at most $2^{-36}$. The same seed supplies both corner certificates and the probe comparison.",
+  "gap": "Only the assigned finite inequality is confirmed. The request count uses absorbing gate values and fails for unrestricted binary XOR. The local certificate, label and probability arguments are hand proofs. Lean verifies terminal selection under the derived hypotheses and two numerical implications. No all-powers lower bound follows.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T05:45:09Z",
+      "test": "First try to break a sensitivity-to-gate-count argument. The all-zero YES table has single-bit neighbors with size at most $n$ by grouping negative literals, so prove the needed NO labels independently even at $n=48$. Test whether an input entering only one binary gate can be masked selectively on different YES tables by a shared subcircuit or different random seeds. Audit the excess above $2N$ by charging physical gates in cones with common children, repeated wires, NOT and free fan-out. Look for a dependence on one seed satisfying too many pairs, and track both per-table errors with finite slack.",
+      "exposure": "Earlier reviews on this run covered the deterministic affine image argument, adaptive depth and simultaneous linear queries, and the one-sided fixed-deficit row argument. I saw the sprint and program background, index and literature leads including linear MCSP bounds and the larger threshold in the Thistlethwaite lead. I also saw the distinction between explicit query or flag materialization and free sharing in an arbitrary DAG. This is related exposure. I have not knowingly read the proof for this assignment."
+    },
+    "pin": {
+      "at": "2026-12-27T05:59:11Z",
+      "revision": "299f3dd4b5eab629908470ef8a76f72a9c746abb",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/ChargeSplit.lean": "31b561952b81885a2535dac88c1856410bfd760ad789a3cff25478ebdcc6b1be",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/ErrorBound.lean": "516c4dc01d3129f5016b9fbd180a66d040b611fc8f913467da4be359414da728",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/FixedTaps.lean": "24eafb98a3725d94533a79bb6e419f2d8dcb854ca706eeb230c6d0f0a65ee732",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/ForestCount.lean": "006da721e8453d3c748bee20913e59ba4411e087f464eb1db54b56d9159fbadf",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/Unate.lean": "845ee6e6516cab27444ee47897f7b115f6c9c7f9edfd310f22e527837eadde31",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/check.py": "f0215b997f309b3ad986db3bd595913ef8382b2d1a0e51365aef5d72e019972c",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/endpoint.md": "6ebde7633c0216a497bf3d790c4affc1fa699cf7a5f9a006c10b5d880637cad6",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/linear.md": "4a67527e850337b6ff0756649d1cf601c29586c4fc9efdad47ba6ded6afd38db",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/priority.md": "f3739e12550f646388e83009bf74be25f34f351fd9f410a6402b09756663f6fb",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/probability.md": "268ad4f2a7a22489c73d622e6963f25db448ebe6dcf3ad1546d21319f1595de9",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/recovery.md": "76d398d680a44559f7b234a3d6791e3ae646cb7fb3ca41c156f5d74ac556710d",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/replay.md": "ecbad4b28593ef5fbca0fce1e2495fc7544bc2368e9a858bb014e002fa3b668e",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/split.md": "15f38e03bda9e6acb205bf842a884da693104f3c3071bcdb0e4daf60e361791a",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/results/mag-synth.json": "ef9c7a18898f377940aeba1dfd89a591b3201212d0c8a2fac435e64d3ff48218"
+      }
+    }
+  }
+}
