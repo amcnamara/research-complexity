@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T15:45:40Z",
   "review": "2026-12-27T17:45:40Z",
   "status": "accepting",
-  "as_of": "2026-12-27T07:59:28Z",
-  "catalog_revision": 24,
+  "as_of": "2026-12-27T08:00:21Z",
+  "catalog_revision": 25,
   "tickets": [
     {
       "id": "logic-path",
@@ -247,8 +247,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T07:37:46Z",
       "expires_at": null,
-      "description": "Can two binary heads meet a unit root distance bound on every word while preserving all accepting times at exact polynomial lengths?",
-      "checkpoint_at": "2026-12-27T07:49:53Z"
+      "description": "Can two binary heads meet a unit root distance bound on every word while preserving all accepting times at exact polynomial lengths?"
     },
     {
       "id": "logic-proof-rereads",
@@ -314,6 +313,18 @@
       "expires_at": "2026-12-27T08:58:19Z",
       "description": "How hard is it to detect a violation of a head-distance cap through a unary horizon when acceptance is ignored?",
       "checkpoint_at": "2026-12-27T07:58:19Z"
+    },
+    {
+      "id": "logic-check-square",
+      "question": "For $x\\ge0$ write $h(x)=\\lceil\\log_2(x+2)\\rceil$. Fix any positive integer $c$ and finite nondeterministic multitape machine $M$ with initially blank one-sided tapes, one head per tape starting at cell zero. A joint read, write and unit move or stay costs one transition. Respect the left boundaries and legal halting states. Count time $t\\ge0$ exactly if some run accepts at $t$ and visits at most $c h(t)^2$ distinct cells on each tape, including origins and terminal moves. Is it true that one can effectively construct from $(M,c)$ a single deterministic finite automaton $A$ on binary words with two one-way heads and a strictly increasing function $G$ on nonnegative integers polynomially bounded and polynomial-time computable in unary per fixed description, with all the following properties? Both heads start on the left marker, read simultaneously, stay or advance one step without passing the right marker, with no position test, coincidence test or other store. All runs halt. On every length-$m$ word, including every rejection, the maximum distance over all configurations including endmarkers and halts is at most $h(m)^2$. The set of raw accepted lengths is exactly $\\{G(t):t\\text{ counts}\\}$, with no external test. Thus an exact query at $G(n)$ and an inclusive query through $G(n)$ give the respective answers at $n$ for every unary $n\\ge0$. The claim concerns only this forward construction. Structural only, no cryptanalysis or solver development. Protect through 12:00 UTC unless resolved or decisively blocked.",
+      "family": "CHECK",
+      "test": "Record prior exposure and a self-chosen adverse test before receiving any sources.",
+      "verifies": "logic-clock-square",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can two one-way heads preserving a squared-logarithmic distance cap on every word realize precisely the eligible times of blank computations?"
     }
   ]
 }
