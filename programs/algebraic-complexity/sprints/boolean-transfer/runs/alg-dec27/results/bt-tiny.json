@@ -1,0 +1,31 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-tiny",
+  "question": "For the original shared-pool addressed odd-charge DNF of bt-dense, price exact nonnegative gates and wires without depth restriction at some $0\\lt\\epsilon\\lt2^{-hn/12}$. Test the distinct small-shift route via Lee Theorem 1.4, not a refinement of the lower window. First extend each vertex violation to all addresses and charge local collisions once using simplicity. Can a signed real set-multilinear circuit on data and selector bits represent a prefix cut sign, so complementary signs permit polynomial-size weak bias by renormalizing at each gate? Test a hostile cut of $t$ edges by summing over its addresses with separate role weights and taking the top data Fourier coefficient on $t$ positions. Determine whether this would already yield a small permanent, and if requiring the sign only on injections evades it. A priced upper for the actual certificate or a rigorous obstruction to this transfer changes the decision. Distinguish this method from all possible certificates. Protect to 07:24:47 UTC unless resolved. Keep the reviewed source files immutable. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Preserve the existing run and clock.",
+  "family": "DEPTH",
+  "test": "Compare unlifted prefixes and private addressing to a common pool with colliding choices. Verify cost in input length and actual admissible bias.",
+  "verifies": null,
+  "summary": "On a shared pool, every nonzero full bias at a balanced prefix projects onto the permanent, even with separate selector bits.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-dense"
+  ],
+  "subjects": [
+    "algebraic monotone calculus"
+  ],
+  "significance": "The shared pool obstructs a direct polynomial transfer of the weak parity construction already at a single signed prefix. The actual all-shift upper uses a separate data tree and disjoint role subsets.",
+  "prior": "Part arXiv:2611.01055v1 Lemma 3.27 and Theorem 3.33, Lee Zenodo 24668142 Theorem 1.4, Filmus arXiv:1406.0142v2 Definitions 2.2 and 3.2, OpenAI November 24 permanent Theorem 1.1. The two-array bit substitutions and application of the paired filter to collision completions are the comparisons here. Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-tiny/proof.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-tiny/projection.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-tiny/Controls.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-tiny/checks.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-tiny/evidence.md"
+  ],
+  "published": "2026-12-27T07:14:25Z",
+  "obligation": "amc",
+  "premises": "Both shared-pool encodings with $m$ edges and $K=\\Theta(m^2)$ bits, real formal table polynomials and unrestricted depth. At $\\epsilon=2^{-2m}$ the exact nonnegative certificate uses $2^{O(\\sqrt K)}$ gates and wires. Every nonzero full prefix bias at a balanced cut gives a permanent of order $\\Theta(K^{1/4})$ by bitwise substitution, even after local violation gating. The size consequence uses the external permanent bound in characteristic zero.",
+  "gap": "A promise only on injections still suffices for the reduction under symmetry of unused data. Arbitrary completions can defeat these tests. Neither small asymmetric extensions with an efficient error split nor a lower bound for all positive shifts follows. The high coefficients cancel in the complete certificate."
+}
