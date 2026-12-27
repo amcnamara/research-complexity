@@ -1,0 +1,49 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-mixing",
+  "question": "Let $N=2^n$, $s=n^2$, $\\ell=\\log_2 s$, $B=2^m=\\Theta(s^2\\ell)$, $L=N/B$ and $1\\le r\\le B$ integral. Let $Y$ be the set of truth tables on $n$ address bits of circuits of size at most $s$, paying one per binary AND or OR, unary NOT and constant, with free inputs, output choice, wires and fanout. Split by prefix into $L$ blocks of $B$ bits. Decide membership in $Y$ exactly on every input. No other output is required. The entire outer circuit is a fixed nonuniform acyclic network of arbitrary one-bit gates. Each pin reads a raw position or one earlier gate output. Each gate reads raw positions from at most $r$ blocks, with no block restriction on earlier outputs. No additional computation is allowed. Count physical gates $Q$, total input pins $W$ including repeats, and maximum number $J$ of gates on a path. Put $F=\\ell/\\log_2(1+r/s)$ and $G=\\ell/\\log_2(2+r/s)$. Do the following assertions hold uniformly over $r$ for sufficiently large $n$? At arity $O(B)$ every such network has $Q=\\Omega(LF)$ and $J=\\Omega(n/\\log_2 n)$, and if $Q=O(LF)$ it has $W=\\Omega(NG)$ even counting only raw pins. Conversely one network at arity $O(B)$ attains $Q=O(LF)$, $W=O(NG)$ and $J=O(n/\\log_2 n)$ simultaneously. Assess each direction within this exact model. Structural review only. No cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Declare previous exposure and freeze an independent test before disclosure. Return the scope, limits of verification and verdict on the statement. End review by 13:24:44 UTC or earlier settlement.",
+  "verifies": "mag-merge-mixing",
+  "summary": "With arity $O(B)$ and at most $r$ raw blocks per gate, exact decision costs $\\Theta(LF)$ gates and $\\Theta(n/\\log n)$ depth, with $\\Theta(NG)$ pins at this gate order.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Direct block access in exact decision networks"
+  ],
+  "significance": "Independent crossings on $64$ blocks and a fixed-size gate sample give the necessary orders without local outputs. Routing and shared labels attain them while charging every earlier-answer pin.",
+  "prior": "Checked mag-merge-mixing at 584f270cc5aa0108cfe9d90b2cfc9d8d01c32570. McKay, Murray and Williams Lemma 3.1 and Chen et al. Proposition 63 use different oracle accounting. Compare Golovnev, Gur and Shinkar v3 p. 3 on cell sampling. Priority remains open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-mixing/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-mixing/Mixing.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-mixing/Pins.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-mixing/audit.py"
+  ],
+  "published": "2026-12-27T09:56:04Z",
+  "obligation": "merge",
+  "premises": "Exact decision on all truth tables of length $N=2^n$ with paid De Morgan threshold $s=n^2$, $\\ell=\\log_2 s$, $B=2^m=\\Theta(s^2\\ell)$, $L=N/B$, $1\\le r\\le B$, $F=\\ell/\\log_2(1+r/s)$ and $G=\\ell/\\log_2(2+r/s)$. Fixed acyclic network of arbitrary one-bit gates only, with arity $O(B)$ and each gate reading raw pins in at most $r$ prefix blocks plus any earlier answers. Count physical gates once and pins including repeats. Constants uniform in $r$. One network meets all three bounds.",
+  "gap": "The raw-pin lower bound assumes $Q=O(LF)$. The depth lower bound only needs bounded arity of order $B$. Free preprocessing across raw blocks would invalidate the restriction argument. Eight finite lemmas were checked in Lean. Existence, circuit realization and asymptotics were checked by hand. No unrestricted ordinary lower bound or priority verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T09:42:15Z",
+      "test": "Try to defeat the lower bounds with a few gates mixing one raw pin in each of many blocks, repeated or concentrated scans of selected blocks, and unlimited reuse of earlier answers. Test actual decision fibers via replicated cheap block words and independently changing blocks or small groups, without assuming a projection decoder. Count full transcript agreements under such changes, including high fanout, before charging any raw incidence. Check sensitivity for depth. For the converse audit arbitrary-gate truth table indexing and all raw and intermediate pins, including rejects, word boundaries, aggregation and rounding. Compare $r=1$, $r$ just below and above $s$, $r/s$ slowly divergent and $r=B$ for losses such as a missing logarithm between $F$ and $G$.",
+      "exposure": "I previously reviewed the deterministic affine, depth, error, linear De Morgan, capped cut, balanced affine, menu, incidence projection and hybrid cost statements in this run. I know sparse patches, affine slices, shared cut and transcript arguments, XOR incidence lists, the product of projections and its distinction from decision alone. I saw Zhang on fixed outputs and comparisons involving unrestricted one-bit gates. I have no recalled proof of the stated uniform raw block mixing tradeoff."
+    },
+    "pin": {
+      "at": "2026-12-27T09:42:38Z",
+      "revision": "584f270cc5aa0108cfe9d90b2cfc9d8d01c32570",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-mixing/Cross.lean": "0aadf73f4fb194d23fe7590b37cc23579d2940fecb4dc65c921c1708e66e7e4d",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-mixing/Routing.lean": "f74c9e1767cb9317250a7f87cadfa84959495a128cbc84d4ca67eb07971621ed",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-mixing/lower.md": "80d25112f9b48bba8db912b2da0719557aa141c1cebcf1f311c4979404d5841b",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-mixing/result.md": "f83b7b1d8140b6637cdbd58d2e9d0a75c330e508aeef3e1e086c9c5b1eb6d38b",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-mixing/routing.py": "7d1ad7ec7c29b898aa101fcbc773d4c91a97660e7fe0fdf88a3f8f3f2bb828b0",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-mixing/sample.py": "180effa95631a9307bbdb637d9605983d154d33dee14c9febb4a50b1db0cba6e",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-mixing/upper.md": "d78e2b750e6ba71109989a7fe497553c0010bc03836650f22b6421066981a26c",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/results/mag-merge-mixing.json": "7ebe9ed497339d2e68656b619ee99f11fbf9b3078616344aa91e699a2563e030"
+      }
+    }
+  }
+}
