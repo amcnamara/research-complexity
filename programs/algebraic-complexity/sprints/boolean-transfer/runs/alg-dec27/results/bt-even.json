@@ -1,0 +1,38 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-even",
+  "question": "For the all-even-component predicate on all simple graphs with $n$ even, $N=\\binom n2$, close the gap in bt-face between the ordinary full matrix at shift $1/(n-1)$ and either extreme family at shift one. Can a polynomial-size boxed real lift separate every yes vertex from every no vertex with ordinary margin one, or any positive constant independent of $n$? Equivalently seek a polynomial nonnegative factorization on the full yes by no matrix with the same shift. Try to repair the shared capacity loss using one common distribution or one common collection of path witnesses per yes graph. If the endpoint remains open, quantify a barrier on the strongest natural strengthened lift, beyond the existing symmetric marginals, and whether enforcing the missing consistency forces a hard face. Include full input length, real weights, shared lifts and ordinary versus oriented distance. Retain the earlier tiny-shift upper. A uniform bound or concrete obstruction on a strengthened model ends the block. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Protected through the hour-four review at 07:24:47 UTC unless resolved earlier.",
+  "family": "FACE",
+  "test": "Start with the two odd shores and tiny bridge, and a yes tree whose parity pairing uses edge-disjoint paths. A commodity per target can charge a changed edge repeatedly. Test whether a single transport of the parity defect pays once without assuming a column-dependent row lift.",
+  "verifies": null,
+  "summary": "The full ordinary even-component matrix has polynomial width at inverse logarithmic shift. One fixed greedy order loses constant margin even with exact distributions at each prefix.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-face"
+  ],
+  "subjects": [
+    "geometry",
+    "nonnegative rank"
+  ],
+  "significance": "Separates simultaneous rank accounting within a prefix from exact consistency across time. For every fixed order the latter forces a correlation face even for a single later pair.",
+  "prior": "Hrubeš 2020, Rothvoß, Braun and Pokutta, Fox and Sudakov Lemma 2.1, Kaibel and Weltge corrected v6 Theorem 1, and the three-terminal cut comparison. The supervisor supplied the balanced spoke-pair test.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-even/result.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-even/forest.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-even/prices.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-even/joint.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-even/order.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-even/coupling.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-even/orders.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-even/prefixes.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-even/terminals.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-even/Doubling.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-even/Terminals.lean"
+  ],
+  "published": "2026-12-27T05:43:14Z",
+  "obligation": "face",
+  "premises": "All simple graphs on even $n$ vertices, $N=\\binom n2$ bits. Ordinary Hamming distance, real lifts, free equations and one common greedy witness per yes graph. Full width $O(N^2)$ through $1/(1+2\\lfloor\\log_2 n\\rfloor)$. The margin obstruction allows exact joint distributions separately at each prefix of one fixed order. The hard face assumes agreement of an earlier graph and the rank of a later pair.",
+  "gap": "No constant-margin conclusion for arbitrary ordinary lifts. The bad point can depend on the edge order. A common bad point for several orders at once, independent review and priority remain open."
+}
