@@ -1,0 +1,40 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-difference",
+  "question": "Gadget. Fix a simple cubic expanding source with $n$ edges and full Index alphabet $M\\ge3$, and a simple connected subcubic host on $N$ vertices of girth at least $g$. Keep odd charges, arbitrary separate deterministic maps, unrestricted Alice selectors, one fixed vertex decoder per host vertex correct at every defect on the full product. Bob supplies $(B_h(y),B_h(y)\\oplus L_h(y))$ on each two-address host edge. Allow unrestricted common functions $B_h$ of all private tables. Only $L_h$ must depend on at most a fixed $k$ entire source tables, with arbitrary nonlinear dependence. Is $N=\\Omega(n\\min(g,\\log_2 n))$ necessary? If not, seek a violating construction or a quantified limit to the normalization argument. This is a structural question about the map only. Preserve the same physical node conventions. Protect to 19:48 UTC or conclusive handback.",
+  "family": "LOSS",
+  "test": "Compare l2-host/components.md on affine differences, the historical sparse affine slots and the two-fully-local-slot proof in l2-loss/projection.md. Test whether subtracting two Alice rows preserves the needed odd boundary even when the common part is dense. Check soundness for every sink, not just selected defects. Avoid claiming a host search upper bound.",
+  "verifies": null,
+  "summary": "Cubic expanding sources and subcubic hosts require $N=\\Omega(n\\min(g,n^\\delta))$ for some $\\delta\\gt0$ when the nonlinear slot difference reads boundedly many tables, even with arbitrary common entries",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-host",
+    "extends=lift2-dec27/l2-loss",
+    "extends=lift-dec27/lift-affine"
+  ],
+  "subjects": [
+    "Tseitin vertex search",
+    "nonlinear table differences",
+    "graph embeddings"
+  ],
+  "significance": "Dense functions shared by the two entries cannot avoid the logarithmic loss in this transfer. No external degree or lifting theorem is needed for the structural obstruction.",
+  "prior": "Extends the common-term comparison for affine differences and the earlier bound for two local slots. Uses the sparse affine walk and anchor argument with nonlinear pattern projections. Independent priority unresolved.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-difference/result.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-difference/normalization.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-difference/bound.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-difference/sources.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-difference/formal.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-difference/Local.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-difference/Charge.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-difference/tests.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-difference/tables.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-difference/cycle.py"
+  ],
+  "published": "2026-12-27T16:24:11Z",
+  "obligation": "gadget",
+  "premises": "A simple cubic source with $n$ edges and uniform expansion $\\rho\\gt0$, full Index product with $M\\ge3$, simple connected subcubic two-address host of order $N$ and girth at least $g$, arbitrary odd charges, separate deterministic maps and one fixed vertex decoder correct at every defect. Alice is unrestricted. Bob gives $B_h,B_h+L_h$ with $B_h$ arbitrary and $L_h$ any function of at most $k$ whole source tables for fixed $k$. One fixed table witness restores the original charge after local replacement. Count each physical vertex once, with bounded lists only on the auxiliary pruned map.",
+  "gap": "Independent review is pending. The power cutoff uses the subcubic continuation count. General degree-four hosts, unrestricted differences and an upper bound on the actual host DAG are outside the conclusion. Lean checks the edit, local interpolation and common mask under explicit hypotheses. The path and pruning arguments are by hand."
+}
