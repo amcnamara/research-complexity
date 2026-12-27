@@ -1,0 +1,32 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-oracle-space",
+  "question": "Is there a single membership oracle $A$ for which one deterministic oracle inspector decides bounded acceptance with a per-run squared-logarithmic space test in polynomial time per description, while no such inspector decides unrestricted bounded acceptance? Use nondeterministic initially blank one-sided multitape machines, inclusive unary bound $n$, explicit charged query writes, and the same $A$ for all machines. At actual accepting time $t\\le n$ count at most $c\\lceil\\log_2(t+2)\\rceil^2$ visited cells per tape including query storage, with integer $c\\ge 1$ fixed in the description. For unrestricted acceptance drop only the cell test. Neither inspector has a query-length cap beyond its running time or a supplied exponent. Give a construction or isolate the first obstruction, and distinguish this from any unrelativized or two-head conclusion. Check the nearest published oracle precedent. Protect until 10:57 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "ORACLE",
+  "test": "Test whether the restricted summaries reveal a decisive long query through shorter encodings or chains of adaptive calls. On a negative diagonal the same fixed machine description must defeat every time degree of the chosen inspector.",
+  "verifies": null,
+  "summary": "At one sparse recursive oracle, squared-logarithmic space permits polynomial inspection per description. Dropping the space test forces $\\Omega(2^{\\sqrt n})$ time on one fixed machine per inspector.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-oracle"
+  ],
+  "subjects": [
+    "relativization",
+    "parameterized complexity"
+  ],
+  "significance": "The unrestricted bound holds at all sufficiently large sizes and is matched by one query. The restricted exponent $\\sqrt c$ is attained along $n=2^j-2$ on one machine for every fixed $c$. With coefficients at most $C$ and finitely many target descriptions per input description, one call suffices in $O(2^{\\sqrt{n/C}})$ time per description and every adaptive reduction pays a matching cost on some fixed description. Lean checks the adaptive diagonal.",
+  "prior": "Baker, Gill and Solovay (1975), Theorems 1, 3 and 5 give inductive coding, unseen words and reservations. Compare Egidy arXiv:2602.02294v1 Definition 17 and V2, and Chen, Müller and Yokoyama section 3 on exact time with a total space bound. The radius padding and simultaneous fixed-description bounds are deductions here. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-space/separation.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-space/sharpness.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-space/Space.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-space/checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-space/verification.md"
+  ],
+  "published": "2026-12-27T07:31:13Z",
+  "obligation": "oracle",
+  "premises": "One membership oracle with charged bit writes for all machines. Blank one-sided nondeterministic multitape runs, unary bound $n$, at most $c\\lceil\\log_2(t+2)\\rceil^2$ visited cells on each tape including queries at actual acceptance $t\\le n$. One exact deterministic inspector, fixed integer $c\\ge1$ in the description, no supplied exponent or extra query cap.",
+  "gap": "This blocks the implication for matching oracle access. No transfer to ordinary bounded acceptance or two-head machines follows. The auxiliary translation lower bound assumes a fixed finite set of target descriptions per input description. Machine interpretation and clock costs are hand proofs. Independent review is pending."
+}

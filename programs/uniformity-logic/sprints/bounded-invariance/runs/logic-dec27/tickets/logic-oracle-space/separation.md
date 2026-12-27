@@ -23,6 +23,8 @@ For the oracle constructed here,
 
 On this description the answer is always no. The quantifier over uniform inspectors is essential. With a separate machine for each description, every bounded acceptance predicate here has a hardwirable first yes threshold or is identically false.
 
+[Sharpness](sharpness.md) also proves that the restricted exponent is attained on a sequence of bounds and gives the matching unary translation cost for a fixed finite family of target descriptions. [Verification](verification.md) records the scope of the Lean proof, finite checks and source comparison.
+
 ## Encode the restricted answers
 
 Use an effective explicit transition-list encoding with tape count in unary. Reserve words beginning with zero for a freely chosen raw set $R$. For each $R$ we first define a completion $`A_R`$. Its other yes words are canonical summaries beginning with one. The empty word and malformed words answer no.
@@ -94,7 +96,14 @@ The separation uses actual **query storage**. A model granting a free unbounded 
 
 ## Precedents
 
-* [Baker, Gill and Solovay, Theorem 3](https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=6) ([1975 publication](https://doi.org/10.1137/0204037)) place an unseen word to change a length-existence answer. Their staged polynomial clocks motivate the raw columns. Here the failure must persist across every time degree on a *single* description, and the inspector can read future words.
+The closest published construction I found is in [Baker, Gill and Solovay (1975)](https://doi.org/10.1137/0204037). Three parts are relevant.
+
+* [Lemma 1 and Theorem 1](https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=4) code unrestricted nondeterministic acceptance in fewer than a unary number of steps back into the oracle by induction on length. Here the code uses an inclusive bound and tests the cells at the accepting time. Without the additional padding, varying the coefficient would recover the unrestricted test too cheaply.
+* [Theorem 3](https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=6) places an unseen word to change a length-existence answer. Their staged polynomial clocks motivate the raw columns. Here the failure must persist across every time degree on a *single* description.
+* [Theorem 5, pp. 437–438](https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=7) combines bounded computation coding with reservations against changes at future lengths. The paper credits the result to Meyer with Fischer and independently to Ladner. Even lengths give existential prefix witnesses for complementary answers. Odd lengths diagonalize against individually clocked machines. Here a restricted answer has one deterministic address. Its dependency bound protects the whole summary, leaving only raw probes to reserve while testing many programs at every large length.
+
+The following comparisons concern the coding and the space convention.
+
 * [Egidy, Definition 17 and Observations 18–19](https://arxiv.org/pdf/2602.02294v1#page=13) and [V2](https://arxiv.org/pdf/2602.02294v1#page=14) separate padded soundness bits from the computations they certify. This is the February 2026 preprint. The summary here stores a different predicate. It needs a uniform restriction on the length of **all** queries underneath a reachable summary. Its quantitative inverse also gives the matching upper bound.
 * [Chen, Müller and Yokoyama, section 3](https://doi.org/10.1017/jsl.2024.44) distinguish bounded and exact halting. Their [space variant](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B945A5DF3DBA483FD9B34FF600A593F6/S0022481224000446a.pdf/a-parameterized-halting-problem-dollar-delta-0dollar-truth-and-the-mrdp-theorem.pdf#page=15) uses two unary numbers, exact time and a total logarithmic work-tape budget. Here the budget applies separately on every tape and depends on the actual accepting time.
 * The earlier [query-length comparison](../logic-oracle/length.md) at revision `30ac8bea3cc542906c8df498449c5f2fb1647bf4` has a length cap on the checker and may use noncomputable trials. Here the time test is finite, the inspectors are unrestricted and the reservation list persists across lengths. These are different oracles.
