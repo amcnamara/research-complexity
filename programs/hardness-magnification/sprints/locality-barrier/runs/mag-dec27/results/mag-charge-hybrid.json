@@ -1,0 +1,40 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-charge-hybrid",
+  "question": "Use exact MCSP with $N=2^n$, $s=n^2$ inner paid De Morgan gates including NOT and constants, $L$ prefix blocks of $B=\\Theta(n^4\\log n)$ bits each. Put $t=\\lfloor n^2/32\\rfloor$, $T=tL$, $H=T\\log_2(B/t)=\\Theta(N/n^2)$. At each block require a fixed list of actual wires whose values depend only on that block and determine its exact projection index in the set of YES tables, or absence. Extra local information is allowed. Across blocks observe $d=o(N)$ wires in one DAG, counting shared gates once, with free references and fanout. Require the exact decision on every input as well. Fix $0<\\delta<1$. With at most $(3-\\delta)N$ paid De Morgan outer gates and $Q$ arbitrary one-bit gates, is $Q=\\Omega_\\delta(H)$ forced even with sharing and nesting? If the arity matters, first settle arity $O(B)$, nesting $O(n/\\log n)$ and $O(QB)$ query pins. A smaller upper bound must price full projection messages and the exact decision. Cost obligation. Structural work only, no cryptanalysis or solver development. Protect until 12:24:44 UTC or earlier settlement.",
+  "family": "CHARGE",
+  "test": "Supervisor test at 08:22 UTC. In mag-charge-monotone/oracle.md the forcing argument works below $2N$. Try charging two exits of an input together, with cheap translated backgrounds exposing the loss. Stress-test any stronger step against the sparse-only control. Two endpoint OR trees on a graph with $B$ edges and $B/n^{1/4}$ vertices reveal the active vertices. On at most $t$ ones only $2t$ vertices are active. Random sparse graphs should induce only $O(t)$ edges there, suggesting $O(T)$ advice on that restricted product. Dense cheap translates can saturate all ORs. Determine if that difference forces a paid-basis price, or give the precise quantitative limit of the charge. ORACLE separately tests arbitrary binary gates. No summing duplicated cones.",
+  "verifies": null,
+  "summary": "Full block recovery with $(3-\\delta)N$ ordinary De Morgan gates forces $\\Omega_\\delta(T\\log\\log n)$ arbitrary one-bit answers, even with unrestricted sharing and feedback.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-charge-monotone",
+    "uses=mag-dec27/mag-merge",
+    "uses=mag-dec27/mag-merge-feedback",
+    "uses=mag-dec27/mag-oracle-incidence"
+  ],
+  "subjects": [
+    "Projection recovery with arbitrary feedback and shared De Morgan gates"
+  ],
+  "significance": "The pair scale is sharp with free processing. The full $\\Omega(H)$ price follows if, for each $\\epsilon>0$, all but $\\epsilon N$ gates have $O_\\epsilon(n^2)$ raw ancestors or $O_\\epsilon(1)$ observation descendants after cutting answers. A fixed endpoint OR map separates the sparse and full prices.",
+  "prior": "The supervisor proposed charging two exits and testing endpoint ORs. Zhang v1 Section 4 supplies single-exit counting. The earlier matching bound below $2N$ allowed a monotone exterior bit. CHECK at ee8ef6af1c1f0be8549f3c17504d317511ec4816 confirmed (4) at 0345c16cba57bc4415808b39d9eb3345cea0df74. Separate extensions and priority are open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-hybrid/checks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-hybrid/pairs.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-hybrid/reuse.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-hybrid/sampling.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-hybrid/causal.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-hybrid/selectors.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-hybrid/controls.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-hybrid/Restart.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-hybrid/Counting.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-hybrid/paths.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-hybrid/records.py"
+  ],
+  "published": "2026-12-27T09:39:13Z",
+  "obligation": "cost",
+  "premises": "Exact $s=n^2$ paid inner De Morgan MCSP with $B=\\Theta(n^4\\log n)$, $L=N/B$, $t=\\lfloor s/32\\rfloor$, $T=Lt$ and $H=T\\log_2(B/t)$. One acyclic circuit decides and exposes all local projection indices or absence on $d=o(N)$ actual wires. Count each binary AND and OR once. The bound allows unrestricted query arity, fan-out and nesting. One product of projected words pays for all true answer strings.",
+  "gap": "The unrestricted $\\Omega_\\delta(H)$ price is open. Even a causal choice of just one endpoint per pair can attain $O(T\\log\\log n)$ answers with free control logic and local processing. Pricing those computations when both reachability counts are large remains essential. Decision alone need not expose these lists."
+}
