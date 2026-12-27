@@ -1,0 +1,39 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-symmetry-visible",
+  "question": "Under symmetry, test a transfer from SYNTH 1c40eff9c4cafd828760b547b0fee358d5b69715 to 88062acbc222962832b00c4aa91fa92ba4283fd3. Keep one visible strict order on $[n]$ with its own directed successor, both shared and fixed to the natural ones. Include arbitrary shared unary and binary predicates and any fixed positive number of further independent spanning successors with no other comparison. Use equality, two names and fixed counting thresholds. Count tuples of a common labelled ordinary table, all but the first further successor, and an ordered pair of choices of that first further successor giving different bits. Is there one deterministic algorithm with binary output and polynomial bit cost in unary $n$ per fixed sentence? Even one varying successor now needs two foreign successor tables and a common comparison. Assess Kuang et al. Corollary 4.3 and Tóth et al. Corollary 4 exactly and record the uptake decision on SYNTH. If a transfer fails give a concrete obstruction and a maximal justified scope. Structural only, no cryptanalysis or solver development. Protect through 14:19 UTC unless resolved or decisively blocked.",
+  "family": "SYMMETRY",
+  "test": "Allow coincident and reversed edges. Test whether the ordered prefix breaks interchange of old records, and whether only the signed total over old orders is needed. Check the actual pair count when two bases give different single counts.",
+  "verifies": null,
+  "summary": "With two variables, counting, one fixed order and its successor, ordered disagreements varying one of any fixed list of foreign successors take polynomial time per sentence on unary sizes.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-symmetry-pairs",
+    "uses=logic-dec27/logic-synth-orders"
+  ],
+  "subjects": [
+    "successor-invariance",
+    "finite-model-theory",
+    "model-counting"
+  ],
+  "significance": "A signed sum over ordered prefixes allows arbitrary shared facts and many foreign paths. Already comparing two traversals of one foreign successor on the same table uses two independent paths in addition to the visible order.",
+  "prior": "Kuang et al. v1 Corollary 4.3 and Tóth et al. v1 Corollary 4 give one foreign successor. Adopt the previous-point test from SYNTH. Its pooled product needs constant single counts. Signed summation over visible orders accommodates several independent foreign paths. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-visible/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-visible/prefix.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-visible/transfer.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-visible/controls.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-visible/LastFlag.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-visible/prefix_test.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-visible/direct_test.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-visible/visible_test.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-visible/shared_test.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-visible/bands_test.py"
+  ],
+  "published": "2026-12-27T10:33:33Z",
+  "obligation": "symmetry",
+  "premises": "One fixed natural strict order and its successor on a positive labelled carrier. Equality, two names and fixed counting thresholds. Sum over ordinary unary and binary tables and the shared foreign successors, with the same base in both evaluations. Unary size, exact binary count, deterministic polynomial bit cost per fixed sentence.",
+  "gap": "Independent review is due for signed lookup over old orders and the update of the maximum with repeated records. No count of bases admitting some disagreement, global decision over unbounded sizes or conclusion for general programs follows."
+}

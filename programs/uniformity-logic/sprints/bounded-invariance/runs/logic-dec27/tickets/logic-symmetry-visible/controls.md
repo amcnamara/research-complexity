@@ -42,6 +42,18 @@ Thus pooling is exact precisely for a constant single count. For a concrete pair
 
 Directly the pair counts are $216$ and $288$, totalling $504$. The pooled computation gives $540$. Across the full three-point experiment it even gives $`98615/2`$. This is the obstruction to applying the [single-input product](https://github.com/amcnamara/research-complexity/blob/1c40eff9c4cafd828760b547b0fee358d5b69715/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/counts.md#two-routes-from-single-evaluations) after aggregation.
 
+## Longer shared lists
+
+For $`n\ge2`$ a second query asks whether $T$ starts with the two smallest visible points in that order and equals at least one of the $`h=k-1`$ shared foreign paths. With two names, test that a common first point of $T$ and the visible order has the same outgoing edge in $T$ and $J$. Use a separate disjunction of pointwise path equalities.
+
+Write $`N=n!`$ and $`q=(n-2)!`$. Exactly $q$ paths pass the start test. With repeats allowed, the numbers of lists of length $h$ containing a specified one or both of two specified distinct paths are
+
+```math
+ A=N^h-(N-1)^h,\qquad C=N^h-2(N-1)^h+(N-2)^h.
+```
+
+For the cases tested $`h\ge1`$. Sum first over the true path and then over different false paths. A false path outside the start test imposes no extra condition on the shared list. For each of the other $`q-1`$ good starts, exclude lists containing both paths. Counting both orientations gives $`2q((N-1)A-(q-1)C)`$. [shared_test.py](shared_test.py) enumerates all ordered pairs independently. At size four it finds $92$, $4316$ and $151892$ pairs for two, three and four foreign symbols per evaluation. It also checks six symbols at size two and five at size three.
+
 ## Isolating the maximum flag
 
 [prefix_test.py](prefix_test.py) fixes the new maximum label, tries all older orders and two foreign paths, and permits **arbitrary** arc markings. Unbalanced markings are retained because this tests an intermediate coefficient. The vertex data distinguish earlier counts up to a cap, foreign ports, immediate forward contacts and distant reverse contacts. For each sorted target compare the direct sum over old flags with transport to the end of the old interval. The correct rule agrees in every case.
@@ -66,6 +78,8 @@ t=programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/
 python3 -B "$t/prefix_test.py"
 python3 -B "$t/direct_test.py"
 python3 -B "$t/visible_test.py"
+python3 -B "$t/shared_test.py"
+python3 -B "$t/bands_test.py"
 (cd lean && "$HOME/.elan/bin/lean" --trust=0 -DwarningAsError=true -j1 "../$t/LastFlag.lean")
 node graph/github_math.cjs "$t"/*.md
 ```
