@@ -70,7 +70,7 @@ For a labeling $f$ give each $x$ a finite probability vector $`f(x)`$ with a com
  F_Q(f)=\sum_i\phi(s_i)+AL\left((1-\rho)|X|-S_Q(f)\right).
 ```
 
-Here scores and energies are summed over labels. The penalty is nonnegative because the squared norm at each site is at most one. Also $`\phi`$ is superadditive since the logarithmic factor is nondecreasing. Its Lipschitz constant on $`[0,m]`$ is at most $2L$ by differentiation on either side of the corner. Thus the infimum over all finite labelings is finite. Take a labeling within $`\eta\in(0,1)`$ of that infimum. Any change, including adding fresh labels, can decrease the potential by at most $`\eta`$.
+Here scores and energies are summed over labels. The penalty is nonnegative because the squared norm at each site is at most one and $Q$ is a symmetric stochastic contraction. In particular $`E_Q(f)=\tfrac12\sum_{x,y}Q_{xy}\|f(x)-f(y)\|^2`$ by the two unit marginals. Also $`\phi`$ is superadditive since the logarithmic factor is nondecreasing. Its Lipschitz constant on $`[0,m]`$ is at most $2L$ by differentiation on either side of the corner. Thus the infimum over all finite labelings is finite. Take a labeling within $`\eta\in(0,1)`$ of that infimum. Any change, including adding fresh labels, can decrease the potential by at most $`\eta`$.
 
 Restrict $f$ to $V$, and call a label small if its mass on $V$ is below $`k\epsilon=1/4096`$. Write $T$ for the sum of these masses and $`E=E_Z(f|_V)`$. We need a bound with no additive cost per connected component,
 
@@ -80,7 +80,7 @@ Restrict $f$ to $V$, and call a label small if its mass on $V$ is below $`k\epsi
 
 Here $X$ and all size parameters stay fixed. The bound will be uniform in the label count.
 
-**Low norms.** For any subset $S$ of points of $X$ with $`\|f(x)\|\le1/4`$, replace all labels on $S$ by a single new label. The score increases by at least $`Q(S,S)-(\rho+1/2)|S|`$, where $`Q(S,S)=\sum_{x,y\in S}Q_{xy}`$. This charges at most $`1/4`$ for old agreement in each orientation of edges incident to $S$, and the worst diagonal penalty. The mass term increases by at most $`4L|S|`$. Near minimality implies $`Q(S,X\setminus S)\ge |S|/8`$ for every such set, including the empty set.
+**Low norms.** For any subset $S$ of points of $X$ with $`\|f(x)\|\le1/4`$, replace all labels on $S$ by a single new label. The score increases by at least $`Q(S,S)-(\rho+1/2)|S|`$, where $`Q(S,S)=\sum_{x,y\in S}Q_{xy}`$. This charges at most $`1/4`$ for old agreement in each orientation of edges incident to $S$, and the worst diagonal penalty. The mass term increases by at most $`4L|S|`$. Near minimality implies $`Q(S,S)\le (3/4+4/A)|S|+\eta/(AL)`$. Therefore $`Q(S,X\setminus S)\ge |S|/8`$ for every such set, including the empty set.
 
 Let $`w(x)=(1/4-\|f(x)\|)_+`$ on $V$ and zero elsewhere. Integrate the last cut inequality over the superlevel sets of $`w^2`$. Counting both orientations gives
 
@@ -132,4 +132,4 @@ The $d$ exceptional rows on $U$ cost at most $ALd$ in lost agreement. By symmetr
 
 Combining with $`F_Q(f)\le F_Q(g)+\eta`$, use $`2^{18}R\le AL/256`$ to absorb the energy term and then let $`\eta`$ decrease to zero. This yields $`Ru\le r\log r+32ALd`$ as asserted, including $`r=0`$. No limit of the graphs or of the label vectors has been taken.
 
-[Scalar checks](Score.lean) verify the eigenvalue inequality, conversion of the energy estimate, low-norm scalar comparison, perturbation bound and final comparison from the indicated inputs. Matrix construction, optimization and subset estimates are hand proofs.
+[Scalar checks](Score.lean) verify the eigenvalue inequality, conversion of the energy estimate, low-norm scalar comparison, perturbation bound and final comparison from the indicated inputs. [Cuts.lean](Cuts.lean) proves the finite cut summation and the energy estimate from the expansion bound and the two counting marginals. It subtracts successive least positive values, then uses a quadratic inequality to obtain the same constant. Matrix construction, optimization, derivation of expansion and the remaining subset estimates are hand proofs.
