@@ -1,0 +1,43 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-guard-domain",
+  "question": "Let $f(x)=H(x,\\neg G(x))$ be an increasing bit on the entire cube with positive $H,G$, size $s$ and one paid NOT. Put $A=H(x,0),B=H(x,1)$. Use the physical proof matrices and support-only languages of sn-overlap. Given an exact positive producer of $B$ of cost $b$ and a language $K$ with $A\\lor J_K=f$ and total cover count $R$, may one always choose a positive producer $Q$ with $Q(x)=B(x)$ whenever $G(x)=0$ and a support-only language $L$ giving $J_L=f$ everywhere, with gates and total cover count polynomial in $s+b+R+1$? Allow arbitrary nonuniform redesign, no branch tags or fresh inputs. Pay once for each binary AND and OR, including all ancestors, free wires, depth, constants and sharing.",
+  "family": "TRANSFER",
+  "test": "Reuse. Compare 54b4e8525fda1ce5e7d4d20fcfc61798b007e0d0 with the reversed-guard comparison at 6f04c334d1d8b8fe52f00103b441de39416cf5cd programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/reports/2026-12-26-090558-guard.md. A cheap positive decision trivially passes now. Do not assume that price in the bound. Seek a transformation or a transfer pricing the missing assumption, distinguishing physical rectangle covers from prime tables. The fixed exact producer obstruction alone is retired. Structural probe to decisive handback or cutoff. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Polynomial exact realization under guard-zero agreement is equivalent to polynomial positive decision size at the same original cover price.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-overlap",
+    "uses=sn-dec26/sn-sound",
+    "uses=rep-dec25/cr-common-wire",
+    "uses=rep-dec25/cr-one-product",
+    "extends=sn-dec26/sn-check-pairs",
+    "uses=neg-dec25/neg-check-price"
+  ],
+  "subjects": [
+    "one-NOT removal",
+    "proof-context rectangles"
+  ],
+  "significance": "One transformed source has price $O(u\\log^4(u+2))$ and linear input count. Any whole realization with fewer than $S_0(f)$ gates needs exponentially many rectangles at one physical node. For canonical low-support tables a variant preserves width and the missed product count.",
+  "prior": "Extends sn-overlap by extracting from producer errors. The pinned reversed guard and the earlier exact-cofactor example have cheap positive decisions. Compare Jukna v3 Lemma 1, Keevash and Long Theorem 1.10, Lindsey, Valiant and sn-check-pairs. The single-miss extension needs a new review. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-guard-domain/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-guard-domain/prices.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-guard-domain/linear.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-guard-domain/lift.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-guard-domain/extract.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-guard-domain/canonical.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-guard-domain/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-guard-domain/Domain.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-guard-domain/Address.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-guard-domain/domain.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-guard-domain/tables.py"
+  ],
+  "published": "2026-12-27T00:56:05Z",
+  "obligation": "reuse",
+  "premises": "One increasing bit on the whole cube, one paid NOT, free sharing and all binary gates charged. For $A=H(x,0)$ and $B=H(x,1)$ supply an exact positive producer of $B$ and a support-only rule with $A\\lor J_K=f$. Count gates $b$ and total physical accepting rectangles $R$ in $u=s+b+R+1$. Allow arbitrary nonuniform redesign on the given inputs, with $Q=B$ at $G=0$ and support-only $J_L=f$ everywhere.",
+  "gap": "The transfer leaves open $S_0(f)\\le\\mathrm{poly}(u)$ and the price of obtaining the original witness from a source alone. The subquadratic cap example uses a separate sparse matching premise and has no small original cover bound here. Independent review remains open."
+}
