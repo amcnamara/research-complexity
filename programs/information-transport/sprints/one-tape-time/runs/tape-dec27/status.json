@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T11:45:44Z",
   "review": "2026-12-27T13:45:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T11:42:16Z",
-  "catalog_revision": 76,
+  "as_of": "2026-12-27T11:42:43Z",
+  "catalog_revision": 77,
   "tickets": [
     {
       "id": "tape-reuse",
@@ -936,6 +936,18 @@
       "expires_at": "2026-12-27T12:42:09Z",
       "description": "Can nested write-only queries beat time $n^{3/2}$ by a fixed power for one delayed parity decision?",
       "checkpoint_at": "2026-12-27T11:42:09Z"
+    },
+    {
+      "id": "tape-check-cuts",
+      "question": "Let $N=2^n$, $\\ell=\\lceil\\log_2 n\\rceil$, $256n\\ell\\le S\\le n^2$ integral. YES consists of length-$N$ truth tables in increasing binary order with at most $S$ binary AND or OR and unary NOT gates, free inputs, constants, output wire and fan-out. Set $k=\\lfloor(S/(256n))^{1/3}\\rfloor$, $a=2^{\\lceil\\log_2(nk/\\ell)\\rceil}$, $q=2^{\\lceil\\log_2(k\\ell)\\rceil}$, $f=\\log_2 a$, $j=\\log_2 q$. Fix polynomial bases in the binary fields of sizes $a,q$. Split each address into high bits $u$ followed by $x,y$ of widths $f,j$. Treat successive $f$-bit chunks of $u$ as polynomial coefficients over the first field in increasing degree order, padding the final chunk with zeros. Evaluate at $x$. Treat the resulting $f$ bits in $j$-bit chunks in the same way over the second field and evaluate at $y$, obtaining $c_u(x,y)$. The specified family consists of all tables with entries $V_{x,y,c_u(x,y)}$ for arbitrary binary arrays indexed by the indicated fields. Use one fixed nondeterministic finite control and alphabet, one two-way work head with arbitrary common preparation per $(n,S)$ independent of the input, a separate pausable forward input with permanent marker and one decision at halt. Each local step inspects only the current symbols, may write the scanned work symbol, move the work head at most one and advance input at most one. Also allow appending one bit to an initially empty invisible word or submitting it for a stateless Boolean reply and erasure. No clock, coordinate or length signal, resets or other storage. Does there exist one fixed machine and one fixed oracle such that for all large $n$ uniformly in $S$, all paths halt with at most one submission of length at most $N^2$, every YES has an accepting path, no NO does, and each specified table has an accepting path with $O(N(1+S\\ell^2/n^2))$ work-head moves through the verdict? At each positive query length $m$ and each prefix versus suffix cut, each reply class on all words of that length must be a union of at most $m$ Cartesian products at that cut. The empty word has a fixed reply.",
+      "family": "CHECK",
+      "test": "Review only the stated claim. Freeze exposure and an independent adverse test before receiving sources. Work through decisive evidence or the original soft review. Structural only, no cryptanalysis or solver development.",
+      "verifies": "tape-scale-cuts",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "For a fixed family of circuit tables, can an exact machine with one query and small covers for both replies at every prefix cut attain the stated movement bound?"
     }
   ]
 }
