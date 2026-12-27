@@ -1,0 +1,51 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-layer-slack",
+  "question": "Use --obligation redesign. Compute $[x=i]V_i$ on all pairs of $n$-bit addresses $x,i$ and all $2^n$-bit tables $V$, $n\\ge2$. Put $L=2^n+2n$ and $K=\\lceil n/\\log_2 n\\rceil$. A deterministic program for each independent public seed starts at layer zero and uses layers $0,\\ldots,2L$. Each nonterminal gate reads one wire and its bit selects a state at any strictly later layer. Terminals may occur at different layers. Every input and seed visits exactly $L$ query gates, reading each wire exactly once, with at most $K$ maximal table runs in the actual query sequence. Count states including terminals in maximum width over layers and seeds. Layer numbers, descriptions and jumps are free, with no other state. Does the optimum with pointwise success $2/3$ after fixing the input remain $\\Theta(n^2/\\log_2 n)$ or can it be $o(n^2/\\log_2 n)$? Compare exact deterministic controls. Protect to 20:45 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REDESIGN",
+  "test": "The read-once comparison at c78750e20b98cafbc615e085b11dcb850a6199c5 uses occupancy on intervening layers. Test a small order-preserving relabeling and whether the remaining-wire property forces total size, rather than just a large cut at one depth. Price all skipped layers by the stated global cap. Keep the actual visits separate from the layer number. Use project math conventions.",
+  "verifies": null,
+  "summary": "With forward jumps through layer $2L$, exact and public-coin read-once lookup both have optimal width $\\Theta(n)$, achievable with one table run.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-path-intervals",
+    "uses=sb-dec27/sb-check-intervals",
+    "uses=sb-dec27/sb-width",
+    "uses=sb-dec27/sb-check-coins"
+  ],
+  "subjects": [
+    "adaptive branching programs",
+    "complete free binary decision diagrams",
+    "direct storage access"
+  ],
+  "significance": "Query the target first and merge after completing each aligned sibling. One table run suffices at width $2n+8$. The converse counts gates without a run cap by comparing read sets over multiple distances and charging exits at sparse ranks. Ordinary one-address lookup with complete paths costs $\\Theta(n2^n)$ gates. Review the mask for a proposed exit and the accounting across scales.",
+  "prior": "The checked consecutive-layer proof uses simultaneous occupancy. Brent Lemma 2 gives batching. Bollig TR07-110 Theorem 1 allows skipped wires. Bollig and Wegener TR99-048 Theorem 2 require one common order. Amarilli et al. Lemma 8.4 gives a general completion overhead. Priority unresolved.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/upper.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/scan.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/grid.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/Contract.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/Offsets.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/Endpoints.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/Volume.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/Mask.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/Graded.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/Phase.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/Replay.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/Bound.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/Jump.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/Projection.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/Public.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/Siblings.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/Pack.lean"
+  ],
+  "published": "2026-12-27T17:19:43Z",
+  "obligation": "redesign",
+  "premises": "For $n\\ge2$ and $L=2^n+2n$, compute $[x=i]V_i$ on every address pair and binary table. Every input and seed visits exactly $L$ queries, one per wire, in at most $\\lceil n/\\log_2 n\\rceil$ maximal table runs. Start at zero, jump strictly forward through layer $2L$, charge all states and terminals in maximum width over layers and seeds. Layers and descriptions are free. Require exact deterministic answers or pointwise success $2/3$ after fixing the input before independent public coins.",
+  "gap": "Independent review and priority remain open. Lean proves $n2^n\\le1716N$ for average diagonal success with $N$ gates, and $n\\le8580W$ for finite public mixtures, for $n\\ge32$. It checks the table permutation, gate inventory and packing separately. The complete upper program assembly, slot interpretation and grouping arbitrary tapes by description are hand steps. No unrestricted class consequence."
+}
