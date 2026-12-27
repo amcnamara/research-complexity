@@ -41,6 +41,12 @@ Each $`P_a`$ is total and bijective. The edge to the right of a cell exists in t
 
 The two bits take the slots previously used by the first-column and first-row indicators in the [finite square rule](../logic-symmetry-degree/squares.md). The indicators are recovered as absence of $L$ and $D$. Use absence of $R$ and $U$ for last-column and last-row tests. If a full alphabet consists of two independent boundary bits times a payload alphabet of size $s$, its size stays $4s$. More generally use all four parity extensions of each payload letter, forbidding any unused combinations by the rule. No additional physical cell, cap, vote or arm is needed.
 
+## Formal interface
+
+[Blocks.lean](Blocks.lean) represents missing moves by stays. Its `Presents` hypothesis is equality of the two sets consisting of the point itself and its two neighbors, on one side read from a permutation and its inverse, on the other from the horizontal and vertical choices. Tests 1 and 2 supply that hypothesis and the two `Flips` conditions. Then `backtrack` proves the involution law and `inverses` proves the two partial inverse identities. Apply it to the other axis using `Presents.swap`. The proof of `sameEdges` uses both indices and does not require any geometric shape assumption. `sameConnected` transfers connectivity by closure.
+
+Conversely, within each clipped block the horizontal and vertical swaps, staying on a singleton coordinate, commute and are involutions because they act in different coordinates. They change the corresponding parity bit on each nonstay. The theorem `complete` takes exactly these hypotheses. Its forward rotation selects the horizontal change at equal bits and the vertical one at unequal bits when both are present. On a block with one surviving direction both the permutation and its inverse take that direction. `rotateUndo` verifies the inverse even for those degenerate blocks.
+
 ## The commutation test belongs on the decoded moves
 
 For the bottom left point numbered zero of a three-by-three square, with rows numbered consecutively, the construction gives $`P_0P_1(0)=1`$ and $`P_1P_0(0)=2`$ when each cycle starts by moving right from its lower left. A direct use of the earlier example's test on the two permutation successors would reject this valid square. Use the [general local translation](../logic-symmetry-regular/diamonds.md), then check orthogonal availability and commutation **on logical steps**. Only the nonidentity joins matter for connectivity.
