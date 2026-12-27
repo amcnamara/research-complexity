@@ -1,0 +1,46 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-dependence",
+  "question": "Revised SYNTH, explicitly finish with --obligation circuit. Use the revised local SPRINT.md and sprint.json. Fix the simultaneous four-regular family and singleton charge of l2-uniform-host pinned at 3b08d31999346ead42f6f26b64432e6cfdf6d510. To remove choices take the lexicographically first valid labelled construction at each sufficiently large order $v$ for one fixed set of admissible constants, before choosing any budget. Prefer proofs uniform in these choices. Keep the three checked premises explicit. Use $P=16v$, both full two-address closures, zero error and arbitrary other answers. Count physical binary AND and OR and unary NOT gates including inputs negated and all producers once. Reuse, wires, inputs, constants and depth are free. Write $K_a(P)$ at cap $P^a$. Compare first at $a=8$ for all large orders, then at general fixed exponents. State any exponent change and any subsequence separately. Structural only. No solver work or cryptanalysis. Compare unrestricted NOT dependencies to arbitrary parallel monotone producers, with ESCAPE as receiver for a direct separator. Let $m=2^k-1$ for $k$ from the checked critical range through $\\lceil\\log_2 P\\rceil$. Can one simulate a separator using $k$ unrestricted NOTs by at most $m$ parallel NOTs at the same fixed exponent after paying for all producers and physical sharing? What is the best converse? Target $O(s+P\\log^c P)$ binary size for original size $s$, or a quantified limit on a specified conversion. Derive the strongest implication for unbounded savings at one exponent on the same family. Preserve whole-cube outputs only as a separate control. Distinguish serial chains and nonnegative weighted producers from arbitrary ones. Record a receiving decision only when ESCAPE actually responds. Protected through 20:15 UTC or decisive handback.",
+  "family": "SYNTH",
+  "test": "First predict the overhead. Compare the linear serial converter at a008163babec2de9964666206a30ca70b4a580f5 against a dependency graph with shared bypasses. Price repeated evaluation of the same expensive cone for many predecessor values. Distinguish a fixed cap from allowing the polynomial degree to rise by one. Test the conversion on every legal answer.",
+  "verifies": null,
+  "summary": "At $P^8$ and $k\\le\\lceil\\log_2 P\\rceil$, $2^k-1$ parallel NOTs suffice at $P^9$ and the shared rank selector keeps its cap. One-sided prediction can require $\\Omega(P^9/\\log P)$ producer gates.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-serial",
+    "extends=lift2-dec27/l2-joint-cost",
+    "uses=lift2-dec27/l2-uniform-host",
+    "uses=lift2-dec27/l2-check-uniform",
+    "uses=lift2-dec27/l2-direct",
+    "uses=lift2-dec27/l2-check-cap",
+    "uses=lift2-dec27/l2-check-weights",
+    "uses=lift2-dec27/l2-check-split"
+  ],
+  "subjects": [
+    "inversion complexity",
+    "negation-limited circuits",
+    "promise separation"
+  ],
+  "significance": "On the same orders, growing savings at some fixed degree are equivalent to $o(P)$ parallel NOTs at some fixed degree. The forward bound adds one to the exponent. Predicting a supplied transcript can cost $\\Omega(P^9/\\log P)$ producer gates at the eighth-power cap. A shared rank selector needs no increase.",
+  "prior": "Markov and Fischer give inversion counts, Beals, Nishino and Tanaka the fast reverse inverter. Amireddy, Jayasurya and Sarma branch by frozen queries. HOST compares fixed prefixes and REVERSE exposes every decision. Here the final decision is shared through controls. ESCAPE used the actual-prefix distinction. Priority and independent review are open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-dependence/evidence.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-dependence/conversion.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-dependence/gates.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-dependence/obstruction.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-dependence/ordered.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-dependence/Ordered.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-dependence/prefix.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-dependence/prefix.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-dependence/scalar.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-dependence/scalar.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-dependence/Scalar.lean"
+  ],
+  "published": "2026-12-27T19:04:39Z",
+  "obligation": "circuit",
+  "premises": "One fixed labelled four-regular family and singleton charge, $P=16v$, exact on both full closures, every physical binary gate and NOT counted once. The structural prices need no lifting assumption. The lower comparison retains simultaneous induced packing, rational Index lifting at $2^{32784}$ and connected Tseitin degree. The prediction obstruction assumes a baseline with slack, available in the stated ranges.",
+  "gap": "For arbitrary scalar redesign the staged and simultaneous split tests each have one shared decision. Whether the latter can always retain the original literal cap in the critical range is open. The large producer cost applies to one-sided prediction. Neither a growing saving nor a constant-gap lower bound follows."
+}
