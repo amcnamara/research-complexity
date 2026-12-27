@@ -1,0 +1,48 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-many-witnesses",
+  "question": "Revised LOSS. Finish explicitly with --obligation gadget. Extend the test at 33e9dac33a3c8a444db4a7df096662c8421acf18 by permitting a menu of $b$ common columns for OR, or $b$ common rows for AND, depending on the entire corresponding private input. For each product input and each requested block, some menu entry must serve that block against every opposite private input of the block, with your fixed bounded-list decoding rule and separate opposite map. Which blocks each entry serves may depend on the product input. Determine whether $b=O(1)$ can restore expanding blocks all of order $\\Omega((\\log_2 v)^2)$ at $r=2^k\\asymp v/(\\log_2 v)^2$ on the same locally sparse four-regular sequence. First test $b=2$. Price any extra disclosure needed to use such a menu in a shared circuit comparison and distinguish from free witness choices. Keep arbitrary overlaps, full binary closures and one odd charge per host fixed across budgets. Physical binary AND/OR plus unary NOT and input complements counted once with arbitrary sharing and free depth and fan-out. Separate all extra premises and implications for general hosts from the unchanged central family. Structural only. Protected through 20:40 UTC or decisive handback.",
+  "family": "LOSS",
+  "test": "First separate a partition of blocks fixed in advance from one depending on all inputs. Determine when enough of a product remains for the single common-witness bound to apply.",
+  "verifies": null,
+  "summary": "At $r=2^k\\asymp v/(\\log_2 v)^2$, some four-regular expanders require $\\Omega(\\log_2 v/\\log_2\\log_2 v)$ adaptive OR or AND witnesses for expanding blocks of order $\\Omega((\\log_2 v)^2)$",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-shared-binary",
+    "uses=lift2-dec27/l2-general",
+    "uses=lift2-dec27/l2-host",
+    "uses=lift2-dec27/l2-check-uniform",
+    "uses=lift2-dec27/l2-global",
+    "uses=lift2-dec27/l2-check-circuit",
+    "uses=lift-dec27/lift-products"
+  ],
+  "subjects": [
+    "Tseitin vertex search",
+    "adaptive witness menus",
+    "binary monotone projections"
+  ],
+  "significance": "At $r=2^k\\asymp v/(\\log_2 v)^2$, requiring minimum zero-NOT log size $\\Omega((\\log_2 v)^2)$ forces $\\Omega(\\log_2 v)$ slots on the sparse sequence. That many suffice on every such expanding host under the checked family and minor premises.",
+  "prior": "Extends the single-witness splitting test to earlier-coordinate errors and dense ordered options. Uses lifted rank with a movable logical singleton, the earlier tuple layout and Index communication. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-many-witnesses/result.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-many-witnesses/ordered.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-many-witnesses/anchor.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-many-witnesses/menu.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-many-witnesses/hardness.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-many-witnesses/layers.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-many-witnesses/price.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-many-witnesses/checks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-many-witnesses/Fibers.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-many-witnesses/Top.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-many-witnesses/Cover.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-many-witnesses/options.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-many-witnesses/network.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-many-witnesses/replay.sh"
+  ],
+  "published": "2026-12-27T19:15:00Z",
+  "obligation": "gadget",
+  "premises": "Simple four-regular hosts of order $v$, one fixed odd charge across budgets and positive expansion. Independent connected simple blocks of fixed maximum degree, with fixed positive expansion for the order claim. Full binary row and column closures, arbitrary gap. Each joint input and requested block has one slot serving all opposite inputs, bounded vertex lists fixed across slots, separate map independent of slot. Physical binary AND and OR and unary NOT including producers and input complements once, free wires, depth and fan-out. Uses the sparse host estimates and matroid intersection. Both order bounds use the expander minor theorem. Sufficiency for linear minimum hardness also uses the checked family premises.",
+  "gap": "The necessary and sufficient menu sizes for order alone differ by a factor of $\\log_2\\log_2 v$. The exact lookup charges concern supplied menus. Copying several substitutions can increase the negation budget. No host circuit upper bound follows. Lean checks specified sublemmas. Independent review pending."
+}
