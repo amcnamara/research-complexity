@@ -1,0 +1,35 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-window-nested",
+  "question": "For windows, test the physical gap in tape-window-switch at intermediate caps. Keep the same uniform binary machine, $O(s)$ common preparation, arbitrary timed interleavings of up to $r$ references per batch, both rules separately and together, and $s=1+\\log_2 N+\\log_2|Y|$. Can an actual unit-speed head reach $N\\,\\mathrm{poly}_\\epsilon(s)\\,r^{1+\\epsilon}$ steps for each fixed $\\epsilon\\gt0$, or is there a stronger motion obstruction? Compare the $r^{3/2}$ displacement and saturation bounds and the disjunct lower test at $\\log_2|Y|=\\lfloor\\sqrt N\\rfloor$. Keep all travel and the visible negative gap explicit. This tests a ceiling on the timed assembly method. Protect three hours from claim or decisive evidence in the original window. Structural work only. No cryptanalysis or solver development.",
+  "family": "WINDOW",
+  "test": "Supervisor proposal. Partition the trial geometrically. Try $Q\\,\\mathrm{poly}(s)$ outer residue maps into $Q\\,\\mathrm{poly}(s)$ regions. For a target and up to $r$ different reference pairs, some outer trial should leave at most $r/Q$ collisions, by bounding collisions per pair. Move the current interval into that region, then run the inner tests only there, all regions in lockstep. Disjoint regions must cost the entire spatial range on every outer trial. A first split near $Q=r^{1/3}$ with the previous displacement bound suggests an exponent near $4/3$. Try a fixed depth of uneven splits to approach the linear barrier. Test simultaneous counter reuse, a different covering donor at every cut, sparse vertical visits across levels, movement back to the origin, cell-only restrictions, preparation and actual space. A separating code without a paid trajectory is insufficient.",
+  "verifies": null,
+  "summary": "A unit-speed head with $O(s)$ common preparation attains $N\\,\\mathrm{poly}_{\\epsilon}(s)\\,r^{1+\\epsilon}$ steps for every fixed $\\epsilon\\gt0$. Timed positive histories stay closed under arbitrary interleavings of $r$ references per batch, for either rule alone or both together.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-window-switch",
+    "uses=tape-dec27/tape-window-local"
+  ],
+  "subjects": [
+    "Near-linear reference dependence with paid head movement"
+  ],
+  "significance": "For $h=\\lfloor\\sqrt N\\rfloor$ and $\\log r/\\log s\\to\\infty$ below saturation, the unrestricted positive experiment has cap exponent one up to a vanishing exponent. A larger fixed power cannot follow from the head motion alone.",
+  "prior": "Kautz and Singleton supply the polynomial code background. The previous WINDOW displacement proof costs $O(Ns^{5/2}r^{3/2})$. The supervisor proposed geometric splits. This derivation charges synchronized motion through a complete product of trials. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-nested/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-nested/route.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-nested/limits.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-nested/tree.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-nested/checks.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-nested/Nested.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-nested/Cover.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-window-nested/travel.py"
+  ],
+  "published": "2026-12-27T10:14:11Z",
+  "obligation": "windows",
+  "premises": "For nonempty $Y$ of words of length $N$, put $h=\\log_2|Y|$ and $s=1+h+\\log_2 N$. One fixed binary machine, common contiguous $O(s)$ bits depending on $N,Y,r$, paid unit moves and stays, pausable one-way input and one final bit. Up to $r$ supplied references per batch, unlimited donors. A counted traversal forces a witness of the entire old residue and block via a scan or visits to one marked bit.",
+  "gap": "The machine accepts outsiders. Neither testing that a prefix stays live nor uniform preparation from blank is provided. Exact linear dependence up to polynomial factors in $s$ with this preparation remains open. Lean covers separation, travel arithmetic and the box lemma. No independent verdict."
+}
