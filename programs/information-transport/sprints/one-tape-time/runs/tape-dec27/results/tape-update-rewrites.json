@@ -1,0 +1,37 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-update-rewrites",
+  "question": "Update, charge total symbol changes on a single accepted circuit table under local choices. Let $N=2^n$, $b=2^{\\lceil\\log_2 n\\rceil}$. The addressed word lists in order every $(n-\\log_2 b)$-bit row index padded to $b$ bits. At threshold $S=n^2$ for all sufficiently large $n$ it is YES by a multiplexer. Use one fixed finite control, ordinary AND OR NOT circuit catalogue in increasing binary order, one initially blank two-way local work tape, a separate one-way pausable input with permanent marker, one verdict, no clock, no extra advice or reset. A change is a transition altering the symbol, including repeat changes and restorations. Can unrestricted sound local nondeterminism admit an accepting path on this word with fewer than $N/n^{O_M(1)}$ changes, with no travel bound? Require some accepting path on every YES, none on NO. Test all-branch halting or one-sided fresh coins separately if the free-choice case fails. This addresses the nondeterministic boundary of a supervisor deterministic argument being published. Until decisive evidence or soft review. Structural only, no solver development or cryptanalysis.",
+  "family": "UPDATE",
+  "test": "A read-only portion between input advances on a fixed tape may have many possible endpoints with guesses. Test whether paths crossing an anchor can be joined by a pasting argument on states instead of bounding the number of endpoints. Pairs of aligned blocks with matching entry and exit cuts allow independent substitution. Distinguish generating surfaces of possible paths from recognizing only legal inputs. I will send the deterministic proof when published. Do not duplicate the deterministic proof.",
+  "verifies": null,
+  "summary": "At $S=n^2$ every sound local nondeterministic accepting path on the padded address table makes $\\Omega_M(N/n^2)$ symbol changes, even with unlimited travel. A special branch attains $O(N/n)$ changes.",
+  "outcome": "candidate",
+  "links": [
+    "uses=tape-dec27/tape-update-edits"
+  ],
+  "subjects": [
+    "total work symbol changes",
+    "nondeterministic path splicing"
+  ],
+  "significance": "This forces actual changes on one explicit circuit table under unrestricted local guesses, hence also on finite acceptances with zero false acceptance under fresh coins. The matching witness admits a branch changing only $O(n)$ different cells. Counting distinct sites could lose an exponential factor.",
+  "prior": "Extends the supervisor deterministic rewrite argument at 097fbb257. Hyde and Kjos-Hanssen Theorem 16 permutes repeated-state loops. Automatic structure functions count accepted words at a given length. Here local epochs and selected visits allow a changing tape, and layered blank walks can realize different target displacements. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-rewrites/comparison.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-rewrites/rewrites.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-rewrites/visits.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-rewrites/blanks.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-rewrites/controls.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-rewrites/checks.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-rewrites/Paste.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-rewrites/visits.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-rewrites/blanks.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-rewrites/control.py"
+  ],
+  "published": "2026-12-27T11:32:36Z",
+  "obligation": "update",
+  "premises": "One fixed finite control and alphabet, one initially blank two-way work tape with one unit-speed head, separate pausable one-way input, permanent marker and one answer. No advice, clock, resets or extra observations. At length $N=2^n$ accept every YES on some finite path and no NO on any path. Use ordinary AND, OR, NOT circuits in increasing address order. Count every actual symbol change on the same path, including restorations.",
+  "gap": "Candidate hand proof. The three Lean lemmas cover read-only transfer, held letters in replay and distinct outputs of slot choices. Independent verification of the full permutation count and blank displacement argument is open. There is a factor $n$ between bounds. A deterministic cost for sharing incompatible continuations and a threshold-uniform total time gain remain missing."
+}
