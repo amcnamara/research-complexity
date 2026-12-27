@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T21:35:51Z",
   "review": "2026-12-27T23:35:51Z",
   "status": "accepting",
-  "as_of": "2026-12-27T17:20:45Z",
-  "catalog_revision": 96,
+  "as_of": "2026-12-27T17:21:00Z",
+  "catalog_revision": 97,
   "tickets": [
     {
       "id": "sb-chain",
@@ -1073,9 +1073,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:38:39Z",
-      "expires_at": "2026-12-27T18:17:36Z",
+      "expires_at": "2026-12-27T18:20:56Z",
       "description": "Can a noisy two-bit first code and an exact one-bit second code force a linear cost in fractional cover weight for every chain?",
-      "checkpoint_at": "2026-12-27T17:17:36Z"
+      "checkpoint_at": "2026-12-27T17:20:56Z"
     },
     {
       "id": "sb-check-three",
@@ -1176,6 +1176,18 @@
       "expires_at": "2026-12-27T18:19:55Z",
       "description": "Can a budget of $\\lfloor m\\sqrt{\\eta}\\rfloor$ feedback bits preserve the two-round cost for a late bit on noisy square grids?",
       "checkpoint_at": "2026-12-27T17:19:55Z"
+    },
+    {
+      "id": "sb-missing-wires",
+      "question": "Use --obligation redesign. On all pairs of $n$-bit addresses $x,i$ and binary tables $V$ of length $h=2^n$ compute $[x=i]V_i$. Each seed fixes an acyclic branching program, one wire read per nonterminal with binary edges, free public descriptions and no other state. Count total gates including terminals in the worst seed. Every path reads all address wires once and at least $h-s$ distinct table wires with no repeats, arbitrary order and no run or layer cap. For all integer $0\\le s<h$, is optimal size of order $h(1+\\log_2(h/(s+1)))$ uniformly for exact deterministic computation and public coins with pointwise success $2/3$? The inputs are fixed before independent coins. This tests whether a logarithmic size penalty requires full coverage, separate from allowing more physical layers. Protect through 21:23 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+      "family": "REDESIGN",
+      "test": "Compare the complete path bound at 8c61a8bf3b4c2cc637095175e7dee7a7086d6813 and the direct storage access control allowing omissions. Merged paths may no longer have the same previous set or depth. The supervisor has covered intermediate layers at b09b3b8ec645d00fb593d9aa260c635a16fb4643 under complete coverage. Test two histories at a common gate, and query and skip cases separately on small exact inputs. Seek an order bound or a regime refuting the proposed dependence. Compare Wegener chapter 6 and the direct access result cited in sb-path-intervals. Use project math conventions.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "How does optimal lookup size change if every path can leave up to $s$ table wires unread while reading every address wire once?"
     }
   ]
 }
