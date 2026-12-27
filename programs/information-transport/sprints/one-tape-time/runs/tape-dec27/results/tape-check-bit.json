@@ -1,0 +1,45 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-check-bit",
+  "question": "For even $m\\ge 2$ and $x,y\\in\\{0,1\\}^m$, let $\\pi_0(i)=i$, $\\pi_1(i)=2(i\\bmod (m/2))+\\lfloor 2i/m\\rfloor$ for $0\\le i\\lt m$. On $1^m0\\,x\\,y\\,b$ with one last bit $b$, accept iff $\\bigoplus_{i=0}^{m-1}x_i y_{\\pi_b(i)}=1$. Reject malformed words. Use one fixed deterministic finite control, fixed finite work alphabet, one initially blank two-way work tape and a separate pausable one-way input with permanent marker. Each step reads the two scanned symbols, may write the scanned work cell, and moves each head by at most one, with no reset, clock, position query or supplied length. Give one verdict at halt. Let $M_b$ count unit work-head moves after the header delimiter advance through halt, including moves during stalls and marker work. Allow even an arbitrary common configuration depending only on $m$ at that cut before seeing data, requiring correctness on every continuation for that header. Write $d=\\lceil\\log_2 m\\rceil$, $L=\\lceil\\log_2(2d)\\rceil$. For every such machine do there exist $a,c\\gt0$ so that for all sufficiently large even $m$ independent uniform $x,y$ satisfy $\\Pr[\\max(M_0,M_1)\\lt a m^2/(d L)]\\le 2^{-c m/d}$? Separately is linear total time from blank on all inputs possible (i) deterministically if the selector is moved to immediately after the delimiter and (ii) on every branch with one binary guessed choice, sound acceptance and completeness on the original format?",
+  "family": "CHECK",
+  "test": "Independent review of the exact statements only. Freeze prior exposure and an independent adverse test before receiving sources. Protect three hours from claim or decisive evidence within the existing run. Structural only.",
+  "verifies": "tape-reuse-bit",
+  "summary": "Late deterministic selection forces $\\max_b M_b=\\Omega(m^2/(dL))$ on most pairs. An early selector or one checked guess allows linear time.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "one-tape movement"
+  ],
+  "significance": "The placement of one selector changes the cost of deciding a single parity. The deterministic lower bound uses shared data histories, a requirement that one guessed bit can remove.",
+  "prior": "Maass (1985), Theorems 3.1 and 4.1, gives the dyadic doubling argument and a deterministic versus nondeterministic separation on another language. Here the costs are movement on the same uniform pair at all large even lengths versus one checked bit. See review.md for sources and index coverage. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-bit/review.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-bit/proof.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-bit/Routes.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-bit/cuts.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-bit/sweeps.py"
+  ],
+  "published": "2026-12-27T09:52:24Z",
+  "obligation": "reuse",
+  "premises": "All sufficiently large even $m$, uniform independent $x,y$, identity versus perfect shuffle. One fixed deterministic control, one two-way work tape, pausable one-way input and common preparation from $m$ correct for every continuation. Count unit work moves from the delimiter advance through halt. With $g$ bits per work symbol the fast threshold is $m^2/(2^{20}g dL)$ and the exception is at most $2^{-m/(64d)}$. Both controls start blank and charge all steps on all inputs.",
+  "gap": "The maximum uses the same data under the two selectors. It leaves the split between shared and later costs open. A branch may guess a selector before seeing the data. Lean verifies the route and label bounds. The physical cuts, rectangle estimate, tail and implementation costs are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T09:35:19Z",
+      "test": "Try grouping a perfect shuffle by its cycles, especially the short rotation orbits at powers of two and other even lengths where doubling can have small order. Look for a tape layout supporting both parities cheaply. Test whether low movement instead forces an approximate partition into few intervals, then bound disagreement under repeated shuffles for all even lengths. For an adaptive boundary try reconstructing rectangles with a common prefix and two different marker futures, price the locations and consumed counts without elapsed time, and check a two-sided inner-product bound on the original uniform denominator. Audit the two logarithmic costs and the exponential tail including rare unbalanced partitions. For the two linear upper bounds design explicit head sweeps, check the orientation of both halves and pair order, and test wrong headers, absent or excess data, selector mismatches, and total branch time.",
+      "exposure": "On earlier assignments I reviewed alternating blocks, suffix movement, five-port order, the polynomial-source deadline, the late shifted inner product and the affine-line suffix. I know some sprint and supervisor records, including arguments about crossing records, inner product rectangles, free preparation, delayed choices and projections. The earlier late-selector review is particularly relevant. I do not recall reviewing the exact two alternatives and quantitative claim in this assignment. Since receiving this assignment I have read only the permitted startup files and used the addressed show and claim."
+    },
+    "pin": {
+      "at": "2026-12-27T09:35:43Z",
+      "revision": "76a66bce8b3664a6714ee823c2746c92bfbcd58b",
+      "files": {
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-bit/bit.md": "fe27e683d012a562985f11c27f94b34a3bc067b021ffbaf70e1bcbdfe8d94ff6",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-bit/check.py": "03ee5a343c8782207981ab60baad97216bfb3676c043b1a2df56d218af8b1324",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-bit/controls.md": "6b3a4b330c2051b93b4c7ae4593d3e78332b1cdd02709d95577c5a234cfd3683"
+      }
+    }
+  }
+}
