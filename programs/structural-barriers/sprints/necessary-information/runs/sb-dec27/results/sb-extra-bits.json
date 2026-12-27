@@ -1,0 +1,39 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-extra-bits",
+  "question": "Use --obligation decoder. Retain the unrestricted exact binary model of sb-array and sb-joint at d90cc64144c4ea9a51d0bd438ac9a0e28eda116b. A supplier sends at most $p$ bits about an arbitrary word in $[h]^t$ before the axis is known. Observer sees that label, axis and arbitrary $h$-bit table. The reader receives only the report, axis and selected word entry and must give its table bit. Fixed binary lengths, no coins or side channels, free public maps and work. Let $K$ minimize the largest side of a covering family of at most $2^p$ boxes, and $Q$ independently minimize the common report length. Is $Q-K$ bounded by an absolute constant for all $p,t,h$, or can it diverge? Seek a size-uniform result or a quantitative obstruction in an uncovered growing regime. Protect to 19:25 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "MINIMALITY",
+  "test": "Park the two prescribed residue examples. One extra bit there does not answer this question. For a baseline, a union of $O(p+1)$ random binary linear arrays of dimension $K$ can cover every side on each axis at additive cost $O(\\log(p+2))$. Also compare the product of $\\lfloor h/K\\rfloor$ blocks per axis when $h$ is large versus $K^2$. Test whether one can keep a constant list by deliberately changing the box family at intermediate widths or prove a lower bound against all redesigns. Include a small exact control and a proof target. Stop on resolution, prior coverage or a quantitative barrier. Use project math conventions.",
+  "verifies": null,
+  "summary": "For exact binary tables the optimized gap satisfies $Q-K\\le16+K/t+32K^3/h^2$ under unrestricted supplier redesign.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-array",
+    "uses=sb-dec27/sb-joint"
+  ],
+  "subjects": [
+    "covering arrays",
+    "small shadow partitions",
+    "torus coverings"
+  ],
+  "significance": "A single binary matrix gives a constant cost above minimum width in a growing range. On one infinite family at most one extra bit suffices while every disjoint product loses order $\\sqrt K$ bits. A quantitative limitation survives arbitrary tag changes within the product count.",
+  "prior": "Barnes and Jaffe, Cubes in the Torus v1, Lemmas 4.1 to 4.3 and Section 5 give the ternary covering bound and color lift. Hollmann and Tolhuizen v1, Corollary 2.2 and Theorem 2.3 give cyclic bases. Kopparty and Sha v1, Theorem 3.6 bounds projections. The rounded decoder and sparse stability comparisons await review. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-extra-bits/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-extra-bits/prior.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-extra-bits/budget.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-extra-bits/lift.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-extra-bits/lift.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-extra-bits/Rounding.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-extra-bits/aligned.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-extra-bits/stability.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-extra-bits/Lee.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-extra-bits/stability.py"
+  ],
+  "published": "2026-12-27T16:01:12Z",
+  "obligation": "decoder",
+  "premises": "Exact fixed binary messages and free public maps. One supplier cover before the axis, one array per axis. Only the observer sees the supplier label. Width and report optima are independent. Concatenate ternary places before charging the supplier, round multiplicities and reserve rank within each component.",
+  "gap": "A constant for all parameters or a divergent optimized gap remains open. Sparse stability rules out the product estimate for color counts on a growing family where cyclic redesign attains equality. It gives no converse for arbitrary covers. Lean checks the signed recursion and minimum Lee weight."
+}
