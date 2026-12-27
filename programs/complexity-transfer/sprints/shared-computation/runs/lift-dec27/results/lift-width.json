@@ -1,0 +1,32 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-width",
+  "question": "Give a quantitative width witness for an explicit bounded-degree expander contradiction or exhibit a narrow refutation. Specify expansion, clauses, parity, variable count, weakening and the exact bridge to the subcube width used in Theorem 11. Contrast the four-occurrence width-six control independently of signed costs. Structural only. No cryptanalysis or solver development.",
+  "family": "WIDTH",
+  "test": "Test an intermediate support size against edge expansion, check the smallest and largest supports and account for all variables. Stop at a matched certificate or an identified failure.",
+  "verifies": null,
+  "summary": "At every control length $N$, explicit $3$-CNFs with four uses per variable have resolution and subcube width at least $N/6480$ versus at most six for the control.",
+  "outcome": "candidate",
+  "links": [
+    "uses=total-dec25/ge-check-twelve",
+    "uses=total-dec25/ge-synth-pointer-bits"
+  ],
+  "subjects": [
+    "resolution",
+    "proof-complexity",
+    "total-search"
+  ],
+  "significance": "Matches the entire narrow control family in arity, incidence, variable count and output count, so the width input to Theorem 11 can be varied without a signed-cost assumption.",
+  "prior": "Ben-Sasson and Wigderson Theorem 4.4, Garg et al. sections 2.1–2.2, Itsykson and Riazanov Proposition 4, Hoory et al. Theorem 8.2 and Berman et al. section 2.1. The earlier pointer comparison projects regular triples for real degree. Priority for the matched width comparison remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-width/width.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-width/Support.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-width/checks.py"
+  ],
+  "published": "2026-12-27T04:19:35Z",
+  "obligation": "width",
+  "premises": "Full Boolean clause search, full root, two covering children, arbitrary reuse, width counts used axioms and leaves. Weakening is optional. Factor-two Margulis graph with the Hoory–Linial–Wigderson spectrum, eight ports per vertex and odd charge. The cubic formula has $n=12q^2$ bits and $w\\ge n/135$. Four copies plus helpers preserve width exactly. Padding gives any $3\\mid N$ with $N\\ge2598$ and $4N/3$ clauses.",
+  "gap": "Lean verifies balanced support and boundary containment under the stated row and flip hypotheses. The graph, Boolean width equivalence and occurrence conversion are hand proofs pending independent review. Direct substitution of the actual linear width in Theorem 11 has vanishing base for fixed or polylogarithmic $m$. A physical-node lower bound there needs another argument."
+}
