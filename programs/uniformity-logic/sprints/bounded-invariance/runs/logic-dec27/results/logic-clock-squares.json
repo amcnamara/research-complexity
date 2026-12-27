@@ -1,0 +1,49 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-clock-squares",
+  "question": "Under clock, symmetry and endpoint, test the exact-size obstruction in logic-symmetry-degree at 65c92b2356fd6c203e4bb7815879cd642ee42c06. In ordinary two-name first-order logic with equality, simple undirected adjacency and a singleton for the first vertex, require exactly half of the first choices on one labelled graph of maximum degree at most three. Can one effectively compile each finite nondeterministic blank machine into one sentence and a strictly increasing polynomial-time unary length map whose positive balanced sizes are exactly the individual images of accepting times, including time zero, with no extra sums or gap sizes? Charge setup and writing and specify halting and clock conventions. If achieved, test whether existence of a uniform algorithm polynomial per fixed sentence at prescribed unary sizes is equivalent to $\\mathrm{E}=\\mathrm{NE}$ in this model. Keep the inclusive question distinct. Protect through 15:43 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "CLOCK",
+  "test": "Test a bounded number of isolated points as a global allowance for exactly one computation corner. Account for the integer change when a true point becomes false, for detecting the allowed count from a first point, and for any mixture of failed or unmarked components that could use up this allowance. Use the disjoint-double lemma as an adverse control.",
+  "verifies": null,
+  "summary": "One isolate forces a single accepting square of size $2c_M(t+1)^2$ at exact half in degree three. Prescribed-size inspection is equivalent to $\\mathrm E=\\mathrm{NE}$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-symmetry-degree",
+    "uses=logic-dec27/logic-synth-degree",
+    "uses=logic-dec27/logic-check-degree",
+    "uses=logic-dec27/logic-synth-orders",
+    "uses=logic-dec27/logic-symmetry-cycle",
+    "uses=logic-dec27/logic-clock-first"
+  ],
+  "subjects": [
+    "finite spectra",
+    "finite-model-theory",
+    "order-invariance"
+  ],
+  "significance": "The first-point balance test can force a single computation even across disconnected candidates. The prescribed criterion already holds for one fixed sentence. Without the one- and two-isolate classes the uniform exact criterion reduces to p-optimality, which is also the inclusive criterion.",
+  "prior": "SYMMETRY at degree three permits sums of squares. SYNTH locality gives the cutoff of three isolates. Dawar and Kopczyński Theorem 2.4 permits unary colours and full first-order logic. Chen, Müller and Yokoyama Theorem 3.7 treats exact halting. The new allowance, sparse obstruction and residue transfer need separate review. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/corner.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/squares.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/inspection.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/boundary.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/failures.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/checks.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/sources.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/Balance.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/Grid.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/Multiples.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/Failures.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/pointed.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/replay.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/partial.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-squares/boundary.py"
+  ],
+  "published": "2026-12-27T13:53:44Z",
+  "obligation": "clock",
+  "premises": "One labelled simple graph of maximum degree at most three. Ordinary first-order equality, adjacency, two reusable names and a first-point singleton. Exactly half its choices must succeed. Each finite blank machine gives one sentence before the bound. Count simultaneous transitions with legal stops including zero. Charge all description setup and unary writing. One deterministic inspector across sentences, polynomial per fixed sentence with no supplied exponent.",
+  "gap": "No decision of $\\mathrm E=\\mathrm{NE}$ or p-optimality follows. Lean checks finite coverage, unique grid coordinates, failure ownership, seams and arithmetic under stated hypotheses. The cell decoder, history rule and complexity transfers need independent review. The additional classification groups all isolate counts at least three together."
+}
