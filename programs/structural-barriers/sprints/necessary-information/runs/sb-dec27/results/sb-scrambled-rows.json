@@ -1,0 +1,37 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-scrambled-rows",
+  "question": "Use --obligation barrier. Keep the exact signed model of sb-layout-count at e3d79c2e9a8a14403bd77d9e9376c38f98975aac with $m=2^a$, $w=a^2$, $k=\\lfloor a/2\\rfloor$, identical full profiles, linear gate cost on both sides and at most $a$ changed data columns. Suppose one has an exact $O(m)$ movement reader with all physical row slots before all column slots before the payload. Permit arbitrary permutations inside each part, including arbitrary order of first occurrences of signed rows, and no restriction on request concentration. Must the other admit $o(ma)$ work moves through halt on all finite inputs? Optimize target over all layouts. Protect until 21:32 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "BARRIERS",
+  "test": "The chronological restart at 95af0fed1a50fe70913d044ac285edcce8b87fe6 removes the concentration premise but relies on a short rank interval hitting few digit blocks. Test an interval spread across every such block, charging a description for only the queried subset or establishing loss at the optimum. Retain exact length validation. A failure of this placement alone gives no separation. Compare the parent and Bennett's configuration replay in its comparison. Use project math conventions.",
+  "verifies": null,
+  "summary": "At $k=\\lfloor a/2\\rfloor$ with matching profiles, a linear reader with rows, columns then payload in any internal orders transfers to $o(ma)$ movement, even if all $a^2$ data columns change.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-concentrated",
+    "extends=sb-dec27/sb-profile-access",
+    "extends=sb-dec27/sb-half-profile",
+    "uses=sb-dec27/sb-layout-count"
+  ],
+  "subjects": [
+    "Prepared tape movement and arbitrary row order",
+    "Local decoding of signed differences"
+  ],
+  "significance": "One shared description recovers all $a^2$ data bits of both endpoints at every changed address in $O(m a^{1/4}(\\log a)^3)$ bits overall. A linear versus $\\Theta(ma)$ gap would require every linear reader on the cheaper side to violate the three-part order.",
+  "prior": "Same researcher as the parent. Bennett (1989), Theorem 1, replays saved configurations. Krotov (2018), Lemma 1, expresses trades by equal subcube counts. Navon and Samorodnitsky (2007), Proposition 1.3, give spectral coverage. Inverse-inclusion sampling and boosting are standard. The new step uses a signed projection and a shared sample to decode whole changed words before reordering those slots. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-scrambled-rows/movement.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-scrambled-rows/words.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-scrambled-rows/Decode.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-scrambled-rows/Placement.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-scrambled-rows/words.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-scrambled-rows/slots.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-scrambled-rows/comparison.md"
+  ],
+  "published": "2026-12-27T18:06:47Z",
+  "obligation": "barrier",
+  "premises": "Exact signed decisions with $m=2^a$, $w=a^2$, $k=\\lfloor a/2\\rfloor$ and equal full profiles. For every fixed deterministic $O(m)$ source with all rows before columns before payload and arbitrary permutations inside the parts, a fixed target control on one prepared writable tape reorders only changed row slots. One pausable input, common preparation per size, no randomness and $O(m a^{5/8}(\\log a)^{3/2})$ moves through halt on every finite input. Neither linear gates nor a bound on differing columns is needed.",
+  "gap": "Arbitrary interleaving of parts is open. A column hit before the first row hit can invalidate the single zero history. The spectral and movement proofs await independent review. No class implication."
+}
