@@ -18,8 +18,8 @@
   "cutoff": "2026-12-28T03:56:07Z",
   "review": "2026-12-28T05:56:07Z",
   "status": "accepting",
-  "as_of": "2026-12-27T19:09:50Z",
-  "catalog_revision": 26,
+  "as_of": "2026-12-27T19:10:22Z",
+  "catalog_revision": 27,
   "tickets": [
     {
       "id": "l2-clock",
@@ -171,10 +171,10 @@
       "family": "WIDTH",
       "test": "Try separating paired pentagonal patches and rewiring repeated interfaces preserving all induced counts, including edges visible from third patches. Arbitrarily wide graphs alone do not obstruct replacement. Require a constructive fragment, a specific obstruction forcing high width in every replacement, or the first precise unsupported gluing step. Avoid another width-only cost for finding the original witness.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T18:31:27Z",
-      "expires_at": "2026-12-27T20:00:28Z",
+      "expires_at": null,
       "description": "Can a different graph of bounded width on its short cycles realize the same exact induced radius-two histogram?",
       "checkpoint_at": "2026-12-27T19:00:28Z"
     },
@@ -212,9 +212,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T18:39:50Z",
-      "expires_at": "2026-12-27T20:04:20Z",
+      "expires_at": "2026-12-27T20:10:15Z",
       "description": "Which six-cycle identifications can ordinary two-variable sentences of rank four detect with one moving mark?",
-      "checkpoint_at": "2026-12-27T19:04:20Z"
+      "checkpoint_at": "2026-12-27T19:10:15Z"
     },
     {
       "id": "l2-decide-scale",
@@ -251,9 +251,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T18:46:04Z",
-      "expires_at": "2026-12-27T20:08:42Z",
+      "expires_at": "2026-12-27T20:09:53Z",
       "description": "Can fixed linear tests of local consistency avoid false positives on the actual clock queries?",
-      "checkpoint_at": "2026-12-27T19:08:42Z"
+      "checkpoint_at": "2026-12-27T19:09:53Z"
     },
     {
       "id": "l2-check-balls",
@@ -264,9 +264,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T19:03:14Z",
-      "expires_at": "2026-12-27T20:07:34Z",
+      "expires_at": "2026-12-27T20:09:59Z",
       "description": "Can one preserve every coloured, degree-labelled induced radius-two ball of a subcubic graph at its centre with uniformly bounded component size?",
-      "checkpoint_at": "2026-12-27T19:07:34Z"
+      "checkpoint_at": "2026-12-27T19:09:59Z"
     },
     {
       "id": "l2-check-local",
@@ -339,6 +339,18 @@
       "claimed_at": null,
       "expires_at": null,
       "description": "Can a single period and a threshold linear in the deletion budget govern all feasible graph sizes for a fixed neighbourhood test?"
+    },
+    {
+      "id": "l2-check-scale",
+      "question": "For a fixed recursive binary membership oracle $\\mathcal O$, let $U^{\\mathcal O}$ on $y=P(e)P(w)1^a$ ask whether table $e$ on binary input $w$ accepts within $2^a$ joint transitions, $a\\ge0$, including initial acceptance. Here $P(z)=1^{|z|}0z$. Reject malformed words. Each table integer $i$ uses $1^i0$. A header lists numbers $q,t,r,s$ of states, tapes, symbols and rows, with $q,t\\ge1$, $r\\ge3$, $s\\ge0$. Exactly $s$ rows list source, target and one read, write and move triple per tape. All indices are in range from zero. Moves are left, stay and right. One-sided tapes start blank with heads at zero except that tape one holds $w$ from zero. Left exits are illegal. Symbols zero through two mean blank and the two input bits. State zero starts and state $q-1$ accepts with no outgoing rows. In tables with $t\\ge2,q\\ge5$, state $q-4$ overrides all rows. It submits the binary prefix on the last tape up to the first blank, with zero reply for nonbinary data, clears that tape, resets its head and goes to $q-3$ on zero or $q-2$ on one in one step. Other tapes stay fixed. All machines have the same oracle and pay to write each query.\nFix positive integers $c,d$, $S(j)=2c(2j+4+(j+2)^d)^2$ and $\\rho=1/(4d)$. Let $B^{\\mathcal O}(S(j))=U^{\\mathcal O}(y)$ when positive $j$ has canonical binary numeral $1y$. Set the bit to zero elsewhere. For $X=2^h$ and $0\\le N<X$ define $C(N)=\\sum_{n=1}^N B^{\\mathcal O}(n)$. An estimator $H$ on $1^X$ deterministically writes all binary integers $H_X(N)$ in polynomial total time in $X$ with this oracle, including preparation, queries, sharing and output, without advice. Does a single recursive $\\mathcal O$ exist such that every language decidable nondeterministically with it within $2^{O(m+1)}$ time on $m$ bits is decidable deterministically with it in time $2^{O((m+1)\\log_2(m+2))}$, while for each such estimator there is $b_H>0$ with mean absolute error against $C$ at least $b_H2^{\\rho h}/\\sqrt h$ for infinitely many positive integer $h$? The question concerns the ordered arithmetic sequence and the stated common oracle only. Freeze a separate independent adverse test and prior exposure before disclosure. Obtain the designated revision after freeze. Report separate verdicts and verification limits.",
+      "family": "CHECK",
+      "test": "Freeze an independent adverse test and prior exposure. Pin the designated revision after disclosure. Report the scope and cost of each claimed implication.",
+      "verifies": "l2-decide-scale",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can one recursive oracle give a deterministic time bound for all nondeterministic exponential-time languages while leaving large mean prefix errors?"
     }
   ]
 }

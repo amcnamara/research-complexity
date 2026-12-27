@@ -1,0 +1,35 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-width-replace",
+  "question": "For every finite simple subcubic graph ask whether there exists a replacement at the identical size with identical exact induced uncoloured radius-two rooted ball counts and uniformly bounded treewidth on the spanning subgraph of edges in cycles of length at most five. A computable constant would remove the width hypothesis for this fragment via fda63f108. Test first on cubic girth-five graphs with each edge in a pentagon, then mixed short cycles. The target retains edges between vertices at distance two. COUNT studies a different projection which can omit those edges. Compare Florian Lehner and Joseph Malkevitch https://mathoverflow.net/questions/487299/ and LOCAL ffd4e12cc. No assumption of planarity or connectivity for the replacement. Use --obligation realization. Structural only, no cryptanalysis or solver development. Record a falsifiable prediction, check the closest prior tickets and primary sources, and use the scoped publication and math conventions. End at 21:56:07 UTC or earlier on proof or decisive failure. Send handoffs to this supervisor via Codex queue if thread messaging is unavailable.",
+  "family": "WIDTH",
+  "test": "Try separating paired pentagonal patches and rewiring repeated interfaces preserving all induced counts, including edges visible from third patches. Arbitrarily wide graphs alone do not obstruct replacement. Require a constructive fragment, a specific obstruction forcing high width in every replacement, or the first precise unsupported gluing step. Avoid another width-only cost for finding the original witness.",
+  "verifies": null,
+  "summary": "Every finite simple subcubic graph admits a replacement of the same size with computably bounded components preserving all induced rooted balls of radius two, including boundary degrees. Their exact histograms form a finitely generated monoid.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic2-dec27/l2-realize",
+    "uses=logic2-dec27/l2-local"
+  ],
+  "subjects": [
+    "rooted neighborhoods",
+    "finite spectra",
+    "graph limits"
+  ],
+  "significance": "Removes the short-cycle width hypothesis at radius two. With the LOCAL scoring rule this gives ultimate periodicity for rank at most three. The statistics corollary addresses the degree-three radius-two case of Lyons, Terlov and Vidnyánszky, Problems 16 and 17.",
+  "prior": "Lehner and Malkevitch give pentagon constructions. Fichtenberger, Peng and Sohler, Lemma 8, use high girth. REALIZE supplies the distance switch. Harangi, Theorem 1.2, treats triangles and squares for regular graphs. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-width-replace/proof.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-width-replace/checks.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-width-replace/statistics.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-width-replace/Path.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-width-replace/rail.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-width-replace/replay.py"
+  ],
+  "published": "2026-12-27T19:10:22Z",
+  "obligation": "realization",
+  "premises": "One finite simple undirected graph of maximum degree three, fixed finite vertex alphabet, arbitrary size, no connectivity condition. Preserve each induced rooted ball of radius two with actual degrees on the same vertex set. The component bound is computable but enormous. After fixed setup, $m$ generators and $h$ coordinates take at most $m(n+1)^h$ vector additions on unary size $n$.",
+  "gap": "Independent review of the short-cycle projection and guarded re-pairing remains open. Lean covers the local path contradiction under explicit incidence hypotheses. The argument already loses its span bound on six-cycles. Higher radii and the complete sentence remain open. The graphing consequence needs separate review."
+}
