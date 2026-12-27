@@ -1,0 +1,32 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-advice",
+  "question": "Use --obligation redesign. Combine the explicit missing supplier in sb-accuracy at 1ff0ac4327f1eb83042dcfba4f56650a7e9b5282 with the public-coin row budget of sb-chain at eae10f8adb525e4a6c5db91cc6b6092ec32c4153. Let $h=2^n$, $n\\ge2$, $t=h$. The supplier sees $x\\in([h]^4)^t$. Privately send $p$ bits before seeing a row. The observer sees this message, $u\\in[t]$ and arbitrary $V\\in\\{0,1\\}^h$. The reader sees only $(u,x_u)$ and the public coins before sending an $n$-bit hint. The observer then sends $q$ bits to the reader who must return $V_{(x_u)_{c(V)}}$ with $c$ the two parities of the equal halves, interpreted as one of four positions. Fixed binary lengths and no other traffic. Every input fixed before the public coins, pointwise success at least $2/3$, free local work. Determine the optimal exponent of $q$ in $h$ for $p=\\lfloor\\lambda nt\\rfloor$, fixed $0\\le\\lambda\\le1$, and the threshold for bounded $q$. Early disclosure of a selector half still costs only two observer bits. This decides how much private advice destroys that timing advantage. Price the original lengths separately. Protect until 16:25 UTC or resolution. Structural only, no cryptanalysis or solver development. Use project math conventions.",
+  "family": "NECESSITY",
+  "test": "Try concentrating advice on a public subset of rows against distributing partial index bits uniformly. A converse has to charge every joint supplier function without granting the reader its message for free in the construction. Reuse the previously checked round-elimination comparisons only with matching hypotheses. Stop at the sharp transition, a protocol separating the benchmarks, prior resolution or a precise open range.",
+  "verifies": null,
+  "summary": "With four parity-selected addresses, an $n$-bit reader hint and pointwise success $2/3$, the optimal observer reply costs $\\Theta(\\max(1,\\sqrt h\\cdot 2^{-3p/(2t)}))$ bits for $p$ private supplier bits.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-accuracy",
+    "extends=sb-dec27/sb-chain"
+  ],
+  "subjects": [
+    "communication",
+    "information"
+  ],
+  "significance": "For $p=\\lfloor\\lambda nt\\rfloor$ the reply exponent is $\\max(0,(1-3\\lambda)/2)$. Concentrating the budget on one third of the rows erases the growing timing advantage at $\\lambda=1/3$. Enforcing a separate $\\lfloor p/t\\rfloor$-bit cap on what the observer can use in each row moves that threshold to $\\lambda=1$.",
+  "prior": "The four-address converse in sb-accuracy and the public row selection and scalar bound in sb-chain are reused. Chattopadhyay et al. (SIAM J. Comput. 2016, Section 4.2 of the manuscript) and Ko and Weinstein (FOCS 2020, Theorem 1.3) allow an adviser seeing both inputs. Direct round elimination loses the order or accuracy. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-advice/advice.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-advice/Advice.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-advice/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-advice/replay.py"
+  ],
+  "published": "2026-12-27T12:40:54Z",
+  "obligation": "redesign",
+  "premises": "There are $t=h=2^n$ rows and $n\\ge2$. The supplier sees the array and sends $p$ bits privately before learning the row or table. The reader knows the row and its four addresses. The observer knows the advice, row and table. Two half-table parities select one address. Every input precedes shared coins. Fixed lengths include control. At equal supplier and reader budgets an early request costs two observer bits including its answer.",
+  "gap": "The advice must be independent of the table given the array and coins. Letting the supplier see the table permits a one-bit reply with $\\lceil t/9\\rceil$ advice bits. The case of revealing only the selector to the supplier remains separate. Lean covers the finite score argument. The entropy reduction, protocol and applications are hand proofs awaiting independent review."
+}
