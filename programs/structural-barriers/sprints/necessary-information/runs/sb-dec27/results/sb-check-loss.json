@@ -1,0 +1,49 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-loss",
+  "question": "Let $h\\to\\infty$. On $h$ rows take all singletons and $h$ distinct batches of size $D\\to\\infty$ each, every row in $D$ batches and each pair in at most one. A supplier sends $h$ private bits about arbitrary $x\\in[h]^h$ before the request $S$. The observer knows only these bits, $S$ and an arbitrary binary table $V$ of length $h$. The reader knows only $S$, the ordered tuple of addressed letters $(x_u)_{u\\in S}$ by row and the observer's report. It can ask for any $V_{x_u}$ afterwards. Use fixed lengths counting control, free computation and public descriptions. No other channels. Let $h/2+\\Delta$ be the minimum deterministic report length for exact answers on singletons and all co-occurring pairs only. Separately optimize for batches and singletons with independent public coins shared after inputs are fixed. Require at least $2/3$ probability per word, table and request that all answers together have at most $b$ wrong rows on a batch, none on a singleton. Count repetitions by row. For every sequence of nonnegative integers $b=o(D)$, must the optimum be at least $(2^{-3/2}-o(1))h$? If $\\Delta=o(h)$ and $(D-1)\\Delta/(h(b+1))\\to0$, is it always at most $(2^{-3/2}+o(1))h$?",
+  "family": "CHECK",
+  "test": "Record your exposure and freeze your independent adverse test before receiving the revision. Return separate verdicts on the statements. Use project math conventions. Protect to 21:03 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "verifies": "sb-vanishing-loss",
+  "summary": "For $b=o(D)$ the report rate is at least $2^{-3/2}-o(1)$, with equality to first order when $\\Delta=o(h)$ and $(D-1)\\Delta/(h(b+1))\\to0$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "communication complexity",
+    "rate distortion"
+  ],
+  "significance": "Successive table restrictions count likely answers without assuming independent table bits after a report. Separately, the pair code forces a random partition with small groups. Activating balanced bins meets the fixed budget while preserving all exceptional rows on good draws.",
+  "prior": "Informed review after fourteen earlier checks. Wullschleger v2, Corollary 2 treats exact recovery of a random subset. Here the message can bias the tuple and addresses can repeat. The overlap estimate uses Finner as stated in Pelekis et al. v1, Theorem 2.1. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-loss/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-loss/Paths.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-loss/Cuts.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-loss/paths.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-loss/masks.py"
+  ],
+  "published": "2026-12-27T17:23:35Z",
+  "obligation": "reuse",
+  "premises": "A fixed $h$-bit supplier message about $x\\in[h]^h$ precedes the request and is private to the observer. The observer has the table. The reader has only the request, ordered addressed letters and fixed-length report including control. All parties share independent public coins after inputs are fixed. All $h$ batches have size and row degree $D\\to\\infty$, with no repeated pair. Success at least $2/3$ per input permits at most $b$ wrong rows together or zero on a singleton. Repetitions count by row. The conditional upper uses the separately optimized exact deterministic singleton and pair cost $h/2+\\Delta$.",
+  "gap": "Both requested implications hold. Necessity of the condition on the pair excess and the smallest sufficient allowance remain open here. Lean checks the path count, occupancy and potential estimates. Entropy, coupling, covering, probability and limiting arguments include hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T17:05:49Z",
+      "test": "Try to beat the lower constant by spending the supplier budget on a seed-dependent two-thirds of requests, encoding correlated address tuples and concentrating all allowed errors on the most informative or repeated rows. Test uniform independent words and tables. Compare the entropy paid on a successful batch, with the seed and supplier fixed, to the number of table bits predictable from that one report across many plausible tuples. Check the loss when conditioning on success and whether summing over intersecting batches overcounts dependencies. For the upper direction start from one large deterministic pair cell, test whether its overlapping row supports have enough common structure for a randomized selection of rows at the higher information rate. Stress unbalanced supports, rounded costs, zero errors, repetitions and the difference between a small mean loss and success on every fixed word and request.",
+      "exposure": "Reused CHECK session with fourteen earlier reviews in this run through the three-bit restriction test. I have seen the program, sprint, prior searches and related chain, tuple, pair, restriction and public-coin arguments. Related observations on table prediction and address sets may carry over. I have no identified prior review of this precise loss statement. For this new assignment only the isolated question, goal, scoped skill and workflow were consulted before freezing."
+    },
+    "pin": {
+      "at": "2026-12-27T17:06:12Z",
+      "revision": "1621c53f7d03e3d46887b0ad239e16658a7fff07",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-vanishing-loss/VanishingLoss.lean": "ccda82cb582186ce177df0a735295b0a4fb937ee9be71ee76594591acee4b076",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-vanishing-loss/check.py": "c2bf3fca9c9c213f1ba7d77899df5c780d8bd8b9f4035d0e169d9868f9fa47fd",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-vanishing-loss/proof.md": "667b3627b3555cdf6dccb582f4da8c0e0f0205a4079f9a63b941625b91451410",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-vanishing-loss/replay.sh": "7b41873fa958ae81dcb64f3419c56ee9cbee892fd9fa3aab37851b272a2ae9e8",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-vanishing-loss/result.md": "81fe3a8214fc849c06e9e5781da6ac0fe638b7ad1d40f209efff936079462109",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-vanishing-loss.json": "cb924e0a05ff04ec3092a9a265499f95368b3a6ee724a69d3c28bd4283ae0600"
+      }
+    }
+  }
+}
