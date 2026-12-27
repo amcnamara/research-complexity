@@ -1,0 +1,43 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-product",
+  "question": "Circuit. Change the two-address Bob table to $(0,b_e)$ on each edge, retaining all vertex ports. Alice chooses one binary address per edge and Bob chooses one private bit. At each vertex Bob enables exactly the tuples whose incident products sum modulo two to its charge. Accept the upward Alice closure, reject the downward Bob closure, and count physical binary AND and OR and unary NOT gates including producers with arbitrary reuse. Determine whether on every sufficiently large simple four-regular expander with any fixed positive expansion bound and arbitrary odd public charge a single global NOT still costs $2^{\\Omega(v/\\log_2 v)}$ for $P=16v$ ports. Establish the singleton-charge control first. If dense charges resist, isolate a precise charge or graph condition and compare one family chosen before all charges and budgets. Structural only. Protect to 19:48 UTC or decisive resolution.",
+  "family": "HOST",
+  "test": "Test a connected residual graph for the one-defect charge correction and the first place where a constant-one wire needs an address-independent Bob value. Check the full order closures for partial conjunction or disjunction. Compare lift-dec27/lift-products/positive.md and l2-uniform-host. The former search result alone does not cover the NOT. Keep high-girth transfer and dense charges separate.",
+  "verifies": null,
+  "summary": "Under lifting, degree and minor premises, one NOT costs $2^{\\Omega(v/\\log_2 v)}$ for singleton product charges, and for every odd charge at girth $g\\ge(\\log_2 v)^{2/3}$. The universal dense case remains open.",
+  "outcome": "conditional",
+  "links": [
+    "extends=lift-dec27/lift-products",
+    "extends=lift2-dec27/l2-uniform-host",
+    "uses=lift2-dec27/l2-host",
+    "uses=lift2-dec27/l2-support",
+    "uses=lift2-dec27/l2-check-circuit",
+    "uses=neg-dec25/neg-host-induced",
+    "uses=neg-dec25/neg-check-packings"
+  ],
+  "subjects": [
+    "One-bit product vertex search",
+    "Monotone projections with shared NOT gates",
+    "High-girth expanders"
+  ],
+  "significance": "One arbitrary NOT retains the lower exponent in the singleton and high-girth cases. A single four-regular family fixed before all charges and budgets gives $\\log_2(2s+1)=\\Omega(\\log v+v/Q)$ with $Q$ one plus the number of nonempty consecutive-NOT paths. The remaining dense question reduces to one precise adverse family.",
+  "prior": "The earlier product ticket treated search and two-link obstructions. The two-address uniform result and its independent review allow a different table. Combine partial AND descent and the path count with an exterior-only mask. The new all-one comparison preserves both closures, and the high-girth argument reconnects unused edges after dropping a few routes. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/result.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/product.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/girth.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/dense.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/checks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/Exterior.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/Routing.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/verify.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-product/reserve.py"
+  ],
+  "published": "2026-12-27T16:42:57Z",
+  "obligation": "circuit",
+  "premises": "Exact upward and downward product closures, $P=16v$ ports, $2v$ private bits each, all shared binary gates and unary NOTs paid once. Use the pinned Index lifting and connected rational degree statements. General hosts use the expander minor theorem. Singleton and residual cases require fixed expansion, and the new all-charge route works for girth at least $(\\log_2 v)^{2/3}$. The simultaneous chosen family uses the reviewed graph packing with a common exterior for all odd charges and budgets.",
+  "gap": "Arbitrary odd charges on all supplied four-regular expanders remain open. The question is equivalent to the singleton ternary port bound, even to all-one replacements where the exterior correction projection has bounded components. The embedding, global comparisons and circuit composition await independent review."
+}
