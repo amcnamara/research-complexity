@@ -1,0 +1,40 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-root-noise",
+  "question": "Use --obligation chain. Let a partial Boolean function have nonempty domain exactly $P(x,z)\\land Q(y,z)$ on finite alphabets. Let $w$ be the fractional cover weight of $P$ by complete rectangles inside $P$. Suppose $D_1(\\alpha(x),y,z)$ uses at most two bits with pointwise error at most $1/3$, and $D_2(\\beta(x,y),z)$ at most one bit exactly. Can $D(B(A(x),y),z)$ achieve pointwise error at most $1/3$ with both lengths $O(\\sqrt w\\log^C(w+2))$ for absolute $C$? Or give a family requiring superpolylogarithmic excess over $\\sqrt w$. Only displayed arguments and independent public randomness after inputs are fixed. Descriptions and computation free, binary maximum costs including all control. Protect to 21:34 UTC or resolution as a bounded probe. Structural only. No cryptanalysis or solver development.",
+  "family": "NECESSITY",
+  "test": "Compare with the power saving at 06a1247a5bb35474337ad29bba7773ad28218f24, the square root controls and nearest primary results. Test where a return message actually forces distinct forward tables. If unresolved, isolate a quantitative obstruction or a stronger intermediate exponent, distinguishing the method from all chains. Use project math conventions.",
+  "verifies": null,
+  "summary": "Two first bits at pointwise error $1/3$ and one exact second bit suffice for both chain lengths $O(\\sqrt w\\log(w+2))$ at the same error on factored domains.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-power-saving",
+    "uses=sb-dec27/sb-two-bits",
+    "uses=sb-dec27/sb-chain",
+    "uses=sb-dec27/sb-four-answers"
+  ],
+  "subjects": [
+    "communication",
+    "probability"
+  ],
+  "significance": "This reaches the square-root exponent even with overlapping tiles. In the control with $w=4m^2$ and a one-bit report, allowing one of $k$ reverse requests reduces the optimal supplier cost to $\\Theta((m/k)\\log m)$ for powers of two $k\\le m$. Balanced lengths can avoid that penalty.",
+  "prior": "The earlier bound at 06a1247a5bb35474337ad29bba7773ad28218f24 is $O(w^{1-\\gamma})$ for a small absolute $\\gamma\\gt0$. Batagelj and Zaveršnik Theorem 2.1 covers monotone pruning. Aaronson Theorem 6 gives scalar agreement. The new argument charges original row mass across overlapping column events and keeps the reverse precision constant. Chained Index has a coupled promise. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-root-noise/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-root-noise/returns.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-root-noise/controls.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-root-noise/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-root-noise/verification.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-root-noise/Peeling.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-root-noise/Excursions.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-root-noise/CommonRows.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-root-noise/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-root-noise/replay.py"
+  ],
+  "published": "2026-12-27T19:14:43Z",
+  "obligation": "chain",
+  "premises": "Finite Boolean task with nonempty domain exactly $P(x,z)\\land Q(y,z)$. The weight $w$ fractionally covers all of $P$ by complete rectangles inside it. Each input is fixed before independent public coins. The supplier sees only $x$, the observer its message and $y$, the reader only the report and $z$. Local computation and descriptions are free. A shared retained set supports every true pair at all observers. The first message tabulates every reverse string of an auxiliary transcript of constant reverse length. Both binary maxima include control and padding.",
+  "gap": "The conversion awaits independent review, starting with the orientation of the two conditional tail estimates and the sign test before restricting the law. Lean proves the common retained set and simultaneous two-direction return given those tails. The full protocol is a written proof. The lower control is $\\Omega(\\sqrt w)$, leaving one logarithm open."
+}

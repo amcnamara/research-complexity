@@ -6,7 +6,14 @@ pkgs=${MATH_PACKAGES:-"$HOME/Workspace/math/.lake/packages"}
 test "$(git -C "$pkgs/mathlib" rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
 toolchain=$(cat lean/lean-toolchain)
 tmp=$(mktemp -d)
-trap 'rm -f "$tmp/Midpoint.lean" "$tmp/Midpoint.olean" "$tmp/Returns.lean" "$tmp/Returns.olean" "$tmp/Direction.lean"; rmdir "$tmp"' EXIT
+clean_build() {
+    for unit in Midpoint Returns Direction Peeling Excursions
+    do
+        rm -f "$tmp/$unit.lean" "$tmp/$unit.olean"
+    done
+    rmdir "$tmp"
+}
+trap clean_build EXIT
 old=06a1247a5bb35474337ad29bba7773ad28218f24:programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-power-saving
 review=27305dbe9de308ef517c17b7137cecea7ae875ff:programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-two
 git show "$review/Midpoint.lean" > "$tmp/Midpoint.lean"
@@ -20,5 +27,9 @@ check_lean() {
 check_lean -o Midpoint.olean Midpoint.lean
 check_lean -o Returns.olean Returns.lean
 check_lean Direction.lean
-check_lean "$here/Peeling.lean"
-check_lean "$here/Excursions.lean"
+for unit in Peeling Excursions
+do
+    cp "$here/$unit.lean" "$unit.lean"
+    check_lean -o "$unit.olean" "$unit.lean"
+done
+check_lean "$here/CommonRows.lean"
