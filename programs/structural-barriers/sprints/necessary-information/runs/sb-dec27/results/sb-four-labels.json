@@ -1,0 +1,33 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-four-labels",
+  "question": "Use --obligation cover. Over all finite nonempty product promises $P(x,z)\\land Q(y,z)$ with triangular length of $P$ at most $R$ as in sb-fraction at ff9cd4c134f0126ebac0e2b66bdcd3a82ecc09f2, require exact deterministic Boolean answers $D_1(y,z)=D_2(\\beta(x,y),z)$ where $\\beta$ has two bits. Fixed binary lengths, free public descriptions and work, no side channel. For each fixed $0<\\delta<1$ is $W(R,2,\\lfloor\\delta R\\rfloor)=O_\\delta(1)$? That is, can every such task use $D(B(A(x),y),z)$ with $|A|\\le\\lfloor\\delta R\\rfloor$ and bounded $|B|$ independently of $R$ and alphabet sizes? The reader sees only its report and question. Permit redesign of both encoders. Protect to 19:16 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "EQUIVALENCE",
+  "test": "Test the first new obstruction, where a family of required label subsets has empty intersection but every two intersect. Restrictions to questions distinguishing two profiles need not make those profiles the only feasible ones. Can a bounded-rank family of minimal infeasible sets replace the neighborhood split and still give one global report library? For a lower bound permit all supplier partitions. Compare the binary case and give a small exact instance plus a proof target. Distinguish four labels from a growing alphabet. Stop on resolution, prior coverage or a quantified obstruction. Use project math conventions.",
+  "verifies": null,
+  "summary": "For exact product promises, $W(R,2,p)\\le 7W(R,1,p)$ at every budget, hence $W(R,2,\\lfloor\\delta R\\rfloor)=\\Theta_\\delta(1)$ for fixed $0\\lt\\delta\\lt1$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-fraction",
+    "uses=sb-dec27/sb-triangular",
+    "uses=sb-dec27/sb-header"
+  ],
+  "subjects": [
+    "communication-complexity",
+    "combinatorics"
+  ],
+  "significance": "Every fixed separate label budget has the same order of private report cost as the binary case at every supplier budget. A four-way conflict survives all pairwise checks and still permits a bounded report.",
+  "prior": "Dietterich and Bakiri, JAIR 1995, Section 2.3.1 give the exhaustive binary code. The projection argument in sb-triangular supplies the common supplier map once applied to this code. Du et al., Theory of Computing 2023, Theorem 4.1 simulate total symmetric functions. Priority of the product-promise comparison remains open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-four-labels/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-four-labels/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-four-labels/Lift.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-four-labels/check.py"
+  ],
+  "published": "2026-12-27T15:37:34Z",
+  "obligation": "cover",
+  "premises": "Finite nonempty product promise $P(x,z)\\land Q(y,z)$ with triangular length of $P$ at most $R$, exact Boolean agreement with separate budgets $0,2$, fixed deterministic messages and free public maps. One expanded binary task supplies a common $p$-bit supplier map. Its seven concatenated reports use no side information at the reader. The fixed-fraction consequence uses the binary candidate at ff9cd4c134f0126ebac0e2b66bdcd3a82ecc09f2.",
+  "gap": "Lean checks the reduction assuming a uniform binary bound. Independent review of that bound remains open. For growing $b$ the factor $2^{2^b-1}-1$ counts single tests per column. Whether $O_\\delta(b^2)$ report bits suffice at a fixed positive supplier fraction remains open."
+}
