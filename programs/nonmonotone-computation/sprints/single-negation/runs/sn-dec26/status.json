@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T02:13:46Z",
   "review": "2026-12-27T04:13:46Z",
   "status": "accepting",
-  "as_of": "2026-12-27T01:05:08Z",
-  "catalog_revision": 54,
+  "as_of": "2026-12-27T01:05:39Z",
+  "catalog_revision": 55,
   "tickets": [
     {
       "id": "sn-pairs",
@@ -573,8 +573,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T00:45:33Z",
       "expires_at": null,
-      "description": "Are polynomial exact deletion and polynomial mean cost for a pointwise gain on all pairs of raw coordinates equivalent?",
-      "checkpoint_at": "2026-12-27T01:05:08Z"
+      "description": "Are polynomial exact deletion and polynomial mean cost for a pointwise gain on all pairs of raw coordinates equivalent?"
     },
     {
       "id": "sn-total-price",
@@ -610,9 +609,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T01:00:57Z",
-      "expires_at": "2026-12-27T02:03:04Z",
+      "expires_at": "2026-12-27T02:05:14Z",
       "description": "For a threshold split, does positive decision size grow at most linearly in the joint cost of the source and an optimal cover of its missed positives, up to input-length factors?",
-      "checkpoint_at": "2026-12-27T01:03:04Z"
+      "checkpoint_at": "2026-12-27T01:05:14Z"
     },
     {
       "id": "sn-support-overlap",
@@ -663,6 +662,18 @@
       "claimed_at": null,
       "expires_at": null,
       "description": "Can the coupled weight split for a bounded-degree graph be realized at polynomial active length and polynomial source cost on every input?"
+    },
+    {
+      "id": "sn-cut-laws",
+      "question": "Use the full all-pairs model at 22c5bf153de7e9fbc2ca281463b10081fc9a1485. For each $N$ prescribe $t\\le\\mathrm{poly}(N)$ positive real weights summing to one and targets $p^+_e,p^-_e\\in[0,1]$ for each unordered pair with $\\sum_e(p^+_e+p^-_e)=2\\binom N2 b_N$. For every sufficiently long increasing one-NOT source require a list of $t$ positive vectors, repetitions allowed, with those probabilities, independent of input and pair, of polynomial maximum joint size in $N+B+1$. Require pointwise success at least the positive target at each low-guard pivot, the negative at each high-guard pivot. A cut solution assigns a balanced two-coloring to each list position. On each pair the total mass with a positive endpoint must equal $p^+_e$, that with a negative endpoint $p^-_e$. If cut solutions exist at every large length is the law always cheap, and if none exists at every large length is universal cheapness equivalent to polynomial exact last-NOT deletion? Allow all nonuniform redesign and count physical gates once.",
+      "family": "ELIMINATION",
+      "test": "Reuse. Combine the balanced-count stability test in supervisor report 77469559ec350e727812844e7f4d445a8af7c65a with your common-block argument. Test whether equality forces each sampled signed coverage table to coincide with a cut, and whether requiring each positive pair threshold simultaneously separates the two guard cases without any rounding margin. Resolve as much as possible for a uniform target and support strictly between $N$ and $2(N-1)$ on powers of two. State the exact length requirements. A cut obstruction alone is not a lower bound for arbitrary redesign. Bounded structural probe to handback or cutoff. No cryptanalysis or solver development.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "At the balanced total success threshold, do prescribed real probabilities and pair-specific guarantees reduce to a distribution on balanced cuts or to exact deletion?"
     }
   ]
 }
