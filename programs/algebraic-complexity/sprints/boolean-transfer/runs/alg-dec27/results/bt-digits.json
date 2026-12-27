@@ -1,0 +1,40 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-digits",
+  "question": "Test a degree parameter invariant under independent variable substitutions $x_i\\mapsto x_i^{2^{a_i}}$. For a binary arithmetic DAG of size $s$ over $\\mathbb F_2$ let $D$ be the largest sum of binary digit counts of the exponents in any surviving output monomial (count the ones). Is a formal circuit of size $(N+s+2)^{o(D)}$ always enough for its Boolean multilinear representative as $D$ grows? Focus first on the missing conversion to a formal low-degree source, including arbitrary cancellations and shared gates. A positive map to ordinary degree $O(D)$ at polynomial cost would let bt-degree apply. A hard obstruction for this transformation or a precise regime separating local squaring from hidden carries also changes the decision. Compare a uniform output power, independent powers, a square created by cancellation and a sum with many carries. Do not assume digit labels on internal gates. Price the best rigorous scope on the full cube and record any remaining assumption. Protect to 07:24:47 UTC unless resolved. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Preserve the existing run and clock.",
+  "family": "CONTEXT",
+  "test": "Compare additive differences and a lifted variable per exponent digit, checking whether a carry can enter the same position from two children. Keep the binary field and formal versus Boolean costs explicit.",
+  "verifies": null,
+  "summary": "Over $\\mathbb F_2$, small quotient-row costs or small carry costs give exact multilinearization in $(N+s+2)^{o(D)}$ gates for output digit weight $D$. One easy power chain defeats both tests. The general bound remains open.",
+  "outcome": "candidate",
+  "links": [
+    "uses=alg-dec27/bt-degree",
+    "extends=alg-dec27/bt-excess"
+  ],
+  "subjects": [
+    "multilinearization",
+    "binary digit weight",
+    "Frobenius powers"
+  ],
+  "significance": "The same power of a multilinear polynomial admits a presentation with free local carries and one defeating both cost tests. This identifies a missing step in transfer from formal hardness through Boolean agreement even for a polynomial-size source.",
+  "prior": "Andrews, Lemmas 3.3–3.4 and Corollary 3.6, computes every residue by full expansion. Oseledets, Theorem 2.1, supplies the unfolding-rank argument. Drápal and Vojtěchovský, Theorem 4.8, identifies the formal difference order. This work prices selected quotient rows and ordered carries and uses the internal graph bound with the connected pieces of bt-excess. Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-digits/return.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-digits/radix.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-digits/radix.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-digits/Join.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-digits/obstruction.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-digits/obstruction.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-digits/lift.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-digits/lift.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-digits/Carries.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-digits/differences.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-digits/differences.py"
+  ],
+  "published": "2026-12-27T07:46:03Z",
+  "obligation": "formal",
+  "premises": "Over $\\mathbb F_2$ take an $s$-gate binary arithmetic DAG with $N$ variables, free reuse and arbitrary cancellations. Let $M=N+s+2$ and let $D$ count bits set in a heaviest surviving monomial. Use either exponent cuts with $E_q=O(D)$ and cost $M^{o(D)}$ in (6), or a digit lift of path cost $H=o(D)$ in (15) with boundedly many further layers having $c=O(D)$ carries per monomial. Exact formal multilinearization on the full cube uses the internal graph estimate (11) in bt-degree. The nonuniform size proof and the graph estimate await independent review.",
+  "gap": "No bound on either conversion cost follows from $D$ alone on all presentations. The lower bounds concern these specific charges and, separately, truncated output probes with bounded dependence on the hidden coefficients. An unrestricted way to obtain a low-degree source or canonical representative at the target cost remains open."
+}
