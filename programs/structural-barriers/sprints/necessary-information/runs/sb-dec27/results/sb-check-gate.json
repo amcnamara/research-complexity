@@ -1,0 +1,51 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-gate",
+  "question": "For sufficiently large integers $m$, let $d=2^m$, $h=1024$, $N=hd$, $s=N/4096$, and let $F$ be any prime field of order $d^2<L<2d^2$. Identify subsets of $[N]=\\{1,\\ldots,N\\}$ with binary $d\\times h$ arrays in fixed order. For $u,v\\in F^d$ indexed from zero write $[u]=\\sum_{k=0}^{d-1}u_k X^k Z^{d-1-k}$ and $u*v=[u][Jv]$ for coordinate reversal $J$. Let $\\iota$ select the coefficient of $X^{d-1}Z^{d-1}$. The task has a fixed public $d\\times d$ matrix $T$ over $F$. Supplier $x=(S,R)$ has $|S|=s$ and $R\\in F^{d\\times h}$. Observer $y=(G,Y,W,V)$ has arbitrary $G\\subseteq[N]$, $Y\\in F^{d\\times h}$, homogeneous form $W$ of degree $2d-2$ over $F$ including zero, and $V\\in\\{0,1\\}^N$. Reader has $i\\in[N]$. Legal exactly for $i\\in S\\cap G$. Subscripts $j$ denote columns. Put $\\Phi=\\sum_{j=1}^h(S_j*G_j+(T^{\\mathsf T}R_j)*Y_j-R_j*(TY_j))$. Output $\\mathbf1\\{W=\\Phi\\}\\mathbf1\\{\\iota(W)=1\\}V_i$. Public maps and local work free. Independent public coins after each fixed legal triple, fixed binary lengths including control, no other channels. Separate codes $D_1(\\alpha(x),y,i)$ and $D_2(\\beta(x,y),i)$ have respective lengths $a,b$. The chain $D(B(A(x),y),i)$ has lengths $p,q$ for $A,B$. Require success at least $2/3$ per legal triple for the first separate code and the chain, exact for the second separate code. Is there a choice of $T$ for each such size and field for which the minimum total nonnegative weight $w$ of complete rectangles inside $P(x,i)=[i\\in S]$ covering each incident pair to weight at least one is $N$, a first code with $a=O(\\log_2 w)$ exists, the minimum $b$ is one, and the optimal $\\max(p,q)$ is $\\Theta(w)$ uniformly?",
+  "family": "CHECK",
+  "test": "Disclose prior exposure and freeze your own adverse test before receiving the source revision. Review the statement as written. Protect to 18:37 UTC or resolution. Use project math conventions. Structural only. No cryptanalysis or solver development.",
+  "verifies": "sb-sublinear",
+  "summary": "With $h=1024$, one public matrix per size and field gives $w=N$, $a=O(\\log_2 w)$, $b_{\\min}=1$ and optimal $\\max(p,q)=\\Theta(w)$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "communication",
+    "information"
+  ],
+  "significance": "The certificate can verify a singleton cheaply while a short first message still leaves a linear report cost. A direct comparison across adjacent subsets verifies the obstruction without a list decoder.",
+  "prior": "Aaronson and Wigderson, Theorem 7.4, give polynomial verification. Elkies, Proposition 1 and Corollary 2, give the Hankel structure. Du et al., Theorem 5.7, use product inputs. Factored legality here allows correlated inputs. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-gate/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-gate/Cube.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-gate/Image.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-gate/Leaves.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-gate/audit.py"
+  ],
+  "published": "2026-12-27T15:10:35Z",
+  "obligation": "chain",
+  "premises": "All sufficiently large $m$, $d=2^m$, $N=1024d$, $s=N/4096$ and any prime field of size $d^2\\lt L\\lt2d^2$. Only $i\\in S\\cap G$ is legal. The observer polynomial is arbitrary. The same fixed $T$ serves all maps. Separate first and chain success is at least $2/3$ per legal triple fixed before public coins. The second code is exact. All control is charged in fixed binary lengths, with free public maps and local work. Only the second report reaches the reader in the chain.",
+  "gap": "Confirmed only the fixed-column gate. The first length is an upper bound. Constant first length, other access orders and unrestricted transfers remain open here. Lean checks the commutator image, partition and cube averaging plus two pinned lemmas. The remainder is a hand proof. Prior exposure to eight related reviews was frozen before the pin.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T14:39:30Z",
+      "test": "First try to defeat the chain lower bound by retaining just the central coefficient. Expand the two mask terms and test whether another linear functional annihilates them too, including for low-rank Y and over each allowed field. On random observer inputs test whether the noncentral coefficients can conceal the intersection pattern even conditioned on a short supplier message. Compare the legal singleton distribution with one in which B must support many different reader indices. Check the cost of conditioning, the order of fixing coins, and whether any averaging actually forces a linear second length. Independently test the central count for wraparound, the singleton and zero-message cases, the degree and cost of the fingerprint, the full chain upper bound and the rectangle packing against the largest multi-index rectangle.",
+      "exposure": "Reused CHECK session. I previously reviewed the opening deterministic chain, public-coin table, fractional cover, allocation, weighted, total-query, permutation and marked tuple claims. Prior exposure includes program and sprint records, related leads and searches, and earlier communication and information bounds. After context compaction I have their task descriptions and a summary, not full recall. I have seen this isolated assignment. I have not opened the parent, proof, current search or deferred records for this ticket before this freeze. Treat the test as informed."
+    },
+    "pin": {
+      "at": "2026-12-27T14:39:59Z",
+      "revision": "0c1a93ff02f50cc33eb645ee9c194b615bd6ce85",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sublinear/Collision.lean": "6492d246408a3094aacfe06d9d3c91ce0e4e42df2c106a23bc80bb3499ad69e7",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sublinear/Rank.lean": "145947e7273f5125aac4b80489d9115cc237fe6fb9aa06165d7a5c98ff49c722",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sublinear/comparison.md": "b65c83addc5a7ea46b28eb88bcf18b4b7cfb493edc4680c6bc50ade91c87b973",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sublinear/proof.md": "2033454e7f133c02cc76656d78c7626676ba2197a5d8f36962ce06cae4974bd5",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sublinear/replay.py": "3ec0a0fea6e4da44d356f1436146cdcd97f66854459f3a22d6bf48d72f526f9d",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sublinear/simulation.md": "36fe338589ad60d9df0006f27e67338b78ec466ceeddfdf4a475b53d26ee4b5d",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sublinear/verify.sh": "dc924479856feb46d3a270228ef9dda5f77f5d74ee484fe80180199245dd1022",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-sublinear.json": "3dd4b90d0cc47adfbb5c236799d9043240d45dcfab4c26d72ac32d8dae4d3f09"
+      }
+    }
+  }
+}
