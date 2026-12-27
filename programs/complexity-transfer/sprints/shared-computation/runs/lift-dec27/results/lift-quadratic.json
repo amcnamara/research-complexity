@@ -1,0 +1,34 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-quadratic",
+  "question": "Fix any sufficiently small constant $\\gamma>0$, take $t=\\lfloor\\gamma n/3\\rfloor$ and use the exact uniform layer of lift-masks. Alice is uniform on $\\{0,1\\}^n$. Bob independently chooses a uniform $t$-subset $C$ and uniform $b\\in\\{0,1\\}^n$. Decode $b_i$ on $C$ and $b_i\\oplus x_i$ off $C$. If no face fixing fewer than $\\gamma n$ letters lies in the image of a nonempty rectangle, is its mass always at most $\\exp(-c\\gamma^2 n)$ for an absolute $c>0$ and sufficiently large $n$ depending on $\\gamma$? Establish the quadratic rate, exhibit a family refuting it, or isolate a quantitative intermediate rate or barrier beyond the previously tested designated-coordinate method. Account for terminal cost on the full product only where justified. Structural only. No cryptanalysis or solver development.",
+  "family": "GADGET",
+  "test": "Supervisor control. Restrict both the Alice word and the orientation word to Hamming balls of radius $\\lfloor(1-\\gamma)n/2\\rfloor$ without restricting the mask. Every output has weight at most $(1-\\gamma)n$, giving the required codimension, while mass is $\\exp(-O(\\gamma^2 n))$ for fixed small $\\gamma$ and large $n$. The existing cubic estimate and sharp one-coordinate operation leave a gap. First test whether substituting a different pair with the same decoded tail or varying the order of coordinates permits a more efficient global argument. Distinguish a barrier to this probability bound from an upper bound on actual covers. Preserve three hours unless settled or invalidated earlier.",
+  "verifies": null,
+  "summary": "For two addresses, a uniform induction on one projected rectangle stays at $O(\\gamma^3)$ even with adaptive order, arbitrary parent witnesses for each output and unequal density powers.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-masks"
+  ],
+  "subjects": [
+    "lifting",
+    "communication-complexity",
+    "proof-complexity"
+  ],
+  "significance": "Optimizing the order, replacing representatives and separately pricing the two sides still leave a cubic ceiling. A test beyond this class is to count how many nearly tight steps can coexist along a single path while tracking the remaining mask budget.",
+  "prior": "The parent lift-masks proved a cubic rate and sharpness for a designated position with the same tail pair. The supervisor supplied the Hamming ball control with a quadratic rate. Alev, Jeronimo and Tulsiani arXiv:1907.07833v1 Section 5.5 treats the disjoint-set walk used here. The proof derives its norm bound and couples the actual masked tables separately.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-quadratic/barrier.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-quadratic/weights.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-quadratic/checks.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-quadratic/Barrier.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-quadratic/Weights.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-quadratic/coupling.py"
+  ],
+  "published": "2026-12-27T08:52:54Z",
+  "obligation": "gadget",
+  "premises": "Two-address Index, uniform address and orientation strings, $t=\\lfloor\\gamma n/3\\rfloor$ uniform constant positions. Use independent mask bias $p$ for induction, one projected tail rectangle per step, free or common fixed bit, and any parent representatives for each output. A uniform factor applies at all dimensions and parents, with one common charge and possibly unequal powers for the row and column densities. After conditioning, the leading coefficient of $\\gamma^3$ in the resulting exponent per letter is at most $(5+\\sqrt{13})/54$ in nats, taking large $n$ first. The previous bound gives $2/27$.",
+  "gap": "The obstruction concerns a uniform induction. It gives no counterexample to the quadratic probability bound and no upper bound on covers. Full-product log terminal cost at least $4h^3/(27n^2)$ still requires every face with one common valid label to fix at least $h$ letters. Lean checks the forced bit and three score implications. General coupling, spectral and asymptotic claims have hand proofs. Independent review and priority are open."
+}
