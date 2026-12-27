@@ -1,0 +1,43 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-check",
+  "question": "For $N=2^n$ and integral $256n\\lceil\\log_2 n\\rceil\\le S\\le n^2$, YES means a full table in increasing address order computed with at most $S$ binary AND, binary OR and unary NOT gates, free inputs, fan-out and output selection, and either free or unit-cost constants. There is a family of distributions on YES words chosen before the machine. Use fixed finite control and finite alphabet, one work head on the integer line and a separate pausable forward input with permanent endmarker. A step reads the two scanned symbols, may replace the scanned work symbol, moves that head at most one and advances the input by zero or one. Allow any common initial configuration depending only on length and threshold. No clock, position signal, reset or other storage. Optionally reveal exact membership in the distribution's support at the endmarker only. Require exact deterministic decision on every word, one verdict, arbitrary work after the input. Normalize early decisions by draining with stationary work head.\n\nConsider the cut immediately after advancing past the penultimate symbol before inspecting the final bit. For every fixed such decider and fixed positive move cap $A$, for sufficiently large $n$ the probability that at most $AN$ work moves have occurred and fewer than $cN$ cells differ from their initial values is at most $2^{-\\delta S}$ for some positive constants $c,\\delta$ depending on the machine and cap. With the support signal, a sound and complete nondeterministic recognizer can have an accepting path with zero work moves and no edits on each support word. Soundness applies to all branches and completeness requires one accepting branch for each YES.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independent adverse test, then assess each part of the isolated statement separately.",
+  "verifies": "tape2-prefix",
+  "summary": "Before the last bit the probability of at most $AN$ work moves and fewer than $cN$ surviving changes is at most $2^{-\\delta S}$ for each exact deterministic decider. With the marker signal every support word has a motionless, edit-free accepting branch.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=tape-dec27/tape-reuse-many"
+  ],
+  "subjects": [
+    "Work tape retention before the last input bit"
+  ],
+  "significance": "The same deterministic prefix must serve the flipped YES continuation. A guessed accepting branch may reject that continuation. Temporary writes restored before the cut do not account for the retained cells.",
+  "prior": "Thistlethwaite (2026, simultaneous product lemma) and Khanukov (v1.0.2, local records and the tail bound) study full-run time by splicing. The reviewed historical report concerns a pre-final cut with an optional support signal. Priority remains open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check/review.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check/Replay.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check/audit.py"
+  ],
+  "published": "2026-12-27T15:14:13Z",
+  "obligation": "update",
+  "premises": "For $N=2^n$ and integral $256n\\lceil\\log_2 n\\rceil\\le S\\le n^2$, use increasing address order and the stated gate basis with free or unit-cost constants. The two-level source precedes the machine. Fix an exact deterministic decider on all words with one local work head, finite control and alphabet, common preparation for $(n,S)$, pausable forward input, one verdict and arbitrary later work. Support membership is optional and visible only at the marker. For each fixed $A>0$ there are $c,\\delta>0$ for all large $n$, uniformly in $S$. Count at most $AN$ work moves and strictly fewer than $cN$ cells different from preparation just after the penultimate advance. The last-bit flip preserves YES and forces a zero reply from the same cut configuration. With the signal a separate fallback branch ensures nondeterministic completeness.",
+  "gap": "The independent proof covers the historical cut and the existential path comparison only. A full linear copy meets the alternative. Compulsory work beyond retention on one actual continuation remains open. The stationary branch requires the marker signal. Lean covers local replay and the forced-zero inference. The counting, extraction, gate bounds and asymptotics are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T14:50:22Z",
+      "test": "Try to defeat the cut bound by reading a structured YES word into temporary tape segments, then restoring them in one return sweep. Charge only the surviving differences and actual head crossings. For a long segment test whether two interchangeable computations with the same interfaces could have different input lengths or starting times, exploit a nonuniform initial tape or encode information by pauses, drift, or the sweep order. Attempt to splice such segments at equal input offsets. Require a common continuation yielding opposite correct verdicts with the same support bit, even if the final two possible continuations alone do not distinguish them. Count failures allowing adaptive locations and past erasures, and check that their probability is exponentially small in the threshold uniformly over the stated range. Separately test the nondeterministic shortcut on both off-support classes.",
+      "exposure": "Only the statement, general assignment instructions, GOAL and the scoped skill and workflow. No previous exposure to the proposed distribution, proof or prior ticket evidence."
+    },
+    "pin": {
+      "at": "2026-12-27T14:50:43Z",
+      "revision": "98b2044922641fc50fe29aaeb3e59590d0fe6f0b",
+      "files": {
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/reports/2026-12-27-114544-last-bit.md": "fa6a9a61bfef95279e681e936dcd5570ba1d4702c799b835bc72a8e843926c0c"
+      }
+    }
+  }
+}
