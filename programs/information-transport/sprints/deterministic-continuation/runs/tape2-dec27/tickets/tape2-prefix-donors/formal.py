@@ -1,4 +1,4 @@
-"""Check Donors.lean at the repository toolchain and the pinned math dependencies.
+"""Check Donors.lean and Levels.lean at the repository toolchain and the pinned math dependencies.
 
 Use the same mathlib checkout convention as tape2-layout-witness/formal.py.
 """
@@ -26,9 +26,10 @@ def check():
         raise RuntimeError("Pinned mathlib missing")
     env = dict(os.environ, LEAN_PATH=os.pathsep.join(libs.values()))
     lean = Path.home() / ".elan/bin/lean"
-    for args in [["--version"], ["--trust=0", "-j2", "-DwarningAsError=true",
-                                 HERE / "Donors.lean"]]:
-        subprocess.run([lean, *args], cwd=ROOT / "lean", env=env, check=True)
+    subprocess.run([lean, "--version"], cwd=ROOT / "lean", env=env, check=True)
+    for name in ("Donors.lean", "Levels.lean"):
+        subprocess.run([lean, "--trust=0", "-j2", "-DwarningAsError=true", HERE / name],
+                       cwd=ROOT / "lean", env=env, check=True)
 
 
 if __name__ == "__main__":

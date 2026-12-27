@@ -1,0 +1,41 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-prefix-donors",
+  "question": "Test the actual fast column of tape2-prefix-rectangle at eeed212cfc088cb522b38cfd427e1ff536533cb7. In the same guarded family, resource model, linear cap and seed quantifiers, can a single nearby modified prefix that is NO on all $K$ matching suffixes force $\\omega(DB/K)$ post-cut moves on every one, even if the crossing histories differ across the modifications? One such prefix per row suffices. Permit a different genuine full-domain YES reference on each column. Can it give the observations that matter on the changed run even when the original reference would fail? Alternatively give a quantified obstruction to these column-dependent witnesses using actual MCSP labels. Preserve one real deterministic decision and charge any preparation. This is a structural probe on update through 20:45 UTC unless settled by proof, counterexample or decisive dependency. No solver development or cryptanalysis.",
+  "family": "PREFIX",
+  "test": "Start with the cheapest successful screen in the comparison, including whichever portions it inspects on one column. Which inspected partial assignments are already incompatible with every genuine YES at the available gate cost, and which have exact positive extensions? Distinguish an obstruction for this screen from an upper bound for a full decider. Keep the prefix alternative common across columns.",
+  "verifies": null,
+  "summary": "One exact decider requires at least $J$ distinct YES prefixes to match a single common negative across all $K$ columns through its $O(JDB/K)$ checks. This is sharp on typical seed and payload pairs. The unrestricted rejection bound remains open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape2-dec27/tape2-prefix-rectangle",
+    "uses=tape2-dec27/tape2-prefix-guards",
+    "uses=tape2-dec27/tape2-prefix-compress",
+    "uses=tape2-dec27/tape2-source"
+  ],
+  "subjects": [
+    "one-tape MCSP"
+  ],
+  "significance": "A bounded supply of positive prefixes cannot yield an unbounded improvement by matching these records, even on one common negative. The supply needed for this machine is attained on actual labels.",
+  "prior": "Extends the single-reference crossing test and actual comparison in tape2-prefix-rectangle. Uses polynomial evaluation as in Reed and Solomon p. 300, the fractional covering inequality of Madiman and Tetali (8), and genuine circuit extensions. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-donors/decision.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-donors/screen.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-donors/packets.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-donors/cover.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-donors/roots.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-donors/grid.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-donors/levels.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-donors/Donors.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-donors/Levels.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-donors/formal.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-donors/replay.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-prefix-donors/levels.py"
+  ],
+  "published": "2026-12-27T19:47:32Z",
+  "obligation": "update",
+  "premises": "One blank work tape, no supplied length, full MCSP and the guarded order. All original rows and fixed $O(RB)$ edit radii meet a prescribed linear earlier move cap on the constructed machine. Each column may use a different YES on the same suffix. Matching the observed packets is necessary for the specified dense grid agreement. Sharp examples use typical seed and payload pairs.",
+  "gap": "No implication from absence of matching YES observations to an efficient rejection, or from a match to longer forced agreement on arbitrary machines. The matching examples simplify the reserved adjustment and may change arbitrary preparation before the cut."
+}
