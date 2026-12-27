@@ -1,0 +1,49 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-pairs",
+  "question": "For all sufficiently large powers of two $N$ put $s=N/4096$, $k=N^2$, $J=[N]^2$, $F=\\mathbb F_2^{10N}$ and $E(A)=\\{(i,j)\\in A^2:i\\ne j\\}$. A public balanced coloring $c:F^k\\to\\{0,1\\}$ is fixed at that size. Use binary linear maps $R:\\mathbb F_2^{[k]\\times J}\\to F^J$ and standard basis vectors $e_{v,j}$. The supplier alphabet consists of all $x=(S,R)$ with $S$ an $s$-subset of $[N]$ and $c((R(e_{v,j})_j)_{v\\in[k]})=[j\\in E(S)]$ for all $j\\in J$. The observer alphabet consists of all $y=(u,G,W,V)$ with $u\\in[k]$, $G\\subseteq[N]$, $V\\in\\{0,1\\}^N$, and any linear map $W:H_{u,G}\\to F^J$ on $H_{u,G}=\\{z:\\sum_{j\\notin E(G)}z_{u,j}=0\\}$. The reader sees $i\\in[N]$. Only triples with $i\\in S\\cap G$ are legal. Their answer is $[W=R|_{H_{u,G}}][|S\\cap G|=1]V_i$. Use fixed binary lengths including control, free public descriptions and local work, only the displayed arguments plus independent public coins drawn after the legal triple is fixed. Does a coloring exist for each such size with all these properties? The minimum total nonnegative weight on complete rectangles inside $\\{(x,i):i\\in S\\}$ covering every incident pair to weight at least one is $N$. Each of the three alphabets has log base two cardinality at most $N^8$. A nine-bit $\\alpha$ suffices for $D_1(\\alpha(x),y,i)$ with error at most $1/3$ per legal triple. One bit is necessary and sufficient for the exact separate code $D_2(\\beta(x,y),i)$. Chains $D(B(A(x),y),i)$ with $|A|=p$, $|B|=q$ and error at most $1/3$ per legal triple admit $p=9,q=N$ but require $p\\gt N/2^{16}$ or $q\\gt N/2^{21}$.",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze your own adverse test before receiving the source revision. Review the statement as written. Use project math conventions. Protect to 19:42 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "verifies": "sb-short-input",
+  "summary": "With private lengths at most $N^8$, a nine-bit first code at pointwise error $1/3$ and one exact second bit can force $\\Theta(N)$ bits in the larger public-coin chain message.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "communication",
+    "information"
+  ],
+  "significance": "All changed pair diagonals separate from one common residual. The direct planted score proof and the pinned list proof both handle a message chosen after seeing the array. This confirms a linear chain cost with polynomial private input lengths.",
+  "prior": "Informed review after ten related checks, including substantial overlap with the restriction proof. Lee and Shraibman v2 Definition 1 gives coordinate omission. Sundaresan ITCS 2025 Theorem 3 uses equal indexed answers. Du et al. Theory of Computing 19(10) Theorems 3.1 and 5.7 use a different promise or product law. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-pairs/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-pairs/PairLaw.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-pairs/audit.py"
+  ],
+  "published": "2026-12-27T16:05:36Z",
+  "obligation": "chain",
+  "premises": "For each sufficiently large power of two $N$, one balanced public coloring works for every legal $i\\in S\\cap G$, including all false proposals. The model charges fixed lengths including control, permits only the displayed inputs and independent public coins drawn after the triple, and allows free descriptions and local work. The weight is $N$. One exact second bit is optimal. The chain admits $(9,N)$ at pointwise error $1/3$ and requires $p\\gt N/2^{16}$ or $q\\gt N/2^{21}$.",
+  "gap": "No failed step in the pinned statement. The public coloring may be large. A short public description would require a new coloring argument. Lean checks the simultaneous constrained law and view identity. The probabilistic estimates and assembly remain hand proofs. No optimal first budget, minimal private exponent or class consequence is claimed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T15:42:16Z",
+      "test": "First attack the replacement of one exposed label by all ordered unequal pairs of G. For true restrictions check exactly which diagonals are recoverable, whether loops make the normal nonzero even for the full G, and whether two common members always force a visible positive color. Try to expose a changed supplier pair using different singleton choices of G across the slots, including overlaps, reversals and repeated labels, with a first message chosen after seeing R. Check a common residual against the all-zero reference law and test the numerical lower bounds via one planted match among blocks. Separately count the two map alphabets by binary dimensions, check rank-one false restrictions on singleton and multiple hits, the exact zero-bit obstruction and the cover lower bound.",
+      "exposure": "This is a reused CHECK session. I reviewed ten prior statements in this run: the deterministic opening, public coins, fractional cover, allocation, weighted, total-query, permutation, marked tuples, polynomial gate and linear restriction. Substantial direct overlap with the last review. I know the slot probes, residual and maximum comparison, and proved a paired coloring, adaptive-choice transfer and planted block comparison with these thresholds for the earlier restriction. I have seen related program material, searches and the polynomial-input follow-up question. Only this isolated assignment was opened for the new claim before freezing. This is an informed check of the pair modification."
+    },
+    "pin": {
+      "at": "2026-12-27T15:42:35Z",
+      "revision": "9d20bcc38cae2f78083b45fe3da375358b599753",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-short-input/PairViews.lean": "5a2df8233c66f6fb3593dd9bb9436b1c85fe58632d00da75c5eb89472ffd9377",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-short-input/Step.lean": "8757e90d5f0841c0e2712b9448bc0a2846fae308792df58ca366f8772ae49865",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-short-input/comparison.md": "82a163b8f2b3260497c3fbe99e7cb33584f56413d82fa8a598b663d2cc9796cf",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-short-input/proof.md": "36c5dc6c376aef6d156401ce0f53a21b494474f140f5569347f27dcda198742e",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-short-input/replay.py": "682f2bdc7b96e07b8a989ceac01b9579c89005d871a0c1b32a712f72f64daceb",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-short-input/transfer.md": "0ef5fdbd2c7244d583d2dbe8a26155eb442c72bb2f90e129a1d171c76afde364",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-short-input/verify.sh": "8a01c6ab3934aaf166dd630615f68b6a5d8cd196cd2b057ea1bc5fced15cd2be",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-short-input.json": "18032d965eb12cd7c74867b67293bbba8d764ec7896d3bd4b373ee13fda2f584"
+      }
+    }
+  }
+}
