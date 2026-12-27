@@ -1,0 +1,9 @@
+# Prospective test on a line
+
+I wrote the unrestricted pair argument and the earlier singleton and paired-basis results. I know the unrestricted leading coefficient one, the upper coefficient $3/2$ from disjoint pairs, and the singleton coefficient two. The supervisor requests a short path test, endpoint accounting, and an adaptive converse and construction. The assignment leaves the direction open. I have not yet tested this new receiver.
+
+Fix $m$ arbitrary bits on a line. A read of a single position or the parity of two consecutive positions costs one and is independently correct with probability $3/4$. The observer can adapt freely. Charge the maximum over paths. Only public coins and one fixed report of at most $`\lfloor m(1-H_2(1/3)+\eta)\rfloor`$ bits including control reach a reader before a single requested position is disclosed. Error must be at most $1/3$ for every word and position fixed before coins. Compare the optimum divided by $`mL`$, with $`L=\log_3(1/\eta)`$, as length grows first and slack vanishes second. Adjacent subpaths can use separate caps and concatenate their fixed reports.
+
+**Tentative forecast.** One, if the evidence at the two ends of a measurement can still be shared efficiently on the line. The rival is $3/2$, if restricting the geometry makes the complete test within disjoint pairs already optimal to first order. Singletons give the control two. A lower coefficient strictly above one or a feasible upper coefficient below one would disconfirm my forecast. An upper coefficient strictly below $3/2$ would reject the rival.
+
+First check a short path including contiguous flips, then test sharing at larger lengths. Charge both endpoints under the same pointwise risk as the interior, including control on timeout. Try to defeat any lower bound with decisions correlated across the path or with a report that tolerates the wrong global orientation. Check early disclosure separately.
