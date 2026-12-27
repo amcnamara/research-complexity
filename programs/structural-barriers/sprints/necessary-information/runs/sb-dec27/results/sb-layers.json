@@ -1,0 +1,33 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-layers",
+  "question": "Use --obligation redesign. Keep the complete public-coin interactive binary model in sb-deadline at 9d8dca95bb748079177120f56d3c33f5ab6fe446. Silent supplier, $h=2^n-1$ bits, two arbitrary reader addresses including repeats. Use individual private adaptive probes, arbitrary turns, at most $n$ reader bits per path all before full inspection, charge all observer bits and visible control. Replace parity by any known symmetric selector $c_h(j)$ at Hamming weight $j$, with every transition $c_h(j)\\ne c_h(j+1)$ within $o(h)$ of $h/2$. Write $L_h$ for the maximum number of consecutive changing steps, zero if constant. Does bounded observer cost attain worst-input success $1-L_h/(4(L_h+1))+o(1)$, and does every fixed positive improvement where feasible cost $\\Theta(\\sqrt h)$ bits? Inputs fixed before public coins. Allow growing $L_h$. This would distinguish a single majority boundary from long alternating bands, even though all may need the final bit for exact evaluation. Protect through 16:59 UTC or resolution. Structural only. No cryptanalysis or solver development. Use the project math convention.",
+  "family": "REDESIGN",
+  "test": "Supervisor test. Leave a random bit, and compare splitting the risk of each transition between its two incident weights against a converse on the adjacent layers of a longest run. The unrestricted cube bias estimate in Impagliazzo, Moore and Russell v2 Lemma 1 used earlier can be expensive for rare layers. Charge selection inside layers and permit a different unprobed bit on every transcript. Start with strict majority and a run of two. Stop on a classification, a separating family, prior resolution or a precise surviving regime.",
+  "verifies": null,
+  "summary": "With reader messages ending before full inspection and longest run $L$ of central selector changes, bounded observer cost attains $1-L/(4(L+1))+o(1)$ success. Any feasible fixed gain costs $\\Theta(\\sqrt h)$ bits.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-deadline",
+    "extends=sb-dec27/sb-majority"
+  ],
+  "subjects": [
+    "communication complexity",
+    "symmetric functions",
+    "adaptive probes"
+  ],
+  "significance": "One central change gives $7/8$, two consecutive changes give $5/6$ and a growing run gives $3/4$ in the limit. Conditioning inside each layer avoids charging the rarity of its weight. Even $o(\\sqrt h)$ observer bits give at most a vanishing gain.",
+  "prior": "Extends the parity replay in sb-deadline and deterministic middle-layer pairing in sb-majority. Podder, Yao and Ye v2 Theorem 1.5 prices weight queries. Barber v3 Theorem 5 and Lee and Kim v2 Theorem 1 give related fixed-weight concentration. None of these statements prices the timed interactive retrieval problem. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layers/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layers/layers.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layers/replay.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layers/Layers.lean"
+  ],
+  "published": "2026-12-27T13:16:58Z",
+  "obligation": "redesign",
+  "premises": "Silent supplier, raw $h=2^n-1$ bits, arbitrary reader pair with repeats, selector changes within $o(h)$ of $h/2$. Inputs precede public coins. Private adaptive individual probes, arbitrary interaction, all visible control charged. At most $n$ reader bits per path, all before full inspection. Two observer bits attain the threshold. The converse uses both sides of each last-bit flip under one uniform mixture over the weights of a longest run.",
+  "gap": "Independent review of the adaptive group restriction and layer normalization is pending. Lean verifies the score and aggregation inequalities given their premises. Sharp cost for a vanishing improvement is open. Removing the reader deadline admits an exact two-bit protocol, so a transfer to unrestricted schedules still needs a new constraint."
+}
