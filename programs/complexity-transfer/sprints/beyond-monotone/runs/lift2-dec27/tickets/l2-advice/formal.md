@@ -1,0 +1,34 @@
+# Formal coverage and remaining hypotheses
+
+Run `bash programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-advice/replay.sh` from the repository root. The [script](replay.sh) uses Lean 4.19.0 at trust zero with warnings as errors and Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` in the adjacent math checkout. It checks the two current files and extracts the three earlier files from their pinned Git objects into a temporary directory. The replay passed.
+
+## The conditional mixture
+
+[Mixture.lean](Mixture.lean) treats finite averages as rational numbers. It compares expected values of arbitrary scores, in particular the indicator of membership in an advice fiber.
+
+1. `Advice.affine_restriction` proves equal fiber sizes for surjective coordinate restrictions of an affine set of bit patterns. Its closure premise is closure under triples $x+y+z$, which holds for the incidence equations and their projections with specified pins. `equal_of_translate` supplies the bijections.
+2. `disintegrate` computes the uniform average by taking a uniform fiber index and then a uniform element of the fiber. `forget` shows when a uniform sample may be projected without changing the law.
+3. In `refine_law` first hold fixed the locations of the new flat tables within $T$ and the tested nonflat tables. Index $i$ enumerates choices of the other flat locations and of all exterior nonflat tables. These choices have equal weight by uniform sampling of the remaining locations and the constant number of remaining nonflat slots. For that index take `W i` to be the joint pattern space on $`C\cup F\cup T`$ given $`q_C`$ and `Z i` the old one on $`C\cup F`$ given $`q_C`$. Take `Y` to be the possible new patterns on $T$ given $`q_C`$. It is the same set for each $i$. Use the restrictions as `old` and `pin`. The theorem switches the order of averaging to first choose the new pattern, then the exterior, then a uniform joint extension. There is no independence assumption between the two restrictions. In the resulting joint fiber, the values on $`C\cup T`$ are fixed and only the new exterior flat values remain. This is exactly the child sampling rule.
+4. Combine the status and tested nonflat choices by their actual sampling weights. This outer mixture and the lower bound (1) on an individual child are by hand. For positive-mass children `raise_density` proves the boost to at least $`p/(1-\xi)`$ if one missing child has mass at least $`\xi`$. The bound on the number of such steps and the simultaneous pruning are by hand in [the extraction proof](fiber.md).
+
+## Local completions and one mask
+
+[Completion.lean](Completion.lean) works over `ZMod 2`. It adapts the [earlier edit and mask proof](https://github.com/amcnamara/research-complexity/blob/a1f8ffffb39c219217461393fa358a6fa8e3879a/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-difference/Charge.lean) to a different premise. In particular, correctness on a hypothetical flat input cannot be assumed.
+
+* The `Model` field `live` means membership in $`\mathcal Y`$, `same` at $w$ means equality of table projections on $`I_w`$, `good` means no defect in $`D^*_w`$ and `correct` means no defect in $`D_w`$. The assumption `original` is used only for live inputs. The projection guarantee supplies `project`. Support containment gives `matchDiff`, and including the decoded star gives `preserve`. The latter requires correctness only at the original decoded name after changing the completion. Inclusion of lists gives `atSelf`.
+* `Advice.Model.local_row` proves (4) by taking one live completion for the two rows on a star. `edit` then derives the forest alternative between two hypothetical inputs, assuming only fixed-advice support off the forest, a leaf in each nonempty subforest and the stated remote goodness. These are verified by hand using the support budget, girth and choice of sole defect. The four evaluations need not use a common live completion.
+* [Local.lean](https://github.com/amcnamara/research-complexity/blob/a1f8ffffb39c219217461393fa358a6fa8e3879a/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-difference/Local.lean) uses the edit alternative for its table-replacement premise, with Boolean bits in place of `ZMod 2`. Its `Difference.Model.localEntry` verifies the interpolation step with two equal-selector base rows, arbitrary local addresses, the exterior-extension condition and a third address avoiding any two choices coordinatewise. See [the earlier formal scope](https://github.com/amcnamara/research-complexity/blob/a1f8ffffb39c219217461393fa358a6fa8e3879a/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-difference/formal.md) for the correspondence. The new forest proof allows replacement of an entire table, as required there.
+* `Advice.Model.mask` takes `localEq`, the flattening consequence of (5), plus hypothetical joint readability of two words. The latter follows by filling separate cells. One actual `y0` and a good row there for each vertex yield the corrected charge at every good pair on the full hypothetical product. Only the rows are allowed to vary across stars.
+* The replay includes the [earlier degree-four classification](https://github.com/amcnamara/research-complexity/blob/63d72835f4414a1528bf90b77f67fbfd2f99a049/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-four-way/Classes.lean) and [trace union bound](https://github.com/amcnamara/research-complexity/blob/63d72835f4414a1528bf90b77f67fbfd2f99a049/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-four-way/Trace.lean). Their exact assumptions and the graph interpretation appear in [the pinned notes](https://github.com/amcnamara/research-complexity/blob/63d72835f4414a1528bf90b77f67fbfd2f99a049/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-four-way/formal.md).
+
+## Axiom report
+
+`#print axioms` reported the following groups.
+
+| Axioms | Results |
+|---|---|
+| None | `Advice.equal_of_translate`, `FourWay.pull_nonzero`, `FourWay.row_law` |
+| `propext`, `Quot.sound` | `Advice.affine_restriction`, `Advice.Model.local_row`, `Advice.Model.mask` |
+| `propext`, `Classical.choice`, `Quot.sound` | `Advice.disintegrate`, `Advice.forget`, `Advice.refine_law`, `Advice.raise_density`, `Advice.Model.edit`, `Difference.Model.stable`, `Difference.Model.consistent`, `Difference.Model.localEntry`, `FourWay.star`, `FourWay.Machine.code_length`, `FourWay.Machine.decode`, `FourWay.Machine.union_bound` |
+
+The graph instantiations and links between the generic lemmas, the walk and interval estimates, and the final asymptotic conclusion are hand proofs. The finite examples in [the test record](tests.md) are separate checks. There is no end-to-end formal or independent review verdict.
