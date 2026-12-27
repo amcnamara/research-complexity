@@ -1,0 +1,46 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-residual-local-sums",
+  "question": "For residual keep the same fixed seed, subtree, score, high and low words, all-length quantifier and joint physical size $n^A$ of lb-residual-quadratic/result.md at 832d2e807d0c0bb2495e82f0fe7d956a94c3f8b8. Each high bit can now threshold any finite nonnegative weighted sum of arbitrary increasing Boolean functions each reading at most $r$ raw bits, for any fixed $r$. All actual positive binary gates count once, with arbitrary depth and sharing. Can one rule out exactness with constant losing score? This includes sums with ORs. At degree two also compare globally increasing real quadratic scores with signed pair coefficients, separately from monotonicity of the thresholded answer alone.",
+  "family": "RESIDUAL",
+  "test": "Supervisor suggestion for (8)–(18). Split masses on the functions' supports. For the diffuse witness upper tail charge a term to every point in its support and use total load at most $rM$. For the residual group terms by their exact nonempty intersection $I$ with the cover. Include a lower-arity child for each assignment on $I$, keeping the fixed point contributions as constants. Pay for all children by choosing growing polylogarithmic scales. Replace each diffuse portion by its level to obtain a table on the union $Z$ of all cover points. The table might not be monotone. Check whether its maximum over subsets of the present cover bits still bounds the witness from above and is payable on the background plus surviving bits. Order the entire $Z$ by its singleton levels and check the polylog list charges. For the fixed scale test setting all cover bits high at once. At degree two test rewriting each negative pair by a weighted OR with compensating singleton coefficients. Distinguish a change in representation from any proven expansion of the function class.",
+  "verifies": null,
+  "summary": "Thresholds of nonnegative sums of increasing functions of fixed arity on high bits rule out fixed exact K3 subtrees at constant losing score",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-residual-quadratic",
+    "uses=lower-dec26/lb-residual-weighted",
+    "uses=lower-dec26/lb-residual-induced",
+    "uses=lower-dec26/lb-residual-full",
+    "uses=lower-dec26/lb-residual-local",
+    "uses=lower-dec26/lb-residual-thresholds",
+    "uses=lower-dec26/lb-check-monomials"
+  ],
+  "subjects": [
+    "K3",
+    "increasing local functions",
+    "polynomial threshold functions",
+    "negation elimination"
+  ],
+  "significance": "Keep every assignment to each exact cover intersection and maximize table levels over subsets of the available labels. The true restricted scores pay this maximum even when the table decreases. Nonnegative sums of binary ORs can require unbounded degree in nonnegative monomials, so the enlarged single-bit class is strict.",
+  "prior": "Kardeş v1 supplies the seed. Stevens and de Zeeuw v4 Theorem 4 underlies the prefix estimate. The signed increasing quadratic rewrite is a Boolean case of Grabisch and Labreuche v1 Theorem 2. CHECK confirmed the earlier monomial comparison only within its scope. The new assignment argument and physical application await independent review. Priority is open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-local-sums/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-local-sums/comparison.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-local-sums/tables.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-local-sums/classes.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-local-sums/checks.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-local-sums/Envelope.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-local-sums/Groups.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-local-sums/Readers.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-local-sums/replay.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-local-sums/classes.py",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-residual-local-sums/audit.py"
+  ],
+  "published": "2026-12-27T00:06:51Z",
+  "obligation": "residual",
+  "premises": "Every sufficiently large fixed K3 seed length, fixed full subtree and constant losing score. Each high bit thresholds a finite nonnegative real sum of increasing Boolean functions of at most $r$ raw bits each, for fixed $r$. Low words are arbitrary positive outputs. One nonuniform positive binary circuit supplies all words with at most $n^A$ physical gates for fixed $A$, unlimited depth, sharing and redesign, free constants, wires and fan-out. One minimal winner and one maximal loser have base score and ordered high answers.",
+  "gap": "The list and probability bounds need fixed arity, fixed reader count and increasing summands. An increasing cut of a signed quadratic need not have an increasing quadratic representation. Conversion to any uniformly bounded arity remains open. No exclusion of unrestricted supplies, recurrence or higher negation budget follows."
+}
