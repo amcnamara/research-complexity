@@ -1,0 +1,40 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-proof-heads",
+  "question": "Under proof, use the custom producer conventions of 0586ba6aa2219ad8ef1d533ebe930dd4ecc35860, with squared-logarithmic work and name retreat, binary length track, fallback, ordinary formulas, common complete branch and exact strings. Replace the proof head by two named one-way heads on the same marked proof, simultaneous stay or unit right, clipped. Instead of a crossing budget let the host check their gap at every configuration including the final one, with fallback on violation. First take gap at most $\\lceil\\log_2(m+2)\\rceil^2$ at proof length $m$, then $\\lfloor m^{1/d}\\rfloor$ for each fixed integer $d\\ge2$. Compare both finite soundness and translation from every sound competitor to a common TAUT system with the corresponding fixed-sweep and arbitrary-reread results. In particular can polynomial-time proof maps preserve the actual variable output of a rereading producer, including on malformed proof strings? Keep verification of a supplied proof distinct from guessing one. Check whether the resulting compilers can satisfy the cap on every input intrinsically. Reuse the reviewed CLOCK and SYNTAX results only in scope. Structural only, no cryptanalysis or solver development. Protect through 12:53 UTC unless resolved or decisively blocked.",
+  "family": "PROOF",
+  "test": "An invalid history that emits a prefix before the final failure must still give exactly the fallback. Test the polynomial length and time costs of translating valid and invalid proof strings and of a truncated input.",
+  "verifies": null,
+  "summary": "A squared-logarithmic gap matches fixed sweeps for inspection and common-target translation. Every fixed power gap $\\lfloor m^{1/d}\\rfloor$ matches arbitrary rereads, preserving exact outputs by polynomial proof maps.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-proof-rereads",
+    "uses=logic-dec27/logic-proof-space",
+    "uses=logic-dec27/logic-check-power",
+    "uses=logic-dec27/logic-check-heads",
+    "uses=logic-dec27/logic-check-square"
+  ],
+  "subjects": [
+    "proof translation",
+    "bounded space",
+    "two-head automata"
+  ],
+  "significance": "Fixed power $d$ suffices with degree $d$ from fixed crossings and that exponent is necessary already for two sweeps. A common target, if it exists, may be realized inside each fixed power class separately. One function in their intersection cannot translate the two-sweep example.",
+  "prior": "Holzer, Kutrib and Malcher Example 9 compares successive rows. Chen and Flum Theorem 34 treats unrestricted inspection. Glaister and Shallit Theorem 1 distinguishes diagonal pairs. Reviewed CLOCK and SYNTAX results cover recognition. Here the trailer prints a verified output and a cut of that output bounds exact proof expansion. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-heads/record.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-heads/compiler.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-heads/outputs.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-heads/targets.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-heads/Rows.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-heads/Cut.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-heads/controls.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-heads/strings.py"
+  ],
+  "published": "2026-12-27T09:25:03Z",
+  "obligation": "proof",
+  "premises": "Keep the pinned binary length track, ordinary formulas, common truth-table branch and squared-logarithmic work and name bounds. Charge two forward heads on one immutable proof through the final move. One polynomial-per-description inspector tests all candidates. One unrestricted TAUT target translates each sound competitor in polynomial time, including writing proofs. The verified last row carries the filtered output even for malformed source proofs. The compilers obey their gap on every word.",
+  "gap": "For the small gap both criteria equal $H_2$. At each fixed integer $d\\ge2$ finite soundness equals $H_\\infty$, while translation equals $P(R)$ for arbitrary rereads. Both ordinary converses in $H_\\infty\\Rightarrow P(R)\\Rightarrow H_2$ remain open. A two-sweep source needs $2^{\\Omega(\\sqrt n)}$ proof bits on most displayed labels in every sound small-gap target. This does not constrain an unrestricted target. Lean checks release, movement, replay and the cut under stated hypotheses. The compilers and length counts are hand proofs."
+}
