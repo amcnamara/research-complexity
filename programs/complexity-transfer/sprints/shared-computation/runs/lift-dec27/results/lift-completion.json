@@ -1,0 +1,51 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-completion",
+  "question": "Use the necessary test in lift-linear/masks.md as a stand-alone circuit question for reuse. For fixed $0<\\delta<1$ let $E$ be the support of a law on binary length-$N$ words with uniform projections through $\\lfloor\\delta N\\rfloor$. Give a monotone binary AND/OR circuit $R$ two bits per position indicating which symbols are allowed. Require $R$ to accept singleton encodings of every word in $E$. For independent uniform $X$, write $X^J$ for singleton encoding with both symbols allowed on $J$. Can polynomially many physical gates with arbitrary fan-out and depth achieve $\\Pr[\\exists J,\\ |J|\\le\\eta N,\\ R(X^J)=1]\\le 2^{-cN}$ for any fixed $\\eta,c>0$ and some such family? A universal negative would exclude the earlier polynomial versus exponential gap on ANY bounded-arity formula. A positive example would defeat the mask test alone. Give the strongest justified tradeoff, separating affine and arbitrary laws, fixed and word-dependent erasures. Structural only. No cryptanalysis or solver development.",
+  "family": "MERGE",
+  "test": "At e641e4d04916179b8d32497e0cf31eded25a1612 small independent parity systems and small alternating depth are excluded. Test the obstruction on the circuit itself, with no graph representation, no sparse-spectrum hypothesis. Compare Sheshadri arXiv:2608.07611 §3 Thm 8, whose gate event uses independent coordinates with density reduction by $64$ and $202L$-wise independence. Two complementary rails violate that premise. Test a one-sided transfer on partial words, paying the erasure positions across shared gates, or construct a small robust check of global consistency evading the independent-system test. For a negative result bounded only in depth or another parameter, specify the new circuit class and why the earlier argument missed it. Credit supervisor for the comparison if used. Protect three hours unless resolved or invalidated.",
+  "verifies": null,
+  "summary": "At linear uniformity and erasure rates, constant rejection forces $g=\\Omega(N\\log N)$ gates and $g\\mu_{\\ast}=\\Omega(N^2)$ for mean distinct labels on common input wires.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-linear"
+  ],
+  "subjects": [
+    "communication-complexity",
+    "monotone-complexity",
+    "lifting"
+  ],
+  "significance": "Separate proof reach permits low-rank nonnegative assignments with overlapping rectangles when local counts admit short prediction lists. The physical bound also applies without a hypothesis on overlap or on the gate spectra. Lean checks the kernel and interpolation lemmas. The full result awaits independent review.",
+  "prior": "The supervisor suggested Sheshadri Theorem 8 and derived the rank and energy bound at bfd478c8547ada5013b0dc63926db799d98268de. Grolmusz and Tardos Lemma 7 already give the binomial count for Boolean unions. Compare Karchmer et al. Theorem 4 on interpolation and Dymond and Tompa Lemma 1 on pebbling. The gate costs, assignment tests and comparisons are detailed in the evidence. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/result.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/sharing.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/labels.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/ambiguity.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/local.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/history.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/average.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/paths.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/kernel.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/gates.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/masks.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/blocks.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/size.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/reuse.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/prior.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/checks.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/Kernel.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/Scores.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/verify.sh",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/replay.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/costs.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/overlap.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-completion/guards.py"
+  ],
+  "published": "2026-12-27T09:00:39Z",
+  "obligation": "reuse",
+  "premises": "Binary monotone gates with arbitrary reuse accept every singleton in the support of a law with uniform projections through order $K=\\Theta(N)$. A uniform word with $h=\\Theta(N)$ independently and uniformly placed stars is rejected with probability bounded below. For any separately chosen row and column proofs, $\\mu_{\\ast}$ counts distinct rail labels on wires in both proofs, averaged over the row law and the independent column law conditioned on rejection. Count each physical gate once in $g$.",
+  "gap": "A polynomial circuit with many reused gates and costly normalization could still meet the adaptive erasure test. A unique joint path can require high rank on its terminal. Low label ambiguity alone can return a legal rail outside the matched copies. No unrestricted return to the full graph follows."
+}
