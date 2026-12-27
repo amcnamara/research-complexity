@@ -1,0 +1,40 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-gram",
+  "question": "In bt-universal the positive error is $\\epsilon C$ with $C_{xy}=\\langle u_x,u_y\\rangle$ for unit label indicators. On each ordinary predicate cut, can $\\gamma_2(C_{\\rm yes,no})\\lt1$ give an exact positive shift at polynomial extra width? Price the gap via Ben-Tal and Nemirovski, On polyhedral approximations of the second-order cone, Theorem 1.1, and nonnegative Farkas. Test whether strictness is equivalent to disjoint convex hulls of $u_x u_x^\\top$ on the two sides, quantitatively including rational precision. For arbitrary polynomial lists of binary-linear labels of polynomial alphabet, test an explicit simple predicate against all lists: a quadratic in the features has sparse Fourier support, so inner product mod two and sign rank are relevant. Compare to the true exact minimum, including arbitrary other products. Decision is whether this repair supplies a general transfer, or a precise restricted criterion and a counterexample. Protect through 07:24:47 UTC unless resolved. Do not modify the review pin. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Preserve the existing run and clock.",
+  "family": "SHIFT",
+  "test": "Test matching second moments across a cut, a separated dictator and a cheap nonlinear predicate. Distinguish a failure of the norm criterion from a lower bound on unrestricted correction.",
+  "verifies": null,
+  "summary": "Disjoint second-moment hulls give polynomial correction width for polynomial label lists. Inner product modulo two defeats the strict norm test for every polynomial binary-linear list despite linear exact width.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-universal",
+    "uses=alg-dec27/bt-repair"
+  ],
+  "subjects": [
+    "nonnegative rank",
+    "factorization norms",
+    "Boolean circuits"
+  ],
+  "significance": "The norm test detects low threshold density when linear lists can vary. Its failure cannot imply hardness of arbitrary correction or exact shifted rank.",
+  "prior": "Lee, Shraibman and Špalek Theorem 9. Ben-Tal and Nemirovski Theorem 1.1. Kocuk Proposition 1. Hrubeš Theorems 2.3 and 2.5. Bruck Theorem 5.1 and Forster Theorem 2.2. Supervisor proposed the cone and moment tests.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-gram/result.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-gram/gram.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-gram/rational.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-gram/fold.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-gram/cuts.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-gram/transport.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-gram/Gram.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-gram/Transport.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-gram/fold.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-gram/cuts.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-gram/transport.py"
+  ],
+  "published": "2026-12-27T07:13:23Z",
+  "obligation": "shift",
+  "premises": "Full ordinary yes by no Hamming matrix. Retain a product with positive error $\\epsilon C$ for unit indicator Gram matrix $C$ at $0\\lt\\epsilon\\le1$. For $L$ binary-linear labels with total alphabet size $D$ whose tuples respect the answers, arbitrary correction costs at most the exact minimum plus $N(D+4(L-1))$ terms. A witness at shift $\\eta$ gives shift $\\epsilon\\eta/(LN)$.",
+  "gap": "Strictness is sufficient only. A width improvement at fixed labels leaves their second moments unchanged. No explicit superlinear all-shifts lower bound follows. Full proofs and priority await independent review."
+}
