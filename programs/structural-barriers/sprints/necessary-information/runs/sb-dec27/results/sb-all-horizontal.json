@@ -1,0 +1,34 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-all-horizontal",
+  "question": "Use --obligation reuse. As primes $D$ grow put $h=D^3$. A supplier sends $h$ bits about an arbitrary word in $[h]^h$ on $\\mathbb F_D^3$ before demand. Requests are singletons, vertical lines and all lines of slopes $1,2,3$ in the horizontal layers. The observer knows the request and any binary table on letters. Allow full supplier access on horizontals and singletons, but at most two contiguous intervals each of length at most $u=o(h)$ on a vertical. Addresses can depend on tape, table and request and the second on the first reply. The reader receives only request, addressed letters, public tape and fixed $q$-bit report including control. Work and descriptions free. Each fixed word, table and request before independent public coins requires probability at least $2/3$ of at most $b=o(D)$ wrong answers jointly per line and none on a singleton. Can any such $u,b$ achieve $\\limsup q/h<2^{-6/7}$, or must every sequence have $\\liminf q/h\\ge 2^{-6/7}$? Protect through 21:34 UTC or resolution as a bounded probe. Structural only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "At 58a3d9a33dfbd0d4716cd04989d3e20efa9eab36 the assigned vertical and horizontal comparison works even for an arbitrary horizontal indicator. The layer-conditioned product comparison is the gap. My extension covers every fixed number of horizontal intervals, so test genuinely unrestricted horizontal access. Compare the original three-strip saving and the unrestricted lower control. Preserve primary comparisons and project math conventions.",
+  "verifies": null,
+  "summary": "With $h$ supplier bits and full horizontal access, two adaptive vertical intervals of $o(h)$ bits each have sharp report rate $2^{-6/7}$ even for $b=o(D)$ line errors.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-two-strip-reads",
+    "uses=sb-dec27/sb-beat-planes"
+  ],
+  "subjects": [
+    "communication complexity",
+    "local decoding",
+    "correlation rounding"
+  ],
+  "significance": "Only the vertical read limit is needed to force the plane rate for three horizontal slopes. Full access elsewhere cannot replace the third vertical read used by the strip construction.",
+  "prior": "The pinned two-read proof and fixed-read extension expose horizontal storage. Allen and O’Donnell v1 Theorem 1.1 recalls the average covariance bound. Here each preceding horizontal prefix is fixed when applying vertical sampling, so the same record still controls vertical predictions without a horizontal read bound. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-all-horizontal/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-all-horizontal/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-all-horizontal/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-all-horizontal/Horizontal.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-all-horizontal/replay.sh"
+  ],
+  "published": "2026-12-27T19:37:21Z",
+  "obligation": "reuse",
+  "premises": "Prime $D$, $h=D^3$, arbitrary word and binary table, horizontal slopes $1,2,3$, verticals and singletons. One $h$-bit supplier encoding before demand. The observer sees table and request and has full access except for two adaptive vertical reads of $o(h)$ bits each. The reader has the fixed report including control, request, addressed letters and public tape. Joint success $2/3$ for each fixed input with $b=o(D)$ line errors and no singleton errors.",
+  "gap": "The assignment is resolved at candidate level. Three vertical reads can each be frequent in a different strip, invalidating the assignment step. Arbitrary vertical access also loses the sampled prediction bound. Exact rates for three or unrestricted vertical reads, independent verification and priority remain open."
+}
