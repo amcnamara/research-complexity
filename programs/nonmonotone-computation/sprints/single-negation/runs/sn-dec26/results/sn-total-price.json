@@ -1,0 +1,41 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-total-price",
+  "question": "For a nonconstant total increasing bit $h$ on $m$ raw inputs let $M=S_0(h),s=S_1(h)$ at exact nonuniform binary AND and OR cost with each NOT paid once and free constants, inputs, depth, wires and fan-out. Take $t\\ge1$ prescribed lists of positive tests with nonnegative weights. On minimal winners $y$ and maximal losers $z$ each list $i$ satisfies $g_i=\\sum_j w_{ij}(P_{ij}(y)-P_{ij}(z))\\ge1$ everywhere. Write $T_i=\\sum_j w_{ij}(s+1+S_0(P_{ij}))$ and $B_i=\\sum_j w_{ij}(1-P_{ij}(y))P_{ij}(z)$. For $b\\ge1$ let $R$ be the largest minimum positive separator size of any product of winners and losers on which every $B_i>b g_i$ throughout, zero for no product. Does $M\\le\\mathrm{poly}(m)((1+b)\\sum_i T_i+R)$ hold with a fixed polynomial independent of $t$, including superpolynomially many prescribed lists?",
+  "family": "RANDOM",
+  "test": "Saving. Remove the factor $t^6$ from sn-common-box (6) at 48d53f07b999a61fd8c664b6237402c3bf741ce0 or locate a quantitative obstruction. Can (13) and (14) pay for the union of exceptional edges across all lists with a single charge per list? Test the intermediate range below the direct $2^m$ price. Keep a prescribed family, distinguish adaptive minterm choices, arbitrary promised products, and the full total target with source charge. Charge shared gates once. Bounded structural probe to decisive handback or cutoff. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "For arbitrary prescribed unit-gap lists, $M\\le O((m+1)^{11})(T+tR)$ and $M/a\\le O((m+1)^{11})((T+R)/a)^{4/3}$, with $a=S_1(h)+1$ and $T=(1+b)\\sum_i T_i$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-common-box",
+    "uses=sn-dec26/sn-reverse",
+    "uses=sn-dec26/sn-reverse-box",
+    "uses=sn-dec26/sn-margin-prior",
+    "uses=sn-dec26/sn-slack"
+  ],
+  "subjects": [
+    "Randomized NOT budgets"
+  ],
+  "significance": "A fixed polynomial now pays for each list once regardless of their number. With $T$ the inflated total and $R$ one common product price, the two prior probability estimates alone cannot improve the normalized exponent $4/3$. Testing both input orders distinguishes realizable lists from those graph controls.",
+  "prior": "The estimate at 48d53f0 lost $t^6$ on both terms. Use the earlier shared corrections and Lipton and Young Theorem 6 adapted to positive gates, then a new query using a missing coordinate. The rank-zero estimate at a33ddcf eliminates $t$. Compare Axenovich et al. Theorem 1.2 for bounded-degree bipartite holes. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-price/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-price/bound.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-price/power.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-price/comparison.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-price/tags.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-price/graphs.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-price/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-price/Queries.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-price/Rates.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-price/Price.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-price/controls.py"
+  ],
+  "published": "2026-12-27T01:23:14Z",
+  "obligation": "saving",
+  "premises": "Nonconstant total increasing $h$ on $m$ raw bits, exact nonuniform binary AND and OR, every NOT paid once, free constants, inputs, depth and fan-out. Let $M=S_0(h)$ and $a=S_1(h)+1$. Prescribe $t\\ge1$ lists of nonnegative weights with unit gap $g_i\\ge1$ on every extremal pair. Each positive test costs $a+S_0(P)$ per unit. Take $b\\ge1$ and $T=(1+b)\\sum_i T_i$. The price $R$ maximizes minimum positive separator size on products satisfying $B_i\\gt b g_i$ everywhere for every list, zero if absent. All gates may change.",
+  "gap": "The linear bound independent of $t$ remains open for general total bits. Probability and correction estimates on the charged tag promise permit sparse matchings with only cheap avoiding products. Genuine low-price lists cannot cover those entire blocks. Scattered exceptions within surviving blocks remain uncontrolled. The diverging example uses the published dense matching lower bound."
+}
