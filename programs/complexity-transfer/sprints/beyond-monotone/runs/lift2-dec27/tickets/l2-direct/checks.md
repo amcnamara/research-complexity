@@ -2,10 +2,28 @@
 
 This is the ESCAPE author's comparison for the circuit obligation. The new upper bounds, method limits and conditional transfers await independent verification. The three premise lower bound has a separate [CHECK verdict](https://github.com/amcnamara/research-complexity/blob/a5152c21b5bcc4cd3d59f9aecc257d41ff818359/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-uniform/review.md). None of the computations here verifies those three inputs.
 
+## Answer at the fixed cap
+
+For the [specified tuple-first lexicographic order](ordered.md) and the [single set of constants](zones.md#one-explicit-choice-of-the-constants), at every sufficiently large order,
+```math
+\log_2 P-\log_2\log_2 P-O(1)\le K_8(P)\le\lceil\log_2 P\rceil-16 .
+```
+
+The upper uses the fixed graph as supplied. The lower assumes the simultaneous induced packing, fixed-alphabet rational Index lifting and connected rational Tseitin degree bounds at the [stated pins](groups.md#model-constants-and-dependencies). At general fixed $`a\gt0`$ replace the constant on the left by $`O_a(1)`$. Sixteen still holds for $`a\gt6`$. The [width comparison](ordered.md#cost-and-scope) gives further sufficient savings and separates the seventeen saving at $`P^8`$ on a subsequence from the all-orders bounds. Credit for the split-tree idea belongs to HOST. The lexicographic proof and the count keeping the original ownership order are the additional steps here.
+
+The strongest [method limit](ceiling.md) and [transfer to windows](anywhere.md) have different hypotheses. Neither excludes a different growing-saving design. An independent test should check the simultaneous rank identity on groups cutting a zone or exterior path and the delayed placement after the tests are frozen. A saving unbounded on a subsequence would disprove a constant-gap lower bound. The construction question asks for a diverging saving on all sufficiently large orders.
+
+### Gap words and total cost
+
+The [gap example](groups.md#separate-directly-on-the-boundary) rejects a word outside both closures that the largest increasing extension accepts. Even so, the [HOST preprocessing](https://github.com/amcnamara/research-complexity/blob/59156e87de53d1b539f400cc6d54ef7f2afeaacd/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-attribution/comparison.md#a-single-total-output-with-an-additive-price) replaces each row by its affine hull at a cost of $`1185v`$ binary gates and no new NOTs. This maps every word into a closure while preserving whether a single Bob cover exists. The width-four bound has size $`O(P^6)`$, so the sixteen saving at $`P^8`$ survives requiring that specified total answer. Any growing-saving family at exactly $`P^8`$ would give this total answer at $`P^8+1185v`$, within $`P^{8+\epsilon}`$ eventually for each fixed $`\epsilon\gt0`$. Equality at the exact cap is not inferred. The direct arguments on the two closures and the simultaneous projections do not require the preprocessing.
+
+## Scope of the arguments
+
 * [Groups](groups.md) changes the partition in the supervisor's direct separator. At $`P^8`$ the saving is six for all request matchings with the specified core constant, eleven with the stated label order. These are all-orders guarantees. The one-bit larger savings on the stated subsequence use rounding.
-* [Returns](returns.md) gives the explicit recursion a width ceiling of ten at the same cap. It counts required answers on legal tests, regardless of the internal gates used to compute them.
+* [Returns](returns.md) gives the explicit recursion a width ceiling of ten at the same cap. It counts required answers on legal tests, regardless of the internal gates used to compute them. [The rank guard](ceiling.md) sharpens this to eight except for at most nine on the last interval.
 * [Routing](routing.md) makes each source variable contribute one rank unit under all allowed partitions at once. [Adaptive choices](adaptive.md) handles both signs of certificates without opening the NOTs on hypothetical inputs. A direct construction using short certificates and saving a growing number of NOTs would already give one polynomial degree for binary span windows of unbounded width. This remains a conditional implication. A new monotone decision on such windows, or a labelled producer with neither kind of certificate and a cheap simultaneous implementation, would evade the explicit return count.
 * [All partitions](simultaneous.md) removes the certificate bound for **every** aggregate rank on groups of size at most half the original skeleton order $N$, using a [fixed choice of constants and the original cell trees](zones.md). [Joint observations](observations.md) also allows every count in a bounded number of lists of overlapping bounded-arity tests with $`O(v)`$ total occurrences. [Locations](locations.md) also allows individually labelled values for all but **one prescribed port at one tuple vertex in each of $r$ chosen skeleton zones**, for $`r=\Omega(v)`$. There is a quantitative version for fewer zones with $`O(r)`$ occurrences touching those $r$ ports. The restriction applies only to the values of the NOT producers on the promise.
+* [Arbitrary locations](anywhere.md) permits the $r$ omitted labelled values to be **anywhere** in the graph. Even here they can influence the NOTs through all ranks and the listed counts. For a fixed positive fraction $`r/P`$ the exponent comparison below is unchanged. More generally the available window is controlled by the inequality $`(2^k-1)(d-1)\lt c r`$. If the separate, unresolved window lower hypothesis holds, then under the three lower inputs the number of raw ports outside the union of the input cones of the NOTs is $`O_a(2^k+1)`$.
 * At $`P^8`$ a growing all-orders saving in the last model gives a bound $`O(n^{16}\log^8 n)`$ for every binary span predicate with one column per bit on all windows of some growing width. The direct proof requires only the stated host properties. The optional minor theorem removes the logarithm. In the reverse direction a window exponent below eight suffices at this cap. The existence questions coincide when the fixed polynomial exponents may differ. **The unrestricted growing saving is open.** A circuit with arbitrary dependence on labelled ports may have no such description. The window bound itself remains open.
 
 ## Tests
@@ -19,8 +37,10 @@ python3 -B "$d/projection.py"
 python3 -B "$d/chain.py"
 python3 -B "$d/terminals.py"
 python3 -B "$d/placements.py"
+python3 -B "$d/ordered.py"
+python3 -B "$d/ends.py"
 export LEAN_PATH="$(printf '%s:' "$HOME"/Workspace/math/.lake/packages/*/.lake/build/lib/lean)"
-for f in Returns Adaptive Terminals
+for f in Returns Adaptive Terminals Final
 do
   (cd lean && "$HOME/.elan/bin/lean" --trust=0 -DwarningAsError=true "../$d/$f.lean") || exit 1
 done
@@ -39,6 +59,8 @@ The [terminal replay](terminals.py) uses a complete graph of order four with eve
 The [placement replay](placements.py) tests all 24 injections of these three controls into the four sites. Each moved value has a separate track on its connecting edge. There are 1,920 local dimension checks and 1,920 tests across partitions, with every global solution set compared with the prescribed permutation. All 64 translations of a unary permission to a four-bit address passed. For a test with one variable bit and two frozen positions, all 256 truth tables and 16 settings of the four variable bits gave the predicted counts in the three lists. A shared AND distinguished pairs of equal weight despite identical one-bit increments. This tests the need for the no-shared-test step.
 
 [Terminals.lean](Terminals.lean) proves factorization through edge discrepancies, surjectivity on the dual terminals of a fragment under the kernel condition, the global diagonal under its two primal hypotheses, and the exact loss of projected dimension under independent pins determined by the projection. In the first three statements take the domain to be the product of local primal spaces. Use incidence differences for internal edges and include the crossing variables for a fragment. Pairing multipliers with this map gives exactly the local perpendicular constraints over the binary field. This interpretation, the small-support estimate, the physical realization, flow and freezing arguments, and the application to all circuits are hand proofs. The four declarations list only `propext`, `Classical.choice` and `Quot.sound`. The small tests do not check the enormous host constants.
+
+[The final checks](Final.lean) verify four arithmetic implications. These are the cut estimate for disjoint paths, the bound $`10^6D\le801v`$ under the link, core and rounding estimates, the three selector inequalities and the exclusion of a long nonfinal interval at $`h=9`$ under the rank tests. Only `propext`, `Classical.choice` and `Quot.sound` occur. [The tree enumeration](ordered.py) and [its scope](ordered.md#finite-checks) are separate. [The endpoint replay](ends.py) checked 56,568 pairs in the clipped return argument and 801 interval cases left by the count. It also enumerated all 6,050 ordered disjoint nonempty pairs of vertex sets on the square of the eight-cycle. For each pair the paths extracted from an integer flow agreed with the minimum hitting set found by direct deletion and satisfied the expansion estimate. The labelled tree induction, actual partition, flow construction, physical attachment at each type of vertex and application to circuits remain hand arguments.
 
 ## Source comparison
 
