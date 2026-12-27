@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T21:35:51Z",
   "review": "2026-12-27T23:35:51Z",
   "status": "accepting",
-  "as_of": "2026-12-27T16:21:04Z",
-  "catalog_revision": 83,
+  "as_of": "2026-12-27T16:22:34Z",
+  "catalog_revision": 85,
   "tickets": [
     {
       "id": "sb-chain",
@@ -966,9 +966,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:02:43Z",
-      "expires_at": "2026-12-27T17:18:54Z",
+      "expires_at": "2026-12-27T17:22:14Z",
       "description": "Can a single reader handle a word of length $k$ on $4k/3$ symbols with report length $k+O(1)$ at the volume budget?",
-      "checkpoint_at": "2026-12-27T16:18:54Z"
+      "checkpoint_at": "2026-12-27T16:22:14Z"
     },
     {
       "id": "sb-check-reads",
@@ -980,8 +980,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T16:06:50Z",
       "expires_at": null,
-      "description": "What is the limiting maximum read cost for late bit recovery with singleton and pair measurements?",
-      "checkpoint_at": "2026-12-27T16:20:58Z"
+      "description": "What is the limiting maximum read cost for late bit recovery with singleton and pair measurements?"
     },
     {
       "id": "sb-spaced-reads",
@@ -1005,9 +1004,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:13:01Z",
-      "expires_at": "2026-12-27T17:18:18Z",
+      "expires_at": "2026-12-27T17:22:06Z",
       "description": "On the regular lifted batch family, does allowing $m^2$ wrong rows permit a fixed fractional saving in the report?",
-      "checkpoint_at": "2026-12-27T16:18:18Z"
+      "checkpoint_at": "2026-12-27T16:22:06Z"
     },
     {
       "id": "sb-capped-reread",
@@ -1018,9 +1017,35 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:19:04Z",
-      "expires_at": "2026-12-27T17:19:04Z",
+      "expires_at": "2026-12-27T17:21:09Z",
       "description": "With $n^2$ address reads and at most $\\lceil n/\\log_2 n\\rceil$ table runs, what width is necessary for adaptive lookup?",
-      "checkpoint_at": "2026-12-27T16:19:04Z"
+      "checkpoint_at": "2026-12-27T16:21:09Z"
+    },
+    {
+      "id": "sb-profile-access",
+      "question": "Use --obligation barrier. Keep the full signed decisions and observations at sb-layout-count e3d79c2e9a8a14403bd77d9e9376c38f98975aac. Set $m=2^a$, $w=a^2$, $k=\\lfloor a/2\\rfloor$. Suppose two sequences have identical profiles, linear paid gate cost and differ on at most $a$ named data columns at each size. If one admits linear worst-case total work movement through halt, must the other admit $o(ma)$ moves? Optimize over fixed control, common preparation, all layouts and exact rejection of all other finite inputs. Resolve the implication or bound the obstruction to local access to a compressed table even under a further explicit restriction. Distinguish implementations from optimal movement. Protect to 20:30 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+      "family": "BARRIERS",
+      "test": "Start from the conditional ambiguity bound in sb-half-profile at bc5e8d1b2f97d1c5a6acaab6a2f977fa2574d8d8. Test decoding one named entry on a small profile and quantify the moves needed to use the description on one tape, including address selection. Compare storing each changed column separately with a joint encoding. Retire the comparison based solely on cardinality.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T16:22:07Z",
+      "expires_at": "2026-12-27T17:22:17Z",
+      "description": "At order $\\lfloor a/2\\rfloor$, can two tables with the same profile and at most $a$ changed columns require linear versus $\\Omega(2^a a)$ work moves?",
+      "checkpoint_at": "2026-12-27T16:22:17Z"
+    },
+    {
+      "id": "sb-check-intervals",
+      "question": "For $n\\ge2$, the inputs are arbitrary $n$-bit addresses $x,i$ and an arbitrary binary table $V$ indexed by all $n$-bit addresses. Compute $[x=i]V_i$. A layered program starts in a specified state. Its layer, state and public seed determine one wire to query and how its bit determines the next state, without jumps. On every input and seed read all $2n+2^n$ wires exactly once, one per layer, with at most $\\lceil n/\\log_2 n\\rceil$ maximal nonempty runs of table queries per path. The order can be adaptive. The final state and seed determine the answer. Charge all control in the maximum layer width over layers and seeds. Layer and gate descriptions are free. For public coins require success at least $2/3$ on every input fixed before independent coins. For exact deterministic computation require correctness on all inputs without coins. Is it true that the minimum width in each of these two models is $\\Theta(n^2/\\log_2 n)$ as $n\\to\\infty$?",
+      "family": "CHECK",
+      "test": "Record prior exposure and freeze your own adverse test before receiving the revision. Review the statement as written. Use project math conventions. Protect for four hours or until resolution, respecting cutoff. Structural only. No cryptanalysis or solver development.",
+      "verifies": "sb-path-intervals",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T16:22:20Z",
+      "expires_at": "2026-12-27T17:22:33Z",
+      "description": "Does read-once lookup with at most $\\lceil n/\\log_2 n\\rceil$ table runs on each path have width $\\Theta(n^2/\\log_2 n)$ for both exact and public-coin computation?",
+      "checkpoint_at": "2026-12-27T16:22:33Z"
     }
   ]
 }
