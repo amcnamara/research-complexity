@@ -1,0 +1,52 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-check-bases",
+  "question": "Work over the binary field. Use nonuniform deterministic monotone circuits with binary AND and OR, counting each physical gate once. Inputs, constants, wires, fan-out and depth are free. For $N$ binary columns and one target in dimension at most $N+1$, one input bit enables each column. Require exact recognition that the target lies in the enabled span on a prescribed interval of at most $d$ consecutive Hamming weights. Other answers are free. Let $H(N,d)$ be the maximum minimum size over those data and intervals. For integers $1\\le g\\lt n$ set $m=2n$ and $M=2m(2m-1)$. Use $m$ outgoing and $m$ incoming disjoint full binary trees with $m$ ordered leaves each, splitting lists at every step into halves rounded down and up. Direct the first trees away from the roots and the second toward them. For each $i,j$ add an edge from leaf $j$ of outgoing tree $i$ to leaf $i$ of incoming tree $j$. Let $D$ be the adjacency matrix with tail in the row. For $[I_M\\mid I_M+D]$ take as target the unit vector of the first outgoing root. Let $B(n,g)$ be the minimum size with one bit per column accepting every input of weight and rank $M$ and rejecting every input of weight $M+g$ and rank $M-1$ whose enabled span misses this target. Require zero error and leave every other answer free. Is there one absolute constant $c$ such that for all these integers both $B(n,g)\\le H(2M,g+1)$ and $H(n,g+1)\\le 2^g(n+1)^c(B(n,g)+1)$ hold? State any external assumptions.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and a statement-only adverse test before disclosure. Give the two verdicts separately.",
+  "verifies": "l2-windows",
+  "summary": "Confirmed $B(n,g)\\le H(2M,g+1)$ and $H(n,g+1)\\le 2^g(n+1)^c(B(n,g)+1)$ for one absolute $c$, with no external assumptions.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "monotone circuits",
+    "binary span predicates"
+  ],
+  "significance": "The two exact endpoint promises suffice for every binary span window. An independent check also singles out a missed coordinate by the first dependent row, with one permanently disabled unit to place it at the first root.",
+  "prior": "Kardeş arXiv:2612.00464v1 Lemma 5.1 has a width-dependent exponent. CslibFrontier SparseWindow uses distance to a tail. The pinned reduction instead retains the size of one fixed sparse basis test. The earlier global comparison at 903493fe28eaaf5d42519021a790070c2471d130 motivates this check. Priority unresolved.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-bases/review.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-bases/independent.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-bases/Factors.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-bases/controls.py"
+  ],
+  "published": "2026-12-27T17:40:57Z",
+  "obligation": "circuit",
+  "premises": "For every $1\\le g<n$, use one enable bit per binary column, a fixed target, and exact nonuniform binary monotone circuits with free constants, wires, fan-out and depth. Count every physical gate once. For $m=2n$ and $M=2m(2m-1)$ the first-root separator accepts bases and rejects the specified hyperplanes at weight $M+g$. Each choice of test data works for every word on its promise. The pinned proof charges $O(2^g(n+1)^8(B(n,g)+1))$ gates including combinations. No external assumptions.",
+  "gap": "The size of the best fixed separator $B(n,g)$ remains open. These two implications supply no absolute polynomial exponent for that size. No verdict on other results in the parent, host applications or priority. Lean verifies local steps. Sampling, graph interpretation and total cost are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T17:26:28Z",
+      "test": "Try deliberately redundant columns, a zero or unreachable target, parallel copies and full-span inputs on both sides of a short weight interval. The rival is that a monotone reduction produces a spanning set rather than a basis on the low side or a negative of too large a nullity or wrong target on the high side, and pays for guessing the locations of the extra bits. Derive the induced minors with tail in the row using both a unit-root left annihilator and column elimination, including the smallest asymmetric halving. Check endpoints, internal weights and intervals meeting zero or full weight, counting all monotone selection and padding gates. Stress whether the factor is really two to the gap times a single polynomial rather than a power of the length per extra bit.",
+      "exposure": "Same CHECK session. Prior reviews covered historical search, GLOBAL, per-row edits, uniform hosts, weighted parallel producers, total Alice edits and one-bit products. I know the two-address span extension and prior references to weight layers, window and threshold constructions, and may have seen related commit subjects or report summaries. I have not deliberately read the proof of these two basis inequalities. The concern about shared costs and selecting unknown locations is informed by earlier checks."
+    },
+    "pin": {
+      "at": "2026-12-27T17:27:53Z",
+      "revision": "b4a855b667c831804812cc37fd76022e6a57308a",
+      "files": {
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/Bases.lean": "ec5ac48320f37f62d469935fef9072dddc29ad0b0586b1b1c0a4d2dc43eecf0f",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/Windows.lean": "221b0451eaf0c0d9df76794266bf7059844e0ccbf7eabd1061ef3c16576150fd",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/bases.md": "5386929859de167394d763ab14803185d7cd5fcbd586be8b4c9750233a6ae735",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/boundary.md": "68ef6699b1963bab3a359183532dcd8c134fe04456719ac0fd605c67b0d8f603",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/check.py": "8461630c3989f4dfbf935d243f716c0c6838602438d2e07953d939392c984fb9",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/checks.md": "f638bfd230046c38315e38d69b854ef85df4c597d1caf76a7db446741a93fa63",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/finite.py": "ebc2f9ae777cf1663a771456a05ab31c22e1c1c4d976203606d281b52f056593",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/omissions.md": "9451cfee052786a49b41187ffc9c8b200ac988c994dcc62d760d790d61233852",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows/scores.md": "44476c0d2fa8ba23d4d989fc49ce5b66217668742ee5273481040b79261e1827",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/results/l2-windows.json": "e82c983733e5cda8792db792e16905a6d3090b52c56367555af1590193158d6f"
+      }
+    }
+  }
+}
