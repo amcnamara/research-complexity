@@ -1,0 +1,40 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-symmetry-regular",
+  "question": "Under symmetry and endpoint, remove the degree variation used for the finite alphabet in logic-symmetry-degree at 65c92b2356fd6c203e4bb7815879cd642ee42c06. Every vertex must have degree exactly three on one labelled simple undirected graph. An ordinary two-variable sentence has only equality, adjacency and a unary singleton naming the first vertex. Require exactly half the choices of that vertex to be true at a positive size through a unary bound. Is this equivalent to full bounded order inspection in both directions or uniformly inspectable? Charge fixed compilation before bounds, unary output and all setup with one deterministic algorithm polynomial per description and no effective degree assumption. If the transfer fails isolate the lost operation. Protect through 15:43 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "SYMMETRY",
+  "test": "Regularity removes the leaf test. Try to distinguish ports using terminal distances in a bounded neighborhood with no leaves. Ensure completed auxiliary positions cannot vote, and test changes to a local marker in arbitrary cubic graphs. A failure of one encoding alone cannot settle the general question.",
+  "verifies": null,
+  "summary": "The exact-half test for a two-variable sentence on cubic graphs captures full bounded order inspection, even for connected inputs. Degree two admits a uniform checker.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-symmetry-degree",
+    "uses=logic-dec27/logic-check-balance",
+    "uses=logic-dec27/logic-synth-orders"
+  ],
+  "subjects": [
+    "order-invariance",
+    "bounded-degree",
+    "finite spectra"
+  ],
+  "significance": "Even when degree cannot distinguish vertices, the external half test retains the uniform model-checking requirement of Chen and Flum, Theorem 7. A single accepting square gives a connected cubic witness.",
+  "prior": "Dawar and Kopczyński, Theorem 2.4, permit colours, general first-order logic and degree at most three. Oum describes replacing edges by strings of diamonds. The new step reads direction and labels in exact degree three with only a moving singleton and two names while bounding every voting position. The clock and square proof come from the pinned degree comparison.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-regular/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-regular/diamonds.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-regular/comparisons.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-regular/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-regular/Recovery.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-regular/Geometry.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-regular/cubic.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-regular/mutations.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-regular/histories_cubic.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-regular/inspection.py"
+  ],
+  "published": "2026-12-27T14:09:48Z",
+  "obligation": "symmetry",
+  "premises": "One labelled simple undirected graph, degree exactly three everywhere. Ordinary two-variable first-order logic with equality, adjacency and the first-vertex singleton, exactly half the starts true, positive sizes through a unary bound. One relational structure for both orders. For $q$ labels the cell size is $C=64(q+9)+128$. Sizes are nonempty sums of $C(t+1)^2$ for accepting times $t=2j+3+(j+2)^D$. Setup and writing one forward query cost $O_\\chi((J+2)^{2D})$ per description. The reverse preserves size. Both descriptions precede bounds and neither requires an effective inspector exponent.",
+  "gap": "Independent review and priority remain open. Lean checks recovery arithmetic from the layer profiles and uniqueness from local path lifting and hub identification. Verifying these premises on actual graphs, the two-variable expansion, grid and machine interpretation and compiler costs remain hand proofs. The optional connected restriction preserves the inclusive comparison. The proof does not decide existence of a uniform inspector."
+}
