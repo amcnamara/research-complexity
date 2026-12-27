@@ -1,0 +1,45 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-scale-guarded",
+  "question": "Use the guarded paired choices in tape2-prefix-guards/guards.md at 5c7b66a1619ec5eb7a5687129f8af64e00191fdf, including $C(G)=S-2k-3$, $k=\\lfloor L/16\\rfloor$, $L=\\lfloor\\log_2 S\\rfloor$, $S=\\lfloor N^\\mu\\rfloor$ for fixed rational $0\\lt\\mu\\lt1/8$, and the fixed literal order there. Determine whether a fixed polynomial in $S$ bounds the number of ALL full-domain MCSP YES endings at the first cut except on joint mass $2^{-\\Omega(SL)}$, or whether the count exceeds every fixed power on mass $2^{-o(SL)}$ along some lengths. Keep the seed, payload, choices and experiments in their stated order. Compare with the list trigger of tape2-scale-typical at 2595a8fb1. A quantified classification of which arbitrary completions remain once the complete first half is fixed, sufficient to change the list test or identify its first necessary new circuit property, also settles this block. Give the consequence for one accepting run. Protect to 20:45 UTC unless a proof, counterexample or decisive dependency settles the decision. Structural only, no solver development.",
+  "family": "SCALE",
+  "test": "The $z=0$ restriction now recovers the complete $G$ including all terminal information. Test arbitrary changes on both terminal blocks, not just the displayed suffixes. First decide whether a wrong payload can survive any final filling. Then account for dependence on spare item bits, both corner bits and high fan-out of near-minimum wires. Bound distinct answers rather than circuits. A claim for the old $G_0$ alone need not carry over. PREFIX has a separate physical question and CHECK an isolated statement.",
+  "verifies": null,
+  "summary": "Every guarded YES ending fixes the payload, ignores all spares and uses at most three conjunctions of selected bits. Polynomial list size is equivalent to polynomial rank at degree $L$ on the remaining core responses.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape2-dec27/tape2-scale-typical",
+    "uses=tape2-dec27/tape2-prefix-guards",
+    "uses=tape2-dec27/tape2-check-guards",
+    "uses=tape2-dec27/tape2-source",
+    "uses=tape2-dec27/tape2-scale"
+  ],
+  "subjects": [
+    "MCSP completions",
+    "deterministic continuation"
+  ],
+  "significance": "Replaces a growing saving on a restriction by two tests at absolute excess at most three over the complete core, with an equivalent criterion at one prescribed degree on the same mass.",
+  "prior": "Extends the guarded label proof and the earlier SCALE pin-price test. The dimension estimate is standard, including Abbe, Shpilka and Wigderson, Lemma 4.10. Priority for the guarded classification remains open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-guarded/decision.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-guarded/spares.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-guarded/groups.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-guarded/three.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-guarded/sections.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-guarded/tight.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-guarded/price.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-guarded/rank.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-guarded/verify.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-guarded/Marked.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-guarded/Boundary.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-guarded/proofs.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-guarded/check.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-guarded/dimension.py"
+  ],
+  "published": "2026-12-27T18:54:23Z",
+  "obligation": "scale",
+  "premises": "Use the prescribed guarded predecessor with $C(G)=S-2k-3$ and $k=\\lfloor L/16\\rfloor$, fixed rational $0\\lt\\mu\\lt1/8$, and arbitrary full-domain completions. The section and rank comparisons hold pointwise. Outside the inherited seed exception, one acceptance with $o(NSL/R)$ steps left forces $\\Omega(N\\sqrt{SL})$ earlier moves.",
+  "gap": "It remains open whether the rank across all admissible near-minimum edits is polynomial outside joint mass $2^{-\\Omega(SL)}$. Failure of a small list alone does not force paid later work. Lean checks gate and boundary charges. The structural classification is a hand proof pending independent review."
+}
