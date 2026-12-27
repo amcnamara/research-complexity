@@ -1,0 +1,40 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-four-way",
+  "question": "Gadget. Keep a connected simple cubic source of fixed positive edge expansion with $n$ edges, full Index alphabet $M\\ge3$, legal independent addresses and full Bob tables. Host now has maximum degree four, is simple connected on $N$ vertices of girth at least $g$. Both charges have odd total. Each host edge has an arbitrary binary Alice selector and Bob pair $(B_h,B_h\\oplus L_h)$, with arbitrary common entry and each difference an arbitrary function of at most fixed $k$ source tables. No communication or error. A fixed decoder must map every defective host vertex to a defective source vertex on every pair. Does $N=\\Omega(n\\min(g,\\log_2 n))$ follow uniformly, especially on four-regular expanders? Compare the subcubic argument at a1f8ffffb39c219217461393fa358a6fa8e3879a and the weaker general-host estimate. Seek the full factor, a violating family or a sharp obstruction to eliminating the remaining loss in the count. This is an embedding question only. Structural only. Protected through 19:48 UTC or decisive handback.",
+  "family": "LOSS",
+  "test": "Record the predicted obstruction at a degree-four vertex before choosing a pairing. Test whether all three forward alternatives can occur with the same available path record, including repeated visits to a physical star. Any degree reduction must preserve separate input maps, the original girth scale, all permitted answers and the budget on differences. Bound the resulting multiplicity explicitly.",
+  "verifies": null,
+  "summary": "On degree-four hosts, embedding cubic expanding Index sources with $M\\ge3$ and bounded nonlinear difference supports requires $N=\\Omega(n\\min(g,n^\\delta))$ for some $\\delta\\gt0$",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-difference",
+    "uses=lift2-dec27/l2-loss",
+    "extends=lift-dec27/lift-affine",
+    "uses=lift2-dec27/l2-host"
+  ],
+  "subjects": [
+    "Tseitin vertex search",
+    "nonlinear table differences",
+    "graph embeddings"
+  ],
+  "significance": "On four-regular expanders of logarithmic girth, fixed-alphabet imports from these sources can certify at most an $O(N/\\log N)$ exponent by ordinary preimages. The embedding obstruction uses no external degree or lifting premise.",
+  "prior": "Extends the subcubic nonlinear difference argument and improves the separator estimate on expanding sources. Uses the earlier forest normalization and affine walk count. Pairings of half-edges are classical. The new step charges all labels only on stars forced by a minimal parity relation. Independent priority unresolved.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-four-way/result.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-four-way/bound.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-four-way/stars.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-four-way/formal.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-four-way/Classes.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-four-way/Trace.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-four-way/replay.sh",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-four-way/tests.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-four-way/stars.py"
+  ],
+  "published": "2026-12-27T16:48:42Z",
+  "obligation": "gadget",
+  "premises": "Full independent Index addresses and tables at $M\\ge3$ on a simple connected cubic source with $n$ edges and fixed expansion $\\rho\\gt0$. Simple connected host of order $N$, degree at most four and girth at least $g$. Arbitrary odd-total charges, deterministic separate binary selectors and Bob pairs with arbitrary common entries and differences on at most $k$ whole tables for fixed $k$. A single fixed decoder must work on every defect with zero communication and error. One table witness $Y^*$ restores charge on the restricted map. Count each physical edge once in the crossing trail, at most seven contributing edges per augmented set and one preimage per physical DAG vertex.",
+  "gap": "Independent review is pending. Lean checks the star classification and the $4d\\,8^d$ union bound under explicit hypotheses. Star extension, pruning, trail existence and the two probabilistic counts are hand arguments. The conclusion does not control unrestricted differences, general inner-product readers or the actual minimum size of arbitrary host DAGs from above."
+}
