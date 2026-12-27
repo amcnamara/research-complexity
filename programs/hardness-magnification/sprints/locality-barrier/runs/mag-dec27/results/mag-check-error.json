@@ -1,0 +1,55 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-error",
+  "question": "For every fixed integer $c\\ge1$, is there a constant $a_c>0$ such that for all sufficiently large integers $w$ the following holds? Set $m=2^w$, $r=2w-c$, $n=2w+\\lceil3\\log_2 w\\rceil$. The input is any ordered list of $m$ words of $2w$ bits. One nonuniform randomized map with input-independent seed produces one complete $2^n$-bit truth table. For each seed, each output bit is a Boolean function of at most $r$ fixed affine parity tests on the entire list, with tests allowed to vary by bit and seed. The sole decoder accepts exactly when that table is computed on $n$ input bits by a deterministic De Morgan DAG of size at most $n^2$, charging each binary AND, binary OR, NOT and constant one gate, with free inputs, output selection and unrestricted fan-out. The map has no separate size or uniformity requirement. Does there exist such a map rejecting every list containing a repetition with probability one and rejecting each list of distinct words with probability at most $\\exp(-a_c w\\log_2 w)$? Decide this assertion alone, including the exact inner gate budget.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independent adverse test before disclosure. Request one revision after the freeze.",
+  "verifies": "mag-fiber",
+  "summary": "For fixed $c\\ge1$, one randomized query with $2w-c$ tests per bit achieves zero false acceptance and per-list false rejection at most $\\exp(-a_c w\\log_2 w)$ at the exact $n^2$ cutoff.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "one-sided error"
+  ],
+  "significance": "The same active rows can serve every pair. The mask and shared rows fit the exact quadratic budget, while a single repeated pair always exposes a table exceeding that budget.",
+  "prior": "Reviewed mag-fiber (6) at 6834c6d366f40fe5f3cc71faa2977f30c83aca84. Golovnev et al. (ICALP 2019, Theorems 2.1 and 2.2, proof of Theorem 4.1) use Lupanov synthesis for a different coin distinction. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-error/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-error/crosscheck.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-error/SeedMoments.lean"
+  ],
+  "published": "2026-12-27T05:41:15Z",
+  "obligation": "density",
+  "premises": "For each fixed integer $c\\ge1$ and all sufficiently large $w$, one nonuniform map on $2^w$ ordered words of $2w$ bits uses fresh input-independent coins and at most $r=2w-c$ fixed affine tests per output bit per seed. Its sole output is one $2^n$-entry table with $n=2w+\\lceil3\\log_2 w\\rceil$. The exact decoder charges binary AND, binary OR, NOT and each constant one gate. Inputs, fan-out and output selection are free.",
+  "gap": "Fixed deficit only. The seed guarantee is per input. A single seed good on all lists, growing deficits, efficient map construction and encoder costs are outside this review. Lean verifies the finite seed moment identities, with the gate construction and asymptotic inequalities checked by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T05:08:37Z",
+      "test": "Try a distinct affine subspace list with many identical pair differences. A common random compression can create a large cluster of false collisions, so test the tail for each fixed input and track exactly which random choices are independent. Test also a single repeated pair against conditioning on its block, and charge every smaller table, address selector, negation, constant and union gate on a worst permitted positive pattern. Check whether making each full block hard forces too many expensive partial blocks to achieve the requested exponent.",
+      "exposure": "I reviewed mag-check and mag-check-depth and saw the deterministic equality flags and hard-table construction in the pinned LOCAL proof. I have read the sprint and program background and seen an index excerpt on adaptive sparse queries. I know the density assignment and standard probability and circuit counting. No known exposure to a proof of this randomized assertion or its specific estimates."
+    },
+    "pin": {
+      "at": "2026-12-27T05:09:00Z",
+      "revision": "6834c6d366f40fe5f3cc71faa2977f30c83aca84",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/Incidence.lean": "dd021f499c545473cdd9f2bc511358968c99568264c932e94440f16ff13e3f37",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/Moment.lean": "73633c278839feb32850324acdc51d0245628fce43076c598cc0ac8d5cfa57a6",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/RowBudget.lean": "156bb85c7c6ab05ec5a79fc1edc36b2959e6516a50721a1a029d4ab62cef6d1a",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/check.py": "ea86e8363492402ba390d82a3fa1c1b17692a78db7f12fde648eca50fbdada75",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/comparison.md": "b38070170a02d81e11565458107dc571ced655ba5f1d575f04b3967e612e2117",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/controls.md": "6e80d3d3e9b00257fe4d366bf39dd1924ab79a0a08021e838c040df8212a8452",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/edges.py": "b39c89156dfef7b379c80089d217b3e1d2718b57c69cf59a3c38381e0fcf8400",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/fiber.md": "08bb49f92392fcfbb79f15b2679df16de01fe8489d31a917d2f44f6143db343f",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/packing.md": "c67db6f9f67bfcb5a9aa1a6b657b841cdff0b084e322f38e9a82242542d924c4",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/queries.md": "e9c4bd2e790443dbafb485314c531aa3c46876408f0c4bd0836182b94df09b2f",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/replay.md": "bbb7fa687b13836537590d1095190541dd311d1487a344c63b27f839c7c12e51",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/row_check.py": "5124514986f699ff13f0260647623fcc353be9bf7f72a57f81d2d54df082d128",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/rows.md": "bd367367948189050164c71bf5e6e02cae4d465c878d8c59b646109c4d57fe3a",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/verification.md": "a8cb7dcd829e9d7246a7b51b034bb6b4543862b9452bdaa7727c6687684a392f",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/results/mag-fiber.json": "e276d7db6c2516b463c6637268f522b4ddf319a9b2454c9425d38743ee644553"
+      }
+    }
+  }
+}
