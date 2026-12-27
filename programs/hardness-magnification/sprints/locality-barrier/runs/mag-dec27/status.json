@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T08:18:06Z",
-  "catalog_revision": 34,
+  "as_of": "2026-12-27T08:24:32Z",
+  "catalog_revision": 36,
   "tickets": [
     {
       "id": "mag-local",
@@ -169,12 +169,12 @@
       "family": "FIBER",
       "test": "Your completed one-query construction pays for many distinct flags. Test if this is forced in other maps when many correctly accepted images are allowed. Check a fixed exceptional pair against average-case errors and charge any map-wide shared computation only once. A bound for a single construction alone does not settle the question.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:04:52Z",
-      "expires_at": "2026-12-27T09:17:01Z",
+      "expires_at": null,
       "description": "Can a one-sided approximate distinctness encoding use a subquadratic number of different nonaffine outputs?",
-      "checkpoint_at": "2026-12-27T08:17:01Z"
+      "checkpoint_at": "2026-12-27T08:18:59Z"
     },
     {
       "id": "mag-check-error",
@@ -413,9 +413,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T08:03:17Z",
-      "expires_at": "2026-12-27T09:14:35Z",
+      "expires_at": "2026-12-27T09:22:56Z",
       "description": "Can real threshold gates certify edited truth tables of arbitrary functions of a few parities at linear cost in the minimum shifted Hamming rank?",
-      "checkpoint_at": "2026-12-27T08:14:35Z"
+      "checkpoint_at": "2026-12-27T08:22:56Z"
     },
     {
       "id": "mag-check-menu",
@@ -426,9 +426,35 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T08:14:35Z",
-      "expires_at": "2026-12-27T09:17:28Z",
+      "expires_at": "2026-12-27T09:23:52Z",
       "description": "Can one input set with at most $t$ positions per block force a deficit of $2J$ in the size of a vertex cut for each of $2^J$ observation lists on the same circuit?",
-      "checkpoint_at": "2026-12-27T08:17:28Z"
+      "checkpoint_at": "2026-12-27T08:23:52Z"
+    },
+    {
+      "id": "mag-oracle-incidence",
+      "question": "Use exact MCSP with $N=2^n$, $s=n^2$ inner paid De Morgan gates including NOT and constants, $L$ prefix blocks of $B=\\Theta(n^4\\log n)$ bits each. Put $t=\\lfloor n^2/32\\rfloor$, $T=tL$, $H=T\\log_2(B/t)=\\Theta(N/n^2)$. At each block require a fixed list of actual wires whose values depend only on that block and determine its exact projection index in the set of YES tables, or absence. Extra local information is allowed. Across blocks observe $d=o(N)$ wires in one DAG, counting shared gates once, with free references and fanout. Require the exact decision on every input as well. With arbitrary binary outer truth functions and at most $2N+o(N)$ ordinary gates, can $Q=o(H)$ arbitrary one-bit queries suffice at arity $O(B)$, nesting $O(n/\\log n)$ and $O(QB)$ total query pins? Locality obligation. Quantify the best supported tradeoff in the incidence construction, in particular whether $Q=O(T)$ is attainable there or obstructed. Keep actual projections distinct from the sparse product alone. Structural work only, no cryptanalysis or solver development. Protect until 12:24:44 UTC or earlier settlement.",
+      "family": "ORACLE",
+      "test": "Supervisor proposal after mag-synth-switch and mag-charge-monotone. Use one graph per block with $B$ edges, about $B/D$ vertices, $D$ growing very slowly. Two endpoint XOR trees per input in total. A random choice of endpoints suggests few small even edge sets by first moments up to a large constant times $t$. Test the probability of vanishing parity on much larger differences among all positive projections, then query local membership and the ordinal within the residue class. Dense collisions are the threat. At the first merge group order $D$ blocks before re-encoding, then resume the packed tree. At 08:22 UTC my complete graphs on five, seven and eight vertices at caps two, three and four had maximum sparse fiber sizes 4, 36, 267. This checks neither asymptotics nor dense inputs. A positive answer changes the price of the oracle comparison. Preserve any obstruction and separate construction cost from necessity. CHARGE has the paid basis only.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T08:23:02Z",
+      "expires_at": "2026-12-27T09:23:10Z",
+      "description": "Can $2N+o(N)$ arbitrary binary gates reduce the one-bit oracle cost of exact block projections and square-threshold decision to $o(N/n^2)$?",
+      "checkpoint_at": "2026-12-27T08:23:10Z"
+    },
+    {
+      "id": "mag-charge-hybrid",
+      "question": "Use exact MCSP with $N=2^n$, $s=n^2$ inner paid De Morgan gates including NOT and constants, $L$ prefix blocks of $B=\\Theta(n^4\\log n)$ bits each. Put $t=\\lfloor n^2/32\\rfloor$, $T=tL$, $H=T\\log_2(B/t)=\\Theta(N/n^2)$. At each block require a fixed list of actual wires whose values depend only on that block and determine its exact projection index in the set of YES tables, or absence. Extra local information is allowed. Across blocks observe $d=o(N)$ wires in one DAG, counting shared gates once, with free references and fanout. Require the exact decision on every input as well. Fix $0<\\delta<1$. With at most $(3-\\delta)N$ paid De Morgan outer gates and $Q$ arbitrary one-bit gates, is $Q=\\Omega_\\delta(H)$ forced even with sharing and nesting? If the arity matters, first settle arity $O(B)$, nesting $O(n/\\log n)$ and $O(QB)$ query pins. A smaller upper bound must price full projection messages and the exact decision. Cost obligation. Structural work only, no cryptanalysis or solver development. Protect until 12:24:44 UTC or earlier settlement.",
+      "family": "CHARGE",
+      "test": "Supervisor test at 08:22 UTC. In mag-charge-monotone/oracle.md the forcing argument works below $2N$. Try charging two exits of an input together, with cheap translated backgrounds exposing the loss. Stress-test any stronger step against the sparse-only control. Two endpoint OR trees on a graph with $B$ edges and $B/n^{1/4}$ vertices reveal the active vertices. On at most $t$ ones only $2t$ vertices are active. Random sparse graphs should induce only $O(t)$ edges there, suggesting $O(T)$ advice on that restricted product. Dense cheap translates can saturate all ORs. Determine if that difference forces a paid-basis price, or give the precise quantitative limit of the charge. ORACLE separately tests arbitrary binary gates. No summing duplicated cones.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T08:23:14Z",
+      "expires_at": "2026-12-27T09:23:14Z",
+      "description": "Below $(3-\\delta)N$ paid De Morgan gates, do exact block projection messages still need $\\Omega_\\delta(N/n^2)$ arbitrary one-bit queries?",
+      "checkpoint_at": "2026-12-27T08:23:14Z"
     }
   ]
 }
