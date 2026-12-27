@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T09:24:47Z",
   "review": "2026-12-27T11:24:47Z",
   "status": "accepting",
-  "as_of": "2026-12-27T04:36:51Z",
-  "catalog_revision": 9,
+  "as_of": "2026-12-27T04:38:18Z",
+  "catalog_revision": 10,
   "tickets": [
     {
       "id": "bt-context",
@@ -88,10 +88,10 @@
       "family": "DECISION",
       "test": "Test two simultaneous witnesses on legal inputs and compare with one. Account for any encoding changes.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T03:26:30Z",
-      "expires_at": "2026-12-27T05:34:53Z",
+      "expires_at": null,
       "description": "When does a state sum over $\\mathbb F_2$ give the bit accepted by an existential verifier?",
       "checkpoint_at": "2026-12-27T04:34:53Z"
     },
@@ -117,9 +117,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T03:26:32Z",
-      "expires_at": "2026-12-27T05:24:32Z",
+      "expires_at": "2026-12-27T05:38:16Z",
       "description": "Which published bounds have the field, degree, shift and output required by the Boolean transfer?",
-      "checkpoint_at": "2026-12-27T04:24:32Z"
+      "checkpoint_at": "2026-12-27T04:38:16Z"
     },
     {
       "id": "bt-review-two",
@@ -131,8 +131,20 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T04:03:52Z",
       "expires_at": null,
-      "description": "What size is necessary for a depth-four monotone arithmetic formula for the shifted coefficient polynomial of this addressed DNF?",
-      "checkpoint_at": "2026-12-27T04:34:35Z"
+      "description": "What size is necessary for a depth-four monotone arithmetic formula for the shifted coefficient polynomial of this addressed DNF?"
+    },
+    {
+      "id": "bt-sparse",
+      "question": "On the same growing square grid over $\\mathbb F_2$ as bt-grid with $d=r^2$ and $\\log_2 q\\ge d^3$, require correctness on every table with up to $k$ ones per slot, including blanks. Can the polynomial-size upper bound at degree $d+O(d)$ survive any unbounded $k=k(r)$, or can this be ruled out under explicit premises? Cost free affine leaves, binary arithmetic gates, DAG reuse and output degree after cancellation. Include every fixed $k$ as a control. One possible test is to label the active tuples by their positions among enabled entries only on shared rows and sum over the position choices. Charge both degree and gates. Try to remove the dependence on $k$ or prove a quantitative barrier to doing so at a clearly specified interface. Treat the full cube separately. A cheap circuit or a demonstrated obstruction to the strongest candidate extension ends the block. Keep the earlier threshold pin immutable. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Protected through the hour-four review at 07:24:47 UTC unless resolved earlier.",
+      "family": "GRID",
+      "test": "Use the first two-active conflict on a strip seam and the parity when many independent conflicts occur. Distinguish limitations of a given construction from universal lower bounds.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T04:37:11Z",
+      "expires_at": "2026-12-27T05:37:38Z",
+      "description": "How many enabled entries per vertex can a grid circuit handle with linear excess degree?",
+      "checkpoint_at": "2026-12-27T04:37:38Z"
     }
   ]
 }

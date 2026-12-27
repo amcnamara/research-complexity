@@ -1,0 +1,35 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-decision",
+  "question": "Specify a state sum family with explicit polynomial witness length, verifier and input encoding. Compare the bit on the full cube with existential acceptance, tracking cancellations, promises and uniqueness. Give an exact language implication or first mismatch. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Protected through the hour-four review at 07:24:47 UTC unless resolved earlier.",
+  "family": "DECISION",
+  "test": "Test two simultaneous witnesses on legal inputs and compare with one. Account for any encoding changes.",
+  "verifies": null,
+  "summary": "On dense grid tables, existence is NP-complete and has full degree. The state sum gives $\\oplus\\mathrm P$-complete parity. Exact recovery of existence from weighted witness parity alone needs $(1-o(1))N$ bits.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "Boolean support",
+    "parity decision trees"
+  ],
+  "significance": "The existential target has degree $N$ and requires at least $N-1$ nonlinear binary gates even with free XOR. A grid restriction realizes $(n-4)^2(n-10)^4$ independent witness switches, making the exact weighted parity bit cost asymptotic to $N$. Lean covers the deletion criterion, full coefficient and affine query lemma. The geometric construction and reductions use hand proofs.",
+  "prior": "Hunt et al. Theorems 3.2 and 3.8 give parsimonious planar precedents. Gharibian et al. Theorem 4 treats nonnegative networks. Montanaro et al. Proposition 3 gives the parity tree degree test. The archive already has the lowest layer and an XOR crossing. Priority of the full coefficient and grid restriction is open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-decision/language.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-decision/degree.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-decision/weights.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-decision/Masks.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-decision/OddMasks.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-decision/Queries.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-decision/controls.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-decision/boxes.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-decision/slice.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-decision/rings.py"
+  ],
+  "published": "2026-12-27T04:38:18Z",
+  "obligation": "language",
+  "premises": "Square grid of side and alphabet size $n$, full dense cube of $N$ independent bits, one $2n(n-1)\\lceil\\log_2 n\\rceil$-bit edge labeling per witness. The same polynomial count-preserving reduction works with at most three enabled entries per site. Degree over $\\mathbb F_2$. Exact deterministic decoding with only adaptive weighted witness parity bits, free decoding, nonuniform weights. Each extension coordinate costs one bit.",
+  "gap": "The parity language has an NP verifier iff $\\oplus\\mathrm P\\subseteq\\mathrm{NP}$. For existence the lowest layer is the grid sum, but recovering it from arbitrary Boolean implementations has no general cost bound here. The weighted lower bound allows no uncharged nonlinear input access. The circuit bound is linear. Independent review remains open."
+}
