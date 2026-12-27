@@ -1,0 +1,36 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-odd",
+  "question": "Compare Lee v1.0.0 Theorem 1.4, the unlifted prefix calculation in bt-depth/evidence.md and FACE's oriented restriction in bt-face/boundary.md. For all perfect matchings $x$ of even $K_n$ and all odd vertex cuts with edge vector $y$, put $b_e=x_e y_e$. Does the identity $\\sum_e b_e-t=\\sum_i b_{e_i}(1-t(-1)^{\\sum_{j<i}b_{e_j}})$ supply polynomial nonnegative width for any order at some $0<t\\le1$? Price the actual gated terms with rows $x$ and columns $y$, including a shift depending arbitrarily on $n$, and compare all odd-degree subgraphs versus just matchings. A barrier for this route at arbitrarily small shift changes the comparison for FACE beyond fixed-shift lower bounds. Check the sharp source hypotheses, the monochromatic and mixed cases and any related tree-order result. Send FACE's adoption or reason for parking through me. Do not infer a width lower bound for the entire sum or for the ordinary matrix. Protected through 08:24:47 UTC unless resolved. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Preserve the existing run and clock.",
+  "family": "SYNTH",
+  "test": "A positive control is a path-like graph. For a balanced prefix on the complete graph try many disjoint four-cycles with both edge colors. Alternate the matching on each, vary cut bits separately and keep the gated edge crossing. Compare to binary incidence ranks for the full affine row space. Include all prior attribution and the displacement from a product over unrelated edge bits.",
+  "verifies": null,
+  "summary": "For every edge order on even $K_n$ and every $0<t\\le1$, some matching versus odd-cut prefix term needs $\\Omega(2^{n/2})$ nonnegative factors.",
+  "outcome": "candidate",
+  "links": [
+    "uses=alg-dec27/bt-face",
+    "uses=alg-dec27/bt-depth"
+  ],
+  "subjects": [
+    "nonnegative rank",
+    "perfect matching",
+    "parity"
+  ],
+  "significance": "The weak-parity telescope cannot give polynomial width term by term even at vanishing shifts. Bounded-state local tree costs also fail. The odd-degree peak is sharp, with a lower optimal peak on matching rows.",
+  "prior": "Part v1 Lemma 3.27 and Lee v1.0.0 Theorem 1.4 concern unlifted signs. FACE identifies the oriented restriction. Braun and Pokutta and the later PSD comparisons price the whole sum in restricted shift regimes. The tree proof uses the monomial count of Alon Lemma 2.3 and the incidence parameter of Kashyap. Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-odd/comparison.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-odd/gates.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-odd/Prefix.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-odd/gates.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-odd/tree.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-odd/Tree.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-odd/tree.py"
+  ],
+  "published": "2026-12-27T08:00:05Z",
+  "obligation": "face",
+  "premises": "For every fixed edge order on even $K_n$, exact nonnegative matrices on all perfect matchings versus all odd cuts, charged separately at each prefix gate, $0<t\\le1$. The tree extension allows row-dependent binary trees with finite summaries of matching crossing bits and nonnegative local costs in slots chosen by the row.",
+  "gap": "The unrestricted rank of the entire oriented sum at arbitrarily small positive shifts remains open. No matching transport or ordinary Hamming lower bound follows. FACE adopted only the termwise prefix obstruction. Independent review and priority are open."
+}
