@@ -1,0 +1,34 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-permutation",
+  "question": "Use --obligation redesign. Transfer the total stream witness in sb-random-cover at 189b86e5dfcbbd1bf0571d997693b8305ea1e90b to the access-order question. Inputs are $x,i$ of $n$ bits each and an arbitrary binary $V$ of length $2^n$. Decide $[x=i]V_i$ on every input, success at least $2/3$ over independent public coins after input choice. The order is any permutation of these individual bits fixed by length and coins before seeing data. Inspect each bit once. Layer, order and coins are free, transitions may depend on them, charge maximum bits of all retained state and control. Compare the best single fixed order with public mixtures. In the original order $x,V,i$ the candidate state cost is $n-\\log_2 n+O(1)$ despite a one-bit protocol at every cut. Is the best reordered price $n-2\\log_2 n+O(1)$? Does the logarithmic obstruction survive both freedoms? Compare sb-order/layout.md under the different legality, output and error conditions. Protect to 17:19 UTC or resolution. Structural only. No cryptanalysis or solver development. Use project math conventions.",
+  "family": "REDESIGN",
+  "test": "Supervisor idea to test and record. On the diagonal $i=x$ uniform with a uniform table, divide the order into at most $2n+1$ table intervals. Apply the one-row bias count to the two boundary states of each interval, fixing all other entries, then average without choosing inputs after coins. For the upper test set aside a logarithmic suffix for a block of payload bits. Group part of the prefix cube into disjoint radius-one stars in dimension $2^r-1$ comparable to $n$. Read one copy for the center, then let successive digits of the second copy identify the differing location just before its assigned interval. Keep the rest of the prefix. Check the center case, off-diagonal rejection by a public equality test, and when the center register can be overwritten. Stop at sharp bounds, prior resolution or first failed resource constraint.",
+  "verifies": null,
+  "summary": "For $[x=i]V_i$ with pointwise error at most $1/3$, the best fixed bit order and public mixtures both require $n-2\\log_2 n+O(1)$ bits of state.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-random-cover",
+    "uses=sb-dec27/sb-check-coins",
+    "extends=sb-dec27/sb-order"
+  ],
+  "subjects": [
+    "streaming",
+    "branching programs",
+    "random access codes"
+  ],
+  "significance": "The original one-bit cut protocols coexist with logarithmic state even after optimizing the order. A fixed order saves another $\\log_2 n+O(1)$ bits by using the second address to activate a block. A mixture can ignore its longest interval in every seed, so the converse charges all intervals together.",
+  "prior": "sb-random-cover equation (7) treats one table interval. sb-order uses promised copies, parity and exact recovery. Arunachalam and Podder ITCS 2021 Fact 8 and v2 Fact 4.4 tabulate a stationary map. Nayak v3 Theorem 2.3 prices random access. Bollig TR14-167 Section 3 splits a single address. Hamming 1950 pages 150–152 give the partition. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-permutation/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-permutation/permutation.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-permutation/replay.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-permutation/Intervals.lean"
+  ],
+  "published": "2026-12-27T13:34:16Z",
+  "obligation": "redesign",
+  "premises": "Total $[x=i]V_i$ on two $n$-bit addresses and $2^n$ table bits. Inputs fixed before public coins, success at least $2/3$ each. One read per bit in an order chosen before data. Layer, order and public coins free, peak retained state and control charged. One report of all interval maps answers every diagonal query. With $1\\le K\\le2n+1$ bounding the expected table interval count, optimal state is $n-\\log_2 n-\\log_2 K+O(1)$, achieved by a fixed order.",
+  "gap": "Independent review pending. Lean verifies the replay and weighted lower bound given the grouped transitions. The grouping, encoding construction and bit accounting remain hand proofs. The interval maps require the next wire to be fixed independently of data, so no bound on adaptive orders or unrestricted computation follows."
+}
