@@ -1,0 +1,50 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-check-persistence",
+  "question": "Fix rational $0<\\mu<1/8$. For all sufficiently large $n$, let $N=2^n$, $B=N/2$, $F=0^B$, $S=\\lfloor N^\\mu\\rfloor$, $L=\\lceil\\log_2 S\\rceil$, $Z=SL$, $Q=2^{\\lfloor(\\log_2 Z)/2\\rfloor-8}$, $t=\\lfloor Q/\\sqrt n\\rfloor$, $H=Q\\lfloor Q/t\\rfloor$. A YES is any table in increasing binary address order computed with at most $S$ binary AND, binary OR and unary NOT gates, free inputs, fanout and output choice, either free or unit cost constants. Use $Q^2$ independent uniform bits $U_{x,y}$ indexed by pairs over the binary field of size $Q$ in a fixed polynomial basis. In the suffix of length $B$, use the low $\\log_2 Q$ address bits for $x$ and the remaining suffix address bits padded into blocks of $\\log_2 Q$ bits for the coefficients of a polynomial $p$ in a fixed order. The suffix $y$ has entry $U_{x,p(x)}$ there.\n\nConsider any fixed exact deterministic decider on all inputs with one initially blank two-way work tape, finite control and alphabet, a separate pausable forward input, permanent marker, one verdict, no length information, position signal, advice, feedback, reset or clock. A step reads the two letters, may write only at the scanned work site and moves each head by at most one. Drain early decisions without edits or work head motion. Count unit work moves, including during holds. Charge preparation through the advance off $F$, which defines the common cut before suffix inspection. Write $P^+,P^-$ for moves from there through first arrival at the endmarker on the two inputs, with later work counted separately through halt.\n\nDoes there exist one law per length, fixed before selecting an individual machine, retaining the stated seed law and assigning every seed a pair $Fy,Fz$ with genuine YES and NO labels respectively and Hamming distance at most $33Z$, with the following properties? For each fixed machine, outside original seed mass $2^{-\\Omega_\\mu(H)}$ each execution pays $\\Omega_{\\mathcal M,\\mu}(B\\sqrt S)$ moves from the common cut. On the same event for every fixed positive $A$ and sufficiently large $n$, if $P^+\\le AB$ then $P^-=P^+$ and at least $\\Omega_{\\mathcal M,A,\\mu}(B)$ common sites have identical symbols on the two runs at marker arrival different from the symbol at that site at the cut. On both executions each incident edge at each such site has $\\Omega_{\\mathcal M,A,\\mu}(H)$ crossings strictly after arrival, with matching local departure sequences witnessing the bound, including directions and states. Sites may depend on the machine and seed. No efficient sampler is required.\n\nRequire also the following on that very law and good event under the same linear read cap. There are positive constants $\\lambda,\\delta$ depending only on the machine, cap and exponent. There is one collection common to both executions of $\\Omega(B/H)$ disjoint intervals of $\\Theta(H)$ work sites in the common read span. Each interval contains $\\Omega(H)$ of the indicated common changed sites. In each run separately, at every configuration from marker arrival through the first $\\lfloor\\lambda BH\\rfloor$ post-marker moves, including stationary writes and pauses, each such interval contains more than $\\delta H$ sites differing from its contents at the common cut. Locations of these differences may change. After this initial segment each indicated site in the interval still contributes $\\Omega(H)$ unit departures on each run strictly before the first time the interval has at most $\\delta H$ differences, or through halt if it never does. No synchronization of elapsed times across the two runs is assumed. Is the joint assertion valid?",
+  "family": "CHECK",
+  "test": "Record previous exposure and a new adverse test on the isolated mathematical statement before any disclosure. Return a distinct verdict on the simultaneous persistence assertion under the stated quantifiers.",
+  "verifies": "tape2-motion-density",
+  "summary": "After a linear YES read, both runs keep the same $\\Omega(B/H)$ intervals dense for $\\Omega(BH)$ moves, with $\\Omega(H)$ departures per selected site still due before any first dip.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=tape2-dec27/tape2-source-pairs"
+  ],
+  "subjects": [
+    "one-tape MCSP",
+    "crossing sequences"
+  ],
+  "significance": "A temporary erasure and later refill cannot explain away the delayed work on all these same regions. Even $BH$ has exponent $1+\\mu/2+o(1)$, leaving the fixed-gain premise in the STACS 2021 Theorem 1 comparison open.",
+  "prior": "Thistlethwaite's simultaneous multi-window product and Khanukov's splicing and counting without conditioning on the run supply related methods. Neither comparison implies common persistent intervals with strict residual departures on the two actual decisions. Prior exposure includes the separate ordinary density review. Priority remains open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-persistence/review.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-persistence/FirstHit.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-persistence/replay.py"
+  ],
+  "published": "2026-12-27T19:22:34Z",
+  "obligation": "update",
+  "premises": "Fixed rational $0<\\mu<1/8$, maximal $t=\\lfloor Q/\\sqrt n\\rfloor$, exact deterministic full-domain MCSP, one work tape, pausable forward input. One law retains all seeds and gives genuine pairs within $33Z$. Outside original mass $2^{-\\Omega_\\mu(H)}$ each execution costs $\\Omega(B\\sqrt S)$ unit moves from the true cut. For each fixed $A$, $P^+\\le AB$ implies equal read moves, shared changed sites and matching incident witnesses. Persistence includes stationary writes and uses the two actual move counts.",
+  "gap": "Only the joint statement at 88b02dc. Density need not stay at fixed locations. The proof gives no persistence at arbitrary read cost or agreement after the witnesses. Lean checks strict first-hit accounting, residual departures, two-clock selection and packing given the trace and charge hypotheses. Replay, source, counting and asymptotics are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T19:04:44Z",
+      "test": "Try erasing or moving the tape into an adjacent reserve with a single sweep, so that initially dense changed sites only become busy after an interval has once gone sparse. Include a first threshold hit on a stationary write, transient loss followed by restoration, and a crossing exactly at that hit. Attempt to break simultaneous persistence by time dilation on substituted tiles, delaying different cheap intervals on each run beyond the counted prefix, or charging most early departures to just the eventual witnesses. Track strict endpoints on both clocks by discarding whole bad intervals and individual early-heavy sites, testing whether both losses are uniformly affordable. Recheck the near pair, original exceptional mass, read ties, prior tape, adaptive interval sizes and machine list on the very same law.",
+      "exposure": "Reused CHECK session. I reviewed last-bit retention, intervals, choices, joint motion, shared negatives, read tradeoff, guards, reader families and the preceding common density claim. I know the field projection, clipped charges, exchange, matching local stops, two-edge interiors and an earlier repeated-chunk density argument. I saw the phrase first-sparse as excluded from my preceding scope, plus prior summaries and comparisons. I have not opened this persistence evidence or searched for it before freezing."
+    },
+    "pin": {
+      "at": "2026-12-27T19:05:42Z",
+      "revision": "88b02dc751164c35f1865fda3d3afd40f1f328b7",
+      "files": {
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-density/Adaptive.lean": "61066b062238bec092c684c0a7fd947871b22e15f0d0f0c440049029ab2aa473",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-density/Density.lean": "c7a99a47b64b303abab864516bf5ad472209e9b41c5557fb1dd11e3b48549c19",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-density/checks.md": "c4aabf475c5ae198fecd9f1a1d1dad1a204a954cc349d19394b80453ab60b0ca",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-density/density.md": "30067dea789d5fa2ddaf336e07f7863ad6ff28fbcb81621eadbbf526a9a76394",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-density/persistence.md": "16c2de7521af0a788418b83cbee1f12b3429b88bbd3fa957c1b479626e2b4c61",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-density/verify.py": "4a5d86ca8505fc99b0dbc60b32a0a7fa7577ab06dbc14a4ca8a1a8b0cc224d44",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/results/tape2-motion-density.json": "2e6ef6b944b8fce4951a8b66face765349b941630bdae13d11efc2da80f104a8"
+      }
+    }
+  }
+}
