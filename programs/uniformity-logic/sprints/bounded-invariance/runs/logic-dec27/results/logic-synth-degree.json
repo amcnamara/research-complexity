@@ -1,0 +1,40 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-synth-degree",
+  "question": "For logic-symmetry-degree under symmetry and endpoint, test the receiving comparison with a growing minority. On one labelled simple undirected graph with maximum degree at most a fixed constant, use the ordinary two-variable first-point sentences of logic-synth-minority. Ask for at least $\\lceil\\log_2(n+1)\\rceil$ distinct starts of each truth value at some positive size $n$ through a unary bound. Does each fixed degree admit a deterministic uniform inspector polynomial per sentence or can a fixed degree still capture full order inspection? Test whether the same reasoning covers $\\lceil\\sqrt n\\rceil$. Keep the exact-half comparison with the receiver. Match relevant bounded-degree locality or finite spectrum results to the actual syntax and spectrum, preserving all costs without an effective degree assumption. Report what the receiver can reuse and where the transfer stops. Protect through 15:42 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "SYNTH",
+  "test": "Determine whether the exponential marked-model cost in small.md can be replaced by a polynomial cost while retaining every flag and the degree limit. Challenge edge repairs, bounded witness neighborhoods and rare types, and distinguish selecting a smaller graph from answering at a prescribed size.",
+  "verifies": null,
+  "summary": "At each fixed maximum degree, both $\\lceil\\log_2(n+1)\\rceil$ and $\\lceil\\sqrt n\\rceil$ starts of each sign admit uniform inspection at exact sizes and through unary bounds.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-synth-minority",
+    "uses=logic-dec27/logic-check-minority",
+    "extends=logic-dec27/logic-symmetry-thin"
+  ],
+  "subjects": [
+    "finite-model-theory",
+    "bounded-degree",
+    "order-invariance"
+  ],
+  "significance": "The two exact-size spectra have the same eventual answer. Every polynomial-time unary $o(n)$ minority threshold has a uniform inspector at fixed maximum degree. The logarithmic threshold on unrestricted graphs previously captured full bounded order inspection.",
+  "prior": "Berkholz, Krebs and Verbitsky v4 Lemma 7.2 treats uncolored graphs. Kieroński and Otto Proposition 4 permits replacement of a substructure. Kopczyński and Tan v4 Theorem 2.1 gives spectra for fixed counting sentences. The marked induced restriction and the changing number of starts need separate arguments. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/locality.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/sizes.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/balance.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/sources.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/TwoNames.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/Sizes.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/local.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/transfer.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-degree/cells.py"
+  ],
+  "published": "2026-12-27T13:09:57Z",
+  "obligation": "symmetry",
+  "premises": "One labelled simple undirected graph, maximum degree at most fixed $D$, ordinary two-variable logic with equality, adjacency and a first-point singleton. Require $k$ distinct starts of each sign on this graph. For rank $q$ put $B=\\sum_{i=0}^{q+1}D^i$. Keeping $s$ singleton flags costs at most $sB+2D+6$ induced vertices. For $n\\ge 2Bk+5$ the exact decision uses $\\min(k,B+D+2)$ and at most a parity correction. For either specified threshold enumeration uses sizes through $(8B+5)^2$. One computable algorithm, polynomial per fixed sentence on unary inputs.",
+  "gap": "The construction permits unmarked votes of either sign. It does not enforce exact half or decide existence of the full inspector. Lean checks two-variable agreement under the neighborhood and reserve hypotheses, the cutoff under compression, and padding arithmetic. Graph construction and complexity remain hand proofs. Independent review and priority pending."
+}
