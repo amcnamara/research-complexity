@@ -1,0 +1,43 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-check-shared",
+  "question": "Use binary logs and increasing binary addresses. For fixed rational $0\\lt\\mu\\lt1/8$, let $N=2^n$, $B=N/2$, $F=0^B$, $S=\\lfloor N^\\mu\\rfloor$, $L=\\lceil\\log_2 S\\rceil$, $Z=SL$, $Q=2^{\\lfloor(\\log_2 Z)/2\\rfloor-8}$. YES means the whole table has a circuit of at most $S$ binary AND, binary OR and unary NOT gates with free inputs, sharing and output, either free or unit-cost constants. On the suffix of length $B$ take the low $\\log_2 Q$ bits of the address as $x$ in the field of size $Q$ in a fixed polynomial basis. The remaining suffix address bits specify the coefficients of $p$ in successive field words with fixed zero padding. Put $y_{p,x}=U_{x,p(x)}$ for $Q^2$ independent uniform bits $U$.\n\nIn a fixed enumeration of finite deterministic machine descriptions consider machines with fixed finite control and alphabet, one initially blank two-way work tape, one local head, a separate pausable forward read-only input with permanent marker, one verdict through halt, no length, advice, reset, clock, position signal or feedback. A step inspects both current symbols, may rewrite the scanned work cell, moves that head by at most one, and consumes zero or one letter. Normalize early verdicts by draining without work motion or edits. For an integer $r=r(n)\\le n$ tending to infinity consider the deciders exact on all valid inputs among the first $r$ descriptions having at most $2^r$ states and at most $2^r$ work symbols after normalization. For $Fy,Fz$ let $P^+,P^-$ count work displacements from just after advancing off $F$ before inspecting the suffix through marker arrival, and $T^+,T^-$ count subsequent work displacements through halt. All earlier work is charged separately without a cap.\n\nFor each such sequence $r$ and all sufficiently large $n$, is there one law of pairs, fixed before selecting any individual decider, keeping the full uniform seed marginal, with $Fy$ YES, $Fz$ NO and Hamming distance at most $33Z$ for every pair, satisfying the following? Outside one exceptional set of seeds of mass at most $2^{-\\Omega(Z/r^{11})}$, simultaneously for every included machine on the same pairs, either $\\min(P^+,P^-)\\ge rB$ or $P^+=P^-\\lt rB$ and $\\min(T^+,T^-)\\ge \\lfloor B\\lfloor Q^2/r^8\\rfloor/r^{12}\\rfloor$. No efficient sampling requirement. Does the assertion also hold for sufficiently large constant $r$ fixed before $n$, so any fixed finite list and fixed linear read cap can be covered by taking $r$ large enough?",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independent falsification test before any disclosure. Assess the stated law, bounds and quantifiers separately.",
+  "verifies": "tape2-source-pairs",
+  "summary": "One law pairs every planted YES with a nearby NO and forces the stated motion alternative simultaneously for a growing list of exact deterministic deciders on typical seeds.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "one-tape MCSP"
+  ],
+  "significance": "One pair witnesses both labels for an entire list of exact deciders. The choice of negative precedes the selection of any individual machine.",
+  "prior": "Thistlethwaite splices many windows on one accepting run. Khanukov v1.0.2 fixes the YES law with per-machine exceptions. One-machine nearby negatives need not intersect. This check counts bad seeds by deleting coordinates outside the side information and selects a common negative in Lean. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-shared/review.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-shared/Common.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-shared/Fibers.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-shared/masks.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-shared/counts.py"
+  ],
+  "published": "2026-12-27T17:15:51Z",
+  "obligation": "source",
+  "premises": "For fixed rational $0\\lt\\mu\\lt1/8$, $N=2^n$, $B=N/2$, $F=0^B$, $S=\\lfloor N^\\mu\\rfloor$, $Z=S\\lceil\\log_2 S\\rceil$ and the assigned field of size $Q$, take sufficiently large constant $r$ or any diverging $r(n)\\le n$. The law is fixed for the whole list of normalized exact deterministic machines in the first $r$ descriptions with at most $2^r$ states and work symbols each. One local work head, blank start, pausable forward input and uncapped prefix work. The uniform seed always gives a YES and a NO within $33Z$. Except for seed mass $2^{-\\Omega(Z/r^{11})}$, simultaneously on each pair for every included machine, both reads reach $rB$ moves or their counts agree below it and both later counts reach $\\lfloor B\\lfloor Q^2/r^8\\rfloor/r^{12}\\rfloor$.",
+  "gap": "The law may depend on the enumeration, list size and exactness predicate. There is no efficient sampler or prescribed error. Full $\\Omega(BZ)$ later motion below a fixed linear cap holds for a fixed list. The growing list loses a factor depending on $r$. Count full headers only on read tiles in the joint records.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T16:53:58Z",
+      "test": "Try to falsify a common law using two machines with incompatible read partitions, long holds, early read stops and opposite orders of later inspection. Intersections of many individually large sets of negatives can be empty. Seek one simultaneous description on the same selected input blocks, matching consumed letters at pauses and preserving read counts exactly. Compare the cost of encoding all work regions they touch against the projection entropy, including repeated visits, machine widths, arbitrary prefix work and staggered stop cursors. Stress the case of disjoint rare edits and a single machine halting before its target. Charge selection of blocks and exceptional seeds unconditionally. Count distinct global mixtures against a fresh circuit catalogue and fill every bad seed within the distance cap. Check floors, fixed large list, slowly growing list and maximal width separately.",
+      "exposure": "Reused CHECK session. I checked the last-bit, common-interval, paired-choice and MOTION joint claims in this run. I know polynomial chunk projections, subset lookup, cheap copies, catalogue counting, stopped deterministic exchanges on one machine and the common-support issue. I saw earlier run summaries and commit subjects and the supervisor comparison on rejection. I know these do not themselves furnish one negative for a list. I have not consulted evidence for this assignment before this freeze."
+    },
+    "pin": {
+      "at": "2026-12-27T17:04:34Z",
+      "revision": "95949b193d4b85e9cce483cfd5368cd45d61c6cb",
+      "files": {
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source-pairs/joint.md": "62f7609e258b6165e363f543e11f3b64af719fd66b94a76a00c4ad51f856ad48"
+      }
+    }
+  }
+}
