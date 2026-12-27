@@ -1,0 +1,43 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-two-copies",
+  "question": "Let $f$ be an increasing bit on the whole $n$-cube with a supplied circuit of size $s$ using at most one NOT. Suppose $f(x)\\lor f(y)$ on disjoint copies has the second representation of sn-total-code at 66995a67ec90014b9763ae37f09b6998597a6203 with $m$ labels, $a+b=m-1-d$, $0\\le d\\le\\lceil\\log_2 m\\rceil$, cost $c$ and global intersection of all accepting short supports. Can one bound $S_0(f)$ by a fixed polynomial in $n+s+m+c+1$? Allow every positive test to mix the two blocks with arbitrary sharing and a completely new output circuit. Count each binary AND or OR and each unary NOT once with free inputs, wires, depth, constants and fan-out.",
+  "family": "COMPOSITION",
+  "test": "Saving. For fixed deficit the total-code conversion and the exact disjoint OR restriction (Cruz, as used in sn-four-corners) suffice. For growing deficit try direct restriction of the two label banks rather than converting the entire function first. As receiver record actual use or the first mismatch for SYNTH 73f69b713fddab51e65a8b6b0d1e73a7f3e99d73 band.md (1) through (4), preserving the distinction between a supplied one-NOT source and arbitrary ordinary witnesses. If unresolved give a quantitative criterion for eliminating the middle case and test independent inputs against shared features. No general growing-layer simulation assignment. Bounded structural probe to handback or cutoff. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "For two independent copies with logarithmic proof deficit, tests reading both copies can be replaced at polynomial cost by tests reading one copy each. An ordinary separator of size polynomial in $n+s+m+c+1$ on sparse additions suffices for a polynomial positive circuit for $f$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-total-code",
+    "uses=sn-dec26/sn-four-corners",
+    "uses=sn-dec26/sn-proof-deficit"
+  ],
+  "subjects": [
+    "disjoint copies",
+    "positive encodings",
+    "sparse supports"
+  ],
+  "significance": "The additional two-copy hypothesis is equivalent to a sparse presentation of one copy and to separate tests for any fixed number of copies. Polynomial ordinary separation implies polynomial positive cost. A short list of raw preimages suffices even with large proof budgets.",
+  "prior": "Extends the fixed-deficit conversion and the disjoint OR restriction of Cruz. Uses color coding, compared with Artsemyeu Theorem 1.6(ii), and SYNTH (1)–(4) for witnesses and omissions. Count the sparse ordinary conversion and short-data comparison once with SYNTH. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-copies/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-copies/statement.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-copies/extraction.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-copies/normal.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-copies/preimages.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-copies/pairs.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-copies/Extraction.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-copies/Blocks.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-copies/Candidates.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-copies/extraction.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-copies/normal.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-copies/preimages.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-copies/pairs.py"
+  ],
+  "published": "2026-12-27T01:02:49Z",
+  "obligation": "saving",
+  "premises": "Exact increasing bit $f$ on the full cube with a supplied circuit of size $s$ using at most one NOT. The OR of two independent copies has globally intersecting opposite short supports with $a+b=m-1-d$ and $0\\le d\\le\\lceil\\log_2 m\\rceil$. Count all $m$ labels and all shared gates once. The conversion to separate tests needs no separator. The positive extraction uses an ordinary separator of size $g$ on specified sparse additions to one false axis word.",
+  "gap": "There is no general polynomial bound here on the separator or on lists of candidate raw inputs. Even the universal test on actual sensitive patterns covers all disjoint ordinary verifier pairs with data and witnesses of quadratic logarithmic length. An unrestricted redesign can ignore those patterns."
+}
