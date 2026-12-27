@@ -1,0 +1,59 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-check-mass",
+  "question": "All logs are binary. Let $N=2^n$, $n\\ge8$, $2^{21}n^3\\le S\\le N/(64n)$ with $S$ integral. Let $Y$ be the length-$N$ truth tables in increasing binary address order, wire zero least significant, computable using at most $S$ binary AND, binary OR and unary NOT gates in total with free inputs, constants, fanout and choice of output. Set $P=2^{\\lfloor\\log n\\rfloor}$, $r=\\lfloor S/(64n^2)\\rfloor$, $K=r\\lfloor\\log r\\rfloor$. Fix any power basis of $\\mathbb F_{2^n}$ over $\\mathbb F_2$. Draw $K$ independent uniform field coefficients for a polynomial of degree below $K$. For $j=0,\\ldots,N/P-1$ in order, evaluate at the element with binary coordinates of $j$ (least significant first), concatenating the first $P$ output coordinates per row to get $X$. At each length a machine has at most $N$ states, one pausable one-way input containing only the table and permanent endmarker, one initially zero semi-infinite binary work tape, both heads starting at zero. A step uses state and current symbols with fresh independent local randomness, updates state, writes the old work cell and moves each head at most one, staying at zero for a work move off the left edge. The sole acceptance is visiting a final state. No external clock, reset or oracle. For integer deadline $L\\ge0$ write $p_y$ for probability of acceptance by step $L$ inclusive on $y$, with no later restrictions. Is $X$ always in $Y$ and does $\\mathbb E_X p_X\\ge 1/2$ together with $p_y\\le2^{-S}$ for every $y\\notin Y$ imply $L=\\Omega(NS/(n^2\\log S))$ uniformly over such choices as $n$ grows?",
+  "family": "CHECK",
+  "test": "Independently assess the stated membership and time claims in their exact scope.",
+  "verifies": "tape-source-mass",
+  "summary": "Every seed gives $X\\in Y$. With $\\mathbb E_X p_X\\ge1/2$ and $p_y\\le2^{-S}$ for all $y\\notin Y$, the deadline satisfies $L=\\Omega(NS/(n^2\\log S))$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "one-tape time"
+  ],
+  "significance": "At $S=2^{21}n^3$ the deadline is $\\Omega(Nn/\\log n)$ even with positive pointwise false acceptance and source-average completeness. Lean verifies the inversion on the pinned clocked mixtures.",
+  "prior": "Khanukov v1.0.1 sections 8 and 9 use the same source with sound acceptance. Thistlethwaite Corollary 3 excludes all false positives. Cheraghchi et al. STACS 2021 Theorem 2 concerns bounded error at large thresholds. Priority remains open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-mass/review.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-mass/derivation.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-mass/Mask.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-mass/audit.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-mass/Deadline.lean"
+  ],
+  "published": "2026-12-27T08:29:59Z",
+  "obligation": "source",
+  "premises": "For $N=2^n$, $n\\ge8$ and $2^{21}n^3\\le S\\le N/(64n)$, use the specified polynomial seed law with multiplicity, binary addresses, any power basis and free constants. A machine with at most $N$ states has a pausable forward input, one semi-infinite binary work tape and fresh independent local randomness. By the inclusive deadline require $\\mathbb E_X p_X\\ge1/2$ and $p_y\\le2^{-S}$ separately off $Y$. Timed visits and a fixed family of replacement masks bound the total error. The circuit uses at most $34rn^2$ gates.",
+  "gap": "Both claims hold in this model. The cap does not exclude individual fast paths. Achieving constant error would require controlling the loss in accepted density and the cost of choosing masks. No deterministic update cost follows. The local randomness to finite mixture step is a hand argument.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T07:52:20Z",
+      "test": "Try to refute the error transfer by spreading accepting mass over tiny paths, by letting a mixed computation run past the deadline, and by allowing many donor choices to yield the same accepting path. Work with exact products of local transition probabilities on short finite examples, including holds, early arrivals, the left boundary and initial acceptance. Look for a bound on aggregate erroneous acceptance using only a limited number of resampled windows, then stress it against the full circuit catalogue, conditioning on the record and row fragments. Independently price a blocked field evaluation circuit for an arbitrary power basis and check row order, powers of two, rounding at both threshold extremes and full uniformity of constants.",
+      "exposure": "I reviewed alternating copies, deterministic suffix movement and the five-port ordering claim earlier in this run. I have seen the baseline and sprint records, marked-tile splicing and counting, and supervisor summaries mentioning local mass, joint records and a small per-input error requirement. Earlier literature checks included Thistlethwaite on polynomial-table donor windows and Khanukov on a uniform seed law with multiplicities. These are related methods. I do not recall seeing the proof or precise verdict of this deadline claim. For this assignment I used only the authorized startup files, show and claim."
+    },
+    "pin": {
+      "at": "2026-12-27T08:07:09Z",
+      "revision": "c3d2add035fd7eeeb5f0aaaeafdc8a8f81b2ae64",
+      "files": {
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-mass/Balance.lean": "7011adc0f9a11318d35e2125b26a93685904fe9b5b57e3d8d6255a5d54b1dec6",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-mass/Changes.lean": "3308a441939c008fbe5aed6460dd531c92f6af152447037ab57a6fcc3ae0d071",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-mass/Donor.lean": "d6a91edaceb229962ba648f1f81070dee797950287abbc50683c8fa93189338f",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-mass/ErrorBound.lean": "8835d8bf637558c09ec93cfcd3728720ff6231824143863d9c4edccae713358a",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-mass/LocalMass.lean": "08a7f0db1a933b18f2cadbe5f5741c014a59be0feb6803498fd89d13b90b763d",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-mass/Mixture.lean": "35484f25bb27e4762d86eddf29a4b5df0172f49c775e175067d0acbd3045174e",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-mass/Partial.lean": "5f10fbd485bf991af8ab61f1965b5f33c129ea152c83fe8434328605618e6536",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-mass/Specialize.lean": "b8043c69722a20100504cff5d7662f4a9f3538775171545955aebc45e46da372",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-mass/Trim.lean": "a30b85d5ff534b8ab80a1a4e88c84b15ac8715ee217bf3e217977d4af157d2b6",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-mass/controls.md": "0860c83dc0ba258adbb04fae5ed3c6e7e866b9f5007ce0ed1763115dbc90736a",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-mass/controls.py": "6813eb6904d5e1aa364a45798e4ebcc5d8ac03547bd271fe4323f64c5618ac82",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-mass/guards.py": "7b009a0e7225d7574a80d359ff80629525c632771b1f6dc4040f4788eed58d8e",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-mass/limit.md": "c9876395c0fcb7d4299ea45c9a4decba611b68805191f50c051bab7552b140ab",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-mass/local.md": "e975e09e1ef28580b228b313c8cebf7821aada6db28cda700b1ca912f0ae4190",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-mass/mass.md": "6664b0725da4cd3dcf27a6a84864ae14604d5ea08ae9532da795acb4c7969b3c",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-source-mass/scope.md": "2e3d46d179700a31693408a8e9ea7a21a1b59636dd530568b65848c8252e675d",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/results/tape-source-mass.json": "ca782cbe38356876efdd235193a8e6314fea1fa23f17c5115cc77bc7ffe13d72"
+      }
+    }
+  }
+}
