@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T21:35:51Z",
   "review": "2026-12-27T23:35:51Z",
   "status": "accepting",
-  "as_of": "2026-12-27T16:18:19Z",
-  "catalog_revision": 82,
+  "as_of": "2026-12-27T16:18:54Z",
+  "catalog_revision": 83,
   "tickets": [
     {
       "id": "sb-chain",
@@ -954,9 +954,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:00:03Z",
-      "expires_at": "2026-12-27T17:07:23Z",
+      "expires_at": "2026-12-27T17:18:22Z",
       "description": "Can three bits suffice for the first separate message on the ordered-pair restriction family?",
-      "checkpoint_at": "2026-12-27T16:07:23Z"
+      "checkpoint_at": "2026-12-27T16:18:22Z"
     },
     {
       "id": "sb-volume",
@@ -967,9 +967,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:02:43Z",
-      "expires_at": "2026-12-27T17:17:25Z",
+      "expires_at": "2026-12-27T17:18:54Z",
       "description": "Can a single reader handle a word of length $k$ on $4k/3$ symbols with report length $k+O(1)$ at the volume budget?",
-      "checkpoint_at": "2026-12-27T16:17:25Z"
+      "checkpoint_at": "2026-12-27T16:18:54Z"
     },
     {
       "id": "sb-check-reads",
@@ -1009,6 +1009,18 @@
       "expires_at": "2026-12-27T17:18:18Z",
       "description": "On the regular lifted batch family, does allowing $m^2$ wrong rows permit a fixed fractional saving in the report?",
       "checkpoint_at": "2026-12-27T16:18:18Z"
+    },
+    {
+      "id": "sb-capped-reread",
+      "question": "Use --obligation redesign. For all pairs of $n$-bit addresses $x,i$ and all $2^n$-bit tables $V$, compute $[x=i]V_i$ for $n\\ge2$. Each layer reads one wire without jumps. On every input and seed cover both addresses in exactly $n^2$ address probes and read every table wire exactly once, in at most $\\lceil n/\\log_2 n\\rceil$ nonempty maximal table runs. Order adaptive, all control in maximum width across seeds and layers, layer and descriptions free. Determine optimal width to constants with pointwise public-coin success at least $2/3$ on each input fixed before coins, and compare exact control. Can rereads save an unbounded factor over $n^2/\\log_2 n$ states with this cap? Protect to 20:30 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+      "family": "REDESIGN",
+      "test": "Check small merged histories for consistency of run and probe counts. Compare the cover in reports/interval_cover.md at b5181a4c3640bdc0265590c440cef74754e6fe21 with the uncapped shortest prefix argument in sb-reread at c3d5a28b33a7af5513a99d3e753a6229c2467d1d. Seek a converse on real paths or a schedule exploiting the gap.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "With $n^2$ address reads and at most $\\lceil n/\\log_2 n\\rceil$ table runs, what width is necessary for adaptive lookup?"
     }
   ]
 }
