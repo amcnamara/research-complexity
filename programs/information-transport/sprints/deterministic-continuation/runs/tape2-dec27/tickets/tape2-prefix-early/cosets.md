@@ -22,19 +22,21 @@ A chunk has high address $u$ of $b$ bits. Regard it as a polynomial $`F_u`$ over
 U_{x,y,c_u(x,y)},\qquad c_u(x,y)=G_{F_u(x)}(y).
 ```
 
-Fix arbitrarily large **constant** positive integers $D,R,B$ with $`B\ge 3`$. For all sufficiently large lengths there is a binary linear subspace $W$ of the chunk addresses with the following properties.
+Fix arbitrarily large **constant** positive integers $`D,R,B`$ with $`B\ge 3`$. For all sufficiently large lengths there is a binary linear subspace $W$ of the chunk addresses with the following properties.
 
 * Its outer constant coefficient ranges independently over a space $E$ of size $M$. The other coefficients give $D$ free field elements of size $a$. Thus $`|W|=M a^D`$. Only $`O_D(f^2)`$ bit positions outside the constant coefficient can occur in its support.
-* For each coset of $W$, each slot uses at most $m$ labels, all in a translate of the **same** space spanned by the lowest $`d=\log m`$ bits of the inner field. In particular all chunks in the coset together inspect at most $tm$ seed bits.
+* For each coset of $W$, each slot uses at most $m$ labels, all in a translate of the **same** space spanned by the lowest $`d=\log m`$ bits of the inner field. In particular all chunks in the coset together inspect at most $`tm`$ seed bits.
 * For $`k\ge\ell^B`$ we take $`M=m=\Theta_D(k)`$ and $E$ is the bottom $d$ bits. For $`k\lt\ell^B`$ we take $`m=\Theta_R(kj)`$, $`M=mq^R`$. In this case $E$ includes the bottom $d$ bits independently, with only $`O_R(j^2)`$ other possible bit positions. Here $`j=O_B(\log\ell)`$. In both cases $`m=o(q)`$.
 
 In particular the grouping bound of order $`Nk`$ from [the earlier argument](../tape2-prefix/result.md#one-prefix-and-separate-products) cannot be raised to $`Nq`$ by asserting that every choice of polynomially many chunks gives a fixed fraction of $H$ distinct coordinates. Choose $D$ above twice the polynomial degree since $`f\ge\ell/2`$. This obstruction coexists with perfect coverage by each aligned set of $q$ consecutive chunks. Even within any aligned block of $`q^2`$ chunks two different chunks overlap in at most $`t/q`$ slots. Indeed eventually $`f\ge 2j`$, so their difference in the inner polynomial is a nonzero affine polynomial in $y$. The difference bound there is local in input order.
 
 ## Prescribing an image
 
+The next fact is the binary linear case of [Ben-Sasson and Kopparty, March 2010 text, Lemmas 3.6 and 3.7](https://sites.math.rutgers.edu/~sk1233/affine-disperser.pdf#page=12). They credit Berlekamp. I include the construction to keep its degree, support and cost explicit.
+
 In a binary field of size $A$ let $J$ be any binary subspace of size $L$. There exists a polynomial $P$ with terms only at exponents $`1,2,4,\ldots,A/L`$, degree exactly $`A/L`$, and value set $J$ on the entire field.
 
-To see this let $`V(T)=\prod_{v\in J}(T+v)`$. Starting from $T$ and adjoining one basis vector $w$ at a time replaces the old polynomial $V_0$ by $`V_0(T)^2+V_0(w)V_0(T)`$. This proves inductively that the powers are powers of two and the polynomial is additive. It is monic with kernel $J$.
+To see this let $`V(T)=\prod_{v\in J}(T+v)`$. Starting from $T$ and adjoining one basis vector $w$ at a time replaces the old polynomial $`V_0`$ by $`V_0(T)^2+V_0(w)V_0(T)`$. This proves inductively that the powers are powers of two and the polynomial is additive. It is monic with kernel $J$.
 
 Cancel the highest terms of $`T^A+T`$ successively by adding $`V(cT^{2^i})`$ while the remaining degree is at least $L$. The leading coefficient can be matched since $`c\mapsto c^L`$ is a bijection. The residual is $`T^A+T+V(P(T))`$ with $P$ the sum of the cancelling arguments. On the field it takes values in the image of $V$, of size $`A/L`$. A nonzero residual of degree less than $L$ could have fewer than $L$ roots over each such value, too few to cover the field. The residual has no constant term, hence vanishes identically. Consequently the values of $P$ lie in $J$ and its degree forces at least $L$ different values. The first cancellation gives the stated degree. All the field computations here are polynomial in the field size, including finding roots of Frobenius maps by repeated squaring.
 
@@ -42,7 +44,7 @@ Cancel the highest terms of $`T^A+T`$ successively by adding $`V(cT^{2^i})`$ whi
 
 For large $k$ take $m$ the least power of two at least $`32(D+1)k`$. Eventually $`m\lt q`$. Choose $E$ as stated so that evaluating its inner constant at any $y$ stays in the bottom $d$ bits.
 
-For small $k$ take $m$ the least power of two at least $`32(R+1)kj`$. Again $`m\lt q`$ eventually. Apply the image construction in the inner field with target the bottom $d$ bits, denoted by $J$, and write $P_1$ for the result. Let $E$ consist of the coefficient vectors of
+For small $k$ take $m$ the least power of two at least $`32(R+1)kj`$. Again $`m\lt q`$ eventually. Apply the image construction in the inner field with target the bottom $d$ bits, denoted by $J$, and write $`P_1`$ for the result. Let $E$ consist of the coefficient vectors of
 
 ```math
 c+P_1\left(\sum_{i=1}^R z_i Y^i\right),
@@ -51,7 +53,7 @@ c+P_1\left(\sum_{i=1}^R z_i Y^i\right),
 
 The vector fits in $f$ bits. Its degree is at most $`Rq/m`$, and $`(Rq/m+1)j\le\ell/16+j\lt f`$ eventually. The map from parameters is binary linear and injective. For the highest differing $i$ the leading term of the difference at degree $`iq/m`$ has nonzero coefficient, and the constant term is independent. There are at most $`R(1+j)`$ possible nonconstant exponents because the polynomial is additive. Its value at every $y$ belongs to $J$. This proves all the asserted properties of $E$.
 
-Now take the outer image polynomial $P_2$ onto $E$ in the field of size $a$. Let $W$ consist of coefficient vectors of
+Now take the outer image polynomial $`P_2`$ onto $E$ in the field of size $a$. Let $W$ consist of coefficient vectors of
 
 ```math
 e+P_2\left(\sum_{i=1}^D v_i X^i\right),
