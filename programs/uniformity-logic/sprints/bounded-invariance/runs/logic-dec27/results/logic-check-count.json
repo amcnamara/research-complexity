@@ -1,0 +1,58 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-count",
+  "question": "Review this statement. Let $L(x)=\\lceil\\log_2(x+2)\\rceil$. A deterministic finite automaton has two named heads on one immutable binary word of length $m\\ge0$. Start at the left marker, simultaneously stay or move one right, clipped at the right marker. Observe only the current state and symbols. No sensing or storage. Halts are terminal, repeats reject. Charge the absolute head gap at every configuration including markers, rejection and halt. A blank nondeterministic machine has finitely many tapes with heads at zero and simultaneous reads, writes and unit moves or stays. At time $t\\ge0$ count legal accepting histories by their sequence of indexed joint choices through the accepting stop. Equal effects with different indices are distinct. For fixed integer $d\\ge2$ compare gap $\\lfloor m^{1/d}\\rfloor$ with unrestricted tapes. Separately compare gap $L(m)^2$ with one-sided tapes visiting at most $cL(t)^2$ cells per tape, including origins and terminal moves, for a fixed positive integer $c$ in the source description. In each case one effective compiler per blank source produces a single halting automaton respecting that gap on all inputs, whose raw accepted words at $G(t)$ are in bijection with the eligible histories at $t$. Conversely any such deterministic automaton with its gap tested only on the proposed word has a single effective blank simulation with accepting histories at $T(m)$ in bijection with checked accepted words at $m$. For this reverse squared-logarithmic case even the tape coefficient one suffices. Both maps are strictly increasing, polynomially bounded and polynomial time on unary inputs including writing the output, with zero target counts off the image and polynomial-time witness maps both ways per fixed description. Review these claims only. No literal polynomial identity required. Structural only, no cryptanalysis or solver development. Protect through 13:54 UTC unless resolved or decisively blocked.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and a self-chosen adverse test before any proof disclosure.",
+  "verifies": "logic-clock-count",
+  "summary": "At fixed root and squared-logarithmic gaps, eligible indexed accepting histories and accepted binary words correspond bijectively at increasing unary sizes in both directions, with zero counts off each image.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "two-head automata",
+    "unary counting"
+  ],
+  "significance": "Checking indices across copies and completing every unread suffix preserve counts even when branches reach identical configurations. The synchronized return meets the unit tape bound at its actual stopping time.",
+  "prior": "Prior reviews included the forward power and square schedules, with exposure to related return summaries. Bertoni and Goldwurm (1993), Proposition 8 gives the census antecedent. Holzer, Kutrib and Malcher (2009), Example 9 gives the adjacent-configuration check. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-count/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-count/Requests.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-count/Digits.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-count/checks.py"
+  ],
+  "published": "2026-12-27T10:08:54Z",
+  "obligation": "clock",
+  "premises": "Deterministic named one-way heads on one immutable word, no sensing. Reverse checks the cap on that word at every configuration. The forward automata halt within the cap on all words. Use unrestricted blank histories for $\\lfloor m^{1/d}\\rfloor$ with fixed $d\\ge2$. For $L(m)^2$ take $L(x)=\\lceil\\log_2(x+2)\\rceil$ and at most $cL(t)^2$ visited cells per one-sided tape, including origins and terminal moves. The return needs only $c=1$. Each compiler is fixed across sizes. Unary maps including output and both witness maps take polynomial time per description.",
+  "gap": "No gap found within the four assigned correspondences. Lean covers request positions, digit checks, abstract branch multiplicity and clock arithmetic. The machine constructions, time bounds and full witness inverses were checked by hand. No verdict on literal polynomial identities or other parent claims.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T09:55:28Z",
+      "test": "Try two different legal joint indices with identical transitions, branches that reconverge and halt at the same time, and an initially accepting source. Seek lost multiplicity or spurious words from unused choice slots, flexible padding, clocks or multiple binary encodings. Check terminal moves, one cell past each budget, powers and log jumps, short malformed words reaching a large gap before rejection, and marker clips. In reverse try early halt with an unread suffix, stalled heads, repeated states, rejection and a gap violation on a last move. Track whether every guessed bit and length decision gives exactly one accepting history per word, even for zero length. Audit branch-independent exact timing, coefficient one per tape including scratch and endpoints, strict increases, every off-image count and unary and witness-map costs.",
+      "exposure": "I previously checked the path, square-root, gap, forward power, forward squared-logarithmic, logarithmic and fixed-machine rate claims, the three-name successor encoding and the two-variable spectra claim in this program. I know the row and padding techniques and have seen surrounding program summaries, including related reverse simulations. This is substantial exposure to ingredients and adjacent claims. I do not recall an independent audit of this precise two-way indexed-history counting statement."
+    },
+    "pin": {
+      "at": "2026-12-27T09:56:27Z",
+      "revision": "843fa70730832fd2cb083357f68532803c49bb9a",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/Choices.lean": "d6727e47e0de1823fe7cabd3ae9eed273aa719e29075b2a4300c5be660007af5",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/Fill.lean": "38fd1438fa4b7da944c26549ab8d8b71d6d48faed03846ea31ee87529dc5151a",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/Literal.lean": "a9dfcde26c4ced59dad496518ca8c93d286d0fbc6404811f8f2879e09eb83699",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/Return.lean": "2ee0d16b0d3ac3b0f93666e2eaa8613593427bc82e0d1aaed5a6a91cf5f25f21",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/Slices.lean": "0db9e55c186b40051423bf802eb96c6c46d88f37bd01574b838f2c05e4819593",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/census.md": "94a32b44d39af3e842683f3ef0f3d7b65674b2bc62019c5e3e296845fe85ebb9",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/fill.md": "d5fb833669a1695788364f505dd023f31c212295d8f9534778469a854d5dfde3",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/fill.py": "803c63448e7268a40b02f230eed68e937a347bdbfb18adf7c5a0113124aa4992",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/forward.md": "f2e790366a8e7692db4550d47cc698d1b270f29801aecc081c6e990de11aa826",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/forward.py": "a20efc8c1027637cbfa9f952fe6eb50454c58eb25dc7e0613834f8aa75a4f804",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/literal.md": "8e5eb3fbe223691c03231c0516251ee957a7ad93b80675121cedcb30f294a3ce",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/literal.py": "1f05327cbf06a4100b90ab07c4cf506aef91e638a964ee6ae16d6f2cf798b1bc",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/return.md": "b9c1f672c3ce1e8a2ed1354cac7af0221ed32e9849ea14175690949d3b975466",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/returns.py": "f6fbbdcc47abb975932fd919956f4e699d68a6766678423bf57aec329fbd9a79",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/transport.py": "530868570a57f5a7b73f8c6d1eb856038cc69ae7cfb29a638c87b5e3f9e5c9da",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-clock-count.json": "0e356e5917ea5fa28fe99abb65f90404cbd25b206a17957890c6aea82737e707"
+      }
+    }
+  }
+}
