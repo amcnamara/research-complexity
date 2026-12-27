@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T15:45:40Z",
   "review": "2026-12-27T17:45:40Z",
   "status": "accepting",
-  "as_of": "2026-12-27T11:16:18Z",
-  "catalog_revision": 66,
+  "as_of": "2026-12-27T11:19:56Z",
+  "catalog_revision": 72,
   "tickets": [
     {
       "id": "logic-path",
@@ -772,9 +772,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T10:50:04Z",
-      "expires_at": "2026-12-27T12:09:33Z",
+      "expires_at": "2026-12-27T12:17:49Z",
       "description": "Can three one-way binary heads reach unbounded span under $G(m)\\le\\lceil\\log_2(m+2)\\rceil$ with only logarithmically many coincidence tests?",
-      "checkpoint_at": "2026-12-27T11:09:33Z"
+      "checkpoint_at": "2026-12-27T11:17:49Z"
     },
     {
       "id": "logic-synth-updates",
@@ -785,9 +785,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T10:50:26Z",
-      "expires_at": "2026-12-27T12:16:18Z",
+      "expires_at": "2026-12-27T12:19:36Z",
       "description": "Do $L(t)^4$ cyclic one-bit update opportunities already recover the cubic-gap proof-length condition?",
-      "checkpoint_at": "2026-12-27T11:16:18Z"
+      "checkpoint_at": "2026-12-27T11:19:36Z"
     },
     {
       "id": "logic-check-onepair",
@@ -812,6 +812,83 @@
       "claimed_at": "2026-12-27T10:58:40Z",
       "expires_at": null,
       "description": "Can counting simple labelled graphs admitting a change of start still realize every unary accepting count with two variable names?"
+    },
+    {
+      "id": "logic-check-simple",
+      "question": "Review under symmetry. For $n\\ge1$ in unary, take all labelled irreflexive symmetric graphs on $[n]$. An ordinary first-order sentence $\\theta$ has equality, two reusable variable names, adjacency, and a unary predicate true at the first point of a varying permutation. There are no other observations of that permutation, other predicates, constants, counting quantifiers or arithmetic. Disagreement uses two permutations of the same graph on the same labelled carrier with opposite truth values. Let $S_\\theta(n)$ count graphs admitting disagreement, once per graph. Let $D_\\theta(n)$ count triples of one graph and an ordered pair of disagreeing permutations, both orientations allowed. Results are in binary. The claims are that one effective algorithm computes $D_\\theta$ in polynomial bit time per fixed sentence, and that a single fixed sentence has $S_\\theta$ complete for $\\#\\mathrm P_1$ by one polynomial-time unary query and polynomial-time arithmetic, with $S_\\theta(n)=0$ exactly for $n=1,2$. Here $\\#\\mathrm P_1$ counts accepting branches of nondeterministic polynomial-time machines on unary inputs. Protect through 15:17 UTC unless resolved or decisively blocked. Structural only.",
+      "family": "CHECK",
+      "test": "Freeze prior exposure and an independently chosen adverse test before disclosure. Give separate verdicts within the assigned scope.",
+      "verifies": "logic-symmetry-simple",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T11:18:29Z",
+      "expires_at": "2026-12-27T12:19:25Z",
+      "description": "How do the counts of simple graphs and of ordered traversal pairs admitting a change of truth at the first point compare?",
+      "checkpoint_at": "2026-12-27T11:19:25Z"
+    },
+    {
+      "id": "logic-oracle-packing",
+      "question": "Keep the charged common-oracle, blank-machine and total computable exponent model of logic-oracle-slack. For polynomial-time unary integer $s\\ge0$ with no regularity, suppose for fixed $d\\ge1,\\eta>0$ and every large dyadic $m$ there are at least $m^\\eta$ disjoint integer windows $[y-s(y),y+s(y)]$ with centers in $[m,m^{2d}]$. Does an everywhere correct inspector fast outside the window, including empty sources, imply a computable polynomial clock everywhere at every oracle? Give a realizable reduction, a counterexample, or a precise obstruction separating numerical time maps from realized ones. Also record the correction to slack.md at 917c07679082c4263cfe77982e199af5b9dc20a6 in this successor's evidence, preserving the closed source. The displayed recurrence gives leading coefficient three for positive degree. Recheck its uses. Structural only, no cryptanalysis or solver development. Protect through 15:18 UTC unless resolved or decisively blocked.",
+      "family": "ORACLE",
+      "test": "Count the cost of discovering separated lengths inside the blank simulation. Test a sparse, sharply oscillating radius and the effect of several candidate queries per bound. A failure for one particular delay routine alone leaves the all-oracle claim open.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T11:18:25Z",
+      "expires_at": "2026-12-27T12:19:51Z",
+      "description": "Does polynomially large packing of disjoint time windows suffice to remove the slow interval for irregular radii?",
+      "checkpoint_at": "2026-12-27T11:19:51Z"
+    },
+    {
+      "id": "logic-clock-cycle",
+      "question": "For $n\\ge2$ on nonzero four-letter strings rotate $az$ to $z(a-[p=2]\\bmod 4)$, where $p$ is the last nonzero letter of $z$, with no subtraction if $z$ is zero. Let $J_n$ be the first hitting time from $0^{n-1}2$ to $20^{n-1}$. Decide whether $\\limsup J_n/4^n>0$, or establish a new return criterion with a rigorous consequence for the unit checked binary gap. Use the actual physical return, not separately initialized scans. Look for a recursive decomposition by cuts or a controlled variation with a proof of the single-path bound. The earlier work on the union of short windows and sparse changes is parked. Preserve the distinction between this candidate and a general negative result. Structural only, no cryptanalysis or solver development. Protect through 15:18 UTC unless resolved or decisively blocked.",
+      "family": "CLOCK",
+      "test": "Test any induction on the failed width nineteen threshold and the nonconstant extra lap increment. Prove the link to a single productive run including the end condition. Avoid large numerical sweeps.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T11:19:52Z",
+      "expires_at": "2026-12-27T12:19:52Z",
+      "description": "Does the cut cycle of a fixed four-letter rotation have length of order $4^n$ for infinitely many widths?",
+      "checkpoint_at": null
+    },
+    {
+      "id": "logic-path-moments",
+      "question": "Keep the independent path model of logic-path-adaptive at $k+3$ points, exact zero, worst-case relative error, no extra coins or shared information, polynomial maximum calls and bit cost. Require $(\\mathbb E_r T_r(f)^2)^{1/2}\\le q(u)$ on every fixed table $f$, with $q$ tending to infinity and at most logarithmic in $u$. Determine the optimal error exponent up to logarithmic factors and whether adaptive stopping changes it. Compare with the maximum and mean bounds and test whether two calls on invariant tables remain possible at the derived rate. Structural only, no cryptanalysis or solver development. Protect through 15:19 UTC unless resolved or decisively blocked.",
+      "family": "PATH",
+      "test": "Test both a single defect and an orbit-balanced table with rare expensive branches. In any truncation argument charge the lost probability on each fixed table before taking the two independent orders. Verify the available rank bits and per-table second moments.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "What relative error can independent path orders attain with a bound on the second moment of calls on each source table?"
+    },
+    {
+      "id": "logic-proof-accumulator",
+      "question": "In the exact register and writer model of logic-proof-sweeps keep $O(L)$ write-only registers, a polynomial cubic-space checked path, the same squared-work forward decoder and all soundness conventions. Allow unboundedly many joins within the clock, but each only appends an entire other register to one fixed accumulator and empties the donor. The accumulator is never a donor. Test whether the unrestricted exact writer requirement for the join-free class implies that for this class, and whether the latter already recovers arbitrary consuming joins. Test the decisive case of long operands carrying varying boundary assignments. Use a globally sound competitor and authenticate all release frames, including mixed and malformed histories. Keep direct simulation, existence of short proofs, and writer implications distinct. Structural only, no cryptanalysis or solver development. Protect through 15:19 UTC unless resolved or decisively blocked.",
+      "family": "PROOF",
+      "test": "Can the nested joins be flattened in chronological order without copying or widening the pending information? Check even two interleaved donor streams and test any lower bound against a release verifier allowed to discard the assignment information.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T11:19:10Z",
+      "expires_at": "2026-12-27T12:19:20Z",
+      "description": "Does polynomial-time proof translation for join-free paths extend to repeated consuming joins into one designated output register?",
+      "checkpoint_at": "2026-12-27T11:19:20Z"
+    },
+    {
+      "id": "logic-symmetry-balance",
+      "question": "Keep the simple undirected graph, ordinary two-variable sentence, equality and singleton first point of logic-symmetry-simple. At unary size $n$ count each labelled graph once if exactly half its $n$ possible starts make the sentence true. Equivalently require maximal disagreement probability for two independent uniform traversals of that graph. Can a single fixed sentence give a $\\#\\mathrm P_1$-complete count by one polynomial unary query and arithmetic? Also test a fixed positive lower threshold strictly below the maximum if this changes the verdict. Compare with counting ordered pairs. This challenges reliance on a rare failing start. Structural only, no cryptanalysis or solver development. Protect through 15:19 UTC unless resolved or decisively blocked.",
+      "family": "SYMMETRY",
+      "test": "Audit the contribution of malformed graphs and arbitrary multiplicities of indistinguishable starts. Check odd sizes, role reversal and the precise density of each comparison before summing over shared graphs.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T11:19:44Z",
+      "expires_at": "2026-12-27T12:19:56Z",
+      "description": "Is counting labelled simple graphs with exactly half the starts true already complete for unary counting?",
+      "checkpoint_at": "2026-12-27T11:19:56Z"
     }
   ]
 }
