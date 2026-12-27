@@ -1,0 +1,59 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-check-six",
+  "question": "Use exact nonuniform DAGs with free constants, raw inputs, wires, depth and reuse. Count every physical binary AND and OR once, including the guard and shared gates. Use one additional unary NOT. On $n$ independent inputs let $G,H$ be positive, $f(x)=H(x,\\neg G(x))$ increasing on the full cube, $B$ the joint binary count, and $h$ the binary count of the continuation with the complemented input treated as a leaf. Write $A=H(x,0),D=H(x,1)$ and $W=\\{x:A=0,D=1\\}$. For a simple graph on the raw positions, choose one positive vector $T$ on the full input with one output per active vertex, charged jointly and with arbitrary redesign. For every $x\\in W$ and each edge $e$, simultaneously replace the two bits $x_i$ in $e$ by $1-T_i(x)$ and leave the rest fixed. Require the resulting word to have the same value of $G$. Test all assignments of all other positions. Is the minimum at most $m(4h+3)$ whenever there are at most five edges and $m$ nonisolated vertices? Separately let $P$ be the minimum positive size agreeing with $f$ just on $W$. On four fresh raw bits $t$ let $K=[|t|\\ge3]$, $L=[|t|\\ge1]$, $\\widehat G=K\\lor(G\\land L)$, $\\widehat H(x,t,z)=A\\lor K\\lor(D\\land L\\land z)$. Is the new answer $\\widehat H(x,t,\\neg\\widehat G)$ increasing on the full cube with a realization of these signals of joint binary count at most $2B+14$ plus one NOT, and does $Q_6\\le P\\le4Q_6+19$ hold where $Q_6$ is the minimum joint binary cost of a positive vector as above using this new guard and its own pivots for all six pairs among the four fresh positions?",
+  "family": "CHECK",
+  "test": "Review only the two universal cost statements including all-pins quantifiers in the question. Freeze the independent test and prior exposure before disclosure. Report proof scope, formal coverage and unresolved points separately. Structural only. No cryptanalysis or solver development.",
+  "verifies": "sn-bipartite",
+  "summary": "One positive vector handles all pinnings of up to five edges within $m(4h+3)$. The four-bit lift costs at most $2B+14$ binary gates plus one NOT and satisfies $Q_6\\le P\\le4Q_6+19$",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sn-dec26/sn-directions",
+    "uses=sn-dec26/sn-shared-wire"
+  ],
+  "subjects": [
+    "single negation",
+    "simultaneous pair tests"
+  ],
+  "significance": "With all outside positions arbitrary, five edges always have a cheap common vector. Testing all six fresh pairs on the stated lift recovers a separator for the original pivots even under arbitrary redesign.",
+  "prior": "The sn-shared-wire singleton rules and sn-directions ten-pair construction precede this comparison. Blumenstock and Fischer v4 Theorem 18 gives the orientation step. Background exposure declared. The independent rules are order duals of the pinned rules. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-six/review.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-six/independent.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-six/verification.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-six/Edges.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-six/Four.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-six/Graph.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-six/Pinned.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-six/tests.py"
+  ],
+  "published": "2026-12-27T00:22:21Z",
+  "obligation": "reuse",
+  "premises": "Exact nonuniform DAGs for one increasing bit, one shared NOT, joint binary count $B$ including the guard, continuation size $h$ with the complemented input a leaf. One jointly charged positive vector updates both endpoints of each tested edge from the original word and preserves the fixed guard at every pivot for all outside assignments. On four fresh bits use the specified thresholds at one and three and the new pivot set.",
+  "gap": "The comparison gives no polynomial bound on the original positive agreement price or the lifted six-pair price in terms of source size alone. Pair tests do not require an update of the whole word. Gate counts and DAG realizations are by hand. No verdict on the general graph criterion.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-26T23:54:11Z",
+      "test": "Try forcing incompatible simultaneous labels on shared vertices, especially a triangle, a star, a five-cycle and the complete graph on four vertices minus one edge. For each fixed outside word compare upward and downward escapes from the pivot interval after replacing both bits. Test a single positive rule per vertex across comparable outside assignments and count copies of the continuation without using the guard for free. For the four-bit lift tabulate all guard and pivot layers, including both boundaries. On live layers look for a monotone vector of four truth tables compatible with both opposite guard labels, and try to separate their possible outputs by a positive function on a small number of fixed slices. Count the extraction and joint source gates explicitly, including shared subgraphs and empty pivot sets.",
+      "exposure": "This session has reviewed sn-check-pairs, sn-check-adjacent, sn-check-signed, sn-check-three, sn-check-one-pair and sn-check-cells. I know the earlier exterior pair question, cofactor agreement on pivots, positive restrictions, gate accounting and related support and threshold arguments. Program materials, run receipts, search and commit summaries have exposed nearby topics. I do not recall reading a proof of the assigned five-edge and six-pair comparison. This is a background-exposed review."
+    },
+    "pin": {
+      "at": "2026-12-27T00:18:01Z",
+      "revision": "21e4134853ff220859d9bb89e6c5089adfaff0f1",
+      "files": {
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bipartite/Markers.lean": "708efce4c66de6cb81685181f0f4b77d4e366c9a975899b91e63bf4f38bc0e46",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bipartite/Pairs.lean": "f9faf597a01a40f22210e626f3936b40ce4d0613b648592e8039cb047d22fc2d",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bipartite/Six.lean": "c2ce4f7402e67c6b21cb8d8d05da60f73067849422660f7bdc3547a38f0f828f",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bipartite/boundary.md": "0b28edd11dffcd5d4773f9115598893448f80a863826be15ad3dba121b74c5ea",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bipartite/check.py": "263f41b546a996228571d22051cbc413c784b764d791872d73cdbd829ad4c9f1",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bipartite/colors.md": "d531c5acd08d59a5da2f21cdb2d7960c747f86a6d5a751e10b44c34eef3d4abf",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bipartite/criterion.md": "e0b6ce7beb226d052445e716aa16a73866da7b90b9c377d98563a4d680216f2f",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bipartite/result.md": "264f4b1d1a8a0f8cb4674507c09faf84354aca0ed25d30bd82bc792576b453c1",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bipartite/walks.md": "a5f105c0e78d88dea88b3c510d8af20b3c6acbfa6a0a21bc011bee3bc8d31c95",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/results/sn-bipartite.json": "629504c51c3671d31fcfa9503de73c3a1f415fe913052365183b82c134c62eba"
+      }
+    }
+  }
+}
