@@ -11,16 +11,16 @@ from tempfile import TemporaryDirectory
 from merges import cap, schedules
 
 
-def load_parent():
-    rev = "eda226422d428139976991bdf2aaa2f9cef40f40"
-    path = "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/scan.py"
+def load_scan(rev, ticket):
+    path = f"programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/{ticket}/scan.py"
     with TemporaryDirectory() as temp:
         source = Path(temp) / "scan.py"
         source.write_bytes(check_output(["git", "show", rev+":"+path]))
         return run_path(str(source))["Scan"]
 
 
-Parent = load_parent()
+Parent = load_scan("eda226422d428139976991bdf2aaa2f9cef40f40", "sb-path-intervals")
+Uncapped = load_scan("c3d5a28b33a7af5513a99d3e753a6229c2467d1d", "sb-reread")
 
 
 class Padded(Parent):
@@ -225,7 +225,48 @@ def decode(n, i, report):
     return step
 
 
+def count_runs(p, i, answer):
+    # Equal addresses i and the all-one table. Count maximal runs of
+    # table reads, regardless of how many child blocks they traverse.
+    intervals = cells = probes = 0
+    last = False
+    s = p.initial
+    for t in range(p.length):
+        kind, j, lo, hi = p.gate(t, s)
+        if kind == "V":
+            assert j == cells
+            intervals += not last
+            cells += 1
+            s = hi
+        else:
+            probes += 1
+            s = (lo, hi)[(i >> (p.n-1-j)) & 1]
+        last = kind == "V"
+    assert probes == p.n**2 and cells == 1 << p.n and answer(s) == 1
+    return intervals
+
+
+def compare():
+    for n in [*range(3, 11), 16]:
+        old, new = Uncapped(n), Padded(n)
+        indices = range(1 << n) if n <= 10 else [(1 << n)-1]
+        excess = high = 0
+        for i in indices:
+            before = count_runs(old, i, old.answer)
+            after = count_runs(new, i, new.output)
+            assert after <= new.k
+            high = max(high, before)
+            excess += before > new.k
+        # At the last index every trial of the uncapped scan fails,
+        # and its final table scan is adjacent to the last failed skip.
+        assert high == before == sum(g.radix-1 for g in old.levels)
+        assert after == new.k
+        print("n, indices, over cap, runs at last index before/after", n, len(indices),
+              excess, before, after)
+
+
 def main():
+    compare()
     rng = Random(71203)
     edges = long = 0
     for n in range(2, 17):
