@@ -1,0 +1,48 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-check-rewrites",
+  "question": "Put $N=2^n$, $b=2^{\\lceil\\log_2 n\\rceil}$ and $r=n-\\log_2 b$. Form $X$ by listing all $r$-bit addresses in increasing binary order with $b-r$ zeros appended to each address. Interpret length-$N$ words as truth tables on $n$ inputs in increasing binary order. YES means computed by at most $n^2$ gates, binary AND or OR and unary NOT, free inputs, constants, fan-out and output wire. Use one fixed nondeterministic machine of finite alphabet and control, initially blank two-way work tape with one head and separate pausable one-way binary input with permanent marker. Each transition reads only the two current symbols, may overwrite the scanned work symbol, moves the work head by at most one and advances the input by zero or one. No clock, advice, absolute position, other storage, reset or other observation. One verdict at halt. At every sufficiently large $n$ there is a finite accepting path on each YES and none on any NO at this length. There is no bound on local choices, time or movement, and other branches may run forever. On every finite accepting path on $X$ through its verdict let $W$ count all transitions changing the scanned work symbol, including restorations. Is it true that for each such machine there is a constant $c>0$ such that $W\\ge cN/n^2$ on every such path for all sufficiently large $n$?",
+  "family": "CHECK",
+  "test": "Review only the stated claim. Freeze prior exposure and an independent adverse test before receiving sources. Work until decisive evidence or the soft review within this run. Structural only, no cryptanalysis or solver development.",
+  "verifies": "tape-update-rewrites",
+  "summary": "Every finite accepting path of a fixed sound machine on the padded address table at threshold $n^2$ makes $\\Omega_M(N/n^2)$ work-symbol changes",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Symbol changes on the padded address table"
+  ],
+  "significance": "Self-contained exchanges on one accepting path force changes despite arbitrarily long blank walks and local guesses. A common period suffices for the fixed-machine blank calculation.",
+  "prior": "Melville (1978, Section 2) measures ink on deterministic machines. Maass (1985, Theorem 3.3) bounds time on a different language. Chistikov et al. (2019, Theorem 6.2) bound path length at fixed counter endpoints. Priority remains open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-rewrites/review.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-rewrites/proof.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-rewrites/Transfer.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-rewrites/audit.py"
+  ],
+  "published": "2026-12-27T11:40:25Z",
+  "obligation": "update",
+  "premises": "One fixed nondeterministic finite control, blank two-way work tape and separate pausable one-way input. At every large length $N=2^n$, acceptance is sound and complete at circuit threshold $n^2$ with free inputs, constants, fan-out and output wire. Count every change, including restorations, on any finite accepting path on the stated padded address table.",
+  "gap": "Only the fixed-machine claim is confirmed. The general argument is by hand, with separate Lean coverage of blank displacement transfer and the source's pasting steps. This lower bound gives neither distinct-cell usage nor a superlinear time exponent.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T11:25:08Z",
+      "test": "Try to encode the current address in the work head position, using unbounded silent excursions, guesses and a few marks as landmarks to check successive blocks with no symbol changes. Test whether many disjoint unchanged intervals of the counter input admit independently spliceable replacements while preserving both work head endpoints, states and held symbols, even if starting head positions are all distinct. Seek a local description by ordered stopping sites on a fixed tape, or a cut through a read-only computation that bounds how many distinct blocks can be rigidly verified on that tape. Compare the number of independent variants of the same length to an explicit circuit count. Attack the step where one rewrite can alter all later read-only behavior. Check padding, intervals ending on pauses or before the marker, revisits after restorations and the circuit budget for the specified YES table.",
+      "exposure": "I previously checked alternating blocks, suffix movement, five-port order, a source deadline, late shifted inner product, affine lines, late shuffle, adaptive erased replies, prepared address edits, the limited-choice grid, interval subprobabilities and sparse replies in this run. I have seen sprint, program and index material. Relevant exposure includes deterministic address edits, interval returns, crossing destinations, mixed histories and subprobability estimates for stopping sites. These may affect my test. I do not recall reviewing this exact nondeterministic rewrite claim or its proof. Only the allowed startup documents and this addressed statement preceded this freeze on the new ticket."
+    },
+    "pin": {
+      "at": "2026-12-27T11:26:12Z",
+      "revision": "c7825181d94bad0b3149360a8c7a291029c1aaa1",
+      "files": {
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-rewrites/Paste.lean": "f2275af9917409add14e905e42c4947cb88c12376a0671886c94c60e9987876f",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-rewrites/blanks.md": "a03c11a836704e1d87cd7fcbc37371e364757891222c232365630335b304fc24",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-rewrites/blanks.py": "badc56fa4d1dce42af7fbe414956ffdeb88aa2178a7d481f29217c0c541faa7e",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-rewrites/checks.md": "e3f4d15049f32ba5b7a5cb7d8e79c0804e4529a6c6fd8397855d27b72f4d445b",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-rewrites/rewrites.md": "471931e5c5d154824e3cdf6a7a25416691502018662ab89f3f7c2d4c2dbdf87c",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-rewrites/visits.md": "649c674a7dad0f20be5aea9e706fc38a352414330824f7060e6db0c616670c41",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-rewrites/visits.py": "dab26c5ffe953cf2882d568d5a599609d7f5fd41477c7d5a242b20d98d6d3da3"
+      }
+    }
+  }
+}
