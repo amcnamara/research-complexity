@@ -1,0 +1,42 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-reuse-inside",
+  "question": "For reuse change the timeline of tape-reuse-forecast. Under its $K=k,p=k^2$ grid law reveal each selector $b_i$ inside its own block immediately after the first $\\lfloor\\lambda p\\rfloor$ complete bundles in row major order, before every target $y$ in the block and before the rest of its source bundles. No selector vector at the end. Retain independent fair data jointly independent of $(P,b)$ with $\\mathbb E_P\\max_v\\Pr[b=v\\mid P]\\le2^{-\\epsilon k}$, fresh independent coins, one prepared local work head, pausable input and one delayed total parity. For every fixed $0<\\lambda\\le1$, does fixed advantage still require $\\Omega(kp^2)$ expected moves for large $k$, or can a fast machine exploit the early disclosure? Start at $\\lambda=1$ and identify a nontrivial range for partial disclosure, including a concrete failure test for the induced layout. A correction to the posterior statistic or a geometric obstruction is useful. Compare disclosure before all data. Three hours from claim or decisive evidence in this run. Structural only, no cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Before the selector, compare distances between sources with a common target, allowing the actual target location to be chosen later. Look at a vertex cut involving only the disclosed prefix and charge internal source motion. Test sequential prediction when the previous selectors are already known. A fixed Hamming ball given preparation need not describe causal errors. Keep signed estimates valid under the movement filter and late correction.",
+  "verifies": null,
+  "summary": "For every fixed $0\\lt\\lambda\\le1$, with independent fair grid data and exponentially small posterior guessing probability, fixed parity advantage requires $\\Omega(kp^2)$ expected moves despite selector feedback.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-reuse-forecast",
+    "uses=tape-dec27/tape-check-order",
+    "uses=tape-dec27/tape-reuse-budget"
+  ],
+  "subjects": [
+    "one-tape movement",
+    "selector feedback",
+    "induced grid cuts"
+  ],
+  "significance": "Large cuts survive on every fixed positive fraction of rows even though small-set expansion can fail. At $q$ early bundles and $E$ previous-bit prediction errors an interrupted scan costs $O(p^2+Eqp)$. With all selectors early the cost is $O(p^2)$ from blank.",
+  "prior": "Hoory, Linial and Wigderson Theorem 8.2 treats the full shear graph. Böckenhauer et al. Lemma 2 counts errors with known history. Viola 2022 Section 3 verifies crossing boundaries. The induced strip and source distances give a charge before each target is seen. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-inside/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-inside/inside.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-inside/strip.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-inside/controls.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-inside/visits.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-inside/Cones.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-inside/Predict.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-inside/formal.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-inside/strip.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-inside/attacks.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-inside/replay.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-inside/visits.py"
+  ],
+  "published": "2026-12-27T11:15:04Z",
+  "obligation": "reuse",
+  "premises": "For $k$ grids of $p=k^2$ vertices, reveal $b_i$ after $\\lfloor\\lambda p\\rfloor$ source bundles in its own block, before every target there. All physical data are independent fair bits jointly independent of $(P,b)$ with $\\mathbb E_P\\max_v\\Pr[b=v\\mid P]\\le 2^{-\\epsilon k}$. One fixed local work head, pausable forward input, fresh independent coins, almost sure halt and one final parity answer. Count displacements from preparation through halt. The feedback predictor works at every offset.",
+  "gap": "The signed mass is unnormalized. One fixed posterior center fails even under this cap. Computable vanishing fractions can permit cheap exact answers. The strip routing, conditional law and tape record require independent review. A different source would need cancellation and cheap early verification under the same law."
+}
