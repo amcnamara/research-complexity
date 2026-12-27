@@ -1,6 +1,6 @@
 # Rereading failed cells
 
-Use the [model](converse.md) and write $`b=B^2`$, $`L=\log_3(1/\eta)`$. The construction spends $`L+O(1)`$ reads per site as the number of grids grows. At most $`2L+O(1)`$ reads per grid in the aggregate go to singletons. Both costs are hard caps. The main idea is to spend only a quarter of the usual log likelihood threshold on most edge votes. A single undetected error at an interior vertex then needs four or more mistaken edge votes.
+Use the [model](converse.md) and write $`b=B^2`$, $`L=\log_3(1/\eta)`$. The construction spends $`L+O(1)`$ reads per site as the number of grids grows. At most $`2L+O(1)`$ reads per grid in the aggregate go to singletons. Both costs are hard caps. The main idea is to spend only a quarter of the usual log likelihood threshold on most edge votes. When the anchor and all high-confidence votes are correct, an undetected error at an interior vertex needs four or more mistaken initial edge votes.
 
 ## Stopped votes
 
@@ -36,7 +36,7 @@ Fix any interior site $v$. A wrong value there implies an odd number of incorrec
 
 For a cycle of length $`\ell`$ with these properties, there are at most $`\ell`$ choices for a crossing edge to the left of $v$ within horizontal distance $`\ell`$. Such a crossing exists since a walk of length $`\ell`$ can span at most $`\ell`$ columns and the cycle reaches the right. Starting on that chosen edge directed upward, there are at most $`4^{\ell-1}`$ continuations. This overcounts freely and needs no boundary extension. All $`\ell`$ distinct corresponding light votes must have been wrong initially. Use their independence for a **fixed** cycle before any repairs. No independence is needed for surviving mistakes.
 
-Consequently the probability of an error at $v$ with all these votes correct is at most
+Consequently the joint probability of an error at $v$ and correctness of the anchor and every strong vote is at most
 
 ```math
 \sum_{\ell\ge4}\ell(4\delta)^\ell\le 10(4\delta)^4\le10\eta/4096 . \qquad (6)

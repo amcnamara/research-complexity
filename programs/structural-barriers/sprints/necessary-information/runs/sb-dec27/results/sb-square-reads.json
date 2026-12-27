@@ -1,0 +1,41 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-square-reads",
+  "question": "Use --obligation prediction. For $0<\\eta\\le1/20$ let $B=\\lceil1/\\eta\\rceil$ and $m=nB^2$. An arbitrary binary word occupies $n$ disjoint $B$ by $B$ square grids with open boundaries. A unit read asks for one grid's upper left bit or the XOR at two horizontal or vertical neighbors within a grid. Each reply has independent accuracy $3/4$. Before learning the index, an observer may adaptively repeat reads, using free computation and coins. One fixed report of at most $\\lfloor m(1-H_2(1/3)+\\eta)\\rfloor$ bits including control, public coins and the one late index reach the reader. Error at most $1/3$ for every fixed word and index before coins and noise. Determine the leading coefficient of optimal worst-path reads divided by $m\\log_3(1/\\eta)$ as $n\\to\\infty$ first, then $\\eta\\downarrow0$. Protect to 20:30 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "SYNTH",
+  "test": "Freeze the receiving family, forecast, rival and a disconfirming test before the analysis. Compare the one-anchor line result at 602ea274c30fb539e845619ac0726abfa4938ed4 with the independently reviewed unrestricted-pair result. Test a small exact grid and account for the cost of orientation and all boundary sites. Use project math conventions.",
+  "verifies": null,
+  "summary": "On open squares of side $\\lceil1/\\eta\\rceil$ with noisy adjacent parities and one readable corner, the optimal worst-path cost for a late bit at report rate $1-H_2(1/3)+\\eta$ is $\\log_3(1/\\eta)+O(1)$ reads per site as the number of grids grows, matching the unrestricted leading coefficient.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-spaced-reads",
+    "extends=sb-dec27/sb-pair-reads",
+    "uses=sb-dec27/sb-check-reads"
+  ],
+  "subjects": [
+    "noisy queries",
+    "indirect rate distortion",
+    "grid synchronization"
+  ],
+  "significance": "One readable corner per square attains the unrestricted leading cost. With equal numbers of vertical columns, degrees and anchor distances, spreading the columns gives coefficient $1$ while packing them at the left gives $4$.",
+  "prior": "Globerson et al., ICML 2015, Theorems 5.1 and 5.8, count dual cycles and use a checkerboard for Hamming loss with one observation at each vertex and edge. Abbe et al., Math. Stat. Learn. 2018, Theorem 3, treat weak recovery of relative signs. Neither prices adaptive rereads under one compressed report.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-square-reads/return.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-square-reads/prediction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-square-reads/converse.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-square-reads/construction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-square-reads/experiments.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-square-reads/control.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-square-reads/verification.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-square-reads/SquareReads.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-square-reads/formal.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-square-reads/columns.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-square-reads/columns.py"
+  ],
+  "published": "2026-12-27T16:48:11Z",
+  "obligation": "prediction",
+  "premises": "Arbitrary $m=nB^2$ bits on disjoint open squares, $B=\\lceil1/\\eta\\rceil$, $0\\lt\\eta\\le1/20$. Adaptive unit reads of adjacent parities or each upper left bit have independent accuracy $3/4$. Free work and coins. Only public coins, one fixed report of at most $\\lfloor m(1-H_2(1/3)+\\eta)\\rfloor$ bits including control and a late index reach the reader. Pointwise error at most $1/3$ before randomness. Maximum reads over paths, $n\\to\\infty$ first, then $\\eta\\downarrow0$.",
+  "gap": "One common answer word forces evidence on each checkerboard color and distinguishes grid complements. With the perimeter protected, selectively repeating failed checks leaves only closed loops of initial mistakes when the strong votes are correct. The proof leaves bounded additive cost per site undetermined and supplies no joint limit or general graph classification. Independent review and priority are pending."
+}
