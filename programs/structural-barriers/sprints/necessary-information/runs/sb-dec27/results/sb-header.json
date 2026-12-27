@@ -1,0 +1,38 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-header",
+  "question": "Use --obligation cover. For $W(R,b,p)$ as defined by sb-triangular at f5eb9646ebb56e8d87825124c066cc4cdab93c94, take $p\\ge b\\sqrt R$ with unbounded finite alphabets, separate budgets $0,b$ and one exact decoder. Can the larger private budget buy a report of $O(b+b^2R/(p+b))$ bits, or is forwarding the leaf information costly even with an optimally redesigned code? Settle first the test $b=1$ and $p=\\lfloor R^{3/4}\\rfloor$ against the predicted $O(R^{1/4})$, retaining any general implication. A comparison in which the reader sees the supplier message free must be marked separately. Protect to 17:42 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "EQUIVALENCE",
+  "test": "Holding one leaf fixed makes the header invisible. Test one dictionary across different supplier cells against a global partition of questions by first incidence, and check if a child losing several original blocks still loses triangular length. For large supplier budgets test whether exact second labels eventually suffice uniformly without naming the whole supplier. Stop on conversion, separation, prior resolution or quantified obstruction.",
+  "verifies": null,
+  "summary": "With $b=1$ and $p=\\lfloor R^{3/4}\\rfloor$, a common decoder costs $O(R^{1/4}\\log R)$ bits, sharp if only one report bit can depend on the supplier.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-triangular",
+    "uses=sb-dec27/sb-weight",
+    "uses=sb-dec27/sb-array"
+  ],
+  "subjects": [
+    "communication-complexity",
+    "combinatorics"
+  ],
+  "significance": "Private and revealed first messages can differ by an unbounded factor after optimizing both maps. The one-label threshold is exactly $p=b(R-1)$. A sharper uniform binary bound would require many report positions to be allowed to change with the supplier.",
+  "prior": "Fabiański et al., STACS 2019 Section 2, give the complementary semi-ladder index. Alon et al., arXiv:2107.08444v2 Lemma 32, extract a coloring from disambiguation. Neither supplies this joint partition and common decoder bound. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-header/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-header/peeling.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-header/limits.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-header/endpoint.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-header/pairs.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-header/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-header/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-header/Peel.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-header/Endpoint.lean"
+  ],
+  "published": "2026-12-27T14:26:54Z",
+  "obligation": "cover",
+  "premises": "Finite unbounded alphabets, Boolean product promise, separate budgets $0,b$, triangular length at most $R$, exact deterministic supplier budget $p$ and one public decoder receiving only the report and question. A global list of removed question sets pays for an observer-only field before one final label.",
+  "gap": "At $b=1$ and $p=\\lfloor R^{3/4}\\rfloor$ the private worst cost lies between $\\Omega(R^{1/4})$ and $O(R^{1/4}\\log R)$. The logarithm is necessary with only one supplier-dependent report bit. Arbitrary codes can evade that format. The unrestricted scale $O(b+b^2R/(p+b))$ remains open."
+}
