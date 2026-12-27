@@ -1,0 +1,44 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-check-density",
+  "question": "Fix rational $0<\\mu<1/8$. For all sufficiently large $n$, let $N=2^n$, $B=N/2$, $F=0^B$, $S=\\lfloor N^\\mu\\rfloor$, $L=\\lceil\\log_2 S\\rceil$, $Z=SL$, $Q=2^{\\lfloor(\\log_2 Z)/2\\rfloor-8}$, $t=\\lfloor Q/\\sqrt n\\rfloor$, $H=Q\\lfloor Q/t\\rfloor$. A YES is any table in increasing binary address order computed with at most $S$ binary AND, binary OR and unary NOT gates, free inputs, fanout and output choice, either free or unit cost constants. Use $Q^2$ independent uniform bits $U_{x,y}$ indexed by pairs over the binary field of size $Q$ in a fixed polynomial basis. In the suffix of length $B$, use the low $\\log_2 Q$ address bits for $x$ and the remaining suffix address bits padded into blocks of $\\log_2 Q$ bits for the coefficients of a polynomial $p$ in a fixed order. The suffix $y$ has entry $U_{x,p(x)}$ there.\n\nConsider any fixed exact deterministic decider on all inputs with one initially blank two-way work tape, finite control and alphabet, a separate pausable forward input, permanent marker, one verdict, no length information, position signal, advice, feedback, reset or clock. A step reads the two letters, may write only at the scanned work site and moves each head by at most one. Drain early decisions without edits or work head motion. Count unit work moves, including during holds. Charge preparation through the advance off $F$, which defines the common cut before suffix inspection. Write $P^+,P^-$ for moves from there through first arrival at the endmarker on the two inputs, with later work counted separately through halt.\n\nDoes there exist one law per length, fixed before selecting an individual machine, retaining the stated seed law and assigning every seed a pair $Fy,Fz$ with genuine YES and NO labels respectively and Hamming distance at most $33Z$, with the following properties? For each fixed machine, outside original seed mass $2^{-\\Omega_\\mu(H)}$ each execution pays $\\Omega_{\\mathcal M,\\mu}(B\\sqrt S)$ moves from the common cut. On the same event for every fixed positive $A$ and sufficiently large $n$, if $P^+\\le AB$ then $P^-=P^+$ and at least $\\Omega_{\\mathcal M,A,\\mu}(B)$ common sites have identical symbols on the two runs at marker arrival different from the symbol at that site at the cut. On both executions each incident edge at each such site has $\\Omega_{\\mathcal M,A,\\mu}(H)$ crossings strictly after arrival, with matching local departure sequences witnessing the bound, including directions and states. Sites may depend on the machine and seed. No efficient sampler is required.",
+  "family": "CHECK",
+  "test": "Record prior exposure and an independent adverse test on the statement alone before disclosure. Assess precisely the stated law, resources, exceptional probability and quantifiers.",
+  "verifies": "tape2-motion-density",
+  "summary": "One law forces $\\Omega(B\\sqrt S)$ moves on each run. After a linear YES read, both runs pay $\\Omega(H)$ crossings per incident edge at $\\Omega(B)$ common changed sites.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=tape2-dec27/tape2-source-pairs"
+  ],
+  "subjects": [
+    "one-tape MCSP",
+    "crossing sequences"
+  ],
+  "significance": "The same changed cells carry disjoint charges on each actual decision beyond the read tradeoff in tape2-source-pairs. The power gain $\\mu/2$ tends to zero and falls short of the uniform premise discussed by Cheraghchi et al., STACS 2021, Theorem 1.",
+  "prior": "Thistlethwaite, simultaneous multi-window splicing product lemma, and Khanukov, adaptive splicing and counting without conditioning on the run, give related product and projection arguments. Neither comparison yielded a machine-independent pair law with common changed sites. Priority remains open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-density/review.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-density/Sites.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-density/stress.py"
+  ],
+  "published": "2026-12-27T19:01:18Z",
+  "obligation": "update",
+  "premises": "Fixed rational $0<\\mu<1/8$, the stipulated field marginal and exact full-domain deterministic one-work-tape deciders with pausable forward input. One pairing per length at distance at most $33Z$ covers each fixed machine eventually outside original seed mass $2^{-\\Omega_\\mu(H)}$. Count unit work moves after the common prefix. For each fixed $A>0$, $P^+\\le AB$ implies $P^-=P^+$, with changes measured at marker arrival relative to the cut and matched departures through the later crossing witnesses.",
+  "gap": "The density conclusion uses a linear read. Equal local histories through halt would fail under a final sweep with verdict-specific states. Lean checks the local implications given the retained subtrace and loss bounds. The deterministic replay, source and counting arguments are hand proofs. Only the two assigned statements at e9efbae are covered.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T18:35:26Z",
+      "test": "Try to evade density by using a sparse code on a long prewritten tape, moving every hot region to neighbors of unedited sites or scanning each edited cell heavily on one side only. Charge short one-sided boundaries and track whether the same hot sites survive a negative exchange and landings at the marker. Test the distinction between matching initial departure lists witnessing the price and matching histories all the way through halt. Check arbitrary caps and machine-dependent constants against a common law, exact read ties, original-seed exceptions without conditioning, and all factors of the square root and interval roundings. Try to lose entropy when the list grows or a suffix is folded.",
+      "exposure": "Reused CHECK session. I checked last-bit retention, simultaneous intervals, paired choices, joint motion, the common-list law, the read tradeoff, guarded prefixes and reader families. I know projection and clipped-crossing bounds, short records, exchanges and pitfalls with matched stops. I have read the earlier prefix density argument for repeated field chunks and seen program reports, titles and comparisons. No assignment-specific search or proof opening preceded this freeze."
+    },
+    "pin": {
+      "at": "2026-12-27T18:35:51Z",
+      "revision": "e9efbae3f45845c6f8d7b61633a777e0dafa87e2",
+      "files": {
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-density/density.md": "30067dea789d5fa2ddaf336e07f7863ad6ff28fbcb81621eadbbf526a9a76394"
+      }
+    }
+  }
+}
