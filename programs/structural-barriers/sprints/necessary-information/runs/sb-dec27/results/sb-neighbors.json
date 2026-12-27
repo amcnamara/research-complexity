@@ -1,0 +1,31 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-neighbors",
+  "question": "Use --obligation reuse. The all-pairs optimum in sb-reuse at 3c6677b0129c11e276b6dc2465962d993dc068f9 motivates a separate test of correlated demands. Fix $t=h=p$, $b=1$ and $h\\to\\infty$. Keep the exact deterministic full supplier domain $[h]^h$, arbitrary common binary table, one supplier partition before addresses and one observer report to a reader who knows the addresses and their supplier entries but not the cell. Both positions must be recoverable, selected after the report. Allow equal rows and both orientations of each edge of a public simple graph $G_h$ on the rows with uniformly bounded degree. Optimize the fixed maximum report length $Q(G_h)$ over all partitions and common decoders. Is $Q(G_h)=h/2+o(h)$ equivalent to being able to remove $o(h)$ edges so every remaining component has $o(h)$ vertices? Seek a quantitative obstruction or an explicit counterexample. If full equivalence resists, decide whether connected regular graphs of the same fixed degree can force a linear difference in optimal report lengths. This tests whether correlation geometry changes the leading marginal under arbitrary repartitioning. Compare the set-system entropy control in sb-reuse and graph decomposition results under the precise worst-case quantifiers. Protect to 16:04:00 UTC unless resolved earlier. Structural only, no cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Test repeated small groups, a connected chain of large sublinear groups and fixed-degree expanders. A sparse cut may still carry a worst-case request. Charge those requests and the common decoder explicitly. Stop on proof or counterexample to the proposed criterion, prior resolution, or a proved separation and a precise unresolved implication at review.",
+  "verifies": null,
+  "summary": "For bounded-degree row graphs, $Q=h/2+o(h)$ holds exactly when deleting $o(h)$ edges leaves only $o(h)$-vertex components.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-reuse"
+  ],
+  "subjects": [
+    "communication complexity",
+    "graph separators"
+  ],
+  "significance": "Testing one fixed partition on injections into each large subset forces balanced cuts. Sublinear treewidth characterizes a vanishing relative marginal on these bounded-degree sequences. Even connected cubic graphs can differ by a linear number of report bits.",
+  "prior": "Csaba v1 Definition 1 gives well-separability. Böttcher et al. v1 Theorem 4 bounds separators of every subgraph. Gildea and Štefankovič Lemma 4.3 supplies the cubic expander control. Harangi et al. v3 Theorem 2.15 uses a fixed set system with exceptional words. The optimized exact report characterization has open priority.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-neighbors/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-neighbors/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-neighbors/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-neighbors/Loss.lean"
+  ],
+  "published": "2026-12-27T12:16:58Z",
+  "obligation": "reuse",
+  "premises": "Full supplier domain $[h]^h$, $t=p=h$, $b=1$, arbitrary common binary table. One exact deterministic supplier message before the addresses, then one fixed maximum report. The reader knows both addresses and indices and selects a position after the report. Equal rows and both orientations of every edge of a public graph with uniformly bounded degree are legal. Public codes and local work are free.",
+  "gap": "The theorem uses bounded degree to charge the cut by row deficits. No conclusion for early index disclosure or general changes of order. Lean checks the log perturbation, summation and cut selection given their inputs. The matching estimate, protocol and recursion await independent review."
+}
