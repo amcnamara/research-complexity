@@ -1,0 +1,32 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-syntax-rate",
+  "question": "Your return separates the unit coefficient plus a bounded allowance from any fixed larger rational coefficient using different machines. Decide the remaining fixed-machine issue. For the same deterministic two-head model let $G_A(\\ell)$ be the maximum distance on any word of length $\\ell$ through all configurations including rejections and halts. Can a single $A$ have unbounded distance with $\\limsup_{\\ell\\to\\infty}G_A(\\ell)/\\log_2(\\ell+2)\\le1$, or must every unbounded $A$ exceed coefficient one by a fixed positive amount infinitely often? Prove one alternative or isolate the first failed uniformity step. Keep the separate review of your prior bound independent. No implication for polynomial-time bounded inspection from a global result alone. Structural only, no cryptanalysis or solver development. Protect through 11:03 UTC unless resolved or blocked.",
+  "family": "SYNTAX",
+  "test": "Distinguish a fixed finite control from a sequence of larger alphabets or block sizes. Include truncated histories at all moments of growth.",
+  "verifies": null,
+  "summary": "Every fixed one-way binary two-head DFA with unbounded all-input distance has $G_A(\\ell)\\ge (1+\\epsilon_A)\\log_2(\\ell+2)$ for some $\\epsilon_A\\gt 0$ and all sufficiently large $\\ell$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-syntax"
+  ],
+  "subjects": [
+    "two-head automata"
+  ],
+  "significance": "This strengthens the earlier polynomial saving in first-visit length to an exponential saving for each fixed control. Together with the separate delayed-row examples, coefficient one would be an unattained infimum for unbounded machines.",
+  "prior": "Ibarra and Tran, section 7.1, Theorems 14 and 16, treat constant synchronization. Steinberg, Proposition 3.11, supplies the classical minimum-image permutation mechanism. Merlet, Theorem 2.3, assumes memory loss. Priority for the rate and graph bounds remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-rate/rate.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-rate/weights.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-rate/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-rate/Splice.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-rate/Rows.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-rate/checks.py"
+  ],
+  "published": "2026-12-27T07:48:13Z",
+  "obligation": "syntax",
+  "premises": "Each head starts at the left marker of the same binary tape. Simultaneous moves are stay or advance one with no position test. Count every configuration through rejection, halt and marker arrival. For every large $d$ one bit prefix reaches gap at least $d$ in length at most $2^{(1-1/(8k))d}$ for a fixed $k$ depending on the control. A repeat with a stationary trailer and leader progress gives a linear witness directly.",
+  "gap": "Independent review remains due, especially for fixed-endpoint weight fluctuations and the two suffix replacements. Lean covers normalized replay, the shortcut, and row transport under explicit hypotheses. The counting and machine translation are on paper. Per-word eligibility can fail under replacement, so no polynomial-time bounded inspection conclusion follows."
+}
