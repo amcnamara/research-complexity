@@ -1,0 +1,42 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-symmetry-cycle",
+  "question": "Under symmetry, combine the matching and unoriented results at 911a1e1ff0c9640f8239acb429b5418b8a3f4843 and 1c6bdc8ce3f6e7885cf339db27b5120d11b6f641 while removing endpoints. Use equality, one arbitrary graph $E$ and one genuine undirected cycle $S$ through the whole carrier, size at least three. Require a single ordinary three-variable first-order sentence per fixed blank nondeterministic machine, false unless $E$ is a simple undirected perfect matching. Are sizes with disagreement on the very same matching precisely a strictly increasing polynomial unary image of the accepting times? No labels, direction, order, distinguished points or counting. Account for the rotations and reflections, and separate at-most-size inspection from exact sizes. If full cyclic symmetry blocks the transfer, isolate the failed premise and test the endpoint version with undirected path adjacency alone. Structural only, no cryptanalysis or solver development. Protect through 12:54 UTC unless resolved or decisively blocked.",
+  "family": "SYMMETRY",
+  "test": "Test whether an unanchored seam or extra circular fragment can leave local constraints true without a unique valid global reading. Compare neutral traversal changes with an exchange that changes truth.",
+  "verifies": null,
+  "summary": "Three variables and one undirected cycle suffice for disagreement on the same perfect matching at precisely $2K_M(t+1)(t+2)$ vertices for accepting times $t$. Every nonmatching is rejected.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-synth-matching",
+    "uses=logic-dec27/logic-symmetry-unoriented",
+    "uses=logic-dec27/logic-synth-text",
+    "uses=logic-dec27/logic-check-heads",
+    "uses=logic-dec27/logic-symmetry-fo",
+    "uses=logic-dec27/logic-symmetry-next"
+  ],
+  "subjects": [
+    "successor-invariance",
+    "finite-model-theory",
+    "descriptive-complexity"
+  ],
+  "significance": "A matching and an undirected spanning cycle retain the full inclusive inspection question. Exact inspection has the separate criterion $\\mathrm E=\\mathrm{NE}$. Two names give global decidability.",
+  "prior": "The directed matching code and the two-path orientation proof are local predecessors. Bojańczyk et al. Proposition 28 uses labelled paired data. Grange Lemma 2.7 allows choosing a cut for queries already invariant. Neither supplies the undirected cycle, matching support and exact clock together. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-cycle/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-cycle/circle.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-cycle/inspection.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-cycle/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-cycle/cycle.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-cycle/check_cycle.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-cycle/check_events.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-cycle/Cut.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-cycle/Marker.lean"
+  ],
+  "published": "2026-12-27T09:20:46Z",
+  "obligation": "symmetry",
+  "premises": "One fixed three-variable sentence per blank machine. The arbitrary graph $E$ is shared by both evaluations. Each $S$ is an undirected cycle spanning all vertices, of size at least three. A unique cut is defined from $E,S$. For $q$ annotated events take $K_M=2r+4$ with the least $r\\ge2$ satisfying $r!-(r-1)!\\ge q$. Inclusive and exact bounds are unary. Running time may depend polynomially on the bound separately for each fixed sentence.",
+  "gap": "Independent review is due for the marker test, unique cut, orbit count and the earlier timed scan. A cover by disconnected cycles can pass the guard. The general machine-to-automaton construction is a hand proof. The inspector existence questions remain open."
+}
