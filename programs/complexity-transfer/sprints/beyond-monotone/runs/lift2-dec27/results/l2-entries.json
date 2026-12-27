@@ -1,0 +1,40 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-entries",
+  "question": "Reuse. Take the closed two-address promise on simple four-regular expanders with one charged vertex, $P=16v$. For a fixed correct physical one-NOT separator let $W$ consist of the legal pairs forced to the NOT under all valid gate traversals. For each $t\\ge1$ let $R_t$ be the smallest binary rectangle DAG with at most $t$ entry rectangles whose union covers $W$. Require one fixed valid forward coordinate per sink, count all physical vertices once, and allow arbitrary overlapping entries, reuse and re-covering of forced pairs without respecting parent labels. Does there exist an explicit family and growing $t$ with polynomial $R_t$ and superpolynomial $R_{t-1}$ or $R_{\\lfloor t/2\\rfloor}$? If not, prove a compression or a quantitative obstruction. Price the original circuit separately. This is local repair, distinct from GLOBAL on arbitrary redesign. Structural only. Protect to 19:48 UTC or decisive resolution.",
+  "family": "REVERSE",
+  "test": "Test first whether three cheap entries can be compressed to two by reassigning individual forced pairs, including splitting each parent rectangle and sharing every descendant. Compare ba3ae8597. A pigeonhole argument on parent labels alone does not bound re-coverings. Seek an unavoidable hard cross product or a merger criterion for legal pairs.",
+  "verifies": null,
+  "summary": "On explicit closed four-regular instances, forced repairs at one NOT cost $R_t=t$ and $R_{t-1}\\ge 2^t$ for growing $t$, even with arbitrary re-covering.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-reverse",
+    "uses=lift-dec27/lift-width",
+    "uses=lift-dec27/lift-regular",
+    "uses=lift-dec27/lift-check-product"
+  ],
+  "subjects": [
+    "rectangle DAGs",
+    "shared negation",
+    "entry count"
+  ],
+  "significance": "Even freely splitting every forced group among entries and sharing all descendants leaves a superpolynomial cost when the number of entries drops by one.",
+  "prior": "Extends the two-parent result of l2-reverse. Uses lift-width and the cubic router of lift-regular, with de Rezende and Vinyals CCC 2025 Theorem 11 for the main bound. Compare the classical fooling-set argument of Kushilevitz and Nisan Lemma 1.20. The joint routing and tree guard are deductions here. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-entries/family.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-entries/Price.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-entries/family.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-entries/circuit.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-entries/Guard.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-entries/circuit.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-entries/dispatch.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-entries/Dispatch.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-entries/dispatch.py"
+  ],
+  "published": "2026-12-27T16:09:13Z",
+  "obligation": "reuse",
+  "premises": "Closed two-address vertex ports on explicit simple four-regular expanders with one charge and $P=16v$. One fixed shared NOT. Cover all forced pairs by arbitrary entries with shared binary descendants and fixed forward sinks. Count every vertex once. Published spectrum and CCC 2025 lifting give $t=\\Theta(v^{1/4}/(\\log v)^{3/2})$. A separate fixed-range preprint premise gives $t=\\Theta(v)$. The circuit pays for a full increasing separator plus at most $32v+25t-35$ gates.",
+  "gap": "This prices local repair. A pre-existing increasing separator can be reused and the individual use sites can substitute inputs directly. It remains open here whether a minimum-size circuit under the one-NOT budget admits the same jump. Lean checks selected lemmas. Independent review remains open."
+}
