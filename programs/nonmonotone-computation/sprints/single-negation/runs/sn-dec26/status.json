@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T02:13:46Z",
   "review": "2026-12-27T04:13:46Z",
   "status": "accepting",
-  "as_of": "2026-12-27T00:16:23Z",
-  "catalog_revision": 39,
+  "as_of": "2026-12-27T00:17:24Z",
+  "catalog_revision": 40,
   "tickets": [
     {
       "id": "sn-pairs",
@@ -404,9 +404,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-26T23:36:38Z",
-      "expires_at": "2026-12-27T01:15:25Z",
+      "expires_at": "2026-12-27T01:17:24Z",
       "description": "Can every increasing one-NOT output be represented by one total increasing majority-guard circuit after a positive encoding that retains the raw inputs?",
-      "checkpoint_at": "2026-12-27T00:15:25Z"
+      "checkpoint_at": "2026-12-27T00:17:24Z"
     },
     {
       "id": "sn-bank-errors",
@@ -483,6 +483,18 @@
       "expires_at": "2026-12-27T01:13:56Z",
       "description": "Do published bounds on intersecting short proofs give a polynomial total majority extension when the unused label budget grows?",
       "checkpoint_at": "2026-12-27T00:13:56Z"
+    },
+    {
+      "id": "sn-common-box",
+      "question": "For a nonconstant total increasing bit $h$ on $m$ raw inputs let $M=S_0(h),s=S_1(h)$ at exact nonuniform binary AND and OR cost with each NOT paid once and free constants, inputs, depth, wires and fan-out. Take $1\\le t\\le m$ prescribed lists of positive tests with nonnegative weights. On minimal winners $y$ and maximal losers $z$ each list $i$ satisfies $g_i=\\sum_j w_{ij}(P_{ij}(y)-P_{ij}(z))\\ge1$ everywhere. Write $T_i=\\sum_j w_{ij}(s+1+S_0(P_{ij}))$ and $B_i=\\sum_j w_{ij}(1-P_{ij}(y))P_{ij}(z)$. For $b\\ge1$ let $R$ be the largest minimum positive separator size of any product of winners and losers on which every $B_i>b g_i$ throughout, zero for no product. Does $M\\le\\mathrm{poly}(m)((1+b)\\sum_i T_i+R)$ hold with a fixed polynomial?",
+      "family": "RANDOM",
+      "test": "Saving. Replace the iterated cost in sn-reverse-box (15) at 7c6110c78ed9f30bf3b3d58cc8c5a6253526890b by polynomial loss. Try a simultaneous decoder or an obstruction to all choices of decoder. A sum of test lists may hide a small reverse ratio in one list. Test this control and separate promised products from a full-cube counterexample. No adaptive choice of lists. Keep one exact output and charge shared gates once. Bounded structural probe through decisive handback or cutoff. No cryptanalysis or solver development.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can one product of extremal inputs witness large reverse weight simultaneously for a growing list of positive test families?"
     }
   ]
 }
