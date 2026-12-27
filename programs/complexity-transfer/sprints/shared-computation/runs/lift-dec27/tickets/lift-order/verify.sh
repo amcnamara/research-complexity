@@ -19,6 +19,8 @@ for dep in Columns Rows; do
 done
 "$compiler" -j 2 --trust=0 -DwarningAsError=true --root="$src" -o "$work/Cap.olean" "$src/Cap.lean"
 "$compiler" -j 2 --trust=0 -DwarningAsError=true --root="$src" "$src/Chains.lean"
+"$compiler" -j 2 --trust=0 -DwarningAsError=true --root="$src" "$src/Rates.lean"
 cd "$root"
 python3 -B "$src/controls.py"
+python3 -B "$src/moments.py"
 node graph/github_math.cjs "$src"/*.md
