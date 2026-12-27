@@ -1,0 +1,35 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-inverse-batches",
+  "question": "Use --obligation reuse. In the model of sb-vanishing-loss at 1621c53f7d03e3d46887b0ad239e16658a7fff07 drop the exact pair-cost hypothesis. Keep $h$ distinct regular batches of size $D\\to\\infty$ on $h$ rows, no repeated pair, plus singletons, $h$ private bits before the demand, free maps, fixed report length including control, arbitrary words and tables fixed before independent public coins. Suppose a report of $(2^{-3/2}+o(1))h$ bits suffices at joint success $2/3$ for some $b=o(D)$ wrong rows per batch or none on a singleton. Must there be a distribution on partitions of all rows into blocks of size $o(h)$ on every draw with $\\max_S\\mathbb E[D-\\max_C |S\\cap C|]=o(D)$ over batches $S$ and blocks $C$? You may allow a fixed $o(h)$ exceptional set of rows counted as automatically captured. Prove necessity with that exception or refute it even with that exception. This tests when the sufficient partition principle actually characterizes optimal communication. Protect to 20:56 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Compare a small union of components with a regular incidence expander. Test whether rare batches defeat a uniform inference from the entropy average. If the full question resists, decide whether deleting $o(hD)$ incidences must suffice to leave $o(h)$-size components, or show strict rate loss for a fixed spectral gap. Compare Madiman and Tetali v2 Proposition I on subset entropy and Romero, Wrochna and Živný v4 Lemma 4.3 on thin distributions. Neither alone implies structural stability. Use project math conventions.",
+  "verifies": null,
+  "summary": "For growing regular batches, rate $2^{-3/2}$ at joint success $2/3$ with some $b=o(D)$ is equivalent to small random blocks capturing each batch up to $o(D)$ expected misses with a fixed $o(h)$ exceptional set.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-vanishing-loss",
+    "extends=sb-dec27/sb-neighbors",
+    "uses=sb-dec27/sb-partitions"
+  ],
+  "subjects": [
+    "communication complexity",
+    "graph partitions"
+  ],
+  "significance": "Characterizes optimal reuse without a pair-cost assumption. A fixed singular value gap forces a strict rate loss. Changing one incidence per row can prevent optimality even though a vanishing incidence deletion leaves small components.",
+  "prior": "Extends the common-report test of sb-vanishing-loss with sparse tests and injection counts. Madiman and Tetali v2 Proposition I bounds aggregate entropy. Romero, Wrochna and Živný v4 Lemma 4.3 converts weighted tests to thin distributions. Neither supplies the required uniform tests from a protocol. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-inverse-batches/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-inverse-batches/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-inverse-batches/controls.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-inverse-batches/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-inverse-batches/InverseBatches.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-inverse-batches/replay.sh"
+  ],
+  "published": "2026-12-27T17:20:14Z",
+  "obligation": "reuse",
+  "premises": "On $h$ rows use $h$ batches of size and row degree $D\\to\\infty$ plus all singletons. Pay $h$ private bits on arbitrary words before demand. The observer knows the message, batch and binary table. The reader knows the batch, addressed entries and fixed report including control. Free redesign, maps and independent public coins. Require joint success $2/3$ per fixed input for some $b=o(D)$ wrong rows or none on a singleton. The same law on partitions must work for all batches with a uniform block cap $o(h)$ on every draw.",
+  "gap": "One fixed $o(h)$ set counted as captured is necessary in general. The characterization is for a choice of vanishing loss. It leaves open the rate above $2^{-3/2}$ when capture fails and the least sufficient loss where it holds. Partial Lean coverage and no independent review."
+}
