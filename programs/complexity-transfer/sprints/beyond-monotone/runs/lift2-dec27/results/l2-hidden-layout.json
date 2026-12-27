@@ -1,0 +1,47 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-hidden-layout",
+  "question": "Revised REVERSE, finish with explicit --obligation reuse. Fix the graph, singleton charge, flag tree, critical packing partition $\\Pi$, source and decoder of the sharp packed comparison in l2-remote at ded5c640b9b81e1f0e050a75ca735938c3a088cb. On the negative side take the union of all translates of $Z_\\Pi$ obtained by simultaneously swapping the two address labels at both endpoints of any subset of the host edges. No translation is supplied to the circuit. Keep all full-closure positives, zero error, arbitrary other outputs. Does the sharp $\\log_2 P-\\log_2\\log_2 P+O(1)$ NOT count at literal size $P^8$ survive for this union at every large order? Compare one optimized joint implementation and all costs of recovering the missing information. Try first the translates on the transmitting tree alone, then all edges. Where possible enlarge the union or prove a stronger price on it. State the first unsupported transfer to the full closures, keeping all three checked inputs. Use $P=16v$, binary AND/OR and unary NOT including input complements and shared producers each counted once, arbitrary rewiring and free depth, wires, constants and fan-out. Structural only. Protected through 20:40 UTC or decisive handback.",
+  "family": "REVERSE",
+  "test": "For one fixed packed part test whether a monotone computation can handle every permitted transmission of either bit without choosing a translation. Include all vertices in the cost and combine parts on the same circuit.",
+  "verifies": null,
+  "summary": "Under the three reviewed premises, all edge swaps preserve $K_8=\\log_2 P-\\log_2\\log_2 P+O(1)$ on the packed test. Even one hidden tree flip costs $\\Theta(P)$ additional gates.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-remote",
+    "uses=lift2-dec27/l2-joint-cost",
+    "uses=lift2-dec27/l2-check-uniform",
+    "uses=lift2-dec27/l2-uniform-host",
+    "uses=lift2-dec27/l2-escape"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "negation complexity",
+    "shared computation"
+  ],
+  "significance": "For all large orders the least joint rank count at $P^8$ remains $\\Theta(P/\\log_2 P)$. At each NOT budget or joint rank budget, even one shared bit choosing the original or the opposite labeling costs $\\Theta(P)$ extra gates over the fixed-label optimum. The same sharp cap also covers unknown trees, unknown small expanding regions and trees of regions with small interfaces.",
+  "prior": "The predecessor prices fixed labels. Mackworth, Freuder and Bessiere et al. give support propagation precedents. Kardeş supplies the clipped windows used by the earlier joint cost argument. Here an equivariant route handles every swap, and counting lost gates under one restriction separates the optimized sizes. Valiant and Vazirani use global isolation constraints while the list lower here imposes local factorization. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-hidden-layout/checks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-hidden-layout/tree.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-hidden-layout/price.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-hidden-layout/affine.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-hidden-layout/nets.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-hidden-layout/messages.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-hidden-layout/masks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-hidden-layout/limit.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-hidden-layout/filters.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-hidden-layout/Tree.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-hidden-layout/Messages.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-hidden-layout/orbit.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-hidden-layout/regions.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-hidden-layout/geometry.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-hidden-layout/isolate.py"
+  ],
+  "published": "2026-12-27T19:16:05Z",
+  "obligation": "reuse",
+  "premises": "Fix the original labelled four-regular host, singleton charge, source, transmitting tree, decoder and critical partition at ded5c640b9b81e1f0e050a75ca735938c3a088cb with $P=16v$. All upward positives against the union of translated $Z_\\Pi$, first on tree edges and then all edges. Swaps act at both endpoints. No translation or certificate is input. Zero error and free off-promise answers. Optimize all binary AND and OR, unary NOT including input inversions and every shared producer, paying once per physical gate. All nested cuts and on-rank decisions use one optimized monotone DAG. The cap lower uses simultaneous induced packing, the fixed Index lifting to rational polynomial calculus and the connected odd Tseitin degree theorem as in l2-check-uniform.",
+  "gap": "The upper need not reject the full downward closure. Even exponentially many fixed crossing patterns and the specified region and uniqueness tests miss negatives whose every witness spans the host. A different linear-size circuit using one NOT handles the examples. No unrestricted lower follows from their pattern count. The lower carries to the full promise at the same exponent. The growing saving there remains open. Hand proofs with finite checks and selected Lean lemmas, pending independent review."
+}
