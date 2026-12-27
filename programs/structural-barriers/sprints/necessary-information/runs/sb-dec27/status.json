@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T21:35:51Z",
   "review": "2026-12-27T23:35:51Z",
   "status": "accepting",
-  "as_of": "2026-12-27T14:37:57Z",
-  "catalog_revision": 57,
+  "as_of": "2026-12-27T14:39:32Z",
+  "catalog_revision": 59,
   "tickets": [
     {
       "id": "sb-chain",
@@ -606,8 +606,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T14:01:26Z",
       "expires_at": null,
-      "description": "Can a growing but sublogarithmic number of preliminary noisy reads per pair reduce the leading read cost below $46/27$ under a single report cap?",
-      "checkpoint_at": "2026-12-27T14:37:10Z"
+      "description": "Can a growing but sublogarithmic number of preliminary noisy reads per pair reduce the leading read cost below $46/27$ under a single report cap?"
     },
     {
       "id": "sb-random-width",
@@ -666,9 +665,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T14:27:28Z",
-      "expires_at": "2026-12-27T15:35:57Z",
+      "expires_at": "2026-12-27T15:38:41Z",
       "description": "Can regular batches with each pair of rows co-occurring at most once force $h-o(h)$ report bits while the pairs need $h/2+o(h)$?",
-      "checkpoint_at": "2026-12-27T14:35:57Z"
+      "checkpoint_at": "2026-12-27T14:38:41Z"
     },
     {
       "id": "sb-constant",
@@ -702,11 +701,38 @@
       "family": "CHECK",
       "test": "Disclose prior exposure and freeze your own adverse test before receiving the source revision. Review the statement as written. Protect to 18:37 UTC or resolution. Use project math conventions. Structural only. No cryptanalysis or solver development.",
       "verifies": "sb-sublinear",
-      "state": "open",
-      "epoch": 0,
-      "claimed_at": null,
-      "expires_at": null,
-      "description": "What are the separate and sequential communication costs of the gated table task with a fixed number of columns?"
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T14:39:15Z",
+      "expires_at": "2026-12-27T15:39:30Z",
+      "description": "What are the separate and sequential communication costs of the gated table task with a fixed number of columns?",
+      "checkpoint_at": "2026-12-27T14:39:30Z"
+    },
+    {
+      "id": "sb-reread",
+      "question": "Use --obligation redesign. Take the full input of sb-random-width at 2c3f0fc7d6bd03983a743dbe6257d005a9b5ea38, arbitrary $n$-bit addresses $x,i$ and $2^n$ arbitrary table bits. For $n\\ge 2$ every path uses each table wire exactly once and exactly $n^2$ address reads, with repetitions allowed and both addresses read in full at least once. One individual wire per layer. No jumps. All control charged in maximum layer width across seeds, layer and description free, public coins after the fixed input. Compute $[x=i]V_i$ with success at least $2/3$ per input. Is the optimum $\\Theta(n/\\log_2 n)$ or do arbitrary programs still need asymptotically more width? Give exact deterministic bounds where possible. Protect to 18:38 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+      "family": "REDESIGN",
+      "test": "Test grouping the address into larger digits. Repeated binary comparisons can test a proposed digit without storing its value, but time used on prior skips shifts the layer at the next level. Account for all padding on every path. For a converse, a path assembled from repeated reads in a pruned graph need not have consistent answers. Check reachability and depth before using the binomial test count. Stop at a sharp bound, a quantified barrier or prior resolution. Use project math conventions.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T14:38:46Z",
+      "expires_at": "2026-12-27T15:38:57Z",
+      "description": "Can $n^2$ address reads reduce adaptive width for $[x=i]V_i$ to order $n/\\log n$ with one full table scan?",
+      "checkpoint_at": "2026-12-27T14:38:57Z"
+    },
+    {
+      "id": "sb-zero-runs",
+      "question": "Use --obligation barrier. Keep the exact signed decision, $m=2^a$, $w/a\\to\\infty$, $w\\le a^2$, $k=\\lfloor3a/4\\rfloor$, full observation profile and arbitrary layouts in sb-live-copy at 371839b4e7835ecc85c5ae3eebe6d137b396c701. On the unchanged branch, can long stretches of known zeros be handled as groups so that any source of worst-case movement $O(m)$ yields a target of cost $O(m)$ under one fixed control, free common preparation, one local work head and a pausable input? Keep exact rejection on errors and wrong lengths with movement through halt. The new implementation may relocate the emulation and need not return to each original request position. If unresolved, find a sufficient condition strictly enlarging the two transfer cases, or obstruct this grouped use even without per-position return. Protect to 18:39 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+      "family": "BARRIERS",
+      "test": "Take the quadratic example as a control. Compare a zero run specified by endpoints with an individual insertion stream. Charge how knowledge of the endpoints arrives, preserving the source work contents, timing of live hits and checks of duplicated selectors. Check if source motion within the gap can carry its own position data, and allow replacement of the narrow countdown. No free clock, jump or extra head. Distinguish an obstruction to a particular conversion from an optimum. Use project math conventions.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T14:39:12Z",
+      "expires_at": "2026-12-27T15:39:20Z",
+      "description": "Can grouping forced zeros preserve linear one-head movement when individual insertion decisions are expensive?",
+      "checkpoint_at": "2026-12-27T14:39:20Z"
     }
   ]
 }
