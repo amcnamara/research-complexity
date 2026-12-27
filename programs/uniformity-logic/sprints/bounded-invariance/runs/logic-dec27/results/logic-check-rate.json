@@ -1,0 +1,50 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-rate",
+  "question": "Review this statement. A fixed deterministic finite automaton $A$ has two named heads on one immutable binary word of length $m$. Both start at the left marker at position zero. Each instruction reads their two current symbols and simultaneously keeps each head in place or advances it one step right, clipped at the right marker at $m+1$. No position or coincidence tests or additional storage. A terminal state halts and repeated configurations reject. Let $G_A(m)$ be the maximum absolute difference of positions over all words of length $m$ and all configurations, including both markers, rejection and halting. If $G_A$ is unbounded, there exist $\\epsilon_A>0$ and $m_A$ such that $G_A(m)\\ge (1+\\epsilon_A)\\log_2(m+2)$ for every $m\\ge m_A$. Neither parameter is required to be computable. Review only this assertion. Structural only, no cryptanalysis or solver development. Protect through 13:18 UTC unless resolved or decisively blocked.",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze a self-chosen adverse test before receiving sources.",
+  "verifies": "logic-syntax-rate",
+  "summary": "For each fixed binary one-way two-head DFA with unbounded maximum gap, $G_A(m)\\ge (1+\\epsilon_A)\\log_2(m+2)$ for some $\\epsilon_A\\gt0$ and every sufficiently large $m$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "two-head automata",
+    "synchronization"
+  ],
+  "significance": "An exponential saving in the length needed to reach each large gap yields a strict factor above the binary logarithm at all large lengths, even allowing a different witnessing word at each length.",
+  "prior": "Ibarra and Tran, Section 7.1, Theorems 14 and 16 address constant synchronization. Steinberg, Proposition 3.11(1) supplies the minimum-image precedent. Compare O'Donnell, Proposition 2.31 and Theorem 2.33 on monotone influence. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-rate/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-rate/endpoints.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-rate/Cube.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-rate/Savings.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-rate/checks.py"
+  ],
+  "published": "2026-12-27T09:37:22Z",
+  "obligation": "syntax",
+  "premises": "Both heads read the same immutable binary tape from the left marker, with simultaneous stays or unit right moves clipped at the right marker and no position or coincidence test. The maximum uses all words of length $m$ through all configurations including rejection, markers and halt. For each fixed unbounded control there is a constant $0\\lt\\beta_A\\lt1$ such that for every sufficiently large $d$ some bit prefix of length at most $2^{\\beta_A d}$ forces a gap of at least $d$ on every extension.",
+  "gap": "The suffix changes need unrestricted words and can destroy eligibility. No verdict on uniform or computable margins, restricted input families, or bounded inspection. Lean verifies two finite counting steps. The machine translation, graph hypotheses, replay with the reduced record and asymptotic transfer are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T09:17:57Z",
+      "test": "Try to violate the strict coefficient with a nearly full binary counter or a de Bruijn traversal at lag k, avoiding fixed delimiter overhead. Test whether the shortest prefix attaining a new lag can use 2^(k-o(k)) distinct pending strings without admitting a shortcut on some other word. A counting bound with only constant or polynomial savings would not give a fixed multiplicative gap. Independently check shortening and extension at each marker, switches of the leading head, simultaneous moves, stationary loops, and runs attaining the record only on rejection or halting. Look for sparse lengths defeating the eventual all-length quantifier.",
+      "exposure": "Earlier this session I checked the flagged path, square-root, gap, power, squared-logarithmic and logarithmic two-head claims and the three-name successor construction. In particular I previously reviewed an all-word quantitative gap bound, its unit-coefficient consequence and a promise algorithm. I know the lag-buffer argument and the issues of fresh input, markers and fixed description constants. I do not recall reviewing this exact strict multiplicative improvement. Prior exposure to closely related work is substantial."
+    },
+    "pin": {
+      "at": "2026-12-27T09:18:28Z",
+      "revision": "8f535e4d3397f6ec701279cae9ed2f7435829d51",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-rate/Rows.lean": "3a749a35c4097fdb1fb6d52c38f37906ee5f1af1b3eafe880f0726bbe400963c",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-rate/Splice.lean": "5a562a38e4f4a0e0c4eba8baaf843735e8419c2584104b9b7811442f619ecf9e",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-rate/checks.py": "a56ef3f3841e853927cf857cf1ad884e846eedef5542c65c7174b5642111efc6",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-rate/evidence.md": "47ca79fde627024fc7455315955f886723eb32f6c47d4cd7e6339ed68ed3955f",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-rate/rate.md": "e21f8e75aae22a7bf3db3be06b82d5a150bca8f0b6ac674d0984ef4921c44c6f",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-rate/weights.md": "9d67af3262a277c9ff31a7205ab4c89ca2a3fc42b020ed589caa4e1548a6d9e0",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-syntax-rate.json": "ff044ad9290fd0b20a8d8f0c8a789d865f300d9f2d86178cdadf0eb29c24c7f1"
+      }
+    }
+  }
+}
