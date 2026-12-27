@@ -1,0 +1,32 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-sparse-batches",
+  "question": "Use --obligation reuse. Keep the exact deterministic batch model and all singletons of sb-cap at 2cf8e7afed11907534737dc813e78786ed2c3e37. For every integer $s(h)\\to\\infty$ on all large $h$, allow at most $h$ nonsingleton batches, each of size at most $s(h)$, with each row in at most $s(h)$ such batches. Can the optimal report still cost $h-o(h)$ while the co-occurring pairs and singletons cost $h/2+o(h)$? Keep $h$ private supplier bits before demand, a common table, post-report choice, free public code and independent optimization. Protect to 18:10 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Try $h$ independent samples of a random ball and random representatives using a smaller growing cap. For every positive-density set of rows seek vanishing miss probability uniform in the set, then uniform control over all supports despite adversarial supplier maps. Test whether deleting rows with excessive incidence and keeping all singletons preserves the argument. Stop on proof, prior resolution or a quantified obstruction.",
+  "verifies": null,
+  "summary": "For any $s(h)\\to\\infty$, all singletons and at most $h$ other requests of size and row incidence at most $s(h)$ can cost $h-o(h)$ bits for batches and $h/2+o(h)$ for pairs with singletons.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-cap"
+  ],
+  "subjects": [
+    "communication complexity",
+    "set systems",
+    "concentration of measure"
+  ],
+  "significance": "Pair costs can miss the maximal asymptotic report gap even with only linearly many requests and arbitrarily slow growth in both size and incidence. The full private message is charged on all rows, including those removed from the sampled slots.",
+  "prior": "Axenovich, Sereni, Snyder and Weber, revised Theorem 1.2, supply sparse balanced bipartite graphs with small bi-holes. This implies high batch cost by the permutation count but gives no cheap pair code. The size-only cube of sb-cap permits every representative choice. Here one sample of $h$ slots retains the pair code while trimming heavy rows uniformly over all possible supports.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sparse-batches/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sparse-batches/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sparse-batches/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-sparse-batches/Sparse.lean"
+  ],
+  "published": "2026-12-27T14:25:26Z",
+  "obligation": "reuse",
+  "premises": "Every integer $s(h)\\to\\infty$, all sufficiently large $h$, every singleton, at most $h$ nonsingletons of size and row incidence at most $s(h)$. The supplier privately encodes any $x\\in[h]^h$ in $h$ bits before demand. The observer sees the message, demand and common binary table. The reader knows the requested entries and chooses any requested row after one report. Exact deterministic fixed lengths, free public maps, one decoder per independently optimized family. A single trimmed sample must work for every supplier.",
+  "gap": "The result is existential. The sampling proof allows repeated slots before deduplication and unequal degrees, including zero. Lean verifies the simultaneous bound and repair given the one-request miss law, support count and per-slot inequality. The cube law, protocol reductions, common pair decoder and limits are hand proofs. Independent review and priority remain open."
+}
