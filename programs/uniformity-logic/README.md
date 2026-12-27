@@ -4,6 +4,10 @@ Can the cost of using one checker for every program expose an obstruction that d
 
 [Evidence](STATE.md) · [Strategy](STRATEGY.md) · [Frontier](FRONTIER.md) · [Proof register](OBLIGATIONS.md) · [Literature](LITERATURE.md) · [Program map](../README.md)
 
+## Follow-up on E versus NE
+
+[Can one graph size distinguish E from NE?](sprints/exact-balance/SPRINT.md) proposes a separate 12-hour window with ten researchers. The first independent review concerns one fixed complete sentence. The main objective is to decide existence at a prescribed size without reconstructing a witness. [Literature](sprints/exact-balance/LITERATURE.md) · [Search record](sprints/exact-balance/SEARCH.md) · [Tests](sprints/exact-balance/CONTROL.md)
+
 ## Opening sprint
 
 [How hard is it to certify independence from the input order?](sprints/bounded-invariance/SPRINT.md)
