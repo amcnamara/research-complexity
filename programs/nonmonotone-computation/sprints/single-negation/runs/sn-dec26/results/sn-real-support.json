@@ -1,0 +1,39 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-real-support",
+  "question": "Use the model of sn-counted-inputs at b94c8dde58a4333e0ce430f9dbae0533cf80c0b6. For all sufficiently long $N$ and all increasing full-cube $f=H(x,\\neg G(x))$ with positive $H,G$ of joint binary size $B$, suppose one law on positive replacement vectors independent of input and pair achieves success strictly above $b_N$ at each pivot for each raw pair. Both support size and maximum joint binary size are bounded by a fixed polynomial in $N+B+1$. Allow arbitrary real probabilities and no quantitative margin. Is this universally equivalent to exact polynomial elimination of the single NOT with arbitrary redesign?",
+  "family": "ELIMINATION",
+  "test": "Reuse. Separate support size from common denominator. Supervisor suggestion to test after (8)–(10): in each block sample polynomially many projections per pair. At a fixed seed word try to exclude marks of probability at most $\\tau$ simultaneously over the support by taking $\\ell$ large enough, keeping slack in the charge for the other marks by concentration. Aim at an exact empirical ceiling $b_N$ on the sum of both coverages divided by two, not an additive approximation. Test a positive weighted threshold per block then majority of independent blocks. Check costs, tiny gaps and pointwise quantifiers. Keep the large-support minterm control. Bounded structural probe until decisive handback or cutoff. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Strict all-pair success above $b_N$ with polynomial support and maximum size is equivalent to polynomial last-NOT deletion, even with real weights.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-counted-inputs",
+    "uses=sn-dec26/sn-random-pairs",
+    "uses=sn-dec26/sn-all-pairs"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "shared negation",
+    "pointwise success"
+  ],
+  "significance": "Real probabilities need no small common denominator. An AND of positive weighted pair tests accepts every low pivot. At each high pivot a common block rejects except with probability at most $2tN^2e^{-\\ell/256}$ for $t$ atoms and label length $\\ell$. This controls block choice without a loss in the margin.",
+  "prior": "The supervisor suggested the block sampling test after sn-counted-inputs at b94c8dde58a4333e0ce430f9dbae0533cf80c0b6. The four-position comparison at 68d862fbb9f14c33482534bfa714cb8c1caa25df uses weighted thresholds. Here one projection per signed raw pair suffices for an exact empirical bound on all atoms. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-real-support/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-real-support/block.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-real-support/decision.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-real-support/threshold.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-real-support/controls.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-real-support/Ceiling.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-real-support/Vote.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-real-support/controls.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-real-support/vote.py"
+  ],
+  "published": "2026-12-27T01:04:20Z",
+  "obligation": "reuse",
+  "premises": "For all sufficiently long total increasing one-NOT sources, one positive vector law independent of input and pair preserves the supplied guard at each pivot and raw pair with probability strictly above $b_N=1/2+\\lfloor N^2/4\\rfloor/(N(N-1))$. Count every input, arbitrary redesign and shared binary gates. Require polynomial support and maximum joint size in $N+B+1$, with real masses and no uniform gap.",
+  "gap": "Universal existence of these laws and exact polynomial deletion remain open. Mean cost alone permits a rare exact vector, and unrestricted support permits exponentially many minterm corrections. The sampling argument and implementation require independent review."
+}

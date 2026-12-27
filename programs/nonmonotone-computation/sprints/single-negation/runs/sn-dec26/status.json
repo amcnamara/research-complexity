@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T02:13:46Z",
   "review": "2026-12-27T04:13:46Z",
   "status": "accepting",
-  "as_of": "2026-12-27T01:03:50Z",
-  "catalog_revision": 52,
+  "as_of": "2026-12-27T01:04:20Z",
+  "catalog_revision": 53,
   "tickets": [
     {
       "id": "sn-pairs",
@@ -513,8 +513,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T00:20:33Z",
       "expires_at": null,
-      "description": "Do weight-clipped seeds admit a shared circuit for the full ballot at the intermediate negation budget?",
-      "checkpoint_at": "2026-12-27T01:03:49Z"
+      "description": "Do weight-clipped seeds admit a shared circuit for the full ballot at the intermediate negation budget?"
     },
     {
       "id": "sn-two-copies",
@@ -596,12 +595,12 @@
       "family": "ELIMINATION",
       "test": "Reuse. Separate support size from common denominator. Supervisor suggestion to test after (8)–(10): in each block sample polynomially many projections per pair. At a fixed seed word try to exclude marks of probability at most $\\tau$ simultaneously over the support by taking $\\ell$ large enough, keeping slack in the charge for the other marks by concentration. Aim at an exact empirical ceiling $b_N$ on the sum of both coverages divided by two, not an additive approximation. Test a positive weighted threshold per block then majority of independent blocks. Check costs, tiny gaps and pointwise quantifiers. Keep the large-support minterm control. Bounded structural probe until decisive handback or cutoff. No cryptanalysis or solver development.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T00:48:52Z",
-      "expires_at": "2026-12-27T02:01:04Z",
+      "expires_at": null,
       "description": "Does a strict gain over balanced pair replacement with polynomially many arbitrary real weights already imply exact deletion of the last NOT?",
-      "checkpoint_at": "2026-12-27T01:01:04Z"
+      "checkpoint_at": "2026-12-27T01:04:17Z"
     },
     {
       "id": "sn-clip-misses",
@@ -641,6 +640,18 @@
       "expires_at": "2026-12-27T02:03:49Z",
       "description": "Is the last NOT removable at polynomial cost if every accepted pair at the sole missed query adds at most two labels from the right child?",
       "checkpoint_at": "2026-12-27T01:03:49Z"
+    },
+    {
+      "id": "sn-growing-copies",
+      "question": "Use the hypothesis of sn-two-copies at c4e391bcf5346eee13e381044f1a531678558a84 with $r=1+\\lceil\\sqrt{d+1}\\rceil$ independent copies instead of two. For an increasing bit $f$ on the full $n$-cube with size $s$ at most one NOT, assume the OR on the $r$ blocks has positive banks and positive proof circuits of cost $c$ on $m$ labels with $a+b=m-1-d$, $0\\le d\\le\\lceil\\log_2 m\\rceil$, both coverages and global intersection of opposite short proofs. Tests may mix all blocks. Is $S_0(f)$ bounded by a fixed polynomial in $rn+s+m+c+1$? Keep free inputs, wires, sharing, fan-out and constants. Count each physical binary AND or OR and unary NOT once with arbitrary redesign.",
+      "family": "COMPOSITION",
+      "test": "Saving. The fixed-copy conversion (9) pays exponentially in the number of copies in its degree. Supervisor baseline to test: fix false words successively leaving later blocks at zero. Once the count enters the middle band, charge each step the maximum number of new labels on a false input. A step adding at most $h$ may permit direct enumeration of true outside sets up to size $h$ and thresholding larger sets. This should give polynomial cost for $r$ proportional to $d$ and an exponent depending on $d/(r-1)$ in general. Try to improve at the square-root scale or show that the anchored argument needs more. A failed fixed coding does not preclude global redesign. Bounded structural probe to handback or cutoff. No cryptanalysis or solver development.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can roughly the square root of the logarithmic proof deficit many independent copies already force polynomial positive size for one copy?"
     }
   ]
 }
