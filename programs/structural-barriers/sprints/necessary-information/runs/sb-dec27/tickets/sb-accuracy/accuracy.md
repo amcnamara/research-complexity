@@ -1,6 +1,6 @@
 # When must the reader learn which address matters?
 
-**Candidate for the redesign obligation.** At error $1/3$, two addresses need just one observer bit even if the reader speaks first. Four addresses require order $\sqrt h$ bits in that order. Letting the observer ask first costs at most three bits for four addresses, including the request. The threshold depends on how far the required accuracy exceeds the success of serving a whole number of addresses.
+**Candidate for the redesign obligation.** At error $1/3$, two addresses need just one observer bit even if the reader speaks first. Four addresses require order $\sqrt h$ bits in that order. Letting the observer ask first costs [exactly two bits for large tables](requests.md), including the request. The threshold depends on how far the required accuracy exceeds the success of serving a whole number of addresses.
 
 ## Cost law
 
