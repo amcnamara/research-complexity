@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T11:45:44Z",
   "review": "2026-12-27T13:45:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T08:30:22Z",
-  "catalog_revision": 26,
+  "as_of": "2026-12-27T08:32:14Z",
+  "catalog_revision": 27,
   "tickets": [
     {
       "id": "tape-reuse",
@@ -309,8 +309,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T07:58:37Z",
       "expires_at": null,
-      "description": "Can negative answers evade the small-catalogue travel bound for adaptive threshold queries?",
-      "checkpoint_at": "2026-12-27T08:23:39Z"
+      "description": "Can negative answers evade the small-catalogue travel bound for adaptive threshold queries?"
     },
     {
       "id": "tape-online-slack",
@@ -321,9 +320,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T08:04:19Z",
-      "expires_at": "2026-12-27T09:26:37Z",
+      "expires_at": "2026-12-27T09:30:32Z",
       "description": "How many extra accepted words can hide the travel cost of checking interleaved claims?",
-      "checkpoint_at": "2026-12-27T08:26:37Z"
+      "checkpoint_at": "2026-12-27T08:30:32Z"
     },
     {
       "id": "tape-reuse-many",
@@ -337,6 +336,19 @@
       "expires_at": "2026-12-27T09:28:33Z",
       "description": "Can many cheap permutations of one seed in a small circuit force more than one quadratic movement cost?",
       "checkpoint_at": "2026-12-27T08:28:33Z"
+    },
+    {
+      "id": "tape-check-late",
+      "question": "For each $m\\ge1$ consider well-formed binary inputs $1^m0\\,x\\,y\\,1^s0$ with $x,y\\in\\{0,1\\}^m$ and $0\\le s<m$. Accept exactly when $\\bigoplus_{i=0}^{m-1}x_i y_{(i+s)\\bmod m}=1$. Reject every malformed word. Use a fixed finite control and fixed finite work alphabet. A separate read-only input starts at its first symbol, advances by zero or one and has a persistent end marker. A single initially blank two-way work tape has one head. Each step reads the two current symbols, may write the scanned work cell and moves the work head by at most one cell. There is no length field, clock, reset or auxiliary output. One answer at halt. For every fixed exact deterministic decider define $M_s(x,y)$ as the number of unit work-head displacements from immediately after advancing past the header delimiter through halt, including work at the end marker. Set this count to zero for a decision before reaching the cut. Let $M_{(k)}$ be the $k$th smallest over all $m$ shifts with multiplicity. Do there exist machine constants $a,d>0$ such that at every sufficiently large $m$, except for at most a $2^{-dm}$ fraction of uniformly drawn independent pairs $x,y$, simultaneously $M_{(k)}\\ge amk$ for every $1\\le k\\le m$? Limit the review to this statement. Record prior exposure and an independent adverse test before consulting evidence.",
+      "family": "CHECK",
+      "test": "Freeze an independent falsification attempt and any prior exposure. Check the statement exactly as given.",
+      "verifies": "tape-reuse-late",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T08:32:00Z",
+      "expires_at": "2026-12-27T09:32:00Z",
+      "description": "What is the simultaneous lower bound on work-head travel by rank of a late cyclic shift for exact inner product modulo two?",
+      "checkpoint_at": null
     }
   ]
 }
