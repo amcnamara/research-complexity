@@ -6,7 +6,7 @@ Use [the guarded source](../tape2-prefix-guards/guards.md#parameters-and-exact-c
 
 ## Two widths suffice
 
-Write $N=2^n$, $`S=\lfloor 2^{\mu n}\rfloor`$, $`L=\lfloor\log_2 S\rfloor`$, $B=SL$, $`k=\lfloor L/16\rfloor`$, $`h=2^{4k}`$, $R=32h$, $D=N/R$, with fixed rational $`0\lt\mu\lt 1/8`$. Put $`P_0=2^a`$, the least power of two above or equal to $`m=\lfloor(1-\epsilon)B\rfloor`$, for fixed $`0\lt\epsilon\lt 1/2`$. Let
+Write $`N=2^n`$, $`S=\lfloor 2^{\mu n}\rfloor`$, $`L=\lfloor\log_2 S\rfloor`$, $B=SL$, $`k=\lfloor L/16\rfloor`$, $`h=2^{4k}`$, $R=32h$, $D=N/R$, with fixed rational $`0\lt\mu\lt 1/8`$. Put $`P_0=2^a`$, the least power of two above or equal to $`m=\lfloor(1-\epsilon)B\rfloor`$, for fixed $`0\lt\epsilon\lt 1/2`$. Let
 
 ```math
 p_*=\mathrm{pow}_2(\lfloor B/2\rfloor),\qquad
@@ -36,7 +36,7 @@ Charge $`O(s\,\mathrm{poly}(j))`$ once per segment for marking out the length an
 
 ## Why old guesses cost little
 
-On a target of dimension $n$, every frame of an earlier interval $j\lt n$ is contained in a single **unmasked** row. Indeed $`w_j\mid W`$ and both grids start at zero. Within it the word has period $`\tau`$ even if a segment starts at an arbitrary phase. Once $`s=\tau`$ no overflow is possible. All sizes are powers of two, so the sum of used strip lengths for that frame, including a possible final short remainder, is at most $`2\tau`$. In interval $j=n$ a regular frame is aligned to $`\tau`$ for large $n$, since $`\tau\mid w_n`$. It consists of whole masked or unmasked words. At size $`t_n`$ there are at most two nonzero pieces, the two halves of one word in the larger-width case. Thus it never overflows. The four literal frames cover both exceptional rows.
+On a target of dimension $n$, every frame of an earlier interval $`j\lt n`$ is contained in a single **unmasked** row. Indeed $`w_j\mid W`$ and both grids start at zero. Within it the word has period $`\tau`$ even if a segment starts at an arbitrary phase. Once $`s=\tau`$ no overflow is possible. All sizes are powers of two, so the sum of used strip lengths for that frame, including a possible final short remainder, is at most $`2\tau`$. In interval $j=n$ a regular frame is aligned to $`\tau`$ for large $n$, since $`\tau\mid w_n`$. It consists of whole masked or unmasked words. At size $`t_n`$ there are at most two nonzero pieces, the two halves of one word in the larger-width case. Thus it never overflows. The four literal frames cover both exceptional rows.
 
 For $`\lambda=5\mu/4\lt1`$ we have $`w_j=\Theta(j2^{\lambda j})`$. If $`f_j=2^{j-1}/w_j`$ counts frames, then
 
