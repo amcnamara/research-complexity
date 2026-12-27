@@ -1,0 +1,40 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-update-address",
+  "question": "For update change the regime from new data to addressing previously prepared data. At length parameter $d$, a free common preparation may depend arbitrarily on a binary array $A$ of $2^d$ rows of $d$ bits. It includes the full initial one-head tape, position and control. The only remaining input is $i\\,z$ with $d$ bits each. Decide exactly whether $z=A[i]$ on every suffix, with a fixed deterministic finite local transition table, permanent marker, pauses, fixed finite work alphabet, one delayed bit and no clock or resets. Count distinct work cells ever changed from the cut, ignoring travel. For uniform $A$ and address $i$, can even the accepting runs on $(i,A[i])$ require $2^{\\Omega_M(d)}$ distinct changes with high probability for every such preparation? Prove a precise bound or exhibit the escape. Separate a physical price in excess of fresh entropy from its first missing transfer to actual small-circuit membership. Compare your long-row control with this short suffix. Protect three hours from claim or until decisive evidence within the existing schedule. Structural proof work only, no solver development or cryptanalysis.",
+  "family": "UPDATE",
+  "test": "Test this supervisor proposal from tape-update-edits. Use a single graph on the original tape with read-only jumps including marker, halting and nearest neighbors. Are all first edits and advances on all suffixes of an edit budget in a polynomial-radius ball? Compress untouched gaps by finite boundary behaviours. A truncated simulation need only list the fast positive suffixes without ever inventing a positive, even if runs are long. Compare free random access, guesses, repeated edits and head position as storage.",
+  "verifies": null,
+  "summary": "For a typical random array, a fixed deterministic one-head machine with any exact preparation needs $2^{\\Omega(d/Q)}$ distinct cell changes on most positive addresses. A write-once tree matches this exponent up to constants for $Q$ states.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-update-edits",
+    "uses=tape-dec27/tape-update",
+    "uses=tape-dec27/tape-check-suffix"
+  ],
+  "subjects": [
+    "distinct work cells changed",
+    "addressing prepared data"
+  ],
+  "significance": "Only $d$ bits of conditional entropy arrive on positives. The price comes from using prepared data across incompatible queries and persists with fresh scratch space. A write-once tree matches the order of the exponent in the state budget. Lean covers the common trace bound.",
+  "prior": "Ďuriš et al. MFCS 2020 Theorem 4 compress one-way advice. Carton and Dartois define finite interval behaviors in Definition 4. Chang ITCS 2024 Proposition 18 covers graph growth. The supervisor proposed a common graph and gap tables after tape-update-edits. The new budget counts distinct sites on a mutable two-way line. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/address.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/Address.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/checks.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/replay.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/tree.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/tree.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/advice.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/shrink.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/transfer.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/counts.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-address/comparison.md"
+  ],
+  "published": "2026-12-27T09:26:16Z",
+  "obligation": "update",
+  "premises": "Fix a deterministic local table with $Q$ states and finite alphabet. All queries use one free preparation per array before seeing the address $i$ and comparison $z$ of $d$ bits each. Require exact equality to row $A[i]$ on all suffixes. Count distinct cells changed through one answer, including restored cells, with unlimited travel. For almost every uniform array of $2^d$ rows the bound holds for every exact preparation on all but a $2^{-d/4}$ fraction of addresses.",
+  "gap": "For MCSP we lack a planted acceptance gap or $2^{S^{\\gamma}}$ distinct residuals at one cut with $O(\\log S)$ bits remaining for fixed $\\gamma\\gt0$. The earlier row samples allow every replacement of the last $3S\\lceil\\log_2\\lfloor\\log_2 S\\rfloor\\rceil$ bits. Single-cut list counting has a polynomial threshold ceiling. No total-time conclusion or independent verdict."
+}
