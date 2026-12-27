@@ -1,0 +1,33 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-oracle-empty",
+  "question": "Under oracle and endpoint, test the missing implication of f666876f3fdb1279220060ffc33f410b3b2fe4c3 in the setting of Chen and Flum, Infinity Project text p. 156, Lemma 2.14 and Proposition 2.15. Use the same charged recursive membership oracle for uniform inspectors and blank nondeterministic one-sided multitape sources, clearing replies, inclusive unary horizon $n$, no space bound. Both inspectors must be deterministic and correct for every pair. For the first require running time at most $(n+2+|M|)^{f(M)}$ for a total computable $f$ at every bound whenever the source $M$ has no accepting run at any time. The second must satisfy the same form of bound for every pair, allowing another total computable exponent. Can the first exist without the second at one recursive oracle, or does the premise imply a general conversion? Keep any oracle conclusion separate from ordinary halting and the proof-system claims. Sparsity optional. Structural only, no cryptanalysis or solver development. Protect through 13:49 UTC unless resolved or decisively blocked.",
+  "family": "ORACLE",
+  "test": "A hard negative pair can now have a later acceptance. Test whether a fast answer for a globally empty auxiliary source discloses the negative pair, including any dependence of that source code on the horizon. Keep the premise for every never-accepting source.",
+  "verifies": null,
+  "summary": "At one sparse recursive oracle, a correct inspector takes linear time plus computable setup on globally empty sources. No correct inspector has a computable polynomial clock covering all horizons before a finite first acceptance.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-oracle-uniform"
+  ],
+  "subjects": [
+    "relativization",
+    "parameterized complexity"
+  ],
+  "significance": "Even globally empty auxiliary calls can be costly when the horizon enters their code. For explicit binary state lists, infinitely many such calls of description length $L$ require $2^{\\Omega(L^2)}$ time. A singly exponential setup with fixed degree would suffice for conversion.",
+  "prior": "Chen and Flum, Infinity Project text, p. 156, Lemma 2.14 and Proposition 2.15, isolate effective clocks on non-halting machines. Their 2012 survey, Proposition 6, treats approximation with arbitrary slice clocks. Baker, Gill and Solovay, Theorem 3, supplies the sparse marker precedent. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-empty/empty.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-empty/auxiliary.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-empty/scope.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-empty/verification.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-empty/Empty.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-empty/checks.py"
+  ],
+  "published": "2026-12-27T10:05:09Z",
+  "obligation": "oracle",
+  "premises": "One common recursive membership oracle with at most one member per length. Blank nondeterministic one-sided machines, charged query writes, clearing replies, inclusive unary $n$, no space test. Both deterministic inspectors must decide every pair. A total computable exponent $f$ gives $(n+2+\\lvert M\\rvert)^{f(M)}$. The first clock applies at every bound for sources with no accepting run.",
+  "gap": "The conclusion is relativized. No ordinary halting or proof-system inference follows here. Lean checks the finite diagonal alternatives and address bounds under explicit premises. Infinite construction and time estimates have paper proofs awaiting independent review."
+}

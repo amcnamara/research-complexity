@@ -8,6 +8,54 @@ Word codes are natural numbers. "none" means no verdict before the cap.
 
 namespace EmptyClock
 
+def address (k i : Nat) := 4 * (2^k + i) + 1
+
+theorem address_bounds {k i : Nat} (ok : 2^i ≤ k) :
+    2^k < address k i ∧ address k i < 4 * 2^(k+1) := by
+  have ii : i < 2^i := Nat.lt_two_pow_self
+  have kk : k < 2^k := Nat.lt_two_pow_self
+  unfold address
+  rw [Nat.pow_succ]
+  omega
+
+theorem earlier {k i l j : Nat} (ok : 2^i ≤ k) (lt : k < l) :
+    address k i < address l j := by
+  have a := (address_bounds ok).2
+  have b := Nat.pow_le_pow_right (by decide : 0 < 2) (show k+1 ≤ l from lt)
+  unfold address at *
+  omega
+
+theorem address_unique {k i l j : Nat} (ok : 2^i ≤ k) (ok' : 2^j ≤ l)
+    (eq : address k i = address l j) : k = l ∧ i = j := by
+  rcases Nat.lt_trichotomy k l with small | same | big
+  · exact False.elim ((Nat.ne_of_lt (earlier ok small)) eq)
+  · subst l
+    unfold address at eq
+    omega
+  · exact False.elim ((Nat.ne_of_lt (earlier ok' big)) eq.symm)
+
+/-- A reachable address lies in the finite table, whose level positions
+are numbered k-1 starting at zero. -/
+theorem visible_table {k i r : Nat} (ok : 2^i ≤ k)
+    (cost : address k i ≤ 2^(2^(2*r))) :
+    1 ≤ k ∧ k ≤ 2^(2*r) ∧ i < 2*r+1 := by
+  have small := (address_bounds ok).1
+  have h : k ≤ 2^(2*r) :=
+    (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp (by omega)
+  have index := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp (Nat.le_trans ok h)
+  have : 0 < 2^i := Nat.pow_pos (by decide)
+  omega
+
+/-- A monotone through predicate can straddle at most one dyadic block. -/
+theorem one_exception (acc : Nat → Prop)
+    (mono : ∀ i j, i ≤ j → acc i → acc j)
+    (k l : Nat) (lo : ¬ acc (2^k)) (hi : acc (2^(k+1)))
+    (lo' : ¬ acc (2^l)) (hi' : acc (2^(l+1))) : k = l := by
+  rcases Nat.lt_trichotomy k l with lt | eq | gt
+  · exact False.elim (lo' (mono _ _ (Nat.pow_le_pow_right (by decide) lt) hi))
+  · exact eq
+  · exact False.elim (lo (mono _ _ (Nat.pow_le_pow_right (by decide) gt) hi'))
+
 abbrev Row := Nat → Bool
 abbrev Table := Nat → Row
 def MonotoneRow (b : Row) : Prop := ∀ i j, i ≤ j → b i = true → b j = true
@@ -364,6 +412,9 @@ theorem diagonal (B : Block) : Wrong B ∨ Slow B := by
 
 end EmptyClock
 
+#print axioms EmptyClock.address_unique
+#print axioms EmptyClock.visible_table
+#print axioms EmptyClock.one_exception
 #print axioms EmptyClock.same_table
 #print axioms EmptyClock.pattern_budget
 #print axioms EmptyClock.probe_count

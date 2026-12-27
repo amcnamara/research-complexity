@@ -2,6 +2,8 @@
 
 **Yes.** At one recursive oracle $A$ there is a single deterministic inspector correct on every pair with a computable polynomial bound at every horizon for every globally empty source. No correct deterministic inspector at $A$ has a computable polynomial bound on all pairs. In fact $A$ has **at most one member per length**, and linear time plus computable setup suffices in the first assertion.
 
+[Auxiliary descriptions](auxiliary.md) · [Comparison with Chen and Flum](scope.md) · [Proof coverage and replay](verification.md)
+
 ## Precise statement
 
 A source $M$ is a blank nondeterministic machine with a finite transition list and finitely many one-sided tapes. Each head starts at zero and moves at most one cell per step. Writing a query costs at least one step per bit. The separate reply step branches on membership in $A$, clears the query tape and resets its head. All machines, including the deterministic inspectors, use this same interface and oracle. There is no space test, advice or free preprocessing.
