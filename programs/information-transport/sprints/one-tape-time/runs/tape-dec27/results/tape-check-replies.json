@@ -1,0 +1,51 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-check-replies",
+  "question": "For each $n$ the input consists of $n$ ordered pairs $(x_i,z_i)$ of bits with $0\\le i\\lt n$. The required answer is $\\bigoplus_{i,t:\\ i-t=2^j,\\ j\\ge0} z_i x_t$ with integer powers. The deterministic machine has fixed finite control and work alphabet, one blank two-way work tape and one pausable one-way input with permanent marker. A step reads the current pair or marker and scanned work symbol, writes only the old work cell, moves the work head by at most one and advances input by zero or one. On a step it may also append one bit to a single initially empty invisible buffer, submit the current word for one Boolean answer with erasure, or do neither. The transition update may depend on that answer. There is a fixed stateless predicate per submitted length, no readback or length signal, no clock, reset, call index or position query. Empty submissions and arbitrary call counts are allowed. It must halt with one correct verdict on every input. Let $M$ count all unit work moves through halt including pauses and marker work. Let $\\mathcal Q$ be the event that all submitted words have length at most $Q(n)$, with no restriction on an unsubmitted final word. For every length through $Q(n)$, every partition of query positions, and each reply bit, the indicator matrix of that reply on the two partial words admits a real factorization $A_{uv}=\\langle a_u,b_v\\rangle$ with $\\max_u\\|a_u\\|_2\\max_v\\|b_v\\|_2\\le G(n)$. For fixed polynomial bounds $Q,G\\ge1$ and independent uniform data and request bits, must there exist $a,c\\gt0$ such that for all sufficiently large $n$ the joint probability $\\Pr[\\mathcal Q,\\ M\\le a n^2/(\\log_2 n)^{3/2}]\\le 2^{-c n/\\sqrt{\\log_2 n}}$?",
+  "family": "CHECK",
+  "test": "Review only the stated deterministic claim. Freeze prior exposure and an independent adverse test before receiving sources. Three hours from claim or decisive evidence within this run. Structural only.",
+  "verifies": "tape-online-replies",
+  "summary": "For exact dyadic parity with polynomial reply norms, capped calls and $M\\le a n^2/(\\log n)^{3/2}$ coincide on at most $2^{-\\Omega(n/\\sqrt{\\log n})}$ of inputs.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "one-tape movement"
+  ],
+  "significance": "A single final parity still forces movement with arbitrarily many adaptive calls. Erasure confines the cost of cross-visit information to the first submission of each visit.",
+  "prior": "Cheung, Hatami, Hosseini and Shirley (22 November 2022, pp. 7–8) multiply actual equality outcomes along a protocol path. Cam, Gavoille, Le Borgne and Martiel (v2, Theorem 3) compare cuts within and between sections of graph products. Here the tape history has to fix separate query fragments and the rank estimate must include every dyadic lag. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-replies/review.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-replies/proof.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-replies/Pivots.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-replies/audit.py"
+  ],
+  "published": "2026-12-27T10:10:51Z",
+  "obligation": "online",
+  "premises": "Exact deterministic parity over all power-of-two lags on $n$ independent uniform bit pairs. One blank two-way work tape, one pausable one-way input with permanent marker and a single invisible append-only word erased on each stateless Boolean call. No other access, clock or position signal. Count all unit work moves $M$ through halt including stalls and marker work. On $\\mathcal Q$ all submitted lengths are at most $Q$, with no cap on an abandoned word or the number of calls. For all lengths through $Q$, splits and both answers, the indicator has real factorization norm at most $G$. For fixed polynomial $Q,G\\ge1$ the record fixes a single position split and at most one charged answer per visit. For sufficiently small $a\\gt0$ and all large $n$, $\\Pr[\\mathcal Q,\\ M\\le a n^2/(\\log_2 n)^{3/2}]\\le2^{-n/(256\\sqrt{\\log_2 n})}$.",
+  "gap": "Confirmed only for the deterministic joint event. The joint bound alone gives no comparable conditional estimate when the cap is rare. No verdict on error, randomness, catalogue prices or transfers. Lean checks triangular pivots and selected factor inequalities. The replay argument, rank implication, probability and asymptotic count are by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T09:54:12Z",
+      "test": "Try to evade the charge by carrying a partial word over many work crossings, using a sparse informative answer at an adaptive length, making many local and empty calls, or never submitting a long final word. Try assigning whole visits to opposite sides and recording only the cuts through submitted words. Check whether replay gives local functions plus a product of answer tests with bounded vector norms, including holds, crossing on a call, and the terminal marker. For the parity itself test the binary rank of the crossing terms at arbitrary balanced partitions, targeting cancellations at power-of-two distances, Hamming-weight layers, nonpowers of two and any interval that monopolizes advances. Try to derive the needed rank or give a low-rank counterexample. Audit the sign bound and transcript count on the original joint event without assuming a promise or a call bound.",
+      "exposure": "Earlier in this run I checked alternating blocks, suffix movement, five-port order, a polynomial-source deadline, the late shifted inner product, the affine-line suffix and the late one-bit shuffle. I know some sprint and supervisor records, especially one-tape crossing, projection, inner-product and signed rectangle arguments. I have seen an index hit naming a replies factor file during previous searches. I do not recall reviewing the proof or precise verdict for this bounded-factor reply statement. For this assignment I used only the permitted startup files and addressed show and claim before freezing."
+    },
+    "pin": {
+      "at": "2026-12-27T09:54:42Z",
+      "revision": "c5d406f07184d9442e08a01a52454af20279c827",
+      "files": {
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/Factors.lean": "ac859ca0653d7f24d07e1329d1d737548cc651253779f8993f10f612a5b01ce6",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/factors.md": "d0c4e031a9ab0271b5658aad160747a4ec2f54252c403b32ce2ffce5bcdfda44",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/histories.py": "eb801d8b76139715c8b15afdaed1b0afa7a616739a61892ecb7e75e99352ba3c",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/movement.md": "f8667df9ff02ec77c5ca9e0d9afe9f9b670653ce38e0b95c6f69adcaa701496c",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/prices.md": "4a0f07574001beb274fa598194651555784bf7fff7732c4104f255d9fc751e8b",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/prices.py": "2c6519672e52e3e685dcdfe3b69d4ff2e90100124499413e531f5398dfd363cc",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/result.md": "a174d4cf3b10171ea1990466372711ed78a0707cd1d2b6eeca52e71db1c9be2a",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/scale.md": "1bc9d0310edb566d1c5b0dcc47d40b99f1448ab18307cdd1f15f4084f93481cc",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-replies/visits.md": "688c72c020a8ff96577f67c6195f064199ad176afbea7f2c54f57ec6651993c8",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/results/tape-online-replies.json": "e26123d7b0b937b174d325b42ca65077cbfd2d745c9d7658350e306d08c31145"
+      }
+    }
+  }
+}
