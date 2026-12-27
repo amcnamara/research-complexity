@@ -1,0 +1,41 @@
+# How many individual port values may still be visible?
+
+**ESCAPE · consequence of the paired networks.** In [the joint observation theorem](observations.md) the labelled part can be enlarged substantially. Use the same physical host and all the same rank and cost conventions. Let $N$ be the number of skeleton vertices and $`r\le N`$ a positive integer tending to infinity. Choose **any $r$ distinct skeleton vertices**. In each chosen socket cycle pick **any tuple vertex of any socket**, and there prescribe one of its sixteen address ports. All choices can depend on the circuit. This selects just $r$ distinct physical ports. Allow the producers of NOTs to distinguish **every other port separately**, and still to see
+
+* all aggregate ranks for all partitions into groups of size at most $`N/2`$ at once,
+* total weight and the bounded number of counts of bounded-arity tests of the joint observation theorem.
+
+The count tests can use any ports. Only the total number of occurrences of the $r$ designated ports needs to be $`O(r)`$. When $r$ is a fixed positive fraction of $N$ this includes $`O(v)`$ tests. This is an invariance condition on the producer bits on the two promised sets. Nothing is furnished to the circuit for free.
+
+For all sufficiently large orders and small enough fixed $`c\gt0`$, the [same span consequence](simultaneous.md#consequence) holds in the following range.
+
+```math
+n^2/\log_2(2n)\le c v/\log_2^2 v,\qquad
+n\le c r,\qquad (2^k-1)(d-1)\lt c r
+\quad\Longrightarrow\quad H(n,d)\le s-k .
+\qquad (1)
+```
+
+The constant is independent of the locations and depends on the host constants, occurrence bound, arity and number of lists. The earlier sparse and optional minor variants keep the last two conditions.
+
+For example, one can designate just **one port in one tuple per skeleton vertex**, leaving $`P-N`$ labelled bits visible. This still gives the same all-orders transfer from growing savings at $`P^8`$, with exponent $`16`$ and the logarithmic factor specified in [the simultaneous theorem](simultaneous.md#consequence). More generally, for a fixed positive fraction of skeleton vertices the last two conditions have the same force as in the joint observation theorem. For sublinear $r$, the loss depends on $`r/2^k`$ explicitly.
+
+## Route the switch to the requested location
+
+Use the independent $`2N`$ positions of [the primal network](simultaneous.md#one-linear-space-without-small-supported-variations). Before deciding which switches will be used for the span data, connect the $r$ distinct specified zones to $r$ different owned indices by an integral flow. The same [cut argument](simultaneous.md#attach-the-span-predicate-with-all-multiplicities-paid) with one supply per requested zone and capacity equal to the number of owned indices at a destination gives congestion at most $`K=2^{2110}`$ after cancellation. Use simple paths. Pass each corresponding first terminal $`z_i`$ by equality along its own named bits. Place the permission **only at the remote end**. A zero-length path just tests the owner's own bit. Indices without a destination have no permission restriction. The join $`t=t'`$ and the whole second network are unchanged.
+
+At that end use a controlled local variable as in [the socket realization](zones.md#a-local-realization-on-the-existing-socket-cycles). Its single optional port can be at a prescribed socket, even one bearing a link. Use the same incoming variable leaf and unused outgoing label, pinning the link incidence to zero when it exists. To put this test at the prescribed physical tuple, permute the cell indices on the preceding and following cycle edges independently. Send the variable's incoming index and the unused outgoing index to the two prescribed tuple entries. There is only one such prescription on a cycle. Apply each choice consistently at both ends of the edge. On a link use the prescribed entry as an unused cell at that socket, leaving both endpoints' prescribed entries unused if necessary. There are at most two such excluded entries on a link. All named bits and checks have ample remaining labels. This is an assignment of uses to existing trees of arbitrary shapes. It requires no permutation of the host graph. All names for variables already present and these permutations are fixed before the later choice of data locations. In particular one may give all wire and check indices fixed disjoint ranges in advance. Even with the second flow and copy trees the bound is $`2b+2K+2\le2^{2112}`$ names per edge.
+
+The permission vertices are pairwise nonadjacent as before. Translate addresses to use the designated physical ports. Start with all permissions open to verify the [two local facts](simultaneous.md#why-every-small-boundary-sees-exactly-one-unit-per-switch) for the new placement. For freedom on a set of whole zones, choose the requested remote values by a global primal solution and carry them down all the fixed paths before restricting. For uniqueness, a variation vanishing on the zone boundary has zero primal coordinates by the same support bound. Tracing each path from its remote terminal backwards reaches either its owner or the first crossing. Both carry difference zero. The argument on arbitrary physical groups by restriction and extension by zero therefore still applies. Closing any subset then reduces dimension by its number of controls inside the group. The remaining controls are still free and determined by the boundary.
+
+## Keep a linear fraction of the specified positions
+
+Discard high-occurrence positions as in [the freezing step](observations.md#freeze-what-the-tests-can-read), leaving at least half. Distinct routes might have sources at the same owner. Retain one per such owner, losing at most a factor $`b\Delta`$. In the marked set include **both** the owner and the remote zone, as well as the zones read by any test involving the designated port. It suffices to replace $t$ there by $`2+D a_0`$. The fixed input routes remain installed even through marked zones. Their uses and indices never change. Choose $`m=\lfloor\eta r\rfloor`$ separated owners with no shared test as before. The threshold on $`\eta`$ is fixed because the conflict degree and sizes of the excluded balls are bounded. The pruning assumptions still hold since $`r\le N`$.
+
+Give each selected owner's **last** terminal its own copy tree. Freeze all marked zones, prune and retain a class of $`\Omega(r)`$ equal increments among switches with surviving attachments. Choose $c$ so small that $n$ uses at most half of this class. Attach the data in the residual graph by the earlier flow. Its endpoints are on the copy trees, so it never changes any protected zone or any first-terminal route. The $n$ inputs and the remaining $`\Omega(r)`$ padding positions have a common change on every listed count and a unit change on every aggregate rank. All labelled positions are constant. The [same chain calculation](simultaneous.md#extracting-the-interval-without-charging-for-any-hypothetical-answer) proves (1).
+
+## A conditional test of how much location information is needed
+
+Suppose for every exponent $`b'`$ some fixed width eventually requires more than $`n^{b'}`$ monotone gates for the worst one-column span instance. At any fixed host exponent $a$, no unbounded sequence with $`r=\Omega(v)`$ in this observation class can have $`2^k=o(v)`$. Indeed take $n$ a small constant times $`\sqrt{v/\log_2 v}`$ rounded down and apply (1) to that fixed width with $`b'\gt2a`$. This contradicts the hypothesis for large orders.
+
+In particular, under that **additional unresolved window hypothesis**, a growing-saving circuit family could not omit even one raw port at each of a positive fraction of the tuple vertices in the original guest from the NOT producers' input cones. A zone has only boundedly many tuples, so those omissions would provide $`r=\Omega(v)`$ distinct zones. The observation statement is stronger than the raw support version because the missing values can still affect the producers through all specified ranks and counts. This says nothing about unconditional necessity of reading a given port at a NOT, or about locations in the filler and core. It does not resolve the window hypothesis.
