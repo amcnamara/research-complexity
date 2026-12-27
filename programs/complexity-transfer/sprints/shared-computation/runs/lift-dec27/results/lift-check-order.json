@@ -1,0 +1,75 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-check-order",
+  "question": "Let $C\\ge1$ be fixed, $n$ sufficiently large, $m=\\lceil(\\log_2 n)^3\\rceil$, $k=\\lceil m/\\log_2 m\\rceil$ and $b=\\log_2\\log_2 m$. Let $\\varnothing\\ne A\\subseteq[m]^n$ be such that each pattern on any $i\\le k$ positions has probability at most $Cm^{-i}$ for the uniform law on $A$. Let $F$ be an unsatisfiable Boolean CNF on $n$ variables. A subcube DAG has the whole Boolean cube at its root, each node is a subcube covered at internal nodes by two children, and each sink has one input clause false throughout. Its width is the largest number of fixed positions at any node. Suppose the least such width is at least $3k$. Alice has $x\\in A$ and Bob all independent unrestricted binary tables $y\\in(\\{0,1\\}^m)^n$. Output any input clause false at $z_i=y_i[x_i]$. In an exact rooted binary rectangle DAG the root is this full product, each internal rectangle is covered by its children, and one fixed output must be valid everywhere on each sink rectangle. For both DAG models arbitrary overlap, enlargement and reuse are permitted. Counting each physical rectangle node once including sinks, must the size $D$ satisfy $\\log_2 D\\ge k(b-\\log_2 b-20/b)$?",
+  "family": "CHECK",
+  "test": "Assess this statement only. Freeze exposure and an independent adverse test before disclosure. Report exact scope, external inputs and limits of any formal checks. Bounded review through 11:24:45 UTC or verdict. Structural only, no cryptanalysis or solver development.",
+  "verifies": "lift-order",
+  "summary": "For fixed $C$ and large $n$, the cap through order $k$ and subcube width at least $3k$ force $\\log_2 D\\ge k(b-\\log_2 b-20/b)$ for exact Index rectangle DAGs with arbitrary reuse.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift-dec27/lift-localize"
+  ],
+  "subjects": [
+    "communication-complexity",
+    "proof-complexity",
+    "lifting",
+    "bounded-independence"
+  ],
+  "significance": "The same lower bound holds for every address domain satisfying the projection cap, even with dependencies beyond order $k$. Querying both child memories together preserves the available spread at the stated width cost.",
+  "prior": "The freeze records substantial exposure to Index lifting and earlier CHECK work. Compare Lovett, Wu and Zhang on decision lists, Bell on the Park–Pham encoding and de Rezende and Vinyals, Theorem 11, on full Index. Their displayed lifting bound has a vanishing base in this regime. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-order/review.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-order/Memory.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-order/Remainder.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-order/Cost.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-order/audit.py"
+  ],
+  "published": "2026-12-27T09:18:39Z",
+  "obligation": "trace",
+  "premises": "Here $m=\\lceil(\\log_2 n)^3\\rceil$, $k=\\lceil m/\\log_2 m\\rceil$, $b=\\log_2\\log_2 m$. For the uniform law on any nonempty $A\\subseteq[m]^n$ each pattern on $j\\le k$ positions has mass at most $Cm^{-j}$. Bob has all $nm$ table bits. Both models have full roots, binary covers allowing overlap and enlargement, and one false input clause throughout each sink. Count all physical rectangle nodes once, including sinks. Uses elementary finite probability and entropy.",
+  "gap": "No missing implication found for this statement. Lean checks the branch transition given full range and child proofs, the augmented prefix count and the finite cost inequalities. The entropy and first-flag arguments, asymptotic side conditions and global induction remain hand proofs. No verdict on other results in the pin.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T08:55:05Z",
+      "test": "Try to break the transfer with a highly correlated address set whose small projections meet the cap but conditioning on k positions reveals more coordinates. Test parity blocks, rare cylinders and tables concentrated on exactly the exposed addresses. Check whether a proof needs an extra position, assumes conditional uniformity, charges one node repeatedly after enlargement or requires disjoint children. Test the simulation on the two-child boundary and sinks with free variables. Independently recompute the entropy or counting threshold in base two with the ceilings, fixed C, and the full 20/b correction, probing the endpoint where leading-order asymptotics do not suffice.",
+      "exposure": "I previously reviewed TRACE, SIGNED, two-address hosts, Boolean range, the regular family, certificate-free estimates, the bare pyramid, literal maps, masks and the one-bit product result in this run. I have read related assignments, program state, search hits and commit text. I know full Index lifting, rectangle and subcube DAG semantics, related width and restriction arguments and the use of density estimates. Exposure to the surrounding methods is substantial. I have not audited this precise order and error term."
+    },
+    "pin": {
+      "at": "2026-12-27T08:59:06Z",
+      "revision": "527950f70d521c404d8752e527eb3761f9957f32",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/Cap.lean": "81e0ec9b811be0143fc25df74e0c8e61fb35e83e37965411f55649e4191a2b81",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/Chains.lean": "1b20e7b7c6fe0f74c843e9873eb0732451b58454be4a5e3f0268164451887620",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/Rates.lean": "f353af26b27eb5717d6c7c3539602de85a331558025482c3f74ae6193b7c5b9b",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/adaptive.md": "3f6f12373ccab1dc8fc4a68ecfcf51767df8148e3aea6747adb4927f8495390a",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/array_checks.py": "6cd00f45964d1782e821167ef2fd6770da4374703e50cfcf3721f429c3148f95",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/blocks.py": "08a5b89e239544e3a6c9d639673fdf5422c001f0775921a67bbc051ce836977f",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/bound.md": "c5481193b7ea1bf34b711e31edb2bfdc682b3148aa47f8fd665b70365f027cf3",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/chains.md": "881cc4fc15383e52c63a383df4d6aabe21ecf172439f8d58c9afe6854b668568",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/clusters.md": "82bdb86d1f83befcae1db441b8edafe6abdd9186e8153f2a756778b452880502",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/controls.py": "d24029420c95ef56bf82c27d3d5b803547cdca69222a52e4a21ea66d1a5263ac",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/entropy.md": "b8a94c0ceb63f96c3955fb8165a4ab72f0af6c9d97dec6a5cbd26eb4bc564271",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/evidence.md": "4284b3c0653de6a3078eacbf0c3da6eaf15ae32b99e1ab42817519c24b41de00",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/integral.md": "976f0f77e1609125698c3f200c1d84115c8471c749449e01c012b49e3ed67332",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/likelihood.py": "07afc4b0925dd1bc37d201a6ee02a9c4d64cd7de6be14a88f0a286e0e3dc383e",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/linear.md": "03b59c470622b0c3f86aaae2103246ce720459b8d1d33447979fd0b471f56629",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/linear_checks.py": "cf2b0f3896bf61192e41332414f8e7e59f9552c054c5a76d70f8cebde308ad48",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/mass.md": "a75e03b2099038353abb5b129f76e3fd10ca6b2e54928a80167b7514c6e8fb57",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/moments.py": "03643afebf08a911c0e53bde5f2ea92c78d8a20ab263b46d3608c3f0b3ae4d1b",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/range.md": "ba3a746f39964530b8c716fed490f6be6a2d5789cbb978050830cdc6f344488a",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/restriction.md": "44bf0834c7b322f48071fcf1114677b39574665420e59faf329f35efe603c8a0",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/result.md": "d4356b5d730d0536598ef6db5f37bb613adde9145791e3e7a446908e99a17131",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/scales.md": "5c5d9012a06ab32b2bd802160ad306b96f848c85d8d4e0ab08634d8d53a67679",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/sharp.md": "97631acd0ba6467f8d45919f1745839000125ca860068954059a6defca477586",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/signed.md": "e804e955a037be3cd94c918937e2fa98ad26fd88f45b58a715aeb50484e87fb1",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/sparse.md": "a9da967bc501879562ba066847f9e0a99bb5dade089602c5fbeeb33247c2f375",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/stability.md": "66295b59b102c3b0e4f15e6fd9b9c891821e677feb098f3ac72c410dc3a6b58a",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-order/verify.sh": "8d68001cb14e3988ce7ee30e3d9fdb0d66691a0ce8ff6a30d9c5cb5b5d337d0c",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/results/lift-order.json": "ac2b30d284de81f633618a77c54741d675eef6cb34bec78260f248e471e6672f"
+      }
+    }
+  }
+}
