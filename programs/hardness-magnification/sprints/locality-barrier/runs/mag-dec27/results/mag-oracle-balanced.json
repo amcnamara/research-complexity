@@ -1,0 +1,36 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-oracle-balanced",
+  "question": "Fix exact MCSP at $s=n^2$, $N=2^n$, paid De Morgan, $L$ prefix blocks of length $B=\\Theta(n^4\\log n)$ as in mag-oracle-two. For a typical prefix $p$ with both symbols occurring at least $h/4$ times, a message depends on its block $x$, the ordered vector of all other block weights and two arbitrary affine bits of the exterior. Equal messages imply equal decisions at each fixed exterior. On the branch of all exterior blocks of weight $B/2$, must every attainable affine setting separate any two local patterns of weight $B/2$ each within Hamming distance $\\lfloor n^2/32\\rfloor$ of a common suffix literal? If true test a joint physical vector of width $o(N)$ over all typical blocks with $o(N)$ further uncovered rows against the shared gate charge. Identify failure under unrestricted exterior dependence and compare a matched oracle. Distinguish this interface result from a decision lower bound. Locality obligation. Structural only, no cryptanalysis or solver development. Protect through 10:24:44 UTC unless settled subject to hour-four screen.",
+  "family": "ORACLE",
+  "test": "Supervisor proposal after mag-charge-weight 7b2cbf985 and mag-oracle-two 99bd581b7. For the flip argument choose independent orientation variables of complementary pairs within each exterior block. Preserve the rank of affine columns modulo block parities on a constant fraction of copies. Choose up to two independent column differences using partners from a most frequent color in each pivot block. Reserve prefix coordinates off the family. In one block a cheap random suffix matching can use a two-bit linear partition into four cells, linking disjoint pairs of cells by independent translations. Test the probability of containing two prescribed disjoint edges, including parallelograms. Separate two different pivot blocks by one random prefix parity to select two independent matchings. Fix the matching before counting walks. Validate the cheap start, all complements and the cap loss, or give the first failure. Coordinate with CHARGE through supervisor. No duplication of its count-only proof.",
+  "verifies": null,
+  "summary": "On balanced blocks, every attainable pair of affine exterior bits still forces separation near a common literal. Sufficient messages using all exterior weights cost $(3-o(1))N$ shared gates at total width and uncovered size $o(N)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-oracle-two",
+    "extends=mag-dec27/mag-charge-weight",
+    "uses=mag-dec27/mag-charge-semantic",
+    "uses=mag-dec27/mag-merge",
+    "uses=mag-dec27/mag-synth-adaptive"
+  ],
+  "subjects": [
+    "locality"
+  ],
+  "significance": "Disjoint pivot orientations realize the entire attainable affine image on every copy. The extension works for effective rank $o(n/\\log n)$. Two observations can cost $2(c-1)+o(1)$ bits on prescribed middle layers of $c$ blocks. The ordinary charge survives $o(Ln)$ arbitrary one-bit answers, while a matched construction uses $O(N/n^2)$.",
+  "prior": "Supervisor complementary pairing and frequent-color argument at 94ad70ff0. ORACLE affine walks and cheap law at 99bd581b7. CHARGE balanced fixing and capped adaptation of Zhang v1 at a41a6cc45. MERGE projection labels and SYNTH guards inform the oracle comparisons. Hand proof with partial Lean and finite checks. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-balanced/branches.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-balanced/cost.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-balanced/oracle.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-balanced/checks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-balanced/Balanced.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-balanced/checks.py"
+  ],
+  "published": "2026-12-27T07:27:04Z",
+  "obligation": "locality",
+  "premises": "Exact $s=n^2$ paid De Morgan MCSP, $N=2^n$, $L=N/B$, $B=2^m=\\Theta(n^4\\log n)$. For each typical covered block, a message determined by its pattern, every exterior block weight and two affine exterior bits suffices at every fixed exterior. On the all-half slice each attainable branch separates balanced patterns within $\\lfloor n^2/16\\rfloor$ of a common suffix literal. With $D$ fixed physical signals, $u$ uncovered rows and no oracle answers, the separate capped cut gives $3(N-u)-4D-O(N\\sqrt{\\log n/n})$ ordinary gates in the shared ancestors.",
+  "gap": "One nonlinear exterior bit can merge accepted patterns even on the balanced slice. The binary incoming-pin inequality fails for atomic high-arity gates. A matched exact oracle redesign can force at least $B-1$ raw taps per covered block simultaneously over all prefix partitions. Forcing the interface in a small ordinary decider remains open."
+}
