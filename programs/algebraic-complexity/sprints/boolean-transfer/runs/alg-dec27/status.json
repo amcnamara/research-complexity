@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T09:24:47Z",
   "review": "2026-12-27T11:24:47Z",
   "status": "accepting",
-  "as_of": "2026-12-27T08:51:04Z",
-  "catalog_revision": 50,
+  "as_of": "2026-12-27T08:57:22Z",
+  "catalog_revision": 51,
   "tickets": [
     {
       "id": "bt-context",
@@ -601,12 +601,12 @@
       "family": "CHECK",
       "test": "Independently freeze prior exposure and a falsification test before seeing the source. Check all quantifiers, costs and possible counterexamples.",
       "verifies": "bt-moments",
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T08:38:48Z",
-      "expires_at": "2026-12-27T09:48:49Z",
+      "expires_at": null,
       "description": "What output degree and total extension dimension are necessary to compute grid parity on sparse inputs by products on bounded bands?",
-      "checkpoint_at": "2026-12-27T08:48:49Z"
+      "checkpoint_at": "2026-12-27T08:51:40Z"
     },
     {
       "id": "bt-filled",
@@ -617,9 +617,22 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T08:49:56Z",
-      "expires_at": "2026-12-27T09:50:05Z",
+      "expires_at": "2026-12-27T09:54:14Z",
       "description": "How many direct bit inspections suffice for grid existence when every table has exactly $k$ entries and adaptive witness replies are evaluated on bounded bands?",
-      "checkpoint_at": "2026-12-27T08:50:05Z"
+      "checkpoint_at": "2026-12-27T08:54:14Z"
+    },
+    {
+      "id": "bt-selector",
+      "question": "Resolve the one-selector gap you identified at the end of bt-exterior/return.md, and test the following broader claim. On the full binary cube with selector $s$ and data $x$ consider $F(0,x)=f_0(A_0x+c_0)$, $F(1,x)=f_1(A_1x+c_1)$. Each $A_i$ has full row rank and each $f_i$ has an odd number of accepting inputs on its own space. With arbitrary binary ANDs, free affine operations, constants and sharing, is the gate count at least $\\dim(\\mathrm{row}(A_0)+\\mathrm{row}(A_1))-1$? In particular prove or break exact cost $4m-1$ in (23), including several groups via affine restriction. This asks about actual functions, distinct from preserving only a layer. Give a reproducible hostile control with overlapping row spaces and a boundary case for dropping oddness. Check attribution against gate elimination and earlier lower-bound literature. If the claim works, test whether the same mechanism reaches three odd full-degree branches on disjoint data selected at $00,01,10$ of two free selector bits with arbitrary output at $11$. Track precisely where the mechanism stops. Prioritize the two-branch result. Protected to 10:55 UTC unless resolved. First checkpoint promptly. Structural mathematics only, no cryptanalysis or solver development. Keep earlier pins immutable.",
+      "family": "CONTEXT",
+      "test": "Supervisor's proposed proof to audit and credit. Keep both selector fibers with the same remaining free data directions, allowing translations depending affinely on $s$. Each current branch on its projected data image must retain odd acceptance there. For any data equation whose linear part is in a branch's current row space, exactly one right side preserves oddness. That bit is evaluation on the binary sum of the accepted projected points, hence depends linearly on the equation including its offsets. Outside the row space both sides preserve its whole image. At the first AND take the span of the two affine inputs. If data rank two, a nonzero combination can be set to one common constant good for both branches. Either a direction is outside one row space or the two preferred-value maps agree on a nonzero direction by linearity. The product is then affine. At data rank one set a spanning data form to its preferred value separately for each selector, still a single affine equation. The gate then depends only on one bit and is affine. At rank zero pay nothing. Each step reduces the joint row dimension by at most one. At the end, affine output and oddness force each projected rank at most one, with the same nonzero row if both have rank one. Test non-surjective intermediate projections, odd fibers of dimension zero, affine offsets and the rank-one exception carefully. For three branches, three distinct preferred functionals on a plane need not agree anywhere nonzero. Decide whether this is a real loss or just a defect of the proof.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T08:51:35Z",
+      "expires_at": "2026-12-27T09:54:41Z",
+      "description": "How many binary AND gates does a selector need when each of its two branches has an odd number of accepting inputs on its own data space?",
+      "checkpoint_at": "2026-12-27T08:54:41Z"
     }
   ]
 }

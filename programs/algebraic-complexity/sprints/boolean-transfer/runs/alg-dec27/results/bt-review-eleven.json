@@ -1,0 +1,51 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-review-eleven",
+  "question": "On the nearest-neighbor square grid of side $r$ put $d=r^2$ and an alphabet of $Q\\ge2$ labels on each edge. There is one input bit per incident tuple at each vertex. Let $Z$ be the parity of edge labelings for which all selected tuples are enabled. Consider a binary function $P$ on the entire cube agreeing with $Z$ on every mask with at most $k$ enabled tuples per vertex, including blanks. Write $d+h$ for its degree over $\\mathbb F_2$ after Boolean multilinear reduction. Suppose on all inputs $P=\\bigoplus_\\nu\\lambda_\\nu(\\prod_j f_{\\nu j})$, where each product is taken over a finite extension $F_\\nu$ of $\\mathbb F_2$, each $\\lambda_\\nu$ is binary linear, and each factor is an arbitrary function of the tables in at most $L+1$ consecutive rows or at most $L+1$ consecutive columns, with orientations free to mix and overlap within and across products. Let $R=\\sum_\\nu[F_\\nu:\\mathbb F_2]$ with no restriction on gates, reuse or intermediate degree. For each fixed positive integer $L$, as $r\\to\\infty$ and $k\\to\\infty$ with $k<Q$, must $R\\le(dQ)^{O(1)}$ imply $h=\\Omega_L(d\\log k/\\log\\log k)$? For $h=O(d)$ in this regime must $R\\ge Q^{\\Omega_L(d)}$? Does the latter dimension bound hold for $k\\ge Q$ at any degree for all $Q\\ge2$? Evaluate each assertion separately.",
+  "family": "CHECK",
+  "test": "Independently freeze prior exposure and a falsification test before seeing the source. Check all quantifiers, costs and possible counterexamples.",
+  "verifies": "bt-moments",
+  "summary": "For fixed $L$ and growing $k\\lt Q$, $R\\le(dQ)^{O(1)}$ forces $h=\\Omega_L(d\\log k/\\log\\log k)$, and $h=O(d)$ forces $R\\ge Q^{\\Omega_L(d)}$. For $k\\ge Q$ the dimension bound holds at every degree.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Grid parity with overlapping row and column bands"
+  ],
+  "significance": "The same endpoint separation works for all mixtures of orientations, and the degree argument allows the alphabet to grow arbitrarily slowly above the local cap.",
+  "prior": "The pinned grid proof uses vertex blanking, occupied prefixes and a count of unordered subsets. The independent test instead refines masks at doubling orders and truncates by total degree.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-eleven/review.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-eleven/checks.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-eleven/Bucket.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-eleven/Size.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-eleven/Tensor.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-eleven/Fields.lean"
+  ],
+  "published": "2026-12-27T08:57:22Z",
+  "obligation": "formal",
+  "premises": "Nearest-neighbor square grid with $d=r^2$ and $Q\\ge2$. Parity agreement on every input with at most $k$ enabled tuples per vertex, including blanks. On the entire cube each factor in each field product sees at most $L+1$ consecutive rows or columns for fixed $L\\ge1$, with arbitrary overlap, reuse and mixing. Binary linear projection per product. Charge total binary extension dimension $R$ and final Boolean degree $d+h$ only. For $k\\lt Q$ take $r,k\\to\\infty$.",
+  "gap": "All three conclusions require the all-input band representation. The proof does not bound unrestricted Boolean circuits. The independent refinement estimate is recorded separately from the three verdicts. Priority is outside scope.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T08:39:06Z",
+      "test": "Try to break a single rank cut with intersecting horizontal and vertical factors by placing many pairs of free endpoints in opposite corners of separated boxes. Test whether fixed equality paths make the restricted parity matrix an identity and each extension contributes at most its binary dimension. Stress the sparse regime by overfilling different internal tables, allowing arbitrary off-promise coefficients and cancellations. Count which independent paths can be spoiled at a given total Boolean degree. Check the two growth rates separately when the alphabet dwarfs the sparsity or the grid, and test blanks and the equality boundary.",
+      "exposure": "I previously reviewed the grid threshold, overlap and degree conversions in this sprint, followed by results on Hamming labels, parity, shared DAGs and homogeneous layers. I know the sprint background and grid parity tensors, squarefree coefficient recovery on sparse masks, and restriction and matrix rank arguments. Earlier grid work is relevant prior exposure. I have seen only the statement for this assignment and have not opened its evidence or a new verdict."
+    },
+    "pin": {
+      "at": "2026-12-27T08:46:50Z",
+      "revision": "8575d43b633cb3cc5fb43b8cc55792af3205f222",
+      "files": {
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-moments/Tree.lean": "641c011eaeef97ff8588643d76b40abf281e918d1cce6de3cee54c006e8f8613",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-moments/branching.md": "82ba03d00280eb4a10c302f35554b4f364d3a0d6773cec7361050edecac3d46c",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-moments/branching.py": "8554efbd32ea791e8d549a42ac69442f0f1163a247e7dcfc181c7117c3a28b3b",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-moments/grid.md": "4d8d104aa82cb3a79cfd5f7e570b5f33e3e4d710b4584c87b18d22e0e401d009",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-moments/grid.py": "3fac266d0d689c90f30a49518461bdccf161216055d1359cf524162e667e2a3f",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-moments/interpolation.md": "fde968b2d3830d6e399c99b4e41fec3fb5a2c81aa3d525a4caebe612ee15d300",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-moments/orbits.py": "cb51a1e05fe7833a9266f0163d43966f8851ef49658a0bc2e4a4c9b6c9820b39",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-moments/transfer.md": "eaf59657b5319a77df63021a91aad7b2c420c1ce91c12c1abe9ee881cba5053f"
+      }
+    }
+  }
+}
