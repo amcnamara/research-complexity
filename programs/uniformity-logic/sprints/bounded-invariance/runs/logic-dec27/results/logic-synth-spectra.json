@@ -1,0 +1,38 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-synth-spectra",
+  "question": "Under symmetry, test the missing exact-size comparison for the two-variable control at 6aa4f69c10aae28283de9f2ed77721915c438a35. With equality, counting quantifiers, one digraph $E$ and one genuine auxiliary directed successor $S$, is the set of sizes where one fixed $E$ at that size admits two successors with different answers effectively ultimately periodic for each sentence? Separate all digraphs, undirected perfect matchings, and spanning directed paths as input classes. Recover a single deterministic exact-size inspector polynomial per description if justified. Check whether the finite forest reductions of Charatonik et al. preserve the cardinality required to invoke the spectra theorem of Kopczyński and Tan. Identify the exact published overlap, first missing premise, or obstruction. State the consequence for the SYMMETRY three-name comparison. No new three-variable encoding. Structural only, no cryptanalysis or solver development. Protect through 12:54 UTC unless resolved or decisively blocked.",
+  "family": "SYNTH",
+  "test": "Test both directions of the size correspondence with two successors and the same edge table. In particular distinguish first failure from isolated missing sizes and changes to the domain in model transformations.",
+  "verifies": null,
+  "summary": "With two variables, counting and a genuine auxiliary successor, exact disagreement sizes are effectively ultimately periodic on digraphs, directed paths and perfect matchings.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-symmetry-next",
+    "uses=logic-dec27/logic-check-next",
+    "uses=logic-dec27/logic-synth-matching"
+  ],
+  "subjects": [
+    "successor invariance",
+    "finite spectra"
+  ],
+  "significance": "The control distinguishes isolated missing sizes after the first failure. One sentence without counting realizes every allowed triple of periodic spectra. The checked three-name path example has unbounded gaps, excluding exact spectrum equality even with counting.",
+  "prior": "Charatonik et al., LPAR 2018, Lemmas 1 and 7–11 give the forest method. The domain audit and a guarded two-forest reconstruction justify applying Kopczyński and Tan, Theorem 2.1. The assigned control already gives the adjacent exchange. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/paths.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/supports.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/forests.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/Splice.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/Rooted.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/controls.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-spectra/branch.py"
+  ],
+  "published": "2026-12-27T09:24:38Z",
+  "obligation": "symmetry",
+  "premises": "At each size $n$, compare two spanning successors on one existentially chosen $E$. Use an adjacent exchange, then remove one or two designated successors on the same carrier. Unrestricted $E$ can change during joint repair. Ordinary finite counting thresholds and unary size give a single deterministic inspector in time $c_d(n+1)$ including preprocessing for description $d$.",
+  "gap": "The size theorem gives no preservation of a prescribed graph during repair and no lower bound for unrestricted inspectors. The three-name path comparison uses the checked direct construction. Its matching counterpart depends on the earlier matching candidate. The new proof awaits independent review."
+}
