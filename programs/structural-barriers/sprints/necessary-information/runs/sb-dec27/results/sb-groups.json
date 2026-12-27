@@ -1,0 +1,37 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-groups",
+  "question": "Use --obligation prediction. Keep the exact sb-basis contract at e8f125d1d0c22786460b53284892b51e3cc63e44. On disjoint groups of a fixed size $g$, questions are the individual coordinates after one fixed invertible binary linear transformation within each group. Physical bit reads have independent correctness $3/4$. Pointwise error at most $1/3$, late question, no extra retained control, worst path reads, report rate $1-H_2(1/3)+\\eta$ in bits, first take the number of groups to infinity then let $\\eta\\downarrow0$. Characterize when the leading coefficient per physical bit of $\\log_3(1/\\eta)$ is strictly below two. Decide whether the pair saving predicts a general criterion or fails once coordinates overlap. Freeze competing predictions and a fresh falsifying group before testing it. Protect to 16:45 UTC or resolution. Structural research only. No cryptanalysis or solver development. Use project math conventions.",
+  "family": "SYNTH",
+  "test": "Test whether information about other coordinates sufficient to choose what to skip can actually be acquired before reading the affected bit. Require a joint code under the original per-question contract. Stop at a criterion, a separating bounded group, matching prior result or first missing implication.",
+  "verifies": null,
+  "summary": "For fixed invertible binary groups near report rate $1-H_2(1/3)$, adaptive noisy reads beat the leading coefficient $2$ of $\\log_3(1/\\eta)$ exactly when some physical bit affects an even number of answers.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-basis",
+    "uses=sb-dec27/sb-slack"
+  ],
+  "subjects": [
+    "adaptive sampling",
+    "indirect rate distortion",
+    "block sensitivity"
+  ],
+  "significance": "The pair saving extends without an isolated pair. For $(a,a\\oplus b,b\\oplus c)$ the leading lower and upper bounds $14/9$ and $46/27$ rule out both the singleton price and adding the two separate discounts.",
+  "prior": "Nisan (1991) defines block sensitivity. Gu, Li and Xu v1 Theorem 1 bounds noisy queries for a specified function. Liu, Simeone and Erkip v3 Proposition 6 fixes samples in advance. Martinian, Wornell and Zamir (2008) Theorem 2 treats encoder knowledge of distortion information. These controls leave the joint adaptive report price open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-groups/return.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-groups/prediction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-groups/converse.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-groups/construction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-groups/verification.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-groups/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-groups/BlockCharge.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-groups/formal.py"
+  ],
+  "published": "2026-12-27T13:00:51Z",
+  "obligation": "prediction",
+  "premises": "Use $n$ disjoint groups of fixed size $g$, one common invertible transform, independent physical reads correct with probability $3/4$ and free coins and computation. Only public coins and $\\lfloor ng(1-H_2(1/3)+\\eta)\\rfloor$ bits including control reach the reader. Charge maximum reads at error at most $1/3$ per fixed word and late question. Take $n\\to\\infty$ first. Two list indices permit omitting the last measurement wherever both choices give equal loss.",
+  "gap": "Overlap prevents adding independent savings. The criterion bounds the upper limit strictly below $2$ for any even column and gives coefficient $2$ otherwise. Exact coefficients and convergence of the ratio with multiple overlapping even columns remain open, as do priority and independent review."
+}
