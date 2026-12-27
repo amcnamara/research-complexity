@@ -1,0 +1,42 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-fiber",
+  "question": "Fix a law on lists of $m=2^w$ words of $2w$ bits and a precise parity observation budget. Derive an image bound on correctly accepted distinct lists for separately quantified errors, or disprove the proposed extension. Track both conditional errors, sparsity and any randomization. Compare polynomial-length transfer to the $n^2$ decision threshold. Structural only. No cryptanalysis or solver development. Protect through hour 4 unless settled earlier.",
+  "family": "FIBER",
+  "test": "Test a biased constant decoder and concentrated exceptional fibers. Specify exactly how errors affect the stabilizer or density argument.",
+  "verifies": null,
+  "summary": "For uniform lists, one polynomial-length query to the $n^2$ slice has vanishing conditional advantage at $r\\le w/2$. At $r=2w-c$ for fixed $c\\ge1$, a nonuniform randomized query attains zero false acceptance and $\\exp(-\\Omega_c(w\\log w))$ false rejection.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-local"
+  ],
+  "subjects": [
+    "element distinctness",
+    "sparse images",
+    "adaptive parity decision trees"
+  ],
+  "significance": "A sparse image excludes constant conditional advantage at low depth even with concentrated errors. At every fixed positive deficit below exact parity depth, one query can already have zero false acceptance and superpolynomially small false rejection.",
+  "prior": "LOCAL supplies the exact restriction, collision cube and pair blocks. Rado gives independent representatives. Golovnev et al. ICALP 2019 use Lupanov synthesis for biased tables. Li 2026 Theorem 1 counts threshold fibers given a maximum fiber size. This bound uses conditional errors and a weighted partition. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/comparison.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/fiber.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/queries.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/packing.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/controls.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/rows.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/verification.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/replay.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/check.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/edges.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/row_check.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/Moment.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/Incidence.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-fiber/RowBudget.lean"
+  ],
+  "published": "2026-12-27T05:01:06Z",
+  "obligation": "density",
+  "premises": "Uniform ordered lists of $m=2^w$ independent $2w$-bit words. The seed is independent. Each output bit uses at most $r$ adaptive affine parity tests. The decoder sees only the output and seed. With distinct probability $p$, conditional false rejection $\\alpha$ and false acceptance $\\beta$, positive $1-\\alpha-\\beta$ forces at least $p(1-\\alpha)(1-2^{-r-1})^{-m(1-p)(1-\\alpha-\\beta)/(p(1-\\alpha)+(1-p)\\beta)}$ correctly accepted images in expectation. The construction uses one nonuniform hard table, one shared witness for all hit groups and $2^n\\le 2m^2 w^3$ positions. All De Morgan gates count.",
+  "gap": "With one polynomial-length query at $r=2w-1$ and zero false acceptance, achieving false rejection $2^{-w^2}$ remains open. The encoder charge cannot be imposed on a redesign computing only the decision. No ordinary MCSP lower bound follows. Lean covers selected implications. The partitions, cube embeddings and circuit synthesis await independent review."
+}
