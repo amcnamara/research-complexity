@@ -1,0 +1,42 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-syntax-three",
+  "question": "Under syntax, test a change of model at the unit logarithmic threshold. Use a fixed deterministic finite control with exactly three named heads reading a single binary word of length $m$. Start together on the left marker. Each instruction reads the three symbols and simultaneously stays or advances one per head, clipped at the right marker, with no position, order or coincidence test and no other storage. Let $G(m)$ be the maximum of largest minus smallest position over all words of length $m$ and all configurations including endmarkers, rejections, halts and loops. Does $G(m)\\le\\lceil\\log_2(m+2)\\rceil+b$ for every $m$ and a fixed nonnegative integer $b$ force $\\sup_m G(m)<\\infty$? Distinguish $b=0$ if needed. Identify the consequence for promised global emptiness separately from inspection through a unary bound. Compare the two-head first-visit argument and the constant synchronization literature, specifying exactly what fails if unresolved. Structural only, no cryptanalysis or solver development. Protect through 12:35 UTC unless resolved or decisively blocked.",
+  "family": "SYNTAX",
+  "test": "Test whether a third position inside the span can retain row boundaries or progress that the two extreme heads cannot observe. Include exchanges of head order, all truncations and a halt on the move reaching the right marker.",
+  "verifies": null,
+  "summary": "For three deterministic nonsensing one-way heads on one binary word, the all-input span bound $G(m)\\le\\lceil\\log_2(m+2)\\rceil+b$ forces constant span for every fixed $b\\ge0$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-syntax"
+  ],
+  "subjects": [
+    "three-head automata"
+  ],
+  "significance": "Promised global emptiness is decidable even without $b$ supplied. Compliance with a supplied cap is decidable as well. Inspection through a unary bound is polynomial per fixed description by finite windows. The proof even forces $G(m)-\\log_2(m+2)\\to+\\infty$ when span is unbounded.",
+  "prior": "Ibarra and Tran, section 7.1, Theorems 14 and 16, separate finding whether a constant exists from testing a supplied constant. Cairoli, Theorem 1, gives the product maximal inequality method. The earlier two-head first-visit proof has only one old stream. Priority for the three-head implication is open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/unit.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/critical.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/windows.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/placements.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/Prefixes.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/Exposure.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/matching.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/doubling.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/tails.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/deficit.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/sensing.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/weight-test.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/end-test.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/Stride.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/allowance.md"
+  ],
+  "published": "2026-12-27T10:10:29Z",
+  "obligation": "syntax",
+  "premises": "All heads start at the left marker. Instructions read three symbols and simultaneously stay or advance by one, clipping at the right marker. Count every cut through halting, rejection and loops. The proof counts median advances by smaller adjacent gap, combines two-prefix gain estimates with repeated visits at equal span, and replays on one common word.",
+  "gap": "Independent review is pending. Lean checks a dyadic rectangle bound and the score and counting inequalities. Graph realization, path concatenation, limits and summation are hand proofs. The implication requires an all-input promise and gives no global algorithm for a cap checked only on proposed witnesses."
+}
