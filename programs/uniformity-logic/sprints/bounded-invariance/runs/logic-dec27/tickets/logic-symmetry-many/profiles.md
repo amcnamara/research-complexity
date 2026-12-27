@@ -39,7 +39,7 @@ A valid colouring exists on the same domain. For each active neighbor $y$ of $x$
 
 Freeze as base the original predicates, truth bits, witness bits and colours. A vertex label specifies **all** unary and diagonal binary base facts at a vertex. For each active pair orient the description from smaller to larger colour. Its class $e$ specifies both endpoint labels and **all** base binary facts in both directions on that pair, including the complete bundle of successor directions. Its slots are the low and high ends of this class. The profile of a vertex stores its label and the set of incident slots. It omits the other endpoint's entire profile. A set suffices because there is at most one active neighbor of any given colour.
 
-Use a unary predicate for each possible profile. Require the indicated label and exactly the declared set of incident slots. Existence of a slot is a two-name existential test on the complete pair diagram, and exclusion uses negation. These profile predicates are bookkeeping outside the base. All conditions through this point form one **ordinary** two-variable counting sentence $`\Lambda`$. They place no external successor constraint on any relation.
+Use a unary predicate for each possible profile and require exactly one such predicate at every vertex. Require the indicated label and exactly the declared set of incident slots. Existence of a slot is a two-name existential test on the complete pair diagram, and exclusion uses negation. These profile predicates are bookkeeping outside the base. All conditions through this point form one **ordinary** two-variable counting sentence $`\Lambda`$. They place no external successor constraint on any relation.
 
 ## Which vectors are allowed
 

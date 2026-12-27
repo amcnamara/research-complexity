@@ -1,0 +1,37 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-symmetry-many",
+  "question": "Under symmetry, extend the two-successor control at 997cee91b988fc3a8ee34446caa61be7bdcaa3cb. A sentence has equality, two reusable variable names, fixed integer counting quantifiers and arbitrary unary and binary relations. In addition it sees a finite list of directed immediate successors of independent linear orders of the same positive finite carrier. No comparisons or arithmetic. Change only the first successor, keeping every other relation and the carrier fixed across the two evaluations. For three successors, and if possible any fixed list per sentence, can one deterministic algorithm decide existence of disagreement at exactly unary size $n$ in time polynomial per fixed description? Separate a size preserving translation, exact inspection and global existence. Compare Jeż, Michaliszyn and Witkowski, arXiv 2610.19943v1, Theorem 1 and pp. 3–5. They treat ordinary two-variable logic and explicitly flag witness multiplicities. Seek a counting-compatible construction or isolate an actual failure. No need to redo the one- and two-successor cases. Structural only, no cryptanalysis or solver development. Protect through 13:22 UTC unless resolved or decisively blocked.",
+  "family": "SYMMETRY",
+  "test": "A cycle may split its edges between two other successors. Test whether simultaneous cancellations preserve the required counts and all fixed relations within a pair. Count bit cost and preserve the actual size.",
+  "verifies": null,
+  "summary": "With two variables and counting, disagreement at exact unary size is decidable in polynomial time per fixed sentence for any finite list of independent successors, varying only the first.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-synth-spectra",
+    "uses=logic-dec27/logic-symmetry-next"
+  ],
+  "subjects": [
+    "successor-invariance",
+    "finite-model-theory",
+    "descriptive-complexity"
+  ],
+  "significance": "Disjoint sets of pairs let whole diagrams move while keeping witness counts. Signed cancellation handles split cycles at exact size. One additional independent order gives a separate global decision on the same vertices.",
+  "prior": "Jeż, Michaliszyn and Witkowski, arXiv 2610.19943v1, Theorem 1, pages 3–5 and Section 4 give ordinary two-variable decidability and cancellation. Kopczyński and Tan, Corollary 9.1 gives local count vectors. The candidate preserves counting under every simultaneous matching. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-many/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-many/profiles.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-many/exact.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-many/global.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-many/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-many/Rectangle.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-many/diagrams.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-many/permutations_test.py"
+  ],
+  "published": "2026-12-27T09:45:34Z",
+  "obligation": "symmetry",
+  "premises": "Positive finite carrier, equality, two names, fixed integer counting, arbitrary unary and binary predicates and independent linear successors without order comparisons. Choose one common table for both evaluations and change only the first successor. Unary size, deterministic exact decision, polynomial degree depending on the sentence.",
+  "gap": "Independent review is due for simultaneous completion, the effective joint profile image and the extra successor translation. Global existence uses a preprint theorem. The argument gives no periodicity for the final sizes or restriction on general inspectors."
+}
