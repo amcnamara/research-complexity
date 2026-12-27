@@ -152,6 +152,45 @@ def check_covers():
     return cases
 
 
+def check_tower():
+    # Binary basis ordered by the quadratic tower, c_d its last basis vector.
+    def multiply(x, y, d):
+        if d == 1:
+            return x & y
+        e = d // 2
+        mask = (1 << e) - 1
+        x0, x1 = x & mask, x >> e
+        y0, y1 = y & mask, y >> e
+        a = multiply(x0, y0, e)
+        b = multiply(x1, y1, e)
+        h = multiply(x0 ^ x1, y0 ^ y1, e)
+        return (a ^ constant(b, e)) | ((h ^ a) << e)
+
+    def constant(x, d):
+        if d == 1:
+            return x
+        e = d // 2
+        x0, x1 = x & ((1 << e) - 1), x >> e
+        return constant(constant(x1, e), e) | (constant(x0 ^ x1, e) << e)
+
+    checked = 0
+    for d in (1, 2, 4, 8):
+        c = 1 << (d - 1)
+        powers = c
+        trace = 0
+        for _ in range(d):
+            trace ^= powers
+            powers = multiply(powers, powers, d)
+        assert powers == c and trace == 1
+        for x in range(1 << d):
+            assert multiply(x, c, d) == constant(x, d)
+            assert multiply(x, x, d) ^ x != c
+            products = {multiply(x, y, d) for y in range(1 << d)}
+            assert len(products) == (1 << d if x else 1)
+            checked += len(products)
+    return checked
+
+
 def check_constants():
     # r(1-H(a/b)) > u/v via exact integer arithmetic.
     for r, a, b, u, v in [(8, 1, 4, 3, 2), (8, 1, 8, 365, 100),
@@ -166,8 +205,11 @@ def check_constants():
         assert 1 + (k+1) * sigma <= Fraction(7, 2)
         assert 2*sigma < mu and sigma == alpha*nu == nu/(1+j*nu)
         assert 1 + j*nu == 1/alpha and 2*mu == 2-sigma
-        assert (1+mu)*sigma <= Fraction(15, 32)
-        assert 1+(k+1)*(1+mu)*sigma < 6
+        assert 1 + (k+1)*2*sigma <= 6 and 2*sigma <= Fraction(1, 2)
+        low = mu*sigma/(1-sigma)
+        mid = sigma/(1-sigma)
+        assert sigma < low < mid < 2*sigma
+        assert low*(2*j+1) == mu and mid*(2*j+1) == 2*sigma*(j+1) == 1
     assert 3**4 < 2**7
     return j
 
@@ -177,4 +219,5 @@ if __name__ == "__main__":
     print("colorings, failing colorings, encodings", check_grouping())
     print("short, charged, changed from negative", check_splices())
     print("cover tests", check_covers())
+    print("tower products", check_tower())
     print("degrees", check_constants())
