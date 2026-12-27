@@ -1,0 +1,64 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-check-code",
+  "question": "Fix any constant integer $d\\ge0$. For a total increasing bit $f$ on $n$ inputs compare two minimum costs. Use exact nonuniform DAGs with unrestricted depth, redesign and sharing, free constants, inputs, wires and fan-out. Count each binary AND, OR and unary NOT once including input NOTs. Positive means no NOT. (I) Pay for $r$ ports and all gates in a positive map $E(x)=(x,P(x))$ and a circuit $F(z)=A(z)\\lor(B(z)\\land\\neg[2|z|\\ge r])$ using positive $A\\le B$ and the full threshold cost. Require $F$ increasing on all independent port words and $F(E(x))=f(x)$. (II) Pay $n+m$ plus all positive gates. Choose $m$ labels, nonnegative integers $a+b=m-1-d$ and two banks of positive tests $P_i,Q_i$ on separate abstract $n$-bit inputs with $P_i(x)Q_i(\\bar x)=0$ for every label and input, where the bar denotes bitwise complement. Give positive circuits $U,V$ on the $m$ labels. Identify sets with indicators. Every true word admits $S\\subseteq P(x)$ with $|S|\\le a$ and $U(S)=1$. Every false word admits $T\\subseteq Q(\\bar x)$ with $|T|\\le b$ and $V(T)=1$. All sets with $U(S)=V(T)=1$, $|S|\\le a$, $|T|\\le b$ must intersect, even outside both images. Do fixed polynomials depending only on $d$ bound each cost by a polynomial in the other plus one? Does this also hold if $Q_i(\\bar x)=1-P_i(x)$ is required? No complementary inputs are provided to the encoder.",
+  "family": "CHECK",
+  "test": "Check just these two comparisons. Freeze prior exposure and the first independent test before any source disclosure. Separate mathematical scope, verification and priority. Bounded structural review through handback or cutoff. No cryptanalysis or solver development.",
+  "verifies": "sn-total-code",
+  "summary": "For each fixed $d\\ge0$, total majority codes and globally intersecting short witnesses with $a+b=m-1-d$ have polynomially equivalent costs for both compatible and complementary banks.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sn-dec26/sn-majority",
+    "uses=neg-dec25/neg-sign-tribes",
+    "uses=neg-dec25/neg-share-eliminate"
+  ],
+  "subjects": [
+    "total majority",
+    "short witnesses"
+  ],
+  "significance": "The independent proof uses dual votes and different padding. A separate Lean check composes the pinned switch with the majority decoder on arbitrary block weights. One-bit failures isolate the roles of global intersection and the raw input margin.",
+  "prior": "The pinned proof adapts projection and deletion. Earlier related reviews and summaries are disclosed in the freeze. Compare Jukna and Lingas (2022), Definition 1, and Valiant (1986) on slices. Priority remains open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-code/review.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-code/independent.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-code/Gap.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-code/Flags.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-code/checks.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-code/Decoder.lean"
+  ],
+  "published": "2026-12-27T00:44:12Z",
+  "obligation": "saving",
+  "premises": "Exact nonuniform DAGs for a total increasing bit. Charge binary AND and OR and unary NOT once with sharing, including the full majority. Retain and pay for all raw ports and charge $n+m$ plus all positive gates for the banks. Each fixed $d\\ge0$ uses nonnegative caps $a+b=m-1-d$. Require both coverages and intersection of all accepted short pairs, even outside the images. Compatibility suffices and complementary tests are allowed on separate abstract inputs.",
+  "gap": "The comparison leaves open whether every increasing one-NOT source admits a polynomial cost code. It supplies no uniform polynomial for growing $d$. The Lean proofs cover witness, switch and decoder semantics. Circuit realization, gate prices and minima are checked by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T00:24:15Z",
+      "test": "Try to falsify both directions by forcing a true low-weight witness and a false high-weight witness to meet only through a raw coordinate. Test unseen independent port words including comparable words across the tie, constant outputs, empty supports, both threshold parities, asymmetric caps and partially unused labels. In the code-to-bank direction try extracting bounded supports from the two sides of the majority cutoff and count any lost boundary layers when d is positive. In the bank-to-code direction try constructing a monotone completion on arbitrary label sets; search for disjoint accepted small sets off the images and for failures of monotonicity on a one-bit step. Track raw ports, padding, sharing and threshold cost, and distinguish dualizing a positive circuit from giving the encoder complemented bits.",
+      "exposure": "This session reviewed sn-check-pairs, sn-check-adjacent, sn-check-signed, sn-check-three, sn-check-one-pair, sn-check-cells and sn-check-six. I know the cofactor interval, monotone dual circuits, weight layers, threshold masking, total versus promised extensions and earlier sn-majority results including positive codes and majority on all raw ports. Previous searches, receipts, reports and commit summaries mentioned total codes, test banks, finite tests and a partial band comparison. I cannot claim a fresh session. I do not recall reading the proof for the exact fixed-gap bank comparison."
+    },
+    "pin": {
+      "at": "2026-12-27T00:34:09Z",
+      "revision": "66995a67ec90014b9763ae37f09b6998597a6203",
+      "files": {
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/Cross.lean": "a370d4fac95deddb83315548e165fffc382291ad95ad054069cec3ce72a93827",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/Patterns.lean": "12a32829ecf5e39d95ea542972941d96324266e912bfb3f103327e120008f606",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/Repair.lean": "c425ab352cb11d170b9d612d05b5d42cc2be730df87be1a36386f3fae307ab6f",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/checks.py": "af7c1e3b9e2c3229c4d1d55e6ad73f0eb2d3d2235e3f0f80c9a8fd4f654fc761",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/closure.md": "8223eeeaaf40ad35427735bdb6f9b68db641e90e387adbe2cd226abcd229d786",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/closure.py": "1c2c52d74319e5a87550842fb2410142ed67285853d36716d08a02c4f40efabd",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/criterion.md": "194e8cd027ae8419079074efd7f873c12d269cdad8e163084a4b3c44f77a40d7",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/gap.md": "a3dab1902b35dac8be85cd2f1af5851149deacde23b12c4fd8b9a781a466a9cf",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/gap.py": "1b151605ff80a5266c79501703f4f4951e57db7272716756bac0f493f36323b4",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/patterns.md": "b581227fb2ac5aca89a36b8fdb028fabc74f527b07302ca022bef3dc58db012a",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/patterns.py": "383a370ae47f6d580136e8871a1db52dbffc0bfb1a68448c31b923d28441d121",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/result.md": "53c0628e040d74b050e1c6b0e942f4ebfd6cac0d479a7ad7401568a01489034e",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/statement.md": "27705711966d36d030a6d07710e27236e547ae3190479bc6d3bc6b5d20967b8e",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/supports.md": "5ca4b0558ba64fb0f76f0224851b3abe2b4b095a51d6638f5416950fb0191eb1",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/supports.py": "71f919e1c2a5ad9522e643429739618e81d4187257745cf565feaeba2c0b2c19",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/results/sn-total-code.json": "199ee5c1c36ce551a5255e3eefaaf7c1f9b2f8e6d4ae0c361bf488ff0b87cf16"
+      }
+    }
+  }
+}
