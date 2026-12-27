@@ -1,0 +1,50 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-restriction",
+  "question": "For all sufficiently large powers of two $N$, put $s=N/4096$, $k=N^2$, $J=2^{[N]}$, $X=\\mathbb F_2^{10N}$. An array $R$ has entries $R_{j,v,l}\\in X$ for $j,l\\in J,v\\in[k]$. Interpret it as a linear map on $Z=\\mathbb F_2^{[k]\\times J}$ by $R(z)_j=\\sum_{v,l}z_{v,l}R_{j,v,l}$. Write $D_j=(R_{j,v,j})_{v\\in[k]}$. For a public balanced coloring $c:X^k\\to\\{0,1\\}$, a supplier input $x=(S,R)$ consists of any $s$-subset $S$ of $[N]$ and any such array satisfying $c(D_j)=[|j\\cap S|=1]$ for every $j$. An observer $y=(u,G,W,V)$ has $u\\in[k],G\\in J$, any binary linear map $W:H_{u,G}\\to X^J$ on $H_{u,G}=\\{z\\in Z:\\sum_{l\\ne G} z_{u,l}=0\\}$, and $V\\in\\{0,1\\}^N$. Write $d_G(W)=(W(e_{v,G})_G)_{v\\in[k]}$ with standard basis vectors. The reader sees $i\\in[N]$. Exactly when $i\\in S\\cap G$, define $f(x,y,i)=[W=R|_{H_{u,G}}]c(d_G(W))V_i$. Every false restriction on a legal triple therefore requires zero. All maps are public and local work is free. Only the displayed arguments and the shared coins, independent of the fixed legal triple, are available to each predicting or encoding map. Message lengths are fixed, binary and include control. No other channel is available. Is there such a coloring for each size with the following properties? The minimum total nonnegative weight on complete rectangles inside $\\{(x,i):i\\in S\\}$ covering each incident pair to weight at least one equals $N$. Separate predictions $D_1(\\alpha(x),y,i)$ with nine transmitted bits and error at most $1/3$ per triple and $D_2(\\beta(x,y),i)$ with one exact bit exist, with one bit optimal for the exact second code. For chains $D(B(A(x),y),i)$ with error at most $1/3$ per triple, $|A|=p, |B|=q$, there is a chain with $p=9,q=N$ and every chain has $p\\gt N/2^{16}$ or $q\\gt N/2^{21}$.",
+  "family": "CHECK",
+  "test": "Disclose prior exposure and freeze your own adverse test before receiving the source revision. Review the statement as written. Protect to 19:12 UTC or resolution. Use project math conventions. Structural only. No cryptanalysis or solver development.",
+  "verifies": "sb-constant",
+  "summary": "With $w=N$, nine first bits and one exact second bit suffice separately, yet every chain needs $p\\gt N/2^{16}$ or $q\\gt N/2^{21}$ at error $1/3$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "communication",
+    "information"
+  ],
+  "significance": "The example defeats a uniform sublinear conversion at a constant first budget. A separate block experiment gives the explicit lower thresholds by charging how much the observer learns from the excluded positions.",
+  "prior": "Lee and Shraibman, Definition 1, give cylinders omitting a coordinate. Sundaresan, Theorem 3, uses a joint promise. Du et al., Theorems 3.1 and 5.7, use another promise or a product input law. The comparison here controls the maximum across messages. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-restriction/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-restriction/Color.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-restriction/Menus.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-restriction/Blocks.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-restriction/audit.py"
+  ],
+  "published": "2026-12-27T15:40:52Z",
+  "obligation": "chain",
+  "premises": "All sufficiently large powers of two $N$. One fixed balanced coloring, $s=N/4096$, $k=N^2$, diagonal singleton flags, arbitrary proposed restrictions and legality exactly $i\\in S\\cap G$. False restrictions require zero. Free public maps and local work, fixed binary lengths including control, independent public coins after each fixed legal triple and no extra channels. The first code and chain have pointwise error at most $1/3$. The second code is exact. A chain with $p=9$ and $q=N$ exists.",
+  "gap": "Only the pinned restriction statement is confirmed. Optimal first length and polynomial bounds on the private input lengths remain open. Lean verifies view identities, finite paired coloring, selection and averaging, and the posterior comparison under stated inputs. Probability estimates and assembly are hand arguments. Prior exposure to nine related reviews was frozen before the pin.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T15:12:06Z",
+      "test": "First test whether the restriction itself leaks the other singleton labels: parameterize all completions of each output row, including the exceptional G row. Try a coloring depending on a few coordinates, and a short A that encodes a parity or selector of the hidden cells and is decoded with W. For general balanced colorings test whether slice imbalance and correlations under two choices of the missing coordinate can be made small simultaneously after an arbitrary first message. Compare the resulting legal singleton law with one where the receiver must account for many possible indices. Check both numerical thresholds using explicit information or counting bounds. Independently test a rank-one false restriction against nine public bits including the chance of a probe outside H, the exact zero-bit obstruction, and the largest multi-position rectangle.",
+      "exposure": "Reused CHECK session with nine earlier reviews covering the deterministic opening, public coins, fractional cover, allocation, weighted, total-query, permutation, marked tuple and fixed-column polynomial gate statements. I know related program material, leads and prior searches. In particular I used a singleton distribution, certificate simulation and an adjacent-subsets information test in the gate review. I have seen this isolated assignment. I have not opened this parent or any new deferred documents or search results for this assignment before freezing. Treat the review as informed."
+    },
+    "pin": {
+      "at": "2026-12-27T15:12:28Z",
+      "revision": "22a74dbec8575523faf3008000edecd18cd23a1a",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-constant/View.lean": "18aa1e07936f5b4aff54f0be63085a3938577440c5c70875b96abf6ef733ad7a",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-constant/comparison.md": "dc37c437ee6848df794296bdbac653575da1adb0d4817064d7e851ee5af53905",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-constant/proof.md": "d88aa552ced6190916f48cf66ec30ff6f52c52c9b73b47c7135f28fce3b6fb9c",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-constant/replay.py": "98837921a5ca5907e4123269a80abacb21b9be186e1dd8c53c2315841dd693ea",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-constant/transfer.md": "9ef36b1d4b1bc55684f594201eaff32c7171abf2b2d18c2cc6738cfeca44e898",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-constant/verify.sh": "c49e4ee7232e991b051229af747cdd4975020dc224613ea234ff98ec15257e70",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-constant.json": "f460da8447cfc8b2b0e5686a6c5320bff1f6910345ec399fbbd58adde15dc71c"
+      }
+    }
+  }
+}
