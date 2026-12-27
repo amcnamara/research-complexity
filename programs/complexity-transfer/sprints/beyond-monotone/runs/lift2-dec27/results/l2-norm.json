@@ -1,0 +1,41 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-norm",
+  "question": "Circuit. On the two-vertex-connected bounded-degree expanders, fixed positive expansion and odd charge of the two-address closure experiment, take the law in your published l2-mass star thinning result at 84b18df185282c0c292a9ef0d58d37215e8b0882. For any deterministic monotone test accepting every raw row, with $s$ physical binary gates, let $A$ be the maximum over all wires of the sum of absolute real Fourier coefficients on uniform global address assignments. Does column rejection mass satisfy $p\\le e^{-cv}(P+s+1)^a(A+1)^b$ for constants $a,b,c>0$ depending only on expansion and degree? Prove this, give contrary evidence, or quantify the additional premise needed for robust truncation. Preserve both closures, all outputs and physical sharing. This would remove the exact sparsity requirement, e.g. for rare conjunctions. Keep structural. Protected until 20:10 UTC or decisive handback.",
+  "family": "GLOBAL",
+  "test": "First record a prediction. Assess rare row events that can matter after conditioning on the odd demands. Distinguish uniform error from error after each local restriction. Require a bound after all gate contributions, including reuse.",
+  "verifies": null,
+  "summary": "On the star law, $p\\le e^{-\\gamma v/16}(P+s+1)^4(A+1)^5$ if each wire has at most $e^{\\gamma v/8}$ row Fourier coefficients of magnitude above $e^{-\\gamma v/4}$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-mass"
+  ],
+  "subjects": [
+    "Fourier spectral norm",
+    "monotone circuits",
+    "Tseitin"
+  ],
+  "significance": "Target projection handles an indispensable rare branch with one charged error. A second sufficient criterion handles arbitrary mixtures of local parity systems. The proofs preserve physical sharing. Partial Lean coverage and finite author replays are included.",
+  "prior": "The earlier l2-mass argument counts exact frequencies. Gopalan et al., Theorem 8.1, accounts for small absolute tails by Boolean granularity. Sanders, Theorem 1.1, allows unrestricted subspaces. Here uniform demands control errors only in retained target cosets. Priority is unresolved.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-norm/evidence.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-norm/project.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-norm/scope.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-norm/local.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-norm/demands.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-norm/dense.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-norm/rounding.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-norm/tails.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-norm/Gap.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-norm/Errors.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-norm/dense.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-norm/moments.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-norm/project.py"
+  ],
+  "published": "2026-12-27T17:38:46Z",
+  "obligation": "circuit",
+  "premises": "Two-address closures, a sufficiently large two-vertex-connected bounded-degree expander and any odd charge. The fixed law thins separated stars and has uniform odd demands. A deterministic monotone test accepts every row. Count $s$ physical binary gates once with free constants, wires, depth and reuse. For order $v$, ports $P$ and maximum row Fourier norm $A$, the stated coefficient condition uses a fixed $\\gamma>0$ depending only on degree and expansion. More generally each gate and Boolean square pays the number of retained target frequencies times its mean squared row error in (16).",
+  "gap": "The bound from $A$ alone remains open. Neither a gap in coefficient sizes nor an approximation with sufficiently small total weighted error has been derived for arbitrary circuits. A bounded-norm circuit forces errors in unprojected signed sums on at least $1/32$ of masks, yet rejects exponentially little mass. This limits a proof method."
+}
