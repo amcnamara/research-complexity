@@ -1,0 +1,38 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-meet-laws",
+  "question": "Let $f$ be any nonconstant increasing bit on $m$ raw inputs, given by an exact circuit of total size $s$ with at most one NOT. Use nonuniform binary AND and OR, count every gate once including complements, free wires, constants, sharing and depth. Fix $D=896$ and $0<\\epsilon\\le 1/2$. For every law $\\mu$ on maximal rejecting words suppose some positive circuit $C_\\mu\\ge f$ of size at most $P$ rejects the bitwise meet of $D$ independent samples with probability at least $\\epsilon$. Is $S_0(f)\\le \\mathrm{poly}(m+s+P+1/\\epsilon)$ with one fixed polynomial? Permit redesign of the cover for each law. If unresolved, determine which loss survives for the ratio to $s+P$ on the fixed-loss controls, or test whether the needed condition on the laws changes with a coupling allowing rejecting joins on conflicts and independence within each packing.",
+  "family": "SEPARATION",
+  "test": "Extract. Use sn-raw-ballot at deb0411ca509979189a16bdc53f79a333640c507. A polynomial implication would turn the all-laws consequence for the intermediate budget into exact positive removal. A uniform singleton tag counterexample for just one law misses this quantifier. Distinguish a promise or expensive source from a separation with comparable source price. Reuse existing matching assumptions only, no new seed or graph lower-bound assignment. Bounded probe through handback or cutoff. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Under sparse matching, cheap covers for every rejection law allow $S_0(f)\\ge(s+P)^{\\rho-o(1)}$ for a fixed $\\rho>1$ with comparable polynomial prices.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-raw-ballot",
+    "uses=sn-dec26/sn-pattern-rank",
+    "uses=neg-dec25/neg-check-price",
+    "uses=lower-dec26/lb-copy-signed"
+  ],
+  "subjects": [
+    "negations",
+    "restrictions",
+    "matching"
+  ],
+  "significance": "For fixed $\\rho>1$ the ratio $S_0(f)/(s+P)$ reaches $m^{a(\\rho-1)-o(1)}$. Coupling improves the minimum acceptance per slot to a constant at bounded degree. In the parent pattern with $N\\le P$ public bits and separator cost $B$, fixed individual covers already bound the minimum yes probability $\\Lambda$ of any surviving marked packing with at most $31$ omissions by $B\\Lambda\\le N(N+1)$.",
+  "prior": "Fathi v1 Theorem 30 splits weight intervals. Kardeş v1 Lemma 5.1 clips layers. The fixed-loss review compares logarithms. Here an upper bound on extending a prefix also pays for covers tailored to each law. Shearer supplies the independent-set case of the coupling. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-meet-laws/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-meet-laws/prefix.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-meet-laws/coupling.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-meet-laws/packing.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-meet-laws/Meet.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-meet-laws/Packing.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-meet-laws/checks.py"
+  ],
+  "published": "2026-12-27T00:13:51Z",
+  "obligation": "extract",
+  "premises": "Total increasing bit, supplied exact one-NOT source, arbitrary positive redesign with every binary gate and complement paid once. Use the reviewed degree-three matching premise. For each fixed $a>1$, infinitely many padded lengths have $s+P\\le m^a$ and $P=(1+o(1))s$. Each rejecting law has its own cover rejecting at least $1-P^{-1/2}$ of independent meets, already for two draws.",
+  "gap": "The exponent $\\rho>1$ is fixed. A larger fixed polynomial bound remains possible. The coupled packing obstruction uses individual covers that need not be cuts of a common circuit. The first missing implication is an exact shared extraction from the law-dependent tests."
+}
