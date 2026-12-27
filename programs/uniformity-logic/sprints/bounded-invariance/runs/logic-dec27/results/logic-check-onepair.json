@@ -1,0 +1,50 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-onepair",
+  "question": "Review under syntax. Deterministic finite control reads one immutable binary word of length $m\\ge0$ with end markers. Three named heads start at the left marker. Each step observes state, the three scanned symbols and only the coincidence bit of heads 1 and 2. Heads independently stay or move right one simultaneously, clipped at the right marker. No auxiliary storage. Let $G(m)$ be the maximum of the greatest position minus the least over all such words and all configurations including markers, halts, rejection and loops. Fix an integer $b\\ge0$. Promise $G(m)\\le\\lceil\\log_2(m+2)\\rceil+b$ at every length. First, for $b=0$ a fixed control achieves $G(m)=\\log_2(m+2)+O(1)$. Second, for every such $b$, both global emptiness and whether $\\sup_m G(m)$ is finite are undecidable on promised descriptions, even restricted to total machines accepting at most one word with head 2 ignoring its symbol. Third, for each $b$ one uniform procedure decides existence of an accepted word through any supplied unary length bound in polynomial time per fixed promised description including bound reading. Protect through 14:51 UTC unless resolved or decisively blocked. Structural only.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independently chosen adverse test before disclosure. Evaluate the assigned statements separately.",
+  "verifies": "logic-syntax-onepair",
+  "summary": "One sensed pair permits $G(m)=\\log_2(m+2)+O(1)$ at zero allowance. Emptiness and bounded span are undecidable, while unary inspection is polynomial per fixed promised control.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "three-head automata"
+  ],
+  "significance": "The all-input unit logarithmic cap allows undecidable global questions with a single fixed coincidence bit. A supplied unary length bound still permits exact finite inspection.",
+  "prior": "Ibarra and Tran, section 7.1, Theorems 14 and 16 address synchronization without this logarithmic promise. Holzer, Kutrib and Malcher, Theorem 21 treat sensing. Compare Zhao, Proposition 3.2 and Hackl et al., Corollary 4.2 on ballot counts. Prior nonsensing and window exposure is recorded. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-onepair/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-onepair/Turns.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-onepair/Cost.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-onepair/Reset.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-onepair/Replay.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-onepair/fixtures.py"
+  ],
+  "published": "2026-12-27T11:05:10Z",
+  "obligation": "syntax",
+  "premises": "Three deterministic one-way heads on one immutable binary word start at the left marker and move simultaneously by zero or one, clipped at the right marker. Only heads $1,2$ report coincidence. Every word and cut counts, including rejection, halts and loops. For fixed integer $b\\ge0$ require $G(m)\\le\\lceil\\log_2(m+2)\\rceil+b$. Both reductions use $b=0$, ignore the symbol at head $2$, halt everywhere and accept at most one word.",
+  "gap": "No gap found in the assigned statements. Lean checks recognition of sibling moves, conditional cost and ceiling bounds, reset geometry, forced completion uniqueness and immutable replay. The traversal, link to the counting estimates, all-input argument, source simulation and bit complexity still rely on hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T10:52:08Z",
+      "test": "Challenge the unit coefficient by considering the shortest prefix on which the leader can obtain each new span, allowing terminal moves and premature markers. Try a long carry followed by a malformed or truncated next block and check every transient offset against the ceiling on both sides of a power of two, including the empty word. Attempt to break a reduction by a false alignment detectable only with a second coincidence bit, a symbol read by head 2, or a premature halt with two accepted completions. Check totality, boundedness and emptiness separately on both halting cases, including time zero and adversarial prefixes. For the unary procedure test whether overlapping scans, clipping and repeated configurations can splice incompatible bits or lose the shortest accepting word. Count bit operations including the written window and unary input.",
+      "exposure": "I reviewed the program’s path and clock encodings, two-head gap and rate questions, three-head nonsensing unit-logarithm theorem, successor, spectrum and order counting claims. This includes marker replacement and finite window reachability and is substantial related exposure. The earlier three-head pin included sensing and end-test files in its hash verification and I have seen program summaries. My earlier verdict was limited to nonsensing. I do not recall independently verifying this precise one-pair claim."
+    },
+    "pin": {
+      "at": "2026-12-27T10:52:41Z",
+      "revision": "8aeb821de214fe4e3efe2eea55194881427ecb65",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-onepair/Delay.lean": "167d52ebabbb3821d0bb0d3c0288678fdab52fa14802f9cfc01c7cb92016974d",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-onepair/Scan.lean": "88a7c3700f749331c3b428d04f9672753c9d89cad11289c14b3d161a5d0b2ee2",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-onepair/check.py": "26be1af8c63c1161b3aeb2e5e1ebcfe8cde836da5141d96b25c49d373aa1e281",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-onepair/evidence.md": "9f4e3a5445fae701589d1207e4d469200605aa2cd21dcd69f1329b3d3c7de5fa",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-onepair/global.md": "c62ef2cbe8148de59287ecf4c964bd596ff834a5fab8835277076cc43eb3a794",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-onepair/onepair.md": "53ad0e0fcdf50beff29cac5960966b03c6b596ff53221a8f3f41d457ab1bafd9",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-syntax-onepair.json": "49afcb9741b1d40fa9c3e57c559805e76468b54625a89a4ceafd312e9df5360c"
+      }
+    }
+  }
+}
