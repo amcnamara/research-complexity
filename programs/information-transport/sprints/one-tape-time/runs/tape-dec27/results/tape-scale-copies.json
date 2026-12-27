@@ -1,0 +1,37 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-scale-copies",
+  "question": "For scale, use exact full-domain decision and the one-work-tape erased-query model of tape-scale-queries with one late verdict. Take fixed rational $0\\lt\\mu\\le1/2$, $N=2^n$, $S=\\lfloor N^\\mu\\rfloor$, $M=2^{\\lfloor 2\\mu n\\rfloor}$, true target catalogue at $s=\\lfloor M^{1/4}\\rfloor$, only length $M$ calls. A word is exposed if on every set of at most $8sn$ positions it matches some target positive, allowed to vary with the set. Fix any collection of at most $2^{a S n}$ dictionaries before the input, each containing at most $N^C$ binary strings of length at most $N^C$, for fixed $C$. On the realized path choose one dictionary and partition every exposed submission into copied substrings, allowing reversal, complements, arbitrary reuse, and single literals. Is there one YES law fixed before all machines and collections such that paths with both total time below $aNS$ and fewer than $aN/n$ pieces have mass at most $2^{-\\Omega(Sn)}$ for sufficiently small machine-dependent $a\\gt0$? Test the strongest analogous bound at $S=n^3$, keeping the actual gate and row costs. This probes an additional price for reusing a description. Three hours from claim or decisive evidence in this run. Structural only, no solver development or cryptanalysis.",
+  "family": "SCALE",
+  "test": "Supervisor prediction. Choose the dictionary retrospectively, record its index once per packet, and intersect copies with the physical visit intervals. Pay only for the resulting intervals, including the actual pending prefix. Charge an unexposed negative by a short certificate. Inspect the first use of the large source exponent in earlier proofs. For a hostile control, allow unrestricted copying from earlier submitted words instead of a fixed dictionary. Does the same charge work if a chain of pieces can depend on outside owners? Distinguish a limit of the description argument from total execution cost. Test genuine positives in the sweep construction and identify whether it violates the new test.",
+  "verifies": null,
+  "summary": "For $0\\lt\\mu\\le1/2$, time below $aNS$ and fewer than $aN/n$ pieces from one chosen dictionary on exposed calls have joint mass at most $2^{-\\Omega(Sn)}$ on one YES law.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-scale-queries",
+    "uses=tape-dec27/tape-scale-stream",
+    "uses=tape-dec27/tape-scale-sweeps",
+    "uses=tape-dec27/tape-window"
+  ],
+  "subjects": [
+    "one-tape time",
+    "threshold transfer",
+    "oracle queries"
+  ],
+  "significance": "The charge permits arbitrary reuse across all exposed calls and bounds the joint event on the original law. In the earlier positive sweep family the order $N/n$ of the fixed-dictionary piece count is attained and necessary on almost all donors.",
+  "prior": "The earlier query and packet proofs supply the tape replay, row law and short certificates. Relative Lempel–Ziv parsing supplies the reference comparison. The structural step charges one chosen dictionary per packet and splits phrases only at writing intervals. Priority and independent verification remain open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-copies/bounds.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-copies/intervals.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-copies/limits.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-copies/audit.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-copies/Intervals.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-scale-copies/replay.py"
+  ],
+  "published": "2026-12-27T10:57:23Z",
+  "obligation": "scale",
+  "premises": "Fix rational $0\\lt\\mu\\le1/2$, $N=2^n$, $S=\\lfloor N^\\mu\\rfloor$, $M=2^{\\lfloor2\\mu n\\rfloor}$ and $s=\\lfloor M^{1/4}\\rfloor$. Exact deterministic full-domain decision, pausable one-way input, one work head, erased queries of length $M$, stateless replies and one late verdict. One row law precedes the machine and collection. Choose one of at most $2^{aSn}$ precommitted polynomial dictionaries after observing the path. Parse each exposed submission by substrings with reversal, complement and reuse or single literals. Exposure means agreement with a target positive on each set of at most $8sn$ positions, allowed to vary with the set. Time is below $aNS$, with $a$ sufficiently small for the fixed machine, powers and size exponent. The row cost uses Ballet et al. v2, Corollary 8.10.",
+  "gap": "An earlier submitted word can vary across donors even at an identical pointer. Independent replacement then needs more than its address. A high piece count gives no additional movement bound by itself. For $S=n^3$ the bound uses $S\\log S$ in place of $Sn$ in the dictionary budget and exceptional exponent, and $NS\\log S/n$ for time. The larger dictionary budget can index all fast YES transcripts. The general scale obligation remains open."
+}
