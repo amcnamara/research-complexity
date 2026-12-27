@@ -1,0 +1,46 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-check",
+  "question": "Fix integer $\\Delta\\ge3$ and real $\\alpha\\gt0$. For every sufficiently large simple undirected graph on $v$ vertices of maximum degree at most $\\Delta$ with at least $\\alpha s$ edges leaving every set of $s\\le v/2$ vertices, assign any public bits of odd total to its vertices. On each edge either (i) Alice has one address bit and Bob has two data bits, selecting the addressed entry, or (ii) each party has two bits and the edge value is their inner product modulo two. Use the same version on all edges and the full Cartesian product of private assignments. Output any vertex where incident values sum modulo two to a bit different from its charge. A finite rooted binary DAG has a rectangle at each vertex, the full product at its root, children whose union contains the parent, and one answer valid everywhere on each sink. Overlap, enlargement and reuse are unrestricted. Count all physical vertices including sinks. For both versions the minimum is at least $2^{cv/\\log_2 v}$ for some $c\\gt0$ and size threshold depending only on $\\Delta,\\alpha$. Identify any external mathematical assumptions needed.",
+  "family": "CHECK",
+  "test": "Return a separate verdict and identify external assumptions for each of the two stated bounds.",
+  "verifies": "l2-host",
+  "summary": "Confirmed the historical $2^{\\Omega(v/\\log_2 v)}$ bound for both two-address Index and two-bit-per-party inner product on every stated expander under the cited lifting, degree and minor theorems.",
+  "outcome": "confirmed",
+  "links": [
+    "reproduces=lift-dec27/lift-check-host"
+  ],
+  "subjects": [
+    "Tseitin search",
+    "rectangle DAGs"
+  ],
+  "significance": "The same decoder handles every possible vertex answer and costs no additional nodes. The result covers the four-regular asymptotic benchmark. A separate test shows why exact cut parity cannot be assumed at any DAG node.",
+  "prior": "The historical proof combines McGuire’s fixed Index theorem and connected degree obstruction (release 1c9f5388) with Chuzhoy–Nimavat v2 Theorem 1.1. ChihweiLHBird’s December 24 discussion already includes related routing, charge shifts and pullback. I had no prior exposure to the proof before freezing. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check/review.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check/Columns.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check/columns.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check/parity.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check/parity.py"
+  ],
+  "published": "2026-12-27T15:13:45Z",
+  "obligation": "gadget",
+  "premises": "Every sufficiently large simple host on $v$ vertices, fixed maximum degree bound $\\Delta\\ge3$, edge expansion at least $\\alpha\\gt0$, any public odd charge. Full product, exact defective-vertex answer, arbitrary binary rectangle covers, physical nodes including shared nodes and sinks. McGuire's fixed-alphabet Index lifting and rational Tseitin degree results plus expander minor universality. Inner product uses exactly two bits per party and a local unit-vector restriction.",
+  "gap": "No remaining gap for the two pinned implications given those inputs. The external Lean project was not rebuilt. The graph construction and asymptotics are hand proofs. The current HOST work, a linear exponent for arbitrary hosts, and circuits with negations are outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T14:50:12Z",
+      "test": "Try to beat the bound by routing a known odd violation parity down a balanced vertex partition, merging histories at each subset. XOR edge gadgets permit this via two local parities. For the actual tables test whether parity across a large cut can still have a cheap exact rectangle cover, and identify what prevents unrestricted enlarged children from bypassing this obstruction. Independently embed the one-bit selector in two-bit inner product by restricting Alice to unit vectors and verify projection preserves all DAG conditions. Challenge any lower bound at the selector alphabet, arbitrary charges and all expanders, checking that it actually prices overlapping reusable DAG nodes and gives the stated exponent rather than depth, partitions or a growing gadget.",
+      "exposure": "Only the supplied assignment, repository instructions, goal and scoped workflow in this session. General familiarity with Tseitin, lifting and the distinction between DAG size and tree communication. No prior exposure to this ticket, its parent evidence or proposed argument."
+    },
+    "pin": {
+      "at": "2026-12-27T14:50:32Z",
+      "revision": "b71b0da5f41f7dc8f8febcfb7a2cc50924c8c0c3",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-host/review.md": "9c3ee5a894a7910b0f833e65b9131a6da3625daa4d45ea038b5321412a8e59a1"
+      }
+    }
+  }
+}
