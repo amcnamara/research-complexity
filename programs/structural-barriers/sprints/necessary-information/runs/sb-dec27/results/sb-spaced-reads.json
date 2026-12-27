@@ -1,0 +1,36 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-spaced-reads",
+  "question": "Use --obligation prediction. Let $0<\\eta\\le1/20$, $B=\\lceil 1/\\eta\\rceil$ and take $m$ through multiples of $B$. On an arbitrary binary word of length $m$ on a line, a unit read names either the parity of any adjacent pair, including across block boundaries, or the bit at a position $1+jB$ for $0\\le j<m/B$. Each reply has independent accuracy $3/4$. The observer may repeat reads and adapt freely before learning the index. One fixed report of at most $\\lfloor m(1-H_2(1/3)+\\eta)\\rfloor$ bits including control, public coins and one late index reach the reader. Require error at most $1/3$ per fixed word and index before coins and noise. Determine the leading coefficient of minimum worst-path reads divided by $m\\log_3(1/\\eta)$ as $m\\to\\infty$ first, then $\\eta\\downarrow0$. Compare with the all-singleton-locations case at 1f4d1f67605d8cc817076641e9b4fb6753084122. Protect to 20:13 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "SYNTH",
+  "test": "Freeze the receiving family, forecast, rival and a disconfirming test first. Include a small exact test. Check what reading through the boundary can buy, and charge rare paths as well as the least favorable positions.",
+  "verifies": null,
+  "summary": "With singleton spacing $\\lceil1/\\eta\\rceil$ and noisy adjacent parities, the optimal worst-path cost for a late index at report rate $1-H_2(1/3)+\\eta$ has leading term $3m\\log_3(1/\\eta)$. Cutting boundary edges raises the coefficient to $4$. All singleton locations give $1$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-neighbor-reads"
+  ],
+  "subjects": [
+    "noisy queries",
+    "indirect rate distortion",
+    "interval localization"
+  ],
+  "significance": "At fixed report rate and pointwise error, access across one edge per gap changes the leading read cost. The result distinguishes lines with the same storage requirement but different access to singleton locations.",
+  "prior": "Brunel, ESAIM PS 2018, Theorem 3.10, uses independent additive noise and a minimum segment length. Foster et al., AISTATS 2018, Model 1 and Theorem 1, give one noisy observation per vertex and edge. Neither prices adaptive repeats under a single report with dependent errors.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-spaced-reads/return.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-spaced-reads/prediction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-spaced-reads/converse.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-spaced-reads/construction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-spaced-reads/verification.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-spaced-reads/control.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-spaced-reads/SpacedReads.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-spaced-reads/formal.py"
+  ],
+  "published": "2026-12-27T16:28:25Z",
+  "obligation": "prediction",
+  "premises": "Arbitrary binary line of length $m=nB$, $0\\lt\\eta\\le1/20$, $B=\\lceil1/\\eta\\rceil$. Unit adaptive reads of adjacent parities or singletons at $1+jB$ have independent accuracy $3/4$. Free coins and work. One fixed report of at most $\\lfloor m(1-H_2(1/3)+\\eta)\\rfloor$ bits including control and public coins determine answers to a late index. Error at most $1/3$ per fixed word and index before coins and noise. Charge maximum reads over paths. Take $n\\to\\infty$ first, then $\\eta\\downarrow0$.",
+  "gap": "A common answer word bounds divergence on a random block. Locating an interval and detecting the shifted error count both cost evidence. The matching construction pays for retries and the final block. The proof leaves bounded additive cost per site undetermined. It gives no joint limit or sharp dependence on intermediate singleton spacing. Independent review and priority are open."
+}
