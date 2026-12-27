@@ -1,0 +1,37 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-repair",
+  "question": "Take the full yes and no sets of a Boolean predicate on $N$ bits with ordinary Hamming matrix $M$. At $0<\\epsilon\\le1$ a nonnegative factorization of width $r$ has product $B$ with error $E=M-\\epsilon J-B$, $\\|E\\|_\\infty\\le\\delta$ entrywise and real rank $p$. For additive repairs keeping $B$ intact, determine how small $t/\\delta$ can be guaranteed for $\\mathrm{rank}_+(E+tJ)=O(p)$, or even $\\mathrm{poly}(p)$. Does the Hamming premise improve the $O(\\sqrt p)$ loss of bt-shift? Seek a bound or obstruction growing with $p$ even at $r=O(N+p)$, tracking when $t<\\epsilon$. Test both signs of arbitrary bounded rank-$p$ arrays. Supervisor control to credit if used: for a dictator the full cross matrix supplies a constant margin along the defining bit. Try embedding an arbitrary error using your construction on its negative. Check prior work on polyhedral approximation of symmetric bodies and shifted factorization. Distinguish additive repair from refactorization of the entire matrix. A sharp limitation or a better costed transfer under a justified premise is the stopping evidence. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Protected through the hour-four review at 07:24:47 UTC unless resolved earlier.",
+  "family": "SHIFT",
+  "test": "Try a pair of low-width nonnegative matrices whose signed difference has no cheap small-offset factorization. Price the common constant, error, dimensions and rank, including the number of bits needed to index a hard family.",
+  "verifies": null,
+  "summary": "Keeping the given product, the worst additive offset is $\\Theta(\\delta\\sqrt p)$ for any budget from $2p$ to a fixed polynomial. Full dictator examples require the entire shift even at $r=O(N+p)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-shift"
+  ],
+  "subjects": [
+    "nonnegative rank",
+    "extension complexity",
+    "convex approximation"
+  ],
+  "significance": "Characterizes when an additive correction can always preserve a positive shift at polynomial width. The same test gives exact optimal dilation for a family of unconditional convex bodies under fixed polynomial lift budgets.",
+  "prior": "Hrubeš CCC 2024 Theorem 13 supplies finite-set separation counting. DeVore Theorem 3.1 gives the test vectors. Compare Hrubeš 2020 Lemma 3.9, Mikhalev and Oseledets Theorem 4.2, Barvinok Theorem 1.1 and Rudelson Corollary 1.2.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-repair/result.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-repair/cutoff.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-repair/transfer.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-repair/bodies.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-repair/cutoff.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-repair/placement.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-repair/Cutoff.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-repair/Graphs.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-repair/Placement.lean"
+  ],
+  "published": "2026-12-27T05:24:41Z",
+  "obligation": "shift",
+  "premises": "Keep the supplied product $B$ intact and charge all nonnegative outer products of $E+tJ$. Ordinary real error rank $p$ and maximum absolute entry $\\delta$. Both signs on the full dictator admit $r=O(N+p)$. A remaining positive shift requires $t\\lt\\epsilon$.",
+  "gap": "Counting gives nonuniform errors. The dictator itself admits a linear exact factorization. The obstruction does not cover replacing supplied terms or imply hardness of a Boolean predicate. Independent review and priority remain open."
+}
