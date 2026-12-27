@@ -1,0 +1,52 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-check-late",
+  "question": "For each $m\\ge1$ consider well-formed binary inputs $1^m0\\,x\\,y\\,1^s0$ with $x,y\\in\\{0,1\\}^m$ and $0\\le s<m$. Accept exactly when $\\bigoplus_{i=0}^{m-1}x_i y_{(i+s)\\bmod m}=1$. Reject every malformed word. Use a fixed finite control and fixed finite work alphabet. A separate read-only input starts at its first symbol, advances by zero or one and has a persistent end marker. A single initially blank two-way work tape has one head. Each step reads the two current symbols, may write the scanned work cell and moves the work head by at most one cell. There is no length field, clock, reset or auxiliary output. One answer at halt. For every fixed exact deterministic decider define $M_s(x,y)$ as the number of unit work-head displacements from immediately after advancing past the header delimiter through halt, including work at the end marker. Set this count to zero for a decision before reaching the cut. Let $M_{(k)}$ be the $k$th smallest over all $m$ shifts with multiplicity. Do there exist machine constants $a,d>0$ such that at every sufficiently large $m$, except for at most a $2^{-dm}$ fraction of uniformly drawn independent pairs $x,y$, simultaneously $M_{(k)}\\ge amk$ for every $1\\le k\\le m$? Limit the review to this statement. Record prior exposure and an independent adverse test before consulting evidence.",
+  "family": "CHECK",
+  "test": "Freeze an independent falsification attempt and any prior exposure. Check the statement exactly as given.",
+  "verifies": "tape-reuse-late",
+  "summary": "For almost all data pairs, every rank satisfies $M_{(k)}\\ge amk$ on one deterministic work tape, with exceptional fraction at most $2^{-dm}$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "one-tape movement"
+  ],
+  "significance": "On the same typical pair of words, a positive fraction of shifts require quadratic work-head travel. Only one answer is required per input. The independent proof counts a single witnessing shift even when the cheap shifts vary with the data.",
+  "prior": "Krause, Savický and Wegener, ECCC TR99-011 before Corollary 1, split cyclic matches for a fixed variable order. Maass, Transactions of the AMS 292, Theorem 2.1, proves a quadratic time bound on polydromes. Priority for the stated distributional bound is open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-late/review.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-late/proof.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-late/Matching.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-late/controls.py"
+  ],
+  "published": "2026-12-27T08:58:00Z",
+  "obligation": "reuse",
+  "premises": "Fixed exact deterministic decider, finite control and alphabet, pausable one-way input without a length field, one blank two-way work tape and one bit at halt. The shift follows both independent uniform data words in unary. Charge only unit work moves after the header through halt, including work on the end marker. Common prefix labels constrain all shifts at one offset. One exceptional set suffices for all ranks at every sufficiently large $m$.",
+  "gap": "Confirmed only for this deterministic language and input order. Seeing the shift earlier would invalidate the shared prefix argument. Lean checks the matching count and signed rectangle bounds. The tape replay and uniform exceptional fraction are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T08:32:20Z",
+      "test": "Try to defeat simultaneous order statistics by allowing a different sparse set of cheap shifts for each pair, including highly periodic words and shifts with common divisors. Test whether summaries prepared during the common prefix could be reused by several final parity decisions without transporting more bits. Start by counting independent pairs having many cheap shifts, using local tape cuts and ranks of the cyclic matchings. Check when an all-one rectangle argument fails for parity, cancellation between shifts, stationary input holds, uncharged header preparation, early halts, parsing the last delimiter, and work after the marker. Test small composite lengths and the extreme order statistics separately.",
+      "exposure": "I reviewed the alternating-block claim, deterministic suffix movement, a five-port order claim and the polynomial-source deadline claim earlier in this run. I have read sprint and program records, earlier supervisor summaries, and material on splicing, crossing records, parity and counting. Related work may have been mentioned there. I do not recall examining the proof or precise verdict for this simultaneous late-shift claim. For this ticket I used only the authorized startup files, show and claim."
+    },
+    "pin": {
+      "at": "2026-12-27T08:48:22Z",
+      "revision": "66feaea06711f989cff0f27d391d348948f075df",
+      "files": {
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-late/Late.lean": "185f56429600af0d927867475a8963416ad5ac5e68a5bae7687af619e3dddf5e",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-late/Parity.lean": "bec126aea3fbb8d2d78a651327096ffdce216385c956b55a84a6e5ccb3ba0bb4",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-late/coins.md": "8ea9110806e3ae8069cc459f3679d096204f5e626a584779852205ff733b7023",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-late/coins.py": "a2474d65025eccff1fa11131f30e058575deb7b3d915eb3942dfee113dac6441",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-late/controls.md": "f62154bd65a985fe69f8693c705b7f0ee85a38fd46e72a5fa66e04cecd892a76",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-late/count.py": "e05fc916995163ce898920dbb612dbdbcfec0ac7380586aee1fac65266701077",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-late/late.md": "1f3e68cca579a9b70e5e6191cd182ee68c1e1182dcd27b9fd705b2e48a3c3a35",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-late/padded.py": "18e430a4f543930b269265b8b25477fca54e4a72f721226f515c6bed5f403bbf",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-late/result.md": "38bc9a9c2cf67aa649e4680a5367e83b54b7462f611b6d04f9c853e25bfd2514",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-late/scan.py": "8ff366a9998ac1ac1d249ff995203cbb9b8034d2e38482fd37a8392f91c0bf6f",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/results/tape-reuse-late.json": "60e22bfca94c17cc3dab66a1094140e40c0a01d3511385fa66fd3463919b5d94"
+      }
+    }
+  }
+}
