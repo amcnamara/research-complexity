@@ -1,0 +1,44 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-path-shared",
+  "question": "Under path keep the oracle, size $k+3$, exact zero, through-bound transfer, worst-table relative error and polynomial bit clock of logic-path-moments. Replace independence by a public partition of the ranks, fixed before the table, computable in polynomial time. Choose one uniform rank and a second independently uniform within its part. Both marginals are uniform. One deterministic compiler sees only its own rank and can make at most two charged adaptive table calls. Require also ordinary path disagreement iff the source has disagreement. Determine how few parts can yield vanishing worst relative error for the correlated experiment. In particular can $2^{o(u^2)}$ parts suffice at digraph size $u$? Give a lower bound or construction that distinguishes sharing from changing the rank budget. State sampling and arithmetic costs. Protect through 15:44 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "PATH",
+  "test": "Test correlation on tables constant per orbit, nearly balanced on every large orbit and with a single exceptional entry. Check weighted part sizes and consistency of the ordinary disagreement test across distinct parts. Compare the nearest published shared-randomness model and record the first missing hypothesis.",
+  "verifies": null,
+  "summary": "With two calls, vanishing worst-case relative error requires and admits $(1+o(1))2^{u^2}/u!$ shared parts, asymptotically one per digraph orbit.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-path-moments",
+    "uses=logic-dec27/logic-path-adaptive",
+    "uses=logic-dec27/logic-path-fidelity",
+    "uses=logic-dec27/logic-path-density",
+    "uses=logic-dec27/logic-path-random",
+    "uses=logic-dec27/logic-path"
+  ],
+  "subjects": [
+    "bounded order invariance",
+    "shared randomness",
+    "query complexity"
+  ],
+  "significance": "Arbitrarily many independent ranks cannot replace the required common information. A polynomial-time refinement of the orbits and two nonadaptive calls achieve the sharp leading count even on sparse inputs.",
+  "prior": "Kumar, Li and El Gamal, ISIT 2014, equation (1), minimize common entropy for a prescribed joint law. Ghazi, Kamath and Sudan, FOCS 2016, Definition 2.1, use fixed distributions and total variation. Here the rank law is chosen once to preserve disagreement for every unknown table. The upper bound uses the indexed Kassabov generators. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-shared/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-shared/lower.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-shared/charge.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-shared/Parts.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-shared/cells.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-shared/cells.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-shared/cell_checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-shared/compiler.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-shared/shared.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-shared/checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-shared/Energy.lean"
+  ],
+  "published": "2026-12-27T12:30:01Z",
+  "obligation": "path",
+  "premises": "At $u\\ge2$ use all Boolean tables on labelled digraphs with loops. Take $k$ least with $k!\\ge2^{u^2}$. A public polynomial-time partition of the $(k+3)!$ path orders precedes the table. Draw a uniform order and an independent uniform mate conditional on its part. Each deterministic evaluation sees its own rank and makes at most two adaptive charged calls. Require exact zero for ordinary and correlated disagreement, worst-table relative accuracy for the latter and transfer through every unary bound. Every positive output of the construction witnesses unequal replies on one orbit. The sampler uses two input ranks and polynomial bit time. Evaluation adds at most twice the source clock.",
+  "gap": "Independent review remains due for the transcript argument, the exceptional cell count and the use of the indexed expansion estimates. At three calls an earlier reply can select the tested orbit, so additivity of separate responses needs a new argument. No general inspector lower bound follows."
+}

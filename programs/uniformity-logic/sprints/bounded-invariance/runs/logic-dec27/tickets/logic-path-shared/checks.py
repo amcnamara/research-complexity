@@ -94,6 +94,50 @@ def exhaustive_two():
     print(f"{V} paths, {len(groups)} parts, all 65536 tables, {zero} invariant, ratio 8/9")
 
 
+def all_orbits_three():
+    """All orders. A near half-cut on every orbit, a defect and an invariant control."""
+    p = S.design(3)
+    gs = list(orbits(3))
+    near = reference(3)
+    assert all(sum(near[x] for x in g) == len(g)//2 for g in gs)
+    defect = next(g[0] for g in gs if len(g) == 6)
+    sparse = [int(x == defect) for x in range(p.graphs)]
+    parity = [x.bit_count() % 2 for x in range(p.graphs)]
+    keys = [p.part(x*p.slots) for x in range(p.graphs)]
+    assert len(set(keys)) == len(gs) == 104
+    for g in gs:
+        assert all(keys[x] == keys[g[0]] and keys[x][1].size == len(g) for x in g)
+    rows = defaultdict(Counter)
+    for r in range(p.orders):
+        if r >= p.active:
+            assert p.addresses(r) == ()
+            continue
+        key = keys[r//p.slots]
+        a, b = p.addresses(r)
+        assert a == key[1].rep and keys[b] == key
+        rows[key][a, b] += 1
+    assert sum(sum(row.values()) for row in rows.values()) == p.active
+    beta = Q(p.active, p.orders)
+    for label, f in (("half", near), ("defect", sparse), ("parity", parity)):
+        delta = sum(Q(2*t*(len(g)-t), len(g)*p.graphs)
+                    for g in gs for t in [sum(f[x] for x in g)])
+        D, ordinary_hits, raw_hits = Q(0), 0, 0
+        for key, counts in rows.items():
+            n = sum(counts.values())
+            assert n == key[1].size*p.slots
+            h = sum(k*(f[a] ^ f[b]) for (a, b), k in counts.items())
+            raw = sum(k*f[b] for (a, b), k in counts.items())
+            assert raw*(n-raw) == h*(n-h)
+            D += Q(2*h*(n-h), n*p.orders)
+            ordinary_hits += h
+            raw_hits += raw
+        assert D == beta*delta
+        assert (0 < ordinary_hits < p.orders) == (delta > 0)
+        if label == "parity":
+            assert ordinary_hits == 0 and 0 < raw_hits < p.active
+        print(f"u=3 {label}, Delta={delta}, D={D}, hits={ordinary_hits}, leaf alone={raw_hits}")
+
+
 def split_orbit():
     # Only the orbit with a single loop is allowed to vary. All other bits are 0.
     p = S.design(8)
@@ -142,4 +186,5 @@ def split_orbit():
 if __name__ == "__main__":
     budgets()
     exhaustive_two()
+    all_orbits_three()
     split_orbit()
