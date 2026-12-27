@@ -1,0 +1,43 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-weight-redesign",
+  "question": "For a total increasing $f=H(x,\\neg G(x))$ of joint size $s$ on $n$ inputs with positive $H,G$, minimize the joint cost of a positive input map $P$ to $N$ bits, the length $N$ and a total increasing $g$ with $f=g(P(x))$ and polynomially priced positive weight threshold $K=[|y|\\ge p]$ and both positive clips $g\\lor K,g\\land K$. Does one polynomial in $n+s$ suffice? Allow arbitrary positive sharing, constants, fan-out, nonuniform depth and complete redesign of map and guard, charging all binary AND, OR and unary NOT gates once. Distinguish arbitrary positive maps from raw projections. Require the two clip identities off the image. Test whether a weight transition reached by new guard signals really makes the difficult cofactor positive everywhere. If unresolved, give a quantitative reduction or obstruction for a class surviving changes of map. Keep structural, no solver or cryptanalysis.",
+  "family": "SEPARATION",
+  "test": "Test agreement off the encoded image and account for every occurrence via distinct physical gates. Separate existence under free redesign from failure of a prescribed encoding.",
+  "verifies": null,
+  "summary": "Under the sparse matching premise, positive encoders attain $l^{1+o(1)}$ where raw projections cost at least $l^{2-o(1)}$ on the same functions.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-cells",
+    "extends=sn-dec26/sn-total-code",
+    "uses=sn-dec26/sn-majority",
+    "uses=neg-dec25/neg-check-price"
+  ],
+  "subjects": [
+    "negations",
+    "positive encodings",
+    "restrictions"
+  ],
+  "significance": "One short witness side per label after polynomially many attained patterns already reduces universal price to positive deletion. On the conditional family every representation of price $l^{\\alpha+o(1)}$ for fixed $1\\le\\alpha\\lt2$ requires two large witness widths at many labels and preprocessing depth at least $(1-o(1))\\log l/\\log\\log l$ even for signed unbounded fan-in descriptions.",
+  "prior": "Extends the global certificate test of sn-cells and the common sets of sn-total-code. Adapts Carmosino et al., ICALP 2021 Lemma 15, to balanced singleton restrictions in every block. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-weight-redesign/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-weight-redesign/pivots.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-weight-redesign/pullback.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-weight-redesign/cuts.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-weight-redesign/layers.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-weight-redesign/measures.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-weight-redesign/swing.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-weight-redesign/signed.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-weight-redesign/evidence.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-weight-redesign/Width.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-weight-redesign/Hulls.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-weight-redesign/checks.py"
+  ],
+  "published": "2026-12-27T02:10:22Z",
+  "obligation": "extract",
+  "premises": "Exact increasing bit, nonuniform DAGs with all physical gates charged once. Include length and joint positive cost of encoder, threshold and two full-cube clips. Balanced majority blocks preserve a common restriction for all label tests. Only the quantitative family uses the reviewed sparse matching premise.",
+  "gap": "Arbitrary deep positive signals can realize many live patterns with both witness widths large. The example itself admits a cheap total encoding. Universal polynomial price and unrestricted last-NOT deletion remain open."
+}
