@@ -1,0 +1,57 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-check-budget",
+  "question": "Let $G$ be a simple four-regular undirected graph with $v$ vertices and a single public charged vertex, all other charges zero. Use $P=16v$ ports indexed by a vertex and a tuple of one binary address per incident edge. A raw Alice word enables exactly one tuple per vertex using one global address per edge. A raw Bob word is defined by a table of two bits on each edge. It enables each tuple exactly when the sum modulo two of the addressed bits equals the vertex charge. All assignments are allowed. For $1\\le b\\le v$ accept every word made by adding at most $b$ ports in total to one raw Alice word. Reject every subset of any raw Bob word. Answers elsewhere are free. Let $C(G,b)$ be the least size of an exact deterministic circuit counting binary AND, binary OR and unary NOT gates once including shared producers and input complements, at most one NOT, free inputs, constants, wires, fan-out and depth. Write $L=\\log_2(2C(G,b)+1)$. Are the following bounds valid? (i) For every fixed $\\alpha>0$, on every graph with at least $\\alpha s$ edges leaving each set of $s\\le v/2$ vertices, $L=\\Omega_\\alpha(\\log_2 v+b/\\log_2 v)$. (ii) There exists a sequence with fixed positive expansion, one graph and charge per sufficiently large order, with $L=\\Theta(\\log_2 v+b)$ simultaneously at all budgets. (iii) With probability tending to one, a uniform simple four-regular graph has fixed positive expansion and $L=O(\\log_2 v+b/\\log_2(2v/b))$ simultaneously for all such $b$ and all singleton charges. Identify any external mathematical premises.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and your independent first test from this statement before any disclosure. Give separate verdicts for the three claims.",
+  "verifies": "l2-total-edits",
+  "summary": "Confirmed all three one-NOT total-budget bounds under the stated matching and minor inputs. The simultaneous random-host upper bound needs no hardness premise.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift2-dec27/l2-cubic-edits",
+    "uses=lift2-dec27/l2-check-uniform",
+    "uses=lift2-dec27/l2-escape",
+    "uses=neg-dec25/neg-chain-bottom",
+    "uses=lift-dec27/lift-products"
+  ],
+  "subjects": [
+    "negation-limited circuits",
+    "promise separation"
+  ],
+  "significance": "At one NOT a fixed expanding family can require a linear budget term in the log size, while typical expanders have a smaller simultaneous upper bound for sublinear budgets. The proof accounts for relay edits and for the common witness across components.",
+  "prior": "Prior related CHECK exposure is in the freeze. Compared the earlier per-row edits, cubic projection, uniform HOST, CHAIN parity masks, regular switching count, Cruz Lemma 1, color coding and monotone consistency checks. The total budget charges all occupied vertices and needs simultaneous local excess control. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-budget/review.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-budget/independent.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-budget/Budget.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-budget/controls.py"
+  ],
+  "published": "2026-12-27T17:05:21Z",
+  "obligation": "circuit",
+  "premises": "Simple four-regular hosts with $v$ vertices, $16v$ ports, singleton charge and $1\\le b\\le v$. Exact separation of up to $b$ total additions to one coherent address word from every subset of one Bob table word, free elsewhere. Each binary AND or OR and the at most one NOT including input complements costs one per physical gate. All producers count once with free sharing, constants, wires, inputs and depth. On the main route both lower bounds use Cslib Frontier sparse matching separation. The every-host bound also takes Chuzhoy and Nimavat Theorem 1.1 for fixed expansion. Cubic core existence and typical labeled regular expansion follow from Friedman or the independent pairing proof. The separate fixed HOST route assumes simultaneous induced packing, fixed-alphabet lifting and connected rational Tseitin degree. The upper circuits are deterministic nonuniform.",
+  "gap": "Only the three statements at the pin. The bounds do not determine the minimum over expanders near $b=v$ or settle unrestricted circuits. The external formal releases were checked at statement level. The two Lean replays cover local lemmas. The full reductions and asymptotics are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T16:47:06Z",
+      "test": "Concentrate additions in one dense induced subgraph and then in many small disjoint cycles linked by unmodified vertices. Try locally supported tuple words with no common address assignment but contained in a Bob word. Test whether a proposed upper circuit pays for naming each unknown exceptional vertex and whether it rejects every much heavier Bob subset using a single NOT. For the lower bounds charge every added port, including long relays and fixed background, and challenge one graph at all budgets by separating small, near-linear and maximal budgets. Recompute the simultaneous small-set probability and the conditioning on simplicity rather than a pointwise bound.",
+      "exposure": "Same CHECK session. Previously reviewed the historical search, GLOBAL, ESCAPE local edit thresholds, uniform HOST and parallel weighted cases. I know the full closure and projection arguments, source lifting, port sensitivity, expander packing and the high-girth feedback idea. I saw prior run references to total edits, joint thresholds, and comparisons using four-clique replacement and local edge excess, including commit subjects. I have not deliberately read the proofs of these three total-budget assertions."
+    },
+    "pin": {
+      "at": "2026-12-27T16:48:00Z",
+      "revision": "944e6796e851ff6e7956bae02ae1c7670a737e08",
+      "files": {
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-edits/Excess.lean": "05f7a9c511fa69e98bdaf3a99fbdfa7f5b04bf211b7957235f7dfba73d4e8560",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-edits/checks.md": "fa555783b19607b783c4fa1593b5d3a212a3c6060168f199aa8340657b46bc9b",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-edits/cycles.md": "e1a19bbd52259931bb9e0b16b378258e0dbc0754dbb988ea517714f890a93c9b",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-edits/gates.py": "5e75dbf3e86fe8918d28dd39653468ef9d052fc82760b4f8ff339be2131aac09",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-edits/lower.md": "7dca66ddaae4e6a684a28ce5c0073f8cd5bb0b4e038cc6049948927c31d1bd80",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-edits/replay.py": "5825d9bb5f3dc143669728796612a55d589b411d269f970850edb5f8511f43e1",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-edits/sparse.md": "e55fc2697a4cbc263115644575fb38378b4e6c391bb32e25d9ce13366e67d81c",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-edits/upper.md": "da1114f0f78c74a619f2c274cc96324bc19e27e6cfc605a9501cc644c81d6a3a",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/results/l2-total-edits.json": "28c985cebc9df68330ad84a2fb5cf4630f4e527a9a4dac0301d9f21a2dc02812"
+      }
+    }
+  }
+}
