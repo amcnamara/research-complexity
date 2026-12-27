@@ -1,0 +1,35 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-interleaving",
+  "question": "Use --obligation barrier. In the full signed model of sb-layout-count at e3d79c2e9a8a14403bd77d9e9376c38f98975aac let $m=2^a$, $w=a^2$ and $k=\\lfloor a/2\\rfloor$. Assume identical full profiles, with no limit on changed columns. If one member admits an exact fixed reader with $O(m)$ worst work moves through halt, now allowing ANY physical permutation of all slots mixing rows, columns and payload, must the other admit $o(ma)$ worst moves on all finite inputs? Optimize over every target layout. Protect through 21:34 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "BARRIERS",
+  "test": "At 915639417fa403f7c9d2c56db2144386e1a1b349 the arbitrary row order argument still uses three consecutive parts. Test whether early column hits and delayed consistency checks defeat the replay, starting with all columns first and payload sprinkled between row copies. If full transfer fails, distinguish an obstruction to this simulation from an optimized separation. Keep false lengths and validation in scope. Compare the earlier replay and configuration sources. Use project math conventions.",
+  "verifies": null,
+  "summary": "At $w=a^2$ and $k=\\lfloor a/2\\rfloor$, equal full profiles transfer an exact $O(m)$ reader in any layout to $o(ma)$ work moves.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-scrambled-rows",
+    "extends=sb-dec27/sb-correction",
+    "uses=sb-dec27/sb-layout-count"
+  ],
+  "subjects": [
+    "Prepared tape movement under arbitrary permutations",
+    "Replay of sparse input prefixes"
+  ],
+  "significance": "Rules out a linear versus $\\Theta(ma)$ optimal movement gap at half order even when every linear source interleaves selectors and payload. Exact length and delayed copy tests are retained.",
+  "prior": "Bennett (1989), Theorem 1, and Buhrman, Tromp and Vitányi (2001), Theorem 1, trade reversible time and space via checkpoints. The earlier three-part transfer uses a zero prefix. Here live prefix normalization and site-specific request ordinals restore either parity on one head in arbitrary layouts. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-interleaving/transfer.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-interleaving/Prefix.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-interleaving/Replay.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-interleaving/paths.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-interleaving/interleave.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-interleaving/comparison.md"
+  ],
+  "published": "2026-12-27T18:38:02Z",
+  "obligation": "barrier",
+  "premises": "Exact signed decisions at $m=2^a$, $w=a^2$, $k=\\lfloor a/2\\rfloor$ with identical full profiles. Given any fixed deterministic $O(m)$ source in any physical layout, use one common prepared writable tape per size, one work head, pausable one-way input and a fixed target control. Permute only changed row slots. Sparse event scripts and two periodic tracks give $O(m a^{3/4}(\\log a)^{4/3})$ moves through halt on all finite inputs with no randomness or limit on changed columns.",
+  "gap": "The whole-word lemma at 915639417fa403f7c9d2c56db2144386e1a1b349 and the one-head movement accounting await independent review. Lean proves prefix preservation, event replay and placement lemmas. The proof leaves open smaller gaps and lower pattern orders."
+}
