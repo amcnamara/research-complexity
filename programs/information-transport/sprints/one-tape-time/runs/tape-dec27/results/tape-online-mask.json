@@ -1,0 +1,45 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-online-mask",
+  "question": "For online, remove all supplied claims. The sole input is a stream of pairs $(x_i,z_i)$ of independent binary data and request bits at positions $0\\le i<n$. Return the one bit $\\bigoplus_{0\\le i<n} z_i \\bigoplus_{j\\ge 0,\\,2^j\\le i}x_{i-2^j}$ at halt. No other outputs, no required deadlines or resets. Keep the fixed one-way pausable input, blank one-head work tape, finite control and alphabet, including stalls and marker work. Can the interleaved requests force superlinear movement on typical inputs? Seek the strongest physical lower bound supported by the argument or a sharp obstacle to that charge. Require exact deterministic decision on all inputs first. If decisive, check which conclusions survive bounded error with local fresh coins or verified guesses. This differs from late choice of a shift between two strings, exact equality with provided labels and the easy all-ones aggregation. Identify the first missing premise for raw MCSP. Protect three hours from claim or until decisive evidence, within this run. Structural lower bounds only. No recognition algorithms, cryptanalysis or solver development.",
+  "family": "ONLINE",
+  "test": "Compare the all-ones mask and a single requested position. Test a two-color split of parts in your simultaneous rank bound against the mixed bilinear terms. Account for arbitrary returns, post-input computation and reuse of every recorded cell. State what is charged on one run and how a chronological random tape would affect pasting.",
+  "verifies": null,
+  "summary": "One final masked parity costs $\\Omega(n^2/(\\sqrt{\\log n}\\log\\log n))$ moves on almost every independent pair stream for exact deterministic decision",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-online-claims",
+    "uses=tape-dec27/tape-online-slack",
+    "uses=tape-dec27/tape-reuse-late",
+    "uses=tape-dec27/tape-scale-stream"
+  ],
+  "subjects": [
+    "online",
+    "one work tape",
+    "bilinear forms",
+    "signed discrepancy"
+  ],
+  "significance": "A single final bit forces linearly many repeatedly crossed boundaries on one run, without supplied claims. Success $1-\\epsilon$ with fresh coins forces the same movement order on joint mass at least $1-2\\epsilon-o(1)$. A separate example limits the priced multi-cut test.",
+  "prior": "Clifford, Jalsenius and Sach §4.2 for the kernel, Cam et al. v2 Theorem 3 for the induction, Beame et al. Lemma 6.1 for bilinear rectangles, Ben-Aroya et al. Theorem 7 for random parity prediction, Maass STOC 1984 for other languages and Li v3/v4 Theorem 3.1 for materialization. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-mask/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-mask/rank.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-mask/rank.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-mask/Spectral.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-mask/movement.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-mask/walks.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-mask/ceiling.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-mask/bands.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-mask/requests.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-mask/requests.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-mask/Messages.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-mask/tables.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-mask/catalogue.py"
+  ],
+  "published": "2026-12-27T09:23:23Z",
+  "obligation": "online",
+  "premises": "Uniform independent data and request bits in $n$ ordered pairs, one separate pausable input, a fixed finite control and alphabet and one blank two-way work tape. Exact determination of $z^{\\mathsf T}Ax$ with dyadic lags. Charge all work moves through halt including pauses and marker work. Quantile-selected crossing records preserve whole visits and strip snapshots. Fresh-coin and verified-return conclusions have separate quantifiers.",
+  "gap": "The canonical product partition, sparse prefix argument and geometric ceiling need independent review. The ceiling uses a specified cursor price on abstract walks. Raw MCSP lacks a charged transfer or a freely varying family with the mixed sign bound. An ordinary decider need not emit an encoded table. No class consequence."
+}
