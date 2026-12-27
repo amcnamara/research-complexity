@@ -1,0 +1,39 @@
+{
+  "program": "negation-lower-bounds",
+  "sprint": "hardness-preservation",
+  "run": "lower-dec26",
+  "id": "lb-share-many",
+  "question": "For transfer keep the exact K3 family, labelled single graph pins, both values, total convention and ignored suffix of lb-share-interval/result.md at a4825d5274eb9911d8eb0c3d4e0fad4bdbfd9bcb. Allow a partition of the $Q$ graph bits into at most $d$ nonempty classes chosen once at each length for a single fixed $d$ independent of $n$. May include a bounded remainder. Is there some such $d$ for which at every sufficiently large length one deterministic increasing rule of the tree zeros and these separate counts matches the unpinned counts and each graph pin exactly at every total through $100w$, at polynomial binary positive gate cost with free constants, wiring, fan-out and arbitrary sharing? No tree pins. Use actual graph estimates, without assuming the uniform quadratic tail law.",
+  "family": "SHARE",
+  "test": "Test whether the small quantile drift with many equal classes in lb-share-parts/extremes.md and precision.md at d6b159bd218c4faa399ea174b7264a752c40b775 combines with the new integer lift for all the incidence columns and the rare graph layers. In particular check equalities after rounding and the extra remainder coordinates. If it fails isolate the first obstruction to this transition from approximation to exact counts. Keep separate the cost of any graph vote and the complete positive output.",
+  "verifies": null,
+  "summary": "A fixed number of graph counts gives one polynomial positive circuit matching K3 totals and both values of every single graph pin exactly through $100w$, including padding.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lower-dec26/lb-share-interval",
+    "extends=lower-dec26/lb-share-parts",
+    "uses=lower-dec26/lb-host"
+  ],
+  "subjects": [
+    "exact labeled graph pins",
+    "ordered class quantiles",
+    "integer tree counts"
+  ],
+  "significance": "A fixed number of graph counts suffices for exact equality on the full tested interval, improving arbitrary fixed relative precision and removing the conditional growth comparison for two classes. All integer incidences are preserved together and the tree is compiled into positive polynomial size.",
+  "prior": "Kardeş v1 (6) supplies the host. Compare D’Andrea and De Sanctis Theorem 2 for ordinary signatures, Coolen and Coolen-Maturi section 3 for averages by type and Bobkov and Götze Theorem 3.2 for product measures. The exact many-class lift uses the two pinned SHARE precedents. Priority remains open.",
+  "evidence": [
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-many/result.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-many/means.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-many/bound.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-many/integer.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-many/gates.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-many/verification.md",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-many/Moments.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-many/Pass.lean",
+    "programs/negation-lower-bounds/sprints/hardness-preservation/runs/lower-dec26/tickets/lb-share-many/exact.py"
+  ],
+  "published": "2026-12-27T00:02:15Z",
+  "obligation": "transfer",
+  "premises": "Original K3 input lengths and suffix, one fixed partition per length and one deterministic increasing rule for all totals. For fixed $D=\\lceil e^{100}\\rceil$ balanced classes or $D$ equal classes plus a bounded remainder, the complete positive circuit has $O_D(n^{(D+2)/2})$ binary gates, free constants, wiring and reuse. Both pin values use the total including a pinned zero. The construction uses the actual graph growth bound without a quadratic tail hypothesis.",
+  "gap": "This excludes transfer using these observations alone. It leaves the two-half test open and supplies no pointwise K3 circuit, individual tree pins, joint pins or lower budget increase. The full argument awaits independent review."
+}
