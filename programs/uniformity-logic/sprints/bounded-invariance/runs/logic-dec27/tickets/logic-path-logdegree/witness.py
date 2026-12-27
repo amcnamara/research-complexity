@@ -6,7 +6,7 @@ from compiler import Gate, moving, stationary
 from fixtures import history
 
 
-def build(a, m, choice=None):
+def build(a, m, choice=None, additional=None):
     p, h, side = a.p, a.h, m**a.a
     assert m >= 4
     tiles = history(a.tiles, side, side, choice or {})
@@ -95,6 +95,8 @@ def build(a, m, choice=None):
             link(out, into)
             link(into, keys[word(r, s)])
     assert sum(map(len, roles.values())) <= 9*m**h
+    if additional is not None:
+        additional(node, link, a, m)
     assert set(roles) <= set(a.roles)
     for i, r in enumerate(a.roles, 1):
         tree(keys["arm", 2, i], roles[r], [None]*(p-i))
