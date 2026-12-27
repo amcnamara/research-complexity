@@ -1,0 +1,41 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-path-radix",
+  "question": "Under path and symmetry, test a change in encoding in logic-synth-minority. On one labelled simple graph of size $n\\ge1$, with ordinary two-variable first-order sentences using equality, adjacency and a first-vertex singleton, require at least $\\lceil\\log_4(n+1)\\rceil$ distinct starts of each truth value. Is existence at some positive size through an inclusive unary bound equivalent to full order inspection with one deterministic algorithm polynomial per fixed description? Require both implications and charge the entire compiler and inspection. If possible treat every fixed integer base $r\\ge2$ uniformly in the construction. Protect through 15:43 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "PATH",
+  "test": "Can a start read a symbol with more than two values while retaining two reusable variable names and just one simple graph? Audit all extra vertices against the tight population bound and test malformed layouts and both rounding directions.",
+  "verifies": null,
+  "summary": "For each fixed integer $r\\ge2$, detecting $\\lceil\\log_r(n+1)\\rceil$ starts of each sign on one simple graph through a unary bound is equivalent to full bounded order inspection.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-synth-minority",
+    "uses=logic-dec27/logic-symmetry-balance"
+  ],
+  "subjects": [
+    "bounded order invariance",
+    "finite-model-theory",
+    "finite spectra"
+  ],
+  "significance": "A private neighbor supplies the second bit in base four. Omitting one zero word per structural position pays for all channels in arbitrary fixed integer bases, including nonpowers of two. This preserves the full endpoint for arbitrarily small fixed positive logarithmic coefficients along this family.",
+  "prior": "The binary construction in logic-synth-minority uses a single bit per selector. The guide in logic-symmetry-balance ensures a common layout. Chen and Flum, Theorem 7, give the full endpoint. Kopczyński and Tan, Corollary 2.2, address a fixed counting sentence. Independent review and priority remain open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-radix/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-radix/levels.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-radix/Levels.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-radix/grid.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-radix/syntax.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-radix/language.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-radix/tiles.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-radix/fixtures.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-radix/controls.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-radix/Carry.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-radix/timing.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-radix/Horizon.lean"
+  ],
+  "published": "2026-12-27T13:28:59Z",
+  "obligation": "symmetry",
+  "premises": "Ordinary $\\mathrm{FO}^2$ with equality, adjacency and a first-point singleton. Both counts refer to distinct starts on one labelled simple graph at some positive size through an inclusive unary bound. One deterministic algorithm, polynomial per fixed description. With fixed $d$ and $a\\ge1$, size $r^{d+2a}-1$ encodes blank acceptance by $r^a-1$. Charge full ordinary syntax, unary query, detector and triggered scan to the first failure or horizon. Reverse inspection preserves sizes.",
+  "gap": "Existence of either algorithm remains open. A rounded query may overshoot. Inclusive inspection has yet to yield an exact-size detector here. Noninteger bases are outside the proof. Lean checks conditional coverage, population, carry, ranks, rounding and scan bounds. Graph semantics, compilation and complexity are hand arguments."
+}
