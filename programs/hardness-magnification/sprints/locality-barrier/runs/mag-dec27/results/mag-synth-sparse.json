@@ -1,0 +1,39 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-synth-sparse",
+  "question": "For $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log n)$ compare the new decision-only sparse-set construction with the closest published unconditional arbitrary-oracle upper bounds and the precise model behind the locality barrier. Target $O(N/B)$ arbitrary one-bit gates, arity $O(B)$, total pins $O(N)$, query nesting $O(n/\\log n)$, one tagged oracle, all inputs, no supply of local projections. Which resource or uniformity change first prevents an implication? Audit whether this scale already follows for general sparse sets or this exact slice, including the depth requirement, and give the transferable source or an explicit scope boundary. Locality obligation. Structural review only. No solver development or cryptanalysis. End review 12:24:44 UTC or earlier decisive return.",
+  "family": "SYNTH",
+  "test": "My construction for any set of at most $2^H$ tables with $H=O(n^2\\log n)$ uses one random color bit per block, $O(H)$ aggregate bits separating far positive pairs, sparse addresses of deviations from a fixed representative, three choices of bucket for each block with simultaneous distinct assignments for any $O(H)$ changes, then bitwise routing using $B$ possible raw sources per gate. Packed projection merge on selected buckets verifies exactly. Arbitrary gate tables may depend on the whole set via nonuniform choices, all header pins counted. Compare fixed-language requirements, query cost, ambient gates, and any existing proof for sparse sets. Do not infer an ordinary circuit result or use algorithmic attacks. MERGE owns the raw-block mixing question, ORACLE retains full projections.",
+  "verifies": null,
+  "summary": "Parity detection and common block checks give exact sparse decision with at most $(4+o(1))N/B$ one-bit queries of arity $B$. For square MCSP, an affine stage identifying positives with $o(N)$ gates and taps forces $(4-o(1))N$ total pins.",
+  "outcome": "candidate",
+  "links": [
+    "uses=mag-dec27/mag-synth",
+    "uses=mag-dec27/mag-merge",
+    "uses=mag-dec27/mag-oracle",
+    "uses=mag-dec27/mag-synth-switch",
+    "uses=mag-dec27/mag-merge-mixing"
+  ],
+  "subjects": [
+    "locality"
+  ],
+  "significance": "Packing the detector removes the ordinary preprocessing gap at the cost of nested queries. The supervisor controls match the leading pin cost for an affine identifying stage and the path cost for literal parallel checks. The latter survives attainable pairs for an affine identifier on disjoint chunks.",
+  "prior": "Fan, Li and Yang TR21-125 Lemmas 5.5–5.6 give detection and sampling. Chen, Jin and Williams III.4 gives common block consistency with linear ambient size. Chen et al. Definition 11 fixes one language. Atserias and Müller Theorem 25 uses parity verification. The supervisor supplied the separate decision construction and the sharpness tests. Composition priority is open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-sparse/audit.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-sparse/transfer.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-sparse/choices.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-sparse/sharp.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-sparse/checks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-sparse/Check.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-sparse/Sharp.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-sparse/controls.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-sparse/sharp.py"
+  ],
+  "published": "2026-12-27T09:32:56Z",
+  "obligation": "locality",
+  "premises": "With $N=2^n$, $B=\\Theta(n^4\\log n)$ and at most $2^{O(n^2\\log n)}$ positives, one fixed language per family and nonuniform wires suffice on all inputs. One positive identifier is shared. Arity is at most $B$ including tags, total pins at most $(4+o(1))N$, path nesting at most $(2+o(1))n/\\log B$, plus two ordinary constants. For paid De Morgan MCSP at $s=n^2$ the language can be fixed in $\\mathsf{NP}^{\\oplus\\mathsf P}$ before choosing the maps.",
+  "gap": "The sharp pin bound requires an identifying prefix of $o(N)$ gates and taps carrying only affine information into the suffix, or literal checks. The depth bound counts the whole AND tree. Decision alone supplies neither these premises nor all projection outputs. No efficient ordinary block test or uniform map selection is shown. Hand proofs with finite controls and partial Lean verification."
+}
