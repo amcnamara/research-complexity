@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T11:45:44Z",
   "review": "2026-12-27T13:45:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T11:05:43Z",
-  "catalog_revision": 67,
+  "as_of": "2026-12-27T11:07:13Z",
+  "catalog_revision": 68,
   "tickets": [
     {
       "id": "tape-reuse",
@@ -736,9 +736,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T10:39:25Z",
-      "expires_at": "2026-12-27T12:04:43Z",
+      "expires_at": "2026-12-27T12:07:08Z",
       "description": "With free scratch in a radius $2^{\\gamma d}$ and fresh coins everywhere, must a fast one-head array query still change $\\Omega(d)$ distinct cells outside the scratch region?",
-      "checkpoint_at": "2026-12-27T11:04:43Z"
+      "checkpoint_at": "2026-12-27T11:07:08Z"
     },
     {
       "id": "tape-check-interval",
@@ -774,9 +774,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T10:52:28Z",
-      "expires_at": "2026-12-27T12:03:59Z",
+      "expires_at": "2026-12-27T12:06:23Z",
       "description": "Can rejecting pairs of circuit halves be covered cheaply by rectangles when all true counts of completions and local restrictions are respected?",
-      "checkpoint_at": "2026-12-27T11:03:59Z"
+      "checkpoint_at": "2026-12-27T11:06:23Z"
     },
     {
       "id": "tape-reuse-inside",
@@ -826,9 +826,22 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T11:05:35Z",
-      "expires_at": "2026-12-27T12:05:35Z",
+      "expires_at": "2026-12-27T12:05:46Z",
       "description": "Can a short list of overlapping affine acceptance tests cover each transformed donor with probability one half yet reject all outside words reliably?",
-      "checkpoint_at": null
+      "checkpoint_at": "2026-12-27T11:05:46Z"
+    },
+    {
+      "id": "tape-check-sparse",
+      "question": "Fix constants $0<\\nu<1$ and $C\\ge0$. At each bit length $m\\ge1$ a stateless Boolean predicate on binary words has one reply on at most $2^{C m^\\nu\\log_2(m+2)}$ words. The less frequent reply may vary with length. On the empty word the reply is fixed. A fixed finite control has one initially blank two-way work tape of fixed finite alphabet and a separate pausable one-way input of $n$ pairs $(x_i,z_i)$ followed by a permanent marker. A step can see the control and scanned symbols, write the old work cell, move by at most one and consume at most one pair. Private binary choices are local. On each step it can additionally append one bit to one initially empty unreadable word, or submit the current word and erase it, or do neither. The reply can affect the submitting transition. Neither the pending word nor its length can be inspected. No clock, coordinate, externally accessible choices, work reset or other channel. Require one final verdict, some accepting path on each positive and no accepting path on a negative. Positivity means $\\bigoplus_{0\\le t<i<n,\\ i-t\\in\\{1,2,4,\\ldots\\}} x_t z_i=1$. Write $D$ for all work displacements through the verdict, $L$ for the sum of all submitted lengths including repeats, excluding the abandoned tail. For independent fair bits, must there be constants $a,b>0$ such that for all sufficiently large $n$, the probability of any accepting path with $\\max(D,L)\\le a n^{2-\\nu}/(\\log_2(n+2))^{3/2}$ is at most $2^{-b n/\\sqrt{\\log_2(n+2)}}$?",
+      "family": "CHECK",
+      "test": "Review only the stated claim. Freeze prior exposure and an independent adverse test before receiving sources. Work until decisive evidence or the soft review within this run. Structural only, no cryptanalysis or solver development.",
+      "verifies": "tape-online-sparse",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T11:06:30Z",
+      "expires_at": "2026-12-27T12:07:05Z",
+      "description": "Does the stated probability bound for fast accepting paths hold for the final parity with adaptive erased queries and unrestricted local choices?",
+      "checkpoint_at": "2026-12-27T11:07:05Z"
     }
   ]
 }
