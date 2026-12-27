@@ -1,0 +1,15 @@
+# Does overlap cost more than disjoint changes predict?
+
+## Prospective record for SYNTH
+
+I worked on [the parent](../sb-groups/return.md) at `ea7ba118a95a69a54b148fec1d39ac8b47ea1e11` and earlier controls. I already knew the lower coefficient $14/9$ and the upper $46/27$ for this very triple. This is a new test of **tightness**. The supervisor left the sign of the gap open and proposed testing whether one can choose which bit to skip before knowing it, comparing equal-loss couplings with decisions made before replies. No separate owner has endorsed a prediction. Earlier ideas included coarse pilot estimates, coupling the reconstruction errors and tilting the input law conditional on a report.
+
+In each of $n$ groups the answers are $`(a,a\oplus b,b\oplus c)`$. The observer can adaptively read any physical bit, with independent correctness $3/4$ per read. Charge the maximum path. Only public randomness and one report of at most $`\lfloor 3n(1-H_2(1/3)+\eta)\rfloor`$ bits, including control, reach the reader. Local work and coins are free. Each fixed word and each fixed late question must give error at most $1/3$ over all randomness. Compare reads per physical bit in units of $`\log_3(1/\eta)`$, first as $`n\to\infty`$ at fixed positive slack, then as $`\eta\downarrow0`$.
+
+## Forecasts and first test
+
+The parent counts pairwise disjoint sets of physical flips, each changing total answer loss at the same reconstruction. The maximum number adds on disjoint groups. Near minimum rate, average this count against independent answer errors of probability $1/3$ and charge two units per set, dividing by the number of physical bits. The resulting forecast that $14/9$ is attainable if a joint code can use all equal-loss choices without paying to learn which to use. Separate codes add their read caps and report lengths. Public translations and within-type permutations preserve costs and support pointwise symmetrization.
+
+My forecast is strictly above $14/9$, with $46/27$ a feasible benchmark. A lower coefficient at least $14/9+\epsilon$ for any fixed $`\epsilon\gt0`$ rejects the first forecast. A capped joint protocol meeting the first forecast with the stated single report and all three error constraints rejects mine.
+
+Expose both pilot streams up to a common fractional vote threshold and ask which of $a,b$ first earns that much evidence. Compare the mass of the three equal-loss corners with and without conditioning on that choice. Test whether the rate budget limits bias even if the algorithm interleaves groups and the reconstruction can depend on later replies. In particular try a tilted input law conditioned on the report, testing both bits by the chain rule and allowing cancellation between the two values of the third error. Look for positive mass where the first threshold was paid on the bit the disjoint count would skip. A single even column with its partners learned first should evade this charge. Check a finite control and distinguish a question known before observation.
