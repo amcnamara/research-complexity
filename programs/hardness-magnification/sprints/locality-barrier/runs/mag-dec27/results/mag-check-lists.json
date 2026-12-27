@@ -1,0 +1,40 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-lists",
+  "question": "Let $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log_2 n)$, $L=N/B$, $H=s\\log_2 s$. Let $Y$ be the exact set of tables produced with at most $s$ paid gates on the address. Binary AND and OR, unary NOT and constants cost one, and inputs, output choice and fanout are free. A fixed nonuniform DAG of $O(L)$ arbitrary one-bit gates decides membership on every table. Its initial stage sends only some of its answers and $\\tau=o(N)$ distinct raw taps to the suffix. The entire transmitted vector $f$ is affine over $\\mathbb F_2$ on every table. Both stages can use arbitrary nonlinear gates and the suffix may take fresh raw inputs. Count raw input pins $W$ with multiplicity across both stages, exempting the named taps on transmission. Any fresh raw suffix positions outside those taps are charged. Write $b_0=\\log_2|\\{y\\in Y:f(y)=f(0)\\}|$. For each fixed $\\delta>0$, does $W\\le(4-\\delta)N$ force $b_0\\ge(8/3-o(1))n\\log_2^2 n$? Does $W\\le(3-\\delta)N$ force $b_0\\ge(1/2-o(1))H$? Check each implication without a gate depth restriction. Structural work only. No cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Freeze exposure and an independent test before source disclosure. Give a separate verdict for each stated implication under cost. Protected until 13:24:44 UTC or earlier settlement.",
+  "verifies": "mag-synth-lists",
+  "summary": "At unrestricted depth with an affine interface, $W\\le(4-\\delta)N$ forces $b_0\\ge(8/3-o(1))n\\log_2^2 n$ and $W\\le(3-\\delta)N$ forces $b_0\\ge(1/2-o(1))H$ for fixed $\\delta>0$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Affine interfaces and raw input costs"
+  ],
+  "significance": "The same transmitted value must occur on many distinct accepted tables even with nonlinear readers and fresh suffix pins. This limits short lists in the assigned affine model.",
+  "prior": "Pinned mag-synth-lists at d50aaf055e5e00b76cee37dda6ba41dac735e5aa. Bujtás and Tuza, Corollary 6 (arXiv 1309.6506), gives the multigraph bound. An independent simple-path count suffices. Chashkin (2024, DOI 10.20948/mvk-2024-152) gives the sparse synthesis scale in the publisher abstract. The direct basis count here avoids a literature premise. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-lists/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-lists/CountFiber.lean"
+  ],
+  "published": "2026-12-27T10:40:48Z",
+  "obligation": "cost",
+  "premises": "For $N=2^n$, $s=n^2$, $H=s\\log_2 s$, $B=\\Theta(n^4\\log_2 n)$ and $L=N/B$, decide exactly all tables of address cost at most $s$ in the paid binary AND, OR, unary NOT and constant basis with free inputs, output and fanout. The fixed nonuniform $O(L)$ one-bit DAG transmits only selected prefix answers and $\\tau=o(N)$ raw taps, jointly affine on the full cube. Both stages allow arbitrary logic and depth. $W$ charges raw pins in both stages with repeats, exempting tap transmission and charging fresh suffix positions outside the taps. For fixed $\\delta>0$ the witnesses are unions of disjoint changes in the record of zero. Each union has an address circuit within the same budget.",
+  "gap": "Only the two fixed-deficit implications in lower.md (1) are confirmed. Affinity moves separate local collisions to zero. The count gives no upper bound on this fiber or on how much a fresh suffix read can distinguish. A contradiction needs such a further restriction. Later estimates, optimality and ordinary decision size are outside scope. Lean checks four finite implications. Graph extraction, gate budgets and asymptotics are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T10:27:52Z",
+      "test": "Try to spend most pins on the prefix and use its affine record to avoid a near-full suffix read. On zero test every change confined to raw positions the suffix misses. After removing taps and high-degree raw sites, look for many independent small changes preserving the transmitted value. Test whether low raw degree really controls affine columns after unrestricted nonlinear sharing, especially when two raw sites feed the same later gate or a suffix rereads them. For degree one test repeated columns, and for degree two examine graph cycles and parallel edges. Count distinct cheap tables, not just representations or differences of two positive tables. Check the address circuitry for arbitrary scattered sites, constants, rounding and both leading coefficients at fixed small slack.",
+      "exposure": "I previously reviewed deterministic affine, depth, error, linear De Morgan, capped cut, balanced affine, menu, incidence projection, hybrid, direct mixing and fixed-round advice questions in this run. I know the sparse patch and grouped lookup constructions, parity incidence comparisons, and shared graph, transcript and affine fiber arguments from those assignments. I have no recalled proof of these two zero-fiber bounds with a nonlinear prefix and fresh suffix reads."
+    },
+    "pin": {
+      "at": "2026-12-27T10:38:23Z",
+      "revision": "d50aaf055e5e00b76cee37dda6ba41dac735e5aa",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-lists/lower.md": "8a53001de8d6bf4886c1f144b9a5bdc243548170979a91b0edc000147de7d255"
+      }
+    }
+  }
+}
