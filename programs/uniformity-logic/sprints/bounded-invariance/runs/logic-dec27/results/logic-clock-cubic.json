@@ -1,0 +1,41 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-clock-cubic",
+  "question": "Under clock and symmetry test the joint restriction left open by logic-clock-connected at f7531c6fe49f247d65cfa2838e578a4c18265f39 and logic-symmetry-regular at 6bccf8a91ff0ad0fd379e548d16a485af53ca1d9. On one connected labelled simple undirected graph with every degree exactly $3$, using ordinary two-variable equality, adjacency and just the first singleton, require exactly half the first choices true. At exactly unary $n>0$ does one deterministic inspector polynomial per fixed sentence exist iff $\\mathrm E=\\mathrm{NE}$, or is there a distinct obstruction to that comparison? Reject zero. Fix descriptions before size, include all setup, rewriting and unary costs with no effective exponent. Test both directions and distinguish the already proposed inclusive comparison. No extra girth, planarity or bipartite restriction. Preserve through 15:43 UTC unless resolved or decisively blocked. Structural work only.",
+  "family": "CLOCK",
+  "test": "Compare the partial injections at missing grid edges with the total permutations required by the cubic decoder. Can missing edges be replaced by local returns or fixed caps while keeping the same cost and vote allowance per cell? Test side one, two components joined across a nominal boundary and unequal side lengths. Give the first failed premise if the spectra do not compose.",
+  "verifies": null,
+  "summary": "Prescribed-size exact-half inspection on connected cubic graphs is equivalent to $\\mathrm E=\\mathrm{NE}$, already for one fixed two-variable sentence.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-clock-connected",
+    "extends=logic-dec27/logic-symmetry-regular",
+    "uses=logic-dec27/logic-symmetry-degree",
+    "uses=logic-dec27/logic-synth-orders"
+  ],
+  "subjects": [
+    "finite spectra",
+    "bounded-degree",
+    "order-invariance"
+  ],
+  "significance": "One physical cell per logical cell suffices without changing its voting half. The connected spectrum is exactly $C_M(t+1)^2$ for accepting times $t$. Raw commuting permutations would force equal cell degrees. Commutation is imposed on the decoded moves. The inclusive criterion remains full bounded order inspection.",
+  "prior": "SYMMETRY provided the cubic decoder and inclusive comparison. CLOCK provided the connected square rule with free boundaries at maximum degree three. Margolus Section 6 uses offset partitions for alternating updates. Dawar and Kopczyński Theorem 2.4 allows colours and full first-order syntax. The new deduction uses two clipped permutations simultaneously to preserve components and exact sizes.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cubic/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cubic/spectrum.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cubic/blocks.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cubic/inspection.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cubic/checks.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cubic/sources.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cubic/Blocks.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cubic/Assembly.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cubic/blocks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-cubic/replay.py"
+  ],
+  "published": "2026-12-27T14:48:32Z",
+  "obligation": "clock",
+  "premises": "One connected labelled simple undirected graph with every degree exactly three. Equality, adjacency and one first singleton in ordinary two-variable first-order logic. Exactly half the singleton choices must succeed on that same graph. Reject size zero. Compile one fixed sentence per blank machine, counting actual transitions and allowing a legal initial stop. One deterministic algorithm, polynomial per fixed description, all preparation and unary writing charged, with no given exponent.",
+  "gap": "The external existence questions and any separation stay open. Lean checks the decomposition and square count from stated cell hypotheses. The graph decoder, realization of the finite alphabet, machine interpretation and inspection transfers require independent review. Priority open."
+}
