@@ -1,0 +1,48 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-clock-count",
+  "question": "Under clock, test the gap between existence and counting for the reviewed forward constructions at 3352be8b3eb7c38c18ca76192e0b9983cd5e2000 and 1adb9660b57cfce23be8cfee0a02012f03d060d9. Can one effective binary deterministic two-head verifier on all words, without an external cap test, realize at its increasing polynomial unary image of each time exactly as many accepted words as there are legal accepting histories with indexed joint choices, and zero at every other size? For squared-logarithmic gap charge $cL(t)^2$ visited cells per one-sided source tape, including origin and terminal moves, $L(t)=\\lceil\\log_2(t+2)\\rceil$. At fixed root gaps use unrestricted times. Conversely encode counts for an arbitrary checked two-head machine by accepting histories at one increasing polynomial time per length without spurious times. Seek explicit polynomial-time maps of witnesses both ways, with the effect on unambiguous slices and inclusive counts. Distinguish raw words, partial transcripts and path labellings. Preserve the previous decision guarantees if the new statement fails. Structural only, no cryptanalysis or solver development. Protect through 12:56 UTC unless resolved or decisively blocked.",
+  "family": "CLOCK",
+  "test": "Test repeated transition effects with distinct indices, a halt before any input bit, skipped suffix multiplicity, noncanonical timer fields, and ambiguous phase changes. Compare independent counts at small sizes.",
+  "verifies": null,
+  "summary": "Indexed histories and raw words correspond bijectively in both directions at fixed root and squared-logarithmic gaps, with the matching tape budget and one polynomial size per source size.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-clock",
+    "extends=logic-dec27/logic-clock-square",
+    "uses=logic-dec27/logic-syntax",
+    "uses=logic-dec27/logic-check-power",
+    "uses=logic-dec27/logic-check-square",
+    "uses=logic-dec27/logic-check-path"
+  ],
+  "subjects": [
+    "two-head automata",
+    "unary counting",
+    "squared logarithmic head distance"
+  ],
+  "significance": "The maps preserve both exact and inclusive counts and the corresponding uniqueness promises. One fixed promised verifier per family captures the exact counts of its associated unary machines, including the simultaneous tape budget in the squared-logarithmic case.",
+  "prior": "Bertoni and Goldwurm (1993), Proposition 8, already give exact census coding for one-way deterministic two-head automata without these all-word gap constraints. Valiant, p. 411. Beame et al., Lemma 3.8. Kuželka, section 2.2. Holzer, Kutrib and Malcher, Example 9. Uses the prior reviewed clocks and path factor. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/census.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/forward.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/return.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/literal.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/fill.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/Choices.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/Return.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/Slices.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/Literal.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/Fill.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/forward.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/returns.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/literal.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/fill.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-count/transport.py"
+  ],
+  "published": "2026-12-27T09:35:36Z",
+  "obligation": "clock",
+  "premises": "Count indexed legal blank accepting histories at time $t$, allowing zero. For fixed root order $d\\ge2$ use unrestricted space. For unit squared-logarithmic distance require at most $cL(t)^2$ visited cells per one-sided tape, including origins and terminal moves, with $L(t)=\\lceil\\log_2(t+2)\\rceil$. Each forward verifier is deterministic on bits and obeys its unit cap even on rejections. Reverse simulation checks the actual word and branches once per bit, including the untouched suffix. In either direction the direct maps have zero counts outside their strictly increasing images, with polynomial unary and witness costs per fixed description.",
+  "gap": "Independent review is due for the indexed codes, completion of unseen positions and the optional literal polynomial clocks. Lean covers the counting and clock lemmas, leaving the machine implementations and transfers to hand proofs. Labellings require normalization. A single universal census can mix descriptions at smaller indices, so its exact coding alone cannot transfer an inclusive sum or a uniqueness promise. No unrestricted counting or decision collapse is proved."
+}
