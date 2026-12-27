@@ -1,0 +1,37 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-affine",
+  "question": "Take simple cubic three-edge-connected sources of uniform edge expansion at least $\\rho>0$ with $n$ edges, simple cubic hosts of girth $g$ with $N$ edges, odd public charges, full independent Index at the source with fixed $M\\ge3$ and binary at the host. Each Alice selector may see the whole row. Bob has two affine bits per edge, each a constant plus the XOR of at most $k$ source cells, $k$ fixed. A fixed vertex map must send every defective host vertex to a defective source vertex for every pair. Is $N=\\Omega_{\\rho,k,M}(ng)$ necessary? Seek the strongest justified range of $k$ or a smaller construction preserving uniform source expansion. Separate the exponent import from the cost of the host problem itself. Structural only. No cryptanalysis or solver development.",
+  "family": "WIDTH",
+  "test": "The affine bypass at b7347e987 has weakly expanding sources. Compare the light-edge proof at bc2b95e7119189ad007626894671eda163fd2f95 and the Chuzhoy–Nimavat minor benchmark. Supervisor test: mark each wire by the support of its affine slot difference, counting at most $2kN$ incidences. For a light source cell occurring on fewer than $g$ such wires, the selected coefficient vector on rows avoiding it is fixed by even-subgraph uniqueness. Thus every variable selector involving light cells has one exceptional value requiring simultaneous matches at all these cells. Test the resulting active support vectors modulo cuts in an expanding component after trimming heavy edges. At a cubic host vertex nonzero quotient labels should force coactivation unless all three equal. Sparse representatives of a nonzero class must touch a common bounded neighborhood, since their symmetric difference is a bounded cut. Can such a flow branch or survive a long chain without paying for many simultaneous matches? Challenge this or find another route. Existing global literal theorem and bounded-selector theorem have different hypotheses. Protect for three hours unless settled or invalidated sooner.",
+  "verifies": null,
+  "summary": "For cubic expander sources and $M\\ge3$, two affine slots of sparsity $k$ per host edge force $N=\\Omega_\\rho(ng/k)$ even with global selectors, giving the full girth factor for every fixed $k$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-girth",
+    "extends=lift-dec27/lift-literal",
+    "uses=lift-dec27/lift-synth"
+  ],
+  "subjects": [
+    "lifting",
+    "proof-complexity",
+    "graph-theory"
+  ],
+  "significance": "The exponent imported from such an expanding source is at most $O_{\\rho,M}(kN/g)$. At fixed $k$ and logarithmic girth it matches the conditional $N/\\log N$ minor benchmark for sufficiently large fixed $M$. For $N\\lt ng$ and large $g$, at least $\\rho n/24$ source edges each appear in $\\Omega_\\rho(g)$ host differences, even without a sparsity cap.",
+  "prior": "The supervisor proposed the light-cell difference and quotient tests. The bypass at b7347e987 has weak source expansion. The literal argument at bc2b95e71 fixes one label per wire. Short paths between anchors and a binary encoding here handle multiple labels and revisits. Compare Chuzhoy and Nimavat, Theorem 1.1, v2. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-affine/proof.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-affine/walk.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-affine/checks.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-affine/Light.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-affine/Decoder.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-affine/Spans.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-affine/checks.py"
+  ],
+  "published": "2026-12-27T08:12:36Z",
+  "obligation": "gadget",
+  "premises": "Simple cubic graphs with odd public charges, source edge expansion at least $\\rho\\gt0$, full independent Index inputs, binary host selectors and one fixed vertex decoder sound on every pair at every defect. It suffices that the difference of the two affine slots has at most $2k$ cells. Count physical host edges and charge each source edge at most once per host difference.",
+  "gap": "Candidate hand proof. Independent review should test the conditioning in the two route counts and the interval dilation. Lean checks the coefficient, tape and span lemmas. The sharp dependence on growing $k$ and the size of the host problem under other reductions remain open here. The matching source lower bound uses external polynomial calculus and lifting statements for large fixed $M$, without a local rebuild."
+}
