@@ -1,0 +1,69 @@
+# Freeing the final NOT input
+
+**ESCAPE · circuit · candidate answer.** Yes. Keep the same observations on all earlier NOT inputs and allow the last one to use the entire labelled word and every earlier gate. A diverging saving at $`P^8`$ on every sufficiently large host would give one bound
+```math
+H(n,d(n))=O(n^{17}\log_2^8 n),\qquad d(n)\longrightarrow\infty .
+```
+Here $H$ is the worst monotone size for **all** single-column binary span questions on **all** intervals up to the indicated width, as in [the two-copy comparison](pair.md). This uses [the earlier projection](https://github.com/amcnamara/research-complexity/blob/e65fb2052ffddf22fae70a893133cbfd0eb7abcf/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-direct/anywhere.md) at `e65fb2052ffddf22fae70a893133cbfd0eb7abcf` as a hand lemma. Neither that projection nor the new transfer is an independent review. A growing saving in this model and the growing window property are equivalent at **some fixed polynomial exponents**. The transfer does not prove either property.
+
+## Frozen comparison
+
+Use the [simultaneous four-regular family](https://github.com/amcnamara/research-complexity/blob/3b08d31999346ead42f6f26b64432e6cfdf6d510/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-uniform-host/proof.md) with the [fixed constants](https://github.com/amcnamara/research-complexity/blob/e65fb2052ffddf22fae70a893133cbfd0eb7abcf/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-direct/zones.md#one-explicit-choice-of-the-constants) and [tuple-first labels](https://github.com/amcnamara/research-complexity/blob/e65fb2052ffddf22fae70a893133cbfd0eb7abcf/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-direct/ordered.md). Namely use $`\Delta=2^{40}`$, $`h=2^{-1024}`$, $`\rho=2^{-31}`$, $`q=2^{32784}`$, $`J_0=1000\Delta`$, $`L=\Delta+1`$, $`A=(4L+2)q^3`$ and $`N=\lfloor v/(10A)\rfloor`$. Use the cycle completion, consecutive guest owners with link interiors at the smaller endpoint, then filler, then core in cycle order. Within an owner put tuples before anchors and list interiors by tree. Minimize sorted adjacency lists first including the tree shapes and request matching, with the stated construction order for ties. Charge just the first core vertex. All choices are made once for each large order $v$ before every budget or exponent. The projection uses no benefit from the particular request matching or tree shapes.
+
+There are $`P=16v`$ ports. At each vertex its sixteen entries say which tuples of four incident address bits are allowed. Accept any superset of the tuples of one coherent edge assignment. Reject any subset of one collection of lists defined by a common pair of table bits per edge, requiring the four addressed bits at each vertex to sum to its charge modulo two. Error is zero. No other answers are required. Count each physical binary AND, binary OR and unary NOT, including input complements and every producer, once. Inputs, constants, wires, fan-out and depth are free. The circuit is nonuniform and may have arbitrary shared subcircuits.
+
+As in the quoted projection, hide a set of $`r\ge\gamma P`$ labelled bits, with $`\gamma\gt0`$ fixed. The locations can be arbitrary. Observe
+
+* each of the other $`P-r`$ bits individually,
+* total weight and a fixed bounded number of counts of successful bounded-arity Boolean tests, with a total of $`O(r)`$ occurrences of hidden ports across the lists,
+* simultaneously, for every partition into sets of at most $`\lfloor N/2\rfloor`$ physical vertices, the sum of dimensions of the affine hulls of the locally feasible boundary lists. A boundary string is feasible when the group's original ports allow an internal completion. Score an empty list zero.
+
+On promised words with equal observations, require equality of the **actual inputs** to the first $`j=\max(k-1,0)`$ NOTs in topological order for a circuit with $k$ NOTs. All other gates may use all locations. No observation is supplied as a gate. The last producer can distinguish words agreeing in all the listed observations, even within a single weight. No hypothesis concerns answers under hypothetical settings of the earlier NOTs.
+
+## Quantitative statement
+
+Let $s$ be size, so $`s-k`$ counts all binary gates. There are constants $`c_1,c_2\gt0`$ depending only on the fixed family and observation bounds such that for $`n\ge2`$, $`d\ge1`$ and all sufficiently large $v$,
+```math
+\frac{(2n+1)^2}{\log_2(4n+2)}
+ \le \frac{c_1 v}{\log_2^2 v},\qquad
+(2^j-1)(2d-1)\lt c_2 v
+\quad\Longrightarrow\quad
+H(n,d)+1\le n(s-k+1).
+\qquad (1)
+```
+
+For a particular question with $M$ nonzero entries one can use $`n+M`$ on the left with a changed constant. For the new target column first drop vacuous rows. A nonconstant question has at most $M$ remaining rows, including every nonzero entry of the target in those rows. The optional [Chuzhoy–Nimavat minor bound](https://github.com/amcnamara/research-complexity/blob/e65fb2052ffddf22fae70a893133cbfd0eb7abcf/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-direct/routing.md#optional-sharper-size) replaces $`\log_2^2 v`$ by $`\log_2 v`$ on the right of the first condition. This is an extra external hypothesis for that improvement.
+
+### The exact point of application of the old lemma
+
+Apply the [positive projection with arbitrary omitted positions](https://github.com/amcnamara/research-complexity/blob/e65fb2052ffddf22fae70a893133cbfd0eb7abcf/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-direct/anywhere.md#why-the-same-projection-still-works) to the $`2n+1`$ column predicate $G$ from [the pair proof](pair.md#the-two-copies-and-the-one-new-column). Ignore constant questions. The first condition pays for the embedding and implies $`2n+1=o(r)`$. Use only the **projection** part of that lemma, before any cut. It gives a fixed map from the data and at least $`c_2v`$ padding bits by positive wires and constants. Every projected word is promised, with the forced answer equal to $G$ independently of the padding, and the observations are functions of the single sum of data and padding weights. In outline, the two linked linear networks make every local switch free and determined by the boundary on small groups. Routes put the switches at omitted locations. Freezing the tests before attaching the span instance gives identical increments for a linear number of those switches. This argument does not use the circuit's NOTs.
+
+The first $j$ actual producer bits therefore form a word depending only on that sum. Along a chain enabling the data then the padding, its first differing bit can only rise, because all earlier NOT outputs agree. The chain covers every sum. There are at most $`2^j-1`$ changes. Each excludes at most $`2d-1`$ integer padding weights for the requested interval of at most $`2d`$ weights. By (1) some fixed padding makes the entire prefix constant throughout this interval on **all** data of those weights. The argument also covers $`j=0`$.
+
+Cut each prefix NOT to its actual output there. Topological induction preserves the answers, including all inputs to the remaining gates. This leaves at most one NOT and at most $`s-k`$ binary gates on the larger question. In particular we have made no assertion that the last NOT is constant. [The two-copy comparison](pair.md#finite-comparison) proves (1) with exactly that binary count. The price is the final factor $n$. The earlier comparison with **all** NOT inputs restricted gave $`s-k`$ directly, at the shorter original width.
+
+## Changes of length and exponent
+
+Suppose $`k\le\lceil\log_2 P\rceil-f(P)`$, where $`f(P)\to\infty`$. Then $`2^k=o(v)`$. For example choose $d$ the smaller of $`n+1`$ and $`\lfloor c_2 v/(4\cdot2^j)\rfloor`$ at large orders. This tends to infinity when $n$ does. No computability of the width or of the padding choices is assumed.
+
+* At cap $`P^8`$ take $`v=\lceil C n^2\log_2(2n)\rceil`$ with $C$ sufficiently large. Then (1) gives $`O(n^{17}\log_2^8 n)`$. With the optional minor input take $`v=\lceil C n^2\rceil`$, giving $`O(n^{17})`$.
+* At a fixed cap $`P^a`$, $`a\gt0`$, the respective bounds are $`O(n^{2a+1}\log_2^a n)`$ and $`O(n^{2a+1})`$. For a family with $`M=O(n)`$ nonzeros choose $v$ of order $`n\log_2^2(2n)`$ or $`n\log_2(2n)`$ respectively. This gives $`O(n^{a+1}\log_2^{2a} n)`$ or $`O(n^{a+1}\log_2^a n)`$ for those sparse questions.
+* With the host hypothesis on an unbounded subsequence alone, take $`n=\lfloor c'\sqrt{v/\log_2 v}\rfloor`$ or $`\lfloor c'\sqrt v\rfloor`$ respectively with $`c'`$ small. The dense costs hold on these orders only. In the sparse case take a small multiple of $`v/\log_2^2 v`$ or $`v/\log_2 v`$ rounded down. None of these choices interpolates missing lengths.
+
+## Reverse at a fixed exponent
+
+Suppose $`H(n,d(n))\le n^b`$ at all large $n$, with $`d(n)\to\infty`$. Use the supervisor's [reverse padding](https://github.com/amcnamara/research-complexity/blob/5269bf6978608dfbb7eab23e3fbbaf69ca6fa073/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/reports/2026-12-27-171842-profiles.md#from-an-interval-back-to-rank-alone) in the [singleton specialization](https://github.com/amcnamara/research-complexity/blob/e65fb2052ffddf22fae70a893133cbfd0eb7abcf/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-direct/adaptive.md#exponents-converse-and-limits). For a nonempty vertex list enable the columns of its binary affine hull, with a vertex marker and its four entries in shared edge coordinates. The target has all markers one and all edge coordinates zero. An odd selection in each row gives exactly an affine choice, and the shared coordinates enforce agreement. Coherent assignments suffice on the positive side. A Bob equation is affine in the addresses, so any common choice on a negative would contradict odd total charge. Reject empty lists by a final monotone guard.
+
+A row of dimension $i$ adds $`1+8i-2^i`$ zero columns to its $`2^i`$ hull columns, using bounded monotone tables with zero padding for empty rows. On all-nonempty words the weight is now $`v+8R`$ for total singleton rank $R$. Select an interval of width $w$ containing $R$ with lower endpoint $u$ a multiple of $w$. Enable $`8(4v-u)`$ more zero columns by the flags. The weight on the fixed $`65v`$ columns lies in $`[33v,33v+8(w-1)]`$. Choose $`w\le4v+1`$ growing with $`8(w-1)+1\le d(65v)`$. With one active interval at each binary split, one shared inversion per level suffices. The NOT count is $`\lceil\log_2\lceil(4v+1)/w\rceil\rceil`$, a diverging saving. All actual producer inputs depend only on $R$, which is an allowed observation.
+
+Size is at most $`(65v)^b+O(P^2)`$, so every $`a\gt\max(b,2)`$ works. In particular $`b\lt8`$ suffices at $`P^8`$. The reverse does not silently carry the exponent seventeen back to eight. On only a subsequence of available lengths $n$ take $`v=\lfloor n/65\rfloor`$ and add inactive columns. The host already chosen at that order is used without any change.
+
+## Comparisons and limits
+
+The [supervisor's profile argument](https://github.com/amcnamara/research-complexity/blob/5269bf6978608dfbb7eab23e3fbbaf69ca6fa073/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/reports/2026-12-27-171842-profiles.md) restricts all producer values on the promise, and [the earlier labelled result](https://github.com/amcnamara/research-complexity/blob/e65fb2052ffddf22fae70a893133cbfd0eb7abcf/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-direct/anywhere.md) allows outside locations and all aggregate ranks. The supervisor's [prefix exception count](https://github.com/amcnamara/research-complexity/blob/79f99408b301807cfc9377cbc7cce6b34a8452cb/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/reports/2026-12-27-180342-prefixes.md) handles $B$ unrestricted prefixes by using $`B+1`$ copies. At the last gate alone as many as $`2^{k-1}`$ prefixes may be involved. Here two gated copies suffice regardless of that count. The unconstrained final gate is still subject to the physical budget. We never expand hypothetical earlier transcripts as if they obeyed the observation condition.
+
+At $`P^8`$ the [five-saving control](https://github.com/amcnamara/research-complexity/blob/0a2da9124592e0ddc1f568b36a2af4256162a328/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/reports/2026-12-27-170342-rank-budget.md) covers all admissible cores. With the specified cycle parameter the [six and eleven](https://github.com/amcnamara/research-complexity/blob/e65fb2052ffddf22fae70a893133cbfd0eb7abcf/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-direct/groups.md) use arbitrary and consecutive matching respectively, and the [sixteen](https://github.com/amcnamara/research-complexity/blob/e65fb2052ffddf22fae70a893133cbfd0eb7abcf/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-direct/ordered.md) uses the stated local order. The NOTs of these constructions already use only the respective aggregate ranks. The [reviewed arbitrary-circuit lower comparison](https://github.com/amcnamara/research-complexity/blob/e65fb2052ffddf22fae70a893133cbfd0eb7abcf/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-direct/groups.md#model-constants-and-dependencies) remains
+```math
+K_a(P)\ge\log_2 P-\log_2\log_2 P-O_a(1).
+```
+It assumes simultaneous induced packing, fixed-alphabet rational Index lifting and connected rational Tseitin degree at those pins. These three lower premises play no part in the new implication given the host. There is no proof here of a growing window bound, a growing NOT saving or its impossibility for arbitrary separators.
