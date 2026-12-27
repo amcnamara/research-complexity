@@ -145,6 +145,55 @@ def chains(k, spacing):
     print("cycle order, spacing, edited rows, peak, peak after restoration", v, spacing, k, peak, 1)
 
 
+def shared_cycles(k, gap):
+    """All alternative masks have support at the immediate neighbors."""
+    n = k * (2 * gap - 1)
+    per_side = k * (gap - 1)
+    private = [list(range(k + side * per_side, k + (side + 1) * per_side)) for side in (0, 1)]
+
+    def ring(nodes):
+        return list(zip(nodes, nodes[1:] + nodes[:1], strict=True))
+
+    pairs = []
+    for side in private:
+        cycle = []
+        for w in range(k):
+            cycle += [w] + side[w * (gap - 1):(w + 1) * (gap - 1)]
+        pairs += ring(cycle)
+    active = set(range(len(pairs)))
+    pairs += ring([w for uv in zip(*private, strict=True) for w in uv])
+    assert len(set(map(frozenset, pairs))) == len(pairs) == 2 * n
+    inc = [[e for e, pair in enumerate(pairs) if w in pair] for w in range(n)]
+    assert all(len(ids) == 4 for ids in inc)
+    es = [(u, inc[u].index(e), w, inc[w].index(e)) for e, (u, w) in enumerate(pairs)]
+    both = fields(es, active)
+    first = fields(es, range(k * gap))
+    for negative in (True, False):
+        address = fields(es, [] if negative else range(0, len(active), 3))
+        raw = [equation(s, (s & address[w]).bit_count() % 2 ^ int(negative and w == k))
+               for w, s in enumerate(both)]
+        rows = raw[:]
+        for w in range(k):
+            rows[w] &= equation(first[w], (first[w] & address[w]).bit_count() % 2)
+        assert sum(x.bit_count() - y.bit_count() for x, y in zip(raw, rows)) == 4 * k
+        if not negative:
+            assert all(row >> a & 1 for row, a in zip(rows, address))
+        # Every supported incidence is matched. Iterating support removal changes nothing.
+        for idx, (u, i, w, j) in enumerate(es):
+            left, right = inspect(rows[u])[1][i], inspect(rows[w])[1][j]
+            assert bool(left) == bool(right) == (idx in active)
+            if idx in active:
+                assert len(left) == (2 if u < k else 1)
+                assert len(right) == (2 if w < k else 1)
+        expect = active if negative else set()
+        assert check(es, rows, expect, range(len(es))) == (k, 1 << k)
+        for w in range(k):
+            lost = rows[w] ^ raw[w]
+            rows[w] |= lost & -lost
+        assert check(es, rows, expect, range(len(es))) == (0, 1)
+    print("two cycles: order, spacing, persistent ambiguities, peak", n, gap, k, 1 << k)
+
+
 def idle():
     v = 16
     es = cycle_square(v)
@@ -173,4 +222,6 @@ if __name__ == "__main__":
     print("nonempty rows by penalty", counts)
     for size, gap in [(2, 6), (4, 9), (5, 13), (2, 64)]:
         chains(size, gap)
+    for count, separation in [(3, 5), (5, 7), (2, 32)]:
+        shared_cycles(count, separation)
     idle()
