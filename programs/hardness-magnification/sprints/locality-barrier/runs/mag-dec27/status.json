@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T10:25:51Z",
-  "catalog_revision": 46,
+  "as_of": "2026-12-27T10:29:49Z",
+  "catalog_revision": 47,
   "tickets": [
     {
       "id": "mag-local",
@@ -517,12 +517,12 @@
       "family": "MERGE",
       "test": "Supervisor proposal after 584f270cc. If $S\\le(1/2-\\epsilon)N$, untouched raw suffix sets in some two blocks have constant overlap, so try your accepted crosses there. For sufficiency match the $N$ positions uniformly, pay one XOR per edge. Verify the matched word and recover its positive-image identifier using ec67df955 with no direct raw pins. Any two positives with equal matched word should differ on only $O(n\\log n)$ edges by a union bound. Flag changed blocks against a common positive representative using one query per block and collect the addresses as in 7aa97e4a4. Each difference is a union of matching edges internal to these blocks. Try a simultaneous constant density bound on every small induced multigraph of blocks, including loops. Assign edges to endpoints in constant capacity, read them by block queries on fixed pins with the list as control, pack the replies and check the full table. Keep all negative inputs in the test. Explore how many unpaired positions the construction can leave and what prevents a larger saving.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T09:24:47Z",
-      "expires_at": "2026-12-27T11:25:51Z",
+      "expires_at": null,
       "description": "How much binary preprocessing lets a circuit decide membership with $O(N/B)$ queries reading one raw block each?",
-      "checkpoint_at": "2026-12-27T10:25:51Z"
+      "checkpoint_at": "2026-12-27T10:29:48Z"
     },
     {
       "id": "mag-check-mixing",
@@ -569,9 +569,22 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T10:16:21Z",
-      "expires_at": "2026-12-27T11:24:10Z",
+      "expires_at": "2026-12-27T11:29:15Z",
       "description": "How large must the list of possible positives be to reduce the leading pin count for exact sparse decision from $4N$ to $3N$?",
-      "checkpoint_at": "2026-12-27T10:24:10Z"
+      "checkpoint_at": "2026-12-27T10:29:15Z"
+    },
+    {
+      "id": "mag-check-lists",
+      "question": "Let $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log_2 n)$, $L=N/B$, $H=s\\log_2 s$. Let $Y$ be the exact set of tables produced with at most $s$ paid gates on the address. Binary AND and OR, unary NOT and constants cost one, and inputs, output choice and fanout are free. A fixed nonuniform DAG of $O(L)$ arbitrary one-bit gates decides membership on every table. Its initial stage sends only some of its answers and $\\tau=o(N)$ distinct raw taps to the suffix. The entire transmitted vector $f$ is affine over $\\mathbb F_2$ on every table. Both stages can use arbitrary nonlinear gates and the suffix may take fresh raw inputs. Count raw input pins $W$ with multiplicity across both stages, exempting the named taps on transmission. Any fresh raw suffix positions outside those taps are charged. Write $b_0=\\log_2|\\{y\\in Y:f(y)=f(0)\\}|$. For each fixed $\\delta>0$, does $W\\le(4-\\delta)N$ force $b_0\\ge(8/3-o(1))n\\log_2^2 n$? Does $W\\le(3-\\delta)N$ force $b_0\\ge(1/2-o(1))H$? Check each implication without a gate depth restriction. Structural work only. No cryptanalysis or solver development.",
+      "family": "CHECK",
+      "test": "Freeze exposure and an independent test before source disclosure. Give a separate verdict for each stated implication under cost. Protected until 13:24:44 UTC or earlier settlement.",
+      "verifies": "mag-synth-lists",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T10:27:37Z",
+      "expires_at": "2026-12-27T11:28:01Z",
+      "description": "Which lower bounds on the positive list at zero follow from raw pin budgets below $4N$ or $3N$ with an affine interface?",
+      "checkpoint_at": "2026-12-27T10:28:01Z"
     }
   ]
 }

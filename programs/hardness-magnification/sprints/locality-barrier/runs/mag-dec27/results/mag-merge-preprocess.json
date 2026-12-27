@@ -1,0 +1,48 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-merge-preprocess",
+  "question": "Use mag-merge-mixing with exact paid De Morgan $s=n^2$, $N=2^n$, prefix blocks $B=2^m=\\Theta(n^4\\log n)$, $L=N/B$, direct raw block limit $r=1$, no projection output. Add a preliminary stage of $S$ arbitrary binary gates with unrestricted sharing on the raw table, before all queries. Queries can read these outputs and earlier query answers freely within arity $O(B)$; direct raw pins of each query must be confined to one block. Count pins, $Q=O(L)$ one-bit queries, nesting $O(n/\\log n)$, exact on all tables. What is the minimum ordinary price? In particular test $S=N/2$ via independent random pairs and the sharp possible deficit below $N/2$ including whether it exceeds $O(L)$. A negative answer about pairs should isolate the first resource that breaks. Merge obligation. Structural work only. No cryptanalysis or solver development. Protect until 13:24:44 UTC or earlier settlement.",
+  "family": "MERGE",
+  "test": "Supervisor proposal after 584f270cc. If $S\\le(1/2-\\epsilon)N$, untouched raw suffix sets in some two blocks have constant overlap, so try your accepted crosses there. For sufficiency match the $N$ positions uniformly, pay one XOR per edge. Verify the matched word and recover its positive-image identifier using ec67df955 with no direct raw pins. Any two positives with equal matched word should differ on only $O(n\\log n)$ edges by a union bound. Flag changed blocks against a common positive representative using one query per block and collect the addresses as in 7aa97e4a4. Each difference is a union of matching edges internal to these blocks. Try a simultaneous constant density bound on every small induced multigraph of blocks, including loops. Assign edges to endpoints in constant capacity, read them by block queries on fixed pins with the list as control, pack the replies and check the full table. Keep all negative inputs in the test. Explore how many unpaired positions the construction can leave and what prevents a larger saving.",
+  "verifies": null,
+  "summary": "For $O(L)$ single-block queries, partial XOR matching saves $\\Theta(Ls)$ below $N/2$ preliminary gates. This is sharp with short local lists. Bare decision saves at most $O(Ns^{-7/8}(\\log s)^{21})$, and a fixed reader cap permits only $O(L)$ saving.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-merge-mixing",
+    "uses=mag-dec27/mag-synth-sparse",
+    "uses=mag-dec27/mag-merge-feedback",
+    "uses=mag-dec27/mag-charge-hybrid",
+    "uses=mag-dec27/mag-check-mixing"
+  ],
+  "subjects": [
+    "Binary preprocessing before one-block decision queries",
+    "Local lists, repeated words and reader concentration"
+  ],
+  "significance": "Concentrating readers on unmatched whole blocks saves $\\Theta(Ls)$ with $O(L)$ queries. Every fixed direct-reader cap permits only $O(L)$ saving. Short local lists have sharp leading charge on raw readers. A stronger exponent for decision needs a different test around $s^{1/2+o(1)}$ readers per block.",
+  "prior": "Supervisor hour six supplied XOR matching, complementary pass and interleaved leaf comparison. Supervisor lists 062e28b93 improve the verifier constant. MERGE mixing and feedback supply lookup and saturation. SYNTH sparse supplies the image verifier. Compare McKay, Murray and Williams Lemma 3.1, Chen et al. Proposition 63, Chen, Jin and Williams Theorem III.4, and Blum, Ligett and Roth Lemma 3.7. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-preprocess/result.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-preprocess/matching.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-preprocess/Pairs.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-preprocess/pairs.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-preprocess/patch.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-preprocess/Patch.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-preprocess/patch.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-preprocess/growth.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-preprocess/Grow.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-preprocess/grow.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-preprocess/cap.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-preprocess/cap.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-preprocess/sketch.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-preprocess/Sketch.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-preprocess/sketch.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-preprocess/profiles.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-preprocess/profiles.py"
+  ],
+  "published": "2026-12-27T10:29:49Z",
+  "obligation": "merge",
+  "premises": "Exact paid De Morgan $s=n^2$, $N=2^n$, $H=s\\log_2 s$, $B=2^m=\\Theta(sH)$, $L=N/B$. Preliminary arbitrary binary DAG of size $S$. Count $Q=O(L)$ arbitrary one-bit queries of arity $O(B)$ and nesting $O(n/\\log n)$, direct raw pins confined to one block each, $O(N)$ total pins, arbitrary reuse. Only membership on all inputs is required. One fixed partial XOR matching, valid compressed index and endpoint cover suffice.",
+  "gap": "Unconditional saving lies between $\\Omega(N/H)$ and $O(Ns^{-7/8}(\\log s)^{21})$. The sharp upper order on savings uses $2^{o(H)}$ positives per observed record with all but at most $\\lceil H\\rceil$ blocks fixed. Exact decision permits a branch violating this premise. Full-record samples can obstruct extending sparse growth near $\\sqrt s$ readers. Hand proofs with finite and partial Lean checks. No unrestricted ordinary lower bound."
+}
