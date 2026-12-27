@@ -15,7 +15,7 @@ Why this is the relevant test follows directly from substitution. If each zero w
 
 ## The underlying certificates
 
-I use a depth $`r`$ version of the weighted projective plane construction of [Göös, thesis §§3.4–3.5, Theorem 3.3](https://ic-people.epfl.ch/~goos/thesis.pdf#page=61). See also [Ben-David, Hatami and Tal, v2, Lemmas 16–18 and §4.3](https://arxiv.org/pdf/1605.07084v2#page=11). I give details to control the order of evaluation and how to retrieve a certificate across a cut.
+I take the weighted projective plane construction of [Göös, thesis §§3.4–3.5, Theorem 3.3](https://ic-people.epfl.ch/~goos/thesis.pdf#page=61) to depth $r$. See also [Ben-David, Hatami and Tal, v2, Lemmas 16–18 and §4.3](https://arxiv.org/pdf/1605.07084v2#page=11). I give details to control the order of evaluation and how to retrieve a certificate across a cut.
 
 Take a complete tree of arity seven with leaves at depth $r$. At each branching use points and lines modulo seven. Line $i$ uses points $`i,i+1,i+3`$, in that order, asking respectively for labels $`1,2,3`$. Every pair of lines meets in exactly one point, by the six distinct nonzero differences of $`\{0,1,3\}`$. At a point the three incident lines ask for different labels.
 
@@ -37,7 +37,7 @@ a(X,Y)_i=Y_i[X_i],\qquad H(X,Y)=f(a(X,Y)).
 
 I claim every zero cover of $H$ for $X$ versus $Y$ has size at least $`2^{v-1}`$. Draw indices uniformly and independently, and array bits independently with probability $`1/(2d)`$ of one, independently of the indices. On mass at least one half all selected bits are zero. It suffices to prove that a zero rectangle $`A\times B`$ covers mass at most $`2^{-v}`$ of the original law with all selected bits zero.
 
-Suppose otherwise, and put $`\tau=2^{-v-1}`$. Partition $A$ as follows. While the remaining set has measure at least $`\tau`$, take a largest set $I$ of coordinates admitting a fixing $`X_I=x_I`$ of conditional probability at least $`M^{-|I|/2}`$ within that remainder. The empty fixing qualifies. Remove this piece and continue. The original probability of the entire cylinder is $`M^{-|I|}`$, so
+Suppose otherwise, and put $`\tau=2^{-v-1}`$. Use the density restoration idea of [Göös, Pitassi and Watson, §3.3 and Lemma 5](https://www.cs.memphis.edu/~twwtson1/papers/bpp.pdf#page=6) to partition $A$. While the remaining set has measure at least $`\tau`$, take a largest set $I$ of coordinates admitting a fixing $`X_I=x_I`$ of conditional probability at least $`M^{-|I|/2}`$ within that remainder. The empty fixing qualifies. Remove this piece and continue. The original probability of the entire cylinder is $`M^{-|I|}`$, so
 
 ```math
 \tau M^{-|I|/2}\le M^{-|I|},\qquad |I|\le 2(v+1)/\log M\lt v.
@@ -85,4 +85,4 @@ For all large $r$, the payload length $`d(M+2\log M)`$ is below $`m=2^{(r+1)^4 6
 
 ## What fails locally
 
-For a small illustration, let the accepted triples of bits be exactly $`000,100,001`$. At the first cut one valid rectangle contains $`000,100`$ with suffix $`00`$. At the second one contains $`000,001`$ with prefix $`00`$. Complete these to covers with singletons. Taking the first bit from the first donor and the last from the second around the reference $`000`$ produces $`101`$, which is outside. This example concerns a poor choice of rectangles. The family above rules out **every** choice of cheap joint labels, including labels allowed to depend on the whole word. The argument neither constructs a fast exact machine for the truth-table source under the two-cover hypothesis nor proves that one exists.
+For a small illustration, let the accepted triples of bits be exactly $`000,100,001`$. At the first cut one valid rectangle contains $`000,100`$ with suffix $`00`$. At the second one contains $`000,001`$ with prefix $`00`$. Complete these to covers with singletons. Taking the first bit from the first donor and the last from the second around the reference $`000`$ produces $`101`$, which is outside. This example concerns a poor choice of rectangles. The family above rules out **every** choice of cheap joint labels, including labels allowed to depend on the whole word. The existence of a fast exact machine for the truth-table source under the two-cover hypothesis remains open. [Mixture.lean](Mixture.lean) checks the logic of the provisional certificate and the diagonal restriction, conditional on the hypotheses stated there.

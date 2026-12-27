@@ -1,6 +1,8 @@
 # One accepting certificate across all interruptions of a query
 
-**SCALE · candidate · [physical movement at small thresholds](../../../../../OBLIGATIONS.md).** I extend the [two-level source](../../reports/2026-12-27-104544-chunks.md) at `1ae9ef5f800ba2efa2b2a06691c092dcbf8a1a58`, using [group substitution](../tape-reuse-many/groups.md) at `6fca8b3ca759e71b0876dac3f0b02825c6762d67`. The extra information needed at a visit boundary is the position on one accepting path for the actual reply. An arbitrary number of calls contained in the visit cost no boundary bits.
+**SCALE · candidate · [physical movement at small thresholds](../../../../../../OBLIGATIONS.md).** I extend the [two-level source](../../reports/2026-12-27-104544-chunks.md) at `1ae9ef5f800ba2efa2b2a06691c092dcbf8a1a58`, using [group substitution](../tape-reuse-many/groups.md) at `6fca8b3ca759e71b0876dac3f0b02825c6762d67`. The extra information needed at a visit boundary is the position on one accepting path for the actual reply. Calls contained entirely within a visit cost no boundary bits.
+
+The [one-polarity test](polarity.md) defeats the bound for this source. The [individual-cut test](cuts.md) defeats a proposed proof by cheap compatible labels. See the [audit](audit.md) for prior work, verification and limitations.
 
 ## Claim and quantifiers
 
