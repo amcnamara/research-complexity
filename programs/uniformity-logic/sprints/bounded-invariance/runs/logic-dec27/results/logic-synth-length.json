@@ -1,0 +1,39 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-synth-length",
+  "question": "Under proof, change the translation criterion at 5b96ec44e5187fe6bc0bb1149ad25057889f4b44 to polynomial length alone. Does one unrestricted polynomial-time TAUT surjection giving each sound competitor polynomially short proofs of its exact outputs correspond to one nondeterministic absence recognizer with polynomial shortest accepting time per fixed description? Use the same complete branch, clocks, filtering, binary length and squared-logarithmic work and name bounds. Write $L(t)=\\lceil\\log_2(t+2)\\rceil$. First treat fixed crossings and two forward heads with gap $L(m)^2$ on a proof of length $m$, comparing against absence of blank acceptance by unary $n$ with at most $cL(t)^2$ visited cells per tape at actual time $t$. Then locate the first missing implication for arbitrary rereads or fixed power gaps using the padded language in the pinned record. Compare to the precise Chen–Flum length statement and your earlier unrestricted comparison. Separate simultaneous bounds, shortest accepting time, and the ability to compute proofs. Structural only, no cryptanalysis or solver development. Protect through 13:28 UTC unless resolved or decisively blocked.",
+  "family": "SYNTH",
+  "test": "Test the two directions on a producer with a late first error and on an uncomputably large description constant. Charge certificate writing and check absence polarity.",
+  "verifies": null,
+  "summary": "With fixed crossings or a squared-logarithmic gap, short proofs match short recognition of bounded absence. Rereads and fixed power gaps give length optimality for the padded language.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-proof-heads",
+    "uses=logic-dec27/logic-proof-space",
+    "uses=logic-dec27/logic-proof-rereads",
+    "extends=logic-dec27/logic-synth"
+  ],
+  "subjects": [
+    "proof length",
+    "bounded absence",
+    "proof translation"
+  ],
+  "significance": "At fixed power word lengths, recognizing absence on a supplied word with a speed guarantee at clean bounds matches length optimality for the padded language. Recognizing joint absence matches unrestricted blank absence.",
+  "prior": "Chen and Flum, Pr998 Theorem 8(2), give the unrestricted length criterion. Their Theorem 8(1) concerns p-optimality. The pinned PROOF arguments supply exact reflection, crossings and filtered histories. The supplied-word and delayed-error comparisons are deductions here. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-length/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-length/bounds.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-length/language.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-length/data.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-length/late.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-length/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-length/Length.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-length/checks.py"
+  ],
+  "published": "2026-12-27T09:48:57Z",
+  "obligation": "proof",
+  "premises": "One unrestricted polynomial-time TAUT surjection must supply short proofs of each sound competitor’s exact outputs, with a polynomial per competitor. Keep the complete branch, binary length, polynomial clock, squared-logarithmic work and name retreat, and full fallback. The blank run uses at most $cL(t)^2$ cells per tape at its actual stop $t$. Charge all unary queries, fuel, choices and proof bits. Only a shortest accepting run of the absence recognizer is time bounded per description.",
+  "gap": "Does the short-proof criterion for generators with logarithmic work and a squared-logarithmic supplied word extend to fixed power word lengths? Would short pointwise recognition at clean bounds imply recognition of joint absence over all such words? Both ordinary reversals remain open. No deterministic proof finder follows from the length argument. Independent review is pending."
+}
