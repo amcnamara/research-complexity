@@ -1,0 +1,46 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-clock-connected",
+  "question": "Under clock, symmetry and endpoint impose connectedness in the two-variable exact-half graph problem of logic-clock-squares at 96da699cad6b69a26b11155aaf0a87ba2b5b401c. For one connected simple undirected graph of maximum degree at most $3$, use only adjacency, equality and the first singleton, no labels or order visible. Decide whether its prescribed unary size inspector is equivalent in existence to the inclusive order inspector or to $\\mathrm E=\\mathrm{NE}$, or give a precise obstruction to the proposed transfers. Include the inclusive control. Use one deterministic algorithm polynomial per fixed description with no given exponent, with all setup and writing charged. Keep both directions and external premises separate. Structural work only.",
+  "family": "CLOCK",
+  "test": "Test whether the multiplication of balanced witnesses can be made connected while preserving all first-point answers. Compare short cycles, bridges and the seam between two squares.",
+  "verifies": null,
+  "summary": "Prescribed-size exact-half inspection on connected graphs of maximum degree three is equivalent to $\\mathrm E=\\mathrm{NE}$, already for one fixed two-variable sentence.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-clock-squares",
+    "uses=logic-dec27/logic-symmetry-degree",
+    "uses=logic-dec27/logic-synth-degree",
+    "uses=logic-dec27/logic-check-degree",
+    "uses=logic-dec27/logic-synth-orders"
+  ],
+  "subjects": [
+    "finite spectra",
+    "finite-model-theory",
+    "order-invariance"
+  ],
+  "significance": "Connectedness and actual boundaries force one accepting square of size $2c_M(t+1)^2$ without isolates. Doubling can fail even without a cover constraint. Inclusive inspection is equivalent to full bounded order inspection. Requiring a nonbridge edge outside cycles through length $2q+3$ at rank $q$ makes the prescribed criterion the inclusive one as well.",
+  "prior": "The earlier CLOCK construction reserves an isolate. SYMMETRY permits multiple joined squares. Kopczyński Theorem 3.2 uses directions and unary fields for connected grids. Dawar and Kopczyński Theorem 2.4 allows colours and full first-order logic. SYNTH locality and the parallel timer support the comparisons. Chen and Flum Theorem 7 identifies the inclusive criterion. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-connected/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-connected/ports.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-connected/squares.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-connected/inspection.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-connected/covers.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-connected/switches.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-connected/checks.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-connected/sources.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-connected/Grid.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-connected/finite.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-connected/pointed.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-connected/replay.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-connected/switches.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-connected/returns.py"
+  ],
+  "published": "2026-12-27T14:25:47Z",
+  "obligation": "clock",
+  "premises": "One externally connected simple undirected graph of maximum degree at most three. Exactly half the singleton first choices satisfy the same two-variable sentence using equality and adjacency. A finite blank machine yields a fixed sentence before any query. Count actual transitions and permit a legal initial stop. One deterministic inspector is polynomial per description with all setup and unary writing charged, without a supplied exponent.",
+  "gap": "Independent review is needed for the free-tip decoder, recovery of one grid on malformed candidates, histories and inspector reductions. Lean checks the coordinate bijection and square count under explicit movement, connectivity and sign hypotheses. The result decides neither external existence condition nor their separation. The optional long-edge comparison leaves intermediate cutoffs open."
+}
