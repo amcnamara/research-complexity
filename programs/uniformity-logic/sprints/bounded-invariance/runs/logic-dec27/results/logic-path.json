@@ -1,0 +1,36 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-path",
+  "question": "Check the permutation-matrix extension from clocked labelled digraphs to directed paths through a unary bound. Improve the vertex bound or isolate the precise encoding cost. Preserve a fixed compiler, both directions and an adjacent exchange. Separate lossless certificate costs from decision lower bounds. Structural only. No solver development or cryptanalysis. Protect through 09:45:40 UTC unless resolved or a decisive obstruction.",
+  "family": "PATH",
+  "test": "Challenge size collisions, small graphs, malformed permutations and hidden description changes.",
+  "verifies": null,
+  "summary": "Bounded digraph disagreement transfers to paths of asymptotic size $n^2/(2\\log_2 n)$. With only source queries, two fixed calls per labelling suffice and one forces superpolynomially many lengths",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "bounded order invariance",
+    "query complexity"
+  ],
+  "significance": "Pricing the two orientations separately explains why two fixed queries match adaptive tests. Through 12 source vertices the two-query optimum is 39 path vertices, rising to 40 for nonadaptive tests forced to reject outside the prescribed prefix.",
+  "prior": "Chen and Flum 2010, Theorem 7 and Remark 9, and Chen, Flum and Müller 2022, author PDF pp. 6–7, already encode data by order. Ranking and the polynomial method are classical. Priority of the path and query bounds is open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path/path.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path/encoding.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path/blocks.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path/Blocks.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path/groups.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path/groups.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path/exchange.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path/exchange.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path/rounding.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path/rounding.py"
+  ],
+  "published": "2026-12-27T07:13:04Z",
+  "obligation": "path",
+  "premises": "Clocked deterministic bit evaluators on labelled binary relations with loops, one compiler for all unary bounds. A swap of names 1 and 2 in the first two positions witnesses every positive. For the query bounds, tests and the size map are independent of the source except for its answers. Each labelling has its own cap. With $k=\\min\\{j\\ge0:j!\\ge2^{n^2}\\}$, the graph code uses $k+2$ vertices. Saving a fixed $s\\ge1$ vertices eventually has optimal worst-case $\\limsup q(n)/k^s=1$.",
+  "gap": "The exact suffix capacity applies to lossless codes with a prescribed prefix. The one-query obstruction requires arbitrary path disagreement to coincide with source disagreement. The query lower bounds do not constrain compilers reading the description or general inspectors. Independent CHECK covers the opening predicate only. The digraph extension and analytic estimates still need independent review."
+}
