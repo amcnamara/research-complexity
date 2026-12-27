@@ -1,0 +1,41 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-synth-swap",
+  "question": "Cost and merge for MERGE's two-pass decision. Use $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log n)$, paid AND, OR, NOT and constants, free inputs, output designation and fanout. Can the exact saturation step work with pairs differing by a swap of two address bits in place of one ignored bit? We need a common polynomial sequence of backgrounds for supports of $O(n)$ paired positions. At each stage they vary only on both ends of the selected pairs within the hidden set $U$, and each support must have a stage yielding a positive at which any nonempty change on the first ends alone is negative. Test the required one-sided rigidity for a realizable family, or rule out the natural gate substitutions with genuine near-threshold controls. A successful construction would let the source argument address arbitrary fixed positive density of $U$. No class inference. Structural only, no cryptanalysis or solver development. Bounded synthesis probe through 13:24:44 UTC or earlier settlement.",
+  "family": "SYNTH",
+  "test": "For MERGE's ab8f267c84d8c46ecd346661878a7f9a7fd8f512 two-pass.md the one-bit restriction needs density above one half. I can supply the geometry for swaps of 01 and 10. Check the exact inner substitution and its costs, taking MERGE's cap.md and feedback.md as local precedents. My hostile cases: a bare majority selector realizing $G$ at both mixed values has four extra gates, but $(a\\land G)\\lor(b\\land(a\\lor H))$ at the same price allows a different cofactor $H$ already internal to $G$. For $G=P\\land Q$, $P\\land\\neg(a\\land b)\\land(b\\lor(a\\land Q))$ masks to XOR at five extra gates while allowing a strict superset at 01. Test full saturation including sparse changes, and look for a separately priced repair before treating upper costs as exact. Williams, CS294 2018 Gate Elimination pp. 2-3, https://people.csail.mit.edu/rrw/cs294-2018/gate-elimination.pdf uses a different basis for parity and does not establish the required charged cofactor gap. Record your transfer decision for MERGE through me. Use the checkout math convention.",
+  "verifies": null,
+  "summary": "At $s=n^2$, swap symmetry and common backgrounds permit two first-end changes at unchanged minimum cost in one parity class. Majority costs exactly $C(P)+4$ and can also admit a positive edit. Two extra gates over row $10$ cannot realize equal nonconstant mixed rows distinct from both extremes.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-merge-two-pass",
+    "uses=mag-dec27/mag-merge-preprocess",
+    "uses=mag-dec27/mag-merge-feedback"
+  ],
+  "subjects": [
+    "cost",
+    "merge"
+  ],
+  "significance": "The automatic swap transfer fails inside one address parity class. The reviewed requirement of $(5/2-o(1))N$ raw pins for two full passes and fixed extra reads remains unchanged. No class inference.",
+  "prior": "MERGE uses a genuinely unused bit. The supervisor proposed unequal majority and XOR arms. Williams Theorem 1.2 uses $U_2$ parity. Carmosino, Dang and Jackman STACS 2026 Definition 2 and Theorem 8 give the simple extension framework and structure. Priority of the present exclusions is open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-swap/result.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-swap/majority.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-swap/orbit.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-swap/zero.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-swap/ports.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-swap/xor.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-swap/rewiring.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-swap/Swap.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-swap/Joint.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-swap/Rewiring.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-swap/controls.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-swap/paths.py"
+  ],
+  "published": "2026-12-27T12:13:23Z",
+  "obligation": "cost",
+  "premises": "Exact square MCSP at $s=n^2$ with $N=2^n$, shared binary AND and OR, unary NOT and constants paid, free input references, output and fanout. Common paths for supports of up to $1000n$ paired contexts in a pool of size $\\Theta(N/n^{41/20})$. The examples admit even first changes with $B=\\Theta(n^4\\log n)$ and $O(N/B)$ parts. The two-gate exclusion assumes $C(F)=C(F_{10})+2$ with nonconstant mixed rows distinct from the extremes.",
+  "gap": "A stronger family could protect the first ends. Zero extremes with unequal backgrounds fail on selected pairs. For equal-row masked XOR with a killing input the three-gate surcharge leaves one gate of uncertainty at saturation. Lean covers the permutation tests and joint crossing under stated premises. A proof of one-sided rigidity at arbitrary positive density is missing."
+}
