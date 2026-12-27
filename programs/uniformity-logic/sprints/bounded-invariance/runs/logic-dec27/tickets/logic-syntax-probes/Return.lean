@@ -104,11 +104,11 @@ theorem recover (s : Laps a r B X n Y v) (base : a^r = M+1)
 
 /- Multiplying by a complementary place value undoes the shift
    modulo every common divisor H. No requirement that H be greatest. -/
-theorem label {j j' K C H : Nat}
+theorem residue {j j' K C H : Nat}
     (s : Laps a r B (C + a^K*j) n (C + a^K*j') 0)
     (base : a^r = M+1) (place : K ≤ r)
-    (db : H ∣ B) (dm : H ∣ M) (first : j < H) (second : j' < H) :
-    j' = j := by
+    (db : H ∣ B) (dm : H ∣ M) :
+    j' % H = j % H := by
   obtain ⟨q, e⟩ := sum s base
   have short : a^K*j+B*n = a^K*j'+M*q := by omega
   have scaled := congrArg (fun i => a^(r-K)*i) short
@@ -127,11 +127,19 @@ theorem label {j j' K C H : Nat}
   have eq : j+H*c = j'+H*d := by omega
   have reduced := congrArg (fun i => i % H) eq
   dsimp only at reduced
-  rw [Nat.add_mul_mod_self_left, Nat.add_mul_mod_self_left,
-    Nat.mod_eq_of_lt first, Nat.mod_eq_of_lt second] at reduced
+  rw [Nat.add_mul_mod_self_left, Nat.add_mul_mod_self_left] at reduced
   exact reduced.symm
 
+theorem label {j j' K C H : Nat}
+    (s : Laps a r B (C + a^K*j) n (C + a^K*j') 0)
+    (base : a^r = M+1) (place : K ≤ r)
+    (db : H ∣ B) (dm : H ∣ M) (first : j < H) (second : j' < H) :
+    j' = j := by
+  have e := residue s base place db dm
+  rwa [Nat.mod_eq_of_lt first, Nat.mod_eq_of_lt second] at e
+
 #print axioms sweep
+#print axioms residue
 #print axioms label
 #print axioms recover
 
