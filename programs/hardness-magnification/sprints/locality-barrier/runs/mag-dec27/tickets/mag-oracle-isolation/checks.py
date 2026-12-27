@@ -215,6 +215,30 @@ def entropy():
     print("support and isolation degree identity", cases)
 
 
+def thresholds():
+    # Four reserved weights of absolute value at least 2. The two moving
+    # weights of either sign have magnitude at most 2. Count all failures
+    # of constancy, including the case where one endpoint equals the cutoff.
+    cases = 0
+    tight = 0
+    for big in product((-3, -2, 2, 3), repeat=4):
+        partials = [sum(b * w for b, w in zip(bits, big))
+                    for bits in product(range(2), repeat=4)]
+        for moving in product(range(-2, 3), repeat=2):
+            changes = [sum(b * w for b, w in zip(bits, moving))
+                       for bits in product(range(2), repeat=2)]
+            width = max(changes) - min(changes)
+            bound = ((width + 1) // 2) * comb(4, 2)
+            for cutoff in range(-17, 18):
+                unstable = sum(y + min(changes) < cutoff <= y + max(changes)
+                               for y in partials)
+                assert unstable <= bound
+                tight += int(unstable == bound > 0)
+                cases += 1
+    assert tight
+    print("signed thresholds", cases, "positive tight bounds", tight)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("assertions must be enabled")
@@ -223,3 +247,4 @@ if __name__ == "__main__":
     counts()
     faces()
     entropy()
+    thresholds()
