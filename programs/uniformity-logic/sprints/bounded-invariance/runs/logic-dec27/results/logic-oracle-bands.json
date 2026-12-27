@@ -1,0 +1,40 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-oracle-bands",
+  "question": "Under oracle and proof, test a supervisor comparison with logic-proof-prescribed and logic-oracle-intervals at 87f1db8bf0b914aab37c79a0bba67e709e592126. At one recursive charged membership oracle $A$, assume every binary $\\mathrm{NE}^A$ language admits first-word or absence output at length $h$ on $1^h$ in deterministic $2^{O(h+1)}$ time with $A$, including leading zeros. Must every $L\\in\\mathrm{NE}^A$ admit a deterministic $\\mathrm E^A$ test on canonical positive binary $N$ for some canonical binary word of $L$ representing an integer in $[N,N+\\lfloor N/|\\mathrm{bin}(N)|\\rfloor]$? Prove or separate. Use the same charged model and no advice. Language comparisons only, no predicates added to graphs. Protect this probe until 15:44 UTC unless resolved or blocked, hand back before soft review. Structural only.",
+  "family": "ORACLE",
+  "test": "A doubling interval uses a suffix and a prefix of consecutive lengths. Test many disjoint smaller queries per length against the capacity of a first-word summary, charging shorter and longer lengths, adaptive queries and deterministic computation.",
+  "verifies": null,
+  "summary": "At one recursive oracle $A$, all $\\mathrm{NE}^A$ first words cost $2^{O(h+1)}$, yet the $N/h$ band test can require an exponent of order $h^{3/2}$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-proof-prescribed",
+    "uses=logic-dec27/logic-oracle-intervals",
+    "uses=logic-dec27/logic-oracle-length"
+  ],
+  "subjects": [
+    "relativization",
+    "range emptiness",
+    "complexity of functions",
+    "tally languages"
+  ],
+  "significance": "With first-word output the $N/h$ band always takes $2^{O(h^{3/2})}$ time, and $2^{o(h^{3/2})}$ can fail even for an unambiguous source language. Doubling is equivalent to ordinary first-word output. The narrower test corresponds to $h$ indexed outputs.",
+  "prior": "The prescribed-size oracle and Allender's Theorem 1 supply padded summary trials. Goswami et al., Lemmas 2 and 3, encode separated point sets for range emptiness. Here the start fixes the right endpoint and the trial budget covers many lengths. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-bands/bands.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-bands/upper.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-bands/indices.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-bands/Cells.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-bands/Packing.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-bands/Count.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-bands/checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-bands/prior.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-bands/verification.md"
+  ],
+  "published": "2026-12-27T15:23:14Z",
+  "obligation": "oracle",
+  "premises": "All programs share one charged membership oracle $A$. On $1^h$ the output preserves leading zeros and distinguishes absence. For a canonical positive $h$-bit input $N$ the inclusive band ends at $N+\\lfloor N/h\\rfloor$. All setup, queries and output count. No advice.",
+  "gap": "Only relative language implications are tested. Ordinary graph syntax is unchanged. The oracle realization, compilation, asymptotics and indexed generalization need independent review. Lean verifies finite geometry, allocation and counting lemmas."
+}
