@@ -1,6 +1,6 @@
 # Edited functions of parities in the shifted Hamming matrix
 
-**TARGET · rank · candidate.** At the exact paid $`n^2`$ MCSP threshold we can delete all the specified rows at additive cost $`4N+o(N)`$ in minimum shifted nonnegative rank. The separator recognizes the row set exactly. It uses $`2^{n/2}\mathrm{poly}(n)`$ real affine threshold gates. A second choice of parameters uses more gates, still $`o(N)`$, and polynomially many bits per weight. The proof below gives a common interval for each choice.
+**TARGET · rank · candidate.** At the exact paid $`n^2`$ MCSP threshold we can delete all the specified rows at additive cost $`4N+o(N)`$ in minimum shifted nonnegative rank. The separator recognizes the row set exactly. It uses $`2^{n/2}\mathrm{poly}(n)`$ real affine threshold gates. A second choice of parameters uses more gates, still $`o(N)`$, and polynomially many bits per weight. The proof below gives a common interval for each choice. See the [comparison, attribution and replay](checks.md).
 
 The supervisor proposed splitting addresses into two halves, finding periods, checking representative rows and isolating errors by partitions. I use the [threshold gate comparison, equation (1)](https://github.com/amcnamara/research-complexity/blob/71b757648e634c9f00911385f871d300d56ea915/programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-threshold/gates.md) from the algebraic program. The cancellation argument is included below. The verification uses one fixed set of directions and sample points, exact comparison against raw representatives and a choice of equally sized buckets to control precision.
 
@@ -46,7 +46,7 @@ D=O\big(2^{k+1}(n(k+1)+t+1)\big)=O(n^3\log^2 n)
 
 suffice. Indeed each such flat has density at least $`2^{-(k+1)}`$ and there are at most $`2^{(n+1)(k+1)}`$ systems of $`k+1`$ affine equations, allowing zero padding. Draw independently with a sufficiently large constant in $D$. Each mean exceeds $`8t`$, and the probability of fewer than half the mean is at most the exponential of minus one eighth the mean. A union bound works. The probability of any repeated point is $`O(D^2/2^{n-\ell})=o(1)`$. Fix successful sets once for all inputs. The samples are part of a nonuniform circuit.
 
-The period test and the majority step have a direct precedent in [Gopalan et al., §6.2, Lemma 9 and Theorem 14](https://www.cs.columbia.edu/~rocco/Public/icalp09sparse-full.pdf#page=18). The fixed samples here must work simultaneously on all edited centers. For a center $g$ let
+The period test and the majority step have a direct precedent in [Gopalan et al., §8.2, Lemma 8.3 and Theorem 8.4](https://www.cs.columbia.edu/~rocco/Public/4-27-2011-gossw.pdf#page=23). The fixed samples here must work simultaneously on all edited centers. For a center $g$ let
 
 ```math
 V(g)=\{d:g(z)=g(z+d)\text{ for every }z\}.
