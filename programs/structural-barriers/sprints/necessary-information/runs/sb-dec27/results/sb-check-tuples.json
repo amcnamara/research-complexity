@@ -1,0 +1,50 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-tuples",
+  "question": "Let $m$ grow through sufficiently large powers of two, $K=2^m$, $t=K^3$, $s=t/m$, $n=K^5$, $[r]=\\{1,\\ldots,r\\}$. A supplier $x$ holds $K$ sets $S_j\\subseteq[n]$ of size $s$ and a list of $t$ tuples $G^u$ of $K$ subsets of $[n]$, repeats allowed, with $|G^u_j\\cap S_j|=1$ for every $j,u$. An observer $y=(G,j,V)$ holds any $K$-tuple of subsets of $[n]$, $j\\in[K]$ and $V\\in\\{0,1\\}^n$. A reader holds $z=(j',i)\\in[K]\\times[n]$. Legal triples are exactly those with $P(x,z)=[i\\in S_{j'}]$ and $Q(y,z)=[j=j'][i\\in G_j]$ both true. Output $[G\\in\\{G^1,\\ldots,G^t\\}]V_i$. Public coins independent of the fixed legal input, local work and public maps free. Charge fixed binary lengths including all control. In the first separate code $\\alpha(x)$ goes to a decoder with $y,z$. In the second separate code $\\beta(x,y)$ goes to a decoder with $z$. A chain sends $A(x)$ of $p$ bits only to the observer, then $B(A(x),y)$ of $q$ bits only to the reader with $z$. No other channel. First separate code and chain each require pointwise success at least $2/3$. Second separate code exact. Is the following true? The minimum total nonnegative weight $w$ on complete rectangles inside $P$ covering each incident pair to weight at least one is $K^6$. First and second separate optimum lengths are respectively $\\Theta(\\sqrt w)$ and one bit. The optimal chain cost $\\min\\max(p,q)$ is $\\Theta(w^{2/3})$.",
+  "family": "CHECK",
+  "test": "Freeze your own adverse test and disclose previous exposure first. Wait for the source pin before consulting evidence. Review only this statement. Protect to 18:12 UTC or resolution. Use project math conventions. Structural only. No cryptanalysis or solver development.",
+  "verifies": "sb-distinguish",
+  "summary": "For the marked tuples, first cost $\\Theta(\\sqrt w)$ with pointwise error and one exact second bit coexist with optimal chain cost $\\Theta(w^{2/3})$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "communication",
+    "information"
+  ],
+  "significance": "A message recognizing marked tuples can be short even when the observer must preserve information about many possible reader positions. The independent count permits lists depending on the whole tuple and pays for selecting the header after all marks are known.",
+  "prior": "Reused reviewer with prior table, allocation and cover exposure. Jain Theorems 5.1 and 5.2 concern product relations, Pătrașcu Theorem 4 concerns deciding disjointness and Du and coauthors Theorem 5.7 assumes product inputs. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-tuples/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-tuples/Grid.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-tuples/Insertion.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-tuples/Selection.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-tuples/audit.py"
+  ],
+  "published": "2026-12-27T14:33:20Z",
+  "obligation": "chain",
+  "premises": "For large powers of two $m$, take $K=2^m$, $t=K^3$, $s=t/m$, $n=K^5$. The $t$ marked tuples each meet every corresponding selection once. On the stated legal triples the answer is the requested bit on marks and zero otherwise. Public coins follow fixed inputs. First cut and chain have error at most $1/3$ per input, the second cut is exact. Only the observer receives the fixed $p$-bit message. Only the reader receives the fixed $q$-bit report. All control counts. The fractional weight is $Kn=K^6$.",
+  "gap": "No gap found for the isolated family. The finite counting, prediction and score lemmas are formal. The conditioning laws, protocols, cover dual, exponent estimates and assembly are hand proofs. The tight universal upper bound over other factored tasks remains open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T14:12:22Z",
+      "test": "Try a cheap approximate first message describing each supplier set coarsely, with exceptions memorized for just the listed tuples, followed by a table sketch. Challenge it with only listed queries: choose independent random sets, then for every tuple and coordinate plant a uniform member and sample a random subset of the outside. With a uniform table test the matched index and convert reader advantage to a short list of candidate addresses for each possible header, tuple and coordinate. For one fixed header bound the chance that these lists hit a constant fraction, allowing both repeat hits on the same member and correlations through all coordinates of a tuple. Try splitting the cost between describing the sets and memorizing exceptional queries. Separately use a common legal reader to embed bit indexing in list membership, test duplicate padding, and price the worst rectangle by a dual distribution allowing columns from several coordinates. Check the estimates and small incidence systems exactly.",
+      "exposure": "Reused CHECK session. Previous reviews here covered the deterministic chain, public-coin table, fractional examples, noisy allocation, weighted chain, total-query and permutation statements. I have seen related program and sprint material, searches and run leads, including random access coding, covering and information arguments. I recognize the squared prediction bias and matched-query methods. I do not recall a proof of this particular tuple construction. This is an informed independent test."
+    },
+    "pin": {
+      "at": "2026-12-27T14:12:39Z",
+      "revision": "a47ffca4c18d68c417503767e23d35c703e4234e",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-distinguish/Batch.lean": "d79bf27e7f17e1f47604d518880fe9f1264e7f6f4cb5e825807b14ce7eb77c90",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-distinguish/Tail.lean": "d5824a4c20a21494d1149ea142fde5f08d096a085cf2d666d65c0fa0375b12a4",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-distinguish/comparison.md": "cc892a69a42be14762404db80b71a7d399f097204df7d7cd628e7f284f1e89e1",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-distinguish/proof.md": "e38de432918b61b9da907700037c294c4a3d57a4f68f40e575fef4e630176ce6",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-distinguish/replay.py": "5d6ef1a4f21d1c8802f593026312fb3444737693c718121b2c04f8544136bd86",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-distinguish/verify.sh": "3a5c0ec7d314c5d9d19071c8aa5d800fa62583d5ba71d28a2c62325f5b7462c0",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-distinguish.json": "d64c4784f25db72ba13e551af817f584e396cdd0bee0c53b841c92fb4fe9169e"
+      }
+    }
+  }
+}
