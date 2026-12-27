@@ -10,21 +10,24 @@
 * [Lists.lean](Lists.lean) takes the difference of the two finite expectations for that map. Appending equation lists multiplies their indicators. The earlier flat bound controls the resulting list of any length.
 * [UnionTransfer.lean](UnionTransfer.lean) applies the preceding theorem to the power rows of [the previous ticket](../tape-source-span/verification.md). It uses the same pullback of equations, frame density, coefficient independence, catalogue injection and final averaging. The branch existential quantifier stays inside the schedule average. The table witness is chosen outside the full supplied catalogue.
 
-The identification with binary input addresses, field signs and all binary affine tests is the [same as before](../tape-source-span/verification.md#interpretation-and-replay). The numeric substitutions, circuit count and asymptotics are hand arguments. The [moment obstruction](moments.md) is separate and proved by hand.
+* [Prefix.lean](Prefix.lean) proves `AffineUnion.moment_bound` for the [conditional rank criterion](ranks.md#how-ranks-enter). Its hypothesis bounds the sum of measures after a single additional hit by a fixed multiple of the prefix measure, for all prefixes shorter than the moment order. A zero measure prefix is allowed. The conclusion bounds the moment by that multiple raised to the moment order. The identification of nonempty flat probabilities with inverse powers of two is a hand argument.
+* [Score.lean](Score.lean) proves `AffineUnion.score_transfer` for two unnormalized positive linear functionals on one cell. The score in Lean is $`z=g/L`$ and its positive threshold is $`1/L`$. The hypotheses include the pointwise trigger condition and discrepancy at most $`A^i\delta`$ for the moments through order $k$ including order zero. The conclusion gives [inequality (2)](ranks.md#a-moment-under-just-the-uniform-law), with the uniform moment term written as an unnormalized integral. The expansion into affine indicators that supplies those moment hypotheses, the rank substitutions, partition, limits and examples remain hand arguments.
+
+The identification with binary input addresses, field signs and all binary affine tests is the [same as before](../tape-source-span/verification.md#interpretation-and-replay). The numeric substitutions, circuit count and asymptotics are hand arguments. The [two-law obstruction](moments.md), [selector construction](counts.md) and [bounded independence comparison](coordinates.md) are separate hand arguments.
 
 ## Replay
 
-Use Lean 4.19.0 and built mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` with a fresh scratch directory and the built libraries on `LEAN_PATH`. Copy the seven Lean modules from [the span ticket](../tape-source-span/) at `c644e0ab1f7266d22e5181a8f7d9df495210424e` and the three modules above. From scratch run
+Use Lean 4.19.0 and built mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` with a fresh scratch directory and the built libraries on `LEAN_PATH`. Copy the seven Lean modules from [the span ticket](../tape-source-span/) at `c644e0ab1f7266d22e5181a8f7d9df495210424e` and the five modules above. From scratch run
 
 ```sh
 set -e
-for f in Grid Flats Mixtures Digits Rows Frames SpanTransfer Overlap Lists UnionTransfer
+for f in Grid Flats Mixtures Digits Rows Frames SpanTransfer Overlap Lists UnionTransfer Prefix Score
 do
     lean -j2 -t0 -DwarningAsError=true -o "$f.olean" "$f.lean"
 done
 ```
 
-All ten modules compiled on a clean replay. The copies were byte-checked. All 25 axiom reports, including eight in the new modules, listed only `propext`, `Classical.choice` and `Quot.sound`. This is a local check. Independent review is pending.
+All twelve modules compiled on a clean replay. The copies were byte-checked. All 29 axiom reports, including twelve in the new modules, listed only `propext`, `Classical.choice` and `Quot.sound`. This is a local check. Independent review is pending.
 
 From this ticket directory run `python3 -B weights.py` without disabling assertions. [The script](weights.py) uses exact rational arithmetic to check the square weights, all matching intersections through order $n$, the three binomial moment formulas, the rank inconsistency and the finite error constants at three sample lengths. Decimal output is for display only.
 
