@@ -77,8 +77,10 @@ Let $Z_t$ count visits to these flags **before** the different-group double-visi
 
 ```math
 \frac{1-v/2+\kappa}{1-2\kappa}
-\le \exp(4\kappa)(1-v/2).
+\le \exp(5\kappa)(1-v/2).
 ```
+
+Indeed $`1-v/2\ge1/2`$ and $`(1+2\kappa)/(1-2\kappa)=1+4\kappa/(1-2\kappa)\le 1+5\kappa`$. The slack in the coefficient matters when $v=1$.
 
 For any group and layer, averaging the product of $`1-v/2`$ over its $`m_{it}`$ distinct choices gives at most
 
@@ -93,7 +95,7 @@ Let $C_t$ be the deterministic total number of visits in the stage. Assignments 
 
 ```math
 \mathbb E[2^{-Z_t}\mid\text{past}]
-\le\exp(4\kappa C_t-\rho f_t/(4M)).
+\le\exp(5\kappa C_t-\rho f_t/(4M)).
 ```
 
 Multiply by the inverse predictable factor before iterating. Use (10) and $`\sum_t C_t\le\rho N/M`$ to obtain
