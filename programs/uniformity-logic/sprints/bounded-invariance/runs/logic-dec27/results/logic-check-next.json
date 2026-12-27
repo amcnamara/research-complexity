@@ -1,0 +1,56 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-next",
+  "question": "For any fixed blank nondeterministic machine $M$ with $d\\ge1$ two-sided tapes initially at zero, alphabet $\\Gamma$, simultaneous reads, writes and moves of at most one, accepting by a designated halt possibly initially, let $g$ count indexed transition choices including one stop choice per designated halt. Put $\\ell(j)=\\min\\{r\\ge 1:2^r\\ge j\\}$ and $K_M=3(7+d(\\ell(|\\Gamma|)+1)+\\ell(g))+3$. Review this statement. One effectively produced first-order sentence over equality, arbitrary binary $E$ and the genuine directed immediate successor $S$ of an auxiliary linear order on the same finite carrier uses only three variable names. It is false unless $E$ is exactly a spanning directed path. Sizes at which the same $E$ admits two successors with different answers are exactly $F_M(t)=K_M(t+1)(2t+1)$ for accepting times $t\\ge0$. On a fixed such path the satisfying traversals correspond bijectively to accepting histories at $t$ with indexed choices. Their first two ranks occupy the first two path positions and exchanging them makes the sentence false. Thus exact and inclusive acceptance transfer without error by $F_M$ at polynomial unary cost per fixed description. Review this statement only. Structural work only, no cryptanalysis or solver development. Protect through 12:50 UTC unless resolved or decisively blocked.",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze a self-chosen adverse test before receiving sources.",
+  "verifies": "logic-symmetry-next",
+  "summary": "With a genuine successor, the $\\mathrm{FO}^3(E,S)$ sentence forces a spanning path and gives one satisfying traversal per indexed accepting history of length $t$ at size $K_M(t+1)(2t+1)$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "successor-invariance",
+    "finite-model-theory"
+  ],
+  "significance": "The local tests force the entire path even on arbitrary digraphs. Exchanging the first two ranks rejects every satisfying traversal, so the fixed-path count yields both exact and inclusive disagreement.",
+  "prior": "Benedikt and Segoufin, Proposition 3.1 (labelled strings with order), and Manuel, Theorem 4(b) (labelled texts with two successors), give global precedents. Priority for this uncoloured path, timing and count remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-next/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-next/Ranks.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-next/Signals.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-next/controls.py"
+  ],
+  "published": "2026-12-27T09:11:51Z",
+  "obligation": "symmetry",
+  "premises": "One effective sentence per fixed blank nondeterministic machine with $d\\ge 1$ two-sided tapes, heads initially at zero, simultaneous reads, writes and moves of at most one, and designated halts. $S$ is the directed immediate successor of a linear order on the whole finite carrier. Both answers use the same arbitrary digraph $E$. The exact and inclusive maps use $F_M(t)=K_M(t+1)(2t+1)$ with the frozen field widths, zero error and quadratic unary cost per fixed machine.",
+  "gap": "The successor premise is semantic. Lean checks the rank and marker conclusions under local hypotheses. Instantiating those hypotheses, the history correspondence and the complete compiler remain hand checked. No verdict on the text route, minimality, general inspection or priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T08:49:43Z",
+      "test": "Attack the distinction between a spanning path and a path plus cycles or other components. Try to sew locally valid fragments into a twisted grid, vary the rectangular dimensions, or insert surplus traversal choices without changing the decoded run. Check use of only three reusable names with no order or extra predicates, especially comparisons across cells and edges. Independently count the bits, check time zero and degenerate alphabets, duplicate indexed instructions, exterior writes, and the two end rows. Test whether a fixed path really has one successor per indexed accepting history and whether exchanging ranks one and two always destroys acceptance. Check the exact and inclusive maps separately.",
+      "exposure": "Earlier in this session I checked the flagged path encoding and the square-root, gap, power, squared-logarithmic and logarithmic two-head claims. I know the bit comparisons along a path, the joint tape-history checks, the opening summaries and flag swap. I saw a receipt mentioning three-variable fixtures and references to two-variable logic. I do not recall reading a proof of this exact three-name immediate-successor construction or its bijection."
+    },
+    "pin": {
+      "at": "2026-12-27T08:52:06Z",
+      "revision": "6aa4f69c10aae28283de9f2ed77721915c438a35",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-next/Shift.lean": "d12c1fdc2dd83340b5a53a45a7848a2347544a99f489e334aaa7aaa07d755f7e",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-next/Starts.lean": "2d27201792302cdb25ab42fce422cfe5f20649cf0e9078b0793b0bf82b932d60",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-next/Swap.lean": "e28829638425ae4fa1ef7c95c83136faf8b25cfe28a06c9d1109f111a9ea1fb0",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-next/boundary.py": "48beda89c1fc68048fb6ecd4f96a0231aaa35f22d208e09d19fc695ff133b8d0",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-next/check_grid.py": "cba6dc63574b340d4614b40473c418a72ededce86ce8c5f5098e7edb331d1170",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-next/check_text.py": "bde3dd55de7125cea374eba2d4689048a394d65dcb6e8d6ad24b643ed15085a3",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-next/control.md": "9dd8b8b2f1fa8b633fe54e182497ee1599945ecd9970097c6d8eb961bde33766",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-next/direct.md": "c47a09cdd2bdbb525d118bcff761c06534f463facbc97bd1bcdc1b64d8621d85",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-next/direct.py": "e81a4626e58c5f952ac92e223e10ab143621a5862246a555b2dadbce426f7626",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-next/evidence.md": "c0b58a0cb840807b4b65916e954eacdc14a748ed83b79e5945c2c0f9e26fabb5",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-next/result.md": "9f8b3971841d001fb507a0b9b8e343f483f2531aa918d380aa8539e9aef1086d",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-next/text.md": "d623ef08746f63403d7faa7256fce97186fea9cfe2558e4b1750c2a477bc3882",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-next/text_guard.py": "0fd72e31492fbe0083b92ca90013defbf10aa59a5b28236577fd072cd3bc727e",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-symmetry-next.json": "a0e1310a352f582559cc556d4d2d6e765d464d8340394e212af4ba9d05ed4b8c"
+      }
+    }
+  }
+}
