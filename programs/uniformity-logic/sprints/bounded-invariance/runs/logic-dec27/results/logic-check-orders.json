@@ -1,0 +1,60 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-orders",
+  "question": "Review the following statements under symmetry. On a carrier of size $n\\ge1$ take two strict linear orders and their genuine directed immediate successors. Keep the first order and its successor fixed, vary the second order with its successor. No other relations, constants, labels or arithmetic. Equality is allowed. Disagreement means that two choices on this same carrier give opposite truth values. First allow both orders and both successors in ordinary first-order logic with only two reusable variable names. A blank nondeterministic machine has a fixed positive number of two-sided tapes, heads initially at zero, designated halts and indexed joint transitions reading all heads, writing and moving each head by at most one simultaneously. Count histories by transition indices through an accepting stop at exact time $t\\ge0$, retaining distinct indices with equal effects. One effective compiler per machine gives a single sentence and positive integer $K$ such that on any fixed first order the true second orders at size $2K(t+1)(2t+1)$ correspond bijectively to these histories, with no true second orders elsewhere. In each true instance the first two points in both orders agree in order and exchanging them in the second order makes it false. Inclusive unary acceptance and inclusive disagreement for arbitrary descriptions of this fragment translate in both directions with a single effective output description per input description and polynomial time per fixed description including writing each unary bound. Second hide just the first comparison, retaining both successors and the second comparison, and allow fixed integer counting thresholds. One deterministic algorithm computes the binary count of all ordered disagreeing pairs for one fixed first successor in polynomial bit time on unary $n$ per fixed sentence and decides exact and inclusive disagreement with the same time convention. Review these claims only. Structural only, no cryptanalysis or solver development. Protect through 14:36 UTC unless resolved or decisively blocked.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and a self-chosen adverse test before any proof disclosure.",
+  "verifies": "logic-synth-orders",
+  "summary": "Two-variable logic with both orders and successors realizes indexed histories at $2K(t+1)(2t+1)$. Hiding the fixed comparison permits polynomial pair counting per sentence.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "order-invariance",
+    "finite-model-theory",
+    "model-counting"
+  ],
+  "significance": "The visible fixed comparison allows one order per indexed accepting history. The hidden case admits exact and inclusive decisions by counting with paired path endpoints.",
+  "prior": "Manuel, MFCS 2010, Theorem 4(a) concerns labelled global satisfiability. Kuang et al., v1, Corollary 4.3 and Tóth et al., v1, Corollary 4 treat single counts. Prior exposure includes the three-name clock and indexed counting. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-orders/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-orders/Rows.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-orders/Timers.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-orders/Joins.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-orders/blocks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-orders/profiles.py"
+  ],
+  "published": "2026-12-27T10:50:08Z",
+  "obligation": "symmetry",
+  "premises": "One nonempty carrier, equality and two names. Fix order one with its genuine successor and vary order two with its successor. Ordinary logic, no labels. One sentence and $K$ per blank multitape machine with indexed simultaneous unit moves and terminal halts. The first two points agree and swapping them in order two falsifies every true instance. Both inclusive translations write the unary bound in polynomial time per description. Hiding the first comparison permits fixed counting thresholds and the binary count $2a(n!-a)$ from $a$ true orders on that same path.",
+  "gap": "No gap found in the assigned statements. Lean covers parsing, row width, timer signals, horizon comparisons, segment multiplicities and orientation. The compiler, machine correspondence, profile sufficiency and bit-time arguments remain hand proofs. No verdict on general inspectors, global claims or hardness.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T10:36:34Z",
+      "test": "Try to obtain spurious permutations by independently permuting equal cells, splitting a track into cycles, shifting a boundary or matching unequal row lengths, and check whether two reusable names without labels can force unique decoding and reconstruction in both orders. Test time zero, duplicate effects with distinct indices, terminal rows, opposite tape heads, sizes between allowed lengths and the first swap. Audit the reverse time bound for every guessed order and the same fixed first path. For the hidden comparison, challenge any aggregation with two partial orders having identical local types but different ways to join path ends, especially adjacent points, reversed edges, loops, and saturated counts. Compare exact pair totals to direct permutations at small sizes, checking the orientation factor, labelled versus fixed-path multiplicity, bit costs and inclusive bounds.",
+      "exposure": "I have reviewed this program’s flagged-path and head questions, row and clock encodings, three-name successor, two-variable spectrum and indexed history counting claims, and the three-head logarithmic implication. I have seen program summaries during those checks. This is substantial prior exposure to related encoding, counting and fixed-structure symmetry arguments. I do not recall checking this exact two-order pair of statements before this assignment."
+    },
+    "pin": {
+      "at": "2026-12-27T10:37:19Z",
+      "revision": "1c40eff9c4cafd828760b547b0fee358d5b69715",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/Inverse.lean": "d32400716a6360d031a3873e8a8f7d6a9353c846dff4a2068e60d446eb1c3555",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/Ranks.lean": "7781c1f1edaa98de011102e83504984f35ad92c35fee1eb8bb8b82a06bafd69d",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/Threshold.lean": "971ce93e656ddd731c26197112a9a33a9ecc9cb5d41ada487ce7af7a5d4dfbfe",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/adverse.py": "d3a5deeb92ada78fb0e8fc7f79391f22b3e488a3d8a2789f2aad1f9368f97798",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/blocks.md": "8b951989df34ca547c25df152cf15a1bc626142f6e831a68831b6af24e31ee43",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/blocks.py": "e16259ada9330225e49fcaf60f1ece6ce1ac6ca6efbed96054f3ef9de85c355d",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/counts.md": "76aa934d410a3549bbf18ea7ce685cdba4a2415c7d7e42008d90593ec4cbce49",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/counts.py": "57266f9c30c2e28b7e39da781b4deb572055a570ec2dc1df5324af3bf40a21c9",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/pairs.md": "7ee96d6101b61586a3e0443e30fe61e4b530523d44a184bfb667423f4e261904",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/result.md": "9f03338f099eaaa67e0b176d4fa301646e2954aa744f87b51707ef4392bc907b",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/rows.py": "ba081200b8664e3d8f2f01839b86a5d61f781df6b89184bccfe63bc3abd0cb3f",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/sources.md": "c009e2a0b88378df0964c02a459c4db810eb30d3d293c05b111c6363e63679d8",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/threshold.md": "316f1394b61410397428dd2cf88a15adaa3f17fd329a47f23dd71436a9f6930c",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-orders/trace.md": "ab65d063fc2641a2357722e397aa6cecafedc6b5ea37a87ed0d798a54da98e6f",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-synth-orders.json": "bd712a328b44cd9d3f87f735e30e00e5e286ff99223989dc22af4dd1acbc7cff"
+      }
+    }
+  }
+}
