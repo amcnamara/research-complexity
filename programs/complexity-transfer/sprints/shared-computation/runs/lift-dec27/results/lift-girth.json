@@ -1,0 +1,35 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-girth",
+  "question": "For connected simple cubic sources $G$ with $n$ edges and edge connectivity at least three, compare full Index at fixed $M\\ge3$ with full two-address Tseitin search on a simple cubic target $H$ of girth $g$. Charges are public with odd sum on each graph. Allow separate input maps, and a fixed map of every defective host vertex to a defective source vertex, sound on every source pair. Must $|E(H)|=\\Omega(ng)$? First test the case where every output address depends on at most $a$ input addresses for fixed $a$, and each of Bob's entries is constant or a possibly complemented source cell. Seek a bound on total address dependence, test arbitrary affine or general Bob entries and global address maps, or construct a bypass. State exactly which expander lower-bound transfers survive, without inferring DAG upper bounds from an embedding obstruction. Structural only. No cryptanalysis or solver development.",
+  "family": "WIDTH",
+  "test": "Compare lift-synth/comparison.md at 412e90d8004438097c85b921a4df031c72dffaf4 and your lift-regular at 76e034c471ab67166c79a23d82874e61a1443002. Supervisor prediction for literals is $\\sum_e |K_e|\\ge ng$ for $K_e$ the set of target selectors depending on address $e$. For a fixed row, every affine defect is zero or the designated source defect as a Boolean function of Bob. Perturb Bob by a cycle on constant tables. The difference of the two host perturbations after changing only address $e$ is a cycle supported in $K_e$. A forest forces invariance. Source 3-edge connectivity separates distinct source edges by cycles. Test whether a host vertex witnessing one selected star can then turn off, with two slots facing $M$ choices. Try to escape using affine cuts or nonlinear tables. This is distinct from SYNTH on product gadgets. Protect three hours unless settled or invalidated sooner.",
+  "verifies": null,
+  "summary": "Affine tables and bounded address dependence force $\\Omega(ng)$ host edges. The bound fails with nonlinear tables and at most seven addresses per selector, or with affine tables and $O(\\log g)$ addresses per selector.",
+  "outcome": "refuted",
+  "links": [
+    "extends=lift-dec27/lift-synth",
+    "uses=lift-dec27/lift-regular"
+  ],
+  "subjects": [
+    "lifting",
+    "proof-complexity",
+    "graph-theory"
+  ],
+  "significance": "For logarithmic girth and $N$ host edges, affine reductions using boundedly many addresses per selector can transfer at most an exponent of order $N/\\log N$. Both smaller reductions have an independent source upper bound of that order on the exponent.",
+  "prior": "The supervisor proposed the literal cycle test. The lift-synth note at 412e90d8 counts disjoint cycles in one routing graph. The lift-regular proof at 76e034c4 supplies tuple paths. The construction uses classical logarithmic-girth expanders of Lubotzky, Phillips and Sarnak. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-girth/girth.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-girth/forest.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-girth/bypass.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-girth/Layer.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-girth/checks.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-girth/bypass.py"
+  ],
+  "published": "2026-12-27T06:39:04Z",
+  "obligation": "gadget",
+  "premises": "Separate maps on full Index products at fixed $M\\ge 3$ and two addresses. Public odd charges and a fixed decoder of every defective vertex. The source is simple cubic with $n$ edges and edge connectivity at least three. The simple cubic target has girth $g$. The counterexamples have expanding targets and vanishing source expansion.",
+  "gap": "The size question stays open here for uniformly expanding sources with unrestricted maps, and for global selectors with literal slots. No host DAG upper bound follows. Independent review is open. Lean checks a coefficient step and local XOR, leaving the main arguments by hand."
+}
