@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T21:35:51Z",
   "review": "2026-12-27T23:35:51Z",
   "status": "accepting",
-  "as_of": "2026-12-27T16:42:40Z",
-  "catalog_revision": 89,
+  "as_of": "2026-12-27T16:43:33Z",
+  "catalog_revision": 90,
   "tickets": [
     {
       "id": "sb-chain",
@@ -1026,9 +1026,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:22:07Z",
-      "expires_at": "2026-12-27T17:42:12Z",
+      "expires_at": "2026-12-27T17:43:22Z",
       "description": "At order $\\lfloor a/2\\rfloor$, can two tables with the same profile and at most $a$ changed columns require linear versus $\\Omega(2^a a)$ work moves?",
-      "checkpoint_at": "2026-12-27T16:42:12Z"
+      "checkpoint_at": "2026-12-27T16:43:22Z"
     },
     {
       "id": "sb-check-intervals",
@@ -1051,9 +1051,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T16:30:29Z",
-      "expires_at": "2026-12-27T17:41:34Z",
+      "expires_at": "2026-12-27T17:42:59Z",
       "description": "How many noisy reads must precede a late bit request on a square grid with only one directly readable site?",
-      "checkpoint_at": "2026-12-27T16:41:34Z"
+      "checkpoint_at": "2026-12-27T16:42:59Z"
     },
     {
       "id": "sb-vanishing-loss",
@@ -1093,6 +1093,18 @@
       "expires_at": "2026-12-27T17:41:58Z",
       "description": "Do three bits suffice for testing a binary hyperplane restriction, and are three bits optimal in the restricted ordered-pair problem?",
       "checkpoint_at": "2026-12-27T16:41:58Z"
+    },
+    {
+      "id": "sb-layer-slack",
+      "question": "Use --obligation redesign. Compute $[x=i]V_i$ on all pairs of $n$-bit addresses $x,i$ and all $2^n$-bit tables $V$, $n\\ge2$. Put $L=2^n+2n$ and $K=\\lceil n/\\log_2 n\\rceil$. A deterministic program for each independent public seed starts at layer zero and uses layers $0,\\ldots,2L$. Each nonterminal gate reads one wire and its bit selects a state at any strictly later layer. Terminals may occur at different layers. Every input and seed visits exactly $L$ query gates, reading each wire exactly once, with at most $K$ maximal table runs in the actual query sequence. Count states including terminals in maximum width over layers and seeds. Layer numbers, descriptions and jumps are free, with no other state. Does the optimum with pointwise success $2/3$ after fixing the input remain $\\Theta(n^2/\\log_2 n)$ or can it be $o(n^2/\\log_2 n)$? Compare exact deterministic controls. Protect to 20:45 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+      "family": "REDESIGN",
+      "test": "The read-once comparison at c78750e20b98cafbc615e085b11dcb850a6199c5 uses occupancy on intervening layers. Test a small order-preserving relabeling and whether the remaining-wire property forces total size, rather than just a large cut at one depth. Price all skipped layers by the stated global cap. Keep the actual visits separate from the layer number. Use project math conventions.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can forward jumps within twice the usual number of layers lower the width of read-once lookup under a per-path cap on table runs?"
     }
   ]
 }
