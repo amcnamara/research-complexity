@@ -1,0 +1,51 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-check-families",
+  "question": "Fix rational $0\\lt\\mu\\lt1/8$, $N=2^n$, $B=N/2$, $F=0^B$, $S=\\lfloor N^\\mu\\rfloor$, $Z=S\\lceil\\log_2 S\\rceil$, $Q=2^{\\lfloor(\\log_2 Z)/2\\rfloor-8}$. Truth tables use increasing binary address order. YES means at most $S$ unit binary AND, OR and unary NOT gates, free inputs, fan-out, output and either price for constants. Plant $Fy$ with $y(u,x)=U_{x,p_u(x)}$ using $Q^2$ independent fair bits. The low $\\log_2 Q$ argument bits represent $x$ in a fixed polynomial basis over the field of size $Q$. Group the remaining suffix address $u$ into consecutive coefficient words, padding the highest group by zeros, in fixed order for $p_u$. Use an ordinary exact deterministic decider on all words, fixed finite control and alphabet, one initially blank integer line work tape, a pausable forward read-only input with permanent marker, no length, clock, advice, feedback or reset. Only the scanned work symbol can be edited, both heads move at most a unit, and all preparation through the advance off $F$ is charged but uncapped. Count read moves of the work head from that cut until marker arrival including holds. Normalize early decisions by stationary draining. Each reader $T$ designates two control states and a contiguous work strip of length $\\Theta_T(B)$ used to store the suffix, fixed across suffixes at a tested length. For positive constants $c_T,w_T$ observe from marker arrival until $\\lfloor c_T BZ\\rfloor$ further moves or halt if earlier. For each internal edge record the sequence of states entered on leftward crossings, retaining only its two designated states. A pair $Fy,Fz$ passes for $T$ if these sequences agree on some set of edges meeting every interval of $\\lceil w_T Z\\rceil$ consecutive internal edges. The edges may depend on the reader and both words. Assess the following two assertions for a single countable family of fixed readers. For arbitrary assigned positive constants, every fixed $C_0\\gt0$ and every integer $h\\ge2$, there are $h$ fixed members and one infinite arithmetic progression of exponents on which eventually every selected reader makes exactly $2B$ read moves on every suffix of $F$ of length $B$. For every planted $y$ and every $z$ at Hamming distance in $(0,C_0 Z]$, at most one selected reader passes. Second, there is a choice of the individual constants with $w_T=1$ so that for $C_0=33$ and each such $h$ the same selection and progression can have this additional property. Outside a common original seed mass $2^{-\\Omega(Z)}$ per length each selected reader separately passes at least $2^{16Z}-2^{8Z}$ distinct genuine NOs within $33Z$ changes, with both executions reaching the post-marker budget. The exception constant can depend on the list.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independent adverse test before disclosure. Give separate verdicts on the two quantified assertions.",
+  "verifies": "tape2-source-folds",
+  "summary": "A nearby change passes at most one selected reader. At suitable individual budgets each reader still admits at least $2^{16Z}-2^{8Z}$ genuine NOs within $33Z$ changes on the same typical seeds.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=tape2-dec27/tape2-source-pairs"
+  ],
+  "subjects": [
+    "one-tape MCSP",
+    "crossing sequences"
+  ],
+  "significance": "The same planted reference can have large pairwise disjoint sets of nearby negatives. A proof using a common negative must tolerate different crossing records or account separately for these readers.",
+  "prior": "The earlier joint exchange permits budgets depending on the whole list. Here budgets precede reader selection. Compare Thistlethwaite on simultaneous products, Khanukov on local projection probabilities and Sudan, problem 3(d), on Toeplitz codes. Coverage gaps and prior exposure are recorded. Priority is open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-families/review.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-families/Stops.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-families/probe.py"
+  ],
+  "published": "2026-12-27T18:32:57Z",
+  "obligation": "source",
+  "premises": "Fix rational $0\\lt\\mu\\lt1/8$ and the uniform planted field seed with the stated threshold, gate basis and address order. Use one countable family of exact deterministic blank-start deciders with one local head, pausable forward input, permanent marker and uncapped charged preparation. After assigning all positive move and gap constants and fixing $C_0$ and $h\\ge2$, select $h$ fixed readers and a common arithmetic progression. Eventually each read costs exactly $2B$ work moves on every suffix. At distance in $(0,C_0Z]$ at most one passes the stopped leftward two-state test, even with different agreeing edges. For one assignment with $w_T=1$ and $C_0=33$ each finite list so selected has the individual pools simultaneously outside original seed mass $2^{-\\Omega(Z)}$ per length. Both executions reach each reader's budget.",
+  "gap": "The obstruction concerns matching crossing states. Different boundary histories may still be expensive. No running-time lower bound or fast fallback is claimed. The Lean proofs check the energy and distance implications, recovery from a block and preservation at the exact move stop under matching local records. The field calibration, actual machines, realization of mixed histories, seed counting and asymptotics are hand arguments.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T18:05:41Z",
+      "test": "Try to build a low-weight difference simultaneously invisible to two fixed readers, exploiting independent choices of the agreeing edges, truncated crossing sequences, cancellations and strip ends. Check sparsity at constants above the individual collision radius. Track what each cut actually records, including clipping inside a sweep, with arbitrarily small positive time and large gap constants. Reconstruct a genuine uniform length-blind schedule, testing false lengths, the exact read count, all preparation and post-marker work. For the many-NO part count distinct neighbors per seed and reader, attack the subtraction by the entire YES catalogue and check that the same list and progression survive all floors, ceilings and seed exceptions.",
+      "exposure": "Reused CHECK session. I previously checked last-bit retention, intervals, paired choices, a joint motion bound, a shared-list law, a read tradeoff and guarded prefixes. I have seen program comparisons, titles and summaries concerning crossing records, wrong columns, read scales and control machines. I know field planting, circuit counts, splicing and clipped-crossing arguments. I have not opened evidence for this assignment before this freeze."
+    },
+    "pin": {
+      "at": "2026-12-27T18:06:41Z",
+      "revision": "9052aef181ea0b6a82273c66452fa5a5f94412b2",
+      "files": {
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source-folds/Energy.lean": "49b6931970df5033de70a1cc22c35b0f885700d2c1e2a7de51988f6644444f52",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source-folds/checks.md": "d6facf9e92571e772a4fec2d1898edd332b108c407e130da6d66d27cf3759d56",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source-folds/ports.md": "e2dae12b80d2472e0f1859cdc45f18d3d57ca0490934f59cac2d6d161fc3b11c",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source-folds/separation.md": "5c24ad0ef02b41e904b65485b8d2ddb13813da8f124320ffe0056f0d3fda304d",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source-folds/strips.py": "d72d7f463cbb9687019812b2154e5f1e559359fc47feb9b9628b0c3a6195451e",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source-folds/sums.md": "79d26ddb497c623a13b9aacafcf65f0b15231612d2715b4ab879165edb4ddf8e",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-source-folds/tiny.py": "05a2d05f2d21198b00bc24d2f9a24c84f7ce00da12d4a5b2575ee51665be9112",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/results/tape2-source-folds.json": "b128dc463a6168142c108cc50775293dd3a25c3ce2d7323fcf9850c47671c27e"
+      }
+    }
+  }
+}
