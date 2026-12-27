@@ -1,0 +1,43 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-lift-price",
+  "question": "Use the full single-output one-miss class of the sprint, with $B$ binary gates, one paid NOT and at most $w$ prime rows or columns at each physical gate. Put $D=(B+1)(w+1)^3$. Is there an absolute $C,c>0$ such that either $S_0(f)\\le CD$, or a source of the same class of parameter $N_*=B_*+w_*+1\\le CD$ with a designated read-once pair has this property? After identifying that pair, every exact one-NOT redesign with $B_{\\rm new}$ binary gates and at most $r$ rectangles per individual default matrix satisfies $S_0(f)\\le CD+B_{\\rm new}$ or $r\\ge 2^{cN_*}$. Charge all positive binary gates once, arbitrary fan-out, depth and nonuniform redesign. No assumptions on the competing guard or seed cofactor.",
+  "family": "REDESIGN",
+  "test": "Reuse. In sn-exterior 853d4be6a49018576e1a5166b0de816763069373 the quartic parameter includes up to $O((B+1)^2 w)$ probe work from separately restoring contexts. The marked lift (25) of sn-read-once 2cd15270232809382058eff4122183ca420b9e77 reduces the markers charged to a cut but leaves the producer cost open. Test sharing the contexts or a new positive encoding with the same prime and miss guarantees. Keep the sparse bank counterexample 633b866a9e12577db1509874933d3230ea94a65c as an adverse test. A lower bound on a supplied syntax alone does not refute the choice of lift. Bounded structural probe to decisive handback or cutoff. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "The one-pair lift for a single missed prime achieves the exponential cover alternative at source cost $O((B+1)(w+1)^3)$ under unrestricted redesign.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-exterior",
+    "uses=sn-dec26/sn-read-once",
+    "uses=sn-dec26/sn-check-one-pair",
+    "uses=sn-dec26/sn-bank-errors",
+    "uses=rep-dec25/cr-common-wire"
+  ],
+  "subjects": [
+    "Boolean circuit complexity",
+    "monotone circuits",
+    "residual tree automata"
+  ],
+  "significance": "One verifier replaces separate guard copies by charging only $O(B+1)$ combinations with two varying inputs per context and isolating one word per probe. This keeps the lift linear in the gate count for fixed width, with absolute constants in the cubic dependence on width.",
+  "prior": "The reviewed sn-exterior lift can spend $O((B+1)^2w)$ on probe guards. The marked bank restriction in sn-read-once (25) reduces only the cut price. Compare Carme et al. Theorem 4 on prime residuals and Valiant and Vazirani Theorem 2.4 on isolation. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-lift-price/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-lift-price/contexts.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-lift-price/verifier.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-lift-price/lift.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-lift-price/contexts.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-lift-price/profiles.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-lift-price/routing.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-lift-price/lift.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-lift-price/Slots.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-lift-price/Profiles.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-lift-price/Lift.lean"
+  ],
+  "published": "2026-12-27T01:00:53Z",
+  "obligation": "reuse",
+  "premises": "One total increasing bit, arbitrary shared circuits, at most one missed prime column, $D=(B+1)(w+1)^3$. Either $S_0(f)\\le CD$ or one read-once pair in a source of parameter $N_*=\\Theta(D)$ forces $S_0(f)\\le CD+B_{\\rm new}$ or $r\\ge 2^{cN_*}$ for every exact one-NOT redesign after the tie.",
+  "gap": "Independent review of context compression and the shared verifier remains due. The construction supplies no universal redesign with polynomial binary size and subexponential individual covers. Positive removal and separation stay open."
+}
