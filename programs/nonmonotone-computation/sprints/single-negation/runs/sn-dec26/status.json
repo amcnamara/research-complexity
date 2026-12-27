@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T02:13:46Z",
   "review": "2026-12-27T04:13:46Z",
   "status": "accepting",
-  "as_of": "2026-12-27T01:33:46Z",
-  "catalog_revision": 60,
+  "as_of": "2026-12-27T01:35:21Z",
+  "catalog_revision": 61,
   "tickets": [
     {
       "id": "sn-pairs",
@@ -609,8 +609,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T01:00:57Z",
       "expires_at": null,
-      "description": "For a threshold split, does positive decision size grow at most linearly in the joint cost of the source and an optimal cover of its missed positives, up to input-length factors?",
-      "checkpoint_at": "2026-12-27T01:33:36Z"
+      "description": "For a threshold split, does positive decision size grow at most linearly in the joint cost of the source and an optimal cover of its missed positives, up to input-length factors?"
     },
     {
       "id": "sn-support-overlap",
@@ -646,9 +645,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T01:11:20Z",
-      "expires_at": "2026-12-27T02:30:57Z",
+      "expires_at": "2026-12-27T02:34:02Z",
       "description": "Can roughly the square root of the logarithmic proof deficit many independent copies already force polynomial positive size for one copy?",
-      "checkpoint_at": "2026-12-27T01:30:57Z"
+      "checkpoint_at": "2026-12-27T01:34:02Z"
     },
     {
       "id": "sn-clip-sharing",
@@ -671,9 +670,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T01:07:32Z",
-      "expires_at": "2026-12-27T02:32:03Z",
+      "expires_at": "2026-12-27T02:35:20Z",
       "description": "At the balanced total success threshold, do prescribed real probabilities and pair-specific guarantees reduce to a distribution on balanced cuts or to exact deletion?",
-      "checkpoint_at": "2026-12-27T01:32:03Z"
+      "checkpoint_at": "2026-12-27T01:35:20Z"
     },
     {
       "id": "sn-check-clip",
@@ -696,9 +695,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T01:25:27Z",
-      "expires_at": "2026-12-27T02:31:07Z",
+      "expires_at": "2026-12-27T02:35:21Z",
       "description": "Can actual unit-gap lists retain one hard product after the scattered exceptional pairs are removed?",
-      "checkpoint_at": "2026-12-27T01:31:07Z"
+      "checkpoint_at": "2026-12-27T01:35:21Z"
     },
     {
       "id": "sn-check-sharing",
@@ -722,9 +721,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T01:26:44Z",
-      "expires_at": "2026-12-27T02:32:24Z",
+      "expires_at": "2026-12-27T02:34:40Z",
       "description": "Can freely chosen weight clips with a positive input map represent every increasing one-NOT source at polynomial cost?",
-      "checkpoint_at": "2026-12-27T01:32:24Z"
+      "checkpoint_at": "2026-12-27T01:34:40Z"
     },
     {
       "id": "sn-layer-unions",
@@ -738,6 +737,18 @@
       "expires_at": "2026-12-27T02:32:40Z",
       "description": "Can one missed query on two complete layers of prime columns be evaluated positively at polynomial cost?",
       "checkpoint_at": "2026-12-27T01:32:40Z"
+    },
+    {
+      "id": "sn-low-proofs",
+      "question": "For a total increasing bit $f$ on $n$ inputs, $H=[|x|\\ge p]$ with $1\\le p\\le n$, $L=f\\lor H$, $U=f\\land H$, let $s$ pay for the supplied positive $H,L,U$ and $U\\lor(L\\land\\neg H)$. Minimize $b+R$ over all positive producers of $L$ of binary size $b$ and support rules covering the misses, $U\\lor J_K=f$, subject to rejecting every proof with at least $p$ distinct labels. Use the sn-clip-misses physical one-hole model, total accepting rectangle count $R$ including leaves, unrestricted sharing, free constants, depth and wires. Does one polynomial in $n$ times $s+1$ plus the same polynomial times this new minimum always bound exact positive size? Test optimized prices on the concrete family of sn-clip-misses. Allow arbitrary producer and rule changes. Keep any new lower bound distinct from a result for one prescribed producer. No additional tags on proofs or new raw variables.",
+      "family": "TRANSFER",
+      "test": "Reuse. At 20c8b8c31391c140f11218f76923f470543a7e47 the cheap doubled witness can accept high supports. Test whether every cheap producer instead forces many distinct crossing sets inside a single rectangle when every cross filling must have fewer than $p$ distinct labels. Include slack on smaller minima. Compare the grouping bound in sn-support-overlap at 51597226dc4dbe7db5cc4934343ecc575f7fe720 with the older triple count and record whether the SYNTH result applies. Test a positive construction for the new minimum as well. Structural bounded probe. No cryptanalysis or solver development.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Does forbidding high accepted supports restore a linear price comparison after full producer redesign?"
     }
   ]
 }
