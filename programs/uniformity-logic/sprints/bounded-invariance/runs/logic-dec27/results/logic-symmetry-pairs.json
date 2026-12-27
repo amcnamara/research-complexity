@@ -1,0 +1,38 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-symmetry-pairs",
+  "question": "Under symmetry, replace the existence question at f7b1b6485bbd5bfedf20cf6ef1acb0859369c97c by exact counting on $[n]$ for unary $n$. Keep equality, two reusable names, fixed integer thresholds, ordinary unary and binary predicates and $k$ independent spanning directed successors with no order comparisons. Count tuples consisting of one common labelled ordinary table, the shared successors $S_2,\\ldots,S_k$ and an ordered pair of choices of $S_1$ yielding unequal bits. Count each tuple once, with no multiplicity for auxiliary expansions, selections, labellings of profiles or nearby exchanges. Is the answer in binary computable deterministically in polynomial time per fixed sentence? Start with $k=2$, which involves three successor tables, and seek arbitrary fixed $k$. Kuang et al. arXiv:2508.11515v1 Lemma 2.3 and Corollary 4.3 already cover two successor tables. Compare simultaneous cancellation in Jeż et al. arXiv:2610.19943v1 §4. Separate counting all pairs from counting structures with some disagreement. If necessary isolate a precise failure of the transfer. Structural only, no cryptanalysis or solver development. Protect through 13:49 UTC unless resolved or decisively blocked.",
+  "family": "SYMMETRY",
+  "test": "Compare one versus many expansions of the same shared table with coincident or reversed successor edges, then count all ordered pairs directly at small sizes. Charge exact integer or rational arithmetic and all auxiliary choices.",
+  "verifies": null,
+  "summary": "For two variables with counting and any fixed finite list of successors, ordered disagreements changing only the first can be counted in polynomial time per fixed sentence on unary sizes.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-symmetry-many"
+  ],
+  "subjects": [
+    "successor-invariance",
+    "finite-model-theory",
+    "model-counting"
+  ],
+  "significance": "The case of two original successors already uses three tables. Signed sums over partial vertex records count all ordinary completions exactly, with a separate example distinguishing pair counts from projected counts.",
+  "prior": "Kuang et al., arXiv 2508.11515v1, Lemma 2.3 and Corollary 4.3 cover two successor tables. Jeż et al., arXiv 2610.19943v1, Section 4 cancel cycles in profile configurations. Here the sum counts actual labelled interpretations with any fixed list of successors. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-pairs/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-pairs/tables.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-pairs/signs.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-pairs/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-pairs/Tokens.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-pairs/pairs_test.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-pairs/histogram_test.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-pairs/lookup_test.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-pairs/tokens_test.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-pairs/scope_test.py"
+  ],
+  "published": "2026-12-27T10:05:50Z",
+  "obligation": "symmetry",
+  "premises": "Positive labelled carrier, equality, two reusable names, fixed counting thresholds, arbitrary unary and binary predicates and independent spanning successors without comparisons. One common ordinary table and all shared successors are counted once per ordered pair. Unary size, binary output, polynomial bit cost per fixed sentence.",
+  "gap": "Independent review is due for the signed reordering of partial coefficients and the recurrence with capped counters. Pair counts do not determine the number of bases admitting a disagreement. The general inspector remains open."
+}
