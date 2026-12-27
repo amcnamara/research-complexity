@@ -1,0 +1,39 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-overlap",
+  "question": "Use --obligation prediction. In sb-groups at ea7ba118a95a69a54b148fec1d39ac8b47ea1e11 the strict saving is settled but the cost of overlap is open. For $n$ independent groups of positions with arbitrary input bits $(a,b,c)$ per group, the late questions are individual bits of $(a,a\\oplus b,b\\oplus c)$ in any group. Each adaptive physical bit read is independently correct with probability $3/4$. Coins and local work are free. Only public coins and $\\lfloor 3n(1-H_2(1/3)+\\eta)\\rfloor$ report bits including control reach the reader. Error at most $1/3$ on each input and question fixed before coins. Take $n\\to\\infty$ at fixed positive slack first, then $\\eta\\downarrow0$. Is the optimum maximum reads per physical bit asymptotic to $(14/9)\\log_3(1/\\eta)$, or is a strictly larger leading coefficient necessary? Resolve the implication for predicting observation cost from disjoint changes. Freeze the competing forecasts and a fresh test of their difference before testing. Protect to 17:09 UTC or resolution. Structural only. No cryptanalysis or solver development. Use project math conventions.",
+  "family": "SYNTH",
+  "test": "Try to choose which physical bit to skip without learning it first. Account for all stages in one report and for each answer type. Compare the capacity to couple equal-loss reconstructions against the need to choose an order before the replies. Use the single even column as a control. The confirmed parity allocation has unrestricted storage in its converse and does not price the near-minimum rate. Stop at matching bounds, a strict new obstruction, prior resolution or a precise gap tested against a finite control.",
+  "verifies": null,
+  "summary": "For $(a,a\\oplus b,b\\oplus c)$ near minimum report rate, the leading lower bound on maximum noisy reads per bit rises from $14/9$ to $128/81$ in units of $\\log_3(1/\\eta)$ because choosing which bit to learn first costs reads.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-groups",
+    "uses=sb-dec27/sb-basis"
+  ],
+  "subjects": [
+    "noisy queries",
+    "indirect rate distortion",
+    "block sensitivity"
+  ],
+  "significance": "On six bits, three pairs and two triples have the same clean answer space and mean maximum count $14/3$ of disjoint loss changes. The pairs attain $14/9$, whereas in the triples the first vote to reach a near-full threshold falls outside the counted blocks in at least a $1/27-o(1)$ fraction of groups on average.",
+  "prior": "Schieler and Cuff v1 Theorem 2 and Kostina and Verdú (2015) equation (23) control the backward channel of a good code. Gu, Li and Xu v2 Lemma 4.1 (2025) and v1 Proposition 7 (2026) simulate noisy decisions in phases. Neither comparison prices an order chosen under the joint report constraint.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-overlap/return.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-overlap/prediction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-overlap/control.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-overlap/converse.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-overlap/verification.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-overlap/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-overlap/adaptive.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-overlap/six.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-overlap/Overlap.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-overlap/formal.py"
+  ],
+  "published": "2026-12-27T13:29:16Z",
+  "obligation": "prediction",
+  "premises": "Use $n$ triples with independent physical reads correct with probability $3/4$, free coins and work, adaptive scheduling, and maximum reads. Only public coins and one report of $\\lfloor3n(1-H_2(1/3)+\\eta)\\rfloor$ bits including control reach the reader. Require error at most $1/3$ for each fixed input and late question. Take $n\\to\\infty$ first. The same report constrains both the terminal uncertainty and the choice of which vote first reaches a threshold.",
+  "gap": "The lower limit is at least $128/81$ and the upper limit at most $46/27$. Whether one capped protocol can couple equal-loss choices across thresholds, the exact coefficient and convergence of the ratio remain open. Author verification includes five Lean lemmas. Independent review and priority are pending."
+}
