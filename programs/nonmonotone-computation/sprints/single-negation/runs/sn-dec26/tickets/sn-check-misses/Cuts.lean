@@ -106,3 +106,81 @@ theorem pad (f H extra full J : Prop)
 #print axioms missed
 #print axioms pad
 end MissCheck
+
+-- Checked after reading the restriction step of the assigned proof.
+namespace MissCheck
+section FixedInputs
+variable {I J Y P R C : Type}
+
+-- I indexes surviving labels, J the original ones. Fixed zeros do not occur.
+def restore (one : Supp J) (label : I → J) (s : Supp I) : Supp J :=
+  fun j => one j ∨ ∃ i, label i = j ∧ s i
+
+def remaining (one : Supp J) (label : I → J) (bank : Y → Supp J) :
+    {y : Y // below one (bank y)} → Supp I :=
+  fun y i => bank y.val (label i)
+
+theorem restoreMono (one : Supp J) (label : I → J) (s t : Supp I) (le : below s t) :
+    below (restore one label s) (restore one label t) := by
+  rintro j (h | ⟨i,e,hs⟩)
+  · exact Or.inl h
+  · exact Or.inr ⟨i,e,le i hs⟩
+
+theorem oldFit (one : Supp J) (label : I → J) (bank : Y → Supp J)
+    (s : Supp I) (y : {y : Y // below one (bank y)}) :
+    below s (remaining one label bank y) ↔ below (restore one label s) (bank y.val) := by
+  constructor
+  · rintro h j (a | ⟨i,rfl,b⟩)
+    · exact y.property j a
+    · exact h i b
+  · intro h i a
+    exact h _ (Or.inr ⟨i,rfl,a⟩)
+
+theorem restored (one : Supp J) (label : I → J) (bank : Y → Supp J)
+    (s : Supp I) :
+    bad bank (restore one label s) ↔ bad (remaining one label bank) s := by
+  constructor
+  · rintro reject ⟨y,h⟩
+    exact reject ⟨y.val, (oldFit one label bank s y).mp h⟩
+  · rintro reject ⟨y,h⟩
+    let z : {y : Y // below one (bank y)} := ⟨y, fun j a => h j (Or.inl a)⟩
+    exact reject ⟨z, (oldFit one label bank s z).mpr h⟩
+
+-- Even if the actual proof leaves never mention a fixed one, use it in
+-- every column. The only row tests are over surviving labels.
+theorem pinCover (one : Supp J) (label : I → J) (bank : Y → Supp J)
+    (supp : P → Supp I) (inside : R → Supp I) (outside : C → Supp I)
+    (uniq : ∀ p y z, below (restore one label (supp p)) (bank y) →
+      below (restore one label (supp p)) (bank z) → y = z)
+    (sibling : ∀ c, ∃ p, below (supp p) (outside c)) (r : R) (c : C) :
+    bad bank (restore one label (merge (inside r) (outside c))) ↔
+      ∃ t : Option I, rows inside t r ∧ cols (remaining one label bank) outside t c := by
+  rw [restored]
+  apply rectangles
+  refine intact _ supp _ ?_ sibling
+  intro p y z a b
+  exact Subtype.ext (uniq p _ _ ((oldFit one label bank _ y).mp a)
+    ((oldFit one label bank _ z).mp b))
+
+theorem pinAnswer (one : Supp J) (label : I → J) (bank : Y → Supp J)
+    (supp : P → Supp I) (f H : Supp J → Prop) (mono : inc f) (guard : inc H)
+    (producer : ∀ x, (f (restore one label x) ∨ H (restore one label x)) ↔
+      ∃ p, below (supp p) x)
+    (safe : ∀ x, H x → bad bank x → f x)
+    (must : ∀ x, f x → ¬H x → bad bank x) (x : Supp I) :
+    ((f (restore one label x) ∧ H (restore one label x)) ∨
+      (∃ a b, below (merge (supp a) (supp b)) x ∧
+        bad bank (restore one label (merge (supp a) (supp b))))) ↔
+      f (restore one label x) := by
+  simp only [restored]
+  exact missed (remaining one label bank) supp
+    (fun s => f (restore one label s)) (fun s => H (restore one label s))
+    (fun s t le => mono _ _ (restoreMono one label s t le))
+    (fun s t le => guard _ _ (restoreMono one label s t le)) producer
+    (fun s h a => safe _ h ((restored one label bank s).mpr a))
+    (fun s h low => (restored one label bank s).mp (must _ h low)) x
+
+#print axioms pinCover
+#print axioms pinAnswer
+end FixedInputs
+end MissCheck
