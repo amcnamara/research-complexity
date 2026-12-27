@@ -4,17 +4,19 @@
 
 This rules out inferring the needed change of decision just from symmetry of a saturated witness in two address bits, even with common backgrounds and a polynomial path. It is a counterexample to that inference. It leaves open constructing a family with a stronger property.
 
+**Correction to the initial version.** The rows below include the unequal-bit tests needed for the singleton support. The fixed row on $`11`$ requires $`c=0`$. The earlier rows did not match the stated support. [The path check](controls.py) tests the full construction.
+
 ## The local permutation
 
 Use five distinguished address bits $`a,b,c,d,e`$. Write $r$ for the rest. Pair $`01`$ and $`10`$ on the first two bits, with $`01`$ called first. Fix one context $`r_*`$ and prescribe the following values there, with zero in the unlisted cases.
 
 | $`abc`$ | Value |
 |---|---|
-| $`011`$ | $d$ |
-| $`101`$ | $d$ |
-| $`110`$ | $e$ |
+| $`011`$ | $`d\land\neg e`$ |
+| $`101`$ | $`d\land\neg e`$ |
+| $`110`$ | $`e\land\neg d`$ |
 
-The table is symmetric under swapping $`a,b`$. Now permute the input wires by $`\pi=(b\ c)(d\ e)`$. In the rows $`101,110`$ the changes of row and selected input cancel. The row $`011`$ changes from $d$ to $e$. Thus the full set of changes in this slice is
+The table is symmetric under swapping $`a,b`$. Now permute the input wires by $`\pi=(b\ c)(d\ e)`$. In the rows $`101,110`$ the changes of row and selected input cancel. The row $`011`$ changes from $`d\land\neg e`$ to $`e\land\neg d`$. Thus the full set of changes in this slice is
 
 ```math
  (01110,r_*),\qquad (01101,r_*). \qquad (1)
@@ -29,7 +31,7 @@ Take $`h=\lceil (41/20)\log_2 n\rceil`$. In $r$ reserve three further bits $`w,y
 For each support $S$ of up to $`1000n`$ pool contexts define a table on $`w=0`$ as follows.
 
 * At $`01`$ and $`10`$ use the indicator of $S$.
-* At $`11`$ use the fixed indicator $`[r=r_*]\land c\land e`$.
+* At $`11`$ use the fixed indicator $`[r=r_*]\land\neg c\land e\land\neg d`$.
 * At $`00`$ use zero.
 
 The distinguished support $`S_*`$ consists of the single context $`(1,1,0,r_*)`$. For this support on $`r=r_*`$ we obtain precisely the three rows above. Everywhere else on $`w=0`$ the table is zero. The change in (1) replaces the local first support by $`\{(1,0,1,r_*)\}`$, leaving its second copy untouched.

@@ -22,7 +22,7 @@ def other (x : Word R) : Word R :=
   ⟨x.b, x.a, x.c, x.d, x.e, x.rest⟩
 
 def rows (a b c d e : Bool) : Bool :=
-  ((a != b) && c && d) || (a && b && !c && e)
+  ((a != b) && c && d && !e) || (a && b && !c && e && !d)
 
 def table (cut background : R → Bool) (x : Word R) : Bool :=
   if cut x.rest then rows x.a x.b x.c x.d x.e else background x.rest
