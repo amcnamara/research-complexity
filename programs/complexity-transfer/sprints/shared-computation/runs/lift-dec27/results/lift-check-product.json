@@ -1,0 +1,92 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-check-product",
+  "question": "Let $H_q$ have $N=8q^2$ vertices, an eight-cycle with ports $0,\\ldots,7$ at each $(x,y)$ modulo $q$. Match ports $i=0,1,2,3$ respectively to ports $i+4$ at $(x+2y,y),(x+2y+1,y),(x,y+2x),(x,y+2x+1)$ modulo $q$. For every fixed $0<\\varepsilon<1$, are there constants $\\delta,\\lambda>0$ and an integer $L\\ge1$ so that for all sufficiently large integers $q$ there is a set $A$ of at least $(1-\\varepsilon)N$ vertices with this property? For every public odd-total binary charge vector with at most $\\delta N$ ones outside $A$, and every deletion set of at most two edges or of at most $\\lambda N$ edges leaving a connected graph, Alice and Bob separately hold arbitrary bits on all remaining edges. Each edge value is the product of its two bits. A vertex is defective when the parity of its incident values differs from its charge. Require zero error, a full product root, two covering rectangle children per internal node with arbitrary overlap, enlargement and reuse, and at each sink one vertex defective everywhere on that rectangle. Must the number $s$ of physical nodes including sinks satisfy $\\log_2 s>\\lfloor q/L\\rfloor^2/36864-2$?",
+  "family": "CHECK",
+  "test": "Assess only this statement. Freeze exposure and a fresh adverse test before disclosure. Separate external inputs, model checks and verification coverage. Protect the remaining review window through 11:24:45 UTC unless settled earlier. Structural only. No cryptanalysis or solver development.",
+  "verifies": "lift-products",
+  "summary": "Under the cited expansion and degree theorems, one fixed $A$ works for all allowed charges and deletions, with $\\log_2 s\\gt\\lfloor q/L\\rfloor^2/36864-2$ for exact one-bit product rectangle DAGs.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift-dec27/lift-width",
+    "uses=lift-dec27/lift-regular"
+  ],
+  "subjects": [
+    "graph-theory",
+    "lifting",
+    "proof-complexity"
+  ],
+  "significance": "The direct layout leaves a connected set for arbitrary charges on almost all vertices. A single positive rate suffices for both outside charges and connected deletions. Separate input maps retain every valid output, even if the last removed edge is a bridge.",
+  "prior": "Substantial prior exposure to the host, transfers and lifting is recorded in the freeze. WIDTH supplies the geometry, the supervisor the direct transfer and last removal, and SYNTH the repair after dropping deleted edges and connected extension. Garg, Göös, Kamath and Sokolov, Theorem 3.1, use polynomial-size Index for subcube width. This argument uses fixed-alphabet degree lifting. Priority unresolved.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-product/review.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-product/Price.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-product/RepairCost.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-product/Transfer.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-product/audit.py"
+  ],
+  "published": "2026-12-27T08:53:22Z",
+  "obligation": "compare",
+  "premises": "For fixed $0\\lt\\varepsilon\\lt1$ and all large $q$, take $N=8q^2$, $\\lvert A\\rvert\\ge(1-\\varepsilon)N$, odd charge with at most $\\delta N$ ones outside $A$, and at most two edge deletions or at most $\\lambda N$ leaving a connected graph. Full independent inputs, binary rectangle covers with overlap, enlargement and reuse, one valid answer throughout each sink, all physical nodes counted. Uses Hoory, Linial and Wigderson, Theorem 8.2, and McGuire at 1c9f5388 on full Index over $M=2^{32784}$ and rational polynomial calculus for connected odd sources.",
+  "gap": "No missing implication found for the assigned inequality under these inputs. The external Lean release was read without a rebuild. Local Lean checks cover cost estimates, the transfer under boundary identities and cover pullback. Placement, cuts and path existence remain hand proofs. Other parent results and charges exceeding the outside allowance are outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T08:29:48Z",
+      "test": "Try to isolate an odd component by two cuts or concentrate the permitted outside charges at leaves after a larger connected deletion. Test all residues at small composite q, including loops of the port permutations, and deletion sets chosen after A. Attack a reduction by requiring a complemented product or an offset that neither party can insert on a shared edge. Check local truth tables for every combination of data and charges, simultaneous path capacities, arbitrary charges inside A, and whether the surviving hard region can be chosen after the deletions. Track floors, the exponent constant and strictness, and whether preimages of enlarged children preserve the full root and count each physical node just once.",
+      "exposure": "Prior CHECK work in this run covered TRACE, SIGNED, two-address hosts, Boolean range, the regular family, certificate-free estimates, the bare pyramid, literal maps and masks. I already knew the port family, its expansion and connectivity arguments, word routing, charge and minor transfers, lifting premises and rectangle DAG semantics. I have seen related assignments and commit text. Exposure to the methods is substantial. I have not audited this product and deletion statement as a whole."
+    },
+    "pin": {
+      "at": "2026-12-27T08:30:23Z",
+      "revision": "75ba91ea830b3f5c949cc4d1e80ead170776a9dd",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/Cube.lean": "51021f38ba1559c9cb7135f685c011a98da9c6fcfd3559ad9456524ef880ec39",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/Grid.lean": "e34578fd1832f579c291db750260af5b3c584717d92431dc38d0091879b2aa63",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/Loss.lean": "b98fae650620c60f80c278954f2a66862927c404262d7cf9734c386774eae8d9",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/Paths.lean": "4d23c6dd43443198455c413e9008b7725a64ac4250c79db64a5e991f70f538e2",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/Reference.lean": "811651b90f472794a1ef9fad51179474ab7752ae3298b6cfb54ea4168a7230ea",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/Repair.lean": "6582bd396e80a0309337ec9b46dd16c46e310396972dd25e30719c5ee9bc4f64",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/Saturation.lean": "fae07e0b7f3305cf077339c28f8dee4b0783d37b8a55d2175683ee9a43b150ac",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/Signs.lean": "866c7c787696493fd9d43937a76a6c0d2b0289fedc0f0ed0fcbfbb58deee1829",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/Stars.lean": "b1e4261b8e69d96e22e543beb8c8f0160d4fbd808484f08db30cb29a8e4282a5",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/Winding.lean": "0565ab26a9764bee4dbd5738a026f091b20f18323c2785ae9bc1da39fec8e1ce",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/alignment.py": "67df4ac7f687b3142916bd3e0605ecd54d15fe35b84666161c29a9c06f59395f",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/bundle.md": "487ad704eb4cd9aaf87e80e05a21011b8a0c4f345de02716f69b4aad6413dee2",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/cells.py": "d9f3ae5c16ce17169eb78cadfe9d27b889d8f5e907d7b0c9ac956eebd466f1be",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/constants.md": "2acb7d497fe8607223f011af0b7becc8374aae75fd40765e70c5c280f5b45e81",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/copies.py": "e21797ab7008ef631e574f498d660b8bb1f6eafd189617f04a946c275f478008",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/crossings.md": "70337f666ddf5f1d04af4c77eadf96aa4982437796b654b7204d5a475a4cb7f4",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/cubic.md": "9db3fc8fb0244e15a58dd38881d573ebedffe849b279c0d10e857d4ecc89a21e",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/damage.py": "7cb2bccf0e8362f948d050e99097c0bb87d7247014ae00a329b33273ba6bd027",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/decision.md": "9c335c639388d28275f4f2a003b5886571afc496e09caba8fec70bf2d1ecbaab",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/dense.md": "600b77a7f67547aab5a1e23d4a0e27aea69010f89b17d7b578125c5b8964847d",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/grid.md": "0536d69e03872b4579b87d7e3b078db9c3c27e4c77b9991abad66969328f6ea3",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/grid.py": "7a0f5b416e79378b00afa41016d316bc7cc703494e05bd546ca4ac219ca3a90c",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/joins.md": "0d9b0c1c455534d6ba0360513bc554247ed0dbbbcf4fc472e2986c5d53502f21",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/joins.py": "04277d39632d5b98e06e70e0ba1dbce2c4634a3921c4dab3c36ca11a1f78efde",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/linear.md": "3cd33ac1eed9cf02cac9b1da8e2ed8ebd6bc7d33d105c980305bf11e9361ffaf",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/local.py": "13e2b0504fb413c159d69042526902edeeed837e3461069ae686aabead43b294",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/locations.md": "11bce1ddd7ae6801ed3c48e08bef18bd35f44def3fba9309b6a5caad2a6b2390",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/macro.py": "9286f25ba4bc437b97b79af62202191a986b3fd6351ff83b5e21768d93f204d5",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/obstruction.md": "2eba7cce29e4f2df5f072c37d6b8be0ee648e338abb6d3f4cd6f15dd5b4c47a4",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/one-row.md": "8bae21d8c6d526e9f165cd1be87b1cd18a6a30aaece5ac47e82a37cae8d60d1c",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/ports.py": "044397ea8e4fecff8eae355b49d2a29c0b387f12e8115a060cb7fa79d4b9dffd",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/positive.md": "49635fbac64a6df60b865227a47630dfd6ca96d63076aafc1beebd7fea0e5119",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/receivers.md": "8e1e8af3ec270a62f18a2b0fc28f056a5fb8ca44f2346dc847f59c1b6a94fbce",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/reference.md": "6d9bbf9c4dd6720b7b50414c846ebf12d90bacf5a6219a8658041443ef78d6a5",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/reference.py": "8e3d8662ae8ff8c97edd6d1d6f0a851d7c6a6b7587cc04afb316f7c2887b19f1",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/regular.md": "b359bac7c63fa13f1f173269ce3a36214d3f97c927045d7854cd58bb650aacd8",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/rigidity.md": "4866b998ede843f2559d64b1f16ac5d4905e9a03f6a28ecc31f7318c6f6689d1",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/route.py": "6a45c7e7430ad3390e72858229553a45c906c1c20ea250cb310a96cfc0380e9d",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/sensitivity.py": "3f7a4584d3999a560c0da82489da77670e7b6ba364c6eb4c66451b7ce72de9f7",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/stars.py": "63a07aac931aa404a8174b21cb8d1f84040866608fc4176aebeb40b56a81292d",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/subgrid.py": "7d4ee8c7616257b2e47152fac5a3c8bd95c90f9a3fbf9938827336c76e2f106a",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/surplus.py": "1b392db45f8c164e938da8c4a1d352f7d46121bc5ca845af5e9e30cf5d9ab31b",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/ternary.md": "073d47d9b34df2d7afa3eb752e44c20a115f96e949d8b2568803bea7ad8ad71d",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-products/windows.py": "7fbb59674c65b1293d04c1a731f369e45be281d4bd7ddab67f3750ac8203789e",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/results/lift-products.json": "b2d96a6310f5d9b0c1137869dc2949e5bfd2e2406a41ae7c5e64d23104d751e7"
+      }
+    }
+  }
+}
