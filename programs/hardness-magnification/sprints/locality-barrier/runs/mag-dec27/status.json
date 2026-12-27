@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T07:16:03Z",
-  "catalog_revision": 28,
+  "as_of": "2026-12-27T07:23:08Z",
+  "catalog_revision": 29,
   "tickets": [
     {
       "id": "mag-local",
@@ -172,9 +172,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:04:52Z",
-      "expires_at": "2026-12-27T08:14:29Z",
+      "expires_at": "2026-12-27T08:22:50Z",
       "description": "Can a one-sided approximate distinctness encoding use a subquadratic number of different nonaffine outputs?",
-      "checkpoint_at": "2026-12-27T07:14:29Z"
+      "checkpoint_at": "2026-12-27T07:22:50Z"
     },
     {
       "id": "mag-check-error",
@@ -326,12 +326,12 @@
       "family": "CHECK",
       "test": "Independently decide the exact finite assertion. Freeze prior exposure and an adverse test before receiving a revision. State the scope of verification and remaining gaps.",
       "verifies": "mag-charge-semantic",
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T06:46:45Z",
-      "expires_at": "2026-12-27T08:14:47Z",
+      "expires_at": null,
       "description": "Does the stated gate deficit force a small directed vertex cut from inputs meeting every block cap?",
-      "checkpoint_at": "2026-12-27T07:14:47Z"
+      "checkpoint_at": "2026-12-27T07:17:12Z"
     },
     {
       "id": "mag-oracle-balanced",
@@ -342,9 +342,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T07:00:21Z",
-      "expires_at": "2026-12-27T08:15:20Z",
+      "expires_at": "2026-12-27T08:20:34Z",
       "description": "Do two affine observations still force separation of nearby balanced patterns when every exterior block weight is also known?",
-      "checkpoint_at": "2026-12-27T07:15:20Z"
+      "checkpoint_at": "2026-12-27T07:20:34Z"
     },
     {
       "id": "mag-local-error",
@@ -355,9 +355,22 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T07:09:00Z",
-      "expires_at": "2026-12-27T08:09:09Z",
+      "expires_at": "2026-12-27T08:20:32Z",
       "description": "Does parity depth still need exponent one when the reduction may miss a small fraction of collisions but rejects every distinct list?",
-      "checkpoint_at": "2026-12-27T07:09:09Z"
+      "checkpoint_at": "2026-12-27T07:20:32Z"
+    },
+    {
+      "id": "mag-charge-monotone",
+      "question": "Exact paid De Morgan decision at $N=2^n$, $s=n^2$, $L$ prefix blocks of size $B=\\Theta(n^4\\log n)$ as in mag-charge-weight. Except on $u=o(N)$ rows a fixed vector of $d=o(N)$ actual signals has a sublist per block equal to $M_p(x,z_p(y))$, where $x$ is local data, $y$ is the entire exterior and $z_p$ is an arbitrary coordinatewise nondecreasing Boolean function, possibly different for every block. Equal messages at each fixed exterior imply equal decisions. Does the vector cost $(3-o(1))N$ ordinary gates under arbitrary sharing? Stress-test the supervisor construction, then test what fails for private input polarities or a second monotone bit. Quantify the price for unrestricted one-bit oracle answers and distinguish the result from a decision bound. Structural only, no cryptanalysis or solver development. Protect through 11:24:44 UTC unless settled.",
+      "family": "CHARGE",
+      "test": "Supervisor prediction. Use two disjoint coordinate groups encoding $a\\in\\mathbb F_q^k$ with $q$ a power of two near $n^3$ and $k=\\lceil 8\\log_2 n\\rceil$. Mark the union over nonzero $t$ of images of $a\\mapsto a+t a^2$ coordinatewise, density at most $q2^{-k}$. Fix blocks marked in the first group alone to ones, second alone to zeros. For a typical unmarked prefix lift either whole line to coordinate permutations by swaps with unused opposite bits, leaving the other group fixed. For an actual selector value zero repeat the sparse row on the first line, zero off it. Every transported exterior, after any subset of changes on other line blocks, lies below the actual exterior. For value one reverse the order and use the second line with ones off it. Test cheap membership of the lifted line, simultaneous application on the capped face and distinct endpoints. Credit this argument separately. General exterior extendibility defeats the same price. Use one gate charge on the joint vector.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T07:19:02Z",
+      "expires_at": "2026-12-27T08:21:03Z",
+      "description": "Does one arbitrary monotone exterior bit per block still force a nearly $3N$ joint gate cost for sufficient messages?",
+      "checkpoint_at": "2026-12-27T07:21:03Z"
     }
   ]
 }

@@ -1,0 +1,49 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-cap",
+  "question": "Let $n,L,B,D$ be positive integers with $N=2^n=LB$. Partition the $N$ inputs of a finite acyclic circuit into $L$ blocks of $B$. There are $S$ gates with at most two input pins each, unrestricted functions, unrestricted reuse, depth and fan-out, and $D$ output designations, possibly repeated or raw. Include a separate terminal with a single incoming arc for each designation. All constants count as gates. Let $t,\\ell,K$ be integers with $\\ell\\ge2$, $K\\ge1$ and $R=9\\ell\\le t\\le B$. Suppose $3N-S-4D-1\\ge nN/(\\ell-1)+3BR(K-1)/(t-R+1)$. Must there exist a set $I$ of at most $RK$ inputs, at most $t$ per block, and a set of at most $|I|-K$ vertices meeting every directed path from $I$ to any terminal? Inputs, gates and terminals may be selected. In particular for every fixing of the other inputs, must this same $I$ give at most $2^{|I|-K}$ output vectors? Structural review only. No cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Independently decide the exact finite assertion. Freeze prior exposure and an adverse test before receiving a revision. State the scope of verification and remaining gaps.",
+  "verifies": "mag-charge-semantic",
+  "summary": "Confirmed (5). At most $RK$ inputs, at most $t$ per block, admit a cut of size at most $|I|-K$ and at most $2^{|I|-K}$ Boolean outputs per fixing.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Vertex cuts with a cap on each input block"
+  ],
+  "significance": "The same structural cut works under every fixing of the other inputs. The deficits add for disjoint input batches even when the cuts overlap.",
+  "prior": "Zhang, Sparse Injection, Lemmas 4.2 and 4.3 and Theorem 4.6, treats a total face size. Hsieh, McKenzie, Mohanty and Paredes, Theorem 7.4, gives the related walk argument. The cap requires controlling eligible inputs at every round. Priority remains open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-cap/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-cap/independent.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-cap/Packing.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-cap/stress.py"
+  ],
+  "published": "2026-12-27T07:23:08Z",
+  "obligation": "cost",
+  "premises": "Take $N=2^n=LB$, $R=9\\ell\\le t\\le B$, $\\ell\\ge2$ and $K\\ge1$. Require $3N-S-4D-1\\ge nN/(\\ell-1)+3BR(K-1)/(t-R+1)$. Count all $S$ gates including constants with at most two pins and unrestricted sharing in a finite DAG. Each of $D$ possibly repeated or raw outputs has its own terminal. One cut works for all complementary assignments. The image consequence uses Boolean wires.",
+  "gap": "The verdict covers only (5). The graph compression and three-walk step are hand proofs. Lean combines the cap and the image implication assuming the one-batch cut lemma. Arbitrary word values need a different image bound. No decision lower bound is inferred.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T06:46:56Z",
+      "test": "I will test the contrapositive as a vertex-disjoint routing problem. Try concentrating all short deficient sets inside one nearly full block with overlapping cuts, especially at $t=R$, $K=1$ and $K=2$. Check whether deleting exhausted blocks costs the stated budget and whether deficits add when the same paths or gates are reused. Audit the base short-witness inequality including its strict unit, raw and repeated terminals, nullary gates and high fan-out. Test the fixed-complement image implication with cuts containing sources and terminals.",
+      "exposure": "I previously reviewed the affine image bound, adaptive depth and common query accounting, one-sided error, and the finite randomized De Morgan bound in this run. I saw the sprint, background and related literature leads and worked on rerouting corner certificates and charging fan-out. I know the classical relation between vertex cuts, disjoint paths and circuit images. I have not knowingly seen a proof of this capped statement."
+    },
+    "pin": {
+      "at": "2026-12-27T07:13:54Z",
+      "revision": "6a77fd1c472b5dbd5d38664a2181e9cd90818d19",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-semantic/Capped.lean": "a36d157e9d74e5c27f13dcbf8ace98a136d0a84e2099de6e5b4ff03303b0fd34",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-semantic/Swaps.lean": "4476f4e80509e2d06e7c9c8c2f1f22570b73deb8430479d2015a6dd7c35e46ee",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-semantic/checks.md": "b5fb34a6bdca33ab7d94344e105aeba2eefc119eafd71546092f7c6db834011b",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-semantic/controls.py": "c441c4eb5579307af7a2f09cd9edb159a6e31ba1a0d2bf3e040ebfb63a55061b",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-semantic/cost.md": "53a0ef55fbc1ed542454679600938196d3ad14474d2830f8833d9d1d4bedad47",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-semantic/decision.md": "6eacc25b07fc21751ff10235dc308484e8413f2b91aa6d45058d0269d89be467",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-semantic/parity.md": "66addf5dc7883001c85c1c1c4a67442fac1f1e11b11515fb4c02cbf9eabc511b",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/results/mag-charge-semantic.json": "1b81449cb90af6c07c135acdeeb126600a20195c60cba482c869ffe2c2983fbd"
+      }
+    }
+  }
+}
