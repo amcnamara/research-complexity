@@ -14,8 +14,8 @@
   "cutoff": "2026-12-27T20:48:42Z",
   "review": "2026-12-27T22:48:42Z",
   "status": "accepting",
-  "as_of": "2026-12-27T18:31:13Z",
-  "catalog_revision": 32,
+  "as_of": "2026-12-27T18:31:42Z",
+  "catalog_revision": 33,
   "tickets": [
     {
       "id": "tape2-prefix",
@@ -406,6 +406,18 @@
       "expires_at": "2026-12-27T19:30:44Z",
       "description": "Can one small set of prefix edits force expensive rejection on every previously accepting guarded suffix?",
       "checkpoint_at": "2026-12-27T18:30:44Z"
+    },
+    {
+      "id": "tape2-check-density",
+      "question": "Fix rational $0<\\mu<1/8$. For all sufficiently large $n$, let $N=2^n$, $B=N/2$, $F=0^B$, $S=\\lfloor N^\\mu\\rfloor$, $L=\\lceil\\log_2 S\\rceil$, $Z=SL$, $Q=2^{\\lfloor(\\log_2 Z)/2\\rfloor-8}$, $t=\\lfloor Q/\\sqrt n\\rfloor$, $H=Q\\lfloor Q/t\\rfloor$. A YES is any table in increasing binary address order computed with at most $S$ binary AND, binary OR and unary NOT gates, free inputs, fanout and output choice, either free or unit cost constants. Use $Q^2$ independent uniform bits $U_{x,y}$ indexed by pairs over the binary field of size $Q$ in a fixed polynomial basis. In the suffix of length $B$, use the low $\\log_2 Q$ address bits for $x$ and the remaining suffix address bits padded into blocks of $\\log_2 Q$ bits for the coefficients of a polynomial $p$ in a fixed order. The suffix $y$ has entry $U_{x,p(x)}$ there.\n\nConsider any fixed exact deterministic decider on all inputs with one initially blank two-way work tape, finite control and alphabet, a separate pausable forward input, permanent marker, one verdict, no length information, position signal, advice, feedback, reset or clock. A step reads the two letters, may write only at the scanned work site and moves each head by at most one. Drain early decisions without edits or work head motion. Count unit work moves, including during holds. Charge preparation through the advance off $F$, which defines the common cut before suffix inspection. Write $P^+,P^-$ for moves from there through first arrival at the endmarker on the two inputs, with later work counted separately through halt.\n\nDoes there exist one law per length, fixed before selecting an individual machine, retaining the stated seed law and assigning every seed a pair $Fy,Fz$ with genuine YES and NO labels respectively and Hamming distance at most $33Z$, with the following properties? For each fixed machine, outside original seed mass $2^{-\\Omega_\\mu(H)}$ each execution pays $\\Omega_{\\mathcal M,\\mu}(B\\sqrt S)$ moves from the common cut. On the same event for every fixed positive $A$ and sufficiently large $n$, if $P^+\\le AB$ then $P^-=P^+$ and at least $\\Omega_{\\mathcal M,A,\\mu}(B)$ common sites have identical symbols on the two runs at marker arrival different from the symbol at that site at the cut. On both executions each incident edge at each such site has $\\Omega_{\\mathcal M,A,\\mu}(H)$ crossings strictly after arrival, with matching local departure sequences witnessing the bound, including directions and states. Sites may depend on the machine and seed. No efficient sampler is required.",
+      "family": "CHECK",
+      "test": "Record prior exposure and an independent adverse test on the statement alone before disclosure. Assess precisely the stated law, resources, exceptional probability and quantifiers.",
+      "verifies": "tape2-motion-density",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can one law of nearby opposite MCSP labels force the same changed cells to supply repeated later moves on both runs after a linear read?"
     }
   ]
 }
