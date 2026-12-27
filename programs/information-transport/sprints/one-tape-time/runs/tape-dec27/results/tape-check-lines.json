@@ -1,0 +1,47 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-check-lines",
+  "question": "Use binary logs. Let $N=2^n$, $S\\ge n^2$ integral, $L=\\lfloor\\log S\\rfloor$, $H=\\lceil\\log L\\rceil$, $w=2^{3H}$, $D=w\\lfloor S(L-10H)/w\\rfloor$, $m=2^{\\lfloor\\log D\\rfloor}$, $b=D-m$, $q=2^{\\lfloor(\\log m)/2\\rfloor}$, $r=q^2$ and $b+rm\\le N$. Let $Y$ be the set of truth tables in increasing binary address order, bit zero least significant, of circuits on $n$ bits using at most $S$ binary AND, binary OR and unary NOT gates in total. Input wires, fanout and output choice are free. Consider both free constants and no supplied constants. Fix any $X\\in\\{0,1\\}^b$, $P=X0^{N-b-rm}$ and any polynomial basis of the field of $q$ elements. Let $U$ be a uniform $m$-bit string. Form a suffix $Z(U)$ of $r$ consecutive slots of $m$ bits, indices starting at zero. Split each slot index into equal high and low halves representing $(a,s)$ over that field. For each offset less than $q^2$ split the padded $2\\log q$ offset bits similarly into $(v,y)$. Its bit is the bit of $U$ indexed by $(v+s+ay,y)$ in that same encoding. For offsets from $q^2$ through $m-1$ use the unchanged bit of $U$ at the offset. A fixed deterministic finite control has a separate pausable one-way input with permanent marker, one two-way work tape with fixed finite alphabet and one work head. It reads the two scanned symbols, may write the scanned work cell and moves each head at most one place per step, without clock, coordinate readout or reset. Give arbitrary common state, head and work tape preparation from $n,S,P$ before testing any suffix symbol. From this same configuration it must halt with one correct bit for membership of $Pz$ in $Y$ on every $rm$-bit continuation $z$. Count work-head unit moves $T$ from this cut through halt, including all work after input ends, with early verdicts permitted. Is every $PZ(U)$ in $Y$, and for each such fixed machine is there $c_M\\gt 0$ such that for all sufficiently large $n$, all admissible parameters, prefixes, bases and exact preparations, $\\Pr_U[T(Z(U))\\lt c_M m^{5/2}/\\log m]\\le 2^{-\\lfloor m/64\\rfloor}$?",
+  "family": "CHECK",
+  "test": "Independent review of the stated membership and movement claims only. Freeze exposure and an independent adverse test before obtaining sources. Preserve both constant conventions. Allow three hours from claim or a decisive verdict, within the existing run.",
+  "verifies": "tape-reuse-many",
+  "summary": "All affine-line samples fit $S$. Exact deterministic suffix tests need $\\Omega_M(m^{5/2}/\\log m)$ moves except on at most $2^{-\\lfloor m/64\\rfloor}$ of seeds.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "one-tape movement"
+  ],
+  "significance": "For these orders no $O(m^2+rm)$ budget of post-cut moves suffices for most seeds, even with free prefix preparation. A direct line count and 193 short records suffice with a loose bound on the whole catalogue.",
+  "prior": "Thistlethwaite, multi-window splicing §§3–4, and Khanukov v1.0.2 §§2–4 and 6–7 give compatible products and record counts. Repeated chunks here require counting distinct seed coordinates over groups across tiles. See review.md for the primary sources, publication versions and index gaps. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-lines/review.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-lines/proof.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-lines/Cover.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-lines/lookup.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-lines/replay.py"
+  ],
+  "published": "2026-12-27T09:33:27Z",
+  "obligation": "reuse",
+  "premises": "Fix any allowed prefix, polynomial basis and parameters with $S\\ge n^2$, defined field and $b+rm\\le 2^n$. Inclusion holds for every seed under both constant conventions. For each fixed deterministic machine with one work head and a pausable one-way input, the same preparation must give exact answers on all continuations. For large $n$ the bound counts one run's work moves from before the first suffix test through halt, including marker work. Only $U$ is random.",
+  "gap": "Only the assigned affine-line orders and deterministic common preparation are checked. Exactness on mixed suffixes is essential. The proof gives no claim for a promise restricted to generated samples or for general orders. Lean covers incidence and conditional arithmetic. Replay, gates and probability are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T09:02:42Z",
+      "test": "Try to falsify inclusion at the first positive rounded lengths and at jumps of the logarithms, especially when the large zero gap misaligns the data or no constants are supplied. Budget an independent shared lookup circuit and the field addressing for arbitrary polynomial bases. For movement try reusing the same localized copy of the seed across many slots, including the unchanged half at odd log lengths. Test small incidence patterns for repeated slopes, coincidences and an adaptive choice of consecutive groups. Seek a compression or splicing argument that charges the full circuit catalogue, shared initial tape and work to the marker without treating copies as independent. Check early verdicts, holds, exit symbols and the exact exceptional exponent.",
+      "exposure": "Earlier in this run I checked alternating blocks, suffix movement, five-port order, the polynomial-source deadline and the late shifted inner product. I have read the sprint records, some supervisor summaries, and related lookup, splicing, crossing and projection-count arguments. I know the earlier suffix setting and that a fixed prefix may allow preparation. I do not recall having examined a proof or precise verdict for the present field-line statement. For this assignment I have used the authorized startup files, show and claim only."
+    },
+    "pin": {
+      "at": "2026-12-27T09:03:16Z",
+      "revision": "46561ea0ddac350c19ce6f7e928994869eb9850a",
+      "files": {
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-many/Groups.lean": "2160343987f40cbabe3dc597bd3b7698ea6b1b1e4a049fe9f155811f756caa26",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-many/base.md": "7f6b23bb83156b2f6a98db0e82f9f15cfdc1be5a05e7cd4682728f4f703bdbb8",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-many/check.py": "a3440c8f722d7d05c228860dbb89f265f5ec71f337238cb0c475ca5212a5cec6",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-many/groups.md": "eaf09050e3a891f91eb18bdafcb3344a09a706feb5d72addf677342bae3967ad",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-many/lines.md": "86002a518252d07a436d79eaada89714d82be0efbe2a44dd596ebdd6ae06d8d2"
+      }
+    }
+  }
+}
