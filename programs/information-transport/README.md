@@ -4,6 +4,10 @@ A short description can record everything a computation knows so far. How much t
 
 [Evidence](STATE.md) · [Strategy](STRATEGY.md) · [Frontier](FRONTIER.md) · [Proof register](OBLIGATIONS.md) · [Literature](LITERATURE.md) · [Program map](../README.md)
 
+## Follow-up sprint
+
+[Deterministic continuation and unavoidable work](sprints/deterministic-continuation/SPRINT.md) tests whether a late choice on genuine MCSP inputs forces paid work even when the machine can store a complete copy and postpone its verdict. One supervisor and six researchers, with admissions through hour six and review at hour eight from a separate launch.
+
 ## Opening sprint
 
 [What does a machine pay to update compressed information?](sprints/one-tape-time/SPRINT.md)
