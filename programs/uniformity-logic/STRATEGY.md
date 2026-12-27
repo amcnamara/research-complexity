@@ -1,0 +1,8 @@
+# Strategy
+
+1. **Charge one description at a time.** Keep a ledger with source, compiler, output signature, bound map, evaluation clock and inspector's permitted power. Converting a machine description into a sentence may have enormous fixed cost. Making a new sentence for every size changes the question.
+2. **Seek a boundary with an algorithm on one side.** The path calculation strips away rich graph structure. Restrict the evaluator next. Try bounded variables, a fixed number of fixed points, successor instead of full auxiliary order, and an explicitly decidable fragment. Change one permission at a time.
+3. **Make the proof-system comparison operational.** Translate bounded soundness of a clocked candidate proof producer to disagreement. Track a malformed formula, a falsifying assignment and the length of the simulated computation separately. In reverse, identify who computes the translation and how a single checker avoids false acceptance on unsound descriptions.
+4. **Test the strongest surviving statement.** Try input padding that hides a slow instance, finite changes of a predicate and an oracle where the attempted proof would imply a known false conclusion. Identify the exact step that changes. A failure of a specific symmetry formalism is useful only at that level until an arbitrary checker has been reduced to it.
+
+The [previous signed-proof experiments](../guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/reports/2026-12-26-122058-closeout.md) distinguish mass, degree, support and bit length on one formula. Use those distinctions as controls when comparing them with polynomial-time translation across systems. A finite formula family alone cannot rule out a p-optimal system.

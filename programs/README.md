@@ -1,6 +1,6 @@
 # How the research programs connect
 
-Eight programs study what happens when a short description has to do more work. A probability model must give consistent answers, a circuit must share intermediate values, and a proof must justify an answer on every input. The common question is **what happens to cost when one object has to work everywhere?**
+Ten programs study what happens when a short description has to do more work. A probability model must give consistent answers, a circuit must share intermediate values, and a proof must justify an answer on every input. The common question is **what happens to cost when one object has to work everywhere?**
 
 [Research graph](https://amcnamara.github.io/research-complexity/#tree) · [Proof paths](https://amcnamara.github.io/research-complexity/#proof-paths) · [Shared archive](https://amcnamara.github.io/research-complexity/#archive) · [Running independent teams](../research/README.md)
 
@@ -59,6 +59,26 @@ The first common test uses the Minimum Circuit Size Problem. On a truth table of
 * **Lifting · GAME** owns the translation of a different search problem to this decision game. The reduction must decode every permitted differing coordinate in either direction and retain a useful bound after sharing.
 
 The last two are alternative approaches. Neither has established the [decision premise](hardness-magnification/STATE.md). For a transfer between teams, compare the same published instances and record the first hypothesis lost before claiming an improvement.
+
+## Two routes through uniform computation
+
+These two programs ask what changes when a single algorithm has to handle every input size. Their [literature review and search record](2026-12-27-uniformity-transport.md) identify the closest results and the restrictions that may block a transfer.
+
+| Program and brief | New tickets through | Review at | First decision |
+|---|---:|---:|---|
+| 9 · [Uniformity, Logic and Computational Self-Reference](uniformity-logic/sprints/bounded-invariance/SPRINT.md) | Hour 10 | Hour 12 | Can a distance limit on two reading heads retain the full proof-translation question? |
+| 10 · [Information Transport and Machine Lower Bounds](information-transport/sprints/one-tape-time/SPRINT.md) | Hour 6 | Hour 8 | What must a deterministic machine do that a machine guessing a circuit can avoid? |
+
+```mermaid
+flowchart LR
+    P["3 · Guaranteed existence"] -->|Compare proof costs| U["9 · Uniformity and logic"]
+    U -->|Bounded inspection| L["One target system for all proof producers?"]
+    H["6 · Hardness magnification"] -->|Cost of a prefix message| T["10 · Information transport"]
+    T -->|Work per update| D["Time gain at arbitrarily small thresholds?"]
+    U -.->|Test what a head can remember| T
+```
+
+The [logic implication](uniformity-logic/STATE.md) needs failure of an unrestricted uniform checker. The [machine implication](information-transport/STATE.md) needs a time lower bound strong enough to contradict the conditional simulation. Each is a separate sufficient route to P different from NP. A lower bound on an individual proof or on the memory used at one cut does not meet either requirement. In particular, two readers on a comparison word and an input head with a separate writable tape have different capabilities.
 
 ## The December 26 negation comparison
 
