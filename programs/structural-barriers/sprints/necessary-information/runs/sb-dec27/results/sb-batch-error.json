@@ -1,0 +1,31 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-batch-error",
+  "question": "Use --obligation reuse. Retain the family requirements and information channels of sb-linear-batches at 0d8d6c9b51ad2d2a7eb083e44a423a5013a25ebd. For each integer $s(h)\\to\\infty$, all large $h$, require all singletons and exactly $h$ distinct nonsingletons, common size and nonsingleton row degree $D\\to\\infty$ at most $s(h)$, each pair together at most once. The pair-and-singleton family must still admit exact deterministic $h/2+o(h)$ report bits. Does some such family require $h-o(h)$ batch report bits when the code has independent public randomness? Fix any word $x\\in[h]^h$, common binary table and allowed batch before the draw. Supplier knows only $x$ and the tape and sends $h$ private bits. Observer sees that message, tape, batch and table. With probability at least $2/3$ the reader given one fixed-length report, tape, batch and requested supplier entries must answer correctly for every post-report choice in that batch simultaneously. Free local work and descriptions. Protect to 18:45 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Test uniform permutations, uniform requests and a random independent table fixed before the seed. Exact distinguishability on the union of supported entries can break when errors depend on the supplier inside a cell. Seek a strong converse on large subsets of the cell or exhibit how a public schedule exploits exceptional rows. Keep the success event distinct from fixing just one row in advance. Stop at resolution, prior coverage or a quantified obstacle. Use project math conventions.",
+  "verifies": null,
+  "summary": "On the same regular linear families, simultaneous $2/3$ success with public coins needs $h-o(h)$ report bits while exact pairs cost $h/2+o(h)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-linear-batches"
+  ],
+  "subjects": [
+    "communication complexity",
+    "random access codes"
+  ],
+  "significance": "Gives a criterion based on the number of missed requests. Every fixed fractional saving on the full table forces vanishing average simultaneous success despite public randomness. A single row fixed in advance needs at most $\\lceil h/3\\rceil$ bits.",
+  "prior": "Wullschleger, arXiv 1012.2291v2, Corollary 2, proves exponential decay for uniform subset queries after encoding. Here the encoder sees a private supplier message and the batch, so the conditional subset can be nonuniform. See result.md for comparisons with Ben-Aroya et al., Dupuis et al. and Suruga. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-batch-error/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-batch-error/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-batch-error/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-batch-error/BatchError.lean"
+  ],
+  "published": "2026-12-27T15:17:19Z",
+  "obligation": "reuse",
+  "premises": "For each integer cap $s(h)\\to\\infty$ and all large $h$, use the same $h$ regular linear nonsingletons of size and row degree $D\\to\\infty$ with $D\\le s(h)$, plus all singletons. Fix the word, table and batch before the independent tape. Supplier sends $h$ private bits about the word. Observer knows these bits, table, batch and tape. Reader has tape, batch and requested entries. One fixed-length report must serve every late choice simultaneously with probability at least $2/3$. Descriptions and local work are free. Optimize the exact pair code separately.",
+  "gap": "The construction and exact pair code use the pinned parent. The proof needs one simultaneous success event per batch. With only marginal correctness, a disputed index can have a different failing row on each word. Allowing even one wrong row would need a replacement for the disjointness step. Independent review is pending."
+}
