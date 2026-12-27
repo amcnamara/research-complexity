@@ -1,0 +1,42 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-profile-access",
+  "question": "Use --obligation barrier. Keep the full signed decisions and observations at sb-layout-count e3d79c2e9a8a14403bd77d9e9376c38f98975aac. Set $m=2^a$, $w=a^2$, $k=\\lfloor a/2\\rfloor$. Suppose two sequences have identical profiles, linear paid gate cost and differ on at most $a$ named data columns at each size. If one admits linear worst-case total work movement through halt, must the other admit $o(ma)$ moves? Optimize over fixed control, common preparation, all layouts and exact rejection of all other finite inputs. Resolve the implication or bound the obstruction to local access to a compressed table even under a further explicit restriction. Distinguish implementations from optimal movement. Protect to 20:30 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "BARRIERS",
+  "test": "Start from the conditional ambiguity bound in sb-half-profile at bc5e8d1b2f97d1c5a6acaab6a2f977fa2574d8d8. Test decoding one named entry on a small profile and quantify the moves needed to use the description on one tape, including address selection. Compare storing each changed column separately with a joint encoding. Retire the comparison based solely on cardinality.",
+  "verifies": null,
+  "summary": "At $k=\\lfloor a/2\\rfloor$, up to $a$ differing columns admit $o(ma)$ live correction and full transfer for dispersed ordered row scans.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-half-profile",
+    "extends=sb-dec27/sb-correction",
+    "uses=sb-dec27/sb-layout-count",
+    "uses=sb-dec27/sb-live-copy",
+    "uses=sb-dec27/sb-closure"
+  ],
+  "subjects": [
+    "Joint counts and local access to row corrections",
+    "Prepared tape movement and exact length"
+  ],
+  "significance": "The joint counts give an executable correction independent of the original table. It transfers to a full decision for dispersed row scans. Exact length checks can erase the advantage of a remaining unary input for compact lookups.",
+  "prior": "Navon and Samorodnitsky (2007), Proposition 1.3, give spectral coverage for codes. Hammond et al. (2009), Lemma 5.4, localize graph powers. Here signed row differences give nearby representatives in both digits and data. Pighizzini (2009), pp. 4–5, splices crossing sequences. Here a live tail needs persistent exterior histories and a distinction between promised and exact length. Same researcher as the earlier conditional entropy and replay arguments. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-profile-access/local.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-profile-access/transfer.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-profile-access/tail.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-profile-access/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-profile-access/Local.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-profile-access/Tail.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-profile-access/profile.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-profile-access/kernel.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-profile-access/walk.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-profile-access/sample.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-profile-access/tails.py"
+  ],
+  "published": "2026-12-27T17:08:09Z",
+  "obligation": "barrier",
+  "premises": "Use the signed decision and full profile, $m=2^a$, $w=a^2$, $k=\\lfloor a/2\\rfloor$, at most $a$ differing data columns. The joint code reports the XOR and both listed words on changed rows with $O(m a^{3/4}(\\log a)^3)$ bits and that many live work moves. For a linear source reading row slots with ordered first copies, then column slots and payload, take intervals of $L=2^{a-\\lceil24\\log_2 a\\rceil}$ cells. Suppose at most $\\kappa L$ earlier slots issue per interval on the initial zero path, $\\kappa\\ge1$. Local sample recovery and a final parity change give $O(m\\kappa a^{3/4}(\\log a)^4)$ moves on every finite word. Fixed control, one local work head, pausable input and free common preparation. No posthit schedule condition or gate assumption needed.",
+  "gap": "Unrestricted transfer between two linear-gate tables remains open. Linear movement in an arbitrary order does not supply the required order or dispersion by this argument. From a public compact address a genuinely varying column can take $\\Theta(ma)$ moves even with the entire zero payload left if wrong lengths reject. With promised length it takes $\\Theta(m)$ on that example. Both full streaming optima are linear. Seven Lean lemmas cover finite overlap, collision and unary trace steps. The spectral estimates, tape simulations, counts and asymptotics are hand arguments pending independent review."
+}
