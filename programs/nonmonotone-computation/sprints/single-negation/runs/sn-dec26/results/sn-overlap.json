@@ -1,0 +1,43 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-overlap",
+  "question": "Fix an increasing bit $f=H(x,\\neg G(x))$ computed on the entire cube by an exact circuit of size $s$ with one NOT and positive $G,H$. Set $A=H(x,0)$ and $B=H(x,1)$. Use the proof, support and physical one-hole matrix conventions of sn-change-language. Suppose some positive producer of $B$ of size $b$ has a language $K$ depending only on the set of raw labels in a proof. Its enabled bit satisfies $A\\lor J_K=f$ and its total cover count is $R$. Can one always redesign the producer of $B$ and choose a support-only language $L$ giving $J_L=f$ with both the new gate price and total cover count polynomial in $s+b+R+1$? Allow arbitrary sharing, depth and nonuniformity. Charge all binary AND and OR gates and the source NOT once, with free constants, inputs, wires and fan-out. No extra raw inputs or use of branch identity to label a support.",
+  "family": "TRANSFER",
+  "test": "Reuse. At 27bef279a511d7d6216bec098340791024b7ec40 the unrestricted new-cover case and the branch-tagged case permit appending the low cofactor. Test identical supports arising on different branches, including the unsimplified continuation and the one-extra-gate control. Distinguish representation from ordinary evaluation and the cost of a positive decision. If universal realization fails, test whether even polynomial positive decision size suffices for such a conversion with that cost added. Do not repeat the fixed-producer lower bound. Bounded probe to decisive handback or cutoff. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Exact support-only realization can force exponentially many gates or rectangles after any producer redesign, even for a cheap positive decision.",
+  "outcome": "refuted",
+  "links": [
+    "extends=sn-dec26/sn-change-language",
+    "uses=rep-dec25/cr-common-wire",
+    "uses=neg-dec25/neg-chain-proof",
+    "uses=neg-dec25/neg-band-formula"
+  ],
+  "subjects": [
+    "proof-context rectangles",
+    "one-NOT removal"
+  ],
+  "significance": "Along infinitely many lengths even $s+b+R+S_0(f)=O(N\\log^4 N)$ permits a $2^{\\Omega(N)}$ joint lower bound. If tags restore polynomial prices, they must assign conflicting answers on exponentially many distinct supports. The explicit growing-alphabet version already forces $N^{\\Omega(\\sqrt N)}$.",
+  "prior": "Extends sn-change-language beyond a fixed producer. Uses cr-common-wire, neg-chain-proof and neg-band-formula on proof cuts. Compare Jukna v3 Lemma 1, Frankl and Wilson Theorem 1, Keevash and Long v1 Theorem 9 and Lindsey on inner product. The new cut uses rejected proofs and forces overlap. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-overlap/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-overlap/fixed.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-overlap/source.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-overlap/cut.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-overlap/distance.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-overlap/overlap.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-overlap/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-overlap/Splice.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-overlap/Distance.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-overlap/Charge.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-overlap/producer.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-overlap/distance.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-overlap/fixed.py"
+  ],
+  "published": "2026-12-27T00:21:57Z",
+  "obligation": "reuse",
+  "premises": "An exact increasing bit on $N$ raw inputs, one paid NOT, a positive producer for $B=H(x,1)$, and a support-only rule with $A\\lor J_K=f$ using at most one rectangle per node. Allow full redesign of the positive producer of $B$, arbitrary fan-out, repeated reads and arbitrary rectangle sides. Require identical answers on identical supports and $J_L=f$ everywhere.",
+  "gap": "The forced matrix uses exact production on pure inputs, including rejection of unselected codewords. Requiring agreement only where the guard vanishes allows a cheap realization here. The result leaves unrestricted one-NOT decision removal open. The strongest family is nonuniform and the proof awaits independent review."
+}
