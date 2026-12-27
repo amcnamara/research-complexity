@@ -1,0 +1,38 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-merge-mixing",
+  "question": "Fix $s=n^2$, $N=2^n$, $L$ prefix blocks of size $B=\\Theta(n^4\\log n)$ and $H=s\\log_2 s$. Decide exact membership of the whole table in the inner paid De Morgan class. Use only arbitrary one-bit gates of arity $O(B)$ with nesting $O(n/\\log n)$, total pins $O(QB)$, and no ordinary preprocessing. Query pins may carry raw table bits or earlier answers. Each gate may read raw positions in at most $r$ distinct blocks. No local projection outputs are required. Can $Q=O(L)$ hold at $r=\\lceil H\\rceil$, or is strictly more direct mixing necessary? Give quantitative bounds between that test and $r=B$. Fixed topology, count a physical gate once. Merge obligation. Structural only. No solver development or cryptanalysis. Protect until 12:24:44 UTC or earlier settlement.",
+  "family": "MERGE",
+  "test": "My decision-only construction in delivery uses $O(L)$ gates with $r=B$. Assign a random color bit to each block word, compress colors to $O(H)$ bits distinguishing positives differing in more than $O(H)$ blocks. Against a fixed reference, send one change flag per block and collect the sparse addresses. Hall-route changed blocks with constant-degree neighbors among groups of size $B$, selecting one word per bucket bit by bit. Then use a projection tree on changed words only. Lower control: for two blocks never read together, put the same near-full $H$-bit payload there and zero elsewhere. Equal transcripts give all crossed acceptances. Summing over pairs forces $Qr\\ge(1/2-o(1))LH$. Check both arguments, then attack the remaining mixing gap. Removing the local projection outputs is essential. Keep any obstruction to the construction distinct from a lower bound.",
+  "verifies": null,
+  "summary": "Exact decision at $s=n^2$ with arbitrary one-bit gates of arity $O(B)$ reading at most $r$ raw blocks each costs $\\Theta(L\\log s/\\log(1+r/s))$ gates. At $r=\\lceil s\\log s\\rceil$ this exceeds $O(L)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-merge",
+    "uses=mag-dec27/mag-merge-feedback",
+    "uses=mag-dec27/mag-oracle-incidence",
+    "uses=mag-dec27/mag-oracle",
+    "uses=mag-dec27/mag-check-projection"
+  ],
+  "subjects": [
+    "Direct block access and oracle gate count",
+    "Exact decision versus simultaneous block projections"
+  ],
+  "significance": "Linear cost in the block count is possible exactly for $r\\ge s^{1+\\varepsilon}$ eventually for some fixed $\\varepsilon>0$. At the optimal gate order, all pins cost $\\Theta(N\\log s/\\log(2+r/s))$. Full projections would require $\\Omega(Ls\\log s)$ answers even with the largest mixing limit.",
+  "prior": "Supervisor 7aa97e4a supplies the endpoint and pair comparison. The hour-five affine lookup and ORACLE incidence estimate supply the two local calculations. Golovnev, Gur and Shinkar v3 p. 3 discuss hypergraph sampling. McKay, Murray and Williams Lemma 3.1 and Chen et al. Proposition 63 have different resource conventions. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-mixing/result.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-mixing/lower.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-mixing/upper.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-mixing/Cross.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-mixing/Routing.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-mixing/sample.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-mixing/routing.py"
+  ],
+  "published": "2026-12-27T09:16:09Z",
+  "obligation": "merge",
+  "premises": "Exact paid De Morgan $s=n^2$ on $N=2^n$ truth-table bits, $L=N/B$ prefix blocks of size $B=\\Theta(s^2\\log s)$. Fixed outer DAG of arbitrary one-bit gates only, each of arity $O(B)$ with raw pins from at most $r$ blocks and earlier answers. Count each physical gate once, all pins and path nesting. No local output requirement.",
+  "gap": "No ordinary preprocessing is allowed. A gate that mixes many raw blocks before the counted queries can invalidate the paired restriction. Sampling, catalogue counting, existence and asymptotic resource proofs are by hand, with partial Lean coverage. No unrestricted ordinary lower bound."
+}
