@@ -1,0 +1,47 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-square",
+  "question": "For $x\\ge0$ write $h(x)=\\lceil\\log_2(x+2)\\rceil$. Fix any positive integer $c$ and finite nondeterministic multitape machine $M$ with initially blank one-sided tapes, one head per tape starting at cell zero. A joint read, write and unit move or stay costs one transition. Respect the left boundaries and legal halting states. Count time $t\\ge0$ exactly if some run accepts at $t$ and visits at most $c h(t)^2$ distinct cells on each tape, including origins and terminal moves. Is it true that one can effectively construct from $(M,c)$ a single deterministic finite automaton $A$ on binary words with two one-way heads and a strictly increasing function $G$ on nonnegative integers polynomially bounded and polynomial-time computable in unary per fixed description, with all the following properties? Both heads start on the left marker, read simultaneously, stay or advance one step without passing the right marker, with no position test, coincidence test or other store. All runs halt. On every length-$m$ word, including every rejection, the maximum distance over all configurations including endmarkers and halts is at most $h(m)^2$. The set of raw accepted lengths is exactly $\\{G(t):t\\text{ counts}\\}$, with no external test. Thus an exact query at $G(n)$ and an inclusive query through $G(n)$ give the respective answers at $n$ for every unary $n\\ge0$. The claim concerns only this forward construction. Structural only, no cryptanalysis or solver development. Protect through 12:00 UTC unless resolved or decisively blocked.",
+  "family": "CHECK",
+  "test": "Record prior exposure and a self-chosen adverse test before receiving any sources.",
+  "verifies": "logic-clock-square",
+  "summary": "A fixed two-head verifier with all-word distance at most $h(m)^2$ preserves exact and inclusive times for runs visiting at most $c h(t)^2$ cells per tape, where $h(x)=\\lceil\\log_2(x+2)\\rceil$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "squared logarithmic head distance"
+  ],
+  "significance": "The final source time fixes the space for the whole run. A longer timer cannot make an over-budget early stop count, and a valid late stop may use its allowance early.",
+  "prior": "Holzer, Kutrib and Malcher (2009), Example 9, give the adjacent single-tape configuration check. Earlier exposure to the path, square-root history, logarithmic gap and power clock checks was frozen. Priority unassessed.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-square/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-square/Visits.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-square/controls.py"
+  ],
+  "published": "2026-12-27T08:21:23Z",
+  "obligation": "clock",
+  "premises": "Fix a positive integer $c$ and a finite nondeterministic machine $M$ on blank one-sided tapes. Count a legal time $t\\ge0$ using the final per-tape budget, including origins and terminal moves. One binary word encodes the timers, common joint history and count $t+1$. The same deterministic two-head automaton halts on all words and respects the cap through markers, halts and rejections. The strictly increasing unary map $G$ has polynomial cost for each fixed $(M,c)$ and its image on qualifying times is the entire accepted length set.",
+  "gap": "Confirmed the forward construction only. The common instruction, tape contents, finite-control implementation and connection to the formal movement and digit hypotheses are hand proofs. Lean covers the schedule, arithmetic and conditional equivalence of local marks and the final visit bound. No verdict on reverse transfers or priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T08:03:13Z",
+      "test": "Try a run visiting the full final space allowance very early and then idling until it is legal. Rejecting such a run by a prefix space test, or permitting an extra cell on the terminal transition, would break the spectrum. Check zero and both sides of the jumps in the rounded logarithm, distinct cells versus maximum index, and the same time with different tape use. Attack a guessed final size by truncating or corrupting its padding just before any expansion and by skipping copies, duplicating a cycle or faking the time boundary. Independently account for how a finite control on one immutable word verifies the exact length and clock, pays the unit constant even for partial reads, and halts everywhere with a polynomial unary map.",
+      "exposure": "Earlier in this session I checked the path and checked square-root history constructions, the all-word unit-logarithm gap and the CLOCK forward power padding result. I know the SYNTAX row interface, prefix payment, repeated copies, marker tracks and interval counting. I saw the square ticket name in receipts and summaries of neighboring questions. I do not recall reading a proof of the present exact log-squared space and distance assertion."
+    },
+    "pin": {
+      "at": "2026-12-27T08:04:13Z",
+      "revision": "3352be8b3eb7c38c18ca76192e0b9983cd5e2000",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-square/Schedule.lean": "26bc438b53c7a491b5390aceb64a1274eef9231fd6ac5961d585fc8e7f546d95",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-square/square.md": "8b32e701bb16467544c21867f03e33bc8c9792326190249b1b8ebc7edc4799b5",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-square/square.py": "25b9c984ae74b2e871efb2c3085227fa18cd92799becae43290e5dfd55d23515",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-square/square_tests.py": "2bc12b82f26cca272b28158bba3ec6253bcfd33e34e0da5a28a2584db29276dc",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-square/sweeps.py": "e19c15e9c9c35e5855a10c76547607c94595ce3b5919993ebcbe447ac063fee9",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-square/transfer.md": "5df54a18da9509704350bbc0ec73a4a425587c7d12ff433a40bddcc89eddb309",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-clock-square.json": "ef6bbdb438e867b6fabc6ba2c03a54b0e8b9da62fc67d7174cebcb90d7c8035f"
+      }
+    }
+  }
+}
