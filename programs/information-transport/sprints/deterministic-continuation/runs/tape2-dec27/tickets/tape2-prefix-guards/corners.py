@@ -79,6 +79,32 @@ def defect_loss(word, core, union):
     return C + len(X) + len(D)
 
 
+def decode(suffix, u, a, beta):
+    """On a structurally verified prefix of exact core cost.
+
+    Two-bit payload, then 256 values of X, eight repetitions of p per X.
+    A malformed column requests fallback. This is a functional test only.
+    """
+    payload = suffix & 3
+    stream = suffix >> 2
+    live = 0xffff if beta else 0x5555
+    first = None
+    for x in range(256):
+        block = (stream >> (16 * x)) & 0xffff
+        if first is None and block & 1:
+            first = x
+            if (first ^ (first >> 1)) & 0x55:
+                return None
+        expected = live if first is not None and x & first == first else 0
+        diff = expected ^ block
+        if diff and (x != 255 or diff != 0x8000):
+            return None
+    if first is None or stream >> 4096:
+        return None
+    selected = sum(3 << (2 * i) for i in range(4) if a >> i & 1)
+    return payload == u and first & selected == first and not diff
+
+
 def audit():
     counts = Counter()
     for beta in range(2):
@@ -99,6 +125,9 @@ def audit():
                 word = prefix | (suffix << START)
                 assert (word & LAST != 0) == bool(beta)
                 assert word >> START == suffix
+                assert decode(suffix, u, a, beta) == (u == v and t & a == t)
+                assert decode(suffix ^ (LAST >> START), u, a, beta) is False
+                assert decode(suffix ^ 4, u, a, beta) is None
                 if v != u:
                     assert defect_loss(word, core, a | t) > BUDGET
                     assert defect_loss(word ^ LAST, core, a | t) > BUDGET
@@ -108,6 +137,8 @@ def audit():
                 lower = guard_loss(word, core, a | t)
                 if t & ~a:
                     assert lower > BUDGET
+                    assert defect_loss(word ^ LAST, core, a | t) > BUDGET
+                    counts["flipped forbidden"] += 1
                     if (t & ~a).bit_count() == 1:
                         assert lower == BUDGET + 1
                         counts["one forbidden"] += 1
@@ -128,7 +159,7 @@ def audit():
         assert (len(rows), len(columns)) == (16, 64)
     assert counts == {"matching": 128, "flipped": 128, "full set": 32,
                       "wrong payload": 1536, "both changes": 1536,
-                      "forbidden": 384, "one forbidden": 256}
+                      "forbidden": 384, "one forbidden": 256, "flipped forbidden": 384}
     return counts
 
 
