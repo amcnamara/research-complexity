@@ -1,0 +1,40 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-two-labels",
+  "question": "In the full single-output one-miss class of the sprint let $B$ be the joint binary gate count, $w$ the consistent prime width, and $K(p,q)$ membership of a left and a right proof in the one missed prime at a column AND. Suppose every accepted pair satisfies $|\\mathrm{supp}(q)\\setminus\\mathrm{supp}(p)|\\le 2$ in distinct raw labels. Does the total increasing bit admit positive size bounded by one polynomial in $B+w+1$, allowing complete redesign, arbitrary depth, fan-out and sharing? No assumption on other pairs, input occurrences or outside contexts.",
+  "family": "REDESIGN",
+  "test": "Reuse. Seek a direct positive decision after sn-lift-price at bd274a3ab4be442df243c25e45dbdfcafd7b0113. Supervisor test for the one-label case: for each left prime take all right supports whose slice contains that entire prime. On inputs activating the prime, each such support misses at most one label. Count the missing supports by incidence multiplicity and test by a positive weighted threshold. For two labels, can one recognize completion of any member of a fixed family when every member misses at most two, at polynomial positive cost? Test the effect of arbitrary family size versus realizable slices. A failed local decoder alone does not refute deletion. Compare the different gap on selected columns in sn-pairs. Bounded structural probe to decisive handback or cutoff. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "If every accepted pair at the sole missed prime adds at most two right labels, one total increasing output has positive size $O((B+w+1)^4)$.",
+  "outcome": "candidate",
+  "links": [
+    "uses=rep-dec25/cr-common-wire",
+    "uses=sn-dec26/sn-exterior",
+    "uses=sn-dec26/sn-pairs",
+    "uses=sn-dec26/sn-lift-price"
+  ],
+  "subjects": [
+    "Boolean circuit complexity",
+    "monotone circuits",
+    "representative sets"
+  ],
+  "significance": "Every active left prime imposes a simultaneous two-label promise on its whole right family. A positive disjunction of at most $1+n+\\binom{n}{2}$ actual supports per prime suffices even for exponentially many supports. The resulting answer is shared at every occurrence.",
+  "prior": "Wahlström, arXiv 2306.03605v2, Section 3 Lemma 3 gives the evaluation basis. The mixed tables of cr-common-wire and sn-exterior supply the shared circuit. The sn-pairs condition bounds a different gap on rejecting unions. Priority of the activation argument is open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-labels/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-labels/proof.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-labels/examples.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-labels/projection.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-labels/Basis.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-labels/basis.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-labels/circuits.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-labels/slices.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-two-labels/blocks.py"
+  ],
+  "published": "2026-12-27T01:29:20Z",
+  "obligation": "reuse",
+  "premises": "One exact total increasing bit, all binary gates including the guard counted in $B$, at most one NOT and one missed prime under consistent choices of width $w$. Every accepted pair at that query has $|s(q)\\setminus s(p)|\\le 2$. Nonuniform positive redesign, free fan-out and no restriction on exterior occurrences or rejected pairs.",
+  "gap": "Independent review is pending. Without this bound, even a linear source can force exponentially many full terms yet have a linear projected answer. The argument supplies no universal bound on projected deficits and leaves general one-miss and last-NOT deletion open."
+}
