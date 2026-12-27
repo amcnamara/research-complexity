@@ -1,0 +1,50 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-total-code",
+  "question": "For every increasing bit $f$ computed exactly by a nonuniform binary AND/OR DAG with at most one unary NOT of total size $s$, charge all gates once with sharing and free inputs, constants, wires and depth. Discard unused raw inputs. May one choose a positive encoding $E(x)=(x,P(x))$ and positive branches $A\\le B$ on the entire independent port cube such that, with $r$ ports, $F(u)=A(u)\\lor(B(u)\\land\\neg[2|u|\\ge r])$ is increasing everywhere and $F(E(x))=f(x)$? Require a fixed polynomial in $s+1$ bounding the number of ports and total gates including the joint encoder, branches and ordinary threshold. All internal signals, repetitions and new auxiliary functions may be chosen after reading the entire source. Require no agreement of either cofactor with the original on the code.",
+  "family": "COMPOSITION",
+  "test": "Saving. Use sn-cells at ab90b056fcf6bedc13bbb690bac801c51a3add12 and sn-majority (11)-(12) as controls. Test many unrestricted ports with large certificates and a genuine total extension away from the image. Granting existence would bound $W$ by a polynomial plus one majority price. An argument using only a fixed repeated guard or a promised cube cannot establish the implication. If unresolved, identify a precise new extension criterion or obstruction surviving changes of code. Bounded probe until handback or cutoff. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Total majority codes and two positive proof circuits with dual feature tests have polynomially equivalent costs when every pair of opposite short supports intersects and the budgets sum to $m-1$ on $m$ labels.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sn-dec26/sn-cells",
+    "extends=sn-dec26/sn-majority",
+    "uses=neg-dec25/neg-share-eliminate",
+    "uses=neg-dec25/neg-sign-tribes",
+    "uses=neg-dec25/neg-sign-unfold",
+    "uses=neg-dec25/neg-check-hall",
+    "uses=neg-dec25/neg-check-price",
+    "uses=neg-dec25/neg-host"
+  ],
+  "subjects": [
+    "total majority",
+    "proof supports",
+    "positive encodings"
+  ],
+  "significance": "The criterion allows complete redesign. Under the earlier price premise a linear source has a nearly linear total code, yet every code of price $s^{\\alpha+o(1)}$ for fixed $1\\le\\alpha\\lt2$ needs at least $(2-\\alpha-o(1))\\log_2 s$ distinct functions with large certificates. Common test sets constrain the supports of every short proof.",
+  "prior": "Uses the projection decoder, the supervisor deletion and covering argument and sn-cells (21)–(22), (26). Compare Jukna and Lingas on negation width and Cruz on disjoint OR. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/statement.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/criterion.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/patterns.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/supports.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/gap.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/closure.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/Cross.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/Patterns.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/Repair.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/checks.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/patterns.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/supports.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/gap.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-total-code/closure.py"
+  ],
+  "published": "2026-12-27T00:20:58Z",
+  "obligation": "saving",
+  "premises": "Exact nonuniform computation of one increasing bit on the full cube with at most one NOT. Count all binary AND, OR and unary NOT gates once, all ports and the ordinary majority. The positive encoder keeps every used input. Both positive proof circuits and all feature tests may change. Require intersection for all short accepting sets even off the image. Any fixed deficit $d=m-1-a-b\\ge 0$ gives the same polynomial criterion. The near-square examples use the earlier sparse matching price.",
+  "gap": "It remains open whether one fixed polynomial in $s+1$ bounds such systems for all eligible sources. A linear deficit works even for ordinary circuits. A costly completion on a fixed code leaves arbitrary redesign open."
+}
