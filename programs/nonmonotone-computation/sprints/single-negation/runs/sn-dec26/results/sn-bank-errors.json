@@ -1,0 +1,40 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-bank-errors",
+  "question": "Use the bank with edge reports in sn-read-once, reports.md at 2cd15270232809382058eff4122183ca420b9e77. Fix a bounded-degree graph $L$ on $m$ vertices, one port per incident edge word, occupancy $P$, inconsistency $Q$ including within vertices, bank $a$ of $n$ bits with conjunction $M$, and an increasing one-NOT seed $h$ as in (11). For $F=t(PM\\lor Q)h(X\\lor Qa)$ allow any exact one-NOT redesign with $B_*$ binary gates and at most $w_*$ rectangles per new default matrix. On a fraction $\\alpha>0$ of uniform consistent orientations the low cofactor fails somewhere at $t=M=1$. For each edge of a subgraph $C$ specify just one inconsistent pair across its endpoints. Suppose the high cofactor falsely accepts on that pair alone with $t=1,X=0$ and some bank subset of a common set $T$. Must $\\mathrm{cw}(C)=O_\\Delta(1+|T|+\\log_2((1+B_*w_*)/\\alpha))$ hold? No occupancy assumption on splices.",
+  "family": "REDESIGN",
+  "test": "Reuse. Test actual bank redesigns and the adverse controls at the end of reports.md. A positive answer extends the sparse cut test to a setting where splices can lose vertices. For failure give a genuine family retaining the stated errors and price its shared gates. Do not rely on a local partition alone. Keep this bounded probe until decisive return or cutoff. Structural only. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "One high error per edge permits linear carving width with linear size and one rectangle per matrix, even with a common singleton marker and low errors on every orientation.",
+  "outcome": "refuted",
+  "links": [
+    "extends=sn-dec26/sn-read-once",
+    "uses=rep-dec25/cr-one-product",
+    "uses=sn-dec26/sn-check-one-pair",
+    "uses=sn-dec26/sn-check-pairs"
+  ],
+  "subjects": [
+    "Boolean circuit complexity",
+    "carving width"
+  ],
+  "significance": "Carving width on the individual port names characterizes affordable errors for this seed. For every seed, retaining at least $2/3$ of the opposite-endpoint disagreements per edge recovers the vertex bound. Every smaller fixed fraction fails for some fixed degree cap.",
+  "prior": "The edge-report comparison in sn-read-once (20)–(25) uses occupancy on switch splices or more conflict tests for the bank. Bova et al., IJCAI 2016, Theorem 6 covers assignments of decomposable circuits. Nagy's tree transversal threshold uses all cross pairs. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bank-errors/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bank-errors/counterexample.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bank-errors/names.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bank-errors/density.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bank-errors/check.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bank-errors/counts.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bank-errors/density.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bank-errors/Route.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bank-errors/Names.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-bank-errors/Density.lean"
+  ],
+  "published": "2026-12-27T00:11:45Z",
+  "obligation": "reuse",
+  "premises": "Exact increasing bank on the full cube, arbitrary shared one-NOT redesign, degree three, $C=L$, fixed seed $h=x_0\\lor yx_1$, $\\alpha=w_*=|T|=1$, $B_*\\le216m+40$ and $\\mathrm{cw}(C)\\ge m/80$. All costs include the guard.",
+  "gap": "A passing splice can omit half the vertices. Necessity on the graph of raw port pairs holds for any seed. Sufficiency uses the chosen seed. Correct restrictions on different marker sets need not give a single positive circuit for the full seed. Universal removal and stability remain open."
+}
