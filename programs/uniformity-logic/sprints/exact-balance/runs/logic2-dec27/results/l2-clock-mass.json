@@ -1,0 +1,36 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-clock-mass",
+  "question": "For the existing one-isolate square compiler, determine the labelled middle coefficient at $n=2c(t+1)^2$ as a function of legal indexed histories at $t$. Decide whether the auxiliary decorations and labellings give a positive history-independent factor, and bound the additive precision sufficient to recover existence without first evaluating that factor. Compare to the total number of labelled simple subcubic graphs, and give a matching obstruction to coarser recovery from one estimate if possible. Keep one fixed sentence, the original square compiler and a one-history easy control. This is a structural question about the cost of the approximation in COUNT, separate from the prefix census of accepted sizes. Report under realization. No cryptanalysis or solver development. Preserve prior comparisons, math conventions and a falsifiable prediction. End at 21:56:07 UTC or earlier on proof or decisive failure. Use only the scoped workflow and handoffs to this supervisor via Codex queue if thread messaging is absent.",
+  "family": "CLOCK",
+  "test": "Check duplicate-effect tags, terminal and cut digits, automorphisms, small sides, malformed graphs and the cost of reading estimates. Compare logic-dec27/logic-check-count, l2-count and Kuželka Theorem 4. A support identity without a precision bound does not suffice. Stop if the estimate already costs the entire decision step.",
+  "verifies": null,
+  "summary": "Each indexed history gives $n!A_w$ labelled graphs. One additive estimate of the balanced fraction separates zero at $\\tfrac12 n\\log_2 n+O(n)$ bits.",
+  "outcome": "candidate",
+  "links": [
+    "uses=logic-dec27/logic-clock-squares",
+    "uses=logic-dec27/logic-check-squares",
+    "uses=logic-dec27/logic-check-count",
+    "extends=logic2-dec27/l2-count",
+    "uses=logic2-dec27/l2-clock"
+  ],
+  "subjects": [
+    "finite spectra",
+    "enumerative combinatorics"
+  ],
+  "significance": "At coarser leading precision zero is eventually a valid answer even on every yes size. Any robust polynomial unary use of such estimates already yields an unaided decision procedure. This also holds for the easy parity control.",
+  "prior": "The earlier indexed-history review excluded graph labellings. Kuželka v3 Theorem 4 covers fixed counting formulas and fixed numbers of roots. Durand, Gamard and Grandjean v2 Theorem 5 treats a different tiling problem. Graph bounds use standard pairings. Priority for the compiler count and precision statements is open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-mass/precision.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-mass/mass.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-mass/count.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-mass/precision.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-mass/Mass.lean"
+  ],
+  "published": "2026-12-27T18:49:14Z",
+  "obligation": "realization",
+  "premises": "Fix the one-isolate square compiler with its product alphabet and indexed instructions. Count one simple labelled subcubic graph per witness at positive unary size $n=2cw^2$. A report $a/2^b$ of the fraction among all such graphs has absolute error at most $2^{-b}$. Computing the budget and reading the entire report take polynomial unary time.",
+  "gap": "Producing an informative estimate in polynomial unary time remains open. The obstruction concerns correctness for every allowed single report and gives no time lower bound for a decider using the size. Lean checks local changes and scalar tests. Graph reconstruction, rates and costs have hand proofs pending independent review."
+}
