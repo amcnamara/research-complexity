@@ -1,0 +1,33 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-partitions",
+  "question": "Use --obligation reuse. In the exact deterministic graph problem from sb-separators at fc85fc04dd5717f04f7c34986c4560a976406f1c, $h$ private supplier bits encode an arbitrary word in $[h]^h$. One common binary table, ordered equal or adjacent rows, late reader choice. For arbitrary graph sequences does $Q=h/2+o(h)$ imply that after deleting a fixed $o(h)$ rows one can randomly partition the remaining rows into blocks of maximum size $o(h)$ on every draw with the maximum separation probability over remaining edges $o(1)$? This would replace the failed treewidth necessity by an exact structural criterion. Preserve one decoder at the charged cost. Protect to 16:45 UTC or resolution. Structural research only. No cryptanalysis or solver development. Use project math conventions.",
+  "family": "REUSE",
+  "test": "Test whether a near-maximal first-message cell and its row sets can yield the partition, or whether one needs a distribution on cells satisfying a cardinality or entropy constraint. Distinguish uniform per-edge control from an average fraction. Stop at equivalence, a counterexample, prior resolution or an explicit gap.",
+  "verifies": null,
+  "summary": "Exact $Q=h/2+o(h)$ holds iff, after removing one fixed set of $o(h)$ rows, a random partition always has blocks of size $o(h)$ and splits each edge with probability $o(1)$ uniformly.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-separators",
+    "uses=sb-dec27/sb-neighbors"
+  ],
+  "subjects": [
+    "communication complexity",
+    "graph partitions",
+    "fractional fragility"
+  ],
+  "significance": "Expected row deficits give one exception set and simultaneous control of all edge probabilities without a degree restriction. An arbitrarily small fraction of cut edges can coexist with linear extra report cost.",
+  "prior": "Romero, Wrochna and Živný v4, Definitions 4.1 and 4.2 and Lemmas 4.3 and 4.4 give thin distributions and weight duality with a uniform cap in the class property. Here a sublinear cap can grow with $h$. Radhakrishnan 1997 supplies the permanent bound. Harangi et al. v3 Theorems 2.10 and 2.15 allow positive exceptional probability. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-partitions/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-partitions/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-partitions/Charges.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-partitions/check.py"
+  ],
+  "published": "2026-12-27T12:58:17Z",
+  "obligation": "reuse",
+  "premises": "Public simple graphs on $h$ rows, arbitrary $x\\in[h]^h$, private $h$ supplier bits before the equal or ordered adjacent rows, one arbitrary binary table. The reader knows both addresses and entries and selects either bit after a fixed report, with one decoder and no cell identifier. All legal requests are exact with free local work. The distribution has an every-draw block cap and one fixed exceptional set. Edges touching that set remain legal.",
+  "gap": "The criterion decides vanishing excess in the deterministic model. Matching quantitative rates and efficient implementation remain open. Lean covers finite endpoint accounting given the split hypotheses. The injection bound, sampling law and common decoder still require independent review."
+}
