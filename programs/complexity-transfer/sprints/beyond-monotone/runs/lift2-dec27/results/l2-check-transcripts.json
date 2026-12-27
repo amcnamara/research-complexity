@@ -1,0 +1,62 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-check-transcripts",
+  "question": "Fix integer $\\Delta=2^{40}$, $q=2^{32784}$, $L=\\Delta+1$, $A=(4L+2)q^3$, $J=1000\\Delta$. For each sufficiently large $v$, take a simple skeleton on $N=\\lfloor v/(10A)\\rfloor$ vertices of degree at most $\\Delta$, with at least $2^{-1024}|S|$ edges leaving every vertex set $|S|\\le N/2$. Replace vertices by cycles of $L$ sockets, one reserved per cycle. Assign incident edges to distinct other sockets as links. Make one vertex per tuple of $[q]$ entries on incident edges at each socket. For each cycle edge or link and each value join precisely the tuples at either endpoint with that value by a tree with these leaves and fresh trivalent interiors. At each reserved socket similarly join its tuples and one new anchor. Add at most four disjoint filler edges and isolates to this graph so its order plus its total degree deficit from four equals $v$. For deficit $r$ form a disjoint cubic core from a simple skeleton of degree at most $\\Delta$ on $\\lfloor r/(J+1)\\rfloor$ vertices replaced by cycles of lengths between $J$ and $J+3$ totalling $r$, linking skeleton edges at distinct cycle positions and pairing remaining positions by chords within cycles. Match each deficit unit to a distinct core vertex by an edge. Require the completed graph to be connected, simple and four-regular with at least $\\beta |S|$ edges leaving any set $|S|\\le v/2$, for a fixed $\\beta\\gt0$. Fix all choices before budgets and charge only the first core vertex one. At $P=16v$, accept every superset of tuple indicators of any global binary edge assignment. Reject every subset of the word marking all tuples where incident two-entry bit tables common per edge sum at the selected addresses modulo two to the local charge. Other answers free. Require exact deterministic circuits counting binary AND and OR and unary NOT including input complements and shared producers once each, with free constants, inputs, wires, depth and fan-out. Fix $0\\lt\\gamma\\le1$ and positive integers $J',C,b$. Hide any $r\\ge\\gamma P$ ports. Observe all other labelled bits, total weight, $J'$ counts of arbitrary Boolean tests of at most $b$ ports each, with at most $Cr$ occurrences of hidden ports across the lists, and for each partition of the physical vertices into groups of size at most $N/2$, the sum of the affine dimensions over the binary field of the feasible boundary lists. A list contains precisely boundary assignments extendible to internal edge assignments using enabled tuples throughout that group. Score empty lists zero. Allow disconnected groups and overlapping tests. All observations are invariance conditions, with no gates supplied. Write $H(n,d)$ for the worst minimum monotone binary size for deciding whether a fixed binary target lies in the span of enabled binary columns, one input per column, on any prescribed interval of at most $d$ consecutive weights, worst over all matrices on $n$ columns, targets and intervals. Among promised words with any fixed observation let the vector of actual inputs of all $k$ NOT gates in topological order have at most $m$ possible values, $1\\le m\\le 2^k$. Does a constant $c\\gt0$ depending only on the fixed parameters exist such that for every such separator of size $s$, all sufficiently large $v$, $n\\ge2$, $1\\le d\\le n+1$, the inequalities $m n^2/\\log_2(2n)\\le cv/\\log_2^2 v$ and $2^k d\\le cv$ imply $H(n,d)\\le Ts+T(T+1)$ for $T=2n(16m^2-2)$? All logarithms are binary. Identify any needed external premises.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and your own first falsification test for the stated claim before reading any sources.",
+  "verifies": "l2-final-gate",
+  "summary": "Under the two size conditions, at most $m$ actual NOT-input words per joint observation imply $H(n,d)\\le Ts+T(T+1)$ for $T=2n(16m^2-2)$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift2-dec27/l2-direct",
+    "uses=lift2-dec27/l2-check-observations",
+    "uses=lift2-dec27/l2-joint-cost"
+  ],
+  "subjects": [
+    "binary span windows",
+    "negation budgets"
+  ],
+  "significance": "A bound on the number of transcript values at each observation supplies a monotone test with a positive gap against every pair of laws. Counting votes recovers the exact decision throughout the requested band.",
+  "prior": "Cruz TR26-361 Theorem 2 and Xie Section 9 use OR over at least $2^k$ copies. The earlier prefix transfer counts all exceptional prefixes. Here the bound is per observation and the possible transcripts may move at every score. The deterministic vote uses integer updates on the two classes separately. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-transcripts/review.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-transcripts/locations.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-transcripts/grid.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-transcripts/Grid.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-transcripts/Vote.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-transcripts/check.py"
+  ],
+  "published": "2026-12-27T19:30:15Z",
+  "obligation": "circuit",
+  "premises": "On the assigned socket construction use first-skeleton expansion $2^{-1024}$, whole-host expansion $\\beta>0$, a fixed connected simple four-regular completion with $P=16v$ and singleton charge before budgets. Exact upward Alice and downward common-Bob closures. Physical binary AND and OR, unary NOT including input complements and shared producers counted once, free constants, inputs, wires, depth and fan-out. Hide arbitrary $r\\ge\\gamma P$ ports and use the fixed visible bits, weight, $J^{\\prime}$ count lists with bounded test arity and $Cr$ hidden occurrences, and all sums of binary affine boundary dimensions for partitions into groups of size at most $N/2$. No free observations. At most $1\\le m\\le 2^k$ distinct actual NOT-input words per observation on the promise. For $n\\ge2$, $1\\le d\\le n+1$, $mn^2/\\log_2(2n)\\le cv/\\log_2^2 v$ and $2^k d\\le cv$ at sufficiently small fixed $c>0$. Use $2m$ bypassed blocks with the last mandatory and a common score. No additional external premise.",
+  "gap": "The first unsupported extension is a useful bound on transcript diversity for arbitrary separators. At full diversity the placement inequality can fail for growing input order. This review covers the finite fibers implication only. The graph, promise, sampling and gate implementation are hand checks. Lean verifies the count, quantile gap and final vote under the explicit hypotheses. Prior projection exposure disclosed. No verdict on list prediction, other exponent comparisons or priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T19:11:08Z",
+      "test": "Attack the passage from at most m actual transcripts in each observation fiber to a common comparison across a band. Try m=2 with both attainable integers moving at every successive weight, reused or skipped integer thresholds, and incomparable yes and no words in one slice. Check whether adaptively fixing no copies can destroy the bound when the observed value changes. Test the extreme d=1 and m=1 cases and account for every cut and Boolean recombination on the shared DAG in T. Independently test concentrated hidden positions in core or tree interiors, paths crossing a group repeatedly, and marked high-occurrence contexts. Check resources and both closures separately.",
+      "exposure": "Repeated CHECK session. I reviewed the preceding exception-prefix claim, including the assigned tuple-port projection, joint counts, rank identities, routing and prefix supplement, and read the broader anywhere.md proof then, including arbitrary port locations. I know the earlier paired networks, multi-copy span construction, saved negatives and comparison guards, and my window maximization test. I saw a later report title mentioning successive thresholds, copies and unrestricted NOTs. Earlier tickets include the historical game, global projection, row and total edits, uniform host, weighted tests, one-NOT products, bases, fixed caps and split trees. I have read related Cruz and Xie results. This is substantial exposure on the projection side. I have opened no new proof for the present statement before freezing this test."
+    },
+    "pin": {
+      "at": "2026-12-27T19:12:18Z",
+      "revision": "2c6c2a3a5d1e4a0fd2fc41c96d6ed52a202e1893",
+      "files": {
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-final-gate/Controls.lean": "0512638e0855d87e51f7d063cd01ec6f4d67f85ed7ab10897079c29912165e5e",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-final-gate/Fibers.lean": "cc486e4519f0f5f682e91baca65c817f55eb7dfcd6d836c7fa8a09ac67ff9462",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-final-gate/Pair.lean": "a0a36b8dde97bedd39770878581fc09c82b7ca1a9ff39226d187403768f2189b",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-final-gate/checks.md": "3c13722df628b3283394eeb252b0933ca99da3960d6d072868964397ab93b871",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-final-gate/fibers.md": "7d8cb4949a3f5693155f856beb9c2f01ee7efbfdb429f812e2fd983ebe97c9e6",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-final-gate/fibers.py": "8a7120af1e30a680175becee55d84b33a6d1d51583db2ba134ca3de42e40abb1",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-final-gate/host.md": "c3400eb9732b7c7e5b7280ccb40007f8b6a6f24959897a0bd6b6b093850107aa",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-final-gate/lists.md": "d06fdef5f6d34970fbbf05e9e7971470835a4b9cc4337cfed3fdafce50aa4aa1",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-final-gate/lists.py": "b3d3d4221cf3ba86c8e1e12c1e53020ecf45a92a6fc9bdd424c4e6e88fb32a79",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-final-gate/pair.md": "b3ebe8c171d92b82fc2657cc4ce901857e4bf9ab68271a410ec46ef550f3391e",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-final-gate/pair.py": "2d8e8ad9abb8d48e7735ac00b3609a0511fe75bfa80cbda9271328e6dfc3d35d",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-final-gate/queries.md": "266108e359f1ca9df6996e0aa650e77e89c17f867353bf37a0a6d601456aacb0",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-final-gate/queries.py": "fdff544a74f9944ab97951c62d9025388c5547559b64a00d696c614cb914430a",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/results/l2-final-gate.json": "7d2df21a8a96260bbcb49f6981758e555be28c20a2a50ef6054418f78250606d"
+      }
+    }
+  }
+}
