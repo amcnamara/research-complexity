@@ -1,0 +1,36 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-critical-profile",
+  "question": "Use --obligation barrier. In the exact signed model at sb-layout-count e3d79c2e9a8a14403bd77d9e9376c38f98975aac put $m=2^a$, $w=a^2$, $k=\\lfloor a/2-\\sqrt{a\\log_2 a}\\rfloor$ for sufficiently large $a$. Given equal full profiles, linear paid gates for both and an exact fixed reader with $O(m)$ worst work moves through halt for one, must the other admit $o(ma)$? Allow arbitrary permutations on both sides, any number of changed columns, common preparation and exact decisions on all finite inputs. Protect to 21:34 UTC or resolution as a bounded probe. Structural only. No cryptanalysis or solver development.",
+  "family": "BARRIERS",
+  "test": "Compare both the fixed fraction counting result and the transfer at 0b529cd51652c473ec1f9ab40eecd84b99dda749. Track losses at this deviation and, if needed, vary its constant to bracket the transition. Distinguish whole-word storage from movement through halt. Preserve primary comparisons and project math conventions.",
+  "verifies": null,
+  "summary": "At $w=a^2$ and $k=\\lfloor a/2-\\sqrt{a\\log_2 a}\\rfloor$, equal full profiles transfer any linear reader to $o(ma)$ moves, yet a logarithmic ratio is possible.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-interleaving",
+    "extends=sb-dec27/sb-scrambled-rows",
+    "extends=sb-dec27/sb-layout-count"
+  ],
+  "subjects": [
+    "Signed table profiles and noise operators",
+    "Exact one-head movement with arbitrary input permutations"
+  ],
+  "significance": "At $\\Delta=\\sqrt{a\\log_2 a}$ a linear versus $\\Theta(ma)$ optimal movement gap is excluded but a linear versus $\\Theta(m\\log a)$ gap survives with linear gates on both sides.",
+  "prior": "O’Donnell, Proposition 2.47, gives the noise spectrum. Krotov, Lemma 1, relates trades to subcube counts. Subtracting the spatial tail from both the product kernel and its projection extends whole-word recovery below half order. The pinned arbitrary-layout replay turns this into movement. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-profile/kernel.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-profile/gap.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-profile/Kernel.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-profile/Tail.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-profile/kernel.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-profile/gap.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-profile/comparison.md"
+  ],
+  "published": "2026-12-27T19:10:05Z",
+  "obligation": "barrier",
+  "premises": "Exact signed decisions, $m=2^a$, $w=a^2$, $k=\\lfloor a/2-\\Delta\\rfloor$, equal full profiles. For $\\Delta=o(a/(\\ln a)^{3/2})$ put $R=\\lceil(\\ln a+\\Delta^2/a)(\\ln a)^2\\rceil$. Every fixed deterministic linear source in any layout gives a fixed target using $O(m a^{2/3}(R\\ln a)^{1/3})$ work moves through halt on every finite input, with one common prepared writable tape and pausable input. No bound on gates or changed columns is needed for transfer.",
+  "gap": "Independent review of the signed estimator, shared exceptions and one-head placement at this width is pending. The largest achievable gap at the assigned order is open, as is the transition for deviations between the transfer range and fixed fractions. Lean checks finite kernel lemmas."
+}
