@@ -196,8 +196,12 @@ def main():
     # Correlated errors. There are eight words, each of seven disjoint
     # nonzero supports has 12 ones. Freezing all marginals overcharges.
     d, a = 12, 7
-    assert prod([1/(a+1)]*d) < (1/(a+1))**2
-    print('frozen surprise bits', d*log2(a+1), 'joint bits', log2(a+1))
+    catalog = [set()] + [set(range(j*d, j*d+d)) for j in range(a)]
+    errors = catalog[1]
+    marginal = prod(sum(i in word for word in catalog) / len(catalog) for i in errors)
+    joint = sum(errors <= word for word in catalog) / len(catalog)
+    assert marginal == 2**-36 and joint == 2**-3
+    print('frozen surprise bits', -log2(marginal), 'joint bits', -log2(joint))
     for run in range(24):
         u, b = (5, 8, 11)[run % 3], 2
         size = (22, 42, 70)[run % 3]

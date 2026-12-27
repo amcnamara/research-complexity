@@ -1,0 +1,38 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-charge-rounds",
+  "question": "Cost obligation following mag-charge-hybrid. Use exact MCSP with $N=2^n$, $s=n^2$ paid inner De Morgan gates including NOT and constants, $L=N/B$ prefix blocks of length $B=\\Theta(n^4\\log n)$, $t=\\lfloor n^2/32\\rfloor$, $T=tL$, $H=T\\log_2(B/t)$. In each block directly read $o(B)$ fixed positions, pair the rest by a fixed matching and partition the pairs in advance into $R$ possibly unequal rounds. Supply $Q$ arbitrary one-bit answers on the data. In each round read exactly one endpoint of each scheduled pair, chosen using only the answers, direct sample and earlier rounds. No within-round dependence or rereading. Other control and processing are free in this relaxation. Require fixed local lists of total width $o(N)$ depending only on the corresponding block and determining its exact YES projection index or absence, plus the exact decision on every input. Can $R=\\lceil\\log_2 n\\rceil$ achieve $Q=O(T\\log\\log n)$? Quantify the tradeoff for growing $R$. Compare fully sequential and frozen choices. Separate what transfers to paid shared gates from what requires free control, and charge query arity, pins and nesting for constructions. Structural work only, no cryptanalysis or solver development. Protect until 13:24:44 UTC or earlier settlement.",
+  "family": "CHARGE",
+  "test": "Supervisor test at 09:45 UTC. On each block use a largest fixed round and hold all other raw bits zero. Randomly permute the suffix address by an invertible affine map to balance the selected positions across bins and layers. In the sampling.md walk try $O(\\log(2R))$ steps per layer and condition on staying in the selected positions. A fixed answer string then misses half those positions. Bound the avoidance probability relative to the conditioning cost, including bad bins and simultaneous choices. Test $Q=\\Omega(H/\\log(2R))$ while the walk fits the cheap lookup. Conversely test predictions held fixed within each batch on words whose errors are highly correlated. Do not assume a batched decomposition of arbitrary paid circuits.",
+  "verifies": null,
+  "summary": "Exact projection recovery with one endpoint per fixed pair in $R$ rounds and free processing costs $\\Theta(H/\\log_2(2R)+T\\log_2\\log_2 n)$ answer bits.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-charge-hybrid",
+    "uses=mag-dec27/mag-merge",
+    "uses=mag-dec27/mag-oracle-feedback"
+  ],
+  "subjects": [
+    "Exact projection recovery with fixed rounds of pair readings"
+  ],
+  "significance": "At $R=\\lceil\\log_2 n\\rceil$ the price is $\\Theta(H/\\log\\log n)$. Reaching $O(T\\log\\log n)$ requires and suffices that $\\log(2R)=\\Omega(\\log n/\\log\\log n)$. For at most $(3-\\delta)N$ shared AND and OR gates the separate candidate gives $Q+k=\\Omega_\\delta(H/\\log(2D)+T\\log\\log n)$ at remaining ordinary list depth $D\\ge1$ after cutting answers and $k$ other signals.",
+  "prior": "The sequential pair relaxation at b0ed86a7 supplies the floor. The supervisor suggested conditioning a powered walk on the largest round. Alon, Feige, Wigderson and Zuckerman Section 4 and Ta-Shma and Zadicario Theorems 1 and 2 give the underlying confinement estimates. Independent CHECK at 4ec50e942742db4109ee5660df239b61acb4be54 confirmed both fixed-pair bounds at d63c99bdb3e4552b416356b2bfd91a5a9acaab00. Priority remains open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-rounds/checks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-rounds/lower.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-rounds/upper.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-rounds/stages.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-rounds/depth.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-rounds/Replay.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-rounds/History.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-rounds/Levels.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-rounds/replay.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-rounds/sampling.py"
+  ],
+  "published": "2026-12-27T10:20:22Z",
+  "obligation": "cost",
+  "premises": "For $N=2^n$, $s=n^2$ paid inner De Morgan gates, $B=2^m=\\Theta(n^4\\log n)$, $L=N/B$, $t=\\lfloor s/32\\rfloor$, $T=Lt$ and $H=T\\log_2(B/t)$, require exact block lists of total width $o(N)$ and exact decision. Fixed pairs within blocks, $1\\le R\\le B/2$ fixed rounds, $o(B)$ direct disclosures per block. Read one side per pair using global answers and prior readings, with no within-round dependence. The upper bound chooses the schedule, needs zero disclosures and uses free control. Including a decision tree costs arity $O(B)$, pins $O(QB)$ and query nesting $O(n/\\log n)$.",
+  "gap": "Selection, replay and local list computation have no small paid implementation here. The separate depth candidate for shared gates also needs the bounded local tests at 27b391b1, outside the pair review. Test whether a linear subfamily of the separated mergers has height $2^{o(\\log n/\\log\\log n)}$ after cutting answers and $O(T\\log\\log n)$ further signals at the target price. Full redesign and decision alone remain open for this argument."
+}
