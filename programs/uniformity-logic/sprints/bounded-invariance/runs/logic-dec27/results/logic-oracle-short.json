@@ -1,0 +1,39 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-oracle-short",
+  "question": "Under oracle and clock, return to the actual acceptance time model of logic-oracle-write. For $L(t)=\\lceil\\log_2(t+2)\\rceil$ and positive integer $c$ in the description, require every submitted source word and unfinished query through acceptance at $t\\le n$ to have length at most $cL(t)^2$ in both problems. Compare at most $cL(t)^2$ visited cells per ordinary tape with unrestricted ordinary space. Keep the same unreadable append-only query interface, shared recursive membership oracle, charged transitions and exact deterministic inspectors with no extra query bound, polynomial per description with arbitrary degree dependence. Can restricted inspection hold while the unrestricted problem fails? Determine whether a negative transfer at this cap would already require an ordinary separation. If needed locate the nearest surviving query length and the precise obstruction. Protect through 15:44 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "ORACLE",
+  "test": "A short duplicated payload now fits an ordinary tape. Try a succession of short queries whose answers must be remembered together and test whether the restricted source can instead guess, verify or replay them within its actual clock. Keep controls with logarithmic and longer queries separate.",
+  "verifies": null,
+  "summary": "One recursive oracle permits polynomial inspection per description with squared-logarithmic ordinary space and rules it out without that limit, even under identical squared-logarithmic query caps.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-oracle-write",
+    "uses=logic-dec27/logic-oracle-packing"
+  ],
+  "subjects": [
+    "relativization",
+    "space complexity",
+    "parameterized complexity"
+  ],
+  "significance": "For each total computable nonnegative integer function $q$ with unbounded $q(t)/L(t)$ some recursive oracle gives the separation at cap $cq(t)$. At $q=L$ such a failure would imply ordinary $\\mathrm P\\ne\\mathrm{NP}$. At $q=L^2$ each correct unrestricted inspector needs at least $2^{L(n)^2}$ steps infinitely often on one fixed description.",
+  "prior": "Ladner and Lynch (1976), Section 1 and Theorem 2.2 use query graphs. Hartmanis et al., Theorem 1 compares deterministic and nondeterministic space. Göös, Pitassi and Watson (2020), Lemma 3.5 restore density. The short signed path argument here allows arbitrary replays. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-short/short.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-short/splice.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-short/avoid.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-short/controls.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-short/workspace.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-short/prior.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-short/verification.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-short/Splice.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-short/Stability.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-short/checks.py"
+  ],
+  "published": "2026-12-27T12:36:30Z",
+  "obligation": "oracle",
+  "premises": "Blank nondeterministic sources and exact deterministic inspectors share one recursive membership oracle with charged transitions and unreadable append-only queries. At actual acceptance time $t\\le n$, all submitted and pending words have length at most $cL(t)^2$, where $L(t)=\\lceil\\log_2(t+2)\\rceil$. The restricted source has the same per-tape cell bound. Inspectors have no extra query cap. Polynomial degrees may depend arbitrarily on the description.",
+  "gap": "This rules out a transfer valid at every oracle in this model. The ordinary transfer and the logarithmic endpoint remain open. Lean verifies finite path and history lemmas under stated hypotheses. The machine translations and infinite diagonal are hand proofs. Independent review remains open."
+}
