@@ -1,0 +1,37 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-filled",
+  "question": "For the square grid of side and alphabet $r=Q$, $d=r^2$, decide whether any edge labeling is enabled everywhere. Require exactly $k$ enabled tuples at EVERY vertex with $k\\to\\infty$, $k\\le Q^2$, including corners. Use the observer of reports/tiles.md at 6c1fea4a2c9a7dad0025abbe482fcc7c52885802 and the sharing convention of bt-replies at 61003c456aa04cf5a996038b1ef9fbc321d11a80. Fixed coins, adaptive bits of the witness set correct on reached legal masks, per-mask error at most $1/3$, degree at most $Cd$ after binary reduction, projected products on mixed row or column bands of span $L$ on the entire cube. Count distinct extension dimensions along a transcript. Let $u=\\min(k,Q)$. For fixed $C,L$, does a small enough constant bound on $F/d+B/(dQ^2u^2)$ for whole-table and bit inspections force expected dimension $Q^{\\Omega_L(d)}$ under a fixed NO distribution? Conversely is the direct-bit decision tree depth at most $O(dQ^2u^2)$ with free computation between reads? This is a structural query-cost question only. Check the fixed-count promise and adaptive conditioning first. Price any changed exponent or find the first obstruction. Cite the separate GRID moment dependency at 93677bec8f08e0deaaa79bc999dbbe03e716d33d, any reused comparisons and supervisor controls. Protect until 10:35 UTC unless resolved. Checkpoint promptly. Keep all prior handbacks immutable. Same run and roster only. No cryptanalysis or solver development.",
+  "family": "DECISION",
+  "test": "My prediction is the full scale. First test interior tiles with an apron. Independent internal edge labels from a constant fraction of $Q$, outward legs from $u$ options each accepted by a distinct fixed neighboring table. After probe misses freeze all but a common additive offset on internal edges. Does each tile query initially cost at least order $Q^2u^2$? Fill variable tables with $k-1$ uniform useless tuples from a pool of order $Q^4$, using an internal directed edge at each site and a spare color range its other endpoint forbids. Blank one start and replace with a fresh unused filler on NO. Charge probes of that extra tuple. Prove enough enabled and disabled filler positions survive adaptive probes in many tiles. My slice test: retain a slowly growing $a\\le k$ with $a=o(\\log Q)$, $k-a$ fixed fillers, and an unprobed pool of $M=2^t-1=O(a)$ including the remaining $a-1$ enabled fillers. At true subset size $s\\le a$ XOR over all $a-s$ choices of fillers there. On a fixed filler monomial of size $j$, $\\binom{M-j}{a-s-j}\\equiv\\binom{a-s}{j}$ mod two. Extend the latter to all $s$ via $[z^j](1+z)^{a-s}$ and test degree and evaluation count by inversion. My finite controls passed through $M=31$ and twelve bits. Critical issue is preserving witness sets and direct transcripts through first difference. For the upper bound test the number of distinct incoming labels supported from the previous row and column, counting boundary sites separately. No implementation needed.",
+  "verifies": null,
+  "summary": "For grids with exactly $k$ enabled tuples per site and $k\\to\\infty$, direct bit depth is $\\Theta(dQ^2\\min(k,Q)^2)$. Small direct budgets force $Q^{\\Omega_L(d)}$ expected shared band dimension at fixed span and linear reduced degree.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-replies",
+    "uses=alg-dec27/bt-moments",
+    "uses=alg-dec27/bt-bands",
+    "uses=alg-dec27/bt-sparse",
+    "uses=alg-dec27/bt-decision"
+  ],
+  "subjects": [
+    "functional lower bounds",
+    "adaptive queries",
+    "fixed weight"
+  ],
+  "significance": "The direct-bit threshold is sharp up to constants even with all counts fixed, including corners. No degree or cube-extension bound is needed for the weaker legal batching estimate, which suffices at $k\\ge Q^\\delta$ for fixed $\\delta>0$.",
+  "prior": "The supervisor tile argument at 6c1fea4a2c9a7dad0025abbe482fcc7c52885802 allows blanks. SYNTH charges shared columns at 61003c456aa04cf5a996038b1ef9fbc321d11a80. GRID supplies the finite moments at 93677bec8f08e0deaaa79bc999dbbe03e716d33d. Cui et al. v3 Theorem 3.8 routes tensor indices. Forbes, Kumar and Saptharishi v1 Theorems 1.6–1.7 treat shallow arithmetic circuits on the cube. The fixed-count adaptive transfer uses a degree-preserving completion sum. Priority remains open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-filled/README.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-filled/counts.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-filled/reserve.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-filled/reserve.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-filled/Reserve.lean"
+  ],
+  "published": "2026-12-27T09:15:08Z",
+  "obligation": "formal",
+  "premises": "Grid side and alphabet $Q$, $d=Q^2$, exact $k\\to\\infty$ through $Q^2$ at every site and $u=\\min(k,Q)$. The decision is existence of an enabled edge labeling. Independent coins, per-mask error at most $1/3$, arbitrary adaptive witness-set bits correct on reached legal masks. Each bit has degree at most $Cd$ after binary reduction and a representation on the entire cube by projected products on mixed bands of span $L$, with $C,L$ fixed. Charge distinct extension dimensions once per path. Whole table and bit caps satisfy $F/d+B/(dQ^2u^2)\\le\\eta_L$ for a small constant. Expectation is over coins and a fixed NO law.",
+  "gap": "The cost of shared products gives no general gate count. For $k=Q^{o(1)}$ a product identity only on legal masks leaves the joint columns on dense settings uncontrolled. Legal batching alone gives $u^{\\Omega_L(d)}$. Independent review is open. Lean verifies reserve parity and digit costs."
+}
