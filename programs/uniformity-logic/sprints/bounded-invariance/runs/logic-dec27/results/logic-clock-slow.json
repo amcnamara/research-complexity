@@ -1,0 +1,40 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-clock-slow",
+  "question": "Under clock, move from the squared-logarithmic schedule to $s(t)=L(t)\\lceil\\log_2(L(t)+1)\\rceil$ with $L(t)=\\lceil\\log_2(t+2)\\rceil$. Count a blank accepting time exactly when that run visits at most $c s(t)$ cells per tape including its origin. Is there one effective binary deterministic one-way two-head automaton per description with distance at most $s(m)$ on every word of length $m$, including rejects and halts, whose accepted lengths are exactly the strictly increasing polynomial unary image of eligible times? Require both directions for inspection. Identify whether the same proof covers a stated family approaching logarithmic growth. No coincidence test or extra storage. Structural only, no cryptanalysis or solver development. Protect through 11:51 UTC unless resolved or decisively blocked.",
+  "family": "CLOCK",
+  "test": "Compare controlling the number of available time digits with physically enforcing row width at the first change of the second factor. A malformed early jump or surplus suffix must not grant extra tape cells.",
+  "verifies": null,
+  "summary": "Halving rows enforce the $L(t)\\lceil\\log_2(L(t)+1)\\rceil$ tape budget under the matching all-input head cap. Strictly increasing length maps preserve the eligible spectrum in both directions at polynomial unary cost per description.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-clock-square",
+    "uses=logic-dec27/logic-clock",
+    "uses=logic-dec27/logic-syntax",
+    "uses=logic-dec27/logic-check-gap",
+    "uses=logic-dec27/logic-oracle-space"
+  ],
+  "subjects": [
+    "two-head automata",
+    "parameterized halting",
+    "bounded order invariance"
+  ],
+  "significance": "The same exact comparison works for fixed iterates of bit length and for each fixed rational coefficient above one on $L$. At coefficient one an eligible sparse time set precludes any strictly increasing all-word spectrum compiler, even though bounded inspection is polynomial per description.",
+  "prior": "Holzer, Kutrib and Malcher, Example 9. Ibarra and Tran, section 7.1. Dawar and Kopczyński, p. 5. Uses the square schedule, SYNTAX intervals and delay, and the separately checked unit synchronization result. Priority for the growth and exact maps is open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-slow/slow.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-slow/limits.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-slow/Width.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-slow/Return.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-slow/Endpoint.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-slow/verifier.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-slow/controls.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-slow/return_tests.py"
+  ],
+  "published": "2026-12-27T08:22:04Z",
+  "obligation": "clock",
+  "premises": "For $L(t)=\\lceil\\log_2(t+2)\\rceil$ and $s(t)=L(t)\\lceil\\log_2(L(t)+1)\\rceil$, count a blank nondeterministic one-sided multitape run at actual accepting time $t$ with at most $c s(t)$ cells per tape including the origin. A single binary deterministic one-way two-head automaton per description has peak distance at most $s(m)$ on every length-$m$ word, including markers, halts and rejections. No external check, sensing or auxiliary storage. Exact and inclusive queries are unary, with one algorithm polynomial per fixed description.",
+  "gap": "Fresh review should test the timing of the last halving, the old end flag during a forged width change and the unit space estimate of the reverse simulation. Lean covers local counts, arithmetic and the sparse endpoint. The complete compilers are hand proofs. The endpoint obstruction concerns all-input spectrum preservation. Existence of a polynomial inspector for the requested intermediate cap and the unrestricted polynomial transfer remain open."
+}
