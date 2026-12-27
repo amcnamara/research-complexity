@@ -1,0 +1,33 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-correction",
+  "question": "Use --obligation barrier. Keep the exact signed decision, full observation profile, width regime $w/a\\to\\infty$, $w\\le a^2$, $m=2^a$, and the fixed-control, free-preparation and arbitrary-layout model of sb-closure at e4180948485b2484826cf739bcfc5386f9481363. Set $k=\\lfloor3a/4\\rfloor$. Can one profile contain both a sequence of optimal movement $\\Theta(m)$ and a sequence needing $\\omega(m)$ prepared movement? Alternatively prove a transfer from any linear member to every member, and compare gate cost. Protect to 17:34 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "BARRIERS",
+  "test": "Supervisor prediction. Within each column the difference has zero low-degree coefficients by the named digit counts. Multiplication by full parity leaves low degree. Test a direct streaming correction with the same fixed control, arbitrary layouts and charged head movement, checking digit conventions, exact signs and malformed inputs. Distinguish sublinear description from an executable correction. Stop on a transfer, gap, prior resolution or a quantified obstruction.",
+  "verifies": null,
+  "summary": "At $k=\\lfloor3a/4\\rfloor$ linear gate cost transfers, yet compact replay after input ends can require $\\Omega(m\\log m)$ moves even when both tables stream in $O(m)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-closure"
+  ],
+  "subjects": [
+    "Named pattern counts and signed differences",
+    "One-head movement and crossing sequences",
+    "Circuit size and streaming layouts"
+  ],
+  "significance": "The high-order profile leaves sublinear bits of choice. Its correction can be executed on changed rows. A compact list of positions after input ends can cost a logarithmic factor even for tables with linear streaming readers.",
+  "prior": "Ghorbani et al. v2 Lemma 2 implies the modulo-two degree bound. Pighizzini (2009) defines crossing sequences on p. 4. Theorem 3 concerns off-line time and regularity. Here short entry histories bound information in arbitrary prepared tape exteriors after input ends. Priority unresolved.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-correction/correction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-correction/replay.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-correction/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-correction/Correction.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-correction/check.py"
+  ],
+  "published": "2026-12-27T14:04:47Z",
+  "obligation": "barrier",
+  "premises": "Keep the signed decision, full profile including named base digits, $m=2^a$, $k=\\lfloor3a/4\\rfloor$, $w/a\\to\\infty$ and $w\\le a^2$. Compare exact paid gates and a fixed finite control with pausable one-way input, a single work head, arbitrary common preparation and arbitrary fixed input order, including malformed and wrong-length words. Each profile has $2^{o(m)}$ members. Any two differ by $O(m)$ gates and admit direct linear movement for changed rows, or all rows when $O(m/w)$ stay unchanged. A source using $T$ moves gives $O((m+T)\\log m)$ moves. A pair with a common arbitrary column on an unchanged quarter forces $\\Omega(m\\log m)$ moves on many compact queries after the marker, while both have linear streaming readers.",
+  "gap": "The lower bound assumes a public local query encoding fixed in advance, a query-independent start and background, and exhausted input. It leaves open whether a profile contains both linear and superlinear streaming optima or whether every linear member transfers. One must serve unchanged rows in the same layout as changed ones without an extra head. Lean checks the signed formulas. Costs and the cut argument are hand proofs pending independent review."
+}
