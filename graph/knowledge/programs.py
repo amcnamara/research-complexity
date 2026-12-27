@@ -3,6 +3,7 @@
 import hashlib
 import json
 import sys
+from functools import partial
 from pathlib import PurePosixPath
 
 import result_catalogue as cat
@@ -162,6 +163,18 @@ def index(graph, files, digest=lambda path: None):
             graph.link(uid, "documents", parent, locator)
 
 
+def _source_digest(revision, files, path):
+    # cat.blobs decodes the exact Git bytes as UTF-8 without newline conversion.
+    if path.startswith("programs/"):
+        text = files.get(path.removeprefix("programs/"))
+        if text is not None:
+            return hashlib.sha256(text.encode("utf-8")).hexdigest()
+    # Older reviews also pin metrics and files excluded from the search index.
+    if not cat.git("ls-tree", revision, "--", path):
+        return None
+    return hashlib.sha256(cat.git("show", revision + ":" + path)).hexdigest()
+
+
 def build():
     with building("programs") as g:
         revision = cat.git("rev-parse", "origin/main").decode().strip()
@@ -180,9 +193,4 @@ def build():
         files = dict(zip(paths, cat.blobs(tree + ":" + p for p in paths), strict=True))
         g.info["program_tree"] = trees
 
-        def digest(path):
-            if not cat.git("ls-tree", revision, "--", path):
-                return None
-            return hashlib.sha256(cat.git("show", revision + ":" + path)).hexdigest()
-
-        index(g, files, digest)
+        index(g, files, partial(_source_digest, revision, files))

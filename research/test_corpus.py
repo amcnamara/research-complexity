@@ -1,13 +1,42 @@
+import hashlib
 import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest.mock import call, patch
 
 from . import corpus
 from .test_board import Fixture
 
 
 class SharedCorpus(Fixture):
+    def test_review_digest_uses_only_published_bytes(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "graph"))
+        self.addCleanup(sys.path.pop, 0)
+        from knowledge import programs
+
+        files = {"one/p.lean": "∀ x\r\n", "one/empty.md": ""}
+        with patch.object(programs.cat, "git") as git:
+            for name, text in files.items():
+                self.assertEqual(
+                    programs._source_digest("rev", files, "programs/" + name),
+                    hashlib.sha256(text.encode()).hexdigest(),
+                )
+            git.assert_not_called()
+            for path in ("metrics/one/p.lean", "programs/one/run.sh"):
+                git.reset_mock()
+                git.side_effect = [b"entry", b"other bytes"]
+                self.assertEqual(
+                    programs._source_digest("rev", files, path),
+                    hashlib.sha256(b"other bytes").hexdigest(),
+                )
+                self.assertEqual(
+                    git.call_args_list,
+                    [call("ls-tree", "rev", "--", path), call("show", "rev:" + path)],
+                )
+            git.side_effect = [b""]
+            self.assertIsNone(programs._source_digest("rev", files, "programs/gone.md"))
+
     def test_queue(self):
         def add(run):
             return corpus.request(
