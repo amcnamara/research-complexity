@@ -1,0 +1,41 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-two-pass",
+  "question": "Independently decide the following assertion under merge. Put $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log_2 n)$ integral and $L=N/B$. The positive tables are exactly those computed on the address by at most $s$ gates in the basis binary AND, binary OR, unary NOT and constants charged one each, with inputs, fanout and designation free. Require deterministic exact membership on every table. Two fixed partitions of the $N$ positions each have $O(L)$ parts of cardinality at most $B$. A first pass gives the parity of each first part. In parallel each second part gives an arbitrary bit of its local raw word, the entire first vector and the raw values outside a fixed set $U$ of positions. A free decoder sees the two answer vectors and the outside values. There are no other observations, errors or uniformity assumptions. Is this impossible for all sufficiently large $n$ for every fixed $0<\\delta<1/2$ when $|U|\\ge(1/2+\\delta)N$? In the convention paying both complete passes plus every additional distinct outside raw position, does this require at least $(5/2-o(1))N$ raw pins? Report one verdict and limits. Structural only, no cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Freeze exposure and a distinct adverse test before source disclosure. Review through 13:24:44 UTC or earlier settlement.",
+  "verifies": "mag-merge-two-pass",
+  "summary": "For fixed $0<\\delta<1/2$, two passes fail if $|U|\\ge(1/2+\\delta)N$. Charging both passes and distinct outside positions requires at least $(5/2-o(1))N$ raw pins.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Exact decision after one parity partition"
+  ],
+  "significance": "Arbitrary use of the entire first parity vector to choose each second bit still fails if a fixed majority of positions is withheld from the common record.",
+  "prior": "Hsieh et al., arXiv:2401.11590v2, Lemma 2.5, and Keevash et al., Rainbow Turán Problems, proof of Theorem 1.7, support the walk comparison. The alternate fixed matching check uses Alon et al., Proc. LMS 2025, Theorem 1.1, for blind pairs. The pinned proof supplies its own pair estimate. Priority remains open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-two-pass/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-two-pass/Stage.lean"
+  ],
+  "published": "2026-12-27T11:33:10Z",
+  "obligation": "merge",
+  "premises": "Let $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log_2 n)$ integral and $L=N/B$. Exact deterministic decision on all tables uses paid binary AND, binary OR, unary NOT and constants for the witness, with free inputs, fanout and designation. Each of two fixed partitions has $O(L)$ parts of size at most $B$. Every parallel second bit sees its own part, all first parities and all raw positions outside fixed $U$. A free decoder sees the vectors and those outside values. The witness pair preserves this whole record. Charge both complete passes and each distinct outside position once more.",
+  "gap": "The bound excludes fixed positive excess over half. The exact boundary, sufficiency, changing the first summaries or outside locations, sequential second readers and unrestricted circuit size are outside this verdict. Lean verifies finite lemmas only.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T11:18:06Z",
+      "test": "Try to disprove the claim using a first vector that selects local tests specifically protecting the positive tables of that transcript, including all-zero tests that forbid every nonzero local change. Pair unseen positions in each first part to freeze parity and model each paired flip as an edge between second parts, allowing loops, high multiplicity and a sparse high-girth remainder. Test if many alternatives can really coexist at a single positive table, or if one can splice short collisions at a threshold witness while keeping exactly the same outside word and full first vector. Stress an adversarial scattered unseen set that can bias or identify cheap inputs via the complement. Check the majority loss, selection order and charges for both full passes separately.",
+      "exposure": "I have checked prior claims in this run including the affine branches, pins, cuts, projections, hybrid and list costs, and most recently the four-reading result for simultaneous Boolean observations. I know the inexpensive sparse ball, the feedback upper construction with two initial parity readings, and the unused-input threshold and common positive table methods for producing a decision contradiction. I saw a supervisor note that a full parity vector can select many tests and that a two-pass test was open. I have not seen a proof of this assigned majority threshold for a fixed outside set."
+    },
+    "pin": {
+      "at": "2026-12-27T11:23:03Z",
+      "revision": "42ae52dd61c0abd5e1024880724b8a2a337314d5",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-two-pass/Blind.lean": "6347101e69851ec1ef3f43421d3186dabe743a2efc8cd4725e091bdd45f79e0f",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge-two-pass/two-pass.md": "0ae6e1e8739b3671be223036b1150d06726b9020346ec7f9efc1675458401564"
+      }
+    }
+  }
+}
