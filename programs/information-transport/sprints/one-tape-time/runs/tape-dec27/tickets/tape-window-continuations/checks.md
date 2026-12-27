@@ -29,3 +29,20 @@ node --test graph/test_markdown_math.cjs
 [products.py](products.py) forms the full products of pairs of local projections. It enumerates all 203 partitions of six occurrence slots and all 255 nonempty classes of three-bit words. Of 51,765 instances, 4,715 have sound products at the original prefixes and 3,843 are globally sound. Eighteen attain the two-order bound with a positive split count. It checks both projection characterizations, both reconstruction orders, the exact product of continuation counts and the list bound. This enumeration covers the abstract coordinate constraints, including partitions that need not arise from physical runs.
 
 The [lower bound](lower.md) still uses a hand proof for the order inequality from the cited spectral input, conversion to actual visits, acceptance under pasting, the counts of records and descriptions, access to initial cells and the general list decoder. The [review of the parent](../tape-check-order/review.md) at `6966ce399a53c9731153b4da869d6fde832e0ff5` concerns the original three-copy recognition problem. This extension has no independent review yet.
+
+## Stored catalogue
+
+Run `python3 -B "$D/trie.py"`. The offline encoder emits a list of binary digits. The two nested transition functions use only state, scanned cell and exposed input. The outer physical table makes one move or stay per call. The harness inspects the input cursor and position, tallies steps and checks all scratch marks were cleared on every halt. The bounds in [the argument](storage.md) are asymptotic hand estimates.
+
+The run tested all 2,040 dictionary–query combinations on nonempty dictionaries of three-bit rows. It then checked 1,794 trials for the permuted pairs, using unbalanced, balanced and reproducible random catalogues. These include every continuation of the promised prefixes for $`m=1,8`$, and larger tests with correct pairs, an incorrect last digit, a different row's continuation, outsiders and length errors. Observed maxima are sample data only.
+
+| Half length | Catalogue size | Maximum steps observed | Maximum skips observed |
+|---:|---:|---:|---:|
+| 1 | 1 | 73 | 0 |
+| 8 | 2 | 1,789 | 1 |
+| 27 | 3 | 9,500 | 2 |
+| 64 | 4 | 32,050 | 3 |
+| 125 | 5 | 80,967 | 4 |
+| 512 | 8 | 565,759 | 7 |
+
+I also compared `trie.permute(tuple(range(m)))` to `tuple(order.middle(m))` for every $`1\le m\le700`$. The local [order.py](../tape-reuse-order/order.py) matched the pinned source digest `93b1e84d93c9c74039bde054bd306a22147e45402daa019dcd04bd6f7bbf6f74`, and all maps agreed.
