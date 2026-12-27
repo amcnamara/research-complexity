@@ -220,6 +220,29 @@ theorem both (lin : ∀ x, F x ≤ 2*x) (inc : growing F)
     exact ⟨n,by omega,Nat.pow_lt_pow_of_lt (by decide) miss,
       probes _ _ _ _ _ (.inr rfl) (by omega) miss (bounds n (n+1)).2⟩
 
+/-- The optional polynomial raw field still exceeds all probes. -/
+theorem short (n D j p v g : Nat) (branch : j = 1 ∨ j = 2)
+    (miss : p < v) (bound : v ≤ 2*(n+1)^2) (large : 4*D+3 ≤ g) :
+    2^p * ((n+1) * 2^(scale D j n)) < 2^((n+1)^2*g) := by
+  have small : scale D j n ≤ 4*D*(n+1)^2 := by
+    have a := Nat.pow_le_pow_right (n := 2*n+1) (i := j) (j := 2)
+      (by omega) (by omega)
+    have b := Nat.pow_le_pow_left (show 2*n+1 ≤ 2*(n+1) by omega) 2
+    rw [Nat.mul_pow] at b
+    have c := Nat.mul_le_mul_left D (Nat.le_trans a b)
+    unfold scale
+    rwa [← Nat.mul_assoc, Nat.mul_comm D (2^2)] at c
+  have cap := Nat.mul_le_mul_left ((n+1)^2) large
+  rw [Nat.mul_comm _ (4*D+3),Nat.add_mul] at cap
+  have l : n ≤ (n+1)^2 := by
+    rw [Nat.pow_two]
+    exact Nat.le_trans (Nat.le_succ n) (Nat.le_mul_of_pos_left _ (by omega))
+  have pad := Nat.mul_le_mul_left (2^p) (Nat.mul_le_mul_right (2^(scale D j n))
+    (Nat.lt_two_pow_self (n := n)))
+  rw [← Nat.pow_add,← Nat.pow_add] at pad
+  exact Nat.lt_of_le_of_lt pad (Nat.pow_lt_pow_of_lt (by decide) (by omega))
+
+#print axioms short
 #print axioms thinCount
 #print axioms cheapScale
 #print axioms both
