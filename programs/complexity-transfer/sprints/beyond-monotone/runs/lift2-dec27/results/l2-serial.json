@@ -1,0 +1,41 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-serial",
+  "question": "Compare for SUPPORT. On the common closed two-address four-regular expanding family, singleton charge, $P=16v$ and the same physical prices, allow direct NOT dependencies only from each immediately preceding NOT, via monotone gates. At $k=\\lceil P/\\sqrt{\\log_2 P}\\rceil$ can this serial model separate in polynomial size? Prioritize a costed transfer between serial computation and a single parallel layer preserving sublinear NOT counts, or a quantified obstruction to that transfer. Direct dependencies exclude any path from an earlier NOT that bypasses the immediate predecessor. Compare to the actual l2-parallel tests and the closest prior inversion results, distinguishing inversion from promise separation. Name SUPPORT as receiver, record the prior prediction and a falsifiable test before comparing, report to the supervisor for uptake and record only actual receiving decisions. Structural only. Protected through 19:48 UTC or decisive handback.",
+  "family": "SYNTH",
+  "test": "At each step write both monotone continuations. Test the effect of a long alternation on a shared producer and on all legal words, not only comparable inputs on one chain. Count every signal and input complement. Check the reverse transfer and separate any size loss from the number of unary gates.",
+  "verifies": null,
+  "summary": "For $k\\ge1$, circuits with at most $k$ serial NOTs and those with at most $2k-1$ parallel NOTs simulate each other with linear total size on every input.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-synth",
+    "extends=lift2-dec27/l2-parallel",
+    "uses=lift2-dec27/l2-check-weights",
+    "uses=lift2-dec27/l2-check-uniform",
+    "uses=neg-dec25/neg-check-margins",
+    "uses=neg-dec25/neg-synth-mean"
+  ],
+  "subjects": [
+    "inversion complexity",
+    "negation-limited circuits",
+    "Hamming weight windows"
+  ],
+  "significance": "The same host and both closures transfer at sublinear budgets. For frozen global weight comparisons the specified cap corresponds to polynomial monotone size on windows of $\\lceil\\sqrt{\\log_2 n}\\rceil$ weights for all one-column binary span predicates, with matching sequence quantifiers.",
+  "prior": "Markov and Fischer, Beals, Nishino and Tanaka, and Morizumi and Suzuki allow more direct dependencies. The earlier prescribed dependency inverter attains the path count at polynomial cost. The two local sorting passes give linear cost. Artsemyeu Theorems 1.2 and 1.3 use $2^q$ levels for unrestricted wiring. Here $2k$ levels suffice and one-sided testing uses both closures. Independent review and priority remain open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-serial/evidence.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-serial/transfer.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-serial/Serial.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-serial/serial.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-serial/margin.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-serial/margins.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-serial/extension.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-serial/splice.py"
+  ],
+  "published": "2026-12-27T17:07:04Z",
+  "obligation": "compare",
+  "premises": "Same simple four-regular expander with singleton charge, $P=16v$ two-address ports and both order closures. Charge each binary AND, OR and unary NOT once including producers, with free wires, inputs, constants, depth and fan-out. Direct paths between NOTs can only go to the immediate successor. For $k\\ge1$ and $m=2k-1$, $B$ binary gates become at most $3B+4(k-1)$ forward or $B+42m+4(k-1)$ backward. Both maps are unconditional on the full cube.",
+  "gap": "At $k=\\lceil P/\\sqrt{\\log_2 P}\\rceil$ polynomial separation remains open. Inversion and preserving a supplied extension can force the full count, while redesign on the two closures need not. The first missing implication is the $1/(2k)$ monotone advantage for every ordered pair of legal laws at some polynomial test cap, or counterexamples for every cap. Lean verifies the recurrences and comparator identity. Ordering, costs, duality and window implications are hand proofs. No SUPPORT adoption is recorded."
+}
