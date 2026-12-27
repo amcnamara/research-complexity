@@ -1,0 +1,48 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-component",
+  "question": "On the exact four-occurrence family of lift-reversals, singleton charge, preserve full private one-bit products, arbitrary overlap and reuse, one legal clause over each whole sink and physical nodes including sinks. Promise simultaneous reversals of any fixed list consisting only of implication ports $I$. Delete each corresponding raw edge and let $C$ be the component containing the charged vertex. Is the promised cost within a universal constant of full one-bit product vertex search on $C$ with its singleton charge? Then quantify the cost as a function of $w=\\mathrm{tw}(C)$ and $|C|$. In particular seek a lower exponent $w^{\\Omega(1)}$ and an upper $O(w+\\log(2|C|))$, or a precise obstruction. Distinguish polynomial residual search from large component size. Bounded structural probe to 11:24:45 UTC or decision. No cryptanalysis or solver development.",
+  "family": "GAME",
+  "test": "Check whether a failed star can be certified by reading only its incident links, including deleted edges where the reversal might come from a bad helper. Challenge the lower bound on subdivisions. Test whether subcubic minors with full one-bit products and a singleton charge can be used after the charge enters at an arbitrary point. Compare exact external graph hypotheses. The supervisor handles worst cost versus list length separately.",
+  "verifies": null,
+  "summary": "For every implication-only list, $P(C)\\le S\\le1024P(C)$. Log cost grows at least as a polynomial power of treewidth and at most as $O(w+\\log(2n))$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-reversals",
+    "uses=lift-dec27/lift-products",
+    "uses=lift-dec27/lift-width",
+    "uses=lift-dec27/lift-regular",
+    "uses=lift-dec27/lift-check-host",
+    "uses=lift-dec27/lift-linear",
+    "uses=lift-dec27/lift-synth"
+  ],
+  "subjects": [
+    "rectangle DAGs",
+    "treewidth",
+    "Tseitin clause search",
+    "grid minors",
+    "monotone circuits"
+  ],
+  "significance": "A six-vertex planar product crossing and access path for any singleton give $\\log(2S)=\\Omega(\\log(2n)+w^{1/36}/\\log^b(2+w))$ with published inputs. Under the fixed-range lifting premise $\\log(2S)=\\Theta(w+\\log(2n))$ for fixed excluded minors. Two spanning planar components of equal cycle rank separate linear from superpolynomial clause cost.",
+  "prior": "Extends the small-support reversal test with local exits from the directed cycle, uses the existing tuple routing and middle-cut count, and compares with regular resolution treewidth results. The crossing preserves a product on each wire. Uses de Rezende and Vinyals Theorem 11, Chuzhoy and Tan Theorem 1.1 and Demaine and Hajiaghayi Theorem 2. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-component/evidence.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-component/local.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-component/Local.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-component/local.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-component/upper.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-component/crossing.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-component/Crossing.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-component/layout.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-component/lower.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-component/families.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-component/families.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-component/states.py"
+  ],
+  "published": "2026-12-27T09:43:06Z",
+  "obligation": "circuit",
+  "premises": "The exact singleton WIDTH family $R(N)$ with every helper, one-bit products and only a fixed list of implication reversals. Delete each touched edge. Write $C$ for the charged component, $n$ for its order, $w$ for its treewidth and $P(C)$ for full product vertex search. Every failure is legal. Count physical nodes including uniform sinks in exact binary covering DAGs with overlap, enlargement and reuse. Published width lifting and excluded-grid theorems suffice for the first lower exponent. Stronger estimates use separate external premises.",
+  "gap": "A linear lower exponent in treewidth remains open on arbitrary residual graphs. The power $1/9$ uses the external degree release at 1c9f5388 without a local rebuild. The power $1/6$ also uses arXiv 2611.16755v1. Both suppress logarithmic factors. No transcript conditioning, extremum over list length, unrestricted separator lower bound or independent review."
+}
