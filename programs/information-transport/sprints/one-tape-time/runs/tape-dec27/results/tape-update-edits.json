@@ -1,0 +1,41 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-update-edits",
+  "question": "The span tradeoff in tape-update-transition charges motion even on guessed paths. Change the physical event. In the exact deterministic MCSP model and threshold range of tape-update/motion.md let a free, arbitrarily duplicated prefix-dependent tape serve every continuation from one cut. Count the distinct work cells whose symbol actually changes at least once after the cut through the single answer. Quantify the strongest forced edit cost on one accepted run as a function of allowed movement, or prove a sharp limitation for the proposed argument. First attack the late random row distribution, then if needed give a different fixed-prefix family that really distinguishes many legal continuations. Separate the entropy of the new input from changes to an old representation. In particular distinguish using fresh blank cells from overwriting live data. No output deadlines or resets. Use update. Protect three hours from claim or until decisive evidence, within the original clock. Structural analysis only. No cryptanalysis or solver development.",
+  "family": "UPDATE",
+  "test": "Allow the head position to encode a choice, arbitrarily sparse markers, unchanged advice cells, an append-only log, restoring a changed bit, early circuit guessing and a free transition table. A copied block with a forced matching continuation is a control for a mere storage claim. Test if any claim survives a polynomial movement budget and one pre-read configuration on incompatible suffixes.",
+  "verifies": null,
+  "summary": "After free prefix preparation, a packed MCSP family forces $\\Omega(S\\log S)$ distinct cell changes even with unlimited travel. Fresh blank cells attain this order.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-update",
+    "uses=tape-dec27/tape-check-suffix",
+    "uses=tape-dec27/tape-update-transition",
+    "uses=mag-dec27/mag-merge",
+    "uses=mag-dec27/mag-fiber"
+  ],
+  "subjects": [
+    "distinct work cells changed",
+    "deterministic one-tape movement"
+  ],
+  "significance": "At $E=O(h)$ a linear number of changed symbols must remain at the cut. Leaving only head position and control requires exponentially many temporary sites. Test next whether repeated operations must reach distinct regions beyond storing new data.",
+  "prior": "Advised automata of Küçük et al. and Ďuriš et al., Chang on graph growth, MERGE and FIBER on packing and the YES count. The new argument prunes walks joining first changes to bound retained information, then counts full accepting residuals. CHECK covers only the original sampled movement result. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-edits/packed.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-edits/retention.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-edits/edits.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-edits/rows.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-edits/checks.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-edits/Growth.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-edits/Fibers.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-edits/traces.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-edits/samples.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-edits/marker.py"
+  ],
+  "published": "2026-12-27T08:38:01Z",
+  "obligation": "update",
+  "premises": "Exact deterministic MCSP at $N=2^n$, $S\\ge n^2$, $S\\log S=o(N)$. One common prepared tape per prefix, fixed finite control and alphabet, no clock, pausable one-way input and one decision. For most fixed packed prefixes, take $U,V$ independent uniform $m$-bit blocks with $m=\\Theta(S\\log S)$, then $A\\oplus U\\oplus V$ for prepared $A$. On almost every such run, simultaneously on every interval in $UV$ of $128S\\lceil\\log\\lfloor\\log S\\rfloor\\rceil\\le h\\le m$ bits, distinct cells ever changed $E$ and surviving differences $J$ satisfy $(J+1)\\log(2+E/h)=\\Omega_M(h)$, with no movement limit. Fresh cells suffice at linear cost on this law. A marker walk matches the retention tradeoff.",
+  "gap": "The bound charges new information. Overwriting initial cells is avoidable, and changed sites may recur across intervals. The earlier late-row law permits $O(k\\log S)$ fresh changes at its movement scale on typical payloads. No total-time exponent gain follows. The trajectory encoding, circuit counts, probabilities and implementations remain hand arguments. Independent review is open."
+}
