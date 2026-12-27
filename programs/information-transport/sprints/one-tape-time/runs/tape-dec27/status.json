@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T11:45:44Z",
   "review": "2026-12-27T13:45:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T09:48:14Z",
-  "catalog_revision": 43,
+  "as_of": "2026-12-27T09:48:33Z",
+  "catalog_revision": 44,
   "tickets": [
     {
       "id": "tape-reuse",
@@ -460,9 +460,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T09:20:11Z",
-      "expires_at": "2026-12-27T10:46:25Z",
+      "expires_at": "2026-12-27T10:48:32Z",
       "description": "Can adaptive calls drawn from many unrelated high-rank affine projections retain a fixed power saving on one work tape?",
-      "checkpoint_at": "2026-12-27T09:46:25Z"
+      "checkpoint_at": "2026-12-27T09:48:32Z"
     },
     {
       "id": "tape-window-switch",
@@ -540,6 +540,18 @@
       "expires_at": "2026-12-27T10:48:14Z",
       "description": "Can two sparse sets of accepting continuations force nearly quadratic deterministic movement on their common positive inputs?",
       "checkpoint_at": "2026-12-27T09:48:14Z"
+    },
+    {
+      "id": "tape-source-degree",
+      "question": "For source, test a ceiling on any lower bound requiring completeness only on low-degree rows. Use the December length-specific machine budget of tape-source-repeat, including the blank binary work tape, pausable ordered input, one answer and all movement charged. Keep dyadic $n$, $N=2^n$ and the full gate convention of tape-source-carry. For fixed integer $k\\ge 1$ consider every table whose $n$ output lanes are multilinear polynomials of total degree at most $k$ in the row bits over the binary field. Let $d=n-\\log_2 n$. At $S$ large enough for all these donors, can one common deterministic local transition table per length with at most $N$ states supply exact positive histories on the whole family in $O_k(N)$ time, accepting no word outside the catalogue? Check $k=2$ at $S=2^{21}n^3$ including the cubic orbit missed by the width test. Bound the dependence on $k$ enough to test growing degree if feasible. Identify the first obstruction for the full December family. A structural limitation of the donor method only. No solver development or cryptanalysis. Protect three hours from claim or decisive evidence in the existing run.",
+      "family": "SOURCE",
+      "test": "Supervisor prediction. Recursively group consecutive vector increments by the trailing zeros of their current index. Moving to the next occurrence within such a group reduces degree again. Check necessity and sufficiency via independent degrees of freedom, including each initial value. Following the low set bits of the current row may allow a local tape to store prior vectors in order of maximum index, with rare expensive accesses paid by geometric tails. Show the sum on one run, accounting for counters, starts, and no free layer number. Test an arbitrary binary row transformation and the first function of higher degree. Compare with the free-position model, plugged-in gate counts and actual one-head motion.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can local tape histories cover all bounded-degree row donors in linear time with no false positives outside the circuit catalogue?"
     }
   ]
 }
