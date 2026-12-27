@@ -10,6 +10,8 @@ A source description is a blank nondeterministic machine $M$ and an integer $`c\
 
 Thus a uniform polynomial per description exists for the checked inclusive problem and fails in either of two directions. The different quantifiers are essential. Each individual inclusive slice has a first yes time or is empty, so it can be decided cheaply in isolation. A single exact slice need not have this property.
 
+The [scale comparison](scales.md) gives the matching checked degree and distinguishes direct access from an additional inclusive service. For all results together use the enlarged event list described there when selecting the one table below. The [verification record](verification.md) separates the Lean results from the hand arguments and finite checks.
+
 ## Access, sources and the combination problem
 
 All parties have direct membership access to the same $A$. Each ordinary tape is one-sided and initially blank with one head at cell zero. Inspectors also have ordinary input tapes. One joint transition reads and updates the scanned cells, moves each head by at most one or stays, and can append at most one bit to a pending query. A reply takes a further transition, clears the question and resets the query tape. Count the initial cells, query storage including any advance after the last bit, and destinations of terminal moves. A legal entry into a terminal state halts immediately. No illegal move is a run. There is no advice, time degree or extra query cap.

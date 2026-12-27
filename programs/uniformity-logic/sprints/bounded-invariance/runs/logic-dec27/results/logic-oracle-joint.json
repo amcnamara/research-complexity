@@ -1,0 +1,35 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-oracle-joint",
+  "question": "Under oracle and clock, combine the separations at 4e7190926f5841639eacff992f2045ea54719a8f and 48158782d0045ccccb29f9754dafe1107c9b8ec3 on one recursive membership set. Keep the same blank nondeterministic sources, one-sided tapes, joint moves, query writes charged one bit at a time and reply clearing the query tape. Count all visited cells, including query storage, origin and terminal moves. Is there one deterministic inclusive inspector polynomial per fixed description for acceptance through unary $n$ under $c\\lceil\\log_2(t+2)\\rceil^2$ visited cells per tape at actual accepting time $t$, but no such inspector on removing the space test, and no polynomial exact inspector even on one fixed source satisfying the space test? All machines and inspectors have direct access to the same oracle with no additional query bound or advice. Determine whether the unrestricted obstruction can hold eventually on one fixed source per candidate inspector and the exact obstruction on a positive fraction of each large dyadic block. Separate qualitative coexistence from the quantitative scales. Structural only, no cryptanalysis or solver development. Protect through 12:55 UTC unless resolved or decisively blocked.",
+  "family": "ORACLE",
+  "test": "Test whether a summary stored for one component can leak a hidden answer in the other via adaptive queries. Check preservation of all prior answers, or isolate the first incompatible requirement.",
+  "verifies": null,
+  "summary": "One sparse recursive oracle permits polynomial inclusive inspection per description with a squared-logarithmic space cap. Removing the cap costs $\\Omega(2^{\\sqrt n})$ eventually on one source per inspector. Exact inspection costs $2^{\\Omega(\\log^2 n)}$ on over half of each large dyadic block for one fixed qualifying source.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-oracle-space",
+    "extends=logic-dec27/logic-oracle-exact"
+  ],
+  "subjects": [
+    "relativization",
+    "parameterized complexity"
+  ],
+  "significance": "The checked upper exponent $\\sqrt c$ is attained on a subsequence. Both direct lower bounds have matching upper bounds in their stated scopes. With an additional inclusive service through bounds $O(N^d)$, the optimal number of distinct targets per block on the fixed exact slice is asymptotic to $7k^{10}/(8d)$ for $N=2^k$ and fixed positive rational $d$.",
+  "prior": "Combines the assigned space and exact oracle records at 4e7190926 and 48158782d. Compare Baker, Gill and Solovay (1975), Theorems 1, 3 and 5, Allender (1991), Theorem 1, Drucker (2012), Theorems 1.1 and 1.4, and Hartmanis, Immerman and Sewelson (1985), Theorem 1. Priority of the simultaneous quantitative claims remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-joint/joint.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-joint/scales.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-joint/verification.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-joint/Joint.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-joint/Census.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-joint/checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-oracle-joint/replay.py"
+  ],
+  "published": "2026-12-27T09:22:14Z",
+  "obligation": "oracle",
+  "premises": "All sources and inspectors use one membership set. Blank nondeterministic machines have one-sided tapes and joint transitions. Each bit write is charged and the reply clears the question. Count visited cells per tape through the legal terminal move, including origin and query storage. The cap at actual acceptance time $t$ is $c\\lceil\\log_2(t+2)\\rceil^2$. Unary bounds, no advice, supplied exponent or extra query cap. A column activates at most one independent candidate. The joint selection excludes collisions and successful short transcripts on biased rows.",
+  "gap": "An unrestricted summary would defeat the column argument. Freshness alone would let the payload selection depend on exact rows. With charged storage, short summaries depend only on earlier lengths, and the activation lengths fit in the exact transcript count. The result is relativized. Lean covers adaptive counts and conditional column replay. Finite support, effective selection, machine costs and reductions are hand proofs awaiting independent review."
+}

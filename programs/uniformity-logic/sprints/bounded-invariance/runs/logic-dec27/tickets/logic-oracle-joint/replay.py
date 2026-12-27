@@ -26,8 +26,9 @@ def main():
                 ["git", "show", f"{revision}:{sibling}"], cwd=ROOT))
             run([*LEAN, f"--root={scratch}", "-o", target.with_suffix(".olean"), target],
                 cwd=ROOT / "lean", check=True)
-        run([*LEAN, HERE / "Joint.lean"], env={**environ, "LEAN_PATH": directory},
-            cwd=ROOT / "lean", check=True)
+        for source in ("Joint.lean", "Census.lean"):
+            run([*LEAN, HERE / source], env={**environ, "LEAN_PATH": directory},
+                cwd=ROOT / "lean", check=True)
 
 
 if __name__ == "__main__":
