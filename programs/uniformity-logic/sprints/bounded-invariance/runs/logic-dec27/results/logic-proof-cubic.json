@@ -1,0 +1,43 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-proof-cubic",
+  "question": "Under proof, compare the $bL(m)$ crossing class of 8627d01fc3c12ba8393d468b09c9858f52a77487 with the two forward heads of 5b96ec44e5187fe6bc0bb1149ad25057889f4b44 changing only their gap to $L(m)^3$, where $L(m)=\\lceil\\log_2(m+2)\\rceil$. Keep the charged final move, squared-logarithmic work and name bounds, length track, common complete branch, host filtering and exact outputs. Can each cubic-gap producer be compiled into one logarithmic-crossing producer with a polynomial-time proof map for every input, and with all spurious certificates harmless for soundness? Require the crossing cap even on malformed inputs or explicitly isolate a reliance on discard. Test the converse against the existing output-cut obstruction. Compare the resulting implications for finite soundness and common-target translation without assuming that equality of finite inspections suffices. Pin the first obstruction if a transfer fails. Structural only, no cryptanalysis or solver development. Protect through 13:28 UTC unless resolved or decisively blocked.",
+  "family": "PROOF",
+  "test": "Test synchronized accesses on a single immutable source with long runs of unequal head speeds and late fallback. Bound crossings at every cut in both directions including certificate checks.",
+  "verifies": null,
+  "summary": "Every cubic-gap producer compiles to $2m$ custom bits with at most $L(2m)$ crossings per cut on all inputs. Both finite tests equal $H_3$, yet direct reverse simulation can require exponential length in the cube root of $m$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-proof-heads",
+    "extends=logic-dec27/logic-proof-logcross",
+    "uses=logic-dec27/logic-proof-rereads",
+    "uses=logic-dec27/logic-proof-space"
+  ],
+  "subjects": [
+    "proof translation",
+    "bounded space",
+    "two-head automata"
+  ],
+  "significance": "Logarithmically many crossings suffice and can be necessary with polynomial proof length. Even two sweeps can require $\\Omega(2^{m^{1/3}})$ bits in every sound cubic-gap target. The partial common-target converse includes that same example.",
+  "prior": "Holzer, Kutrib and Malcher Example 9 compare adjacent histories. Glaister and Shallit Theorem 1 separates pairs. Grohe, Koch and Schweikardt Lemma 4.1 charges reversals. The pinned output-cut bound gives the reverse lower bound. Here arrival queues and separated block visits control every proof cut even when the translator changes the input. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cubic/record.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cubic/compiler.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cubic/bounds.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cubic/translation.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cubic/split.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cubic/relative.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cubic/Queue.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cubic/Blocks.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cubic/Live.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cubic/Cover.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cubic/controls.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cubic/interfaces.py"
+  ],
+  "published": "2026-12-27T09:59:46Z",
+  "obligation": "proof",
+  "premises": "Let $Q$ allow two forward heads at gap $L(m)^3$ and $C$ allow $bL(m)$ total crossings per cut. Keep the binary length track, final moves, squared work and name bounds, polynomial clocks, fallback and padded common branch. Residue sweeps verify both projections of one immutable input. A single inspector covers every description in polynomial time per description. A single unrestricted target needs an exact polynomial-time proof writer for every sound source. For $C_{\\mathrm{live}}$ bound the union of live names across all visits to each cut by $O(L(m)^2)$.",
+  "gap": "Finite inspection equals $H_3$. Translation satisfies $H_3\\Rightarrow P(C)\\Rightarrow P(Q)\\Leftrightarrow P(C_{\\mathrm{live}})\\Rightarrow H_2$. The ordinary one-way implications remain open in reverse. A spatial rewrite preserving refutability on every accepted pairing can need nearly $L(m)^3$ assignment bits after a polylogarithmic record. That restriction does not follow for unrestricted targets. Lean checks four groups of lemmas. The reductions and dependencies on earlier oracle constructions are hand arguments."
+}

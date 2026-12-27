@@ -1,0 +1,46 @@
+# Cubic gap versus logarithmic crossings
+
+**Decision for the [proof obligation](../../../../../../OBLIGATIONS.md).** Retain a candidate compiler, matching order bounds and a partial common-target converse. No independent review is claimed. Write $`L(m)=\lceil\log_2(m+2)\rceil`$. Use $Q$ for the two forward heads at gap $`L(m)^3`$ and $C$ for one two-way proof head at most $`bL(m)`$ times across each cut in total.
+
+| Comparison | Result |
+|---|---|
+| [Compile a supplied cubic-gap proof](compiler.md) | Exactly $2m$ custom bits. All spurious certificates give the fallback. At most $`L(2m)`$ crossings per cut even on malformed words, including all checks and returns. |
+| [Necessity of crossings](bounds.md#logarithmically-many-crossings-can-be-necessary) | One sound $Q$ source requires order $`\log m`$ crossings somewhere on almost all displayed labels at any fixed polynomial length bound. |
+| [Reverse exact compilation](bounds.md#the-reverse-direction-costs-exponential-in-a-cube-root) | Even two sweeps can require $`\Omega_E(2^{m^{1/3}})`$ bits in each sound $Q$ target $E$. A padded proof map of order $`2^{m^{1/3}}`$ works for every fixed $C$ source. |
+| [Finite inspection and translation](translation.md) | $`S(C)\Leftrightarrow S(Q)\Leftrightarrow H_3`$ and $`H_3\Rightarrow P(C)\Rightarrow P(Q)\Leftrightarrow P(C_{\mathrm{live}})\Rightarrow H_2`$. |
+| [First failed rewrite](split.md) | A spatial transformation preserving refutability on every accepted pairing can need nearly $`L(m)^3`$ assignment bits even with polylogarithmic extra state. |
+| [Shared oracle tests](relative.md) | Both finite questions become $`H_{3,2}`$ under the pinned access convention. Existing examples separate the two outer translation implications in reverse. |
+
+Here $S$ inspects every description through a unary bound. $P$ requires actual polynomial-time maps from all sound competitors to a single **unrestricted** TAUT system. $`H_j`$ charges $`cL(t)^j`$ cells per tape at actual acceptance. All candidates keep the fixed length track, squared work and name charges, final moves, fallback and complete branch. The compiler preserves strings, even on the common branch and on late failure. Comparing existence of targets requires separate reasoning. For $`C_{\mathrm{live}}`$ charge only distinct names still needed at *some* crossing of a given cut, with a squared bound on their union. The ordinary equivalence with $P(Q)$ includes the very two-sweep example defeating direct compilation.
+
+The [earlier mass comparison](../logic-proof/mass.md) at `a8762de23283556440c06c8e494b37c1d7a7a2e0` separates binary weights from a particular signed-unit target, charging the bits actually written. Here the obstruction holds against **every** sound target at the specified gap, by splicing two proof words sharing the same short output-cut record. Both conclusions depend on the specific complete branch. Neither obstructs a target free to choose another proof representation.
+
+## Nearby results and scope of the changes
+
+- [Holzer, Kutrib and Malcher, Example 9](https://arxiv.org/pdf/0906.3051#page=5) compare successive computation rows with two forward heads. Here the verified rows must fit the actual gap, the time comes from an invertible length and failed histories lose their entire output. The forward compiler instead splits the chronological arrivals into residue checks, including a deterministic completion of both projections after a fault.
+- [Bose, Krishna, Muscholl and Puppis, Section 1](https://users.dimi.uniud.it/~gabriele.puppis/articles/FOSSACS%202021.pdf#page=2) discuss changing origins while preserving the input and output of a word transduction. Our proof writer may replace the input. The new producer has to be safe on every other certificate too.
+- [Grohe, Koch and Schweikardt, Lemma 4.1 and Appendix D](https://arxiv.org/pdf/cs/0505002#page=15) use communication across a data split under a reversal and space budget. Here the restriction is per cut, and a selected proof may lay out the data arbitrarily. The span argument locates a split after seeing that layout. The output splice uses the distinguishing-pairs principle of [Glaister and Shallit, Theorem 1](https://cs.uwaterloo.ca/~shallit/Papers/nfa.pdf#page=2) and the [prior two-head bound](../logic-proof-heads/outputs.md#counting-the-strings-that-a-bounded-gap-can-reach).
+- [Sağlam and Tardos, Section 1.2](https://arxiv.org/pdf/1304.1217#page=3) study randomized communication for exists-equal. [Göös, Pitassi and Watson, Lemma 3.5](https://courses.cs.washington.edu/courses/cse599i/24sp/papers/GoosPitassiWatson_2020_journal.pdf#page=7) give a density restoration argument. Our exact product-cover proof restricts just heavy single coordinates on shifted pairs. The checked record must admit free joining. An [unverified helper](https://arxiv.org/pdf/1710.09143#page=3) would already be able to announce a Boolean answer.
+- [Mengel and Wallon, Theorem 9](https://arxiv.org/pdf/1905.05290#page=11) relate width and communication using structured representations and balanced partitions. Our particular split is forced by the source proof order and has two separately charged existential records. We give its counting argument directly.
+- [Chen, Flum and Müller, pp. 5–7](https://basics.sjtu.edu.cn/~chen/papers/EATCS.pdf#page=5) discuss the soundness guard. [Chen and Flum, Theorem 34](https://basics.sjtu.edu.cn/~chen/papers/3hal-fel.pdf#page=31) address uniform polynomial time per machine for the unrestricted halting question and p-optimal proofs. These restricted implications do not settle that equivalence's open existence questions.
+
+### Search limits
+
+I used the program and research history searches and checked the pinned sources directly. Semantic history reported stale data. Offline scholar searches included crossing sequences, multi-head synchronization, word transducers, logspace proofs, CNF encodings, rectangle covers and exists-equal. The local sources include S2AG CS dated 2026-11-10 with citing years from 2020 and abstracts from 2018, arXiv release 316 through 2026-12-25 and Crossref links to arXiv dated 2026-07. I examined reference and citing lists by preprint and publication identifiers where available and compared the statements above online. For example, `1304.1217` and its FOCS DOI found 11 S2AG citing records but no indexed references. Both versions of `2101.08011` found 22 references. The SAT 2019 DOI linked to the graph-width work and the SIAM lifting DOI missed locally despite preprint matches. The older crossing-sequence records have incomplete backward coverage, and I could not reopen the full Hennie scan. No priority claim follows.
+
+## Replay and remaining decisions
+
+Run `python3 -B controls.py` and `python3 -B interfaces.py` in this directory. The first compares the chronological interpreter with an independent direct trace on all 21,845 binary certificates of even length through 14, leaving 255 genuine words. It checks a gap of 2,197 with a peak queue of 550 bits, both leaders, clipping, corruption of the last bit, late failure and a terminal overflow. There are also 512 block templates, 10,000 interval lists and 10,000 positive length tests. The second checks 7,776 name traces, charged row moves, 10,001 length choices, 256 table pairs and 184 shifted families. Omitting the common index across chunks produces 32 false agreements in that table test. These are finite controls of components.
+
+Use the repository's Lean 4.19.0 from `lean` with `-t0 -DwarningAsError=true -j1` and the relative path of each file, importing only `Std`.
+
+| File | Checked statement | Axioms reported |
+|---|---|---|
+| [Queue.lean](Queue.lean) | Leading and trailing updates, residue agreement and budget arithmetic | `propext` and `Quot.sound`, just `propext` for `joinPasses` |
+| [Blocks.lean](Blocks.lean) | Many spans force a stationary block or a separated pair | `propext`, `Classical.choice`, `Quot.sound` |
+| [Live.lean](Live.lean) | Aliased live slots with a consistent decoder give exactly one consistent reading per name | Same three |
+| [Cover.lean](Cover.lean) | Marginal bounds and projection coverage imply the witness count | Same three |
+
+The machine constructions, splices, history checks, CNF layouts, density restriction, oracle dependencies and implications between existence assertions remain hand arguments. The two principal parent revisions are pinned in [the compiler](compiler.md), and the fixed padded branch in [the source note](../logic-proof/sparse.md#source-and-costs) was checked at `79a3d2e5a899923a6b2e4859ec1953f2d94ee06e`.
+
+**Next decision.** Keep the full $`P(Q)\Rightarrow P(C)`$ open. A distinct test is to allow a translator to select one history using the whole proof, requiring the unrestricted target to verify only that selected dependency. Check soundness on hostile frames separately. The product-cover obstruction uses exact equivalence for every accepted local pairing. It supplies no bound when an additional global verifier can rule out those pairings. An independent review should test the chronology of the auxiliary formula, especially clauses split over crossings and the freeze of a late fallback before any output in the forward compiler.

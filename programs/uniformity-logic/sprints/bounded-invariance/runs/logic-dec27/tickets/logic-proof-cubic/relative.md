@@ -1,0 +1,29 @@
+# Tests with a shared charged oracle
+
+These are conditional deductions from the [three candidate oracle constructions](../logic-proof-logcross/oracles.md) at `8627d01fc3c12ba8393d468b09c9858f52a77487`, including their short path lemma. They leave the ordinary reverse implications open. Use exactly the [common oracle convention](../logic-proof-rereads/barrier.md). All machines, translators, targets and formula meanings use the same oracle $O$. Charge each query bit and the reply, reset on reply and retain cumulative visited extents. Each variable argument of an oracle literal counts for retreat, and its arity is bounded by the squared work allowance. Use the corresponding common branch for $`\mathrm{TAUT}^O`$.
+
+Write $`H_{3,2}^O`$ for the blank test with cubic work and **squared** query-tape caps, each with a positive coefficient at actual acceptance. Then
+
+```math
+ H_3^O\ \Longrightarrow\ H_{3,2}^O\ \Longleftrightarrow\ S^O(C)\ \Longleftrightarrow\ S^O(Q)\ \Longrightarrow\ P^O(C)\ \Longrightarrow\ P^O(Q)\ \Longrightarrow\ H_2^O.
+```
+
+Indeed, the [certificate simulation](compiler.md) retains the source's query track and budget in each pass, makes every real call and checks the literal arities when parsing. All oracle responses repeat on the same words. This gives the same compiler and proof writer, including the number of crossings on malformed proofs. Invoke the [cut test and measured guard](../logic-proof-logcross/logcross.md) for $C$ and the same stationary oracle reflection for $Q$. For reflection enforce the charged query word in consecutive rows, use a length selector and check the indicated actual oracle literal for that length, as in [the pinned proof](../logic-proof-logcross/logcross.md#translation-and-the-first-missing-step).
+
+For the remaining finite reduction from an inspector for $Q$ to $`H_{3,2}^O`$, use [the row comparison](translation.md#finite-tests). Add the query word, length and visited extent to each row with capacity $`c'L(t)^2`$. Enlarge the row constant for this, without enlarging the simulated query cap. Require the initial empty word, canonical padding, all appends, extent charges and resets. At a reply compare the claimed answer with an actual query copied from the old row. This word fits physical work and the query tape despite the larger complete row. Enforce the final charged move on this tape too. No cubic physical query occurs.
+
+## Reusing the same three oracles
+
+- The [strict query-length example](../logic-proof-logcross/oracles.md#oracle-with-a-strict-query-length-distinction) already gives $`S^\Omega(Q)`$ with $`\neg H_3^\Omega`$.
+- The [padded truth example](../logic-proof-logcross/oracles.md#oracle-b-gives-translation-without-finite-inspection) gives $`P^B(C)`$, hence $`P^B(Q)`$, with $`\neg S^B(Q)`$. Padding a **supplied** formula works there without locating a bad proof.
+- The [inspection example](../logic-proof-logcross/oracles.md#oracle-a-gives-inspection-without-translation) gives $`H_2^A`$ and in fact $`\neg P^A(Q)`$. This last conclusion needs a further proof map, given next. Failure of a translating target for all of $C$ alone would not imply it.
+
+### Transport just the diagonal competitors
+
+For every target index $i$ use the exact [competitor](../logic-proof-logcross/oracles.md#one-competitor-per-proposed-target) $`D_i`$ of the original construction. It requires a custom length $`n=2^a`$, $`a\ge2`$, with $`h=2a^2`$, a row name $z$ of $h$ bits, a list $`v_0,\ldots,v_{a-1}`$ of $h$-bit labels and zero padding. If this does not fit or any edge between the selected vertices is absent, the result is $`\tau`$. On success the output is the fixed negation of one clause containing the oracle atom for the mark address at this row with $h$ variable bits. Its exact text depends only on $i,a,z$.
+
+Use a $Q$ candidate at custom length $`M=n^2`$. Require the original length and fit tests, zero prefix, $z$, then $a$ identical copies of the label list of width $`W=ah=2a^3`$. This fits since $`n\ge(a+1)h`$ on the allowed scales and $`M\ge h+aW`$. Have both heads verify padding and read $z$ together. Advance one head by $W$, which is at most $`L(M)^3`$. Compare the $a-1$ adjacent pairs of copies bitwise at that offset. On pair $j$, indexed from zero, store label $j$ and check its required edge with every later label encountered in that copy. Pause for explicit charged edge queries. All ordered part pairs in the specified increasing order are covered once. The equality chain enforces one list. Store $z$, the anchor and current label, indices and query words in $`O_i(a^2)`$ cells per tape. Print the same atom only after all checks. Fail stationary to $`\tau`$ and obey the gap even at the final marker. Choose the clock and arity coefficient sufficiently large.
+
+The polynomial-time proof map copies the fixed branches, sends bad formats to the empty proof, and expands each well-formatted list without needing to know any edge answers. Every other successful certificate uses a list admissible on the old proof. Thus whenever $`D_i`$ is sound, so is the new candidate and a translator for it would compose to translate $`D_i`$ on its **original** inputs. But the [stage for each pair](../logic-proof-logcross/oracles.md#stage-for-a-pair) defeats every such polynomial-time composition for a sound proposed target of index $i$, ensuring $`D_i`$ is sound in that case. The old enumeration already includes these compositions, so there is no change of scale or stage schedule in the oracle itself.
+
+These examples address the outer reverse arrows. None makes $`P^O(Q)`$ true with $`P^O(C)`$ false. The ordinary live-name argument also used a constant number of semantic flags per crossing in addition to live names. A partially assembled oracle atom can carry further variable-dependent argument bits. No extension of that partial converse to this oracle language is assumed here.
