@@ -1,0 +1,44 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-check-certificates",
+  "question": "For $n,m\\ge1$ let $S$ be any total search relation on $\\{0,1\\}^n$ with finite answer set. Define $w$ as the minimum width of a finite rooted binary subcube DAG solving it, where each node is a subcube and width is the largest number of fixed letters including at leaves. Alice has $x\\in[m]^n$ and Bob has $y\\in(\\{0,1\\}^m)^n$. All pairs are allowed. Solve $S$ on $z_i=y_i[x_i]$ with a finite rooted binary rectangle DAG. Each rectangle is an arbitrary product set. Both models have a full root, two children covering each internal node, unrestricted overlaps, enlargement and reuse, and a common answer valid on the whole of each sink. Require zero error with no distributional or depth constraints. Does an absolute $C>0$ exist such that for all positive integers $t,d$ with $t\\le w$ and $m\\ge C(t+d)2^{d/t}$ the number of physical rectangle vertices, including all sinks and counting each vertex only once, is strictly greater than $2^d$?",
+  "family": "CHECK",
+  "test": "Review this statement only. Freeze prior exposure and your independent test before disclosure. Protect for three hours unless settled or invalidated earlier. State the hypotheses and exact scope of the verdict. Structural only. No cryptanalysis or solver development.",
+  "verifies": "lift-certificates",
+  "summary": "For $1\\le t\\le w$ and $d\\ge1$, full Boolean Index with $m\\ge4096K(t+d)2^{d/t}$ requires more than $2^d$ rectangle DAG vertices, using the published spread constant $K$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Index lifting",
+    "rectangle DAGs",
+    "subcube width"
+  ],
+  "significance": "The terminal argument removes the ambient length from the address threshold without restricting certificates. The simulation pays for each physical vertex once.",
+  "prior": "Earlier CHECK assignments covered TRACE, SIGNED, two-address hosts, Boolean range and the explicit regular family. I knew density, projection and width arguments. The earlier range proof and CCC 2025 Theorem 11 have length-dependent losses. This check tests the new terminal step using a recurrence on the posterior product. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-certificates/review.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-certificates/audit.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-certificates/agreement.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-certificates/Agreement.lean"
+  ],
+  "published": "2026-12-27T07:11:09Z",
+  "obligation": "gadget",
+  "premises": "Take any total Boolean-input relation with finite answers and minimum binary subcube DAG width $w$, including sink widths. For $n,m,t,d\\ge1$ and $t\\le w$, use the exact full Index product with $n\\lceil\\log_2 m\\rceil$ address bits in per-letter encoding and $nm$ table bits. Two children cover each internal node. Overlap, enlargement, unbounded depth and arbitrary reuse are allowed, with one common answer per sink. Count all physical vertices once. For the constant $K\\ge1$ of de Rezende and Vinyals, CCC 2025 Lemma 13 with binary logs, take $C=4096K$. One global sequence of row and column deletions serves every incoming history.",
+  "gap": "The implication follows with the published spread lemma. A distinct row can realize each free word at a sink. Internal transitions require one row only for its own short request. Lean verifies the product agreement estimate. The posterior law, compression and graph simulation are checked by hand. No verdict on other parent claims.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T06:43:40Z",
+      "test": "Try to defeat a uniform constant using many irrelevant coordinates, many disjoint short certificates for one answer, and exceptional input strings. Test the conversion from a small rectangle DAG back to width strictly below $t$ under overlap, enlargement, incompatible local witnesses at shared descendants and exponential path multiplicity. A width obstruction need not give one input with long certificates. Check charges per physical vertex, extreme $t=1$, $t=w$, $d<t$, nonintegral $d/t$ and exact threshold equality. Look for any hidden dependence on $n$ or alphabet rounding and independently derive the loss from a local test on restrictions.",
+      "exposure": "I previously reviewed TRACE, SIGNED, the general two-address host bound, the Boolean range and the explicit regular family in this run. I know the sprint, related assignment and commit text, full-product Index lifting, rectangle sharing, projection, density and width arguments, and the fixed-alphabet polynomial calculus comparison. This is an independent test with substantial prior exposure to adjacent work. I have not yet audited this statement at its claimed uniform parameters."
+    },
+    "pin": {
+      "at": "2026-12-27T06:46:55Z",
+      "revision": "9d2a042ca014227960b6ca9a2b84ef120a6c7afb",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-certificates/proof.md": "12cd8de8c464fbd4741e52fdc4c6bc868e7c9239fd2d23ac625e660e0e5e419b"
+      }
+    }
+  }
+}
