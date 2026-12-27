@@ -1,0 +1,45 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-support-overlap",
+  "question": "Support TRANSFER on sn-clip-misses. Use its threshold split $H=[|x|\\ge p]$, $L=f\\lor H$, $U=f\\land H$, with $f$ increasing on the entire $n$-cube. Fix a positive shared binary DAG of size $b$ computing $L$ exactly. At a physical node let $S$ be a subproof support and $T$ the outside support in a complete context with one hole. Suppose $|S\\cap T|\\le d$ for every filling whose full support is a minimal true word of $f$ missed by $U$. Can some support-only acceptance rule $K$ with $U\\lor J_K=f$ always have total accepting rectangle count $(n+b+1)^{O(1)}2^{O(d)}$ summed over physical matrices including leaves? Decide especially $d=\\lceil\\log_2 n\\rceil$. Charge physical gates once, no tags, input negations or added raw inputs.",
+  "family": "SYNTH",
+  "test": "Reuse. At 01:01:05 UTC the receiver predicted exact counts work on multilinear proofs but can fail on overlaps. Check the applicable rectangle or color-coding comparison against its primary statement. Contrast the elementary enumeration of common labels with coloring before pruning in sn-proof-deficit at 80e5dd1911e2ac2ce7ebef117a2b09b966783c68. Test an adverse family forcing opposite decisions on cross fillings even under a new support rule. Fixing this producer is deliberate. Test changing it separately. Relay a published pin for actual use or the first mismatch with the optimized price. Bounded structural probe to handback or cutoff. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "On a fixed quadratic-size producer, even zero overlap on all missed minima can force $2^{n/8}$ rectangles for every support rule. Deleting gates gives one rectangle per node.",
+  "outcome": "refuted",
+  "links": [
+    "extends=sn-dec26/sn-clip-misses",
+    "uses=sn-dec26/sn-proof-deficit",
+    "uses=sn-dec26/sn-overlap",
+    "uses=neg-dec25/neg-share-eliminate"
+  ],
+  "subjects": [
+    "proof supports",
+    "rectangle covers",
+    "threshold split"
+  ],
+  "significance": "One missed weight permits local counting at zero overlap. Two consecutive weights already force exponentially many rectangles. The receiving notes at 20c8b8c31 recognize the stronger distinct-set bound and the fixed-producer limitation.",
+  "prior": "Friesen et al. v3 (1a,b) give the one-matrix test. Lingas and Persson v1 Theorem 1 counts occurrences after replacement. The obstruction here forces one common completion across two gates. TRANSFER (4) gets the underlying budget recurrence once. Grouping by equal set differences improves the exponent. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/fixed.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/local.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/layers.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/groups.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/use.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/sources.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/Charge.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/Boundary.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/fixed.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/local.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/layers.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/groups.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/check.py"
+  ],
+  "published": "2026-12-27T01:37:52Z",
+  "obligation": "reuse",
+  "premises": "A fixed shared positive binary DAG computes $L=f\\lor H$ exactly, with $U=f\\land H$ on the full cube. One rule on raw supports must satisfy $U\\lor J_K=f$. Charge every physical matrix including leaves. The bound on overlap applies to every proof of each missed minimum.",
+  "gap": "The same fixed examples have cheap redesigns. Grouping child records gives polynomial redesign at constant overlap and a quasipolynomial estimate at logarithmic overlap for polynomial producer size. The requested redesign bound under just the missed-minimum promise is open at logarithmic overlap."
+}
