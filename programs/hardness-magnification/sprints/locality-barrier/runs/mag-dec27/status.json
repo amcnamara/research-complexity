@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T05:32:45Z",
-  "catalog_revision": 18,
+  "as_of": "2026-12-27T05:38:40Z",
+  "catalog_revision": 20,
   "tickets": [
     {
       "id": "mag-local",
@@ -172,9 +172,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:04:52Z",
-      "expires_at": "2026-12-27T06:28:19Z",
+      "expires_at": "2026-12-27T06:35:45Z",
       "description": "Can a one-sided approximate distinctness encoding use a subquadratic number of different nonaffine outputs?",
-      "checkpoint_at": "2026-12-27T05:28:19Z"
+      "checkpoint_at": "2026-12-27T05:35:45Z"
     },
     {
       "id": "mag-check-error",
@@ -198,9 +198,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:12:47Z",
-      "expires_at": "2026-12-27T06:32:00Z",
+      "expires_at": "2026-12-27T06:34:11Z",
       "description": "How many adaptively selected wire values distinguish all accepted tables of an exact decision circuit?",
-      "checkpoint_at": "2026-12-27T05:32:00Z"
+      "checkpoint_at": "2026-12-27T05:34:11Z"
     },
     {
       "id": "mag-local-length",
@@ -211,9 +211,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:15:14Z",
-      "expires_at": "2026-12-27T06:26:11Z",
+      "expires_at": "2026-12-27T06:33:22Z",
       "description": "How deep must adaptive parity trees be for an exact near-linear-length reduction from distinctness?",
-      "checkpoint_at": "2026-12-27T05:26:11Z"
+      "checkpoint_at": "2026-12-27T05:33:22Z"
     },
     {
       "id": "mag-rank-quadratic",
@@ -224,9 +224,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:17:30Z",
-      "expires_at": "2026-12-27T06:31:02Z",
+      "expires_at": "2026-12-27T06:35:55Z",
       "description": "Can all shared quadratic masks on edited decision trees be removed at linear cost in minimum shifted rank?",
-      "checkpoint_at": "2026-12-27T05:31:02Z"
+      "checkpoint_at": "2026-12-27T05:35:55Z"
     },
     {
       "id": "mag-charge-semantic",
@@ -237,9 +237,35 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:20:15Z",
-      "expires_at": "2026-12-27T06:27:46Z",
+      "expires_at": "2026-12-27T06:33:25Z",
       "description": "Do sublinear total block messages depending only on local data and one outside parity force $(3-o(1))N$ gates under arbitrary sharing?",
-      "checkpoint_at": "2026-12-27T05:27:46Z"
+      "checkpoint_at": "2026-12-27T05:33:25Z"
+    },
+    {
+      "id": "mag-merge-feedback",
+      "question": "At paid De Morgan inner threshold $s=n^2$ for exact MCSP, fix a prefix block of length $B=2^{n-h}$ with $h=\\lfloor n/2\\rfloor$ or $B=\\Theta(n^4\\log n)$. Consider a deterministic two-party protocol on that block and its complement, recording the final answer. For each nonempty transcript rectangle, assume the outside cell contains a cylinder fixing at most $q$ arbitrary raw rows. At typical prefix weights, how large can $q$ be while each such transcript must identify every local pattern of weight at most $t=\\lfloor n\\log_2 n/8\\rfloor$? Give a quantitative guarantee and test where it can fail, distinguishing accepting traces from rejecting ones. Contrast fixed one-way boundary width, interactive feedback and global adaptive inspections, including their actual circuit costs. Merge obligation. Structural only, no cryptanalysis or solver development. Protect through 09:24:44 UTC unless settled.",
+      "family": "MERGE",
+      "test": "Record your guarded permutation control and the one-bit OR failure. Can a whole family of equal-weight copies coexist for arbitrary prescribed outside values? Test equality ties at unit prefixes, the cost of sparse writes and whether an unextendible partial assignment gives a converse. Check SYNTH 9d63cdc75 against the required transcript and count shared gates only once.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T05:33:43Z",
+      "expires_at": "2026-12-27T06:38:31Z",
+      "description": "How many outside rows must an interactive transcript constrain to hide two sparse block patterns in exact MCSP?",
+      "checkpoint_at": "2026-12-27T05:38:31Z"
+    },
+    {
+      "id": "mag-oracle-two",
+      "question": "Fix the exact charged De Morgan inner threshold $s=n^2$ and packed prefix block size $B=2^m=\\Theta(n^4\\log n)$ on $N=2^n$ rows. For typical prefixes, a message $M(x,z(y))$ is sufficient for decision at every fixed complement $y$. Here $x$ is the local block and $z$ consists of two arbitrary affine bits of the outside rows. There is no physical stop or locality condition on the implementation. Must every attainable branch distinguish all patterns of weight at most $\\lfloor n^2/16\\rfloor$? Give a bound or a failure with exact decision preserved. Separate this semantic issue from the known multiple physical ports result and from CHARGE on extraction. Relate the outcome to the packed oracle price and the effect of redesign. Structural only, no cryptanalysis or solver development. Protect to 09:24:44 UTC unless settled.",
+      "family": "ORACLE",
+      "test": "The supervisor one-bit test uses disjoint prefix swaps, a low-cost small-bias starting distribution and an orbit of decision-preserving conditional flips. One affine selector makes each flip affine. Two can create nonlinear group elements, so test whether the entropy averaging survives. One unrestricted outside OR can collapse the zero branch. Compare the adaptive oracle redesign from SYNTH separately. The supervisor hour-two proof will be provided after delivery.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T05:33:46Z",
+      "expires_at": "2026-12-27T06:38:28Z",
+      "description": "Can two affine bits of the outside data hide a collision of sparse block messages in exact MCSP?",
+      "checkpoint_at": "2026-12-27T05:38:28Z"
     }
   ]
 }
