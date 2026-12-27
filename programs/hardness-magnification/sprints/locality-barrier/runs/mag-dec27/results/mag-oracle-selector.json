@@ -1,0 +1,33 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-oracle-selector",
+  "question": "For $B$ data bits and one free selector bit $z$, a single ordinary circuit with $D=o(B)$ outputs computes $M(x,z)$. Only the joint map $(M(x,0),M(x,1))$ must be injective on the Hamming ball of radius $t$, where $t/\\log B\\to\\infty$ and $t=o(B)$. Can the $3B-o(B)$ ordinary lower bound survive this one bit, or can a shared circuit beat it? Obtain a gate inequality improving the naive duplication loss, or a countermodel or precise failure of the injection proof. Use charged De Morgan gates and distinguish any arbitrary binary variant. Apply to qualifying packed bottom blocks for exact $s=n^2$ MCSP when all outside dependence enters via a single bit of the complement per block, counting each local circuit once. Distinguish that interface from an unrestricted decider. Compare an actual oracle recoding. Structural only. Protect until 08:24:44 UTC unless settled.",
+  "family": "ORACLE",
+  "test": "Specializing and duplicating both settings loses a factor of two. Test whether physical binary gates downstream of the selector can be shared enough to realize that loss. Contrast a selector that is a single outside raw wire with a general bit. The alignment report gives the all-context residual criterion. Preserve the assumptions behind each use of the sparse injection bound.",
+  "verifies": null,
+  "summary": "At $s=n^2$, one complement bit per packed block preserves the $(3-o(1))N$ gate bound for exact MCSP with sufficient physical messages of total width $o(N)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-oracle"
+  ],
+  "subjects": [
+    "locality"
+  ],
+  "significance": "Each live pattern has an attainable setting that isolates it. This changes the product of image sizes to a sum. The binary incoming-edge bound fails for the matched oracle. Fixed physical interfaces alone cannot rule out all unrestricted redesigns.",
+  "prior": "Zhang v1, Sections 4.1–4.4 and 5.2, especially Theorem 4.6 and Remark 4.5. The supervisor prefix report supplies repetition, MERGE the packed projection index and SYNTH the shared equality and redesign comparisons. Adaptive replacements, port accounting, joint bounds and paired redesign are hand arguments with partial Lean checks. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-selector/selector.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-selector/joint.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-selector/ports.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-selector/Repeat.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-selector/Charge.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-selector/controls.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-selector/checks.md"
+  ],
+  "published": "2026-12-27T05:20:04Z",
+  "obligation": "locality",
+  "premises": "Exact MCSP at $s=n^2$, $N=2^n$. Qualifying packed blocks have physical message cones stopped at complement-only ports. Equal messages suffice for each fixed completion. Total width $o(N)$, mean ports $o(n^2/\\log n)$, shared gates counted once. The common face uses the topology in Zhang v1 Theorem 4.6. An oracle recoding uses $O(N/n^2)$ answers, arity $O(n^4\\log n)$, path $O(n/\\log n)$ and $O(Nn^2\\log n)$ wires.",
+  "gap": "A prescribed sublinear width plus port budget can be defeated by $o(N)$ added gates. No normalization to this physical interface is known. With only joint injection on a ball of radius $t$ with $\\log B=o(t)$, $t=o(B)$ and $D=o(B)$, the charged De Morgan bound here is $(2-o(1))B$ and the coefficient three is open. Full binary admits $5B/2$ gates and needs at least $(7/4-o(1))B$."
+}

@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T05:16:39Z",
-  "catalog_revision": 17,
+  "as_of": "2026-12-27T05:20:04Z",
+  "catalog_revision": 18,
   "tickets": [
     {
       "id": "mag-local",
@@ -53,8 +53,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T03:26:19Z",
       "expires_at": null,
-      "description": "Which joint outputs are forced when a shared De Morgan circuit decides exact MCSP at threshold $n^2$?",
-      "checkpoint_at": "2026-12-27T05:14:12Z"
+      "description": "Which joint outputs are forced when a shared De Morgan circuit decides exact MCSP at threshold $n^2$?"
     },
     {
       "id": "mag-oracle",
@@ -158,12 +157,12 @@
       "family": "ORACLE",
       "test": "Specializing and duplicating both settings loses a factor of two. Test whether physical binary gates downstream of the selector can be shared enough to realize that loss. Contrast a selector that is a single outside raw wire with a general bit. The alignment report gives the all-context residual criterion. Preserve the assumptions behind each use of the sparse injection bound.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T04:38:06Z",
-      "expires_at": "2026-12-27T06:07:16Z",
+      "expires_at": null,
       "description": "How much ordinary gate cost survives when one outside bit selects a local message?",
-      "checkpoint_at": "2026-12-27T05:07:16Z"
+      "checkpoint_at": "2026-12-27T05:16:58Z"
     },
     {
       "id": "mag-fiber-width",
@@ -200,9 +199,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:12:47Z",
-      "expires_at": "2026-12-27T06:16:10Z",
+      "expires_at": "2026-12-27T06:19:38Z",
       "description": "How many adaptively selected wire values distinguish all accepted tables of an exact decision circuit?",
-      "checkpoint_at": "2026-12-27T05:16:10Z"
+      "checkpoint_at": "2026-12-27T05:19:38Z"
     },
     {
       "id": "mag-local-length",
@@ -223,11 +222,24 @@
       "family": "TARGET",
       "test": "Use the supervisor transfer sent after ca060b22d. Weight the XOR slacks in the shared coefficient expansion of mag-charge by downstream path counts instead of enumerating masks. Test disjoint second-difference faces against a deep exceptional path and simultaneous first-degree correction, including the effect of a wrong coefficient on later estimates. Do not assume a large-gap bound on every column or independent masks in different leaves. Check the joint gate budget at the original edit radius.",
       "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T05:17:30Z",
+      "expires_at": "2026-12-27T06:17:38Z",
+      "description": "Can all shared quadratic masks on edited decision trees be removed at linear cost in minimum shifted rank?",
+      "checkpoint_at": "2026-12-27T05:17:38Z"
+    },
+    {
+      "id": "mag-charge-semantic",
+      "question": "Take exact MCSP on $N=2^n$ rows with paid De Morgan inner threshold $s=n^2$, YES set $Y$ and binary outer DAG. Fix $h=n-m$ address bits with $B=2^m=\\Theta(n^4\\log n)$ rows per prefix. For every prefix $p$ with $\\binom{h}{|p|}>\\log_2 |Y|$, a designated list of signals is, as functions only, $M_p(x,\\bigoplus y)$ where $x$ is its block and $y$ the other rows. At each fixed $y$, equal messages imply equal decisions. Total listed width is $o(N)$. Remove all physical cone and stop assumptions of mag-oracle-selector. Arbitrary mixing and sharing are permitted and the parity need not be a wire. Does the joint observed vector cost at least $(3-o(1))N$ gates counted once? Prove a bound or quantify the first failure. Separate a bound on messages from one on exact decision. Structural only. No cryptanalysis or solver development. Protect until 09:24:44 UTC unless settled.",
+      "family": "CHARGE",
+      "test": "Compare the parity chain and paired cancellations against the physical argument at 0ea94556b. Supervisor test: for two sparse block patterns repeat each on one side of a prefix bit, adjust total parity on an exceptional row, then swap disjoint equal-weight copy pairs. Even when the two patterns differ in parity, after the first change the second copy sees the original outside parity. Check the margin in the qualifying orbit count. For joint injection at prescribed block parities, test a Zhang v1 Theorem 4.6 face extraction capped at $t=\\Omega(n^2)$ positions per block, paying one bit of ambiguity per block. Can saturated blocks be discarded during extraction? Do not sum independently specialized circuits.",
+      "verifies": null,
       "state": "open",
       "epoch": 0,
       "claimed_at": null,
       "expires_at": null,
-      "description": "Can all shared quadratic masks on edited decision trees be removed at linear cost in minimum shifted rank?"
+      "description": "Do sublinear total block messages depending only on local data and one outside parity force $(3-o(1))N$ gates under arbitrary sharing?"
     }
   ]
 }
