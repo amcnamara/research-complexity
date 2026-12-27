@@ -1,0 +1,45 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-menu",
+  "question": "Fix $0<\\gamma\\le1$. Let $N=2^n=BL$, $B=\\Theta(n^4\\log_2 n)$ and $t=\\lfloor n^2/32\\rfloor$. Partition $N$ designated raw input vertices into $L$ blocks of $B$ each. Take any finite acyclic Boolean circuit on these inputs with $S\\le(3-\\gamma)N$ other vertices, each a gate of fan-in at most two. Constants count as gates. Fan-out, wires and output designation are free. Fix $d=o(N)$. Are there positive constants $c_\\gamma,A_\\gamma$ such that, for all sufficiently large $n$, with $J=c_\\gamma(tL/\\log_2 n)n^{-A_\\gamma d/N}$, the following holds for every family of at most $2^J$ ordered lists of at most $d$ vertices each, including possible raw input observations? There is one set $I$ of raw inputs containing at most $t$ per block such that for each list there is a set of at most $|I|-2J$ vertices meeting every directed path from $I$ to a vertex on that list. The meeting set may depend on the list. Paths include their endpoints, including length-zero paths. This is an exact statement about the fixed directed graph.",
+  "family": "CHECK",
+  "test": "Independently test this statement only, cost obligation. Freeze prior exposure and a competing explanation and test before requesting the revision. Disclose the limits of verification. Review until 11:24:44 UTC or an earlier verdict. Structural work only.",
+  "verifies": "mag-synth-switch",
+  "summary": "With at most $(3-\\gamma)N$ gates, one block-capped $I$ admits a cut of size at most $|I|-2J$ per list in a menu of at most $2^J$, including raw taps.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Simultaneous directed vertex cuts"
+  ],
+  "significance": "One capped set of sources works across the prescribed lists even when they share few taps. The surviving edges and physical cuts may vary by list.",
+  "prior": "Checked mag-synth-switch switch.md and walks.md at 89bc583724c239a3d419a27472a7f41df7eb98eb. Zhang v1 Lemmas 4.2–4.3 and Theorem 4.6 give compressed graph and fixed-output comparisons. Hsieh, McKenzie, Mohanty and Paredes v2 Appendix A gives the three-walk argument. Earlier capped-face work treats fixed outputs.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-menu/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-menu/Menu.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-menu/checks.py"
+  ],
+  "published": "2026-12-27T08:37:46Z",
+  "obligation": "cost",
+  "premises": "Fix $0<\\gamma\\le1$ and take sufficiently large $n$ with $N=2^n=BL$, $B=\\Theta(n^4\\log_2 n)$, $t=\\lfloor n^2/32\\rfloor$. The fixed acyclic graph has $N$ raw sources partitioned into $L$ blocks and at most $(3-\\gamma)N$ gates of fan-in at most two, counting constants once with free fan-out, wires and output choice. For $d=o(N)$ and $J=c_\\gamma(tL/\\log_2 n)n^{-A_\\gamma d/N}$ the menu of at most $2^J$ lists of at most $d$ taps precedes one common choice of $I$ with at most $t$ sources per block. The cut may depend on the list. Raw taps, repeated taps, path endpoints and paths of length zero are included.",
+  "gap": "Only the simultaneous directed vertex cut statement on the fixed graph. Lean checks the fresh-walk gain and the lift under explicit path hypotheses. The reduction to those hypotheses, the common sampling estimate and the asymptotics are hand proofs. No decision, decoder or novelty claim.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T08:14:56Z",
+      "test": "Attack the order of the quantifiers via disjoint paths. Try a menu that routes almost all of every admissible input set to some one list, using raw observations, shared high-fanout vertices, parallel routes and a mixture of trees and bounded-degree graphs. Stress the case of many sources of outdegree two and three, with short collisions concentrated in a few blocks, and the regime $tL\\ll d=o(N)$ where taking all list endpoints is too costly. Test whether a single block-capped choice still loses $2J$ paths on every list, with an actual tail bound paying for $2^J$ choices and uniform constants when $d/N$ vanishes slowly. Check rounding, repeats, zero-length paths and unused inputs.",
+      "exposure": "Prior reviews in this run covered the affine image and adaptive depth statements, one-sided error, randomized De Morgan circuits, the finite capped face and vertex-cut inequality, and balanced affine observations. I have seen program background, sparse row and face counts, and graph cuts as bounds on Boolean images. I do not recall seeing a proof of this simultaneous list assertion."
+    },
+    "pin": {
+      "at": "2026-12-27T08:15:16Z",
+      "revision": "89bc583724c239a3d419a27472a7f41df7eb98eb",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-switch/Darts.lean": "d88654f2109c21b36cc0028b731d350e991506fce88f6d457c8f7b76d2680a04",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-switch/Menu.lean": "fd2b6bc976d59c267e4ff2389a076a03aa6f5ab8f9ce6e109ba2b5b65e3fb008",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-switch/controls.py": "da96419caa63d4ce29a7ebfbecaa0826d9dd2643b4364a128074ce607df27223",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-switch/switch.md": "afee685cd0fc2221b7bf625cad4722a10dcfd2ff042a07e2937f99aacc95fb56",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-switch/walks.md": "975a5492fcb9b6e6d8d33ed67c45cb809b5ec319825da3b2c85efc4fb4f879fe"
+      }
+    }
+  }
+}
