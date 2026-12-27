@@ -16,7 +16,7 @@ All runs of the construction halt. The same promises give
 undecidability of global emptiness and of finite synchronization.
 Inspection through a unary bound is polynomial per fixed description.
 
-In contrast, [the lower bound](stretch.md) forces bounded span with
+The [lower bound](stretch.md) forces bounded span with
 a constant request budget, even with fixed additive span allowance.
 Together the results put the necessary worst-case cost at least at
 order $`\log m/\log\log m`$ and the sufficient cost at most at order
@@ -108,8 +108,8 @@ If the validated label is $j'$ then
 $`a^4(Y_{j'}-Y_j)\equiv tB\pmod M`$. Reducing modulo $H$ and using
 that $H$ divides $M$, hence is odd, gives $`j'=j`$. It follows that
 $M/g$ divides $t$. Conversely after $M/g$ rounds the residue is
-again $`X_j`$. In $`[0,M+1]`$ this forces the actual sum of digits'
-value and carry to be $`X_j`$. An outgoing carry one would give
+again $`X_j`$. In $`[0,M+1]`$ the sum of the row value and carry must
+then equal $`X_j`$. An outgoing carry one would give
 $`X'+v'=X+v+B-M\le B+1`$, which is too small. Therefore the entire
 launch and zero carry are restored. The agreed proposal can be
 supplied at that time.

@@ -1,5 +1,6 @@
 """Adverse tests for the single-request replay argument, at block boundaries."""
 
+from collections import Counter
 from itertools import product
 from math import gcd
 
@@ -181,7 +182,68 @@ def arcs():
     print("valid joins", count, "overlaps", overlap, "broken without guard", broken)
 
 
+def arithmetic():
+    """Exhaust a scaled clock, with the new digit guard and nontrivial labels."""
+    counts = Counter()
+    for r in (8, 9):
+        M = A**r-1
+        launches = {}
+        for middle in product("01", repeat=r-6):
+            word = "1111" + "".join(middle) + "00"
+            if not good(word, 2):
+                continue
+            base = label_zero(word)
+            B, _ = values(base)
+            g = gcd(B, M)
+            # Scaled divisor cutoff four. Use two binary coefficients.
+            H = max(d for d in range(1, 5) if g % d == 0)
+            for j in range(H):
+                z = next(pair for pair in product((0, 1), repeat=2)
+                         if (pair[0]+A*pair[1]) % H == j)
+                rec = base.copy()
+                for i, digit in enumerate(z, start=4):
+                    rec[i] = rec[i][0], digit
+                assert B+1 < values(rec)[1] < M
+                counts["nonminimal integer"] += z[0]+A*z[1] != j
+                launches[tuple(rec)] = M // g
+        for initial, period in launches.items():
+            row = initial
+            carry = 0
+            for ticks in range(1, r*period+1):
+                bit, digit = row[0]
+                carry, out = divmod(digit+bit+carry, A)
+                row = row[1:] + ((bit, out),)
+                if carry or row[0] != E:
+                    continue
+                counts["possible"] += 1
+                if row[:4] != (E,)*4:
+                    counts["bad prefix"] += 1
+                    continue
+                # Read the first forbidden digit or terminal, including
+                # the just appended sentinel if the old row did not end.
+                for s, (b, x) in enumerate(row+(Z1,), 1):
+                    if x > 1:
+                        break
+                if (b, x) != Z0:
+                    counts["digit or sentinel"] += 1
+                elif s < r:
+                    assert 4*8 > r  # no successful short transcript
+                    counts["early"] += 1
+                elif row not in launches:
+                    counts["invalid record"] += 1
+                else:
+                    assert row == initial and ticks == r*period
+                    counts["aligned"] += 1
+            assert row == initial and carry == 0
+            counts["ticks"] += r*period
+        counts["records"] += len(launches)
+    assert counts["records"] == counts["aligned"]
+    assert counts["nonminimal integer"] and counts["early"]
+    print("scaled arithmetic", dict(counts))
+
+
 if __name__ == "__main__":
     assert __debug__
     embedded()
     arcs()
+    arithmetic()
