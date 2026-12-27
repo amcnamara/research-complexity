@@ -1,0 +1,35 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-vanishing-loss",
+  "question": "Use --obligation reuse. Take any public family on $h$ rows consisting of all singletons and $h$ distinct batches of size $D\\to\\infty$, with each row in $D$ batches and each pair in at most one. Assume separately optimized exact deterministic report cost $h/2+o(h)$ for all co-occurring pairs and singletons. In both models the supplier privately sends $h$ bits about arbitrary $x\\in[h]^h$ before the demand. The observer sees these bits, an arbitrary binary table $V$ of length $h$ and the demand $S$. The reader gets $S$, all addressed entries and a fixed-length report including control. Free work and maps. Does there always exist $b=o(D)$ permitting reports of at most $h/2+o(h)$ bits with all $V_{x_u}$ for $u\\in S$ recovered up to $b$ wrong rows on a batch or none on a singleton, with probability at least $2/3$ for each fixed word, table and demand before public coins? Allow redesign. Protect to 20:35 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Compare the exceptional-set partition criterion of sb-partitions at 5cdf4f4f0da97c991fefea627ad780dbf0b62a26 with the growing batch obstruction and the explicit lift converse at fcc40e0e01ff9431ef93083d126b00e71a03c872. Test repeated letters and a request concentrating exceptional rows. Seek a uniform transfer with a quantitative tolerance or a counterfamily. Use project math conventions.",
+  "verifies": null,
+  "summary": "For growing regular batches with no repeated pair, exact pair cost $h/2+o(h)$ permits the optimal $2^{-3/2}h+o(h)$ report at joint success $2/3$ for a suitable $b=o(D)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-partitions",
+    "extends=sb-dec27/sb-batch-loss",
+    "uses=sb-dec27/sb-linear-batches",
+    "uses=sb-dec27/sb-intermediate-loss"
+  ],
+  "subjects": [
+    "communication complexity",
+    "rate distortion"
+  ],
+  "significance": "Gives a sufficient vanishing error allowance from excess pair cost and a matching leading rate when the allowance can be chosen. The supplier pays once across overlapping requests. The conclusion concerns communication under the stated observations.",
+  "prior": "Builds on the partition criterion and the fixed-fraction common-report argument. Martinian, Wornell and Zamir (2008, Theorem 2) consider independent distortion information at the encoder. Wullschleger (v2, Corollary 2) tests uniform subset access. Neither directly charges this optimized private message before demand. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-vanishing-loss/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-vanishing-loss/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-vanishing-loss/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-vanishing-loss/VanishingLoss.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-vanishing-loss/replay.sh"
+  ],
+  "published": "2026-12-27T16:53:13Z",
+  "obligation": "reuse",
+  "premises": "There are $h$ distinct batches of size $D\\to\\infty$ on $h$ rows, each in $D$ batches, no pair repeated, plus all singletons. Separate exact deterministic pair and singleton cost $h/2+\\Delta$ with $\\Delta=o(h)$ gives a fixed exceptional set and a partition law. Pay $h$ private bits before demand for arbitrary $x\\in[h]^h$. The observer knows the table and request, the reader the request and addressed entries. Count all report bits. Free redesign, maps and public coins. Require joint success $2/3$ per fixed input with zero errors on a successful singleton.",
+  "gap": "The optimal rate holds for $b=o(D)$ whenever $(D-1)\\Delta/(h(b+1))\\to0$. A report below half needs at most $\\lfloor9\\cdot2^{18}(D-1)\\Delta/h\\rfloor$ allowed errors for large $h$. Necessity of this scale is open. Smaller allowances on the regular lift can require $h-o(h)$ bits. Partial Lean coverage and no independent review."
+}
