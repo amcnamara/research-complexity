@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T09:12:19Z",
-  "catalog_revision": 39,
+  "as_of": "2026-12-27T09:15:38Z",
+  "catalog_revision": 40,
   "tickets": [
     {
       "id": "mag-local",
@@ -448,9 +448,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T08:23:14Z",
-      "expires_at": "2026-12-27T10:11:35Z",
+      "expires_at": "2026-12-27T10:13:47Z",
       "description": "Below $(3-\\delta)N$ paid De Morgan gates, do exact block projection messages still need $\\Omega_\\delta(N/n^2)$ arbitrary one-bit queries?",
-      "checkpoint_at": "2026-12-27T09:11:35Z"
+      "checkpoint_at": "2026-12-27T09:13:47Z"
     },
     {
       "id": "mag-check-projection",
@@ -486,9 +486,22 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T08:49:09Z",
-      "expires_at": "2026-12-27T10:11:13Z",
+      "expires_at": "2026-12-27T10:12:27Z",
       "description": "Does the compressed decision construction apply in the published locality models at the same query size, depth and oracle assumptions?",
-      "checkpoint_at": "2026-12-27T09:11:13Z"
+      "checkpoint_at": "2026-12-27T09:12:27Z"
+    },
+    {
+      "id": "mag-check-hybrid",
+      "question": "Let $N=2^n$, $s=n^2$, $B=2^m=\\Theta(n^4\\log_2 n)$, $L=N/B$, $t=\\lfloor s/32\\rfloor$ and $T=Lt$. Let $Y$ consist of truth tables on $n$ variables realizable with at most $s$ paid De Morgan gates, charging each binary AND or OR, unary NOT and constant. Inputs, wires, fanout and output designation are free. Partition the table into $L$ blocks by the first $n-m$ address coordinates. Write $P_i$ for all restrictions of members of $Y$ to block $i$. An acyclic deterministic outer circuit must decide membership in $Y$ on all inputs and expose fixed lists of actual wires for the blocks. Each list depends only on its own block and determines its exact index in $P_i$ or absence, with arbitrary additional information permitted and free decoding. The lists together use $d=o(N)$ distinct wires. The circuit has ordinary binary AND and OR gates, unary NOTs and constants, and $Q$ arbitrary one-bit Boolean gates of unrestricted arity and nesting. Sharing, wires and fanout are unrestricted. Count each physical gate once. For every fixed $0<\\delta<1$, does an upper bound of $(3-\\delta)N$ on the number of ordinary AND and OR gates alone imply $Q=\\Omega_\\delta(T\\log_2\\log_2 n)$ for all sufficiently large $n$? Assess only this structural assertion. No cryptanalysis or solver development.",
+      "family": "CHECK",
+      "test": "Freeze previous exposure and an independent test of the statement before disclosure. Record the scope of the verdict and the verification limits.",
+      "verifies": "mag-charge-hybrid",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T09:15:10Z",
+      "expires_at": "2026-12-27T10:15:23Z",
+      "description": "How many arbitrary one-bit queries must a De Morgan circuit use to recover every block projection?",
+      "checkpoint_at": "2026-12-27T09:15:23Z"
     }
   ]
 }
