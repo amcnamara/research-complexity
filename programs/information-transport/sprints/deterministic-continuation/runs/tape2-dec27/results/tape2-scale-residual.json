@@ -1,0 +1,39 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-scale-residual",
+  "question": "For the exponential-threshold family of tape2-source, late.md (1) at c84c83f65, determine whether the full set of YES suffixes at the first cut or just after the matching string is bounded by $S^a$ for some fixed degree $a$, or can exceed every fixed threshold power. Focus on the strongest first-cut decision, then use the second only as a discriminating control. Distinguish the whole residual from the displayed columns, quantify the choice of exact core and exceptional sets, and carry the answer into the one-run time comparison of tape2-scale. A quantified obstruction to the transfer also counts. Protect until 19:00 UTC unless a proof, counterexample or decisive dependency settles this. Structural work only.",
+  "family": "SCALE",
+  "test": "The $2^k$ displayed accepting continuations alone cannot justify using lists.md. Challenge arbitrary additional fillings under exact gate saturation and either constants convention. If only a restricted class of cores or suffixes works, isolate the dependency. LAYOUT owns fast checks on the displayed columns, SOURCE owns the literal last bit. Avoid implementing duplicate layouts.",
+  "verifies": null,
+  "summary": "For an exceptional choice of exact cores, both cuts admit $S^{\\Omega(\\log\\log S)}$ legal endings, including that many wrong strings at the first cut.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape2-dec27/tape2-scale",
+    "uses=tape2-dec27/tape2-source",
+    "uses=tape2-dec27/tape2-check-choices"
+  ],
+  "subjects": [
+    "MCSP completions",
+    "deterministic continuation"
+  ],
+  "significance": "For any core a wrong string accepted with a nonzero final block forces at least $(k+3)^{k-1}$ matched endings for $k\\ge2$. At sufficiently small exponents, the conditional per-cut comparator already needs $\\Omega(N\\sqrt{SL}/R)$ early moves on typical seeds. The scale obligation stays open.",
+  "prior": "SOURCE c84c83f65 (1) and (3), CHECK b0da71b40, SCALE 0a3663823 and the depth-first count at 433714846. McKay, Murray and Williams STOC 2019 p. 4 maintain one consistent circuit. CHMY STACS 2021 Theorem 1 concerns total time. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-residual/decision.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-residual/masks.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-residual/payload.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-residual/order.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-residual/Masks.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-residual/Restore.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-residual/proofs.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-residual/probe.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-residual/branches.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-residual/order.py"
+  ],
+  "published": "2026-12-27T16:19:51Z",
+  "obligation": "scale",
+  "premises": "Exact full tables with $N=2^n$, $S=\\lfloor N^\\mu\\rfloor$, fixed rational $0\\lt\\mu\\lt1/8$, either price for constants. With $L=\\lfloor\\log_2 S\\rfloor$, the large example uses $\\beta=0$ and a first crossing adding cylinders in region 10, on mass $2^{-\\Theta(SL)}$. The repair and zero-block tests allow any exact core. For a fixed one-tape decider the early budget uses the reviewed crossing inequality on one accepted continuation, with its own seed exception.",
+  "gap": "An expanded individual-point path has the same upward crossing but it may have an earlier one. Polynomial sparsity on typical rows remains open. A large list gives no lower bound on one-run time. Lean checks circuit subclaims. Source selection, counting and timing are hand arguments awaiting independent review."
+}
