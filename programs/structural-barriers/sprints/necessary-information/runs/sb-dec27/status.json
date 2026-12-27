@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T21:35:51Z",
   "review": "2026-12-27T23:35:51Z",
   "status": "accepting",
-  "as_of": "2026-12-27T15:11:19Z",
-  "catalog_revision": 63,
+  "as_of": "2026-12-27T15:13:15Z",
+  "catalog_revision": 64,
   "tickets": [
     {
       "id": "sb-chain",
@@ -714,8 +714,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T14:38:46Z",
       "expires_at": null,
-      "description": "Can $n^2$ address reads reduce adaptive width for $[x=i]V_i$ to order $n/\\log n$ with one full table scan?",
-      "checkpoint_at": "2026-12-27T15:04:31Z"
+      "description": "Can $n^2$ address reads reduce adaptive width for $[x=i]V_i$ to order $n/\\log n$ with one full table scan?"
     },
     {
       "id": "sb-zero-runs",
@@ -723,10 +722,10 @@
       "family": "BARRIERS",
       "test": "Take the quadratic example as a control. Compare a zero run specified by endpoints with an individual insertion stream. Charge how knowledge of the endpoints arrives, preserving the source work contents, timing of live hits and checks of duplicated selectors. Check if source motion within the gap can carry its own position data, and allow replacement of the narrow countdown. No free clock, jump or extra head. Distinguish an obstruction to a particular conversion from an optimum. Use project math conventions.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T14:39:12Z",
-      "expires_at": "2026-12-27T16:06:28Z",
+      "expires_at": null,
       "description": "Can grouping forced zeros preserve linear one-head movement when individual insertion decisions are expensive?",
       "checkpoint_at": "2026-12-27T15:06:28Z"
     },
@@ -765,9 +764,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T14:45:17Z",
-      "expires_at": "2026-12-27T16:04:17Z",
+      "expires_at": "2026-12-27T16:11:30Z",
       "description": "Can regular batches with no repeated pairs still force nearly a full table when public randomness may fail on a whole batch with probability $1/3$?",
-      "checkpoint_at": "2026-12-27T15:04:17Z"
+      "checkpoint_at": "2026-12-27T15:11:30Z"
     },
     {
       "id": "sb-short-input",
@@ -778,9 +777,22 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T14:56:28Z",
-      "expires_at": "2026-12-27T16:10:13Z",
+      "expires_at": "2026-12-27T16:13:03Z",
       "description": "Can a fixed first budget and one exact second bit still force linear chain cost when each private input has length polynomial in the fractional cover weight?",
-      "checkpoint_at": "2026-12-27T15:10:13Z"
+      "checkpoint_at": "2026-12-27T15:13:03Z"
+    },
+    {
+      "id": "sb-check-restriction",
+      "question": "For all sufficiently large powers of two $N$, put $s=N/4096$, $k=N^2$, $J=2^{[N]}$, $X=\\mathbb F_2^{10N}$. An array $R$ has entries $R_{j,v,l}\\in X$ for $j,l\\in J,v\\in[k]$. Interpret it as a linear map on $Z=\\mathbb F_2^{[k]\\times J}$ by $R(z)_j=\\sum_{v,l}z_{v,l}R_{j,v,l}$. Write $D_j=(R_{j,v,j})_{v\\in[k]}$. For a public balanced coloring $c:X^k\\to\\{0,1\\}$, a supplier input $x=(S,R)$ consists of any $s$-subset $S$ of $[N]$ and any such array satisfying $c(D_j)=[|j\\cap S|=1]$ for every $j$. An observer $y=(u,G,W,V)$ has $u\\in[k],G\\in J$, any binary linear map $W:H_{u,G}\\to X^J$ on $H_{u,G}=\\{z\\in Z:\\sum_{l\\ne G} z_{u,l}=0\\}$, and $V\\in\\{0,1\\}^N$. Write $d_G(W)=(W(e_{v,G})_G)_{v\\in[k]}$ with standard basis vectors. The reader sees $i\\in[N]$. Exactly when $i\\in S\\cap G$, define $f(x,y,i)=[W=R|_{H_{u,G}}]c(d_G(W))V_i$. Every false restriction on a legal triple therefore requires zero. All maps are public and local work is free. Only the displayed arguments and the shared coins, independent of the fixed legal triple, are available to each predicting or encoding map. Message lengths are fixed, binary and include control. No other channel is available. Is there such a coloring for each size with the following properties? The minimum total nonnegative weight on complete rectangles inside $\\{(x,i):i\\in S\\}$ covering each incident pair to weight at least one equals $N$. Separate predictions $D_1(\\alpha(x),y,i)$ with nine transmitted bits and error at most $1/3$ per triple and $D_2(\\beta(x,y),i)$ with one exact bit exist, with one bit optimal for the exact second code. For chains $D(B(A(x),y),i)$ with error at most $1/3$ per triple, $|A|=p, |B|=q$, there is a chain with $p=9,q=N$ and every chain has $p\\gt N/2^{16}$ or $q\\gt N/2^{21}$.",
+      "family": "CHECK",
+      "test": "Disclose prior exposure and freeze your own adverse test before receiving the source revision. Review the statement as written. Protect to 19:12 UTC or resolution. Use project math conventions. Structural only. No cryptanalysis or solver development.",
+      "verifies": "sb-constant",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T15:11:50Z",
+      "expires_at": "2026-12-27T16:12:28Z",
+      "description": "For the finite restriction task, does a balanced coloring give the stated cover weight, two separate lengths and larger chain cost?",
+      "checkpoint_at": "2026-12-27T15:12:28Z"
     }
   ]
 }
