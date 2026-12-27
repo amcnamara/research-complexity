@@ -1,0 +1,42 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-localize",
+  "question": "Let $m=\\lceil(\\log_2 n)^3\\rceil$. For total Boolean search relations on $n$ bits with subcube width $\\Omega(n)$, does every exact full Index binary rectangle DAG require $2^{\\Omega(m)}$ distinct nodes? Advance the general exponent from lift-gadget or give a counterexample. If the method stops, quantify its obstruction for a precise family of simulations, separating failure of a method from a graph upper bound. No source degree assumption or change of relation. Include all output labels and arbitrary overlapping covers. Structural only. No cryptanalysis or solver development.",
+  "family": "GADGET",
+  "test": "The stopped partition in lift-gadget and lift-synth range.md charge the union of exceptional column cells over all row groups. Test whether controlling only cells relevant to the chosen row can save the factor $\\log m$ without accumulating errors over histories or losing a whole child cell. Challenge with nested concentration or disjoint small cells and check the logarithmic-width control. Preserve the original full product. This is a high-uncertainty test protected for three hours unless settled or invalidated earlier.",
+  "verifies": null,
+  "summary": "At $m=\\lceil(\\log_2 n)^3\\rceil$, linear Boolean subcube width forces $2^{\\Omega(m)}$ distinct vertices in every full Index binary rectangle DAG.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-gadget",
+    "uses=lift-dec27/lift-synth"
+  ],
+  "subjects": [
+    "lifting",
+    "communication-complexity",
+    "proof-complexity"
+  ],
+  "significance": "One deletion per vertex removes the row-group count from the column loss, raising the general exponent from order $m/\\log m$ to order $m$ in this regime, without a degree hypothesis.",
+  "prior": "Uses the stopped spread selection of GADGET and the reusable child transition of SYNTH, after Lovett et al. full Sections 6 and 7. SYNTH identified the earlier tunable triangle statement in de Rezende and Vinyals full Theorem 2.1 (5). Apply Lovett, Wu and Zhang Lemma 2.12 and Corollary 2.18 to ambient cylinder tests. Lean proves the required moment bound by counting with the useful-rule encoding of LWZ and Rossman ITCS 2021 (5).",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-localize/bound.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-localize/checks.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-localize/Columns.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-localize/Rows.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-localize/Memory.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-localize/Step.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-localize/Graph.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-localize/Lift.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-localize/Restriction.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-localize/Pin.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-localize/Project.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-localize/controls.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-localize/replay.py"
+  ],
+  "published": "2026-12-27T05:40:56Z",
+  "obligation": "gadget",
+  "premises": "Any total Boolean search relation on $n$ bits, subcube width $w$ including leaves. Full Index inputs cost $n\\lceil\\log_2 m\\rceil$ and $nm$ bits. Count each physical vertex once, including sinks, with arbitrary overlapping binary covers and one answer valid on each entire sink. For $1\\le t\\le w$ and $d\\ge1$, $m\\ge C(\\log_2(2n)+t+d)2^{d/t}$ implies $D>2^d$ for a universal $C$. Lean proves the rational deduction from the ordinary binary full-range hypothesis of CCC 2025 Lemma 16.",
+  "gap": "Ordinary full range, the numerical substitution and interpretation of source width are checked by hand. A zero-block example forces spread of order $\\log n+t+d$ at this cutoff. The method gives no fixed-alphabet conclusion or graph upper bound. Independent review and priority remain open."
+}
