@@ -1,0 +1,48 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-check-literal",
+  "question": "Suppose $G$ and $H$ are finite simple cubic graphs, $G$ connected with $n$ edges, $H$ with $N$ edges and girth $g$. Give each graph public binary vertex charges of odd total. Fix an integer $M\\ge3$. Alice has arbitrary $x\\in[M]^{E(G)}$ and Bob arbitrary binary tables $Y$ with $M$ cells on each edge of $G$. Every pair is legal. Give edge $e$ of $G$ the value $Y_{e,x_e}$. On each $H$ edge Alice computes a bit from all $x$, selecting one of two Bob entries. Each entry is fixed in advance as a constant bit or any one $Y$ cell optionally complemented. In each graph a vertex is defective if incident edge parity differs from its charge. A fixed function from $H$ vertices to $G$ vertices must send every defective vertex to a defective vertex on every input, with zero error and no communication. Is there an absolute $C$ such that any such map implies an ordering of $G$ vertices with at most $CN/g$ crossing edges at every prefix? In particular, for edge expansion at least $\\alpha>0$ must $N\\ge c_\\alpha ng$ for a positive constant depending only on expansion?",
+  "family": "CHECK",
+  "test": "Review this statement only. Freeze exposure and an independent adverse test before disclosure. Three hours protected unless settled or invalidated earlier. State scope and checks precisely. Structural only. No cryptanalysis or solver development.",
+  "verifies": "lift-literal",
+  "summary": "For $M\\ge3$, two literals or constants per host edge force source cutwidth at most $CN/g$ and $N\\ge\\alpha ng/(3C)$ under positive edge expansion $\\alpha$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "graph-theory",
+    "lifting",
+    "proof-complexity"
+  ],
+  "significance": "For this literal model the same ordering handles every prefix, with absolute $C=3\\cdot 2^{37}+5$ and $c_\\alpha=\\alpha/(3C)$. The count charges physical edges even when selectors read every address.",
+  "prior": "Prior exposure included two-address hosts, routing, charge and graph width arguments in earlier CHECK work. The independent test preceded the pin. The parent credits the supervisor with the path test. Roberson Definition 3.9 and Kristjánsson Definition 11 concern graph homomorphisms. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-literal/review.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-literal/Local.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-literal/Budget.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-literal/audit.py"
+  ],
+  "published": "2026-12-27T08:05:36Z",
+  "obligation": "gadget",
+  "premises": "Finite simple cubic graphs with $n,N$ edges, connected source and host girth $g$, public odd charges on each. All pairs of address vectors and tables are legal. Alice may use the whole vector. Each host edge offers two fixed slots, each a constant or a possibly complemented cell. A fixed decoder is sound for every defective host vertex without communication or error. Expansion means at least $\\alpha$ crossing edges per vertex on every nonempty source set of at most half the vertices.",
+  "gap": "No external premise remains for these two inequalities. Lean covers local coefficients, the light slot exclusion given off-address vanishing, interval offsets, static window averaging and conditional arithmetic. The graph realization of the recursion, odd multiplicities, DFS and expansion use hand proofs. The converse, DAG costs, lifting and richer maps are outside the verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T07:40:38Z",
+      "test": "For each fixed address vector compare the two affine parity defects as functions of every independent table cell. Attack the passage from a one-sided decoder to simultaneous compatible endpoint choices over all addresses. Try duplicated literals, complement offsets, unused entries, odd fiber multiplicities, disconnected hosts and cancellations along long forests. Vary one address while fixing the others and test whether a change costs a whole cycle even if selectors depend on the whole vector. Look for a way to charge a single physical slot repeatedly at many prefixes. Check the smallest alphabet three against two, bridges, an expanding cubic example, the middle cut and all edge versus vertex constants.",
+      "exposure": "Prior CHECK work in this run covered TRACE, SIGNED, two-address hosts, Boolean range, the explicit regular family, the certificate-free bound and the bare pyramid. I knew the sprint, routing with selected tuples and word trees, charge and minor transfers, field rank and graph-width comparisons. I have seen related assignments and commit text. This is a fresh adverse test with substantial exposure to related methods. I have not audited this general literal-map implication."
+    },
+    "pin": {
+      "at": "2026-12-27T07:46:29Z",
+      "revision": "bc2b95e7119189ad007626894671eda163fd2f95",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-literal/Traces.lean": "3e1a51d7aec4e240664ee7c762aada7ad16296f730ae4ddd37bffab88301ff3b",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-literal/checks.py": "6eafe784f6adaf3f6d437fe40fb5feae59e5dca29aa74998dd4666334d75c4fa",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-literal/proof.md": "a7b9604d7759741d4846d4efd81c07365e5157fd861032d1d3da9b05f3b93091",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-literal/sharp.md": "4e3101a0cb9b665d8478da40d931b977302326a49f7aa5ba2f3e501e3dd1b526",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/results/lift-literal.json": "567bd45ade485c37d82850205ad3ee0b5c186cfc91c4970e7519561b18b3be54"
+      }
+    }
+  }
+}
