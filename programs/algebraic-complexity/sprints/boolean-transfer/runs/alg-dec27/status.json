@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T09:24:47Z",
   "review": "2026-12-27T11:24:47Z",
   "status": "accepting",
-  "as_of": "2026-12-27T06:46:17Z",
-  "catalog_revision": 29,
+  "as_of": "2026-12-27T06:51:21Z",
+  "catalog_revision": 31,
   "tickets": [
     {
       "id": "bt-context",
@@ -269,8 +269,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T05:31:16Z",
       "expires_at": null,
-      "description": "What is the strongest known formal circuit upper bound for Boolean multilinearization when only output degree is bounded?",
-      "checkpoint_at": "2026-12-27T06:40:15Z"
+      "description": "What is the strongest known formal circuit upper bound for Boolean multilinearization when only output degree is bounded?"
     },
     {
       "id": "bt-excess",
@@ -305,9 +304,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:39:31Z",
-      "expires_at": "2026-12-27T07:43:44Z",
+      "expires_at": "2026-12-27T07:51:00Z",
       "description": "Does the sparse grid degree obstruction survive unrestricted dependence of the two band products on their shared interior tables?",
-      "checkpoint_at": "2026-12-27T06:43:44Z"
+      "checkpoint_at": "2026-12-27T06:51:00Z"
     },
     {
       "id": "bt-orders",
@@ -318,9 +317,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:45:43Z",
-      "expires_at": "2026-12-27T07:42:35Z",
+      "expires_at": "2026-12-27T07:49:32Z",
       "description": "Can polynomially many greedy forest orders sharing one fractional graph give a constant ordinary Hamming margin for even components?",
-      "checkpoint_at": "2026-12-27T06:42:35Z"
+      "checkpoint_at": "2026-12-27T06:49:32Z"
     },
     {
       "id": "bt-review-five",
@@ -343,9 +342,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T06:42:43Z",
-      "expires_at": "2026-12-27T07:46:11Z",
+      "expires_at": "2026-12-27T07:51:03Z",
       "description": "Can the addressed certificate have polynomial size at some smaller positive shift?",
-      "checkpoint_at": "2026-12-27T06:46:11Z"
+      "checkpoint_at": "2026-12-27T06:51:03Z"
     },
     {
       "id": "bt-gram",
@@ -356,9 +355,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T06:44:32Z",
-      "expires_at": "2026-12-27T07:44:47Z",
+      "expires_at": "2026-12-27T07:49:02Z",
       "description": "When can the error of a common Hamming approximation be removed using a Euclidean factorization?",
-      "checkpoint_at": "2026-12-27T06:44:47Z"
+      "checkpoint_at": "2026-12-27T06:49:02Z"
     },
     {
       "id": "bt-matrix",
@@ -369,9 +368,35 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T06:44:21Z",
-      "expires_at": "2026-12-27T07:45:07Z",
+      "expires_at": "2026-12-27T07:50:08Z",
       "description": "Does a constant number of internal states defeat cancellation in weighted grid witness sums?",
-      "checkpoint_at": "2026-12-27T06:45:07Z"
+      "checkpoint_at": "2026-12-27T06:50:08Z"
+    },
+    {
+      "id": "bt-digits",
+      "question": "Test a degree parameter invariant under independent variable substitutions $x_i\\mapsto x_i^{2^{a_i}}$. For a binary arithmetic DAG of size $s$ over $\\mathbb F_2$ let $D$ be the largest sum of binary digit counts of the exponents in any surviving output monomial (count the ones). Is a formal circuit of size $(N+s+2)^{o(D)}$ always enough for its Boolean multilinear representative as $D$ grows? Focus first on the missing conversion to a formal low-degree source, including arbitrary cancellations and shared gates. A positive map to ordinary degree $O(D)$ at polynomial cost would let bt-degree apply. A hard obstruction for this transformation or a precise regime separating local squaring from hidden carries also changes the decision. Compare a uniform output power, independent powers, a square created by cancellation and a sum with many carries. Do not assume digit labels on internal gates. Price the best rigorous scope on the full cube and record any remaining assumption. Protect to 07:24:47 UTC unless resolved. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Preserve the existing run and clock.",
+      "family": "CONTEXT",
+      "test": "Compare additive differences and a lifted variable per exponent digit, checking whether a carry can enter the same position from two children. Keep the binary field and formal versus Boolean costs explicit.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T06:47:09Z",
+      "expires_at": "2026-12-27T07:49:52Z",
+      "description": "Can binary digit weights replace ordinary output degree in Boolean multilinearization?",
+      "checkpoint_at": "2026-12-27T06:49:52Z"
+    },
+    {
+      "id": "bt-review-six",
+      "question": "Let simple three-edge-connected graphs with $n$ vertices and $m$ edges grow with fixed maximum degree bound $\\Delta$ and $|\\partial U|\\ge h|U|$ for $|U|\\le n/2$, where $0\\lt h\\le\\Delta$ is fixed. Charge one vertex one and all others zero. Use $N$ data bits and one private $r$-bit word per edge, $K=N+mr$. In the binary case take $N$ the least power of two at least $2m^2$, $r=\\log_2 N$, and index an address directly by each word. In the redundant case take $N=\\Theta(m^2)$ a power of two at least $2m^2$, $r=8\\log_2 N$ and decode each address with $r/8$ fixed binary linear forms whose every nonzero linear combination has Hamming weight greater than $r/8$. Include one DNF term fixing each pair of distinct edges' words for every pair of specific words with equal addresses, counting unordered edge pairs once. Include one term for every vertex, choice of incident words with distinct addresses and incident data pattern of parity different from its charge, fixing those words and data bits. Write $C(a)$ for the number of terms satisfied by word $a$. For every $2^{-hn/12}\\le\\epsilon\\le1$, consider computing the exact formal polynomial $\\sum_{a\\in\\{0,1\\}^K}(C(a)-\\epsilon)\\prod_{i=1}^K x_{i,a_i}$ on two independent variables per bit by a nonnegative real arithmetic DAG with weighted sums and products, arbitrary fan-in and sharing, nonnegative constants, either root and unlimited depth. For all sufficiently large members, must the number of operation gates $g$ satisfy $\\log_2 g=\\Omega(m)$ for redundant addresses and $\\log_2 g\\ge m\\exp(-120\\sqrt{\\ln m})$ for binary addresses? Do the same bounds hold counting wires?",
+      "family": "CHECK",
+      "test": "Independent review of the specified claim only.",
+      "verifies": "bt-dense",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T06:48:26Z",
+      "expires_at": "2026-12-27T07:51:16Z",
+      "description": "How large must unrestricted-depth nonnegative arithmetic certificates be for the addressed parity family with binary and redundant addresses?",
+      "checkpoint_at": "2026-12-27T06:51:16Z"
     }
   ]
 }
