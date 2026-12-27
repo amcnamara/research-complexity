@@ -1,0 +1,51 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-check-host",
+  "question": "For every fixed integer $\\Delta\\ge3$ and real $\\alpha\\gt0$, do constants $c\\gt0$ and $N_0\\ge2$ exist with the following property? Let $G=(V,E)$ be any simple undirected graph on $N\\ge N_0$ vertices with maximum degree at most $\\Delta$ and at least $\\alpha |U|$ edges crossing each $U\\subseteq V$ of size at most $N/2$. Fix any public charges $\\sigma:V\\to\\{0,1\\}$ of odd total parity. Alice chooses an arbitrary address $a_e\\in\\{0,1\\}$ at each edge, Bob an arbitrary table $b_e\\in\\{0,1\\}^2$ per edge. Put $z_e=b_e[a_e]$. A permitted output is any vertex $v$ at which the XOR of the incident $z_e$ differs from $\\sigma(v)$. In the second version Alice and Bob each choose a two-bit vector per edge and $z_e$ is their inner product modulo two. In each version, on the full Cartesian input product, is every exact finite rooted rectangle DAG of size at least $2^{cN/\\log_2 N}$? Each node is a product of arbitrary row and column subsets, the root is full, each internal product is contained in the union of its two child products with arbitrary overlaps and enlargement, each sink names a single valid vertex throughout its product, and every physical node including a sink counts once with unrestricted reuse. Review both versions, with no distribution, error, construction uniformity or depth requirement.",
+  "family": "CHECK",
+  "test": "Review only the specified statements. Freeze prior exposure and an independent adverse test before disclosure. Separate external premises from the checked application. Structural only. No cryptanalysis or solver development.",
+  "verifies": "lift-synth",
+  "summary": "Under the cited lifting, degree and minor theorems, two-address Index and two-bit inner product each require $2^{\\Omega(N/\\log N)}$ nodes for vertex output on bounded-degree expanders.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Tseitin search",
+    "rectangle DAGs"
+  ],
+  "significance": "A single fixed alphabet suffices at the source. Two addresses or two bits per party preserve the vertex lower bound on every stated host, even with arbitrary overlaps and reuse.",
+  "prior": "Before freezing I knew the launch excerpt on tree routing, charges, the small subdivision and the minor lead from earlier TRACE and SIGNED reviews. The parent proof was unseen. The pinned comparison credits ChihweiLHBird for related routing. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-host/review.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-host/check.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-host/Transport.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-host/host.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-check-host/comb.py"
+  ],
+  "published": "2026-12-27T05:16:08Z",
+  "obligation": "gadget",
+  "premises": "Fix $\\Delta\\ge3$ and $\\alpha\\gt0$. For all sufficiently large simple $N$-vertex hosts with maximum degree at most $\\Delta$ and edge expansion at least $\\alpha$, use any public odd charge. Exact binary rectangle covers on the full product count every physical node once. McGuire lifting and connected rational degree plus Chuzhoy–Nimavat Theorem 1.1 supply the source bound and minor. One public subdivision and charge correction per instance preserve every valid vertex and all shared nodes.",
+  "gap": "The two vertex-output bounds follow under those external results. I checked the external statements without rebuilding the Lean release. The source count, selector and graph embedding are hand arguments. This review covers only the two assigned gadgets and host family.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T04:35:50Z",
+      "test": "Challenge universal host quantifiers by allowing a bridge, a pendant tree with odd charge, unused vertices, chords within branch sets and parallel possible connecting edges. Derive a mod-two incidence equation cut by cut and test full input pullback including all legal sink names on such a host. Seek leakage of an extra witness or a need for joint input maps. Verify IP2 by explicit restriction, and audit whether the embedding theorem really gives the single logarithm for every bounded-degree edge expander and whether the hard source, after any selector blowup, still has the required exponent. Check vertex-only sinks against any stronger source outputs.",
+      "exposure": "I reviewed TRACE and SIGNED earlier in this run. I know the sprint, model and GGKS lifting background. While checking those tickets I saw a launch report excerpt describing a selector using trees, parity of incident Bob cells and address-dependent charges, a small subdivided K4 test and a Chuzhoy–Nimavat minor lead. I also saw slot text mentioning a host review and commit subjects. This is prior exposure to related ideas. I have not read the parent proof or its verdict."
+    },
+    "pin": {
+      "at": "2026-12-27T04:56:01Z",
+      "revision": "412e90d8004438097c85b921a4df031c72dffaf4",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-synth/Images.lean": "d1e7c5c63a906b81c1d57f818f05debe2283b701caa4c918aabc2c84e8d7b7ad",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-synth/Pullback.lean": "ac5a0e3d799000bf8ae28d32cf91c0e77cd5d35aaf56f3fcc020e8c6ea52a6c7",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-synth/Triangle.lean": "2d70649be64e1eac3969e3b8aa80cad28c9e7d21a311b1af8b96c473ce957db8",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-synth/checks.py": "17a35e4f6bfc5dbaf2cb83cb77ad8c2490d6c85f2bca5fb90a782e5b2602f98c",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-synth/comparison.md": "2fb93e29911f6212ca7fb1884e146f5e37ad4978ffbf1ffae66480a1c2e0b82d",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-synth/degree.md": "06b32bb8fa15372ec04b862e794c0fe56bc4fde56ceea1344255458ad8cf41c3",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-synth/range.md": "3c3e1de3caa0169ae17b4ef09c8646ebb8073df69031ea2f26fd7e28b325c9bc",
+        "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/results/lift-synth.json": "c393f373081b964a2d3b9457b82320166a3e101bbcb64ecb48335bfeaa1b2426"
+      }
+    }
+  }
+}
