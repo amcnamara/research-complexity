@@ -1,0 +1,40 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-reuse-budget",
+  "question": "For reuse, test a direct sum under one late verdict. Read the two-orientation grid comparison in the hour-four note at 7d7078d5a. Use $k\\ge2$, $p=k^2$, header $1^p0$ and $k$ successive grid data blocks of that side, followed by $k$ selector bits in order. Require the conjunction of the selected equality tests, rejecting malformed inputs. Use the same local tape, holds, marker and movement from after the delimiter. One common preparation depending only on the header is allowed. Each positive has an accepting path and every path is sound. Allow up to $(1-\\epsilon)k$ binary branch choices on a path, even adaptively, for fixed $0\\lt\\epsilon\\lt1$. For independent uniform common-positive seeds and uniform selector vector, is the mass with some accepting path below $a_\\epsilon k p^2$ moves exponentially small in $k$, with a machine-dependent positive constant? Compare paying for $k$ guesses checked after all data on a blank tape. State the exact scope on guesses and where circuit-table transfer fails. Record a receiving prediction for SYNTH on whether separate short layouts for two branches suffice for one common short route before reading any new layout finding. Structural limitation only, no solver development or cryptanalysis. Three hours from claim or decisive evidence in this window.",
+  "family": "REUSE",
+  "test": "Supervisor proposal. A fixed binary choice string can witness many cheap selectors for one seed tuple only if it witnesses two distant selectors. Try a Hamming ball count and one common tile offset for those two runs. Use labels fixed through all the data, splitting a concentrated label at a block boundary only when necessary. Charge snapshots across many blocks and a single monotone consumption log. Test a full product of projections with untouched as well as constrained blocks included, even after the paths diverge. Summing separate suffix bounds can count the same moves after the marker many times. Account for a variable number and timing of guesses and the possible failure of soundness on mixed choices. This is distinct from SYNTH's graph question.",
+  "verifies": null,
+  "summary": "With at most $(1-\\epsilon)k$ adaptive binary guesses, only $2^{-\\Omega(k)}$ of common-positive grid inputs admit a path below $a_\\epsilon kp^2$ moves.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-reuse-joint",
+    "uses=tape-dec27/tape-check-order",
+    "uses=tape-dec27/tape-reuse-many",
+    "uses=tape-dec27/tape-reuse-bit"
+  ],
+  "subjects": [
+    "one-tape movement",
+    "limited nondeterminism",
+    "late selectors"
+  ],
+  "significance": "A single late verdict enforces a direct sum. From blank, $k$ verified guesses suffice in $O(p^2)$ total time. Predicting the remaining selectors gives $O((1+r)p^2)$ time with $r$ wrong defaults, matching the leading fast-mass exponent.",
+  "prior": "Maass 1985 Theorem 4.1 uses a guessed defect. Böckenhauer et al. Theorem 1 counts Hamming balls for advice without feedback. From the hour-four grid this argument derives a prediction from movement alone, with no intermediate answers. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/prediction.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/Predict.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/formal.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/audit.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/layout.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/layout.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/transfer.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-budget/transfer.py"
+  ],
+  "published": "2026-12-27T10:21:16Z",
+  "obligation": "reuse",
+  "premises": "For $k$ successive grids of $p=k^2$ vertices take independent uniform common positives then a uniform selector vector. At most $B\\le(1-\\epsilon)k$ binary choices on any path, fixed $\\epsilon\\gt0$, all accepting paths sound, one common preparation, one local work head and pausable input. Count movement on one path through halt. The mass with any path below $a_\\epsilon kp^2$ is $2^{-\\Omega(k)}$ or smaller.",
+  "gap": "The true packed table catalogue is sparse for even one selector. It forces the suffix cost under common preparation regardless of the guess budget and gives only a threshold-polynomial gain. A cheap verification route on true tables given the early selector is missing. Lean covers the finite prediction and volume claims. Independent review pending."
+}
