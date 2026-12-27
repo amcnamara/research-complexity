@@ -1,0 +1,36 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-proof-rereads",
+  "question": "At 7be3c90d3bfa98fcb51e232a3c2546e0284ea21c remove only the bound on how far the read-only proof head may retreat in class $\\mathrm W$. Keep the polynomial clock, squared-logarithmic work cells and printed variable retreat limit, the complete common branch and exact output strings. Does one polynomial-per-description inspector for $H_2$ yield a single total Cook–Reckhow system translating every sound competitor in this larger class in polynomial time per competitor? Test the actual translation implication separately from inspecting all candidate outputs through a unary length. Identify a genuine barrier if unresolved. Use a fixed number of complete sweeps as an intermediate control, and ask whether arbitrary rereads already restore full bounded halting for finite soundness even with two possible custom outputs. A reduction only for unsound candidates cannot itself prove a translation lower bound. No computable exponent or translator selector assumed. Structural only. No cryptanalysis or solver development. Protect through 11:38 UTC unless resolved or decisively blocked.",
+  "family": "PROOF",
+  "test": "Check a proof encoding a long history that can be verified by many rereads, then compare a sound constant-output competitor with a varying-output one. Account for consistency at sweep boundaries and for every name in the output.",
+  "verifies": null,
+  "summary": "One shared oracle permits $H_2$ inspection and translation with fixed proof sweeps while arbitrary rereads defeat every common polynomial-time translation target",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-proof-space",
+    "uses=logic-dec27/logic-oracle-space"
+  ],
+  "subjects": [
+    "proof translation",
+    "bounded space",
+    "oracle separation"
+  ],
+  "significance": "Two possible custom outputs already recover unrestricted bounded halting for finite soundness while identity translates every sound copy. For varying outputs the ordinary question is equivalent to p-optimality for every nonempty language whose complement has a nondeterministic polynomial-time, squared-log-space computation.",
+  "prior": "Hennie (1965), Section II, uses crossing sequences. Meßner and Torán, Lemma 7, verify full histories. Göös, Pitassi and Watson (2020), Section 3.3, restore density. The ORACLE ticket protects long addresses by padding. Here the probes are short and preserving negative summaries requires a separate graph argument. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-rereads/rereads.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-rereads/barrier.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-rereads/splice.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-rereads/Crossings.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-rereads/Splice.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-rereads/scan_checks.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-rereads/probe_checks.py"
+  ],
+  "published": "2026-12-27T08:16:32Z",
+  "obligation": "proof",
+  "premises": "Keep the complete branch, exact output, clock and $O(\\log^2(m+2))$ work and variable retreat at proof length $m$. With a fixed crossing bound per proof cut, $H_2$ yields translation by matching full configurations and assignment windows. Arbitrary rereads permit inspection of a supplied history. The relative separation uses one recursive oracle with every query cell charged, including for producers, and bounded oracle atoms on custom outputs. Each surviving target faces one globally sound competitor defeating every polynomial translator. No translator selector or effective degree is required.",
+  "gap": "The ordinary implication from $H_2$ remains open, equivalently the existence under that premise of a p-optimal system for the padded language $Z$. The separation uses oracle tautologies. Lean checks stitching, overlap consistency, clique bounds and density arithmetic. Independently check the sampling marginals, summary induction, machine costs and diagonal argument."
+}
