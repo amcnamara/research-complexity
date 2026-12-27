@@ -1,0 +1,43 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-reversals",
+  "question": "Use the unchanged WIDTH family $R(N)$ with singleton charge, including all copy implications, enforcers, grouping and padding. Inputs are full one-bit products. A port splits zero positions of one falsifying word between parties and tests required ones on both. Reverse means both private tests fail. Determine the minimum number of jointly feasible reversed ports permitting polynomial clause search. Settle two versus three first, including promises on helper labels. Count binary rectangle DAG nodes including whole sinks, overlap and reuse allowed, all violated clauses legal. Keep a port promise separate from a protocol transcript. Use lift-products/receivers.md at 75ba91ea830b3f5c949cc4d1e80ead170776a9dd, and the supervisor's reports/reverse-ports.md when delivered for the raw conditional threshold. Preserve the external scope of the linear bound. Return a sharp decision or concrete first obstruction with local checks. Structural only, no cryptanalysis or solver development.",
+  "family": "GAME",
+  "test": "Test two reversals in one enforcer or on copies of a common edge. Distinguish a forced bounded contradiction from failure of one particular simultaneous filling. Check every possible helper output.",
+  "verifies": null,
+  "summary": "Two reversed helper ports suffice for five-node search. Every singleton remains exponentially hard under the product bound. Three reversals are necessary and sufficient for a fixed answer.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-products",
+    "uses=lift-dec27/lift-game",
+    "uses=lift-dec27/lift-width",
+    "uses=lift-dec27/lift-regular"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "rectangle DAGs",
+    "reversed product ports",
+    "clause search"
+  ],
+  "significance": "Classifies all pairs. With $h=8q^2$ vertices exactly $72h+6$ pairs have costs $5,13,43$ and monotone gate counts $2,6,22$ by type. Reuse saves ten nodes for the mixed pair. A component test covers arbitrary helper lists and logarithmically many touched edges.",
+  "prior": "Uses the Berman, Karpinski and Scott enforcer, the Garg et al. cover reduction, WIDTH conversion and layout, GAME gate accounting, SYNTH product maps and the supervisor raw three-port test. The sampling qualification from SYNTH is separate. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reversals/evidence.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reversals/threshold.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reversals/pairs.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reversals/sizes.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reversals/components.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reversals/consequences.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reversals/Pair.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reversals/Merge.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reversals/pairs.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reversals/graphs.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-reversals/census.py"
+  ],
+  "published": "2026-12-27T09:16:55Z",
+  "obligation": "circuit",
+  "premises": "Singleton-charge WIDTH $R(N)$ at matched lengths with all copies, helpers, groups and padding. Two independent bits per variable give the product. Only the fixed named reversals are promised. Exact binary covering DAGs allow overlap, enlargement and sharing, count all nodes including whole sinks and accept every failed occurrence. Count monotone gates separately on the restricted images. Exponential lower bounds assume the spectral and layout inputs, the supervisor component argument and the external full Index and rational degree release at 1c9f5388.",
+  "gap": "Local minima and the three-port common-answer threshold need no lifting. Exponential hardness of every singleton and the other pairs uses prior conditional work without a local rebuild of the external release. For incompatible longer lists touching $m$ raw edges the $2^{O(m+1)}$ upper bound may exceed polynomial size for $m=\\omega(\\log N)$. No extra information from transcripts, no unrestricted circuit lower bound and no independent verdict."
+}
