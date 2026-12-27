@@ -1,0 +1,44 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-load",
+  "question": "Independently decide the following assertion under locality. Let $N=2^n$, $s=n^2$, $H=s\\log_2 s$. Let $Y$ consist of $N$-bit truth tables computed on the address by at most $s$ binary AND, binary OR, unary NOT and constant gates at unit cost, with inputs, fanout and output choice free. Are there laws of $X_n\\in Y$ chosen from $n$ alone with this guarantee? For any integral $B=\\Theta(n^4\\log_2 n)$, any fixed positive integer $u$ and any fixed $0<\\epsilon<1/2$, take any fixed list of at most $B$ functions $f_j$ into $[-1,1]$, each depending on at most $u$ raw positions. Give each function a subset of its positions used by no other function. At every fixing of its other inputs the mean over independent fair bits on this private subset is zero. Remaining positions may overlap arbitrarily, still counted in the arity. Must the proposed laws be attainable with $\\Pr[|\\sum_j f_j(X_n)|>\\epsilon B]\\le 2^{-\\Omega(H)}$ uniformly over such lists for sufficiently large $n$? State whether the positive constant in the exponent can be absolute, allowing the starting length to depend on the fixed parameters. The claim includes the disjoint case. No conditioning on values of the actual sampled table and no list selection after the draw. Structural only, no cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Freeze exposure and a distinct adverse test independently before disclosure. Return the scoped mathematical verdict and identify exactly which dependencies are checked. Protect through 13:24:44 UTC or earlier settlement.",
+  "verifies": "mag-oracle-load",
+  "summary": "A law chosen from $n$ alone on truth tables computed with at most $n^2$ gates gives a tail bound of $2^{-H/8192}$ for up to $B$ fixed bounded-arity functions centered over private bits. Shared positions can have arbitrary multiplicity.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Concentration for small circuits"
+  ],
+  "significance": "Only a range of parity sizes needs exponential bias control. Private coordinates prevent cancellation at singleton occurrences without imposing independence of shared bits under the sampled law.",
+  "prior": "Lampert, Theorem 1.2, Discrete Analysis 2025, and Cantor and Kaltofen, Acta Informatica 1991, p. 700, supply the two quantitative inputs. Elementary substitutes suffice. Skorski, Theorem 1, APPROX/RANDOM 2022, assumes limited independence of summands. That assumption is absent here. Priority remains open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-load/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-load/Private.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-load/Spectrum.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-load/probe.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-load/shifts.py"
+  ],
+  "published": "2026-12-27T13:17:28Z",
+  "obligation": "locality",
+  "premises": "With $s=n^2$, $H=s\\log_2 s$ and integral $B=\\Theta(n^4\\log_2 n)$, each draw uses at most $s$ binary AND, binary OR, unary NOT and constant gates on the address with free fanout, inputs and output choice. Take at most $B$ fixed functions into $[-1,1]$, each reading at most a fixed $u$ raw positions, mean zero on independent fair private bits at every fixing of its other inputs. The tail is $\\Pr[|\\sum_j f_j(X_n)|>\\epsilon B]$ for fixed $0<\\epsilon<1/2$. The starting length can depend on the schedule, arity and tolerance.",
+  "gap": "Only (6) at the pin. No selection after sampling, conditioning on the sampled table, later application or decision lower bound. Lean checks finite private cancellation, parity survival, moment transfer and fourfold sum estimates given character identities. The construction, rank and cost arguments and asymptotics are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T13:02:04Z",
+      "test": "Try to break the tail with private singletons or parities times signs selected by one repeated hub or by many shared bits. Put disjoint tuples in a low-dimensional affine flat so a rank drop or a short dependency in a shared label map affects many tests at once. Test whether the cost of that bad map is only polynomial and whether conditioning on the shared values is legitimate. Independently expand signed moments or randomly subsample witnesses of a deviation, counting surviving private monomials and repetitions. Check whether a loss depending on arity or epsilon can be absorbed uniformly at the stated scale. Check paid constants and the quantifier requiring a single law from n alone, and try small exact distributions.",
+      "exposure": "I reviewed earlier statements in this run including exact counts, bounded group sums and most recently signed thresholds. I know affine lookup tables, sparse parity bias and limited independence arguments. In the earlier review I saw part of a supervisor report mentioning lifted pair variance, an unlifted affine plane bias, a conditional moment test and a proposed stronger concentration law including repeated positions. This is material prior exposure to related methods and motivation. I have not examined the proof for this assignment or its parent evidence for this law."
+    },
+    "pin": {
+      "at": "2026-12-27T13:08:01Z",
+      "revision": "aed723a49dd785655dc160ed677268652d4dad10",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-load/load.md": "7132d4bf2953c8bcb4e639753790147618e8cd2a5c47e6201efb48868d4b25cb",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-load/powers.md": "a49aff1fbf9bebc44db43dc86fbe09d331078689db9bfffa8b69d66c5adcdd6e"
+      }
+    }
+  }
+}
