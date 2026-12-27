@@ -1,0 +1,47 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-review-nine",
+  "question": "Independently decide the following statement. For every $m,N\\ge1$ and every $A\\in\\mathbb F_2^{m\\times N}$, let $H$ denote ordinary Hamming distance in the indicated dimension. On all ordered pairs $x,y\\in\\{0,1\\}^N$, including equal pairs, form $D(x,y)=H(x,y)-H(Ax,Ay)/m$, with matrix-vector multiplication over $\\mathbb F_2$. There are absolute constants $C,c$ such that $D$ is a sum of at most $C(N+m)\\log_2(2m)$ nonnegative real outer products, with every factor entry a rational number whose numerator and positive denominator each use at most $c\\log_2(2m)$ bits. No evaluation cost is charged. Freeze your prior exposure and independent test and checkpoint before source disclosure. Keep work structural, no cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Choose and freeze your independent test and prior exposure before requesting the revision.",
+  "verifies": "bt-linear",
+  "summary": "For every binary $m\\times N$ matrix $A$, $H(x,y)-H(Ax,Ay)/m$ on all pairs has nonnegative rank at most $4200(N+m)\\log_2(2m)$ with at most $12\\log_2(2m)$ bits per rational numerator and denominator.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Hamming distance under binary linear maps"
+  ],
+  "significance": "One parity accounts for all flipped columns. A common denominator depending only on the row count suffices even when the input dimension is much larger.",
+  "prior": "The pinned endpoint proof uses column flips, signed averages, rounded square completion and integer score folding. Independent checks include a power series proof of the moment bound and direct integer bounds for rounding.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-nine/review.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-nine/checks.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-nine/FoldList.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-review-nine/Completion.lean"
+  ],
+  "published": "2026-12-27T08:15:31Z",
+  "obligation": "shift",
+  "premises": "All $m,N\\ge1$, all binary $m\\times N$ matrices $A$, multiplication over $\\mathbb F_2$, ordinary Hamming distances, all ordered word pairs including equal pairs. Count nonnegative rational outer products in a single exact decomposition at multiplier $1/m$. Evaluation cost is excluded.",
+  "gap": "This gives an upper bound at the stated multiplier only. Other multipliers, optimal width, applications and priority were outside scope. Signing existence and the full count remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T07:56:47Z",
+      "test": "Try to force a separate linear parity cost for every row using the zero diagonal, single-bit differences in all-one columns and two-bit differences in nearly complementary columns. Derive the parity deficit under concatenation and check whether the intermediate carry charges can be shared across a dense irregular matrix without pair-dependent choices. Check exact rational factors on all ordered pairs, uneven dimensions, odd row counts, repeated and zero rows, and the one-row limit where bit cost must be independent of the input dimension.",
+      "exposure": "I have checked the earlier overlap and degree conversions, grid threshold, shifted parity certificates through arbitrary depth, simultaneous Hamming label approximation and the real threshold DAG comparison. I know the sprint background, ordinary versus oriented Hamming distance, exact nonnegative factorizations and earlier label-tree telescoping and collision controls. I have only the present statement for this assignment and have not opened a new argument or verdict for it."
+    },
+    "pin": {
+      "at": "2026-12-27T07:58:47Z",
+      "revision": "5166a188f680c2e9bab9a9251c8bf4b05a683532",
+      "files": {
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/Endpoint.lean": "e0ee633434b225473e3101b96ba38e16d4b2c0f50b6d9f9f8be4810a10797ac1",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/Orbits.lean": "d17d454351080a451f1f12e14ed2ed515227aa88b7f938ea5190aba122cc1d34",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/endpoint.md": "9e84318e7715c2fc9f91c3e6c12fd1d1873fa0f826171660d7ba118fa6ed6f07",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/endpoint.py": "6231570a6b4e05e33905b0dc49f6ec067015da8afc610927e9094dc8f476a860",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/orbits.md": "1050ccb025572cf85a066c297493df3488c441e85e5a2787cc5235dd11d891b7",
+        "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/orbits.py": "140a4e94ac272ff49cf9130392b93d6df0b707553474c4ecf0ddd741aee88a3b"
+      }
+    }
+  }
+}
