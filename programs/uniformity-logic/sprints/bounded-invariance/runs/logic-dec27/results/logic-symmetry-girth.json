@@ -1,0 +1,46 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-symmetry-girth",
+  "question": "Under symmetry and endpoint test the short-cycle dependence in logic-symmetry-regular at 6bccf8a91ff0ad0fd379e548d16a485af53ca1d9. One labelled simple undirected graph with every degree exactly $3$, ordinary two-variable equality and adjacency and only a first-point singleton. Require exactly half the first choices to be true at some positive size $n$ through a unary bound. For every fixed integer $g\\ge3$ require girth at least $g$. Does this still capture full bounded order inspection in both directions, or is there a uniform algorithm or a precise obstruction to the transfer? Compare the growing requirement $g(n)=\\max(3,\\lceil\\log_2(n+1)\\rceil)$. One deterministic algorithm across descriptions, polynomial per fixed description including setup and writing. No effective degree or precomputation depending on the bound. Reject zero. Keep this distinct from CLOCK's connected prescribed sizes. Preserve through 15:43 UTC unless resolved or decisively blocked. Structural only.",
+  "family": "SYMMETRY",
+  "test": "Check indistinguishability at equal rooted tree neighborhoods using the degree comparison. For a fixed large girth, the triangles in the last decoder are forbidden. Can long recognizable cycles carry direction and certify every position, including malformed joins, while keeping every degree three and exactly half the eligible starts? Record the first failed premise if the decoder cannot survive.",
+  "verifies": null,
+  "summary": "Exact half on cubic graphs with any fixed girth lower bound captures full bounded order inspection. For logarithmic girth, rank $r$ needs only sizes below $2^{2r+4}$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-symmetry-regular",
+    "uses=logic-dec27/logic-symmetry-degree",
+    "uses=logic-dec27/logic-synth-degree",
+    "uses=logic-dec27/logic-check-balance",
+    "uses=logic-dec27/logic-synth-orders"
+  ],
+  "subjects": [
+    "order-invariance",
+    "bounded-degree",
+    "finite spectra"
+  ],
+  "significance": "For each fixed girth lower bound the exact-half problem retains the model-checking requirement of Chen and Flum, Theorem 7. Logarithmically growing girth instead gives an effective finite spectrum for each sentence by the two-variable comparison.",
+  "prior": "Dawar and Kopczyński, Theorem 2.4, transfer spectra at maximum degree three with colors and general first-order syntax. Alon, Ganguly and Srivastava, Lemma 2.1, pair two trees by high-girth switches. The single-root completion and external vote bounds serve a different interface. Priority unresolved.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-girth/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-girth/caps.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-girth/arms.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-girth/growing.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-girth/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-girth/Budget.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-girth/Sides.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-girth/Cutoff.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-girth/caps.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-girth/arms.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-girth/boundary.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-girth/adverse.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-girth/histories_girth.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-girth/growing.py"
+  ],
+  "published": "2026-12-27T14:49:11Z",
+  "obligation": "symmetry",
+  "premises": "One labelled simple cubic graph with the stated girth, one moving singleton, equality and adjacency in two variables, exactly half true at a positive size through a unary bound. The two orders use the same tables. Both fixed-girth translations are effective before the bound. Charge compilation, setup and writing per call, polynomial per description without computing the inspector exponent. Reject zero.",
+  "gap": "The new decoder and extraction await independent review on malformed graphs. Lean covers selected implications given the path, reserve and incidence hypotheses. Whether the full inspector exists remains open. The single-exit construction fails for bipartite cubic graphs."
+}
