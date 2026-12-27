@@ -1,0 +1,43 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-joint-cost",
+  "question": "Revised REVERSE lower bound. Finish explicitly with --obligation reuse. Use the revised local SPRINT.md and sprint.json. Fix the simultaneous four-regular family and singleton charge of l2-uniform-host pinned at 3b08d31999346ead42f6f26b64432e6cfdf6d510. To remove choices take the lexicographically first valid labelled construction at each sufficiently large order $v$ for one fixed set of admissible constants, before choosing any budget. Prefer proofs uniform in these choices. Keep the three checked premises explicit. Use $P=16v$, both full two-address closures, zero error and arbitrary other answers. Count physical binary AND and OR and unary NOT gates including inputs negated and all producers once. Reuse, wires, inputs, constants and depth are free. Write $K_a(P)$ at cap $P^a$. Compare first at $a=8$ for all large orders, then at general fixed exponents. State any exponent change and any subsequence separately. Structural only. No solver work or cryptanalysis. Can the price of repairing all negation settings on one shared implementation force $K_a(P)\\ge\\log_2 P-\\beta\\log_2\\log_2 P-O_a(1)$ for a fixed $\\beta<1$? Allow arbitrary rewiring, auxiliary signals and complete redesign. Investigate a single monotone DAG outputting nested rank cuts and arbitrary monotone decisions per rank, with only the decision at the word's own rank constrained to be correct. Minimize the whole DAG cost jointly over ranks, decisions and wiring. Make the conversion from arbitrary $k$-NOT circuits explicit at $k\\le\\lceil\\log_2 P\\rceil$, and price the converse. Test whether fewer than $P/(\\log_2 P)^\\beta$ ranks can suffice, or give a quantified barrier for a precise simultaneous repair argument. Keep separate from GLOBAL's cost of extracting one residual instance. Protected through 20:15 UTC or decisive return.",
+  "family": "REVERSE",
+  "test": "Record your prediction first. Compare disjoint hard restrictions and ones sharing all but a single port. Allow the same internal wire to serve every rank and ignore wrong answers off rank. Test the most economical global weight decision as a control. An expensive supplied circuit or a sum of separate minima cannot give the required joint lower bound.",
+  "verifies": null,
+  "summary": "At $P^8$ one DAG with $o(P/(\\log P)^\\beta)$ ranks handles every positive and every negative with an odd component in a radius $\\lceil(\\log\\log P)^2\\rceil$ ball for each fixed $\\beta<1$.",
+  "outcome": "candidate",
+  "links": [
+    "uses=lift2-dec27/l2-uniform-host",
+    "uses=lift2-dec27/l2-check-uniform",
+    "extends=lift2-dec27/l2-escape",
+    "extends=lift2-dec27/l2-serial",
+    "uses=lift2-dec27/l2-total-deletions"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "shared computation",
+    "negation complexity"
+  ],
+  "significance": "Even the joint price of every placement of polylogarithmic expanded pieces and all saved histories cannot force the improved coefficient from correctness there alone. Packed tests with one full side have the sharp conditional budget $\\log P-\\log\\log P+O_a(1)$ for fixed $a>1$. The open lower question transfers to long-range negative witnesses with arbitrarily small fixed exponent loss.",
+  "prior": "Kardeş v1 Lemma 5.1 and Theorem 5.2 give clipped windows and fixed savings. Batcher supplies odd-even merging. The host proof opens one guard string and l2-serial interlaces cuts. This result shifts local unary counts to use one shared sort per disjoint class, identifies the exact local negative set and prices sums of ranks and arbitrary circuit blocks. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-joint-cost/checks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-joint-cost/host.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-joint-cost/combine.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-joint-cost/rank.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-joint-cost/bands.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-joint-cost/bank.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-joint-cost/bands.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-joint-cost/host.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-joint-cost/combine.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-joint-cost/Bands.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-joint-cost/Merge.lean"
+  ],
+  "published": "2026-12-27T17:43:41Z",
+  "obligation": "reuse",
+  "premises": "Fix the labelled four-regular family at 3b08d31999346ead42f6f26b64432e6cfdf6d510 with singleton charge and $P=16v$. Both full closures, zero error and free off-promise values define the target. One joint binary AND and OR DAG gives all nested cuts and on-rank decisions. Each physical gate including each producer and unary NOT in the ordinary circuit is paid once. The radius barrier and conversions are unconditional. The matching packed subpromise bounds use simultaneous induced packing, fixed-alphabet Index lifting and the connected rational degree theorem as in l2-check-uniform.",
+  "gap": "The radius test misses negatives for which every witness has all odd components outside every tested ball. A full lower at $P^8$ would force the same coefficient on the residual sets at each $P^{a}$ with $1<a<8$. No such residual lower or full growing-saving upper is established. At equal cap the joint reduction has an additive size cost. The host arguments and cost bounds are hand proofs with finite replay and selected Lean lemmas."
+}

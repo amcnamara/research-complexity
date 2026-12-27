@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T20:48:42Z",
   "review": "2026-12-27T22:48:42Z",
   "status": "accepting",
-  "as_of": "2026-12-27T17:42:17Z",
-  "catalog_revision": 40,
+  "as_of": "2026-12-27T17:43:41Z",
+  "catalog_revision": 41,
   "tickets": [
     {
       "id": "l2-host",
@@ -409,12 +409,12 @@
       "family": "REVERSE",
       "test": "Record your prediction first. Compare disjoint hard restrictions and ones sharing all but a single port. Allow the same internal wire to serve every rank and ignore wrong answers off rank. Test the most economical global weight decision as a control. An expensive supplied circuit or a sum of separate minima cannot give the required joint lower bound.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T17:11:17Z",
-      "expires_at": "2026-12-27T18:36:31Z",
+      "expires_at": null,
       "description": "Can the minimum shared cost of all rank decisions force more NOTs in a polynomial-size separator?",
-      "checkpoint_at": "2026-12-27T17:36:31Z"
+      "checkpoint_at": "2026-12-27T17:43:16Z"
     },
     {
       "id": "l2-dependence",
@@ -425,9 +425,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T17:11:39Z",
-      "expires_at": "2026-12-27T18:38:24Z",
+      "expires_at": "2026-12-27T18:43:06Z",
       "description": "How much size does converting $k$ unrestricted NOTs into $2^k-1$ parallel NOTs cost on the same closed promise?",
-      "checkpoint_at": "2026-12-27T17:38:24Z"
+      "checkpoint_at": "2026-12-27T17:43:06Z"
     },
     {
       "id": "l2-direct",
@@ -438,9 +438,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T17:15:26Z",
-      "expires_at": "2026-12-27T18:35:23Z",
+      "expires_at": "2026-12-27T18:42:56Z",
       "description": "Can a separator exploit the unconstrained answers to save a growing number of NOTs at one fixed polynomial degree?",
-      "checkpoint_at": "2026-12-27T17:35:23Z"
+      "checkpoint_at": "2026-12-27T17:42:56Z"
     },
     {
       "id": "l2-basis-gap",
@@ -464,9 +464,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T17:16:45Z",
-      "expires_at": "2026-12-27T18:42:11Z",
+      "expires_at": "2026-12-27T18:42:52Z",
       "description": "Can every bounded-degree expander give a log size lower bound proportional to $v/2^k$ at $k$ NOTs?",
-      "checkpoint_at": "2026-12-27T17:42:11Z"
+      "checkpoint_at": "2026-12-27T17:42:52Z"
     },
     {
       "id": "l2-check-bases",
@@ -489,9 +489,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T17:37:47Z",
-      "expires_at": "2026-12-27T18:37:56Z",
+      "expires_at": "2026-12-27T18:43:24Z",
       "description": "Which bounds on the fewest NOT gates for the four-regular promise at size $P^8$ improve on prior results?",
-      "checkpoint_at": "2026-12-27T17:37:56Z"
+      "checkpoint_at": "2026-12-27T17:43:24Z"
     },
     {
       "id": "l2-residual",
@@ -505,6 +505,19 @@
       "expires_at": "2026-12-27T18:39:55Z",
       "description": "Can eliminating NOTs from a separator of size $P^8$ force more than a logarithmic monotone instance at the critical budget?",
       "checkpoint_at": "2026-12-27T17:39:55Z"
+    },
+    {
+      "id": "l2-check-cap",
+      "question": "Fix integer $\\Delta\\ge3$, $q=2^{32784}$, $L=\\Delta+1$, $A=(4L+2)q^3$, $J=1000\\Delta$. For each sufficiently large $v$, take a simple skeleton on $n=\\lfloor v/(10A)\\rfloor$ vertices of degree at most $\\Delta$. Replace vertices by cycles of $L$ sockets, one reserved per cycle. Assign incident edges to distinct other sockets as links. Make one vertex per tuple of $[q]$ entries on incident edges at each socket. For each cycle edge or link and each value join precisely the tuples at either endpoint with that value by a tree with these leaves and fresh trivalent interiors. At each reserved socket similarly join its tuples and one new anchor. Add at most four disjoint filler edges and isolates to this graph so its order plus its total degree deficit from four equals $v$. For deficit $r$ form a disjoint cubic core from a simple skeleton of degree at most $\\Delta$ on $\\lfloor r/(J+1)\\rfloor$ vertices replaced by cycles of lengths between $J$ and $J+3$ totalling $r$, linking skeleton edges at distinct cycle positions and pairing remaining positions by chords within cycles. Match each deficit unit to a distinct core vertex by an edge. Fix all choices before budgets and charge only the first core vertex one. At $P=16v$, accept every superset of tuple indicators of any global binary edge assignment. Reject every subset of the word marking all tuples where incident two-entry bit tables common per edge sum at the selected addresses modulo two to the local charge. Other answers free. Require exact deterministic circuits counting binary AND and OR and unary NOT including input complements and shared producers once each, with free constants, inputs, wires, depth and fan-out. Is the least NOT count at total size at most $P^8$ bounded above by $\\lceil\\log_2 P\\rceil-6$ for all allowed matchings and by $\\lceil\\log_2 P\\rceil-11$ for the ordered matching? Here order deficit units by original skeleton vertices in consecutive blocks, assigning link tree interiors to the earlier endpoint, then by filler vertex, with each vertex's units consecutive. Match in order to consecutive core vertices in cycle order. Include whether lexicographically first adjacency lists impose this matching when those labels are fixed and core vertices follow the others. Identify any external premises.",
+      "family": "CHECK",
+      "test": "Freeze prior exposure and your independent first test before disclosure. Give separate verdicts for the stated claims.",
+      "verifies": "l2-direct",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T17:42:54Z",
+      "expires_at": "2026-12-27T18:43:29Z",
+      "description": "What fixed savings in NOT gates hold on a four-regular graph family at size $P^8$ for the full two-address promise?",
+      "checkpoint_at": "2026-12-27T17:43:29Z"
     }
   ]
 }
