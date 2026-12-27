@@ -19,7 +19,7 @@ if sha256(source).hexdigest() != expected:
 with TemporaryDirectory() as tmp:
     temp = Path(tmp)
     (temp / "Loss.lean").write_bytes(source)
-    checks = ("Decode.lean", "Selector.lean")
+    checks = ("Decode.lean", "Selector.lean", "EditedGraph.lean")
     for name in checks:
         (temp / name).write_bytes((ticket / name).read_bytes())
     lean = [Path.home()/".elan/bin/lean", "--trust=0", "-j2",
