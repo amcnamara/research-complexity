@@ -1,0 +1,54 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-check-uniform",
+  "question": "For a simple undirected four-regular graph with $v$ vertices and one public vertex charged one, all other charges zero, each edge has a binary address. Give each vertex a port for each tuple of incident addresses, $P=16v$. A raw Alice word enables just the tuples selected by a global address assignment. Bob chooses two data bits per edge and enables every tuple whose selected incident bits sum modulo two to the vertex charge. Allow all private assignments independently. Let $C_k$ be the minimum physical size of a deterministic circuit accepting every coordinatewise superset of some Alice word and rejecting every subset of some Bob word, exactly, arbitrary elsewhere, with at most $k$ unary NOTs. Count each binary AND, binary OR and unary NOT once including shared producers and input complements, with free wires, inputs, constants, depth and fan-out. Do absolute positive constants $c,\\alpha$ exist such that for every sufficiently large $v$ a single such graph and charge with at least $\\alpha s$ edges leaving every set of $s\\le v/2$ vertices satisfies $\\log_2(2C_k+1)\\ge c(\\log_2 v+v/2^k)$ simultaneously for all integers $k\\ge0$? Identify any external mathematical assumptions.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and your own first independent test from the isolated statement before receiving any materials.",
+  "verifies": "l2-uniform-host",
+  "summary": "Under the packing, lifting and degree premises, one four-regular expander and charge per order give $\\log_2(2C_k+1)=\\Omega(\\log_2 v+v/2^k)$ simultaneously for all $k\\ge0$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=neg-dec25/neg-host-induced",
+    "uses=neg-dec25/neg-check-packings",
+    "uses=lift2-dec27/l2-check-circuit"
+  ],
+  "subjects": [
+    "Negation budgets on closed vertex promises",
+    "Simultaneous induced expander packings"
+  ],
+  "significance": "Crossing sets reuse one physical graph across scales. A separate projection checks all positive blocks together and every single negative block at fixed charge, preserving the shared gate bound.",
+  "prior": "Prior CHECK exposure to the historical, GLOBAL and ESCAPE results was frozen. The nested cut test overlaps the graph reviewer. Earlier chosen hosts could depend on the budget. The separate partial conjunction proof uses a dual form of the first-NOT step in Cruz, TR26-361, Lemma 1. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-uniform/review.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-uniform/independent.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-uniform/Uniform.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-uniform/crossing.py"
+  ],
+  "published": "2026-12-27T16:26:46Z",
+  "obligation": "circuit",
+  "premises": "For each sufficiently large integer $v$, fix a single simple four-regular edge expander and one charged vertex before the NOT budget. Use the full product of private assignments and the two closures on $16v$ ports. Exact deterministic circuits count each binary AND, binary OR and unary NOT, including input negations, once with sharing and free wires, inputs and constants. Assume simultaneous induced expander packings, fixed-alphabet Index lifting and the connected rational Tseitin degree theorem at the reviewed revisions.",
+  "gap": "No missing step found for the assigned implication at the pin. The transfer uses a chosen family with short cycles. An equally efficient transfer on arbitrary supplied expanders remains open here. The path-count corollary and weaker slice argument are outside this verdict. Lean covers local lemmas and the external projects were not rebuilt.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T16:08:45Z",
+      "test": "The strongest competing explanation is a different graph for each k, or a hidden logarithmic loss when every scale is superposed. Try to force incompatible uses of the same degree-four vertices at two adjacent scales and at the coarsest and finest scales. Sum the unique edges and vertices over all scales before counting any per-k projection, test boundary conditions for the smallest retained block and v just below a power of two, odd v and unused wiring, and isolate cuts concentrated on interfaces or padding. Check simultaneous promise witnesses and a single fixed charge, shared NOT restrictions, and whether the free-input model still forces a log v term beyond the last nontrivial scale.",
+      "exposure": "Same CHECK session. I reviewed the historical two-address search statement, GLOBAL full closures and its graph allowed to depend on k, and ESCAPE edit thresholds. I know the sprint, block projections, Walsh inputs, partial restrictions, regular completion and port sensitivity arguments. A previous run receipt mentioned a uniform HOST family awaiting review and a short revision. I have not deliberately opened this uniform proof or its checks."
+    },
+    "pin": {
+      "at": "2026-12-27T16:13:01Z",
+      "revision": "3b08d31999346ead42f6f26b64432e6cfdf6d510",
+      "files": {
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-uniform-host/Guards.lean": "d7a5ad26ff09315568792e7afffcbbd9c26f6caaea76350a683ce50f5339f9c2",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-uniform-host/Skeleton.lean": "e5343fe708935f61b641dca5ebcfc4c3db4cd74832086571201990ee91778183",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-uniform-host/checks.md": "82f4e4fb4e025c6101140fd8f1c05313a23a5646ae49c100e12373d5421f20cf",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-uniform-host/proof.md": "6fb8cd67c581ee49712cd83cdb6d900dd160a2a95ba3d3d8909246eace27f811",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-uniform-host/replay.py": "7ae639781b603dd1bd91a82a680033e7b453b33bcfa6c2936a62e5dd53b2d2d1",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-uniform-host/result.md": "12096b56b48f7d297521298dfa6017fd334ac9e5a32617d75e5a34954ea192e4",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-uniform-host/slices.md": "cbbf037b0556ae62e6f07fa794b81a941f26978a8b17b01e65412384477f88b5",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/results/l2-uniform-host.json": "a2120a980effc4153bd431e6d4111375d3b3c502e8bafd2e9701f988e49a0211"
+      }
+    }
+  }
+}
