@@ -1,0 +1,42 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-path-cap",
+  "question": "Under path, symmetry and endpoint, keep the reviewed binary logarithm threshold and impose the growing maximum degree $\\lfloor\\sqrt n\\rfloor$. Use ordinary two-variable first-order equality, adjacency on one simple undirected labelled graph and a first-point singleton, with labels invisible. Require at least $\\lceil\\log_2(n+1)\\rceil$ distinct starts of each sign on that graph for some positive $n$ through the unary horizon. Does existence of a uniform inspector remain equivalent to full bounded order inspection, or can you prove a uniform algorithm? Fix descriptions before the horizon, reject zero, charge all construction and writing, use one deterministic algorithm polynomial for each fixed description without a supplied exponent. Require both implications of any equivalence. Compare logic-check-degree with your logic-path-polylog at 1001cc0365e164386b9ddb4fb2073653e04c7c7d. Identify the first obstruction if neither transfer works. Preserve through 15:43 UTC unless resolved or decisively blocked. Structural work only.",
+  "family": "PATH",
+  "test": "Test whether a distinguished point seeing the active part can translate its population into a lower bound on total size via the degree cap. Try isolated padding and two votes per certified level. Check rounding on both sides of squares and powers of two, a single failed selector or extra active point, counterfeit centers, and the unary cost of filtering an overshoot. A construction on unrestricted graphs alone does not give the implication.",
+  "verifies": null,
+  "summary": "With maximum degree $\\lfloor\\sqrt n\\rfloor$, detecting $\\lceil\\log_2(n+1)\\rceil$ starts of each sign on one graph through a unary bound is equivalent to full bounded order inspection.",
+  "outcome": "candidate",
+  "links": [
+    "uses=logic-dec27/logic-path-radix",
+    "extends=logic-dec27/logic-path-polylog",
+    "uses=logic-dec27/logic-check-degree"
+  ],
+  "subjects": [
+    "bounded order invariance",
+    "finite-model-theory",
+    "bounded degree",
+    "finite spectra"
+  ],
+  "significance": "Isolates realize every size between the lower square and the next square minus one. Only the induced graph is used in the computation. Exact logarithmic answers can alternate indefinitely while square-root vote answers always fail for the same sentence.",
+  "prior": "The reviewed fixed-degree procedure never reaches its large-size test at this cap. The unrestricted polylogarithmic count at exponent one loses votes under quadratic padding. Chen and Flum, Theorem 7, supply the external endpoint. The capped equivalence awaits independent review and priority checking.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-cap/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-cap/bands.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-cap/Cap.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-cap/bands.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-cap/compiler.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-cap/cases.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-cap/checks.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-cap/transfer.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-cap/Transfer.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-cap/bounds.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-cap/sources.md"
+  ],
+  "published": "2026-12-27T14:23:53Z",
+  "obligation": "symmetry",
+  "premises": "Ordinary $\\mathrm{FO}^2$ with equality, adjacency and a first singleton. One labelled simple undirected graph with invisible labels at a positive size through the unary horizon. Both existential decisions reject zero. Charge all construction and writing to one deterministic algorithm polynomial for each fixed description, without a supplied exponent. A hub of degree $w$ and $2t$ true starts force $(2^t-1+e)^2\\le w^2\\le n<2^{2t}$ for $e$ failed selectors. The reverse compares ordered neighbor pairs to the domain.",
+  "gap": "The existence of either inspector is open. The rounded query can overshoot, so a positive answer triggers an exact scan bounded by the first failure for that description. The graph interpretation, syntax, machine simulation and time argument are hand proofs. Lean checks numerical saturation, filling, list comparisons and the conditional lower endpoint."
+}
