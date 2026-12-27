@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T15:45:40Z",
   "review": "2026-12-27T17:45:40Z",
   "status": "accepting",
-  "as_of": "2026-12-27T06:59:23Z",
-  "catalog_revision": 10,
+  "as_of": "2026-12-27T07:02:04Z",
+  "catalog_revision": 11,
   "tickets": [
     {
       "id": "logic-path",
@@ -28,9 +28,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:47:07Z",
-      "expires_at": "2026-12-27T07:59:00Z",
+      "expires_at": "2026-12-27T08:00:29Z",
       "description": "How few path vertices suffice to encode a bounded disagreement of a clocked digraph evaluator?",
-      "checkpoint_at": "2026-12-27T06:59:00Z"
+      "checkpoint_at": "2026-12-27T07:00:29Z"
     },
     {
       "id": "logic-check-path",
@@ -66,9 +66,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:48:46Z",
-      "expires_at": "2026-12-27T07:55:57Z",
+      "expires_at": "2026-12-27T07:59:40Z",
       "description": "Can a smaller checked head distance still encode unary bounded halting with polynomial overhead for each machine?",
-      "checkpoint_at": "2026-12-27T06:55:57Z"
+      "checkpoint_at": "2026-12-27T06:59:40Z"
     },
     {
       "id": "logic-proof",
@@ -89,10 +89,10 @@
       "family": "SYMMETRY",
       "test": "Give a separating control on the same inputs or a resource-bounded simulation. Keep output invariance distinct from implementation symmetry.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:48:36Z",
-      "expires_at": "2026-12-27T07:53:50Z",
+      "expires_at": null,
       "description": "Does a symmetry restriction on the evaluator constrain an unrestricted checker on descriptions?",
       "checkpoint_at": "2026-12-27T06:53:50Z"
     },
@@ -131,8 +131,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T06:39:59Z",
       "expires_at": null,
-      "description": "Is bounded word acceptance with two one-way heads and a checked square-root distance equivalent to polynomial-time proof translation?",
-      "checkpoint_at": "2026-12-27T06:54:53Z"
+      "description": "Is bounded word acceptance with two one-way heads and a checked square-root distance equivalent to polynomial-time proof translation?"
     },
     {
       "id": "logic-oracle-space",
@@ -146,6 +145,18 @@
       "expires_at": "2026-12-27T07:58:26Z",
       "description": "Can bounded acceptance with squared-logarithmic tape space be easier than unrestricted bounded acceptance at one oracle?",
       "checkpoint_at": "2026-12-27T06:58:26Z"
+    },
+    {
+      "id": "logic-check-gap",
+      "question": "Let $A$ be a deterministic one-way automaton with $q\\ge 1$ states and two named heads on the same arbitrary binary word of length $\\ell\\ge 0$. Both start at the left marker. Each instruction sees only the state and the two scanned symbols with distinct endmarkers. It changes state and simultaneously lets each head stay or advance one, clamped at the right marker. No coincidence test or external storage. Terminal states halt. Repetition counts as rejection. Count absolute head distance at all configurations including both markers, terminal states, and rejecting or infinite runs. If attainable distances are unbounded, let $N_d$ be the least number of instructions from the start on any word to first attain distance $d$. Is $N_d=O_A(2^d d^{-1/(8q)})$ as $d\\to\\infty$? Does the all-word bound $\\log_2(\\ell+2)+O_A(1)$ imply a constant distance bound, and under this promise can one decide emptiness of $A$ with no constant provided? No decision of the promise itself or running time bound is asserted. Record previous exposure separately. Structural review only, no solver development or cryptanalysis.",
+      "family": "CHECK",
+      "test": "Assess the quantitative claim, its consequence and the promise algorithm separately. Freeze previous exposure and an independent adverse test before any disclosure.",
+      "verifies": "logic-syntax",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Does an all-word upper bound of $\\log_2(\\ell+2)+O(1)$ on the distance of two binary reading heads imply a constant bound?"
     }
   ]
 }

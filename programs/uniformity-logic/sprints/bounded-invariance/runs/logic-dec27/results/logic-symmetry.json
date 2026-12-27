@@ -1,0 +1,36 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-symmetry",
+  "question": "Pin one published symmetry obstruction and its allowed queries and intermediate objects. Test the transfer to the bounded inspector on descriptions. Exhibit a specific preprocessing operation omitted by the obstruction or prove that the encoding enforces closure. Structural only. No solver development or cryptanalysis. Protect through 09:45:40 UTC unless resolved or a decisive obstruction.",
+  "family": "SYMMETRY",
+  "test": "Give a separating control on the same inputs or a resource-bounded simulation. Keep output invariance distinct from implementation symmetry.",
+  "verifies": null,
+  "summary": "With $h$ interchangeable names, these path sentences need gate orbits of size $2^{\\Theta(h)}$ under symmetry. Ordered inspection takes polynomial time.",
+  "outcome": "mismatch",
+  "links": [
+    "uses=lower-dec26/lb-synth-invariants"
+  ],
+  "subjects": [
+    "symmetry",
+    "order-invariance",
+    "descriptive-complexity"
+  ],
+  "significance": "This fragment has a polynomial-size symmetric implementation exactly when $h=O(\\log m)$ on the tested diagonal. A uniform truth-table construction still preserves the per-description inspection clock without a computable exponent.",
+  "prior": "Anderson–Dawar (2017), Theorem 6, and Atserias–Bulatov–Dawar (ICALP 2007), Theorem 4, give the qualitative obstruction. Castro-Silva, Gur and Strelchuk (ITCS 2026), Theorem 5, use independent clause and variable actions. Priority for the partial naming and inspection comparison is open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry/guard.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry/orbits.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry/checks.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry/Guard.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry/Projection.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry/Reply.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry/blocks.py"
+  ],
+  "published": "2026-12-27T07:02:04Z",
+  "obligation": "symmetry",
+  "premises": "Exact bounded order independence on the first-order path templates. At $n\\ge d\\ge2$ permute $h$ of the $m$ description names, fixing the rest before reading the table. All permutations lift to the wiring of a majority circuit. The orbit exponent uses the alternating-group small-index theorem. One serialized checker is polynomial even in combined length.",
+  "gap": "The bound is on orbits under a fixed action on description slots. The inspector can read binder positions, and its clock permits even an exponential cost in the number of names. A transfer must derive both the action and a uniform orbit bound. General bounded inspection remains open."
+}
