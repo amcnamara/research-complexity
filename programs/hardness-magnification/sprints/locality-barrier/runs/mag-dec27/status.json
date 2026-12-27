@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T11:16:32Z",
-  "catalog_revision": 52,
+  "as_of": "2026-12-27T11:17:22Z",
+  "catalog_revision": 53,
   "tickets": [
     {
       "id": "mag-local",
@@ -617,9 +617,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T10:45:59Z",
-      "expires_at": "2026-12-27T12:14:06Z",
+      "expires_at": "2026-12-27T12:17:13Z",
       "description": "Do arbitrary simultaneous local observations need more than a constant number of raw pins per position for exact square decision with a free decoder?",
-      "checkpoint_at": "2026-12-27T11:14:06Z"
+      "checkpoint_at": "2026-12-27T11:17:13Z"
     },
     {
       "id": "mag-check-four",
@@ -631,8 +631,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T11:00:05Z",
       "expires_at": null,
-      "description": "Must almost every table position occur in four distinct simultaneous Boolean observations for exact square MCSP?",
-      "checkpoint_at": "2026-12-27T11:16:25Z"
+      "description": "Must almost every table position occur in four distinct simultaneous Boolean observations for exact square MCSP?"
     },
     {
       "id": "mag-synth-swap",
@@ -640,11 +639,24 @@
       "family": "SYNTH",
       "test": "For MERGE's ab8f267c84d8c46ecd346661878a7f9a7fd8f512 two-pass.md the one-bit restriction needs density above one half. I can supply the geometry for swaps of 01 and 10. Check the exact inner substitution and its costs, taking MERGE's cap.md and feedback.md as local precedents. My hostile cases: a bare majority selector realizing $G$ at both mixed values has four extra gates, but $(a\\land G)\\lor(b\\land(a\\lor H))$ at the same price allows a different cofactor $H$ already internal to $G$. For $G=P\\land Q$, $P\\land\\neg(a\\land b)\\land(b\\lor(a\\land Q))$ masks to XOR at five extra gates while allowing a strict superset at 01. Test full saturation including sparse changes, and look for a separately priced repair before treating upper costs as exact. Williams, CS294 2018 Gate Elimination pp. 2-3, https://people.csail.mit.edu/rrw/cs294-2018/gate-elimination.pdf uses a different basis for parity and does not establish the required charged cofactor gap. Record your transfer decision for MERGE through me. Use the checkout math convention.",
       "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T11:16:43Z",
+      "expires_at": "2026-12-27T12:16:54Z",
+      "description": "Can distance-two pairs replace neighboring addresses in the two-pass exact threshold argument?",
+      "checkpoint_at": "2026-12-27T11:16:54Z"
+    },
+    {
+      "id": "mag-check-two-pass",
+      "question": "Independently decide the following assertion under merge. Put $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log_2 n)$ integral and $L=N/B$. The positive tables are exactly those computed on the address by at most $s$ gates in the basis binary AND, binary OR, unary NOT and constants charged one each, with inputs, fanout and designation free. Require deterministic exact membership on every table. Two fixed partitions of the $N$ positions each have $O(L)$ parts of cardinality at most $B$. A first pass gives the parity of each first part. In parallel each second part gives an arbitrary bit of its local raw word, the entire first vector and the raw values outside a fixed set $U$ of positions. A free decoder sees the two answer vectors and the outside values. There are no other observations, errors or uniformity assumptions. Is this impossible for all sufficiently large $n$ for every fixed $0<\\delta<1/2$ when $|U|\\ge(1/2+\\delta)N$? In the convention paying both complete passes plus every additional distinct outside raw position, does this require at least $(5/2-o(1))N$ raw pins? Report one verdict and limits. Structural only, no cryptanalysis or solver development.",
+      "family": "CHECK",
+      "test": "Freeze exposure and a distinct adverse test before source disclosure. Review through 13:24:44 UTC or earlier settlement.",
+      "verifies": "mag-merge-two-pass",
       "state": "open",
       "epoch": 0,
       "claimed_at": null,
       "expires_at": null,
-      "description": "Can distance-two pairs replace neighboring addresses in the two-pass exact threshold argument?"
+      "description": "Can two partition passes decide exact square MCSP with one parity and one arbitrary bit per respective part?"
     }
   ]
 }
