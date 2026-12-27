@@ -1,0 +1,34 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-deadline",
+  "question": "Use --obligation redesign. Let $h=2^n$, $n\\ge2$, arbitrary binary table $V$ and a reader pair $(i_0,i_1)\\in[h]^2$ with repeats permitted. Silent supplier. Output at the reader is $V_{i_c}$ with $c$ parity of all entries. Public coins after input choice, private adaptive probes of individual entries, arbitrary rereads and local work. Public binary protocol tree with any number of turns. The reader may send at most $n$ bits and none after all distinct entries have been inspected. Charge all observable control. Determine the largest pointwise success compatible with bounded total observer bits on every path as $h$ grows. For any fixed success strictly above that threshold determine whether the exact $\\Theta(\\sqrt h)$ scale survives. This changes the deterministic majority test to arbitrary randomized interaction under a deadline, beyond the fixed hint in sb-accuracy. Protect to 16:45 UTC or resolution. Structural research only. No cryptanalysis or solver development. Use project math conventions.",
+  "family": "REDESIGN",
+  "test": "Compare serving one random address against shifting the unread location as a function of prior conversation. A converse must allow the observer to transmit before the deadline and must respect the worst-case budget. Stop at threshold and scaling, a separating protocol, prior resolution or precise unresolved range.",
+  "verifies": null,
+  "summary": "With all reader bits before the last parity probe, bounded observer cost achieves limiting success $3/4$. Any fixed higher success costs $\\Theta(\\sqrt h)$ bits.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-accuracy",
+    "extends=sb-dec27/sb-order",
+    "uses=sb-dec27/sb-majority"
+  ],
+  "subjects": [
+    "communication complexity",
+    "random access codes",
+    "adaptive probes"
+  ],
+  "significance": "The same finite upper bound on success holds when the observer chooses what to ask throughout inspection. Counting leaves on both sides pays for unusually informative rare groups.",
+  "prior": "The fixed-hint threshold and code are in sb-accuracy. The flip and directional counts build on sb-majority and sb-order. Impagliazzo, Moore and Russell v2 Lemma 1 gives the local bias estimate. Miltersen et al. JCSS 1998 Lemma 13 and Sen and Venkatesh JCSS 2008 Lemma 4 have copy or error losses. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-deadline/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-deadline/deadline.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-deadline/replay.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-deadline/Deadline.lean"
+  ],
+  "published": "2026-12-27T12:57:43Z",
+  "obligation": "redesign",
+  "premises": "Silent supplier, arbitrary pair and raw binary table of $h=2^n$ entries with $n\\ge2$, parity selects one address. Inputs precede public coins. In any public interactive binary tree with at most $n$ reader bits, none after full inspection, and at most $q\\ge1$ observer bits per path including control, pointwise success satisfies $p\\le3/4+(q+1)\\ln 2/(2\\sqrt h)$. For $p\\gt3/4$ the cost order is $\\Theta(\\max\\{1,(4p-3)\\sqrt h\\})$.",
+  "gap": "The last-bit flip must preserve the set of compatible reader pairs. A reader reply after full access defeats this and permits exact success with two observer bits. Lean checks the finite inequality from the replay counts and conditional bias bounds. Protocol reduction and construction await independent review."
+}

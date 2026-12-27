@@ -1,0 +1,52 @@
+# Reader feedback before the final parity probe
+
+[REDESIGN](../../../../../../OBLIGATIONS.md) · sb-dec27 / sb-deadline · Candidate, 27 December 2026. [Proof and construction](deadline.md) · [Interactive replay](replay.py) · [Lean](Deadline.lean)
+
+## Answer
+
+**The threshold is $`3/4`$.** A single observer bit achieves it on every input. Any fixed higher success requires $`\Theta(\sqrt h)`$ observer bits. Permitting a reader reply after the last probe allows exact recovery with two observer bits.
+
+Use a silent supplier, a table of $`h=2^n`$ binary entries, $`n\ge2`$, an arbitrary ordered reader pair with repetitions allowed, and the parity of the table as selector. The reader outputs the selected bit. Inputs precede independent public coins. In a public binary tree charge all control, with at most $n$ reader bits in total and none after full inspection. Allow private adaptive access to individual entries, unlimited rereads and arbitrary turns. For a cap of $`q\ge1`$ observer bits on every path the pointwise success guarantee $p$ satisfies
+
+```math
+p\le\frac34+\frac{(q+1)\ln 2}{2\sqrt h}.
+```
+
+For $`p\gt3/4`$ the matching cost order is $`\Theta(\max\{1,(4p-3)\sqrt h\})`$, with uniform constants. In particular a bounded budget permits a small positive excess at finite length. The deadline example cannot separate the models at error $`1/3`$.
+
+**What to check first.** At fixed public seed group full transcripts with identical compatible reader set $Y$. Flipping the last privately chosen new bit preserves $Y$, even when it changes the leaf. This makes the table side of the group balanced in parity. The ordinary fixed-hint estimate for squared prediction biases can fail within a rare group. The proof uses $`2\ln(2N/x)`$ instead, where $x$ is the table fraction and $N$ the number of reached leaves there. Two weighted sums from opposite replays of the same tree pay for this variation in (6)–(7) of [the converse](deadline.md#charge-both-projections-and-all-early-messages). No correctness assumption on a single seed, choice of a public probe order or extra communication of the group is required.
+
+## Overlap and literature
+
+* **Within this run.** [sb-accuracy at 1ff0ac432](https://github.com/amcnamara/research-complexity/blob/1ff0ac4327f1eb83042dcfba4f56650a7e9b5282/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-accuracy/accuracy.md) supplies the threshold, product of scores and matching code for a fixed hint. The present numerical converse coincides with its equation (6) for two positions and degree two. Here the reader can revise its messages in response to earlier observer bits. [sb-order at f54a0b4c5](https://github.com/amcnamara/research-complexity/blob/f54a0b4c57a232bb18f836f266e592ab3b928c1f/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-order/probes.md) already counts both directions and has a stronger exact optimum on its even grid. [sb-majority at 7129892ba](https://github.com/amcnamara/research-complexity/blob/7129892ba9f625dfab1ff7e095a593357a2bfbca/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-majority/majority.md) uses the flip on tied runs with deterministic correctness. Here every table switches, but individual leaves can make errors. The added step is accounting for the bias available after selecting a table-dependent reader set, with no extra factor for the number of turns.
+* **Prediction on a small subset.** Impagliazzo, Moore and Russell, [v2, May 2012, Lemma 1](https://arxiv.org/pdf/1205.0263v2#page=1), [SIAM J. Discrete Math. 2014](https://doi.org/10.1137/120877982), bound the sum of squared coordinate means on a cube subset of density $`\alpha`$ by $`2\ln(1/\alpha)`$ after normalization. This also yields (4). At a fixed parity let $`r_w`$ be the conditional probabilities of the nonempty leaves. Apply the lemma at densities $`xr_w/2`$, use convexity of the squared norm for the mixture of absolute means, then $`-\sum_w r_w\ln r_w\le\ln N`$. The [direct proof](deadline.md#how-much-bias-can-a-group-carry) includes its own exponential moment argument.
+* **One-bit coding.** The masking and majority step is standard. See Ambainis, Leung, Mančinska and Ozols, [v3, June 2009, Lemma 1](https://arxiv.org/pdf/0810.2937v3#page=6) and [Theorem 2](https://arxiv.org/pdf/0810.2937v3#page=8), on converting uniform average performance to worst case using shared randomness and classical one-bit majority coding. Within each block the symmetry of majority makes a random cyclic shift unnecessary. Here the payload includes one bit per group, with the parity label charged separately.
+* **Membership and rounds.** Miltersen, Nisan, Safra and Wigderson, [STOC 1995](https://doi.org/10.1145/225058.225093), [JCSS 1998](https://doi.org/10.1006/jcss.1998.1577), [authors' journal manuscript, Section 3.2 and Theorem 7](https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/MILTERSEN/JOURNAL/final.pdf#page=8), treat one address. [Lemma 13](https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/MILTERSEN/JOURNAL/final.pdf#page=13) eliminates a message from an indexed lift under a copy requirement of at least $`20(a\ln2+\ln5)/\epsilon`$ for opening cap $a$ and target error $`\epsilon`$. Sen and Venkatesh, [v1, September 2003, Lemma 4](https://arxiv.org/pdf/cs/0309033v1#page=17), [JCSS 2008, Lemma 4](https://webhome.cs.uvic.ca/~srinivas/papers/sen.pdf#page=15), charge additive error $`\sqrt{a\ln2/(2m)}`$ for $m$ copies. For $`a=n`$, $`m=2`$, even the latter loss exceeds one half. The [deterministic CSLib Frontier declaration](https://github.com/cslib-community/cslib-frontier/blob/5e232e88820c060d511553d42682003091bc816a/CslibFrontier/Computability/Communication/Asymmetric/RoundElim.lean#L157) requires $`2^a\le m`$. These are already obstacles for the fixed opening message. An arbitrary interactive tree here need not start with a reader message at all. The observer has no supplied address prefix, and treating the selector as a free observer input before inspection would erase the deadline effect immediately.
+
+**Search limits.** Started at `d9d29c73ec2231f1949c6ab9392b6ed6eec24c52`. Checked program and historical records, public paper and source indexes, formal declarations, primary manuscripts and the [academic graph](../../../../../../../../graph/knowledge/README.md#academic-graph). Terms included adaptive probes, last probe, parity, indexed membership, asymmetric communication, round elimination, random access codes, squared bias and the first Fourier level. Program and paper semantic search ran with stale local and DOI vectors. The S2AG CS snapshot dated 10 November 2026, arXiv 316 with changes through 25 December and July 2026 Crossref links are incomplete. Citation and reference checks gave 69 S2AG citing matches for the membership conference DOI, 23 for the Sen–Venkatesh preprint, 67 for the coding preprint and eight for the Chang inequality proof under both identifiers. The first two journal DOIs had no local match. S2AG omits many old references under its citing-year floor of 2020. The coding comparison uses the preprint version. Priority remains unresolved. No external result is needed as a premise.
+
+## Verification and limits
+
+From the repository root use Python 3, Node and Lean 4.19.0. The example uses the adjacent compiled Mathlib checkout at `c44e0c8ee63ca166450922a373c7409c5d26b00b`.
+
+```sh
+dir="$PWD/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-deadline"
+python3 -B "$dir/replay.py"
+node graph/github_math.cjs "$dir"/*.md
+node --test graph/test_markdown_math.cjs
+(
+  export LEAN_PATH="$(printf '%s:' "$PWD"/../math/.lake/packages/*/.lake/build/lib/lean)"
+  cd lean
+  "$HOME/.elan/bin/lean" --trust=0 -DwarningAsError=true --root="$dir" "$dir/Deadline.lean"
+)
+```
+
+**Interactive stress test.** [Python](replay.py) enumerates all $`256\cdot64`$ inputs at $`h=8`$. The observer reports whether six adaptively read bits are zero. The first reader bit chooses which of the two remaining locations to inspect next. The observer reports that bit, the reader refines the address set and the protocol may end before full inspection. Three observer bits suffice for this test tree. Among 44 leaves grouped into 24 reader sets, every group balances parity. The flip preserves the compatible set on all 16,384 executions, including 128 that leave a bit unread. The optimized decoder for this particular tree achieves uniform success $`11329/16384`$. This tests the converse, with no optimality claim over trees.
+
+In twelve groups $`x=1/128`$ and $`N=1`$. Each parity fixes the whole table. Thus squared biases sum to eight, exceeding the naive fixed-hint cap $`2(3+1)\ln2`$. Eight of the twelve groups omit the last probe. Four make it and send a constant reply. Both are covered by the local logarithmic term. The two-bit protocol without the deadline changes the reader set on every flip and leaves all 16 groups unbalanced. Counts and bias tests use exact rational arithmetic, including a rational lower estimate of the logarithm. The aggregate radical and logarithm checks use floating point.
+
+**Pointwise replay.** The script verifies all inputs at four and eight entries, summing out irrelevant masks. At eight entries, observer caps of one, two, three and five attain success $`3/4`$, $`419/512`$, $`7/8`$ and one, respectively, for the displayed constructions. It also checks 15,872 block roundings through $`n=32`$.
+
+**Lean scope.** [Deadline.lean](Deadline.lean) checks `Deadline.product_bound`, `Deadline.budget` and `Deadline.success`. The last concludes (1) with its constant. It takes the four replay counts (3), the local bias bounds (4), the score caps and the aggregate success inequality from the balanced product law as inputs. The code checks the finite product estimate and the logarithmic summation, using a quadratic inequality for the two root sums. The declarations report only `propext`, `Classical.choice` and `Quot.sound`. The reduction from the protocol, the local moment bound and the constructions are hand proofs. Independent review is pending.
+
+**Next decision.** Retain the restricted threshold and check the grouped-leaf step independently. A separate question for four addresses would have to keep both selector parities uncertain. A single unread bit protects only one of two disjoint parity groups. The present two-position inference cannot simply assume that all four labels remain balanced. No unrestricted decision bound follows.
