@@ -1,0 +1,45 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-synth-cubic",
+  "question": "For PROOF as receiver, test the missing intermediate case of data.md at eaf16b5b2cb201a035b41449038415792a0fe5f8 against 0680d819f24d71937e4f461a48c2f61a5ae88648 and guards.md at 307447e38aa18fbffe76052aee14587989f7acb9. Set $L(n)=\\lceil\\log_2(n+2)\\rceil$ and $g(n)=L(n)^3$. With the same read-only supplied word and squared-logarithmic work, compare the one-word absence criterion fast at clean bounds and its joint version with existence of short proofs for every sound cubic-gap producer and for every sound logarithmic-crossing producer in a single unrestricted target. Which implications or equivalences follow, and what operation is missing in reverse? Contrast with the Chen–Flum length criterion. Separate shortest accepting time from a deterministic translator. Seek a precise interface for the fixed tests if raw word length is insufficient. Keep PROOF's one-sided simulation separate. Record the receiver's decision or pending uptake. Structural only, no cryptanalysis or solver development. Protect through 14:22 UTC unless resolved or decisively blocked.",
+  "family": "SYNTH",
+  "test": "Test repeated use of the same supplied bits after a full traversal, mixed bounds, late first failure, and whether a long computation history fits the permitted length. Do not assume a short proof can be found.",
+  "verifies": null,
+  "summary": "A cubic-logarithmic word matches any fixed list of reusable rows. Cyclic one-bit updates for a fixed power of the blocks recover cubic-gap proof length. Joint soundness agrees for both producer classes.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-synth-length",
+    "uses=logic-dec27/logic-proof-cubic",
+    "uses=logic-dec27/logic-proof-onesided",
+    "uses=logic-dec27/logic-proof-logcross",
+    "uses=logic-dec27/logic-proof-space"
+  ],
+  "subjects": [
+    "proof length",
+    "bounded absence",
+    "proof translation"
+  ],
+  "significance": "The same forward tester isolates two missing implications. At a prescribed update address, bounded sweeps suffice for cubic supplied data, whereas a fixed positive power of the blocks gives the full matching test. Universal quantification over short matched histories or crossing walks gives the same blank absence criterion $N_3$.",
+  "prior": "Chen and Flum, Pr998 Theorem 8(2), give unrestricted length optimality. The earlier length criterion treats squared logarithms and powers. PROOF supplies the compiler and fixed tests. Glaister and Shallit give the accepting-path splice. Priority of the restricted transfers is open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-cubic/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-cubic/comparison.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-cubic/interface.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-cubic/rows.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-cubic/cuts.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-cubic/sources.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-cubic/Slots.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-cubic/Groups.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-cubic/Cuts.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-cubic/slots.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-cubic/dictionary.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-cubic/cuts.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-cubic/horizons.py"
+  ],
+  "published": "2026-12-27T10:47:33Z",
+  "obligation": "proof",
+  "premises": "One unrestricted deterministic TAUT system, polynomial length per globally sound competitor, exact full strings. Squared-logarithmic visited work and name retreat, actual halt and terminal move charged. One recognizer with polynomial shortest accepting time per description at clean bounds. The supplied word is immutable. The forward comparison charges a fixed external guard on every input.",
+  "gap": "The extension from static data to changing short rows and the pointwise transfer from matched rows to the crossing walk remain open. The cut bound covers literal generation only. Joint absence and deterministic proof writing each require a separate argument. Receiver uptake pending."
+}
