@@ -1,0 +1,36 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-online-claims",
+  "question": "Your selector test removed all compulsory answers. Now give the machine one stream of binary pairs $(x_i,a_i)$ for $0\\le i<n$ in order. For each $i$ the correct label is the XOR of all $x_{i-2^j}$ with $j\\ge0$ and $2^j\\le i$. Require a single bit through halt deciding whether every supplied label is correct. This is a separate control language. Seek a superlinear one-work-tape cost by charging a physical read needed for exact verification, or a precise ceiling or counterexample for a proposed transfer. Focus on one completed input with no resets or deadlines. Explicitly account for labels revealing earlier data, preprocessing and malformed words. Keep the online obligation. Protect three hours from claim or until decisive evidence. Structural only. No cryptanalysis or solver development.",
+  "family": "ONLINE",
+  "test": "Test all-correct inputs against an isolated wrong claim and against coordinated changes in earlier bits and later claims. Compare the immediate-output model of Clifford, Jalsenius and Sach and the final parity control. A proof must survive logging the pairs, arbitrary coding, checking at the end, and an unchanged prefix followed by incompatible futures. A fixed small set of lags is an adverse case.",
+  "verifies": null,
+  "summary": "Checking all supplied convolution claims with one final bit costs $\\Omega(n^2/(\\sqrt{\\log n}\\log\\log n))$ moves on almost every correctly labelled word",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-online",
+    "uses=tape-dec27/tape-reuse"
+  ],
+  "subjects": [
+    "online",
+    "one work tape",
+    "cut rank"
+  ],
+  "significance": "Except on a fraction $2^{-\\Omega(n/\\sqrt{\\log n})}$ of honest words, linearly many work-tape boundaries are each crossed $\\Omega(n/(\\sqrt{\\log n}\\log\\log n))$ times on one accepting path, even with a single late verdict.",
+  "prior": "Clifford, Jalsenius and Sach (2019) §4.2 for the kernel, Cam et al. arXiv:2606.07110v2 Theorem 3 for the numerical induction, Maass (1984) Theorems 1–2 and Viola (2022) §3 for related tape arguments. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-claims/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-claims/movement.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-claims/cuts.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-claims/cuts.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-claims/splice.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-claims/Density.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online-claims/Mixture.lean"
+  ],
+  "published": "2026-12-27T08:01:54Z",
+  "obligation": "online",
+  "premises": "One fixed finite control, separate pausable one-way input of $n$ binary pairs, blank two-way work tape and one exact verdict at halt. Uniform data with all power-of-two XOR claims correct. Count movement through halt including preprocessing, stalls and deferred checks. Equal crossing records allow mixing on one partition. The prefix strip argument uses a common snapshot.",
+  "gap": "Candidate hand proof. Independent review of translated visits, strip splicing and the machine-to-record map remains open. No quadratic lower bound or matching upper bound is established. Exact circuit-size membership provides no corresponding supplied labels or mixing obstruction. The accepting-path argument also covers sound guessing from blank."
+}
