@@ -1,0 +1,41 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-synth-switch",
+  "question": "For MERGE's fixed signal step, use $N=2^n$, exact square, packed blocks of size $B=\\Theta(n^4\\log n)$, $L=N/B$, $t=\\lfloor n^2/32\\rfloor$. One binary DAG with $S$ gates including constants has a menu of at most $2^a$ lists of $d=o(N)$ observed wires each. An arbitrary assignment of an index to each input with at most $t$ ones per block may choose a list. The index and read values must identify that input. If $a=o(nL)$, is $S\\ge(3-o(1))N$ forced when the union of lists can be linear? Quantify a range beyond the union bound or give a structural obstruction. Compare the same resources for the packed oracle. Record which precise implication MERGE can retain. No solver development. Protected to 11:24:44 UTC or earlier settlement.",
+  "family": "SYNTH",
+  "test": "For fixed terminals and any $2^a$ choices of truth functions on unchanged topology, CHECK's confirmed CHARGE (5) directly loses at most $a$ bits per face, taking $K=a+1$. Allow terminal positions to move. Test whether one can retain a common deficient set by accounting separately for high-frequency terminals and for the sparse set of predecessors sensitive to other taps. Controls include a plain raw list indexed by supports, the SYNTH fixed-union obstruction and a list allowed to change only $o(nL)$ entries. Explain if a branch length must include wire identities. This is a different information hypothesis from the earlier pruning tests.",
+  "verifies": null,
+  "summary": "Identifying every block-sparse input from $o(N)$ selected wires and $a=o(nL)$ index bits forces $(3-o(1))N$ binary gates, even if the lists together cover every wire.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-charge-semantic",
+    "uses=mag-dec27/mag-check-cap",
+    "extends=mag-dec27/mag-merge-feedback",
+    "uses=mag-dec27/mag-merge",
+    "uses=mag-dec27/mag-oracle",
+    "uses=mag-dec27/mag-synth-adaptive"
+  ],
+  "subjects": [
+    "Shared gates with changing lists of observed wires"
+  ],
+  "significance": "A linear union of possible taps is allowed. One face works for every list, with separate cuts. Identification with arbitrary one-bit gates needs $(1-o(1))L\\log_2\\binom{B}{t}$ paid gates at the assigned budget. A fixed packed list attains that leading cost and an exact oracle decision circuit attains its order.",
+  "prior": "Zhang v1, Lemmas 4.2 and 4.3 and Theorem 4.6 give the graph and a fixed-output face. CHARGE (5) and CHECK add and verify block caps for fixed terminals. MERGE considered fixed signals on a total ball. The common face for changing lists is a candidate extension. Priority remains open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-switch/switch.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-switch/walks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-switch/transfer.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-switch/oracle.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-switch/checks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-switch/Darts.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-switch/Menu.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-switch/Advice.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-switch/controls.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-switch/layers.py"
+  ],
+  "published": "2026-12-27T08:15:41Z",
+  "obligation": "cost",
+  "premises": "Use $N=2^n=BL$, $B=\\Theta(n^4\\log n)$, $t=\\lfloor n^2/32\\rfloor$ and the exact inner threshold $s=n^2$. One Boolean DAG has fan-in at most two including charged constants, with free inputs and unrestricted sharing. Any input-dependent index of $a$ bits and the values of its designated $d=o(N)$ wires identify every input having at most $t$ ones per block. For fixed $\\varepsilon>0$ the result permits $a\\le n^{2-\\varepsilon}L$, including $a=o(nL)$.",
+  "gap": "Exact decision need not provide simultaneous recovery on the block product. Positive inputs alone can be named by the index. Independent review of the common graph sampling and the treatment of intermediate taps is pending. Lean verifies the walk increment and two finite counts under stated premises."
+}
