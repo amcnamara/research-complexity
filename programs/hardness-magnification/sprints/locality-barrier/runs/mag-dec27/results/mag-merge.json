@@ -1,0 +1,42 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-merge",
+  "question": "Reconstruct the decision specialization for $N=2^n$ at fixed $k=2$. Isolate a necessary joint property beyond child agreement, or exhibit why it fails under arbitrary redesign. Count identical subcomputations once. Record your prediction about search versus decision and gate costs before SYNTH returns. Structural only. No cryptanalysis or solver development. Protect through hour 4 unless settled earlier.",
+  "family": "MERGE",
+  "test": "Compare two different merge trees with the same root decision. Identify the interface with arbitrary small oracle gates, with widths, counts and path lengths.",
+  "verifies": null,
+  "summary": "At $s=n^2$, one family forces equality on every disjoint pair of coordinate subcubes of size at least $s\\log_2 s$. An $O(N)$-gate circuit for a strict subset of positives passes this test and retains high cut entropy and live pattern recovery.",
+  "outcome": "candidate",
+  "links": [
+    "uses=mag-dec27/mag-charge"
+  ],
+  "subjects": [
+    "hardness magnification",
+    "communication complexity"
+  ],
+  "significance": "Isolates a necessary joint test that is robust to redesign, identifies a separator inequality that fails at an oracle, and limits what the leading width and entropy bounds can prove about unrestricted size.",
+  "prior": "McKay, Murray and Williams (2019), Section 3, and CSLib supply the merge. Li v3 (2026), Propositions 1–2 and Lemmas 3–5, uses a balanced cut at an exponential threshold. Here the family is common across subcube pairs at a polynomial threshold. The comparison uses the irregular Moore bound, two-read batch coding and the CHARGE coefficient test. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge/result.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge/decision.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge/common.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge/cuts.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge/limit.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge/singleton.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge/edges.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge/union.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge/Splice.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge/Recovery.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge/EdgeHybrid.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge/checks.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge/redesign.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge/edge_checks.py",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-merge/union_checks.py"
+  ],
+  "published": "2026-12-27T05:16:39Z",
+  "obligation": "merge",
+  "premises": "Exact Boolean decision on $N=2^n$ positions, charged AND, OR, NOT and constants at both levels. Count each physical gate once. For all large $n$, write $L=s\\log_2 s$ and $\\Delta=s\\log_2\\log_2 s$. One positive family of log size at least $L-O(\\Delta)$ excludes every off-diagonal completion in the full positive set on every indicated pair. A separate law gives $H(X_S)\\ge\\min(|S|,L)-O(\\Delta)$ for every fixed $S$. The linear comparison requires recovery of each extendible pattern from any sufficient summary on a subset of a coordinate half. It includes quadratics with $\\lfloor(1-\\epsilon)n\\log_2 n\\rfloor$ edits for fixed $0<\\epsilon<1$. The larger fixed probe transfer assumes the CHARGE center bounds.",
+  "gap": "A mixed ordinary separator gate gives at most three transcript outcomes, which fails for a single mixed oracle. No superlinear sum of ordinary costs follows from these tests. The control omits genuine positives and matches the leading entropy estimate only. A stronger charge must exploit additional requirements of full decision. The asymptotic construction awaits independent review."
+}

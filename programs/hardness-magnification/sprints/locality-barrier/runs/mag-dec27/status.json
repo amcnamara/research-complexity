@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T05:14:37Z",
-  "catalog_revision": 15,
+  "as_of": "2026-12-27T05:16:39Z",
+  "catalog_revision": 17,
   "tickets": [
     {
       "id": "mag-local",
@@ -49,10 +49,10 @@
       "family": "MERGE",
       "test": "Compare two different merge trees with the same root decision. Identify the interface with arbitrary small oracle gates, with widths, counts and path lengths.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T03:26:19Z",
-      "expires_at": "2026-12-27T06:14:12Z",
+      "expires_at": null,
       "description": "Which joint outputs are forced when a shared De Morgan circuit decides exact MCSP at threshold $n^2$?",
       "checkpoint_at": "2026-12-27T05:14:12Z"
     },
@@ -138,8 +138,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T04:26:54Z",
       "expires_at": null,
-      "description": "Can one shared parity chosen from all address parities defeat the shifted rank bound for edited trees?",
-      "checkpoint_at": "2026-12-27T05:12:15Z"
+      "description": "Can one shared parity chosen from all address parities defeat the shifted rank bound for edited trees?"
     },
     {
       "id": "mag-local-extra",
@@ -188,9 +187,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:08:18Z",
-      "expires_at": "2026-12-27T06:13:58Z",
+      "expires_at": "2026-12-27T06:16:36Z",
       "description": "Can one randomized encoding below depth $2w$ transfer distinctness to an exact quadratic-size truth-table test with zero false acceptance and vanishing pointwise false rejection?",
-      "checkpoint_at": "2026-12-27T05:13:58Z"
+      "checkpoint_at": "2026-12-27T05:16:36Z"
     },
     {
       "id": "mag-synth-adaptive",
@@ -201,9 +200,34 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T05:12:47Z",
-      "expires_at": "2026-12-27T06:14:15Z",
+      "expires_at": "2026-12-27T06:16:10Z",
       "description": "How many adaptively selected wire values distinguish all accepted tables of an exact decision circuit?",
-      "checkpoint_at": "2026-12-27T05:14:15Z"
+      "checkpoint_at": "2026-12-27T05:16:10Z"
+    },
+    {
+      "id": "mag-local-length",
+      "question": "For $m=2^w$ ordered words of $2w$ bits and distinct lists $D$, determine the depth exponent needed to attain length $m^{1+o(1)}$ in a deterministic exact encoding with $\\log_2|F(D)|\\le w^4$. The decoder is unrestricted. Each output uses its own adaptive affine tree of worst-case depth $d$ on the whole list. Does the minimum depth have order $m^{1/2+o(1)}$ in the exponent sense? In particular test $\\Omega(m^2/d^2)$ distinct nonaffine outputs up to complement for $3w\\le d\\le m/w^5$, and compare with the best construction. Price output length, encoder gates and a nonuniform many-one transfer to the exact $n^2$ MCSP slice separately. This replaces the one-extra-query test by the near-linear transfer question. No approximate case. Local obligation, structural only. Protect through 09:24:44 UTC unless settled.",
+      "family": "LOCAL",
+      "test": "Supervisor calculation to stress-test after common-image restriction: in each rejecting leaf maximize rank loss on deleting a word set $S$ minus $|S|/3$. After fixing $S$, remaining singles and pairs should be uniform. If $S$ is clean distinct a completion should exist. Thus a clean singleton collision must be internal to $S$. Plant a random pair. Until the first query span containing a nonzero mask on that difference, probabilities along the path agree with the unplanted distribution. Bound all such first hits and the no-hit choices of $S$ without summing over leaves. Credit FIBER for independently identifying the first-hit step in mag-fiber-width. Test the arbitrary growth of depth against partitioning the list into groups.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T05:15:14Z",
+      "expires_at": "2026-12-27T06:16:26Z",
+      "description": "How deep must adaptive parity trees be for an exact near-linear-length reduction from distinctness?",
+      "checkpoint_at": "2026-12-27T05:16:26Z"
+    },
+    {
+      "id": "mag-rank-quadratic",
+      "question": "Fix $N=2^n$, exact charged De Morgan MCSP at threshold $n^2$, and the tree and edit parameters of mag-rank-shared at $t=\\lfloor n\\lfloor\\log_2 n\\rfloor/8\\rfloor$. Allow one arbitrary polynomial over $\\mathbb F_2$ of degree at most two in the address bits, shared across the entire tree and XORed into its output. This gives $2^{\\Theta(n^2)}$ possible masks. With all rejecting columns and real nonnegative factors, is the cost of deleting all these rows from the minimum over $0<\\epsilon\\le1$ still $O(N)$? Verify containment and every translation in the inner budget. Separate what holds on the full shift interval from a bound at small positive shifts. If a transfer fails, identify the quantitative obstruction and test the matching-only subfamily. This is the rank obligation, distinct from a bound on ordinary size. Structural only. Protect to 09:24:44 UTC unless settled.",
+      "family": "TARGET",
+      "test": "Use the supervisor transfer sent after ca060b22d. Weight the XOR slacks in the shared coefficient expansion of mag-charge by downstream path counts instead of enumerating masks. Test disjoint second-difference faces against a deep exceptional path and simultaneous first-degree correction, including the effect of a wrong coefficient on later estimates. Do not assume a large-gap bound on every column or independent masks in different leaves. Check the joint gate budget at the original edit radius.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can all shared quadratic masks on edited decision trees be removed at linear cost in minimum shifted rank?"
     }
   ]
 }
