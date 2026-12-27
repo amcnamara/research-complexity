@@ -17,7 +17,7 @@ Use the [same checked path, decoder, clocks and syntax](direct.md#definitions-an
  P^Z(A_{\rm fin})\ \land\ \neg P^Z(D).
 ```
 
-The oracles may depend on the given functions. The second negative witness still uses only designated accumulators as receivers, just a growing number of them. These conclusions describe when the two implications to the **capped** classes hold for every shared oracle. Ordinary nonexistence and length-only lower bounds on unrestricted targets remain open.
+The oracles may depend on the given functions. The second negative witness still uses only designated accumulators as receivers, just a growing number of them. These conclusions describe when the two implications to the **capped** classes hold for every shared oracle. The [modified diagonal](length.md) gives relative length-only failures above the same threshold. The unbounded case remains open for ordinary unrestricted targets, for both length and writing.
 
 For example let $r=L$. An arbitrarily slowly growing effective allowance $f$ tending to infinity suffices for both relative failures with total raw length at most $`fL^3`$, **even requiring simultaneously** at most $fL$ joins in total and every donor of length at most $`fL^2`$. This simultaneous version uses the explicit witnesses below. Keeping the total raw length at $`O(L^3)`$, keeping the total join count at $O(L)$, or keeping every donor at $`O(L^2)`$ separately gives the positive implication. Take polynomially bounded integer allowances, or truncate a larger computable allowance at $L$ before using it in the construction.
 

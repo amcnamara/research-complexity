@@ -9,7 +9,7 @@
  \end{aligned}
 ```
 
-In particular the second premise includes the single accumulator. The two oracles differ. These are failures against **unrestricted** final verification, including verification that discards all original assignment data. Neither statement settles its ordinary counterpart. Neither failure is a claim about length without writing.
+In particular the second premise includes the single accumulator. The two oracles differ. These are failures against **unrestricted** final verification, including verification that discards all original assignment data. Neither statement settles its ordinary counterpart. This stage targets writers. A [modified stage](length.md) also excludes arbitrary polynomial-length proofs.
 
 ## Models
 
@@ -108,7 +108,7 @@ Every globally sound positive description survives every attempted elimination. 
 
 Fix any proposed target index $i$ sound on the final oracle. It cannot have taken a planted diagonal completion in **any** attempt at its index. All eliminated cases there and all its unmarked completions lack a joint witness. No other index can plant its words. At any unused scale the raw entries are zero. Thus $`D_i`$ is globally sound, including malformed custom proofs and the common branches. Every polynomial writer for this same source and target is covered by some index $j$. The successful stage for that pair preserved an exact text failure at the original full length. This proves the two negative assertions.
 
-The argument would fail for a proof chosen **after** seeing $y$. Indeed a nondeterministic length claim has no polynomial query transcript to preserve. Also an ordinary producer cannot call the two arbitrary tables with short arguments using this model. This is a barrier to a relativizing proof, even though the [ordinary direct lower bound](direct.md) and [ordinary positive transfers](transfer.md) have no oracle premise.
+The transcript estimate uses a proof chosen before drawing $y$. An unbounded search for a short proof may itself have no short transcript. The [length strengthening](length.md) preserves just the eventual verification. An ordinary producer cannot call the two arbitrary tables with short arguments using this model. This is a barrier to a relativizing proof, even though the [ordinary direct lower bound](direct.md) and [ordinary positive transfers](transfer.md) have no oracle premise.
 
 ## Consequence for the earlier walk comparison
 
