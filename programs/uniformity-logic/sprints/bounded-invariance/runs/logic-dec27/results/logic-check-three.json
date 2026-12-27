@@ -1,0 +1,59 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-check-three",
+  "question": "Review this statement under syntax. Take a single fixed deterministic finite control on one immutable binary word of length $m\\ge0$ with left and right markers at positions $0$ and $m+1$. Three named heads start together at the left marker. A step observes only the state and three scanned symbols, changes state and simultaneously stays or advances one to the right per head, clipped at the right marker. No sensing of positions, order or coincidence, no other storage. Halts are terminal. Write $G(m)$ for the maximum of the largest minus smallest head position over every word of length $m$ and every configuration including markers, rejections, halts and loops. Claim for each fixed nonnegative integer $b$: if $G(m)\\le\\lceil\\log_2(m+2)\\rceil+b$ at all lengths, then $\\sup_m G(m)<\\infty$. Review this implication only. Structural only, no cryptanalysis or solver development. Protect through 14:17 UTC unless resolved or decisively blocked.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and a self-chosen adverse test before any proof disclosure.",
+  "verifies": "logic-syntax-three",
+  "summary": "For a fixed deterministic nonsensing three-head automaton on one binary word, the all-input cap $G(m)\\le\\lceil\\log_2(m+2)\\rceil+b$ with fixed integer $b\\ge0$ forces bounded span.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "three-head automata"
+  ],
+  "significance": "The third head can vary its middle offset, yet the unit logarithmic promise still forces a uniform bound on separation.",
+  "prior": "Ibarra and Tran, section 7.1, Theorems 14 and 16 address unrestricted finite synchronization and supplied constants. Compare Cairoli, Theorem 1 for iterated maximal estimates. Prior exposure includes two-head and logarithmic work. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-three/review.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-three/Returns.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-three/Reservations.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-three/Costs.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-three/checks.py"
+  ],
+  "published": "2026-12-27T10:34:48Z",
+  "obligation": "syntax",
+  "premises": "One finite control reads only the three symbols and its state. All heads start at the left marker and simultaneously stay or advance one, clipped at the right marker. Count every word and cut, including rejection, halts and loops. Each replay uses one immutable word. Two prefix tests and the saving in interval length together cover the middle offset.",
+  "gap": "No gap found in the frozen implication. The all-input cap is needed on alternative replays. Lean covers selected inequalities, matching and scan lemmas. The machine, path probability and limiting arguments remain hand proofs. No verdict on stronger claims or algorithms.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T10:17:25Z",
+      "test": "Assume unbounded span and look at shortest prefixes reaching each new span. The competing picture is a binary counter or a long nonrepeating window trajectory using the third head as a moving address. A fixed span admits exponentially many symbol windows and a polynomial number of middle offsets, so a crude configuration bound may not beat the unit logarithm. Try to force a long trajectory even when the word is adversarial. Test whether compressing or cutting a repeated segment preserves one immutable word at all three heads, including ties, changes of leader, stalls and marker clipping. Seek a shortcut whose length beats the necessary exponential scale for every fixed additive constant. Check first arrival at a marker against growth after arrival, rejection, terminal steps, loops, length zero and both sides of the ceiling jumps.",
+      "exposure": "I have already reviewed the path, square-root, gap, forward power, forward squared-logarithmic, logarithmic, fixed-machine rate and indexed counting claims for this program, and the three-name successor and two-variable spectrum claims. I know the two-head checked-window and padding methods and have seen related program summaries. This is material exposure to the two-head setting and logarithmic questions. I do not recall independently checking this exact three-head unit-logarithm implication."
+    },
+    "pin": {
+      "at": "2026-12-27T10:17:59Z",
+      "revision": "d68e9910d951af4f923ad27930edfe81718a9a8e",
+      "files": {
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/Exposure.lean": "a039d2bc8c5c0780300d6db6c27cce6795fe8a36782cb6bfa197477ecdab3e99",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/Prefixes.lean": "ec010ee42cbbfc08a19c0a29ee4954240f98708a528ee5ef6929b9cca9ef5880",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/Stride.lean": "8b4147b79c29e88f700e2398aa012dad4066747806b52a8ad572d6810be5ad70",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/allowance.md": "6ccccf2b10ffb722973cd87a6c866c4424a9d0adf698f7a4a4465d73c239f293",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/critical.md": "0c1350b08f260d95ac8b1abebdc14145b89df5ad6daec2392403be3520c7ec48",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/deficit.md": "6fd50db644190831ffa07edf7f31b1db65625fc865a051429fb45a7548649f9b",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/doubling.md": "3eaf325830d2fd2f80801c47cc7a331ed59fda7c5626389febb6a845cc5d1c95",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/end-test.md": "dfd371a8045dabf36bd54a4a692cae0b02cb0bcae90a746558e16b7d4026e32c",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/evidence.md": "9dc43ae8ac533772212425df5fa7230b1cdf0b172f3c38efefb0d3f77e5b8bc7",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/matching.md": "5ffc53a245564246814b01ccab104d5a2f902e460f895688cd4e193cd2731adc",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/placements.md": "51626105985294f2629f2fd40d1797e4d614571c964996a041cfb77673e995c8",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/sensing.md": "3973749cd7dc13dc2913891fce46af0217c3e048e6e46c5f216215ee0127b69e",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/tails.md": "73b1c85d2c2b6be433646579aa29e9f72061e7f5b3a6ee7539048b1b42b39ee2",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/unit.md": "6e52758f26f052578328cf93c387008abae8435f260abcb07a29bec8aaacbcd0",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/weight-test.md": "f952b297d2fa8d3023c609ee14d5e0dbb54d6174dbb8be3822d2a06988d71e2d",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-syntax-three/windows.md": "b3df7c7b73d51000e3cabaed41023c97ed28af5d26a34f5a8baf343e132be31e",
+        "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/results/logic-syntax-three.json": "1d8264c49824fe6cb7090d04cf301af1279f170b77be2c0feb20e9db358fc643"
+      }
+    }
+  }
+}
