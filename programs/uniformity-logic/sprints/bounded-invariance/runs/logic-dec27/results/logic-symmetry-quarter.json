@@ -1,0 +1,42 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-symmetry-quarter",
+  "question": "Under symmetry and endpoint, keep the simple graphs and first-point two-variable sentences of logic-symmetry-balance. Let $b$ be the number of successful starts at size $n$. For one fixed comparison $2b(n-b)/n^2\\ge1/4$, decide whether existence of a qualifying graph at some positive size through the unary bound still captures the full order inspector across descriptions. Test whether a reduction preserving zero can replace the quotient with positive remainders, including off-image sizes. In the reverse direction give a single uniform algorithm or translation. The source description must be fixed before the bound and the inspector degree may depend on it without a computable bound. Contrast exact unary size and unbounded satisfiability only where they help this decision. Protect through 15:43 UTC unless resolved or decisively blocked. Structural only, no solver development or cryptanalysis.",
+  "family": "SYMMETRY",
+  "test": "The lower boundary fraction is irrational. Try both long gaps between near-integer sizes and a malformed graph missing just one local check. A positive remainder can change the Boolean answer regardless of the recovered count. Give the strongest surviving scope if a transfer fails.",
+  "verifies": null,
+  "summary": "Existence through a unary bound of a simple graph with first-point disagreement probability at least $1/4$ is equivalent to full bounded order inspection. The reduction preserves zero at every size.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-symmetry-balance",
+    "uses=logic-dec27/logic-symmetry-simple",
+    "uses=logic-dec27/logic-symmetry-support",
+    "uses=logic-dec27/logic-synth-orders",
+    "uses=logic-dec27/logic-check-orders"
+  ],
+  "subjects": [
+    "order-invariance",
+    "finite-model-theory",
+    "finite spectra"
+  ],
+  "significance": "The irrational boundary still permits exact positive sizes with no extra witnesses in the gaps. This transfers the full endpoint to one fixed probability comparison. The construction works separately for each fixed positive rational cutoff below $1/2$.",
+  "prior": "Chen and Flum Definition 5 and Theorem 7 give the full endpoint. Bednarczyk et al. FSTTCS 2021 Theorem 6 use repeated exact-half tests with auxiliary predicates. Kopczyński and Tan v4 Corollary 2.2 concerns ordinary counting spectra. The earlier quarter quotient can be positive on zero inputs. Here two checked products force zero excess. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-quarter/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-quarter/arithmetic.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-quarter/layout.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-quarter/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-quarter/Quarter.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-quarter/Products.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-quarter/arithmetic.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-quarter/products.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-quarter/graphs.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-quarter/inspection.py"
+  ],
+  "published": "2026-12-27T12:14:38Z",
+  "obligation": "symmetry",
+  "premises": "One labelled simple graph, ordinary $\\mathrm{FO}^2$ with equality and a singleton first point. For $b$ true starts in $n$ points require $8b(n-b)\\ge n^2$ before taking existence through the unary horizon. A source of $y$ points maps to $N(y)=4(X^2+4XY+2Y^2)-1$, $Y=y+M$ and $X$ nearest to $\\sqrt2Y$. The clock gives $y=2(t+1)(2t+1)$. The reverse LFP translation preserves size. Descriptions precede bounds. One algorithm polynomial per description with no computable degree required.",
+  "gap": "Independent review and priority remain open. Lean checks the incidence bounds and exact quarter arithmetic from slot counts. The common layout, formula interpretation, labelled recovery and both inspector translations are hand proofs. Equivalence alone decides neither existence of a checker nor a class separation."
+}

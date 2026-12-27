@@ -174,6 +174,26 @@ theorem uniqueNear (x z y : Nat) (a : Near x y) (b : Near z y) : x = z := by
     omega
   exact Nat.le_antisymm (f x z a b) (f z x b a)
 
+-- Direct form with the actual structural, X, Y, Z and square budgets.
+theorem counted (m x y z e n b : Nat) (hm : 0 < m) (hz : z ≤ x*y)
+    (nn : n+1 = 28*(m*m) + 24*(m*x) + 32*(m*y) + 16*z + 4*(x*x) + 8*(y*y) + e)
+    (bb : b = 4*(m*m) + 4*(m*x) + 4*(m*y) + 4*z) :
+    n*n ≤ 8*(b*(n-b)) ↔ e = 0 ∧ z = x*y ∧ Near (x+m) (y+m) := by
+  let u := m*m + m*x + m*y + z
+  have xy : (x+m)*(y+m) = x*y + m*x + m*y + m*m := by
+    simp only [Nat.add_mul, Nat.mul_add, Nat.mul_comm x m]
+    omega
+  have hu : u ≤ (x+m)*(y+m) := by unfold u; omega
+  have hb : b = 4*u := by unfold u; omega
+  have hn : n+1 = 4*((x+m)*(x+m))+8*((y+m)*(y+m))+16*u+e := by
+    unfold u
+    simp only [Nat.add_mul, Nat.mul_add, Nat.mul_comm x m, Nat.mul_comm y m]
+    omega
+  rw [audit _ _ _ _ _ _ (by omega) hu hb hn]
+  have eq : u = (x+m)*(y+m) ↔ z = x*y := by unfold u; omega
+  rw [eq]
+
+#print axioms counted
 #print axioms noTie
 #print axioms audit
 #print axioms existsNear
