@@ -1,0 +1,37 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-host",
+  "question": "Fix integer $\\Delta\\ge3$ and real $\\alpha\\gt0$. For every sufficiently large simple undirected graph on $v$ vertices of maximum degree at most $\\Delta$ with at least $\\alpha s$ edges leaving every set of $s\\le v/2$ vertices, assign any public bits of odd total to its vertices. On each edge either (i) Alice has one address bit and Bob has two data bits, selecting the addressed entry, or (ii) each party has two bits and the edge value is their inner product modulo two. Use the same version on all edges and the full Cartesian product of private assignments. Output any vertex where incident values sum modulo two to a bit different from its charge. A finite rooted binary DAG has a rectangle at each vertex, the full product at its root, children whose union contains the parent, and one answer valid everywhere on each sink. Overlap, enlargement and reuse are unrestricted. Count all physical vertices including sinks. For both versions the minimum is at least $2^{cv/\\log_2 v}$ for some $c\\gt0$ and size threshold depending only on $\\Delta,\\alpha$. Identify any external mathematical assumptions needed. Reconstruct the path routing, public charge correction and fixed output decoder from the source theorem. Price every physical node at a merge, give the size inequality and threshold dependencies, and isolate any missing premise. Keep this structural. Protect through hour four or decisive proof or counterexample.",
+  "family": "HOST",
+  "test": "Try repeated attachments and a forced correction across a bridge, and check every sink on the pulled-back product including unused vertices. Separate derivation from attribution.",
+  "verifies": null,
+  "summary": "Under the cited lifting, degree and minor theorems, both fixed gadgets require $2^{\\Omega(v/\\log_2 v)}$ physical rectangle nodes for every odd charge",
+  "outcome": "conditional",
+  "links": [
+    "uses=lift-dec27/lift-synth",
+    "extends=lift-dec27/lift-check-host",
+    "extends=lift-dec27/lift-affine",
+    "uses=lift-dec27/lift-literal"
+  ],
+  "subjects": [
+    "Tseitin vertex search",
+    "fixed gadgets"
+  ],
+  "significance": "Covers the requested scale on four-regular expanders and all bounded-degree edge expanders. The component test explains why data paths alone need not permit a common charge correction.",
+  "prior": "ChihweiLHBird, OpenGoat 24 December, gives median routing and charge correction on another source. The previous lift-dec27 run derived the fixed-gadget scale. This reconstruction uses two matched cycles and identifies the exact component conditions even with arbitrary common Bob terms. Priority and independent review of this version are open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-host/proof.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-host/checks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-host/Routes.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-host/replay.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-host/components.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-host/Offsets.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-host/components.py"
+  ],
+  "published": "2026-12-27T15:26:45Z",
+  "obligation": "gadget",
+  "premises": "Full products and exact vertex answers on simple graphs of maximum degree $\\Delta$ and edge expansion $\\alpha\\gt0$, any public odd charge. Index has two addresses, inner product two bits per side. Given McGuire 1c9f5388 fixed-alphabet lifting and connected rational degree plus Chuzhoy–Nimavat v2 Theorem 1.1. One fixed decoder and one preimage per physical node, including empty sinks.",
+  "gap": "The external theorems are assumed. Lean checks transport from a supplied layout and the local offset lemma. The graph construction and asymptotics are by hand. The converse tests fixed cell, unit or zero differences. A linear exponent on all hosts and any extension to a shared NOT remain open here."
+}
