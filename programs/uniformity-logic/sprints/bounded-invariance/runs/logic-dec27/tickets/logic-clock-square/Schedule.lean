@@ -152,3 +152,69 @@ theorem polynomial (b p t : Nat) :
 #print axioms lag
 #print axioms cutoff
 end SquareSchedule
+
+namespace SquareSchedule
+
+/- One Boolean per bit read by the leader. True denotes a paused trailer.
+   In-place finite tests do not move either head. The empty old layout
+   encodes the very first attempt after the synchronous header. -/
+def moves (b : Nat) : List Bool → List Bool
+  | [] => List.replicate b true
+  | false :: xs => List.replicate b false ++ moves b xs
+  | true :: xs => List.replicate b false ++ List.replicate (2*b) true ++ moves b xs
+
+theorem move_counts (b : Nat) (xs : List Bool) :
+    (moves b xs).count false = b * xs.length ∧
+    (moves b xs).count true = b * (2 * xs.count true + 1) := by
+  induction xs with
+  | nil => simp [moves, List.count_replicate]
+  | cons a xs ih =>
+    cases a <;> simp [moves, List.count_cons, List.count_replicate,
+      ih.1, ih.2, Nat.mul_add, Nat.mul_comm 2 b] <;> omega
+
+/-- Simulate the two positions, with the trailer listed first. -/
+def walk (rear lead : Nat) : List Bool → Nat × Nat
+  | [] => (rear, lead)
+  | true :: xs => walk rear (lead+1) xs
+  | false :: xs => walk (rear+1) (lead+1) xs
+
+theorem positions (rear lead : Nat) (xs : List Bool) :
+    walk rear lead xs = (rear + xs.count false, lead + xs.count false + xs.count true) := by
+  induction xs generalizing rear lead with
+  | nil => simp [walk]
+  | cons a xs ih =>
+    cases a <;> simp [walk, ih, List.count_cons] <;> omega
+
+theorem area (b i : Nat) : b * i^2 + b * (2*i + 1) = b * (i+1)^2 := by
+  rw [← Nat.mul_add]
+  congr 1
+  simp only [Nat.pow_two, Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.one_mul]
+  omega
+
+/-- On completion the trailer reaches the former leader and the new
+    separation is exactly one new row. -/
+theorem alignment (b i rear lead : Nat) (h : lead = rear + b * i^2) :
+    walk rear lead (moves b (layout i)) = (lead, lead + b * (i+1)^2) := by
+  rw [positions, (move_counts _ _).1, (move_counts _ _).2, (shape i).1, (shape i).2,
+    Nat.add_assoc lead, area, ← h]
+
+/-- Any stopping point in the attempted growth, including a cut within a
+    block, is safe as soon as the previous phases are complete. -/
+theorem growth_prefix {b p i n rear lead : Nat} (hb : 0 < b) (hp : b ≤ p^2)
+    (prefixLen : paid b p i ≤ n) (h : lead = rear + b * i^2)
+    (xs : List Bool) (cut : xs <+: moves b (layout i)) :
+    let result := walk rear lead xs
+    result.1 ≤ result.2 ∧ result.2 - result.1 ≤ height n ^ 2 := by
+  have w := cut.count_le true
+  rw [(move_counts _ _).2, (shape i).2] at w
+  rw [positions]
+  simp only
+  constructor
+  · omega
+  · apply lag hb hp prefixLen
+    have := area b i
+    omega
+
+#print axioms alignment
+#print axioms growth_prefix
+end SquareSchedule

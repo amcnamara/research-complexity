@@ -1,0 +1,36 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-clock-square",
+  "question": "The hour-one report 648da7a830461dda5867ae4c235a6b312f04f5de compares checked words with blank machines by a loose bound. Test the stronger direction with no outside cap test and no correction by a first witness. For a nondeterministic blank one-sided multitape machine $M$ count time $t\\ge0$ only if an accepting run visits at most $c\\lceil\\log_2(t+2)\\rceil^2$ cells per tape including its origin. Can a single effective binary deterministic one-way two-head automaton per $(M,c)$ have maximum distance at most $\\lceil\\log_2(\\ell+2)\\rceil^2$ on every length-$\\ell$ word, including rejections and terminal steps, with its set of accepted lengths exactly the image of the eligible times under one strictly increasing polynomially bounded map computable on unary input in polynomial time per description? No counter or coincidence test. Distinguish an exact schedule from the weaker promise version of inclusive inspection and from the checked comparison. Evaluate whether the earlier SYNTH guarded suffix and exact-length transfers apply. Structural only, no solver development or cryptanalysis. Protect through 11:08 UTC unless resolved or decisively blocked.",
+  "family": "CLOCK",
+  "test": "Compare a short ineligible accepting run that could pass after padding with two eligible runs of the same duration but different visited widths. Check hostile truncations before the first growth in every phase and distinguish actual source time from verifier time.",
+  "verifies": null,
+  "summary": "Two heads realize exactly the eligible blank computation times under a strictly increasing polynomially bounded length map and stay within $\\lceil\\log_2(\\ell+2)\\rceil^2$ on every length-$\\ell$ word.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-clock",
+    "uses=logic-dec27/logic-syntax",
+    "extends=logic-dec27/logic-synth"
+  ],
+  "subjects": [
+    "bounded order invariance",
+    "two-head automata",
+    "parameterized halting"
+  ],
+  "significance": "The checked and promised versions translate both ways with eligible times for inclusive and separately for exact inspection. A guarded suffix fails the spectrum test. The fixed-description transfer works for simultaneous nondeterministic exponential time and quadratic space.",
+  "prior": "Holzer, Kutrib and Malcher, Example 9. Ibarra and Tran, section 7. Chen and Flum, Proposition 6. Chen, Müller and Yokoyama, section 3.2 equation (2). Dawar and Kopczyński, p. 5. Builds on the hour-one comparison, SYNTAX intervals and the earlier digit clock. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-square/square.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-square/transfer.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-square/Schedule.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-square/square.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-square/square_tests.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-clock-square/sweeps.py"
+  ],
+  "published": "2026-12-27T07:41:12Z",
+  "obligation": "clock",
+  "premises": "One blank one-sided nondeterministic multitape machine and fixed positive $c$. An accepting run at actual time $t$ must visit at most $c\\lceil\\log_2(t+2)\\rceil^2$ cells per tape including its origin. One fixed binary deterministic one-way two-head automaton, simultaneous unit moves or pauses, no storage or sensing. Count both markers, terminal moves and rejections. Its image map is strictly increasing, polynomially bounded and unary polynomial time per description, with no inspector exponent required.",
+  "gap": "Fresh review should test the switch from timer to history, final boundary moves and the binary return clock. Lean verifies growth movements and arithmetic under the phase assumptions. Control semantics and both simulations remain hand proofs. The unrestricted universal machine lacks the required simultaneous space bound. Inspector existence and priority remain open."
+}
