@@ -1,0 +1,43 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-plans",
+  "question": "Use --obligation prediction. Keep the model of sb-pilot at c927dca9f00c8ee8d2567424a7427dc777cfead7. For $n$ arbitrary triples $(a,b,c)$ take independent physical reads correct with probability $3/4$, free local work and coins. The reader has only public coins and a single report capped at $\\lfloor3n(1-H_2(1/3)+\\eta)\\rfloor$ bits including control. It answers any late coordinate of $(a,a\\oplus b,b\\oplus c)$ with error at most $1/3$ per fixed word and question. Set $L=\\log_3(1/\\eta)$ and $d=\\lfloor L-\\sqrt L\\rfloor$. By the instant before local pair read $k+1$, or termination if earlier, privately commit to a member of that pair, with $k\\to\\infty$, $k=o(L)$. If either member ever reaches absolute vote gap $d$, the first must be the chosen one. If neither does, either plan is permitted. Can some such scheme beat $46/27$ strictly for maximum reads divided by $3nL$ as $n\\to\\infty$ first then $\\eta\\to0$? Keep arbitrary interleaving. Protect to 18:40 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "SYNTH",
+  "test": "Record a prospective forecast and a discriminating test for the relaxed contract first. Test whether delayed feedback can actually couple a positive fraction of private choices with the required orientation under the one-report constraint. Distinguish a bound for bounded delays from one for all interleavings. Preserve the exact-default result and check finite length caps including all exceptional paths. Stop on a construction, converse, prior coverage or a quantified obstruction. Use project math conventions.",
+  "verifies": null,
+  "summary": "Even allowing either plan when neither gap hits, a fixed saving below $46/27$ requires $\\Omega(n)$ bits of extra information to reproduce the plans in any adaptive order, with each current triple and all previously revealed triples available.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-pilot",
+    "uses=sb-dec27/sb-thresholds",
+    "uses=sb-dec27/sb-overlap",
+    "uses=sb-dec27/sb-groups"
+  ],
+  "subjects": [
+    "noisy queries",
+    "indirect rate distortion",
+    "noise sensitivity"
+  ],
+  "significance": "A saving requires signed alignment on interactions involving $\\Omega(1/\\eta)$ other groups, and linear advice entropy per hidden set down to density $O_\\epsilon(\\eta)$. Refreshing third bits alone at density $\\eta^{1-o(1)}$ must change plans and decoded answers together. A one-bit choice produces widespread changes without saving.",
+  "prior": "Schieler and Cuff (2013), Theorem 2, control divergence from a backward channel. Schramm and Steif v2, Theorem 1.8, control level weights by revealment. Hochstättler and Steiner v3, Definition 7(B), give the acyclic fractional cover. Here the report cap gives a signed correlation test without a revealment bound.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-plans/return.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-plans/prediction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-plans/replay.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-plans/information.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-plans/stability.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-plans/feedback.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-plans/control.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-plans/verification.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-plans/projection.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-plans/checks.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-plans/Plans.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-plans/formal.py"
+  ],
+  "published": "2026-12-27T15:19:56Z",
+  "obligation": "prediction",
+  "premises": "On $n$ arbitrary triples each adaptive physical read has accuracy $3/4$. Use public coins and a single report capped at $\\lfloor 3n(1-H_2(1/3)+\\eta)\\rfloor$ bits including control, for every late coordinate of $(a,a\\oplus b,b\\oplus c)$ with pointwise error at most $1/3$. Plan by pair read $k$ with $k\\to\\infty$, $k=o(L)$, $L=\\log_3(1/\\eta)$. First absolute vote gap $\\lfloor L-\\sqrt L\\rfloor$ hit must match the plan if either hits. Charge maximum reads divided by $3nL$ as $n\\to\\infty$ first, allowing arbitrary interleaving.",
+  "gap": "The unrestricted optimum with either plan allowed on no-hit paths remains in $[128/81,46/27]$. Local auxiliary observations meet a scalar feedback budget but may not be realizable through the same report. Whether information-rich cycles can align the required interactions remains open. Independent review and priority are pending."
+}
