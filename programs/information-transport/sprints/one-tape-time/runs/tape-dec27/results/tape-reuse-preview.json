@@ -1,0 +1,44 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-reuse-preview",
+  "question": "For the reuse obligation use the grid, fixed positive disclosure fraction, one final parity answer and charged movement of tape-reuse-inside at 2b05000a4. Keep all physical data independent fair and the selector vector uniform independent. Allow arbitrary common preparation $P$ sampled from the target array $Y$ alone, independent of the source array, selectors and future coins. For every fixed advantage above chance, does expected movement $o(kp^2)$ force $I(P;Y)=\\Omega(kp)$ bits, and is this order sufficient with the same physical interface? Does the necessity survive if preparation instead has two separately generated parts about sources and targets with shared independent randomness included in the preparation cost calculation? Keep the work structural. No solver development or cryptanalysis. Return the strongest decisive test within the scheduled review.",
+  "family": "REUSE",
+  "test": "Compare target-only preview to a summary made jointly from both sides. Test rare full disclosure, averaging over feedback, data-dependent ownership and the actual cost of using a large prepared tape. Separate dependencies on the earlier strip candidate and verified claims.",
+  "verifies": null,
+  "summary": "At fixed advantage and $o(kp^2)$ expected moves, target-only or separate previews including shared coins need $\\Theta(kp)$ bits of information, while one noisy joint parity suffices.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-reuse-inside",
+    "uses=tape-dec27/tape-reuse-forecast"
+  ],
+  "subjects": [
+    "one-tape movement",
+    "preview information",
+    "parity"
+  ],
+  "significance": "At advantage $\\eta$, the minimum limiting joint cost is $1-h_2(1/2+\\eta)$ bits. The directed partition and truncated densities show why independent posterior arrays require linear information even with adaptive access.",
+  "prior": "Braverman and Weinstein v1 Theorem 1.1 bounds information by discrepancy for communication. Applebaum et al. TR18-033 Lemma 3 gives simultaneous messages for inner product. Cover and Thomas Theorem 13.3.1 gives binary rate distortion. Here the original input is also scanned with data-dependent work locations. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-preview/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-preview/layout.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-preview/Diagonal.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-preview/formal.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-preview/diagonal.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-preview/charge.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-preview/pairs.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-preview/information.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-preview/Likelihood.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-preview/Directed.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-preview/Weights.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-preview/coins.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-preview/controls.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-preview/adaptive.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-preview/adaptive.md"
+  ],
+  "published": "2026-12-27T11:55:17Z",
+  "obligation": "reuse",
+  "premises": "For $p=k^2$ and fixed $0\\lt\\lambda\\le1$, reveal the selector after $\\lfloor\\lambda p\\rfloor$ source bundles in each grid block. Data bits are independent fair, selectors jointly uniform independent of data and preparation, future coins independent. One prepared local work head, fixed finite control and alphabet, pausable forward input. Charge every work move through one almost sure parity answer. Separate records include all shared randomness.",
+  "gap": "The partial strip, finite halting rectangles and tape schedules await independent review. A joint lower bound beyond a constant would need to preclude a cheap correction after one selector-independent answer. Here the identity terms cancel. No transfer to guesses or circuit tables."
+}
