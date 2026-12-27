@@ -57,6 +57,32 @@ class Portfolio(Fixture):
         self.assertIn("$1+2^{-32}$", example["description"])
         self.assertIn("P(x)=sum_j f_j(x)^2", example["question"])
         self.assertIn("1+2^(-32)", example["question"])
+        self.assertIn(r"$P(x)=\sum_j f_j(x)^2$", example["displayQuestion"])
+        self.assertIn("$(1+2^{-32})$", example["displayQuestion"])
+
+        for key, formulas in overrides["assignmentMath"].items():
+            with self.subTest(ticket=key):
+                row = rows[key]
+                for original, replacement in formulas.items():
+                    self.assertIn(original, row["question"])
+                    self.assertIn(replacement, row["displayQuestion"])
+                    self.assertGreaterEqual(replacement.count("$"), 2)
+                    self.assertEqual(replacement.count("$") % 2, 0)
+        timing = rows["rep-dec25/cr-paired-chain"]
+        self.assertIn("M=((1,1),(1,2))", timing["question"])
+        self.assertIn(r"$M=\begin{pmatrix}1&1\\1&2\end{pmatrix}$", timing["displayQuestion"])
+        self.assertIn("$u_{ia}^2+v_{ia}^2$", timing["displayQuestion"])
+        self.assertIn("state $a$. Sum", timing["displayQuestion"])
+        self.assertIn("as a sum", timing["displayQuestion"])
+
+    def test_assignment_math_preserves_existing_markup_and_word_boundaries(self):
+        formulas = {"n": "$n$", "n^2": "$n^{2}$"}
+        self.assertEqual(
+            dashboard.assignment_text("In n^2 steps on n bits.", formulas),
+            "In $n^{2}$ steps on $n$ bits.",
+        )
+        for text in (r"Use $n^2$.", r"Use \(n^2\).", r"Use \[n^2\]."):
+            self.assertEqual(dashboard.assignment_text(text, formulas), text)
 
     def test_published_highlights(self):
         from graph.update_research_tree import read_model

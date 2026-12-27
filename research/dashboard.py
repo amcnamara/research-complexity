@@ -18,6 +18,20 @@ def read(path):
     return json.loads(path.read_text())
 
 
+def assignment_text(question, formulas):
+    """Backfill inline math only in legacy, plain-text assignment statements."""
+    if "$" in question or r"\(" in question or r"\[" in question:
+        return question
+    # Match whole excerpts in one pass so e.g. P(x) cannot split a longer
+    # identity, or change the LaTeX introduced by another replacement.
+    alternatives = "|".join(re.escape(s) for s in sorted(formulas, key=len, reverse=True))
+    return re.sub(
+        rf"(?<!\w)(?:{alternatives})(?!\w)",
+        lambda match: formulas[match[0]],
+        question,
+    )
+
+
 def collect(root, live=None):
     runs = []
     programs = []
@@ -28,6 +42,7 @@ def collect(root, live=None):
     display = read(presentation) if presentation.is_file() else {}
     descriptions = display.get("descriptions", {})
     labels = display.get("labels", {})
+    assignments = display.get("assignmentMath", {})
     for manifest in sorted(root.glob("programs/*/program.json")):
         program = read(manifest)
         program["id"] = manifest.parent.name
@@ -123,6 +138,8 @@ def collect(root, live=None):
                     )
                     if t.get("summary") and t["key"] in labels:
                         t["label"] = labels[t["key"]]
+                    if formulas := assignments.get(t["key"]):
+                        t["displayQuestion"] = assignment_text(t["question"], formulas)
                 runs.append(snapshot)
     programs.sort(key=lambda program: program.get("order", 100))
     return {"programs": programs, "runs": runs}

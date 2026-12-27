@@ -192,7 +192,7 @@ function researchTree(){
 }
 function fullAssignment(t){
  if(t.question===t.description)return '';
- return '<details class="assignment"><summary>Full assignment</summary><p>'+esc(t.question)+'</p></details>';
+ return '<details class="assignment"><summary>Full assignment</summary><p>'+esc(t.displayQuestion||t.question)+'</p></details>';
 }
 function investigation(key){
  const b=branchById.get(key);
