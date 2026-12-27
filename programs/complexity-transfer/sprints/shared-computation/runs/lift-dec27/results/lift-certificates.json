@@ -1,0 +1,41 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-certificates",
+  "question": "For a total search relation on $n$ Boolean bits of subcube width $w$, does $m\\ge C(t+d)2^{d/t}$ imply $D>2^d$ for every $1\\le t\\le w$, $d\\ge1$ and an absolute constant $C$, without restrictions on the invalidity certificates of the answers? The gadget is full $m$-address Index with all inputs independent. Charge all physical vertices of exact binary rectangle DAGs including sinks, arbitrary overlapping covers, enlargement and reuse. Resolve or isolate the dependence on certificate size, in particular $m=o(\\log n)$ with $m$ growing. This is the width-only full-product question, distinct from the sparse-row test. Structural only.",
+  "family": "GADGET",
+  "test": "Use lift-localize together with the row-specific requests in lift-synth/range.md or lift-sparse/spread.md as a benchmark. With small invalidity certificates only the terminal step sees their size. Try to construct a total relation where every label fails somewhere on every broad cube yet a small graph routes to valid terminals, including all mixed-table columns. Conversely test joint use of different terminal certificates before charging a global zero-block exception. A range lemma obstruction alone was already found. Protect for three hours unless resolved or invalidated earlier.",
+  "verifies": null,
+  "summary": "For any total Boolean search relation of width $w\\ge t\\ge1$, full Index binary rectangle DAGs need more than $2^d$ vertices when $d\\ge1$ and $m\\ge C(t+d)2^{d/t}$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-localize",
+    "uses=lift-dec27/lift-synth",
+    "uses=lift-dec27/lift-sparse"
+  ],
+  "subjects": [
+    "lifting",
+    "communication-complexity",
+    "proof-complexity"
+  ],
+  "significance": "Removing the ambient length term yields $2^{\\Omega(m)}$ vertices for $w=\\Omega(m)$ even when $m$ grows more slowly than $\\log n$ and answers have no short invalidity certificates.",
+  "prior": "Extends GADGET first-hit accounting using short requests of SYNTH and TRACE. The supervisor proposed balancing and projected density. GADGET and the supervisor independently bounded families without a low-agreement witness after planting. This paired proof uses sign compression and a four-symbol estimate. Comparisons include Mossel et al. on posterior planting, Ahlswede and Khachatrian on diameter, and the earlier tunable triangle statement of de Rezende and Vinyals identified by SYNTH.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-certificates/proof.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-certificates/checks.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-certificates/Agreement.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-certificates/Mixtures.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-certificates/Plant.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-certificates/Fragments.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-certificates/Second.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-certificates/Compress.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-certificates/Terminal.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-certificates/controls.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-certificates/replay.py"
+  ],
+  "published": "2026-12-27T06:58:31Z",
+  "obligation": "gadget",
+  "premises": "Any total search relation on $n$ Boolean letters of subcube DAG width $w$ counting leaves. Full independent Index inputs cost $n\\lceil\\log_2 m\\rceil$ and $nm$ bits. Charge all physical vertices once including sinks, allowing overlap, enlargement and reuse. For integers $1\\le t\\le w$ and $d\\ge1$ take $C=4096K$ with the absolute spread constant of de Rezende and Vinyals, CCC 2025 Lemma 13. Restrict to fixed opposite address pairs. At a sink each extension gets its own witnessing pair. No assumption on invalidity certificates.",
+  "gap": "Lean proves the paired terminal statement with the list form of the published spread lemma explicit. Applying that lemma, the internal short requests, parameter substitution and the graph simulation are hand arguments. This gives no growing exponent at fixed $m$ or sparse-domain conclusion. Independent review and priority are open."
+}
