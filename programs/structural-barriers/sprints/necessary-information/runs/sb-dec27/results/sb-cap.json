@@ -1,0 +1,33 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-cap",
+  "question": "Use --obligation reuse. Keep the exact batch model of sb-balls at 5d08a0253e7e2f355b3fb19efe2abe6574af1c5a. For every integer cap $s(h)\\to\\infty$, can one choose families on $h$ rows with singletons and maximum batch size at most $s(h)$, with optimal report $Q\\ge(1/2+c)h$ for an absolute $c>0$, while the family of all pairs appearing together plus singletons has optimum $h/2+o(h)$? Address arbitrary large $h$, one private $h$-bit supplier message, free public code, exact deterministic answers for the post-report choice. Protect to 17:49 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Choose a slowly growing cube with a nearly equal fiber of replicas at each vertex. Allow any one representative of each vertex in a ball. A single small cube restriction loses the global supplier budget. Instead test projection support densities over fibers, or average independently sampled representatives and charge atypical supports. Check both full bursts and the pair shadow. Stop on a proof, obstruction, prior resolution or quantitative gap.",
+  "verifies": null,
+  "summary": "For every $s(h)\\to\\infty$, some exact families with singletons, batch size at most $s(h)$, one binary table and $h$ private supplier bits cost $h-o(h)$ for batches and $h/2+o(h)$ for their pairs.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-balls",
+    "uses=sb-dec27/sb-partitions"
+  ],
+  "subjects": [
+    "communication complexity",
+    "Hamming cube",
+    "concentration of measure"
+  ],
+  "significance": "Even arbitrarily slow growth of the allowed batch size permits the largest possible asymptotic report gap. One global supplier cell and a common transversal across indices suffice for the lower bound. The pair code handles unequal group sizes and repeated table indices.",
+  "prior": "McDiarmid 1989 as stated in Warnke v1 Theorem 1 gives bounded differences for distance to a fixed support. Panigrahy, Talwar and Wieder v1 Theorem 1.4 charges probes for unique-neighbor queries. The new step in the proposed replica construction bounds the cost of averaging dependent misses by counting exactly one hit, while keeping the full private budget.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cap/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cap/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cap/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cap/Cap.lean"
+  ],
+  "published": "2026-12-27T14:02:18Z",
+  "obligation": "reuse",
+  "premises": "Any integer cap $s(h)\\to\\infty$, all sufficiently large row counts $h$, all singletons. A supplier encodes any $x\\in[h]^h$ in $h$ private bits before the request. Observer sees the message, one binary table and the request. Reader knows the addressed entries and chooses a row after the fixed report. Free public codes, deterministic exact answers, one decoder per optimum. Allow all representatives of cube balls, one per vertex in the ball. The other family consists of all co-occurring pairs and singletons.",
+  "gap": "The maximal asymptotic gap holds for a size cap only. There is no restriction on the number of batches or public code size. Lean proves the finite dependence and counting step from the per-request, independence, concentration, balance and permutation inputs. Those inputs, the pair code and limits are hand arguments. Independent review and priority are open."
+}
