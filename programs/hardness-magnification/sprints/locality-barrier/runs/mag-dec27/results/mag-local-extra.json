@@ -1,0 +1,33 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-local-extra",
+  "question": "For $m=2^w$ ordered words of $b=2w$ bits let $D$ be the distinct lists. For deterministic maps $F$ with an exact arbitrary decoder for $D$, $\\log_2 |F(D)|\\le w^4$ and a parity decision tree of depth at most $b+1$ per output, must there still be $\\Omega(m^2)$ distinct nonaffine outputs up to complement? Prove a quantitative obstruction or give an encoding beating that order. Separate implications for the exact $n^2$ threshold from those for a free decoder. No gate charge for the decoder. Structural only. Protect through hour 4 unless settled.",
+  "family": "LOCAL",
+  "test": "Test whether different collision witnesses can occupy disjoint leaves in one tree when a parked word may affect the exceptional path. Account for all settings of the parked words and any shared functions.",
+  "verifies": null,
+  "summary": "At depth $b+1$ with $\\log_2|F(D)|\\le w^4$, exact distinctness needs $\\binom{m}{2}-\\Theta(m^2/b)$ distinct nonaffine outputs up to complement, even with a free decoder.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-local"
+  ],
+  "subjects": [
+    "adaptive parity decision trees",
+    "element distinctness"
+  ],
+  "significance": "Different collisions can share a tree. Even so, one extra query saves only a vanishing fraction of distinct outputs. For $1\\le h\\le w/2$ the proof also gives $(b+h(4^h-1))T\\ge b\\binom{m-(b+h)w^4}{2}$ at depth $b+h$.",
+  "prior": "Extends the common restriction of mag-local using Rado as in Efremenko and Itsykson, CCC 2025, Theorem 17. Jamison and Brouwer–Schrijver cover the punctured space. Here only clean distinct assignments after merging a pair need coverage. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-extra/result.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-extra/encoding.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-extra/checks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-extra/Count.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-extra/Selectors.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-local-extra/checks.py"
+  ],
+  "published": "2026-12-27T05:06:05Z",
+  "obligation": "local",
+  "premises": "All ordered lists of $m=2^w$ words of $b=2w$ bits, $w\\ge64$. One deterministic map, distinct lists $D$, $\\log_2|F(D)|\\le w^4$, arbitrary uncharged exact decoder. At depth $b+1$ per output a common restriction and coverage of every isolated collision give $T\\ge\\frac{b}{b+2}\\binom{m-(b+1)w^4}{2}$ distinct nonaffine functions up to complement. Each needs a gate even with sharing. A selector construction saves $(2/3+o(1))\\binom{m}{2}/b$ outputs. Polynomial-length exact yes-to-yes transfer to the $n^2$ slice inherits the bound eventually and attains this order of savings nonuniformly.",
+  "gap": "The second-order coefficient, a uniform hard table and unrestricted decision circuit lower bounds remain open. Lean checks prefix uniqueness, the conditional covering and counting steps and exact selector behavior. The common restriction, affine leaf lemma, capacity argument, packing and threshold application are hand proofs. Independent review pending."
+}
