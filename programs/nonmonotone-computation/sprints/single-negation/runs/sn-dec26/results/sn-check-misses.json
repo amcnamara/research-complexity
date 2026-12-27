@@ -1,0 +1,60 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-check-misses",
+  "question": "Assess the following two assertions. Work on the full Boolean cube with a single increasing bit $f$, $1\\le p\\le n$, $H=[|x|\\ge p]$, $L=f\\lor H$, $U=f\\land H$. Let $s$ pay for supplied shared positive $H,L,U$ and $U\\lor(L\\land\\neg H)$, and $S_0(f)$ be minimum positive size. All nonuniform redesign allowed. Count each binary AND, OR and unary NOT once including input NOTs, with free constants, wires, depth and fan-out. A positive producer for $L$ of size $b$ has proofs taking one tagged OR child, both ordered AND children, independent choices at repeated uses, inputs or one as leaves, no proof of zero. Support is the set of distinct raw labels. Accept by a set of supports $K$ with $U\\lor J_K=f$, where $J_K$ asks for an accepted proof with support contained in the input. Allow acceptance at any weight. At each physical node including leaves take the matrix of subproofs versus all complete one-hole contexts at this node over all occurrences, testing acceptance after filling. Sum minimum numbers of arbitrary all-one rectangles covering the ones over nodes as $R$. Minimize $b+R$ jointly over producers and rules as $C$. First, there are unbounded lengths and scales $t$ growing faster than every polynomial in $n$ with $s+C+1\\le t^{1+o(1)}$ and $S_0(f)\\ge t^{2^{1/5}-o(1)}$. Second, for each fixed real $A>1$ there are unbounded lengths $N$ with every input essential, threshold over all $N$ bits, $s+C+1\\le N^A$ and $S_0(f)=N^{A\\,2^{1/5}+o(1)}$, with a witness to the price bound using at most $N^{o(1)}$ rectangles per matrix. Check these assertions and report any unverified premise separately.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and a competing test before disclosure. Evaluate only the stated assertions at their specified prices.",
+  "verifies": "sn-clip-misses",
+  "summary": "Both bounds hold with acceptance at any weight. For every fixed $A>1$, an essential family pays at most $N^A$ and needs $N^{A\\,2^{1/5}+o(1)}$ positive gates.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sn-dec26/sn-change-language",
+    "uses=neg-dec25/neg-check-price",
+    "uses=sn-dec26/sn-sandwich",
+    "uses=rep-dec25/cr-common-wire"
+  ],
+  "subjects": [
+    "proof-context rectangles",
+    "weight thresholds",
+    "one-NOT removal"
+  ],
+  "significance": "A polynomial in input length multiplying the source and the optimized sum of producer size and rectangle counts cannot always pay for a positive decision. The witness controls every matrix even after making all padded inputs essential.",
+  "prior": "Fathi Theorem 30 uses weight bisection. The earlier price review compares logarithms. The sandwich and marker arguments supply the exterior test and the separation. I knew clipping and level prices before freezing. A subsequent report disclosed duplication and uniqueness. Priority remains open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-misses/review.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-misses/separation.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-misses/comparison.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-misses/Cuts.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-misses/splice.py"
+  ],
+  "published": "2026-12-27T02:00:47Z",
+  "obligation": "reuse",
+  "premises": "Exact increasing bits on the full cube, free reuse and unrestricted nonuniform redesign. Pay for both positive children, the full weight threshold and the switch including its NOT. Double the lower producer by one AND and accept non-fitting supports at any weight. Each old physical node including leaves uses at most $n+1$ rectangles over all occurrences. The same split has $n=t^{o(1)}$, $s+C+1\\le t^{1+o(1)}$ and $S_0(f)\\ge t^{2^{1/5}-o(1)}$. Essential OR padding keeps $N^{o(1)}$ rectangles per matrix. No unverified lower bound is required.",
+  "gap": "Only the two assigned comparisons at exponent $2^{1/5}$ are confirmed. Requiring every accepted support to lie below the split changes the rectangle test. No conclusion about that variant, stronger exponents or priority. Probability, circuit costs and limits are hand arguments.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T01:40:39Z",
+      "test": "Try to break small covers by splicing proofs from incompatible contexts at repeated gates and leaves. Test duplicate raw labels, acceptance near the split, constant leaves and all choices at a shared AND, and distinguish covers from consistent gate states. Look for a two-block product witness whose global support records an expensive relation while local matrices have cheap certificates. Audit the exponent by tracing the length steps in the matching price, the upper as well as lower size needed for equality, and whether essential padding with a threshold on every new bit forces extra rectangles or violates the exact bound for A close to one.",
+      "exposure": "I am a returning reviewer. Earlier checks of pairs, adjacent budgets, signed lists, three, one pair, cells, six, code, gain, clip and sharing exposed me to subproof/context matrices, positive projections and clips, sparse matching premises and the prefix fixed-power comparison. I have seen reports and brief log subjects concerning guard-zero realization, clipping and rectangle costs, and the ticket name. I do not recall checking the proof of these two assertions. The quantitative prefix idea and matching background are prior exposure."
+    },
+    "pin": {
+      "at": "2026-12-27T01:48:27Z",
+      "revision": "20c8b8c31391c140f11218f76923f470543a7e47",
+      "files": {
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/Budget.lean": "6eb6a17044a8a9342c4aa67e55b00790ef6b547b0f01508a1938b61dc7cc3b16",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/Clip.lean": "c811a81c3e7639caddff142902c98ea971021874dcd4b130eaa1f34496bc84a6",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/checks.md": "a79ec9863d0e224ae4fc989a3899c2e685bc41a4c069c96beaf8e9e3a2fd8e53",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/consequence.md": "05266bdd5c385d88e3eed27c5f9090ec39f74fbde1aa248662475c513a2a7afb",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/controls.md": "d6c5feeb4757acf8068925b121d3251005a84eae617c103f7c20ccf7323f2213",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/length.md": "b28abb8942f15f672e344b1dfbd23b92fe148712269030be79a71af616fd0fab",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/replay.py": "97a54c0f7ae53a7920c32543d393538c79da39a46eee50b51c373853b90c3a6e",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/result.md": "9af576a81276cd17717a8f0c6ed84d6aca5315a0d6d01ef73580d55bcb24aa19",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/spread.md": "201262de25f0c2b080c711188fa194f134a8f9b1488e831c1c52950011cb5352",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/transfer.md": "eda2ff91dfc5ccff24a7fea9a06b08777466f5d3007c0f1100aadf850c2319f7",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/results/sn-clip-misses.json": "f2a8df52a7ddc63e1b924abd8fe73ece26351589fd1c9fc5a8d6fd9fabdc62a2"
+      }
+    }
+  }
+}
