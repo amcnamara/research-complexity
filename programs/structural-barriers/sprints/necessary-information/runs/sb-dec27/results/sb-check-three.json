@@ -1,0 +1,52 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-three",
+  "question": "In both questions use one fixed binary message including all control, arbitrary encoding and decoding, free work and public descriptions, no side channels, independent public coins after the input is fixed and error at most $1/3$ on every legal input. (i) For all finite binary vector spaces $D,B$, a sender knows a linear map $R:D\\to B$. A receiver knows any hyperplane $H\\subset D$ and any linear map $W:H\\to B$. Can the receiver decide $W=R|_H$ with at most three bits? (ii) Let $N$ be a sufficiently large power of two, $k=N^2$, $J=[N]^2$, $F=\\mathbb F_2^{10N}$, $D=\\mathbb F_2^{[k]\\times J}$ with unit vectors $e_{v,j}$, $B=F^J$, and $E(A)$ all ordered pairs of distinct members of $A$. Fix any public $c:F^k\\to\\{0,1\\}$ with equal fibers. The sender knows an $N/4096$-element set $S\\subseteq[N]$ and any linear $R:D\\to B$ satisfying $c((R(e_{v,j})_j)_{v\\in[k]})=[j\\in E(S)]$ for each $j\\in J$. The receiver has any $u\\in[k]$, $G\\subseteq[N]$, $V\\in\\{0,1\\}^N$, $i\\in S\\cap G$ and linear $W:H\\to B$ with $H=\\{z:\\sum_{l\\notin E(G)}z_{u,l}=0\\}$. It must output $[W=R|_H]V_i[\\forall j\\in E(G),\\ c((W(e_{v,j})_j)_{v\\in[k]})=0]$. Is the minimum bit length exactly three for each such $N,c$?",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze your own adverse test before receiving the revision. Give separate verdicts on the two questions. Use project math conventions. Protect through 20:40 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "verifies": "sb-first-three",
+  "summary": "At pointwise error $1/3$, three bits suffice for every binary hyperplane test and are optimal for the ordered-pair task with every balanced color.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "communication",
+    "probability"
+  ],
+  "significance": "A rejected label and seven ordinary labels give a second three-bit protocol. A single fixed singleton receiver set forces at least six values for arbitrary codes. Redrawing within the legal class handles dependent letters. Each message contributes at most one to a score that must exceed five.",
+  "prior": "Thirteen earlier reviews, with exposure frozen before the pin. Bille et al., v1, Lemma 1 gives a one-sided set membership guarantee. Jacobs et al., FSTTCS 2025, Corollary 32 concerns ordinary equality. Neither directly supplies these error guarantees under projection and erasure. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-three/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-three/Residual.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-three/Redraw.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-three/slices.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-three/labels.py"
+  ],
+  "published": "2026-12-27T17:04:42Z",
+  "obligation": "chain",
+  "premises": "One fixed message including all control, arbitrary encoding and decoding, free local work and public descriptions, no side channels. Inputs fixed before independent public coins. Part (i) allows every linear map and hyperplane over the binary field. Part (ii) uses the stated promise, all proposals and legal indices, and every balanced $c$ at powers of two $N\\ge4096$.",
+  "gap": "Both bit-length claims hold. The exact number of message values within three bits and a composed lower bound for all colors are outside this verdict. Lean checks the projected count and error arithmetic in the parent, and the fixed-seed score and redraw estimates here. The embedding and probability arguments include hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T16:41:33Z",
+      "test": "Stress the three-bit claim on rank-one discrepancies and maps agreeing everywhere except a single direction inside the hyperplane. Test a public random sample of a small subspace of the domain, keeping only the combinations certified by the receiver, and track false positives separately from rejection of true matches. Try to defeat the lower bound by mixing two-bit tests with asymmetric errors. Fix a common index and singleton receiver set to remove the local gates, vary the omitted row and compare a true restriction to one with a resampled visible row. Test whether the sender promise still permits a large independent family for all balanced functions, including ones reading one bit. Count response cells for a fixed seed and require a strict gap at one third after averaging. Check zero or tiny dimensions separately.",
+      "exposure": "This reused session has thirteen earlier reviews in this run through the table interval cap. I know earlier restriction, public-coin, table prediction and gate questions, the program and sprint materials, and related searches. Previous work may overlap the present ideas. I have no identified prior review of this exact two-part statement. For this assignment I saw only the addressed question, goal, scoped skill and workflow before freezing."
+    },
+    "pin": {
+      "at": "2026-12-27T16:41:58Z",
+      "revision": "ef31cfb99cff70ebb94736a3347a342b72641640",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-first-three/Four.lean": "aed8dd08587aeb9a567d99bb1f2521087621f46f35797b96c5a7e42f6567cc59",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-first-three/comparison.md": "e30b17ef33a9ae317dd5359717b55fb6f1468cb351366dfd4c6bf63c96a9f172",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-first-three/independent.md": "fc9a855e96b5fa6d22646f1a2143a4b98d08a4dfc8fdbc7c2e8e46df3f1fe147",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-first-three/independent.py": "3e126ebfeaacc081e648301736de8e9382660dc4f889976d08bad18339d085ad",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-first-three/proof.md": "223bd815a35c872e50878a914e04fff84aadc191d5ffd00fde47f644a7557b11",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-first-three/replay.py": "965a5bd793d123d593e7681a8e6fe28bf968735b198ad4ba8c6f4c1989fe4cc9",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-first-three/seven.py": "3691c10d4bb30557d5dc368078675430152f937634f3436682754f180df2edbc",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-first-three/verify.sh": "2486020e09d01e9c9ba2123f205260a5969e6e00ff117ac2134d3c518e1cbd9b",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-first-three.json": "99327743cea07823c9864433d8d2a6ced734cae393bf138275b3ff1e30bf35de"
+      }
+    }
+  }
+}
