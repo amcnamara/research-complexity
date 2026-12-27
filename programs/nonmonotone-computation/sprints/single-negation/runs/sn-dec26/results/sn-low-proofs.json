@@ -1,0 +1,39 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-low-proofs",
+  "question": "For a total increasing bit $f$ on $n$ inputs, $H=[|x|\\ge p]$ with $1\\le p\\le n$, $L=f\\lor H$, $U=f\\land H$, let $s$ pay for the supplied positive $H,L,U$ and $U\\lor(L\\land\\neg H)$. Minimize $b+R$ over all positive producers of $L$ of binary size $b$ and support rules covering the misses, $U\\lor J_K=f$, subject to rejecting every proof with at least $p$ distinct labels. Use the sn-clip-misses physical one-hole model, total accepting rectangle count $R$ including leaves, unrestricted sharing, free constants, depth and wires. Does one polynomial in $n$ times $s+1$ plus the same polynomial times this new minimum always bound exact positive size? Test optimized prices on the concrete family of sn-clip-misses. Allow arbitrary producer and rule changes. Keep any new lower bound distinct from a result for one prescribed producer. No additional tags on proofs or new raw variables.",
+  "family": "TRANSFER",
+  "test": "Reuse. At 20c8b8c31391c140f11218f76923f470543a7e47 the cheap doubled witness can accept high supports. Test whether every cheap producer instead forces many distinct crossing sets inside a single rectangle when every cross filling must have fewer than $p$ distinct labels. Include slack on smaller minima. Compare the grouping bound in sn-support-overlap at 51597226dc4dbe7db5cc4934343ecc575f7fe720 with the older triple count and record whether the SYNTH result applies. Test a positive construction for the new minimum as well. Structural bounded probe. No cryptanalysis or solver development.",
+  "verifies": null,
+  "summary": "Forbidding high supports can raise the optimal cover price from polynomial to $2^{\\Theta(n)}$ even with cheap positive decisions. The linear decision bound remains open.",
+  "outcome": "inconclusive",
+  "links": [
+    "extends=sn-dec26/sn-clip-misses",
+    "uses=sn-dec26/sn-change-language",
+    "uses=sn-dec26/sn-support-overlap",
+    "uses=sn-dec26/sn-check-misses"
+  ],
+  "subjects": [
+    "low support acceptance",
+    "one-NOT removal",
+    "rectangle covers"
+  ],
+  "significance": "Rules out a polynomial conversion of unrestricted miss covers to low covers under full redesign. The reverse price separation by itself permits polynomial elimination of one NOT.",
+  "prior": "The unrestricted doubling at sn-clip-misses accepts high supports. SYNTH edge grouping in sn-support-overlap applies at retained gates. Lingas and Persson Theorem 1 bounds occurrences under a read hypothesis. Here the charge uses distinct labels. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-low-proofs/result.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-low-proofs/separation.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-low-proofs/sampling.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-low-proofs/endpoint.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-low-proofs/slack.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-low-proofs/checks.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-low-proofs/Cuts.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-low-proofs/replay.py"
+  ],
+  "published": "2026-12-27T02:14:02Z",
+  "obligation": "reuse",
+  "premises": "Exact increasing bits with a full weight guard, all gates paid once, and arbitrary positive producers and support-only rules covering the misses. The low rule rejects every proof on at least $p$ distinct labels. On an order-dual endpoint every producer requires $2^{\\Omega(n)}$ rectangles in total over physical nodes including leaves. On hard primal splits a low rule on any doubling is superpolynomially worse than a sampled redesign.",
+  "gap": "On the hard primal splits the best low price could still be comparable to positive decision cost. The crossing estimate leaves either large diversity inside one rectangle or too much overlap concentrated at gates with many rectangles. Neither is controlled linearly by the total price."
+}
