@@ -2,6 +2,7 @@ import Mathlib.Data.Finset.Max
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Combinatorics.Enumerative.DoubleCounting
 
 /-!
 The local edge excess argument from upper.md. Edges have two endpoints.
@@ -133,6 +134,79 @@ theorem many_erasures (F : Finset E) (U : Finset V) {b k j : ℕ}
     have h := card_erase_add_one ha
     omega
 
+/-- Unordered sets of exactly j deletions leaving excess zero on U. -/
+noncomputable def deletions (F : Finset E) (U : Finset V) (j : ℕ) : Finset (Finset E) := by
+  classical
+  exact (F.powersetCard j).filter fun R =>
+    ∀ S ⊆ U, (inside l r (F \ R) S).card ≤ S.card
+
+theorem mem_deletions {F R : Finset E} {U : Finset V} {j : ℕ} :
+    R ∈ deletions l r F U j ↔ (R ⊆ F ∧ R.card = j) ∧
+      ∀ S ⊆ U, (inside l r (F \ R) S).card ≤ S.card := by
+  simp only [deletions, mem_filter, mem_powersetCard]
+
+/-- Double count the pairs (first edge, unordered deletion set).
+This gives the factor (b/k)^j in (3) directly, without counting permutations. -/
+theorem count_deletions (F : Finset E) (U : Finset V) {b k j : ℕ}
+    (density : ∀ S ⊆ U, b * (inside l r F S).card ≤ (b + k) * S.card)
+    (cap : ∀ S ⊆ U, (inside l r F S).card ≤ S.card + j)
+    (hit : ∃ S ⊆ U, (inside l r F S).card = S.card + j) :
+    b ^ j ≤ k ^ j * (deletions l r F U j).card := by
+  induction j generalizing F with
+  | zero =>
+    rw [pow_zero, pow_zero, one_mul]
+    apply card_pos.mpr
+    exact ⟨∅, (mem_deletions l r).mpr ⟨⟨empty_subset _, card_empty⟩, by simpa using cap⟩⟩
+  | succ j ih =>
+    obtain ⟨B, sub, hb, good⟩ := many_erasures l r F U density cap hit
+    let M := deletions l r F U (j + 1)
+    let rel := fun (a : E) (R : Finset E) => a ∈ R
+    have above (a : E) (ha : a ∈ B) :
+        b ^ j ≤ k ^ j * (M.bipartiteAbove rel a).card := by
+      obtain ⟨cap', hit'⟩ := good a ha
+      have de : ∀ S ⊆ U, b * (inside l r (F.erase a) S).card ≤ (b + k) * S.card :=
+        fun S hs => (Nat.mul_le_mul_left b
+          (card_le_card (inside_mono l r (erase_subset a F) S))).trans (density S hs)
+      apply (ih (F.erase a) de cap' hit').trans
+      apply Nat.mul_le_mul_left
+      have missing : ∀ R ∈ deletions l r (F.erase a) U j, a ∉ R := by
+        intro R hR hin
+        exact (mem_erase.mp (((mem_deletions l r).mp hR).1.1 hin)).1 rfl
+      apply card_le_card_of_injOn (insert a)
+      · intro R hR
+        obtain ⟨⟨hsub, hsize⟩, hp⟩ := (mem_deletions l r).mp hR
+        refine (mem_bipartiteAbove rel).mpr ⟨(mem_deletions l r).mpr ⟨⟨?_, ?_⟩, ?_⟩, mem_insert_self ..⟩
+        · exact insert_subset (sub ha) (Subset.trans hsub (erase_subset a F))
+        · rw [card_insert_of_not_mem (missing R hR), hsize]
+        · have heq : F \ insert a R = F.erase a \ R := by
+            ext e
+            simp only [mem_sdiff, mem_erase, mem_insert]
+            tauto
+          rw [heq]
+          exact hp
+      · intro R hR T hT heq
+        have h := congrArg (fun W : Finset E => W.erase a) heq
+        simpa only [erase_insert (missing R hR), erase_insert (missing T hT)] using h
+    have below (R : Finset E) (hR : R ∈ M) :
+        (B.bipartiteBelow rel R).card ≤ j + 1 := by
+      rw [← ((mem_deletions l r).mp hR).1.2]
+      exact card_le_card fun _ h => ((mem_bipartiteBelow rel).mp h).2
+    have total : B.card * b ^ j ≤ k ^ j * (M.card * (j + 1)) := by
+      calc
+        _ = ∑ _a ∈ B, b ^ j := by simp
+        _ ≤ ∑ a ∈ B, k ^ j * (M.bipartiteAbove rel a).card := sum_le_sum above
+        _ = k ^ j * ∑ R ∈ M, (B.bipartiteBelow rel R).card := by
+          rw [← mul_sum, sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow rel]
+        _ ≤ k ^ j * ∑ _R ∈ M, (j + 1) := Nat.mul_le_mul_left _ (sum_le_sum below)
+        _ = _ := by simp
+    apply Nat.le_of_mul_le_mul_right _ (Nat.succ_pos j)
+    calc
+      b ^ (j + 1) * (j + 1) = b * (j + 1) * b ^ j := by rw [pow_succ]; ac_rfl
+      _ ≤ k * B.card * b ^ j := Nat.mul_le_mul_right _ hb
+      _ = k * (B.card * b ^ j) := Nat.mul_assoc ..
+      _ ≤ k * (k ^ j * (M.card * (j + 1))) := Nat.mul_le_mul_left _ total
+      _ = k ^ (j + 1) * M.card * (j + 1) := by rw [pow_succ]; ac_rfl
+
 /-- A color with only one free edge cannot retain both values under a single parity. -/
 theorem isolate (S : Finset E) {a : E} (ha : a ∈ S) (x y : E → ZMod 2)
     (fixed : ∀ e ∈ S.erase a, x e = y e) (parity : ∑ e ∈ S, x e = ∑ e ∈ S, y e) :
@@ -142,6 +216,7 @@ theorem isolate (S : Finset E) {a : E} (ha : a ∈ S) (x y : E → ZMod 2)
 
 #print axioms TotalEdits.residual
 #print axioms TotalEdits.many_erasures
+#print axioms TotalEdits.count_deletions
 #print axioms TotalEdits.isolate
 
 end TotalEdits
