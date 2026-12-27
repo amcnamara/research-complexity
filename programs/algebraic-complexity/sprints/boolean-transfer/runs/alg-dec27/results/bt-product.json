@@ -1,0 +1,37 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-product",
+  "question": "Move from fixed schedules to minimum formal size of the multilinear representative of a Boolean function on the full cube over $\\mathbb F_2$. The source has just one possibly overlapping product at the root. Each factor is a read-once binary arithmetic formula, each variable occurs at most twice overall, with constants allowed. Can conversion to an arbitrary formal arithmetic DAG require superpolynomial size? Quantify the dependence on degree $k$ of the smaller factor and input length $N$, ideally $N^{\\Omega(k)}$ along a family, compared with the cofactor expansion upper bound. Give every external premise separately. Supervisor test to credit if used: split a bipartite graph into its two sides. For each edge add a slot indexed by pairs of full endpoint tuples that agree on the edge. On each side multiply over vertices the sum over its tuple of the vertex variable times the product of the corresponding incident edge-slot marginals. Test extracting one entry per slot after multilinearization, then removing the edge slots. Try a grid and a bounded-degree expander. A failure or an obstruction for every redesign under a stated formal premise ends the block. Distinguish exact formal hardness from ordinary Boolean gate complexity. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Protected through the hour-four review at 07:24:47 UTC unless resolved earlier.",
+  "family": "CONTEXT",
+  "test": "Check read-once use literally in each factor, repeated tuple collisions after Boolean reduction, auxiliary input length, exponent loss under extraction, and whether known functional lower bounds already give this.",
+  "verifies": null,
+  "summary": "Over $\\mathbb F_2$, one product of two read-once formulas can force canonical size $N^{\\Omega(\\sqrt{k})}$ under Zhou's graph lower bound. A separate crossing identity gives $N^{O(k/\\sqrt{\\log(2+k)})}$ for all such products of smaller degree $k\\ge 2$.",
+  "outcome": "conditional",
+  "links": [],
+  "subjects": [
+    "multilinearization",
+    "read-once formulas",
+    "graph state sums"
+  ],
+  "significance": "Separates canonical formal cost from functional size for one overlapping gate after arbitrary redesign, and rules out an exponent proportional to the smaller degree under an independent crossing premise.",
+  "prior": "Hrubeš Theorems 1, 7 and 10, Arvind–Joglekar–Srinivasan Proposition 16 and TENSOR-2READ motivate the comparison. Brand et al. supply centered stars. Zhou supplies graph bounds and crossing recursion. The reduction tracks both reads, degree and all auxiliary inputs, with a separate upper via matching compressed derivatives. Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-product/return.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-product/lower.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-product/upper.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-product/rate.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-product/converse.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-product/slots.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-product/marked.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-product/reverse.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-product/Markers.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-product/Matching.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-product/Glue.lean"
+  ],
+  "published": "2026-12-27T05:31:58Z",
+  "obligation": "formal",
+  "premises": "Exact canonical polynomial on the full cube, binary division-free DAG with arbitrary reuse and cancellation. The incidence construction reads each of $N$ inputs once per factor. Extraction costs at most $(k+1)^2$ per gate. Zhou v3 (45) gives the expander estimate. Lemma 6.6 alone suffices for the uniform upper. The stronger $N^{\\Omega(k/(\\log k)^{3/2})}$ example requires both the grouped-power theorem and no ports in characteristic two.",
+  "gap": "The lift is formal. The original Boolean source costs $2N-1$ gates, so a lower bound against every functionally equivalent representation cannot follow here. The exponent gap remains. The external preprints, quantitative derivations and DAG simulation await independent review."
+}
