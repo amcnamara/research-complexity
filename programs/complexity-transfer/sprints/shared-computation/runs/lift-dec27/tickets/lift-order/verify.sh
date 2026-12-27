@@ -17,6 +17,8 @@ for dep in Columns Rows; do
     git show "$release:$base/$dep.lean" > "$work/$dep.lean"
     "$compiler" -j 2 --trust=0 -DwarningAsError=true --root="$work" -o "$work/$dep.olean" "$work/$dep.lean"
 done
-"$compiler" -j 2 --trust=0 -DwarningAsError=true --root="$src" "$src/Cap.lean"
+"$compiler" -j 2 --trust=0 -DwarningAsError=true --root="$src" -o "$work/Cap.olean" "$src/Cap.lean"
+"$compiler" -j 2 --trust=0 -DwarningAsError=true --root="$src" "$src/Chains.lean"
 cd "$root"
+python3 -B "$src/controls.py"
 node graph/github_math.cjs "$src"/*.md
