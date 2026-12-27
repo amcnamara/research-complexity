@@ -1,0 +1,42 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-game",
+  "question": "Specify one separator for the full index lift. Give row and column maps and terminal conversions both ways with costs for labels, fan-out, gates, arity and lengths. Require every permitted output. Separate monotone and unrestricted games and partial from total separation. Record an initial prediction for SYNTH. Structural only. No cryptanalysis or solver development.",
+  "family": "GAME",
+  "test": "Test an adversarial reverse difference against the decoder, account for any refinement of the output, and show precisely which circuit size implication is valid under arbitrary redesign.",
+  "verifies": null,
+  "summary": "At $m\\ge2$, monotone tuple separation inherits the clause DAG lower bound. Each reversed tuple retains at least $(D-1)/2$ of the $D$ search nodes.",
+  "outcome": "candidate",
+  "links": [
+    "uses=neg-dec25/neg-sign-tribes",
+    "uses=lift-dec27/lift-check",
+    "uses=total-dec25/ge-check-twelve"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "rectangle DAGs"
+  ],
+  "significance": "A four-gate ordinary separator coexists with hard recovery on every reversed tuple and even all four histories of one two-bit protocol. Address sets remove the local split at a quantified input cost.",
+  "prior": "Pitassi and Robere (STOC 2018, 2.9–2.11), GGKS (2020, §§2, 8) and Cavalar et al. (CCC 2026, 2.3) cover the canonical maps. SYNTH identified the fair-seed restriction in 2.4. McGuire supplies the span and degree comparisons. Priority of the local price and reverse-promise bounds remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-game/separator.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-game/evidence.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-game/terminals.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-game/refinement.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-game/reverse.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-game/tseitin.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-game/images.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-game/Decoding.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-game/Covers.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-game/Reverse.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-game/check.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-game/parity.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-game/images.py"
+  ],
+  "published": "2026-12-27T04:43:44Z",
+  "obligation": "circuit",
+  "premises": "Exact full Index product, arbitrary binary covers and free sharing. For $D$ total clause search nodes, at least $(D-1)/2$ binary monotone gates on the tuple promise. For nonempty clauses at $m\\ge2$, recovery from each reversed singleton output needs at least $(D-1)/2$ further nodes. Tseitin exponents use external rational degree lifting and, at two addresses, the separate routing premise.",
+  "gap": "No unrestricted lower bound. Four gates separate the raw parity images. The two-address exponent on arbitrary expanders requires validation of the graph reduction. No uniform distribution on distinct images is assumed."
+}
