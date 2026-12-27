@@ -1,0 +1,42 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-synth-image",
+  "question": "For the scale and windows comparison, test the large YES image limitation in your composition result. Keep the same two fixed linear-time deterministic one-work-tape stages and one-way output channel, and exact decision by the fused single-work-tape machine with one delayed answer. At fixed length $N$ let $H$ be the logarithm of one plus the number of DISTINCT producer outputs on accepting inputs. Can the nonadditive movement obstruction survive with $H=O(\\log N)$ or even a bounded number of such words? Either construct a sparse-image control with a genuine superlinear physical charge, or give a costed composition guarantee for a named restricted case and find its first failed premise. Compare with SCALE's small catalogue argument. Distinguish the image on positives from a list freely given to the machine and from the full target YES set. Send a receiving decision for SCALE through the supervisor. Protect three hours from claim or until decisive evidence inside this run. Structural arguments only. No cryptanalysis or solver development.",
+  "family": "SYNTH",
+  "test": "Check production of a common accepted word known only at the end. Price its description, generating its bits, input pauses and repeated access. Permit all output after reading and one final bit. Distinguish the number of accepting inputs from the number of their distinct messages.",
+  "verifies": null,
+  "summary": "Two linear stages with just one accepted message per length can require $\\Theta(N\\log N)$ time for the final decision on one work tape.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-synth-compose",
+    "uses=tape-dec27/tape-reuse-order",
+    "uses=tape-dec27/tape-scale-stream",
+    "uses=tape-dec27/tape-window-local"
+  ],
+  "subjects": [
+    "one-tape time",
+    "stream composition",
+    "deterministic access"
+  ],
+  "significance": "One accepted message per length still permits a tight logarithmic overhead. The first control prices finite control against work-tape storage. With two outputs including failures, a second control allows linear unambiguous recognition of either answer while deterministic prefixes must support different continuations.",
+  "prior": "Maass (1985), Theorem 2.1 and Lemma 2.2, Li, Longpré and Vitányi (1986), Jamming Lemma, Pighizzini (2009), p. 5, and the REUSE ordered records. The singleton controls, same-length exchange and deterministic length test are deductions. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-image/image.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-image/two.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-image/price.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-image/checks.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-image/Exchange.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-image/Visits.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-image/Pump.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-image/machines.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-image/visits.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-image/two.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-image/price.py"
+  ],
+  "published": "2026-12-27T09:32:28Z",
+  "obligation": "scale",
+  "premises": "Two fixed deterministic linear-time stages, a pausable one-way binary input and a blank local work tape each, write-only forward channel, one final bit and exact decision. Both have $H=1$ and allow all output at the marker. The first uses same-length soundness and a common tag stream. The second requires correctness across lengths with no supplied length. The move bounds hold on almost all words of the specified positive laws.",
+  "gap": "The controls have exponentially many positive inputs. They give no lower bound for a particular threshold reduction or an oracle with free replies. A supplied length bit defeats the second example. Lean checks local joins, movement of fragments, counting implications and the dyadic contradiction under the stated hypotheses. Realizing the splices on the machines and the asymptotics await independent review."
+}
