@@ -1,0 +1,36 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-neighbor-reads",
+  "question": "Use --obligation prediction. There are $m$ arbitrary bits on a fixed line. Each unit read names one bit or the parity of two adjacent positions, with independent accuracy $3/4$. The observer may adapt all reads with free work and coins. The reader receives the public coins and a fixed report of at most $\\lfloor m(1-H_2(1/3)+\\eta)\\rfloor$ bits including control, then learns a single requested position. Require error at most $1/3$ per fixed word and position before coins. Determine the leading constant of the minimum maximum read count divided by $m\\log_3(1/\\eta)$ as $m\\to\\infty$ first and $\\eta\\downarrow0$ second. Compare with unrestricted pair measurements. Protect to 19:56 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "SYNTH",
+  "test": "Freeze the competing forecasts, model and disconfirming test before deriving the answer. Include a small exact path, account for endpoints under worst-case error and test matching converse and construction without assuming independent decisions.",
+  "verifies": null,
+  "summary": "With independent $3/4$-accurate singleton and adjacent parity reads on a line, one report at rate $1-H_2(1/3)+\\eta$ and pointwise error $1/3$ for a late index, the optimal worst-path read count has leading term $m\\log_3(1/\\eta)$, matching unrestricted pairs as $m\\to\\infty$ first.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-pair-reads",
+    "uses=sb-dec27/sb-slack"
+  ],
+  "subjects": [
+    "noisy queries",
+    "indirect rate distortion",
+    "adaptive sampling"
+  ],
+  "significance": "The leading savings from pair measurements survive restriction to a line. With three bits, eight reads and a one-bit report, the same uniform average optimum hides a strict pointwise gap.",
+  "prior": "Foster et al., AISTATS 2018, Model 1 and Theorem 1, use a single observation per edge and vertex. Chen et al., ICML 2016, Theorem 2, use growing line radius and Poisson measurements for exact recovery. Neither prices one retained report and adaptive repeats on the fixed path.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-neighbor-reads/return.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-neighbor-reads/prediction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-neighbor-reads/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-neighbor-reads/verification.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-neighbor-reads/control.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-neighbor-reads/NeighborReads.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-neighbor-reads/formal.py"
+  ],
+  "published": "2026-12-27T16:09:40Z",
+  "obligation": "prediction",
+  "premises": "Fix an arbitrary binary word and one requested position before coins. Adaptive repeats on a fixed path, free local work and coins. Only public coins and a fixed report of at most $\\lfloor m(1-H_2(1/3)+\\eta)\\rfloor$ bits including control reach the reader before the request. Charge the maximum over paths. Take $m\\to\\infty$ at fixed $\\eta$, then $\\eta\\downarrow0$.",
+  "gap": "The shared report forces evidence at odd sites conditional on even truths. Local parity checks and a shift of the estimate after acquisition protect both endpoints. With $L=\\log_3(1/\\eta)$, the gap beyond the leading order is at most $2\\log_3 L+O(1)$ reads per position. Exact finite equality with unrestricted pairs fails. Joint limits, independent review and priority remain open."
+}
