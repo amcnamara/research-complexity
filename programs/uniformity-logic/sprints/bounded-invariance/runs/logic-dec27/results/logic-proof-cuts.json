@@ -1,0 +1,35 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-proof-cuts",
+  "question": "Under proof and symmetry take the next connectivity condition after logic-proof-connected at 2595f70800bd34503f604faee52d52c7a72068ef. With one finite simple undirected graph, ordinary two-variable equality, adjacency and one first-point singleton only, no visible labels, require at least four vertices and connectivity after removal of any at most two vertices. No degree or planarity constraint. Is it decidable whether for every $k\\ge1$ some such graph gives at least $k$ true and $k$ false starts? Does the computable constant tail for the exact-size threshold $\\lceil\\sqrt{\\lceil\\log_2(n+1)\\rceil}\\rceil$ survive? If the double deletion defeats the method, isolate the first failure on a single deletion with at least three vertices. Charge all setup and writing. This is a bounded probe through 15:44 UTC unless resolved or blocked. Hand back before soft review. Structural work only.",
+  "family": "PROOF",
+  "test": "Try redundant ordinary witnesses in many groups but delete named points adversarially. A vertex with no possible ordinary neighbor would need three different positive named incidences on the same row. Can the bounded root walks still detect every cut after deleting names that formerly linked distant points? Test whether sampling three marked positions in the row argument suffices. Keep this separate from the planar cubic clock.",
+  "verifies": null,
+  "summary": "For ordinary two-variable logic with a singleton start, unbounded counts of both answers on one graph per count remain decidable under any fixed vertex deletion budget, including two. The exact-size threshold $\\lceil\\sqrt{\\lceil\\log_2(n+1)\\rceil}\\rceil$ retains a computable constant tail.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-proof-connected",
+    "uses=logic-dec27/logic-proof-unbounded"
+  ],
+  "subjects": [
+    "finite model theory",
+    "automata theory",
+    "graph theory"
+  ],
+  "significance": "Boundedly many far words survive after deleted incidences are recorded. Named cuts can be tested by bounded walks on one support and redundant ordinary witnesses. The one-deletion and two-deletion answers can differ.",
+  "prior": "Schirrmacher, Siebertz and Vigny study deletion queries in the logic. Malhotra, Bizzaro and Serafini, v5 Theorem 6, count models under ordinary connectivity with fixed descriptions. This extends the connected singleton result to adversarial cuts. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cuts/record.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cuts/finite.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cuts/decision.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cuts/tests.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cuts/Profiles.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-cuts/checks.py"
+  ],
+  "published": "2026-12-27T15:48:07Z",
+  "obligation": "proof",
+  "premises": "One simple undirected graph of order at least $h+2$ per count, connected after removal of at most $h$ vertices. The input uses only equality, adjacency and a first-point singleton evaluated before deletions. The fixed budget $h$ is supplied at compilation. Time $C(\\theta,h)+O(n+1)$ includes setup, table writing and unary writing.",
+  "gap": "Candidate with partial Lean verification. Review the code for joint words far from surviving starts and the combination of actual rows across realizations. No growing deletion budget, general order inspector or proof translation follows."
+}
