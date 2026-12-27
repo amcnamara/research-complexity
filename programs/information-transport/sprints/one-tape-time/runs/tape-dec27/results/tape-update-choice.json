@@ -1,0 +1,41 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-update-choice",
+  "question": "For update, test which causal choices can replace physical edits in the short-address claim. Use the same typical array with $2^d$ independent uniform $d$-bit rows, one common arbitrary preparation before the $2d$-bit suffix, local one-head fixed control, no clock or reset, unlimited travel, and one final bit for $z=A[i]$. Allow fresh independent fair coins on individual local steps, almost sure halting and error at most $1/3$ on each suffix. On a typical array and most positive addresses must the probability of acceptance with at most $2^{c_M d}$ distinct changed cells be at most $1/3+o(1)$ for some $c_M\\gt0$? Prove a physical obstruction or a counterexample, or isolate a sharp limitation with an explicit budget on the number of local choices. Contrast a distribution on deterministic initial tapes, adaptive local randomness and sound nondeterministic acceptance. Do not count repeated edits as new sites. Three hours from claim or decisive evidence within the existing schedule. Structural tests only. No cryptanalysis or solver development.",
+  "family": "UPDATE",
+  "test": "Test a common description bound on the union of all suffix histories. For a bounded number of adaptive binary choices, stop each read-only jump also at a branching transition, count genuine choice opportunities even on the default branch and include them in the radius. Do not assume that fixing a chronological stream gives a bounded-state machine. For random initial preparation compare a small empirical list of preparations for all suffixes with the bound on deterministic low-edit acceptance lists, allowing wrong answers. Check the escape by an unbounded number of opportunities for a sound guess to select a row. For unlimited fresh coins, crossing a cut can induce a diffuse distribution of first events despite few incoming states. Identify where an approximation of those distributions must pay for physical movement or why the old proof fails.",
+  "verifies": null,
+  "summary": "Fresh coins reduce the address test to $O(d)$ distinct changes per path. On typical arrays most positives incur linear changes with constant probability. Counting choice sites too gives an exponential lower bound.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-update-address",
+    "uses=tape-dec27/tape-update-edits"
+  ],
+  "subjects": [
+    "distinct work cells changed",
+    "fresh local randomness"
+  ],
+  "significance": "The divider search refutes an exponential edit cost for fresh coins. Random initial advice alone still needs exponentially many changes with deterministic execution. Sound guessing needs none. A common law for first edits and shared samples in disjoint gaps give the matching linear lower bound. Lean and exact tests cover parts of the argument.",
+  "prior": "Ďuriš et al. MFCS 2020 Theorems 4 and 5 compress one-way advice and sample advice lists. The real-time advice encoding of choices need not survive revisits. Yakaryılmaz and Say arXiv:0903.0050v2 Lemmas 1–4 cover repetition. The supervisor suggested stopping at all branches and sampling preparations. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/comparison.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/choice.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/sites.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/linear.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/density.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/intervals.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/floor.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/checks.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/Sweep.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/local.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/audit.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/Support.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-choice/pressure.py"
+  ],
+  "published": "2026-12-27T10:10:19Z",
+  "obligation": "update",
+  "premises": "One fixed local table with $Q$ states, a pausable input and no clock or reset. All queries share an arbitrary array-dependent preparation law before the $2d$ query bits. One final bit tests $z=A[i]$ with error at most $1/3$ per query and almost sure halting. Movement and reuse are unlimited. Count each changed cell once even if restored and each genuine choice site even on a default action. For typical uniform arrays, every valid law and most positive addresses, acceptance with at most $\\beta_M d$ changed cells for some $\\beta_M\\gt 0$ has probability at most $1/3+2/d$. For the union the budget is $2^{d/(12Q+4)}$ with bound $1/3+2^{1-d/16}$.",
+  "gap": "Independent review is open, especially the conditional gap laws, sharing of samples and long-outcome approximation in the linear bound. MCSP still lacks a short residual separating planted rows from wrong replies. The earlier long-row family allows arbitrary short terminal patches. No total-time or class conclusion."
+}
