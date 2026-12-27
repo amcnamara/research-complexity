@@ -1,0 +1,49 @@
+# Pair reads halve the leading acquisition cost
+
+**Candidate for the prediction obligation.** The [prospective forecast](prediction.md) of one survives. For $m$ arbitrary bits, each adaptive read can name a singleton or the parity of two distinct bits. The reply is independently correct with probability $3/4$. Work and coins are free. Only one fixed report of at most $`\lfloor m(1-H_2(1/3)+\eta)\rfloor`$ bits including control, public coins and the late index reach the reader. Require error at most $1/3$ for each word and index fixed before coins. With $`T_m(\eta)`$ the minimum maximum number of reads over paths, the [converse](converse.md) and [construction](construction.md) give
+
+```math
+\lim_{\eta\downarrow0}\lim_{m\to\infty}\frac{T_m(\eta)}{m\log_3(1/\eta)}=1 .
+```
+
+The same late questions and report cap give the following comparisons. Entries bound the lower and upper limits when a match is missing.
+
+| Allowed measurements | Leading coefficient |
+|---|---|
+| [Singletons](https://github.com/amcnamara/research-complexity/blob/cd100aae043fd13d7907224606e8ec32d3579684/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-slack/return.md) | $2$ |
+| [One designated singleton and the parity per fixed pair](converse.md#the-disjoint-test) | $14/9$ |
+| Both singletons and the parity per fixed pair | Between $`23/18`$ and $`3/2`$ |
+| All singletons and comparisons inside each fixed odd block of size $b$ | $`1+1/b`$ |
+| All singletons and arbitrary pair comparisons | $1$ |
+
+Use multiples of the block size for restricted comparisons. With the **question first**, one singleton read and one report bit suffice as soon as a bit fits, and zero reads fail.
+
+## What the prediction tested
+
+I knew the [paired change of basis](https://github.com/amcnamara/research-complexity/blob/e8f125d1d0c22786460b53284892b51e3cc63e44/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-basis/return.md) and the singleton law. The supervisor specified the comparison and left its direction open. The freeze at `9dc0b475c2f9dd942716da29cb240f42bac4b767` predicted one from sharing evidence at both endpoints, with $14/9$ as the rival. The first disjoint test exactly recovers the rival on its restricted menu. A third measurement inside each pair already beats it. Even that enlarged disjoint menu has an orientation cost that comparisons across pairs can avoid.
+
+The proof at `5689e370068601fc466c46bd29b4d0b1f2102e79` shows why. Fixing all tapes turns a report into **one answer word**. Tilting the posterior toward that word gives a small divergence budget. Given a transcript, reveal truths off an independent set of its queried graph. The remaining coordinates factor, so each can be charged against the budget. Averaging over random vertex orders loses at most a logarithm of one plus the mean degree in the resulting score bound. A pair read supplies mean signed evidence one across its two ends. A singleton supplies half. Hence almost all of the leading read budget must be spent on pairs at the optimum.
+
+For the opposite direction, test complete graphs on fixed blocks with one known zero per graph. Every simultaneous flip cuts enough measurements to distinguish the two words. Cap the total duration of independent tests, then send one covering index. Small expected **fraction** of bad estimates suffices. No step requires the observer to recover the whole word of length $m$ with high probability. This distinction also rules out simply invoking a recovery converse with error parameter $`\eta`$.
+
+[Exact controls and replay](verification.md) at `06432423c1583c1959854f6b7b0e821e42b48794` include a two-bit failure of summing all conditional divergences and a four-bit separation under five reads and one report bit. Lean checks the weighted independent set bound, extraction of the logarithmic charge and the minimum cut arithmetic. The remaining arguments are by hand. Independent review and the receiving supervisor's decision are pending.
+
+## Closest external comparison
+
+The factor of two from sharing endpoints has a close precedent. Yun and Proutière, [NeurIPS 2019, (1) and its divergence on p. 2](https://proceedings.neurips.cc/paper/2019/file/8fe04df45a22b63156ebabbb064fcd5e-Paper.pdf#page=2), [Definition 1 and Theorem 1](https://proceedings.neurips.cc/paper/2019/file/8fe04df45a22b63156ebabbb064fcd5e-Paper.pdf#page=4) and [Theorem 2](https://proceedings.neurips.cc/paper/2019/file/8fe04df45a22b63156ebabbb064fcd5e-Paper.pdf#page=5), allow repeated adaptive edge samples. Their necessary condition uses local stability across nearby cluster proportions. Their sufficient result gives an algorithm under (A1) and (A2). The target is a sublinear number $`s=o(n)`$ of misclassified nodes with high probability.
+
+For two labels take probability $3/4$ of a positive sample within a class and $1/4$ between classes, coding a positive sample as parity zero. The following is my specialization of their displayed divergence. Both directions of Bernoulli relative entropy equal $`(\ln3)/2`$. Each row of their allocation earns this value times its row sum. The weighted mean row sum is one, and diagonal allocation with both row sums one is feasible. Thus their divergence is $`(\ln3)/2`$, giving the same numerical scale $`n\log_3(n/s)`$ in their threshold. This algebra uses their allocation formula alone. The comparison between distinct rows is the relevant one for (A2), whose displayed quantifier also includes equal rows. The present proof does not depend on that hypothesis.
+
+Here $`\eta`$ measures excess **report rate** at a fixed distortion. A protocol meeting this requirement need not output a clustering with $`s/m\approx\eta`$ errors. The disjoint orientation test makes this concrete. Some orientation flips can preserve loss. A bound requiring the observer to distinguish all such flips would overcharge the common report. The contribution under review is the conversion of rate slack into a necessary score on paths with dependent observations, and a match with the same maximum cap and pointwise error.
+
+## Other antecedents and search limits
+
+* Kim and Chung, [v2, 30 April 2021, pp. 4–5 and Theorem 1](https://arxiv.org/pdf/2001.11775v2#page=4), [IEEE Transactions on Information Theory](https://doi.org/10.1109/TIT.2021.3077461), give a degree-dependent threshold for strong recovery with independently generated nonadaptive XOR queries. The measurement law overlaps. Their random design and whole-vector target differ.
+* Nitinawarat, Atia and Veeravalli, [v6, 4 September 2013, Theorem 3, (18)–(20)](https://arxiv.org/pdf/1205.0858v6#page=6), [IEEE Transactions on Automatic Control](https://doi.org/10.1109/TAC.2013.2261188), give the controlled testing benchmark for expected duration. For a fixed block, uniform allocation to all edges has worst-alternative mean divergence $`b(\ln3)/(2M)`$ per read by the cut calculation, where $`M=b(b+1)/2`$. This explains the block test constant. We bound its tail and separately pay for truncation and compression.
+* Schieler and Cuff, [v1, 30 July 2013, Theorem 2, (19)](https://arxiv.org/pdf/1307.7770v1#page=3), [ITW 2013](https://doi.org/10.1109/ITW.2013.6691321), give normalized divergence convergence to a backward memoryless law for good coordination codes with positive backward kernel. See also Kostina and Verdú, [ITA 2015](https://doi.org/10.1109/ITA.2015.7309005), on conditional divergence given the reproduction. Our inequalities (1)–(2) are elementary finite binary calculations. The posterior at a noisy adaptive leaf still needs the graph argument.
+* Kipnis, Rini and Goldsmith, [v2, 4 June 2015, (14) and (20)](https://arxiv.org/pdf/1505.04875v2#page=5), [ITW 2015](https://doi.org/10.1109/ITWF.2015.7360794), reduce fixed binary observations to conditional loss. Their single memoryless observation per bit in the symmetric case would cost $`1-H_2(1/6)`$ report bits per bit at this noise and distortion. A graph of adaptively repeated parities has no such fixed product observation channel.
+* The random-order selection is the classical Caro–Wei argument applied to vertex charges. See the local-minimum proof in Faour and Kuhn, [v2, 23 November 2026, Section 1.3 following (1)](https://arxiv.org/pdf/2506.10845v2#page=3). We use the exact marginal probabilities on each realized path.
+
+The 27 December 2026 search covered the program index and pinned results, local history, Mathlib, lexical and semantic paper searches on noisy XOR queries, community recovery and adaptive measurements, and current primary papers. The local history index warned of staleness. The offline graph covers arXiv 316 through 25 December, Semantic Scholar's CS subset dated 10 November with citing years from 2020, and July 2026 Crossref to arXiv links. I checked references and citations by preprint and publication identifiers where available. The 2019 proceedings title resolved to Semantic Scholar corpus `202772878` with eight citing papers and no indexed references. The earlier [COLT version of the related 2014 problem](https://proceedings.mlr.press/v35/yun14.html) has a different [adaptive lower bound, v2 Theorem 3](https://arxiv.org/pdf/1402.3072v2#page=7). Several other reference lists were empty. The ITW 2015 DOI lacked a local hit. I used indexed author text for the ITA paper when the PDF did not reopen. I did not reconcile all publisher editions. **Priority for the combined statement remains open.**
+
+**Disposition.** Stop at the matched unrestricted result. Review the conditional tilt and path-dependent independent set step first. A distinct follow-up could determine the exact cost on disjoint pairs with all three measurement types, where identifying a loss tie in time to save reads is unresolved here. No claim is made for joint limits, unrestricted computation or a general chain conversion.
