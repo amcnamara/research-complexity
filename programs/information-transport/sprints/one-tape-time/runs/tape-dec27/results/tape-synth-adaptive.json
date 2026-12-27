@@ -1,0 +1,35 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-synth-adaptive",
+  "question": "Address the online obligation. Take the genuine size-$m^2$ truth table predicate, $M=2^m$, and gate conventions of tape-synth-cover at 4edf9918e. Price the NO words by negative base-two logarithm of the best minimum hit probability over distributions on all-NO rectangles. Each rectangle may now choose its own interval of exactly $M/2$ consecutive positions against the complement. Can this price be $O(\\log M)$ or must it be superlogarithmic? If unresolved, decide the test with just the leading and central halves available. This tests the necessity of a single law against changing physical visit boundaries. Keep separate from fixed-split and simultaneous query packings. Structural work only, no solver development or cryptanalysis. Finish on decisive evidence or the scheduled review.",
+  "family": "SYNTH",
+  "test": "Test whether a cheap rectangle on one split invalidates the join witnesses for the other. Keep the partition choice in the sample space. Identify the first unsupported step in any transfer from the fixed-partition proof, and price use of the split in the receiving tape model.",
+  "verifies": null,
+  "summary": "Even with a different half interval per rectangle, the genuine NO price is $(1+o(1))m^2\\log_2 m$ bits for size-$m^2$ circuits.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-synth-cover",
+    "uses=tape-dec27/tape-online-sparse",
+    "uses=tape-dec27/tape-online-ring"
+  ],
+  "subjects": [
+    "fractional rectangle covers",
+    "multi-partition communication",
+    "circuit complexity"
+  ],
+  "significance": "One NO source obstructs all moving halves even when separate witnesses would fail. The same placement gives a log size lower bound $(1/3-o(1))s\\log_2 s$ for context-free grammars generating the length-$M$ NO language.",
+  "prior": "Ďuriš et al. Section 2 allow a separate partition per rectangle. Karchmer, Kushilevitz and Nisan Definition 2.3 gives fractional covers. Li v3 Proposition 1 gives the circuit count. The earlier fixed-split NO proof used partition-dependent witnesses. Mengel and Vinall-Smeeth v2 Proposition 7 uses the wider range of ordered intervals. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-adaptive/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-adaptive/halves.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-adaptive/transfer.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-adaptive/Adaptive.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-adaptive/check.py"
+  ],
+  "published": "2026-12-27T11:41:45Z",
+  "obligation": "online",
+  "premises": "Increasing binary order $M=2^m$, $s=m^2$, unit binary AND and OR and unary NOT, free constants, inputs, output and fan-out. One law draws a half interval and a product against its complement contained in the genuine NO set. One fixed cube with opposite positions paired supplies a common uniform NO source. The tape split is fixed by the visit lengths or costs at most $m+1$ description bits given $M$.",
+  "gap": "The actual owners must match the product. The bound does not show that typical complete tape records preserve these replies or require any new movement for one final answer. Arbitrary balanced partitions chosen per rectangle remain outside this guarantee. Independent review and adaptive uptake are pending."
+}
