@@ -159,7 +159,21 @@ def subsums(row):
     return counts[n]
 
 
-def average_smaller(rows, den, K):
+def single_units(num, den, K):
+    """Single-pair variant. Floor of K/(1+sqrt(min(num/den,2)))."""
+    assert num >= 0 and den > 0 and K >= 1
+    num = min(num, 2*den)
+    lo, hi = 0, K+1
+    while hi-lo > 1:
+        i = (lo+hi)//2
+        if (K-i)**2 * den >= i*i*num:
+            lo = i
+        else:
+            hi = i
+    return lo
+
+
+def average_smaller(rows, den, K, payoff=units):
     """Drop the last row and average the coarse payoff over all quarter subsets."""
     sums = Counter({0: 1})
     for row in rows[:-1]:
@@ -169,25 +183,32 @@ def average_smaller(rows, den, K):
             for y, d in local.items():
                 combined[x+y] += c*d
         sums = combined
-    return Q(sum(n*units(4*x, den, K) for x, n in sums.items()), sum(sums.values()))
+    return Q(sum(n*payoff(4*x, den, K) for x, n in sums.items()), sum(sums.values()))
 
 
-def threshold(ell, j, rows):
+def threshold(ell, j, rows, single=False):
+    payoff = single_units if single else units
     R, M = repetition(ell), 4**ell
     K, denominator = M*M, R*R*M
     start = sum(sum(row[:k]) for row, (_, k) in zip(rows, layout(FIRST)))
-    y = units(start, denominator*4**FIRST, K)
+    y = payoff(start, denominator*4**FIRST, K)
     if j > FIRST:
         den = denominator*4**j
-        fine = units(sum(map(sum, rows)), den, K)
-        coarse = average_smaller(rows, den, K)
-        y += (1 << (j-FIRST))*(fine-coarse)
-    assert K//16 <= y <= 3*K//4
+        fine = payoff(sum(map(sum, rows)), den, K)
+        correction = fine - average_smaller(rows, den, K, payoff)
+        if single:
+            assert correction <= 1
+            correction = min(0, correction)
+        y += (1 << (j-FIRST))*correction
+    if single:
+        assert K <= 3*y and y <= K
+    else:
+        assert K//16 <= y <= 3*K//4
     return y//1
 
 
-def evaluate_rank(u, z, source, cap=None, adaptive=False):
-    """With adaptive=True skip the remaining calls if the first four already reject."""
+def evaluate_rank(u, z, source, cap=None, adaptive=False, single=False):
+    """With adaptive=True skip the remaining calls if the trigger rejects."""
     total, choice = design(u, cap)
     assert 0 <= z < total
     if choice is None:
@@ -204,19 +225,22 @@ def evaluate_rank(u, z, source, cap=None, adaptive=False):
     seed, coin = divmod(seed, 1 << (4*ell))
     j = level(ell, digit)
     stream = addresses(u, ell, j, seed)
+    if single:
+        # Skip both calls of the first pair, preserving the remaining walk law.
+        stream = islice(stream, 2, None)
     if not adaptive:
         stream = iter(list(stream))
     signs = (1-2*int(source(u, x)) for x in stream)
-    a, b, c, d = islice(signs, 4)
-    if a == b and c == d:
+    trigger = tuple(islice(signs, 2 if single else 4))
+    if trigger[::2] == trigger[1::2]:
         if not adaptive:
             for _ in signs:
                 pass
         return 0
-    return int(coin < threshold(ell, j, scores(ell, j, signs)))
+    return int(coin < threshold(ell, j, scores(ell, j, signs), single))
 
 
-def evaluate(v, arcs, source, budget=None, adaptive=False):
+def evaluate(v, arcs, source, budget=None, adaptive=False, single=False):
     """Source is the charged Boolean callback on a row-major digraph matrix."""
     rank = path_rank(v, arcs)
     if rank is not None:
@@ -226,5 +250,5 @@ def evaluate(v, arcs, source, budget=None, adaptive=False):
                 break
             if v == size:
                 return evaluate_rank(u, rank, source, None if budget is None else budget(u),
-                                     adaptive)
+                                     adaptive, single)
     return 0
