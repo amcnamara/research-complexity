@@ -1,0 +1,40 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-total-edits",
+  "question": "Circuit. For simple four-regular expanders with fixed positive expansion and one charged vertex, keep the closed Bob side and allow at most $b$ added ports in total above one coherent Alice word. Use $P=16v$, one shared NOT, zero error, full physical binary and unary gate cost, arbitrary sharing and redesign. Determine the dependence on $b$ for $\\log v\\le b\\le v$. Can one fixed family chosen before $b$ require $2^{\\Omega(b)}$ for all these budgets? Which part persists on every such graph? Give an upper control or an obstruction if sparsity or girth changes the threshold. Structural only, no solver design. Protect to 19:48 UTC or a decisive handback.",
+  "family": "ESCAPE",
+  "test": "Compare your connected-group upper bound in l2-escape/alice.md and the induced pieces in l2-uniform-host at a8cfaef25. Check a full charge adjustment on every exterior component and price every saturated vertex. A hard restriction with $b$ edits in each row does not address the total. Challenge the all-host prediction on graphs with few cycles on any small connected set.",
+  "verifies": null,
+  "summary": "With one NOT and $\\log v\\le b\\le v$ total Alice additions, one fixed expander family costs $2^{\\Theta(b)}$ under sparse matching separation, while typical four-regular hosts admit polynomial size through $b=O(\\log^2 v)$.",
+  "outcome": "conditional",
+  "links": [
+    "extends=lift2-dec27/l2-escape",
+    "uses=lift2-dec27/l2-uniform-host",
+    "extends=lift2-dec27/l2-cubic-edits",
+    "uses=neg-dec25/neg-chain-bottom",
+    "uses=lift-dec27/lift-products"
+  ],
+  "subjects": [
+    "negation-limited circuits",
+    "promise separation",
+    "local edge excess"
+  ],
+  "significance": "Every host has log size at least $\\Omega(\\log v+b/\\log v)$ under the stated inputs. A monotone continuation controlled by local edge excess gives the matching order on typical hosts for each fixed $\\delta>0$ and $b\\le v^{1-\\delta}$. The polynomial threshold is $\\log v$ in the worst case and $\\log^2 v$ on these typical hosts.",
+  "prior": "Extends the connected-group guard and CHAIN parity masks. Uses disjoint extraction at the fixed HOST scales, the cubic odd-component projection and Cruz TR26-361 Lemma 1. Prior per-row and full-closure results do not price the total additions. The random regular switching count now varies with set size. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-edits/checks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-edits/upper.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-edits/lower.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-edits/sparse.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-edits/cycles.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-edits/Excess.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-edits/gates.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-total-edits/replay.py"
+  ],
+  "published": "2026-12-27T16:34:50Z",
+  "obligation": "circuit",
+  "premises": "Simple four-regular expanders of fixed positive edge expansion, one charged vertex and $P=16v$. At most $b$ additions in total to one global Alice assignment, full downward closure of words from one Bob table assignment. Exact separation, arbitrary design, at most one NOT. Count physical binary AND and OR and unary NOT including producers and negated inputs, free sharing, constants, wires and depth. The upper bound is deterministic nonuniform. The lower constructions use Cslib Frontier sparse matching separation at 377e003c, plus Chuzhoy–Nimavat v2 Theorem 1.1 for every host. The assigned HOST family separately works under its packing, Index lifting and degree premises.",
+  "gap": "For $b=v^{1-o(1)}$ the smallest possible log size is still between $\\Omega(b/\\log v)$ and $O(b/\\log(2v/b))$. The cycle obstruction caps the two imports on typical hosts only. Lean checks density, deletion counts and parity isolation. The asymptotics, gluing and lower reductions are hand proofs with independent review open. No unrestricted lower bound."
+}
