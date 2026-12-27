@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T09:24:45Z",
   "review": "2026-12-27T11:24:45Z",
   "status": "accepting",
-  "as_of": "2026-12-27T08:05:58Z",
-  "catalog_revision": 35,
+  "as_of": "2026-12-27T08:08:19Z",
+  "catalog_revision": 37,
   "tickets": [
     {
       "id": "lift-trace",
@@ -444,6 +444,32 @@
       "claimed_at": "2026-12-27T07:40:23Z",
       "expires_at": null,
       "description": "Does a two-entry literal map into a cubic graph of girth $g$ and $N$ edges force source cutwidth $O(N/g)$?"
+    },
+    {
+      "id": "lift-check-masks",
+      "question": "Let $n\\ge2$ and $1\\le t<n$ be integers. Alice has $x\\in\\{0,1\\}^n$. Bob has a set $C\\subseteq[n]$ of size $t$ and $b\\in\\{0,1\\}^n$. All three choices are independent and uniform. Decode $z_i=b_i$ on $C$ and $z_i=b_i\\oplus x_i$ elsewhere. For every nonempty rectangle $R=A\\times B$ with $B$ a set of such pairs $(C,b)$, let $k$ be the minimum number of coordinates fixed in a subcube contained in its decoded image. Is $\\Pr[R]\\le(n+1)(1-(t/n)^2)^{k-t}$ always true? Also consider unrestricted two-address Index on all Alice words and all Bob tables of two bits per coordinate, with $z_i$ the entry selected by $x_i$. Let a total search relation on decoded words have no answer valid throughout any subcube fixing fewer than $h$ coordinates, $1\\le h\\le n$. Must any cover of the whole unrestricted product by $L$ rectangles, each with one fixed answer valid at every pair in it, satisfy $\\ln L\\ge4h^3/(27n^2)$? Arbitrary overlap and reuse are permitted. Count distinct terminal rectangles, with zero error.",
+      "family": "CHECK",
+      "test": "Review precisely these two statements. Freeze exposure and an independent adverse test before disclosure. Preserve three hours unless settled or invalidated earlier. Distinguish hand arguments from formal checks. Structural only. No cryptanalysis or solver development.",
+      "verifies": "lift-masks",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T08:07:45Z",
+      "expires_at": "2026-12-27T09:08:17Z",
+      "description": "How large can a rectangle be when its two-address image contains no subcube of small codimension?",
+      "checkpoint_at": "2026-12-27T08:08:17Z"
+    },
+    {
+      "id": "lift-quadratic",
+      "question": "Fix any sufficiently small constant $\\gamma>0$, take $t=\\lfloor\\gamma n/3\\rfloor$ and use the exact uniform layer of lift-masks. Alice is uniform on $\\{0,1\\}^n$. Bob independently chooses a uniform $t$-subset $C$ and uniform $b\\in\\{0,1\\}^n$. Decode $b_i$ on $C$ and $b_i\\oplus x_i$ off $C$. If no face fixing fewer than $\\gamma n$ letters lies in the image of a nonempty rectangle, is its mass always at most $\\exp(-c\\gamma^2 n)$ for an absolute $c>0$ and sufficiently large $n$ depending on $\\gamma$? Establish the quadratic rate, exhibit a family refuting it, or isolate a quantitative intermediate rate or barrier beyond the previously tested designated-coordinate method. Account for terminal cost on the full product only where justified. Structural only. No cryptanalysis or solver development.",
+      "family": "GADGET",
+      "test": "Supervisor control. Restrict both the Alice word and the orientation word to Hamming balls of radius $\\lfloor(1-\\gamma)n/2\\rfloor$ without restricting the mask. Every output has weight at most $(1-\\gamma)n$, giving the required codimension, while mass is $\\exp(-O(\\gamma^2 n))$ for fixed small $\\gamma$ and large $n$. The existing cubic estimate and sharp one-coordinate operation leave a gap. First test whether substituting a different pair with the same decoded tail or varying the order of coordinates permits a more efficient global argument. Distinguish a barrier to this probability bound from an upper bound on actual covers. Preserve three hours unless settled or invalidated earlier.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T08:08:14Z",
+      "expires_at": "2026-12-27T09:08:14Z",
+      "description": "Do two-address rectangles avoiding faces of codimension below $\\gamma n$ lose probability $\\exp(-\\Omega(\\gamma^2 n))$ on the prescribed layer?",
+      "checkpoint_at": null
     }
   ]
 }
