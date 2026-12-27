@@ -1,0 +1,52 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-check-circuit",
+  "question": "Fix an integer $\\Delta\\ge3$ and a real $\\alpha\\gt0$. A finite simple undirected graph $G$ has $v\\ge2$ vertices, degree at most $\\Delta$ and at least $\\alpha s$ edges leaving every set of $s\\le v/2$ vertices. Assign public bits $c_w$ of odd total. There is one input port $(w,t)$ per vertex and tuple of binary addresses on its incident edges, so $P=\\sum_w2^{d_w}$. A row uses one address per edge and sets exactly the matching tuple at each vertex. A column uses two bits per edge and sets a port exactly when the bits selected by its tuple on incident edges sum modulo two to $c_w$. All assignments are allowed. Accept every word coordinatewise above some row and reject every word below some column. Elsewhere either answer is permitted. Let $C_k$ minimize physical gates among exact deterministic circuits on these ports with binary AND and OR and at most $k$ unary NOTs including input complements. Count each gate and producer once, with arbitrary sharing, depth and redesign and free inputs, wires and constants. For all integers $k\\ge0$, are there constants $a,b\\gt0$ depending only on $\\Delta,\\alpha$ such that $v/(2^k\\log_2 v)\\ge b$ implies $C_k\\ge2^{av/(2^k\\log_2 v)}$ uniformly in graph and charge, in particular at $k=1$? Separately, do absolute constants $\\eta,a_0,b_0\\gt0$ exist such that for every sufficiently large $v$ and every integer $k\\ge0$ with $v/2^k\\ge b_0$, some simple four-regular graph of order $v$ and expansion at least $\\eta$ with a single charged vertex has $C_k\\ge 2^{a_0v/2^k}$? This graph may depend on $k$. Identify any external mathematical assumptions needed.",
+  "family": "CHECK",
+  "test": "Give separate verdicts on the two graph quantifiers and the one-NOT case. Record exact premises, scope and independent method.",
+  "verifies": "l2-global",
+  "summary": "Confirmed under the stated inputs. The lower exponent is $\\Omega(v/(2^k\\log_2 v))$ on every allowed host, including at one NOT, and $\\Omega(v/2^k)$ on a chosen four-regular host for the stated large ratios.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift-dec27/lift-check-host"
+  ],
+  "subjects": [
+    "negation-limited circuits",
+    "monotone projections"
+  ],
+  "significance": "One globally shared NOT retains the monotone lower exponent on the stated expanders. An independent restriction uses a simultaneous conjunction of partial games, including all allowed changes on both sides.",
+  "prior": "Cruz TR26-361 (December 5 draft, Lemma 1 and Theorem 2) gives disjoint OR extraction. The parent builds the host projection with a shared charge tree. The independent partial AND test overlaps the supervisor’s packing and earlier lexicographic comparison. I had reviewed the historical host bound and seen the sprint overview. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-circuit/review.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-circuit/descent.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-circuit/Trace.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-circuit/probe.py"
+  ],
+  "published": "2026-12-27T15:38:11Z",
+  "obligation": "circuit",
+  "premises": "Exact upward row and downward column closures on binary vertex ports, odd charge, two-input AND and OR, at most $k$ unary NOTs, physical gates counted once. McGuire’s fixed Index lifting and connected rational degree obstruction at 1c9f5388 for both claims. Chuzhoy–Nimavat v2 Theorem 1.1 for arbitrary hosts. Fixed $\\Delta,\\alpha$ and sufficiently large $v/(2^k\\log_2 v)$ there. For every sufficiently large $v$ and each $k$ with $v/2^k$ above an absolute threshold, the chosen four-regular host can depend on $k$ and has one charge.",
+  "gap": "No further premise for the three stated implications. The projected game is smaller. A linear exponent on every host and a polynomial same-host monotone conversion remain open here. Local Lean checks cover the extraction semantics and certificate arguments. External proofs, graph existence and asymptotic accounting are outside this local formal check.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T15:15:52Z",
+      "test": "Use a hostile first producer that is an increasing threshold on the total number of live ports. Sparse rows and dense columns can be separated in the wrong direction, so splitting by raw row and column values or declaring a cheap reversed witness repaired may fail. Test both legal closures by mapping whole smaller hard instances into intervals of the port cube and checking minority charge and every boundary star, including crossed pairs and constant columns. For multiple NOTs try nested dependent producers, require a single simultaneous substitution on all continuations and check any repeated size or expansion loss against exactly 2^k. Challenge the four-regular claim at odd host orders, small ratios and leftover degree stubs, counting input leaves separately from gates.",
+      "exposure": "In this same run I reviewed the historical full-product rectangle DAG lower bounds for Index and inner product. I saw the sprint overview of the port promise, one global NOT, monotone continuations, small support, reverse witnesses and tailored expanding hosts, plus the earlier historical mention of adding expander edges. I know the monotone gate to rectangle argument and the fixed-alphabet source. I have not read the new circuit proof, ticket history or verdict. This review has prior background exposure."
+    },
+    "pin": {
+      "at": "2026-12-27T15:22:38Z",
+      "revision": "467830140a56f863779f8974894887f7a23b3aee",
+      "files": {
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-global/Restriction.lean": "dcde0a8594be4547da41e79aaf6f7a2afd5991a85c3cea15b426a9ad2ff9829f",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-global/Trees.lean": "f55737d7a2ab8ce9d5bbb590b979e7bd540c93b54952696831ff08b5e4eac320",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-global/check.py": "5aca6a098156e6b9f507acc9b72f79c98d0a87abbc3a426cfb136a42c8048c7a",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-global/evidence.md": "ea304b87d4d9835ab75b86d8696a091054886a729ea6a25f6d4ba31147444494",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-global/pairs.py": "70ebbcef9425df63cdd592de73a78200ec4f1f3850f01d7d445467e51e4bbfa5",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-global/projection.md": "57045baec7d5ab18a6e753618815037d93b0a9ea6712ea2dc08354a5d0cb8b8a",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-global/span.md": "8de35d268e8556c168a9eb4fccdffffa0b068e6840668e73a0e30da21394b8b6",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/results/l2-global.json": "7c8c3374ac35cee96acd9dc6f343fdace70f770300ca5be931243119e54a909d"
+      }
+    }
+  }
+}
