@@ -1,0 +1,51 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-missing-wires",
+  "question": "Use --obligation redesign. On all pairs of $n$-bit addresses $x,i$ and binary tables $V$ of length $h=2^n$ compute $[x=i]V_i$. Each seed fixes an acyclic branching program, one wire read per nonterminal with binary edges, free public descriptions and no other state. Count total gates including terminals in the worst seed. Every path reads all address wires once and at least $h-s$ distinct table wires with no repeats, arbitrary order and no run or layer cap. For all integer $0\\le s<h$, is optimal size of order $h(1+\\log_2(h/(s+1)))$ uniformly for exact deterministic computation and public coins with pointwise success $2/3$? The inputs are fixed before independent coins. This tests whether a logarithmic size penalty requires full coverage, separate from allowing more physical layers. Protect through 21:23 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REDESIGN",
+  "test": "Compare the complete path bound at 8c61a8bf3b4c2cc637095175e7dee7a7086d6813 and the direct storage access control allowing omissions. Merged paths may no longer have the same previous set or depth. The supervisor has covered intermediate layers at b09b3b8ec645d00fb593d9aa260c635a16fb4643 under complete coverage. Test two histories at a common gate, and query and skip cases separately on small exact inputs. Seek an order bound or a regime refuting the proposed dependence. Compare Wegener chapter 6 and the direct access result cited in sb-path-intervals. Use project math conventions.",
+  "verifies": null,
+  "summary": "With at most $s$ table omissions per read-once path, exact size is $\\Theta(h(1+m))$ and pointwise public-coin size is $\\Theta(h(1+m/(1+b)))$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-layer-slack",
+    "uses=sb-dec27/sb-width",
+    "uses=sb-dec27/sb-path-intervals"
+  ],
+  "subjects": [
+    "adaptive branching programs",
+    "partial coverage",
+    "direct storage access",
+    "public coins"
+  ],
+  "significance": "At $n=2^t$ and $s=h/n-1$, exact size is of order $ht$ while public size is linear in $h$. A first successful chunk selects a bucket during the scan. Union ranks and prediction masks cover skipped targets. Exactness on unequal addresses additionally bounds gate sharing. Review mixed continuations, the proposed exit mask and the redirected address tree.",
+  "prior": "Wegener Chapter 6 Definition 6.1.1 allows skipped variables. Amarilli et al. Lemma 8.4 gives a general completion overhead. Bollig TR07-110 Theorem 1 gives $2h+1$ gates with one address and unrestricted omissions. Bollig and Wegener TR99-048 Theorem 2 impose complete paths in one common order. The complete adaptive proof supplies the comparison and exit bounds. None of these comparisons determines the partial coverage tradeoff.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/upper.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/diagrams.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/merges.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Gaps.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/ScaleUses.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Direct.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Merging.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/SparseTrace.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Paths.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/ExactPrices.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Grid.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Forecast.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Score.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Lower.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Uniform.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Blocks.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Buckets.lean"
+  ],
+  "published": "2026-12-27T17:54:14Z",
+  "obligation": "redesign",
+  "premises": "For $h=2^n$ and $0\\le s\\lt h$, compute $[x=i]V_i$ on every address pair and binary table. In a finite acyclic binary program each path queries all address wires and at least $h-s$ table wires, with no repeats or other state. Descriptions are free. Count all gates including terminals in the worst seed, with no layer or run cap. Require exact deterministic answers or success $2/3$ pointwise for inputs fixed before independent coins. Write $m=\\lceil\\log_2(h/(s+1))\\rceil$. Let $b$ be the least nonnegative integer with $n\\le 2^b\\max(1,m)$.",
+  "gap": "Candidate awaiting independent review. Lean derives both uniform lower bounds from diagonal path data and, for exactness, mixed prefix completions. Extracting the interfaces from arbitrary graphs and averaging over seeds are hand steps. Lean checks the exact scan inventory and public bucket bounds separately. The upper graph assembly and probability argument are by hand with small graph tests. Removing the read restriction remains open. Priority unresolved."
+}
