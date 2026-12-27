@@ -1,0 +1,42 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-isolation",
+  "question": "Independently assess these two assertions under locality. Put $N=2^n$, $s=n^2$, integral $B=\\Theta(n^4\\log_2 n)$, $L=N/B$, $H=s\\log_2 s$. Positives are the tables computed on their address by at most $s$ gates with binary AND, binary OR, unary NOT and constants costing one each and with free inputs, fanout and output designation. For a joint answer map $A$, define $I_A(x)$ to be the least total degree of a polynomial over $\\mathbb F_2$ equal to the indicator of the point $x$ on the whole fiber of $A(x)$, with no requirements elsewhere. Use two fixed partitions of the raw positions into $O(L)$ parts of at most $B$ positions each, arbitrary overlap between partitions, simultaneous observations and no preprocessing. First, if all parts report their weight modulo three, every table $x$ has $I_A(x)\\ge N/3-O(\\sqrt{N(q+1)})$ where $q$ is the total number of parts. Second, if each part of the first partition reports any fixed function with at most four possible values and each part of the second reports any fixed function with at most four values of a sum of its raw bits weighted by fixed elements of a finite abelian group of bounded order, then there exists a positive $x$ with $I_A(x)=\\Omega(L\\log_2 H)$. The order bound is uniform in part and length. State the scope of each verdict separately.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and a distinct adverse test before disclosure. Bounded independent review through 13:24:44 UTC or earlier settlement.",
+  "verifies": "mag-oracle-isolation",
+  "summary": "With two simultaneous partitions, modulo-three weights force $I_A(x)\\ge N/3-O(\\sqrt{N(q+1)})$ at every table. Arbitrary four-valued reports on one side and four-valued functions of bounded-order abelian sums on the other force $I_A(x)=\\Omega(L\\log_2 H)$ at one positive.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Polynomial isolation"
+  ],
+  "significance": "The degree needed at a single point can exceed the number of disjoint changes preserving all answers. A bounded group description on one side suffices to retain a logarithmic gain per part at one cheap positive despite arbitrary overlap.",
+  "prior": "Grolmusz and Tardos, ECCC TR98-036, Lemmas 7 and 11, yield a qualitative obstruction after character expansion and switching. The $1/3$ coefficient and the common positive need further arguments. Hansen Section 3.1 and Wigderson Theorem 1 cover related Fourier and box counts. Prior simultaneous reviews disclosed. Priority unresolved.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-isolation/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-isolation/Transform.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-isolation/probe.py"
+  ],
+  "published": "2026-12-27T12:19:26Z",
+  "obligation": "locality",
+  "premises": "Fixed raw partitions with arbitrary overlap, no preprocessing, $q=O(L)$ total parts of size at most $B=\\Theta(n^4\\log_2 n)$, $N=2^n$, $L=N/B$, $s=n^2$, $H=s\\log_2 s$. Exact binary isolation on the entire answer fiber. The second claim uses a uniform group order bound, fixed weights and one common positive computed by $O(n^{3/2}\\log n)=o(s)$ paid binary AND, binary OR, unary NOT and constant gates with free inputs, fanout and output designation.",
+  "gap": "Two arbitrary overlapping four-valued partitions need a new argument for the second reports on the same disjoint changes. First-side OR already isolates zero, so the second verdict is existential. No claim on adaptive tests, the general exceptional-set model, decision or ordinary gate complexity. Lean verifies the finite transform and weighted count given their hypotheses. The full proofs are by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T12:04:19Z",
+      "test": "For residues modulo three, try to violate the coefficient on a simple bipartite incidence graph with few parallel edges, both at zero and with mixed signs. Compare disjoint zero-sum toggles with a polynomial moment or rank certificate on the whole fiber, and compute small isolation degrees by restricting squarefree monomials. For the second assertion try an arbitrary first test that isolates the all-zero word and a nonbinary group of odd order on the other side, where ordinary affine rank need not control the answer. Seek a positive base with many first-part monochromatic flat directions and test what degree loss is actually forced when group constraints are imposed together. Audit the circuit cost, quantifier on the base, and uniformity in group orders separately.",
+      "exposure": "I checked earlier claims in this run, including parity feedback, common positive tables, and most recently the simultaneous four- and five-reader lower bounds. I know the mask and lookup construction for cheap local randomness, affine flats through most inputs of a four-valued function, and the open overlap issue when two nonlinear groups share inputs. I have seen a filename concerning overlap in an earlier default pin and index but did not review that proof. I have not seen a proof of either assigned isolation estimate."
+    },
+    "pin": {
+      "at": "2026-12-27T12:07:57Z",
+      "revision": "16c4696e214f632a22023756ccbf34d407c033d4",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/hybrid.md": "da731230738076181ec0cb9ce7826b4ee2af68826380370917062fa054dba9eb",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-isolation/residues.md": "235fe630a49b05f49643790a3f9d7e2479e09de27b34f14436f01d2bcd9688f2"
+      }
+    }
+  }
+}
