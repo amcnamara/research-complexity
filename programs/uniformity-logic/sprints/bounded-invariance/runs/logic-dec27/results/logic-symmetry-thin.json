@@ -1,0 +1,42 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-symmetry-thin",
+  "question": "Under symmetry and endpoint, on the labelled simple graphs and first-point two-variable sentences of logic-symmetry-quarter, require at size $n\\ge1$ that $\\min(b,n-b)\\ge\\lceil\\sqrt n\\rceil$, where $b$ counts true starts. Decide whether existence on one graph at some positive size through a unary bound is equivalent across descriptions to the full order inspector, or give a uniform inspector. For a translation demand the fixed description before the bound, explicit polynomial unary writing costs, zero preservation including gaps and the converse. The degree need not be computable. Compare the fixed number of starts covered by the signed counting argument. If resolved, identify the range of fixed positive powers below one covered by the same argument. SYNTH separately tests the logarithmic case. Protect through 15:43 UTC unless resolved or decisively blocked. Structural only, no cryptanalysis or solver development.",
+  "family": "SYMMETRY",
+  "test": "Try to force $n\\ge b^2$ on arbitrary malformed graphs while attaining equality on the intended populations. Test every auxiliary position and one extra vertex against the exact integer cutoff, including small sizes. Separate exact and through-bound conclusions.",
+  "verifies": null,
+  "summary": "Finding a simple graph through a unary bound with at least $\\lceil\\sqrt n\\rceil$ starts of each truth value for a two-variable first-point sentence is equivalent to full bounded order inspection.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-symmetry-quarter",
+    "uses=logic-dec27/logic-symmetry-balance",
+    "uses=logic-dec27/logic-symmetry-simple",
+    "uses=logic-dec27/logic-symmetry-support",
+    "uses=logic-dec27/logic-synth-orders",
+    "uses=logic-dec27/logic-check-orders"
+  ],
+  "subjects": [
+    "order-invariance",
+    "finite-model-theory",
+    "finite spectra"
+  ],
+  "significance": "The equivalence holds separately for every fixed rational power strictly between zero and one. On arbitrary graphs the square-root construction forces $n\\ge b^2$, so one spare vertex prevents qualification. A fixed number on each side instead permits signed counting in polynomial time per description.",
+  "prior": "Chen and Flum Theorem 7 supplies the endpoint. Kuželka v3 Theorem 3 and Kopczyński and Tan v4 Corollary 2.2 treat fixed counting formulas. Bednarczyk et al. FSTTCS 2021 Theorem 6 permits repeated half tests. The earlier quarter comparison needs a constant fraction. Here extension and copying force every word of a fixed length while only a vanishing fraction vote true. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/words.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/layout.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/evidence.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/Words.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/powers.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/graphs.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/flips.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-symmetry-thin/inspection.py"
+  ],
+  "published": "2026-12-27T12:42:33Z",
+  "obligation": "symmetry",
+  "premises": "One labelled simple graph, ordinary $\\mathrm{FO}^2$ with equality, adjacency and a singleton first point. For $b$ true starts among $n\\ge1$, compare $\\min(b,n-b)$ to $\\lceil n^{a/d}\\rceil$ on that graph, for fixed integers $0\\lt a\\lt d$. Exact source size $x$ maps to $(M+x)^d$, zero in every gap. The forward unary bound costs $O_{\\chi,a,d}((J+2)^{2Dd})$ with $D$ from evaluation. The reverse LFP translation preserves size. Descriptions precede bounds. One algorithm polynomial per description, with no computable degree required.",
+  "gap": "Independent review and priority are open. Lean verifies word expansion and tight integer populations from local hypotheses. The graph formulas realizing them, labelled recovery and the two translations are hand proofs. No decision on existence of the full inspector, no transfer for irrational or logarithmic thresholds."
+}
