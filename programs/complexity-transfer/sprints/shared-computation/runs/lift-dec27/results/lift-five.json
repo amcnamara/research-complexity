@@ -1,0 +1,52 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-five",
+  "question": "In the full binary Index model of lift-erasure, take a deletion-minimal unsatisfiable conjunction of triples on $N$ variables with exactly four occurrences each. Keep all one-hot positive blocks unchanged and permit one arbitrary fixed map losing at most $k$ ones from each distinct negative word. All original pairs are required and zero error. Count physical binary monotone gates with free shared fan-out and redesign. Is there a family with minimum cost $2^{\\Omega(N)}$ at $k=5$, or a polynomial upper bound on every such family? Separate $k=4$. Prove the strongest justified boundary, including a quantified obstruction for a stated subclass if necessary. No unrestricted circuit implication. Structural only. No cryptanalysis or solver development.",
+  "family": "GAME",
+  "test": "The comparison triple in b1da88410128c66813ff2f05b72ac65e2c6e6790 makes that particular family easy at four. Six suffice universally. Test a different family or a universal certificate. Supervisor prediction: on all-mixed preimages any bounded local subformula whose satisfying patterns project onto at most $k$ tuples at some triple gives a cheap branch. For $k=5$, any block with four zeros suffices, as do two blocks with at least three zeros total on opposite halves of one variable. If all nonempty zero blocks are singletons, minimality forces all tables mixed. Test the remaining mixtures carefully. Conversely the old row alternatives fail at a single four-pattern definition, even without special comparisons. Test slack in one-way occurrences or local encodings with six allowed patterns such as not-all-equal, requiring avoidance jointly across every loss set. Distinguish ports in original coordinates, arbitrary helper outputs and any premise about the source. Compare CCC 2026.40 Definition 2.3. Protect three hours unless resolved or invalidated sooner.",
+  "verifies": null,
+  "summary": "Five losses reduce to ordinary XOR search after at most five pins. Four give linear cost throughout the earlier transfer. The general four-occurrence question stays open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift-dec27/lift-erasure",
+    "uses=lift-dec27/lift-signs",
+    "uses=lift-dec27/lift-projections",
+    "uses=total-dec25/ge-surplus-minimal",
+    "uses=lift-dec27/lift-game",
+    "uses=lift-dec27/lift-synth"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "adaptive erasure",
+    "rectangle DAGs",
+    "XOR clause search"
+  ],
+  "significance": "At five, constant-table columns add at most $64N$ gates and translated circuits remove the adaptive choice up to polynomial factors. At four, $64N-1$ gates suffice throughout the earlier simultaneous transfer. A new deletion-minimal linear family of maximum degree $2048$ is exponentially hard through five losses under the Walsh premise.",
+  "prior": "Extends lift-erasure and the signed transfer. Uses the supervisor projection and split observations, the SYNTH sampling qualification, Cavalar et al. Definition 2.3, the classical translate covering estimate, Filmus et al. on partitions and the guarded binary-clause method of Scheder. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/evidence.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/shifts.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/paths.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/split.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/uniform.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/transfer.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/partitions.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/cnf.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/cycles.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/four-shares.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/Halves.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/Repair.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/Shift.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/Cycles.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/Enforcer.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/cube.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/profiles.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-five/guard.py"
+  ],
+  "published": "2026-12-27T08:41:42Z",
+  "obligation": "circuit",
+  "premises": "Deletion-minimal unsatisfiable triples, four occurrences each, full binary Index, $32N/3$ ports, fixed positives, one free common map per distinct negative, zero error and binary AND and OR gates with free sharing and redesign. The separate family of linear triples relaxes the maximum degree to $2048$ and assumes the external Walsh theorem at 1c9f5388. Translated circuit copies, branch nodes and refined terminals are counted.",
+  "gap": "The general four-occurrence dichotomy remains open at both budgets. At five one needs hardness after a consistent choice of at most five pins for every extra list, or some list making all its restrictions cheap. At four other profiles must also share a graph. The larger-degree construction cannot meet four by capping guard uses. The external Lean release was inspected without rebuilding. Local Lean covers specified lemmas. No unrestricted circuit implication."
+}
