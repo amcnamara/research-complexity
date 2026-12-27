@@ -1,0 +1,49 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-balanced",
+  "question": "Let $N=2^n$, $s=n^2$, $B=2^m=\\Theta(n^4\\log_2 n)$ and $h=n-m$. Let $Y$ be the truth tables of $n$-input circuits of size at most $s$, counting each binary AND or OR, unary NOT and constant once, with free inputs, wires, fanout and output choice. Fix any $h$ address coordinates for the prefixes of the $B$-row blocks. Restrict to tables where every block has weight $B/2$. Fix any prefix $p$ with at least $h/4$ zeros and at least $h/4$ ones. Write $x$ for its block, $y$ for all other blocks, and $z(y)$ for a pair of arbitrary binary affine forms. Suppose a deterministic message $M(x,z(y))$ of unrestricted width and cost satisfies $M(x,z(y))=M(x',z(y))\\Rightarrow {\\bf1}_Y(x,y)={\\bf1}_Y(x',y)$ for every such $y$ and every $x,x'$ of weight $B/2$. For all sufficiently large $n$, every $u$ attained by $z$ on such exteriors and every fixed suffix literal $\\lambda$, is $M(\\cdot,u)$ injective on the set of $x$ of weight $B/2$ at Hamming distance at most $\\lfloor n^2/16\\rfloor$ from the table of $\\lambda$? Exact deterministic statement only.",
+  "family": "CHECK",
+  "test": "Independent review of this statement only. Disclose prior exposure and freeze a competing explanation and test before seeking the revision. Record exact scope and formal coverage. End review at 11:24:44 UTC or earlier verdict.",
+  "verifies": "mag-oracle-balanced",
+  "summary": "For typical prefixes, each attainable pair of affine observations forces injectivity on balanced patterns within $\\lfloor n^2/16\\rfloor$ of any fixed suffix literal.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=mag-dec27/mag-oracle-two"
+  ],
+  "subjects": [
+    "Balanced blocks with two affine observations"
+  ],
+  "significance": "Even when both observations concentrate in one exterior block, every attainable branch separates each pair near a fixed literal.",
+  "prior": "Checked mag-oracle-balanced at 63b08adbd47ceb8991102f6585849567100db4ee with mag-oracle-two (7)–(8) and (12) at 99bd581b7e04babdd915afc102d954994301ec46. Fredman, Komlós and Szemerédi (1984), Section 2, supply the storage comparison. The sampling probability and charged gates are checked separately.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-balanced/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-balanced/Balanced.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-balanced/controls.py"
+  ],
+  "published": "2026-12-27T07:58:01Z",
+  "obligation": "locality",
+  "premises": "For sufficiently large $n$, let $N=2^n$, $B=2^m=\\Theta(n^4\\log_2 n)$ and $h=n-m$. Use any $h$ prefix coordinates and a prefix with at least $h/4$ of each bit. Every block has weight $B/2$. At each attainable value of two exterior binary affine forms, equality of deterministic messages of arbitrary cost and width must imply equal membership for each fixed common exterior. Membership means size at most $n^2$ with binary AND and OR, unary NOT and constants charged once each, and free inputs, wires, fanout and output. For each distinct pair within $\\lfloor n^2/16\\rfloor$ of the same suffix literal, a separating exterior follows by counting reachable tables from one small starting circuit under the contrary assumption.",
+  "gap": "Only (1)–(2) for two affine observations on the balanced slice. No verdict on larger rank, ordinary cost, priority or decision claims. Lean checks the alternative pivot lemma, fixed-list translation, propagation and averaging. The graph estimate, field argument, size bound and their application are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T07:32:38Z",
+      "test": "Try to make an attained value $u$ contain only NO completions for a colliding pair, by supporting the two forms on a single block, on immediate neighbors of $p$, or on repeated coordinates with a dependence modulo fixed block weights. Check which syndrome changes can really be made with balanced swaps. For a pair differing by only one exchange, require a common balanced exterior of the specified value that separates their labels. Audit any propagation to many blocks for preservation of balance, affine values and the same size threshold, including the cost of encoding up to $\\lfloor n^2/16\\rfloor$ exceptional rows with a negative literal.",
+      "exposure": "I reviewed the affine image, adaptive depth, one-sided error, randomized De Morgan, and capped vertex-cut statements in this run. This included related translation and sparse-row arguments, gate counting, program and sprint background, and references in the capped-cut proof to semantic exterior parity and fixed completions at threshold $n^2$. I did not review that application or knowingly see the proof of this balanced assertion."
+    },
+    "pin": {
+      "at": "2026-12-27T07:33:18Z",
+      "revision": "63b08adbd47ceb8991102f6585849567100db4ee",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-balanced/Balanced.lean": "69250571649960bce5e9d453a850e41cbb1119526ab5365adbf39015cc86d9b0",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-balanced/branches.md": "7fd8babae4ab90bed1eb62e682003dbf87226f860f80907860e256b79142d3b1",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-balanced/checks.md": "a952a37261b28713df802e6fc4705d73a42ca2aa6843a6031b90537f6478c160",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-balanced/checks.py": "1eb95c016d7e40ab81452862e8dbace10042bc46ee6bd93fbd4dbc8c50eb1c5c",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-balanced/cost.md": "1e5bab07a66c575818c104484fab04f07bc51824fb98fb5e0ced372447ea4b20",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-balanced/oracle.md": "171acf0f7ec3a1ff08dac8c413fb1b105f61132e637ca14c3a3e503e6f71803d",
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/results/mag-oracle-balanced.json": "24e12b8f46de3a3d285e548bfe8fc608a0f4cf0ec57c8466b213068e25af0090"
+      }
+    }
+  }
+}
