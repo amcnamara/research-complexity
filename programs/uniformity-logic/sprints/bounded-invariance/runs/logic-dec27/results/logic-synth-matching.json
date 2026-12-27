@@ -1,0 +1,36 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-synth-matching",
+  "question": "Under symmetry and endpoint, test the receiving scope of the two-traversal argument at 93a3e4caaf028dc692115a05aff0268228e1bf0f. Use three-variable first-order logic with equality, a single graph relation $E$ and the genuine directed successor $S$ of an auxiliary linear order, no other predicates. Can one effective sentence per blank nondeterministic multitape machine be false on every $E$ except a simple undirected perfect matching and have disagreement on that same matching exactly at a strictly increasing polynomial unary image of accepting times? Require both bounded-inspector directions, time zero and malformed structures. Compare maximum degree zero and the nearest known matching or data-word results. Explain which parts of the earlier text translation actually transfer. The separate two-undirected-path question is outside this scope. Structural only, no cryptanalysis or solver development. Protect through 12:25 UTC unless resolved or decisively blocked.",
+  "family": "SYNTH",
+  "test": "Try a matching with a swapped partner outside the intended traversal or a spurious stretch of valid local blocks disconnected from the intended computation. Check whether the rejecting traversal exists on the same edges.",
+  "verifies": null,
+  "summary": "On perfect matchings, three variables and one auxiliary successor realize disagreement at exactly $2K_M(t+1)(t+2)$ vertices for the accepting times $t$ of each fixed blank machine.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-symmetry-next",
+    "extends=logic-dec27/logic-synth-text",
+    "uses=logic-dec27/logic-check-heads",
+    "uses=logic-dec27/logic-synth"
+  ],
+  "subjects": [
+    "successor invariance",
+    "perfect matchings"
+  ],
+  "significance": "The exact size map preserves both signs through a unary bound with one target per source. The deterministic inspector is equivalent to p-optimality for TAUT. Simple degree zero gives automatic invariance, and two variables on matchings admit a uniform bounded inspector.",
+  "prior": "Bojańczyk et al., Two-Variable Logic on Data Words, Proposition 28, already use labelled pairs for three-variable undecidability. Their Theorem 3 gives the two-variable comparison. Manuel, MFCS 2010, Theorem 4(b) treats two labelled successors. Chen and Flum, Pr998, Theorem 8 supplies the proof-system criteria. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-matching/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-matching/matching.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-matching/boundary.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-matching/Joins.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-matching/Compile.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-matching/controls.py"
+  ],
+  "published": "2026-12-27T08:45:04Z",
+  "obligation": "symmetry",
+  "premises": "Use equality, one arbitrary binary $E$ and the genuine directed successor $S$ of a linear order. Three names suffice. Every true input is a simple undirected perfect matching. At a true traversal exchange ranks two and three on those same edges. Each compiled sentence and alphabet scale is fixed per blank nondeterministic multitape machine. Include $t=0$ and charge all unary writing.",
+  "gap": "The matching guard and the exact history clock need independent review. Lean checks expansion and joins under layout hypotheses, and finite controls check small matchings and stream fixtures. No separation, proof-system existence result or priority claim. The two-undirected-path question is outside this transfer."
+}
