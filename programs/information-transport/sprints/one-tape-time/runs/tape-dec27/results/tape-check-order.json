@@ -1,0 +1,43 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-check-order",
+  "question": "Let $m\\ge1$ be an integer, $N=4m+1$, and $k=\\lfloor\\sqrt{m/5}\\rfloor$. For $k=0$ set $P_m$ to identity. Otherwise index the first $5k^2$ coordinates from zero by $5(ka+b)+j$ for $0\\le a,b\\lt k$ and $0\\le j\\le4$. Move the bit at $(a,b,j)$ to $(T_j(a,b),j)$, leaving remaining coordinates fixed. With both components taken modulo $k$, let $T_0(a,b)=(a,b)$, $T_1(a,b)=(a+2b,b)$, $T_2(a,b)=(a+2b+1,b)$, $T_3(a,b)=(a,b+2a)$, $T_4(a,b)=(a,b+2a+1)$. The language is the union over all $m$ of $1^m0\\,x\\,P_m(x)\\,x$ for $x\\in\\{0,1\\}^m$. Use one fixed exact deterministic finite control with a separate pausable one-way binary input followed by a permanent endmarker and one initially blank two-way work tape of fixed finite alphabet. A step observes the current symbols, may write the current work cell, and moves either head at most one cell. There is no supplied length, external clock, oracle, coordinate access or reset. One final bit is due, including rejection of malformed inputs. For each such decider, do constants $c,d\\gt0$ exist such that for all sufficiently large $m$ at most a fraction $2^{-dm}$ of uniformly chosen $x$ incur at most $cN^2$ work-head moves from first arrival past the header through halt, including all endmarker work? Is there a matching deterministic $O(N^2)$ total-time bound on all inputs of actual length $N$, and $O(N)$ total time when the middle permutation is identity or reversal? For each fixed $m$ and cut of the data, do the three fixed-header membership matrices indexed by the data prefix and remaining suffix agree up to independent row and column permutations at that cut?",
+  "family": "CHECK",
+  "test": "Independently assess each stated claim in the given model and record prior exposure before proof access.",
+  "verifies": "tape-reuse-order",
+  "summary": "All cut matrices agree up to reindexing. The shear order forces quadratic motion except on a $2^{-\\Omega(m)}$ fraction of seeds. Both controls take linear time.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "one-tape movement"
+  ],
+  "significance": "Even the collection of all fixed-cut matrices up to separate row and column permutations can coincide for linear and quadratic recognition time under a single final decision.",
+  "prior": "Maass p. 679 attributes a related two-dimensional expander proposal to Galil. Hoory, Linial and Wigderson, Theorem 8.2, gives the graph estimate. Dvir and Wigderson, Corollary 1.5, concerns online simulation. Priority for the precise combination is open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-order/review.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-order/derivation.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-order/Order.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-order/audit.py"
+  ],
+  "published": "2026-12-27T07:48:28Z",
+  "obligation": "reuse",
+  "premises": "The union has unary header $1^m0$, data $xP_m(x)x$ and $N=4m+1$ on legal words. Use the stated modular shears with identity tail. For each fixed exact deterministic decider, count work moves from first arrival past the delimiter through halt on uniform $x$ at each sufficiently large $m$. One blank finite-alphabet two-way work tape, one pausable one-way binary input with permanent endmarker, no length advice or resets, one final bit. Total-time upper bounds include malformed inputs. Reindex all rows and columns separately per fixed data cut.",
+  "gap": "A split pair forces rejection of a mixed word by exact equality of copies. That implication need not hold for a subfamily of a larger acceptance set. This result gives no circuit minimization bound. Lean verifies the frequency injection and label inequality. The remaining steps are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T07:25:09Z",
+      "test": "Try to beat the quadratic cost by scattering duplicate copies, delaying all comparisons or crossing often inside each five-bit group. At a balanced work-tape cut selected by first-copy positions, test whether a short run permits a cut transcript with sublinear description cost. Charge held input symbols and compress nondecreasing input positions without paying a logarithm per event. Try to defeat expansion by separating labels of one vertex, including small even moduli, duplicate edges and the fixed tail. Count distinct accepted words sharing a record by swapping halves and checking which bits must agree. Independently test whether a binary header or missing endmarker check can break the proposed upper bounds. Compare data-cut matrices by exact degrees, all-zero rows and columns, and explicit reindexings on small sizes.",
+      "exposure": "I previously checked the alternating-block and suffix-motion statements in this sprint. I saw the baseline, sprint and program records, assignment and supervisor summaries, and background on crossing sequences, delayed checks, anchored copies, splice records and counting. I have worked with input pauses, motion after the endmarker and fixed-cut matrices. I recognize the modular shears as related to a classical expander. I do not recall seeing a proof or verdict for this specific order claim. For this assignment I read only the authorized startup files and statement."
+    },
+    "pin": {
+      "at": "2026-12-27T07:28:51Z",
+      "revision": "7537ff71260e96a50c3e106df94b4b73373e31ee",
+      "files": {
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-order/order.md": "31f9dec78d7f9628d4bf0176a4f703605089c10ae04118459486c962652e4798",
+        "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-reuse-order/order.py": "93b1e84d93c9c74039bde054bd306a22147e45402daa019dcd04bd6f7bbf6f74"
+      }
+    }
+  }
+}
