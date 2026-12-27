@@ -1,0 +1,34 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-four-directions",
+  "question": "Use --obligation reuse. Keep the exact contract of sb-transverse at f2f612c3af72fff15f9cf1fd9c37e7fedfd6df87 but take only directions $(1,1,0),(1,2,0),(1,3,0),(0,0,1)$ and all singletons. Rows are triples over $\\mathbb F_D$ for primes $D\\to\\infty$, $h=D^3$. A supplier sends $h$ private bits about arbitrary $x\\in[h]^h$ before the request. Observer sees that message, the request and an arbitrary binary table. Reader sees only the fixed-length report including control, request and addressed letters. Independent public coins after inputs fixed. For each word, table and request require joint success at least $2/3$ up to $b=o(D)$ wrong rows for a line and none on a singleton. Free work and descriptions. Can $h/2+o(h)$ report bits suffice for some such allowance or is there a strict asymptotic gap? Protect to 21:34 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "The two-slope control in result.md gives half and the many-slope bound requires growing degree. Try a mixture of horizontal planes and planes containing the vertical direction. Test whether simultaneous near equality in all three basis comparisons forces extra cost. Include a small repeated-letter control and check the Finner and permanent hypotheses from the parent. A failure of one list format is insufficient. Use project math conventions.",
+  "verifies": null,
+  "summary": "With $h$ private bits, joint success $2/3$ and $b=o(D)$, three horizontal slopes and one vertical direction force a limiting report rate above $0.50063$ bits per site.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-transverse"
+  ],
+  "subjects": [
+    "communication complexity",
+    "Finner inequality",
+    "permanents"
+  ],
+  "significance": "Each of the three independent triples admits rate $1/2$. Their union forces a larger rate under joint redesign. A fourth direction suffices to make the gain from shared lists strictly smaller.",
+  "prior": "Extends the two-slope control of sb-transverse. Cook and Dembo v2 Theorem 1.17 and Bennett and Oh v1 Theorem 1.1 treat Finner stability in a fixed product space. The simultaneous estimate couples three bases through pairwise independent offsets and a bounded common target. Priority is open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-four-directions/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-four-directions/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-four-directions/blocks.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-four-directions/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-four-directions/Products.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-four-directions/replay.sh"
+  ],
+  "published": "2026-12-27T18:08:01Z",
+  "obligation": "reuse",
+  "premises": "For prime $D$ and $h=D^3$, all lines of slopes $1,2,3$ in layers, all verticals and all singletons. One private $h$-bit message about any word precedes demand. One arbitrary binary table, fixed report including control, addressed letters at the reader, free maps and independent coins after fixed inputs. The converse uses one permutation and one $h+o(h)$-bit record shared by three basis comparisons.",
+  "gap": "The lower bound exceeds $0.50063$. The construction achieves $2^{-6/7}$ with zero allowed errors. The $7/6$ occurrence cost is sharp for coverage inside small blocks. A conversion from arbitrary protocols to small blocks preserving the private budget is missing. Independent review and complete formal verification remain open."
+}

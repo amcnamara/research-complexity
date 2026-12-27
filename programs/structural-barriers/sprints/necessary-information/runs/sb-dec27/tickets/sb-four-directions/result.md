@@ -1,0 +1,56 @@
+# The fourth direction forces a strict gap
+
+**REUSE candidate.** Half a table is impossible. Write $`R_*`$ for the infimum of limiting upper report rates, in bits per table site, allowing any $`b=o(D)`$ wrong rows on a successful line. The [proof](proof.md) gives
+
+```math
+0.50063\lt R_0\le R_*\le 2^{-6/7}=0.5520447\ldots,
+\qquad \ln(2R_0)=\frac{2}{459}(1-\sqrt{R_0}).
+```
+
+The lower bound is on the limit inferior for **every** redesign, already on permutations. The upper bound works on all words, with no allowed errors. The exact rate remains open.
+
+The comparison uses $`h=D^3`$ rows over prime fields of order $`D\to\infty`$, all singletons and all lines with directions $`(1,j,0)`$ for $`j=1,2,3`$ and $`(0,0,1)`$. One $h$-bit private message about a word in $`[h]^h`$ precedes demand. The observer receives the message, request and an arbitrary binary table. The reader sees the fixed report including control, the request and its addressed letters. Descriptions and local work are free. Independent public coins must give at least $2/3$ joint success for each fixed word, table and request, with no mistakes allowed on a singleton.
+
+## Where half fails
+
+The [two-slope control](https://github.com/amcnamara/research-complexity/blob/f2f612c3af72fff15f9cf1fd9c37e7fedfd6df87/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-transverse/result.md#why-testing-only-two-horizontal-slopes-cannot-settle-half) gives exactly half with the vertical direction and any two of the three horizontal directions. The [many-slope proof](https://github.com/amcnamara/research-complexity/blob/f2f612c3af72fff15f9cf1fd9c37e7fedfd6df87/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-transverse/proof.md#control-every-column-by-the-affine-geometry) gave a vanishing variance bound only as the number of slopes grew. At three slopes the following argument gives a fixed positive penalty.
+
+* [Extract once](proof.md#one-record-for-all-four-directions) for the four families on a uniform permutation. For each enlarged tape one record of $`h+o(h)`$ bits holds the supplier message, active list indices and missed rows. Each of the three bases consisting of two slopes and the vertical direction gives a weighted permutation count for **that same record**.
+* [At a single letter](proof.md#price-three-pairs-with-one-vertical-function), average each horizontal list weight over height and take a smoothed, normalized square root. These three unit functions $`u_j`$ depend on pairwise independent offsets. One vertical square root $g$ appears in all three comparisons. Keeping the squared distance to $`u_j u_l`$ in each comparison reveals a loss that separate applications of Finner's inequality would discard.
+* [The simultaneous estimate](proof.md#three-products-on-one-space) bounds the squared distance of $g$ from one by $51$ times the sum of the three squared distances. The two facts that make this work are pairwise independence and $`0\le g\le\sqrt2`$. At cap two there is an exact parity counterexample. At the required cap each active vertical list contributes a positive loss after averaging over letters. The permanent estimate converts the loss into a reduction in the number of compatible permutations.
+
+If the report rate is at most $`R\in[1/2,1)`$, the full bound on mean success probabilities within each direction is
+
+```math
+\left(\frac{P_1+P_2+P_3}{3}+\frac{P_V}{2}\right)\ln(1/R)
++\frac{P_V(1-\sqrt R)}{153}\le\ln2+o(1).
+```
+
+Substituting the four required probabilities yields the stated gap. At rate $`1/2+o(1)`$ the limiting upper common success is at most $`\ln 2/((3/2)\ln 2+(1-1/\sqrt2)/153)=0.6654414\ldots`$ by taking $R$ down to one half. It makes no inference about unrestricted schedules or complexity classes.
+
+## How close the plane construction gets
+
+A choice between all layers and all planes containing a selected slope and the vertical direction leaves some requests below target. The [construction](proof.md#upper-bound-by-two-types-of-planes) always takes one whole parallel class **and** a sixth of the other one, rounding up. The probabilities for which class is whole are $2/5$ for layers and $3/5$ for mixed planes. The supplier pays for overlaps twice. One public array of tables lets the observer transmit a single name with no plane identifier or success flag.
+
+The [block comparison](blocks.md) shows that the resulting $`(7/6+o(1))h`$ row occurrences are optimal to leading order for random collections of blocks of uniformly sublinear size. Each line must lie in one of the blocks with probability at least $2/3$, even allowing a vanishing missed fraction. Count each credited horizontal direction once and the vertical direction twice. A point of multiplicity one can score above three only where a block captures three lines in independent directions. The discrete Loomis–Whitney inequality bounds these points. This controls the cost of block coverage. The implication from arbitrary protocols to such a small-block cover with the requisite cost is missing.
+
+## Comparison with other bounds
+
+The closest internal source is [sb-transverse](https://github.com/amcnamara/research-complexity/blob/f2f612c3af72fff15f9cf1fd9c37e7fedfd6df87/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-transverse/proof.md). We use its same-report list extraction, permanent estimate and common decoder. The additional question is whether three individually sharp basis bounds can be nearly tight together.
+
+* [Finner, 1992](https://doi.org/10.1214/aop/1176989534) gives the product-space inequality. In one of our bases each coordinate occurs in two factors with exponent two, so the reciprocal exponents add to one. The [triangle case in Zhao, Theorem 5.3.5](https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec_full.pdf#page=197) follows here by two Cauchy–Schwarz steps. The second step retains a quantitative loss in (7).
+* [Cook and Dembo, v2, Theorem 1.17](https://arxiv.org/pdf/2208.06397v2#page=14) give stability in $`L^1`$ for normalized densities, with the paper [published in 2024](https://doi.org/10.1214/23-AAP2025). [Bennett and Oh, v1, Theorem 1.1, 21 October 2026](https://arxiv.org/pdf/2610.29041v1#page=4) give square-root stability in $`L^2`$ for the transformed factors. The triangle meets their coordinate separation and exponent hypotheses. Each application supplies a product approximation in its chosen coordinates. The next inference here couples the three products through common offset functions and forces one capped target close to constant. The parity example shows why separate exact factorizations with a larger cap would be insufficient. The argument proves (2) directly and uses no unreviewed stability theorem as a premise.
+* [Ellis, Friedgut, Kindler and Yehudayoff, v4, Theorem 1](https://arxiv.org/pdf/1510.00258v4#page=3) treat near equality in the uniform cover bound for finite sets, giving closeness to a box. The block comparison uses just the projection inequality in each basis and a weighted count across directions.
+* The binary permanent bound has an [entropy proof by Radhakrishnan](https://doi.org/10.1006/jcta.1996.2727). The weighted scale also follows from the row-stochastic bound credited to Samorodnitsky by [Barvinok, v2, section 5.2, equation (5.2.3)](https://arxiv.org/pdf/math/0511596v2#page=16), after padding column sums to multiples of the entry cap, transposing and normalizing as in the [parent comparison](https://github.com/amcnamara/research-complexity/blob/f2f612c3af72fff15f9cf1fd9c37e7fedfd6df87/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-transverse/result.md#comparison-and-priority). Here (6) follows by independent binary rounding. All weight matrices have a fixed upper entry bound and nonnegative entries.
+
+**Priority remains open.** The candidate contribution is the simultaneous loss in (2) used in the four-direction communication bound, together with the mixed-plane construction and its geometric cost comparison. Checks included shared program and historical records, semantic and lexical search, Mathlib, the academic graph and primary sources online. Searches covered Finner stability, Loomis–Whitney and uniform covers, pairwise independence, weighted permanents and communication with side information. I checked both reference and citation directions under available arXiv and published identifiers. The local snapshots included arXiv metadata through 25 December 2026, the July 2026 Crossref mapping and S2AG computer science from 10 November 2026. That graph restricts endpoints to computer science, citing years from 2020 and abstract coverage from 2018. Some citation lists were empty or unresolved, the historical vectors were stale, and I did not reconcile every final edition. The theorem locators refer to the linked versions.
+
+## What was checked
+
+Run `python3 -B check.py` and `sh replay.sh` from this directory.
+
+* [Exact tests](check.py) at $D=5$ minimize the quadratic slack in (2) over the entire target interval $`[0,10/7]`$ at each point for 4,096 triples of rational offset functions. All pass, including 3,375 with a nonzero centered triple moment. The relaxed-cap counterexample has distance squared one and all three deficits zero. All 1,048,576 subcollections of the 20 horizontal and mixed planes satisfy the exact score inequality. There are 187 tight collections, including every public draw used by the finite protocol.
+* That protocol uses six planes with 25 rows apiece. At least one of 26 disjoint groups of four letters misses all letters needed on a plane. The private message names the six exclusions in $125$ bits. A table of even parity extends every resulting partial assignment, with the last bit recoverable from a $124$-bit report. The 81,000 cases span four words including repeats and a permutation, three tables, all 225 requests and 30 weighted draws. On the all-ones table each line succeeds with probability $17/25$ and every singleton succeeds. Other tested tables do at least as well. These small tests exercise the encoding and coverage events. The rate bound uses the asymptotic covering proof.
+* [Products.lean](Products.lean) verifies (2) and the associated mean correlation deficit of $`\|g-1\|_2^2/306`$ on any finite nonempty uniform space, given pairwise independence, unit second moments, nonnegativity and the squared cap of two. [Replay](replay.sh) used Lean 4.19.0 and Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` with trust level zero and warnings as errors. All seven `#print axioms` checks used only `propext`, `Classical.choice` and `Quot.sound`. Instantiating the functions, the protocol and record counts, smoothing and logarithms, permanent bound, entropy limit and geometric comparison remain written arguments.
+
+**Decision.** The half-table question is resolved at candidate level. Independent review should check the common record and the averaging from (5) through (8). A further test for sharpness would ask whether coordinating the lists can beat $`2^{-6/7}`$ while keeping each successful line inside a small block. The occurrence count is already tight, so such a gain would require saving bits per occurrence or changing the representation.
