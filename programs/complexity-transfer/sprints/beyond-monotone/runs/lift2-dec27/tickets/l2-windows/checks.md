@@ -7,6 +7,8 @@ Use the following from the repository root with Python 3.10 or later and the che
 ```sh
 D=programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-windows
 python3 -B "$D/check.py"
+python3 -B "$D/finite.py"
+(cd lean && "$HOME/.elan/bin/lean" --trust=0 -DwarningAsError=true "../$D/Bases.lean")
 (cd lean && "$HOME/.elan/bin/lean" --trust=0 -DwarningAsError=true "../$D/Windows.lean")
 node graph/github_math.cjs "$D"/*.md
 node --test graph/test_markdown_math.cjs
@@ -38,3 +40,23 @@ The reported multiple losses count state and word combinations admitting a mask 
 * The [global-weight equivalence](https://github.com/amcnamara/research-complexity/blob/903493fe28eaaf5d42519021a790070c2471d130/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-parallel/windows.md) is taken as an earlier hand reduction. The conditional examples and cost consequence use the [recorded unrestricted source assumptions](https://github.com/amcnamara/research-complexity/blob/100fb5b6685812f1970da1feb6dd66f2931c09a4/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-support/proof.md#quantitative-inputs-and-scope). No independent verification of that release or priority claim is made here.
 
 I searched the shared program and history index and the academic graph for Hamming windows, monotone span programs, rank, slices and multislices. Some local and DOI vectors were stale. Coverage included S2AG CS v2 of 10 November 2026 with citing years from 2020, Crossref to arXiv from July 2026, arXiv changes through 25 December 2026 and selected OpenAlex updates of 26 December. Citation and reference checks for `arXiv:2612.00464` and `10.48550/arXiv.2612.00464` had no resolved S2AG entry, with five indexed OpenAlex citing records. Additional leads included `10.5281/zenodo.25224352`, `10.1145/3812798` and corpus entry `292804809` for the multislice report. Some editions and outgoing references remained unavailable. I checked the Kardeş and sparse-window statements directly. Priority remains open.
+
+## Additional tests for the fixed matrix and rank profiles
+
+[Bases.lean](Bases.lean) checks the choice of the rank branch, the surplus bound, the complementary guard including vacuous thresholds, preservation of independence under the modifications in [bases.md](bases.md) on true words and the dependence implied by a matching modifier on false words. For these last two implications the evaluations range over nonzero coefficient combinations and their linear representation is assumed. It checks the use of the $`17/64`$ threshold assuming the displayed sample counts with error $`1/128`$, endpoint extensions and monotonicity. It also checks the weight and rank arithmetic given the pivot identities. The same three standard Lean axioms as above suffice. The file does not formalize existence of those tests and samples, the matrix programming argument, the gate counts or the transfer to the earlier host. Those claims are hand proofs.
+
+[finite.py](finite.py) uses [check.py](check.py) from this directory. The reproducible output is
+
+```text
+Modified lists: 525 independent cases in dimension three.
+Surplus guards: 382515 branches over all binary 3 by 4 matrices.
+Row completions: 296749 quotient trials for gaps one and two.
+Tree substitutions: 256 cases checked on the actual 24 columns.
+Rank flags: 2336 event comparisons and 61504 raw prefix comparisons.
+```
+
+The checks include every subspace, nonzero target and admissible independent **span of forms** in dimension three, using invariance under a basis change. They verify the exact fraction of modifiers that detect a missing target. For every binary three-row four-column matrix they enumerate the four-bit inputs, relation spaces and restriction to the complementary input, checking the surplus and the guard threshold. For zero through three added rows the test enumerates all choices in the quotient spaces at a basis and at a top input of the tested rank. The tree test uses two sources and two sinks, every two-by-two programmed matrix and every setting of its four input bits. It compares the actual spans before and after the substitution for weight offset, deficiency and every outgoing target, so it checks both choices of first row.
+
+For [scores.md](scores.md), fixed-seed complete flags in dual dimensions six and ten are tested with exact rational probabilities for the two distributions. At dimension six the raw test takes all vectors except zero and the target. For each tested cost order it verifies the prefix inequality separately for every positive hyperplane against the average on the retained negative hyperplanes. The probability and counting proofs for arbitrary flags, real weights and orders remain hand arguments.
+
+The claim in [bases.md](bases.md) is a reduction between **Boolean circuit** cost questions. Neither a cheap implementation of a rank probe nor an independent lower bound on the explicit two-set promise is assumed. The [CslibFrontier span program rank results](https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Circuit/SpanProgram/RankLowerBound.html) include rank methods for bounding the size of span programs. The cost and hypotheses differ from using projected rank profiles as inputs to a threshold on a fixed program. Additional searches used binary matroid bases, rank tests, full row rank and monotone circuits. Priority is unresolved for the new reductions and restricted bounds.
