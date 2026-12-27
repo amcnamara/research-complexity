@@ -1,0 +1,34 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-charge-weight",
+  "question": "For exact MCSP at $s=n^2$ on $N=2^n$ rows use the paid De Morgan model and the packed prefix partition of mag-charge-semantic with $B=\\Theta(n^4\\log n)$. For each prefix except a set covering $o(N)$ rows, require fixed listed signals that are functions $M_p(x,|y|)$ of the block and the Hamming weight of the entire exterior. At fixed exterior $y$, equal messages imply equal decisions. Total listed width is $o(N)$. No physical stops, arbitrary mixing and sharing. Must the joint ancestor count be at least $(3-o(1))N$? This allows arbitrary nonlinear dependence on the full exterior count, including different symmetric functions for each message bit. Give the first quantitative obstruction or a proof, price exceptional rows, and compare one arbitrary oracle gate on the same data. Separate the decision premise. Cost obligation, structural only, no cryptanalysis or solver development. Protect through 10:24:44 UTC unless settled, subject to the hour-four screen.",
+  "family": "CHARGE",
+  "test": "Supervisor prediction before transfer. Test the capped face on a fixed global weight near $N/2$ by fixing other rows once. Group free patterns by weight in each block. For two equal-weight sparse block patterns try many orbit copies in a cheap table of this exact global weight. Can a fixed prefix guard and one threshold fill on the rest preserve the budget and avoid all substitutions? Pay for loss of patterns across the joint face just once. Test whether arbitrary nonlinear exterior bits still allow this step.",
+  "verifies": null,
+  "summary": "At $s=n^2$, sufficient block messages of total width $o(N)$ with access to the full exterior count cost at least $(3-o(1))N$ gates under arbitrary sharing, even with $o(N)$ omitted rows.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-charge-semantic",
+    "uses=mag-dec27/mag-synth"
+  ],
+  "subjects": [
+    "Shared circuit cost with exterior Hamming weights"
+  ],
+  "significance": "Arbitrary nonlinear functions of exterior counts permit a common filling for the whole cut. A single arbitrary Boolean answer costs only one bit there. Separate one-bit oracle calls for each output evade the ordinary gate bound.",
+  "prior": "Zhang v1, Zenodo 25438060, Section 4.4 and Theorem 4.6 supply the graph method. The earlier capped cut handled parity. The supervisor proposed a common total weight. Fixing every block at half weight gives a product of middle layers. Priority open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-weight/cost.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-weight/balanced.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-weight/limits.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-weight/checks.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-weight/Layer.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-weight/Guard.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-charge-weight/controls.py"
+  ],
+  "published": "2026-12-27T07:08:53Z",
+  "obligation": "cost",
+  "premises": "Exact $s=n^2$ paid De Morgan MCSP, $N=2^n$ and $B=\\Theta(n^4\\log n)$ per prefix. Fixed lists on one binary DAG depend on local data and the exact exterior count. Equality at each fixed exterior preserves decision. With listed width $d$ and $u$ omitted rows including small orbits, ordinary ancestors counted once cost at least $3(N-u)-4d-O(N\\sqrt{\\log n/n})$ even with one arbitrary additional Boolean answer.",
+  "gap": "One unrestricted exterior bit can defeat the image estimate. A decision DAG can avoid these lists for any prescribed $o(N)$ width at $N+o(N)$ added cost. Existence or low-cost normalization for minimum decision circuits and the all-powers size premise remain open."
+}

@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T13:24:44Z",
   "review": "2026-12-27T15:24:44Z",
   "status": "accepting",
-  "as_of": "2026-12-27T07:08:16Z",
-  "catalog_revision": 27,
+  "as_of": "2026-12-27T07:08:53Z",
+  "catalog_revision": 28,
   "tickets": [
     {
       "id": "mag-local",
@@ -302,10 +302,10 @@
       "family": "CHARGE",
       "test": "Supervisor prediction before transfer. Test the capped face on a fixed global weight near $N/2$ by fixing other rows once. Group free patterns by weight in each block. For two equal-weight sparse block patterns try many orbit copies in a cheap table of this exact global weight. Can a fixed prefix guard and one threshold fill on the rest preserve the budget and avoid all substitutions? Pay for loss of patterns across the joint face just once. Test whether arbitrary nonlinear exterior bits still allow this step.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-27T06:41:17Z",
-      "expires_at": "2026-12-27T08:01:29Z",
+      "expires_at": null,
       "description": "Do sufficient block messages with access to the exact Hamming weight outside each block still cost at least $(3-o(1))N$ binary gates?",
       "checkpoint_at": "2026-12-27T07:01:29Z"
     },
@@ -318,9 +318,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T06:41:36Z",
-      "expires_at": "2026-12-27T08:03:13Z",
+      "expires_at": "2026-12-27T08:08:44Z",
       "description": "Can an exact MCSP circuit resist fixed observations even when no single nonconstant gate can be fixed to either constant without changing the decision?",
-      "checkpoint_at": "2026-12-27T07:03:13Z"
+      "checkpoint_at": "2026-12-27T07:08:44Z"
     },
     {
       "id": "mag-check-cap",
@@ -347,6 +347,18 @@
       "expires_at": "2026-12-27T08:08:00Z",
       "description": "Do two affine observations still force separation of nearby balanced patterns when every exterior block weight is also known?",
       "checkpoint_at": "2026-12-27T07:08:00Z"
+    },
+    {
+      "id": "mag-local-error",
+      "question": "Take $m=2^w$ ordered words of $2w$ bits and $n=w+o(w)$. One randomized nonuniform reduction outputs a length $2^n$ table using a separate affine parity tree of depth $d$ per output bit at each input-independent seed. Test the exact paid De Morgan size cutoff $n^2$ once. Every distinct list must give NO at every seed. Each colliding list must give YES with probability at least $1-m^{-3}$. Is $d\\ge m^{1-o(1)}$ still forced, or can some fixed exponent below one work? Separate the case of an arbitrary decoder accepting at most $2^{w^4}$ images per seed. Quantify any error threshold that preserves a lower bound and charge preprocessing separately. This reverses FIBER's sparse side. Local obligation. Structural work only, no solver development or cryptanalysis. Protect through 11:24:44 UTC unless settled, subject to the hour-four screen.",
+      "family": "LOCAL",
+      "test": "Your exact reverse argument still works at the submask identity if the map never misses a collision and only needs to reject that one distinct list sometimes. Test the other error direction. As a control, intersect the submask cube with a binary linear isolation test of the accepted images. A nonzero degree-$D$ polynomial is nonzero on fraction at least $2^{-D}$ of the cube. Compare this weak bound to planting many collisions at once and to FIBER on the opposite polarity. The issue is which cost survives losing exact coverage of that cube.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Does parity depth still need exponent one when the reduction may miss a small fraction of collisions but rejects every distinct list?"
     }
   ]
 }
