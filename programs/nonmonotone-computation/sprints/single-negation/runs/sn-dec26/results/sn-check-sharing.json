@@ -1,0 +1,55 @@
+{
+  "program": "nonmonotone-computation",
+  "sprint": "single-negation",
+  "run": "sn-dec26",
+  "id": "sn-check-sharing",
+  "question": "Test this assertion. Let $f$ be nonconstant increasing on $n$ bits, $1\\le p\\le n$, $H=[|x|\\ge p]$. Supply positive $L=f\\lor H,U=f\\land H,H$ and $f=U\\lor(L\\land\\neg H)$ of whole size $s$. For each finite simple graph with $m\\ge1$ vertices, edges $E$, $d=\\max(1,\\Delta)$, there is one nonconstant increasing $g$ on $N\\le4mdn^2(16n)^{256}$ bits at split $p'=4ndp$. Its threshold, analogous two positive clips and one-NOT circuit jointly cost $O(md^2n^{260}+m^2+(m+|E|)(n+s))$ with absolute constants. Count physical binary AND, OR, unary NOT including input complements once, free constants, wiring and fanout, exact on the full cube, unrestricted depth and nonuniform redesign. For every distribution on rejections of $f$ there is a coupling of independent samples $X_i$ from that law and random projections $\\pi_i$ by constants and uncomplemented inputs. Each projection is independent of its own sample and preserves $g(\\pi_i(x))=f(x)$ for every $x$. With $Z_i=\\pi_i(X_i)$ every $Z_i$ and every edge join $Z_i\\lor Z_j$ reject under $g$ almost surely and the words on each independent set are mutually independent. Judge exactly this assertion.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independent adverse test before disclosure. Assess only the stated guarantees and prices.",
+  "verifies": "sn-clip-sharing",
+  "summary": "For every finite simple graph the stated polynomial price suffices for full-cube clips and positive projections with rejecting edge joins and independence on every independent set.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=sn-dec26/sn-clip-ballot"
+  ],
+  "subjects": [
+    "negations",
+    "restrictions",
+    "erasure recovery"
+  ],
+  "significance": "One shared decoder per vertex handles any sufficiently occupied set of cells. The biased star test detects loss of mutual independence even when every pair passes, and the port reservation control fails exactly at the split.",
+  "prior": "Returning reviewer of the earlier exponential clip and other single-negation statements. I saw a truncated parity-check headline before the freeze. Li and Mao v2 equation (4) uses graph concatenation and Di et al. Lemma 1.1 treats residual erasures. Here both contradictory signs are retained. Priority open.",
+  "evidence": [
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-sharing/review.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-sharing/independent.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-sharing/Signs.lean",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-sharing/tests.md",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-sharing/star.py",
+    "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-sharing/cube.py"
+  ],
+  "published": "2026-12-27T01:39:10Z",
+  "obligation": "extract",
+  "premises": "One nonconstant increasing bit on $n$ inputs with positive clips at $1\\le p\\le n$, full threshold and one-NOT source of whole cost $s$. Any finite simple graph on $m\\ge1$ vertices with $d=\\max(1,\\Delta)$. Exact nonuniform DAGs, binary AND and OR and all unary NOTs paid once including input inversions, free wiring and sharing. One $g$ fixed before the law, $N\\le4mdn^2(16n)^{256}$, split $4ndp$, joint price $O(md^2n^{260}+m^2+(m+|E|)(n+s))$. Each positive projection preserves the seed everywhere and is independent of its own sample.",
+  "gap": "Only the construction, price and coupling in (1) through (11). Lean verifies propagation and domination under explicit hypotheses. Existence, gate accounting, clip implementation and the joint sampling argument are by hand. No verdict on later transfers, matching inputs or priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T01:26:40Z",
+      "test": "Try to break the high clip when all complete positions sit at one vertex and the remaining occupied cells avoid the port of the only active neighbor. Test corrupt or repeated symbols and erasures at the exact split, including p=1, p=n and a star with many leaves. Check full mutual independence on a set sharing a center under a biased law. Try to recover enough information by positive local parity checks without listing subsets. Track label width, forbidden extra factors in d and m, and whether the threshold and collision tests can actually be charged linearly in m with the allowed quadratic term.",
+      "exposure": "Returning CHECK reviewer. I reviewed sn-check-clip immediately before this question. I know its exponential subset construction with one random vector per conflict, positive dual-rail decoding and a raw threshold, and my own alternative whose path endpoints fail unconditional independence. I saw a truncated main log subject about shared positive parity checks giving one weight split. I do not recall reading a proof of this polynomial assertion. Prior checks on pairs, adjacent budgets, signed lists, three, one pair, cells, six, code and gain exposed me to positive clips, identification, projection and sharing arguments and earlier program summaries."
+    },
+    "pin": {
+      "at": "2026-12-27T01:29:43Z",
+      "revision": "9a473dee7954a9263874e9c820d1ab7fd8927bda",
+      "files": {
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-sharing/Recovery.lean": "9d6f44b027275b93bbb16bbc3db4a4e58a4272ae2df97bed86211ca5b5b9ebb3",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-sharing/checks.py": "4753bb8cf356176cf495580ca585ff23a0d7eeabe9455e873d52dcbf8ead3e4c",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-sharing/evidence.md": "f12b31ec62b7e277790c0fa32977791981abde393f65859e6897fe43af691ed6",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-sharing/lift.md": "e09fc66be8e5c5c0f9835948e542f90a431c706af522d4d41fcd4d85e1a9b819",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-sharing/recovery.md": "cbf96493f0a18c383bfee2e93be65718db6bb77961a1a9d3c1acb4f1cd0b4944",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-sharing/result.md": "90f2b2b1f4aee988310ef65cb3f80ab072f9de1ad80f7deeb7db9e478170533f",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-sharing/transfer.md": "ed8896cf3c51b8892dbe6f24974af6f58377b2063d31c5b3d9bfcab5f31f156f",
+        "programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/results/sn-clip-sharing.json": "4ef5b2c0ac69653e73ef0c56be04c7b430bfb83c32792ab0c517e038fa18e7d8"
+      }
+    }
+  }
+}
