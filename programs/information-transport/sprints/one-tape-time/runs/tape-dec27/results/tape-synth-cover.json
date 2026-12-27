@@ -1,0 +1,41 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-synth-cover",
+  "question": "Synthesis for ONLINE, online obligation. The receiving evidence is tape-online-sparse/replay.md at 6fca8b3ca759e71b0876dac3f0b02825c6762d67. It predicts a common reply charge at most $\\frac12\\log_2 K+4$ for $K$ rare entries, or cheaper with local witnesses. On genuine circuit tables with the conventions of tape-synth-split at $M=2^m,s=m^2$ and $s=\\lfloor M^\\nu\\rfloor$, test this price for a NO on the leading input split. The price is log reciprocal of the best worst-entry probability under a distribution on all-NO rectangles. Can the actual price be bounded by $O(\\log M)$ or must it be larger? If unresolved, decide what the exact cofactor margins and coordinate tests of split.md can certify. In particular can the true margins support the maximum exponent for common replies as well as the full exponent for YES replies on a single catalogue at these scales? If already implicit, add a genuinely stronger restriction by matching local subtable responses on both sides of the split or test the smallest cost band where the expensive response must concentrate. Return a specific decision about which actual reply prices, including cheap subfamilies, ONLINE can use and on what physical splits. Three hours from claim or decisive evidence within the remaining run. Structural only, no cryptanalysis or solver development.",
+  "family": "SYNTH",
+  "test": "Compare the two reply polarities for fractional covers with the factorization price and actual identity obstruction. Try the empty leading row and pairs whose two halves cost nearly the largest legal joint sum, then the most expensive bands with identical costs and large sharing. Test whether disjoint local witnesses or a controlled submatrix settles either case. Separate the true predicate from any surrogate. Route the transfer conditions through the supervisor for a receiving decision.",
+  "verifies": null,
+  "summary": "With $K$ genuine YES tables, every balanced split forces NO fractional cover charge $(1/2+o(1))\\log_2 K$ at both thresholds.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-online-sparse",
+    "extends=tape-dec27/tape-synth-split",
+    "uses=tape-dec27/tape-online-replies",
+    "uses=tape-dec27/tape-scale-stream"
+  ],
+  "subjects": [
+    "fractional rectangle covers",
+    "factorization norm",
+    "circuit complexity"
+  ],
+  "significance": "The same genuine catalogue attains the leading YES, NO and exact norm bounds. The NO obstruction survives identical half costs and matching local responses. Degree-sensitive sampling bounds expensive NO names from both directions. Prefix prices depend on the smaller fragment width.",
+  "prior": "Karchmer, Kushilevitz and Nisan Section 2.1 for fractional covers, Li v3 Propositions 1–2 and Lemmas 3–5 for counts and balanced YES identities, ONLINE for the sparse upper bounds, and Matoušek, Nikolov and Talwar v2 Theorem 3.1 for determinant roots. The dictionary and tensor tests use genuine joins. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-cover/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-cover/reject.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-cover/factor.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-cover/bands.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-cover/orders.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-cover/transfer.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-cover/Cover.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-cover/Fibers.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-cover/budget.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-synth-cover/audit.py"
+  ],
+  "published": "2026-12-27T11:20:53Z",
+  "obligation": "online",
+  "premises": "Truth-table length $M=2^m$, $s=m^2$ or $s=\\lfloor M^\\nu\\rfloor$ for fixed $0\\lt\\nu\\lt1$, unit AND, OR and NOT, inputs, constants, fan-out and output wire free. Each partition is fixed for its safe rectangles. With $L=s\\log_2 s$ the balanced YES and NO log charges are $(1+o(1))L$ and $(1/2+o(1))L$. Each exact log factorization norm is $(1/4+o(1))L$.",
+  "gap": "ONLINE accepted the balanced NO obstruction and an equal-cost pair for price analysis only. No time upper bound follows. Simultaneously attainable fragments under physical visits remain open. Lean checks finite fiber, tensor and factor inequalities given the indicated premises. The dictionary existence, circuit implementation and asymptotics await independent review."
+}
