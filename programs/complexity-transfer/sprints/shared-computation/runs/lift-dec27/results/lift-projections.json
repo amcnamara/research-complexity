@@ -1,0 +1,41 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-computation",
+  "run": "lift-dec27",
+  "id": "lift-projections",
+  "question": "With $m=2$, can two equicardinal Alice row families on the same bounded-arity unsatisfiable formula with $N$ variables and full Bob tables have identical uniform projection multisets on every subset of at most $\\delta N$ variables for some fixed $\\delta\\gt0$, the same minimum terminal cover, yet minimum physical binary rectangle DAG sizes differing by a factor $2^{\\Omega(N)}$? Require every clause indispensable, and seek exact triples with four occurrences each. Test even a coordinate permutation between row domains. All legal outputs, overlap, enlargement and reuse count. Price the easy side at fixed projection order separately. Structural only. No cryptanalysis or solver development.",
+  "family": "MERGE",
+  "test": "Supervisor proposal from the cross-run check. Start with an exponential two-address bounded-occurrence source from the fixed alphabet comparison and a tailored graph. Test the simultaneous signed-literal filling in total-dec25/ge-surplus-minimal/minimal.md at d56ba56c2e9cb65f9845a699173c9dc08f791c95. Hide the address subspace needed by the hard pullback inside a slightly larger subspace with uniform small projections by adding random generators. Try permuting only the old representatives onto coordinates constant in that filling. On the easy side pay for the remaining representative patterns, then verify arbitrary guards, chains and helpers via one shared graph. Check every row projection and every possible output, and small $t$ versus linear $t$. Protect for three hours unless settled or invalidated earlier.",
+  "verifies": null,
+  "summary": "At $m=2$, coordinate swaps preserve uniform projections through linear order and the $32N/3$ terminal minimum on indispensable triples, yet graph sizes differ by a factor $2^{\\Omega(N)}$.",
+  "outcome": "candidate",
+  "links": [
+    "uses=total-dec25/ge-surplus-minimal",
+    "uses=lift-dec27/lift-synth",
+    "extends=lift-dec27/lift-trace",
+    "extends=lift-dec27/lift-merge"
+  ],
+  "subjects": [
+    "rectangle DAGs",
+    "uniform projections"
+  ],
+  "significance": "The same formula, all projection multisets through a positive fraction of its variables, and the exact terminal cover size together cannot approximate optimal graph size within $2^{o(N)}$. The gap persists even requiring exactly the minimum number of sinks.",
+  "prior": "PCL.Walsh.dag_exponential at 1c9f5388 supplies the fixed large alphabet bound. SIGNED shares the one-sided address and data method. The minimal filling is from d56ba56c, the subspace observation from Yehudayoff section 2.5. TRACE already separates optimal sizes with matching proper projections at growing alphabet.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-projections/proof.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-projections/source.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-projections/transfer.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-projections/verification.md",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-projections/Projections.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-projections/Space.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-projections/Predict.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-projections/Signed.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-projections/Price.lean",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-projections/replay.py",
+    "programs/complexity-transfer/sprints/shared-computation/runs/lift-dec27/tickets/lift-projections/verify.sh"
+  ],
+  "published": "2026-12-27T05:26:56Z",
+  "obligation": "reuse",
+  "premises": "One deletion-minimal exact triple formula with four occurrences per variable. Binary linear address spaces related by a coordinate permutation, all Bob tables, any violated clause, exact binary rectangle covers with overlap, enlargement and reuse. Use the external Walsh fixed-alphabet theorem and the signed filling. For odd block length $d$ and parity space $C$ uniform through order $s$, the common order is at least $d(s+1)-1$ and the easy graph costs $O(N+h|C|)$ for $h$ source clauses.",
+  "gap": "Polynomial easy size at linear order is open. The fixed-order easy optimum is $\\Theta(N)$. Lean checks the finite subspace bound, projection multiplicities, block predictions, signed graph pullback and flat price under their hypotheses. The source transfer, formula construction, graph assembly and asymptotic estimates are by hand. External Lean development not rebuilt. Independent review and priority open."
+}
