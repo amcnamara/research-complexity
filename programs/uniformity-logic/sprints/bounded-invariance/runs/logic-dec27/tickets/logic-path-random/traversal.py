@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "logic-path-fidelity"))
-from fidelity import fidelity
+from fidelity import certificate, fidelity
 from encoding import control, rank, suffix_size
 
 
@@ -63,10 +63,10 @@ def move(side, j, a):
     return x*side+y
 
 
-def threshold(m, hits, j):
-    """j/(2*m*m) < (1 - sqrt(max(0, 1-2*hits/m)))/2 using integers."""
-    assert 0 <= hits <= m and 0 <= j < 2*m*m
-    return int(j < m*m and (m*m-j)**2 > m**3 * max(0, m-2*hits))
+def threshold(m, hits, j, limit):
+    """Integer root comparison with a ceiling of limit slots per hit."""
+    assert 0 <= hits <= m and 0 <= j < 2*m*m and m <= limit <= 2*m
+    return int(j < min(m*m, limit*hits) and (m*m-j)**2 > m**3 * max(0, m-2*hits))
 
 
 @dataclass(frozen=True)
@@ -76,6 +76,7 @@ class Design:
     side: int
     steps: int
     block: int
+    limit: int
 
     def decode(self, z):
         assert 0 <= z < self.total
@@ -99,12 +100,15 @@ def design(u, cap=None):
     v = size(u)
     total, width = factorial(v), factorial(v-2)
     side = 1+isqrt(width-1)
+    e = 1-(1-certificate(u))*width/(side**2)
+    assert 0 <= e < 1
     m = 1
     while True:
         block = side**2 * 8**(m-1) * (2*m*m)
         if block*m > total or (cap is not None and 2*m > cap):
             break
-        best = Design(total, width, side, m, block)
+        limit = max(m, (2*m-1)//(1+e))
+        best = Design(total, width, side, m, block, limit)
         m += 1
     return best
 
@@ -125,9 +129,11 @@ def evaluate(v, arcs, source, budget=None):
     if key is None:
         return 0
     u, z = key
-    pairs, j = calls(u, z, None if budget is None else budget(u))
+    cap = None if budget is None else budget(u)
+    limit = design(u, cap).limit
+    pairs, j = calls(u, z, cap)
     if not pairs:
         return 0
     # All query addresses, including duplicates, have been constructed.
     hits = sum(source(u, x) != source(u, y) for x, y in pairs)
-    return threshold(len(pairs), hits, j)
+    return threshold(len(pairs), hits, j, limit)

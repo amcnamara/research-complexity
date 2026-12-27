@@ -6,6 +6,7 @@ from math import factorial, isqrt
 
 from traversal import calls, control, design, evaluate, locate, move, path_rank, size, threshold
 from encoding import relabel, unrank
+from fidelity import certificate
 
 path = control["path"]
 
@@ -91,14 +92,20 @@ def walks():
                 assert move(n, move(n, i, a), a ^ 2) == i
     for m in range(1, 33):
         for h in range(m+1):
-            a = sum(threshold(m, h, j) for j in range(2*m*m))
             b = m*m-isqrt(m**3 * max(0, m-2*h))
-            assert a == b and (a == 0) == (h == 0)
+            for c in {m, (3*m)//2, 2*m-1}:
+                a = sum(threshold(m, h, j, c) for j in range(2*m*m))
+                assert a == min(b, c*h) and (a == 0) == (h == 0)
+                assert h*m <= a <= c*h
     for u in range(2, 65):
         v, d = size(u), design(u)
         assert size(u-1) < v and factorial(v) == d.total
         assert d.width == factorial(v-2)
         assert d.block*d.steps <= d.total
+        e = 1-(1-certificate(u))*d.width/d.side**2
+        assert d.steps <= d.limit < 2*d.steps
+        assert (1+e)*d.limit < 2*d.steps
+        assert 1-Q(d.limit, 2*d.steps) <= e+Q(1, d.steps)
         assert design(u, 3).steps == 1
         if d.total % d.block:
             assert d.decode(d.total-1) is None
@@ -123,7 +130,7 @@ def walks():
                 assert log == [g for pair in pairs for g in pair]
                 assert all(a.bit_count() == b.bit_count() for a, b in pairs)
                 h = sum(value(a) != value(b) for a, b in pairs)
-                assert bit == (threshold(len(pairs), h, j) if pairs else 0)
+                assert bit == (threshold(len(pairs), h, j, d.limit) if pairs else 0)
     print("All three-vertex inputs, invalid paths, thresholds through 32,"
           " torus inverses through 16, size and budget checks through 64")
 
