@@ -197,6 +197,43 @@ def budgets():
     print(count, "oracle budget comparisons")
 
 
+def windows():
+    # Only the arithmetic interface to the window theorem. The oracle
+    # below supplies its stated comparison bit, not a formula evaluation.
+    trials = 0
+    for h in (1, 2, 3):
+        for index in (1, 2, 5):
+            a = (1 << index)*(2*h+1)
+            k = 9 + 7*a
+            start = 3*(1 << (k-2))-1
+            last = start+(1 << a)-1
+            assert last.bit_length() == start.bit_length() == k
+            for mask in range(1 << (1 << h)):
+                words = [i for i in range(1 << h) if mask >> i & 1]
+                extended = [w << (a-h) for w in words]
+                calls = 0
+
+                def response(n):
+                    nonlocal calls
+                    calls += 1
+                    assert start <= n <= last
+                    return any(v <= n-start for v in extended)
+
+                result = None
+                if response(last):
+                    lo, hi = 0, (1 << h)-1
+                    while lo < hi:
+                        mid = (lo+hi)//2
+                        if response(start+(mid << (a-h))):
+                            hi = mid
+                        else:
+                            lo = mid+1
+                    result = lo
+                assert calls <= h+1 and result == min(words, default=None)
+                trials += 1
+    print(trials, "padded last-offset and first-word searches")
+
+
 if __name__ == "__main__":
     overlap()
     parity()
@@ -204,3 +241,4 @@ if __name__ == "__main__":
     rows()
     sizes()
     budgets()
+    windows()
