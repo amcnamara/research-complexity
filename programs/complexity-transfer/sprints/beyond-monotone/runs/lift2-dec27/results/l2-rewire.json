@@ -1,0 +1,40 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-rewire",
+  "question": "Reuse. On the closed two-address four-regular expanding family with one charge, fix a correct one-NOT circuit. Allow free access to inputs, constants and every old wire evaluated with the NOT output uniformly fixed to zero or uniformly fixed to one. These are monotone signals. Price the original circuit and this library separately. For each outgoing use of the NOT choose one of at most $j$ replacement signals from a common monotone network over that library. Leave the rest of the supplied circuit fixed. Minimize NEW physical binary gates in the network over choices restoring correctness on both full closures. Is there an explicit family and $t\\ge2$ where the extra cost at $t$ is polynomial in $P$ and at $t-1$ superpolynomial, even just $t=2$? Alternatively prove a simulation or quantified obstruction to this separation. Distinguish unrestricted redesign, the full circuit cost and the old multiple-entry game. Structural only. Protected to 19:48 UTC or decisive handback.",
+  "family": "REVERSE",
+  "test": "Start with d7ebf0285b6b69093e0469bcd0c667dcabd947bc where the library already supplies a whole increasing separator. Test whether hiding that separator by splitting its uses survives access to both cut continuations at every internal gate. Check correctness after actual rewiring on every legal word. An expensive hull of forced pairs alone does not certify extra gates.",
+  "verifies": null,
+  "summary": "On explicit closed expander promises, $t$ signals replace one NOT for free and $t-1$ require superpolynomially many new gates despite both uniform wire libraries.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-entries",
+    "uses=lift2-dec27/l2-reverse",
+    "uses=lift2-dec27/l2-global",
+    "uses=lift-dec27/lift-regular",
+    "uses=lift-dec27/lift-width",
+    "uses=lift-dec27/lift-check-product"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "shared negation",
+    "circuit rewiring"
+  ],
+  "significance": "Even when no pair forces a visit to the NOT, merging two uses can require a full hard separator. A separate two-use construction attains $E_2=0$ and $E_1=C_0(G)$. The growing example tolerates one more mixed setting. Saving all mixed settings gives $E_1\\le E_t+2(2^t-1)$ for any supplied circuit.",
+  "prior": "Extends the earlier marker and tree construction, where a free whole separator made actual rewiring trivial. Compare Mishchenko et al. TRETS 2011 section 2 and Standardizing Boolean Transforms section IV on node flexibility and resubstitution. Uses the cubic routing and width arguments with Hoory, Linial and Wigderson Theorem 8.2 and de Rezende and Vinyals CCC 2025 Theorem 11. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-rewire/many.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-rewire/Many.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-rewire/many.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-rewire/lean_check.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-rewire/two.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-rewire/Network.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-rewire/two.py"
+  ],
+  "published": "2026-12-27T16:43:15Z",
+  "obligation": "reuse",
+  "premises": "For each $2\\le t\\le v/4+1$ on an explicit sequence of simple four-regular expanders with one charge and $P=16v$ ports, fix the constructed one-NOT circuit. Exact on both two-address closures. Use one shared monotone network, a fixed assignment of outputs to uses, and free inputs, constants and both uniform versions of every old wire. Count each new binary gate once. A separator of size $s$ gives original cost at most $s+64v+21t-30$ and joint library cost between $(C_0(G)-1)/2$ and $2s+96v+26t-32$. The main exponent uses published spectrum and CCC 2025 lifting. Only the optional linear exponent uses fixed-alphabet preprint premises.",
+  "gap": "The supplied circuit already pays for a masked copy of a full monotone separator. There is no argument that a minimum one-NOT circuit has the same constraints on its saved wires, or that the obstruction survives unrestricted redesign. Lean covers the shared program, controls and collision step given the port and wire comparisons. Graph realization, the full accounting and asymptotics are by hand. Independent review remains open."
+}
