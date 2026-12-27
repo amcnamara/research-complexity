@@ -1,0 +1,40 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-check-four",
+  "question": "Check the following asymptotic assertion independently under locality. Put $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log_2 n)$ integral and $L=N/B$. The positive tables are precisely those computed on the address by at most $s$ gates in the basis binary AND, binary OR, unary NOT and constants, each charged one, with inputs, designation and fanout free. For each $n$ there are $Q=O(L)$ fixed simultaneous observations of one bit each. Each is an arbitrary Boolean function of at most $B$ raw table positions, with arbitrary overlap. A free decoder of just the observations decides positivity on every input, exactly. No depth, uniformity, linearity or reconstruction requirement on the decoder. Count every raw pin including repeats. Is it necessary that the number of positions occurring in at most three distinct observations be $o(N)$, and thus that raw pin count be at least $(4-o(1))N$ and $Q\\ge(4-o(1))L$? Structural work only, no cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Disclose exposure and freeze a distinct independent test before receiving the source. Give one scoped verdict and its limits under locality. Protect to 13:24:44 UTC or earlier settlement.",
+  "verifies": "mag-oracle-simultaneous",
+  "summary": "Exact decision with $Q=O(L)$ simultaneous observations requires four distinct readers on all but $o(N)$ positions, so $W\\ge(4-o(1))N$ and $Q\\ge(4-o(1))L$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Simultaneous Boolean observations"
+  ],
+  "significance": "Even with unrestricted overlaps and free exact decoding, a positive density of sites with at most three distinct simultaneous readers is impossible.",
+  "prior": "Kim, Lee, Liu and Tran, arXiv:2211.03291, Theorems 1.1 and 1.3 and Section 2, and Lin, arXiv:2611.05034, Theorem 1.1, give related rainbow cycle results. The pinned proof needs two short cycles through a vertex with jointly distinct colors. I verified the additional step and gave a separate argument by repeated trials. Priority remains open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-four/review.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-four/Simultaneous.lean"
+  ],
+  "published": "2026-12-27T11:16:32Z",
+  "obligation": "locality",
+  "premises": "Let $N=2^n$, $s=n^2$, $B=\\Theta(n^4\\log_2 n)$ integral and $L=N/B$. Positives are exactly address tables of cost at most $s$ in paid binary AND, binary OR, unary NOT and constants with inputs, fanout and designation free. The $Q=O(L)$ fixed simultaneous Boolean observations each see at most $B$ raw positions. A free decoder sees only their bits and decides exactly on every table. Raw pins count repetitions. The independent test combines changes at one positive table with pairwise disjoint sets of touched readers.",
+  "gap": "A missed flip at a position with four readers can leave three interacting readers. The cycle argument gives no further bound there. Sufficiency, feedback and ordinary implementation cost remain open in this check. Lean verifies finite counting steps only.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T11:00:18Z",
+      "test": "Try to save a constant fraction of pins using a three-uniform incidence hypergraph with large girth and nonlinear tests, including OR and exact sparse-pattern predicates. First test which local collisions are actually impossible under a decision decoder. A collision on two cheap tables does not refute exactness. Look for a way to splice many local alternatives around one sparse or otherwise cheap positive base so the resulting common observation class exceeds the entire catalog. Stress arbitrary scattered positions, repeated neighborhoods, unbounded pair codegrees, and dependence on fixed outside values. Check whether an argument forcing parity uses a uniform background that cannot be realized by a positive table. Keep distinct readers separate from pin multiplicity and verify all losses against the stated scale.",
+      "exposure": "I have checked earlier questions in this run including the deterministic image, query depth and error, ordinary linear and hybrid costs, cuts, affine branches, incidence projections, mixing, rounds and both affine list bounds. I know the sparse positive ball, simultaneous transcript counts, and sensitivity and even-set arguments for two direct readers with an affine record. I saw supervisor summaries concerning a changed weight layer and limited test selection giving three leading raw pins, as well as a reference to a graph comparison and the single-name four-pin construction. I have not seen a proof of this three-reader assertion for arbitrary simultaneous observations with a free decoder."
+    },
+    "pin": {
+      "at": "2026-12-27T11:06:47Z",
+      "revision": "3771bb67c95dc30b8830656bb29ec9824d952d97",
+      "files": {
+        "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-simultaneous/four.md": "bf7c51fb12499b59dfdc6a22450f8b22c6daa5f536826d77acc84f9f152765de"
+      }
+    }
+  }
+}
