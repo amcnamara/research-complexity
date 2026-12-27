@@ -1,0 +1,40 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-advice",
+  "question": "Gadget. Keep l2-four-way at 63d72835f4414a1528bf90b77f67fbfd2f99a049 with a simple connected cubic expanding source of $n$ edges, fixed expansion $\\rho>0$, fixed Index alphabet $M\\ge3$, independent addresses and tables. Host simple connected with $N$ vertices, maximum degree four, girth at least $g$, two-address Index. Both charges odd. Use separate deterministic maps, zero communication and zero error. Every host defect must decode by a fixed vertex label. Alice selectors and common terms $B_h(Y)$ are arbitrary. Now each difference $L_h$ in the pair $(B_h,B_h\\oplus L_h)$ may depend arbitrarily on at most $k$ source tables for fixed $k$ and the SAME $r$ bits of Bob's full input, computed by any public function of his tables. Does $N=\\Omega(n\\min(g,\\log_2 n))$ persist for $r\\le\\epsilon n$ for some fixed $\\epsilon>0$? Start with one bit. Price this map only. Structural only. Protect to 20:00 UTC or decisive handback.",
+  "family": "LOSS",
+  "test": "Record the prediction and first adverse case. Compare the affine common space at lift-dec27/lift-dense/checks.md (9a1fb5059bdf46acec9ebe16343cec733d22cd3e) and l2-difference/normalization.md. Test a shared parity and a bit detecting a constant table. Does a large fiber after fixing a few tables realize every bounded local pattern? Check separately how the one global odd correction survives on that fiber. Cover the borderline $M=3$ and do not assume that a dense set contains a full Cartesian product.",
+  "verifies": null,
+  "summary": "For cubic expanding Index sources and degree-four hosts, nonlinear differences reading $k$ tables plus $r\\le\\epsilon n$ shared advice bits still force $N=\\Omega(n\\min(g,n^\\delta))$ for some $\\epsilon,\\delta\\gt0$",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-four-way",
+    "extends=lift2-dec27/l2-difference",
+    "extends=lift-dec27/lift-dense"
+  ],
+  "subjects": [
+    "Tseitin vertex search",
+    "shared nonlinear advice",
+    "graph embeddings"
+  ],
+  "significance": "A positive linear budget of shared advice cannot bypass the logarithmic girth cost for fixed-alphabet imports from expanding sources. A dense advice class with every bounded projection can still trap a violation, so its density alone is insufficient.",
+  "prior": "Extends the no-advice degree-four and nonlinear difference arguments. The earlier affine common-space proof uses a basis of sparse changes. Here compatible local projections and one actual movable defect witness replace that step. Independent priority is unresolved.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-advice/result.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-advice/fiber.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-advice/reduction.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-advice/formal.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-advice/Mixture.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-advice/Completion.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-advice/replay.sh",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-advice/tests.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-advice/mixture.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-advice/trap.py"
+  ],
+  "published": "2026-12-27T17:15:10Z",
+  "obligation": "gadget",
+  "premises": "Full independent Index addresses and tables at $M\\ge3$ on a connected simple cubic source with $n$ edges and fixed expansion $\\rho\\gt0$. Connected simple two-address host of order $N$, girth at least $g$ and degree at most four. Arbitrary odd charges, deterministic separate maps, zero communication and error, one fixed decoder at every defect. Each difference reads at most $k$ whole tables and the same $r\\le\\epsilon(\\rho,k)n$ bits computed from Bob tables. Selectors and common entries are unrestricted. One actual input $Y^*$ supplies a global charge mask. Physical vertices and edges are charged once, with bounded lists only on the auxiliary residual map.",
+  "gap": "Independent review remains open. Lean checks the conditional averaging, density increment, transfer of row identities, forest edit and common mask under explicit hypotheses. Graph restrictions, the sampling construction, parameter estimates and the pinned walk count are hand arguments. No upper bound on the actual host DAG or assertion for unrestricted joint advice follows."
+}
