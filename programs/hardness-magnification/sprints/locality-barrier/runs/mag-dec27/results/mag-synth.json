@@ -1,0 +1,38 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-synth",
+  "question": "Pin the published search implication, exact CSLib decision specialization and recent sparse claims. Compare quantifiers, exponents, witness, basis, output, gate price and attribution at $k=2$ and general fixed $k$. Reconcile priority exclusions. Record MERGE and CHARGE predictions before disclosing matches and return the precise tests to the supervisor for routing. Structural only. No cryptanalysis or solver development. Protect through hour 4 unless settled earlier.",
+  "family": "SYNTH",
+  "test": "Identify the first nonmatching premise for each candidate and whether a quantitative conversion can preserve the exact decision bound. Separate source status from correctness and novelty.",
+  "verifies": null,
+  "summary": "At $s=n$, charged De Morgan decision needs at least $(2+1/1000)N$ gates for $n\\ge48$ even with pointwise YES rejection at most $1/128$ and NO acceptance at most $2^{-36}$, using a local version of the two-corner argument.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "Exact MCSP decision and witness recovery",
+    "Two-corner certificates with pointwise errors"
+  ],
+  "significance": "The linear cutoff and pointwise false positives extend the two-corner application within the charged basis. A redesign excludes mandatory fixed-wire recovery at the magnification scale. No separation follows.",
+  "prior": "MMW Theorem 1.4(3) treats search. CSLib Frontier supplies exact decision. Thistlethwaite v3 already covers the square with a charged De Morgan inner option. Artsemyeu v2 starts at $12n+8$. Markov and Zhang supply comparison arguments. Priority of these applications remains open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/priority.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/endpoint.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/linear.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/probability.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/recovery.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/split.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/replay.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/ChargeSplit.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/ErrorBound.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/FixedTaps.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/ForestCount.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/Unate.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth/check.py"
+  ],
+  "published": "2026-12-27T05:08:48Z",
+  "obligation": "endpoint",
+  "premises": "Exact decision on $N=2^n$ raw bits with one fixed $s=n^k$. Both levels charge NOT, constants, AND and OR once per physical gate. The candidate at $k=1$ uses Artsemyeu v2 with localized certificates, $n\\ge48$, maximum cost over seeds, YES rejection at most $1/128$ and NO acceptance at most $2^{-36}$. The separate recovery comparison at $k\\ge2$ requires one fixed set of jointly decodable wires and uses Zhang v1 for the conditional size bound.",
+  "gap": "The error proof uses the De Morgan forest. Full binary gates can lack absorbing values. At $k=2$ a common recoverable vector can be hidden at additive cost $N+o(N)$ for any prescribed sublinear number of fixed taps. The cost of arbitrary decision still needs to exceed $cN(n+1)^c$ for every $c$ at one exponent. Partial Lean replay leaves the local adaptation of the external forest and the MCSP applications for independent review."
+}
