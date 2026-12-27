@@ -1,0 +1,57 @@
+# When can the scan use fewer gates?
+
+[REDESIGN](../../../../../../OBLIGATIONS.md) · Candidate · [Construction](upper.md) · [Converse](lower.md)
+
+**At pointwise error $`t^2/n^2`$ the minimum worst-seed size is $`\Theta(ht/\log t)`$.** Thus $o(ht)$ is attainable, and linear size in $h$ is impossible at this accuracy.
+
+Here $`t\ge2`$ is integral, $`n=2^{4t}`$, $`h=2^n`$ and $`s=2^{n-t}-1`$. The input consists of two $n$-bit words and a binary table of length $h$. Compute $`[x=i]V_i`$ on every fixed input under an independent public seed of unrestricted support. Each seed fixes a finite acyclic binary program with one wire per nonterminal and no extra state. Every path reads all address wires once and at least $h-s$ distinct table wires without repeats. Order can depend on replies. Descriptions are free and there is no run or layer limit. Charge every gate including terminals.
+
+## Why the error scale matters
+
+The [hierarchical construction](https://github.com/amcnamara/research-complexity/blob/a66bf941472ee92715a34b725cf758d95d13d45d/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/upper.md#public-coins) can use a group of positions at each level. The [exceptional-position construction](https://github.com/amcnamara/research-complexity/blob/9eab9d53cd3c8b62ac3d73db466125e209b26d73/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/upper.md) permits some false positives by carrying one parity. **We split the children at each level by the parity of that group.** Leaf membership then checks every parity. A two-position difference can pass only inside one group. Its probability is charged to a sum of squares of group sizes. The partition keeps each later table scan linear in the number of cells.
+
+The [inverse-square converse](https://github.com/amcnamara/research-complexity/blob/f180aa103edc65b022bed399d881e03479c184c7/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unlimited-seeds/proof.md) tested nearby changes to an address prefix before a target read. Here the number of defective supports allowed per address grows with $t$. We charge a support only when it uses positions first touched in a particular interval. Disjoint intervals at different scales divide the effective allowance by order $t$. This remains valid for adaptive orders and two-sided error.
+
+Keeping the error $`\varepsilon`$ variable in the same proof gives (4) of the [converse](lower.md). In particular, as $t$ tends to infinity,
+
+```math
+N_{\min}=o(ht)\quad\Longleftrightarrow\quad
+\frac{n^2\varepsilon}{t}\longrightarrow\infty .
+```
+
+Indeed the integer $r$ in (1) grows without bound precisely then. Error $`O(t/n^2)`$ still requires order $ht$. Linear size in $h$ requires and suffices that $`r=\Omega(t)`$. This distinction separates the first saving over exact computation from the onset of linear size.
+
+**Decision.** Send for independent review, especially of the class split for empty parity parts, the use of only fresh positions in the thinness test, and the conditional probabilities before choosing the target time. The assigned error question has a matching candidate answer. A separate question would be how much public randomness is needed at this smaller size. The present construction uses uniform permutations for convenience. No general complexity class implication or independent priority claim follows.
+
+## Replay
+
+From the checkout root with the pinned repository history and Mathlib installation, run
+
+```sh
+d=programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-error
+python3 -B "$d/checks.py"
+sh "$d/verify.sh"
+node graph/github_math.cjs "$d"/*.md
+node --test graph/test_markdown_math.cjs
+```
+
+[Gate and counting tests](checks.py) build two-level graphs on $5,7,8,9$ address bits. They check all paths for coverage and no repeats, then every address pair symbolically for every table. After discarding equal-edge table queries, the only possible relevant test is the real target, with answers zero and one. The seven-bit graph has $3836$ gates and $160$ unequal pairs that can be accepted. The nine-bit graph has $14314$ gates and $5320$ such pairs. These toys include shorter chunk lists and larger sampled fractions than (2). They test the mechanics with the observed maximum leaf as the coverage bound. They do not estimate asymptotic size. On seven slots all $5040$ permutations and $127$ nonempty difference supports are tested, with each pair together in exactly $1440$ seeds. Further checks count parity classes for the assigned parameters up to $`t=262144`$, enumerate offsets in ten scales, and check the summed prices.
+
+[Lean replay](verify.sh) uses Lean 4.19.0 with zero trust and warnings as errors. Pinned imports supply the earlier [coverage](https://github.com/amcnamara/research-complexity/blob/9eab9d53cd3c8b62ac3d73db466125e209b26d73/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-errors/Coverage.lean), [finite history bounds](https://github.com/amcnamara/research-complexity/blob/6b042ddbdd56b3a63e49e117e84c86b8c81e6cab/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unlimited-seeds/Tails.lean), [direct charges](https://github.com/amcnamara/research-complexity/blob/a66bf941472ee92715a34b725cf758d95d13d45d/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-missing-wires/Direct.lean) and [contraction](https://github.com/amcnamara/research-complexity/blob/8c61a8bf3b4c2cc637095175e7dee7a7086d6813/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-layer-slack/Contract.lean) with their dependencies.
+
+| Files | Checked implications |
+|---|---|
+| [Sampling](Sampling.lean), [Errors](Errors.lean) | Equal counts of permutation images of equal-size sets. A fixed set lands in specified slots with probability at most the corresponding power of their fraction. Matching group parity excludes one isolated change. The common-group and fixed-triple bounds follow. |
+| [Widths](Widths.lean), [Refine](Refine.lean), [Leaf](Leaf.lean) | Parameters and inventory for $`r\ge6`$. `Critical.Routing.accuracy` proves the error bound for the abstract rule with class and parity labels. `Critical.legal` proves no repeats, target inclusion and coverage for the ordered leaf scan from conditional chunk encodings and representative validity. |
+| [Defects](Defects.lean), [CritTransition](CritTransition.lean) | Disjointness of charged defect sets with one witness per discarded scale. Cancellation of $A$ in conditional packing and the resulting bound for any selected time bin under the history hypotheses. |
+| [CritPrice](CritPrice.lean), [CritTotal](CritTotal.lean) | Discounting over eligible scales and times. `Critical.size` obtains the large-parameter lower bound from the list capacities, witnesses, per-group prices and aggregate loss inequality. |
+
+The reported `#print axioms` lists contain only `propext`, `Classical.choice` and `Quot.sound`. Hand steps include compiling the hierarchy to gates, implementing the permutation and conditional encodings, identifying the scans and counting the inventory, and handling the small parameter cases. The converse selects the common seed and table by hand and derives the finite hypotheses, including the near-prefix test on each history, the scaled delay counts, comparison witnesses, and total loss after averaging offsets. These are partial formal checks.
+
+## Closest sources
+
+* [Sauerhoff, TR97-030, Main Theorem on page 14](https://eccc.weizmann.ac.il/report/1997/030/download/#page=14) already separates randomized read-once program sizes at different **constant** worst-case errors. The [report abstract](https://eccc.weizmann.ac.il/report/1997/030/) gives a lower-bound threshold of $21/256$, while the [STACS 1998 extended abstract](https://doi.org/10.1007/BFb0028553) gives $27/128$. These are different versions. The general obstruction to probability amplification is known. Here the function is equality followed by table access, the allowable omissions are fixed, the error tends to zero, and the result prices both sides under arbitrary public support. [Sauerhoff, Definition 2](https://citeseerx.ist.psu.edu/document?doi=565c20755f6d270feb2f0801b65bfb022fcb2732&repid=rep1&type=pdf#page=3) ([journal](https://doi.org/10.1007/s00037-001-8193-z)) puts probabilistic choices within a graph. We charge only the largest graph after fixing a seed.
+* [Wegener, Definition 6.1.1](https://epubs.siam.org/doi/10.1137/1.9780898719789.ch6) allows skipped variables. [Bollig, TR07-110, Definition 2 and Theorem 1](https://eccc.weizmann.ac.il/report/2007/110/download/#page=2) ([journal](https://doi.org/10.1016/j.ipl.2007.11.009)) obtains $2h+1$ nodes for one-address direct storage. [Bollig and Wegener, TR99-048, Theorem 2](https://eccc.weizmann.ac.il/report/1999/048/download/#page=5) ([journal](https://doi.org/10.1006/jcss.2000.1733)) give order $`h^2/\log h`$ for complete quasi-reduced ordered multiplexer diagrams. Neither the omission allowance of the first nor the fixed order of the second holds here.
+* [Jacobs et al., FSTTCS 2025, Theorem 35](https://drops.dagstuhl.de/storage/00lipics/lipics-vol360-fsttcs2025/LIPIcs.FSTTCS.2025.37/LIPIcs.FSTTCS.2025.37.pdf#page=11) ([full report](https://eccc.weizmann.ac.il/report/2025/068/)) bounds communication for equality as a function of error and public bits. With unlimited public bits, the logarithmic accuracy term at the assigned error is $`2\log_2(n/t)`$. Repeating the [inner-product test in Roughgarden, Theorem 3.1](https://theory.stanford.edu/~tim/w15/l/w15.pdf#page=43) achieves the ceiling of this in one-way communication. Here both words can be interleaved and table reads are charged. The new partition records previous checks in disjoint groups of table cells, so the cost of transporting bits between separate holders cannot simply be applied.
+
+Starting revision `b7ad54ed1caaf068c2923f945c975831d70b4b9a`. Searched program, semantic, library and [academic indexes](../../../../../../../../graph/knowledge/README.md#academic-graph) and external sources under randomized read-once programs, error reduction, probability amplification, small-error equality, direct storage, adaptive lookup and merging. The closest local evidence was the three preceding tickets linked above. Local and DOI vectors were stale. S2AG CS v2 of 10 November 2026 covers citing years from 2020, arXiv 316 through 25 December and Crossref to arXiv links from July. S2AG reference and citing counts were 0 and 0 for TR97-030, 0 and 1 for the STACS version, 0 and 0 for the Sauerhoff definition paper and the direct storage result, 0 and 2 for the ordered result, and 18 and 2 for Jacobs et al. The full equality report lacked a separate match. I used indexed primary texts where older report downloads were unavailable and checked the conference and report error thresholds separately. See the [earlier version checks](https://github.com/amcnamara/research-complexity/blob/6b042ddbdd56b3a63e49e117e84c86b8c81e6cab/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unlimited-seeds/README.md#closest-comparisons-and-priority) for book and preprint coverage. Missing editions and historical citation edges leave priority open.

@@ -1,0 +1,46 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-critical-error",
+  "question": "Use --obligation redesign. For integers $t\\ge2$, $n=2^{4t}$, $h=2^n$, $s=2^{n-t}-1$, compute $[x=i]V_i$ for every pair of $n$-bit binary addresses and every binary table of length $h$. An independent public seed after the input is fixed chooses a finite acyclic branching program with one wire per nonterminal, binary edges and no additional state. Every path must read all address wires once and at least $h-s$ table wires without repeats, arbitrary order, no runs or layer bound. Count all gates including terminals for the worst seed. Descriptions free and seed support unrestricted. At pointwise error at most $t^2/n^2$, is size $o(ht)$ attainable, or does an $\\Omega(ht)$ lower bound survive? Protect to 21:34 UTC or resolution as a bounded probe. Structural only. No cryptanalysis or solver development.",
+  "family": "REDESIGN",
+  "test": "Test the inverse-square converse at f180aa103edc65b022bed399d881e03479c184c7 at the scale where the allowable number of defective pairs grows quadratically in the depth parameter. Contrast the hierarchical buckets of sb-missing-wires at a66bf941472ee92715a34b725cf758d95d13d45d with the exceptional positions of sb-rare-errors at 9eab9d53cd3c8b62ac3d73db466125e209b26d73. A uniform random choice of $c$ exceptional positions can spend order $c^2/n^2$ error with a parity check and exact comparison outside. Determine if the overhead of growing the group width can be avoided. Keep the primary comparisons and project math conventions.",
+  "verifies": null,
+  "summary": "At pointwise error $t^2/n^2$, the optimal worst-seed gate count is $\\Theta(ht/\\log t)$ under arbitrary order and unrestricted public randomness.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-unlimited-seeds",
+    "uses=sb-dec27/sb-rare-errors",
+    "uses=sb-dec27/sb-missing-wires",
+    "uses=sb-dec27/sb-layer-slack"
+  ],
+  "subjects": [
+    "adaptive read-once branching programs",
+    "error reduction",
+    "partial coverage",
+    "public coins"
+  ],
+  "significance": "Splitting each first-zero class by its group parity lets leaf membership verify all earlier checks without copying later scans. The converse charges defective supports to disjoint sets of newly touched positions. In this family $o(ht)$ is possible exactly when $n^2\\varepsilon/t$ tends to infinity. Review the fresh-position restriction and the leaf split, especially empty parts and invalid prefixes.",
+  "prior": "Sauerhoff TR97-030 Main Theorem and STACS 1998 give an exponential gap at distinct constant errors for another function. Jacobs et al. FSTTCS 2025 Theorem 35 counts communication between separate holders. Bollig TR07-110 Theorem 1 allows omitted tests with one address. Bollig and Wegener TR99-048 Theorem 2 fixes order. The parent gives the inverse-square endpoint. Priority unresolved.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-error/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-error/upper.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-error/lower.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-error/checks.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-error/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-error/Sampling.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-error/Errors.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-error/Widths.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-error/Leaf.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-error/Refine.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-error/Defects.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-error/CritTransition.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-error/CritPrice.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-critical-error/CritTotal.lean"
+  ],
+  "published": "2026-12-27T19:36:04Z",
+  "obligation": "redesign",
+  "premises": "For integer $t\\ge2$, $n=2^{4t}$, $h=2^n$ and $s=2^{n-t}-1$, compute $[x=i]V_i$ on each pair of addresses and binary table. The independent public seed has unrestricted support. Each seed gives a finite acyclic binary program with one wire per nonterminal and no extra state. Every path reads every address wire once and at least $h-s$ distinct table wires with no repeats. Arbitrary order, no layer or run cap. Count all gates including terminals in the worst seed. Descriptions free. Pointwise error at most $t^2/n^2$.",
+  "gap": "Candidate awaiting independent review. Lean checks the finite sampling law, parity rule, abstract ordered scan, numerical inventory, disjoint support charge and rescaled packing and price bounds. The graph compilation, conditional encodings, choice of common seed and table, construction of comparison witnesses and aggregation of losses remain hand steps. Public seed economy and priority are open. No unrestricted class implication."
+}
