@@ -19,9 +19,12 @@ if sha256(source).hexdigest() != expected:
 with TemporaryDirectory() as tmp:
     temp = Path(tmp)
     (temp / "Loss.lean").write_bytes(source)
-    (temp / "Masks.lean").write_bytes((ticket / "Masks.lean").read_bytes())
+    checks = ("Masks.lean", "Restore.lean")
+    for name in checks:
+        (temp / name).write_bytes((ticket / name).read_bytes())
     lean = [Path.home()/".elan/bin/lean", "--trust=0", "-j2",
             "-DwarningAsError=true", f"--root={temp}"]
     kwargs = dict(cwd=root/"lean", check=True, env={**environ, "LEAN_PATH": tmp})
     run([*lean, "-o", temp/"Loss.olean", temp/"Loss.lean"], **kwargs)
-    run([*lean, temp/"Masks.lean"], **kwargs)
+    for name in checks:
+        run([*lean, temp/name], **kwargs)
