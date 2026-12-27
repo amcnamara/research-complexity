@@ -4,6 +4,8 @@
 
 Use the identical row distribution, notation, one-head machine from blank and two cuts in [repeat.md](repeat.md#the-family-and-cuts). No feedback, one deterministic final verdict, no supplied length, arbitrarily expensive preliminary work permitted. Fix the machine after the law. Except for $`2^{-\Omega_M(m)}`$ of the uniform rows, the following claims hold for sufficiently large $n$. Take the tests separately. The sets of witnesses need not coincide between tests.
 
+**Record correction.** The first version at `943cdc171` used an absolute entry position at II. The present version matches earlier advances in the complementary region, at the same bit cost. See [the counterexample and stronger result](anchor.md#one-progress-count-suffices).
+
 ## Common edge counts
 
 From either cut the matching YES and at least $`2^{\Omega(m)}`$ different NO completions have a **common** list of at least
@@ -32,7 +34,7 @@ Otherwise, against just the observed counts, choose the two low boundaries as in
 
 Record the exterior visits through the observation endpoint, including the total progress of the input, the final exposed letter, and the total number of exterior advances. A crossing at the last move can yield an empty visit on its destination side. Include the endpoint region. No absolute remote endpoint in an unbounded exterior is needed.
 
-At I use [the center counts and witnesses](repeat.md#cut-i-on-a-uniform-machine), which cost $`O_M(n+k\log(m+2))`$ bits beyond the basic record. Only the completed donor slab and the $k$ earlier witnesses need aligning. The witnesses have already been read because their addresses precede that slab. The bound (5) holds since the observed raw payment is at most $`m^2`$. At II name the completed active slab and its covering exterior visit, and give the absolute input cursor of this one visit at entry. Its whole slab then lands correctly, since all previous exterior advances come from the donor, and the number of center advances before this visit is the same in both records. No cursor is needed at any other visit at II.
+At I use [the center counts and witnesses](repeat.md#cut-i-on-a-uniform-machine), which cost $`O_M(n+k\log(m+2))`$ bits beyond the basic record. Only the completed donor slab and the $k$ earlier witnesses need aligning. The witnesses have already been read because their addresses precede that slab. The bound (5) holds since the observed raw payment is at most $`m^2`$. At II name the completed active slab and its covering exterior visit, and give the total number of **center** advances preceding this one visit. Its whole slab then lands correctly, since all previous exterior advances come from the donor, and the number of center advances before this visit is the same in both records. No cursor is needed at any other visit at II.
 
 Add one field to preserve the paid edges. Center-internal moves persist on the reference and the two boundary counts are specified. Index the remaining internal old edges on the two rays by distance from the boundaries. These edges number at most $`4w`$. Their eligible counts $`z_e`$ at the stop have sum at most $T$. Record
 
@@ -89,7 +91,7 @@ Use coordinates relative to the head at the cut. Under the prefix cap all change
 
 ### Switch the one interval
 
-Specify $J$, all its cut nonblank addresses and symbols, and the exact capped departure counts there at the observation endpoint. A ray outside this list is initially blank. Record the visits inside $J$ in order, positions at an internal start, crossing directions, states, exposed letters, start and endpoint flags, and total progress in the region and overall. The final exposed letter is included. At I include absolute cursors at all its boundary events. At II include the starting cursor of just the named visit containing the entire selected slab, as for the ray exchange above. Name the slab in both versions. Stationary pauses and an endpoint inside the region require no duration field. The price is at most
+Specify $J$, all its cut nonblank addresses and symbols, and the exact capped departure counts there at the observation endpoint. A ray outside this list is initially blank. Record the visits inside $J$ in order, positions at an internal start, crossing directions, states, exposed letters, start and endpoint flags, and total progress in the region and overall. The final exposed letter is included. At I include absolute cursors at all its boundary events. At II include the number of advances outside $J$ preceding the named visit containing the entire selected slab, as for the ray exchange above. Name the slab in both versions. Stationary pauses and an endpoint inside the region require no duration field. The price is at most
 
 ```math
 O_{M,C}\left(n(1+s)+
