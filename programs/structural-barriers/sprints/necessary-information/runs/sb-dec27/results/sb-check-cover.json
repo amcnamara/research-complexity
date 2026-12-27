@@ -1,0 +1,53 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-cover",
+  "question": "Fix integers $d\\ge2,n\\ge d^2$, $t=2(d+1)$ and $L=n^{d+1}$. Write $[k]=\\{1,\\ldots,k\\}$. There exists a family $\\mathcal V\\subseteq[n^2]^n$ of size $L$ whose distinct members agree on at most $d$ coordinates. For every such family the following statements hold. The supplier sees $x\\in[n]^t$, observer $y=(u,V)\\in[t]\\times\\mathcal V$, reader $z=(v,S,G)$ with $v\\in[t]$, $S\\subseteq[n]$, $|S|\\le d$, $G\\in\\mathcal V$. The legal triples are exactly $P(x,z)\\land Q(y,z)$, where $P$ means $x_v\\notin S$ and $Q$ means $u=v$ and either $V=G$ or $V_i\\ne G_i$ for every $i\\notin S$. The output is $[V=G]$. The minimum number $r$ and minimum fractional weight $w$ of complete rectangles covering $P$ satisfy $td\\le w\\le4td$ and $td(d+1)/2\\le r\\le tn$. All weights nonnegative with coverage at least one per legal pair. Public deterministic maps, free local work, zero error on legal triples, fixed binary lengths, only indicated arguments and no other transcript. The least separate lengths of $\\alpha,\\beta$ in $f=D_1(\\alpha(x),y,z)=D_2(\\beta(x,y),z)$ are $0,b_*$ with $\\log_2 n\\le b_*\\le\\lceil3\\log_2 n\\rceil$. Over all chains $f=D(B(A(x),y),z)$ the minimum of the larger of the lengths of $A,B$ is exactly $\\lceil(d+1)\\log_2 n\\rceil$.",
+  "family": "CHECK",
+  "test": "Give a separate verdict for each mathematical claim within the fixed binary contract. Review by 16:22:30 UTC or on resolution. Structural review only, no cryptanalysis or solver development.",
+  "verifies": "sb-cover",
+  "summary": "Confirmed all six finite claims. For every admissible table family the optimal larger message has $\\lceil(d+1)\\log_2 n\\rceil$ bits although $td\\le w\\le4td$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "communication-complexity",
+    "combinatorics"
+  ],
+  "significance": "At $n=2^d$ with $d\\ge4$ the exact deterministic cost is $d(d+1)$ while $b_{\\ast}+\\sqrt{wb_{\\ast}}=O(d^{3/2})$. A mixed rectangle cannot remove this gap. The fractional substitution fails under product legality.",
+  "prior": "Efremenko et al. (ICALP 2026, Definition 19, Lemma 20 and Claims 21–22) avoid agreements but require the exact intersection. Hajiabolhassan and Moazami (v2, Theorem 1 and Section 4) treat the incidence block. Watts (2006, Section 2) gives the fractional symmetry formula. Combined priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-cover/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-cover/boxes.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-cover/Rows.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-cover/Weights.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-cover/Codes.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-cover/cases.py"
+  ],
+  "published": "2026-12-27T12:40:21Z",
+  "obligation": "cover",
+  "premises": "Integers $d\\ge2$, $n\\ge d^2$, $t=2(d+1)$. Any $n^{d+1}$ tables over $[n^2]$ of length $n$ with pairwise agreement at most $d$ work. Both promises are required. The reader sees its question and only the final report. One common chain is exact on every legal triple, with fixed binary lengths, public deterministic maps, free work and no other transcript. Nonnegative weights cover all legal supplier–question pairs.",
+  "gap": "No missing premise for the assigned statements. The additional Lean checks cover the integral bounds, real-weight lower bound and separate report lower bound in counts. Bit rounding and the exact calculation for mixed rectangles are hand proofs. Prior exposure was frozen. The best universal replacement and any extension to a different order or error model remain open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T12:22:59Z",
+      "test": "A rectangle can serve several reader positions, so adding single-position integral cover lower bounds could be invalid. Enlarge each left side to its projection box, restrict all but one coordinate, and test whether a weighted count of useful separating rows over these slices can charge a box at most once. Attack this by nearly full projections and check the smallest case $d=2,n=4$ with mixed boxes. Independently price fractional coverage by the mass of a box against uniform maximal forbidden sets. Test the message bounds by finding forced cliques of observer inputs on a single first-message fiber, allowing different supplier words for each pair, and by packing agreement sets for the separate report. Check integer ceilings, non-prime-power family existence, boundary $n=d^2$, and whether the argument really holds for every admissible family.",
+      "exposure": "Reused CHECK session. I reviewed the opening deterministic chain and its separate public-coin table, including the program brief, baseline, cover question, strategy, index searches and portions of run records. I knew the representative substitution and projection/fiber arguments, and the existing sampling loss for fractional covers. Earlier context may have included cover leads or progress. I have no specific recollection of reading a proof or code of this new statement. Treat this as an informed review."
+    },
+    "pin": {
+      "at": "2026-12-27T12:23:16Z",
+      "revision": "334664b7673381040ed5daff4fd39aa21c23e341",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cover/Chain.lean": "f888ce83278336fadc105df5551e8bc6b0c151d46e4e92068aaf8d7b837c18c5",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cover/Cover.lean": "cbf11447a87348b129bcd85e9fae94fd264ffb73f1be2082471f47e07d86669f",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cover/Instance.lean": "795716dd9f5569aacb54c2e51c94c8f5645e554a2e53e545030730f2b2085380",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cover/Tables.lean": "c2b05cf169247e76e3b6372a7c3ac0ec891db3b8aaa29e06e8d666672618e53d",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cover/check.py": "077ac683d4784d42e935ab1805173182128a72df6c2605f57519e88af70689ea",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cover/comparison.md": "ae47c8e1d3a28ccbcd556e52c4d23e6630c79cfd834fc674fa853d0f769f7e54",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cover/proof.md": "7e9d6eaa3631bf8b20132f976a08d240d9b141c3385a28b103431d67583ecd23",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-cover/result.md": "9e2085d180dbe1fd2ea5920baf9f8ac583c9b239df3ef2c6407a35681b5ed7b7",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-cover.json": "f3bf15b1ce6036f2222a6a1e80b6067c719d10db4efac2cfd13035480b10ba26"
+      }
+    }
+  }
+}
