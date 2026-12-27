@@ -26,7 +26,8 @@ def main():
             source = out/f'{module}.lean'
             source.write_bytes(data)
             check(f'--root={out}', '-o', out/f'{module}.olean', source)
-        check(f'--root={here}', here/'Marked.lean')
+        check(f'--root={here}', '-o', out/'Marked.olean', here/'Marked.lean')
+        check(f'--root={here}', here/'Boundary.lean')
 
 
 if __name__ == '__main__':
