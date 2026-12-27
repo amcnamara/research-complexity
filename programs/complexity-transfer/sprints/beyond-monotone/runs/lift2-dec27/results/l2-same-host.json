@@ -1,0 +1,43 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-same-host",
+  "question": "For the exact two-address vertex promise of l2-global on each fixed simple bounded-degree edge expander with arbitrary public odd charge and both closures, resolve whether $C_0(G)+1\\le(C_1(G)+1)^a$ with $a$ depending only on the degree and expansion bounds. Retain the same host, ports, charge, physical binary gates, free fan-out, arbitrary redesign and one unary NOT counting all producers. Compare 467830140a56f863779f8974894887f7a23b3aee and the disjoint-block restriction dbcffb5f0ed855d9d5763413ebbcb9ba0c6f4892. Target the relative cost directly, even when the absolute search exponent remains unknown. Avoid duplicating LOSS on linear lifting or restricting to hosts chosen for the construction. Test whether two disjoint connected regions can each retain a fixed power of the original cost, or find a different simulation or a quantified obstruction to this extraction. Structural only, no cryptanalysis or solver development. Protected through 18:48:42 UTC or decisive handback.",
+  "family": "GLOBAL",
+  "test": "Try an adversarial high-girth family or a family with cheap regional restrictions and expensive recombination. Price the reverse conversion for every output and separate failure of a proposed restriction from failure of polynomial comparison. Record the first separating criterion before testing.",
+  "verifies": null,
+  "summary": "Across a $k$-edge cut, monotone messages from a connected shore that forget internal labels on point inputs require $2^k$ signals. Unrestricted polynomial comparison remains open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-global",
+    "uses=lift2-dec27/l2-check",
+    "uses=lift2-dec27/l2-escape"
+  ],
+  "subjects": [
+    "negation-limited circuits",
+    "monotone regional circuits",
+    "spanning trees"
+  ],
+  "significance": "With $N=C_1+1$, overlap of $O(\\log N)$ edges is affordable for two regions retaining fixed powers. The restricted assemblies already need the full linear exponent. For unrestricted redesign it suffices to reject inverse-polynomial mass under every connected-support distribution with a polynomial-size monotone test accepting all rows, with costs measured in $N$.",
+  "prior": "Extends the disjoint-block comparison at dbcffb5f to common vertices and priced edge overlap. Uses the connected affine promise in ESCAPE and the parity count in CHECK. Burton and Pemantle Section 4 supplies tree background and Lovász supplies covering context. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-same-host/evidence.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-same-host/overlap.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-same-host/relative.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-same-host/interface.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-same-host/paths.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-same-host/cuts.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-same-host/Cover.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-same-host/Interaction.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-same-host/Splice.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-same-host/check.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-same-host/paths.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-same-host/cuts.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-same-host/supports.py"
+  ],
+  "published": "2026-12-27T16:08:09Z",
+  "obligation": "circuit",
+  "premises": "Same connected simple host, public odd charge, two-address vertex ports, both order closures. Count all physical binary AND and OR gates and one shared unary NOT including its producer, with free wires and fan-out. Overlap and the distribution criterion allow arbitrary redesign. The fixed-cut lower bound requires monotone messages from a connected shore with the stated invariance on single-assignment inputs. The varying-cut gate bound uses bounded degree, edge expansion, balanced connected shores, explicit regional products and common translation symmetry on spliced rows.",
+  "gap": "The two cheap paths test a particular partition. No proof that every host has two subgraphs retaining fixed powers at affordable overlap, or that arbitrary circuits use these interfaces. The unrestricted same-host polynomial comparison remains open. The earlier absolute exponent uses external lifting, degree and minor premises. Lean checks counting, causal comparisons and the splice identity. Graph realization, tree probabilities and uniform test extraction are by hand. Independent review pending."
+}
