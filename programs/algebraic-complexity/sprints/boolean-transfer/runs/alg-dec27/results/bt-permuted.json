@@ -1,0 +1,37 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-permuted",
+  "question": "Retire the unpermuted sum-of-ranks test following bt-bands. Keep (1) in gap.md, $\\mathbb F_2$, bounded span, $d=r^2$, $\\log_2 q\\ge d^3$, $Q=q+2$, polynomial gate count and summed extension dimensions. At each internal vertex of each separated vertex-disjoint path placement, retain instead the tuples $(i,\\pi_v(i))$ on its directed path edges with arbitrary independent permutations of the labels fixing zero. Other edge labels are zero. The correct summed sparse-filter identity (2) is the tensor of the composed path permutations. Does requiring all these tests at cap $2\\le k\\le r$ exclude $d+O(d)$ degree for some slowly growing $k$, or can one polynomial-size, linear-degree circuit still pass all of them and err on individual sparse inputs? The circuit must be fixed before any placement and permutations. Also test agreement on the bounded-total control in bt-bands. Prove a necessary new obstruction for the actual grid or a counterexample to this entire test. Do not infer sufficiency from a summed identity. This is the last summed-placement probe if it fails. Protected through 08:24:47 UTC unless resolved earlier. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Preserve the existing run and clock.",
+  "family": "GRID",
+  "test": "Check the simultaneous dependence on nondefault incoming and outgoing labels at one site, then independent permutations at all sites with a common-band computation. Count all constants, local gates and degrees, including cancellations.",
+  "verifies": null,
+  "summary": "For fixed $a$, one polynomial-size horizontal band circuit of linear degree passes all permuted path sums through cap $r$ and agrees through total weight $ad$, yet errs at $ad+1$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-bands"
+  ],
+  "subjects": [
+    "functional arithmetic circuit lower bounds",
+    "permutation matrix products",
+    "grid state sums"
+  ],
+  "significance": "Retires the independently permuted summed path tests for linear degree. For maximum cap $2\\le H\\le\\lfloor Q^{1/d}\\rfloor$ the optimal excess for the simultaneous tests has order $\\max\\{d,rH\\}$. A stronger test would need information about individual supports.",
+  "prior": "Extends bt-bands (1), (2), (10)–(18). Cui et al. Theorem 3.8 routes equal labels. He and Rossman Theorem 2 requires invariant formula syntax and Rossman Theorem 1.6 restricts formula depth and basis. Here a table implements the local permutation and multiple label comparisons together. Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-permuted/return.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-permuted/construction.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-permuted/site.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-permuted/rows.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-permuted/packing.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-permuted/bands.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-permuted/mixture.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-permuted/Site.lean",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-permuted/Boundary.lean"
+  ],
+  "published": "2026-12-27T07:49:45Z",
+  "obligation": "formal",
+  "premises": "Parity over $\\mathbb F_2$, $d=r^2$, $Q=q+2$, $\\log_2 q\\ge d^3$, fixed integer $a\\ge1$. One binary arithmetic DAG with reuse and affine leaves, on all Boolean inputs a sum of products of factors on at most two consecutive rows. Polynomial gate count including factors and polynomial total extension dimension. All vertex-disjoint simple paths of length at least two, independent zero-fixing permutations, zero off-path labels, every terminal label and every common cap $2\\le k\\le r$ simultaneously.",
+  "gap": "The summed identities miss an individual input inside a separated path at total weight $ad+1$ with at most $a+1$ entries per table. Correctness at all individual sparse settings for unbounded $k=O(r)$ remains open. No transfer to unrestricted DAGs follows."
+}
