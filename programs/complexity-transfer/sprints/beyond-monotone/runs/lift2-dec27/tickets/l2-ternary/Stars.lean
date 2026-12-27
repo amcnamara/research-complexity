@@ -91,6 +91,61 @@ theorem restricted {A B : Bit → Prop} {a b : Bit}
   obtain ⟨u,v,hu,hv,rfl⟩ := hz
   rw [ha u hu, hb v hv]
 
+/-- Replace a forced star by its completion. At a passing central
+star the same common bits work after both private visits. -/
+def visit (s : Finset I) (a : I → Letter) (u : I → Bit) (i : I) : Letter :=
+  if (holes s a).card ≤ 1 then some (u i) else a i
+
+theorem visitReads {s : Finset I} {c : Bit} {a b : I → Letter} {z u v : I → Bit}
+    (p : ∀ e ∈ s, reads (a e) (b e) (z e)) (e : ∑ j ∈ s, z j = c)
+    (f : completes s c a u) (g : completes s c b v) {i : I} (hi : i ∈ s) :
+    reads (visit s a u i) (visit s b v i) (z i) := by
+  have cpl := validAtStar p e
+  have ha : allows (visit s a u i) (z i) := by
+    unfold visit
+    split
+    · rename_i h
+      exact Or.inr (congrArg some (forced h f cpl.1 hi))
+    · exact (p i hi).1
+  have hb : allows (visit s b v i) (z i) := by
+    unfold visit
+    split
+    · rename_i h
+      exact Or.inr (congrArg some (forced h g cpl.2 hi))
+    · exact (p i hi).2.1
+  refine ⟨ha, hb, ?_⟩
+  rintro ⟨h₁,h₂⟩
+  apply (p i hi).2.2
+  unfold visit at h₁ h₂
+  split at h₁
+  · contradiction
+  split at h₂
+  · contradiction
+  exact ⟨h₁,h₂⟩
+
+def stable (s : Finset I) (c : Bit) (a : I → Letter) : Prop :=
+  (holes s a).card ≤ 1 → ∃ u : I → Bit, (∀ i ∈ s, a i = some (u i)) ∧
+    ∑ i ∈ s, u i = c
+
+/-- No vertex answer on the product of the two stable domains. -/
+theorem noVertex {s : Finset I} {c : Bit} {a b : I → Letter} {z : I → Bit}
+    (deg : s.card ≤ 3) (p : ∀ i ∈ s, reads (a i) (b i) (z i))
+    (sa : stable s c a) (sb : stable s c b) : ∑ i ∈ s, z i = c := by
+  have exactSum : ∀ a : I → Letter, stable s c a → (holes s a).card ≤ 1 →
+      (∀ i ∈ s, allows (a i) (z i)) → ∑ i ∈ s, z i = c := by
+    intro x sx hx ok
+    obtain ⟨u, hu, he⟩ := sx hx
+    refine Eq.trans (sum_congr rfl ?_) he
+    intro i hi
+    have bit := ok i hi
+    rw [hu i hi] at bit
+    simpa [allows, eq_comm] using bit
+  rcases subcubic deg p with left | right
+  · exact exactSum _ sa left (fun i hi => (p i hi).1)
+  · exact exactSum _ sb right (fun i hi => (p i hi).2.1)
+
+#print axioms visitReads
+#print axioms noVertex
 #print axioms sameBit
 #print axioms validAtStar
 #print axioms forced
