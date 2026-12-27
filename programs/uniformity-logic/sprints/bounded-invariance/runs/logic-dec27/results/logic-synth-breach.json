@@ -1,0 +1,39 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-synth-breach",
+  "question": "Under syntax and clock, test a different inspector. On a deterministic one-way two-head bit machine and unary bound $n$, ask whether any word of length at most $n$ violates the specified distance cap, counting all steps including rejection and halts, irrespective of acceptance. Compare logarithmic, unit squared-logarithmic and root caps. Does this test capture the corresponding checked acceptance inspectors by fixed-description polynomial translations or admit an easier uniform algorithm? State both polarities and separate exact, inclusive and global questions. Check the closest prior work and distinguish promises from detection. Structural only, no cryptanalysis or solver development. Protect through 11:51 UTC unless resolved or decisively blocked.",
+  "family": "SYNTH",
+  "test": "A deliberate late separation could be faked by an invalid prefix or could happen at a length belonging to the next source time. Test truncation, suffixes and time zero.",
+  "verifies": null,
+  "summary": "Through a unary bound, detecting any distance breach is equivalent to checked acceptance at squared-logarithmic and root caps. Logarithmic breach is polynomial per fixed machine.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-syntax",
+    "extends=logic-dec27/logic-clock",
+    "extends=logic-dec27/logic-clock-square",
+    "uses=logic-dec27/logic-check-gap",
+    "uses=logic-dec27/logic-synth",
+    "uses=logic-dec27/logic-syntax-rate"
+  ],
+  "subjects": [
+    "two-head automata",
+    "finite synchronization"
+  ],
+  "significance": "Even always rejecting machines capture inclusive checked existence and its complement at the larger caps. For roots, deterministic inspection characterizes p-optimality for TAUT and short nondeterministic compliance characterizes length optimality. The exact squared-log test retains only final segments within binary lengths.",
+  "prior": "Ibarra and Tran, TCS 449, section 7.1, Theorems 14 and 16 treat constant synchronization. Holzer, Kutrib and Malcher, Example 9 give adjacent histories. Chen and Flum, Pr998, Corollary 7 and Theorem 8 supply the inclusive criteria. SYNTAX already used an unlimited suffix for global compliance. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-breach/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-breach/root.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-breach/bands.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-breach/exact.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-breach/Extension.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-breach/Breach.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-breach/signals.py"
+  ],
+  "published": "2026-12-27T08:21:42Z",
+  "obligation": "syntax",
+  "premises": "Two deterministic one-way heads read one bit word. Count all configurations, including marker arrivals, loops and rejecting halts. A verified accepting history alone releases a finite last motion. The unary bound and the cost of writing each query are charged. The target is fixed per source. Use $h(m)=\\lceil\\log_2(m+2)\\rceil$, unit $h(m)^2$, and either $c\\lfloor m^{1/d}\\rfloor$ or $c\\lceil(m+1)^{1/d}\\rceil$ for fixed integers $d\\ge2,c\\ge1$.",
+  "gap": "The row checks, clock implementation and complexity deductions need independent review. Lean covers the extension invariant, root arithmetic and conditional release implications. Exact squared-log breach cannot reproduce alternating spectra by nondecreasing polynomial lengths. Arbitrary reorderings and a converse to unrestricted proof-system optimality there remain open."
+}
