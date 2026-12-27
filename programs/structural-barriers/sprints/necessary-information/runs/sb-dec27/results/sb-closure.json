@@ -1,0 +1,33 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-closure",
+  "question": "Use --obligation barrier. In sb-marginals at f430184e6a5a7bd199f9913a4eda499990e6c178 use the same signed inputs and exact observations, including base address digits and all patterns through order $k=\\lfloor\\delta a\\rfloor$ for fixed $0\\lt\\delta\\lt1$, $m=2^a$, $w\\le a^2$, $w/a\\to\\infty$. Determine whether every profile has at most $2^{O_\\delta(ma)}$ compatible tables and whether for some fixed positive $\\delta$ one such profile contains $2^{\\Omega(ma)}$ tables, a linear-cost member and a member requiring $\\Omega(ma)$ prepared work-head moves despite arbitrary fixed input permutations. Keep the fixed machine, common preparation, halting and wrong-length conditions. Distinguish the ceiling of the gate counting argument from a gate upper bound. This decides whether the shared counting method can separate the two models at this scale. Protect to 17:15 UTC or resolution. Structural only, no cryptanalysis or solver development. Use project math conventions.",
+  "family": "BARRIERS",
+  "test": "Supervisor deduction to verify and record. Put $d=\\lfloor k/2\\rfloor$. Squared real polynomials force every possible row into the degree-$d$ closure of one table. Compare Nie and Wang arXiv:1402.3018v2 Proposition 5.2, where this evaluation rank is at most $m$. If a degree-$r$ squarefree monomial cannot be reduced to lower degree on that union of rows, its digits realize every pattern, so $\\binom rd\\le m$ for $r\\ge d$. Try factoring a spanning family into boundedly many degree-$d$ pieces. For sharpness try $Ca$ active data columns and pad by functions of high digits alone. Choose $C$ large and $\\delta$ small to pay for all permutations. Preserve cheap lookup on the tape. Stop at sharp cardinality and separation or the first proved obstruction. Do not infer a uniform circuit construction merely from a short description.",
+  "verifies": null,
+  "summary": "At $k=\\lfloor\\delta a\\rfloor$ with fixed $0\\lt\\delta\\lt1$ and $m=2^a$, every profile has at most $2^{O_\\delta(ma)}$ tables, and at $\\delta=1/8$ one profile has $2^{8ma-o(ma)}$ tables, all with linear gate cost, yet optimal movement ranges from $\\Theta(m)$ to $\\Theta(ma)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-marginals"
+  ],
+  "subjects": [
+    "Bounded degree closure and binary evaluation rank",
+    "Named marginal counts",
+    "Prepared tape movement and circuit size"
+  ],
+  "significance": "At a fixed fraction of the address length the number of choices in a profile still forces a logarithmic gap in optimal movement despite arbitrary fixed layouts. The same large profile has a linear circuit for each member. The two description counts now have different consequences.",
+  "prior": "Nie and Wang v2 Proposition 5.2 transfers evaluation rank once the squared real moments give closure. Golovnev et al. APPROX/RANDOM 2024 Corollary 4 yields the ceiling via binary rank. Moran and Rashtchian v3 Lemma 3.1 gives the shattered monomial span. The matched implementations and layout count require separate arguments. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-closure/closure.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-closure/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-closure/Closure.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-closure/profiles.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-closure/padded.py"
+  ],
+  "published": "2026-12-27T13:33:36Z",
+  "obligation": "barrier",
+  "premises": "For each fixed $0\\lt\\delta\\lt1$, let $m=2^a$, $k=\\lfloor\\delta a\\rfloor$, $w\\le a^2$ and $w/a\\to\\infty$. Retain the signed decision, named counts through $k$ including digits, complements and doubled rows, coherent cuts with hidden pivot labels, conditional counts and raw recovery. At $\\delta=1/8$ one profile contains $2^{8ma-o(ma)}$ decisions and forces the padding in every member. Every member has $\\Theta(m)$ paid De Morgan gate cost with free fanout. A repeated table takes $\\Theta(m)$ moves. One hard sequence requires $\\Theta(ma)$ moves against every fixed deterministic control with pausable one-way input, one fixed-alphabet work tape, arbitrary common preparation and all fixed input layouts. Exact halting decision through the end marker on positives and rejection of wrong lengths.",
+  "gap": "Counting tables in one profile against all small circuits stops at linear size. The constructive linear gate upper bound uses forced padding in the displayed profile. General profile gate costs remain open. The hard sequence is existential. Lean verifies the finite cardinality ceiling. The asymptotics and implementation bounds are hand arguments without independent review or a class implication."
+}
