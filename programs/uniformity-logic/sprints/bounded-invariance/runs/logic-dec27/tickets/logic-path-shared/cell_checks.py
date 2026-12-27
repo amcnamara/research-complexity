@@ -35,6 +35,11 @@ def examples():
     histogram = Counter(C.lift(8, c, i) for i in range(factorial(8)))
     assert len(histogram) == 4 and set(histogram.values()) == {10080}
     assert all(C.cell(8, g) == c for g in histogram)
+    # Check the whole source orbit, including the four loop positions on anchors.
+    cells = Counter(C.cell(8, 1 << (9*i)) for i in range(8))
+    assert sorted(cells.values()) == [1, 1, 1, 1, 4]
+    assert all(k.size == n for k, n in cells.items())
+    print("single-loop orbit splits into sizes", sorted(cells.values()))
     # Reduced width. First column is constant, the second separates two groups.
     x = sum(1 << (99-(10*i+1)) for i in range(2, 6))
     c = classify(10, x, 1)
