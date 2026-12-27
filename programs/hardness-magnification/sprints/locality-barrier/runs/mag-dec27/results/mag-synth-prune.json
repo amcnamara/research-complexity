@@ -1,0 +1,37 @@
+{
+  "program": "hardness-magnification",
+  "sprint": "locality-barrier",
+  "run": "mag-dec27",
+  "id": "mag-synth-prune",
+  "question": "At $s=n^2$, $N=2^n$, paid De Morgan gates, call a decision DAG irredundant under pinning if fixing any nonconstant gate output globally to either constant, including at the output designation, changes the function on some input. Constants and raw input vertices are exempt. From any exact decider of size $S$, is there such a decider of size $S+O(N)$ on which every fixed set of actual wires distinguishing all accepted inputs has size $\\Omega(N)$? Target $(1-o(1))N$. Otherwise give a quantitative property that pinning forces. Permit arbitrary free decoding and raw taps, count all added gates. Distinguish this condition from minimality, deletion with rewiring, and adaptive inspection. Cost obligation. Structural work only, no cryptanalysis or solver development. Protect through 10:24:44 UTC unless settled, subject to the hour-four screen.",
+  "family": "SYNTH",
+  "test": "Supervisor control. The guard of mag-synth-adaptive can simply be fixed to one. On its zero and unit inputs old labels are laminar, so adding $R$ binary gates and emitting $D$ fixed bits still needs $R+D\\ge N$ by counting distinct old ancestors at the boundary. Can two different necessary branches preserve this obstacle after all single-gate constant simplifications? Check each auxiliary gate against both constants and ensure pruning cannot reveal informative old wires. Compare the corresponding oracle model and identify what this decides about normalization.",
+  "verifies": null,
+  "summary": "At $s=n^2$, any exact decider of size $S$ admits a redesign of size at most $S+7N-6$ with every nonconstant gate sensitive to both pins and fixed recovery requiring $N$ wires. Even forbidding equal-function vertices costs only $O(N)$ extra.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mag-dec27/mag-synth-adaptive",
+    "uses=mag-dec27/mag-oracle"
+  ],
+  "subjects": [
+    "Decision circuits irredundant under single output pins",
+    "Fixed observation after binary or oracle postprocessing"
+  ],
+  "significance": "Single gate pinning and merging equal functions do not ensure narrow recovery. Added binary gates and fixed outputs together must number at least $N$ here. On a comparable packed oracle example the same price can be $o(N)$.",
+  "prior": "Popkov 2018, Theorem 1, counts fault-detecting test inputs in a basis with ternary parity. The earlier adaptive guard allows a harmless pin. The new partition forces each single fault in either branch into the rejected part of the normal image. Priority is open.",
+  "evidence": [
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-prune/comparison.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-prune/pinning.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-prune/dual.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-prune/oracle.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-prune/verified.md",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-prune/Chain.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-prune/Prune.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-prune/Boundary.lean",
+    "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-prune/controls.py"
+  ],
+  "published": "2026-12-27T07:14:05Z",
+  "obligation": "cost",
+  "premises": "Exact MCSP at $s=n^2$, $N=2^n$ for sufficiently large $n$. Both levels charge De Morgan gates once per physical gate. A pin fixes all uses of one nonconstant gate, including an output designation. Constants and raw inputs are exempt. Fixed observations include raw inputs and arbitrary free decoding. Added gates read existing wires without changing the decision implementation.",
+  "gap": "Complement-aware rewiring still saves gates. Existence of a near-linear ordinary decision implementation, fixed recovery for size minimizers and the unrestricted decision cost remain open. Lean covers the chain faults, abstract pruning and boundary price. Circuit instantiation, dual version and oracle comparison are hand proofs."
+}
