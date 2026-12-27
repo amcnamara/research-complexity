@@ -1,0 +1,34 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-online",
+  "question": "Test a specific online lower bound on a one-way pausable input and one blank work tape. Preserve preprocessing, order, probes, total cost and output times. Give a reduction to a single final decision or isolate the first unforced read with a counterexample. Structural work only. No solver development or cryptanalysis.",
+  "family": "ONLINE",
+  "test": "Compare advance knowledge of requests, reusable contents and no resets. State how two continuations of one deterministic state force an event or permit delay.",
+  "verifies": null,
+  "summary": "On one work tape, immediate binary convolution answers can cost $\\Omega(n\\log n)$ on average while their final parity takes $O(n)$ time",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "online",
+    "information-transfer"
+  ],
+  "significance": "A distinct legal test at every prefix permits delay. Local determination suffices to charge the scan. For interval tests normalized by ordered pair multiplicity, one terminal bit yields at most $n-1$ bits of total conditional entropy, sharply.",
+  "prior": "Clifford, Jalsenius and Sach, Theory of Computing 2019, Theorem 1.2 and §4.2, and ESA 2016, Theorem 1. Reisch and Schnitger, FOCS 1982, Lemma 2.1. The work-head code and delay tradeoffs are derived separately. Priority remains open.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online/result.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online/deadlines.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online/decision.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online/radius.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online/selector.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online/intervals.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online/checks.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online/Summary.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-online/Prefixes.lean"
+  ],
+  "published": "2026-12-27T07:10:08Z",
+  "obligation": "online",
+  "premises": "One fixed deterministic control, separate pausable one-way input and one initially blank two-way work tape. Exact binary convolution with lags $1,2,4,\\ldots$ below pattern length $n$ and $n$ independent fair data bits for the comparison, with $n$ a power of two. All transitions count, including preprocessing, stalls and the final sweep. A single logged prefix serves every legal suffix without resets.",
+  "gap": "The final decision need not reveal even $y_1=x_0$ at its online deadline. Exact truth-table membership supplies no established local recovery guarantee or way to charge alternative continuations on a single completion. No MCSP bound. The tape and entropy proofs await independent review."
+}
