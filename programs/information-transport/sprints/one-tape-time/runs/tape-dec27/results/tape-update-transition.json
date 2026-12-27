@@ -1,0 +1,37 @@
+{
+  "program": "information-transport",
+  "sprint": "one-tape-time",
+  "run": "tape-dec27",
+  "id": "tape-update-transition",
+  "question": "Your predictor ceiling permits a free renaming at each cut. Test a strictly stronger relaxation that keeps one evolving tape, the same initial layout on common pasts, unit travel and agreement of untouched cells in overlapping views. Any allowed alteration must be confined to reached cells. State exactly what reads determine each new name, and what arbitrary computation the relaxation grants. Either force a fresh movement cost beyond the old predictor ceiling on a specified sparse family or prove a ceiling for these constraints by a compatible representation. Separate the cost of changing data from the cost of computing a new name. Preserve stalls, free prefix encoding and one final decision. Use the update obligation. Protect three hours from claim or until decisive evidence. Structural only, no cryptanalysis or solver development.",
+  "family": "UPDATE",
+  "test": "Test the same pre-read state on incompatible futures, a guessed circuit, append-only recording of the input, a delayed scan and unrestricted lookup on a visited interval. A construction that makes free computation powerful is a valid failure control if it respects your proposed consistency constraints. Compare to your published disjoint-list score.",
+  "verifies": null,
+  "summary": "For sparse evaluation words of log catalogue size $K$, free lookup on $b$ walked cells costs $\\Theta(NK/b)$ work-head moves for $2B\\le b\\le K$ with $B$ bits per field symbol.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape-dec27/tape-update",
+    "uses=tape-dec27/tape-reuse",
+    "uses=tape-dec27/tape-window",
+    "uses=tape-dec27/tape-source"
+  ],
+  "subjects": [
+    "work-head movement",
+    "bounded lookup"
+  ],
+  "significance": "For $K^2=o(N)$ the disjoint-list score is at most $N+K^2$, yet span $b=o(K)$ forces superlinear motion here. At span $K$ a walked frame with constant tracks suffices for linear travel on any catalogue of this size. Test the actual computation of that transition before claiming a transfer.",
+  "prior": "Thistlethwaite v1 on tiled splicing and evaluation recognition, Khanukov v1.0.1 on adaptive windows and rows, REUSE on unequal durations, WINDOW on sparse calibration, SOURCE on row projections and UPDATE on free lists. This derivation prices private lookup state only at real crossings and matches the span dependence by a walk.",
+  "evidence": [
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-transition/transition.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-transition/Replay.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-transition/Bill.lean",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-transition/checks.md",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-transition/visits.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-transition/walk.py",
+    "programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-update-transition/prices.py"
+  ],
+  "published": "2026-12-27T07:37:14Z",
+  "obligation": "update",
+  "premises": "Exact evaluation membership with $B=3\\ell$, $k=2^\\ell$, $K=kB$, $N=2^B B$. One prepared tape per fixed first $k/2$ values, arbitrary copies, fixed alphabet and ordinary control, unit travel, pausable input, one final bit. Lookup reads and rewrites at most $b$ walked cells with no private state between commands. Under uniform legal continuation, except with probability $N^{-10}$, every accepting path from that common entry costs $\\Omega(NK/(B+b))$ moves for $1\\le b\\le K$. Batching matches for $2B\\le b\\le K$.",
+  "gap": "Uniqueness of a donated projection uses distance of the entire accepting set. A small-circuit verifier can accept other tables. The bound also holds for sound local guesses from the common entry. No deterministic-only charge or threshold-uniform gain follows. The tape translation, interpolation and implementation remain hand proofs. Independent review and priority are open."
+}
