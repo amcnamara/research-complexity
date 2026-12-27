@@ -1,0 +1,59 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-intervals",
+  "question": "For $n\\ge2$, the inputs are arbitrary $n$-bit addresses $x,i$ and an arbitrary binary table $V$ indexed by all $n$-bit addresses. Compute $[x=i]V_i$. A layered program starts in a specified state. Its layer, state and public seed determine one wire to query and how its bit determines the next state, without jumps. On every input and seed read all $2n+2^n$ wires exactly once, one per layer, with at most $\\lceil n/\\log_2 n\\rceil$ maximal nonempty runs of table queries per path. The order can be adaptive. The final state and seed determine the answer. Charge all control in the maximum layer width over layers and seeds. Layer and gate descriptions are free. For public coins require success at least $2/3$ on every input fixed before independent coins. For exact deterministic computation require correctness on all inputs without coins. Is it true that the minimum width in each of these two models is $\\Theta(n^2/\\log_2 n)$ as $n\\to\\infty$?",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze your own adverse test before receiving the revision. Review the statement as written. Use project math conventions. Protect for four hours or until resolution, respecting cutoff. Structural only. No cryptanalysis or solver development.",
+  "verifies": "sb-path-intervals",
+  "summary": "With at most $\\lceil n/\\log_2 n\\rceil$ table runs per path, exact and public-coin read-once lookup of $[x=i]V_i$ both require and achieve width $\\Theta(n^2/\\log_2 n)$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "branching programs",
+    "information"
+  ],
+  "significance": "The grid phase can vary by path. Keeping a prefix of minimum charge at each merge preserves the required coverage. The resulting layer descriptions predict every diagonal answer without the original clock. An independent countdown scan achieves the matching order.",
+  "prior": "Informed review after twelve previous checks. No identified prior review of this precise cap. Beame and Vee, STOC 2002, Proposition 3.1 uses oblivious alternations. Bollig, TR07-110, Theorem 1 counts total size for direct storage access. Priority remains open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-intervals/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-intervals/Shifted.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-intervals/SlabTree.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-intervals/phases.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-intervals/counter.py"
+  ],
+  "published": "2026-12-27T16:39:54Z",
+  "obligation": "redesign",
+  "premises": "For $n\\ge2$, arbitrary $n$-bit addresses $x,i$ and every $2^n$-bit table. Each path reads every wire exactly once, one per layer, without jumps. Only the layer, state and seed determine the query and reply transitions. The state and seed determine the output. Descriptions and layers are free. Maximum width over layers and seeds charges all control. The interval cap holds for every input and seed. Require exact deterministic answers or success at least $2/3$ per input fixed before independent public coins.",
+  "gap": "No missing implication for the stated order. Strict Lean covers grid choice, unions, child widths and the tree recurrence. The program reduction, replay argument, scan and growth estimates are hand proofs. The parent build uses eight modules outside the pin and was not rerun. Expected interval caps and optimal leading constants remain outside the verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T16:22:33Z",
+      "test": "Try to save width by encoding the address in the start layer of a table run, letting table answers change its duration, then merging different histories. Test the splice rule that a reachable state and layer fix the unread wires even when the order depends on answers. On equal addresses and a uniform table, charge each useful run against remaining address uncertainty and the states available at its start and end. Check the effect of variable boundaries, address bits split between copies, the last run, and fixing coins only on average. For the upper bound try unequal address chunks with exact equality checks and count live control states including transitions into and out of table runs. Test power-of-two rounding and small schedules.",
+      "exposure": "This is a reused CHECK session. I reviewed twelve previous claims in this run through noisy singleton and pair reads, including the opening chain, public coins and later table-prediction arguments. I know the sprint and related program material and searches, including earlier discussion of address access order and width. I have no identified prior review of this precise interval-budget statement. Only the isolated assignment was opened for this new ticket before freezing."
+    },
+    "pin": {
+      "at": "2026-12-27T16:23:02Z",
+      "revision": "eda226422d428139976991bdf2aaa2f9cef40f40",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Balanced.lean": "ab60e501aaaba6e71fe0ac9df469a7f996d2eded3e9d7cb2b6b6acc3e566c2ca",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Blocks.lean": "7c9ef44d31cf973232d70487d7562e66173f69a12336d7b9b2efde171ec61bac",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Bound.lean": "394a044f31fd05e72c2de4bc8a2f7db118d982106a4efa67c0238888951fce7d",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Fan.lean": "fb92f6c707faaa9df0b8a4be2cc8b9aef55b5dabfa87e8b05174bbcbc9c80eba",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Grouped.lean": "35e07660de3b20f1a1952b1c59f11507b1dbec3fba4adc3163b737896776cc35",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Intervals.lean": "c168ddcc41ae47e910ed51b5ebeb50edc565bbe5b489be41a4ef9cb9a78c4db3",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Pairs.lean": "aa94e119a6c3918323631c90d27b95a5273f27e2e4d3cd90fc1a75ce105f89dc",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/README.md": "9075e02c312310708a051195e9e7ea0bcb8ab5a231bc81de09e728a3fc5e597d",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Route.lean": "1d5f50a138a30bcccd4b08bcd5bc5f622dd4e4c4775441b8e0cad6cc8cdb66f0",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Scale.lean": "8a8bf1da3c24b1d8326abb6d4e3da28d156cad76b23b9b92eff8611039584f42",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/Window.lean": "6ae40d37501e4bc0e5df095a5acc3427436c57810444a0de3e64796c04e837d5",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/proof.md": "f5a93bb65fd955bd89534cfede036843cb34fbcd8438dc17cfc26d3ef0135e93",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/replay.py": "996ef2c1b9314ac9dfe4c65e53efb36870713841b7b8ac63b9e4c034265c929a",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/scan.py": "72be39326b7cb5f9fc31bcc549c8943be43d8b44d93e1b70c39106a811e3b935",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-path-intervals/verify.sh": "495308e7096c3e1a138900d959ba51fcc741831b7e7ac879a2288e46add0b134",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-path-intervals.json": "dc3bbae620274ab305d31fd73e17920b8470d3d93d84e0db6ed2fb0aa3106406"
+      }
+    }
+  }
+}
