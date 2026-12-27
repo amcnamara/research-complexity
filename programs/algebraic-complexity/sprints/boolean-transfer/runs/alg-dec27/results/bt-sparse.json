@@ -1,0 +1,34 @@
+{
+  "program": "algebraic-complexity",
+  "sprint": "boolean-transfer",
+  "run": "alg-dec27",
+  "id": "bt-sparse",
+  "question": "On the same growing square grid over $\\mathbb F_2$ as bt-grid with $d=r^2$ and $\\log_2 q\\ge d^3$, require correctness on every table with up to $k$ ones per slot, including blanks. Can the polynomial-size upper bound at degree $d+O(d)$ survive any unbounded $k=k(r)$, or can this be ruled out under explicit premises? Cost free affine leaves, binary arithmetic gates, DAG reuse and output degree after cancellation. Include every fixed $k$ as a control. One possible test is to label the active tuples by their positions among enabled entries only on shared rows and sum over the position choices. Charge both degree and gates. Try to remove the dependence on $k$ or prove a quantitative barrier to doing so at a clearly specified interface. Treat the full cube separately. A cheap circuit or a demonstrated obstruction to the strongest candidate extension ends the block. Keep the earlier threshold pin immutable. Keep work structural, no cryptanalysis or solver development. Checkpoint promptly. Protected through the hour-four review at 07:24:47 UTC unless resolved earlier.",
+  "family": "GRID",
+  "test": "Use the first two-active conflict on a strip seam and the parity when many independent conflicts occur. Distinguish limitations of a given construction from universal lower bounds.",
+  "verifies": null,
+  "summary": "Every fixed $k$ permits polynomial-size sparse grid evaluation at degree at most $(1+\\epsilon)d$ for any fixed $\\epsilon>0$. Strip mixtures of bounded width with polynomially many terms and bounded rank exponents require $\\Omega(kd)$ excess.",
+  "outcome": "candidate",
+  "links": [
+    "extends=alg-dec27/bt-grid"
+  ],
+  "subjects": [
+    "functional arithmetic circuit lower bounds",
+    "grid state sums",
+    "sparse Boolean interpolation"
+  ],
+  "significance": "Identifies how far the strip construction extends beyond the one-hot domain in Goldman Section 10. Every fixed $k$ allows arbitrarily small positive fractional excess. For unrestricted circuits, $k$ above the excess permits full-cube completion at polynomial cost.",
+  "prior": "Goldman 24754647 Lemma 4.1 and Theorems 4.2 and 8.1 give subset interpolation and at-most-one agreement. Tickman 24810625 Theorem A gives a different slice control. Cui et al. arXiv 1508.04644 Theorem 3.8 uses equal-label paths. The sparse selector and the degree charge for mixed bands are proposed here. Priority open.",
+  "evidence": [
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-sparse/return.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-sparse/circuit.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-sparse/barrier.md",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-sparse/selector.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-sparse/filters.py",
+    "programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-sparse/Filters.lean"
+  ],
+  "published": "2026-12-27T05:34:28Z",
+  "obligation": "formal",
+  "premises": "Grid over $\\mathbb F_2$, side $r$, $d=r^2$, $Q=q+2$, $\\log_2 q\\ge d^3$, up to $k$ enabled tuples per vertex including blanks. Binary arithmetic DAG with free affine leaves and output degree after cancellation. Lower bound requires the actual Boolean function to decompose into products on horizontal or vertical bands of bounded span with polynomial summed extension dimensions, and per interior table at least one terminal group of rank $Q^{O(1)}$ against all its other arguments.",
+  "gap": "Ordinary gate count need not give the band representation or the cheaper-side rank condition. The path restriction alone has a circuit of degree $d$ and size $O(dQ)$. Unbounded $k$ at linear excess for unrestricted DAGs and the corresponding full-cube lower bound remain open."
+}
