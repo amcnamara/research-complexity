@@ -1,0 +1,41 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-path-moments",
+  "question": "Keep the independent path model of logic-path-adaptive at $k+3$ points, exact zero, worst-case relative error, no extra coins or shared information, polynomial maximum calls and bit cost. Require $(\\mathbb E_r T_r(f)^2)^{1/2}\\le q(u)$ on every fixed table $f$, with $q$ tending to infinity and at most logarithmic in $u$. Determine the optimal error exponent up to logarithmic factors and whether adaptive stopping changes it. Compare with the maximum and mean bounds and test whether two calls on invariant tables remain possible at the derived rate. Structural only, no cryptanalysis or solver development. Protect through 15:19 UTC unless resolved or decisively blocked.",
+  "family": "PATH",
+  "test": "Test both a single defect and an orbit-balanced table with rare expensive branches. In any truncation argument charge the lost probability on each fixed table before taking the two independent orders. Verify the available rank bits and per-table second moments.",
+  "verifies": null,
+  "summary": "With root mean square calls bounded by $q$ per table, the optimal relative error is $q^{-4/3}$ up to logarithms, even adaptively. Stopping still allows two calls on every invariant input.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-path-adaptive",
+    "uses=logic-dec27/logic-path-random",
+    "uses=logic-dec27/logic-path-fidelity",
+    "uses=logic-dec27/logic-path-density"
+  ],
+  "subjects": [
+    "bounded order invariance",
+    "query complexity",
+    "randomness-efficient sampling"
+  ],
+  "significance": "Per-table second moments give an exponent strictly between those for maximum and mean calls. A uniform graph at each cut lets the rank supply all score samples, extending the mean comparison through logarithmic budgets as well.",
+  "prior": "Holtz, Nazarov and Peres v3 Theorem 8 and Section 3 concern exact coin simulation. INW STOC 1994 Theorems 1 and 2 give the communication method. Hoza, Pyne and Vadhan ITCS 2021 Theorem 1.4 assumes a permutation program with one accepting vertex. Here a uniform moving point carries a separate merging memory, and the output constraint is on a squared mean. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-moments/result.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-moments/endpoint.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-moments/endpoint.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-moments/Endpoint.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-moments/recycling.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-moments/recycling.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-moments/Cut.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-moments/sampler.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-moments/moments.py",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-path-moments/checks.py"
+  ],
+  "published": "2026-12-27T11:56:56Z",
+  "obligation": "path",
+  "premises": "At $u\\ge2$ use all Boolean tables on labelled digraphs with loops. Let $k$ be least with $k!\\ge2^{u^2}$. Two independent uniform orders of a directed path on $k+3$ vertices each run the same deterministic compiler using only that rank and charged table probes at size $u$. Exact zero, worst relative error, polynomial bit cost and maximum calls, zero off paths and at unused sizes. On each table $\\mathbb E_r T_r(f)^2\\le q(u)^2$ for a polynomial-time unary-computable integer $q\\ge2$ growing through $O(\\log u)$. A positive path reveals unequal replies under relabelling. The upper bound uses the earlier indexed permutation expansion estimates.",
+  "gap": "The lower bound $\\Omega(q^{-4/3})$ and upper bound $O(\\log^{8/3}(2q)/q^{4/3})$ leave logarithmic factors open. Independent review is pending, in particular for the multiscale leaf estimate and the score after seed recycling. No unrestricted inspector lower bound follows."
+}
