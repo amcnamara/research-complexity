@@ -14,8 +14,8 @@
   "cutoff": "2026-12-27T20:48:42Z",
   "review": "2026-12-27T22:48:42Z",
   "status": "accepting",
-  "as_of": "2026-12-27T15:41:41Z",
-  "catalog_revision": 9,
+  "as_of": "2026-12-27T15:43:30Z",
+  "catalog_revision": 10,
   "tickets": [
     {
       "id": "tape2-prefix",
@@ -62,9 +62,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T14:51:04Z",
-      "expires_at": "2026-12-27T16:37:22Z",
+      "expires_at": "2026-12-27T16:42:07Z",
       "description": "Which work moves must one actual MCSP continuation pay for after the prefix is stored?",
-      "checkpoint_at": "2026-12-27T15:37:22Z"
+      "checkpoint_at": "2026-12-27T15:42:07Z"
     },
     {
       "id": "tape2-layout",
@@ -75,9 +75,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-27T14:50:47Z",
-      "expires_at": "2026-12-27T16:40:40Z",
+      "expires_at": "2026-12-27T16:42:37Z",
       "description": "Can one cheap tape layout answer every late choice on the proposed MCSP families?",
-      "checkpoint_at": "2026-12-27T15:40:40Z"
+      "checkpoint_at": "2026-12-27T15:42:37Z"
     },
     {
       "id": "tape2-scale",
@@ -128,6 +128,18 @@
       "expires_at": "2026-12-27T16:39:47Z",
       "description": "Does the wrong final bit itself force costly rejection on the same prefix as a costly acceptance?",
       "checkpoint_at": "2026-12-27T15:39:47Z"
+    },
+    {
+      "id": "tape2-check-choices",
+      "question": "For each fixed rational $0\\lt\\mu\\lt1/8$ and fixed $0\\lt\\epsilon\\lt1/2$, let $N=2^n$, $S=\\lfloor N^\\mu\\rfloor$, $L=\\lfloor\\log_2 S\\rfloor$, $m=\\lfloor(1-\\epsilon)SL\\rfloor$, $a=\\lceil\\log_2 m\\rceil$, $1\\le k\\le\\lfloor L/16\\rfloor$ integral, $R=2^{4k+5}$ and $b=m+(R/2)2^a$. Use all sufficiently large $n$. YES means a full truth table in increasing binary address order has a circuit of at most $S$ binary AND, binary OR and unary NOT gates, free inputs, fan-out and output choice, either free or unit-cost constants.\n\nThere are source families fixed before the machine, with a common random seed $U$, two experiments $\\beta\\in\\{0,1\\}$, and $k$ disjoint pairs of items. For each experiment and seed there are $2^{m+k}$ distinct prefixes $p_\\beta(U,u,A)$ of length $N-b$, one for each $m$-bit string $u$ and each choice $A$ of one item per pair. Common suffixes $s_\\beta(v,T)$ of length $b$ consist of the $m$-bit string $v$ followed by a word depending only on $\\beta$ and the subset $T$ of the $2k$ items, ending with bit $\\beta$. All columns within an experiment are distinct. In that experiment the full word is YES exactly when $v=u$ and $T\\subseteq A$. Changing just the last bit of any of these YES words gives NO. The seed is independent of uniform choices of $u,A,\\beta$. No labels between experiments are asserted.\n\nUse any fixed finite-control, finite-alphabet machine with one local work head on the integer line and a separate pausable forward read-only input with permanent marker. A step may rewrite the scanned work cell, move that head at most one and advance input by zero or one. Permit common initial configuration depending only on length and threshold. No advice channel, feedback, clock, position signal, oracle or reset. One verdict through halt, with early decisions drained without work moves. Require exact deterministic decision on every word, or allow local nondeterminism with all accepting paths sound on every word and at least one per YES. Except on seed mass at most $2^{-\\delta SL}$, simultaneously for both experiments, every row, every accepting path on any extension of its prefix to length $N$, and every cut after $i$ advances with $N-b\\le i\\le N$ before the next inspection, the following holds. Let $P$ count unit work moves through this cut, $I$ the edges between the two extreme work positions reached through the cut and $H_e$ the later crossings of edge $e$ through halt. Then $P/\\sqrt{SL}+\\sum_{e\\in I}\\min(SL,H_e)/(SL)\\ge cN/R$ for positive $c,\\delta$ depending only on the machine and the two fixed parameters, uniformly in $k$.",
+      "family": "CHECK",
+      "test": "Assess the statement as given, separating the verdicts on the labels and on the motion guarantee. Freeze prior exposure and your independent adverse test before any disclosure.",
+      "verifies": "tape2-source",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can a short exact MCSP continuation test independent choices and equality while every late accepting run obeys a common motion bound?"
     }
   ]
 }

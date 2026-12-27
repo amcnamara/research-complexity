@@ -39,7 +39,7 @@ At the cut immediately after advancing off the prefix of length $N-d$, the certi
 
 ## Why the certificate is sound
 
-Use binary AND and OR, unary NOT, free input and output wires and unrestricted fan-out. Either treatment of constants works. Here are the details of the slack calculation, adapting the [selector check](https://github.com/amcnamara/research-complexity/blob/0d93f461d23574e6d8f96f8c7692c1f90ac635f3/programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-cuts/proof.md). We have $`P\lt8nk^3\ell\le S\ell/32`$, $`f,j\le2\ell`$ eventually. Polynomial multiplication at width $b uses $b^2$ binary products, at most $b^2$ XORs to collect coefficients and at most $b^2$ XORs for reduction by the fixed modulus. One more coefficient addition costs at most $b$ XORs. Four gates per XOR suffice. Thus Horner evaluation at both levels costs at most
+Use binary AND and OR, unary NOT, free input and output wires and unrestricted fan-out. Either treatment of constants works. Here are the details of the slack calculation, adapting the [selector check](https://github.com/amcnamara/research-complexity/blob/0d93f461d23574e6d8f96f8c7692c1f90ac635f3/programs/information-transport/sprints/one-tape-time/runs/tape-dec27/tickets/tape-check-cuts/proof.md). We have $`P\lt8nk^3\ell\le S\ell/32`$, $`f,j\le2\ell`$ eventually. Polynomial multiplication at width $b$ uses $b^2$ binary products, at most $b^2$ XORs to collect coefficients and at most $b^2$ XORs for reduction by the fixed modulus. One more coefficient addition costs at most $b$ XORs. Four gates per XOR suffice. Thus Horner evaluation at both levels costs at most
 
 ```math
 13\left(\lceil(n-f-j)/f\rceil f^2+\lceil f/j\rceil j^2\right)
