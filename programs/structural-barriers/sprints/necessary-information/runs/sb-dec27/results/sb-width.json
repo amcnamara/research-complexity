@@ -1,0 +1,33 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-width",
+  "question": "Use --obligation redesign. For the full domain and exact deterministic model of sb-adaptive at efed0836d760da8d2e23002878329ee6597da2ae, decide whether a fixed constant width suffices for all $n$, or prove a growing width lower bound. Two $n$-bit addresses and $2^n$ table bits, one fresh wire per layer, each path uses every wire, layer-dependent transitions free, count the entire current state and control. Any adaptive order allowed. A growing bound for fixed within-table order only must be labelled as such. Protect to 17:46 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REDESIGN",
+  "test": "Supervisor test. Counting possible table start layers across inputs gives only $2^n=O(W(n+\\log W)L)$ for width $W$ and union size $L$, useless when $L$ is comparable with $2^n$. Try the simultaneous occupancy of layers by address histories with unequal remaining wire sets instead. Compare a decision to pause an address read with one that reads it immediately. A lower bound needs to allow arbitrary table order, inconsistent addresses and partial use of earlier table answers. Stop on constant construction, growth, prior resolution or a quantified restriction changing the available argument.",
+  "verifies": null,
+  "summary": "Exact deterministic full reads for $[x=i]V_i$ require $\\Theta(n)$ states even with arbitrary adaptive wire order.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-adaptive"
+  ],
+  "subjects": [
+    "branching programs",
+    "adaptive read-once branching programs",
+    "direct storage access"
+  ],
+  "significance": "Changing the table order adaptively cannot improve on the parent scan up to constant factors in width. The optimal retained cost is $\\log_2 n+O(1)$ bits. The proof counts simultaneous histories through a shared table even when earlier answers govern the order.",
+  "prior": "Chen, Lyu, Tal and Wu, ICALP 2023 Definition 6 and Section 4.1 give the model and disjointness property. Jukna Lemma 16.1 requires mixedness, which inconsistent inputs defeat here. Bollig TR07-110 Theorem 1 counts nodes for one address and TR14-167 Section 3 compares fixed orders. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-width/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-width/width.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-width/ReadOnce.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-width/Width.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-width/replay.py"
+  ],
+  "published": "2026-12-27T14:02:43Z",
+  "obligation": "redesign",
+  "premises": "For every $n\\ge1$ and all two $n$-bit addresses and $2^n$ table bits, compute $[x=i]V_i$ exactly. Each deterministic path reads every wire once, in any adaptive order. The layer is free and all current control counts. One common table forces simultaneous distinct states for an address and its single flips unless a shallow node predicts an entire compatible subcube. The lower bound $n-\\lceil\\log_2 n\\rceil$ is formalized in Lean. The pinned parent gives $6n+4$ states.",
+  "gap": "This resolves growth for the exact full-read model, pending independent review. Pointwise randomized correctness need not preserve both completions at a merge for a common seed. No conclusion for skipped wires, arbitrary computation or complexity classes."
+}
