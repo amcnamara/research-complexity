@@ -1,0 +1,47 @@
+# Receiving verdict, sources and checks
+
+Starting revision `7cb249dda33c4273dd460773d0b5eaf2b7f88977`. I wrote the earlier price argument and had seen SYNTH's overlap calculation before this ticket. These are hand deductions with local tests. No independent review of the new bounds or priority claim is made.
+
+## Transfers and adverse cases
+
+1. [The earlier doubling](https://github.com/amcnamara/research-complexity/blob/20c8b8c31391c140f11218f76923f470543a7e47/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/transfer.md#a-general-condition-on-the-false-inputs) gives the correct truth table and small covers when high supports may be accepted. I expected that enough slack on a small minimum might allow the second invocation with a low acceptance rule. [The distance count](separation.md#a-lower-bound-uniform-over-two-complete-invocations) defeats this for slack up to half the minimum size on the reselected graphs. There is no conclusion for all splits from that count. The [separate CHECK](https://github.com/amcnamara/research-complexity/blob/6f152586444cb0c99376a3fd3e1ae82bd3f624ac/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-check-misses/review.md) confirms the original first exponent and its stated essential-length calibration **with high acceptances permitted**. It makes no claim about our new starting weight or price.
+2. [The coupled two-cut result](https://github.com/amcnamara/research-complexity/blob/673a0d156855b58db1a7f39ce151304c2b2170a7/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/fixed.md#why-changing-the-rule-fails) at zero overlap on missed minima obstructs a fixed producer. Its first two arms OR the threshold already provide a low-rule redesign. The conflict on optional supports disappears. [SYNTH's grouping bound](https://github.com/amcnamara/research-complexity/blob/51597226dc4dbe7db5cc4934343ecc575f7fe720/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/groups.md#data-and-bound) **does apply**. Its output branch has only low proofs. In (6) we use it at retained products. When both child lists are retained but the parent set is erased, the remainders can differ, so we instead price all child pairs at those few parents. [The earlier use of grouping](https://github.com/amcnamara/research-complexity/blob/59418c883d5760f85382dc72d475156d24f60120/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/use.md) counted many crossing sets inside a rectangle for the supplied double and at a node for every cheap producer. Its supplied rectangle can contain high crossings.
+3. [The preceding code comparison](https://github.com/amcnamara/research-complexity/blob/54b4e8525fda1ce5e7d4d20fcfc61798b007e0d0/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-overlap/overlap.md) had a cap on candidate size and required the whole answer from the language. Here [the endpoint test](endpoint.md) uses only missed minima with no gate cap. It is the weight prohibition that forces each accepted cross to miss an entire word. It compares the two prices in the direction that cannot refute the decision inequality.
+4. The proof that all $a$-words are covered by [the sampled circuit](sampling.md) chooses one list for all assignments. A test of one point tuple uses a field sum with one choice per point in each proof. A two-rail truth computation might be correct on one-hot values yet generate unwanted high supports on arbitrary inputs. This is why the prefix construction is used.
+
+## Literature scope
+
+[The support principle in Jukna v3, Lemma 1](https://arxiv.org/pdf/2207.08701v3#page=7) connects minimal inputs with produced monomials. [Lingas and Persson v1, Theorem 1](https://arxiv.org/pdf/2305.07364v1#page=6) give a gate expansion controlling variable occurrences assuming a bounded-read witness for each prime implicant. Here the budget is on distinct labels and applies to the chosen proofs at missed minima. Repetition can be arbitrarily large. The [fooling-set observation of Friesen, Hamed, Lee and Theis v3, p. 3](https://arxiv.org/pdf/1208.2920v3#page=3) concerns isolated pairs of ones. In the slack test a rectangle can include many compatible cells, so we bound their number or their common-label requirement directly.
+
+The seed estimate is taken from [the pinned marker proof](https://github.com/amcnamara/research-complexity/blob/27bef279a511d7d6216bec098340791024b7ec40/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-change-language/separator.md) with the changed positive distribution and error calculation in [the reselected hierarchy](separation.md#selecting-hard-parents-with-controlled-slack). See [the comparison to the earlier literature](https://github.com/amcnamara/research-complexity/blob/20c8b8c31391c140f11218f76923f470543a7e47/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/checks.md#related-claims-and-versions) for the preceding moment method and bisection. Neither the sparse matching premise nor an external limited-independence hitting theorem enters the new bounds. The [Cslib adjacent comparison](https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Circuit/Boolean/NegationTransfer/Transfer.html) allows nonmonotone targets. [Kardeş v1, Theorem 5.2 and Section 6](https://arxiv.org/pdf/2612.00464v1#page=10) address savings at logarithmic budgets and a separate class threshold. A low-rule obstruction alone settles neither.
+
+I searched local programs, historical records and the public index under overlap, balanced cuts, proof support, monotone multilinearity, read bounds, rectangles and diameter. Citation and reference searches included `2305.07364`, `1208.2920` and `10.1016/j.ejc.2015.02.016`, and the earlier Jukna records `2207.08701` and `10.1016/j.dam.2024.09.023`. The offline graph has partial coverage including S2AG CS through 2026-11-10 with citing years from 2020, Crossref links to 2026-07, selected OpenAlex updates and arXiv metadata through 2026-12-25. Recent manuscripts and older citations can be absent. Preprint and journal records need not resolve together. I used the versions linked above.
+
+## Replay from the repository root
+
+```sh
+set -eo pipefail
+td="$PWD/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-low-proofs"
+python3 -B -Werror "$td/replay.py"
+node graph/github_math.cjs "$td/"*.md
+group=51597226dc4dbe7db5cc4934343ecc575f7fe720
+sp=programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap
+old=20c8b8c31391c140f11218f76923f470543a7e47
+cp=programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses
+git show "$group:$sp/groups.py" | python3 -B -Werror -
+export PATH="$HOME/.elan/bin:$PATH"
+cd ../math
+test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+test -z "$(git -C .lake/packages/mathlib status --porcelain --untracked-files=no)"
+export LEAN_PATH="$(env -u LEAN_PATH lake env printenv LEAN_PATH | tr ':' '\n' | grep -v '^\./\./\.lake/build/lib/lean$' | paste -sd ':' -)"
+lean --version
+lean -t0 -DwarningAsError=true -j 2 --root="$td" "$td/Cuts.lean"
+git -C "$td" show "$old:$cp/Budget.lean" | lean -t0 -DwarningAsError=true -j 2 --stdin
+git -C "$td" show "$group:$sp/Boundary.lean" | lean -t0 -DwarningAsError=true -j 2 --stdin
+```
+
+Also run `node --test graph/test_markdown_math.cjs` after staging.
+
+* [Finite replay](replay.py) checks the first certificate bound on 5,120 inputs with 851 distinct low supports summed over cases. It checks 32,768 suppression patterns including 23,697 with a zero bound on extra charge. In 65,536 crossed inequalities it finds equality 844 times. The six-block full rectangle has 4,096 different crossings. It checks 138 exact counts for a fixed doubled row and 1,082 balanced rows on 121 affine words, with 3,693 feasible row and word triples. The field-sum test checks 1,250 assignments on triples of five positions, of which 1,000 are inconsistent, and checks the sampling count on 7,100 clear words.
+* Lean 4.19.0 checks [five finite implications](Cuts.lean) for the crossed inequality, the extra charge, the retained-parent case, the doubled distance and the endpoint alternative. The replay also checks the prior [unmodified bill](https://github.com/amcnamara/research-complexity/blob/20c8b8c31391c140f11218f76923f470543a7e47/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-clip-misses/Budget.lean), [grouped bills and proof-tree induction](https://github.com/amcnamara/research-complexity/blob/51597226dc4dbe7db5cc4934343ecc575f7fe720/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/Boundary.lean) and [mixed bill fixture](https://github.com/amcnamara/research-complexity/blob/51597226dc4dbe7db5cc4934343ecc575f7fe720/programs/nonmonotone-computation/sprints/single-negation/runs/sn-dec26/tickets/sn-support-overlap/groups.py). Printed axiom lists are subsets of `propext`, `Classical.choice` and `Quot.sound`.
+* Physical circuit and rectangle counts, the new proof induction with deleted records, the probability estimates, the change of seed parameters and the asymptotic implications remain hand arguments. No finite check computes global circuit minima.
