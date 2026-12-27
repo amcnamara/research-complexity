@@ -1,0 +1,32 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "bounded-invariance",
+  "run": "logic-dec27",
+  "id": "logic-proof-space",
+  "question": "Test a proof-translation characterization of the following intermediate question. Is there one deterministic procedure, polynomial in the unary bound $n+1$ per fixed description with no supplied degree, for whether a nondeterministic initially blank one-sided multitape machine accepts at some actual time $t\\le n$ visiting at most $c\\lceil\\log_2(t+2)\\rceil^2$ cells per tape, including its origin, for a positive integer $c$ in the description? Identify a natural effectively described class of competitors or soundness tests and prove both implications for genuine polynomial-time translation per competitor, or isolate the first failed direction. Keep the target system total and sound on all descriptions. Distinguish translation into a single system from short proofs or merely recognizing bounded soundness. State what happens to the producer input, output and refuting assignment when checking space. Structural only. No solver development or cryptanalysis. Protect through 11:04 UTC unless resolved or decisively blocked.",
+  "family": "PROOF",
+  "test": "Try an unbounded proof input that a proposed verifier rereads at inconsistent positions, and a producer first emitting a false formula at one late size. A promise about competitors alone cannot license an unsound target.",
+  "verifies": null,
+  "summary": "Inspecting acceptance under a squared-log tape bound is equivalent to polynomial-time translation into one system, even for length-only custom branches with bounded variable retreats",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic-dec27/logic-proof"
+  ],
+  "subjects": [
+    "proof translation",
+    "bounded space"
+  ],
+  "significance": "The same characterization holds when the custom producer sees only proof length, uses logarithmic space and prints negated $3$-CNFs under the squared-log name bound. Exact-time formulas prevent later padding from admitting an earlier ineligible computation.",
+  "prior": "Chen, Flum and Müller (2022), pp. 5–6, give finite soundness and unary fuel. Chen and Flum, Infinity Project, Proposition 4.6, use an increasing clock for unrestricted halting. Bodlaender et al. (2024), Theorem 7, use adjacent variable groups. Priority of this restricted comparison remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-space/proof.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-space/windows.md",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-space/Windows.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-space/Reflection.lean",
+    "programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-proof-space/controls.py"
+  ],
+  "published": "2026-12-27T07:36:05Z",
+  "obligation": "proof",
+  "premises": "One deterministic inspector runs in polynomial time per fixed blank machine and positive coefficient $c$ at unary bound $n$. It counts actual times $t\\le n$ with at most $c\\lceil\\log_2(t+2)\\rceil^2$ visited cells per tape. Competitors have a fixed complete branch. The other branch prints a negated CNF with squared-log bounds on work space and retreats in proof position and variable number. Its proof and refuting assignment are consistent across all reads. One total sound system translates every sound competitor in polynomial time per competitor, with exact output and no supplied degree.",
+  "gap": "Existence remains open. Arbitrary proof rereads lack the bounded consistency witness used here. Short proofs alone give no search clock here. No unrestricted optimality conclusion. Lean checks buffer consistency, row numbering and search stages under premises. Machine construction, clause semantics and bit costs await independent review."
+}
