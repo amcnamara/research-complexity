@@ -112,6 +112,23 @@ def test_blocks():
     print("order, constant rank, signed inputs", v, C, total)
 
 
+def repeated():
+    # One dummy edge with two copied permissions per cross pair.
+    words = 0
+    for t in (2, 4, 6, 8, 10):
+        fixed = t*(3*t-1)//2
+        edges = [(i, j) for i, j in combinations(range(2*t), 2) if i//2 != j//2]
+        for subset in combinations(range(2*t), t):
+            x = set(subset)
+            pairs = {j//2 for j in x}
+            live = len(pairs) + (len(pairs) < t)
+            extra = sum(i in x or j in x for i, j in edges)
+            assert live+extra == fixed + (len(pairs) < t)
+            words += 1
+    print("repeated-wire control, middle-layer words", words)
+
+
 if __name__ == "__main__":
     quotient()
     test_blocks()
+    repeated()
