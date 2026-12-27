@@ -16,8 +16,8 @@
   "cutoff": "2026-12-27T21:35:51Z",
   "review": "2026-12-27T23:35:51Z",
   "status": "accepting",
-  "as_of": "2026-12-27T15:13:15Z",
-  "catalog_revision": 64,
+  "as_of": "2026-12-27T15:14:00Z",
+  "catalog_revision": 65,
   "tickets": [
     {
       "id": "sb-chain",
@@ -726,8 +726,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-27T14:39:12Z",
       "expires_at": null,
-      "description": "Can grouping forced zeros preserve linear one-head movement when individual insertion decisions are expensive?",
-      "checkpoint_at": "2026-12-27T15:06:28Z"
+      "description": "Can grouping forced zeros preserve linear one-head movement when individual insertion decisions are expensive?"
     },
     {
       "id": "sb-plans",
@@ -793,6 +792,19 @@
       "expires_at": "2026-12-27T16:12:28Z",
       "description": "For the finite restriction task, does a balanced coloring give the stated cover weight, two separate lengths and larger chain cost?",
       "checkpoint_at": "2026-12-27T15:12:28Z"
+    },
+    {
+      "id": "sb-path-intervals",
+      "question": "Use --obligation redesign. Return to the full read-once model in sb-random-width at 2c3f0fc7d6bd03983a743dbe6257d005a9b5ea38. For $n\\ge2$ and every pair of $n$-bit addresses $x,i$ and arbitrary $2^n$-bit table $V$, compute $[x=i]V_i$ with at least $2/3$ success per input before independent public coins. At each layer the seed and state choose any one wire to read. No jumps. Every path reads every wire exactly once. Descriptions and layers free, all control charged in maximum layer width over seeds. Bound the number of maximal contiguous table intervals on each individual path by $K=\\lceil n/\\log_2 n\\rceil$. Is width $O(n)$ possible or must it grow superlinearly? Seek a matching order for the optimum when separated, including exact deterministic controls. Protect to 19:13 UTC or resolution. Structural only. No cryptanalysis or solver development.",
+      "family": "REDESIGN",
+      "test": "The union of possible starts in reports/scan_boundaries.md may be exponential even at this cap. The repeated digit comparisons in sb-reread at c3d5a28b33a7af5513a99d3e753a6229c2467d1d are no longer free to use. Test a multiway choice per interval and count the states of outstanding longer skips across nested levels. In a converse allow the address block length and its start to vary. A bound on the product of choices alone might miss the cost of keeping alternatives alive. Include a small exact test and proof target. Stop on resolution, a quantified barrier or prior coverage. Use project math conventions.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-27T15:13:46Z",
+      "expires_at": "2026-12-27T16:13:53Z",
+      "description": "Can an adaptive read-once computation of an equality-selected table retain linear width when each individual path has at most $\\lceil n/\\log_2 n\\rceil$ table intervals?",
+      "checkpoint_at": "2026-12-27T15:13:53Z"
     }
   ]
 }
