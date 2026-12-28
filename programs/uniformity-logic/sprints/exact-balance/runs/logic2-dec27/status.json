@@ -18,8 +18,8 @@
   "cutoff": "2026-12-28T08:26:07Z",
   "review": "2026-12-28T10:26:07Z",
   "status": "accepting",
-  "as_of": "2026-12-28T06:48:44Z",
-  "catalog_revision": 205,
+  "as_of": "2026-12-28T07:04:46Z",
+  "catalog_revision": 206,
   "tickets": [
     {
       "id": "l2-clock",
@@ -2480,6 +2480,18 @@
       "claimed_at": null,
       "expires_at": null,
       "description": "How many rows of a fixed monotone family must depend on many distinct inputs to separate pairs of equal weight?"
+    },
+    {
+      "id": "l2-check-narrow",
+      "question": "Use the literal one-sided CLOCK model. At parameter $t$ a binary word of length $r$ succeeds once if any legal joint history accepts through tick $2^{\\lfloor (1+t)\\log_2(r+1)\\rfloor}$ inclusive starting at zero. Force bit zero at success fraction at most $1/3$, one at least $2/3$, free otherwise. Fix rational $\\eta>0$ and $\\mu=\\min(1,\\eta)$. Assume one deterministic procedure on separated unary $L$ and literal table $v$ in total time $2^{O(L+1)}$ on all inputs. At parameter $\\eta$ every sufficiently large dyadic $W$ and every valid $|v|\\le\\eta\\log_2 W$ separately has wrong forced replies on a fraction at most $1/4-2^{-\\lfloor\\sqrt{\\mu\\log_2 W}/8192\\rfloor}$ of the $W$ lengths in $[W,2W)$. Onset is common and error sets may differ. For $t=\\mu/23$ does one deterministic procedure in time $2^{O(r+1)}$ at the actual parameter $t$ have fewer than $3N/2^{\\lceil t\\log_2 N\\rceil}$ forced errors on $[N,2N)$ for every sufficiently large dyadic $N$ and each valid source of length at most $\\lceil t\\log_2 N\\rceil$? Separately, for $t=\\mu/28$, $b=\\lceil t\\log_2 N\\rceil$, can one obtain in $2^{O(N)}$ total bit time for all valid sources and word prefixes of length at most $b$ each and all fixed integers $0\\le a\\le\\lfloor(1+t)(1+\\log_2 N)\\rfloor$ a mean absolute error below $2/2^b$ over the same shell on each such triple for the fraction of all words starting with the prefix and successful by tick $2^a$? Structural only. Use --obligation decision. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+      "family": "CHECK",
+      "test": "Assess both statements with literal, time and output costs.",
+      "verifies": "l2-clock-moving",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can an error allowance approaching one quarter per moving table still give a power saving for both forced replies and fractions?"
     }
   ]
 }
