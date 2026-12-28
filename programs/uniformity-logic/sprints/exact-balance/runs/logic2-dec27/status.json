@@ -18,8 +18,8 @@
   "cutoff": "2026-12-28T08:26:07Z",
   "review": "2026-12-28T10:26:07Z",
   "status": "accepting",
-  "as_of": "2026-12-28T05:45:38Z",
-  "catalog_revision": 190,
+  "as_of": "2026-12-28T05:45:51Z",
+  "catalog_revision": 191,
   "tickets": [
     {
       "id": "l2-clock",
@@ -2155,9 +2155,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-28T05:30:41Z",
-      "expires_at": "2026-12-28T06:42:51Z",
+      "expires_at": "2026-12-28T06:45:46Z",
       "description": "Do row ties and a conditional inventory exclude the rejecting write and read stream at $C(j+1)$ names?",
-      "checkpoint_at": "2026-12-28T05:42:51Z"
+      "checkpoint_at": "2026-12-28T05:45:46Z"
     },
     {
       "id": "l2-realize-read",
@@ -2182,8 +2182,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-28T05:34:22Z",
       "expires_at": null,
-      "description": "What precision of the expected squared vote deficit suffices on rejected schedules with exact ordered observations?",
-      "checkpoint_at": "2026-12-28T05:45:38Z"
+      "description": "What precision of the expected squared vote deficit suffices on rejected schedules with exact ordered observations?"
     },
     {
       "id": "l2-check-ties",
@@ -2306,6 +2305,18 @@
       "claimed_at": null,
       "expires_at": null,
       "description": "Which vote and corner identities follow from row equivalence at logarithmic observation levels without prescribed populations?"
+    },
+    {
+      "id": "l2-check-addresses",
+      "question": "Define $u(i)=1^i0$ and $P(z)=u(|z|)z$. A valid $y=P(e)P(w)1^a$ with $a\\ge0$ asks whether some branch of the explicit nondeterministic machine $e$ on binary word $w$ accepts in at most $2^a$ joint transitions, including an initial acceptance. Invalid encodings reject.\nAll table integers use $u$. The header lists state, tape, symbol and row counts $q,k,r,s$ respectively with $q,k\\ge1,r\\ge3,s\\ge0$. Exactly $s$ rows each give source and target states followed by a read, write and move triple per tape. Indices are in range starting at zero. Move indices encode left, stay, right in order. Tapes are one-sided, left exits illegal, simultaneous steps cost one. All heads start at zero. Tape one holds $w$ starting there and everything else is blank. Symbols zero through two are blank and the two input letters in order. State zero starts and state $q-1$ accepts with no outgoing rows. Duplicates permitted. No trailing table data.\nTake $N=2^n$, $L=2^{\\lceil3n/5\\rceil}$, $D_a(r)=2^{\\lfloor(1+a)\\log_2(r+1)\\rfloor}$. For a printed valid source $e$ of length at most $n/32$, let $p_i$ count the fraction of all length-$N+i$ binary words admitting some acceptance through $D_{1/8}(N+i)$ inclusive, counting each word once. Let $H=\\{0\\le i<N:p_i\\ge2/3\\}$. A list contains at most $L$ distinct or repeated offsets, with unused slots padded by $N$. Use one-sided multitape machines with binary inputs for list computations and no advice.\nFor $|H|\\le1$, can a single deterministic routine on $N,e$ always print such a list covering $H$ in $o(N^{9/8})$ time? Separately, can one on $N,e,t$ for $0\\le t<L$ return the requested entry of a strictly increasing covering list padded on the right in $o(N^{9/8}/n)$ time uniformly over entries? In each case require the guarantee eventually for every fixed source, on its qualifying blocks only.\nSeparately fix rationals $9/16<\\kappa<3519/6250$ and $12/25<\\gamma<1/2$. Suppose for $|H|\\le N^\\kappa$ a uniform routine returns arbitrary covering list entries in $o(N^{3/2})$ uniformly over all qualifying blocks, sources and entries. Consider both deterministic and single-valued nondeterministic access with that bound on every branch, some returning branch and identical values on every returning branch. Suppose a deterministic procedure on $1^\\ell,v$ in common time $2^{O(\\ell+1)}$ gives gap bits through $D_{1/2}(\\ell)$ with zero required up to $1/3$ and one from $2/3$, except on at most $O(W^{1-\\gamma})$ common positions per sufficiently large dyadic $[W,2W)$ for all valid $|v|\\le(\\log_2 W)/2$. Can all source gap bits with arbitrary intermediate replies then be recovered from $1^N,e$ in one round at $W=8N$, using at most $m=2^{\\lceil n/8\\rceil}$ such tables, $mW$ calls and common $2^{O(N)}$ total time, including construction and output? Use --obligation decision. Freeze an independent adverse test and prior exposure before disclosure. Request the designated revision after freezing. Assess the separate guarantees, literal machine conventions and verification limits.",
+      "family": "CHECK",
+      "test": "Evaluate the distinct time bounds and quantifiers independently.",
+      "verifies": "l2-decide-high",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "What generation and access times are possible for short lists covering the high offsets of a printed source, and when do these lists suffice for recovery?"
     }
   ]
 }
