@@ -1,0 +1,39 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-interval-saving",
+  "question": "Use --obligation reuse. Keep the full model of sb-third-interval 12cba4cede99d89b6d7ae42f541eddfa5848a0ac including $h=D^3$ supplier bits, horizontal and singleton access, independent uniform third-read frequency $\\limsup\\theta_D\\le1/1000$, pointwise joint success and $o(D)$ line errors. Each vertical can use two adaptive contiguous reads of $u=o(h)$ bits then optionally one interval of at most $\\lfloor\\epsilon h\\rfloor$ bits of the same message. Its address may depend on request, table, public coins and earlier replies. For fixed $\\epsilon$ take the infimum $R(\\epsilon)$ of achievable $\\limsup q/h$ as $D$ grows. Is $2^{-3000/3499}-R(\\epsilon)=O(\\epsilon)$ as $\\epsilon\\downarrow0$, or can an admissible sequence of fixed fractions and designs make the ratio unbounded? Bounded probe to resolution or 02:34 UTC Dec 28. Structural only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Your construction gives at least linear saving. The common prefix argument at 7f46c4c065bc2a1bfa2e62669ae49fc4d51f97d6 charges one exposed field only. Many disjoint interval addresses may instead expose the entire record. Test charging overlaps by address frequency or splitting independent shared fields across different vertical families. Distinguish a uniform bound from a compactness limit with no modulus. Preserve primary comparisons, scope and project math conventions.",
+  "verifies": null,
+  "summary": "For rare third reads, savings are $O(\\epsilon^{1/4})$ generally and $O(\\epsilon)$ under address concentration or the independent strip group hypotheses. General linearity is open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-third-interval",
+    "uses=sb-dec27/sb-rare-vertical",
+    "uses=sb-dec27/sb-rare-full"
+  ],
+  "subjects": [
+    "communication complexity",
+    "local decoding",
+    "correlation rounding"
+  ],
+  "significance": "Square-root sampling gives a quantitative modulus. A separate entropy estimate charges overlapping address contents once, crediting covered third reads as short. In independent strip groups, weak permission pairs induce crossings that limit aggregate savings.",
+  "prior": "Third-interval construction 12cba4ce gives a linear lower bound on savings. Prefix calculation 7f46c4c0 charges one common field. The trace and short predictions come from 7fdcc85d. Barak et al., Lemma 5.2, and Anderson et al., Theorem 1.3, give variance and pinning tools. Here the third address selects the conditioning variable. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-interval-saving/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-interval-saving/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-interval-saving/groups.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-interval-saving/sampling.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-interval-saving/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-interval-saving/saturation.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-interval-saving/Addresses.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-interval-saving/Groups.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-interval-saving/replay.sh"
+  ],
+  "published": "2026-12-28T02:33:36Z",
+  "obligation": "reuse",
+  "premises": "Growing primes $D$, fixed $0\\lt\\epsilon\\le1$, one $h=D^3$ bit description of an arbitrary word on $\\mathbb F_D^3$ over $[h]$ before demand. Full observer access on horizontal slopes $1,2,3$ and singletons. Verticals have two adaptive contiguous reads of length $o(h)$ and optionally one interval of at most $\\lfloor\\epsilon h\\rfloor$ bits. Frequency uses independent uniform word, binary table, vertical and coins. Fixed $q$-bit report including control to a reader with request, letters and tape. Each fixed input requires probability $2/3$ of at most $o(D)$ errors jointly per line and none on a singleton. Free work and descriptions. The linear estimates use either a union of intervals described by $o(h)$ bits with expected length fraction plus missed long mass $O(\\epsilon)+o(1)$, or independent letter dictionaries, disjoint strip groups, the layer and permission rules, field reservations and lottery of groups.md.",
+  "gap": "The unrestricted dichotomy is unresolved. A list trace need not supply independent strip permissions or a common layer event forcing horizontal membership with each permission. The fourth-root example concerns a separate prediction error under labelled-window sampling and supplies no protocol. Independent review and priority are open."
+}
