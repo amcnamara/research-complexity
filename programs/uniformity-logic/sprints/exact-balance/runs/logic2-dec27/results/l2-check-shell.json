@@ -1,0 +1,59 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-check-shell",
+  "question": "Let $B(n)$ be existence on one simple subcubic undirected graph of positive size $n$ of exactly half its vertices satisfying one fixed ordinary two-variable first-order sentence when a singleton marks each in turn. Reject zero. Assume the exact image $S(j)=2c(2j+4+(j+2)^d)^2$ for fixed positive integers $c,d$. For $j\\ge1$ with canonical binary numeral $1y$, $B(S(j))=U(y)$, and $B$ vanishes off these sizes. Write $p=2d$, $\\rho=1/(2p)$. Define $u(i)=1^i0$ and $P(z)=u(|z|)z$. A valid $y=P(e)P(w)1^a$ with $a\\ge0$ asks whether some branch of the explicit nondeterministic machine $e$ on binary word $w$ accepts in at most $2^a$ joint transitions, including an initial acceptance. Invalid encodings reject.\nAll table integers use $u$. The header lists state, tape, symbol and row counts $q,k,r,s$ respectively with $q,k\\ge1,r\\ge3,s\\ge0$. Exactly $s$ rows each give source and target states followed by a read, write and move triple per tape. Indices are in range starting at zero. Move indices encode left, stay, right in order. Tapes are one-sided, left exits illegal, simultaneous steps cost one. All heads start at zero. Tape one holds $w$ starting there and everything else is blank. Symbols zero through two are blank and the two input letters in order. State zero starts and state $q-1$ accepts with no outgoing rows. Duplicates permitted. No trailing table data.\nPut $C(N)=\\sum_{1\\le n\\le N}B(n)$. A single deterministic estimator given $1^X$ writes binary integers $H_X(N)$ for all $0\\le N<X$ in polynomial total time in $X$, including preparation, all sharing and output. No graph, witness or advice. Tables may vary with $X$. Let $E(h)$ denote the mean absolute error at $X=2^h$ against $C(N)$ over $0\\le N<X$. For each large dyadic integer $M$ consider $M\\le h<2M$ or $M\\le r<2M$ as indicated. Are these existence statements equivalent, allowing loss in the positive exponents?\n(i) One batch estimator as above has $M^{-1}\\sum_{M\\le h<2M}E(h)\\sqrt h\\,2^{-\\rho h}=O(M^{-\\delta})$ for some $\\delta>0$.\n(ii) For some fixed positive rational $\\eta,\\gamma$, one deterministic bit procedure on $1^r,e$ in time $2^{O(r+1)}$ has $O(M^{1-\\gamma})$ wrong promised answers over $M\\le r<2M$ separately for every valid $e$ with $|e|\\le\\eta\\log_2 M$. At each $r$ use the fraction of length-$r$ words accepted on at least one path through joint transition $2^{\\lfloor(1+\\eta)\\log_2(r+1)\\rfloor}$ inclusive. A promise requires zero for fractions at most $1/3$ and one for fractions at least $2/3$. The open middle is unrestricted.\n(iii) As in (ii), except the count is over lengths having a promised error on any eligible table.\nEach statement has one common time exponent and uniform constants and onset. Include preparation, all calls and output, without advice. Only the comparisons with (i) assume the graph image. Distinguish a change of procedure and parameters from a claim about the same errors. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+  "family": "CHECK",
+  "test": "Freeze an independent test and prior exposure before obtaining the designated revision. Report separate verdicts with hypotheses and verification limits.",
+  "verifies": "l2-decide-shell",
+  "summary": "With the exact CLOCK image, polynomial decay of normalized shell mean error is equivalent to sparse promised errors per short table or jointly across tables, allowing smaller exponents.",
+  "outcome": "confirmed",
+  "links": [
+    "reproduces=logic2-dec27/l2-decide-shell",
+    "uses=logic2-dec27/l2-decide-rate",
+    "uses=logic2-dec27/l2-decide-bit",
+    "uses=logic2-dec27/l2-decide-scale",
+    "uses=logic2-dec27/l2-clock"
+  ],
+  "subjects": [
+    "prefix error",
+    "exceptional lengths",
+    "uniform time"
+  ],
+  "significance": "One selected call per failed length occupies disjoint prefix positions at each horizon. In reverse one exceptional data length has bounded total normalized capacity in a receiving shell. These checks avoid counting all possible shifts. The comparison between separate and simultaneous errors needs no graph assumption.",
+  "prior": "Earlier rate and bit reviews in this session concern pointwise estimates. Hirschfeldt and coauthors compare dyadic densities in Lemma 5.9 of v1. Das and coauthors recall fixed-threshold lacunary convergence in Definition 3.1. Goldsmith, Ogihara and Rothe treat exact censuses in Theorem 3.5. Moving thresholds, changing descriptions and common clocks matter here. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-shell/review.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-shell/charges.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-shell/Charges.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-shell/Replies.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-shell/weights.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-shell/promises.py"
+  ],
+  "published": "2026-12-28T03:57:54Z",
+  "obligation": "decision",
+  "premises": "One deterministic batch writes every binary prefix estimate in polynomial time in unary $X$, with the given mean normalized by $\\sqrt{h}\\cdot 2^{-\\rho h}$ at $X=2^h$. Assume the exact graph image only for the batch comparisons. The gap procedure has one common $2^{O(r+1)}$ bound including all preparation, calls and output, no advice, uniform constants and onset. The original description cap is $\\eta\\log_2 M$ and the inclusive deadline is $2^{\\lfloor(1+\\eta)\\log_2(r+1)\\rfloor}$. Wrong replies count at fractions at most $1/3$ or at least $2/3$.",
+  "gap": "The simultaneous conclusion can require changed replies and smaller parameters. Per-table errors of the original procedure can cover an entire shell. The equivalence does not supply a qualifying procedure, control each individual length or decide exact balance. The image is assumed. Literal constructions, uniform time and asymptotic bounds were checked by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T03:44:27Z",
+      "test": "Try concentrating all batch errors on narrow endpoint windows of a single eligible table, letting answers disagree across horizons and charging a short bad shell to many lengths. Track the loss from frame width, degree, integer rounding, dyadic boundaries and time overhead. For the reverse comparison put a different error at each eligible description and each threshold, with arbitrary nonmonotone replies inside the gap. Check whether every requested length lies in a controlled shell, with bounded total preimage cost and shared time exponent including table preparation. Challenge the union step by using disjoint bad sets, and by changing the deadline when the description bound shrinks. Treat each procedure as a black box and check the structural implications separately.",
+      "exposure": "Reused CHECK session. I have seen the CLOCK syntax, square image, previous prefix, census, rate and bit assignments, and related program and index material. I also reviewed named balls, most recently scans. I know related counting, precision and uniformity ideas. I cannot exclude incidental exposure to this question or fragments through earlier searches. I do not recall checking the full argument for this shell statement. For this assignment I reopened only GOAL, the scoped skill and workflow, and the addressed statement before freezing."
+    },
+    "pin": {
+      "at": "2026-12-28T03:44:58Z",
+      "revision": "fe49b77c93c24cb32c90f7ce7ee544ca8d4f69b0",
+      "files": {
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-shell/Copies.lean": "101b52133a51bc8b0fdc5846e18300269e57170b9728d6df42e65236011d044e",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-shell/Transfer.lean": "fbc5f2994ef1c01949c1444310bb7114f80bc7797f45acf6252d143e72446dda",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-shell/checks.md": "3e3aef55dd39d194542bad5bf2936caa4fa70f61f444130c6118a29681ec7171",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-shell/controls.py": "0ec4c0a8e8152388ad94fd3a4d20252c509ad5d741dd3a56dc4c70b2dd7e8727",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-shell/forward.md": "da62832e1eb7ac3317bf94e8a175a454aba4813b52c2534bac57369371e843f0",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-shell/lengths.md": "ad854d2b3dd74bff9f0708fbb7c219dfc12019af7631ab7de1b662ad0e7d7fbb",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-shell/shell.md": "4f0340d39c857d8b405c8008c38bb564ac928319fc0b9dfc472cdfc2f45e5e52",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/results/l2-decide-shell.json": "83eaf302a8fe4a5bbd9a3cd4570b571aa714b23bc040bb760b87a33155c63a9f"
+      }
+    }
+  }
+}
