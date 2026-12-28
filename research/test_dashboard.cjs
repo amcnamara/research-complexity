@@ -1,0 +1,81 @@
+// Optional browser checks for the assembled public atlas, including the frozen viewer.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
+const { mkdtempSync, rmSync } = require('node:fs');
+const { tmpdir } = require('node:os');
+const { join } = require('node:path');
+const { pathToFileURL } = require('node:url');
+const puppeteer = require('puppeteer');
+
+test('follow public atlas bookmarks, short lists and evidence links', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'atlas-check-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const html = join(dir, 'index.html');
+  execFileSync('python3', ['-B', 'research/dashboard.py', html], { cwd: join(__dirname, '..') });
+  const browser = await puppeteer.launch({ executablePath: process.env.CHROME_BIN });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  const count = selector => page.$$eval(selector, rows => rows.length);
+  async function open(hash, selector) {
+    await page.evaluate(hash => { location.hash = hash; }, hash);
+    await page.waitForSelector('#content ' + selector);
+    assert.equal(await count('#content a a, #content [href*="undefined"]'), 0, hash);
+  }
+
+  const sha = 'd27f426d35af5163930612aee2e0b325535e9bec';
+  await page.goto(pathToFileURL(html).href + '#work/rep-dec25/cr-late');
+  await page.waitForSelector('.work-sources');
+  const commits = await page.$$eval('.work-item a.commit-id', links =>
+    links.map(a => [a.textContent, a.title, a.href]));
+  assert.deepEqual(commits, Array(2).fill([
+    sha.slice(0, 9), sha, 'https://github.com/amcnamara/research-complexity/commit/' + sha
+  ]));
+  assert.equal(await count('.evidence-files a[title]'), 7);
+
+  await open('#tree', '.focus-grid');
+  assert.ok(await page.evaluate(() => {
+    const cards = [...document.querySelectorAll('.focus-card')];
+    const live = cards.some(card => card.querySelector('.program-badge.active'));
+    return cards.length && (live || cards.length <= 4) && cards.every(card =>
+      card.querySelector(live ? '.program-badge.active' : '.program-badge.paused') &&
+      card.querySelectorAll('.quick-branch').length <= 5);
+  }));
+  await page.select('#research-program', 'representation-complexity');
+  await page.waitForSelector('.branch-grid');
+  assert.ok(await page.$$eval('.branch-grid ul', rows =>
+    rows.length > 0 && rows.every(list => list.children.length <= 5)));
+
+  await open('#proof-paths', '#claim-search');
+  await page.type('#claim-search', 'complete spectrum');
+  await page.click('#question-list a[href="#proof-paths/uniformity-logic/decision"]');
+  await page.waitForSelector('.claim-focus');
+  assert.equal(await count('.claim-focus'), 1);
+  assert.equal(await count('.claim-rail a[aria-current]'), 1);
+  assert.equal(await count('#claim-work li'), 5);
+  await page.click('#claim-work .show-more');
+  assert.equal(await count('#claim-work li'), 10);
+  await open('#proof-history', '.route-list');
+  assert.equal(await count('.route-list li'), 5);
+
+  await open('#archive', '.archive-card');
+  await page.type('#treeq', 'cr-late');
+  assert.equal(await count('#archive-rows a[href="#work/rep-dec25/cr-late"]'), 1);
+  await open('#archive/sprint/iterations', '[data-iteration="37"]');
+  await page.click('[data-iteration="37"]');
+  assert.equal(await count('#archive-rows li'), 3);
+  await open('#decision/physical-computation', '.live-card');
+  assert.equal(await count('.live-card a[href^="#decision/"]'), 6);
+  await open('#archive/sprint/information-timing', '.featured-directions');
+  await page.click('.featured-directions summary');
+  await page.click('.featured-directions a');
+  await page.waitForSelector('.crumb a[href="#archive/sprint/information-timing"]');
+
+  await page.setViewport({ width: 390, height: 844 });
+  await open('#proof-paths/uniformity-logic/decision', '.claim-focus');
+  assert.equal(await count('.claim-rail[open]'), 0);
+  assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+  assert.deepEqual(errors, []);
+});

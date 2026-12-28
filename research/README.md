@@ -60,7 +60,13 @@ A second team can find the tree construction in the index and cite its run and t
 
 ## Reading the dashboard
 
-The [research graph](https://amcnamara.github.io/research-complexity/#tree) opens on all programs. The program selector applies to Investigations, Linked results and [Proof paths](https://amcnamara.github.io/research-complexity/#proof-paths). Each program’s register links proposed inputs, remaining tests, evidence and ticket returns. Selecting all programs includes the [archived proof paths](https://amcnamara.github.io/research-complexity/#proof-history). The [research archive](https://amcnamara.github.io/research-complexity/#archive) always spans all programs, including null results and unverified returns. Search by question, result, ticket ID, outcome or evidence path.
+* The [research graph](https://amcnamara.github.io/research-complexity/#tree) shows active programs. Between runs it shows the four most recently updated paused programs. [All programs](https://amcnamara.github.io/research-complexity/#tree/all) includes every active and paused program. Open a card for its investigations, then follow any of the five preview rows or open the full list. [Linked results](https://amcnamara.github.io/research-complexity/#connections) follows one investigation at a time.
+* [Proof paths](https://amcnamara.github.io/research-complexity/#proof-paths) starts with the most frequently investigated question in each program’s latest sprint. Search the full registers or select a program. Each question shows its standing, scope, remaining test, direct inputs and claims that use it. Findings, independent reviews and parked assignments can be viewed separately. A review applies to its linked revision and stated scope.
+* The [research archive](https://amcnamara.github.io/research-complexity/#archive) covers all programs. Search across them or choose a program and sprint first. Search by question, result, ticket ID, outcome or evidence path. For a run with reports, **Final review** opens the closeout when available and **All reports** includes the intermediate notes.
+
+The [physical experiments](https://amcnamara.github.io/research-complexity/#archive/program/physical-systems), [first 37 iterations](https://amcnamara.github.io/research-complexity/#archive/sprint/iterations), [historical proof paths](https://amcnamara.github.io/research-complexity/#proof-history) and [early information studies](https://amcnamara.github.io/research-complexity/#archive/program/value-of-information) retain their original records. The **Retrospective grouping** label identifies programs and sprints reconstructed for navigation. [The archive index](dashboard_history.py) uses the original iteration labels, evidence paths, board identifiers and dates from cited revisions to place records in [these groups](dashboard.history.json). A catalogue family may appear under several sprints. These groupings create no runs, tickets or review verdicts.
+
+### Research highlights
 
 [Research highlights](https://amcnamara.github.io/research-complexity/#highlights) are selected by hand across programs. A highlight has an independent internal check, a clear statement of scope and a reason it matters beyond its investigation. Featured results address a published question or establish a broad theorem. Ticket counts and the amount of formal code do not determine either status.
 
@@ -75,7 +81,15 @@ Give each entry in [dashboard.highlights.json](dashboard.highlights.json) a stab
 
 Only PDFs belong in the tracked `preprints/` directory. The [December attribution review](dashboard.attribution.md) illustrates how to distinguish prior methods, new claims and unresolved overlap. An internal check or literature review does not establish priority.
 
-Use `python3 -m research dashboard` for a local copy in `.research-cache/programs.html`. Pages builds the same atlas from published snapshots, preserving the original evidence viewer and bookmarks. Run reports and result links point to the deployed revision. Optional `groups`, `directions` and `starting_points` in a sprint brief's JSON supply graph headings and links to earlier work. The representation program owns the historical information graph.
+### Updating the dashboard
+
+Use `python3 -m research dashboard` for a local copy in `.research-cache/programs.html` with local board status. Pages builds from published snapshots, preserving the original evidence viewer and bookmarks. Result links point to the deployed revision. Reviewed sources link to the exact commit the reviewer checked.
+
+A program is **Active** while a run is accepting work or draining. After its last run ends the program appears as **Paused**. To move a retired program into the archive, set `"status": "archived"` in its `program.json`. Active runs take precedence. Programs awaiting their first run appear as **Planned**. These labels only affect the dashboard.
+
+Optional `groups`, `directions` and `starting_points` in a sprint’s JSON supply graph headings and links to earlier work. Add a short, scoped closeout summary under `progress` by run ID in [dashboard.descriptions.json](dashboard.descriptions.json). The graph shows it alongside the published closeout.
+
+Run `python3 -m unittest research.test_dashboard research.test_portfolio` to check the index and generated page. For an optional browser check, run `node --test research/test_dashboard.cjs` with Puppeteer available to Node. Set `CHROME_BIN` to use an existing Chrome executable. The browser test builds a temporary copy from public records.
 
 ### Research tree descriptions
 
