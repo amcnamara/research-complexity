@@ -32,7 +32,7 @@ Let $`\lambda`$ denote positive binary length. Use
 n=\lceil\lambda(2X+2)/P\rceil,\quad Y=2^n,\quad B=2^P,\quad r_0=\lfloor n/J\rfloor .
 ```
 
-Here $B$ is a digit base. All heights are less than $Y$ since $`A(y)\ge y^P`$. We have $`2X+2\lt 2^{Pn}\le 2^P(2X+2)`$. If $r_0=0$ take the full interval. This affects a bounded initial range for the fixed parameters.
+Here $B$ is a digit base. All heights are less than $Y$ since $`A(y)\ge y^P`$. We have $`2X+2\lt 2^{Pn}\le 2^P(2X+2)`$. If $`r_0=0`$ take the full interval. This affects a bounded initial range for the fixed parameters.
 
 Pad each index to $n$ bits with $o$ leading zeros. Write $`E=|e|`$ and $`m=|z|`$. Mark only the two endpoints
 

@@ -30,7 +30,7 @@ In deterministic $`O(X^{1-\delta})`$ total bit time one can construct a sorted d
 
 ## Why all possible graphs are covered
 
-Retain $M=0,1$ when present. For $`M\ge2`$ use the [graph criterion](https://github.com/amcnamara/research-complexity/blob/8cbbbe11213db46074a2997a0a4c9fb00403c590/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-window/geometry.md#criterion) and [ledger](https://github.com/amcnamara/research-complexity/blob/8cbbbe11213db46074a2997a0a4c9fb00403c590/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-window/ledger.md#counting-before-using-geometry). There is no excess of votes. With $m$ cells, $u$ corners and $f$ missing eligible votes, one needs
+Retain $`M=0,1`$ when present. For $`M\ge2`$ use the [graph criterion](https://github.com/amcnamara/research-complexity/blob/8cbbbe11213db46074a2997a0a4c9fb00403c590/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-window/geometry.md#criterion) and [ledger](https://github.com/amcnamara/research-complexity/blob/8cbbbe11213db46074a2997a0a4c9fb00403c590/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-window/ledger.md#counting-before-using-geometry). For $`D\lt c-1`$, apply the extraction at $c-1$ to the same graph, then use its actual deficit bounded by $D$. Every silent cell would cost at least $c-1$ by the ledger, so only the clean case survives. There is no excess of votes. With $m$ cells, $u$ corners and $f$ missing eligible votes, one needs
 
 ```math
 T=2(N-cm)+u\ge1,\qquad N-cm+u+f-1+[T=2]\le D .
@@ -47,7 +47,7 @@ Allow **all** [framed numerals](https://github.com/amcnamara/research-complexity
 
 ## Pricing the mixed part
 
-Use $`n=\lceil\lambda(2X+2)/P\rceil`$ with positive binary length $`\lambda`$. Any contributing index has at most $n$ bits. For a fixed pair of payload lengths $E,m'$ and trailing length $`\alpha`$, there are $`2^{E+m'}`$ possibilities and $`2(E+m')+\alpha+3\le n`$. The number $V$ of enumerated indices is bounded by
+Use $`n=\lceil\lambda(2X+2)/P\rceil`$ with positive binary length $`\lambda`$. Any contributing index has at most $n$ bits. For a fixed pair of payload lengths $`E,m'`$ and trailing length $`\alpha`$, there are $`2^{E+m'}`$ possibilities and $`2(E+m')+\alpha+3\le n`$. The number $V$ of enumerated indices is bounded by
 
 ```math
 V\le (n+1)^3 2^{n/2}=O((1+\log X)^3 X^{1/(2P)}) .
@@ -71,7 +71,7 @@ In the pure proof the **sum** of interval lengths before merging is $`O((1+\log 
 O\left((1+\log X)^{q+3P+6}\left(X^{1-1/J}+X^{1-1/(2P)}\right)\right)=O(X^{1-\delta}) .
 ```
 
-This proves both claims. The same guarantee holds for the union over all qualifying progressions by finite enumeration of $h,r$, followed by merging. For a total block of actual orders, odd or nonpositive inputs can be rejected outright. No conclusion about the excluded progressions follows from this algorithm.
+This proves both claims. The same guarantee holds for the union over all qualifying progressions by finite enumeration of $`h,r`$, followed by merging. For a total block of actual orders, odd or nonpositive inputs can be rejected outright. No conclusion about the excluded progressions follows from this algorithm.
 
 After construction an indexed array gives membership by binary search in $`O((1+\log X)^2)`$ bit cost with random access to records. This price excludes construction and assumes indexed access. **Without preprocessing**, test the progression and the pure digit rule directly. In the mixed case enumerate only $Z$, testing $`M+i-Z=Q_a(w)`$ by one integer square root with an exact positive-root check. This gives
 
