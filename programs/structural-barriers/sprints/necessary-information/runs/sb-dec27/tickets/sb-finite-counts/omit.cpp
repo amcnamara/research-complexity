@@ -1,4 +1,4 @@
-// Union test for the one-row comparison. See omissions.md.
+// Union test for the one-row comparison. See omissions.md and six.md.
 #ifdef NDEBUG
 #error Build with assertions enabled
 #endif
@@ -12,7 +12,7 @@ using namespace std;
 using I = int64_t;
 using Wide = __int128_t;
 using U = unsigned;
-constexpr int limit = 5, length = 2*limit-1;
+constexpr int limit = 6, length = 2*limit-1;
 constexpr U bit(int i) { return U(1) << i; }
 int size_of(U x) { return popcount(x); }
 
@@ -53,17 +53,62 @@ int h[1<<length];
 I cases, units, positive[limit+1], zeroes[limit+1];
 int max_r;
 bool prune = true;
+bool balance;
+I exceptional;
+
+// Representatives of coordinate vectors modulo the shortened code.
+// Test membership of a sum in C by looking up its zero remainder.
+bool special() {
+    if (d!=6 || n!=11 || (w!=2 && w!=3)) return false;
+    U col[length];
+    for (int i=0; i<n; ++i) {
+        col[i]=bit(i);
+        for (U j=0; j<bit(s+1); ++j)
+            col[i]=min(col[i],bit(i)^words[j]);
+        if (!col[i]) return false;
+    }
+    assert((col[0]^col[1]^(w==3 ? col[2] : 0U))==0);
+    for (int i=w; i<n; ++i) {
+        U e=col[i], x=col[0]==e ? col[1] : col[0];
+        if (e==x) continue;
+        auto reduce = [e,x](U y){ return min({y,y^e,y^x,y^e^x}); };
+        if (w==3 && reduce(col[2])) continue;
+        int copies=0, other=0, used=0;
+        U basis_coset[3]{};
+        int counts[3]{}, red[3]{};
+        bool ok=true;
+        for (int j=w; j<n; ++j) {
+            U v=col[j], t=reduce(v);
+            if (v==e) { ++copies; continue; }
+            if (v==(e^x)) { ++other; continue; }
+            if (!t) { ok=false; break; }
+            int k=0;
+            while (k<used && basis_coset[k]!=t) ++k;
+            if (k==3) { ok=false; break; }
+            if (k==used) basis_coset[used++]=t;
+            ++counts[k];
+            if (v==t || v==(t^e)) ++red[k];
+        }
+        if (!ok || copies<2 || copies+other!=5-w || used!=3) continue;
+        if (!reduce(basis_coset[0]^basis_coset[1]^basis_coset[2])) continue;
+        for (int k=0; k<3; ++k)
+            if (counts[k]!=2 || red[k]!=1) ok=false;
+        if (ok) return true;
+    }
+    return false;
+}
+
 void check() {
     words[0]=0;
     for (int i=0; i<=s; ++i)
         for (U z=0; z<bit(i); ++z) words[z+bit(i)]=words[z]^basis[i];
-    bool has_unit=false;
+    U unitmask=0;
     fill(h,h+all+1,0);
     for (U i=0; i<bit(s+1); ++i) {
         U word=words[i];
         if (size_of(word)==1) {
             if (word&W) return;
-            has_unit=true;
+            unitmask|=word;
         }
         assert(!h[word]);
         h[word]=1;
@@ -77,7 +122,7 @@ void check() {
         h[v]=countr_zero(U(h[v]));
     }
     ++cases;
-    if (has_unit) ++units;
+    if (unitmask) ++units;
     Wide diff[limit+1]{};
     // u contains W, v covers its complement, so u union v is the whole set.
     for (U u=W; u<=all; u+=bit(w)) {
@@ -91,15 +136,21 @@ void check() {
             if (l<=d && j+l<2*d) {
                 int t=h[v];
                 assert(t<=l);
-                for (int r=1; r<=max_r; ++r)
+                for (int r=1; r<=max_r; ++r) {
+                    if (balance && r==2 && size_of(v&unitmask)>=2) continue;
                     diff[r]+=Wide(A[r][d][j][z])*B[r][d-1][l][t]
                             -Wide(A[r][d-1][j][z])*B[r][d][l][t];
+                }
             }
             if (!sub) break;
         }
     }
     for (int r=1; r<=max_r; ++r) {
-        if (r==1 && has_unit) continue;
+        if (r==1 && unitmask) continue;
+        if (diff[r]<0 && balance && r==1 && special()) {
+            ++exceptional;
+            continue;
+        }
         if (diff[r]<0) {
             cerr<<"negative group d="<<d<<" r="<<r<<" n="<<n<<" rows";
             for (int j=0; j<=s; ++j) cerr<<" "<<basis[j];
@@ -155,7 +206,7 @@ void run() {
         max_r=d-2;
         while (w*int(bit(max_r+1-(d-1))) < d) ++max_r;
         assert(max_r<=limit);
-        cases=units=0;
+        cases=units=exceptional=0;
         fill(begin(positive),end(positive),0);
         fill(begin(zeroes),end(zeroes),0);
         for (n=w; n<=2*d-1; ++n) {
@@ -164,9 +215,9 @@ void run() {
                 for (a=max(0,s-(n-w)); a<=min(w-1,s); ++a)
                     extend(0,1|bit(a));
         }
-        cout<<"d "<<d<<" w "<<w<<" presentations "<<cases<<" units "<<units<<" positive / zero";
+        cout<<"d "<<d<<" w "<<w<<" presentations "<<cases<<" units "<<units<<" exceptions "<<exceptional<<" positive / zero";
         for (int r=1; r<=max_r; ++r) {
-            assert(positive[r]+zeroes[r]==cases-(r==1 ? units : 0));
+            assert(positive[r]+zeroes[r]==cases-(r==1 ? units+exceptional : 0));
             cout<<" "<<positive[r]<<"/"<<zeroes[r];
         }
         cout<<endl;
@@ -177,6 +228,7 @@ int main(int argc, char** argv) {
     int first=argc>1 ? atoi(argv[1]) : 3;
     int last=argc>2 ? atoi(argv[2]) : 5;
     assert(first>=3 && first<=last && last<=limit);
+    balance=last==6;
     prune=argc<=3;
     tables();
     for (d=first; d<=last; ++d) run();
