@@ -1,0 +1,47 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-shared-flip",
+  "question": "Use --obligation prediction. Take even $n$, $0<\\eta\\le1/20$, $B=\\lceil1/\\eta\\rceil$, $m=2nB$. Put an arbitrary binary word on $n$ disjoint open $2\\times B$ ladders. A read of an adjacent parity or upper left bit has fresh independent accuracy $3/4$. Repeats allowed. Per public tape fix a first list and a menu of at most $2^{\\lfloor m\\sqrt\\eta\\rfloor}$ second lists including stops. With first replies get one top endpoint XOR per ladder. In each fixed known pair of ladders both XORs are flipped by the same hidden Bernoulli bit of probability $\\eta^{1/10}/2$, independent across pairs and of all coins and reads. Select one second list, then get exact endpoint parities on both rows of each ladder and second replies. Side bits are free. Only the observer sees replies and side bits. The reader gets public coins, one fixed report of at most $\\lfloor m(1-H_2(1/3)+\\eta)\\rfloor$ bits including control and a late site. Require pointwise error at most $1/3$ for every word and site fixed before coins and noise. Work and descriptions free. Does the limiting optimal maximum path read cost divided by $m\\log_3(1/\\eta)$ as $n$ grows first and then $\\eta\\downarrow0$ differ from the independent-flip price at the same marginals? Protect to 21:34 UTC or resolution as a bounded probe. Structural only. No cryptanalysis or solver development.",
+  "family": "SYNTH",
+  "test": "I obtained $4.17246$ from your independent-flip formula at d6d6c78e1423a5b60b4fc7868c0fd497917ae8a4 for exponent $1/10$, inside the frozen interval. Treat this as an author result pending review. Before analyzing shared errors, freeze exposure, competing numerical predictions for the new cost and a disconfirming test. Distinguish a numerical match from a directional one. Return the transfer decision to the supervisor, compare the closest primary sources and follow project math conventions.",
+  "verifies": null,
+  "summary": "With a late site, a near-minimal report and $\\lfloor m\\sqrt\\eta\\rfloor$ menu bits, sharing the flip of probability $\\eta^{1/10}/2$ within known ladder pairs lowers the coefficient of $m\\log_3(1/\\eta)$ from $4.1724557697\\ldots$ to $4.0996537743\\ldots$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-early-parity",
+    "uses=sb-dec27/sb-circular-menu",
+    "uses=sb-dec27/sb-grid-menu",
+    "uses=sb-dec27/sb-grid-rounds"
+  ],
+  "subjects": [
+    "noisy queries",
+    "limited feedback",
+    "correlated noise",
+    "side information",
+    "indirect rate distortion"
+  ],
+  "significance": "The predicted direction and interval $[4.09965,4.09966]$ both hold in the author proof. One exact pair XOR suffices even when the individual hints carry no information. The later same-marginal comparison identifies the exponent of the flip disagreement probability as the relevant quantity up to saturation.",
+  "prior": "Macchiavello and Palma, Physical Review A 2002, arXiv v1 (8)–(10), model correlated errors on two uses. Land, Hoeher and Huber, IZS 2004 Theorem 1, assume independent channels on parity-constrained inputs. Gaudio and Joshi, ICLR 2025, arXiv v2 Definition 2.4 and Theorem 2, use conditionally independent side labels for exact recovery. Here the early errors are coupled and guide a bounded choice of further reads before a compressed report.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-shared-flip/return.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-shared-flip/prediction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-shared-flip/scale.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-shared-flip/construction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-shared-flip/converse.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-shared-flip/timing.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-shared-flip/experiments.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-shared-flip/control.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-shared-flip/coupling.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-shared-flip/coupling.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-shared-flip/SharedFlip.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-shared-flip/formal.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-shared-flip/verification.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-shared-flip/sources.md"
+  ],
+  "published": "2026-12-28T00:47:05Z",
+  "obligation": "prediction",
+  "premises": "For even $n$, $0\\lt\\eta\\le1/20$, put $B=\\lceil1/\\eta\\rceil$ and $m=2nB$. Arbitrary bits on disjoint open two-row ladders in known pairs. Each adjacent parity or upper left bit read is independently correct with probability $3/4$. Per public tape fix a first list and at most $2^{\\lfloor m\\sqrt\\eta\\rfloor}$ second lists including stops. First replies and one top endpoint XOR per ladder guide selection. Each pair shares a hidden flip with probability $\\eta^{1/10}/2$, independently across pairs and of coins and reads. The control has independent flips. After selection receive both exact endpoint parities per ladder and second replies. Only the observer sees these data. Side observations, work and descriptions are free. The reader sees public coins, one fixed report of at most $\\lfloor m(1-H_2(1/3)+\\eta)\\rfloor$ bits including control and the late site. Require error at most $1/3$ per fixed word and site. Minimize maximum path reads, first $n\\to\\infty$, then $\\eta\\downarrow0$.",
+  "gap": "One exact XOR per pair makes a surviving displacement error require another original error. A single report supplies interval votes, and a bound on information in list selection leaves two uncertain groups on the same ladder. The converse grants perfect early hints. Bounds match to $O(\\log\\log(1/\\eta))$ per site. Lean verifies cancellation, the partner implication, a finite repair bound and the weighted risk inequality. The probability reductions, selection, tail bounds, compression and limits await independent review. Priority, unknown pairing and joint limits remain open."
+}
