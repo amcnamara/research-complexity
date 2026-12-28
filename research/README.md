@@ -153,6 +153,12 @@ Publication takes a short checkout-wide lock, creates a temporary Git index, com
 
 At launch, hourly and final reviews use a new dated report following the [decision template](REPORT.md). Include the pinned revision, scientific decisions by role, strongest claim, contrary evidence, prior art and attribution, replication status, transferred dependencies, remaining gaps, active owners by role and recommendation. Include actual late findings only. Keep immutable source paths and avoid editing another team's summaries. Status snapshots reflect the last publication. Use the local board for live status.
 
+### Check Markdown rendering
+
+Run `node graph/github_math.cjs` from the repository root to check all tracked Markdown, or pass individual paths for a quick check. The [checker](../graph/github_math.cjs) prints its results in the terminal and loads the renderer from `graph/research-tree.html`. The [Pages workflow](../.github/workflows/research-graph-pages.yml) also uses that file. Keep one-off HTML reports local.
+
+The [reading copies](../graph/math/README.md) split large historical records for GitHub. Use `node graph/github_math.cjs --check-previews` to verify them and `--write-previews` to regenerate them after a source change.
+
 ## Shared evidence and articles
 
 After blind freezes, supervisors use `python3 -m research leads RUN` for cross-run candidate matches. Read the linked evidence before relying on it. The programs shard indexes published briefs, proof obligations, compact program notes, assignments, proof files, reports and results from origin/main. Proposed dependencies use `needs_input`. A ticket `addresses` its obligation. Neither edge is proof of completion. Rebuild the shard after corrections to reviewed sources, including historical metrics. Changed or missing source files mark a pinned review stale until reassessed. It refreshes after publication and can be rebuilt after pulling. The older graph remains searchable separately. Default search includes both local collections when available. Use [the academic index](../graph/knowledge/README.md) for the wider literature.
