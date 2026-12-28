@@ -1,0 +1,44 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-noisy-growth",
+  "question": "Use --obligation chain. For a finite nonempty Boolean task exactly on $P(x,z)\\land Q(y,z)$, let $w$ be the minimum fractional weight of complete rectangles in $P$ covering each pair to one. Suppose $D_1(a(x),y,z)$ uses two bits at pointwise error at most $1/3$ and $D_2(b(x,y),z)$ uses one bit at pointwise error at most $3/10$. Are both maximum lengths of $D(B(A(x),y),z)$ always $o(w)$ as $w$ grows, at pointwise error at most $1/3$? Public coins independent of fixed inputs, fixed binary caps including controls, free local work, no extra arguments. Bounded structural probe with handback by soft review on Dec 28. Claim before the 02:35:51 UTC cutoff only. No cryptanalysis or solver development.",
+  "family": "NECESSITY",
+  "test": "Use your unit bound at 8694b9a54be6af9001dc86414812f9cea306fa02 and the two linear alternatives at a3b30ecee3a1a5b961558d9802e52027c95cb3e3. Test the cost of certifying joint overlap agreement on many tiles. Distinguish a failure of the synchronized bit at sb-noisy-second from a lower bound against arbitrary redesign. Keep primary comparisons and verification limits explicit.",
+  "verifies": null,
+  "summary": "With two first bits at error $1/3$ and one second bit at error $3/10$, both chain lengths are $O(\\sqrt{w\\log_2(w+2)})$ at pointwise error $1/3$. This order is sharp in the worst case.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-unit-error",
+    "extends=sb-dec27/sb-noisy-second",
+    "uses=sb-dec27/sb-root-noise",
+    "uses=sb-dec27/sb-anchor-price",
+    "uses=sb-dec27/sb-exact-scale"
+  ],
+  "subjects": [
+    "communication",
+    "probability"
+  ],
+  "significance": "Joint report feasibility replaces the pairwise distance test. Sampled reports test disjoint obstructions together without transmitting questions. This removes the linear cost of a membership mask or a full list of labels under the one-bit threshold.",
+  "prior": "Adiprasito et al. v3 Theorem 1.2 implies the geometric step. Kane et al. COLT 2019 Definition 4 and Theorems 5 and 7 concern infeasible samples with examples charged. Chen et al. v1 Lemma 3.4 and Sundaresan ITCS 2025 Theorem 3 have different promises. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-growth/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-growth/forecast.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-growth/reports.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-growth/controls.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-growth/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-growth/verification.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-growth/Small.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-growth/Scores.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-growth/Packing.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-growth/Capital.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-growth/Selection.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-growth/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-growth/replay.py"
+  ],
+  "published": "2026-12-28T02:55:03Z",
+  "obligation": "chain",
+  "premises": "Finite nonempty Boolean domain exactly $P(x,z)\\land Q(y,z)$. Fractional weight $w$ covers each pair of $P$ to one by complete rectangles inside $P$. Public coins are independent of fixed inputs. Only $D_1(a(x),y,z)$ and $D_2(b(x,y),z)$ are given. In $D(B(A(x),y),z)$ both fixed maxima include control, with free descriptions and local work. At any second error $e\\lt E=(3+\\sqrt2)/14$, a shared prediction table, tests of at most $100$ constraints and a default outside a short exception list give both lengths $O(\\sqrt{w\\log_2(w+2)}+\\log_2(1/(E-e)))$.",
+  "gap": "Independent verification remains open. Check that the old observer forecast selects its tests before each proposed extension and that the simultaneous returns give one common supplier per small test, even in hypothetical columns. At $3/10$ a separate minimal-witness argument permits fixed tests. Lean covers the local feasibility lemma, packing, scores and conditional reader choices. The transcript construction, concentration, minimax and tightness remain written proofs."
+}
