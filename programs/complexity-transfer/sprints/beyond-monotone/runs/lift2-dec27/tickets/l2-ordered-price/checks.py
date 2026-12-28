@@ -1,0 +1,219 @@
+"""Finite controls for (1)-(14). Uses only arithmetic and Boolean test patterns."""
+from fractions import Fraction as Q
+from itertools import combinations, product
+from math import isqrt
+from random import Random
+
+
+def check_port_copies():
+    # K_5, vertex 0 charged. Column selected by constant-zero edge tables.
+    v = 5
+    pairs = [(16*i+j, 16*i+j+1) for i in range(1, v)
+             for j in range(1, 8, 2)]
+    bob = sum(1 << j for j in range(16, 16*v))
+    zero = sum(1 << (16*i) for i in range(v))
+    for w in range(1 << len(pairs)):
+        y = (zero ^ 1) | sum(1 << p[(w >> i) & 1] for i, p in enumerate(pairs))
+        x = y | 1
+        assert y & bob == y and x & zero == zero
+        assert (x & ~1).bit_count() == y.bit_count() == v-1+len(pairs)
+    return 1 << len(pairs)
+
+
+def sign(a, j):
+    return 1 - 2*((a & j).bit_count() & 1)
+
+
+def rotate(c, a):
+    return [sum(sign(a, j)*x for j, x in enumerate(block)) for block in c]
+
+
+def row_gap(c, other, a):
+    return [x-y for x, y in zip(rotate(c, a), rotate(other, a))]
+
+
+def pattern(c, a, signs, t, width):
+    data = [[int((v >= u) == (sgn*sign(a, j) > 0))
+             for j, v in enumerate(block) for u in range(1, width+1)]
+            for block, sgn in zip(c, signs)]
+    if width == 32:
+        return [bit for block in data for bit in
+                block + [int(i < t) for i in range(len(block))]]
+    return [bit for block in data for bit in block]
+
+
+def cyclic(v, r):
+    # Sum in every cyclic interval starting at i.
+    x = sum(v[:r])
+    for i in range(len(v)):
+        yield x
+        x += v[(i+r) % len(v)]-v[i]
+
+
+def row_controls():
+    rng = Random(271828)
+    checked = 0
+    for M in (1, 2, 4, 8):
+        n, B = M*M, 2
+        for a, b in product(range(n), repeat=2):
+            assert sum(sign(a, j)*sign(b, j) for j in range(n)) == n*(a == b)
+        for _ in range(25):
+            c, d = [[[rng.randrange(32) for _ in range(n)] for _ in range(B)]
+                    for _ in range(2)]
+            rows = [row_gap(c, d, a) for a in range(n)]
+            if sum(abs(x) for row in rows for x in row) <= M*B*n:
+                continue
+            a = max(range(n), key=lambda a: sum(map(abs, rows[a])))
+            sg = [1 if u >= 0 else -1 for u in rows[a]]
+            A, A2 = (Q(sum(pattern(k, a, sg, 0, 31)), 31*n*B) for k in (c, d))
+            t = round((1-(A+A2)/2)*2048*M)
+            H, H2 = ((v+Q(t, 2048*M))/2 for v in (A, A2))
+            assert H > Q(1, 2)+Q(1, 512*M) and H2 < Q(1, 2)-Q(1, 512*M)
+            # Direct construction of two different weight vectors.
+            # Scaled-down examples use a 2-slot replacement interval.
+            T = 64*B*n
+            W, Z = [[10000+rng.randrange(-2, 3) for _ in range(T)] for _ in range(2)]
+            totals = sum(W), sum(Z)
+            # A common start keeps both replaced masses small.
+            starts = [w*totals[1] + z*totals[0]
+                      for w, z in zip(cyclic(W, 2), cyclic(Z, 2))]
+            start = min(range(T), key=starts.__getitem__)
+            assert starts[start]*T <= 4*totals[0]*totals[1]
+            A, A2 = (Q(2*sum(pattern(k, a, sg, 0, 32)), T) for k in (c, d))
+            t = round((1-(A+A2)/2)*32*n)
+            for k, f, weights, upper in [(c, A, W, False), (d, A2, Z, True)]:
+                bits = pattern(k, a, sg, t, 32)
+                assert Q(sum(bits), T) == (f + Q(t, 32*n))/2
+                for j in (start, (start+1) % T):
+                    bits[j] = int(upper)
+                diff = 2*sum(v*w for v, w in zip(bits, weights))-sum(weights)
+                # Small M falls outside the asymptotic claim. Select pairs
+                # with enough clearance for the larger replacement fraction.
+                if (A-A2)/4 > Q(1, 128*n) + Q(5, T) + Q(1, 1000):
+                    assert diff < 0 if upper else diff > 0
+                    checked += 1
+    assert checked > 100
+    return checked
+
+
+def calibrate():
+    # Four positions per block, two blocks. One replaced pair per pattern.
+    B, D = 2, 4
+    T = B*D
+    patterns = set()
+    def add(pairs):
+        assert sorted(x for pair in pairs for x in pair) == list(range(T))
+        patterns.add(tuple(pairs))
+        patterns.add(tuple((b, a) for a, b in pairs))
+    add([(i, i+D) for i in range(D)])
+    for t, shift in product(range(D//2+1), range(D//2)):
+        pairs = []
+        for k in range(0, T, D):
+            for i in range(D//2):
+                a, b = k+D//2+i, k+(i+shift) % (D//2)
+                pairs.append((a, b) if i < t else (b, a))
+        add(pairs)
+    for mask in range(1, D):
+        pairs = [(j, j ^ mask) for j in range(D) if j < (j ^ mask)]
+        for seed, outer in product(range(1 << (D//2)), range(1 << B)):
+            add([(k*D+a, k*D+b) if (seed >> i ^ outer >> k) & 1
+                 else (k*D+b, k*D+a)
+                 for k in range(B) for i, (a, b) in enumerate(pairs)])
+    accepted = rejected = 0
+    # Weight of every unaltered negative must be strictly below half
+    # after replacement. Complementary positives give the converse.
+    for w in product((1, 2, 3), repeat=T):
+        s = sum(w)
+        if any(2*(sum(w[a] for a, _ in pairs)-min(w[a] for a, _ in pairs)) >= s
+               for pairs in patterns):
+            rejected += 1
+            continue
+        accepted += 1
+        for pairs in patterns:
+            assert abs(2*sum(w[a] for a, _ in pairs)-s)*3 <= s
+        assert 3*abs(sum(w[:D])-sum(w[D:])) <= s
+        for t in range(D//2+1):
+            mass = sum(sum(w[k+D//2:k+D//2+t]) for k in range(0, T, D))
+            assert abs(Q(mass, s)-Q(t, D)) <= Q(1, 3)
+    assert accepted and rejected
+    return len(patterns), accepted, rejected
+
+
+def seed_control():
+    # Every set of up to four points has all sign patterns for degree at most 3.
+    # Count evaluation images directly, including repeated seeds.
+    checked = 0
+    points = range(16)
+    for size in range(1, 5):
+        for indices in combinations(points, size):
+            image = {0}
+            for mask in points:
+                if mask.bit_count() > 3:
+                    continue
+                vector = sum(int(i & mask == mask) << j for j, i in enumerate(indices))
+                image |= {x ^ vector for x in image}
+            assert len(image) == 1 << size
+            checked += 1
+    for weights in product(range(-2, 3), repeat=4):
+        values = [sum(w*s for w, s in zip(weights, signs))
+                  for signs in product((-1, 1), repeat=4)]
+        sq = sum(w*w for w in weights)
+        assert sum(v*v for v in values) == 16*sq
+        assert sum(v**4 for v in values) <= 48*sq*sq
+        assert 3*sum(abs(v) for v in values)**2 >= 16**2*sq
+    return checked, 5**4
+
+
+def glue_and_split():
+    counts = [0, 0, 0]
+    # Check each of the three regions using a small exact baseline.
+    for M in (1, 2, 4, 65536):
+        delta = Q(1, 8192*M)
+        rho = 8*delta
+        for layer, label, H in product((-1, 0, 1), (0, 1), (Q(i, 32) for i in range(33))):
+            def clip(f):
+                return 1 if layer > 0 else 0 if layer < 0 else f
+            def score(f, tail, h):
+                return (max(f, int(layer >= 0)) + min(f, int(layer > 0))
+                        + clip(h) + clip(tail))/4
+            p = score(Q(label), (1-rho)/2+rho*label, H)
+            q = score(Q(1, 2), Q(1, 2), H)
+            assert (p-q)*(2*label-1) >= delta
+            assert p-q == score(Q(label), (1-rho)/2+rho*label, Q(0))-score(Q(1,2), Q(1,2), Q(0))
+            J = 1/delta
+            i = min(int(J*q), int(J)-1)
+            assert (J*p >= i+Q(1, 2)) == bool(label)
+            # Adjacent obligations, including tests around both endpoints.
+            for j in {1, int(J)-1, i, i+1}:
+                if 1 <= j < J:
+                    if label and J*q >= j:
+                        assert J*p >= j+Q(1,2)
+                    if not label and J*p >= j-Q(1,2):
+                        assert J*q >= j
+                    counts[0] += 1
+    # Independent table of pivot answers. Scores and thresholds in common units.
+    for cuts in product(range(6), repeat=4):
+        if cuts[0] > 1 or cuts[-1] <= 3:
+            continue
+        i = next(i for i in range(1, 4) if cuts[i-1] <= 2 < cuts[i])
+        assert 1 < cuts[i] and 3 >= cuts[i-1]
+        counts[1] += 1
+        if any(a > 2 >= b for a, b in zip(cuts, cuts[1:])):
+            continue
+        for l, h, lower, upper in product(range(4), range(4), range(5), range(5)):
+            if l > h or lower > upper or lower >= cuts[l] or upper < cuts[h]:
+                continue
+            if upper < 2:
+                assert cuts[l] <= 2
+            if lower > 2:
+                assert cuts[l] > 2
+            counts[2] += 1
+    return counts
+
+
+if __name__ == "__main__":
+    print("Legal paired words on K5", check_port_copies())
+    print("Weighted midpoint decisions with sufficient finite clearance", row_controls())
+    print("Calibration patterns, successful and rejected weight vectors", calibrate())
+    print("Independent index sets and fourth moment checks", seed_control())
+    print("Bin obligations, falling splits and ordered leaf cases", glue_and_split())
