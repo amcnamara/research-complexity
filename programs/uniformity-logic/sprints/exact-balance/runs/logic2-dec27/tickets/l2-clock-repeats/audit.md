@@ -1,0 +1,52 @@
+# Source comparison, checks and remaining premises
+
+CLOCK · [Finding](repeats.md) · [Actual windows](windows.md) · [Band records](bands.md) · [Information test](shared.md)
+
+**Status.** These are candidate proofs for independent review. In the complete-instance statements assume the [reviewed image under the compiler premise](https://github.com/amcnamara/research-complexity/blob/3d7716e17bb40eb0935bfe503e2a9d3b9e0b287c/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-layout/review.md) and the deterministic pointwise guarantee (2) with common onset. No existence of a hard word predicate is assumed. The free-label test has a different quantifier. A scheme must work for every message and permitted error with a fixed geometry and the same public part. Its masks are a test of the observation mechanism. They do not change the definition of the sentence.
+
+## Closest shared evidence
+
+* [CLOCK at cd05a4807](https://github.com/amcnamara/research-complexity/blob/cd05a48079fd381b8d155aea9722578d464a61a5/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-point/point.md) gives the smaller positive transfer, including [one horizon and the charge in (13)](https://github.com/amcnamara/research-complexity/blob/cd05a48079fd381b8d155aea9722578d464a61a5/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-point/residue.md#spending-the-full-error-of-one-array). It supplies a sufficient price per bin. Here [equation (5)](windows.md#a-charge-on-actual-endpoints) gives the cost of suppressing all the chosen means simultaneously, with partial visibility. The [earlier rate review](https://github.com/amcnamara/research-complexity/blob/e101a50bc3747b7523f231976cd149f8dc987b3f/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-rate/review.md) and [shell review](https://github.com/amcnamara/research-complexity/blob/6ccfbedc43d44179fba6ece521f7cf8bd3cf1933/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-shell/charges.md) check costs for selected pairs and jumps. The new count uses the parity of **all** valid spellings and the availability of both margins for the common fit.
+* The [full spelling count at d3071c7f6](https://github.com/amcnamara/research-complexity/blob/d3071c7f6fefe476c6b5a1b960767eb9b6caca3c/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-deficit/objects.md#raw-spellings) supplies the weighting and tilting method. [The two variants](windows.md#counting-full-and-partial-spellings) bound also unfinished literal prefixes and fix all reachable rows in the lower bound. In particular $`\mu`$ counts syntactic locations. Using the smaller predicate exponent $`\lambda`$ to estimate the number of prefix intervals would ignore genuinely different addresses in the array. The [known-symbol loader](https://github.com/amcnamara/research-complexity/blob/242f9edc38ab63f11f1f432c670230e6501ef736/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-payload/capacity.md) is used only for the example with different easy fractions and the conditional return to the prefix scale.
+* Compare [DECIDE's direct repetition limit](https://github.com/amcnamara/research-complexity/blob/fe49b77c93c24cb32c90f7ce7ee544ca8d4f69b0/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-shell/lengths.md#limitation-of-direct-repetition), [PRIOR's per-description test](https://github.com/amcnamara/research-complexity/blob/6e7758e8e8a01d43742b74119aae7b375d76f1fb/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-prior-promise/lengths.md) and [the weighted simultaneous variant](https://github.com/amcnamara/research-complexity/blob/db72e87e784b0e22d5d28edb5fe062df20bcd4d6/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/reports/weighted_slots.md). These count erroneous replies by slot or by length. Here the premise constrains the sum of absolute errors of an entire prefix array at each exponent. Copying one increment can affect every later endpoint. The full-position proof accounts for it by (11), the two margins in (12) and summation over earlier bands. In the other direction, joint decoding of the ordered **cumulative** readings can help even when every encoder slot is a single copy.
+* No earlier verdict is a check of these claims. The most sensitive tests are the prefix count at a cut in a long field, a final band visible only through a changed endpoint, the first empty interval of the next band, and the change of quantifiers before (14). The latter must not be used to postulate independence of a fixed language's answers.
+
+## External comparisons
+
+**Cumulative distance.** [Gao and Wellner, *Entropy Estimate for High Dimensional Monotonic Functions*, 29 December 2005, Theorem 1.1 and the one-dimensional remark on p. 2](https://arxiv.org/pdf/math/0512641#page=2) ([published version](https://doi.org/10.1016/j.jmva.2006.09.003)) discuss entropy of order $`1/\epsilon`$ in one dimension for bounded monotone functions. At $`\epsilon=2^{-q}`$ that benchmark gives order $`2^q`$ bits. Our residuals have a nonuniform bound on the available mass within strips of shrinking length. Counting admissible partial strings and paying the cost of moving every unit within a group changes the exponent. The construction also has to return integer positions and a uniform time bound.
+
+[Boedihardjo, Strohmer and Vershynin, *Private measures, random walks, and synthetic data*, v2, 23 March 2024, section 8.2, Proposition 8.2 and Lemma 8.3](https://arxiv.org/pdf/2204.09167v2#page=25) ([journal version](https://doi.org/10.1007/s00440-024-01279-z)) obtain a probability-measure packing in Wasserstein distance from separated points of the underlying space. This is a useful packing comparison. Here the mass per slot is bounded by a word count, the total mass may differ, and the lower example requires a direct repeated assignment of bits at the allowed indices. We sum integer prefix discrepancies directly.
+
+**Repetition.** [Hirschfeldt, Jockusch, Kuyper and Schupp, *Coarse Reducibility and Algorithmic Randomness*, pp. 4–5, Proposition 2.3](https://arxiv.org/pdf/1505.01707#page=4) ([journal version](https://doi.org/10.1017/jsl.2015.70)) use factorial intervals and a repeated address with majority to obtain uniform coarsening. Here every unary horizon has to be affordable at the original source length, and a sign error is charged through the entire prefix difference.
+
+[Kliewer, Zigangirov, Koller and Costello, *Coding Theorems for Repeat Multiple Accumulate Codes*, 19 October 2008, section II, Figure 2 and the calculation in (3) on pp. 4–5](https://arxiv.org/pdf/0810.3422#page=4) give the repeat-accumulate model with a uniform interleaver and count output weights conditional on input weights. This is the closest coding comparison to the alternating gaps in [the permutation lemma](shared.md#repeating-labels-in-different-orders). We use independent orders of the label set in separate blocks, with logarithmically growing repetition. Both parity classes must be large even if a different starting count is fitted in each block. The necessity bound counts multisets of **weighted positions** for the integer prefix distance. We use the 2008 preprint for numbering. We also searched the related [2009 spectra article](https://doi.org/10.1109/TIT.2009.2030459) and did not assume identical numbering or an identical statement there.
+
+I searched the shared research and historical indexes by prefix error, cumulative estimates, shell averages, repeated measurements, coding, metric entropy and monotone approximations. I searched the academic graph and online sources for these operations, Wasserstein packing, repeat-accumulate distances and permutations, checking primary statements and samples of citing work and references. Searches included the preprint and article records above, the 1998 turbo-like coding record and the entry for [Vallender's line-distance paper](https://doi.org/10.1137/1118101). The snapshots were S2AG CS v2 of 10 November 2026 (CS citing years from 2020), Crossref links of July 2026 and arXiv 316 through 25 December 2026. Some historical search vectors were stale. The Gao–Wellner and Vallender article lookups gave no useful local citation lists and some coding records lacked references. I did not verify a matching result for the weighted order test or the CLOCK rate in those sources. Priority remains open. The calculations use their own finite proofs.
+
+
+## Replays
+
+Run from the repository root with the project Lean dependencies built. The first three files in each loop belong to this result. The others exercise the earlier gap, charge and window controls cited above.
+
+```sh
+set -e
+t=programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets
+for f in clock-repeats/windows clock-repeats/bands clock-repeats/orders clock-point/tail clock-point/residue
+do
+  python3 -B "$t/l2-$f.py"
+done
+(cd lean
+ export LEAN_PATH="$(find "$HOME/Workspace/math/.lake/packages" -type d -path '*/.lake/build/lib/lean' -prune | paste -sd: -)"
+ for f in clock-repeats/Windows clock-repeats/Fit clock-repeats/Orders clock-point/Tail clock-point/Filter check-rate/Window
+ do
+   "$HOME/.elan/bin/lean" --trust=0 -j1 -DwarningAsError=true "../$t/l2-$f.lean"
+ done)
+```
+
+All five Python and six Lean invocations passed. The printed axiom lists use only `propext`, `Classical.choice` and `Quot.sound` in union. The new checks cover the following parts.
+
+* [Windows.lean](Windows.lean) and [windows.py](windows.py) cover the tilt inequality, finite disjoint charges and examples with real endpoint positions including partial windows.
+* [Fit.lean](Fit.lean) and [bands.py](bands.py) cover the finite fitting and offset inequalities, grouped jumps, slow waiting and the square control.
+* [Orders.lean](Orders.lean) and [orders.py](orders.py) cover discrepancy and sign estimates, finite compositions, signed patterns and collisions of multisets.
+
+The individual proofs report sizes and limits of the tests. These are checks of components. The asymptotic counts, the uniform algorithms and their costs, the comparison to the actual fixed sentence and the [conditional return to smaller prefix error](repeats.md#what-would-give-a-stronger-prefix-guarantee) are hand arguments. Only an independent review can supply a separate verdict.
