@@ -330,6 +330,13 @@ def atlas_script(script, data):
         "function contextLink(e){return archiveTrail('decision/'+e.id)}",
     )
     script = replace_once(
+        script, "(active?link('Research tree','#tree'):link('Research archive','#archive'))",
+        "archiveTrail('decision/'+key)",
+    )
+    script = replace_once(
+        script, "Current research in this direction", "Later work in this direction",
+    )
+    script = replace_once(
         script, "link('Search all cases','#cases')+link(familyName(e.f),archiveDirectionHref(e.f))",
         "archiveTrail('case/'+e.id)+link(familyName(e.f),archiveDirectionHref(e.f))",
     )

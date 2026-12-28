@@ -52,6 +52,16 @@ function reportLink(path,s){
  const report=reportInfo(path,s);
  return link(report.title,report.href);
 }
+// Both sets were featured in the original graph. Keep the hand-picked
+// direction readers with the sprint that introduced each one.
+function featuredDirections(s){
+ const rows=[...archivedDirections,...activeDirections]
+  .filter(([id])=>archiveOwners.get('decision/'+id)===s);
+ if(!rows.length)return '';
+ return '<details class="assignment featured-directions"><summary>Featured directions ('+rows.length+')</summary>'+
+  rows.map(([id,question])=>'<a class="claim-neighbor" href="'+esc(directionHref(id))+'">'+
+   esc(question||directionTitle(id))+' →</a>').join('')+'</details>';
+}
 function sprintLinks(s){
  const links=Object.entries(s.links||{}).map(([name,path])=>
   link(name,path.startsWith('#')?path:fileUrl(path)));
@@ -110,7 +120,7 @@ function archiveHome(page='',key=''){
   (p.sprints?'<span>Retrospective grouping</span>':'')+'</div>'+
   '<h1>'+esc(reports?'Sprint reports':sprint?.title||p.title)+'</h1>'+
   (reports?'<p>'+esc(sprint.title)+'</p>':sprint?(sprint.summary?'<p>'+esc(sprint.summary)+'</p>':'')+
-  progressLine(sprint)+sprintLinks(sprint):(p.question?'<p>'+esc(p.question)+'</p>':'')+programResources(p)):
+  progressLine(sprint)+sprintLinks(sprint)+featuredDirections(sprint):(p.question?'<p>'+esc(p.question)+'</p>':'')+programResources(p)):
   '<div class="program-intro"><div><h1>Research archive</h1>'+
   '<p>Browse completed and ongoing work, including failed attempts, corrections and independent reviews.</p></div></div>';
  let browse='';
