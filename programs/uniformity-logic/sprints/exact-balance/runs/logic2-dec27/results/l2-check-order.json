@@ -1,0 +1,61 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-check-order",
+  "question": "Define $u(i)=1^i0$ and $P(z)=u(|z|)z$. A valid $y=P(e)P(w)1^a$ with $a\\ge0$ asks whether some branch of the explicit nondeterministic machine $e$ on binary word $w$ accepts in at most $2^a$ joint transitions, including an initial acceptance. Invalid encodings reject.\nAll table integers use $u$. The header lists state, tape, symbol and row counts $q,k,r,s$ respectively with $q,k\\ge1,r\\ge3,s\\ge0$. Exactly $s$ rows each give source and target states followed by a read, write and move triple per tape. Indices are in range starting at zero. Move indices encode left, stay, right in order. Tapes are one-sided, left exits illegal, simultaneous steps cost one. All heads start at zero. Tape one holds $w$ starting there and everything else is blank. Symbols zero through two are blank and the two input letters in order. State zero starts and state $q-1$ accepts with no outgoing rows. Duplicates permitted. No trailing table data.\nFix the specified universal blank machine with select-or-skip table scans, timer exponent $d\\ge2$, and the one-isolate square compiler with $c$ off-tail slots per cell and maximal rule walk length $W$ including single steps. For $j\\ge1$ with binary numeral $1y$ write $s=2j+4+(j+2)^d$, $n=2cs^2$, $R=10c(W+5)$. Assume that one graph on $[n]$ with precisely half its vertices winning the fixed two-variable singleton vote exists exactly when $y$ is accepted. For every set of up to $k$ centres in $[n]$ give laws of their jointly named induced closed $R$-balls, retaining all boundary edges and no exterior degrees. The laws agree on every restriction. Each supported tuple extends to some simple subcubic graph as the observed balls with name one the only isolate and the observed centres winning exactly when in $[n/2]$. Impose no votes at unobserved names. Write $T_v$ for the unlabelled rooted type at $v$. There is one fixed nonnegative integer vector $h$ of total $n$ with $\\sum_v\\Pr(T_v=T\\mid A)=h_T$ for every positive tuple $A$ on at most $k-1$ names including the empty tuple. Add a joint total preorder of all queried checked cell roots, restricting with the answers and included in the conditionings, leaving the counted types unannotated. Flag $Y$ denotes the first row. Flagged roots tie and strictly precede all other roots. Observed horizontal neighbours tie. An observed vertical step increases strictly with no observed class strictly between unless its destination has $Y$, in which case it starts at a maximum. Tied sources of two observed vertical steps have tied targets. Strict comparisons are preserved when neither wraps. Impose the inverse conditions too. No numerical ranks, navigation or global order are supplied. A graph extension need only realize the named balls with the specified isolate and observed votes.\nFor the fixed universal implementation, is there an effective $C$ such that at $k=\\min(n,C(j+1))$ feasibility for some such inventory is equivalent to existence of one balanced graph at order $n$? The forward direction asks only for existence at that order. The resource is simultaneous names. Use --obligation realization. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+  "family": "CHECK",
+  "test": "Freeze an independent test and prior exposure before obtaining the designated revision. Report separate verdicts with hypotheses and verification limits.",
+  "verifies": "l2-realize-order",
+  "summary": "For the fixed universal scans, a joint row preorder suffices at $\\min(n,C(j+1))$ simultaneous names with effective $C$. Feasibility for some inventory is equivalent to a balanced graph at the scheduled size.",
+  "outcome": "confirmed",
+  "links": [
+    "reproduces=logic2-dec27/l2-realize-order",
+    "uses=logic2-dec27/l2-realize-axis",
+    "uses=logic2-dec27/l2-check-axis",
+    "uses=logic2-dec27/l2-realize-upper",
+    "uses=logic2-dec27/l2-realize-marginals",
+    "uses=logic2-dec27/l2-clock",
+    "uses=logic-dec27/logic-clock-squares"
+  ],
+  "subjects": [
+    "row preorder",
+    "named balls",
+    "conditional counts"
+  ],
+  "significance": "A measured clock fixes strict-prefix mass under refinements even though an unmeasured rank can change. Separate time distributions for ordered choices have strictly increasing earliest hits. Each compulsory decision uses a whole unit at one hit, so a single true history follows without retaining a time path for every choice.",
+  "prior": "I had checked the numerical-axis claim and supporting scans. Dantchev, Ghani and Martin, Theorem 9, use exact predecessor sums on a fixed domain. Karlin, Mathieu and Nguyen, Theorem 13, use moment vanishing for a Lasserre decomposition. Here the bound on supported decisions is derived at a least measured endpoint. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-order/review.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-order/measured.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-order/Measured.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-order/DecisionMass.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-order/controls.py"
+  ],
+  "published": "2026-12-28T04:31:06Z",
+  "obligation": "realization",
+  "premises": "Use the specified select-or-skip scans with strict timer reserve, the one-isolate square compiler, $s=2j+4+(j+2)^d$, $n=2cs^2$, $R=10c(W+5)$. Require consistent jointly named induced balls with per-tuple extension, sole isolate one and prescribed observed winners. Queried checked roots carry the joint row preorder with the first flag, horizontal ties, immediate vertical steps, wrap and inverse conditions. Count unannotated types by one integer inventory after every positive full conditioning through $k-1$ names, including the empty tuple.",
+  "gap": "The conclusion gives existence at that size. It leaves attainment of the proposed inventory, global coupling, optimal observation count and decision time open. The argument uses the actual compiler rules and physical passes. Graph interpretation, timer projection, conditional tape induction and cost estimates remain hand arguments.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T04:19:34Z",
+      "test": "Try to hide a long gap or a split time class between the observed roots by changing the position of an unqueried first-column witness every time a name is dropped. Compare randomized true orders and mixtures with nonintegral conditional cut masses. Test whether a retained reference has a unique tied first-column representative and controlled row mass after further conditioning, particularly across a wrap and with no flag initially seen. Track repeated vertical transports from the first to the last class. Force any length or stopping-time identification without presuming that unobserved ranks are random variables or keeping all prior rows. Count simultaneous names needed for the tape comparisons, End and choices, and check the reverse direction against the exact inverse-step and extension promises.",
+      "exposure": "Reused CHECK session. I reviewed the named upper, scan lower, and immediately preceding numerical row and column claims, including independent integer drift and coefficient arguments for row order and marker recovery. I know the compiler, clock, prefix, census, bit, shell and related arguments, and have seen earlier program searches. This is substantial exposure to the ingredients. I cannot exclude incidental exposure to this question or fragments but do not recall reviewing a proof of the joint preorder claim. For this assignment I read only the permitted opening texts and the addressed statement before freezing."
+    },
+    "pin": {
+      "at": "2026-12-28T04:20:18Z",
+      "revision": "e5b39d74baa9a397620453f1ced43debacbb5b2b",
+      "files": {
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-order/Decisions.lean": "0917feb3121472a1bb2bff220fff72d3063da02eeacde56d06914bc8a2bb4a6c",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-order/OrderCut.lean": "3016a333247a05ae33e766b94a559e50b43ef058206a6d79921d800d21561681",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-order/controls.md": "891993079622f391e284e3752f9f304104a7fdda82a2ccc2f4e6d747a519e23f",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-order/cuts.md": "26f2f784ee3b38f99ac2e74f9e1307d9fe5f1e185182926130baffe54551d092",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-order/decisions.md": "236e9b485e33bce15daa208fecb92ee27adb0cec0d6f5ac949d9abaa21db5664",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-order/result.md": "0594ca562fbc3a05554174e9d5745716aac43406896ab4589b5bd4280b488c93",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-order/rows.md": "3084097f6b9c001777affca584d52dd63005c0bf38f07d26000f69c9074cd955",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-order/time.md": "a4bf3e658500cb3d3f9ba2243f01899039a8c92022ff788bf8f6d684e26b697e",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/results/l2-realize-order.json": "800a7b4d89d83657e45b1d656503a8f375966af89d1b4210d0a780f12670acad"
+      }
+    }
+  }
+}
