@@ -1,0 +1,52 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-repeat-threshold",
+  "question": "Use --obligation redesign. Let $h=2^n$ and compute $[x=i]V_i$ exactly on every pair of $n$-bit addresses and every binary $h$-entry table. In a deterministic finite acyclic binary branching program the current gate is the only state. Count all gates. On every actual input test each table wire exactly once and every address wire at least once, with at most $2n+k(n)$ address tests in total. Allow all orders and adaptive choices of repeats. Is there a sublinear $k(n)$ and an unbounded sequence of sizes with $N/(nh)\\to0$, or must every such family retain order $nh$? If unresolved, isolate a growing regime, starting at $k=\\lceil\\log_2 n\\rceil$. Bounded probe to resolution or 02:34 UTC Dec 28. Structural only. No cryptanalysis or solver development.",
+  "family": "REDESIGN",
+  "test": "At sb-one-revisit 213f0790617bbef4b9c1369aae65a09d823da713 the independent continuation mass permits $2^k$ pasts per gate. Can a single gate really amortize that multiplicity at many table ranks without spending the same address repeats repeatedly? Test a shared suffix reconstructed from a small group index, and count the cost of learning the index again. Preserve actual-input semantics, primary comparisons and project math conventions. A width estimate alone does not decide gate count.",
+  "verifies": null,
+  "summary": "With full coverage on actual inputs, exact lookup with equality admits $o(n2^n)$ gates exactly when the extra address budget $k$ tends to infinity.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-one-revisit",
+    "uses=sb-dec27/sb-layer-slack",
+    "uses=sb-dec27/sb-missing-wires",
+    "uses=sb-dec27/sb-check-omissions",
+    "uses=sb-dec27/sb-capped-reread"
+  ],
+  "subjects": [
+    "adaptive branching programs",
+    "repeated address queries",
+    "full table coverage",
+    "equality and lookup"
+  ],
+  "significance": "Parity chooses one wire of each address pair. A shared descending scan forgets the digit. A correct guess uses fresh wires, while the first discrepancy forces all later replies in that digit to agree. Only the first failed digit needs repair. A cap $k=\\lceil\\log_2 n\\rceil$ already allows $O(nh/\\log n)$ gates. Check negative inputs, digit recovery and the shared suffix independently.",
+  "prior": "The one-revisit proof gives continuation mass. Sieling TR98-045 Theorem 1 forces rejection on a repeat in a different function. Ablayev TR99-044 fixes the earlier variable set at every gate. Jukna and Razborov count repeatedly tested variables. Bollig TR07-110 allows skips and Bollig and Wegener TR99-048 fix the order in one-address lookup.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/checks.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/sharing.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/Digit.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/Circuit.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/Run.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/Cost.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/Shared.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/Inventory.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/Bounds.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/Graph.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/Upper.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/Encoding.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/Translate.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/Limit.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/converse.patch",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/threshold.sh"
+  ],
+  "published": "2026-12-28T02:19:07Z",
+  "obligation": "redesign",
+  "premises": "For $n\\ge1$, $h=2^n$, integer $k\\ge0$, compute $[x=i]V_i$ exactly on every pair of $n$-bit addresses and binary table of length $h$. One deterministic finite acyclic binary branching program, one wire per nonterminal and no other state. On each actual input read every cell exactly once, every address wire at least once, at most $2n+k$ address probes. All orders and choices of repeats allowed. Count all gates including terminals. Descriptions free.",
+  "gap": "Candidate awaiting independent review. Lean proves the two bounds and threshold for the same finite graph model. The average number of table pasts under a stronger path rule is a hand control. For $1\\ll k\\ll n$ the quantitative gap between $nh/(1014\\cdot 2^k)$ and $O(nh/k)$ remains open. No single-address upper transfer or priority claim."
+}

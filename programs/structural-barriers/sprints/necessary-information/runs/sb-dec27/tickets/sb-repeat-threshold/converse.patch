@@ -1,0 +1,270 @@
+--- Records.lean
++++ Records.lean
+@@ -60 +60 @@
+-structure GateEvidence (W G : Type) [DecidableEq W] where
++structure GateEvidence (W G : Type) (k : ℕ) [DecidableEq W] where
+@@ -64 +64 @@
+-  path : ∀ u, ∃ old x, (tree (gate u)).forces old x 1 (R.past u)ᶜ
++  path : ∀ u, ∃ old x, (tree (gate u)).forces old x k (R.past u)ᶜ
+@@ -66,2 +66,2 @@
+-theorem capacity {W G : Type} [DecidableEq W] [Fintype G] (a : R.GateEvidence W G) :
+-    Fintype.card V ≤ 2 * Fintype.card G := by
++theorem capacity {W G : Type} [DecidableEq W] [Fintype G] {k : ℕ} (a : R.GateEvidence W G k) :
++    Fintype.card V ≤ 2^k * Fintype.card G := by
+@@ -69,2 +69,2 @@
+-  have each (g : G) : (fiber g).card ≤ 2 := by
+-    have bound := (a.tree g).pasts ((fiber g).image R.past) 1 (by
++  have each (g : G) : (fiber g).card ≤ 2^k := by
++    have bound := (a.tree g).pasts ((fiber g).image R.past) k (by
+@@ -83 +83 @@
+-    (sum_le_card_nsmul univ _ 2 (fun g _ => each g))
++    (sum_le_card_nsmul univ _ (2^k) (fun g _ => each g))
+--- Paths.lean
++++ Paths.lean
+@@ -14 +14 @@
+-    (R : Records I V) (x : Table I) (n : ℕ) where
++    (R : Records I V) (x : Table I) (n k : ℕ) where
+@@ -23 +23 @@
+-  count : ∀ i, (bounds i).card ≤ 2*n+1
++  count : ∀ i, (bounds i).card ≤ 2*n+k
+@@ -35 +35 @@
+-  {R : Records I V} {x : Table I} {n : ℕ} (P : Paths R x n)
++  {R : Records I V} {x : Table I} {n k : ℕ} (P : Paths R x n k)
+@@ -38 +38 @@
+-  P.pivot i < spanSize n ∨ ∃ a ∈ P.bounds i, a ≤ P.pivot i ∧ P.pivot i < a + spanSize n
++  P.pivot i < spanSize (n+k) ∨ ∃ a ∈ P.bounds i, a ≤ P.pivot i ∧ P.pivot i < a + spanSize (n+k)
+@@ -47 +47 @@
+-def window (i : I) := Ico (P.pivot i - spanSize n) (P.pivot i)
++def window (i : I) := Ico (P.pivot i - spanSize (n+k)) (P.pivot i)
+@@ -65,2 +65,2 @@
+-theorem deep (bound : ∀ u, (R.served u x).card < 4*n) :
+-    P.late.card * spanSize n ≤ Fintype.card V * (4*n) := by
++theorem deep (bound : ∀ u, (R.served u x).card < 6*n) :
++    P.late.card * spanSize (n+k) ≤ Fintype.card V * (6*n) := by
+@@ -68,2 +68,2 @@
+-  have steps (i) (hi : i ∈ P.late) : spanSize n ≤ (covered i).card := by
+-    have enough : spanSize n ≤ P.pivot i :=
++  have steps (i) (hi : i ∈ P.late) : spanSize (n+k) ≤ (covered i).card := by
++    have enough : spanSize (n+k) ≤ P.pivot i :=
+@@ -71 +71 @@
+-    have eq : (P.window i).card = spanSize n := by rw [window,Nat.card_Ico]; omega
++    have eq : (P.window i).card = spanSize (n+k) := by rw [window,Nat.card_Ico]; omega
+@@ -84 +84 @@
+-      (∑ i ∈ P.late, if i ∈ R.served u x then 1 else 0) ≤ 4*n := by
++      (∑ i ∈ P.late, if i ∈ R.served u x then 1 else 0) ≤ 6*n := by
+--- Markers.lean
++++ Markers.lean
+@@ -11 +11 @@
+-  {R : Records I V} {x : Table I} {n : ℕ} (P : Paths R x n)
++  {R : Records I V} {x : Table I} {n k : ℕ} (P : Paths R x n k)
+@@ -13 +13 @@
+-abbrev Label (V : Type) (n : ℕ) := V ⊕ Fin (2^(n+1)+1)
++abbrev Label (V : Type) (n k : ℕ) := V ⊕ Fin (2^(n+k+1)+1)
+@@ -15 +15 @@
+-def slot (i : I) (s : ℕ) : Label V n :=
++def slot (i : I) (s : ℕ) : Label V n k :=
+@@ -18 +18 @@
+-  else .inr ⟨min s (2^(n+1)),Nat.lt_succ_of_le (min_le_right _ _)⟩
++  else .inr ⟨min s (2^(n+k+1)),Nat.lt_succ_of_le (min_le_right _ _)⟩
+@@ -20 +20 @@
+-def positions (R : Records I V) (e : Label V n) : Finset I :=
++def positions (R : Records I V) (e : Label V n k) : Finset I :=
+@@ -23 +23 @@
+-def time (R : Records I V) (e : Label V n) :=
++def time (R : Records I V) (e : Label V n k) :=
+@@ -26 +26 @@
+-def lag (e : Label V n) := Sum.elim (fun v => P.run v - 1) (fun _ => 0) e
++def lag (e : Label V n k) := Sum.elim (fun v => P.run v - 1) (fun _ => 0) e
+@@ -30 +30 @@
+-lemma room (i : I) : (P.marks i).card ≤ 2*(n+1) := by
++lemma room (i : I) : (P.marks i).card ≤ 2*(n+k+1) := by
+@@ -37,2 +37,2 @@
+-lemma recent (i : I) (hi : i ∈ P.early) (lo : spanSize n ≤ P.pivot i) :
+-    ∃ a ∈ P.marks i, a < P.pivot i ∧ P.pivot i ≤ a + spanSize n := by
++lemma recent (i : I) (hi : i ∈ P.early) (lo : spanSize (n+k) ≤ P.pivot i) :
++    ∃ a ∈ P.marks i, a < P.pivot i ∧ P.pivot i ≤ a + spanSize (n+k) := by
+@@ -67 +67 @@
+-  have pos : min s (2^(n+1)) ≠ 0 := by have := Nat.two_pow_pos (n+1); omega
++  have pos : min s (2^(n+k+1)) ≠ 0 := by have := Nat.two_pow_pos (n+k+1); omega
+@@ -71 +71 @@
+-    Slack.Traces (n+1) (2^(n+1)) P.early (Label V n) where
++    Slack.Traces (n+k+1) (2^(n+k+1)) P.early (Label V n k) where
+@@ -73 +73 @@
+-  stop := .inr ⟨2^(n+1),Nat.lt_succ_self _⟩
++  stop := .inr ⟨2^(n+k+1),Nat.lt_succ_self _⟩
+@@ -88 +88 @@
+-    have big : 2^n < s := (Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.le_succ n)).trans_lt hs
++    have big : 2^n < s := (Nat.pow_le_pow_right (by decide : 0 < 2) (show n ≤ n+k+1 by omega)).trans_lt hs
+@@ -97 +97 @@
+-  in_range i _ := (P.target i).trans_le (Nat.pow_le_pow_right (by decide) (Nat.le_succ n))
++  in_range i _ := (P.target i).trans_le (Nat.pow_le_pow_right (by decide) (show n ≤ n+k+1 by omega))
+@@ -104,3 +104,3 @@
+-    (path : 2^n+1 ≤ N) (records : Fintype.card V ≤ 2*N) :
+-    n * P.early.card ≤ 1344*N := by
+-  have eq : Fintype.card (Label V n) = Fintype.card V + (2^(n+1)+1) := by
++    (path : 2^n+1 ≤ N) (records : Fintype.card V ≤ 2^k*N) :
++    n * P.early.card ≤ 1008*(2^k*N) := by
++  have eq : Fintype.card (Label V n k) = Fintype.card V + (2^(n+k+1)+1) := by
+@@ -109 +109 @@
+-  have low : 2^(n+1)+1 ≤ Fintype.card (Label V n) := by omega
++  have low : 2^(n+k+1)+1 ≤ Fintype.card (Label V n k) := by omega
+@@ -111,2 +111,5 @@
+-  refine (Nat.mul_le_mul_right P.early.card (Nat.le_succ n)).trans (bound.trans ?_)
+-  rw [eq,pow_succ]
++  refine (Nat.mul_le_mul_right P.early.card (show n ≤ n+k+1 by omega)).trans (bound.trans ?_)
++  rw [eq,pow_succ,pow_add,Nat.mul_comm (2^n)]
++  have room := Nat.mul_le_mul_left (2^k) path
++  rw [Nat.mul_add,mul_one] at room
++  have := Nat.two_pow_pos k
+--- Size.lean
++++ Size.lean
+@@ -24,10 +24,13 @@
+-theorem pairs (n C N : ℕ) (hn : 32 ≤ n) (cap : C ≤ 2*N) (small : N < n*2^n) :
+-    C^2 < 2^(4*n) := by
+-  have le : 2*n ≤ 2^n :=
+-    (show 2*n ≤ n^2 by nlinarith).trans ((scale n hn).trans
+-      (Nat.pow_le_pow_right (by decide) (by omega)))
+-  have lt : C < 2^(2*n) := by
+-    apply lt_of_lt_of_le (cap.trans_lt (Nat.mul_lt_mul_of_pos_left small (by decide)))
+-    rw [← Nat.mul_assoc, two_mul n, pow_add]
+-    exact Nat.mul_le_mul_right _ (by omega : n+n ≤ 2^n)
+-  have double : C^2 < (2^(2*n))^2 := by
++lemma large_power (n : ℕ) : n ≤ 2^n := by
++  induction n with
++  | zero => decide
++  | succ n ih => rw [pow_succ]; have := Nat.two_pow_pos n; omega
++
++theorem pairs (n k C N : ℕ) (hk : k ≤ n) (cap : C ≤ 2^k*N) (small : N < n*2^n) :
++    C^2 < 2^(6*n) := by
++  have lt : C < 2^(3*n) := by
++    apply lt_of_lt_of_le (cap.trans_lt (Nat.mul_lt_mul_of_pos_left small (Nat.two_pow_pos _)))
++    rw [show 3*n = n+(n+n) by omega,pow_add,pow_add]
++    exact Nat.mul_le_mul (Nat.pow_le_pow_right (by decide) hk)
++      (Nat.mul_le_mul_right _ (large_power n))
++  have double : C^2 < (2^(3*n))^2 := by
+@@ -36 +39 @@
+-  rw [← pow_mul,show 2*n*2 = 4*n by omega] at double
++  rw [← pow_mul,show 3*n*2 = 6*n by omega] at double
+@@ -42,4 +45,4 @@
+-theorem size (n : ℕ) (num : Fintype.card I = 2^n) (path : 2^n+1 ≤ Fintype.card G)
+-    (R : Records I V) (gate : R.GateEvidence W G)
+-    (traces : ∀ x, Nonempty (Paths R x n)) :
+-    n * 2^n ≤ 1352 * Fintype.card G := by
++theorem size (n : ℕ) {k : ℕ} (num : Fintype.card I = 2^n) (path : 2^n+1 ≤ Fintype.card G)
++    (R : Records I V) (gate : R.GateEvidence W G k)
++    (traces : ∀ x, Nonempty (Paths R x n k)) :
++    n * 2^n ≤ 1014 * (2^k * Fintype.card G) := by
+@@ -47 +50,3 @@
+-  change n * 2^n ≤ 1352*N
++  change n * 2^n ≤ 1014*(2^k*N)
++  have ge : N ≤ 2^k*N := Nat.le_mul_of_pos_left N (Nat.two_pow_pos _)
++  have len : 2^n ≤ N := by unfold N; omega
+@@ -50 +55,5 @@
+-    exact (Nat.mul_le_mul (show n ≤ 1352 by omega) (show 2^n ≤ N by unfold N; omega))
++    exact Nat.mul_le_mul (show n ≤ 1014 by omega) (len.trans ge)
++  by_cases hk : k ≤ n
++  case neg =>
++    have short := Nat.mul_le_mul (show n ≤ 2^k by have := large_power k; omega) len
++    omega
+@@ -54 +63 @@
+-  obtain ⟨x,hx⟩ := R.hard (4*n) (pairs _ _ _ hn cap small)
++  obtain ⟨x,hx⟩ := R.hard (6*n) (pairs _ _ _ _ hk cap small)
+@@ -57 +66 @@
+-  have b : n * P.late.card ≤ 8*N := by
++  have b : n * P.late.card ≤ 6*(2^k*N) := by
+@@ -61 +70,2 @@
+-      _ ≤ P.late.card * spanSize n := Nat.mul_le_mul_left _ (scale n hn)
++      _ ≤ P.late.card * spanSize (n+k) := Nat.mul_le_mul_left _
++        ((show n^2 ≤ (n+k)^2 by nlinarith).trans (scale (n+k) (by omega)))
+--- Wires.lean
++++ Wires.lean
+@@ -89 +89 @@
+-/-- Full coverage of all wires, with at most one extra test in total
++/-- Full coverage of all wires, with at most k extra tests in total
+@@ -91 +91 @@
+-structure Legal (t : Tree W Bool) (cell : I → W) : Prop where
++structure Legal (t : Tree W Bool) (cell : I → W) (k : ℕ) : Prop where
+@@ -93 +93 @@
+-  length : ∀ x, (t.wires x).length ≤ Fintype.card W + 1
++  length : ∀ x, (t.wires x).length ≤ Fintype.card W + k
+@@ -97 +97 @@
+-theorem remaining (ok : Legal t cell) (h : Reaches x t p u) (i : I) :
++theorem remaining {k : ℕ} (ok : Legal t cell k) (h : Reaches x t p u) (i : I) :
+@@ -104 +104 @@
+-theorem certified [DecidableEq I] (ok : Legal t cell) (h : Reaches x t p u)
++theorem certified [DecidableEq I] {k : ℕ} (ok : Legal t cell k) (h : Reaches x t p u)
+@@ -106 +106 @@
+-    (stamp cell u ∅).forces p.toFinset x 1 Rᶜ := by
++    (stamp cell u ∅).forces p.toFinset x k Rᶜ := by
+--- Bridge.lean
++++ Bridge.lean
+@@ -20 +20 @@
+-structure Diagram (A I V G : Type) [Fintype A] [DecidableEq A] [Fintype I] [DecidableEq I] where
++structure Diagram (A I V G : Type) (k : ℕ) [Fintype A] [DecidableEq A] [Fintype I] [DecidableEq I] where
+@@ -27 +27 @@
+-  legal : Legal top (Sum.inr : I → A ⊕ I)
++  legal : Legal top (Sum.inr : I → A ⊕ I) k
+@@ -36 +36 @@
+-    (D : Diagram A I V G)
++    {k : ℕ} (D : Diagram A I V G k)
+@@ -72 +72 @@
+-def evidence : D.records.GateEvidence (A ⊕ I) G where
++def evidence : D.records.GateEvidence (A ⊕ I) G k where
+@@ -81,2 +81,2 @@
+-    (path : 2^n+1 ≤ Fintype.card G) (rows : ∀ x, Nonempty (Paths D.records x n)) :
+-    n * 2^n ≤ 1352 * Fintype.card G :=
++    (path : 2^n+1 ≤ Fintype.card G) (rows : ∀ x, Nonempty (Paths D.records x n k)) :
++    n * 2^n ≤ 1014 * (2^k * Fintype.card G) :=
+--- Order.lean
++++ Order.lean
+@@ -81 +81 @@
+-    {T : Tree (A ⊕ I) Bool} (ok : Legal T Sum.inr) (y : Assignment A I)
++    {T : Tree (A ⊕ I) Bool} {k : ℕ} (ok : Legal T Sum.inr k) (y : Assignment A I)
+--- Model.lean
++++ Model.lean
+@@ -11 +11 @@
+-structure Model (A I G : Type) [Fintype A] [DecidableEq A] [Fintype I] [DecidableEq I] where
++structure Model (A I G : Type) (k : ℕ) [Fintype A] [DecidableEq A] [Fintype I] [DecidableEq I] where
+@@ -16 +16 @@
+-  legal : Legal top (Sum.inr : I → A ⊕ I)
++  legal : Legal top (Sum.inr : I → A ⊕ I) k
+@@ -21 +21 @@
+-  (M : Model A I G)
++  {k : ℕ} (M : Model A I G k)
+@@ -75 +75 @@
+-def diagram : Diagram A I M.Record G where
++def diagram : Diagram A I M.Record G k where
+--- Rows.lean
++++ Rows.lean
+@@ -24 +24 @@
+-    (M : Model A I G)
++    {k : ℕ} (M : Model A I G k)
+@@ -53 +53 @@
+-    (x : Table I) : Paths M.diagram.records x n where
++    (x : Table I) : Paths M.diagram.records x n k where
+@@ -90 +90 @@
+-    n * 2^n ≤ 1352 * Fintype.card G := by
++    n * 2^n ≤ 1014 * (2^k * Fintype.card G) := by
+--- Program.lean
++++ Program.lean
+@@ -61 +61 @@
+-structure Budget : Prop where
++structure Budget (k : ℕ) : Prop where
+@@ -63 +63 @@
+-  bound : ∀ y, (P.tests y).countP Sum.isLeft ≤ 2*n+1
++  bound : ∀ y, (P.tests y).countP Sum.isLeft ≤ 2*n+k
+@@ -72 +72 @@
+-lemma legal (B : P.Budget) : Legal (P.expand P.root) (Sum.inr : Index n → Input n) := by
++lemma legal {k : ℕ} (B : P.Budget k) : Legal (P.expand P.root) (Sum.inr : Index n → Input n) k := by
+@@ -85 +85 @@
+-    change (P.tests y).length ≤ Fintype.card (Addr n ⊕ Index n) + 1
++    change (P.tests y).length ≤ Fintype.card (Addr n ⊕ Index n) + k
+@@ -99,3 +99,3 @@
+-theorem lower [Fintype G] (B : P.Budget) (ok : P.Exact) :
+-    n * 2^n ≤ 1352 * Fintype.card G := by
+-  let M : Model (Addr n) (Index n) G := {
++theorem lower [Fintype G] {k : ℕ} (B : P.Budget k) (ok : P.Exact) :
++    n * 2^n ≤ 1014 * (2^k * Fintype.card G) := by
++  let M : Model (Addr n) (Index n) G k := {
+@@ -110,0 +111 @@
++#check lower
