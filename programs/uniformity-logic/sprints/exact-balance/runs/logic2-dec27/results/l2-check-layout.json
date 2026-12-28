@@ -1,0 +1,51 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-check-layout",
+  "question": "A finite one-sided multitape nondeterministic blank machine starts with every head at zero and all tapes blank. One enabled joint instruction reads and writes at all heads, changes state and moves each head by at most one, with no move off the left end. Count transitions through the first accepting halt. Include time zero if legal. Assume an effective transformation from each such machine to a positive integer $c$ and an ordinary first-order sentence with two reusable variables, equality, adjacency and one singleton predicate, whose positive balanced sizes are exactly $2c(t+1)^2$ for all its legal accepting transition counts $t$. A balanced size has a single simple undirected graph of maximum degree three on which exactly half of all choices of the singleton satisfy the sentence. Reject zero. Define $u(i)=1^i0$ and $P(z)=u(|z|)z$. A valid $y=P(e)P(w)1^a$ with $a\\ge0$ asks whether some branch of the explicit nondeterministic machine $e$ on binary word $w$ accepts in at most $2^a$ joint transitions, including an initial acceptance. Invalid encodings reject.\nAll table integers use $u$. The header lists state, tape, symbol and row counts $q,k,r,s$ respectively with $q,k\\ge1,r\\ge3,s\\ge0$. Exactly $s$ rows each give source and target states followed by a read, write and move triple per tape. Indices are in range starting at zero. Move indices encode left, stay, right in order. Tapes are one-sided, left exits illegal, simultaneous steps cost one. All heads start at zero. Tape one holds $w$ starting there and everything else is blank. Symbols zero through two are blank and the two input letters in order. State zero starts and state $q-1$ accepts with no outgoing rows. Duplicates permitted. No trailing table data.\nLet $U(y)$ be this test. Write $1y$ for the canonical binary numeral of any positive integer $j$. Do fixed effective positive integers $c,d$ and one fixed sentence as above exist with yes sizes precisely $2c(2j+4+(j+2)^d)^2$ for those $j$ with $U(y)=1$, including the specified handling of all invalid words? In particular does a fixed blank machine have exactly the corresponding accepting times $2j+3+(j+2)^d$? Is the binary spectrum for this precise image NE-complete under deterministic polynomial-time many-one reductions with output length linear in the input length plus one, where NE uses nondeterministic time $2^{O(m+1)}$ on $m$ bits? Freeze an independent adverse test and prior exposure before disclosure. Obtain the exact revision from the supervisor after freeze. Report verdicts by implication, assumptions, scope and verification limits.",
+  "family": "CHECK",
+  "test": "Freeze an independent adverse test and prior exposure before disclosure. Obtain the exact revision from the supervisor after freeze. Report verdicts by implication, assumptions, scope and verification limits.",
+  "verifies": "l2-clock",
+  "summary": "The unary CLOCK layout gives exactly the claimed accepting times and, under the square compiler, one fixed $\\mathrm{NE}$-complete binary spectrum.",
+  "outcome": "confirmed",
+  "links": [
+    "reproduces=logic2-dec27/l2-clock"
+  ],
+  "subjects": [
+    "finite spectra",
+    "exact halting",
+    "exact balance"
+  ],
+  "significance": "For the stated layout one blank machine has times $2j+3+(j+2)^d$ exactly on accepted indices. Strict increase excludes every invalid index. The fixed sentence and constants are independent of the reduced language.",
+  "prior": "Chen and Flum (2010), Theorem 2 and Lemma 5, and Chen, Müller and Yokoyama, Section 3.2, equation (2), encode languages by exact empty-input times. This review checks the given universal unary grammar, joint timer and conditional graph transfer. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-layout/review.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-layout/checks.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-layout/Relay.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-layout/audit.py"
+  ],
+  "published": "2026-12-28T00:35:46Z",
+  "obligation": "balance",
+  "premises": "Assume an effective compiler for each blank machine, with positive integer $c$ and full image $2c(t+1)^2$ over its legal accepting times. Use one simple graph of maximum degree three for all singleton marks at each positive size, rejecting zero. Unary counts, two length fields, a final string of ones and an inclusive inner budget are essential. One synchronous joint instruction costs one tick. Binary many-one reductions take deterministic polynomial time and write $O(m+1)$ bits.",
+  "gap": "The graph compiler remains an assumption. Lean checks framing, the physical timer, margin and conditional image arithmetic. Validation of arbitrary rows, the cost of the fixed simulation, product construction and class arguments are hand checks. No verdict on other layouts, unrestricted unary decision or uniform inspection.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T00:23:23Z",
+      "test": "Rival explanation: the desired times specify a timer with inaccessible end markers, an uncharged final transition, or a branch-dependent collision between validation and the last tick. Reconstruct the exact availability of the input and deadline under synchronous one-sided steps from scratch. Count the first and last legal ticks, especially the smallest positive index, a power of two and its predecessor. Test an initially accepting but malformed table, missing fields or rows, zero-length word, illegal simultaneous left exit, duplicated rows, and acceptance just at or past the budget. Check that no rejection path or nonterminating guess can contribute a size. Separate the compiler shift, effectivity, strict inverse and small sizes from completeness. Audit both directions of the binary reductions, the fixed machine normalization and the total cost and output length including unary headers and the empty input.",
+      "exposure": "Reused CHECK session with substantial prior exposure. I reviewed the historical universal square clock, including a different self-delimiting layout and the timer behind this polynomial, as well as separate subcubic assembly and finite ball arguments. I then reviewed the prefix criterion assuming precisely this unary CLOCK image. In that work I saw the unary table grammar, the stated CLOCK image, links and references to its source, and the linear table, costs and framing in the prefix proof. I had also seen program and sprint records, prior results and literature. I know the intended conclusion and the general timing and completeness strategy. I do not claim a fresh blind reading of that background. I have not opened evidence for this assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-28T00:24:02Z",
+      "revision": "bab9e693be0929557b1865c31e2ba1d4125ccc46",
+      "files": {
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock/Encoding.lean": "30430b2dfbee48f12789e661895ebd58810f4a43169b76022d8dedd203578602",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock/audit.md": "31b742f61e1b06535c024ad1edb1a8c4d21521741964f7b241fbdcc4097cfbec",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock/controls.py": "aeb535fd418d9474e88a4add61566c684915578e7a85ec9ebd9c67746d272d8c",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock/proof.md": "8dd4466b249d86398ba507373aeb929f3e9d686a7a1f9f5f644f95f74a78d8c4",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock/statement.md": "840c8c67e2c6f00996db8e538689967faec84554f2977c7ed2971f86cf738b76",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/results/l2-clock.json": "4748e6f48f91069e84bb2a40db9dc63946cd02e0cc06b72769223d3bbea8fd7b"
+      }
+    }
+  }
+}
