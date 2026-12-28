@@ -25,4 +25,4 @@ done
 cd lean
 "$HOME/.elan/bin/lean" --version
 for mod in Contract Offsets Endpoints Volume Siblings; do compile_module "$obj" "$mod"; done
-for mod in Pasts Menus Records Paths Markers Size; do compile_module "$dir" "$mod"; done
+for mod in Pasts Menus Records Paths Markers Size Wires Bridge Order Stretch Model Rows Program; do compile_module "$dir" "$mod"; done

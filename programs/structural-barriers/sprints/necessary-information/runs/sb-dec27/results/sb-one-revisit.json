@@ -1,0 +1,49 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-one-revisit",
+  "question": "Use --obligation redesign. Take $n\\ge2$, $h=2^n$, arbitrary binary addresses $x,i$ of length $n$ and a binary table $V$ of length $h$. Compute $[x=i]V_i$ exactly by one deterministic finite acyclic branching program. Each nonterminal reads one input wire with two outgoing edges. Local descriptions free, no extra state. On each actual input read every table wire exactly once and every address wire at least once, with at most $2n+1$ total address queries, no order, run or layer bound. The repeated wire, if any, may depend on the input. Charge all gates including terminals. Must every family have size $\\Omega(hn)$ or can one obtain a ratio to $hn$ tending to zero on a sequence? Bounded probe until 02:34 UTC Dec 28 or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REDESIGN",
+  "test": "The full-coverage lower bound with no repeats is checked at a66bf941472ee92715a34b725cf758d95d13d45d and sb-check-omissions. The old capped-reread question priced layered width with many repeats. Test whether a single late address query invalidates prefix splicing or query-set identities in a gate lower bound. Use a globally fixed repeated wire as a control. Separate an impossible directed path from realizable executions and a proof failure from an actual construction. Keep prior comparisons and project math conventions.",
+  "verifies": null,
+  "summary": "Full coverage and one input-dependent extra address test still require $\\Theta(n2^n)$ gates for exact lookup with equality.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-missing-wires",
+    "uses=sb-dec27/sb-layer-slack",
+    "uses=sb-dec27/sb-check-omissions",
+    "uses=sb-dec27/sb-capped-reread"
+  ],
+  "subjects": [
+    "adaptive branching programs",
+    "full table coverage",
+    "repeated tests",
+    "direct storage access"
+  ],
+  "significance": "Inconsistent paths break prefix splicing even for a fixed repeated wire. Fair independent edges give every realizable complementary table set at least half the continuation mass. Counting only the table sets preserves the gate bound even when a merge forgets many address histories. The same order follows for full one-address lookup. Check the path quantifiers, exit forecasts and shifted markers independently.",
+  "prior": "The checked complete read-once result allows no repeats. Sieling TR98-045 Lemma 3 counts previous variable sets for selected accepting paths under a syntactic restriction. TR95-002 counts repeated variables on every directed path. Savický and Žák bound another function. Beame, Jayram and Saks Corollary 36 concerns per-variable limits. Bollig TR07-110 allows omissions and Bollig and Wegener TR99-048 fix the order.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-revisit/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-revisit/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-revisit/checks.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-revisit/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-revisit/Pasts.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-revisit/Menus.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-revisit/Records.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-revisit/Paths.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-revisit/Markers.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-revisit/Size.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-revisit/Wires.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-revisit/Bridge.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-revisit/Order.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-revisit/Stretch.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-revisit/Model.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-revisit/Rows.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-one-revisit/Program.lean"
+  ],
+  "published": "2026-12-28T01:39:40Z",
+  "obligation": "redesign",
+  "premises": "Let $n\\ge2$, $h=2^n$. Compute $[x=i]V_i$ exactly for all pairs of $n$-bit addresses and all binary tables of length $h$. A deterministic finite acyclic binary branching program tests one wire per nonterminal, with no other state. On each actual input read every cell exactly once and every address wire at least once with at most $2n+1$ address queries. The repeated wire can vary by input. Order, runs and layers are unrestricted. Count all gates including terminals. Descriptions are free.",
+  "gap": "Candidate awaiting independent review. Lean proves $nh\\le1352N$ directly for the finite program with its full input specification. The upper graph assembly, controls and one-address deduction are hand arguments. The scan order and inventory are checked separately. The mass estimate allows $2^k$ table pasts with $k$ extra tests. It gives no uniform constant for a growing allowance. Priority remains open."
+}
