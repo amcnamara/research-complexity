@@ -1,0 +1,36 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-rare-full",
+  "question": "Use --obligation reuse. As primes $D$ grow put $h=D^3$. A supplier sends $h$ bits about an arbitrary word in $[h]^h$ on $\\mathbb F_D^3$ before demand. Requests are singletons, vertical lines and all lines of slopes $1,2,3$ in the horizontal layers. The observer knows the request and any binary table on letters. Allow full supplier access on horizontals and singletons, and at most two adaptive contiguous intervals of length at most $u=o(h)$ each on a vertical, followed optionally by disclosure of the entire supplier message to the observer. The decision to take full access and each interval address may depend only on the request, table, public tape and earlier replies. The reader receives only request, addressed letters, public tape and fixed $q$-bit report including control. Work and descriptions free. Each fixed word, table and request before independent public coins requires probability at least $2/3$ of at most $b=o(D)$ wrong answers jointly per line and none on a singleton. Let $\\theta_D$ be the probability of taking full vertical access under independent uniform word, table and vertical and the public tape. Suppose $\\limsup\\theta_D\\le1/1000$. Is $\\liminf q/h\\ge 2^{-3000/3499}$ still necessary, or can a redesign achieve a strictly smaller limiting rate? Bounded probe through 02:34 UTC Dec 28 or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "New decision for reuse. At 7fdcc85d38c78b96205fdda09ef84de84aaecdd6 only three short vertical reads were allowed. At 69086bf0aff6957cae2f5df7b1d9f4cda8e73323 horizontal access was capped on the lower side. Here both full permissions coexist. Test the loss of a small conditioning set on precisely the exceptional verticals. Distinguish a failure of a projected estimate from a protocol saving. Compare the calibrated construction and the full-message four-directions obstruction. Keep primary comparisons and project math conventions.",
+  "verifies": null,
+  "summary": "With full horizontal access, disclosing the whole message on $0.000960768+o(1)$ of verticals achieves rate $0.55193\\lt 2^{-3000/3499}$ with zero errors on success.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-rare-vertical",
+    "uses=sb-dec27/sb-all-horizontal",
+    "uses=sb-dec27/sb-beat-planes",
+    "uses=sb-dec27/sb-four-directions"
+  ],
+  "subjects": [
+    "communication complexity",
+    "local decoding",
+    "multiple descriptions"
+  ],
+  "significance": "Rare full vertical disclosure strictly improves the candidate optimum with three short reads. The global set is charged once, while every undisclosed vertical still locates its one or two fields from public geometry.",
+  "prior": "The calibrated strip construction at 69086bf0 and the three-short-read result at 7fdcc85d give rate $2^{-3000/3499}$ under their respective restrictions. Harsha et al., Lemma 1.5, control expected index length for exact sampling. The new fixed-length search on distinct letters makes one common set cover exceptions across strips and layers. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-full/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-full/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-full/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-full/Disclosure.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-full/replay.sh"
+  ],
+  "published": "2026-12-28T01:28:25Z",
+  "obligation": "reuse",
+  "premises": "Growing primes $D$, $h=D^3$, arbitrary word in $[h]^h$ on $\\mathbb F_D^3$. One $h$-bit supplier message before the observer gets the request and binary table. Full access on singletons and horizontal slopes $1,2,3$. Verticals use at most two contiguous reads of at most $3D^2$ bits each, then optional full disclosure determined by public geometry. The frequency holds on each fixed vertical, word and table. The reader gets request, addressed letters, public tape and a fixed $q$-bit report including control. All requested answers correct jointly with probability at least $2/3$ for each fixed input. Free computation and descriptions.",
+  "gap": "This gives a strict saving. The common set uses a positive fraction of the supplier bits and requires access beyond the short fields. Truncation and the earlier short-read argument give the lower control $2^{-3000/3497}$. The exact optimum, independent review and priority remain open."
+}
