@@ -70,6 +70,11 @@ def collect(root, live=None):
     descriptions = display.get("descriptions", {})
     labels = display.get("labels", {})
     assignments = display.get("assignmentMath", {})
+    # Missing settings in a sparse checkout must not silently drop a whole run.
+    unlisted = {
+        status.parents[2]
+        for status in root.glob("programs/*/sprints/*/runs/*/status.json")
+    }
     for manifest in sorted(root.glob("harness/programs/*/program.json")):
         program = read(manifest)
         program["id"] = manifest.parent.name
@@ -90,6 +95,7 @@ def collect(root, live=None):
         for brief in sorted(manifest.parent.glob("sprints/*/sprint.json")):
             spec = read(brief)
             path = records / "sprints" / brief.parent.name
+            unlisted.discard(path)
             questions = dict(
                 re.findall(
                     r"^\| \d+ · ([A-Z0-9_]+) \| ([^|]+) \|",
@@ -176,6 +182,9 @@ def collect(root, live=None):
         program["status"] = program_status(
             program, [r for r in runs if r["program"] == program["id"]]
         )
+    if unlisted:
+        missing = ", ".join(str(p.relative_to(root)) for p in sorted(unlisted))
+        raise ValueError(f"missing harness settings for published sprints: {missing}")
     programs.sort(key=lambda program: program.get("order", 100))
     return {"programs": programs, "runs": runs, "externalCommits": display.get("externalCommits", {})}
 

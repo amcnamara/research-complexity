@@ -51,6 +51,17 @@ class Archive(unittest.TestCase):
 
 
 class Portfolio(Fixture):
+    def test_published_runs_cannot_disappear_with_missing_settings(self):
+        for run in ("one", "two"):
+            folder = board.plan(self.root, run, "test") / "runs" / run
+            board.save(folder / "status.json", board.status(self.root, run))
+        self.assertEqual(len(dashboard.collect(self.root)["runs"]), 2)
+        board.settings(self.root, "one", "test").joinpath("sprint.json").unlink()
+        settings = board.settings(self.root, "two", "test")
+        (settings.parents[1] / "program.json").unlink()
+        with self.assertRaisesRegex(ValueError, "programs/one/sprints/test, programs/two/sprints/test"):
+            dashboard.collect(self.root)
+
     def test_description_is_distinct_from_the_review_statement(self):
         self.issue("one")
         statement = "For every input, " + "check the full bound. " * 20
