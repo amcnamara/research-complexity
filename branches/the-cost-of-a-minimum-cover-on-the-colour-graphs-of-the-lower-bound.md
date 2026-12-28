@@ -9,7 +9,7 @@ N=\Theta\left(\frac{v}{(\ln v)^4}\right),
 ```
 for affine choices, even with unbounded preprocessing. Here $v$ counts SAT variables. This exceeds the cost we would need to reach to force a proof by the previous affine argument. For the more general modular conditions and relative polynomial certificates, we also reach the previous information lower bounds, with their stated parameters.
 
-The example rules out one strategy for [SIZE](../OBLIGATIONS.md). A general **upper** bound on the information that suffices for the given layout cannot beat the previous thresholds merely because the circuit has polynomial size or even minimum size for its function. A theorem assuming **no supported proof** would not face this counterexample.
+The example rules out one strategy for [SIZE](../archive/ledgers/OBLIGATIONS.md). A general **upper** bound on the information that suffices for the given layout cannot beat the previous thresholds merely because the circuit has polynomial size or even minimum size for its function. A theorem assuming **no supported proof** would not face this counterexample.
 
 ## The two laws and the original names
 

@@ -26,7 +26,7 @@ For a ladder with $k$ columns, number the rails $`0,\ldots,k-1`$ and $`k,\ldots,
 ```
 The planar identity is $`\det E=\det O`$. Joining two ladders across their two horizontal links with no label on those links multiplies the respective blocks, since both selected bits must agree. Thus two different violations can compensate.
 
-The [supervisor's four-column screen](../FRONTIER.md#december-13-0145-utc-reserve--tests-for-the-next-handbacks) fixes odd parity on $04,15,26$ at the left and $04,12,23$ at the right. The shared tags are $37,15$, respectively. Direct enumeration gives defects $-3,-1$ at both characters. The joined table has zero odd block and even block
+The [supervisor's four-column screen](../archive/ledgers/FRONTIER.md#december-13-0145-utc-reserve--tests-for-the-next-handbacks) fixes odd parity on $04,15,26$ at the left and $04,12,23$ at the right. The shared tags are $37,15$, respectively. Direct enumeration gives defects $-3,-1$ at both characters. The joined table has zero odd block and even block
 ```math
  \begin{pmatrix}12&6\\2&1\end{pmatrix}
  \quad\text{or}\quad

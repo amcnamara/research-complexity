@@ -1,6 +1,6 @@
 # Which hidden clauses survive the visible choices?
 
-**A relaxation for [BIAS](../OBLIGATIONS.md#claims).** Start with the old uniquely satisfiable signed ternaries on the generating side. Choose an ordered program as in the [full rank calculation](a-rank-test-on-the-columns-left-by-an-old-clause-reader.md) to test some clauses using visible variables. Replace the rank hypothesis on the other clauses by a condition only on the rows **still uncovered after the actual visible choices**. The computation need never know these choices. Its exponential cost uses a local rank loss that can stay bounded while the total loss grows linearly.
+**A relaxation for [BIAS](../archive/ledgers/OBLIGATIONS.md#claims).** Start with the old uniquely satisfiable signed ternaries on the generating side. Choose an ordered program as in the [full rank calculation](a-rank-test-on-the-columns-left-by-an-old-clause-reader.md) to test some clauses using visible variables. Replace the rank hypothesis on the other clauses by a condition only on the rows **still uncovered after the actual visible choices**. The computation need never know these choices. Its exponential cost uses a local rank loss that can stay bounded while the total loss grows linearly.
 
 The word is verified and then used with the generator's actual measurement data, as in the [signed test](recovering-the-old-word-from-shifted-address-pairs.md). This covers the redundant row that defeated the earlier reader. I have no splitting rule that achieves the bounds below on all unique old formulas.
 

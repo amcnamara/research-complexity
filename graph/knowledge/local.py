@@ -84,7 +84,7 @@ def uid_hash(text):
     return hashlib.sha256(text.encode()).hexdigest()[:24]
 
 
-LEGACY_RECORDS = {"STATE.md", "STRATEGY.md", "FRONTIER.md"}
+LEGACY_RECORDS = {f"archive/ledgers/{name}.md" for name in ("STATE", "STRATEGY", "FRONTIER")}
 
 
 def project_inputs():
@@ -185,13 +185,13 @@ def parse_scopes(scope):
 
 
 def add_claims(g, refs):
-    text = next(cat.blobs([":OBLIGATIONS.md"]))
+    text = next(cat.blobs([":" + register.FILE]))
     claims, routes = register.parse(text)
     scopes = json.loads((HERE / "scopes.json").read_text())
     if scopes.keys() != claims.keys():
         raise ValueError("align scopes.json with OBLIGATIONS.md claim IDs")
     for code, claim in claims.items():
-        loc = "OBLIGATIONS.md#claims"
+        loc = register.FILE + "#claims"
         uid = g.node(
             "claim:" + code,
             "claim",
@@ -216,7 +216,7 @@ def add_claims(g, refs):
                 detail="Evidence only. Lean coverage " + claim.lean,
             )
     for key, route in routes.items():
-        loc = "OBLIGATIONS.md#routes"
+        loc = register.FILE + "#routes"
         uid = g.node(
             "route:" + key,
             "route",
@@ -267,7 +267,7 @@ def add_claims(g, refs):
         for relation, target, detail in edges:
             g.link(uid, relation, target, loc, detail=detail)
     for key, needs, source in [
-        ("reader", ["claim:BIAS", "claim:EXTRACT"], "OBLIGATIONS.md#scope-checks"),
+        ("reader", ["claim:BIAS", "claim:EXTRACT"], register.FILE + "#scope-checks"),
         (
             "constant",
             ["result:GAP"],
@@ -295,6 +295,8 @@ def add_claims(g, refs):
 
 def local_sections(g, path, text, ref, tag, family=None, historical=False):
     parts = list(re.finditer(r"^(?:#{2,5} +(.+)|\*\*([^*\n]{2,140})\*\*)", text, re.M))
+    # Keep the original section IDs when relocating the three historical reports.
+    key_path = Path(path).name if path in LEGACY_RECORDS else path
     seen = defaultdict(int)
     for i, m in enumerate(parts):
         heading = m[1] or m[2]
@@ -303,7 +305,7 @@ def local_sections(g, path, text, ref, tag, family=None, historical=False):
         if len(chunk) < 55:
             continue
         seen[heading] += 1
-        key = uid_hash(path + "\0" + heading + "\0" + str(seen[heading]))
+        key = uid_hash(key_path + "\0" + heading + "\0" + str(seen[heading]))
         loc = ref + "#L" + str(text.count("\n", 0, m.start()) + 1)
         uid = g.node(
             "section:" + key,
@@ -628,12 +630,12 @@ def build_local():
         for p in sorted(cat.git("ls-files", "--", "*.md").decode().splitlines()):
             if p in items or p.startswith(("catalogue/", "graph/math/")):
                 continue
-            if "/" in p and not p.startswith(("metrics/", "graph/index.md")):
+            if "/" in p and not p.startswith(("metrics/", "graph/index.md", "archive/ledgers/")):
                 continue
             body = next(cat.blobs([":" + p]))
             g.node(p, "report", p, body, locator=p, status="legacy" if p in LEGACY_RECORDS else "record")
             document_links(g, p, p, body, p, items, board, codes, pointers)
-            if p not in ("graph/index.md", "OBLIGATIONS.md"):
+            if p not in ("graph/index.md", register.FILE):
                 local_sections(g, p, body, p, "")
         reports = {
             "three-failures": "choosing-a-parity-for-the-genuine-odd-power-address",

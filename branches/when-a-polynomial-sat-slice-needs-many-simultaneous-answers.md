@@ -12,7 +12,7 @@ w=\lfloor p^{1/25}\rfloor,\qquad r=\lfloor p^{1/3}\rfloor,
 
 The strategy keeps the **asked ones** of the sample. It may change answers after erasure, including those to queries about gates. The hard sample may depend on the list. The assertions about joint answers and rank also hold for each alternative polynomial layout deciding the face, using the negatives in the face. The first conjunction absent even off the face is specific to the indicated layout.
 
-The cover can accept unsatisfiable inputs outside the face. The missing [SIZE step](../OBLIGATIONS.md) concerns circuits with a failed accepting proof **on every positive of the full catalogue**. This test rules out inferring a superpolynomial gate count just from polynomial ranks and widths on one distribution, even with the helper and conditioning quantifiers above.
+The cover can accept unsatisfiable inputs outside the face. The missing [SIZE step](../archive/ledgers/OBLIGATIONS.md) concerns circuits with a failed accepting proof **on every positive of the full catalogue**. This test rules out inferring a superpolynomial gate count just from polynomial ranks and widths on one distribution, even with the helper and conditioning quantifiers above.
 
 ## A monotone comparison with an arbitrary menu of exclusions
 

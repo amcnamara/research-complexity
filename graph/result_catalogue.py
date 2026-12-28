@@ -55,7 +55,10 @@ INFORMATION_DIRS = frozenset(map(PurePosixPath, ("metrics/information-dec20", "m
 def section(path):
     p = PurePosixPath(path)
     area = p.parts[0]
-    # The harness shares a directory name with archived research manuscripts.
+    # The original ledgers are indexed separately by section and claim.
+    if p.parent == PurePosixPath("archive/ledgers"):
+        return None
+    # Workflow documents share a historical directory name with manuscripts.
     if p.as_posix() in {"research/README.md", "research/REPORT.md", "research/dashboard.attribution.md"}:
         return None
     if p.parent in INFORMATION_DIRS or p.parent == PurePosixPath("metrics/decision-comparison") or path in {
@@ -160,8 +163,15 @@ def inventory():
         evidence[key] = [*e.get("proofs", []), *paths, e["src"]]
     # Use a committed revision for line permalinks. Reordering the live file cannot
     # redirect a published link to a different row. The row key is its original ID/title.
-    latest = git("-c", "log.showSignature=false", "log", "-1", "--format=%H", "--", "graph/index.md").decode().strip()
-    index = next(blobs([latest + ":graph/index.md"])).splitlines()
+    revisions = git("-c", "log.showSignature=false", "log", "-2", "--format=%H", "--", "graph/index.md").decode().splitlines()
+    latest = revisions[0]
+    text = next(blobs([latest + ":graph/index.md"]))
+    # Retain the published passage IDs and permalinks for a link-only relocation.
+    if len(revisions) == 2 and "](../archive/ledgers/FRONTIER.md" in text:
+        previous = next(blobs([revisions[1] + ":graph/index.md"]))
+        if previous.replace("](../FRONTIER.md", "](../archive/ledgers/FRONTIER.md") == text:
+            latest, text = revisions[1], previous
+    index = text.splitlines()
     current = ((latest, n, line, False) for n, line in enumerate(index, 1))
     for rev, n, line, archived in chain(current, archived_passages()):
         targets = re.findall(r'\.\./(branches/[^)#\s]+\.md)', line)

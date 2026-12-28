@@ -1,6 +1,10 @@
 # Research archive
 
-Reports are grouped by the mathematical question that drove the work. A report can include results from several lines of research. The [original frontier](../FRONTIER.md) records questions from the earlier research windows. For current questions, start with the [program map](../programs/README.md). The [result catalogue](../catalogue/CONTENTS.md) links individual proofs, programs and checks.
+Reports are grouped by the mathematical question that drove the work. A report can include results from several lines of research. For current questions, start with the [program map](../programs/README.md). The [result catalogue](../catalogue/CONTENTS.md) links individual proofs, programs and checks.
+
+## Original program
+
+The [state](ledgers/STATE.md), [strategy](ledgers/STRATEGY.md), [frontier](ledgers/FRONTIER.md) and [proof register](ledgers/OBLIGATIONS.md) preserve the earlier iterations. Use the [equation previews](../graph/math/README.md) for notes too large to render on GitHub.
 
 ## Two-bit sampling
 

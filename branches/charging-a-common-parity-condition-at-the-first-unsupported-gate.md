@@ -13,7 +13,7 @@ r=\lfloor L-32\log_2 L\rfloor,\qquad L=\lceil\log_2 n\rceil.
 ```
 In fact the bound holds for the rank **after** the substitution described below. One can even give away the negative literals of positions fixed by that substitution. If several subspaces are used, intersect them through the sample and charge the rank of all their equations together.
 
-The [earlier information bound](how-much-an-affine-condition-must-reveal-to-support-a-sat-proof.md) forces a long description of the chosen condition, which can happen even for one parity of unrestricted support. Here we bound the number of independent equations themselves. The statements use different distributions. A single expensive proof is compatible with an inexpensive shared circuit. The gain for [SIZE](../OBLIGATIONS.md) is a necessary cost at original signals, with the selection of the condition completely free.
+The [earlier information bound](how-much-an-affine-condition-must-reveal-to-support-a-sat-proof.md) forces a long description of the chosen condition, which can happen even for one parity of unrestricted support. Here we bound the number of independent equations themselves. The statements use different distributions. A single expensive proof is compatible with an inexpensive shared circuit. The gain for [SIZE](../archive/ledgers/OBLIGATIONS.md) is a necessary cost at original signals, with the selection of the condition completely free.
 
 ## A list of larger spaces chosen before the sample
 

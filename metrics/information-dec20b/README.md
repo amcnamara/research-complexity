@@ -112,7 +112,7 @@ This exceeds the earlier [wire construction](../information-dec20/i20-timing-tol
 
 ### Evidence and allocation
 
-I replayed all 13 Python files and all 13 Lean files from the pinned tree with Lean trust zero and warnings as errors. These verify finite tests and selected lemmas. They leave the asymptotic probability, geometry and information arguments handwritten. CHECK independently reconstructed the cubic, flow, relative-price and timing claims. The [literature index](../2026-12-20-information-literature.md) narrows the comparisons. Priority is open. [Historical class obligations](../../OBLIGATIONS.md) are unchanged.
+I replayed all 13 Python files and all 13 Lean files from the pinned tree with Lean trust zero and warnings as errors. These verify finite tests and selected lemmas. They leave the asymptotic probability, geometry and information arguments handwritten. CHECK independently reconstructed the cubic, flow, relative-price and timing claims. The [literature index](../2026-12-20-information-literature.md) narrows the comparisons. Priority is open. [Historical class obligations](../../archive/ledgers/OBLIGATIONS.md) are unchanged.
 
 SYNTH's extension of directional sampling was accepted by RANK with its two local conditions. COINS accepted [the informed helper counterexample](j20-synth-edge.md) only for selecting among fixed encoders. The helper in the deterministic edge-removal argument sees all messages, whereas Bob initially sees only his observation. A redesigned encoder solves those examples. SYNTH now tests prediction from pins for DEPEND, with uptake pending.
 

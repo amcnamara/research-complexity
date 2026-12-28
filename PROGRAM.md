@@ -75,7 +75,7 @@ The collective-variable theorem remains open. The opening test asked how much on
 
 The one-sixth theorem settles a finite extremum in the second row. The product construction only needs the example. Neither the late-message bound nor the mixture lower bound follows from the finite theorem. The [communication calculations](metrics/2026-12-20-report-communication.md) and [dependent-triple transfer](metrics/2026-12-20-dependent-triples.md) are handwritten proposals for independent checking. No priority claim follows from the local record.
 
-Study finite probability laws, communication protocols, restricted randomized models, decision problems, information inequalities and representation costs. Work on derandomization, algebraic certificates or semidefinite representations when it changes a precise guarantee in these questions. Keep previous class objectives, solver research, cryptography and transfers to them outside this program. [GOAL.md](GOAL.md) and the [historical class register](OBLIGATIONS.md) are preserved. Success here is measured by the three outcomes above.
+Study finite probability laws, communication protocols, restricted randomized models, decision problems, information inequalities and representation costs. Work on derandomization, algebraic certificates or semidefinite representations when it changes a precise guarantee in these questions. Keep previous class objectives, solver research, cryptography and transfers to them outside this program. [GOAL.md](GOAL.md) and the [historical class register](archive/ledgers/OBLIGATIONS.md) are preserved. Success here is measured by the three outcomes above.
 
 ## Research depth
 

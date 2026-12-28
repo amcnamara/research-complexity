@@ -1,6 +1,6 @@
 # Using the signed clause rank at the genuine address
 
-**A restricted gain on [BIAS](../OBLIGATIONS.md#claims).** Take the old uniquely satisfiable proper ternary formula used by the [generator](a-prescribed-public-advantage-without-a-known-word-or-address.md#sizes-and-source). It has $n$ variables and $m$ distinct clauses. Use the binary incidence matrix $C$ with one row per clause and **two columns per variable**, one for each literal. A one indicates occurrence with the indicated sign. Put
+**A restricted gain on [BIAS](../archive/ledgers/OBLIGATIONS.md#claims).** Take the old uniquely satisfiable proper ternary formula used by the [generator](a-prescribed-public-advantage-without-a-known-word-or-address.md#sizes-and-source). It has $n$ variables and $m$ distinct clauses. Use the binary incidence matrix $C$ with one row per clause and **two columns per variable**, one for each literal. A one indicates occurrence with the indicated sign. Put
 
 ```math
           k=\mathrm{rank}(C)-n,\qquad

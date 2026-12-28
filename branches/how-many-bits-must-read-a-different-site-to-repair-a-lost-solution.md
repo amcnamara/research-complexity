@@ -17,7 +17,7 @@ Here $`n=O(m)`$ and $`k=O(\log m)`$ are specified below. In particular, for poly
 
 * **A search consequence with unlimited constants.** Suppose a polynomial procedure gives a polynomial list of such repairs with $`b=O(\log m)`$ on this family, with no bound on $c$. Merely having one member take **one** genuine solution to a different genuine solution on each live input would suffice for deterministic SAT search. There is no need to exhibit the two solutions, identify the successful member or certify the list. This also covers polynomially many arbitrary partial overwrites. A common string of logarithmically many bits computed on the threatened solution, broadcast to all unary updates, can be enumerated as part of the list.
 
-These are statements about the update maps. The requested [FIND rule](../OBLIGATIONS.md) only has to name the pattern. In this example the pattern is easy to choose despite the difficulty of exhibiting a repair in the restricted format. There is no lower bound here for the bare rule, arbitrary substitutions, or a procedure working directly on all the private coordinates of a printed extension.
+These are statements about the update maps. The requested [FIND rule](../archive/ledgers/OBLIGATIONS.md) only has to name the pattern. In this example the pattern is easy to choose despite the difficulty of exhibiting a repair in the restricted format. There is no lower bound here for the bare rule, arbitrary substitutions, or a procedure working directly on all the private coordinates of a printed extension.
 
 ## Comparisons that determine the test
 

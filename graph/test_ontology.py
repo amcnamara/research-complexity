@@ -19,18 +19,20 @@ from knowledge.store import DIMENSIONS, HERE, building, manifest, open_readonly
 
 class HistoryTests(unittest.TestCase):
     def test_workflow_is_not_a_manuscript(self):
-        for path in (result_catalogue.ROOT / "research").glob("*.md"):
-            with self.subTest(path=path.name):
-                self.assertIsNone(result_catalogue.section(f"research/{path.name}"))
+        for folder in ("research", "harness", "archive/ledgers"):
+            for path in (result_catalogue.ROOT / folder).glob("*.md"):
+                with self.subTest(path=path):
+                    self.assertIsNone(result_catalogue.section(f"{folder}/{path.name}"))
         self.assertEqual(result_catalogue.section("research/INDEX.md"), result_catalogue.SECTIONS[0])
 
     def test_legacy_sections_keep_source_and_line(self):
         with tempfile.TemporaryDirectory() as home, building("local", Path(home) / "sample.sqlite") as g:
-            for path in ("STATE.md", "FRONTIER.md", "STRATEGY.md", "metrics/other.md"):
+            ledgers = [f"archive/ledgers/{name}.md" for name in ("STATE", "FRONTIER", "STRATEGY")]
+            for path in [*ledgers, "metrics/other.md"]:
                 local_sections(g, path, "# Note\n\n## Decision\n" + "A complete supporting sentence. " * 3, path, "")
             items = dict(g.db.execute("SELECT locator,status FROM nodes WHERE kind='section'"))
             self.assertEqual(items.pop("metrics/other.md#L3"), "unreviewed")
-            self.assertEqual(items, {p + ".md#L3": "legacy" for p in ("STATE", "FRONTIER", "STRATEGY")})
+            self.assertEqual(items, {p + "#L3": "legacy" for p in ledgers})
 
 
 class SnapshotTests(unittest.TestCase):

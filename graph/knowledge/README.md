@@ -1,17 +1,17 @@
 # Research graph
 
-Use `lean` to find a current project declaration, `search` to discover connections and `compare` to inspect what a proposed transfer would require. Each [program](../../programs/README.md) tracks its own claims, as in the [representation register](../../programs/representation-complexity/OBLIGATIONS.md). The [original register](../../OBLIGATIONS.md) preserves the earlier class questions. Only a review of the argument can change that status.
+Use `lean` to find a current project declaration, `search` to discover connections and `compare` to inspect what a proposed transfer would require. Each [program](../../programs/README.md) tracks its own claims, as in the [representation register](../../programs/representation-complexity/OBLIGATIONS.md). The [original register](../../archive/ledgers/OBLIGATIONS.md) preserves the earlier class questions. Only a review of the argument can change that status.
 
 ## Research history
 
 Start with the assigned program’s short state, strategy, frontier and proof register. For CHECK defer those files and internal search until the [review freeze](../../harness/README.md#independent-review).
 
-The local index retains the complete root [state](../../STATE.md), [strategy](../../STRATEGY.md) and [frontier](../../FRONTIER.md) as reports. It also indexes individual passages with source line numbers. These remain in ordinary search. Restrict to `--status legacy` to trace an old decision across those three files, or use `--source programs` for scoped research. An old plan, stopping rule or conjecture has no current authority. Check the linked evidence and later corrections.
+The local index retains the archived [state](../../archive/ledgers/STATE.md), [strategy](../../archive/ledgers/STRATEGY.md) and [frontier](../../archive/ledgers/FRONTIER.md) as reports. It also indexes individual passages with source line numbers. These remain in ordinary search. Restrict to `--status legacy` to trace an old decision across those three files, or use `--source programs` for scoped research. An old plan, stopping rule or conjecture has no current authority. Check the linked evidence and later corrections.
 
 ```sh
 python3 -B graph/ontology.py search "common tree" --source programs --kind obligation
 python3 -B graph/ontology.py search "hidden partition" --source local --kind section --status legacy --limit 5
-rg -n -i 'hidden partition' STATE.md STRATEGY.md FRONTIER.md
+rg -n -i 'hidden partition' archive/ledgers/
 ```
 
 Use `--semantic` for related terminology when vectors are available. Vectors summarize the beginning of each section. Literal search covers the original text, including short entries without separate sections. Keep one tracked copy of the history. Generated math previews and local caches are derivatives. After changes to the historical inputs, refresh with `python3 -B graph/ontology.py build local` and `python3 -B graph/ontology.py embed local` where configured.
@@ -149,7 +149,7 @@ python3 -B graph/ontology.py search "algorithm with advice" --semantic --source 
 
 ## Updating the graph
 
-1. Keep [claims](../../OBLIGATIONS.md) and [scopes](scopes.json) aligned, including the order of quantifiers. Update the result cards or evidence links for a consequential change. Cite the exact revision, statement, first unmet premise and verification boundary. Keep negative controls, withdrawals and checks with their own status.
+1. Keep [claims](../../archive/ledgers/OBLIGATIONS.md) and [scopes](scopes.json) aligned, including the order of quantifiers. Update the result cards or evidence links for a consequential change. Cite the exact revision, statement, first unmet premise and verification boundary. Keep negative controls, withdrawals and checks with their own status.
 2. Stage the updated catalogue and research tree using the supervisor procedure. Run `build local` and `check --source local`. A newly added obligation without scope or a changed reviewed Lean blob blocks the new snapshot. Refresh installed vectors with `embed local`. Record the digest and ordered results for searches used in decisions. The local freshness check uses staged research inputs. Inspect unstaged work separately.
 3. To collect another bounded set of arXiv leads, use `discover arxiv --start YYYYMMDD --end YYYYMMDD` and `build papers`. For additional project citations run `discover citations` after both the local and paper indexes exist, then `build papers` again. `discover doi` refreshes the tracked bibliographic metadata using the configured topics and DOI identifiers. Review that diff before publication and run `build doi`. Refresh the version list and archive checksums deliberately when changing pins. These commands never schedule work.
 4. Run `python3 -B -m unittest discover -s graph -p 'test*.py'` and `python3 -B graph/ontology.py check --complete` on the full installation. [Coverage](coverage.json) gives the initial per-collection digests and counts. It verifies indexing, link targets and file consistency. It gives no independent verdict on mathematical correctness or novelty.

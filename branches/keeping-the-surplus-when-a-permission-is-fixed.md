@@ -132,4 +132,4 @@ Using $`3^5\le2^8`$, we obtain $`5m\le128(s-p)+64`$, hence $`m\preceq3456u`$. Th
 ```math
 10369m_0\le3456s_0+7900e+116
 ```
-for the initial data size and gate count $`m_0,s_0`$, given the stated runs, terminal inequalities, distinct control tables and preliminary four-gate deletions. The circuit arguments furnishing these hypotheses are by hand. No optimum of the coefficient is claimed. Repeated three-gate eliminations spend no surplus in this calculation, but at budgets growing faster than the number of labels the upper bounds in the table are vacuous. The superpolynomial lower bound in [SIZE](../OBLIGATIONS.md) remains open.
+for the initial data size and gate count $`m_0,s_0`$, given the stated runs, terminal inequalities, distinct control tables and preliminary four-gate deletions. The circuit arguments furnishing these hypotheses are by hand. No optimum of the coefficient is claimed. Repeated three-gate eliminations spend no surplus in this calculation, but at budgets growing faster than the number of labels the upper bounds in the table are vacuous. The superpolynomial lower bound in [SIZE](../archive/ledgers/OBLIGATIONS.md) remains open.

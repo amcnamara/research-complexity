@@ -4,7 +4,7 @@ December 16, 2026 · Family 947 · `MISS` · r1861.
 
 **Direct result.** The [balanced deletion argument](balanced-forced-answers-against-every-public-reader-at-once.md) needs a failed search on a satisfiable input. For the readers specified here a common forced test exists unconditionally. It uses one satisfiable source, the same fixed body in both signed trials and one public string of input data throughout. The requests differ only in two selector bits. Each reader sees everything, even the earlier true answers. Each can choose its own prime. The proof bounds how much unrestricted preprocessing of the particular data can be retained.
 
-**Limit.** A linear scan using two different moduli solves every request. This is a lower bound for a specified class on fully exposed instances. It does not eliminate all polynomial readers in [the public obligation](../OBLIGATIONS.md#claims).
+**Limit.** A linear scan using two different moduli solves every request. This is a lower bound for a specified class on fully exposed instances. It does not eliminate all polynomial readers in [the public obligation](../archive/ledgers/OBLIGATIONS.md#claims).
 
 ## Input and cost
 

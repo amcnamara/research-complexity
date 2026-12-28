@@ -14,7 +14,7 @@ Only an explicitly authorized window starts researchers. Use the named program, 
 2. Read the assigned [program](programs/README.md) README, STATE.md, STRATEGY.md, FRONTIER.md and OBLIGATIONS.md where available. Read its sprint’s SPRINT.md and sprint.json. Use the private run board for owners, tickets and deadlines. Keep rosters local. Publish ticket work through the shared main delivery helper.
 3. Use the assigned proof register to identify the exact claim and its role. Report changes separately from novelty findings, verification coverage and ticket activity. Protect [promising investigations](harness/skills/supervisor/STANDARDS.md#protected-investigations) across routine reviews. A return prompts reassessment within its investigation.
 
-[PROGRAM.md](PROGRAM.md) records the information objective. The root STATE.md, STRATEGY.md, FRONTIER.md and OBLIGATIONS.md preserve the original program. For unscoped research read those records. For scoped work search them on demand and follow the original evidence. Earlier allocations cannot reopen inactive routes.
+[PROGRAM.md](PROGRAM.md) records the information objective. The [archived ledgers](archive/ledgers/) preserve the original program’s state, strategy, frontier and proof register. For unscoped research read those records. For scoped work search them on demand and follow the original evidence. Earlier allocations cannot reopen inactive routes.
 
 ## Research standards
 

@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parents[1]
-FILE = "OBLIGATIONS.md"
+FILE = "archive/ledgers/OBLIGATIONS.md"
 PIN = re.compile(
     r"https://github\.com/amcnamara/(?:research-complexity|research-p-vs-np|__research)/blob/([0-9a-f]{40})/([^#)\s]+)"
 )
@@ -140,10 +140,15 @@ def git(*args):
 
 
 def read(rev):
-    if not rev:
-        return (ROOT / FILE).read_text()
-    sha = git("rev-parse", "--verify", "--end-of-options", f"{rev}^{{commit}}")
-    return git("show", f"{sha}:{FILE}")
+    if rev:
+        sha = git("rev-parse", "--verify", "--end-of-options", f"{rev}^{{commit}}")
+        if not git("ls-tree", sha, "--", FILE):
+            return git("show", f"{sha}:OBLIGATIONS.md")
+        text = git("show", f"{sha}:{FILE}")
+    else:
+        text = (ROOT / FILE).read_text()
+    # Compare evidence in the original register's root-relative spelling.
+    return text.replace("](../../", "](")
 
 
 def main():

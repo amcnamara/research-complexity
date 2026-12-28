@@ -6,7 +6,7 @@ A deterministic rule using the clauses can safely drop an **attainable** pair pa
 * A single [propagation overwrite](when-every-pair-repair-has-to-give-a-whole-sat-witness.md) on **any** eligible pair would already give a SAT witness by four completion tests.
 * The procedure receives the signed rows and history with no labels for the embedded problem, the blocks or the solution. It has a polynomial clock even on an empty instance.
 
-The result applies to one call. Copying one part onto another need not remain possible after more prohibitions. A single extra clause below already makes the procedure decline. The deterministic search requirement in [FIND](../OBLIGATIONS.md) is still open.
+The result applies to one call. Copying one part onto another need not remain possible after more prohibitions. A single extra clause below already makes the procedure decline. The deterministic search requirement in [FIND](../archive/ledgers/OBLIGATIONS.md) is still open.
 
 ## Public procedure
 

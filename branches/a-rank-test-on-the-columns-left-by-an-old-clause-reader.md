@@ -1,6 +1,6 @@
 # A rank test on the columns left by an old clause reader
 
-**A deterministic score on [BIAS](../OBLIGATIONS.md#claims).** Split the generating side's old signed ternaries into two parts. Test one part in a read-once program. For the other part require that the literal columns selected by the true word span as many dimensions as **all** its columns. Uniqueness then permits contracting the unread variables by their unsigned columns, with no guessing of orientations. The remaining cost depends on how many linear directions both sides of a program cut can see.
+**A deterministic score on [BIAS](../archive/ledgers/OBLIGATIONS.md#claims).** Split the generating side's old signed ternaries into two parts. Test one part in a read-once program. For the other part require that the literal columns selected by the true word span as many dimensions as **all** its columns. Uniqueness then permits contracting the unread variables by their unsigned columns, with no guessing of orientations. The remaining cost depends on how many linear directions both sides of a program cut can see.
 
 Neither a log bound on the [signed surplus](using-the-signed-clause-rank-at-the-genuine-address.md) nor a bound on the number of [guessed critical clauses](when-a-parity-contradiction-finds-another-false-literal.md) is assumed. The new span hypothesis matters even on a unique source, as the one-row change below shows.
 

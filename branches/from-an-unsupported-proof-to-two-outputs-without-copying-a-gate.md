@@ -8,7 +8,7 @@ There is more information when the candidate actually accepts some negatives. Fi
 ```
 The right side counts one OR above a **shared two-output circuit**, including any reuse between the outputs. On proper SAT the minimum here exceeds ordinary decision size by at least two gates. If we can choose the wrong table, there is an implementation blocking all positives within eight gates of ordinary decision size.
 
-This removes the need to find a supported proof gate by gate in arbitrary wrong candidates at the original budget. It suffices to rule out exact separators in the very same budget. That separator lower bound for [SIZE](../OBLIGATIONS.md) remains open. The conversion is nonuniform and can use the true traces of all gates on all negative inputs.
+This removes the need to find a supported proof gate by gate in arbitrary wrong candidates at the original budget. It suffices to rule out exact separators in the very same budget. That separator lower bound for [SIZE](../archive/ledgers/OBLIGATIONS.md) remains open. The conversion is nonuniform and can use the true traces of all gates on all negative inputs.
 
 ## The test and the pointwise claim
 

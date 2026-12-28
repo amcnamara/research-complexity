@@ -2,7 +2,7 @@
 
 A SAT cover can have **a single unsatisfiable input supporting each whole accepting proof**, yet choosing a condition on which to hold the right signals true can require linearly many bits in the number of SAT variables. This remains true even for a minimum-size circuit for its function. Another minimum circuit for **the same function** needs zero bits.
 
-This is a limit on [the proposed choice rule](how-much-an-affine-condition-must-reveal-to-support-a-sat-proof.md#statement-for-a-shared-circuit). The rule is meant to help find proofs for arbitrary polynomial signed circuits. It would suffice to control the choice under the extra hypothesis that no such proof exists. The example does not satisfy that hypothesis. It also uses its own input distribution. These distinctions leave [SIZE](../OBLIGATIONS.md) open.
+This is a limit on [the proposed choice rule](how-much-an-affine-condition-must-reveal-to-support-a-sat-proof.md#statement-for-a-shared-circuit). The rule is meant to help find proofs for arbitrary polynomial signed circuits. It would suffice to control the choice under the extra hypothesis that no such proof exists. The example does not satisfy that hypothesis. It also uses its own input distribution. These distinctions leave [SIZE](../archive/ledgers/OBLIGATIONS.md) open.
 
 ## Exactly the same SAT inputs and gate count
 

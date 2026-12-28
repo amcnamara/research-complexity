@@ -1,6 +1,6 @@
 # Three published results and the funded signed SAT tests
 
-The archive through `cde9220d` contains earlier uses of signed vertex deletion and the Boolean majority theorem. Its geometric work constructs assignments by cutting the graph. I found no earlier application of the weighted treewidth-pliability theorem to the signed reduction. Searches covered tracked papers and code, reachable history under the paper identifiers and titles, and the ticket catalog under the aliases below. These records establish which arguments were available. The search found no contemporaneous rationale for omitting these citations. [Funded allocation and independent replay](../FRONTIER.md#november-30-0045-utc--final-funded-tests)
+The archive through `cde9220d` contains earlier uses of signed vertex deletion and the Boolean majority theorem. Its geometric work constructs assignments by cutting the graph. I found no earlier application of the weighted treewidth-pliability theorem to the signed reduction. Searches covered tracked papers and code, reachable history under the paper identifiers and titles, and the ticket catalog under the aliases below. These records establish which arguments were available. The search found no contemporaneous rationale for omitting these citations. [Funded allocation and independent replay](../archive/ledgers/FRONTIER.md#november-30-0045-utc--final-funded-tests)
 
 ### Deleting vertices from inconsistent signed cycles
 

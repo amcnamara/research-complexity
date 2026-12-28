@@ -100,7 +100,7 @@ The [harness guide](harness/README.md#how-the-harness-works) covers the full wor
 | Who can start or change a run? | [AGENTS.md](AGENTS.md) and the [harness guide](harness/README.md) explain authorization, the sprint brief, the private board and the two roles. |
 | Where are the results? | Each sprint’s `runs/` directory holds published tickets, results and reports. The [catalogue](catalogue/CONTENTS.md) and [archive](archive/README.md) cover the earlier work. |
 
-The root [state](STATE.md), [strategy](STRATEGY.md), [frontier](FRONTIER.md) and [proof register](OBLIGATIONS.md) are historical. Their paths support [search by source line](graph/knowledge/README.md#research-history), [equation previews](graph/math/README.md) and citations in older proofs. Use them to trace a result back to its source. The [program records](programs/README.md) carry subsequent work.
+The original [state](archive/ledgers/STATE.md), [strategy](archive/ledgers/STRATEGY.md), [frontier](archive/ledgers/FRONTIER.md) and [proof register](archive/ledgers/OBLIGATIONS.md) are archived together. They support [search by source line](graph/knowledge/README.md#research-history), [equation previews](graph/math/README.md) and citations in older proofs. Use them to trace a result back to its source. The [program records](programs/README.md) carry subsequent work.
 
 ## License and attribution
 

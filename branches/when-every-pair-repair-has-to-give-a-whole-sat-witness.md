@@ -4,7 +4,7 @@ For [the single prohibition](can-one-drop-one-of-four-fully-witnessed-pair-patte
 
 From an arbitrary proper 3-CNF $G$ construct a live call whenever $G$ is satisfiable. There are $N$ active positions. **Any one propagation-redundancy witness on any eligible pair gives a satisfying assignment of $G$ by at most four tests.** It writes at least $`N-2`$ active positions, including the two queried ones. Both bounds on the number written, $`N-2`$ in total and $`N-4`$ outside the query, are attained at a live call. There is also a polynomial algorithm selecting a safe prohibition on this entire family, using just affine consequences of the clauses. It can do so without a repair certificate.
 
-This tests one calculation on the decoded Boolean clauses and the history, before learning any other clauses. It leaves the [FIND obligation](../OBLIGATIONS.md) open. An algorithm can use the print itself, any earlier words it pays for, other inferences, or an entire preprocessing procedure.
+This tests one calculation on the decoded Boolean clauses and the history, before learning any other clauses. It leaves the [FIND obligation](../archive/ledgers/OBLIGATIONS.md) open. An algorithm can use the print itself, any earlier words it pays for, other inferences, or an entire preprocessing procedure.
 
 ## The two candidate rules
 

@@ -24,7 +24,7 @@ const md = vm.runInContext('const esc = x => x;\n' + rules + '\nmarkdown', conte
 const tick = String.fromCharCode(96);
 const protectedOpen = '$' + tick;
 const blocked = /\\(?:DeclareMathOperator|DeclarePairedDelimiters|renewtagform|newtagform|colorbox|fcolorbox|hphantom|vphantom|phantom|operatorname|Newextarrow|definecolor|mathchoice|unicode|mmlToken|tag\b)/;
-const longFiles = ['STATE.md', 'STRATEGY.md', 'FRONTIER.md', 'branches/sampler-counterexamples.md', 'graph/index.md', 'metrics/iterations.md'];
+const longFiles = ['archive/ledgers/STATE.md', 'archive/ledgers/STRATEGY.md', 'archive/ledgers/FRONTIER.md', 'branches/sampler-counterexamples.md', 'graph/index.md', 'metrics/iterations.md'];
 
 function archivePack(id) {
   const start = 'id="' + id + '">';
@@ -40,7 +40,9 @@ function indexForGitHub(src) {
   const keys = new Set(read('catalogue/members.tsv').split('\n').map(s => s.split('\t')[0]));
   const {index} = archivePack('notationpack');
   return src.split('\n').map(line => {
-    const id = createHash('sha256').update(line).digest('hex').slice(0, 16);
+    // Passage IDs use the published index's original relative links.
+    const original = line.replaceAll('](../archive/ledgers/FRONTIER.md', '](../FRONTIER.md');
+    const id = createHash('sha256').update(original).digest('hex').slice(0, 16);
     if (Object.hasOwn(index, id)) line = context.notationLine(line, index[id]);
     if (/^[|#]/.test(line) || !/\\\(|\$/.test(line)) return line;
     if (!keys.has('passage/' + id)) return line;

@@ -2,7 +2,7 @@
 
 One can restrict active Fusion counting to an accepting proof chosen separately for each witness. On the actual shared affine elimination circuit this changes which sets of eight ANDs suffice. With weak literal requirements a candidate defeating even this choice gives an ordinary decision circuit within a factor of two. With exact literals a **minimum read-once monotone circuit** can defeat the proof on every positive despite computing the wrong function. It makes exponentially few mistakes on uniform inputs. Its intended target can cost almost quadratically more.
 
-The unrestricted [SIZE obligation](../OBLIGATIONS.md) is unchanged. The weak result gives a particularly direct equivalent test for it. The general method still needs evidence against every circuit at every polynomial budget.
+The unrestricted [SIZE obligation](../archive/ledgers/OBLIGATIONS.md) is unchanged. The weak result gives a particularly direct equivalent test for it. The general method still needs evidence against every circuit at every polynomial budget.
 
 ## What can be charged
 

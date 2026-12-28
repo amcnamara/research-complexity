@@ -1,6 +1,6 @@
 # Choosing affine retractions from mixed public equations
 
-December 14, 2026. Working proof and checks for [one witness](../FRONTIER.md#one-witness-from-fully-mixed-equations). The [reader](../experiments/choosing_an_affine_retraction_of_mixed_public_equations.py) at `97a65952e` finds **one** signed word, deterministically, in time polynomial in input size alone under the promises below. It may try unsuccessful directions. It never searches a tree of children.
+December 14, 2026. Working proof and checks for [one witness](../archive/ledgers/FRONTIER.md#one-witness-from-fully-mixed-equations). The [reader](../experiments/choosing_an_affine_retraction_of_mixed_public_equations.py) at `97a65952e` finds **one** signed word, deterministically, in time polynomial in input size alone under the promises below. It may try unsuccessful directions. It never searches a tree of children.
 
 Two results have different scopes.
 

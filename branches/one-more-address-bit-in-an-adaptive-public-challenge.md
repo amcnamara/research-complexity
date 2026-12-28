@@ -2,7 +2,7 @@
 
 December 16, 2026 · Family 947 · `MISS` · `forcing-one-public-disagreement-against-direct-search`.
 
-**Question.** In the [index deletion test](deleting-the-least-supported-public-witness-index.md), what if a public reader simply finds a witness? Can one keep changing the rows using each returned word until every reader has made a forced error? Require two opposite forced bits with the same reply for each reader. The conclusion sought in [the register](../OBLIGATIONS.md) allows a completely arbitrary input for each algorithm. Constructing a challenge within a prescribed clock is a stronger demand.
+**Question.** In the [index deletion test](deleting-the-least-supported-public-witness-index.md), what if a public reader simply finds a witness? Can one keep changing the rows using each returned word until every reader has made a forced error? Require two opposite forced bits with the same reply for each reader. The conclusion sought in [the register](../archive/ledgers/OBLIGATIONS.md) allows a completely arbitrary input for each algorithm. Constructing a challenge within a prescribed clock is a stronger demand.
 
 **Finding.** There is an obstruction to a relativizing argument with a fixed challenge budget. It persists when direct search returns entire words, the adversary has independent random bits and the deterministic and quantum classes agree. In the other direction there is an explicit simultaneous challenge in the *same* world, with an optimal worst-case number of questions for the specified menu sizes. Which side has the slightly longer oracle addresses matters. The oracle admits an equality gate for a hidden key. Printing that gate as ordinary clauses permits a direct attack on the example below. The unrestricted ordinary question is open.
 

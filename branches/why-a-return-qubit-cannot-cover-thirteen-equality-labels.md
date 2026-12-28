@@ -90,7 +90,7 @@ With both qubits travelling to Bob the one-message result at $`a=1,b=4`$ gives s
 
 If Alice sends a qubit first and Bob then sends one back, Alice has no remaining message. Her local operations after receipt cannot affect Bob's marginal. Bob can prepare and discard that last message locally. The same one-message argument at $`a=1,b=2`$ gives four and dense coding attains it. With an externally chosen fixed order, allowing the better of the two orders therefore gives twelve.
 
-The group and index of a supplied input are freely available for a known finite list. When only public gates are given, the corresponding list may be unknown. This proof constructs no efficient rule for finding its ordering, preparing the input-dependent states from those gates or gaining the [required average correlation](../OBLIGATIONS.md#claims).
+The group and index of a supplied input are freely available for a known finite list. When only public gates are given, the corresponding list may be unknown. This proof constructs no efficient rule for finding its ordering, preparing the input-dependent states from those gates or gaining the [required average correlation](../archive/ledgers/OBLIGATIONS.md#claims).
 
 ## Verification boundary
 

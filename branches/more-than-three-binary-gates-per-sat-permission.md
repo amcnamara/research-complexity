@@ -12,7 +12,7 @@ B+p-1\ \ge\ (3+\epsilon)n.
 ```
 In particular a cover below the displayed size has a satisfiable input on which **every** proof has support. This follows from the [used slot comparison](charging-only-the-inputs-used-at-a-first-unsupported-conjunction.md), which pays the joining cost even when the fragments are shared.
 
-The [earlier lower bound](two-unsatisfiable-inputs-supporting-every-gate-of-one-proof.md) gives $`3n-O(n^{26/27})`$ for decision and supplies two specific negative supporters for one proof below its threshold. Here the different names may use different unsatisfiable inputs without a bound of two. The result is linear. [SIZE](../OBLIGATIONS.md) asks for a superpolynomial conclusion. Neither a class separation nor a conclusion from $`P=BQP`$ follows.
+The [earlier lower bound](two-unsatisfiable-inputs-supporting-every-gate-of-one-proof.md) gives $`3n-O(n^{26/27})`$ for decision and supplies two specific negative supporters for one proof below its threshold. Here the different names may use different unsatisfiable inputs without a bound of two. The result is linear. [SIZE](../archive/ledgers/OBLIGATIONS.md) asks for a superpolynomial conclusion. Neither a class separation nor a conclusion from $`P=BQP`$ follows.
 
 ## The tests we keep
 

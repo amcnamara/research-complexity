@@ -1,6 +1,6 @@
 # How far a hidden rank error can move the address reader
 
-**Automatic acquisition for [BIAS](../OBLIGATIONS.md#claims).** The visible set in the [remaining rank test](which-hidden-clauses-survive-the-visible-choices.md) may be completely unknown here. Even the decomposition into visible blocks is unnecessary. The cost will instead depend on how many old names are near the exceptional sites, and on a public count of ambiguous signs. No universal bound on these quantities is known.
+**Automatic acquisition for [BIAS](../archive/ledgers/OBLIGATIONS.md#claims).** The visible set in the [remaining rank test](which-hidden-clauses-survive-the-visible-choices.md) may be completely unknown here. Even the decomposition into visible blocks is unnecessary. The cost will instead depend on how many old names are near the exceptional sites, and on a public count of ambiguous signs. No universal bound on these quantities is known.
 
 Use proper old ternaries with a unique solution, ignoring duplicate clauses. Join names appearing together in a clause. For any set $V$ of names, let $`B_j(V)`$ consist of sites at graph distance at most $j$ from $V$. Suppose the true values on $V$ leave signed rank exactly $`n-|V|`$ on the remaining names after dropping hit rows. Let $d$ be a nonnegative integer. The test below takes polynomial preprocessing for fixed $d$, and then at most
 

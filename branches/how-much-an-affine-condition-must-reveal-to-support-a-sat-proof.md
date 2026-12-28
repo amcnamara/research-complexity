@@ -2,7 +2,7 @@
 
 The [adaptive parity argument](adaptive-parity-questions-with-a-shared-monotone-circuit-at-each-answer.md) followed one deterministic path. Here **the conditions may overlap arbitrarily**. Any of them can be chosen after seeing the whole input. They can have full rank, and the same monotone gates may serve as many conditions as desired.
 
-There is also a conclusion about **arbitrary polynomial shared circuits**, including candidates that are wrong on some unsatisfiable inputs. It concerns the information needed to choose a set on which certain internal names can be taken for free. The remaining step would be to force a sufficiently cheap choice. Neither [SIZE](../OBLIGATIONS.md) nor the objective conditional on the external equality of classical and quantum polynomial time is resolved.
+There is also a conclusion about **arbitrary polynomial shared circuits**, including candidates that are wrong on some unsatisfiable inputs. It concerns the information needed to choose a set on which certain internal names can be taken for free. The remaining step would be to force a sufficiently cheap choice. Neither [SIZE](../archive/ledgers/OBLIGATIONS.md) nor the objective conditional on the external equality of classical and quantum polynomial time is resolved.
 
 ## Statement for a shared circuit
 

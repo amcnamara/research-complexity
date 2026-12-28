@@ -15,7 +15,7 @@ At all sufficiently large $v$, some satisfiable $x$ and unsatisfiable $`y\le x`$
 
 In particular, after arbitrary Boolean processing of the sketch, allow a polynomial-size AND/OR circuit on the computed bits and all raw positive permissions, with **$j$ additional shared NOTs anywhere** and either output polarity. Take the inputs of the NOTs in topological order as the first $j$ questions. With their earlier answers and the sketch fixed, each is a monotone test. The last test is the unsigned output with the same substitutions. For an exact decision at a depth $j$ in this range the sketch rank must therefore be $`\Omega(n/2^j)`$. For instance a rank at most $`n^{1-\gamma}`$ for fixed $`0\lt\gamma\lt 1/3`$ requires $`j\ge\gamma\log_2 n-O(1)`$.
 
-If the actual circuit only has to cover all satisfiable inputs, there is a proof at $x$ supported throughout by **seven actual unsatisfiable inputs** under the signed implementation below. Every visited signal, including the output and intermediate parity gates, has a supporter. This is still a restriction of [SIZE](../OBLIGATIONS.md). With the identity sketch even zero additional negations would put arbitrary Boolean computation in the unrestricted initial bank.
+If the actual circuit only has to cover all satisfiable inputs, there is a proof at $x$ supported throughout by **seven actual unsatisfiable inputs** under the signed implementation below. Every visited signal, including the output and intermediate parity gates, has a supporter. This is still a restriction of [SIZE](../archive/ledgers/OBLIGATIONS.md). With the identity sketch even zero additional negations would put arbitrary Boolean computation in the unrestricted initial bank.
 
 ## Two hard layers in a small SAT module
 

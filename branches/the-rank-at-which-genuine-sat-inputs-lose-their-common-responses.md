@@ -1,6 +1,6 @@
 # The rank at which genuine SAT inputs lose their common responses
 
-For the [whole-proof question](which-shared-gates-meet-every-accepting-proof.md), one can demand support for **many named signals at once**, including false values, even at gates outside the proof. There is a sharp transition for a fixed list of parity questions. There is also a direct test on an arbitrary signed circuit. It charges products only while their values must be kept, and gives a lower bound linear in the number of input bits. The superpolynomial bound needed for [SIZE](../OBLIGATIONS.md) is open.
+For the [whole-proof question](which-shared-gates-meet-every-accepting-proof.md), one can demand support for **many named signals at once**, including false values, even at gates outside the proof. There is a sharp transition for a fixed list of parity questions. There is also a direct test on an arbitrary signed circuit. It charges products only while their values must be kept, and gives a lower bound linear in the number of input bits. The superpolynomial bound needed for [SIZE](../archive/ledgers/OBLIGATIONS.md) is open.
 
 ## Observations after a fixed parity answer
 

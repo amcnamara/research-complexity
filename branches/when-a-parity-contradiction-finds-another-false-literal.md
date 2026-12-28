@@ -1,6 +1,6 @@
 # When a parity contradiction finds another false literal
 
-**A restricted search result for [BIAS](../OBLIGATIONS.md#claims).** On the generating side of the genuine pair, one can spend a dimension of signed clause rank at each inconsistent parity test. A contradiction involving many variables can cost very few decisions. The reader sees only the old signed clauses until it verifies the recovered word. It uses neither an order for [diagonal recovery](reading-the-hidden-diagonal-without-guessing-every-order.md) nor a condition on clause overlaps.
+**A restricted search result for [BIAS](../archive/ledgers/OBLIGATIONS.md#claims).** On the generating side of the genuine pair, one can spend a dimension of signed clause rank at each inconsistent parity test. A contradiction involving many variables can cost very few decisions. The reader sees only the old signed clauses until it verifies the recovered word. It uses neither an order for [diagonal recovery](reading-the-hidden-diagonal-without-guessing-every-order.md) nor a condition on clause overlaps.
 
 Let $C$ have one binary row per old proper ternary clause, with one column per signed literal, and let $n$ be the number of variables. Put $`k=\mathrm{rank}(C)-n`$ and let $D$ be the maximum number of clauses using any **one literal**. This $k$ denotes surplus, independent of the measurement width. Below, $b$ is a cap on the number of genuine branch points in reducing a single contradiction. With a path respecting those caps the search takes
 

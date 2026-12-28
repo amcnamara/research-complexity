@@ -112,4 +112,4 @@ The machine encoding and the cost of the address scan are hand arguments. The ab
 lean +leanprover/lean4:v4.19.0 --trust=0 -DwarningAsError=true lean/OneFlagPerPaddedClock.lean
 ```
 
-All three printed declarations use `propext`, `Classical.choice` and `Quot.sound`. The clean signed archive passed. The comparison targets the sufficient condition of verifying an opposing answer in the same column. A language proving the [unrestricted CLOCK obligation](../OBLIGATIONS.md#claims) need only give coverage.
+All three printed declarations use `propext`, `Classical.choice` and `Quot.sound`. The clean signed archive passed. The comparison targets the sufficient condition of verifying an opposing answer in the same column. A language proving the [unrestricted CLOCK obligation](../archive/ledgers/OBLIGATIONS.md#claims) need only give coverage.

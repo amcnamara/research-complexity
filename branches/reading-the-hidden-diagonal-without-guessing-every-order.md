@@ -1,6 +1,6 @@
 # Reading the hidden diagonal without guessing every order
 
-**A restricted route to [BIAS](../OBLIGATIONS.md#claims).** A failed old clause identifies at most three groups to open. If one order in a hierarchy admits a small rank completion at the genuine signs, only the groups containing a few fixed pivots ever need to open along one search path. A hierarchy can list exponentially many orders implicitly. The decoder receives no genuine signs, no pivots and no selector of the right order. Even on a uniquely satisfiable proper ternary input, minimizing rank over signs and orders can get arbitrarily many bits wrong.
+**A restricted route to [BIAS](../archive/ledgers/OBLIGATIONS.md#claims).** A failed old clause identifies at most three groups to open. If one order in a hierarchy admits a small rank completion at the genuine signs, only the groups containing a few fixed pivots ever need to open along one search path. A hierarchy can list exponentially many orders implicitly. The decoder receives no genuine signs, no pivots and no selector of the right order. Even on a uniquely satisfiable proper ternary input, minimizing rank over signs and orders can get arbitrarily many bits wrong.
 
 ## A public matrix with a hidden order
 

@@ -1,6 +1,6 @@
 # A short overlap in a long hidden formula
 
-**A smaller cost in [BIAS](../OBLIGATIONS.md#claims).** In the [mixed-clause search](where-a-mixed-clause-can-change-the-hidden-address.md) we can drop the size bound on connected hidden components for the following family. Require the same minimum signed rank on the actual old word and the same visible program. Let $F$ be the wholly hidden clauses. Suppose that after excepting some rows of **unsigned rank** at most $b$, the rest have maximum occurrence $D$ and satisfy the following condition for a positive integer $h$. Every nonempty selection of $r$ remaining rows has unsigned binary sum of weight at least
+**A smaller cost in [BIAS](../archive/ledgers/OBLIGATIONS.md#claims).** In the [mixed-clause search](where-a-mixed-clause-can-change-the-hidden-address.md) we can drop the size bound on connected hidden components for the following family. Require the same minimum signed rank on the actual old word and the same visible program. Let $F$ be the wholly hidden clauses. Suppose that after excepting some rows of **unsigned rank** at most $b$, the rest have maximum occurrence $D$ and satisfy the following condition for a positive integer $h$. Every nonempty selection of $r$ remaining rows has unsigned binary sum of weight at least
 
 ```math
                               \max(3,r/h).                              \qquad (1)

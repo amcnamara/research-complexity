@@ -1,6 +1,6 @@
 # Choosing the first hyperplane when flags clear in order
 
-December 14, 2026. Working result for [one public witness](../FRONTIER.md#one-witness-from-fully-mixed-equations). The [reader](../experiments/choosing_a_public_normal_before_solving_for_the_translation.py) at `bcf0e9047` can take an affine restriction even when it cannot supply the corresponding retraction. It uses a polynomial search budget on both answers. Its success guarantee needs a bound on ambiguity along one legal path. A second [projection procedure](../experiments/reading_an_inactive_quotient_from_the_active_affine_hull.py) at `7b5948092` works on a specified family irrespective of that bound. Neither procedure covers arbitrary signed clauses.
+December 14, 2026. Working result for [one public witness](../archive/ledgers/FRONTIER.md#one-witness-from-fully-mixed-equations). The [reader](../experiments/choosing_a_public_normal_before_solving_for_the_translation.py) at `bcf0e9047` can take an affine restriction even when it cannot supply the corresponding retraction. It uses a polynomial search budget on both answers. Its success guarantee needs a bound on ambiguity along one legal path. A second [projection procedure](../experiments/reading_an_inactive_quotient_from_the_active_affine_hull.py) at `7b5948092` works on a specified family irrespective of that bound. Neither procedure covers arbitrary signed clauses.
 
 ## A list guaranteed to include the right test
 

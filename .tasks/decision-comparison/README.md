@@ -10,7 +10,7 @@ Determine the exact worst-case simulation error $D_4$ under the [finite model an
 
 A strict improvement to either four-report bound counts as partial progress. A counterexample to an opening argument warrants immediate review. A numerical optimum or a result under a symmetry assumption alone does not close the question. If the exact constant is known, verify the correspondence and record it as prior work. Keep mathematical validity and novelty separate.
 
-All inputs are explicitly specified finite probability tables. Use only their observations, event questions, randomized reporting rules and bounded decision payoffs. Exclude SAT, witness search, cryptographic problems and transfers to algorithms for those problems. Do not import the old generator, assignments or stopping conditions. This is an independent question in statistical decision theory. No result here changes [the class obligations](../../OBLIGATIONS.md) or [the project goal](../../GOAL.md).
+All inputs are explicitly specified finite probability tables. Use only their observations, event questions, randomized reporting rules and bounded decision payoffs. Exclude SAT, witness search, cryptographic problems and transfers to algorithms for those problems. Do not import the old generator, assignments or stopping conditions. This is an independent question in statistical decision theory. No result here changes [the class obligations](../../archive/ledgers/OBLIGATIONS.md) or [the project goal](../../GOAL.md).
 
 ## Opening work
 

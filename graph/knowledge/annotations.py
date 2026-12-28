@@ -160,7 +160,9 @@ def fingerprint(db, uid):
         current = json.loads((HERE / "scopes.json").read_text())
         values.append(current.get(uid.split(":")[1]))
         # A changed register may invalidate the receiving statement before refresh.
-        lines = next(cat.blobs([":OBLIGATIONS.md"])).splitlines()
+        # Historical review digests use the register's original logical address.
+        values[3] = locator.removeprefix("archive/ledgers/")
+        lines = next(cat.blobs([":archive/ledgers/OBLIGATIONS.md"])).splitlines()
         values.append([line for line in lines if line.startswith("| " + uid.split(":")[1] + " |")])
     if kind == "lean":
         values.append(cat.git("rev-parse", ":" + uid.split(":")[1]).decode().strip())

@@ -8,7 +8,7 @@
 
 bit operations, including the program in $L$. Isolated names count as singletons. We can replace $`Bw`$ in (1) by $`w+z`$, where $z$ counts just the hidden names marked at the worst cut below. There is no bound required on the number of mixed clauses individually omissible at full rank. The earlier argument bounding this number with no hidden core fails already at $`B=3`$.
 
-This gives the generating side of [BIAS](../OBLIGATIONS.md#claims) the true address on the stated unique inputs at polynomial cost when the exponent is logarithmic. There is no general choice of the program, hidden set and ranks here. A [linear hidden core of unbounded component size](how-many-signs-can-one-hidden-direction-carry.md) can carry a large alphabet across even one direction.
+This gives the generating side of [BIAS](../archive/ledgers/OBLIGATIONS.md#claims) the true address on the stated unique inputs at polynomial cost when the exponent is logarithmic. There is no general choice of the program, hidden set and ranks here. A [linear hidden core of unbounded component size](how-many-signs-can-one-hidden-direction-carry.md) can carry a large alphabet across even one direction.
 
 ## Temporary coordinates
 

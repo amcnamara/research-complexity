@@ -1,6 +1,6 @@
 # Quantum walks and the search for a first SAT witness
 
-December 14, 2026 · [Research archive](../README.md) · [Decisions and evidence](#all-154-handbacks) · [Conditions for reopening](../../FRONTIER.md#parallel-investigations-under-the-conditional-objective)
+December 14, 2026 · [Research archive](../README.md) · [Decisions and evidence](#all-154-handbacks) · [Conditions for reopening](../ledgers/FRONTIER.md#parallel-investigations-under-the-conditional-objective)
 
 **A quantum walk can return two kinds of local checks to their ground states on the same clock and still miss the SAT witness.** On a 239-site control the ground probability after reflection exceeded 0.9999996. The probability of passing the original verifier stayed near 0.472437. The distinction persists on the growing noisy family, where the proof bounds actual passage by a quantity smaller than every inverse polynomial at the tested stop.
 
@@ -106,7 +106,7 @@ These are reopening conditions. No new lease was created at closeout.
 
 The admission window was 08:15:44 to 12:15:44 UTC on December 14. The board started with 1,367 completed items. The first new admission was at 08:16:52. The final one, r1521, was claimed at 12:13:29. Of 154 issued items, 147 closed by cutoff. Seven were still in progress and none was waiting for a claim. Only issued work continued. The last seven returns were r1517 at 12:18:52, r1516 at 12:21:23, r1506 at 12:21:48, r1520 at 12:26:04, r1521 at 12:26:13, r1518 at 12:26:59, r1519 at 12:28:02. At the 12:30 final slot all 1,521 board items were done. All eight researchers were idle and outstanding work was zero.
 
-Every new lease had one claimant, one first epoch, at least one checkpoint and a terminal handback. There were 488 checkpoints and no reassignments. The longest gap from claim to checkpoint, between checkpoints or to return was 15 minutes 18 seconds. Time summed over overlapping leases was 32 hours and 41 seconds. This includes waiting. The [standing frontier](../../FRONTIER.md#parallel-investigations-under-the-conditional-objective) gives the decisions on each route and the final tests' active time.
+Every new lease had one claimant, one first epoch, at least one checkpoint and a terminal handback. There were 488 checkpoints and no reassignments. The longest gap from claim to checkpoint, between checkpoints or to return was 15 minutes 18 seconds. Time summed over overlapping leases was 32 hours and 41 seconds. This includes waiting. The [standing frontier](../ledgers/FRONTIER.md#parallel-investigations-under-the-conditional-objective) gives the decisions on each route and the final tests' active time.
 
 ### What was verified
 
