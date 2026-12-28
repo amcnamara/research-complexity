@@ -28,6 +28,21 @@ theorem single (n w k r : Nat)
     (large : 17*(2+62*k) < n) :
     2*w+2 < n := by omega
 
+/-- Multiplying the three disjoint terms b/17, d/3 and o by 51
+clears denominators in the weighted bound for a region. -/
+theorem region (b d o w h r t : Nat)
+    (packing : 17*r ≤ 8*b)
+    (tiny : 3*t ≤ d)
+    (dissent : w ≤ r + t + h) :
+    102*w + 3*b + 17*d + 51*o ≤ 51*(b+d+o) + 102*h := by omega
+
+theorem regionSum (b d o w z : Nat)
+    (weight : 102*w + 3*b + 17*d + 51*o ≤ 51*(b+d+o) + 102*z)
+    (balanced : b+d+o ≤ 2*w + 2) :
+    b+d+o ≤ 17*(2+2*z) := by omega
+
+#print axioms region
+#print axioms regionSum
 #print axioms density
 #print axioms componentSum
 #print axioms single
