@@ -165,7 +165,7 @@ At launch, hourly and final reviews use a new dated report following the [decisi
 
 Run `node graph/github_math.cjs` from the repository root to check all tracked Markdown, or pass individual paths for a quick check. The [checker](../graph/github_math.cjs) prints its results in the terminal and loads the renderer from `graph/research-tree.html`. The [Pages workflow](../.github/workflows/research-graph-pages.yml) also uses that file. Keep one-off HTML reports local.
 
-The [reading copies](../graph/math/README.md) split large historical records for GitHub. Use `node graph/github_math.cjs --check-previews` to verify them and `--write-previews` to regenerate them after a source change.
+The [reading copies](../graph/math/README.md) split large historical records for GitHub. Use `node graph/github_math.cjs --check-previews` to verify them and `--write-previews` to regenerate them after a source change. After staging file moves, run `node graph/github_math.cjs --check-links` to check relative Markdown links and images against tracked files. This check skips URLs and section anchors.
 
 ## Shared evidence and articles
 

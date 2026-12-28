@@ -1,5 +1,6 @@
 // Check working notes with the same Markdown and KaTeX builds as the dashboard.
 // Run from this checkout with node graph/github_math.cjs [path.md ...].
+// --check-links checks relative paths against the Git index without fetching URLs.
 // --write-previews refreshes only the long-file reading pages in graph/math/.
 'use strict';
 const fs = require('node:fs');
@@ -148,11 +149,52 @@ function plainBoundary(t, lines, line) {
   return false;
 }
 
+function trackedFiles(...paths) {
+  return execFileSync('git', ['ls-files', '-z', '--', ...paths],
+    {cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024}).split('\0').filter(Boolean);
+}
+
+function checkLinks(files, load = read) {
+  const targets = new Set(files), errors = [];
+  for (const file of files) {
+    let dir = path.posix.dirname(file);
+    while (!targets.has(dir)) {
+      targets.add(dir);
+      dir = path.posix.dirname(dir);
+    }
+  }
+  let links = 0;
+  for (const file of files) {
+    if (!file.endsWith('.md')) continue;
+    let line = 1;
+    for (const block of md.parse(load(file), {})) {
+      // Table cells inherit their line number from the row.
+      if (block.map) line = block.map[0] + 1;
+      for (const t of block.children || []) {
+        if (t.type !== 'link_open' && t.type !== 'image') continue;
+        const href = t.attrGet(t.type === 'image' ? 'src' : 'href');
+        if (!href || /^(?:[a-z][\w+.-]*:|[#?/])/i.test(href)) continue;
+        let dest;
+        try {
+          dest = decodeURIComponent(href.split(/[?#]/, 1)[0]);
+        } catch {
+          errors.push(file + ':' + line + ' invalid path encoding in ' + href);
+          continue;
+        }
+        const target = path.posix.join(path.posix.dirname(file), dest).replace(/\/$/, '');
+        links++;
+        if (!targets.has(target)) errors.push(file + ':' + line + ' → ' + target);
+      }
+    }
+  }
+  if (errors.length) throw Error(errors.length + ' invalid Markdown targets\n' + errors.slice(0, 12).join('\n'));
+  return {links};
+}
+
 function audit(files) {
   if (!files.length) {
     // Check staged notes too. Untracked drafts from other people may be incomplete.
-    files = execFileSync('git', ['ls-files', '-z', '--', '*.md'],
-      {cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024}).split('\0').filter(Boolean);
+    files = trackedFiles('*.md');
     for (const name of fs.readdirSync(path.join(root, 'graph/math'))) {
       if (name.endsWith('.md')) files.push('graph/math/' + name);
     }
@@ -228,10 +270,11 @@ function writePreviews() {
   console.log('Wrote ' + pages.size + ' GitHub reading pages.');
 }
 
-module.exports = {md, context, check, audit, previews, archivePack};
+module.exports = {md, context, check, checkLinks, audit, previews, archivePack};
 if (require.main === module) {
   const args = process.argv.slice(2);
   if (args[0] === '--write-previews') writePreviews();
+  else if (args[0] === '--check-links') console.log(checkLinks(trackedFiles()));
   else if (args[0] === '--check-previews') {
     for (const [name, text] of previews()) assert.ok(read('graph/math/' + name) === text, 'Refresh graph/math/' + name);
   } else console.log(audit(args));

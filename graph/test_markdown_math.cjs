@@ -1,8 +1,21 @@
 // Run with node --test graph/test_markdown_math.cjs. Use the dashboard's actual bundled libraries.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const {md, context, check, audit, archivePack} = require('./github_math.cjs');
+const {md, context, check, checkLinks, audit, archivePack} = require('./github_math.cjs');
 const fence = tex => '```math\n' + tex + '\n```';
+
+test('relative Markdown links resolve from their source and only use tracked targets', () => {
+  const files = ['notes/report.md', 'assets/plot 1.png'];
+  const body = '[Plots](../assets/) ![Plot](../assets/plot%201.png#view) ' +
+    '[Here](#title) [Paper](https://example.org) `[Example](missing.md)`';
+  assert.equal(checkLinks(files, () => body).links, 2);
+  assert.throws(() => checkLinks(files, () => '[Wrong](assets/plot%201.png)'),
+    /notes\/report\.md:1 .*notes\/assets\/plot 1.png/);
+  assert.throws(() => checkLinks(files, () => '| Target |\n|---|\n| [Link](here.md) |'),
+    /notes\/report\.md:3 .*notes\/here\.md/);
+  assert.throws(() => checkLinks(files, () => '[Bad](%FF.md)'),
+    /notes\/report\.md:1 invalid path encoding in %FF\.md/);
+});
 
 test('the research tree descriptions and result labels use valid inline math', () => {
   const display = require('../research/dashboard.descriptions.json');
