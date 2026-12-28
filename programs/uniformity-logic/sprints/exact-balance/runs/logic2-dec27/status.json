@@ -18,8 +18,8 @@
   "cutoff": "2026-12-28T08:26:07Z",
   "review": "2026-12-28T10:26:07Z",
   "status": "accepting",
-  "as_of": "2026-12-28T08:20:41Z",
-  "catalog_revision": 216,
+  "as_of": "2026-12-28T08:24:27Z",
+  "catalog_revision": 218,
   "tickets": [
     {
       "id": "l2-clock",
@@ -2612,6 +2612,30 @@
       "claimed_at": null,
       "expires_at": null,
       "description": "How many balanced binary inputs can share a single collection of noisy monotone reports?"
+    },
+    {
+      "id": "l2-check-irregular",
+      "question": "Let $m\\ge3$ be fixed and odd, $\\rho_m=\\sum_{a=0}^m\\binom ma\\min(a,m-a)/(m2^m)$, $N=2^n$ and $J\\ge1$. In each of $J$ fixed maps from $N$ binary inputs to $N$ binary outputs let $k_{ji}$ be the number of distinct input variables used by output $i$ of map $j$, taking $k_{ji}=1$ for constants. Let $A_j,H_j$ be the arithmetic and harmonic means respectively in map $j$. There is no bound on reuse of a variable. Under monotonicity and $(\\sum_j A_jH_j^2)\\log(N+1)=o(N)$ take per-map error fraction $\\alpha=\\rho_m$. Separately for arbitrary Boolean rows and $(\\sum_j A_j)\\log(N+1)=o(N)$ take $\\alpha=\\rho_m+\\delta$ with fixed $\\delta>0$. In each case, for all sufficiently large $n$, must there exist $m$ exactly balanced inputs at pairwise relative Hamming distances $1/2-o(1)$ with one common collection of reports of relative distance at most $\\alpha$ from every respective output per map, also for eight copies of each row? Can one instead require every distance exactly $3/8$? Assess the report-only list size implication for fixed mean absolute error below one quarter in the first distance regime, allowing adaptive queries within the fixed catalogue. Use --obligation decision. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+      "family": "CHECK",
+      "test": "Check the finite endpoint and strict-slack cases separately.",
+      "verifies": "l2-synth-tolerance",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can balanced inputs share the reports even when one input is read in every row?"
+    },
+    {
+      "id": "l2-check-return-mean",
+      "question": "Fix $N=2^n$ and use the one-sided literal CLOCK model with valid $|e|\\le n/32$. For $0\\le i<N$, let $i\\in H$ if at least two thirds of all words of length $r=N+i$ have some legal accepting history by inclusive tick $2^{\\lfloor(9/8)\\log_2(r+1)\\rfloor}$. A word counts once. Assume only $|H|\\le1$. A fixed one-sided nondeterministic multitape routine sees binary $N,e,t$ without advice, preprocessing or the counted word. In each slot $0\\le t<2^{\\lceil3n/5\\rceil}$ each branch may return a label, pad or fail. Let $m_i$ count actual terminal histories returning $i$ across all slots, excluding unused choices, padding and failure. Require time $O(N^{3/2})$, total work cells including output $O(N^s)$ and binary choices $O(N^b)$ per branch on every sufficiently large qualifying input, no guarantees on other inputs. For fixed nonnegative $b,s$ with $2b<1$ and $b+s<5/8$, is there such a routine guaranteeing $N m_i>\\sum_{j=0}^{N-1}m_j$ for each $i\\in H$ on every sufficiently large qualifying input? Allow even all labels to occur. Evaluate solely this guarantee. Use --obligation decision. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+      "family": "CHECK",
+      "test": "Assess the guarantee and costs under the given promise.",
+      "verifies": "l2-decide-entries",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can every high label receive strictly more than the mean number of returning histories?"
     }
   ]
 }
