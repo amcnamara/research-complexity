@@ -1,12 +1,8 @@
 """All clocks, tickets and notifications here are local to a private test."""
 import sqlite3
-import sys
 import time
 import unittest
 from types import SimpleNamespace
-from unittest.mock import patch
-
-from skills.researcher.scripts import during
 
 from . import tickets
 
@@ -30,7 +26,7 @@ class Focus(unittest.TestCase):
                            self.now + after)
 
     def test_route_stop(self):
-        self.assertTrue(during.active(self.db, "run"))
+        self.assertIsNone(tickets.limit(self.db)["stopped_at"])
         with self.assertRaisesRegex(ValueError, "supervisor"):
             self.step("add", owner="researcher", seen=2, id="extra", **self.fields)
         for who, why, run in [("researcher","exhausted","run"), ("lead","equal","old"),
@@ -42,8 +38,7 @@ class Focus(unittest.TestCase):
         self.assertEqual(stop["closes_at"], self.start["closes_at"])
         self.assertEqual(stop["stop"]["at"], tickets.utc(self.now+77))
         self.assertEqual(stop, self.step("halt", reason="equal", evidence="second notice"))
-        self.assertFalse(during.active(self.db, "run"))
-        self.assertEqual(during.execute(self.db, "run", ["never-started"]), 125)
+        self.assertEqual(tickets.limit(self.db)["stopped_at"], self.now + 77)
         for key in ("run", "spare"):
             self.assertEqual(self.step("show", id=key)["state"], "parked")
         self.assertEqual(self.step("show")["handoff"], "last evidence")
@@ -65,9 +60,3 @@ class Focus(unittest.TestCase):
         self.assertEqual(self.step("window", after=28799)["status"], "draining")
         self.assertEqual(self.step("window", after=28800)["stop"]["reason"], "deadline")
         self.assertEqual(self.step("window", after=30000)["outstanding"], 0)
-
-    def test_computation(self):
-        self.assertEqual(during.execute(self.db, "run", [sys.executable, "-c", "exit(7)"]), 7)
-        with patch.object(during, "active", side_effect=[True, False]):
-            self.assertEqual(during.execute(self.db, "run",
-                                           [sys.executable, "-c", "import time; time.sleep(60)"]), 125)

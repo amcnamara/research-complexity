@@ -283,7 +283,7 @@ def main():
         opening = None
         if args.op == "release":
             board = json.loads(subprocess.check_output(
-                [sys.executable, "-B", ROOT / "skills/researcher/scripts/tickets.py", "window"]))
+                [sys.executable, "-B", ROOT / "research/archive.py", "window"]))
             check(board["id"] == args.run, "wrong active board")
             opening = datetime.fromisoformat(board["opens_at"].replace("Z", "+00:00"))
         report = review.action(args.op, args.who, args.stage,

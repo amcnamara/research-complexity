@@ -157,7 +157,7 @@ def ranked_hits(index, query):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, epilog=(
         "Search words are ranked with conventional spelling alternatives and English stemming. File locations refer to this checkout. "
-        "To open a ticket and its events run python3 skills/researcher/scripts/tickets.py show ID."
+        "To open a ticket and its events run python3 -m research.archive show ID."
     ))
     parser.add_argument("query", nargs="+")
     parser.add_argument("--source", choices=SOURCES, action="append",

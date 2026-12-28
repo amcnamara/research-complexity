@@ -8,9 +8,7 @@ from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
-from skills.researcher.scripts import tickets as archive
-
-from . import tickets
+from . import archive, tickets
 
 
 class ArchiveTests(unittest.TestCase):
