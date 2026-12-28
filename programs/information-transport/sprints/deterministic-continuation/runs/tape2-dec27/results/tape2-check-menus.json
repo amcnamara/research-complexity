@@ -1,0 +1,63 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-check-menus",
+  "question": "Fix rational $0\\lt\\mu\\lt1/8$. For large $n$ put $N=2^n$, $B=N/2$, $S=\\lfloor N^\\mu\\rfloor$, $Z=S\\lceil\\log_2 S\\rceil$, $Q=2^{\\lfloor(\\log_2 Z)/2\\rfloor-8}$ and $w=Q/4096$. A YES is a full table in increasing binary address order computed with at most $S$ binary AND, binary OR and unary NOT gates, free primary inputs, fan-out and output designation, and either free or unit-price constants. Use a base table $P$ with first half all zero. The suffix consists of consecutive rows of $Q$ bits. Use a fixed polynomial basis for the field of size $Q$. The low $\\log_2 Q$ bits give the argument $x$ and the high suffix address bits, zero padded and grouped in a fixed order into fields of $\\log_2 Q$ bits, give the coefficients of a polynomial $p$. The entry is $U_{x,p(x)}$ for any fixed array of $Q^2$ bits. Fix any set of whole suffix rows totalling $32Z\\le M\\le33Z$ bits. Consider all $2^M$ words obtained by XOR of $P$ with masks supported there.\n\nUse a deterministic exact decider on the full domain with at most $2^i$ states and at most $2^i$ work symbols, $1\\le i\\le n$. One finite-control head on a blank two-way work tape may write only on the scanned cell and move at most one cell per step. The separate forward input may hold or advance. There is a permanent endmarker, no supplied length, feedback, position, clock, reset or advice. Normalize early verdicts by draining without writes or work moves. Charge everything through one verdict, with no cap on earlier preparation or reading.\n\nFor each target mask use any list of at most $\\lceil33Z/Q\\rceil$ distinct suffix rows containing all its changed rows, possibly including unchanged rows outside the support. Fix their mask weights. The comparison inputs are all arrangements at those weights, with other rows unchanged from $P$. Prescribe a rule giving each comparison input at most $2^{Z/4096}$ actual configurations on its run from marker arrival through halt. The rule may depend on the machine, base, row names, weights and comparison input. It is fixed before counting targets and supplies no information to the machine.\n\nA target uses one such point. Allow disjoint consecutive work strips of $Q$ cells, each storing one named mask row in order or reversed, with zero to $\\lfloor Q/n^2\\rfloor$ copies per row, arbitrary strip order and gaps and a separate pair of symbols for the two bit values at every site. Use offsets from the current head. All remaining sites are exterior. The target may pin at most $\\lfloor Z/4096\\rfloor$ actual mask literals on named rows. For each common cyclic shift of the partition of named rows into width-$w$ blocks, predeclare at most $2^{Z/64}$ Cartesian products of allowed block strings, one set per block. These families may depend on the machine, base, row names, weights and shift. The full unconstrained product is allowed. For each shift the target chooses a product containing it. Every comparison input in that product agreeing on the pins must have a single menu point with the target's state, relative strip placements, assignments, orientations and code pairs applied to that input's own mask, and the same initial exterior symbols on every exterior cell scanned by the target after its point. This includes positive comparisons. The witness may depend on the shift and target, but the target uses the same point, layout, codes, pins and run for all shifts. Unvisited exterior symbols are free. Subsequent computation is unrestricted.\n\nFor every such choice of fixed rule and families, is the number of distinct genuine NO words in the cube for which some eligible point leaves fewer than $Zw/(4096i)$ unit work moves through halt strictly less than $2^{M-Z/32}$? Count the union over all permitted row lists, weights, layouts and witnesses. Require uniformity for all $1\\le i\\le n$ at sufficiently large $n$.",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze a new adverse test on the isolated statement before disclosure. Give a verdict on the count with these quantifiers.",
+  "verifies": "tape2-layout-pool",
+  "summary": "For fixed menus and products, fewer than $2^{M-Z/32}$ NOs per support admit an eligible cut with under $Zw/(4096i)$ moves left.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=tape2-dec27/tape2-check-intervals"
+  ],
+  "subjects": [
+    "one-tape MCSP",
+    "motion after mask recovery",
+    "circuit synthesis"
+  ],
+  "significance": "A greedy proof needs at most $62$ comparison words for a class with residual pattern cost at most $Z/16$ bits. Absolute positions and site-specific code tables need no separate description.",
+  "prior": "Earlier interval paths support local replay. Thistlethwaite and Khanukov use compatible donors in splicing. Linial, Luby, Saks and Zuckerman control rectangle hitting sets. The present test charges target-dependent menu choices and circuit cost for a member of the rejected product. Prior exposure disclosed. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-menus/review.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-menus/Greedy.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-menus/marker.py"
+  ],
+  "published": "2026-12-28T01:06:36Z",
+  "obligation": "reuse",
+  "premises": "Fixed field table and support, both constant conventions, exact deterministic full-domain decision and a permanent marker. At most $2^i$ states and work letters each, $1\\le i\\le n$. Same target point, strips, codes and pins for every shift. One reachable comparison point jointly covers all sites and scanned exterior, including YES arrangements. Menus and product families fixed before counting, with the stated caps on pins, copies and choices.",
+  "gap": "No gap found in the scoped absolute count. Applying it requires establishing simultaneous reachability for the relevant layouts. No verdict on the separate selection law, edges, rates, timing, transfers or later revisions. Lean verifies the finite menu extraction. Execution mapping, asymptotics and gate costs remain hand arguments.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T00:32:56Z",
+      "test": "Try encoding the answer for free by choosing target-dependent strip positions, unbounded exterior coordinates, independent per-site code pairs, a single productive shift or a comparison-specific menu time. Try a partition that wraps a row, permits only weight-preserving substitutions and repeats one bit at many physical cuts. Reconstruct a block by replaying from one comparison point while varying the other blocks, and test this against constant strings, pinned literals, zero copies, a start or halt inside a block and stationary writes. Price information needed to choose the witness point and any positions in the presence of arbitrary earlier preparation. Check the sum over weights, extra named rows, products and shifts, and the strict exponent uniformly up to i=n.",
+      "exposure": "Reused CHECK session. I reviewed last-bit retention, intervals, choices, joint motion, shared negatives, tradeoff, guards, reader families, density, persistence and common edits. I know the field marginal, catalogue bound, interval exchanges, crossing records, earlier stops, coding and projection issues. I have seen prior run reports, comparisons and index titles, including work on read layouts. I have not opened the evidence or searched for this menu assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-28T00:33:40Z",
+      "revision": "89772603867c01d1f7b72777ef8f41945cdb37b4",
+      "files": {
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/Anchors.lean": "7ae4ae60c7d73507648e87b8d3df6c901c76738f14b1820db602fd520aa635db",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/Prefix.lean": "fdf78287eb92ad4a681c94418e66dfc4fbfcc02cc8400565c487d18713442f4e",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/Span.lean": "89157a7fc39124700d34f4d9425715705c7749c03b2207cddcbf37680fd0ab13",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/anchors.md": "6601fecd5c19c25e047f1dc4772c7cb6faac34c64068e979669c9a3bb81001f4",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/edges.md": "801876af8cf85c4dd693f06a8aa6197ac1fd33aefbd68bcbb19dc6f1adafbc9a",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/formal.py": "073d2d525a9ca8276e24378ba33a29c0c13edc28a52906958d10af58c290e752",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/law.md": "d139f186067d6a3da67e17e9ca0d3603b86affc166b79534330e1c2e129d04f3",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/limits.md": "9c3965e1673636d9bb8524c994385a27b6e5678053607f65f457a45acd1e4f53",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/local.md": "9677b91b7a289c834ffab0c44c1b1902e56d93d4fcdec8272e983fde325349e1",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/menus.py": "8829864db59f45f1758c07e0d284933a9598455784a3bc01ba2d288f03411813",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/pieces.md": "a703e37bf14baa19b4f79da5fd9d271d2a26919d390343431f038cf35cb4fad4",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/pieces.py": "0f25142e16f5ded9190205e6247a68ac1bfae95dc017a0ac43cbe8b5bca8790a",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/pool.md": "0e5215c9a95278db2f11416140e81007468396a10ea62b9e4826ffdda426fee1",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/rates.md": "eae634148c0c896550c06073eea927a3b0666a5a43742323cebd1bf813e765df",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/rates.py": "3da9fe0543e5467555040f437db91baa11dfded15ac3535d29b9ad1c519852d2",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/result.md": "d26cdfe180eb93f18b8c69f71d5b096f64d40a6ec1f464fd63e369559b5b8ab2",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/seams.py": "a20ca1195206eb78fd83e0e4588ab6f1fa43c59cb4a3132c73ccc14fa332e8ae",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-pool/trace.md": "48e31a344070402150371609020450e85998fb9d2177c9c39f1b17a1618493fb",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/results/tape2-layout-pool.json": "712aec45237fbf0c57913ac5f2ecac31f96a0b8fc603b2d3d6c9441560ac25a7"
+      }
+    }
+  }
+}
