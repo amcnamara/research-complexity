@@ -1,4 +1,4 @@
-"""Compile the one-wire reduction against the two published Lean dependencies."""
+"""Check reader deletion, proof transfer and disjoint pin changes in isolation."""
 from os import environ
 from pathlib import Path
 from subprocess import run
@@ -28,6 +28,8 @@ def main():
             source.write_bytes(data)
             check(f'--root={out}', '-o', out/f'{module}.olean', source)
         check(f'--root={here}', here/'Recover.lean')
+        check(f'--root={here}', '-o', out/'Cover.olean', here/'Cover.lean')
+        check(f'--root={here}', here/'Blocks.lean')
 
 
 if __name__ == '__main__':
