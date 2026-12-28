@@ -1,0 +1,40 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-finite-counts",
+  "question": "Use --obligation decoder. For every $N\\ge K\\ge1$, every finite $L\\ge1$ and every vector $0\\le m_i\\le N$, let $N$ transmitted rows be independent uniform elements of $\\mathbb F_2^K$. Independently over the receivers and of these rows, each receiver chooses a uniform $m_i$-subset of positions. Compare the probability all receivers span with the same masks keeping values in the all-receiver intersection shared and replacing every other received occurrence by a fresh independent uniform row. Is the actual probability always at least the redraw probability? Remove the existential length restriction or exhibit a count vector with a negative averaged difference. If unresolved, target a uniform finite reduction in the number of receiver multiplicities or a concrete bound covering a previously undecided family. Bounded probe to resolution or 02:34 UTC Dec 28. Structural only. No cryptanalysis or solver development.",
+  "family": "MINIMALITY",
+  "test": "The asymptotic comparison at a45e80db1d83e5301de6c5d34b55389c5f06ae89 permits finite exceptions. Test whether a counterexample can be reduced by thinning high multiplicities or propagated to unbounded lengths despite the uniform-subset requirement. Fixed adverse masks do not decide the averaged sign. Test repeated dominant counts against the single weakest receiver. Retain the distinction from the broader external erasure result and deterministic decoder, source comparisons, and project math conventions.",
+  "verifies": null,
+  "summary": "Joint binary spanning dominates the common-row redraw if at most one receiver misses more than six positions. Any counterexample at fixed $N,K$ has an explicitly bounded failing sublist.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-erasure-mean",
+    "uses=sb-dec27/sb-many-receivers",
+    "uses=sb-dec27/sb-three-probabilities"
+  ],
+  "subjects": [
+    "random linear network coding"
+  ],
+  "significance": "Grouping omitted positions by union and balancing mixed pairs proves every count vector at $N-K\\le6$. Integer thinning on the common positive support gives a finite test at each length and dimension.",
+  "prior": "Tsimbalo, Tassi and Piechocki, arXiv 1709.05477v3, Theorem 3.1 (17) states the erasure average using an invalid fixed-incidence comparison. This proves a restricted count-conditioned sign and a finite receiver test. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-finite-counts/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-finite-counts/thin.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-finite-counts/omissions.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-finite-counts/six.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-finite-counts/dominant.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-finite-counts/prior.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-finite-counts/Thin.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-finite-counts/omit.cpp",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-finite-counts/omit.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-finite-counts/balance.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-finite-counts/exposure.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-finite-counts/check.py"
+  ],
+  "published": "2026-12-28T02:34:02Z",
+  "obligation": "decoder",
+  "premises": "For $N\\ge K\\ge1$ and finite $L\\ge1$, sample independent uniform subsets of the prescribed sizes $m_i$ independently of one list of uniform independent binary rows. Success means every receiver spans. The shared witness uses $NK$ fair bits, the redraw $K(J+\\sum_i(m_i-J))$ on the same masks with $J$ common positions. The six-omission proof uses integer enumeration.",
+  "gap": "The all-length sign remains open for general counts. Any failure needs at least two counts below $N-6$. The explicit receiver cap depends on $N,K$ and gives no absolute transmission cutoff. Independent review remains due. The deterministic decoder optimum still requires all first-message partitions at a common first budget."
+}
