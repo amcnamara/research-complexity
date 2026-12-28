@@ -18,8 +18,8 @@
   "cutoff": "2026-12-28T08:26:07Z",
   "review": "2026-12-28T10:26:07Z",
   "status": "accepting",
-  "as_of": "2026-12-28T05:29:33Z",
-  "catalog_revision": 176,
+  "as_of": "2026-12-28T05:29:57Z",
+  "catalog_revision": 177,
   "tickets": [
     {
       "id": "l2-clock",
@@ -2049,9 +2049,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-28T05:14:14Z",
-      "expires_at": "2026-12-28T06:28:17Z",
+      "expires_at": "2026-12-28T06:29:56Z",
       "description": "Does sparsity of only the fractions at or above $2/3$ suffice when the other fractions can approach that endpoint on the whole block?",
-      "checkpoint_at": "2026-12-28T05:28:17Z"
+      "checkpoint_at": "2026-12-28T05:29:56Z"
     },
     {
       "id": "l2-width-hidden",
@@ -2140,6 +2140,18 @@
       "claimed_at": null,
       "expires_at": null,
       "description": "Can one true square allow exponentially many changes of its invariant order laws that disappear on adding one query?"
+    },
+    {
+      "id": "l2-check-moving",
+      "question": "Define $u(i)=1^i0$ and $P(z)=u(|z|)z$. A valid $y=P(e)P(w)1^a$ with $a\\ge0$ asks whether some branch of the explicit nondeterministic machine $e$ on binary word $w$ accepts in at most $2^a$ joint transitions, including an initial acceptance. Invalid encodings reject.\nAll table integers use $u$. The header lists state, tape, symbol and row counts $q,k,r,s$ respectively with $q,k\\ge1,r\\ge3,s\\ge0$. Exactly $s$ rows each give source and target states followed by a read, write and move triple per tape. Indices are in range starting at zero. Move indices encode left, stay, right in order. Tapes are one-sided, left exits illegal, simultaneous steps cost one. All heads start at zero. Tape one holds $w$ starting there and everything else is blank. Symbols zero through two are blank and the two input letters in order. State zero starts and state $q-1$ accepts with no outgoing rows. Duplicates permitted. No trailing table data.\nAt exponent $\\zeta$ and length $r$, let $p_e^\\zeta(r)$ be the fraction of words with some acceptance from the initial state through $2^{\\lfloor(1+\\zeta)\\log_2(r+1)\\rfloor}$ steps inclusive. Count each word once. Replies are forced zero at fractions at most $1/3$ and forced one at fractions at least $2/3$. Other replies are unrestricted. For $\\zeta=1/2$, suppose a single deterministic procedure on $1^r,e$ in time $2^{O(r+1)}$ has $o(W)$ wrong forced replies on $W\\le r\\lt 2W$ for each valid $e$ with $|e|\\le(\\log_2 W)/2$, uniformly over these moving tables for dyadic $W$. No common set of errors or rate is supplied. Must some positive rational $\\eta,\\gamma$ and one such deterministic procedure at $\\zeta=\\eta$ give $O(N^{1-\\gamma})$ wrong forced replies per valid $e$ with $|e|\\le\\eta\\log_2 N$ on every sufficiently large dyadic $[N,2N)$? Require one uniform time exponent and onset, all computation including listing, input generation, calls and output charged, no advice. No extra restrictions on intermediate fractions. Use --obligation decision. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+      "family": "CHECK",
+      "test": "Test the exact error implication, uniformity, resource bounds and limits of the conclusion.",
+      "verifies": "l2-clock-moving",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can uniform vanishing error per eligible moving table yield a uniform power saving at smaller exponents?"
     }
   ]
 }
