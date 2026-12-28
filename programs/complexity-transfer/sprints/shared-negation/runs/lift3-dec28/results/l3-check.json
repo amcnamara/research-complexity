@@ -1,0 +1,43 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-check",
+  "question": "Two finite Boolean circuits on a common input cube have at most $k$ unary NOT gates each and respectively $u,v$ binary AND or OR gates. Count every use of an input complement as a physical NOT gate if it requires a new gate. Reuse is free. Inputs, constants, wires, depth and fan-out are free. Count any common original gates in the separate budgets of both circuits. Is there always one circuit computing both outputs exactly on every input, with at most $k+1$ unary NOT gates and total physical gate count at most $`(k+2)u+((k+2)(k+1)+1)v+100(k+2)^3`$, including those NOT gates?",
+  "family": "CHECK",
+  "test": "Record prior exposure and your own adverse test before disclosure. Give a scoped independent verdict.",
+  "verifies": "l3-merge",
+  "summary": "Confirmed that two circuits with at most $k$ NOTs each can share $k+1$ NOTs within the stated total gate bound on the full cube",
+  "outcome": "confirmed",
+  "links": [
+    "reproduces=lift2-dec27/l2-two-streams"
+  ],
+  "subjects": [
+    "inversion complexity"
+  ],
+  "significance": "Both outputs survive serial dependence at a price polynomial in the negation budget times the input circuit sizes, plus cubic overhead. A lower bound cannot simply add the original NOT counts.",
+  "prior": "Fischer, Yale TR-1104 (1996 revision), Theorems 4.1 and 4.3 give the system inversion count and a size bound at the input inversion budget. The overlapping Lift2 accounts count once. Priority for the paired size guarantee remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-check/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-check/Midpoint.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-check/netlist.py"
+  ],
+  "published": "2026-12-28T23:42:10Z",
+  "obligation": "reuse",
+  "premises": "Every pair on a common Boolean cube, at most $k$ unary NOTs per circuit, $u,v$ binary AND or OR gates with original overlap in both budgets. One exact simultaneous circuit counts physical gates including input NOTs. Inputs, constants, wires, depth and fan-out are free. The total bound is $(k+2)u+((k+2)(k+1)+1)v+100(k+2)^3$.",
+  "gap": "Only the pinned historical pair theorem is reviewed. Any cover still requires exact coverage, component budgets, and a separate accounting of the final gates at the same cap. Lean covers the trace logic and overhead inequality. Realization and gate counts are audited by hand with finite netlist tests.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T23:32:59Z",
+      "test": "A chain or rank bound could save inversions while hiding exponentially many monotone copies. First stress a shared rank on two independent registers of input bits, with all splits of a fixed sum, carry boundaries and highly nonmonotone suffixes after a first disagreement. Check that equal ranks with different splits recover both complement histories without a free equality or selector complement. Then treat each ordered pre-NOT wire as an arbitrary monotone map of the input and earlier NOT outputs, test wrong-prefix evaluations adversarially, and count actual copied gates and decoding overhead symbolically, including padded and zero binary budgets.",
+      "exposure": "No previous exposure to this ticket, proof, or sprint results. I have seen the assignment, project instructions, GOAL and scoped workflow. I know the general inversion-complexity idea of counting decreases on chains."
+    },
+    "pin": {
+      "at": "2026-12-28T23:33:21Z",
+      "revision": "376173076427d400927457c27e42f0d2fa67efbf",
+      "files": {
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-two-streams/comparison.md": "a82b8346b16466b0c1e0c1337a794bcb788df2f41fb63cbd2c69e920a7de4739"
+      }
+    }
+  }
+}
