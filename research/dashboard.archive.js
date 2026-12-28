@@ -110,7 +110,7 @@ function archiveHome(page='',key=''){
   (p.sprints?'<span>Retrospective grouping</span>':'')+'</div>'+
   '<h1>'+esc(reports?'Sprint reports':sprint?.title||p.title)+'</h1>'+
   (reports?'<p>'+esc(sprint.title)+'</p>':sprint?(sprint.summary?'<p>'+esc(sprint.summary)+'</p>':'')+
-  sprintLinks(sprint):(p.question?'<p>'+esc(p.question)+'</p>':'')+programResources(p)):
+  progressLine(sprint)+sprintLinks(sprint):(p.question?'<p>'+esc(p.question)+'</p>':'')+programResources(p)):
   '<div class="program-intro"><div><h1>Research archive</h1>'+
   '<p>Browse completed and ongoing work, including failed attempts, corrections and independent reviews.</p></div></div>';
  let browse='';

@@ -176,39 +176,6 @@ function graphPrograms(){
   Number(b.status==='active')-Number(a.status==='active')||
   (currentRuns(b)[0]?.as_of||'').localeCompare(currentRuns(a)[0]?.as_of||''));
 }
-const claimHref=(program,id)=>'#proof-paths/'+program+'/'+id;
-function programPaths(program,id){
- const selected=programsById.has(program)?program:selectedProgram();
- const programs=library.programs.filter(p=>!selected||p.id===selected);
- function row(p,c){
-  const related=workRows.filter(t=>t.scope.program===p.id&&t.obligation===c.id);
-  const inputs=c.inputs.map(k=>link(k,claimHref(p.id,k)));
-  const href=fileUrl(c.evidence)+(c.section?'/'+encodeURIComponent(c.section):'');
-  const current=p.id===program&&c.id===id;
-  return '<article'+(current?' class="focused"':'')+'><div><div class="proof-standing">'+esc(c.status)+'</div>'+
-   '<h3>'+prose(c.question,claimHref(p.id,c.id))+'</h3>'+
-   '<small>'+esc(c.id)+(inputs.length?' · Proposed inputs '+inputs.join(', '):' · Starting test')+'</small></div>'+
-   '<div><p>'+prose(c.scope)+'</p><p><strong>Remaining test</strong> · '+prose(c.gap)+'</p>'+
-   '<p>'+link(c.label,href)+'</p>'+
-   (related.length?'<details><summary>Investigations and findings ('+related.length+')</summary>'+
-     [...related].reverse().map(t=>'<p>'+esc((t.scope.run||'Planned')+' · '+t.family+' · '+statusOf(t))+
-      ' · '+prose(labelOf(t),workHref(t))+(t.gap?'<br>Remaining test · '+prose(t.gap):'')+'</p>').join('')+'</details>':'')+
-   '</div></article>';
- }
- const intro='<div class="proof-register"><div class="program-intro"><h1>Proof paths</h1>'+programPicker(selected)+'</div>'+
-  '<p>Follow a claim to its proposed inputs, evidence and remaining test. A completed review applies only to the version it examined.</p>'+
-  programs.map(p=>'<section class="program-set"><h2>'+esc(p.title)+'</h2><p>'+
-   Object.entries(p.notes).map(([name,path])=>link(name,fileUrl(path))).join(' · ')+'</p>'+
-   (Object.values(p.claims).map(c=>row(p,c)).join('')||'<p>No proof register published yet.</p>')+'</section>').join('')+
-  '<p>'+link('Archived P versus NP proof paths','#proof-history')+'</p></div>';
- if(!selected){
-  proofPathsUI();
-  area.insertAdjacentHTML('afterbegin',intro);
- }else area.innerHTML=intro;
- wirePicker('proof-paths');
- const focus=area.querySelector('.proof-register article.focused');
- if(focus)focus.scrollIntoView();
-}
 function reviewDetail(t){
  const review=t.review, pin=review?.pin;
  const warning=t.warning?'<p class="review-warning">'+esc(statusOf(t))+' · Original verdict · '+esc(outcomeNames[t.outcome]||t.outcome)+'</p>':'';
@@ -307,8 +274,10 @@ function investigation(key){
  area.innerHTML='<p class="crumb">'+link('Research graph','#tree')+' '+link(b.run.title,sprintArchive(b.run))+' '+link('Sprint brief',fileUrl(b.run.brief))+'</p>'+
   '<h1>'+esc(b.title)+' · '+esc(b.role)+'</h1><p>'+prose(b.description)+'</p>'+
   fullAssignment(b.current)+
-  '<h2>Investigations and findings</h2><ul class="map-nodes">'+[...b.rows].reverse().map(e=>'<li>'+graphNode(e)+'</li>').join('')+'</ul>'+
-  (b.sources.length?'<h2>Earlier work</h2>'+b.sources.map(graphNode).join(''):'');
+  '<h2>Investigations and findings</h2><div id="investigation-work"></div>'+
+  (b.sources.length?'<details class="assignment"><summary>Earlier work ('+b.sources.length+')</summary>'+
+   '<ul class="record-list">'+b.sources.map(node=>'<li>'+graphNode(node)+'</li>').join('')+'</ul></details>':'');
+ workList($('investigation-work'),b.tickets);
 }
 function workDetail(key){
  const t=workByKey.get(key);

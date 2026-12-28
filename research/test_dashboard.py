@@ -337,7 +337,7 @@ class Portfolio(Fixture):
         self.assertEqual(page.count("</script>"), 1)
         self.assertIn("archiveIndex(p,sprint,reports)", page)
         self.assertIn("archiveOwners.get('decision/'+e.id)", page)
-        self.assertIn("function proofPathsUI()", page)
+        self.assertIn("function proofPathsUI(id)", page)
         self.assertIn('id="research-program"', page)
         self.assertIn("graphObserver.observe(graph)", page)
         self.assertIn("new ResizeObserver(measureNavigation).observe(atlasNav)", page)

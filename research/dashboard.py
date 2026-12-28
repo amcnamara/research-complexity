@@ -295,7 +295,7 @@ def atlas_script(script, data):
         "if(h==='tree')treeHome();",
         """if(view==='tree')researchTree(id);
  else if(view==='highlights')researchHighlights(id);
- else if(view==='proof-paths')programPaths(id,suffix[0]);
+ else if(view==='proof-paths'||view.startsWith('proof-paths?'))programPaths(id,suffix[0]);
  else if(view==='earlier')earlierUI(id,suffix[0]);
  else if(view==='work')workDetail(h.slice(5));
  else if(view==='investigation')investigation(h.slice(14));""",
@@ -309,7 +309,7 @@ def atlas_script(script, data):
     script = replace_once(
         script,
         "if(h==='proof-paths')proofPathsUI();",
-        "if(h==='proof-history')proofPathsUI();",
+        "if(view==='proof-history')proofPathsUI(id);",
     )
     script = replace_once(
         script,
@@ -333,6 +333,14 @@ def atlas_script(script, data):
         script, "link('Search all cases','#cases')+link(familyName(e.f),archiveDirectionHref(e.f))",
         "archiveTrail('case/'+e.id)+link(familyName(e.f),archiveDirectionHref(e.f))",
     )
+    # Keep all the archived routes, citations and source hypotheses. Render
+    # one route at a time, using the same question selector as modern proofs.
+    script = replace_once(script, "function proofPathsUI(){", "function proofPathsUI(id){")
+    start = script.index(" const down=", script.index("function proofPathsUI(id)"))
+    end = script.index("function programRecord(", start)
+    script = (script[:start]
+              + " historicalProofs(id,groups,[...routes,...priorDecemberRoutes,...earlierRoutes],node,cutoff);\n}\n"
+              + script[end:])
     script = script.replace("Active continuations", "Later investigations")
     # Keep historical case bookmarks, including their original query parameters.
     # The case browser only needs its text search and clear button.
@@ -361,7 +369,7 @@ def atlas_script(script, data):
     )
     extension = "\n".join(
         Path(__file__).with_name(name).read_text()
-        for name in ("dashboard.js", "dashboard.archive.js")
+        for name in ("dashboard.js", "dashboard.archive.js", "dashboard.proofs.js")
     )
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace(
         "<", "\\u003c"
@@ -444,18 +452,7 @@ body>nav[aria-label="Atlas navigation"]{position:sticky;top:0;z-index:20}
 .program-pick select{max-width:100%;font-weight:400}
 .program-tools,.program-tabs{flex-wrap:wrap}
 .program-set{margin:24px 0 36px}
-.proof-register{max-width:1100px;margin:auto}
-.proof-register h1{margin-bottom:0}
-.proof-register h2{margin-bottom:6px}
-.proof-register article{border:0;border-radius:0;border-top:1px solid #c9d6d6;padding:18px 12px;display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:24px;overflow-wrap:anywhere}
-.proof-register article h3{font-size:18px;margin:6px 0}
-.proof-register article p{margin:0 0 6px;line-height:1.5}
-.proof-register article:target,.proof-register article.focused{background:#f0f7f6}
-.proof-register .proof-standing{font-size:14px;font-weight:600;color:#305f5d}
-.proof-register article small{color:#436564}
-.proof-register summary{cursor:pointer}
 .review-warning{color:#89351b;font-weight:600}
-@media(max-width:720px){.proof-register article{grid-template-columns:1fr;gap:4px}}
 .program-context{font-size:14px;color:#476462;margin-bottom:4px}
 .program-context span{color:#799792;margin:0 6px}
 .program-set>h2{font-size:23px;margin:0 0 4px}
