@@ -1,0 +1,51 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-scale-fanout",
+  "question": "Use the guarded distribution and absolute gate convention of tape2-scale-guarded at 5b4e906bb830ada9bc929f925a77de702f2cfeea. For one minimum graph for the stipulated $G$, vary at most two subsets of uses as in the sufficient low tests of price.md. Can the number of different answers supported on the terminal slice exceed every fixed power of $S$ on mass $2^{-o(SL)}$ along some lengths? Alternatively give a polynomial bound for each such graph on the original typical mass, allowing arbitrary fan-out including primary inputs, or a quantitative structural restriction on actual supported outputs that bypasses counting all subsets. Specify which polarities and hypotheses are needed for the list implication. This isolates the one-graph source of large lists from variation among many near-minimum graphs. Structural scale probe through 20:45 UTC unless settled by proof, counterexample or decisive dependency. No solver development or cryptanalysis.",
+  "family": "SCALE",
+  "test": "Use actual minimum cost and the vanishing requirement off the slice. Start with one high-fan-out primary input and a huge class of consumer subsets that agree off that slice. Test whether most choices must be functionally redundant on the slice as well, or whether such a family forces a gate saving in the original graph. Separate distinct tables, insertion choices and graph counts.",
+  "verifies": null,
+  "summary": "One supported change on a single wire of a minimum guarded graph forces $O(L)$ readers. For a pair there are at most $2^r$ distinct supported tables, where $r$ is the maximum matching size in a graph between pins and terminal addresses.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape2-dec27/tape2-scale-guarded",
+    "uses=tape2-dec27/tape2-prefix-guards",
+    "uses=tape2-dec27/tape2-check-guards",
+    "uses=tape2-dec27/tape2-source",
+    "uses=tape2-dec27/tape2-scale-typical"
+  ],
+  "subjects": [
+    "MCSP completions",
+    "deterministic continuation"
+  ],
+  "significance": "Separates many settings of the same two groups from many legal continuations. Gives an upper obstruction and a sufficient marker test allowing arbitrary primary and internal fan-out. The one-tape scale obligation remains open.",
+  "prior": "Extends the guarded low tests at 5b4e906bb. Uses Jukna on formal terms and hazards, the sandwich theorem, bipartite covers, Johnson and Markström on subcubes and Vatshelle Theorem 3.5.5 on neighborhood unions. The gate prices and interaction alternative concern supported edits of one fixed graph. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/decision.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/one.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/primary.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/scratch.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/probes.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/matching.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/size.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/comparison.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/blocks.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/patterns.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/restriction.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/verify.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/Recover.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/Cover.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/Blocks.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/Interactions.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/proofs.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/examples.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/observations.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-scale-fanout/patterns.py"
+  ],
+  "published": "2026-12-28T01:10:43Z",
+  "obligation": "scale",
+  "premises": "Use the fixed first crossing and independent seed, payload and paired choices with $0\\lt\\mu\\lt1/8$, $0\\lt\\epsilon\\lt1/2$, $B=SL$ and $c=S-2k-3$. Fix any minimum graph of the complete core with unit binary AND, OR, unary NOT and free fan-out. Clamp arbitrary subsets on at most two wires and require zero everywhere off the terminal slice. For equal polarity the common trigger and attachments cost at most four gates, yielding a distinct YES ending per distinct table. Reader and projection bounds are pointwise. The primary cylinder and entropy bounds allow exceptions of mass $2^{-\\Omega(B)}$.",
+  "gap": "The structural alternative is proved. It remains open whether a minimum graph on the stipulated draws gives more than every fixed power of $S$ on mass $2^{-o(B)}$. The exact minimum comparison uses linearly many inputs. Upper bounds on one graph leave variation among graphs and other selector constructions open. No time gain follows from these counts alone."
+}

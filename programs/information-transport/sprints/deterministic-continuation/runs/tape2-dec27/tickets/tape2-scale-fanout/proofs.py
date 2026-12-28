@@ -1,4 +1,4 @@
-"""Check reader deletion, proof transfer and disjoint pin changes in isolation."""
+"""Check reader deletion, proof transfer and interactions in isolation."""
 from os import environ
 from pathlib import Path
 from subprocess import run
@@ -30,6 +30,7 @@ def main():
         check(f'--root={here}', here/'Recover.lean')
         check(f'--root={here}', '-o', out/'Cover.olean', here/'Cover.lean')
         check(f'--root={here}', here/'Blocks.lean')
+        check(f'--root={here}', here/'Interactions.lean')
 
 
 if __name__ == '__main__':
