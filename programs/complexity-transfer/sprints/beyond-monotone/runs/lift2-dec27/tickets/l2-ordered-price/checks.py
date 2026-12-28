@@ -1,4 +1,4 @@
-"""Finite controls for (1)-(18). Uses only arithmetic and Boolean test patterns."""
+"""Finite controls for (1)-(20). Uses only arithmetic and Boolean test patterns."""
 from fractions import Fraction as Q
 from itertools import combinations, product
 from random import Random
@@ -260,6 +260,67 @@ def one_feature():
     return len(pairs), len(pos), len(neg), 2**5
 
 
+def reverse_middle():
+    total = failed = 0
+    for qtr in (2, 4, 8, 16):
+        j = 4*qtr
+        perm = [j-1-r if qtr <= r < 3*qtr else r for r in range(j)]
+        assert sorted(perm) == list(range(j))
+        pivot = [2*t+1 <= j for t in perm]
+        assert sum(y > x for x,y in zip(pivot,pivot[1:])) == 1
+        for added in (0, 5):
+            # The count scale is chosen for endpoint and boundary ties.
+            den = 8*j + added
+            width = 2*j
+            for layer in (-1, 0, 1):
+                e, g = int(layer >= 0), int(layer > 0)
+                for q in range(den+1):
+                    if ((layer < 0 and q > width) or
+                        (layer > 0 and q < den-width) or
+                        (layer == 0 and not den <= 4*q <= 3*den)):
+                        continue
+                    for label in (0,1):
+                        i = g or (e and label)
+                        cuts = [(e or j*q >= r*den) if r < qtr else
+                                e if r == qtr else i if r < 3*qtr else
+                                g if r == 3*qtr else (g and j*q >= r*den)
+                                for r in range(1,j)]
+                        assert cuts == sorted(cuts, reverse=True)
+                        rank = sum(cuts)
+                        lo,hi = 0,j-1
+                        while lo < hi:
+                            mid = (lo+hi+1)//2
+                            if cuts[mid-1]:
+                                lo = mid
+                            else:
+                                hi = mid-1
+                        assert lo == rank
+                        if layer == 0:
+                            assert rank == (3*qtr-1 if label else qtr)
+                        for p in range(den+1):
+                            if layer == 0:
+                                if j*(p-q)*(2*label-1) < den:
+                                    continue
+                            elif (j*(p-q)*(2*label-1) < den or
+                                  (layer < 0 and p > width) or
+                                  (layer > 0 and p < den-width)):
+                                continue
+                            answer = [2*j*p >= (2*k+1)*den for k in perm]
+                            assert answer[rank] == bool(label)
+                            assert answer[0] if label else not answer[-1]
+                            for r, cut in enumerate(cuts, 1):
+                                bad = ((cut and not answer[r]) if label else
+                                       (not cut and answer[r-1]))
+                                expect = (qtr <= r < 3*qtr and 2*j*p < (2*j-2*r-1)*den
+                                          if label else
+                                          qtr < r <= 3*qtr and 2*j*p >= (2*j-2*r+1)*den)
+                                assert bad == (layer == 0 and expect)
+                                failed += int(bad)
+                            total += 1
+    assert failed > 0
+    return total, failed
+
+
 if __name__ == "__main__":
     print("Legal paired words on K5", check_port_copies())
     print("Weighted midpoint decisions with sufficient finite clearance", row_controls())
@@ -268,3 +329,4 @@ if __name__ == "__main__":
     print("Bin obligations, falling splits and ordered leaf cases", glue_and_split())
     print("Guarded score identities including endpoints", escape_controls())
     print("Additional feature controls, positives, negatives and patterns", one_feature())
+    print("Reversed middle, reached cases and adjacent violations", reverse_middle())
