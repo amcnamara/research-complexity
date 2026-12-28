@@ -14,8 +14,8 @@
   "cutoff": "2026-12-28T01:48:42Z",
   "review": "2026-12-28T03:48:42Z",
   "status": "accepting",
-  "as_of": "2026-12-28T01:28:04Z",
-  "catalog_revision": 51,
+  "as_of": "2026-12-28T01:29:10Z",
+  "catalog_revision": 52,
   "tickets": [
     {
       "id": "tape2-prefix",
@@ -554,9 +554,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-28T00:34:53Z",
-      "expires_at": "2026-12-28T02:18:32Z",
+      "expires_at": "2026-12-28T02:28:14Z",
       "description": "Can a common negative still match genuine positive references in every column if the adjustment rows stay intact?",
-      "checkpoint_at": "2026-12-28T01:18:32Z"
+      "checkpoint_at": "2026-12-28T01:28:14Z"
     },
     {
       "id": "tape2-motion-budget",
@@ -634,6 +634,18 @@
       "expires_at": "2026-12-28T02:28:01Z",
       "description": "Can the retirement simulation pay for every predicted length from blank while retaining the original post-marker price?",
       "checkpoint_at": "2026-12-28T01:28:01Z"
+    },
+    {
+      "id": "tape2-check-return",
+      "question": "Fix rational $0\\lt\\mu\\lt1/8$ and write $N=2^n$, $B=N/2$, $S=\\lfloor N^\\mu\\rfloor$, $Z=S\\lceil\\log_2 S\\rceil$, $Q=2^{\\lfloor(\\log_2 Z)/2\\rfloor-8}$ and $q=\\log_2 Q$. YES means a full binary truth table in increasing address order has a circuit of at most $S$ binary AND, binary OR and unary NOT gates, free inputs, fan-out and output choice, with either free or unit-cost constants. After $F=0^B$ a planted suffix $y$ has consecutive rows of $Q$ bits. The low $q$ bits of the suffix address give $x$. Group the remaining high bits in fixed order into $q$-bit coefficients with fixed zero padding to give a polynomial $f$ over the field of order $Q$ in a polynomial basis. The entry is $U_{x,f(x)}$ for an arbitrary binary array $U$ of size $Q^2$. No modulus or array is supplied.\n\nUse one local work head on a blank two-way tape with fixed finite alphabet and control and one separate forward pausable read-only input with permanent marker. A step may write on the scanned work site and move each head by at most one. No supplied length, advice, clock, position signal, feedback or reset. Require exact deterministic decision on the full domain with one verdict. Drain early decisions without work moves or writes. Charge all steps including holds. On $Fw$ let $P_M(w)$ count unit work moves of machine $M$ from immediately after advancing off $F$ before inspecting $w$ through the advance onto the marker, and $T_M(w)$ count later unit moves through halt. Prefix preparation from blank is separately charged without a cap.\n\nFor each fixed such $M$ and each fixed positive power of two $p$ including $1$, put $k=Q^2$ and $m=k/p$. Consider two specifications separately. In the first take $K=k2^{\\lceil\\log_2 n\\rceil}$ and cover every genuine NO $Fz$ within Hamming distance $33Z$ of any planting. In the second take $K=k$ and cover every genuine NO differing from some planting only inside at most $\\lceil33Z/Q\\rceil$ rows. Does there exist for each specification one fixed full-domain exact decider $L$ in the same model satisfying all the following at all sufficiently large lengths?\n\nFor every nonzero suffix $w$ of length $B$, $P_L(w)=6B/p$. At arrival the set of work sites differing from $L$'s own tape at the cut has size exactly $B/p$. Each of these sites undergoes exactly one symbol change after arrival. Every post-arrival change at distance strictly less than $m$ from that set is one of these changes. Strictly after each such change at site $v$, edge $\\{v-1,v\\}$ is never crossed again through halt. Exclude the changing step. On every nonzero planted suffix the entire post-arrival time of $L$ through halt is $O(BZ)$ steps. On every covered negative, $T_L(z)\\le T_M(z)+O(K(B+P_M(z)))$ with constants allowed to depend on the fixed machine, packing and exponent. Assess movement and elapsed steps only where specified.",
+      "family": "CHECK",
+      "test": "Freeze prior exposure and a new adverse test before disclosure. Assess both specifications, all suffixes in the first assertion, and the exact costs separately. Preserve the stated quantifiers.",
+      "verifies": "tape2-motion-budget",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can an exact decider prevent later crossings to the left of its edits at the stated read and return costs on both kinds of nearby inputs?"
     }
   ]
 }
