@@ -1,0 +1,34 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-pair-credit",
+  "question": "Revised HOST comparison, finish explicitly with --obligation compare. For two arbitrary deterministic Boolean circuits on the same $P$ ports of the fixed four-regular family with singleton charge, total size $s$, at most $k\\le\\lceil\\log_2 P\\rceil$ NOTs each, does prior work already give both outputs exactly everywhere with $k+1$ NOTs and $O((s+P)(1+k)^c)$ physical gates for a fixed $c$? Charge each physical binary AND, OR and unary NOT including shared gates and input complements once. Wires, fan-out, depth, inputs and constants free. Distinguish inversion count alone from size preservation, input inversion from general multi-output circuits, and exponent slack at $P^8$. Support the live two-circuit reuse decision. This is a bounded source comparison through 02:05 UTC on 28 December or decisive return if claimed before 01:48:42 UTC. No new claims after cutoff. Soft review 03:48:42 UTC. Structural only.",
+  "family": "HOST",
+  "test": "Check the strongest actual size guarantee in the Markov and Fischer references from l2-ambiguity/checks.md at 405f76f37e1019129044825247b9306123d0d5e4 and any direct successor. Test $k$ just below $\\log_2 P$ and $s$ near $P^8$. Record inaccessible versions and the first missing hypothesis.",
+  "verifies": null,
+  "summary": "Nesting the earlier comparison preserves both arbitrary outputs with $k+1$ NOTs and $O((s+P)(k+1)^2)$ gates. The classical count alone gives no such size bound.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-ambiguity",
+    "uses=lift2-dec27/l2-joint-cost",
+    "uses=lift2-dec27/l2-serial"
+  ],
+  "subjects": [
+    "negation-limited circuits",
+    "inversion complexity"
+  ],
+  "significance": "Two arbitrary dependent sequences of negations can share the search for their transcript sum with quadratic overhead in $k+1$, even when inverting every input is too expensive in NOTs.",
+  "prior": "Fischer MIT/LCS/TM-65 Theorems 14 and 16 separate system count and full-budget size. Beals, Nishino and Tanaka improve the input inverter. Composing the earlier asymmetric comparison gives the smaller-budget result. The concurrent two-stream construction also obtains it with a different replay. External priority unresolved.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-pair-credit/result.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-pair-credit/sources.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-pair-credit/compose.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-pair-credit/Price.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-pair-credit/check.py"
+  ],
+  "published": "2026-12-28T02:07:58Z",
+  "obligation": "compare",
+  "premises": "Any fixed four-regular family, singleton charge and $P=16v$ ports. Two deterministic circuits of total size $s$, each with at most $k\\le\\lceil\\log_2 P\\rceil$ NOTs. Preserve both bits everywhere. Count each physical binary AND, OR and unary NOT once including input complements. Inputs, constants, wires, fan-out and depth are free. The fold invariant and price inequality have Lean checks. The circuit proof is by hand.",
+  "gap": "The classical count gives no gate estimate. Full input inversion needs $\\lceil\\log_2(P+1)\\rceil$ NOTs. At $s=P^8$ the nested comparison guarantees every fixed exponent $8+\\delta$ for $\\delta>0$ eventually. Certifying the literal cap still needs a sharper price or slack, e.g. $s\\le P^8/(160(k+1)^2)$ eventually. No priority claim or separator lower bound."
+}
