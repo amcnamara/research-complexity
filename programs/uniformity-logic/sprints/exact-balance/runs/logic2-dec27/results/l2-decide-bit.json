@@ -1,0 +1,38 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-decide-bit",
+  "question": "Take the fraction statement at ddd15b13c4e46fdd42beb96066d3bc0491b0c94a. Put $R=r+1$. Instead ask for one deterministic $2^{O(R)}$ procedure on $(1^r,e)$ and some fixed rational $\\eta>0$. Simultaneously at every sufficiently large $r$ and all valid CLOCK tables of length at most $\\eta\\log_2 R$, it must return zero for acceptance fraction at most $1/3$ and one for at least $2/3$, either in between. Count words once through one deadline $2^{\\lfloor (1+\\eta)\\log_2 R\\rfloor}$. Is this equivalent to the fraction statement for some possibly smaller positive exponent, and hence conditionally to the log-rate batch gain? Compare reports/one-deadline.md. Price uniformity, description length including all parameters and linear query length with a common time exponent. Seek a proof or an explicit first loss that rules out the proposed route. Use --obligation decision. Structural reductions and finite arithmetic checks only, no search implementation. This is a distinct scoped follow-up on the existing board. Checkpoint your prediction, starting revision and adverse case promptly. End by proof, decisive obstruction or 04:26:07 UTC Dec 28. Cutoff 08:26:07 UTC and soft review 10:26:07 UTC on that date. Structural only. No cryptanalysis, oracle work or solver development. Check relevant prior sources and exact evidence, follow scoped math and publication rules, and report to the supervisor only via the designated Codex queue if thread messaging is unavailable.",
+  "family": "DECIDE",
+  "test": "Test polynomially many dependent samples with pairwise independence and a growing grid. Check the cost of writing the source and parameters in the target unary row grammar, of simulating the precise deadline on every selected index and of varying the seed length. Test inclusive endpoints and a high tape count before claiming any exponent.",
+  "verifies": null,
+  "summary": "With a common onset for all eligible tables, a gap bit at one slightly superlinear deadline is equivalent to inverse-polynomial fraction accuracy for short CLOCK tables, allowing smaller exponents. Under the exact graph image and the rate comparison this also characterizes the logarithmic batch gain.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic2-dec27/l2-decide-rate",
+    "uses=logic2-dec27/l2-clock",
+    "uses=logic2-dec27/l2-decide",
+    "uses=logic2-dec27/l2-check-prefix"
+  ],
+  "subjects": [
+    "approximate census",
+    "pairwise independence",
+    "uniform time"
+  ],
+  "significance": "A single row list per selected index suffices to check every source tape. A linear payload listing, query length $4R$ and branch time $R^{1+3\\epsilon}(\\log R)^{O(1)}$ let the one-bit guarantee cover a growing grid.",
+  "prior": "One deadline supplies the sliding windows and threshold argument at fixed parameters. Compare Chor and Goldreich on two-point sampling and Gurevich and Shelah, Nearly Linear Time, Theorem 2 on trace verification. Here the whole varying table must fit the logarithmic budget and preserve an inclusive source deadline. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-bit/bit.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-bit/table.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-bit/checks.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-bit/Projection.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-bit/Samples.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-bit/Variance.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-bit/controls.py"
+  ],
+  "published": "2026-12-28T01:59:47Z",
+  "obligation": "decision",
+  "premises": "One deterministic procedure per statement with common time $2^{O(R)}$, $R=r+1$, including input, listing, calls and readout. Simultaneous at all large $r$ for all valid CLOCK descriptions of at most $\\eta\\log_2 R$ bits. Through tick $2^{\\lfloor(1+\\eta)\\log_2 R\\rfloor}$ count each word with an accepting path once and distinguish fractions $\\le1/3$ from $\\ge2/3$, either bit in between. The bit uses fixed rational $\\eta\\gt0$. The converse obtains error $R^{-\\epsilon}$, length limit $\\epsilon\\log_2 R$ and all deadlines $2^a\\le R^{1+\\epsilon}$ for small rational $\\epsilon\\gt0$. Only the batch conclusion assumes the exact graph image and rate comparison.",
+  "gap": "The bit procedure itself remains open. An onset per fixed table would not cover the growing family. The unary listing, machine costs and simultaneous asymptotic bounds need fresh independent review. No exact decision or lower bound follows."
+}
