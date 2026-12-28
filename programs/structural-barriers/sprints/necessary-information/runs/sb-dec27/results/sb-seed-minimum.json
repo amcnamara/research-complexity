@@ -1,0 +1,41 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-seed-minimum",
+  "question": "Use --obligation redesign. For integers $t\\ge2$, $n=2^{4t}$, $h=2^n$, $s=2^{n-t}-1$, compute $[x=i]V_i$ for every pair of $n$-bit binary addresses and every binary table of length $h$. An independent public seed after the input is fixed chooses a finite acyclic branching program with one wire per nonterminal, binary edges and no additional state. Every path must read all address wires once and at least $h-s$ table wires without repeats, arbitrary order, no runs or layer bound. Count all gates including terminals for the worst seed. Descriptions free and use at most $\\lceil n^2/t^2\\rceil$ seeds, with arbitrary probabilities. At pointwise error at most $t^2/n^2$ can the worst seed use $O(ht/\\log t)$ gates, or is an asymptotically unbounded excess necessary? Protect through 21:34 UTC or resolution as a bounded probe. Structural only. No cryptanalysis or solver development.",
+  "family": "REDESIGN",
+  "test": "At 405505dbf09fdd1993ba1d7d326b677ab5fa2197 the size is achieved by arbitrary permutations. Test whether two different seeds can ever accept the same nonempty difference set. Pairwise packing of groups need not exclude larger even differences. Check the near-minimum support obstruction against the exact optimum too. Preserve the primary comparisons and project math conventions.",
+  "verifies": null,
+  "summary": "At pointwise error $t^2/n^2$, $\\lceil n^2/t^2\\rceil$ public seeds attain $\\Theta(ht/\\log t)$ gates. One fewer forces $\\Theta(ht)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-critical-error",
+    "uses=sb-dec27/sb-rare-errors",
+    "uses=sb-dec27/sb-missing-wires",
+    "uses=sb-dec27/sb-unlimited-seeds"
+  ],
+  "subjects": [
+    "adaptive read-once branching programs",
+    "public coins",
+    "seed support",
+    "partial coverage"
+  ],
+  "significance": "The quadratic coefficient determines the partition into parallel lines. At most two positions are shared, and a shared pair in one group twice would force identical seeds. A four-cycle defeats pair packing alone. Without any exact program the cap forces full support and disjoint error inputs even for nonuniform weights. Check the coefficient coupling and redirected paths independently.",
+  "prior": "Kautz and Singleton give the polynomial support construction, as detailed by Inan et al. after Definition 1. Bailey and Burgess Definition 2.1.1 fixes the parts. Jacobs et al. FSTTCS 2025 Theorem 35 counts communication between separate holders. Sauerhoff TR97-030 separates constant errors on another function. Bollig TR07-110 allows omissions and Bollig and Wegener TR99-048 fix the order. The parent samples arbitrary permutations.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-seed-minimum/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-seed-minimum/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-seed-minimum/checks.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-seed-minimum/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-seed-minimum/Contacts.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-seed-minimum/Routing.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-seed-minimum/Sizes.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-seed-minimum/Family.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-seed-minimum/Weights.lean"
+  ],
+  "published": "2026-12-28T00:55:18Z",
+  "obligation": "redesign",
+  "premises": "For integer $t\\ge2$, let $n=2^{4t}$, $h=2^n$, $s=2^{n-t}-1$. Compute $[x=i]V_i$ on every pair of addresses and binary table. After the input is fixed an independent public seed with arbitrary weights chooses a finite acyclic binary branching program. One wire per nonterminal, no other state. Every path reads all address wires once and at least $h-s$ table wires without repeats. Order, layers and runs unrestricted. Descriptions free. Count every gate including terminals in the worst seed. Pointwise error at most $t^2/n^2$.",
+  "gap": "Candidate awaiting independent review. Lean checks the finite fields and rounded support, uniqueness of an offending seed, abstract scan error, weights and numerical inventory. Compiling the hierarchy, realizing the chunk encodings and inventory, the small exact range and example inputs remain hand steps. The two-sided optimum uses the earlier exact and unrestricted-support converses with their own verification gaps. Priority and general redesign remain open."
+}
