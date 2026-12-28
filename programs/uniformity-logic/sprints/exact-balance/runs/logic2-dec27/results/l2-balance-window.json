@@ -1,0 +1,42 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-balance-window",
+  "question": "For the fixed rescaled sentence at 589d3badb investigate the unresolved interval between tolerance $c-1$ and eventual acceptance at all even orders. Seek a description of the first new layer $c\\le D\\le2c-2$, preserving one actual same-order graph and the fixed machine. Can a fixed shifted schedule still separate acceptance from rejection there, or are some of these tolerances already trivial at all large even sizes? State an exact structural obstruction if neither. Distinguish the decision problem over all even orders from testing only scheduled indices and from a change of machine. Use --obligation realization. This is a distinct scoped follow-up on the existing board. Checkpoint your prediction, starting revision and adverse case promptly. End by proof, decisive obstruction or 04:26:07 UTC Dec 28. Cutoff 08:26:07 UTC and soft review 10:26:07 UTC on that date. Structural only. No cryptanalysis, oracle work or solver development. Check relevant prior sources and exact evidence, follow scoped math and publication rules, and report to the supervisor only via the designated Codex queue if thread messaging is unavailable.",
+  "family": "BALANCE",
+  "test": "Test the positive offsets in the presence of one wholly lost cell, one failed local rule, uncovered nonisolates, uncut or skew components and sums with areas just below the target. Identify precisely where the existing small-deficit law stops applying. A minimal counterexample to the offset test and a proof of what remains detectable would suffice. No additional clock or compiler rescaling.",
+  "verifies": null,
+  "summary": "The fixed shift $h=(c-1)/2$ reads the input through $D=(3c-5)/2$. One more vote loses that shift while infinitely many even orders still fail.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic2-dec27/l2-balance-scale",
+    "extends=logic2-dec27/l2-balance",
+    "uses=logic2-dec27/l2-balance-original",
+    "uses=logic2-dec27/l2-balance-sums",
+    "uses=logic2-dec27/l2-clock",
+    "uses=logic2-dec27/l2-check-layout",
+    "uses=logic-dec27/logic-clock-squares",
+    "uses=logic-dec27/logic-check-squares"
+  ],
+  "subjects": [
+    "finite spectra"
+  ],
+  "significance": "At $D=c$ the first positive shift already passes every input. A different single shift keeps unrestricted binary decision $\\mathrm{NE}$-complete through $D=(3c-5)/2$. All fixed shifts eventually pass for $x\\ge\\lceil3c/4\\rceil$, with separate obstructions over arbitrary orders.",
+  "prior": "The rescaled parent stops at $c-1$. Compare Kari, pages 262–263, and Siefken, equation (1) and Proposition 3, on row multipliers. The damaged cycle needs a bounded error calculation. The sum argument applies Weyl estimates to two lengths of accepted input frames and allows a free quadratic. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-window/result.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-window/ledger.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-window/geometry.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-window/supply.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-window/orders.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-window/Ledger.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-window/checks.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-window/arithmetic.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-window/evidence.md"
+  ],
+  "published": "2026-12-28T02:56:12Z",
+  "obligation": "realization",
+  "premises": "Use the fixed rescaled universal CLOCK and its one-isolate compiler. One simple undirected subcubic graph on $2N$ vertices supplies all singleton tests. For $D=c-1+x$ with $0\\le x\\lt c$, require $\\lvert b-N\\rvert\\le D$. At $N=cK_j+h$ the index is the word with a leading one. Each fixed shift costs one polynomial-time query of linear binary output length. The graph criterion uses genuine accepted areas, a finite period certificate and at most one damaged piece.",
+  "gap": "The graph and Fourier proofs await independent review. Above the middle shift threshold, a residue test decides survival of each fixed shift. Eventual acceptance on their union leaves other even orders open. For some progressions the guaranteed range for mixed sums does not reach the smallest admissible counts. The covering bound uses an additional inequality on the implementation constants. No efficient unrestricted unary procedure follows."
+}
