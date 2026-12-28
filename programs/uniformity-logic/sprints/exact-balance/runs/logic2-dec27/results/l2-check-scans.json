@@ -1,0 +1,60 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-check-scans",
+  "question": "Define $u(i)=1^i0$ and $P(z)=u(|z|)z$. A valid $y=P(e)P(w)1^a$ with $a\\ge0$ asks whether some branch of the explicit nondeterministic machine $e$ on binary word $w$ accepts in at most $2^a$ joint transitions, including an initial acceptance. Invalid encodings reject.\nAll table integers use $u$. The header lists state, tape, symbol and row counts $q,k,r,s$ respectively with $q,k\\ge1,r\\ge3,s\\ge0$. Exactly $s$ rows each give source and target states followed by a read, write and move triple per tape. Indices are in range starting at zero. Move indices encode left, stay, right in order. Tapes are one-sided, left exits illegal, simultaneous steps cost one. All heads start at zero. Tape one holds $w$ starting there and everything else is blank. Symbols zero through two are blank and the two input letters in order. State zero starts and state $q-1$ accepts with no outgoing rows. Duplicates permitted. No trailing table data.\nFix the specified universal blank machine with select-or-skip table scans, timer exponent $d\\ge2$, and the one-isolate square compiler with $c$ off-tail slots per cell and maximal rule walk length $W$ including single steps. For $j\\ge1$ with binary numeral $1y$ write $s=2j+4+(j+2)^d$, $n=2cs^2$, $R=10c(W+5)$. Assume that one graph on $[n]$ with precisely half its vertices winning the fixed two-variable singleton vote exists exactly when $y$ is accepted. Is there an effective $\\eta\\gt0$ depending only on this implementation such that at every sufficiently large scheduled side, including the rejected ones, the following holds for $k=\\lfloor\\eta s\\rfloor$? For every set of up to $k$ centres in $[n]$ give laws of their jointly named induced closed $R$-balls, retaining all boundary edges and no exterior degrees. The laws agree on every restriction. Each supported tuple extends to some simple subcubic graph as the observed balls with name one the only isolate and the observed centres winning exactly when in $[n/2]$. Impose no votes at unobserved names. Write $T_v$ for the unlabelled rooted type at $v$. There is one fixed nonnegative integer vector $h$ of total $n$ with $\\sum_v\\Pr(T_v=T\\mid A)=h_T$ for every positive tuple $A$ on at most $k-1$ names including the empty tuple. No cell coordinates or order are supplied. Can one even fix a corner name and its entire answer? Does this rule out sufficiency for existence of every budget $\\min(n,C(j+1))$ for fixed $C$? The assigned resource is simultaneous names only. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+  "family": "CHECK",
+  "test": "Freeze an independent test and prior exposure before obtaining the designated revision. Report separate verdicts with hypotheses and verification limits.",
+  "verifies": "l2-realize-scans",
+  "summary": "For the specified scan clock, consistent named balls exist through a positive fraction of the side on every sufficiently large schedule, even on rejected sizes with a fixed corner answer.",
+  "outcome": "confirmed",
+  "links": [
+    "reproduces=logic2-dec27/l2-realize-scans",
+    "uses=logic-dec27/logic-clock-squares",
+    "uses=logic-dec27/logic-symmetry-degree",
+    "uses=logic2-dec27/l2-realize-marginals",
+    "uses=logic2-dec27/l2-realize-inventory",
+    "uses=logic2-dec27/l2-clock"
+  ],
+  "subjects": [
+    "local consistency",
+    "named balls",
+    "conditional counts"
+  ],
+  "significance": "With $Q$ physical states, $N=Q\\cdot Q!+1$ and $\\eta=1/(16^d\\cdot1000(N+1)(2R+1))$, level $\\lfloor\\eta s\\rfloor$ eventually exceeds every fixed multiple of $j+1$. A reversible swap preserves overlapping answers and all boundary edges. Valid stuck frames give arbitrarily large rejected examples.",
+  "prior": "Spinoza and West, Theorem 1.7, compare unlabelled induced decks. Curticapean, Dell and Marx, equation (2), invert counts of maps. Siefken, Proposition 3, treats multiplier averages. Here a reversible change preserves simultaneously observed names and exact carries at both joins. Earlier exposure to the upper review and a search fragment is recorded. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-scans/review.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-scans/seam.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-scans/Seam.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-scans/Balls.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-scans/seam.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-scans/arithmetic.py"
+  ],
+  "published": "2026-12-28T03:31:33Z",
+  "obligation": "realization",
+  "premises": "Use the physical select-or-skip layout with $d=6+C_0$ and hold after storage, the one-isolate compiler with exact image, $s=2j+4+(j+2)^d$, $n=2cs^2$ and $R=10c(W+5)$. Require consistent named induced balls, one joint extension per positive tuple, sole isolate at name one, observed winners exactly in the first half and a single integer type vector preserved in expectation after conditioning on up to $k-1$ names.",
+  "gap": "The extension need only meet observed votes. The integer counts hold in conditional expectation. Existence of a balanced graph does not follow at these levels. The resource counts simultaneous centres only. The layout, schedule selection and conditional law are hand arguments. No conclusion about other implementations, decision time or the optimal constant.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T03:19:13Z",
+      "test": "Use scheduled words with invalid frames and no permitted first step, and near timer endpoints. Try to reject all local laws by following the fixed corner along both axes, correlating returns with row tags and counting short histories under conditioning. Challenge any substitution of another accepted side by comparing area, cut and sign counts and capacities for observed named positions. Force overlaps, repeated queries, conditioning on rare boundary answers and the last allowed centre. Check actual graph extensions including boundary edges, all histogram entries, and whether one effective constant covers every sufficiently large scheduled side. Separate the deduction for fixed multiples of j from the side-length construction. Structural checks only.",
+      "exposure": "Reused CHECK session. I just reviewed the named-ball upper theorem, including a recount from fixed winners and adaptive axes. I have seen the square compiler, universal CLOCK grammar and physical scans, prefix, other graph assignments, related index material and literature. During the previous review a search returned a synopsis of the scans question and a fragment mentioning packet assignments and centre constraints in laws.md. I cannot exclude additional incidental exposure. I do not recall reviewing the full construction. No program state, sprint, evidence or broader search reopened for this assignment before freeze."
+    },
+    "pin": {
+      "at": "2026-12-28T03:19:47Z",
+      "revision": "d7745b2c4b805ceb92a77621c98b0bb8ec7f7f42",
+      "files": {
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-scans/Rows.lean": "02a712700787ac481e1adf98530d8b6667c407f5c7f9378aeaed03bc2882f293",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-scans/Words.lean": "c14087314a485ca8d11cda0213e237dde75d757ef403dd49f9c748df1233f78f",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-scans/laws.md": "6b11a8c56456db59c335f4aacbc7210c1ddfa1e8388d2b81fc44c6b48b6f99e1",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-scans/layouts.md": "c93bed032aa298b26664db7a5f67941a5922bf6d246fb377883502bf24b089f8",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-scans/result.md": "21f8723b029045664d26a9a60b89c00ac0c08772a63d82d4311ee869642b2be8",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-scans/sizes.md": "3847ec3c6b486701b4b38436885c2e61bdf7063f43f9b51cc258cd1ba80f0eea",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-scans/strip.md": "2db0c49dd9498f175c424fc10a1ecae3ef27380c2537abb23e07cd61787304cb",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/results/l2-realize-scans.json": "b47171200da08fd64336b4f448a23f9b811e3271700d2e8251c8d6aa36cc5f32"
+      }
+    }
+  }
+}
