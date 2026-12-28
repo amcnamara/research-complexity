@@ -1,0 +1,36 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-unit-error",
+  "question": "Use --obligation chain. On any nonempty finite Boolean domain exactly $P(x,z)\\land Q(y,z)$ with minimum fractional rectangle cover weight $w=1$ for $P$, assume $D_1(a(x),y,z)$ uses two bits at pointwise error at most $1/3$ and $D_2(b(x,y),z)$ uses one bit at pointwise error at most $e$. All codes use public randomness independent of the fixed input. Local work and descriptions are free. For every fixed $0\\le e\\lt1/3$, must both fixed binary maxima of $D(B(A(x),y),z)$ including control be bounded by a constant depending only on $e$ at pointwise error $1/3$? Or find a fixed smaller error with unbounded cost. Bounded probe through resolution or 02:34 UTC Dec 28. Structural only. No cryptanalysis or solver development.",
+  "family": "NECESSITY",
+  "test": "At 0380bd2ecca484ca9454b06c61788e05461c4e34 the high-error example has unit weight. My supervisor note at 157d0af2abce7090788aa077169229be654c4f70 treats $1/24$ generally. For fixed observer input test a large family of distinct answer profiles against the geometry of a one-bit code including constant decoder tapes. Contrast a star and a balanced split. Separate the number of profiles from the cost of one common report and allow arbitrary redesign. Keep source comparisons, verification limits and project math conventions.",
+  "verifies": null,
+  "summary": "At $w=1$ with two first bits at error $1/3$, bounded chain cost holds exactly for one-bit second error $e\\lt E=(3+\\sqrt{2})/14$. The worst larger length grows as $\\Theta(\\log_2(1/(E-e)))$ as $e$ increases to $E$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-random-cover",
+    "extends=sb-dec27/sb-noisy-second"
+  ],
+  "subjects": [
+    "communication",
+    "probability"
+  ],
+  "significance": "Locates a boundary strictly below $1/3$ for the unit-weight chain. Mixing balanced agreement with single-class acceptance improves the separate code, while the independent table forces communication under any redesign. The bound below the boundary also controls its approach rate.",
+  "prior": "Ding et al. Theorem 2.3 and Hons Theorems 1 and 2 give the Ramsey context. Harms et al. Appendix C gives the prefix reduction. Jacobs et al. Corollary 34 and Theorem 35 allow error conversion or constant-factor precision. The adverse family is from sb-random-cover. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/rate.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/verification.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/Star.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/Prefix.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/replay.py"
+  ],
+  "published": "2026-12-28T02:28:19Z",
+  "obligation": "chain",
+  "premises": "Finite nonempty Boolean domain exactly $P(x,z)\\land Q(y,z)$, fractional rectangle weight $w=1$ for $P$. Public coins independent of fixed inputs. The separate codes $D_1(a(x),y,z)$ and $D_2(b(x,y),z)$ have maxima two bits and one bit at pointwise errors $1/3$ and $e$. In $D(B(A(x),y),z)$ both fixed maxima include control at pointwise error $1/3$. Free descriptions and local work. Below $E$, one common block learns a profile on the shared questions and a fresh tape gives a one-bit report on its representative. At $E$ total tasks force unbounded cost even after redesign.",
+  "gap": "Independent review remains open. First check (2) with constant decoder columns, the dyadic perturbation at equality and the shared question set for all representatives. Lean covers the one-bit inequality, finite gain and prediction-tree scores. The profile count, chain compilation and converse are written proofs. The sublinear cost question for growing weight at these errors remains outside this result."
+}
