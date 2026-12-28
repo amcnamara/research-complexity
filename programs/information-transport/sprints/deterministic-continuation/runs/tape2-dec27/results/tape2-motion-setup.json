@@ -1,0 +1,40 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-motion-setup",
+  "question": "For update, test the cost *before* the true zero-half cut in tape2-motion-budget at 673770eb290987bfbacc62fc8c4970fff38cffc5. Let $U_M(B)$ count actual steps from blank through the advance off $B$ zeros for the original normalized full-domain decider. Can the same future-avoiding transfer pay $O_M((B+U_M(B))n^c)$ steps from blank through that cut for an absolute fixed $c$, retaining the linear read, both through-halt post-marker bounds, and no supplied length? Can the power loss be removed if $U_M(B)=O(B)$? Use the same law and conventions. Determine the resulting implication when the total budget explicitly includes preparation. A quantified obstruction to the faster setup is useful. This tests whether the unpriced relocation in the old reduction hides a superlinear power on a real run. Structural probe until 01:45 UTC Dec 28 or decisive result, then verify by the soft review. No solver work.",
+  "family": "MOTION",
+  "test": "Test arbitrary distant virtual head positions and early decisions after each false length prediction. Charge clearing, moving the origin and all previous predictions. The work tape remains two-way with just one head. A bound on the length of the represented image alone does not pay for copying it. Keep SCALE's separate question about the post-marker cost of assembling a lossless record out of scope.",
+  "verifies": null,
+  "summary": "The transfer uses $O_M(Bn+n^2 U)$ steps through the cut. For linear original prefix time $U$, the optimal setup cost for the same spaced layout is $\\Theta(Bn)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tape2-dec27/tape2-motion-budget",
+    "uses=tape2-dec27/tape2-motion-timing",
+    "uses=tape2-dec27/tape2-scale"
+  ],
+  "subjects": [
+    "one-tape MCSP",
+    "prefix preparation",
+    "crossing sequences"
+  ],
+  "significance": "Two zero executions generate the whole translated tape in place even with an arbitrarily distant final head. The total-time test retains the conditional obstruction with all preparation charged.",
+  "prior": "The parent allows unbounded preparation. SOURCE prices moving schedule registers. Hennie Section II and Pighizzini Theorem 3 supply crossing comparisons. Here each move enters one translated window and two constant input phases allow actual difference recovery. Priority open.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-setup/checks.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-setup/setup.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-setup/clock.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-setup/total.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-setup/Setup.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-setup/Windows.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-setup/Total.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-setup/arrays.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-setup/fold.py",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-setup/windows.py"
+  ],
+  "published": "2026-12-28T01:56:29Z",
+  "obligation": "update",
+  "premises": "Deterministic exact MCSP with a blank work tape, pausable forward input and no length. Keep the timing law, original seed mass, fixed $0\\lt\\mu\\lt1/8$, genuine NO within $33Z$, original exceptions and movement conclusions. Here $U$ counts the original steps through the advance off $B$ zeros. The parent read remains linear. Its nonzero YES costs $O(BZ)$ marker steps. The NO pays at most $T^-+O_M(K(B+P^-))$ marker moves through halt.",
+  "gap": "The lower bound needs the spaced gaps on the constant-one suffix or explicit tags at the cut. Strictly linear setup for other layouts is open. At $BK=o(J)$ the total alternative forces $nU+KP^-+T^-=\\Omega(J)$ by delayed replay. For matched reads within $O(Bn)$ setup it is equivalent to a pure rejection bound on linear NO readers. Quadratic rejection and independent review of the full compiler remain open."
+}
