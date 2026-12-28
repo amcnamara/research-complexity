@@ -1,0 +1,36 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-contract-face",
+  "question": "Revised SUPPORT, return explicitly with --obligation circuit. Use the matrix of l2-law-cover at 16bc0b2886a14935ccbb0b41fe3e2ea184af792f for all sufficiently large $P=16v$. Keep the original columns, forbid the duplicated and zero-top variables and require the private pivots as in the contraction there. Now permit all independent endpoint choices in that face, including those missing or doubling data pairs, and both orientations by complementary words. Can a single fully monotone test with size $O(P^\\sigma)$ and $\\sigma<6$ separate all legal positive bases and their paired negatives there exactly? Failing this, give the largest verified class or show the face retains the general obstruction. Count all physical binary gates once with free wires, depth, constants and fan-out. Quantify any dependence on $C$ and on the auxiliary matrix. Keep the same four-regular family and charge before budgets at the host comparison. The all-matrix requirement for a host saving remains separate. Structural only. Bounded probe through 01:47 UTC on 28 December or decisive return, preserve partial work for handback. Admissions close at 01:48:42 UTC and soft review at 03:48:42 UTC.",
+  "family": "SUPPORT",
+  "test": "The exact law-specific readout used one choice per pair. First classify all deviations compatible with independence and the two target conditions by counting missing pivots and available extra directions. Check both orientations and off-support legal bases, including auxiliary inputs. A loss of the two-rail representation alone is not a lower bound.",
+  "verifies": null,
+  "summary": "One $O(P^3)$ monotone circuit exactly separates the entire contracted face and its complementary orientation for every admissible auxiliary list and binary $C$. Both endpoint types have exactly $2m$ data bits set, even with missing and doubled pairs.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-law-cover",
+    "uses=lift2-dec27/l2-basis-gap",
+    "uses=lift2-dec27/l2-odd-test",
+    "uses=lift2-dec27/l2-check-uniform"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "binary matroid bases",
+    "slice functions"
+  ],
+  "significance": "The gap in total weight can disappear completely on the data summand. This extends exact monotone computation to every independent endpoint in the contracted direct sum, including cases without literal pairs.",
+  "prior": "Extends the one-choice-per-pair test in the law-cover result. Valiant's slice theorem and the earlier interval calculation supply the known conversion on a single layer. This argument identifies that layer across the full face, classifies the exchanges by nonsingular minors and shares the two orientations. Priority unresolved.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-contract-face/result.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-contract-face/checks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-contract-face/face.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-contract-face/Face.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-contract-face/replay.sh"
+  ],
+  "published": "2026-12-28T01:52:33Z",
+  "obligation": "circuit",
+  "premises": "Keep the original columns of the bilinear direct sum, copies and zero-top low, all private pivots high, and also the complementary words. Use $P=16v$, $g=\\lceil\\log_2\\log_2 P\\rceil$ and both independent endpoint promises. Count physical binary AND and OR once with free fan-out, wires, constants and depth. The host comparison fixes the ordered whole-link four-regular family and singleton charge before budgets, both full closures, arbitrary other answers and zero error. It counts unary NOTs too and keeps simultaneous packing, rational Index lifting and connected rational Tseitin degree.",
+  "gap": "The data-only test uses the fixed face to contract and separate the auxiliary coordinates. Extending to varying pivot and copy settings or arbitrary complementary matrices remains open. A host saving requires all matrices and laws. The gap between the inherited worst-case lower bound $\\Omega(P^2/\\log_2 P)$ and the cubic face upper bound remains."
+}
