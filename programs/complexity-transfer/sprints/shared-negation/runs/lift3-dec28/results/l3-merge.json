@@ -1,0 +1,36 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-merge",
+  "question": "Can two outputs share the negation budget while retaining enough room for the final separator? Reconstruct the quantified two-output bound. Then test one application to two subsets covering the negative side with common positives. Pay for the output and all selector gates. First reconstruct the complete cube claim. Two finite Boolean circuits on a common input cube have at most $k$ unary NOT gates each and respectively $u,v$ binary AND or OR gates. Count every use of an input complement as a physical NOT gate if it requires a new gate. Reuse is free. Inputs, constants, wires, depth and fan-out are free. Count any common original gates in the separate budgets of both circuits. Is there always one circuit computing both outputs exactly on every input, with at most $k+1$ unary NOT gates and total physical gate count at most $`(k+2)u+((k+2)(k+1)+1)v+100(k+2)^3`$, including those NOT gates? Treat overlapping historical accounts as one construction. Test a concrete cover of the negative closure, with exact slack before and after sharing. Separate any new application from the source theorem. Use the fixed Lift2 ordered split family, singleton charge, both closures, zero error and physical gate accounting of the shared-negation brief at c060812c806717c8acbca153a2de1d39121b3dfc. Separate the $P^8$ comparison from any changed degree or promise. Structural circuit analysis only. No cryptanalysis or solver development. Protect this question through the hour-three decision at 02:31:29 UTC unless proved, refuted or blocked earlier.",
+  "family": "MERGE",
+  "test": "Can two individually saturated components or a boundary case with no negations violate the proposed physical size accounting? Exhibit the first failure or give the joint cap inequality with the final AND included.",
+  "verifies": null,
+  "summary": "The alternating cover needs $k$ NOTs per specified output and $k+1$ together. One shared selector fits $P^8$ including the final AND.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-two-streams",
+    "uses=lift2-dec27/l2-pair-credit",
+    "uses=lift2-dec27/l2-check-split"
+  ],
+  "subjects": [
+    "negation complexity",
+    "shared computation"
+  ],
+  "significance": "A single negative column forces the sharp joint NOT count on the two specified answers. One shared rank computation costs fewer gates than both separate layouts. The original separator can discard the distinction.",
+  "prior": "The Lift2 shifted and exact-total replays are one construction. Fischer, Lectures on Network Complexity, Theorems 4.1 and 4.3 separate the system count from full-input size control. The grouped rank method adapts Kardeş v1 Lemma 5.1. Attribution of the physical refinement and alternating cover is open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-merge/cover.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-merge/gates.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-merge/merge.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-merge/checks.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-merge/Alternation.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-merge/cover.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-merge/replay.py"
+  ],
+  "published": "2026-12-28T23:52:35Z",
+  "obligation": "reuse",
+  "premises": "Two exact circuits on a common cube, $k$ NOTs each. Only binary gates on paths between NOTs need repeated copies here. On the fixed ordered split family with singleton charge and 32-cycle groups, use $B=2m+1$ alternating rank blocks and $k=\\lceil\\log_2(m+1)\\rceil$. Both outputs accept every upward positive, each rejects its negative piece, and the specified bits differ on every live negative. Count physical binary AND, OR and unary NOT including input complements, all selectors and the final AND. Zero error on both closures, free fan-out, wires, depth, inputs and constants.",
+  "gap": "No extra NOT lower bound for the AND alone. A pair with $t$ NOTs must double-reject at least $B-2^t$ sources per test chain. Attainment for the coarse cover at $P^8$ when $t=k$ remains open. Width eight gives $P^{11}$, while the refined cover attains its bound at $P^8$. No growing saving."
+}
