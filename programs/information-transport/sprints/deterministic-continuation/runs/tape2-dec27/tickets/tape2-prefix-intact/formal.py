@@ -1,4 +1,4 @@
-"""Check Intact.lean at the repository toolchain and the pinned math dependencies.
+"""Check the three Lean files at the repository toolchain and the pinned math dependencies.
 
 Adapted from tape2-prefix-donors/formal.py at c81485025e7d.
 """
@@ -27,7 +27,7 @@ def check():
     env = dict(os.environ, LEAN_PATH=os.pathsep.join(libs.values()))
     lean = Path.home() / ".elan/bin/lean"
     subprocess.run([lean, "--version"], cwd=ROOT / "lean", env=env, check=True)
-    for name in ("Intact.lean",):
+    for name in ("Intact.lean", "Weight.lean", "Affine.lean"):
         subprocess.run([lean, "--trust=0", "-j2", "-DwarningAsError=true", HERE / name],
                        cwd=ROOT / "lean", env=env, check=True)
 
