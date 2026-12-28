@@ -18,8 +18,8 @@
   "cutoff": "2026-12-28T08:26:07Z",
   "review": "2026-12-28T10:26:07Z",
   "status": "accepting",
-  "as_of": "2026-12-28T07:17:44Z",
-  "catalog_revision": 208,
+  "as_of": "2026-12-28T07:27:50Z",
+  "catalog_revision": 209,
   "tickets": [
     {
       "id": "l2-clock",
@@ -2516,6 +2516,18 @@
       "claimed_at": null,
       "expires_at": null,
       "description": "Can entry generation guarantee a cover of one high label when there are few distinct positive history counts?"
+    },
+    {
+      "id": "l2-check-projection",
+      "question": "Let $b\\ge37$, $n=256b$, $N=2^n$, $q=2^b$, $W=8N$ and $\\epsilon=2^{-36}$. Labels are $0\\le i<N$. For $0\\le a<q$, reverse the even membership bit exactly where $\\lfloor i/2\\rfloor\\bmod q=a$. A panel of $N$ Boolean functions on the cube repeats its output eight times with at most $\\epsilon W$ adversarial bit edits separately per panel. Each variable is essential in at most $d$ rows per panel. Decoding sees only these reports, and all panel choices are independent of the unknown vector except through earlier reports. Determine whether for $d\\le\\epsilon q$ on any address subset the minimum worst-case list size for Hamming error strictly below $N/q$ equals the subset size even with adaptive panels, and whether $b$ fixed positive panels with $d=\\epsilon q+1$ suffice for exact recovery on all addresses. At each input length $N+i$ require a literal CLOCK source of at most $b$ bits with acceptance through tick $2^{n+b}$ on every word or none according to the vector. For the set $F_b$ of realized addresses, assess $\\lfloor\\sqrt b/20\\rfloor^2\\le\\log_2|F_b|\\le b$ eventually. Separately assess $\\log_2|F_b|=\\lambda b-\\Theta((b\\log_2 b)^{2/3})$, where $\\lambda=-\\log_2 x$ and $x^3(1+x)=(1-x)^2$ for $0<x<1$, conditionally on the corresponding predicate count upper bound and address loading rate with additive cost $O((b\\log_2 b)^{2/3})$. For the exact recovery claim, given the literal source for panel implementation, assess listing in polynomial time in $b$, width at most $(\\log_2 W)/2$, branch cost $o(N^{3/2})$ through the rounded $3/2$ clock on $[W,2W)$ and total $2^{O(N)}$ time including $bW$ queries under a common-onset per-table guarantee at error fraction $\\epsilon$ and one exponential time coefficient. Only the report decoder lacks source access. No assumption of existence of that procedure. Structural comparison only. Use --obligation decision. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+      "family": "CHECK",
+      "test": "Assess the finite statements and the literal resource implications separately.",
+      "verifies": "l2-prior-panels",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "What per-label exposure permits recovery of a periodic balanced exchange from separately corrupted Boolean reports?"
     }
   ]
 }
