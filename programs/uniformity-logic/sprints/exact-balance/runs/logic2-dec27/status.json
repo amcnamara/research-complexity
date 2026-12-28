@@ -18,8 +18,8 @@
   "cutoff": "2026-12-28T08:26:07Z",
   "review": "2026-12-28T10:26:07Z",
   "status": "accepting",
-  "as_of": "2026-12-28T03:27:17Z",
-  "catalog_revision": 123,
+  "as_of": "2026-12-28T03:27:52Z",
+  "catalog_revision": 125,
   "tickets": [
     {
       "id": "l2-clock",
@@ -1389,9 +1389,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-28T03:11:30Z",
-      "expires_at": "2026-12-28T04:25:50Z",
+      "expires_at": "2026-12-28T04:27:51Z",
       "description": "How many lengths can be protected when the same exceptional lengths serve all eligible tables?",
-      "checkpoint_at": "2026-12-28T03:25:50Z"
+      "checkpoint_at": "2026-12-28T03:27:51Z"
     },
     {
       "id": "l2-check-collections",
@@ -1504,6 +1504,30 @@
       "expires_at": "2026-12-28T04:26:15Z",
       "description": "How much must a weighted count penalize a missed vote to isolate the exact balance coefficient?",
       "checkpoint_at": "2026-12-28T03:26:15Z"
+    },
+    {
+      "id": "l2-check-growth",
+      "question": "For each labelled simple graph $G$ on $[n]$ of maximum degree three let $W(G)$ consist of roots $r$ having a vertex at distance four from $r$ all of whose neighbours are at distance three from $r$. Write $b$ for the number of winning roots and $b_1$ for the number that have such a witness of degree one. For each relabelling-invariant integer score $b_1\\le b'\\le b$, is the logarithm of the number of graphs with $2b'=n$ equal to $(23/16)n\\log n+O(n)$ through even orders? Does exact half for $b$ occur precisely at even $n\\ge6$ among positive orders?\nFor $S\\subseteq W(G)$ let the exposed graph have all vertices and those edges incident with some vertex within distance three of $S$. For even $n$ give $(G,S)$ weight $(-1)^{|S|-n/2}\\binom{|S|}{n/2}$ when $|S|\\ge n/2$ and zero otherwise. Is the absolute value of the sum over the entire labelled class with exposed treewidth at most $\\lfloor n^{1/16}\\rfloor$ bounded by $\\exp(O(n))n^{683n/480}$? For a fixed bound on exposed treewidth is this signed sum computable in deterministic polynomial bit time on $1^n$ given a fixed-width polynomial weighted counting theorem for labelled graphs with fixed finite colours and fixed monadic second-order tests? All marks in each summand use the same graph. Use --obligation realization. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+      "family": "CHECK",
+      "test": "Freeze an independent test and prior exposure before obtaining the designated revision. Report separate verdicts with hypotheses and verification limits.",
+      "verifies": "l2-count-saturation",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "How many labelled graphs have exactly half of their vertices meeting the fourth-layer condition?"
+    },
+    {
+      "id": "l2-check-traces",
+      "question": "Define $u(i)=1^i0$ and $P(z)=u(|z|)z$. A valid $y=P(e)P(w)1^a$ with $a\\ge0$ asks whether some branch of the explicit nondeterministic machine $e$ on binary word $w$ accepts in at most $2^a$ joint transitions, including an initial acceptance. Invalid encodings reject.\nAll table integers use $u$. The header lists state, tape, symbol and row counts $q,k,r,s$ respectively with $q,k\\ge1,r\\ge3,s\\ge0$. Exactly $s$ rows each give source and target states followed by a read, write and move triple per tape. Indices are in range starting at zero. Move indices encode left, stay, right in order. Tapes are one-sided, left exits illegal, simultaneous steps cost one. All heads start at zero. Tape one holds $w$ starting there and everything else is blank. Symbols zero through two are blank and the two input letters in order. State zero starts and state $q-1$ accepts with no outgoing rows. Duplicates permitted. No trailing table data.\nFor each valid fixed $e$, let $p_r$ be the fraction of length-$r$ words with some legal accepting path by $16\\cdot 2^{\\lceil\\log_2(r+1)\\rceil}$ joint steps, including initial and endpoint acceptance. Assume one deterministic procedure on $1^r,e$ with common time $2^{O(r+1)}$, whose mistakes on $p_r\\le1/3$ (required zero) or $p_r\\ge2/3$ (required one) have upper natural density zero for each fixed valid table. No rate is given.\nOn an unbounded sequence of dyadic blocks $[N,2N)$, take $A_r$ on uniform $2N$-bit words to be acceptance of the prefix of length $r$. After omitting at most a fixed number of lengths per block let the ordinary fractions all be at most half. Assume at most $N^D$ membership patterns of one word across the ordinary events, for some fixed $D$. On $m$ independent words let $T_m$ count distinct membership vectors of the ordinary events. Suppose $\\lim_{m\\to\\infty}\\limsup_{N\\to\\infty}\\mathbb E[\\log T_m]/m=0$ along the sequence. Does one deterministic procedure of common time $2^{O(r+1)}$, given only unary length and table, recover $(p_r-1/2)_+$ to uniform $o(1)$ across all lengths in each such block and hence every promised bit eventually? Is this entropy condition equivalent to vanishing expected maximum absolute empirical deviation on independent samples in that order of limits?\nIs there one fixed deterministic table satisfying these hypotheses on all large blocks even with $\\mathbb E T_m\\le1+m+\\binom m2$, whose ordinary events have no comparison sets $U_r$ of bounded VC dimension and measures at most any fixed $h<2/3$ with $\\sum_r\\Pr(A_r\\setminus U_r)^a=O(1)$ for any fixed positive integer $a$? The comparison concerns the stated prefixes only. Use --obligation decision. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+      "family": "CHECK",
+      "test": "Freeze an independent test and prior exposure before obtaining the designated revision. Report separate verdicts with hypotheses and verification limits.",
+      "verifies": "l2-synth-traces",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can a bound on the expected logarithm of the number of traces give uniform answers on whole blocks?"
     }
   ]
 }
