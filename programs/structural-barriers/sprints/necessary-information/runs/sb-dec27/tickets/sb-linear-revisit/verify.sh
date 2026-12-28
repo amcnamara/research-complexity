@@ -29,13 +29,18 @@ for mod in Pasts Menus Records Paths Markers Size Wires Bridge Order Stretch Mod
 done
 git show cfcb649730801e2c954cecd8690e9dabe5a332f9:programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold/converse.patch > "$obj/converse.patch"
 (cd "$obj" && patch -F 0 -p0 < converse.patch && unlink converse.patch)
+source=programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-repeat-threshold
+rev=cfcb649730801e2c954cecd8690e9dabe5a332f9
+for mod in Digit Circuit Run Cost Shared Inventory Bounds Graph Upper Encoding Translate Limit; do
+  git show "$rev:$source/$mod.lean" > "$obj/$mod.lean"
+done
 cd lean
 "$HOME/.elan/bin/lean" --version
-for mod in Contract Offsets Endpoints Volume Pasts Menus Records Paths Markers Size Wires Bridge Order Stretch Model Rows Program
+for mod in Contract Offsets Endpoints Volume Pasts Menus Records Paths Markers Size Wires Bridge Order Stretch Model Rows Program Digit Circuit Run Cost Shared Inventory Bounds Graph Upper Encoding Translate Limit
 do
   compile_module "$obj" "$mod"
 done
-for mod in Charge Trace Project Locate Count Scales Separate Adapter Linear
+for mod in Charge Trace Project Locate Count Scales Separate Adapter Linear Criterion
 do
   compile_module "$dir" "$mod"
 done
