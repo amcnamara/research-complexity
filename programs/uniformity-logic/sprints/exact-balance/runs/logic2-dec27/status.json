@@ -18,8 +18,8 @@
   "cutoff": "2026-12-28T08:26:07Z",
   "review": "2026-12-28T10:26:07Z",
   "status": "accepting",
-  "as_of": "2026-12-28T05:15:39Z",
-  "catalog_revision": 173,
+  "as_of": "2026-12-28T05:16:20Z",
+  "catalog_revision": 176,
   "tickets": [
     {
       "id": "l2-clock",
@@ -1977,9 +1977,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-28T05:05:43Z",
-      "expires_at": "2026-12-28T06:10:41Z",
+      "expires_at": "2026-12-28T06:15:53Z",
       "description": "Does the expected number of winning marks stay at most $n/2$ on named ball laws when the row order is hidden?",
-      "checkpoint_at": "2026-12-28T05:10:41Z"
+      "checkpoint_at": "2026-12-28T05:15:53Z"
     },
     {
       "id": "l2-check-countfree",
@@ -2051,9 +2051,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-28T05:14:14Z",
-      "expires_at": "2026-12-28T06:14:23Z",
+      "expires_at": "2026-12-28T06:15:56Z",
       "description": "Does sparsity of only the fractions at or above $2/3$ suffice when the other fractions can approach that endpoint on the whole block?",
-      "checkpoint_at": "2026-12-28T05:14:23Z"
+      "checkpoint_at": "2026-12-28T05:15:56Z"
     },
     {
       "id": "l2-width-hidden",
@@ -2100,11 +2100,48 @@
       "family": "CLOCK",
       "test": "Test one disappearing table family each block against shared prefix consistency and late offsets in the same horizon. Distinguish a necessary condition from a sufficient one.",
       "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-28T05:15:44Z",
+      "expires_at": "2026-12-28T06:15:54Z",
+      "description": "Can vanishing per-table error on moving descriptions be characterized by one batch of estimates of the actual graph prefixes?",
+      "checkpoint_at": "2026-12-28T05:15:54Z"
+    },
+    {
+      "id": "l2-check-censused",
+      "question": "Use --obligation decision. For a literal unary CLOCK table $e$ and length $i$, use the fraction $p_e^\\zeta(i)$ of binary words admitting an accepting history through $2^{\\lfloor(1+\\zeta)\\log_2(i+1)\\rfloor}$ inclusive. Replies must be zero through fraction $1/3$, one from $2/3$, arbitrary otherwise. Suppose a deterministic $2^{O(L+1)}$ bit procedure for $\\zeta=1/2$ has $o(W)$ wrong forced replies on $[W,2W)$ separately per valid table of length at most $(\\log_2 W)/2$, uniformly on these tables, for dyadic $W$. Does this imply one deterministic $2^{O(N)}$ bit procedure returning all required bits on every sufficiently large dyadic $[N,2N)$, $\\zeta=1/10$, for every valid source of length at most $(\\log_2 N)/10$ with at most $N^{1/10}$ fractions strictly above $1/3$? Check uniformity, endpoints, literal costs and error quantifiers. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+      "family": "CHECK",
+      "test": "Freeze an independent test and prior exposure before obtaining the designated revision. Report separate verdicts with hypotheses and verification limits.",
+      "verifies": "l2-synth-census",
       "state": "open",
       "epoch": 0,
       "claimed_at": null,
       "expires_at": null,
-      "description": "Can vanishing per-table error on moving descriptions be characterized by one batch of estimates of the actual graph prefixes?"
+      "description": "Can separately vanishing fractions of erroneous lengths protect every forced vote on each sufficiently sparse block?"
+    },
+    {
+      "id": "l2-check-history",
+      "question": "Use --obligation realization. In the fixed universal scans on a valid inner frame, assume all legal inner prefixes of each length prescribe common head positions including steps into acceptance or dead ends. Let $w$ be treewidth of the step path augmented by edges between consecutive visits to each position of each tape. Is consistency of physical square letter laws obeying all visible rules on $r+\\max(2,w+1)+12$ arbitrary coordinates, with physical rule arity $r$, sufficient for an accepting history at that size? Do ordered named induced balls with the sole isolate, prescribed winners, conditional inventory, public column of losing centres and joint row ties as specified suffice with $w+O(1)$ readings, capped at the size? Separate the two interfaces. No verdict requested on the time bound. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+      "family": "CHECK",
+      "test": "Freeze an independent test and prior exposure before obtaining the designated revision. Report separate verdicts with hypotheses and verification limits.",
+      "verifies": "l2-width-history",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Does the width of the common tape access graph bound the simultaneous coordinate readings needed for existence?"
+    },
+    {
+      "id": "l2-check-directions",
+      "question": "Use --obligation realization. At a genuine one-isolate balanced square of side $s\\ge Dk$ for an implementation dependent sufficiently large $D$ and $k\\ge2$, fix its integral inventory and the prescribed winners, take the group average of its ordered named-ball point laws. Is there a relative neighbourhood of dimension $2^{k-2}$ of invariant feasible laws through this point at level $k$ preserving all proper tables and all top tables after omitting comparisons incident to any one specified centre, still supported on genuine relabellings, with only the centre point admitting a one-level extension even if inventory equations are dropped there? Check the same statement for the three ordered laws without inventories, separately for their appropriate groups. No general lower bound on decision requested. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+      "family": "CHECK",
+      "test": "Freeze an independent test and prior exposure before obtaining the designated revision. Report separate verdicts with hypotheses and verification limits.",
+      "verifies": "l2-prior-order",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can one true square allow exponentially many changes of its invariant order laws that disappear on adding one query?"
     }
   ]
 }
