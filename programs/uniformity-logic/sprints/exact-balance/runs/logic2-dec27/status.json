@@ -18,8 +18,8 @@
   "cutoff": "2026-12-28T08:26:07Z",
   "review": "2026-12-28T10:26:07Z",
   "status": "accepting",
-  "as_of": "2026-12-28T05:43:40Z",
-  "catalog_revision": 188,
+  "as_of": "2026-12-28T05:45:03Z",
+  "catalog_revision": 190,
   "tickets": [
     {
       "id": "l2-clock",
@@ -2218,9 +2218,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-28T05:32:30Z",
-      "expires_at": "2026-12-28T06:43:08Z",
+      "expires_at": "2026-12-28T06:45:03Z",
       "description": "How much probability can approximately consistent ordered laws put outside the single-exponential list of feasible observations?",
-      "checkpoint_at": "2026-12-28T05:43:08Z"
+      "checkpoint_at": "2026-12-28T05:45:03Z"
     },
     {
       "id": "l2-check-unordered",
@@ -2282,6 +2282,30 @@
       "claimed_at": null,
       "expires_at": null,
       "description": "What separation can short monotone maps guarantee, and does fixed per-table error imply the specified power saving at smaller exponents?"
+    },
+    {
+      "id": "l2-check-high",
+      "question": "Define $u(i)=1^i0$ and $P(z)=u(|z|)z$. A valid $y=P(e)P(w)1^a$ with $a\\ge0$ asks whether some branch of the explicit nondeterministic machine $e$ on binary word $w$ accepts in at most $2^a$ joint transitions, including an initial acceptance. Invalid encodings reject.\nAll table integers use $u$. The header lists state, tape, symbol and row counts $q,k,r,s$ respectively with $q,k\\ge1,r\\ge3,s\\ge0$. Exactly $s$ rows each give source and target states followed by a read, write and move triple per tape. Indices are in range starting at zero. Move indices encode left, stay, right in order. Tapes are one-sided, left exits illegal, simultaneous steps cost one. All heads start at zero. Tape one holds $w$ starting there and everything else is blank. Symbols zero through two are blank and the two input letters in order. State zero starts and state $q-1$ accepts with no outgoing rows. Duplicates permitted. No trailing table data.\nLet $N=2^n$, $X=\\{0,\\ldots,N-1\\}$ and let $p_i$ be the fraction of all length-$N+i$ words with a legal accepting history of the given literal table $e$ from time zero through $2^{\\lfloor(9/8)\\log_2(N+i+1)\\rfloor}$ inclusive. Count each word once. For fixed rational $9/16<\\kappa<3519/6250$, assume only $|\\{i:p_i\\ge2/3\\}|\\le N^\\kappa$. Let $A(b)$ mean there is one deterministic algorithm with common time $2^{O(N)}$ on $1^N,e$ returning every bit forced by $p_i\\le1/3$ or $p_i\\ge2/3$ (zero or one respectively), uniformly at sufficiently large dyadic blocks on valid $|e|\\le bn$, with no advice. Let $R(b)$ also supply the complete following fixed indexed array. The algorithm must succeed on every clean legal array and can inspect its input source. Charge all preparation and output.\nUse $h=2^{\\lceil3n/125\\rceil}$ fixed bucket maps into $p^{24}$ buckets each, $h<p\\le2h$ prime, with joint setup time $O((h^2+p^{42})\\operatorname{poly}(n))$ and evaluation time polynomial in $n$ after setup on fixed tapes. For a prime $q=\\Theta(N^v)$ with fixed $1/2<v<9/16$ obtainable in $O(N^{2v}\\operatorname{poly}(n))$ time use pools $i\\bmod q+\\lfloor i/q\\rfloor x=y\\bmod q$ for $x,y$ in the prime field. On a shared uniform seed, labels pass three tests by empirical success fraction at least $11/18,1/2,7/18$ respectively on $5184n$ shared prefix samples. Also assess the variant with thresholds $2/3-(j-1/2)/Z$ for $j=1,2,3$, $Z=2^{\\lceil\\delta n\\rceil}$, fixed rational $0<\\delta<1/16$ and $192nZ^2$ samples. Assume the sample count CDF for each label differs from the independent binomial CDF by $O(T^8/N^2)$ for $T$ samples. For each map and bucket ask if some first-test passer has a specified bit value at a specified index, and whether at least two distinct second-test passers occupy the bucket. For each pool use an independent uniform map and ask if a distinct pair of third-test passers share a bucket with the first in the pool. Each bit is forced by event probability at most $1/3$ or at least $2/3$, otherwise free. Include polynomially indexed copies and zero padding in the $2^{\\lceil n/8\\rceil}$ by $8N$ array. Allow no other information.\nFor rationals $0<b'<b\\le1/32$, does $A(b)\\Rightarrow R(b)\\Rightarrow A(b')$ hold? At identical width $b$, does $R(b)$ imply the direct guarantee with time $2^{O(N\\,2^{O(n/\\log_2(n+2))})}$? Check both absolute time and width costs, on the literal input. Use --obligation decision. Freeze an independent adverse test and prior exposure before disclosure. Request the designated revision after freezing. Assess implications, dependencies and verification limits separately.",
+      "family": "CHECK",
+      "test": "Independently assess the two resource guarantees and their hypotheses.",
+      "verifies": "l2-decide-high",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can a decoder using a printed source and all legal graded replies be replaced by direct computation at smaller or equal source width?"
+    },
+    {
+      "id": "l2-check-tiedmean",
+      "question": "Consider the physical universal scans with original multiplier and one-isolate compiler at sufficiently large scheduled $s=2j+4+(j+2)^d$, $n=2cs^2$. Require normalized nonnegative laws for each set of at most $k$ named centres. A supported answer must extend as simultaneous induced radius-$10c(W+5)$ balls with all boundary edges in a common simple subcubic graph of that size with name one the sole isolate. Add only an equivalence relation on queried checked roots. Horizontal steps tie their endpoints, vertical steps separate them. Two observed vertical steps have tied sources exactly when they have tied targets, also for the inverse tests. First-row roots tie to one another and to no other root. Require exact projection of named balls and these relations together. No inventory, time order or prescribed nonisolate winners. Let $L$ mean termwise expectation, $B$ the sum of the votes, $P=L[(n-2B)(n+1-2B)]$, $A$ the number of corners, $W_X,W_Y$ the numbers of first-column and first-row roots, $U$ the uncovered nonisolates and $F$ the missed eligible tail votes.\nAt $k\\ge\\min(n,10^6(c+2)(2\\lceil\\log_2(2^{15}n)\\rceil+2))$ examine each claim. Under a retained positive first-row root reading, is mean vote count at most $n/2$ with equality forcing zero conditional split? Does $P=0$ imply $L[B]=n/2$, $L[A]=1$ and $L[W_X^2]=L[W_Y^2]=s^2$? Is $L[(W_Y+U+2F)(2B-n)]\\le0$ with equality exactly at $P=0$? Let $S_k$ be feasibility of $P=0$ and $J_k$ feasibility of $L[B]\\ge n/2$ with name two required to be a first-row root. Is $S_{k+1}\\Rightarrow J_k\\Rightarrow S_k$ at those levels with levels capped at $n$? Use --obligation realization. Freeze an independent adverse test and prior exposure before disclosure. Request the designated revision after freezing. Assess each implication and observation budget separately.",
+      "family": "CHECK",
+      "test": "Assess each of the stated identities and level requirements independently.",
+      "verifies": "l2-count-mean",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Which vote and corner identities follow from row equivalence at logarithmic observation levels without prescribed populations?"
     }
   ]
 }
