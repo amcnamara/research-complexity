@@ -203,6 +203,67 @@ theorem charge (j a w e b θ : ℝ)
     (rows : j+2*a ≤ 1+2*(w+e)) :
     7/6-θ/3-(5/2)*b-e ≤ w := by linarith
 
+/-- At fixed sampled information, v is the law μ restricted to the known
+vertical event. g is the conditional probability of joint horizontal
+membership. The r inputs are the corresponding one-line probabilities. -/
+lemma second (v g : Ω → ℝ) (hv : ∀ x, 0 ≤ v x) :
+    (mean v g)^2 ≤ (∑ x, v x) * mean v (fun x => g x^2) := by
+  unfold mean
+  exact sum_sq_le_sum_mul_sum_of_sq_eq_mul univ (fun x _ => hv x)
+    (fun x _ => mul_nonneg (hv x) (sq_nonneg _)) (fun x _ => by ring)
+
+/-- Powered form of the two-horizontal comparison before (13). -/
+theorem joint_pair (μ v g r s : Ω → ℝ)
+    (hv : ∀ x, 0 ≤ v x) (hvμ : ∀ x, v x ≤ μ x) (hg : ∀ x, 0 ≤ g x)
+    (hr : ∀ x, g x ≤ r x) (hs : ∀ x, g x ≤ s x) :
+    (mean v g)^2 ≤ (∑ x, v x) * mean μ (fun x => r x * s x) := by
+  refine (second v g hv).trans (mul_le_mul_of_nonneg_left ?_ (sum_nonneg fun x _ => hv x))
+  unfold mean
+  refine sum_le_sum fun x _ => ?_
+  exact mul_le_mul (hvμ x)
+    (by
+      dsimp only
+      rw [sq]
+      exact mul_le_mul (hr x) (hs x) (hg x) ((hg x).trans (hr x)))
+    (sq_nonneg _) ((hv x).trans (hvμ x))
+
+/-- Powered form of the three-horizontal comparison before (13).
+Two Cauchy inequalities give the needed cubic exponent. -/
+theorem joint_triple (μ v g r s t : Ω → ℝ)
+    (hv : ∀ x, 0 ≤ v x) (hvμ : ∀ x, v x ≤ μ x) (hg : ∀ x, 0 ≤ g x)
+    (hr : ∀ x, g x ≤ r x) (hs : ∀ x, g x ≤ s x) (ht : ∀ x, g x ≤ t x) :
+    (mean v g)^3 ≤ (∑ x, v x)^2 * mean μ (fun x => r x * s x * t x) := by
+  have hc : (mean v (fun x => g x^2))^2 ≤ mean v g * mean v (fun x => g x^3) := by
+    unfold mean
+    exact sum_sq_le_sum_mul_sum_of_sq_eq_mul univ
+      (fun x _ => mul_nonneg (hv x) (hg x))
+      (fun x _ => mul_nonneg (hv x) (pow_nonneg (hg x) _)) (fun x _ => by ring)
+  have lift : mean v (fun x => g x^3) ≤ mean μ (fun x => r x * s x * t x) := by
+    unfold mean
+    refine sum_le_sum fun x _ => ?_
+    have h := mul_le_mul (hr x) (hs x) (hg x) ((hg x).trans (hr x))
+    refine mul_le_mul (hvμ x) ?_ (pow_nonneg (hg x) _) ((hv x).trans (hvμ x))
+    dsimp only
+    rw [pow_succ, sq]
+    exact mul_le_mul h (ht x) (hg x) ((mul_nonneg (hg x) (hg x)).trans h)
+  have nonneg : 0 ≤ mean v g := sum_nonneg fun x _ => mul_nonneg (hv x) (hg x)
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left lift (sq_nonneg _))
+  rcases nonneg.eq_or_lt with hz | hp
+  · rw [← hz, zero_pow (by decide : 3 ≠ 0)]
+    exact mul_nonneg (sq_nonneg _) (sum_nonneg fun x _ =>
+      mul_nonneg (hv x) (pow_nonneg (hg x) _))
+  apply le_of_mul_le_mul_left _ hp
+  calc
+    _ = ((mean v g)^2)^2 := by ring
+    _ ≤ ((∑ x, v x) * mean v (fun x => g x^2))^2 :=
+      pow_le_pow_left₀ (sq_nonneg _) (second v g hv) _
+    _ = (∑ x, v x)^2 * (mean v (fun x => g x^2))^2 := mul_pow _ _ _
+    _ ≤ (∑ x, v x)^2 * (mean v g * mean v (fun x => g x^3)) :=
+      mul_le_mul_of_nonneg_left hc (sq_nonneg _)
+    _ = _ := by ring
+
+#print axioms joint_pair
+#print axioms joint_triple
 #print axioms second_moment
 #print axioms projection
 #print axioms factorization
