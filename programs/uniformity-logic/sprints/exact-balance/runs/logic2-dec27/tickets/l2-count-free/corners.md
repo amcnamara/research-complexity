@@ -81,6 +81,6 @@ Here is the portion of [the argument at the pinned revision](https://github.com/
 ```math
  [(D-1)^2]=[(D-1)R_*]-[ZR_*]+[Z^2]\ge [R_*]/2\ge[D-1]/2.
 ```
-Only $`Z^2`$ here has a direct expansion by nonnegative products. Averaging the leaves gives $`P=Q+L[D-1]\le3Q`$. We use this graph-specific result from the parent, including its hand arguments on strips and partial maps, as a candidate input. It is used for the centred implication and for (5). The support bound for the split test stands separately.
+For the lower bound, expand $`Z^2`$ in nonnegative products and bound the subtracted mixed term by conditioning separately on each term of $`R_*`$. Averaging the leaves gives $`P=Q+L[D-1]\le3Q`$. The [separate review](https://github.com/amcnamara/research-complexity/blob/7002ba4dcaa189c3dbe5b82b32fb7df50df0709a/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-free/review.md) confirms this graph-specific estimate, including the hand arguments on strips and partial maps. It is used for the centred implication and for (5). The support bound for the split test stands separately.
 
 [Mass.lean](Mass.lean) checks the diagonal implication from the two pointwise inequalities, subtraction under marginalization, the diagonal at a corner, vanishing residual total, and the final return arithmetic used in the path proof. It assumes the stated transport and incidence identities. It does not establish the graph interpretation.
