@@ -5,7 +5,7 @@ LOCAL · [realization](../../../../../../OBLIGATIONS.md) · [finite pieces and r
 **Theorem.** On finite simple uncoloured subcubic graphs with no leaves and girth at least six, allowing isolates, every fixed Boolean combination of the following votes has an effectively ultimately periodic exact-half spectrum.
 
 * Ordinary two-variable first-order sentences through quantifier rank four with equality, adjacency and a varying singleton $r$.
-* The two [extra bits](https://github.com/amcnamara/research-complexity/blob/d95a128cded307ea514d76882476d589064c1058/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-five/controls.md#sentences). Write $A,B,C,D$ for layers at distances one through four from $r$. The lateral bit $`\phi_7`$ means that an edge lies in $C$. The saturation bit $`\phi_{8s}`$ means that some member of $D$ has its entire neighbourhood in $C$.
+* The two [extra bits](https://github.com/amcnamara/research-complexity/blob/d95a128cded307ea514d76882476d589064c1058/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-five/controls.md#sentences). Write $`A,B,C,D`$ for layers at distances one through four from $r$. The lateral bit $`\phi_7`$ means that an edge lies in $C$. The saturation bit $`\phi_{8s}`$ means that some member of $D$ has its entire neighbourhood in $C$.
 
 In fact at every accepted order there is one balanced graph **in this class** with effectively bounded component orders. Every evaluation takes place at a vertex of this one graph. The theorem does not require reconstructing all the inputs' votes. Here is why treating the two totals separately would leave a gap.
 
