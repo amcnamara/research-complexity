@@ -1,6 +1,6 @@
 # Which information must every implementation retain?
 
-[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Literature](../../LITERATURE.md) · [Search record](../../SEARCH.md) · [Roster template](sprint.json) · [Workflow](../../../../harness/README.md)
+[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Literature](../../LITERATURE.md) · [Search record](../../SEARCH.md) · [Roster template](../../../../harness/programs/structural-barriers/sprints/necessary-information/sprint.json) · [Workflow](../../../../harness/README.md)
 
 **Prepared for separate authorization.** One supervisor, eight distinct researchers, no inherited run. The asymmetric bet is that a cheap counterexample can retire a shared inference across multiple programs, while a positive conversion could make several existing lower bounds useful. The first sprint tests which outcome the evidence supports. Score a result by the scope it changes.
 

@@ -1,6 +1,6 @@
 # How hard is it to certify independence from the input order?
 
-[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Research sources](../../LITERATURE.md) · [Roster template](sprint.json) · [Workflow](../../../../harness/README.md)
+[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Research sources](../../LITERATURE.md) · [Roster template](../../../../harness/programs/uniformity-logic/sprints/bounded-invariance/sprint.json) · [Workflow](../../../../harness/README.md)
 
 **First priority.** Decide whether a sharply restricted family of order tests still captures the full cost of checking every bounded size. Compare it to a nearby family for which a uniform checker can be proved. The second priority is a speedup or model limitation that survives a change of encoding. Record the description, size bound, clock, and dependence of the running time on the description.
 

@@ -1,6 +1,6 @@
 # The complexity of a single negation
 
-[Nonmonotone computation](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Previous closeout](../negation-budgets/runs/neg-dec25/reports/2026-12-26-122058-closeout.md) · [Manifest](sprint.json) · [Workflow](../../../../harness/README.md)
+[Nonmonotone computation](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Previous closeout](../negation-budgets/runs/neg-dec25/reports/2026-12-26-122058-closeout.md) · [Manifest](../../../../harness/programs/nonmonotone-computation/sprints/single-negation/sprint.json) · [Workflow](../../../../harness/README.md)
 
 **Can removing one NOT force superpolynomial size for a single monotone Boolean output, even when the whole circuit may be redesigned?** The [two parallel programs](../../../negation-bounds.md) ask how many NOTs are necessary or sufficient. Here we ask how much circuit size changes when the allowance drops by exactly one.
 

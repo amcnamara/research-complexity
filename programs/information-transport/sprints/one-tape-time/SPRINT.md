@@ -1,6 +1,6 @@
 # What does a machine pay to update compressed information?
 
-[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Research sources](../../LITERATURE.md) · [Roster template](sprint.json) · [Workflow](../../../../harness/README.md)
+[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Research sources](../../LITERATURE.md) · [Roster template](../../../../harness/programs/information-transport/sprints/one-tape-time/sprint.json) · [Workflow](../../../../harness/README.md)
 
 **First priority.** Find a lower bound on time that charges an actual update of work-tape information, with one final decision bit. Reject methods whose entire gain is bounded by a fixed polynomial in the circuit threshold. A proof of such a limitation for a precisely delimited family of methods is a valuable alternative outcome.
 

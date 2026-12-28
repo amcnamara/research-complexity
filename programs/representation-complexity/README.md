@@ -6,7 +6,7 @@ Which structural properties predict the cost of converting between representatio
 
 ## Opening sprint
 
-[The complexity of consistent representations](sprints/consistent-representations/SPRINT.md) begins with an open problem on circuits and independent controls from tensor networks, measurements and collective variables. The [team and timing](sprints/consistent-representations/sprint.json) are a template. A run requires separate authorization.
+[The complexity of consistent representations](sprints/consistent-representations/SPRINT.md) begins with an open problem on circuits and independent controls from tensor networks, measurements and collective variables. The [team and timing](../../harness/programs/representation-complexity/sprints/consistent-representations/sprint.json) are a template. A run requires separate authorization.
 
 ## Where the evidence came from
 

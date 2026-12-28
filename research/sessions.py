@@ -112,7 +112,7 @@ def create(client, root, path, roles, title):
 def prepare(root, program, sprint, run):
     from . import board
 
-    directory = board.plan(root, program, sprint)
+    directory = board.settings(root, program, sprint)
     title = board.read(directory.parents[1] / "program.json")["title"]
     roles = ["supervisor", *board.read(directory / "sprint.json")["roles"]]
     path = board.state(root) / (board.slug(run) + ".json")

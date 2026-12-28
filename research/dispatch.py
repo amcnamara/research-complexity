@@ -122,7 +122,8 @@ def dispatch(root, run, send=queue, now=None):
         scope = f"{c['program']}/sprints/{c['sprint']}"
         prompt = (
             "Follow harness/skills/supervisor/SKILL.md and harness/README.md in this checkout. "
-            f"Run {run}, programs/{scope}/SPRINT.md. Scheduled {kind} at {tickets.utc(slot)}. "
+            f"Run {run}, programs/{scope}/SPRINT.md and harness/programs/{scope}/sprint.json. "
+            f"Scheduled {kind} at {tickets.utc(slot)}. "
             f"First run python3 -m research accept {run} {token}. If refused, stop. "
             f"Cutoff {tickets.utc(c['cutoff'])}, soft review {tickets.utc(c['review'])}. "
             f"Use only this run and its roster. No legacy board, new host, or clock adjustment. "
@@ -131,9 +132,8 @@ def dispatch(root, run, send=queue, now=None):
             f"Finish with python3 -m research receipt {run} {token} 'summary or published SHA'."
         )
         if c.get("notify"):
-            title = board.read(root / "programs" / c["program"] / "program.json")[
-                "title"
-            ]
+            settings = board.settings(root, c["program"], c["sprint"])
+            title = board.read(settings.parents[1] / "program.json")["title"]
             prompt += (
                 f" Send only supervisor events to the initiating thread {c['notify']} "
                 f"via send_message_to_thread, prefix [{title}]. Report staffing, significant "

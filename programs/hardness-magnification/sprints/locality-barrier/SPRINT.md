@@ -1,6 +1,6 @@
 # Which circuit lower bounds survive the locality barrier?
 
-[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Research sources](../../LITERATURE.md) · [Roster template](sprint.json) · [Workflow](../../../../harness/README.md)
+[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Research sources](../../LITERATURE.md) · [Roster template](../../../../harness/programs/hardness-magnification/sprints/locality-barrier/sprint.json) · [Workflow](../../../../harness/README.md)
 
 **First priority** is to locate a step at which a proposed proof uses the ordinary gates inside a small operation. Fix the exact decision problem and one threshold exponent $k$ before testing a method. MERGE and ORACLE own opposite halves of this comparison. LOCAL and FIBER test its reduction assumptions. An increase in a linear coefficient earns a follow-up only if the argument composes. Review the recent sparse-MCSP deposit before claiming such an increase.
 

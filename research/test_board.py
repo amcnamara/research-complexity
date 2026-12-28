@@ -19,7 +19,7 @@ class Fixture(unittest.TestCase):
             self.make(run)
 
     def make(self, run):
-        path = board.plan(self.root, run, "test")
+        path = board.settings(self.root, run, "test")
         board.save(path.parents[1] / "program.json", {"title": run, "history": []})
         board.save(
             path / "sprint.json",
@@ -30,7 +30,9 @@ class Fixture(unittest.TestCase):
                 "title": "test",
             },
         )
-        (path / "SPRINT.md").write_text("Experiment")
+        brief = board.plan(self.root, run, "test")
+        brief.mkdir(parents=True, exist_ok=True)
+        (brief / "SPRINT.md").write_text("Experiment")
         roster = {"supervisor": run + "lead", "A": run + "a", "CHECK": run + "check"}
         board.launch(self.root, run, "test", run, roster, self.start)
 

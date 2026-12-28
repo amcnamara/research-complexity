@@ -20,7 +20,7 @@ finally:
 def version(revision="origin/main"):
     # Historical reviews can depend on metric notes outside the programs tree.
     return (
-        cat.git("rev-parse", revision + ":programs", revision + ":metrics")
+        cat.git("rev-parse", revision + ":programs", revision + ":metrics", revision + ":harness/programs")
         .decode()
         .splitlines()
     )
@@ -184,13 +184,16 @@ def build():
         paths = [
             p
             for p in names
-            if p.endswith(
-                (".md", ".py", ".lean", "/status.json", "/program.json", "/sprint.json")
-            )
+            if p.endswith((".md", ".py", ".lean", "/status.json"))
             or "/results/" in p
             and p.endswith(".json")
         ]
         files = dict(zip(paths, cat.blobs(tree + ":" + p for p in paths), strict=True))
+        # Join settings and evidence by relative path at a single revision.
+        # Only the public files can satisfy a programs/ evidence digest.
+        config_tree = trees[2]
+        names = cat.git("ls-tree", "--name-only", "-r", config_tree).decode().splitlines()
+        configs = [p for p in names if p.endswith(("/program.json", "/sprint.json"))]
+        settings = dict(zip(configs, cat.blobs(config_tree + ":" + p for p in configs), strict=True))
         g.info["program_tree"] = trees
-
-        index(g, files, partial(_source_digest, revision, files))
+        index(g, settings | files, partial(_source_digest, revision, files))

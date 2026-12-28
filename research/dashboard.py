@@ -70,12 +70,13 @@ def collect(root, live=None):
     descriptions = display.get("descriptions", {})
     labels = display.get("labels", {})
     assignments = display.get("assignmentMath", {})
-    for manifest in sorted(root.glob("programs/*/program.json")):
+    for manifest in sorted(root.glob("harness/programs/*/program.json")):
         program = read(manifest)
         program["id"] = manifest.parent.name
-        program["claims"] = register.load(manifest.parent)
+        records = root / "programs" / program["id"]
+        program["claims"] = register.load(records)
         program["notes"] = {
-            label: str((manifest.parent / name).relative_to(root))
+            label: str((records / name).relative_to(root))
             for label, name in (
                 ("Program overview", "README.md"),
                 ("Current evidence", "STATE.md"),
@@ -83,12 +84,12 @@ def collect(root, live=None):
                 ("Strategy", "STRATEGY.md"),
                 ("Proof register", "OBLIGATIONS.md"),
             )
-            if (manifest.parent / name).is_file()
+            if (records / name).is_file()
         }
         programs.append(program)
         for brief in sorted(manifest.parent.glob("sprints/*/sprint.json")):
             spec = read(brief)
-            path = brief.parent
+            path = records / "sprints" / brief.parent.name
             questions = dict(
                 re.findall(
                     r"^\| \d+ · ([A-Z0-9_]+) \| ([^|]+) \|",

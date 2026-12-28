@@ -27,7 +27,7 @@ class Publication(Fixture):
             ("core.hooksPath", str(self.remote / "hooks")),
         ]:
             git("config", "--local", k, v)
-        git("add", "programs")
+        git("add", "programs", "harness")
         git("commit", "-qm", "Initial.")
         git("remote", "add", "origin", str(self.remote))
         git("push", "-qu", "origin", "main")
@@ -216,7 +216,7 @@ class Publication(Fixture):
             "| cut | One cut? | Local | — | Exact | Compose | [Note](STATE.md) |\n"
             "| all | All cuts? | Open | cut | Fixed tree | Redesign | [Note](STATE.md) |\n"
         )
-        spec = brief / "sprint.json"
+        spec = board.settings(self.root, "one", "test") / "sprint.json"
         board.save(
             spec, {**board.read(spec), "obligations": {"A": "cut", "CHECK": "all"}}
         )
@@ -238,7 +238,7 @@ class Publication(Fixture):
 
         brief = board.plan(self.root, "one", "test")
         source = str((brief / "SPRINT.md").relative_to(self.root))
-        spec = brief / "sprint.json"
+        spec = board.settings(self.root, "one", "test") / "sprint.json"
         board.save(
             spec,
             {

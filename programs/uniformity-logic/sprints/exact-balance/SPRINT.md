@@ -1,6 +1,6 @@
 # Can one graph size distinguish E from NE?
 
-[Program](../../README.md) · [Register](../../OBLIGATIONS.md) · [Evidence and controls](CONTROL.md) · [Literature](LITERATURE.md) · [Search record](SEARCH.md) · [Team](sprint.json) · [Workflow](../../../../harness/README.md)
+[Program](../../README.md) · [Register](../../OBLIGATIONS.md) · [Evidence and controls](CONTROL.md) · [Literature](LITERATURE.md) · [Search record](SEARCH.md) · [Team](../../../../harness/programs/uniformity-logic/sprints/exact-balance/sprint.json) · [Workflow](../../../../harness/README.md)
 
 **Decision for this sprint.** Determine whether the number of successful markings can be tested without reconstructing a computation. Start with one fixed sentence on graphs of maximum degree three. Give priority to an algorithm for existence at one size, or to a necessary condition that applies to every deterministic size algorithm. Another hard encoding alone earns no extension.
 
@@ -29,7 +29,7 @@ Give CHECK only this statement and the mandatory review instructions. Include th
 
 > Assume an effective transformation of any fixed one-sided multitape nondeterministic blank machine into a positive integer $c$ and a sentence whose exact balanced sizes are precisely $`2c(t+1)^2`$ for its legal accepting transition counts $t$, including zero when legal. Then there is one fixed sentence whose binary balanced spectrum is NE-complete under deterministic polynomial-time many-one reductions of linear output length. Its unary spectrum is in P if and only if E = NE. This is also equivalent to one uniform deterministic inspector given the formula and unary size running in polynomial time for each fixed formula, with no supplied exponent.
 
-Issue a local CLOCK parent first. Link CHECK via `--verifies`. Defer all sources, the rest of this brief, team information, search, controls and earlier verdicts until the freeze. Then pin the historical `--source` listed in [sprint.json](sprint.json) at `96da699cad6b69a26b11155aaf0a87ba2b5b401c`. It covers the proposed universal reduction. The [previous verdict](../bounded-invariance/runs/logic-dec27/tickets/logic-check-squares/review.md) excluded this particular completeness claim. Use fresh linked reviews for changed arguments, the controls and every proposed advance. Never count an owner or PRIOR as the independent reviewer of their own work.
+Issue a local CLOCK parent first. Link CHECK via `--verifies`. Defer all sources, the rest of this brief, team information, search, controls and earlier verdicts until the freeze. Then pin the historical `--source` listed in [sprint.json](../../../../harness/programs/uniformity-logic/sprints/exact-balance/sprint.json) at `96da699cad6b69a26b11155aaf0a87ba2b5b401c`. It covers the proposed universal reduction. The [previous verdict](../bounded-invariance/runs/logic-dec27/tickets/logic-check-squares/review.md) excluded this particular completeness claim. Use fresh linked reviews for changed arguments, the controls and every proposed advance. Never count an owner or PRIOR as the independent reviewer of their own work.
 
 ## Decisions over 12 hours
 

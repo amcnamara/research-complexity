@@ -276,7 +276,8 @@ def publish(
                         published=tickets.utc(now),
                     )
                     brief = directory.parents[1]
-                    defaults = board.read(brief / "sprint.json").get("obligations", {})
+                    settings = board.settings(root, data["program"], data["sprint"])
+                    defaults = board.read(settings / "sprint.json").get("obligations", {})
                     by_id = {t["id"]: t for t in data["tickets"]}
                     if item["verifies"]:
                         parent = item["verifies"]

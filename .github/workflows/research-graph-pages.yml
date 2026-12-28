@@ -62,7 +62,7 @@ jobs:
           jq -r '.[] | (.files[], .paper // empty) | "/" + .' research/dashboard.highlights.json |
             git sparse-checkout add --stdin
           # A program can cite earlier Markdown outside metrics, including legacy branches.
-          jq -r '.starting_points[]?[]? | select(endswith(".md") or endswith(".markdown")) | "/" + .' programs/*/sprints/*/sprint.json |
+          jq -r '.starting_points[]?[]? | select(endswith(".md") or endswith(".markdown")) | "/" + .' harness/programs/*/sprints/*/sprint.json |
             git sparse-checkout add --stdin
           mkdir -p _site/preprints
           cp preprints/*.pdf _site/preprints/

@@ -89,7 +89,7 @@ sequenceDiagram
 
 Each program’s [proof register](https://amcnamara.github.io/research-complexity/#proof-paths) separates each claim from the evidence for it and the next test it needs. In a [decision report](harness/REPORT.md), the supervisor weighs the evidence and explains which questions to pursue, narrow or set aside. If a reviewed file changes, the dashboard and index flag the verdict for reassessment.
 
-The [harness guide](harness/README.md#how-the-harness-works) covers the full workflow, including independent review, publication and recovery.
+The [program and sprint directory](harness/programs/README.md) pairs each roadmap and brief with its settings. The [harness guide](harness/README.md#how-the-harness-works) covers independent review, publication and recovery.
 
 ## Which files to use
 

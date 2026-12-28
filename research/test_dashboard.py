@@ -213,7 +213,7 @@ class Portfolio(Fixture):
         (self.root / "metrics").mkdir()
         markdown = "# Earlier work\n\n$E=mc^2$\n\n```python\nprint('</script>')\n```"
         (self.root / path).write_text(markdown)
-        spec = board.plan(self.root, "one", "test") / "sprint.json"
+        spec = board.settings(self.root, "one", "test") / "sprint.json"
         board.save(
             spec,
             {

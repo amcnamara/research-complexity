@@ -1,6 +1,6 @@
 # Deterministic continuation and unavoidable work
 
-[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Previous closeout](../one-tape-time/runs/tape-dec27/reports/2026-12-27-134544-closeout.md) · [Starting control](CONTROL.md) · [Manifest](sprint.json) · [Workflow](../../../../harness/README.md)
+[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Previous closeout](../one-tape-time/runs/tape-dec27/reports/2026-12-27-134544-closeout.md) · [Starting control](CONTROL.md) · [Manifest](../../../../harness/programs/information-transport/sprints/deterministic-continuation/sprint.json) · [Workflow](../../../../harness/README.md)
 
 **First decision.** Can two continuations of the same genuine MCSP prefix force a deterministic machine to pay for more than storing a linear copy? Demand a lower bound on one actual run, with one final verdict. The strongest contrary result would be a cheap common layout serving the proposed family or a proof that the proposed argument has a fixed numerical ceiling.
 

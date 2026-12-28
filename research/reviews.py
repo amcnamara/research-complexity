@@ -33,7 +33,7 @@ def sources(root, config, parent, revision, source):
     base = board.output(root, config).relative_to(root)
     if source:
         spec = board.read(
-            board.plan(root, config["program"], config["sprint"]) / "sprint.json"
+            board.settings(root, config["program"], config["sprint"]) / "sprint.json"
         )
         if source not in spec.get("review_sources", {}).get(parent["family"], []):
             raise ValueError("historical source must be listed for this parent family")

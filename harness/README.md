@@ -2,13 +2,20 @@
 
 A **program** owns a scientific question and its history. A **sprint** is a reusable brief. A **run** is one authorized execution of that brief, with a unique ID, roster and clock. Multiple runs can share the primary checkout on `main`, even when they use the same brief. Always address a run by ID.
 
-The [program map](../programs/README.md) explains the scientific relationships. Preflight the checked-in briefs with `python3 -B -m unittest research.test_portfolio`. This creates no runs.
+The [program and sprint directory](programs/README.md) links every roadmap, brief and team configuration. The [program map](../programs/README.md) explains how the research questions connect.
+
+| To change | Open |
+|---|---|
+| Shared workflow, roles or reporting | This guide, the [supervisor](skills/supervisor/SKILL.md) and [researcher](skills/researcher/SKILL.md) skills, and the [report template](REPORT.md) |
+| Program settings and sprint defaults | `harness/programs/PROGRAM/program.json` and `harness/programs/PROGRAM/sprints/SPRINT/sprint.json` |
+| Scientific goals, claims and evidence | `programs/PROGRAM/` and its `sprints/SPRINT/` directory, including the brief and published runs |
+| Board, publication and dashboard code | The [research CLI package](../research/) |
 
 ## How the harness works
 
 One [scheduler](../research/dispatch.py) serves the checkout. It prompts each run’s supervisor at scheduled intervals. The [supervisor](skills/supervisor/SKILL.md) decides which questions to assign, and each [researcher](skills/researcher/SKILL.md) claims a ticket on that run’s [board](../research/board.py). The board tracks ownership, lease renewals and handoffs. Only the supervisor can issue new tickets.
 
-Start at [the CLI](../research/__main__.py). A program’s `program.json` and research notes describe its scope. A sprint’s `SPRINT.md` sets the research questions and `sprint.json` supplies role and timing defaults. At launch the [board](../research/board.py) records the actual roster and clock for that run. The [ticket logic](../research/tickets.py) handles claims, renewals and recovery. The [review checks](../research/reviews.py) protect independent tests and the [publisher](../research/publish.py) verifies delivery before closing a ticket.
+At launch the [CLI](../research/__main__.py) reads the assigned sprint defaults. The [board](../research/board.py) records the actual roster and clock for that run. The [ticket logic](../research/tickets.py) handles claims, renewals and recovery. The [review checks](../research/reviews.py) protect independent tests and the [publisher](../research/publish.py) verifies delivery before closing a ticket.
 
 The [supervisor standards](skills/supervisor/STANDARDS.md) cover protected research and decisions to continue or stop. The [researcher standards](skills/researcher/STANDARDS.md) cover evidence, comparisons and math notation. CHECK reads the standards after the [freeze](#independent-review).
 
@@ -101,7 +108,12 @@ For old records, [dashboard.descriptions.json](../research/dashboard.description
 
 ## Prepare a sprint
 
-Use [Representation complexity](../programs/representation-complexity/README.md) and its [first sprint](../programs/representation-complexity/sprints/consistent-representations/SPRINT.md) as examples. A new program needs a README and `program.json` with a title and repository-relative history paths. Under `programs/PROGRAM/sprints/SPRINT/` write the scientific brief in `SPRINT.md` and supply `sprint.json` with a title, positive integer `admission_hours`, later `review_hours` and distinct uppercase roles. Define one independent decision per role. Reserve CHECK for independent verification of a named ticket. Preserve earlier evidence at its original paths.
+Use the same program and sprint IDs in both trees. Preserve earlier evidence at its published path.
+
+1. For a new program, write the [program overview](../programs/representation-complexity/README.md) under `programs/`. Put the title and repository-relative history paths in the matching [program settings](programs/representation-complexity/program.json) under `harness/programs/`.
+2. Write the [scientific brief](../programs/representation-complexity/sprints/consistent-representations/SPRINT.md) in `programs/PROGRAM/sprints/SPRINT/SPRINT.md`. Define one independent decision per role. Reserve CHECK for independent verification of a named ticket.
+3. Supply [sprint defaults](programs/representation-complexity/sprints/consistent-representations/sprint.json) in `harness/programs/PROGRAM/sprints/SPRINT/sprint.json`. Include a title, positive integer `admission_hours`, later `review_hours` and distinct uppercase roles. Source paths are relative to the repository root.
+4. Link the brief and settings in the [directory](programs/README.md). Run `python3 -B -m unittest research.test_portfolio` to check them without creating a board or starting a run.
 
 Use Python 3.12 or newer from the repository root. The offline CLI uses the standard library. Live staffing and delivery use the running local Codex app server and `uv` for the pinned WebSocket client in [sessions.py](../research/sessions.py). Dispatch names the [supervisor](skills/supervisor/SKILL.md) and [researcher](skills/researcher/SKILL.md) files in this checkout directly. To route manual invocations of installed skills here too, inspect `python3 -m research.wire`. Running it with `--apply` upgrades older routes and saves backups under the Codex home.
 

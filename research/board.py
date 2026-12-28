@@ -43,7 +43,13 @@ def state(root):
 
 
 def plan(root, program, sprint):
+    """Published brief, register context and run evidence."""
     return root / "programs" / slug(program) / "sprints" / slug(sprint)
+
+
+def settings(root, program, sprint):
+    """Reusable configuration mirrors the public program and sprint IDs."""
+    return plan(root / "harness", program, sprint)
 
 
 def output(root, config):
@@ -127,8 +133,9 @@ def status(root, run, now=None):
 def launch(root, program, sprint, run, roster, now=None, *, notify=None):
     directory = plan(root, program, sprint)
     slug(run)
-    spec = read(directory / "sprint.json")
-    read(root / "programs" / program / "program.json")
+    defaults_dir = settings(root, program, sprint)
+    spec = read(defaults_dir / "sprint.json")
+    read(defaults_dir.parents[1] / "program.json")
     if not (directory / "SPRINT.md").is_file():
         raise ValueError("missing sprint brief")
     roles = spec["roles"]
