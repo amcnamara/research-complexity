@@ -190,7 +190,7 @@ function graphHeader(view,p){
   '<div class="program-tools"><div class="program-tabs">'+tabs.map(([key,name])=>
   '<a href="#'+key+'" '+(view===key||view==='connections'&&key.startsWith('connections/')?'aria-current="page"':'')+'>'+name+'</a>').join('')+
   '</div><div class="resource-links">'+(library.programMap?link('How the programs connect',map):'')+
-  link('Earlier work','#archive')+'</div></div>';
+  link('Earlier work','#archive')+blockedLink()+'</div></div>';
 }
 function progressLine(run,includeLink=false){
  const final=run.reports?.find(x=>x.endsWith('-closeout.md'));
@@ -212,8 +212,8 @@ function runCard(run){
   return '<li><a class="map-node quick-branch '+style+'" href="'+esc(b.href)+'">'+
    '<span>'+esc(b.title)+'</span><small>'+esc(statusOf(t))+'</small></a></li>';
  });
- return '<section class="map-group focus-card"><div class="section-meta">'+programBadge(p)+
-  '<span>'+dateLabel(run.as_of)+'</span></div><a class="map-heading" href="'+href+'">'+
+ return '<section class="map-group focus-card"><div class="section-meta">'+(runBadge(run)||programBadge(p))+
+  '<span>'+dateLabel(run.stopped_at||run.as_of)+'</span></div><a class="map-heading" href="'+href+'">'+
   '<h2>'+esc(p.title)+'</h2><span class="map-arrow" aria-hidden="true">→</span>'+
   '<p class="map-objective">'+esc(run.title)+'</p></a>'+progressLine(run,true)+
   '<div class="card-stats"><strong>Recent investigations</strong><span>'+totals+'</span></div>'+
@@ -247,9 +247,9 @@ function researchTree(id){
   'No sprints are running. Showing the '+(focus.length===1?'most recently updated program.':focus.length+' most recently updated programs.');
  function programRun(run){
   const s=archiveSprints.get(run.run);
-  return '<section class="program-set"><div class="section-meta">'+programBadge(p)+
+  return '<section class="program-set"><div class="section-meta">'+(runBadge(run)||programBadge(p))+
    '<span>'+s.period+'</span>'+link('Sprint history',programArchive(p))+'</div><h2>'+esc(p.title)+'</h2>'+
-   '<h3>'+esc(run.title)+'</h3>'+progressLine(run)+sprintLinks(s)+investigationGrid(groupsByRun.get(run))+'</section>';
+   '<h3>'+esc(run.title)+'</h3>'+stopDetails(s)+progressLine(run)+sprintLinks(s)+investigationGrid(groupsByRun.get(run))+'</section>';
  }
  const view=p?'program':all?'tree/all':'tree';
  area.innerHTML='<div class="portfolio">'+graphHeader(view,p)+
@@ -266,6 +266,7 @@ function investigation(key){
  const b=branchById.get(key);
  if(!b){area.textContent='Unknown investigation.';return}
  area.innerHTML='<p class="crumb">'+link('Research graph','#tree')+' '+link(b.run.title,sprintArchive(b.run))+' '+link('Sprint brief',fileUrl(b.run.brief))+'</p>'+
+  runBadge(b.run)+
   '<h1>'+esc(b.title)+' · '+esc(b.role)+'</h1><p>'+prose(b.description)+'</p>'+
   fullAssignment(b.current)+
   '<h2>Investigations and findings</h2><div id="investigation-work"></div>'+
@@ -307,7 +308,7 @@ function workDetail(key){
  const stamp=t.published?'<time datetime="'+esc(t.published)+'" title="'+esc(t.published)+'">'+dateLabel(t.published)+'</time>':'';
  area.innerHTML='<div class="work-item"><p class="crumb">'+link('Research graph','#tree')+' '+link('Sprint archive',sprintArchive(t.scope))+' '+
   link(t.scope.title+' · '+t.family,'#investigation/'+scopeOf(t.scope)+'/'+t.family)+'</p>'+
-  '<div class="section-meta">'+esc(key)+stamp+'<span class="claim-status">'+esc(statusOf(t))+'</span></div>'+
+  '<div class="section-meta">'+esc(key)+stamp+runBadge(t.scope)+'<span class="claim-status">'+esc(statusOf(t))+'</span></div>'+
   '<h1>'+prose(t.description)+'</h1>'+
   (t.warning?'<p class="review-warning">'+esc(statusOf(t))+' · Original verdict · '+esc(outcomeNames[t.outcome]||t.outcome)+'</p>':'')+
   '<div class="work-layout"><div class="work-text">'+

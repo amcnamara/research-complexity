@@ -48,6 +48,10 @@ def load_history(packed, catalogue, notes):
         if day <= "2026-11-27":
             return "branches"
         for sprint in sprints.values():
+            # A withdrawn launch is a dated stop record, never a catch-all
+            # for unrelated evidence published on the same day.
+            if sprint.get("status") == "blocked":
+                continue
             if sprint["start"] <= day <= sprint["end"]:
                 return sprint["id"]
         raise ValueError(f"no historical period for {day}")

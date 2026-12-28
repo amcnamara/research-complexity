@@ -82,7 +82,7 @@ def board(root, run, write=False):
 
 def phase(db, config, now):
     if db.execute("SELECT stopped FROM manifest").fetchone()[0] is not None:
-        return "stopped"
+        return "blocked" if config.get("blocker") else "stopped"
     if now >= config["review"]:
         return "ended"
     return "draining" if now >= config["cutoff"] else "accepting"
@@ -92,6 +92,10 @@ def snapshot(db, config, now):
     status = phase(db, config, now)
     result = {k: config[k] for k in ("program", "sprint", "run", "roles")}
     result.update({k: tickets.utc(config[k]) for k in ("start", "cutoff", "review")})
+    if status in ("stopped", "blocked"):
+        result["stopped_at"] = tickets.utc(db.execute("SELECT stopped FROM manifest").fetchone()[0])
+        if status == "blocked":
+            result["blocker"] = config["blocker"]
     # Keep descriptions distinct from private notes without migrating live boards.
     descriptions = dict(
         db.execute(
@@ -251,6 +255,21 @@ def stop(root, run, owner, reason):
             "UPDATE manifest SET stopped=?,reason=? WHERE stopped IS NULL",
             (now, reason),
         )
+        return snapshot(db, config, now)
+
+
+def mark_blocked(root, run, owner, blocker):
+    """Classify a confirmed shutdown without changing its time, private reason or history."""
+    if blocker != "model-guardrails":
+        raise ValueError("unknown run blocker")
+    with board(root, run, True) as (db, config):
+        if not owner or owner not in (config["roster"]["supervisor"], config.get("notify")):
+            raise ValueError("only the supervisor or initiating session may classify a stop")
+        now = int(time.time())
+        if phase(db, config, now) not in ("stopped", "blocked"):
+            raise ValueError("only a stopped run can be marked blocked")
+        config["blocker"] = blocker
+        db.execute("UPDATE manifest SET config=?", (json.dumps(config),))
         return snapshot(db, config, now)
 
 

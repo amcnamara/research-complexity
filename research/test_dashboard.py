@@ -11,7 +11,7 @@ from .test_board import Fixture
 class Archive(unittest.TestCase):
     def test_program_lifecycle_uses_the_actual_run_phase(self):
         for status, expected in [("accepting", "active"), ("draining", "active"),
-                                 ("stopped", "paused"), ("ended", "paused")]:
+                                 ("stopped", "paused"), ("blocked", "paused"), ("ended", "paused")]:
             runs = [{"status": status, "run": "trial"}]
             self.assertEqual(dashboard.program_status({}, runs), expected)
         self.assertEqual(dashboard.program_status({}, [{"status": "planned", "run": ""}]), "planned")
@@ -34,6 +34,10 @@ class Archive(unittest.TestCase):
         decisions = [i for s in sprints.values() for i in s["decisions"]]
         self.assertEqual(len(decisions), len(set(decisions)))
         self.assertEqual(len(decisions), 3543)
+        sampling = sprints["dec19-rp-sampling"]
+        self.assertEqual((sampling["status"], sampling["blocker"]), ("blocked", "model-guardrails"))
+        for field in ("cases", "decisions", "notes", "families"):
+            self.assertFalse(sampling[field])
         self.assertIn("physical-notebooks", sprints["physical-models"]["decisions"])
         self.assertEqual({i for s in sprints.values() for i in s["families"]}, set(range(len(families))))
         reports = [i for s in sprints.values() for i in s["notes"]]

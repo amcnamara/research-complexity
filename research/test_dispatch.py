@@ -6,6 +6,39 @@ from .test_board import Fixture
 
 
 class Scheduling(Fixture):
+    def test_classifying_a_stop_preserves_history_and_disables_dispatch(self):
+        self.issue("one")
+        self.op("one", "onea", "claim", "same")
+        self.op("one", "onea", "checkpoint", "same", "1", "original note")
+        self.op("one", "onea", "release", "same", "1", "private handoff")
+        with self.assertRaisesRegex(ValueError, "stopped run"):
+            board.mark_blocked(self.root, "one", "onelead", "model-guardrails")
+        reason = "private stop note"
+        stopped = board.stop(self.root, "one", "onelead", reason)
+        self.assertEqual(stopped["status"], "stopped")
+        self.assertNotIn("blocker", stopped)
+        for other in ("onea", "twolead", None):
+            with self.assertRaises(ValueError):
+                board.mark_blocked(self.root, "one", other, "model-guardrails")
+        with self.assertRaises(ValueError):
+            board.mark_blocked(self.root, "one", "onelead", "timeout")
+        for _ in range(2):
+            marked = board.mark_blocked(self.root, "one", "onelead", "model-guardrails")
+            self.assertEqual(marked["status"], "blocked")
+            self.assertEqual(marked["blocker"], "model-guardrails")
+            self.assertEqual(marked["stopped_at"], stopped["stopped_at"])
+            self.assertEqual(marked["tickets"], stopped["tickets"])
+            self.assertNotIn("private", str(marked))
+        with board.board(self.root, "one") as (db, config):
+            self.assertEqual(db.execute("SELECT reason FROM manifest").fetchone()[0], reason)
+            self.assertEqual(db.execute("SELECT note FROM events WHERE action='checkpoint'").fetchone()[0], "original note")
+            for at in (self.start, config["cutoff"], config["review"]):
+                self.assertIsNone(dispatch.due(db, config, at))
+        with self.assertRaises(ValueError):
+            self.op("one", "onea", "claim", "same")
+        with self.assertRaises(ValueError):
+            self.issue("one", "another", seen=1)
+
     def test_elapsed_slots_across_midnight(self):
         # Give the fixture an off-hour launch and the longer admission window.
         start = 23 * 3600 + 49 * 60 + 40

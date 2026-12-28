@@ -21,7 +21,7 @@ const archiveOwners=new Map();
 const noteTitles=new Map(library.reports);
 function registerSprint(s,program){
  const key=s.run===undefined?s.id:scopeOf(s);
- const item={...s,program,key,period:s.start?periodLabel(s.start,s.end||s.as_of):'Planned sprint'};
+ const item={...s,program,key,period:s.start?periodLabel(s.start,s.stopped_at||s.end||s.as_of):'Planned sprint'};
  if(s.tickets)item.groups=groupsByRun.get(s);
  archiveSprints.set(key,item);
  for(const id of s.decisions||[])archiveOwners.set('decision/'+id,item);
@@ -36,6 +36,20 @@ const sprintsOf=p=>[...archiveSprints.values()].filter(s=>s.program===p).sort(re
 const statusName=p=>({active:'Active',paused:'Paused',planned:'Planned',archived:'Archived'}[p.status]||'Archived');
 const programBadge=p=>'<span class="program-badge '+(p.status||'archived')+'">'+statusName(p)+'</span>';
 const nLabel=(n,name)=>n.toLocaleString('en-US')+' '+name+(n===1?'':'s');
+const blockedRuns=[...archiveSprints.values()].filter(s=>s.status==='blocked').sort(recentFirst);
+const blockedLink=()=>blockedRuns.length?link('Blocked runs ('+blockedRuns.length+')','#archive?kind=Blocked&browse=1'):'';
+const blockLabel=s=>s.blocker==='model-guardrails'?'Blocked by model guardrails':'Blocked';
+function runBadge(s){
+ if(s.status!=='blocked')return '';
+ return '<span class="run-blocked">'+blockLabel(s)+'</span>';
+}
+function stopDetails(s){
+ if(s.status!=='blocked')return '';
+ const at=s.stopped_at||s.end;
+ const time=at?dateLabel(at)+' at '+at.slice(11,19)+' UTC':'';
+ return '<p class="stop-details">'+esc(s.run||s.key)+' · Stopped '+esc(time)+
+  (s.withdrawal?' · Withdrawal '+commitLink(s.withdrawal):'')+'</p>';
+}
 function archiveTrail(id){
  const s=archiveOwners.get(id);
  return link('Research archive','#archive')+(s?' '+link(s.program.title,programArchive(s.program))+' '+link(s.title,sprintArchive(s)):'');
@@ -89,17 +103,17 @@ function archiveTopics(){
 }
 function programCard(p){
  const series=sprintsOf(p);
- const period=periodLabel(series.at(-1)?.start,series[0]?.as_of||series[0]?.end);
+ const period=periodLabel(series.at(-1)?.start,series[0]?.stopped_at||series[0]?.as_of||series[0]?.end);
  const first=series.length>3?[...series.slice(0,2),series.at(-1)]:series;
  return '<section class="archive-card"><div class="section-meta">'+programBadge(p)+
   '<span>'+period+'</span></div><h2>'+link(p.title,programArchive(p))+'</h2>'+
   (p.question?'<p>'+esc(p.question)+'</p>':'')+
-  '<ul>'+first.map(s=>'<li>'+link(s.title,sprintArchive(s))+'</li>').join('')+'</ul>'+
+  '<ul>'+first.map(s=>'<li>'+link(s.title,sprintArchive(s))+runBadge(s)+'</li>').join('')+'</ul>'+
   '<a class="more-link" href="'+programArchive(p)+'">View '+nLabel(series.length,'sprint')+' →</a></section>';
 }
 function sprintList(p){
  return '<h2 class="section-title">Sprints</h2><div class="archive-list">'+sprintsOf(p).map(s=>
-  '<section><div class="section-meta">'+s.period+'</div><div><h3>'+link(s.title,sprintArchive(s))+'</h3>'+
+  '<section><div class="section-meta">'+s.period+runBadge(s)+'</div><div><h3>'+link(s.title,sprintArchive(s))+'</h3>'+
   (s.summary?'<p>'+esc(s.summary)+'</p>':'')+
   (s.tickets?'<p class="sub">'+nLabel(s.tickets.filter(t=>t.state==='done').length,'return')+' · '+
     nLabel(s.reports.length,'report')+'</p>':'')+'</div>'+
@@ -116,9 +130,10 @@ function archiveHome(page='',key=''){
  }
  const header=p?'<p class="crumb">'+link('Research archive','#archive')+
   (sprint?' '+link(p.title,programArchive(p)):'')+(reports?' '+link(sprint.title,sprintArchive(sprint)):'')+'</p>'+
-  '<div class="section-meta">'+programBadge(p)+(sprint?'<span>'+sprint.period+'</span>':'')+
+  '<div class="section-meta">'+(sprint&&runBadge(sprint)||programBadge(p))+(sprint?'<span>'+sprint.period+'</span>':'')+
   (p.sprints?'<span>Retrospective grouping</span>':'')+'</div>'+
   '<h1>'+esc(reports?'Sprint reports':sprint?.title||p.title)+'</h1>'+
+  (sprint?stopDetails(sprint):'')+
   (reports?'<p>'+esc(sprint.title)+'</p>':sprint?(sprint.summary?'<p>'+esc(sprint.summary)+'</p>':'')+
   progressLine(sprint)+sprintLinks(sprint)+featuredDirections(sprint):(p.question?'<p>'+esc(p.question)+'</p>':'')+programResources(p)):
   '<div class="program-intro"><div><h1>Research archive</h1>'+
@@ -129,11 +144,15 @@ function archiveHome(page='',key=''){
   const shelf=(name,items)=>items.length?'<h2 class="section-title">'+name+'</h2><div class="atlas-grid">'+items.map(programCard).join('')+'</div>':'';
   browse='<div class="resource-links">'+link('Historical directions and sources','#archive/topics')+
    link('Search cases','#cases')+link('Archived proof paths','#proof-history')+
-   link('Sensor example','#sensor')+'</div>'+
+   link('Sensor example','#sensor')+blockedLink()+'</div>'+
    shelf('Archived programs',all.filter(x=>statusName(x)==='Archived'))+
    shelf('Research programs',all.filter(x=>statusName(x)!=='Archived'));
  }else if(!sprint)browse=sprintList(p);
  else if(!reports&&sprint.tickets)browse=investigationGrid(sprint.groups);
+ else if(!reports&&sprint.status==='blocked'){
+  area.innerHTML='<div class="archive-page">'+header+'</div>';
+  return;
+ }
  const name=reports?'reports':sprint?'this sprint':p?'this program':'all programs';
  area.innerHTML='<div class="archive-page">'+header+
   '<div class="archive-tools"><input type="search" id="treeq" aria-label="Search '+name+'" placeholder="Search '+name+' by question, finding or evidence…">'+
@@ -156,6 +175,10 @@ function archiveIndex(program,sprint,reportsOnly){
   rows.push({kind,title,href,label,status,text:normal([title,label,status,nullResult,...scope,...fields].join(' '))});
  }
  if(!reportsOnly){
+  if(!sprint)for(const s of blockedRuns){
+   if(allowed.has(s))add('Blocked',s.title,sprintArchive(s),blockLabel(s)+' · '+s.key,
+    'barrier',[s.summary,s.blocker,s.stopped_at||s.end],s);
+  }
   const returned=workRows.filter(t=>allowed.has(archiveSprints.get(scopeOf(t.scope)))&&
    (t.state==='done'||t.outcome||t.state==='parked'));
   for(const t of returned.sort((a,b)=>(b.published||'').localeCompare(a.published||''))){

@@ -40,6 +40,11 @@ def main():
     stop = commands.add_parser("stop")
     stop.add_argument("run")
     stop.add_argument("reason", type=board.tickets.nonempty)
+    blocked = commands.add_parser(
+        "mark-blocked", help="classify a stopped run without changing its shutdown time"
+    )
+    blocked.add_argument("run")
+    blocked.add_argument("blocker", choices=["model-guardrails"])
     ticket = commands.add_parser("ticket")
     ticket.add_argument("run")
     ticket.add_argument("args", nargs=argparse.REMAINDER)
@@ -162,6 +167,8 @@ def main():
         )
     if args.action == "stop":
         return board.stop(root, args.run, args.owner, args.reason)
+    if args.action == "mark-blocked":
+        return board.mark_blocked(root, args.run, args.owner, args.blocker)
     if args.action == "ticket":
         return board.operate(root, args.run, args.owner, args.args)
 

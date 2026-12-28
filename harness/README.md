@@ -92,6 +92,10 @@ Use `python3 -m research dashboard` for a local copy in `.research-cache/program
 
 A program is **Active** while a run is accepting work or draining. After its last run ends the program appears as **Paused**. To move a retired program into the archive, set `"status": "archived"` in its `program.json`. Active runs take precedence. Programs awaiting their first run appear as **Planned**. These labels only affect the dashboard.
 
+[Blocked runs](https://amcnamara.github.io/research-complexity/#archive?kind=Blocked&browse=1) lists whole runs stopped by model guardrails. After a confirmed shutdown, the supervisor or the conversation registered for updates can run `python3 -m research mark-blocked RUN model-guardrails`. This classifies an already stopped board. The stop time, private reason, assignments and dispatch history stay intact. The next published status snapshot carries the flag to Pages. Keep private notes and session IDs out of that snapshot. For a withdrawn launch predating the harness, use a dated entry in `research/dashboard.history.json` with a link to its withdrawal commit.
+
+Leave ordinary stops, missed slots, service errors and individual blocked tickets under their own statuses.
+
 Optional `groups`, `directions` and `starting_points` in a sprint’s JSON supply graph headings and links to earlier work. Add a short, scoped closeout summary under `progress` by run ID in [dashboard.descriptions.json](../research/dashboard.descriptions.json). The graph shows it alongside the published closeout.
 
 Run `python3 -m unittest research.test_dashboard research.test_portfolio` to check the index and generated page. For an optional browser check, run `node --test research/test_dashboard.cjs` with Puppeteer available to Node. Set `CHROME_BIN` to use an existing Chrome executable. The browser test builds a temporary copy from public records.

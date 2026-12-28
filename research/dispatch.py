@@ -13,7 +13,7 @@ LEASE = 20 * 60
 
 
 def due(db, config, now):
-    if board.phase(db, config, now) == "stopped":
+    if board.phase(db, config, now) in ("stopped", "blocked"):
         return None
     elapsed = min(now, config["review"]) - config["start"]
     if elapsed < 0 or now >= config["review"] + board.CLOSEOUT_GRACE:
