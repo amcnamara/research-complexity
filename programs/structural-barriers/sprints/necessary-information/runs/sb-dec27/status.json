@@ -16,8 +16,8 @@
   "cutoff": "2026-12-28T02:35:51Z",
   "review": "2026-12-28T04:35:51Z",
   "status": "accepting",
-  "as_of": "2026-12-28T00:55:18Z",
-  "catalog_revision": 130,
+  "as_of": "2026-12-28T00:56:41Z",
+  "catalog_revision": 131,
   "tickets": [
     {
       "id": "sb-chain",
@@ -1458,9 +1458,9 @@
       "state": "active",
       "epoch": 2,
       "claimed_at": "2026-12-28T00:32:34Z",
-      "expires_at": "2026-12-28T01:48:22Z",
+      "expires_at": "2026-12-28T01:56:00Z",
       "description": "At order $\\lfloor a/2-\\sqrt{a\\log_2 a}\\rfloor$, do identical full profiles transfer linear work movement within a polylogarithmic factor in $a$ for arbitrary input layouts?",
-      "checkpoint_at": "2026-12-28T00:48:22Z"
+      "checkpoint_at": "2026-12-28T00:56:00Z"
     },
     {
       "id": "sb-critical-error",
@@ -1532,8 +1532,7 @@
       "epoch": 2,
       "claimed_at": "2026-12-28T00:32:24Z",
       "expires_at": null,
-      "description": "At error $t^2/n^2$ on read-once lookup with $n=2^{4t}$, can exactly $\\lceil n^2/t^2\\rceil$ public seeds still give $O(2^nt/\\log t)$ gates?",
-      "checkpoint_at": "2026-12-28T00:47:21Z"
+      "description": "At error $t^2/n^2$ on read-once lookup with $n=2^{4t}$, can exactly $\\lceil n^2/t^2\\rceil$ public seeds still give $O(2^nt/\\log t)$ gates?"
     },
     {
       "id": "sb-rare-vertical",
@@ -1541,10 +1540,10 @@
       "family": "REUSE",
       "test": "Your unrestricted proof at 9c320621463f091b8648ea0d07d881f7bd211536 uses two horizontal indicators. With bounded short horizontal access, the product bound through three indicators gives long vertical credit $2/3$ and matching nested lists in the supervisor rare reads report at 69086bf0aff6957cae2f5df7b1d9f4cda8e73323. Test whether the same credit persists with unrestricted horizontal indicators or a joint layer construction beats it. Keep the primary comparisons and project math conventions.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 2,
       "claimed_at": "2026-12-28T00:34:23Z",
-      "expires_at": "2026-12-28T01:52:36Z",
+      "expires_at": null,
       "description": "With unrestricted horizontal access and a third short vertical read on at most $1/1000$ of random requests in the limit, can the report rate drop below $2^{-3000/3499}$?",
       "checkpoint_at": "2026-12-28T00:52:36Z"
     },
@@ -1557,9 +1556,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-28T00:41:42Z",
-      "expires_at": "2026-12-28T01:54:04Z",
+      "expires_at": "2026-12-28T01:56:30Z",
       "description": "Do two noisy first bits and one exact second bit always permit both chain lengths $O(\\sqrt{w\\log_2(w+2)})$?",
-      "checkpoint_at": "2026-12-28T00:54:04Z"
+      "checkpoint_at": "2026-12-28T00:56:30Z"
     },
     {
       "id": "sb-check-placement",
@@ -1586,6 +1585,18 @@
       "expires_at": "2026-12-28T01:54:59Z",
       "description": "Can paired early errors still save noisy ladder reads when the pairing is disclosed only after choosing the second list?",
       "checkpoint_at": "2026-12-28T00:54:59Z"
+    },
+    {
+      "id": "sb-one-revisit",
+      "question": "Use --obligation redesign. Take $n\\ge2$, $h=2^n$, arbitrary binary addresses $x,i$ of length $n$ and a binary table $V$ of length $h$. Compute $[x=i]V_i$ exactly by one deterministic finite acyclic branching program. Each nonterminal reads one input wire with two outgoing edges. Local descriptions free, no extra state. On each actual input read every table wire exactly once and every address wire at least once, with at most $2n+1$ total address queries, no order, run or layer bound. The repeated wire, if any, may depend on the input. Charge all gates including terminals. Must every family have size $\\Omega(hn)$ or can one obtain a ratio to $hn$ tending to zero on a sequence? Bounded probe until 02:34 UTC Dec 28 or resolution. Structural only. No cryptanalysis or solver development.",
+      "family": "REDESIGN",
+      "test": "The full-coverage lower bound with no repeats is checked at a66bf941472ee92715a34b725cf758d95d13d45d and sb-check-omissions. The old capped-reread question priced layered width with many repeats. Test whether a single late address query invalidates prefix splicing or query-set identities in a gate lower bound. Use a globally fixed repeated wire as a control. Separate an impossible directed path from realizable executions and a proof failure from an actual construction. Keep prior comparisons and project math conventions.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Does permitting a single address reread per actual execution lower the exact gate cost of full table coverage below order $h\\log_2 h$?"
     }
   ]
 }

@@ -1,0 +1,33 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-rare-vertical",
+  "question": "Use --obligation reuse. As primes $D$ grow put $h=D^3$. A supplier sends $h$ bits about an arbitrary word in $[h]^h$ on $\\mathbb F_D^3$ before demand. Requests are singletons, vertical lines and all lines of slopes $1,2,3$ in the horizontal layers. The observer knows the request and any binary table on letters. Allow full supplier access on horizontals and singletons, but at most three contiguous intervals each of length at most $u=o(h)$ on a vertical. Addresses can depend on tape, table and request and any previous replies. The reader receives only request, addressed letters, public tape and fixed $q$-bit report including control. Work and descriptions free. Each fixed word, table and request before independent public coins requires probability at least $2/3$ of at most $b=o(D)$ wrong answers jointly per line and none on a singleton. Let $\\theta_D$ be the probability of taking a third read under independent uniform word, table and vertical and the public tape. Suppose $\\limsup\\theta_D\\le1/1000$. Is $\\liminf q/h\\ge 2^{-3000/3499}$ still necessary, or can a redesign achieve a strictly smaller limiting rate? Protect through 21:34 UTC or resolution as a bounded probe. Structural only. No cryptanalysis or solver development.",
+  "family": "REUSE",
+  "test": "Your unrestricted proof at 9c320621463f091b8648ea0d07d881f7bd211536 uses two horizontal indicators. With bounded short horizontal access, the product bound through three indicators gives long vertical credit $2/3$ and matching nested lists in the supervisor rare reads report at 69086bf0aff6957cae2f5df7b1d9f4cda8e73323. Test whether the same credit persists with unrestricted horizontal indicators or a joint layer construction beats it. Keep the primary comparisons and project math conventions.",
+  "verifies": null,
+  "summary": "With full horizontal access and at most three short vertical reads, $\\limsup\\theta_D\\le1/1000$ gives sharp report rate $2^{-3000/3499}$ even for $b=o(D)$ line errors.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-all-horizontal"
+  ],
+  "subjects": [
+    "communication complexity",
+    "local decoding",
+    "cell sampling"
+  ],
+  "significance": "Three dependent horizontal directions retain the same sharp third-read cost under full horizontal access. Attaining the target rate under this allowance forces $\\theta_D\\to 1/1000$.",
+  "prior": "The earlier full horizontal proof gave coefficient $7/6-\\theta_D/2$. The rare reads report obtained $7/6-\\theta_D/3$ with bounded horizontal access and supplied the matching construction. Manurangsi and Raghavendra, ICALP 2017 Lemma 26, pay inverse tuple density, at least $27D$ for these ordered triples. Here the predictions on vertical windows factor with controlled errors. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-vertical/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-vertical/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-vertical/check.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-vertical/Rare.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-rare-vertical/replay.sh"
+  ],
+  "published": "2026-12-28T00:56:41Z",
+  "obligation": "reuse",
+  "premises": "Growing primes $D$, $h=D^3$ positions in $\\mathbb F_D^3$, arbitrary word over $[h]$ and binary table. One $h$-bit supplier message before demand, full access for singletons and horizontal slopes $1,2,3$, at most three adaptive $o(h)$-bit intervals on a vertical. The observer knows request and table. The reader sees request, addressed letters, public tape and fixed $q$-bit report including control. Work and descriptions free. For each fixed input before public coins require success $2/3$ up to $b=o(D)$ mistakes jointly on each requested line and none on a singleton. The third-read frequency $\\theta_D$ averages over uniform independent word, table, vertical and the tape. Attainment uses $O(D^2)$-bit intervals.",
+  "gap": "Candidate for the assigned regime. If both horizontal access and access after the second vertical read are unrestricted, the vertical window sets can be unbounded and the overlap estimate no longer applies. Independent verification and priority remain open."
+}
