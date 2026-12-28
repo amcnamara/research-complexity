@@ -1,0 +1,68 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-check-peel",
+  "question": "Fix any finite vertex palette. For a nonnegative size $n$, consider all simple undirected graphs on $[n]$ of maximum degree three. At each centre take the coloured induced graph on all vertices at distance at most two with the centre distinguished and each vertex annotated by its true degree in the whole graph. Retain all edges among these vertices. Types identify rooted colour- and degree-preserving isomorphisms, forgetting vertex names. The histogram counts these types in one graph. Is there a deterministic algorithm on $1^n$ writing the entire distribution by histogram in polynomial total bit time, with exact binary counts of labelled graphs, for each of two settings? In the first count every assignment of the palette on the vertices as part of the object. In the second a prescribed assignment on $[n]$ is supplied. No graph, decomposition or advice is given. The empty graph contributes once at zero. Also assess the corresponding distribution by number of vertices admitting a closed walk of length five, including the exact middle coefficient at positive even sizes. Freeze an independent adverse test and prior exposure before disclosure. Obtain the designated revision after freeze. Report verdicts by implication, dependencies, exact scope and verification limits.",
+  "family": "CHECK",
+  "test": "Record an independent falsification test and prior exposure before obtaining the proof. Check each conclusion and the resource accounting separately at the designated revision.",
+  "verifies": "l2-count-four",
+  "summary": "For a fixed finite palette, all labelled subcubic two-ball histogram counts and five-step vote totals are computable in polynomial bit time from unary size, with free or prescribed colours.",
+  "outcome": "confirmed",
+  "links": [
+    "reproduces=logic2-dec27/l2-count-four",
+    "uses=logic2-dec27/l2-count",
+    "uses=logic2-dec27/l2-width-replace"
+  ],
+  "subjects": [
+    "rooted ball histograms",
+    "exact model counting"
+  ],
+  "significance": "All three conclusions hold at the pin. Independent enumeration gives the same histogram coefficients through five labels and 140 middle graphs on six labels. An alternative local contradiction and a symmetric polynomial check support the elimination and representative weights.",
+  "prior": "Bordenave and Coste, Theorem 3, treat universal-cover realizability. Zou et al., Theorem 2.2, count labelled structures of bounded treewidth. Kuželka, Proposition 4 and Theorem 4, and Kůla et al., Theorem 3.2, treat fixed logical counting problems. The selected-return and multiplicity argument here allows unrestricted graph width. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-peel/review.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-peel/checks.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-peel/labelled.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-peel/window.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-peel/Window.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-peel/weights.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-peel/palette.py"
+  ],
+  "published": "2026-12-28T02:05:44Z",
+  "obligation": "realization",
+  "premises": "Simple undirected graphs on $[n]$, maximum degree three. Each rooted induced radius-two type includes every rim edge, vertex colours and true ambient degrees. Count each labelled graph with each colouring, or count graphs for a supplied assignment. The signed sum, bounded elimination on multigraph walks, reversible block data and rational choice corrections are all charged. Exact binary output includes the empty case.",
+  "gap": "The proof is by hand with formal and finite checks of specific steps. The full bounded-type table was not implemented. Constants depend on the fixed palette and are enormous. No verdict on six-step relations, pruning or unrestricted rank-four counting.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T01:39:57Z",
+      "test": "Try to invalidate multiplicities by exploiting many overlapping short cycles, repeated components, or multiple valid decompositions of one labelled graph. Independently enumerate small labelled objects with a small asymmetric prescribed colour class and also with all colourings. Compare full rooted induced degree-marked histograms, colour-fibre sizes, total counts and a direct fifth adjacency-power diagonal against the proposed aggregation. Include the empty case, a chord or lateral edge between boundary vertices, unequal true degrees on identical balls and a root next to a triangle with no simple five-cycle. Audit that local choices extend jointly without loops, duplicates, symmetry overcounts or uncharged growth of states, arithmetic or output.",
+      "exposure": "Reused CHECK session. I previously read program and sprint materials and reviewed the finite two-ball replacement and its length-five projection, graph assembly, rank-four splitting, CLOCK, prefix and census claims. I know the danger of confusing support with labelled multiplicities, and have seen index leads and related graph literature. I cannot rule out incidental exposure but do not recall reviewing a proof of this distribution claim. No state, parent, sprint or search was reopened for this assignment before this test."
+    },
+    "pin": {
+      "at": "2026-12-28T01:40:22Z",
+      "revision": "0381922cb432341e29612cd2660d0d0dbd85cc6a",
+      "files": {
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/Choices.lean": "9d2b13f40bd439e77c858fc8389636a1c774976a1a9cc23dd5a56075eeebb425",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/Visits.lean": "6e3ddee6d30e46a72a6e26915875b7aa7488c3fe50b86d062928786160679006",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/aggregate.md": "1d58bcf15e299a5eb86acf240782d768fddd29967035e28f36a5455a135aa0af",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/aggregate.py": "032788b6d0610c964d408729f6b6a2f7b1b101885f806e2da229b65a85d26aa3",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/count.md": "84aeace0237bcba80277c42021e1960597418497465921f783a463410cdc02fe",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/difference.md": "f1bdfb2c4d1c512740e5ba670ebd9e907b4a957ca1d67ac5f1c12ff4699069b9",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/difference.py": "24085df801bf25ac498cc6a0b7acc4aab87da68611fca8f59d0cb8c19d8874f5",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/direct.py": "7e7d93933fe69fc8d2ac69059efe01031149f77b3704d3a40ce2642ef0622b3f",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/middle.md": "5130bc9658a3eaefbbc5185ffac0199d87c80b843975a665efec6862caeaebb4",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/patches.py": "293c9043c24773923af7a76120646163c8d1964b44a37db81e09234b8b051aff",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/peel.md": "33dc829041bb5c21c05032ccd0fa0bdc6944fb8e78490dcbae88e1c88c2b369c",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/peel.py": "2d77e245244c946043ff53a566b49779c63ae3c8217b6a2bf63c3f5981dc4851",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/powers.py": "901d5b9d5b7ad4ce4e26287abd7648848779af0655e17b0bb505c59ea16eea4f",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/quotient.md": "b7b3bf3e79cef87c7d118d02a9fd978004dd691ec2cfb54892d8fc9418b02221",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/result.md": "27aeaef8ede3703b3120cdd61355b39fcdc74441c771efc9028d7942c7feccf4",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/six.py": "7905a6d31829442b466d391f3ade10471a41133cbee3f97b929a0ba0dd4b2829",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/sparse.md": "c765a085992742996988636e2574892c6e5ecc0c7c405fffa15ae91cdb485d10",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-four/sparse.py": "20c6518dacc1321a25b5cd154534376a83f866ee45e4b7f06168550440a31670",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/results/l2-count-four.json": "1e2683da3de376367b96fb2b8bebf9baa5fa4b1d4b6fd21108df4731f9eb1046"
+      }
+    }
+  }
+}
