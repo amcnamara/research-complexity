@@ -1,0 +1,34 @@
+# Keeping the mass of the observation in every estimate
+
+Use the [ordered sole-isolate laws](https://github.com/amcnamara/research-complexity/blob/53cdd81340f6437c0b64961cebe928439e183bdc/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-free/result.md#common-data). At fixed side $s$ and order $`n=2cs^2`$, write $p(E)$ for the mass of a retained observation $E$ including its named centres, entire balls and root comparisons. Duplicate names are queried only once. Allow a nonnegative measure of arbitrary total mass common to all tables. We will use a positive linear weighting and restrictions.
+
+Write $`[T]_E`$ for the unnormalized sum of a test $T$ with $E$ imposed, and $`b=p(E)`$ when $E$ is understood. Each term uses the union of its readings and those of $E$. Sum out all unspecified cross-comparisons. Thus $`[1]_E=b`$. A test can be a formal sum of tests on different sets of names. It need never be jointly defined as a random variable on one graph. The [restriction argument](https://github.com/amcnamara/research-complexity/blob/7002ba4dcaa189c3dbe5b82b32fb7df50df0709a/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-free/review.md#tests-and-scope) applies to adaptive tests as well. A branch with specified full observations has just the corresponding joint mass. Projecting an observation onto fewer names cannot decrease this mass.
+
+## Absolute errors
+
+For a nonnegative scale $e$ say a quantity is **small at scale** $e$ and write $`O_*(e)`$ if its absolute value is at most $`K(n)e`$ for some $`K(n)\le 2^{P(n)}`$ with an effective polynomial $P$ with nonnegative coefficients. This estimate must be uniform over all indicated laws, parameters, branches, retained names and observations. Use $`u\simeq v`$ for $`u-v=O_*(e)`$ at the current scale. A rare event at this scale has mass $`O_*(e)`$, without a factor $b$ on the right. We can use zero for $e$. Constants are allowed to depend on the fixed scans and compiler. No input probability or denominator enters $P$.
+
+The proofs below use the following accounting.
+
+1. At most $n$ centres are observed. Even an adjacency matrix on all $n$ names per answer, vertex lists, the choice and order of questions, and every comparison at every stage take $`O(n^4)`$ bits together. Any one sum used here indexes at most a polynomial number of names, paths, readings, bounded words and integer parameters per term. The number of terms, including refinements and coincidences, is bounded by two to an effective polynomial. All coefficients have the same magnitude bound. For instance $`\binom n\ell\le2^n`$, ordered tuples have at most $`n^n`$ choices when $`\ell\le n`$, and the moduli used below are polynomial in $n$. A direct sum of this many small errors is small.
+2. Inserting an extra experiment of mass $`b+O_*(e)`$ costs $`O_*(e)`$ **if** this estimate holds with the original term retained. Expand into full readings first. Multiply each mass error by the term's fixed value on that reading, then sum. This works for signed terms too. A bad reading of small mass stays small inside a larger fixed tuple by projection. Conversely, a property proved on a refinement with small exceptional mass passes to the original reading if the refinement projects with small error. In particular, if a unit count is tested under a reading already exhibiting two distinct contributions, $`2b\le b+O_*(e)`$ makes that reading rare.
+3. For a move with a local inverse, insert both endpoints. If a tested source has a uniquely indicated target and the indicated reverse returns it, summing the incidence over the target gives the source term. The other summation order gives the target term by the same check. Failure of either direction on small mass costs a small error by rules 1 and 2. This works for several coordinates of a tuple, with equality and distinctness preserved on the good comparisons. For example a partial map may have missing targets. Total target mass less used mass is exactly the missing mass if the used steps are injective. A small total of nonnegative omissions bounds every further joint omission. All arithmetic here concerns the same retained $E$.
+4. If a sequence of at most $`h(n)`$ transformations with $h$ an effective polynomial has linear error recurrence $`e_{i+1}\le K(e+e_i)`$ for one uniform factor $`K\ge1`$ as above and $`e_0\le K e`$, then $`e_i\le(2K)^{i+1}e`$. The logarithm of this factor is at most $`(h+1)(1+P(n))`$. A fixed number of nested applications still has polynomial logarithm. We will exhibit the parameters that decrease at each repetition. A sequence as long as the number of possible transcripts would lack this justification.
+
+These rules never multiply approximate conditional means. For example, to include several extra representatives of the same row, one inserts them one at a time **inside** each required term. To use a tested assertion in a larger tuple it suffices to bound the exceptional mass on a small projection. There is no need to show that *every* atom of positive mass has the assertion.
+
+## A bound for improving a retained list
+
+Suppose objects $x$ have nonnegative mass $`b_x`$ and integer rank from zero to $h$, an effective polynomial. Let $`z_x`$ be the maximum mass among strictly smaller ranks, or zero for an empty set. If uniformly
+
+```math
+ b_x\le K(e+z_x),\qquad 1\le K\le 2^{P(n)},
+```
+
+then $`b_x\le (2K)^{h+1}e`$. Induct on the rank as in rule 4. Only finiteness is needed for the maximum. One can equally use a specific improving object. The proof can follow a single branch, even if there are exponentially many possible branches.
+
+For the application it suffices that each offending extension of $x$ **projects** to some smaller-rank object. The extension itself has mass at most $`z_x`$. Testing the retained $x$ with allowance $`e+z_x`$ therefore treats all such extensions as errors. Neither a lower bound for an arbitrary positive atom nor all the competing objects on one observation is needed.
+
+Two ranks will be essential. For a tape, use the farthest key of a whole short list. Insert an omitted earlier marker and drop the farthest one. For decisions, first increase the length of the list up to one over the allowed number, then decrease just the measured last time. This avoids two potential losses. A very early marker may have arbitrarily tiny mass. Also, a bound relative to the current mass after choosing a marker can be ruined by many later choices. The whole-list replacement is assessed with **all** chosen markers already retained.
+
+[Loss.lean](Loss.lean) verifies the rank recurrence, replacement of a maximal key, duplicate charge and insertion inequality. The uses of common refinements and the particular observations in each application are hand arguments.
