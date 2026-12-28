@@ -49,6 +49,40 @@ theorem unique_loss (old test : V → ℤ)
   rw [sum_sub_distrib] at lower
   linarith only [lower, nonneg, bounded]
 
+/-- A witness with a sufficiently small deletion count supplies both directions
+of periodicity. Different witnesses may use different progression steps.
+Here B may be chosen to be C factorial. -/
+theorem density_period (S : ℕ → Prop) (C B N : ℕ)
+    (steps : ∀ d, 1 ≤ d → d ≤ C → d ∣ B)
+    (pos : 0 < N) (large : 4*C ≤ N) (slack : 2*B ≤ N)
+    (test : ∀ m, N ≤ m → S m → ∃ s, 4*C*s ≤ m ∧
+      (m ≤ C*(s+1) ∨ ∃ a d j, a ≤ C*(s+1) ∧ 1 ≤ d ∧ d ≤ C ∧
+        m = a + d*j ∧ ∀ i, S (a + d*i))) :
+    ∀ n, N ≤ n → (S n ↔ S (n+B)) := by
+  have progress (m : ℕ) (hm : N ≤ m) (h : S m) :
+      ∃ a d j, a+B ≤ m ∧ 0 < d ∧ d ∣ B ∧
+        m = a + d*j ∧ ∀ i, S (a + d*i) := by
+    obtain ⟨s, hs, alt⟩ := test m hm h
+    have sm : 2*(C*(s+1)) ≤ m := by linarith
+    rcases alt with stop | ⟨a,d,j,ha,hd,hc,eq,ap⟩
+    · omega
+    · exact ⟨a,d,j, by omega, hd, steps d hd hc, eq, ap⟩
+  intro n hn
+  constructor
+  · intro h
+    obtain ⟨a,d,j,_,_,⟨k,hk⟩,eq,ap⟩ := progress n hn h
+    have e : n+B = a+d*(j+k) := by rw [eq,hk]; ring
+    exact e.symm ▸ ap (j+k)
+  · intro h
+    obtain ⟨a,d,j,ha,hd,⟨k,hk⟩,eq,ap⟩ := progress (n+B) (by omega) h
+    have bound : k ≤ j := Nat.le_of_mul_le_mul_left (by omega) hd
+    have e : n = a + d*(j-k) := by
+      have f : d*j = d*(j-k) + d*k := by
+        rw [← Nat.mul_add, Nat.sub_add_cancel bound]
+      omega
+    exact e.symm ▸ ap (j-k)
+
+#print axioms density_period
 #print axioms fill
 #print axioms unique_loss
 end LateralBalance
