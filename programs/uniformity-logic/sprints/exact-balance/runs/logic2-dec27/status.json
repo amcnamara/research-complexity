@@ -18,8 +18,8 @@
   "cutoff": "2026-12-28T08:26:07Z",
   "review": "2026-12-28T10:26:07Z",
   "status": "accepting",
-  "as_of": "2026-12-28T02:31:23Z",
-  "catalog_revision": 90,
+  "as_of": "2026-12-28T02:32:23Z",
+  "catalog_revision": 92,
   "tickets": [
     {
       "id": "l2-clock",
@@ -861,9 +861,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-28T02:05:39Z",
-      "expires_at": "2026-12-28T03:30:11Z",
+      "expires_at": "2026-12-28T03:31:46Z",
       "description": "Can a certified partial sum of the original digit weights recover the history count at the required precision?",
-      "checkpoint_at": "2026-12-28T02:30:11Z"
+      "checkpoint_at": "2026-12-28T02:31:46Z"
     },
     {
       "id": "l2-count-cover",
@@ -1103,11 +1103,36 @@
       "family": "COUNT",
       "test": "Compare the predicted coefficient with exhaustive labelled small orders and a case with overlapping choices. Charge the bit sizes and describe where ordinary bounded-cut assembly succeeds or breaks.",
       "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-28T02:31:45Z",
+      "expires_at": "2026-12-28T03:31:52Z",
+      "description": "Determine the labelled distribution of marks with a saturated vertex in layer four.",
+      "checkpoint_at": "2026-12-28T02:31:52Z"
+    },
+    {
+      "id": "l2-check-effects",
+      "question": "There are $N$ independent sets $A_i$, each uniformly distributed over all half-sized subsets of a universe of even size $m_i$. Let $m=\\min_i m_i$ and $1\\le k\\le m/2$. A row is the probability over independent-of-input coins of a Boolean predicate of all incidence bits. For each fixing of coins and each true input on the entire Boolean cube some at most $k$ of its literals suffice for truth on every completion. Positive and negative literals are allowed. For a row $P$, write $\\Delta_i$ for the absolute difference of its probabilities when the $i$th set alone is filled or emptied with other sets held fixed. Is $\\mathbb E\\sum_i\\Delta_i\\le\\binom{m}{k}/\\binom{m/2}{k}$? Check also the same claim under a false-input certificate assumption instead. For any finite nonempty family of signed linear combinations of rows with sum of absolute coefficients at most $L$ per combination, is there one location and common background with mean absolute change at most $L\\binom{m}{k}/(N\\binom{m/2}{k})$? For dyadic $N$ with $m\\ge 2^N$ and fixed $L$ assess whether the bound tends to zero below $\\log_2 N-\\omega(1)$ and whether $O(N)$ raw rows of width $\\log_2 N+2$ can distinguish every location of a full set from every empty exception with all other sets half-sized and $o(N)$ corrupted replies. Each reply must be one at probability at least $2/3$, zero at most $1/3$, and may be either otherwise. Only finite observations and their error model are in scope. No fixed source or time implication is assigned. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+      "family": "CHECK",
+      "test": "Freeze an independent test and prior exposure before obtaining the designated revision. Report separate verdicts with hypotheses and verification limits.",
+      "verifies": "l2-synth-center",
       "state": "open",
       "epoch": 0,
       "claimed_at": null,
       "expires_at": null,
-      "description": "Determine the labelled distribution of marks with a saturated vertex in layer four."
+      "description": "Check the finite sensitivity bound for predicates with bounded certificates."
+    },
+    {
+      "id": "l2-check-joint",
+      "question": "On each labelled simple undirected graph of maximum degree at most three on $[n]$, vary the singleton mark across all vertices. Let $L_i$ be the vertices at shortest distance $i$ from the mark. Put $S=\\{x\\in L_3\\mid N(x)\\not\\subseteq L_2\\}$. Bit $a$ is one if $S$ is nonempty and some vertex in $L_2$ is adjacent to all members of $S$. Bit $b$ is one if some vertex of $L_4$ is adjacent to all members of $L_3$. Is the exact labelled distribution of the number of marks with $b=1$ computable in deterministic polynomial bit time on $1^n$ alone? Does this also hold for the joint distribution of the four populations of $(a,b)$ on the same graph, and, separately, for these populations refined at each mark by the truth vector of any fixed finite list of ordinary two-variable first-order sentences of quantifier rank at most four with equality, adjacency and the singleton predicate, without counting quantifiers? Count each graph exactly once with no connectivity, width or witness promise. Include the middle coefficient for each vote on positive even orders. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+      "family": "CHECK",
+      "test": "Freeze an independent test and prior exposure before obtaining the designated revision. Report separate verdicts with hypotheses and verification limits.",
+      "verifies": "l2-count-cover",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Check the labelled distribution of two simultaneous singleton votes including covering at distance four."
     }
   ]
 }
