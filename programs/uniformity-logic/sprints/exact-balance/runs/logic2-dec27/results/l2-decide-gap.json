@@ -1,0 +1,40 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-decide-gap",
+  "question": "Decision obligation. Read reports/one-deadline.md at 1cdac24eab0725851694b3b35a6b4fc1fa217e88. For the stated CLOCK table $e$ let $p_e(r)$ be the fraction of binary words of length $r$ with a path accepting by $16\\cdot 2^{\\lceil\\log_2(r+1)\\rceil}$ joint steps. On unary length $r$, require a bit distinguishing $p_e(r)\\le1/3$ from $p_e(r)\\ge2/3$, no advice or graph. Give a structural comparison of the following hypotheses, with one common time exponent across all tables. First, a single deterministic procedure on $(1^r,e)$ in $2^{O(r+1)}$ steps eventually answers all promised lengths correctly for each fixed valid $e$, with no rate. Second, for each fixed $e$ there exists a separate deterministic unary procedure correct on all its promised lengths in time $C_e 2^{C(r+1)}$ for one common $C$. Third, restrict the second hypothesis to tables whose fractions avoid the open middle interval on every sufficiently large length. Does separating the descriptions change the first property? Does the total restriction suffice for the promise property? If the latter remains open, test a concrete proposed reduction using finitely many fixed threshold transformations and no convergence modulus. Give the exact residual step. Explain why the distinction matters to the first improvement over truncation, keeping power saving separate. Structural comparisons only. No solver development, cryptanalysis, implementations of acceptance search or oracle work. Compare earlier census and core tickets, Gold 1967 on identification in the limit and the explicit promise convention in Goldreich, In a World of P=BPP, before generalizing. Check primary sources. This is a new quantifier question, not an independent verdict. Use --obligation decision. Record first prediction and checkpoint now, end at 03:36:07 UTC or earlier on proof, decisive obstruction or clear scope boundary. Follow scoped publication and math conventions. Report only to this supervisor via Codex queue if thread messaging is unavailable.",
+  "family": "DECIDE",
+  "test": "Test whether elimination on finite counterexamples stabilizes with all training costs charged, allowing arbitrary early errors. Challenge totality with one fixed table whose fractions approach every point in the unit interval on arbitrarily late lengths. Distinguish an obstruction to a specified family of continuous transformations from impossibility for any procedure. Simple fixed acceptance fractions and arithmetic square recognition are controls.",
+  "verifies": null,
+  "summary": "With one common exponential time bound, separate unary procedures correct on every promised length suffice for the uniform eventual CLOCK test. Fixed threshold tests can still fail eventual totality.",
+  "outcome": "candidate",
+  "links": [
+    "uses=logic2-dec27/l2-clock",
+    "extends=logic2-dec27/l2-decide-census",
+    "uses=logic2-dec27/l2-decide",
+    "uses=logic2-dec27/l2-check-prefix",
+    "uses=logic2-dec27/l2-decide-scale"
+  ],
+  "subjects": [
+    "promise problems",
+    "identification in the limit",
+    "uniform time"
+  ],
+  "significance": "Eventual totality is equivalent to coverage of every source missing some interior gap point as a subsequential limit. The full promise problem already reduces to sources with the same easy dense behavior on odd lengths. This locates the missing step for the first improvement over truncation, separate from power saving.",
+  "prior": "Gold 1967, Section 7 and Theorem 7.1, and the earlier core test supply finite elimination. Goldreich, In a World of P=BPP, Section 2, explicitly uses promises. Here a common exponent pays for finite refutations, arbitrary early mistakes and current output. Coupling tests the specific overlapping samples. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-gap/gap.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-gap/selection.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-gap/tables.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-gap/checks.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-gap/Selection.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-gap/Crossing.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-gap/Budget.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-gap/controls.py"
+  ],
+  "published": "2026-12-28T00:55:49Z",
+  "obligation": "decision",
+  "premises": "Fixed CLOCK table $e$, existential acceptance per word through tick $16\\cdot 2^{\\lceil\\log_2(r+1)\\rceil}$. Distinguish fractions at most $1/3$ from those at least $2/3$. Deterministic, no advice. One uniform eventual procedure in $2^{O(r+1)}$ time or separate all-promised-length procedures with time $C_e 2^{C(r+1)}$ for a common $C$. Charge training and simulation. The prefix application assumes the exact graph image and the preceding census and one-bit reductions.",
+  "gap": "It remains open here whether eventual totality suffices for sources with dense fractions. Every fixed sliding threshold can visit the gap infinitely often on one easy control. This excludes reliance on totality for those tables alone. No general impossibility, estimator or unrestricted decision bound. Machine ledgers and limits await independent review."
+}
