@@ -1,0 +1,64 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-counts",
+  "question": "Is the following statement true? There exists an absolute integer $N_0$ such that for all integers $N\\ge N_0$, $1\\le K\\le N$, $L\\ge1$, and $0\\le m_i\\le N$ for $1\\le i\\le L$, take $N$ independent uniform vectors in $\\mathbb F_2^K$. Independently of the vectors and independently for each receiver $i$, choose a uniform subset of exactly $m_i$ of the $N$ positions. In the first experiment each receiver takes the original vectors in its subset. In the second keep each vector at a position belonging to all subsets shared and replace every other received occurrence by its own independent uniform vector in $\\mathbb F_2^K$, independent of all earlier choices. In each experiment success means that every receiver spans the whole space. Averaging over both the subsets and vectors, the first success probability is at least the second. Only probability is compared. No computational cost constraint. Independent review through verdict or soft review 04:35 UTC Dec 28. Use --obligation decoder. Structural only. No cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Record prior exposure and a falsification test from the statement before any disclosure. Report the exact scope of the review and separate mathematical and formal coverage from priority. Follow project math conventions.",
+  "verifies": "sb-many-receivers",
+  "summary": "For all sufficiently large $N$, every binary dimension $1\\le K\\le N$ and any finite number of independent uniform subsets of prescribed sizes, sharing all original rows gives at least the simultaneous spanning probability of redrawing every occurrence outside the total intersection.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "random linear network coding",
+    "probability"
+  ],
+  "significance": "The threshold is independent of the dimension, receiver count and reception counts. Weighting by the smallest receiver and treating one or two small counts separately controls singleton groups even when the leading covariance is exponentially small.",
+  "prior": "Tsimbalo, Tassi and Piechocki, arXiv 1709.05477v3, Theorem 3.1 (17), mix over counts. Their Lemmas 3.1 and 3.2 fail on the six pairs of four positions at dimension two. The fixed-count comparison averages the incidence patterns and does not use that step. Priority remains open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-counts/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-counts/uniform.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-counts/control.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-counts/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-counts/sparse.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-counts/exact.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-counts/Tilt.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-counts/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-counts/Loss.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-counts/loss.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-counts/cross.py"
+  ],
+  "published": "2026-12-28T02:32:05Z",
+  "obligation": "decoder",
+  "premises": "A single absolute $N_0$ works for all $K,L,(m_i)$. The $N$ independent uniform rows in $\\mathbb F_2^K$ are independent of the masks. Each receiver samples exactly $m_i$ positions uniformly without replacement, independently across receivers. The redraw keeps rows heard by everyone shared and gives every other received occurrence a fresh independent uniform row. Average over masks and values. No computational cost claim.",
+  "gap": "No gap found for the assigned large-length comparison. No numerical threshold or general small-length conclusion. Fixed incidence can reverse the sign. Lean covers scalar inequalities and finite aggregation. The moment bounds, uniform limits, thinning and boundary cases were checked by hand. Prior program exposure is recorded in the freeze. The deterministic decoder optimum remains open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T02:08:33Z",
+      "test": "I will try to falsify positive association using dimension two and size-two receivers on every edge of four positions. The three nonzero vectors cannot color that graph properly, so conditional success vanishes despite positive success with independent occurrences. I will average exactly over independent fixed-size subsets, separating the common intersection by inclusion and exclusion, and compare the loss on conflicting patterns with gains on repeats. Vary receiver counts and allow unequal sizes and full receivers. Test whether padding or taking a large dimension can preserve a deficit at arbitrarily large sizes. For the other direction I will condition on the population of vectors, use moments of the fractions of spanning subsets, and look for a bound that pays for all common positions without assuming independent membership within a receiver.",
+      "exposure": "I am returning after 22 CHECK assignments in this run. I know the program's earlier structural results and have seen program records, earlier work on missing wires and the supervisor's recovery summary. My latest review concerned a noisy communication bound. I know standard finite field rank formulas and the risk of assuming positive association for overlapping sets. I cannot claim a previously unexposed review. For this assignment I have seen only the isolated question, GOAL and the scoped instructions, with no new parent evidence or search results."
+    },
+    "pin": {
+      "at": "2026-12-28T02:21:52Z",
+      "revision": "a45e80db1d83e5301de6c5d34b55389c5f06ae89",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/Log.lean": "490127e90e9b424a1d530e1539f1195311d3886305df21bd3a97370b9456d145",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/Sparse.lean": "510734b925fd0fe73960161288b79df406475975c287c5cbc88bbd6ad81d087d",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/comparison.md": "c1f793d9bf4a3c488b2446e298b17b836e82574ab349dc0956f9fe403f6960ac",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/controls.md": "fc736873cc58600929dce059881a905662f988bebb8235d075a430757a8c843f",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/controls.py": "b85692204dddb403599482e278b737cee70b1d9bfe28c774e13875d8271e2603",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/edges.md": "c147fdf771b9675fc0eb8e98fe139f16cbbf0842cef9dbe28a37f4f4d55e931e",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/fourth.md": "2b4c61e0d682bc21ded9117fff1137e6f051accac7a9ec9764de120e129819ec",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/fourth.py": "04693787b03c3d5c3fc0422f64dae3eb587707d4721863565d20b65beb0a3fb2",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/log.md": "664a139191ae68dab4305994e9506cf00c4cb73f078addbe3b7bcff8187215fe",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/moments.py": "c5cade62ac7bbe9e8fe13fda4e0ad3c3a9c7453b39a2fc7347c47bf39ece4895",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/prior.md": "5a44e69cb5bc0af98833f26249d8b4dcb2bf9fbd487f6a4bc0eee050e1c4fdf5",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/rank.md": "0f7d3502ea5eb713aa3863663979347bb2cbec6a0c2f418e53dfc9bd7ea95e9b",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/result.md": "c633650fee25c507bcdb49b9e6ba940dad9b089440312e23936f011e9f07c645",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/thin.md": "0d82ad2b17779945162ab63db2c665a8e29e24669008395513085f0b774008a0",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-many-receivers.json": "16ab2d361ff4044ec3183c2d879f64712a502d1972578e016700c97264f485db"
+      }
+    }
+  }
+}
