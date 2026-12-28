@@ -2,7 +2,7 @@
 
 [Final evaluation](#final-evaluation) · [Protected time and handbacks](#protected-time-and-handbacks) · [Publication boundary](#priorities-and-publication-boundary)
 
-**Window `dec15-protected-proof-obligations`.** Use the primary board's opening instant as time zero. Admit work for exactly 120 minutes. Reserve the final hour for issued work, independent checks, integration and a signed evaluation. Stop at 180 minutes. Apply the [current brief](../SUPERVISOR.md) and [standing tests](../FRONTIER.md#parallel-investigations-under-the-conditional-objective). This pilot uses the existing supervisor and eight returning researchers. No second team, added management layer or coordinator research assignment.
+**Window `dec15-protected-proof-obligations`.** Use the primary board's opening instant as time zero. Admit work for exactly 120 minutes. Reserve the final hour for issued work, independent checks, integration and a signed evaluation. Stop at 180 minutes. Apply the [current brief](https://github.com/amcnamara/research-complexity/blob/d73cfe7628c4328c7dcdf9fd3fb9167bf6a126be/SUPERVISOR.md) and [standing tests](../FRONTIER.md#parallel-investigations-under-the-conditional-objective). This pilot uses the existing supervisor and eight returning researchers. No second team, added management layer or coordinator research assignment.
 
 The [opening claims](https://github.com/amcnamara/research-complexity/blob/df536a6d2da14dc9ac2c28aa903eecd51ea779b5/OBLIGATIONS.md) and [independent review subjects](proof-reviews.md) are frozen before the initial claims. The opening revision is `df536a6d2`. No class result is established. The conditional premise remains external. One deliberately time-limited sprint cannot evaluate a full six-hour investigation.
 

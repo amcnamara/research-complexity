@@ -41,7 +41,7 @@ Keep one question through ordinary audits, failed attempts, context recoveries a
 
 ## Admission and retirement
 
-Apply the [standing decision rule](../SUPERVISOR.md#retiring-an-approach) before every successor. Record which burden was reduced, who consumes the result and what observation would falsify the gain. Before cutoff the supervisor may issue a successor for an available owner only after this comparison. Decline an unpriced change of representation, a result already available or a request for busywork. Mark it parked with a reopening test. Keep substeps and changes of method inside the current claim. No automatic second round. Do not create a separate ticket to grade a control or to record a review of existing work.
+Apply the [standing decision rule](https://github.com/amcnamara/research-complexity/blob/0a59aa15e21a8515a6b8609e0a91e954673bd148/SUPERVISOR.md#retiring-an-approach) before every successor. Record which burden was reduced, who consumes the result and what observation would falsify the gain. Before cutoff the supervisor may issue a successor for an available owner only after this comparison. Decline an unpriced change of representation, a result already available or a request for busywork. Mark it parked with a reopening test. Keep substeps and changes of method inside the current claim. No automatic second round. Do not create a separate ticket to grade a control or to record a review of existing work.
 
 ## Evaluation
 

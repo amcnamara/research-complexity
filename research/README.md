@@ -2,13 +2,15 @@
 
 A **program** owns a scientific question and its history. A **sprint** is a reusable brief. A **run** is one authorized execution of that brief, with a unique ID, roster and clock. Multiple runs can share the primary checkout on `main`, even when they use the same brief. Always address a run by ID.
 
-The [program map](../programs/README.md) describes the scientific relationships. The three opening briefs are [consistent representations](../programs/representation-complexity/sprints/consistent-representations/SPRINT.md), [negation budgets](../programs/nonmonotone-computation/sprints/negation-budgets/SPRINT.md) and [proofs and total search](../programs/guaranteed-existence/sprints/proofs-and-total-search/SPRINT.md). Preflight the checked-in manifests with `python3 -B -m unittest research.test_portfolio`. This creates no runs.
-
-The paired [hardness preservation](../programs/negation-lower-bounds/sprints/hardness-preservation/SPRINT.md) and [conditional simulation](../programs/monotone-simulation/sprints/conditional-simulation/SPRINT.md) briefs use the [same benchmark](../programs/negation-bounds.md). Each has ten hours for admissions and a twelve-hour soft review, measured from its own launch. Assign separate run IDs and distinct rosters even if both start together.
+The [program map](../programs/README.md) explains the scientific relationships. Preflight the checked-in briefs with `python3 -B -m unittest research.test_portfolio`. This creates no runs.
 
 ## How the harness works
 
 One [scheduler](dispatch.py) serves the checkout. It prompts each run’s supervisor at scheduled intervals. The [supervisor](../skills/supervisor/SKILL.md) decides which questions to assign, and each [researcher](../skills/researcher/SKILL.md) claims a ticket on that run’s [board](board.py). The board tracks ownership, lease renewals and handoffs. Only the supervisor can issue new tickets.
+
+Start at [the CLI](__main__.py). A program’s `program.json` and research notes describe its scope. A sprint’s `SPRINT.md` sets the research questions and `sprint.json` supplies role and timing defaults. At launch the [board](board.py) records the actual roster and clock for that run. The [ticket logic](tickets.py) handles claims, renewals and recovery. The [review checks](reviews.py) protect independent tests and the [publisher](publish.py) verifies delivery before closing a ticket.
+
+The [supervisor standards](../skills/supervisor/STANDARDS.md) cover protected research and decisions to continue or stop. The [researcher standards](../skills/researcher/STANDARDS.md) cover evidence, comparisons and math notation. CHECK reads the standards after the [freeze](#independent-review).
 
 ### Following one claim
 

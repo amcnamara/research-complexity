@@ -2,11 +2,11 @@
 
 **Window `information-dec20`** opened on the primary board at 06:55:52 UTC with no outstanding tickets and catalog revision 1898. The admission cutoff is locked at **12:55:52 UTC**. The target is **14:55:52 UTC**. Only issued work, its verification and publication may continue after cutoff. Allow late returns. No local theorem ends the run. The supervisor owns all subsequent admissions.
 
-[Program](../../PROGRAM.md) · [Supervisor](../../SUPERVISOR.md) · [Researcher instructions](../../RESEARCHER.md) · [Dashboard](https://amcnamara.github.io/research-complexity/#connections)
+[Program](../../PROGRAM.md) · [Supervisor](https://github.com/amcnamara/research-complexity/blob/d27f426d35af5163930612aee2e0b325535e9bec/SUPERVISOR.md) · [Researcher instructions](https://github.com/amcnamara/research-complexity/blob/d27f426d35af5163930612aee2e0b325535e9bec/RESEARCHER.md) · [Dashboard](https://amcnamara.github.io/research-complexity/#connections)
 
 ## Roster
 
-The supervisor is `01a29218-414d-7f51-8b7f-67033ec47cc2`. Opening revision `00598945b2ac50e4400dc9adf598bd93640e2f91`. Use the primary checkout, the project ticket helper and actual session IDs. Each role has one separately addressed opening question. Follow the [math convention](../../RESEARCHER.md#writing-math-in-markdown) and use dedicated evidence files. Report substantive changes directly to the supervisor and affected owner. Give the supervisor the commit, parent and independent checks. Avoid competing edits to the log, graph and catalogue.
+The supervisor is `01a29218-414d-7f51-8b7f-67033ec47cc2`. Opening revision `00598945b2ac50e4400dc9adf598bd93640e2f91`. Use the primary checkout, the project ticket helper and actual session IDs. Each role has one separately addressed opening question. Follow the [math convention](https://github.com/amcnamara/research-complexity/blob/e939f865f6837c32d3ce9fac67f74c129cd1f72f/RESEARCHER.md#writing-math-in-markdown) and use dedicated evidence files. Report substantive changes directly to the supervisor and affected owner. Give the supervisor the commit, parent and independent checks. Avoid competing edits to the log, graph and catalogue.
 
 | Seat | Family and ticket | Owner | First question and baseline |
 |---|---|---|---|

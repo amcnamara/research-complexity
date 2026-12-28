@@ -65,7 +65,7 @@ New lemmas can be searched immediately with a fixed encoder. A fine-tuned **rera
 
 Commit a small manifest when a searchable snapshot is published. Each supervisor checkpoint that used it can cite the same manifest by Git revision and path. For a decision that depends on a search, save the actual query, filters, search settings, ordered result IDs and the source or gap that changed the decision. This preserves what the researcher saw even if a later rebuild ranks candidates differently.
 
-The hourly rebuild writes one immutable record per UTC slot under `metrics/search-checkpoints/rebuilds/`. It records the reviewed Git commit, chosen manifest path and SHA-256, even when several slots reuse one manifest. Run the [supervisor’s rebuild and check commands](../SUPERVISOR.md#cumulative-research-tree) for the same slot and revision. Once committed, the repository’s slot helper appends the verified reference to the audit receipt.
+The hourly rebuild writes one immutable record per UTC slot under `metrics/search-checkpoints/rebuilds/`. It records the reviewed Git commit, chosen manifest path and SHA-256, even when several slots reuse one manifest. Run the [supervisor’s rebuild and check commands](https://github.com/amcnamara/research-complexity/blob/40f6a93acae0113c36498c01f76878baf6614154/SUPERVISOR.md#cumulative-research-tree) for the same slot and revision. Once committed, the repository’s slot helper appends the verified reference to the audit receipt.
 
 | Keep in Git | Keep as immutable artifacts once a vector index exists |
 |---|---|

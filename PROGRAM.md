@@ -2,7 +2,7 @@
 
 > Develop a general mathematical theory of computational representation and information conversion that identifies the structural invariants governing representation, simulation, learning and information costs, establishes quantitative laws for their composition, and predicts the possibilities and limitations of efficient conversion across distinct mathematical settings.
 
-**Next window · planned, awaiting authorization.** [The complexity of consistent representations](programs/representation-complexity/sprints/consistent-representations/SPRINT.md) tests when inexpensive local descriptions can coexist in one efficient computation. The [previous window](.tasks/information-dec20b/README.md) and its [subsequent supervisor findings](metrics/information-dec20b/j20-supervisor-report-check.md) are evidence only. The next sprint requires a separate launch request.
+This charter records the information objective and its original investigations. [Representation complexity](programs/representation-complexity/README.md) carries this work forward. The [program map](programs/README.md) links the other research questions. For assignments, use the [named sprint and run board](research/README.md#how-the-harness-works). A charter or a previous assignment cannot start a run.
 
 ## External standard for continuation
 
@@ -44,7 +44,7 @@ Start with the [shared decoder comparison](metrics/information-dec20b/j20-transf
 
 ## Priorities for the remaining sprint
 
-The questions below preserve the previous window’s priorities and original owners for reference. The [eight planned assignments](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#eight-independent-assignments) supersede that allocation for the next authorized window.
+These priorities and the roles below document the [December information window](.tasks/information-dec20b/README.md). The [opening representation sprint](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#eight-independent-assignments) later used the same role names with different tests.
 
 1. **When do efficient representations admit efficient sequential realization?** RANK should extract a condition on the representations at successive cuts that can be tested without already knowing a generator. Bound the memory and whole-sequence error it guarantees. Seek a converse or exhibit the missing parameter. Test both [positive transitions](metrics/information-dec20/i20-synth-rank.md) and the [rank-two obstruction](metrics/information-dec20/i20-check-two.md). Allow the competing instrument to change at every time and horizon. Charge persistent classical control.
 2. **What does it cost to convert question-specific information into reusable information?** Fix an experiment, a question family and an error test. Compare choosing an encoder after seeing the question with building a summary before it arrives. State whether answers must come from one common report and whether repeated questions are allowed. VALUE tests an operational measure and its behavior under composition. COINS seeks coding and converse bounds with explicit side information and seed budgets. TIMING tests what changes when communication can be delayed, pricing received information and wire traffic separately. Compare predictions on a common family, starting from [event simulation](metrics/information-dec20/i20-check-value.md) and [report coding](metrics/information-dec20/i20-check-private.md). A translation between their error criteria needs proof.
@@ -65,7 +65,7 @@ Make the proposed quantities checkable from the family description or specified 
 | Computational accessibility | On the same class, separately price description, learning from specified observations, sampling, and inference. Determine when a short description gives algorithms with explicit accuracy and runtime. | [Unknown blocks](metrics/information-dec20b/j20-check-learning.md) separate efficient learning and sampling from the number of pairwise labels. Test what happens with unknown potentials or partial observations. |
 | Identifiability | For a specified measurement protocol, bound the range of representation costs compatible with its data. Find an additional observation that distinguishes easy and expensive laws, quantify sampling error, or prove that the proposed observations still fail. | [Matched fourth-order laws](metrics/information-dec20b/j20-check-matched.md) agree on the joint law of the count with each triple. Separate those tables from simultaneous full-word samples. Challenge the proposed test using a second family. |
 
-The collective-variable theorem remains open. The next test asks how much one mixture component can contribute across levels, with sequential realization and reusable information examined independently.
+The collective-variable theorem remains open. The opening test asked how much one mixture component can contribute across levels, with sequential realization and reusable information examined independently.
 
 CHECK challenges a consequential implication by a distinct method. SYNTH tests a primary theorem against another owner's missing hypothesis. At each review identify which class of models is newly covered, which proposed implication failed, and what remains open. Preserve an unfinished general argument across routine reviews. Admit a secondary term, logarithmic improvement, smaller example or special constant only when its outcome decides a named structural question. Record that implication before spending another ticket on the refinement.
 
@@ -83,7 +83,7 @@ Study finite probability laws, communication protocols, restricted randomized mo
 
 ## Six investigations with different decisions
 
-These are the original starting tests. The [second window](.tasks/information-dec20b/README.md#roster) and [planned assignments](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#eight-independent-assignments) use the same board families for different decisions.
+These are the original starting tests. The [second window](.tasks/information-dec20b/README.md#roster) and [opening assignments](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#eight-independent-assignments) use the same board families for different decisions.
 
 ### Timing of a late question (TIMING)
 
@@ -118,4 +118,4 @@ Starting with the [conditional comparison](metrics/2026-12-20-dependent-triples.
 
 A proof, counterexample or prior resolution closes one question. Record the change, follow its strongest implication and protect unrelated investigations. Keep a construction, an obstruction and a possible failure of the model under consideration across the program. Distinguish a better constant, a new range of inputs, a change of exponent and a theorem equating models. A proposed connection earns sustained work when its success or failure would change a named decision. No arbitrary number of small lemmas constitutes program completion.
 
-[Operating rules](SUPERVISOR.md) · [Researcher brief](RESEARCHER.md) · [Current evidence](programs/representation-complexity/STATE.md) · [Strategy](programs/representation-complexity/STRATEGY.md) · [Frontier](programs/representation-complexity/FRONTIER.md) · [Proof obligations](programs/representation-complexity/OBLIGATIONS.md)
+[Supervisor](skills/supervisor/SKILL.md) · [Researcher](skills/researcher/SKILL.md) · [Current evidence](programs/representation-complexity/STATE.md) · [Strategy](programs/representation-complexity/STRATEGY.md) · [Frontier](programs/representation-complexity/FRONTIER.md) · [Proof obligations](programs/representation-complexity/OBLIGATIONS.md)

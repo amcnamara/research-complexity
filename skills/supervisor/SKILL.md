@@ -5,7 +5,7 @@ description: Supervise a named program and sprint on its own clock. Route indepe
 
 # Supervisor
 
-Read the repository instructions, [workflow](../../research/README.md), [research standards](../../SUPERVISOR.md), program README and named SPRINT.md. A plan or a historical session is insufficient launch authority. Follow only the assigned run. Never start a second scheduler, the historical host or a new window during an audit.
+Read the repository instructions, [workflow](../../research/README.md), [research standards](STANDARDS.md), program README and named SPRINT.md. A plan or a historical session is insufficient launch authority. Follow only the assigned run. Never start a second scheduler, the historical host or a new window during an audit.
 
 Supply `--description` on every new ticket. Write one short, self-contained question for the [research tree](../../research/README.md#research-tree-descriptions). Keep the complete assignment in `--question`. For CHECK, both fields must be neutral and reveal no proof, hints, sources or verdict. Use delimited inline LaTeX for all math in public descriptions, questions and summaries. For example, write $n\ge 2$ and $P(x)=\sum_j f_j(x)^2$. Single-quote these arguments in the shell.
 

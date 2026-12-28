@@ -1,15 +1,25 @@
-Before beginning work, read GOAL.md, STATE.md, STRATEGY.md and FRONTIER.md. For a scoped research run use the root GOAL.md and the assigned program's STATE.md, STRATEGY.md and FRONTIER.md where available. The same-named root records preserve history. Search those records on demand and follow the original evidence when testing prior work. For unscoped work the root files apply. One sequencing exception protects independent review. An addressed CHECK starts with GOAL.md, the scoped skill and workflow and the statement-only assignment. Defer the three state files, program documents, sprint brief and proof until the first test and prior exposure are frozen. Then complete the deferred reading. Treat GOAL.md as immutable. Autonomously modify the research strategy, priorities and intermediate objectives as mathematical evidence warrants. Never weaken the primary success condition. Persist all substantive discoveries and research state before completing an iteration. Always perform original mathematical research rather than merely planning subsequent research.
+# Working in this checkout
 
-Commit each completed piece of work and push it to `origin/main` as you go. Other agents share this repository, and their work may be included in a push when needed.
+[GOAL.md](GOAL.md) is immutable. Preserve the original success condition. Commit each completed piece of work and push it to `origin/main` as you go. Check for other contributors’ changes in this shared checkout.
 
-Each authorized research window uses its explicit program, sprint and run ID. Read the scoped [workflow](research/README.md), program README, sprint brief and checkout's [supervisor](skills/supervisor/SKILL.md) or [researcher](skills/researcher/SKILL.md) instructions. Those files govern new runs over any installed single-window defaults. Keep private rosters local. Publish ticket work through the shared main delivery helper. Never infer a run from recency or revive historical automation.
+For harness, documentation or repository maintenance, start with the [workflow](research/README.md) and the files involved. Maintenance does not authorize research, staffing or scheduling.
 
-For the current information program, [PROGRAM.md](PROGRAM.md) sets the research objective. Follow its scope and the independent assignments in SUPERVISOR.md. Preserve the original project success condition without resuming its inactive routes. A ticket result prompts reassessment within its investigation. Only a separately authorized window starts researchers.
+## Research assignments
+
+Only an explicitly authorized window starts researchers. Use the named program, sprint and run ID. Never infer a run from recency, a dashboard entry or a previous assignment. Never revive historical automation.
+
+**Independent review comes first.** An addressed CHECK starts with GOAL.md, the [researcher skill](skills/researcher/SKILL.md), the [independent review workflow](research/README.md#independent-review) and the statement-only assignment. Freeze the first test and prior exposure before opening the other documents, proof, history or internal search. Then complete the deferred reading.
+
+1. Read GOAL.md, the [workflow](research/README.md) and the checkout’s [supervisor](skills/supervisor/SKILL.md) or [researcher](skills/researcher/SKILL.md) instructions. These govern runs over any installed single-window defaults.
+2. Read the assigned [program](programs/README.md) README, STATE.md, STRATEGY.md, FRONTIER.md and OBLIGATIONS.md where available. Read its sprint’s SPRINT.md and sprint.json. Use the private run board for owners, tickets and deadlines. Keep rosters local. Publish ticket work through the shared main delivery helper.
+3. Use the assigned proof register to identify the exact claim and its role. Report changes separately from novelty findings, verification coverage and ticket activity. Protect [promising investigations](skills/supervisor/STANDARDS.md#protected-investigations) across routine reviews. A return prompts reassessment within its investigation.
+
+[PROGRAM.md](PROGRAM.md) records the information objective. The root STATE.md, STRATEGY.md, FRONTIER.md and OBLIGATIONS.md preserve the original program. For unscoped research read those records. For scoped work search them on demand and follow the original evidence. Earlier allocations cannot reopen inactive routes.
+
+## Research standards
+
+Perform original mathematical research in each research iteration. Adapt strategy, priorities and intermediate objectives as evidence warrants. Explore conjectural connections by testing their consequences cheaply. Prioritize Lean for precise lemmas that a live argument uses. Persist discoveries and research state before completing each iteration, including scope, premises and verification status.
 
 The following stopping conditions apply to the original class program when active. Keep that program active until a rigorous unconditional proof establishes P = NP or P ≠ NP, as specified in GOAL.md. A rigorous proof that P = BQP implies either conclusion immediately completes the conditional objective. Publish that milestone through the normal repository checkpoint, identify P = BQP as the external premise, and reassess the remaining routes to an unconditional proof. Researchers continue across this milestone.
 
 Defer writing, polishing, circulating and submitting research papers until this project or another group rigorously resolves P versus NP. Devote research time to the arguments and their supporting Python and Lean code. Keep the working proof records and Git checkpoints needed to reproduce and continue that work.
-
-Use SUPERVISOR.md for the current allocation and RESEARCHER.md for ticket selection. Explore conjectural connections by testing their consequences cheaply. Prioritize Lean for precise lemmas that a live argument actually uses. Preserve each result's scope, premises and verification status in the cumulative research record.
-
-Use the assigned program’s OBLIGATIONS.md where available. The root register belongs to the original program. Use the applicable register to identify the exact claim and its role in a candidate proof. Report changes to that claim separately from independent novelty findings, verification coverage and ticket activity. Protect promising investigations across routine reviews under SUPERVISOR.md.

@@ -1,6 +1,6 @@
 # The complexity of consistent representations
 
-**Opening brief and run-specific priorities.** The previous [information window](../../../../.tasks/information-dec20b/README.md) has expired. This document authorizes no execution. The [program](../../../../PROGRAM.md) governs scope and the [supervisor brief](../../../../SUPERVISOR.md) governs operations.
+**Opening brief and run-specific priorities.** The previous [information window](../../../../.tasks/information-dec20b/README.md) has expired. This document authorizes no execution. The [program](../../../../PROGRAM.md) governs scope and the [shared workflow](../../../../research/README.md) governs operations.
 
 ## rep-dec25 priorities
 

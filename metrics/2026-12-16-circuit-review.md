@@ -59,7 +59,7 @@ After an interruption run `python3 -B skills/researcher/scripts/tickets.py --own
 
 ## Admission and retirement
 
-Apply the [standing decision rule](../SUPERVISOR.md#retiring-an-approach) before every successor. Record which burden was reduced, who consumes the result and what observation would falsify the gain. No researcher self-registration. Before cutoff the supervisor may issue a successor for an available owner only after this comparison. Decline an unpriced change of representation, a result already available or a request for busywork. Mark it parked with a reopening test. Keep substeps and changes of method inside the current claim. No automatic second round. Do not create a separate ticket to grade a control or to record a review of existing work.
+Apply the [standing decision rule](https://github.com/amcnamara/research-complexity/blob/9a56c00bd0b4233137cb54e625c8ff91be135b13/SUPERVISOR.md#retiring-an-approach) before every successor. Record which burden was reduced, who consumes the result and what observation would falsify the gain. No researcher self-registration. Before cutoff the supervisor may issue a successor for an available owner only after this comparison. Decline an unpriced change of representation, a result already available or a request for busywork. Mark it parked with a reopening test. Keep substeps and changes of method inside the current claim. No automatic second round. Do not create a separate ticket to grade a control or to record a review of existing work.
 
 ## Evaluation
 
@@ -94,7 +94,7 @@ The [signed calibration commitment](https://github.com/amcnamara/research-comple
 
 **Calibration and capacity.** At the snapshot 6/8 owners had sealed all four stages and 5 final receipts matched their board checkpoints. I inspected only stage counts and receipts. The [second pilot](blind-review.md) remains sealed. At the first scheduled check with all eight locked, or the first after **16:03:29 UTC**, release once and reconcile all final receipts before grading. Count unrecognized published cases only with two explicit negative memory reports. Keep uncertainty, later recall and zero denominators visible.
 
-Claims started 21–103 seconds after opening. Those intervals include startup and reading. CLOCK reported about a minute of context recovery. No wait for review or dependency has been established. Compare actual recovery, returns to full history, calibration, verification and exclusive waits with the [previous estimates](2026-12-16-missing-operations.md#time-reliability-and-capacity). No expansion or adjacent investigation was authorized. Preserve the [math checks](../RESEARCHER.md#writing-math-in-markdown) on each signed handback.
+Claims started 21–103 seconds after opening. Those intervals include startup and reading. CLOCK reported about a minute of context recovery. No wait for review or dependency has been established. Compare actual recovery, returns to full history, calibration, verification and exclusive waits with the [previous estimates](2026-12-16-missing-operations.md#time-reliability-and-capacity). No expansion or adjacent investigation was authorized. Preserve the [math checks](https://github.com/amcnamara/research-complexity/blob/ce76d084b0e696db94cb56a6bb2abadd763530ac/RESEARCHER.md#writing-math-in-markdown) on each signed handback.
 
 ## Paired calibration and reserve at 15:15 UTC
 

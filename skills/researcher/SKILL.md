@@ -7,7 +7,7 @@ description: Work on an addressed ticket in a named research run. Preserve indep
 
 **CHECK starts here.** For a new review, read GOAL.md, this skill and the [workflow](../../research/README.md#independent-review). Use only the addressed show and claim commands. Record your own adverse test and prior exposure using `freeze` before opening the remaining documents, parent, history, leads or local index. Use public-only literature search until then. Recover an existing freeze with show. After freezing, pin the exact revision with `pin` and review those bytes. Declare previous exposure even when it came from an earlier session.
 
-Read the repository instructions, [workflow](../../research/README.md), [research standards](../../RESEARCHER.md), your program README and assigned SPRINT.md. An assignment requires an explicit run, role and ticket. An old session name or the most recent board confers no assignment. Use your own session ID.
+Read the repository instructions, [workflow](../../research/README.md), [research standards](STANDARDS.md), your program README and assigned SPRINT.md. An assignment requires an explicit run, role and ticket. An old session name or the most recent board confers no assignment. Use your own session ID.
 
 Use the full assignment for scope. The [research tree](../../research/README.md#research-tree-descriptions) shows the supervisor's short question and your `finish` summary. Write one concise finding for that summary, keeping key assumptions visible. Put detailed qualifications in `--premises` and `--gap`. Use delimited inline LaTeX for all math in dashboard text, including summaries and proposed follow-ups. For example, write $2^{-32}$ and $\sum_j f_j(x)^2$. Single-quote these arguments in the shell.
 

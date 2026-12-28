@@ -4,7 +4,7 @@ Which structural properties predict the cost of converting between representatio
 
 [Current evidence](STATE.md) · [Proof obligations](OBLIGATIONS.md) · [Open decisions](FRONTIER.md) · [Strategy](STRATEGY.md)
 
-## First planned sprint
+## Opening sprint
 
 [The complexity of consistent representations](sprints/consistent-representations/SPRINT.md) begins with an open problem on circuits and independent controls from tensor networks, measurements and collective variables. The [team and timing](sprints/consistent-representations/sprint.json) are a template. A run requires separate authorization.
 
