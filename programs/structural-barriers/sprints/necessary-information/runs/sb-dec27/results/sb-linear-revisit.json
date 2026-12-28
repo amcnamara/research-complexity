@@ -1,0 +1,45 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-linear-revisit",
+  "question": "Use --obligation redesign. For arbitrary two $n$-bit addresses $x,i$ and a binary table $V$ with $h=2^n$ entries compute $[x=i]V_i$ exactly. Count all gates of a finite deterministic acyclic binary branching program with only the current gate as state. Each actual execution tests every table wire exactly once and every address wire at least once. Can fixed constants $C,D$ give size at most $Ch$ and at most $2n+D\\lceil\\log_2 n\\rceil$ address tests on an unbounded sequence of sizes? For a bounded probe isolate one obstruction to compressing the different digit levels together if the general decision resists. Start by 02:35:51 UTC Dec 28, only if accepting. Preserve handback through soft review. Structural only. No cryptanalysis or solver development.",
+  "family": "REDESIGN",
+  "test": "Use sb-repeat-threshold cfcb649730801e2c954cecd8690e9dabe5a332f9. A vanishing ratio to $nh$ does not imply linear size. Test whether the same past may be amortized across successive scales or a repeat budget must increase. Keep actual executions distinct from unrestricted walks. Retain prior comparisons and project math conventions.",
+  "verifies": null,
+  "summary": "With full coverage on actual inputs, exact lookup with equality admits $O(2^n)$ gates exactly when the extra address budget is $\\Omega(n)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-repeat-threshold",
+    "uses=sb-dec27/sb-one-revisit",
+    "uses=sb-dec27/sb-layer-slack"
+  ],
+  "subjects": [
+    "adaptive branching programs",
+    "repeated address queries",
+    "full table coverage",
+    "equality and lookup"
+  ],
+  "significance": "A fixed table makes the projected suffix size intrinsic to each gate. Only long exits need their many possible past sets counted. Summing over disjoint ranges of remaining lengths excludes every fixed logarithmic repeat allowance at linear size. Review the hard table, cut choices at exhaustion and charging each gate at a single suffix size. The pinned digit upper bound gives sufficiency in the same formal model.",
+  "prior": "The digit construction permits $o(nh)$ gates for any diverging repeat allowance. Sieling TR98-045 Lemma 3 uses a syntactic restriction on another family. Ablayev TR99-044 fixes earlier variables per gate. Jukna and Razborov count repeatedly tested variables. Bollig TR07-110 permits skips and Bollig and Wegener TR99-048 require a common order for one-address lookup.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-revisit/README.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-revisit/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-revisit/checks.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-revisit/Criterion.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-revisit/Charge.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-revisit/Trace.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-revisit/Project.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-revisit/Locate.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-revisit/Count.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-revisit/Scales.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-revisit/Separate.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-revisit/Adapter.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-revisit/Linear.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-linear-revisit/verify.sh"
+  ],
+  "published": "2026-12-28T02:45:31Z",
+  "obligation": "redesign",
+  "premises": "Compute $[x=i]V_i$ exactly for all pairs of $n$-bit addresses and every binary table with $h=2^n$ cells. One finite deterministic acyclic binary branching program per size, one test per nonterminal, only the current gate as state. Count every gate including terminals. On each actual input read every cell exactly once, every address wire at least once and at most $2n+k$ address wires counting multiplicity. Tests and order may depend on replies. Along any sequence with $n\\to\\infty$, the same graph model applies to both bounds.",
+  "gap": "Candidate awaiting independent review. Lean verifies the two-way threshold from full coverage and correctness. The proof does not give the exact intermediate optimum. At $k=\\lceil\\log_2 n\\rceil$ the lower bound is $\\Omega(h\\log n)$ and the upper bound is $O(nh/\\log n)$. Removing the coverage constraint or changing the model requires a separate argument. Priority remains open."
+}
