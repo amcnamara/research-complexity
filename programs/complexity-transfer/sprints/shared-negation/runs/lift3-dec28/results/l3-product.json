@@ -1,0 +1,37 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-product",
+  "question": "How many independent hard copies survive one positive wire substitution? Fix the graph before the circuit. Give one map working for every promised completion and quantify the retained copies after the first cuts. Produce the best uniform bound on surviving $m$ under one map chosen for a given separator, with all completion quantifiers and scale constants. Account for collisions under the ordered matching. Report the same-circuit interface to CERT and PREFIX, including what is still hard at size $P^8$. Use the fixed Lift2 ordered split family, singleton charge, both closures, zero error and physical gate accounting of the shared-negation brief at c060812c806717c8acbca153a2de1d39121b3dfc. Separate the $P^8$ comparison from any changed degree or promise. Structural circuit analysis only. No cryptanalysis or solver development. Protect this question through the hour-three decision at 02:31:29 UTC unless proved, refuted or blocked earlier.",
+  "family": "PRODUCT",
+  "test": "Fix the graph before the circuit. Give one map working for every promised completion and quantify the retained copies after the first cuts.",
+  "verifies": null,
+  "summary": "Under the lifting premises, a common positive prefix of length $j$ leaves order $P/(2^j\\log_2 P)$ hard copies up to rounding. The width-four selector matches this for every projection.",
+  "outcome": "candidate",
+  "links": [
+    "uses=lift2-dec27/l2-check-uniform",
+    "uses=lift2-dec27/l2-check-split",
+    "uses=lift2-dec27/l2-escape",
+    "extends=lift2-dec27/l2-check-shallow"
+  ],
+  "subjects": [
+    "positive wire projections",
+    "negation complexity",
+    "affine dimension"
+  ],
+  "significance": "Even choosing the map and nonnegative short-prefix score after seeing the circuit cannot guarantee a growing gain over $P/\\log_2 P$ on the specified sequence across all implementations.",
+  "prior": "Lift2 supplies the host, halving, one-sided guard and width-four selector. Binary affine blocking by random points is classical. Hakoniemi ICALP 2020 Theorem 3 covers disjoint polynomial calculus. The proposed deductions use direct parity-tree permissions, recovery after compatible pins and transcript spacing by hitting top solutions. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-product/product.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-product/pins.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-product/scope.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-product/Spacing.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-product/checks.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-product/wiring.py"
+  ],
+  "published": "2026-12-28T23:54:09Z",
+  "obligation": "circuit",
+  "premises": "Fixed ordered split host and first-core singleton, both closures, exact binary AND/OR and unary NOT with physical reuse at $P^8$. For every separator and $j$ early NOT inputs choose one positive wire map valid on all completions. Individual blocks are monotone-hard at $P^8$ under induced packing, fixed-alphabet Index lifting and rational Tseitin degree. The matching obstruction uses the supplied host alone.",
+  "gap": "This bounds uniform common-prefix products and short-prefix scores on one minimizing sequence. The opposing circuit saves a constant. For a stronger $K_8$ result one still needs to exploit a hypothesized growing saving or use a different extraction. The full graph and circuit proof awaits independent review."
+}
