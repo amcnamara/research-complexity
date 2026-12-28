@@ -18,8 +18,8 @@
   "cutoff": "2026-12-28T03:56:07Z",
   "review": "2026-12-28T05:56:07Z",
   "status": "accepting",
-  "as_of": "2026-12-28T00:23:11Z",
-  "catalog_revision": 36,
+  "as_of": "2026-12-28T00:30:15Z",
+  "catalog_revision": 40,
   "tickets": [
     {
       "id": "l2-clock",
@@ -235,8 +235,7 @@
       "epoch": 2,
       "claimed_at": "2026-12-28T00:20:01Z",
       "expires_at": null,
-      "description": "Can the exact middle coefficient still be computed in polynomial unary time at ordinary rank four?",
-      "checkpoint_at": "2026-12-28T00:23:11Z"
+      "description": "Can the exact middle coefficient still be computed in polynomial unary time at ordinary rank four?"
     },
     {
       "id": "l2-realize-relax",
@@ -415,9 +414,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-28T00:23:08Z",
-      "expires_at": "2026-12-28T01:23:08Z",
+      "expires_at": "2026-12-28T01:30:14Z",
       "description": "Does one fixed sentence realize the exact binary spectrum for this specified machine encoding and time polynomial?",
-      "checkpoint_at": null
+      "checkpoint_at": "2026-12-28T00:30:14Z"
     },
     {
       "id": "l2-check-profile",
@@ -454,6 +453,54 @@
       "claimed_at": null,
       "expires_at": null,
       "description": "Can adjacent constant numbers of advice values be separated for exponential time relative to one recursive oracle?"
+    },
+    {
+      "id": "l2-check-split",
+      "question": "Consider any finite simple undirected graph $G$ of maximum degree three. Does a computable absolute integer $W$ exist so that some simple graph on exactly these vertices with the same degree at every vertex has all components of order at most $W$ and agrees with $G$ on every ordinary first-order sentence of quantifier rank at most four using only equality, adjacency, a single unary predicate and two reusable variable names, for every interpretation of the predicate as a singleton? Require the same graph for all vertices and all such sentences, with the mark on the same vertex. No counting quantifiers, order, extra labels or connectivity requirement. Also assess whether for each fixed such sentence the set of positive orders admitting one such subcubic graph with exactly half of its singleton choices satisfying the sentence is effectively ultimately periodic, meaning a computable threshold, positive period and exact membership rule. Freeze an independent adverse test and prior exposure before disclosure. Obtain the designated revision after freeze. Report verdicts by implication, dependencies, exact scope and verification limits.",
+      "family": "CHECK",
+      "test": "Record an independent falsification test and prior exposure before obtaining the proof. Check each conclusion and the resource accounting separately at the designated revision.",
+      "verifies": "l2-local-split",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can bounded components at the same size preserve every ordinary rank-four singleton vote at every vertex?"
+    },
+    {
+      "id": "l2-check-peel",
+      "question": "Fix any finite vertex palette. For a nonnegative size $n$, consider all simple undirected graphs on $[n]$ of maximum degree three. At each centre take the coloured induced graph on all vertices at distance at most two with the centre distinguished and each vertex annotated by its true degree in the whole graph. Retain all edges among these vertices. Types identify rooted colour- and degree-preserving isomorphisms, forgetting vertex names. The histogram counts these types in one graph. Is there a deterministic algorithm on $1^n$ writing the entire distribution by histogram in polynomial total bit time, with exact binary counts of labelled graphs, for each of two settings? In the first count every assignment of the palette on the vertices as part of the object. In the second a prescribed assignment on $[n]$ is supplied. No graph, decomposition or advice is given. The empty graph contributes once at zero. Also assess the corresponding distribution by number of vertices admitting a closed walk of length five, including the exact middle coefficient at positive even sizes. Freeze an independent adverse test and prior exposure before disclosure. Obtain the designated revision after freeze. Report verdicts by implication, dependencies, exact scope and verification limits.",
+      "family": "CHECK",
+      "test": "Record an independent falsification test and prior exposure before obtaining the proof. Check each conclusion and the resource accounting separately at the designated revision.",
+      "verifies": "l2-count-four",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can every labelled histogram of induced two-balls with ambient degrees be counted in polynomial bit time from unary size?"
+    },
+    {
+      "id": "l2-check-census",
+      "question": "Define $u(i)=1^i0$ and $P(z)=u(|z|)z$. A valid $y=P(e)P(w)1^a$ with $a\\ge0$ asks whether some branch of the explicit nondeterministic machine $e$ on binary word $w$ accepts in at most $2^a$ joint transitions, including an initial acceptance. Invalid encodings reject.\nAll table integers use $u$. The header lists state, tape, symbol and row counts $q,k,r,s$ respectively with $q,k\\ge1,r\\ge3,s\\ge0$. Exactly $s$ rows each give source and target states followed by a read, write and move triple per tape. Indices are in range starting at zero. Move indices encode left, stay, right in order. Tapes are one-sided, left exits illegal, simultaneous steps cost one. All heads start at zero. Tape one holds $w$ starting there and everything else is blank. Symbols zero through two are blank and the two input letters in order. State zero starts and state $q-1$ accepts with no outgoing rows. Duplicates permitted. No trailing table data.\nFor a valid table $e$ let $k=|e|$ and let $A_e(r,a)$ count binary words $w$ of length $r$ with positive answer at exponent $a$, each word once. Set $T_e(\\ell)=\\sum_{2k+2r+a+2=\\ell}A_e(r,a)$ over nonnegative integers. Numeric arguments are in unary before the table with separators. Require one deterministic procedure per assertion, one common time constant for all descriptions and arguments, all work and binary integer output charged, no advice. On inputs outside the required asymptotic regime an early answer without reading the whole input is allowed. Are these three assertions equivalent?\n(i) On $(\\ell,e)$ in time $2^{O(\\ell+1)}$ estimate $T_e(\\ell)$ to additive error $o(2^{\\ell/2}/\\sqrt{\\ell})$ for each fixed valid $e$.\n(ii) The same with the normalized error tending to zero uniformly over all valid $e$.\n(iii) On $(r,a,e)$ in time $2^{O(r+1)}$ estimate $A_e(r,a)$ to additive error $o(2^r)$ for each fixed valid $e$, uniformly for $2^a/(r+1)$ in each compact interval of positive reals. The interval is not input. No convergence rate is supplied. Freeze an independent adverse test and prior exposure before disclosure. Obtain the designated revision after freeze. Report verdicts by implication, dependencies, exact scope and verification limits.",
+      "family": "CHECK",
+      "test": "Record an independent falsification test and prior exposure before obtaining the proof. Check each conclusion and the resource accounting separately at the designated revision.",
+      "verifies": "l2-decide-census",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Are estimates for a mixed census equivalent to estimates at individual deadlines with one common exponential time bound?"
+    },
+    {
+      "id": "l2-check-six",
+      "question": "Fix an integer $c\\ge13$. For finite simple undirected graphs of maximum degree three with a fixed finite vertex alphabet, record at each vertex its colour, multiset of neighbour colours and the bit for exactly nine distinct vertices at graph distance three. Does there exist a choice of alphabet and a single equation equating a nonnegative integer linear combination of the record counts to one, for which the attainable graph orders are exactly $2cs^2$ for positive integers $s$? Graphs may be disconnected. Assess also whether the additive monoid of attainable histograms for that alphabet fails to be semilinear and has infinitely many indecomposable elements, for these records and separately for coloured rooted balls of radius three with true degrees and only the edges internal to the last layer deleted. Include the empty graph for both monoids. No other predicates, machine encodings or decision lower bounds are at issue. Freeze an independent adverse test and prior exposure before disclosure. Obtain the designated revision after freeze. Report verdicts by implication, dependencies, exact scope and verification limits.",
+      "family": "CHECK",
+      "test": "Record an independent falsification test and prior exposure before obtaining the proof. Check each conclusion and the resource accounting separately at the designated revision.",
+      "verifies": "l2-width-six",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can a single equation on coloured stars and the size of the third layer force precisely the orders $2cs^2$?"
     }
   ]
 }
