@@ -1,0 +1,104 @@
+# What equal fractions alone do to the tests
+
+SYNTH · Decision · [Shared reference theorem](reference.md) · [Finite checks](controls.py) · [Averaging in Lean](Charges.lean)
+
+Use the scalar hypothesis, inclusive deadline and dyadic block $`I_N`$ of the [previous rows](https://github.com/amcnamara/research-complexity/blob/e7cd199f1606cdb9f2a4c047cb5cd3e2e7bbc76c/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-synth-gap/rows.md#quantifiers). Change one length $`r_*`$ from empty to full while every other accepted word set has size exactly half. Both inputs have centered sum $`2^{-a}`$ for every fixed positive power $a$. At $`r_*`$ opposite decisions are mandatory. We distinguish fixed clocked examples from finite populations with arbitrary word sets.
+
+## Why the old list lacks a uniform tail
+
+The supervisor pointed out the following boundary for the unmodified selector. Suppose the centered sum in [the theorem](reference.md#scope) stays bounded with exponent $a$. Let $K$ count the selected lengths of the old list at any fixed positive integer power $d$. The mean absolute deviation of the input fractions from half is at most $`(C/N)^{1/a}`$. Since $`x^d`$ on $`[0,1]`$ has Lipschitz constant $d$ and the [old walk error](https://github.com/amcnamara/research-complexity/blob/e7cd199f1606cdb9f2a4c047cb5cd3e2e7bbc76c/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-synth-gap/powers.md#joint-frequencies) is uniform,
+
+```math
+\left|\frac{\mathbb E K}{N}-2^{-d}\right|
+\le d(C/N)^{1/a}+O_d(1/N).
+```
+
+For every fixed $b$, the inequality $`\mathbb E K\le b+N\Pr(K\gt b)`$ yields $`\liminf_N\Pr(K\gt b)\ge2^{-d}`$ on this sequence. Taking the large-block limit first and then letting the cap grow cannot give tightness. The old proof by vanishing tails therefore fails here. Individual ranks may still carry information.
+
+## Two fixed controls for the earlier signed ranks
+
+Take $`r_*=N`$ for actual fixed tables. More generally one can mark a unique length in each block by any fixed deterministic linear test given the length. The estimates below hold for **every placement**, regardless of whether its location is given to the decoder. At ordinary lengths use either the first bit of the word or the last bit. Reject the empty input. All four fixed tables can count length by geometric halving of unary tallies, detect a power of two and test the indicated bit in linear time. Apply the [paid grouping](https://github.com/amcnamara/research-complexity/blob/1cdac24eab0725851694b3b35a6b4fc1fa217e88/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/reports/one-deadline.md#exact-comparison-of-deadlines) to this entire computation so every intended success meets the exact deadline. A deterministic length algorithm that knows the table decides the example just by the exceptional-length test and the high or low convention.
+
+Use the [original power walk](https://github.com/amcnamara/research-complexity/blob/e7cd199f1606cdb9f2a4c047cb5cd3e2e7bbc76c/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-synth-gap/powers.md#short-increments-with-small-parity-bias) on $2N$ bits with fixed $a$ steps, asking that **every** prefix of length $r$ succeed across those steps. Use its original raw [qualified rank events](https://github.com/amcnamara/research-complexity/blob/e7cd199f1606cdb9f2a4c047cb5cd3e2e7bbc76c/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-synth-gap/rows.md#realizing-a-row-by-legal-gap-inputs) with fixed cap $b$, sign mask, optional independent prefix qualification, and the second event requiring the identical qualification and one extra distinct member.
+
+**Identical halves.** The first bits along the walk are independent fair bits. Each increment contributes one fresh fair bit there. All ordinary lengths enter together with probability $`2^{-a}`$. With a full exceptional length, the singleton survives with probability $`1-2^{-a}`$. Thus even the original signed rank can reveal the full outlier, though the expected list size is linear in $N$. The simple deterministic first-bit residual also works. The new reference theorem covers either direction for a common half set without its membership procedure.
+
+**Varying halves.** In the last-bit example the ordinary membership at $r$ tests position $`r-1`$ with zero-based indexing. Condition on all strides in the walk. In any one fixed chunk of length $`2N/B`$, where $B$ is the least power of two at least $4a$, the positions use disjoint initial bits and disjoint increment bits within each fresh window. The successive exclusive-or map from the initial bit and increments to the bits at all steps is bijective. Membership indicators in that chunk are therefore independent Bernoulli variables of parameter $`2^{-a}`$. The qualification word is independent and its last bits at these lengths are distinct.
+
+In a nonempty Walsh sign mask there are at least $`N/2`$ indices. Some chunk contains at least $`(N/2-1)/B`$ ordinary lengths in the mask. Form disjoint groups of $`b+1`$ of them. In each group give the desired tuple its first $l$ lengths in order, for any $`1\le j\le l\le b`$, with the additional member if required. All signs qualify. The probability of success, including the possible extra independent data bit at rank $j$, is at least
+
+```math
+\gamma=2^{-a(b+1)-1}.
+```
+
+The same lower bound works for ordinary overflow. The attempts are independent within that chunk after conditioning. Consequently the raw fraction in **each** such test is at least
+
+```math
+1-(1-\gamma)^{\lfloor(N/2-1)/(B(b+1))\rfloor}
+=1-\exp(-\Omega_{a,b}(N)).
+```
+
+The empty mask gives zero in both qualified tests. Overflow uses the full mask. All bounds hold for either outlier and with the outlier removed. The difference of the qualified and extended fractions tends uniformly to zero. The same happens if a separate last-bit baseline list goes through the same truncation and its resulting signed ranks are subtracted. Even all raw reports admit identical estimates with vanishing maximum error. Computing two accurate average rates does not certify small lists after subtraction. For a stronger adverse example to just comparing fractions, take an independent deterministic first-bit baseline. At ordinary lengths $`r\ge2`$ the last-bit set outside that baseline has fraction $`1/4`$ despite zero numerical excess.
+
+**Actual scalar replies.** This failure can be realized in the proposed bit model for a specified observation scheme. Restrict it to the raw power rows above, ordinary overflow, independent baseline copies of these tests and direct identity reports. Give the decoder the length and these replies, with the source choice hidden. Use [fixed syntax tags](https://github.com/amcnamara/research-complexity/blob/e7cd199f1606cdb9f2a4c047cb5cd3e2e7bbc76c/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-synth-gap/obstruction.md#an-exact-optimizer-can-still-miss-one-length-per-block) for the source, mode, parameters and grid, with a separate tag for each use. Each tag is a finite unreachable suffix of transition rows using a fresh never-written symbol. Regenerate the entire tagged description to check it, capping input and computation by the scalar input length plus a constant or a fixed polynomial in that length. Fixed descriptions eventually fit. Precompute a common grid schedule using the same compilation limits for both source choices.
+
+Starting with any procedure satisfying the scalar hypothesis, replace tagged replies on the specified row slots by the saturated answer, one for nonempty masks and overflow and zero for empty masks. Use identical replacements on the two sources. For each fixed grid $q$ each of the $`2q^2`$ sampled words has the raw marginal above, so the probability of any failure is at most $`2q^2\exp(-\Omega_{a,b}(N))`$. Hence all thresholds really have the high promise eventually for nonempty masks, and the low promise for empty masks. The slots are computed from $`m=8N+t`$ and $`L=2m+2q^2-1`$ as before. On direct identity slots both sources agree exactly away from powers of two. Give answer one there exactly when $`i/q\le1/2`$ and use arbitrary common replies on the exceptional powers. For the last-bit language the sliding samples have independent fair last bits because, conditional on the common word in the window construction, each uses a different fresh shifted bit. By symmetry of the binomial count the threshold has probability at least half at or below its mean and at most half above it. These replies respect both promises. For raw identity bits the half lengths are unpromised. Each fixed grid shifts the powers to an affine image of density zero. Outside the indicated slots retain the original procedure.
+
+To ensure even the growing-tag calls in the comparison use the replacements, the specified observation scheme admits only tags whose verification fits on all the required slots, checked before reading any replies, for both choices. Each fixed tag eventually qualifies. The additional parsing, regeneration and slot checks are charged within one common singly exponential bound. There is no uniform onset assumption over tags. This gives identical observations for both tables, with the required error guarantee for **each fixed** compiled table. No decoder of those observations can be eventually correct on both. The map repeating length $N$ throughout a block, or a pairing that flips the last bit and uses quota one, escapes this control. It does not apply to the whole joint estimator with every map or to unrestricted computation.
+
+## Any fixed finite menu of local quotas can miss
+
+This separate control uses the batch definition in [the positive result](reference.md#shared-structure-and-examples). Fix a nonempty finite menu of deterministic samplers and quotas chosen independently of the source, each satisfying the marginal conditions on all sufficiently large blocks. The test at $r$ reports the positive event $`Z_r\gt c_r`$. For a deterministic contained half baseline with one sample this reports exactly the residual. Under the marginal conditions $`p_r-1/2\le\Pr(Z_r\gt c_r)`$, so a bounded positive power sum of these probabilities would suffice by the same selection and ranking method. In detail, use the [short walk](https://github.com/amcnamara/research-complexity/blob/e7cd199f1606cdb9f2a4c047cb5cd3e2e7bbc76c/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-synth-gap/powers.md#joint-frequencies) on the $2N$-bit seeds, with positive witnesses for $`c_r+1`$ distinct positions, to power the event. Impose the lost-mass inequality as in (4) of [the proof](reference.md) with $`W=1`$, $T$ the unconditional overflow and $`(v_r-1/2)_+^a`$ on the left, with no mean term. Its truth follows by domination and the walk error. Markov makes $T$ small at a large fixed cap. The time, rank losses and fit are as in that proof.
+
+There is one fixed easy source defeating this sufficient condition simultaneously for the whole menu on infinitely many blocks. Let $d$ be the maximum batch size and split lengths by residue modulo the menu size, one class per sampler. At ordinary lengths in each class choose one fixed affine half set on the first $d$ bits. For small lengths below $d$ use any half set. To see that choices exist, draw a uniform nonzero linear form on $d$ bits and a uniform target bit for the class. For every batch of at most $d$ words, the differences of their prefixes from the first span dimension at most $`d-1`$. At least one form annihilates these differences, and one target then admits every position. The chance is at least $`1/(2(2^d-1))`$. Also $`\Pr(c_r\lt k)\ge1/2`$ by the mean quota, independently of the random form and target. Thus for each sampler the expected mean positive probability on its ordinary class is at least $`1/(4(2^d-1))`$.
+
+Choose class masks attaining that bound on each block. There are finitely many mask tuples, so one tuple works on infinitely many blocks. Hardwire it and the outlier rule into the same kind of linear clocked table as before. By convexity, every fixed positive integer power of each menu member's probabilities has sum $`\Omega(N)`$ on this subsequence. This holds even with a full or empty exception at every power of two. The source itself has finitely many common templates on those residue classes, so the shared reference proof still applies. The control excludes a finite universal menu of these **local** sufficient tests. Allowing the sampler to depend on the actual source, or comparing to other lengths, changes the problem.
+
+## How much can a row learn from arbitrary half sets?
+
+The remaining statements are about arbitrary finite populations. No uniform clocked realization of a worst sequence of populations is asserted. Give each length $i$ in a block an input set $`A_i`$ of words in its own universe of even size $`m_i`$, with $`m=\min_i m_i=2^N`$ in the application. A row reports the probability, over coins independent of the sets, of a Boolean predicate of their incidence bits. The layout is fixed independently of the sets. The decoder sees only the indicated row reports with the stipulated errors.
+
+**Bounded total sampling.** Suppose any execution, including all adaptive choices on fixed coins, visits at most $k$ lengths. For a fixed background, couple the two runs with coordinate $i$ made full or empty to the background run using the same coins. They agree until the first visit to $i$. Thus the sum over $i$ of absolute changes in the row probability is at most $k$. Correlated draws and arbitrary processing of the visited sets are allowed. A positive existential row with many alternative certificates can inspect many more lengths in this sense.
+
+**Short certificates with arbitrarily many alternatives.** For each seed suppose every true incidence vector has a sufficient certificate of at most $k$ literals, where $`1\le k\le m/2`$. A literal asserts that one word is present or absent. The certificate implies truth on **all** completions, including extreme sets. This covers arbitrary unions of positive conjunctions of width $k$. The larger signed-literal model here is a mathematical control only. It grants no way to witness absence in the scalar machine. The same bound holds if every false vector instead has such a certificate, by complementation.
+
+Independently choose each $`A_i`$ uniformly among exact half sets. For a seed fixed in advance, call $i$ variable when, with the other sets frozen, two completions at $i$ give different truth values. Put
+
+```math
+F(0)=0,\qquad F(d)=\frac{(m)_d}{(m/2)_d}=\frac{\binom m d}{\binom{m/2}d}
+\quad(1\le d\le k),
+```
+
+using falling products. Then
+
+```math
+\sum_i\Pr(i\text{ variable})\le F(k). \qquad (1)
+```
+
+To prove this, condition on the other sets at a variable $i$. Among consistent sufficient certificates of width at most $k$ compatible with those sets, minimize the number $`d_i`$ of distinct literals on $i$. Remove repetitions. Such a certificate exists, and $`d_i\ge1`$ since $i$ can change the value. If $s$ of its $`d_i`$ literals are positive, the probability of meeting the certificate is
+
+```math
+\frac{(m_i/2)_s(m_i/2)_{d_i-s}}{(m_i)_{d_i}}
+\ge\frac{(m_i/2)_{d_i}}{(m_i)_{d_i}}
+\ge\frac1{F(d_i)} .
+```
+
+The mixed product only resets some factors upward. Each factor $`(m_i/2-j)/(m_i-j)`$ increases weakly with $`m_i`$. Charge $`F(d_i)`$ on a true input for each variable $i$ and zero otherwise. Thus the expected charge for $i$ dominates its variability probability. On a true input fix **one** actual sufficient certificate. Its component at every variable $i$ costs at least $`d_i`$, so $`\sum_i d_i\le k`$ over those indices. Since $`F(d+1)\ge2F(d)`$ for $`d\lt k`$, any two positive charges can be combined into the charge at the sum of their indices. This gives total charge at most $`F(k)`$ pointwise. Averaging proves (1). The [Lean calculation](Charges.lean) uses a monotone continuation by doubling after $k$.
+
+For a row probability $P$, let $`\Delta_i`$ be the absolute difference of the full and empty versions of $P$ at $i$ on the same other sets. Coupling its seeds gives $`\mathbb E\sum_i\Delta_i\le F(k)`$ by (1). For signed rows with sums of absolute coefficients at most $L$, apply the triangle inequality to the **constituents**. With any positive number of such rows there is one placement and common half background for which the mean sum of absolute coefficient-weighted constituent changes is at most
+
+```math
+\frac{L F(k)}{N}.
+```
+
+For the bounded total sampling model replace $`F(k)`$ by $k$ and use any common half background. If the bound tends to zero the same reports are admissible for both sources with vanishing mean absolute error, by reporting one of the two vectors. This inference applies to the specified errors on the observed quantities. If raw constituents are separately observed, include them as rows in their own right. For raw probability rows with opposite forced scalar bits the difference is at least $`1/3`$. Hence only a vanishing fraction of raw rows can force opposite replies when their mean change vanishes. All remaining rows allow identical bits. In particular $`O(N)`$ such raw rows need only $`o(N)`$ conflicting slots. There is no bound on arbitrary postprocessing of sketches supplied to higher accuracy.
+
+For a countable collection of such layouts with the vanishing bound separately for each, one can obtain common adverse blocks for all fixed layouts. For each integer $h$ take an increasing onset after which the sum of the first $h$ bounds is at most $`1/h`$. In each block minimize the sum of these first $h$ mean changes with $h$ the latest onset reached. Its expected value under a uniform position and random background is at most $`1/h`$. Thus a choice exists, and every fixed layout has vanishing mean change along the resulting sequence. This choice need not be computable in a valid table. In particular this argument alone cannot manufacture promised errors on a fixed source.
+
+**Recovering low fractions is a stronger demand.** Even for the identical ordinary first-bit halves consider deleting one length entirely, versus retaining the half set there too. For a positive existential test of width $k$, any deletion that changes a true output must meet one fixed successful certificate on the original input. A false output stays false. Thus the sum of deletion effects is at most $k$ on every seed and after averaging. For rows of bounded signed norm the same averaging over locations gives a deletion with vanishing mean change. A decoder on those reports alone cannot guarantee full fraction estimation even on these structured finite populations. A half and an empty length permit the same promised-bit answer, so this does not contradict [the positive result](reference.md).
+
+**Scale check.** For $`k=O(\log N)`$ the ratio $`F(k)/2^k`$ is a product of factors $`1+j/(m-2j)`$ for $`0\le j\lt k`$. It lies between one and $`\exp(O(k^2/m))`$. With fixed $L$ the obstruction includes $`k\le\log_2 N-\omega(1)`$. The logarithmic scale has a matching finite control. For each positive Walsh mask ask whether some length in it has all $`k=\log_2 N+2`$ independent sampled words accepted. One may share the $k$ independent full draws across lengths by taking prefixes. The row is certainly true if it contains a full outlier. Otherwise its probability is at most $`N2^{-k}=1/4`$ by a union bound, even if there is one empty outlier. Thus on the promised extremes the row bits are either the zero vector or the positive-mask column of the full outlier. Different columns have Hamming distance $`N/2`$ and each has weight at least $`N/2`$. Minimum-distance decoding corrects $`o(N)`$ mistakes, reporting low everywhere in the zero case. Enumerating the columns and comparing them costs polynomial time in $N$.
+
+The direct implementation uses $2Nk$ bits for the shared independent samples and can require $k$ separate simulations of $32N$ ticks on a branch, hence $`O(N\log N)`$ raw work and explicit seed length. A fixed table and linear grouping factor do not cover those growing ratios. A scalar time guarantee on lengths of that order would supply only $`2^{O(N\log N)}`$. Also a zero-density error budget through those lengths need not give $`o(N)`$ corruptions among just $N$ slots. A shorter random seed alone would still leave the simulation cost to justify. This sharpness example is for the finite sampling bound.
+
+The first missing implication for the general decision question is a uniformly paid way to convert numerical centering alone into distinguishable tests that tolerate the allowed sparse errors for each fixed table. The separate controls leave open what a description-dependent deterministic computation can exploit.
