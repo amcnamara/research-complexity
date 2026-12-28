@@ -1,0 +1,50 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-local-saturation",
+  "question": "Take the fourth-layer saturation test $\\phi_{8s}$ in l2-local-five at d95a128cded307ea514d76882476d589064c1058. At a singleton mark it asks for a vertex at distance four all of whose neighbours are at distance three. Can every finite simple uncoloured subcubic graph be replaced on the same vertices by one with computably bounded components preserving degrees, all ordinary rank-four singleton votes and this one extra bit at every mark? Require the conclusions simultaneously on one graph. Seek a proof or an obstruction. If necessary weaken to one bounded-width witness of every accepted size for each fixed Boolean combination, keeping half exact. Separate joint preservation from periodicity. COUNT handles a different six-step vote and WIDTH handles full truncated histograms. Do not assume the entire eight-step histogram is necessary. Use --obligation realization. This is a distinct scoped follow-up on the existing board. Checkpoint your prediction, starting revision and adverse case promptly. End by proof, decisive obstruction or 04:26:07 UTC Dec 28. Cutoff 08:26:07 UTC and soft review 10:26:07 UTC on that date. Structural only. No cryptanalysis, oracle work or solver development. Check relevant prior sources and exact evidence, follow scoped math and publication rules, and report to the supervisor only via the designated Codex queue if thread messaging is unavailable.",
+  "family": "LOCAL",
+  "test": "Test length-eight saturation through endpoints of degrees one, two and three. Separate a witness kept by one protected endpoint from a vote destroyed by losing every such endpoint. Begin with the cubic girth-at-least-eight case as an adverse control and then allow overlapping short paths. Give an actual family or identify the first unsupported joint replacement.",
+  "verifies": null,
+  "summary": "Joint replacement holds on cubic inputs of girth at least eight. Every Boolean combination with fourth-layer saturation has an effectively ultimately periodic exact-half spectrum on leafless subcubic graphs of girth at least six.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic2-dec27/l2-local-five",
+    "uses=logic2-dec27/l2-local-four",
+    "uses=logic2-dec27/l2-local-split",
+    "uses=logic2-dec27/l2-check-split",
+    "uses=logic2-dec27/l2-prior-count",
+    "uses=logic2-dec27/l2-width-replace",
+    "uses=logic2-dec27/l2-width-plain"
+  ],
+  "subjects": [
+    "two-variable locality",
+    "rooted graph realization"
+  ],
+  "significance": "For all graphs $P\\land\\neg\\phi_{8s}$ has an effective ultimately periodic spectrum for any ordinary rank-four $P$. For any combination and fixed cluster cutoff, if $u$ counts adverse marks in larger clusters, every balanced input at order $n$ has a balanced witness with components at most $C(u+1)$, and either $n\\le C(u+1)$ or a full progression of step at most $C$ starts at $n$.",
+  "prior": "The reviewed LOCAL replacement covers rank four. PRIOR gives the one-witness transfer via Adler and Harwath Lemma 13 and Theorem 15. Zou et al. Theorem 2.2 counts within a width bound. WIDTH gives related short-face progressions and a lateral sign test. The third-layer rerouting, saturation obstruction and adverse cluster estimate concern a different vote. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-saturation/evidence.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-saturation/regular.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-saturation/exceptions.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-saturation/torus.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-saturation/balance.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-saturation/opposite.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-saturation/boundary.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-saturation/clusters.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-saturation/density.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-saturation/blocks.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-saturation/exceptions.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-saturation/torus.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-saturation/scores.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-saturation/opposite.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-saturation/boundary.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-saturation/Reversal.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-saturation/Density.lean"
+  ],
+  "published": "2026-12-28T02:50:15Z",
+  "obligation": "realization",
+  "premises": "One finite simple uncoloured subcubic graph, ordinary two-name rank-four votes with a moving singleton, and the bit $\\phi_{8s}$ asking for a fourth-layer point with all neighbours in layer three. Joint replacement preserves the degree and all these votes on the same vertices. For one fixed Boolean combination exact half is required at the prescribed positive order. Its bounded-component witness can change individual votes. Effective bounds use finite preprocessing. For every combination the periodicity claim holds within the class with a fixed bound per component on the total number of leaves, vertices on triangles or five-cycles and degree-two vertices on squares.",
+  "gap": "General joint replacement is open. A subdivided torus defeats even a choice of one witness per success for bounded projections cancelling by retracing, yet admits small replacements. On unrestricted graphs the sign criterion leaves combinations such as $P\\land\\phi_{8s}$ with $P$ false on both common theories and large clusters of adverse successes. Progression or density does not settle those cases. No labelled multiplicities or unrestricted rank-five decision claim. Global arguments await independent review."
+}
