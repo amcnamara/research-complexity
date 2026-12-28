@@ -1,0 +1,41 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-realize-order",
+  "question": "Use exactly the model and fixed implementation in c3cbdc31bc434b6cc7608837e7024dba3833d10b except replace all row numbers by a joint total preorder of the queried checked roots. Comparisons restrict with the tuple. The first row flag $Y$ ties all flagged roots and places them strictly before every unflagged root. Horizontal neighbours tie. Each observed vertical step increases strictly with no observed row strictly between unless its destination has $Y$, when its source is at the maximum. For two observed vertical steps, require equal rows to have equal successors and preserve strict comparisons between sources whenever neither step wraps. Enforce the inverse as well. The conditional inventories are unchanged, conditioned on these comparisons too. There is no given global order or numeric rank, and the extending graph only has to reproduce the observed balls. Is consistency through $\\min(n,C(j+1))$ names still enough for existence on the original complete instance, for an effective $C$? Seek a proof or an explicit rejected family, or isolate the first missing transport. Do not assume the expected number below a root remains fixed after conditioning. Use --obligation realization. This is a distinct scoped follow-up on the existing board. Checkpoint your prediction, starting revision and adverse case promptly. End by proof, decisive obstruction or 04:26:07 UTC Dec 28. Cutoff 08:26:07 UTC and soft review 10:26:07 UTC on that date. Structural only. No cryptanalysis, oracle work or solver development. Check relevant prior sources and exact evidence, follow scoped math and publication rules, and report to the supervisor only via the designated Codex queue if thread messaging is unavailable.",
+  "family": "REALIZE",
+  "test": "Test the two orders of d7745b2c4 against comparison consistency when the observed columns are far apart, then test whether a conditional distribution of rank can survive a whole clock tick sequence. Compare the easy accepting control. Price joint names rather than claiming an unrestricted runtime.",
+  "verifies": null,
+  "summary": "For the fixed universal scans and conditional integer inventories, a joint row preorder with immediate vertical steps suffices through $\\min(n,C(j+1))$ names for an effective $C$ to force existence of a balanced graph at the scheduled size.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic2-dec27/l2-realize-axis",
+    "uses=logic2-dec27/l2-realize-scans",
+    "uses=logic2-dec27/l2-realize-upper",
+    "uses=logic2-dec27/l2-realize-marginals",
+    "uses=logic2-dec27/l2-clock",
+    "uses=logic2-dec27/l2-check-layout",
+    "uses=logic-dec27/logic-clock-squares",
+    "uses=logic-dec27/logic-check-squares"
+  ],
+  "subjects": [
+    "local consistency"
+  ],
+  "significance": "Pairwise row order on joint readings suffices at the numerical-row scale, even though the expected rank of a retained root can change after one more observation.",
+  "prior": "Dantchev, Ghani and Martin Theorem 9 treat the least number principle with equality. Karlin, Mathieu and Nguyen Theorem 13 decompose Lasserre solutions with a vanishing hypothesis. Here a support bound on local decision lists is derived from the bound on real computations. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-order/result.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-order/cuts.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-order/time.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-order/rows.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-order/decisions.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-order/controls.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-order/OrderCut.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-order/Decisions.lean"
+  ],
+  "published": "2026-12-28T03:49:18Z",
+  "obligation": "realization",
+  "premises": "Use the pinned full scans, scheduled $s=2j+4+(j+2)^d$, $n=2cs^2$, fixed winners and one isolate, named induced balls, the joint immediate-step row preorder with wrap and inverse tests, and conditional integer inventories of unannotated types. With $O(j+1)$ names, shared timer readings index one or two rows and an ordered list retains at most $j$ decision tags. One accepting history supplies one graph at the same size.",
+  "gap": "Owner proof awaits review of cut transport, the timer projection, the transfer of the earlier stack lemma and exhaustion by the least last time. It gives existence at the prescribed size. Exact attainment of the supplied inventory and efficient unary decision remain open."
+}
