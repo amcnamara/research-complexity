@@ -1,0 +1,36 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-bin-phases",
+  "question": "Revised LOSS, general hosts, finish explicitly with --obligation gadget. Stress (13) of l2-coupled-groups at 8a17fe959c6f8cf832384ddae398d45ac0ae9cda. Use one simple bounded-degree expander of order $v$ and odd charge before all budgets, $P=\\sum_u2^{\\deg u}$, $g=\\log_2 v$, $r=2^k\\asymp v/g^2$. Both full closures, exact deterministic, arbitrary gap, all binary gates and unary NOTs including input complements and shared producers charged physically once. Suppose one full separator of size $s$ uses exactly the specified mixed rank for its actual NOT inputs. Does this force cost at most $s$ with zero NOTs on every consecutive interval of $w$ ordinary port weights on a single induced expanding instance of order $v-O(v/g)$, with the induced graph and adjusted charge fixed across intervals? Here $w$ is (13)'s bin width. Can you get the converse at polynomial overhead from the corresponding ordinary-window bound on the whole host? Quantify the resulting obstruction at $P^8$ and its limits for arbitrary producers. Keep the central four-regular comparison unchanged. Bounded structural probe through 01:47 UTC 28 Dec or decisive return. Admissions close at 01:48:42 UTC and soft review at 03:48:42 UTC. Preserve a handoff if unresolved.",
+  "family": "LOSS",
+  "test": "Test whether padding at spare exterior vertices gives every offset modulo $w$ while keeping the clipped count saturated, crossing addresses fixed and all exterior Bob equations valid. Check rounding at the first and last bin. For the reverse direction test a monotone guard under each guess of the clipped count.",
+  "verifies": null,
+  "summary": "The mixed rank forces zero-NOT cost at most $s-k$ for every window of $w$ weights on one induced expander. Whole-host windows suffice in reverse with polynomial overhead.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-coupled-groups",
+    "uses=lift2-dec27/l2-escape",
+    "uses=lift2-dec27/l2-check-uniform"
+  ],
+  "subjects": [
+    "ordinary weight windows",
+    "limited negations",
+    "expander restrictions"
+  ],
+  "significance": "The specified mixed rank reduces the continuation question to ordinary windows up to the change of host and explicit cost factors. The general-host target for arbitrary circuits stays open.",
+  "prior": "The aligned restriction, score and flags come from l2-coupled-groups at 8a17fe959 and the sprint pruning argument. Kardeş v1, Lemma 5.1 and Theorem 5.2, and l2-escape use weight blocks. The extra padding gives every start with fixed crossing tables. Two guards allow the reverse and residue classes share the programmable circuit. Proofs by hand with local Lean and finite Python checks. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-bin-phases/result.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-bin-phases/converse.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-bin-phases/checks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-bin-phases/Phases.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-bin-phases/tests.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-bin-phases/replay.sh"
+  ],
+  "published": "2026-12-28T01:51:35Z",
+  "obligation": "gadget",
+  "premises": "One simple bounded-degree expander of order $v$ and fixed positive expansion with odd charge before all budgets. Use $P=\\sum_u 2^{\\deg u}$, $g=\\log_2 v$, $r=2^k\\asymp v/g^2$ and the width $w$ of (13) at 8a17fe959. Both full closures, exact deterministic, arbitrary gap answers. Count binary AND, binary OR and unary NOT gates physically once including all shared producers and input complements. The actual $k$ NOT inputs spell the mixed rank. One induced expander of order $v-O(v/g)$ with one adjusted charge works for every window. Shared monotone selection by a one-hot start costs at most $s-k+O(P)$. The converse on the whole host needs at most $P+2-w$ independent window circuits or $\\lceil w/\\lceil g\\rceil\\rceil$ copies with one-hot start, plus $O(P^2)$ binary gates and $k$ NOTs. Only the central four-regular comparison uses the checked packing, lifting and degree premises.",
+  "gap": "An induced window costing more than $P^8-k$ would exclude this mixed rank at the original cap. A whole-host bound of $P^7$ per window suffices for it eventually. Hardness on every such induced instance remains open. Ordinary weight with narrower bins defeats this fixed-padding comparison for general producers. No small full continuation for that example follows. Next test whether arbitrary low-cost producers admit a different extraction, or force expensive continuations. Independent review pending."
+}
