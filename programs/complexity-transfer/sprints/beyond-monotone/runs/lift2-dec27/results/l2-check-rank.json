@@ -1,0 +1,49 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-check-rank",
+  "question": "For each sufficiently large integer $w$, put $L=\\lceil\\log_2 w\\rceil$, $r=2^{17}wL$ and $p=2^{50}wr$. Does there exist a binary matrix $A\\in\\mathbb F_2^{r\\times p}$ of rank $r$ with both properties below? First, $z\\mapsto A^{\\mathsf T} z$ on every $z\\in\\mathbb F_2^r$ has an acyclic linear circuit of bounded fan-in and fan-out with $O(p)$ vertices plus wires in total, charging input sites, sums modulo two, copies, zeros, all wires and a separate output terminal for each coordinate. The degree and size constants are absolute. Second, with $p$ independent Boolean inputs enabling columns, every monotone circuit deciding exactly on every input whether the enabled columns span $\\mathbb F_2^r$ uses strictly more than $2^w$ gates. Count each physical binary AND or OR once with arbitrary sharing, free inputs, constants, wires, depth and fan-out. The matrix and both circuits may be nonuniform. Identify any external premises needed.",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze your own first falsification test before reading evidence.",
+  "verifies": "l2-rank-source",
+  "summary": "One matrix has $O(p)$ transpose cost and needs more than $2^w$ monotone gates for exact full rank under the cited encoder and compression results",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Monotone rank"
+  ],
+  "significance": "One and the same matrix supports the linear wire bound and the exact monotone lower bound. Small column dependencies, conditioning away the zero functional or counting paths in place of gates would break this argument.",
+  "prior": "Drucker–Li arXiv:2402.00378v1 §3 and Corollary 3.14 count wires. Sheshadri arXiv:2608.07611v2 Theorem 8 and Lemma 14 supply the whole-event comparison and layer compression. Cavalar et al. arXiv:2512.19515v1 Definition 4.7 uses full-rank test laws. The independent proof uses a fragment argument adapted from Xie §3. The review discloses earlier rank exposure and search limits.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-rank/review.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-rank/audit.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-rank/doubling.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-rank/compression.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-rank/comparison.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-rank/checks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-rank/controls.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-rank/Overlap.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-rank/Shared.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-rank/Selection.lean"
+  ],
+  "published": "2026-12-28T01:38:37Z",
+  "obligation": "compare",
+  "premises": "For every sufficiently large integer $w$, $L=\\lceil\\log_2 w\\rceil$, $r=2^{17}wL$ and $p=2^{50}wr$. One nonuniform binary matrix of rank $r$ works for all inputs in both models. Charge the acyclic transpose network for inputs, zeros, copies, XORs, terminals and wires at bounded degree. Charge only physical binary AND and OR gates for exact full row rank on freely enabled columns with unrestricted sharing. The pinned proof uses Drucker–Li v1 Corollary 3.14 for the encoder and Sheshadri v2 Lemma 14 for simultaneous compression.",
+  "gap": "No missing step found in the assigned conjunction. The independent doubling proof avoids the external encoder and the required fair comparison was rederived by hand. A transfer to another host or to negations needs a separate reduction preserving all inputs and costs. No verdict on the other parameter families, later revisions, uniformity or priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T00:43:17Z",
+      "test": "First try to separate the two requirements by forcing a short dependency among output columns of a sparse encoder. Compare a sparse row, a repeated output, two overlapping sums with a common subexpression and a hidden invertible basis change. Check which small support distributions or dual-distance conditions actually survive. A hard dense map and a different cheap map do not witness the conjunction. Independently price the same map with all copies and wires and reconstruct the exact monotone lower argument on labelled columns. Stress a nonbasis and zero or duplicated columns, constants and shared gates, worst-case versus average error, and strict exponent slack at powers of two and their neighbors. Confirm positive probability or existence simultaneously for every sufficiently large integer parameter and list all external inputs.",
+      "exposure": "Substantial related exposure in this CHECK session. I just checked the one-witness transfer using the binary Reed–Solomon full-rank bound, Cavalar et al. v1 Theorem 4.3 and the proof of 4.16, binary expansion, the additive evaluation basis and its wire count. I saw earlier rank and slope projections, partial tests, column spans, related program summaries and the Cruz, Xie and Kardeş comparisons. Earlier CHECK work also covered the historical game, GLOBAL, edits, uniform HOST, weights, products, bases, caps, splits, observations and transcripts. I may have seen other leads. I have not opened any new evidence for this assignment. I chose the following test from its statement."
+    },
+    "pin": {
+      "at": "2026-12-28T01:20:04Z",
+      "revision": "71465bd935efcdfcddaec5341b0a74065b52b81e",
+      "files": {
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-rank-source/bases.md": "0f9c4b44b28c0043d4db8727ec9e5d1261d2152731fb4314378a0301458d0665",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-rank-source/rank.md": "d709433096d23500d7e09c5fb4c2c1aca015b06fe183079d60241f7508e3837c"
+      }
+    }
+  }
+}
