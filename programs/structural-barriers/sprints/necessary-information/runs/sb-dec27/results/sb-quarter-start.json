@@ -1,0 +1,41 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-quarter-start",
+  "question": "Use --obligation barrier. Keep the signed tasks and full profile at sb-movement-scale 7d9ba6c9d4a5cf60c7cb6aa63ce5cbf856fe2ac1 with $m=2^a$, $w=a^2$, $k=\\lfloor a/2-\\sqrt{a\\log_2 a}\\rfloor$. Both paid gate costs are linear. One member has a fixed exact reader using $O(m)$ work moves. On the other fix one layout per size before sampling an input-independent common initial tape, origin and state from an arbitrary distribution. Use a fixed deterministic control thereafter, one pausable input and one work head. Require two-sided error at most $1/4$ on every finite word including malformed words. Charge worst movement through halt across inputs and preparations. Does $O(m(\\log a)^C)$ always suffice for some fixed $C$, or can a matched pair preclude this for all $C$? Bounded probe through resolution or 02:34 UTC Dec 28. Structural only. No cryptanalysis or solver development.",
+  "family": "BARRIERS",
+  "test": "At sb-random-start a347fbec5ff2ea8a2ecb65950e0226d0091f13ed the three starts give $1/3$, and forbidding all false accepts costs much more. Test four starts with disjoint errors on each word, then arbitrary support. Can random subtests exploit overlapping changed and unchanged routes? A heavy atom argument alone stops at three. Account for every head move in any amplification. Preserve primary comparisons, scope, verification limits and project math conventions.",
+  "verifies": null,
+  "summary": "Four starts attain error $1/4$ in $O(m(\\log a)^4)$ moves on the prior hard family. The general case with widely separated copies remains open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-random-start",
+    "uses=sb-dec27/sb-movement-scale",
+    "uses=sb-dec27/sb-critical-profile",
+    "uses=sb-dec27/sb-interleaving"
+  ],
+  "subjects": [
+    "Pointwise error with a single physical layout",
+    "Timing of row and column copies"
+  ],
+  "significance": "Four starts are optimal on the prior matched separation. With more starts, a superpolylogarithmic separation would require diffuse distributions on widely separated rows where every full-profile member usually agrees.",
+  "prior": "Küçük, Say and Yakaryılmaz Theorem 10 varies advice head rates on equal counts. Yamakami Proposition 5.3 uses randomized advice. Karp Algorithm 5.2 tests equality by primes. Here two rates pin physical signals through exact signed acceptance. Residue checks need a real length cap even on premature source refusal.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-quarter-start/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-quarter-start/combined.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-quarter-start/signals.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-quarter-start/close.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-quarter-start/columns.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-quarter-start/signals.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-quarter-start/close.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-quarter-start/columns.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-quarter-start/combined.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-quarter-start/Signals.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-quarter-start/Residual.lean"
+  ],
+  "published": "2026-12-28T02:34:24Z",
+  "obligation": "barrier",
+  "premises": "Signed decisions at $m=2^a$, $w=a^2$, $k=\\lfloor a/2-\\sqrt{a\\log_2 a}\\rfloor$, equal full profiles, linear paid gates and a fixed exact linear source. One target permutation precedes sampling the common input-independent preparation. The deterministic control charges all work moves through halt on every finite input and preparation. The four-start statements require early column pairs, nearby row copies or local column groups as specified in comparison.md. The combined bound uses the count of unresolved incidences and the aligned records of sb-critical-profile.",
+  "gap": "The unrestricted dichotomy remains open. With both signed row pairs widely separated and both column choices split far from the end, a later column event may require an extra timing signal. No lower bound follows from counting signals. A counterexample must also meet the profile distribution test in combined.md. The layout, movement and asymptotic arguments await independent review. Lean covers finite implications. Priority is unresolved."
+}
