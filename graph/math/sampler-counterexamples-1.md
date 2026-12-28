@@ -267,7 +267,7 @@ A received cubic SAT torus with 24 nonexchange tables among 32 admits a determin
 
 A short-period cyclic comparison score can pass while both physical orientations fail on a retained expanding input. Nine errors among 336 marks gave losses 952/952 against 945. At the registered strengths the signed-cover constructor instead bounds the two true scores jointly after $1/(42u)$ arbitrary old changes on an otherwise subexponential family. Literal tests on two larger weighted profiles include all ordinary and decorated private types. [Measured and native bounds](../../branches/native-words-after-nonlocal-occurrence-exchanges-on-an-expanding-sat-subsource.md)
 
-An old changed-clause label gives a nearly sharp geometric charge on exclusive distant swaps. With $`G=1-(1-9\theta/5)^u`$, their primary cyclic count lies between $0.999998GP$ and $1.00000115GP$ on every accepted regular layout at fixed precision. The lower bound counts unusable chart ancestors. Each such comparison can still be satisfied by a returned word. [Exclusive-scope controls]( the-signed-comparison-mass-of-nonlocal-sat-clause-exchanges.md)
+An old changed-clause label gives a nearly sharp geometric charge on exclusive distant swaps. With $`G=1-(1-9\theta/5)^u`$, their primary cyclic count lies between $0.999998GP$ and $1.00000115GP$ on every accepted regular layout at fixed precision. The lower bound counts unusable chart ancestors. Each such comparison can still be satisfied by a returned word. [Exclusive-scope controls](../../branches/the-signed-comparison-mass-of-nonlocal-sat-clause-exchanges.md)
 
 [Source line 595](../../branches/sampler-counterexamples.md#L595)
 
