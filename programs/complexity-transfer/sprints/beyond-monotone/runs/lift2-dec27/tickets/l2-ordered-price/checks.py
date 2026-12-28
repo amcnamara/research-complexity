@@ -1,4 +1,4 @@
-"""Finite controls for (1)-(16). Uses only arithmetic and Boolean test patterns."""
+"""Finite controls for (1)-(18). Uses only arithmetic and Boolean test patterns."""
 from fractions import Fraction as Q
 from itertools import combinations, product
 from random import Random
@@ -239,6 +239,27 @@ def escape_controls():
     return count
 
 
+def one_feature():
+    pos = [(1,1,0,0,0), (0,0,1,1,1)]
+    neg = [(x, 1-x, *tail) for x in (0,1)
+           for tail in product(range(2), repeat=3) if sum(tail) == 2]
+    # Independent controls. For fixed control, flipping F can only lift a bit.
+    pairs = [((0,)*5, u) for u in pos] + [(u, (1,)*5) for u in neg]
+    assert len(pairs) == 8
+    assert all(all(a <= b for a,b in zip(lo,hi)) for lo,hi in pairs)
+    pp = [2*a + 3*b for a,b in zip(*pos)]   # denominator 5
+    nn = list(map(sum, zip(*neg)))           # denominator 6
+    assert [5*a-6*b for a,b in zip(nn,pp)] == [3,3,2,2,2]
+    for lo, hi in pairs:
+        for label, (a,b,c,d,e) in enumerate((lo,hi)):
+            score = Q(3*(a and b)+c+d+e, 6)
+            assert (score-Q(5,12))*(2*label-1) >= Q(1,12)
+    for mask in product(range(2), repeat=5):
+        a,b,c,d,e = mask
+        assert (2*(3*a*b+c+d+e) > 5) == bool(a*b or c*d*e)
+    return len(pairs), len(pos), len(neg), 2**5
+
+
 if __name__ == "__main__":
     print("Legal paired words on K5", check_port_copies())
     print("Weighted midpoint decisions with sufficient finite clearance", row_controls())
@@ -246,3 +267,4 @@ if __name__ == "__main__":
     print("Independent index sets and fourth moment checks", seed_control())
     print("Bin obligations, falling splits and ordered leaf cases", glue_and_split())
     print("Guarded score identities including endpoints", escape_controls())
+    print("Additional feature controls, positives, negatives and patterns", one_feature())
