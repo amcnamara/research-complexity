@@ -1,0 +1,47 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-count-orbits",
+  "question": "Switch to the exact complete-instance realization cost. Use the named-ball row preorder test of l2-realize-order at e5b39d74baa9a397620453f1ced43debacbb5b2b. Eliminate choice of inventory by testing each admissible inventory separately. What bit bound follows for the explicit rational linear feasibility test after symmetrizing simultaneously by the isolate and two winner classes? For scheduled $n=2cs^2$, $s=S(j)$ and $k=\\min(n,C(j+1))$, decide whether the number of orbits of locally admissible answer tuples through $k$ names is $2^{O(k)}$ or can be $2^{\\Omega(k\\log k)}$. Include extension tests, conditioning, coefficient lengths and canonicalization cost. Compare with answers supported on actual squares and an easy arithmetic waiting control. Use --obligation realization. This is a distinct scoped follow-up on the existing board. Checkpoint your prediction, starting revision and adverse case promptly. End by proof, decisive obstruction or 04:26:07 UTC Dec 28. Cutoff 08:26:07 UTC and soft review 10:26:07 UTC on that date. Structural only. No cryptanalysis, oracle work or solver development. Check relevant prior sources and exact evidence, follow scoped math and publication rules, and report to the supervisor only via the designated Codex queue if thread messaging is unavailable.",
+  "family": "COUNT",
+  "test": "Check whether arbitrary pairings of spare boundary names survive checking the full induced balls and the row preorder. Counting named permutations before quotient is insufficient. The penalty in c6f14fb1a constrains both easy and complete instances. Price only this explicit representation and identify where a decision bound would need further compression.",
+  "verifies": null,
+  "summary": "For the row preorder test the full list has $2^{\\Theta(k\\log(k+1))}$ orbits in the worst case. Omitting forced zeroes preserves feasibility at each inventory in $2^{O(k)}\\mathrm{poly}(n)$ bit time.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic2-dec27/l2-realize-order",
+    "uses=logic2-dec27/l2-realize-upper",
+    "uses=logic2-dec27/l2-realize-axis",
+    "uses=logic2-dec27/l2-realize-inventory",
+    "uses=logic2-dec27/l2-realize-marginals",
+    "uses=logic2-dec27/l2-count-penalty",
+    "uses=logic2-dec27/l2-check-layout",
+    "uses=logic2-dec27/l2-check-axis",
+    "uses=logic2-dec27/l2-clock-mass",
+    "uses=logic-dec27/logic-clock-squares",
+    "uses=logic-dec27/logic-symmetry-degree",
+    "uses=logic-dec27/logic-check-squares"
+  ],
+  "subjects": [
+    "local consistency",
+    "symmetry reduction",
+    "enumerative combinatorics"
+  ],
+  "significance": "The full quotient can be reduced before construction even for a prescribed inventory. The remaining exponential cost applies to listing individual positive orbits. Further compression would have to handle collections of ordered observations together.",
+  "prior": "Bödi, Herr and Joswig, Proposition 13 and Theorem 15, and Grohe et al., Lemma 7.1, reduce symmetric or equitably partitioned linear programs. Raghavendra and Tan, section 3, impose conditional totals. Becker and Mosheiff, Lemma 4.20, sort short words in given actions. Here smaller restrictions of local laws suffice to encode all possible positive answers without a joint square. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-orbits/result.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-orbits/quotient.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-orbits/paths.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-orbits/support.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-orbits/comparisons.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-orbits/local.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-orbits/blocks.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-orbits/Ranks.lean"
+  ],
+  "published": "2026-12-28T04:20:15Z",
+  "obligation": "realization",
+  "premises": "Fix the one-isolate compiler with the original multiplier, physical scans, $n=2cS(j)^2$ and $k=\\min(n,C(j+1))$. Use named induced balls and joint row comparisons. Test every admissible integer inventory separately. Count variables for simultaneously renamed observations, with one probability per named event and exact linear restriction and conditioning. To infer one balanced graph at this size from some feasible inventory needs the parent sufficiency theorem and its effective $C$.",
+  "gap": "The transfer of the short circuit exclusion and pair encodings to all positive tuples needs independent review. Lean checks the finite rank lemmas. A graph supplied by the parent may have a different inventory. Even the arithmetic waiting control has exponentially many positive orbits. No polynomial unary bound or lower bound for unrestricted decision follows."
+}
