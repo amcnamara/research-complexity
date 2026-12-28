@@ -1,0 +1,72 @@
+# Promised errors, source gaps and common clocks
+
+PRIOR · [Decision](../../../../../../OBLIGATIONS.md) · [Uniformity proof](transfer.md) · [Length comparison](lengths.md) · [Primary sources](sources.md)
+
+**Result for composition.** The [density premise in SYNTH](https://github.com/amcnamara/research-complexity/blob/e7cd199f1606cdb9f2a4c047cb5cd3e2e7bbc76c/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-synth-gap/rows.md#quantifiers) is equivalent, given the [fixed deadline grids](https://github.com/amcnamara/research-complexity/blob/1cdac24eab0725851694b3b35a6b4fc1fa217e88/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/reports/one-deadline.md#recovering-accuracy-from-the-gap-bit), to arbitrarily small upper error densities obtained separately per table and per precision with **one common time exponent**. The proof adapts Miller's block comparison after learning fixed accuracies by finite refutation. It removes the need to assume a computable selector or even attainment of a zero error density by the separate machines. It retains the upper-density quantifier. Reaching every sufficiently late promised length still needs an additional argument.
+
+These are conditional deductions for attribution. Independent review of the deadline, selection, estimation and graph arguments remains separate.
+
+## The parameters that travel together
+
+Use the fixed finite CLOCK descriptions of [the one-deadline report](https://github.com/amcnamara/research-complexity/blob/1cdac24eab0725851694b3b35a6b4fc1fa217e88/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/reports/one-deadline.md#statements). At length $r$, $`p_e(r)`$ counts **words** with some acceptance through the inclusive deadline, divided by $`2^r`$. The deadline is $`16\cdot2^{\lceil\log_2(r+1)\rceil}`$. The length is the argument of the outer deterministic procedure. It is also the word length inside the fraction. Distinguish
+
+```math
+ \begin{aligned}
+ G_e &= \{r: 1/3\lt p_e(r)\lt 2/3\},\\[0pt]
+ W_e(A) &= \{r: p_e(r)\le1/3,\ A(r)=1\}
+       \cup \{r: p_e(r)\ge2/3,\ A(r)=0\}.
+ \end{aligned}
+```
+
+For a uniform procedure the notation $A(r)$ fixes its description argument to $e$. These are disjoint sets. Making $`G_e`$ small restricts which sources are covered. Making $`W_e(A)`$ small relaxes the accuracy required of the answers.
+
+| Pinned claim | What it gives | What remains |
+|---|---|---|
+| [One deadline, statements 1–3](https://github.com/amcnamara/research-complexity/blob/1cdac24eab0725851694b3b35a6b4fc1fa217e88/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/reports/one-deadline.md#statements) | A common deterministic $`2^{O(r+1)}`$ procedure correct on the promised tail for each fixed $e$ would suffice for vanishing fractional error on that tail of **all** lengths and for the stated compact ranges of linear deadlines. Fixed grids query $`L=2r+2q^2-1`$. | A density-one set of correct answers can still omit an infinite subsequence. Refining a reliable finite grid prefix on each block gives mean accuracy without covering that subsequence. |
+| [DECIDE, selection](https://github.com/amcnamara/research-complexity/blob/3e358d952717ae098b485a1b107c1b05189c2f88/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-gap/selection.md#quantifiers) | One eventual procedure for all sources is equivalent to separate procedures correct at every promised length, with $`\exists C\,\forall e\,\exists b_e,A_e`$ and time $`b_e2^{C(r+1)}`$. Finite initial corrections may be chosen noncomputably as a function of $e$. | There is no computed index or cutoff for the correct program. A slope depending on $e$ would already allow exhaustive finite population evaluation for each fixed table, since the number of rows is then constant. |
+| [DECIDE, source restriction](https://github.com/amcnamara/research-complexity/blob/3e358d952717ae098b485a1b107c1b05189c2f88/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-gap/gap.md#a-characterization-and-the-remaining-implication) | Restricting the preceding separate guarantee to finite $`G_e`$ also covers sources missing some middle point as a subsequential limit. Sources with dense limit set already capture the full problem. | Cover all late promised lengths also for tables that enter every middle interval repeatedly. The dense arithmetic control has a cheap answer even though fixed coupled threshold tests cross the gap. |
+| [SYNTH, rows](https://github.com/amcnamara/research-complexity/blob/e7cd199f1606cdb9f2a4c047cb5cd3e2e7bbc76c/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-synth-gap/rows.md#quantifiers) and [powers](https://github.com/amcnamara/research-complexity/blob/e7cd199f1606cdb9f2a4c047cb5cd3e2e7bbc76c/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-synth-gap/powers.md) | If $`\overline\rho(W_e(A))=0`$ for each fixed $e$ with a single common procedure, their proposed estimator gives mean accuracy on fixed maps and uniform accuracy on lengths of fixed positive selection mass in bounded lists. It gives uniform accuracy across dyadic blocks with $`\sum_r p_e(r)^a\le C_0`$ for fixed $a,C_0$. | This applies under the weaker-looking separate infimum assumption by [the transfer](transfer.md). The power and selection bounds need not cover diffuse blocks. Auxiliary descriptions must be in scope. |
+| [SYNTH, countercontrols](https://github.com/amcnamara/research-complexity/blob/e7cd199f1606cdb9f2a4c047cb5cd3e2e7bbc76c/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-synth-gap/obstruction.md) | Sparse bursts defeat direct repetition. A specified fitting implementation can miss an answer in each large block. | [Countably many direct descriptions](lengths.md#one-missed-promised-length-per-block-for-direct-copies) still permit simultaneous erasure under efficient public addressing. A joint code needs a way to realize its symbols within the source language. |
+
+**Cost and distribution.** Query $`1^r`$ has length $r$. For binary $r$ of bit length $m$ the same $`2^{C(r+1)}`$ budget can be double exponential in $m$. Binary arithmetic on the length does not lower the charge for a call on $`1^L`$. The density denominator below $x$ counts $x$ integers, including unpromised lengths. It does not count the union of the word populations with weights $`2^r`$, nor does it condition on the promise. One wrong power-of-two length per large block has zero upper natural density, yet at a prefix ending just there it carries over half the weight in that union of word populations. A promise only on those powers can be wrong everywhere under the natural-density guarantee.
+
+Quantifiers are pointwise in the fixed description. Neither the onset nor the convergence rate is supplied. The [finite-prefix edit](lengths.md#one-missed-promised-length-per-block-for-direct-copies) can even change some description at every length while changing each fixed description only finitely in this part of the edit. Upper density zero is stronger than lower density zero. For example, alternate bad and good intervals with successive endpoints $`2^{2^j}`$. The bad set has lower density zero and upper density one. Its dyadic block means do not tend to zero.
+
+## How small may the set of unpromised lengths be?
+
+Here are two deductions from the [padded table constructions](https://github.com/amcnamara/research-complexity/blob/3e358d952717ae098b485a1b107c1b05189c2f88/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-gap/tables.md#two-ways-to-include-the-original-table). Write $S$ for the separate everywhere-on-promise hypothesis and $`S_{\inf}`$ for statement 1 of the [uniformity proof](transfer.md#statements). Use the same time quantifiers when restricting either one to a class of sources.
+
+### Any fixed positive allowance still carries all sources
+
+Fix a real $`\delta\gt0`$ once. For either hypothesis it suffices to assume it on tables with $`\overline\rho(G_e)\le\delta`$ that also visit **every** nonempty open subinterval of $`[0,1]`$ with positive lower frequency. Choose an integer $`K\ge64`$ with $`2/K\le\delta`$. Encode an arbitrary source $e$ on lengths $`K(r+1)`$, the [dense control](https://github.com/amcnamara/research-complexity/blob/3e358d952717ae098b485a1b107c1b05189c2f88/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-gap/tables.md#a-dense-control) on lengths $`K(r+1)+1`$, and reject elsewhere. Use the original $r$-bit prefix with unused suffix, for $`r\ge1`$.
+
+For clarity, count groups of $K$ after the initial group, keeping the remainder in finite control. Remainder zero or one selects the appropriate table, with the same unary tally of $r$ in either case. Use the copy and explicit inclusive tally of DECIDE with no sampling. Its phase bound for external length $L$ becomes
+
+```math
+ 3(L+1)+12(r+1)+56\cdot 2^{\lceil\log_2(r+1)\rceil}
+ \le 6(L+1).
+```
+
+Indeed the last two terms cost at most $`124(r+1)`$ and $`L\ge64(r+1)`$. The two fixed programs can share the setup and choose a control state at its end. The target deadline covers the entire procedure. This preserves the word fraction on each progression, including the possibility of initial success.
+
+The two progressions occupy at most $`2/K`$ asymptotically. In every large complete dyadic block of source lengths the dense control hits a fixed interval of positive width on a positive fraction of the block, since its values are the uniform grid. Every sufficiently long prefix contains a complete such block of size at least a quarter of its length. The second progression therefore gives positive lower frequency after dilation as well. In particular the gap can recur at a small but positive frequency.
+
+Pulling back an everywhere-correct procedure along the first progression costs one common slope factor $K$ and a possible finite initial correction. For the infimum hypothesis, errors of upper density less than $`\eta/K`$ on the target pull back to upper density less than $`\eta`$, by counting images below $`K(x+1)`$. The prefactor can depend on $e$ and $`\eta`$. The reverse restrictions are immediate. One fixed choice of $K$ works throughout. Taking $K$ to grow with accuracy and absorbing it into a time multiplier would invalidate this argument.
+
+### The zero allowance
+
+Let $`\mathcal Z`$ contain tables with $`\overline\rho(G_e)=0`$. Let $`\mathcal H`$ contain tables for which **some** nonempty open interval strictly inside the middle is visited on a set of upper density zero. For either separate hypothesis $P$ above,
+
+```math
+ P(\mathcal Z)\quad\Longleftrightarrow\quad P(\mathcal H).
+```
+
+Indeed $`\mathcal Z\subseteq\mathcal H`$. For the other implication take $`e\in\mathcal H`$. Choose fixed $q,i$ with $`[(i-1)/q,(i+1)/q]`$ inside the rarely visited interval. Use [DECIDE's threshold table](https://github.com/amcnamara/research-complexity/blob/3e358d952717ae098b485a1b107c1b05189c2f88/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-gap/gap.md#one-missing-point) at $`L=64(r+1)+2q^2`$, rejecting elsewhere. On the image its middle lengths are confined to the affine image of the exceptional set, hence have upper density zero. Original promised lengths always force the correct side there. Pull back the procedure as before with fixed slope 64 and a table-dependent additive constant. Either hypothesis transfers. For $S$ the [selection argument](https://github.com/amcnamara/research-complexity/blob/3e358d952717ae098b485a1b107c1b05189c2f88/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-gap/selection.md#the-two-directions) now gives uniform eventual correctness throughout $`\mathcal H`$.
+
+For $`S_{\inf}`$ there is also a uniform conclusion on $`\mathcal Z`$, and more generally whenever one rational point $t$ strictly inside the middle is fixed in advance and **some** neighborhood of that particular point has zero upper visiting frequency for each source under consideration. The neighborhood can depend on the source. Choose the preceding threshold band around $t$, with $`i/q=t`$. Off the exceptional neighborhood, the promised bit of the new table equals the canonical total label $`[p_e(r)\ge t]`$. Thus for any accuracy there are separate predictions of this **same decidable binary target** with arbitrarily small upper error density. An upper density less than $`1/q_j`$ gives eventual dyadic error at most $`2/q_j`$ by prefix counting. Use [finite block refutation and Miller selection](transfer.md#learning-one-accuracy-at-a-time) with these bounds and binary output. This gives one procedure with density-zero error for the fixed target point, without knowing the neighborhoods. All sources in $`\mathcal Z`$ allow half as that point.
+
+If the point varies with the source, this last argument alone supplies no uniform rule for choosing which total label to compare. Nor does it reach the dense table above, where every interval has positive lower visiting frequency. The [supervisor's lower bound](https://github.com/amcnamara/research-complexity/blob/8d020d7978b79ee5a18cc498e2cd5f6ef824fe75/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/reports/2026-12-28-010758-recovery.md) on unpromised target lengths for fixed coupled tests addresses precisely this distinction. It concerns $`G_e`$ even for an otherwise perfectly answered table.
+
+## Remaining step
+
+For the full one-deadline consequence, the separate infimum hypothesis now gives one density-zero procedure. What remains is to cover **all** late promised lengths even when the table visits every interval with positive lower frequency. [Joint coding](lengths.md#linear-expansion-when-the-message-is-supplied) would suffice if the source could realize the encoded bits by a fixed table with the required gap. The argument prices that operation but does not supply it. Separately, a restriction to zero-density source gaps would require a way of avoiding dense middle frequencies. Neither conclusion implies the stronger power saving of the [prefix comparison](https://github.com/amcnamara/research-complexity/blob/0a160719bf12b336cfb2687c16a046ca151ffdef/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-prefix/review.md) by any result used here. Graph decision and priority remain open.
