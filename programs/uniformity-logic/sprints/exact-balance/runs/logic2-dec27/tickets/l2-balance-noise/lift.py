@@ -105,6 +105,32 @@ def stress(n, k, alternating):
             seen.add(y)
         assert len(seen) == n - 3
         assert sum(repaired[parent][y] for y in seen) <= cost / (1 + cost)
+        if k == 5:
+            # Lists of length one, keyed by the extra name. Always
+            # project back to the same three-name base. Replacing the
+            # key leaves that base's actual payload unchanged.
+            paid = 0
+            for old, new, nxt in combinations(range(n-1, 2, -1), 3):
+                src = parent | {old}
+                dst = parent | {new}
+                joint = src | dst
+                y = answer(joint, True)
+                earlier = restrict(y, dst)
+                anchor = restrict(y, parent)
+                assert restrict(y, src) == answer(src, True)
+                assert old > new > nxt and earlier not in tables[dst]
+                assert repaired[joint][y] <= repaired[dst][earlier] <= repaired[parent][anchor]
+                # A second replacement preserving this base cannot
+                # stay fully active. The next question pays for it.
+                trial = dst | {nxt}
+                extensions = [(z, w) for z, w in repaired[trial].items()
+                              if restrict(z, dst) == earlier]
+                assert all(len(z) < k for z, _ in extensions)
+                lost = sum(w for _, w in extensions)
+                assert 0 < lost == repaired[dst][earlier] <= cost / (1 + cost)
+                paid += lost
+            assert paid <= comb(n - 3, 3) * cost / (1 + cost)
+            print("decreasing triples with a null intermediate list", comb(n - 3, 3))
     print(f"{n=} {k=} {alternating=} tables={len(tables)} "
           f"deletions={sum(map(len, tables))} cost/eps={cost / eps} "
           f"cap/eps={cap / eps} sharp_pair_blocks={sharp}")
