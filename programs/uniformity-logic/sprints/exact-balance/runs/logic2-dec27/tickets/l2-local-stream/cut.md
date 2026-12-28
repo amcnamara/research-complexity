@@ -1,0 +1,46 @@
+# The live word at the turn
+
+**Claim.** Under the [synchronized passes and literal padded fields](scans.md#physical-conventions-used), [row-tie laws](https://github.com/amcnamara/research-complexity/blob/f84125c135d193215320ff0b55f9d78dd8c505dd/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-ties/ties.md) with the given inventory and winner conditions are impossible at $`\min(n,C_e(j+1))`$ on all sufficiently large schedules for the [fixed bad stream](https://github.com/amcnamara/research-complexity/blob/e886a6afa418c785bc597c14cd853b41d5f3b114/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-marginals/streams.md#a-single-fixed-table) and empty data. The constant is effective. The proof has two different expenses. Only a bounded number of names per simulated move are retained. The position of any **one** live slot relative to its own head can be tested at larger cost.
+
+## What is retained per move
+
+In the [switch row](scans.md) take the first-column root with its indexed instruction, the fixed initial window for the source state on selected-record scratch, and the $D$ distinct **old** simulated head sites, tied to that root. At each of the latter take a fixed horizontal window containing the starts of the old and new symbol fields and the old and new mark bits for that same slot. The literal codes are fixed on this table. A complete symbol need not be retained. Its initial unary run and terminating zero distinguish it from the other possible symbols after the full-field validation in the support proof.
+
+Let $`g_0`$ bound the first window, including switch recognition. Let $`g_1`$ bound a head window, including any fixed offsets. The retained cost is at most $`g=g_0+Dg_1`$. No strip, tape index, measured time or record number is part of this charge. There is no gap traversal between the windows. To get this subtuple one may first inspect the time, boundaries and one mark per block with their strips by the [conditional unit sums](scans.md#conditional-counts-through-a-switch). Then project away everything except the stated observations, including in the projection all ties on the retained centres.
+
+Any supported refinement finds exactly these old marks. Indeed they are distinct in the physical frame and there is one per block. A further old mark would contradict the conditional count on a small test with these marks. The $D$ marks remain in the switch row by the retained ties. The validated program point identifies which buffer is old. Thus the following is a symmetric function of the short windows. Even the correspondence of the $D$ windows with tape indices may be forgotten.
+
+* Use the source state to distinguish first Write, other Write, Read and the zero-charge phases. The first-Write indicator is $f$. In a Read state the all-blank Finish has weight zero as well.
+* At an old marked slot check if **that slot** is still marked in the new buffer. If so, its weight is zero. Otherwise at Write add one for a new one symbol there. At Read subtract one for an old one symbol there. Use zero on all other phases.
+
+Take the sum as $w$. The unique new mark in the same block coincides with the old one exactly on a stay. A move cannot draw a second head into the vacated position. For Write the selected tapes move from blanks, leaving the proposed bits. For Read they move from bits without erasing them. Thus these charges are exactly those in [the ledger](ledger.md#application-to-the-bad-stream), including $`w\equiv f\bmod 2`$. In particular an idle one on Read is visible in both buffers but contributes nothing. All Return moves, even the leftward steps from ones, have zero charge.
+
+## One more slot
+
+Fix any permitted external conditioning $E$ including setup. For a measured time $u$ form $`V_u`$ as follows. In each block sum over a single arbitrary slot start and test whether its live padded symbol represents one. During Start, Write and Return give every such one value one. Through Reset use the same rule until the switch. In Read keep only those at or after the live head **of that block**. Use zero before initialization and after Finish. Sum these contributions over the blocks, with each individual test using the common time reference, boundary list and live marks. Thus $`V_u`$ is an expected count, with $`V_0=V_{s-1}=0`$. It need not be determined by the row tag.
+
+At a physical edge reindex the slot start in its own block by vertical transport. Insert the auxiliary readings for the two times and both live frames. On a switch the new slot is the one at the same position in the destination frame. Every inserted normalized choice can be removed even with the tested slot and $E$ fixed. This is the [conditional transfer](scans.md#conditional-counts-through-a-switch). Evaluate the difference in the joint summands.
+
+1. No change occurs off a switch. Before the switch one can overwrite an arbitrary portion of the inactive frame. After the switch the old frame can disappear completely.
+2. At Start the delimiters contribute nothing. A Write changes just the old moving marks from blank to bit. At Return the counted set includes all stored bits regardless of head motion. At Reset the new suffix omits exactly the delimiter, even for a tape with no data.
+3. On Read a stay changes no tested value. At a moving head the excluded part grows by exactly its old slot. This uses the uncut path to the next slot and comparison of the test position with **both** endpoints. There can be no intervening start. On Finish the remaining suffix contains only blanks, by the [no-hole assertion](scans.md#stream-form) and all actual head reads.
+
+Each term on the right for a changed site is supported at one of the specified old marks. Summing it over slot starts leaves exactly the mark's contribution, since the matching start has unit contribution after including the actual marked root. This does not multiply separate site probabilities. In the notation of [the ledger](ledger.md#hypotheses) we obtain
+```math
+ V_{u+1}-V_u=W_u,\qquad \sum_{u=0}^{s-1}W_u=0 .
+```
+The last switch probability is zero. Together with the tally and first-write identities this proves all the ledger hypotheses. Hence the conditional laws cannot exist.
+
+## Reading parity right at the cut
+
+There is a second way to finish that specifies what survives at the cut. By the same one-time control projections a source executing its last Write switch must occur with positive mass. Indeed the indicator of being in the post-Write phases starts at zero, changes just there and ends at one. Fix a positive occurrence, its time and the next measured row $v$, which has live Return data. A conditional switch test at any earlier time can only be pre-turn or the turn itself, and later ones must be post-turn. To see this at arbitrarily separated times, the conditional probabilities of the post-Write indicator are nondecreasing along the adjacent measured rows. They are zero on the retained source and one on its target. This argument uses no joint test of a growing number of times.
+
+In the live row at $v$ the total number of slot starts in conditional mass is $`DP`$, stable on all additional readings in range. Retain successive distinct slot starts tied to this row, with just the fixed prefix distinguishing their legal symbols. Whenever $i$ are retained the remaining mass is $`DP-i`$. The count can be taken without a block number by summing the disjoint block intervals with the same boundary list. Thus one can reach $`DP`$. Any further distinct start on a refinement would exceed the count. If $M$ of these prefixes represent ones, then $`V_v=M`$ even after further conditionings. This needs one marker with its bounded payload per slot. A bare start flag that carries no data would not suffice. The argument permits unused padding of growing length after the meaningful symbols.
+
+Now take a longest switch list at that conditioning. The cap and exhaustion proof is unchanged. Write $A$ for the sum of its positive Write charges and $B$ for the sum of the absolute Read charges. Split the telescoping equality at $v$. Each listed Write has all its time mass on the first side. Each listed Read has all its time mass on the second. Zero weights do not matter. Hence
+```math
+ M=A=B,\qquad A\equiv1\pmod 2,\qquad B\equiv0\pmod 2 .
+```
+The contradiction refers to the **same named cut**, including all further refinements. In particular even if two synchronized proposed histories agree on the unannotated histogram, opposite total parities cannot both be consistent with this retained cut. Equal slot histograms can still lose order. Neither the original subset schedule nor the sequence of selected record indices has been reconstructed.
+
+The second proof adds $`O_e(DP+j+1)`$ simultaneous centres for the slot list, the turn and its time readings. Increase every outer conditioning allowance of [the scan proof](scans.md#simultaneous-allowances) by this much before using it. With fixed $D$, $`P=b+H+2`$ and $`j+1=J_0H`$ for a fixed positive integer $`J_0`$, this is still linear in $`j+1`$. The first proof needs no slot list. Full level, when used instead, already implies a single graph extension at all names and is impossible by rejection and the compiler.
