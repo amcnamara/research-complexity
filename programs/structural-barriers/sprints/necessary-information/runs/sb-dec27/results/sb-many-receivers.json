@@ -1,0 +1,41 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-many-receivers",
+  "question": "Use --obligation decoder. Is there an absolute $N_0$ such that for every $N\\ge N_0$, $1\\le K\\le N$ and arbitrary finite receiver count $L\\ge 1$ the following holds? Draw $N$ independent uniform rows in $\\mathbb F_2^K$. Receiver $j$ hears each row with probability $p_j\\in(0,1)$ independently across positions and receivers and independently of values. Allow all $p_j$ distinct. Is simultaneous spanning at least as likely as with the same masks keeping the rows heard by all and independently redrawing each other received occurrence uniformly? Average over masks and values. Seek proof uniform in $K,L,(p_j)$ or a sequence of averaged counterexamples with unbounded $N$. Bounded probe to 02:34 UTC Dec 28 or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "MINIMALITY",
+  "test": "At 052e76a6d0af8a702ec54d21c55cdd025f0824eb the large-length contraction uses a lower comparison from four representatives. Test whether it survives many distinct laws, including singleton groups. The count-based parent at baedee31fb2cdcf83f2ee19cdc805eea8895dece already handles $N\\ge 2^{32}L^2(K+L)^2$. Focus on growth outside that control, especially one weak receiver among many near-perfect ones and unbounded heterogeneity. A failed representative estimate is not an averaged counterexample. Return the first actual obstruction if unresolved. Compare the precise scope with Tsimbalo, Tassi and Piechocki v3 Theorem 3.1 (17), retain priority limits and project math conventions.",
+  "verifies": null,
+  "summary": "An absolute transmission threshold suffices for joint binary spanning to dominate the common-row redraw for any number of receivers, even conditional on every count vector with independent uniform subsets.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-erasure-mean",
+    "uses=sb-dec27/sb-three-probabilities"
+  ],
+  "subjects": [
+    "random linear network coding"
+  ],
+  "significance": "A lower bound from repeated groups fails for singleton laws. Weighting by one minimum-count success gives a uniform relative log gain and removes the receiver-dependent length restriction.",
+  "prior": "Tsimbalo, Tassi and Piechocki, arXiv 1709.05477v3 Theorem 3.1 (17), state the broader erasure bound via a failed fixed-pattern step. This proof works after averaging given counts at large binary lengths. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/rank.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/log.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/thin.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/edges.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/controls.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/fourth.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/prior.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/Log.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/Sparse.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/moments.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/controls.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-many-receivers/fourth.py"
+  ],
+  "published": "2026-12-28T02:04:27Z",
+  "obligation": "decoder",
+  "premises": "For $N\\ge N_0$, $1\\le K\\le N$ and finite $L\\ge1$, independent uniform subsets of any given sizes sample one list of $N$ uniform independent binary rows, using $NK$ fair bits. This includes arbitrary independent erasures after averaging. With counts $m_i$ and common count $J$, redraw uses $K(J+\\sum_i(m_i-J))$ fair bits on the same masks. Success means all receivers span.",
+  "gap": "The threshold is existential, and the hand proof awaits independent review. Neither the remaining small lengths nor prescribed incidence patterns are resolved by the asymptotics. Random linear reliability gives no optimum for a common deterministic decoder over all first-message partitions at equal first budget."
+}
