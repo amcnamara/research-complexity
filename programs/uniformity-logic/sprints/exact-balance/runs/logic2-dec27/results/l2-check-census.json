@@ -1,0 +1,58 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-check-census",
+  "question": "Define $u(i)=1^i0$ and $P(z)=u(|z|)z$. A valid $y=P(e)P(w)1^a$ with $a\\ge0$ asks whether some branch of the explicit nondeterministic machine $e$ on binary word $w$ accepts in at most $2^a$ joint transitions, including an initial acceptance. Invalid encodings reject.\nAll table integers use $u$. The header lists state, tape, symbol and row counts $q,k,r,s$ respectively with $q,k\\ge1,r\\ge3,s\\ge0$. Exactly $s$ rows each give source and target states followed by a read, write and move triple per tape. Indices are in range starting at zero. Move indices encode left, stay, right in order. Tapes are one-sided, left exits illegal, simultaneous steps cost one. All heads start at zero. Tape one holds $w$ starting there and everything else is blank. Symbols zero through two are blank and the two input letters in order. State zero starts and state $q-1$ accepts with no outgoing rows. Duplicates permitted. No trailing table data.\nFor a valid table $e$ let $k=|e|$ and let $A_e(r,a)$ count binary words $w$ of length $r$ with positive answer at exponent $a$, each word once. Set $T_e(\\ell)=\\sum_{2k+2r+a+2=\\ell}A_e(r,a)$ over nonnegative integers. Numeric arguments are in unary before the table with separators. Require one deterministic procedure per assertion, one common time constant for all descriptions and arguments, all work and binary integer output charged, no advice. On inputs outside the required asymptotic regime an early answer without reading the whole input is allowed. Are these three assertions equivalent?\n(i) On $(\\ell,e)$ in time $2^{O(\\ell+1)}$ estimate $T_e(\\ell)$ to additive error $o(2^{\\ell/2}/\\sqrt{\\ell})$ for each fixed valid $e$.\n(ii) The same with the normalized error tending to zero uniformly over all valid $e$.\n(iii) On $(r,a,e)$ in time $2^{O(r+1)}$ estimate $A_e(r,a)$ to additive error $o(2^r)$ for each fixed valid $e$, uniformly for $2^a/(r+1)$ in each compact interval of positive reals. The interval is not input. No convergence rate is supplied. Freeze an independent adverse test and prior exposure before disclosure. Obtain the designated revision after freeze. Report verdicts by implication, dependencies, exact scope and verification limits.",
+  "family": "CHECK",
+  "test": "Record an independent falsification test and prior exposure before obtaining the proof. Check each conclusion and the resource accounting separately at the designated revision.",
+  "verifies": "l2-decide-census",
+  "summary": "With a common time bound, pointwise and uniform mixed census estimates are each equivalent to estimating word counts at linear deadlines on every compact positive ratio interval.",
+  "outcome": "confirmed",
+  "links": [
+    "reproduces=logic2-dec27/l2-decide-census",
+    "uses=logic2-dec27/l2-clock",
+    "uses=logic2-dec27/l2-decide-scale"
+  ],
+  "subjects": [
+    "approximate census",
+    "exact timing",
+    "uniformity"
+  ],
+  "significance": "The separate query lengths isolate one width even on its final allowed tick. For the converse, summable offset errors and a decreasing description-length bound give uniform convergence without a modulus. Independent Lean checks cover the parameter bounds and this limit.",
+  "prior": "Goldsmith, Ogihara and Rothe, Theorems 3.4, 3.5 and 4.2, study exact censuses and short lists. Hartmanis and Stearns, Theorem 2, rescale sequence generation. Chen, Müller and Yokoyama, Theorem 3.7, concern exact-time blank-input decision. Here the comparison requires exact row timing, mixed deadlines and additive errors. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-census/review.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-census/checks.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-census/limits.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-census/Uniform.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-census/Bands.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-census/controls.py"
+  ],
+  "published": "2026-12-28T01:36:53Z",
+  "obligation": "decision",
+  "premises": "Valid unary CLOCK tables, one vote per binary word, initial and last-tick acceptance included. Numeric arguments come first in unary. Each assertion uses one deterministic procedure and one common exponential time constant, with binary outputs and all work charged. Mixed error is $o(2^{L/2}/\\sqrt{L})$ in time $2^{O(L+1)}$. For each fixed source, single-deadline error is $o(2^r)$ in time $2^{O(r+1)}$ uniformly on compact positive intervals of $2^a/(r+1)$. No rate, interval input or advice.",
+  "gap": "These are conditional implications between estimates. They supply no unconditional estimator, aggregate prefix guarantee or decision on one word. The deadline statement fixes the table. Literal table realization, integration and time accounting were checked by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T01:12:33Z",
+      "test": "Try to defeat uniformity with a drifting sequence of descriptions whose length grows much more slowly than the ambient length and whose nondeterministic branching grows with the description. Test whether the contribution away from the compact time window can be bounded with one common cost and no convergence rate, including unary arguments too long to read. For extraction from the aggregate, try language populations concentrated at adjacent word lengths, opposite exponent parities and first acceptance exactly at a power of two. Check whether cancellation or isolation actually preserves each word once under padding, zero time acceptance, duplicate branches and invalid boundaries. I will derive the scales independently, use finite extremal populations and require every reduction to work with a fixed finite set of queried descriptions per fixed input when pointwise convergence is invoked.",
+      "exposure": "Reused CHECK session. I previously read this program and sprint, reviewed square-clock and explicit-table encodings, prefix work, graph assembly, bounded components and rank-four singleton votes, and saw index leads and literature. I know the universal table and prefix conventions and related counting questions. I cannot rule out incidental exposure to census leads. I do not recall reviewing a proof of these three implications. No parent, state, sprint or search reopened for this assignment before this freeze."
+    },
+    "pin": {
+      "at": "2026-12-28T01:12:59Z",
+      "revision": "89f9e1de27be716996a0f8f5e3fec8776de91c21",
+      "files": {
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-census/Delay.lean": "173d5d1936f32fed375a06df47f1034c3714c19442a24039bbb2874ec6f85040",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-census/Isolation.lean": "f0735a020a305586797d5033c3f5903865d994ef2b60d6bf3318dac7060574e2",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-census/Tail.lean": "ddf09b5dd4c3638390f7a607f5ede7517560447eecf597a8e6ee01a3c5142f1b",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-census/bounds.py": "72bc18da38d65bd4398b200dafe4ad4451dad6e13cd83da8ae445acee429c547",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-census/checks.md": "8a0a4e497ce220e4acdf6fd116e57fc1bcde029351171282f55ab6cb5eeff637",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-census/delay.py": "ab790d06436aa2e2414d7a6fbe8218b84ab8b3ca52140d81c73961007ebd18c1",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-census/isolate.md": "691e9634b408b974b569f61774dcead85d7c9da65faa7981aea21a9780e4c2ed",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-census/uniform.md": "06f5b7d9c90e2a3c797bb19de98535c4bfd23f3729f25ecd582799b668c85c7c",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/results/l2-decide-census.json": "50ce921f0ea8276768e1ffaac58ea324458a109a37ef434e889f5eeaaf0c60bc"
+      }
+    }
+  }
+}
