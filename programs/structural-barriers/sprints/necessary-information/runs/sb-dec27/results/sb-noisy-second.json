@@ -1,0 +1,40 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-noisy-second",
+  "question": "Use --obligation chain. On a finite nonempty partial Boolean domain exactly $P(x,z)\\land Q(y,z)$ let $w$ be the minimum fractional weight of complete rectangles inside $P$ covering each pair to weight at least one. Assume separate codes $D_1(\\alpha(x),y,z)$ with at most two bits at pointwise error $1/3$ and $D_2(\\beta(x,y),z)$ with one bit at pointwise error at most $1/100$. Must a chain $D(B(A(x),y),z)$ still have both fixed maximum lengths $O(\\sqrt{w\\log_2(w+2)})$ at pointwise error at most $1/3$, or can a family force an unbounded ratio? Only displayed arguments, independent public coins after fixing each input, all control counted, free work and descriptions. Bounded probe until resolution or 02:34 UTC Dec 28. Structural only. No cryptanalysis or solver development.",
+  "family": "NECESSITY",
+  "test": "At e8437c472e6b0b5d53e2f2f47c2dff8dcd823b25 a single second tape works on every legal input. Test this against rare inconsistent signs across many questions. A long odd cycle with one randomly missed constraint can defeat exact simultaneous labeling while leaving pointwise errors small. Check whether this obstructs arbitrary chain redesign or just the common sign step. Keep the exact case as control. If neither side resolves, isolate the missing operation or show a nontrivial uniform guarantee. Preserve the primary comparisons and project math conventions.",
+  "verifies": null,
+  "summary": "Two first bits at error $1/3$ and one second bit at error $1/100$ suffice for both chain lengths $O(\\sqrt{w\\log_2(w+2)})$ at pointwise error $1/3$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-anchor-price",
+    "uses=sb-dec27/sb-root-noise",
+    "uses=sb-dec27/sb-exact-scale",
+    "uses=sb-dec27/sb-random-cover"
+  ],
+  "subjects": [
+    "communication",
+    "probability"
+  ],
+  "significance": "The placement lower family already has an exact second bit. Matching its worst-case order with both cuts noisy removes the common exact tape assumption. The odd cycle defeats global inversion while retaining a short chain. No unrestricted complexity consequence.",
+  "prior": "Feige et al. Section 3 and Dereniowski et al. STACS 2025 Lemma 9 handle noisy search. Howard et al. v9 Lemma 1 gives Ville's inequality. Here one bit updates all disagreeing matched pairs and the final report serves a late question. The Chained Index promise couples the first inputs. See comparison.md for primary statements and search limits. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-second/proof.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-second/pairs.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-second/verification.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-second/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-second/Scores.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-second/Signs.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-second/Matching.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-second/Screen.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-second/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-noisy-second/replay.py"
+  ],
+  "published": "2026-12-28T02:07:40Z",
+  "obligation": "chain",
+  "premises": "Finite nonempty Boolean domain exactly $P(x,z)\\land Q(y,z)$, optimal fractional cover weight $w$ of $P$. Separate codes $D_1(\\alpha(x),y,z)$ and $D_2(\\beta(x,y),z)$ have fixed maxima two bits and one bit with pointwise errors at most $1/3$ and $1/100$. Public coins independent of fixed inputs, free descriptions and local work. In $D(B(A(x),y),z)$ every control field and every simulated branch is charged. A common table, one public sample per matching and a fresh report sample protect a fixed covering tile. The upper proof uses the earlier stopped forecasts and row synchronization.",
+  "gap": "Independent review of the new conversion remains open. Check that one return endpoint gives both raw signs on each hypothetical pair and that the one-index test preserves actual signs before invoking the table protocol. Lean covers the adaptive score process, replay and local distances. It does not formalize the full conversion. The allowable second error above $1/100$ is not classified, and $1/3$ already fails at $w=1$."
+}
