@@ -8,7 +8,9 @@ import subprocess
 import sys
 import time
 
-import tickets
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from research import tickets
 
 
 def active(db, run_id):

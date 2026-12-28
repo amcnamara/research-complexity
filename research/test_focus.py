@@ -6,8 +6,9 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-import during
-import tickets
+from skills.researcher.scripts import during
+
+from . import tickets
 
 
 class Focus(unittest.TestCase):

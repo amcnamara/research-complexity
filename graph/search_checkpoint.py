@@ -123,7 +123,7 @@ def snapshots(revision, suite_revision, prior, queries):
         subprocess.run(["git", "clone", "-c", "core.fsmonitor=false", "--shared", "--quiet", "--no-checkout",
                         "--no-tags", str(ROOT), str(src)], check=True)
         local_git = ["git", "-c", "core.fsmonitor=false", "-C", str(src)]
-        subprocess.run([*local_git, "sparse-checkout", "set", "graph", "lean", "skills/researcher/scripts",
+        subprocess.run([*local_git, "sparse-checkout", "set", "graph", "lean", "research", "skills/researcher/scripts",
                         str(BENCHMARK)], check=True)
         def checkout(rev):
             subprocess.run([*local_git, "checkout", "--quiet", "--detach", rev], check=True)

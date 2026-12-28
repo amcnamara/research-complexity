@@ -4,7 +4,7 @@ import time
 from types import SimpleNamespace
 import unittest
 
-import tickets
+from . import tickets
 
 
 class InformationProgram(unittest.TestCase):

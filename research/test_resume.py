@@ -4,7 +4,7 @@ import time
 import unittest
 from types import SimpleNamespace
 
-import tickets
+from . import tickets
 
 
 class Recovery(unittest.TestCase):

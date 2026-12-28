@@ -105,7 +105,7 @@ def main():
         cmd.add_argument("files", nargs="+")
     args = parser.parse_args()
     root = Path.cwd().resolve()
-    if board.tickets.board_path(root).parents[2].resolve() != root:
+    if board.tickets.primary_checkout(root).resolve() != root:
         raise ValueError("run from the primary checkout root")
     if args.action in ("freeze", "pin"):
         return reviews.checkpoint(root, **vars(args))

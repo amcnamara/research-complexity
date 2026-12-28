@@ -16,8 +16,11 @@ from lean_declarations import lean_declaration_rows
 from knowledge.spelling import archive_expression
 from update_research_tree import HTML, LEDGER, LEGACY_REV, ROOT, decision_names, protect_legacy, read_model
 
-sys.path.insert(0, str(ROOT / "skills/researcher/scripts"))
-from tickets import board_path, report
+sys.path.insert(0, str(ROOT))
+try:
+    from research.tickets import board_path, report
+finally:
+    sys.path.pop(0)
 
 
 SOURCES = ("tree", "ticket", "note", "code", "lean", "catalogue")

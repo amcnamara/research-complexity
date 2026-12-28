@@ -8,9 +8,7 @@ import sqlite3
 import time
 from contextlib import closing, contextmanager
 
-from skills.researcher.scripts import tickets
-
-from . import register, sessions
+from . import register, sessions, tickets
 
 CLOSEOUT_GRACE = 15 * 60
 
