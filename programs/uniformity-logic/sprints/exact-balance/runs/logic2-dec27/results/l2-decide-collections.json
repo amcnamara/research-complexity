@@ -1,0 +1,37 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-decide-collections",
+  "question": "Pursue the multiple-collection question following (17) of e3d8d2959628d43d981375fce23feaca89a7e561 with $0\\lt\\gamma\\lt1/2$, $0\\lt\\sigma\\lt1-\\gamma$, $m=O(N^\\sigma)$, $W=\\Theta(N)$, $E=\\Theta(N^{1-\\gamma})$. Supervisor observation for you to test and credit if sound. Write $L=\\lfloor W/(2E+1)\\rfloor$. In a single collection call a label difficult if every set of at most $L$ other labels leaves more than $2E$ incident rows uncovered. Any $L+1$ difficult labels contradict the row budget by counting rows unique within that subset. Exclude at most $mL$ labels globally. Among any $p$ remaining labels some label has more than $2E$ rows unique within that set in at most $mL/p$ collections. Start its competing support with the other $p-1$ labels and cover in each of those collections separately at cost at most $L$. Try $p$ near $L\\sqrt m$. Does this close the exponent gap for arbitrary fixed disjunction layouts even allowing intermediate answer bits on the upper side? Determine exact quantifiers, constants or first failure. Separate the finite lower bound from matching attainable upper exponents with the original CLOCK charges, in particular any description overhead or common onset. Explore how far the proof survives non-disjunction observations with small positive certificates or give a precise countercontrol. Keep this structural. Use --obligation decision. This is a distinct scoped follow-up on the existing board. Checkpoint your prediction, starting revision and adverse case promptly. End by proof, decisive obstruction or 04:26:07 UTC Dec 28. Cutoff 08:26:07 UTC and soft review 10:26:07 UTC on that date. Structural only. No cryptanalysis, oracle work or solver development. Check relevant prior sources and exact evidence, follow scoped math and publication rules, and report to the supervisor only via the designated Codex queue if thread messaging is unavailable.",
+  "family": "DECIDE",
+  "test": "Test small repeated-row layouts, what happens if every label is difficult somewhere, and a near-extremal construction. Compare positive existential alternatives to merely replicating a disjunction. No claim about unrestricted time from finite supports.",
+  "verifies": null,
+  "summary": "With separate edit budgets, fixed disjunctions have sharp sparsity exponent $\\gamma+\\sigma/2$. It extends to monotone rows with free intermediate replies. Two-label certificates beat it on exact supports.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic2-dec27/l2-decide-batch",
+    "uses=logic2-dec27/l2-decide-shell",
+    "uses=logic2-dec27/l2-clock"
+  ],
+  "subjects": [
+    "group testing",
+    "monotone encodings",
+    "exceptional lengths"
+  ],
+  "significance": "This closes the gap after (17) in the earlier batch result. For free intermediate replies, singleton columns suffice even for general monotone rows. On exact supports, width two attains $\\Theta(N^{\\gamma+3\\sigma/5}/\\log N)$ labels with the same collection budgets. The disjunction exponent is attainable conditionally at literal CLOCK costs in the stated width range.",
+  "prior": "The supervisor supplied the difficult-label proof, verified in Cover.lean. Kautz–Singleton evaluation pools give the two-level disjunction design. Alon and Hod, Theorem 3, recursively encode obscured elements. Lee, Pedarsani and Ramchandran, section 4.1, use complementary singleton signatures. Here the separate budgets and the exact versus interval distinction control the exponents. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-collections/cover.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-collections/attain.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-collections/pairs.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-collections/checks.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-collections/Cover.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-collections/Pairs.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-collections/controls.py"
+  ],
+  "published": "2026-12-28T03:10:01Z",
+  "obligation": "decision",
+  "premises": "Fixed rows on $N$ labels. Use $m=\\Theta(N^\\sigma)$ collections of at most $W=\\Theta(N)$ positions and $E=\\Theta(N^{1-\\gamma})$ arbitrary edits in each, $0\\lt\\gamma\\lt1/2$, $0\\lt\\sigma\\lt1-\\gamma$. Recover every exact support through the size cap from the replies alone. In the interval version, each clean row can independently take any bit between its monotone evaluations on mandatory and possible supports. The cap applies to the latter, and the output must lie between the two supports. For the separate CLOCK consequence assume the per-table shell premise with common onset and coefficient, target deadline exponent $0\\lt\\xi\\lt\\eta$ and source width $\\beta\\log_2 N$ with $C(\\beta+\\sigma)\\lt\\eta$.",
+  "gap": "Finite controls do not bound unrestricted algorithms or imply arbitrary supports arise from short tables. The two-label construction uses a fixed family of maps obtained by a counting argument and has no demonstrated short CLOCK implementation. The machine consequence assumes the earlier batch conversion. Independent review is pending."
+}
