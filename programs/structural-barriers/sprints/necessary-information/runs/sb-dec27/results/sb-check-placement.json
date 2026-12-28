@@ -1,0 +1,58 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-placement",
+  "question": "For integers $a\\ge1$ let $m=2^a,t=am,n=4tm$. A placement $K=(D,\\phi)$ has $D\\subseteq[n]$, $|D|\\le3n/4$ and an injection $\\phi:[t]\\times[m]\\to[n]\\setminus D$. A supplier has $x=(K,X)$ with $X\\in[m]^t$. An observer has $y=(K',u,V)$ with another arbitrary placement $K'=(D',\\phi')$, $u\\in[t]$ and $V\\in\\{-1,1\\}^m$. A reader has $z\\subseteq[n]$. The domain is exactly $P(x,z)\\land Q(y,z)$ where $P$ requires $z$ to contain some $\\phi(i,X_i)$ and $Q$ requires $z=T\\cup\\{\\phi'(u,j)\\}$ for some $T\\subseteq D'$ and $j\\in[m]$. Output $V_{X_u}$ when $K=K'$ and $-1$ otherwise. Let $w$ be the minimum total nonnegative weight of complete rectangles inside $P$ covering every pair of $P$ at least once. Are all three statements valid? First, $w=n$. Second, the task admits separate codes $D_1(\\alpha(x),y,z)$ with one bit at pointwise error at most $1/3$ or two bits at pointwise error at most $1/4$ and $D_2(\\beta(x,y),z)$ with one bit exactly. Third, at pointwise error at most $1/3$ the minimum over chains $D_*(B(A(x),y),z)$ of the larger length of $A,B$ is $\\Theta(\\sqrt{w\\log_2 w})$ as $a$ grows. Only the displayed arguments and independent public coins after fixing each legal input are available. Work and descriptions free, fixed maximum binary lengths including all control.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and first independent test before disclosure. Return separate verdicts for the stated claims. Bounded review until resolution or 02:34 UTC Dec 28. Keep work structural. No cryptanalysis or solver development. Follow project math conventions.",
+  "verifies": "sb-exact-scale",
+  "summary": "For hidden placements $w=n$. The first cut admits one bit at error $1/3$ or two at $1/4$, and the second is exact with one bit. The optimal larger chain length at pointwise error $1/3$ is $\\Theta(\\sqrt{w\\log_2 w})$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "communication",
+    "probability"
+  ],
+  "significance": "The example rules out a universal $O(\\sqrt w)$ chain bound with these separate budgets under arbitrary redesign. Queries with just $m-1$ decoys already force $\\Omega(\\sqrt{w\\log_2 w})$ in the paired test.",
+  "prior": "Watts (1) and (2) give the fractional cover programs. Sağlam and Tardos, Theorem 2, decide whether any coordinate agrees. Here a row hit is certain on the hard law and its label is required. Nayak, Theorem 2.3, treats per-bit random access. The paired reduction gives average correlation after accounting for the first message. Priority remains open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-placement/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-placement/independent.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-placement/paired.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-placement/Sites.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-placement/Dictionary.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-placement/checks.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-placement/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-placement/Choice.lean"
+  ],
+  "published": "2026-12-28T01:26:29Z",
+  "obligation": "chain",
+  "premises": "Integer $a\\ge1$, $m=2^a$, $t=am$, $n=4tm$. The fractional cover counts all of $P$. The domain is exactly $P(x,z)\\land Q(y,z)$, with unequal placements allowed. Charge both maximum binary lengths including control. Only the specified arguments and input-independent public coins after fixing inputs are available. Work and descriptions are free. The converse uses a common placement and the same report for every query at fixed tape and sender inputs.",
+  "gap": "No gap found in the three assigned claims at the pinned revision. The additional report tradeoff, alphabet optimality and subsequent extensions are outside the review. The general upper bound at this scale needs a separate argument. Lean checks the outside effect estimate, independent list and counting bounds and the two adaptive score estimates. The legal distributions, instantiations and final deductions are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T00:44:34Z",
+      "test": "I will try to falsify the larger chain cost by letting the supplier send a few bucket bits of every symbol and the observer label only the surviving positions using a public random dictionary. First fix a common placement, compare singleton questions to all decoy subsets on a full-size decoy set, then permute placements unknown to the reader. Test whether the same short dictionary can decode every planted position in dense noise or whether it must identify many scattered positions. In a hard distribution check posterior concentration of the requested symbol after the first message, even conditional on the placement, then test any one reader truth table by averaging over subsets of the unused positions. Do not charge the observer for separately naming positions if only the requested bit is forced. For the weight, optimize rectangle mass on singleton questions under uniform selected sets and check small parameters. For the separate codes, try mismatched placements with identical selected cells and opposite target signs, including collisions, and account separately for the two one-sided errors. Check all three verdicts independently, including fixed control lengths.",
+      "exposure": "Returning reviewer after twenty other CHECK assignments in this run, most recently the noisy square-root upper bound. I know the earlier index grids, fractional covers, equality fingerprints, conditional-index tradeoffs and the issue of naming exceptions for a reader who lacks the placement. My earlier reviews and program reading may overlap this work. I have the isolated assignment and have not opened the new parent evidence or made new searches for this ticket."
+    },
+    "pin": {
+      "at": "2026-12-28T01:04:04Z",
+      "revision": "e6c00dea45b7aeeb1b3a686f4c10ca4665133210",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-exact-scale/Masks.lean": "292e93bcfc6c0b8095baa8431bdb2b031b71b46ba928c696641e347cca4fd357",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-exact-scale/Menu.lean": "30a2b7b07db9f979641bb7e81432b4e5d7720c106edf85bad2e29c0b4805e643",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-exact-scale/Omissions.lean": "b4c81f60ded5b222a742d92e4c9f87b40aadd572c937dbf2f9ced3097bd0e945",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-exact-scale/Outside.lean": "4eb3af1322fd6f6a136f5d292891fb8032afbb6c8cfe26d92932e0cf87da2e65",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-exact-scale/comparison.md": "308e3271aa97bbda041008d86f9061a3fc15cbf0063cc0ee493d71e0a5d852c9",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-exact-scale/effects.md": "7f2ba17d45ebd870a05f499162bdd7244f2de33abe96a96f7ef997d69119e53f",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-exact-scale/proof.md": "ca288a0d0eca325854b10e7bfd27b11957ec08523e836d9ac9235ebcf790e837",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-exact-scale/replay.py": "2fbe5350cbb011fa19c14aa7061cee2881e020974d120ecb14b84374db8bea1d",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-exact-scale/report.md": "6183edd2a8e077ef281e347dfe81c4b0a0b3c719515bf6f5cc1f2c33d111d810",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-exact-scale/verification.md": "3fd098622904cca91938e44e02f4ff09cca9b823446de0e366fd534693d490bc",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-exact-scale/verify.sh": "8357e7c7decb4fced3e766e1ad34ecb659d4ce29ddc130eeba7aef40eaa5aed7",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-exact-scale.json": "5091c9f1873a2060667f5c1fb20524740c635e88a6aacbdc1a60ca2dc7ca05b6"
+      }
+    }
+  }
+}
