@@ -1,0 +1,46 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-scores",
+  "question": "Use the fixed ordered split family of the shared-negation brief with its constants, labelled graph, split trees, request order, matching and first-core-vertex singleton charge fixed before any circuit or budget, $P=16v$ ports and $\\ell=\\log_2 P$. Accept every superset of a coherent binary edge-address assignment and reject every subset of a word from common two-entry edge tables obeying the prescribed vertex parities. All other answers are free. Count each physical binary AND, binary OR and unary NOT once, including input complements and shared producers. Inputs, constants, wires, depth and fan-out are free. For all sufficiently large orders, is there one exact deterministic nonuniform separator with size $s=O(P^6)\\le P^8$ and $k\\le\\lceil\\ell\\rceil-16$ NOTs with the following property? Read the actual NOT inputs in topological order as a $k$-bit binary integer, first bit most significant. Take any one substitution of constants or uncomplemented wires from $m$ independent blocks into the ports, allowing repetitions. Each block has designated positives including its all-ones input and designated negatives, with no monotone binary separator of size at most $s$. Every all-positive completion maps to a host positive, and any one negative with all others positive maps to a host negative. Start at all ones. In any order replace a fresh block by a designated positive minimizing the integer, keeping earlier choices and later tops, with arbitrary ties. Include the initial word in the $m+1$ transcripts. For all $0\\le j\\le k$ and every nonnegative score depending only on the first $j$ bits, with mean $W>0$ on uniform $k$-bit words and mean $\\alpha$ on this sequence, does $\\alpha(m+1)/W\\le 2^j(1+\\lfloor(2^{k-j}-1)/h\\rfloor)$ hold, where $h=\\lfloor(\\lfloor\\ell/2\\rfloor+1)/4\\rfloor$?",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and your own adverse test before disclosure. Give the scoped verdict.",
+  "verifies": "l3-prefix",
+  "summary": "Confirmed that one exact split selector bounds every nonnegative prefix score on every eligible minimizing sequence, including all ties",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift2-dec27/l2-check-split"
+  ],
+  "subjects": [
+    "prefix scores",
+    "negation complexity"
+  ],
+  "significance": "When $2^j=O(P/\\ell)$ these scores give at most $O(P/\\ell)$ on one eligible fixed-saving circuit, even with the product and score chosen after seeing the circuit.",
+  "prior": "Bishnoi et al., v3, Theorem 1.1 proof, use random points for binary affine blocking. Kardeş v1, Lemma 5.1 and Theorem 5.2 use weight intervals. The pin counts configurations at a single restricted top for the reviewed ordered selector. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-scores/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-scores/Batches.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-scores/Cone.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-scores/stress.py"
+  ],
+  "published": "2026-12-28T23:53:56Z",
+  "obligation": "circuit",
+  "premises": "For each sufficiently large fixed ordered split host, one exact nonuniform width-four rank separator on both closures, actual physical size $s=O(P^6)\\le P^8$, $k\\le\\lceil\\log_2 P\\rceil-16$. All common positive wire products hard at $s$, repeated wires and constants allowed. Every order and tie of minimizing positives including initial top, every nonnegative score on $j$ leading NOT inputs with positive uniform word mean.",
+  "gap": "Only the pinned note and replay. The obstruction applies to this selector and minimizing sequences. A universal lower bound restricted to growing savings would need a property absent here. Lean covers the counting for the alternative affine cover and the actual table cone. Geometry, wiring and asymptotics are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T23:44:36Z",
+      "test": "Reduce the claimed universal score bound to the largest occupancy of one dyadic prefix interval by testing its indicator. Try to keep a hard block invisible or nearly unchanged to the actual NOTs by fixing observed ports to constants, repeating one wire many times, and concentrating changes on unobserved ports. Test whether a small drop permits an explicit cheap monotone separator on that same block with other blocks fixed, including if the top image has holes. Check endpoint and carry cases, order and tie choices, and audit the witness on both closures with the actual NOT sequence, padding, binary costs and size parameter.",
+      "exposure": "Returning CHECK. During l3-check I read the shared-negation brief, manifest and program registers, including the general selected-sequence score question, hard products and earlier host bounds. I saw public commit titles including \"Bound surviving hard copies and short-prefix scores on the ordered host\" and \"Price a decision circuit by the falls in transcript order and test the split rank selector\". I reviewed the different two-output simulation and its historical siblings and searched inversion complexity. No prior reading of the scores proof, its supporting artifacts or a verdict on it."
+    },
+    "pin": {
+      "at": "2026-12-28T23:45:29Z",
+      "revision": "77502b1a38b160fc759a7eb50fb447cf271af927",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-prefix/check.py": "8f64b39afffa348bc4e8d7bf08f744340aca6918011b6f41a14ecd041de43c59",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-prefix/prefix.md": "c44931819da0688c1045dc83b1447a8cff5438c69b2e5ecc1564c7465aad22d5"
+      }
+    }
+  }
+}
