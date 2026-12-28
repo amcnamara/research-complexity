@@ -1,0 +1,61 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-check-point",
+  "question": "For the stated exact CLOCK image with size degree p let z_h=sqrt(h)*2^(-h/(2p)) times mean absolute error on the full prefix batch at 2^h, polynomial total unary time. For fixed rational alpha in (2/3,1), eta>0 with lambda eta<1, lambda=-log2 x where x in (0,1) solves x^3(1+x)=(1-x)^2, assume one deterministic procedure in 2^O(r+1) time. On dyadic length shells [2^j,2^(j+1)) per literal table of width <=eta*j it makes at most O(2^(lambda eta*j-j^alpha)) wrong promised replies at fractions <=1/3 vs >=2/3 at inclusive tick 2^floor((1+eta)log2(r+1)), one word counted once for existence. Is z_h=O(2^(-(log2 h)^alpha/32)) available at every sufficiently large h? Separately, for fixed 0<alpha<1, does a bound of that form with coefficient b>0 give all fractions to 2^-u at widths <=u and inclusive deadlines 2^a with a<=m+u where m=ceil(log2(r+1)), u=floor((b/5)m^alpha)? Does just the promised bit at exponent m+u imply the batch bound at some positive coefficient? Require one common cost and onset and all outputs charged. Use --obligation decision. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+  "family": "CHECK",
+  "test": "Freeze an independent test and prior exposure before obtaining the designated revision. Report separate verdicts with hypotheses and verification limits.",
+  "verifies": "l2-clock-point",
+  "summary": "Under the exact CLOCK image, the critical promise gives coefficient $1/32$ at every large horizon. Batch coefficient $b$ gives fractions at $b/5$, and bit coefficient $v$ gives batches at $v/120$.",
+  "outcome": "confirmed",
+  "links": [
+    "reproduces=logic2-dec27/l2-clock-point",
+    "uses=logic2-dec27/l2-clock",
+    "uses=logic2-dec27/l2-clock-payload",
+    "uses=logic2-dec27/l2-clock-deficit",
+    "uses=logic2-dec27/l2-decide-bit",
+    "uses=logic2-dec27/l2-decide-rate",
+    "uses=logic2-dec27/l2-decide-scale",
+    "uses=logic2-dec27/l2-decide-shell"
+  ],
+  "subjects": [
+    "prefix estimates",
+    "uniform time",
+    "exceptional lengths"
+  ],
+  "significance": "Counting literal spellings with adaptive precision controls the last partial band. A single padded horizon tolerates concentration of the whole error budget on one position and still recovers every eligible fraction.",
+  "prior": "The previous CLOCK layout, critical bound and probes and DECIDE rate, shell and bit arguments are dependencies. Compare Goldsmith, Ogihara and Rothe Theorem 3.5(1), Cover Propositions 1 and 2, and Dixon, Pavan and Vinodchandran Theorem 3.1. Prior exposure disclosed. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-point/review.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-point/checks.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-point/Margins.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-point/adverse.py"
+  ],
+  "published": "2026-12-28T05:32:59Z",
+  "obligation": "decision",
+  "premises": "Assume the exact image for one fixed sentence with a single simple subcubic graph per success and exactly half the singleton markings successful. Count words once by joint acceptance including ticks zero and $2^a$. Use fixed rational parameters. For $2/3\\lt\\alpha\\lt1$, $0\\lt\\lambda\\eta\\lt1$, (14) bounds errors per literal table by $O(2^{\\lambda\\eta j-j^\\alpha})$ in shell $j$. The smaller transfers use $0\\lt\\alpha\\lt1$ and positive coefficients. One deterministic machine per premise, common onset and exponent, all unary batch outputs in polynomial time, all calls and fraction or bit outputs in $2^{O(r+1)}$.",
+  "gap": "The recovered width and extra deadline bits are sublinear in $m=\\lceil\\log_2(r+1)\\rceil$. The reverse leaves (14) open. The image and the respective input procedures are premises. Finite Lean checks leave loading, sweeps, limiting estimates and total complexity as hand proofs. No unconditional decision result follows.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T05:19:25Z",
+      "test": "Check the three implications independently. Try to concentrate every permitted error on one table, one padded deadline or a dyadic boundary. Recompute the normalized contribution of such a block to the full prefix by summing its persistence, including cancellation or clipping at both ends and the last incomplete shell. Challenge the inverse estimate by shifting a jump into neighbouring blocks and losing a square root. Test whether a one-bit promise yields the needed precision when replies inside the gap are adversarial and wrong replies repeat on the same word. Price auxiliary widths, literal table multiplicity, exact inclusive timing, rounding of logs, tails, all batch outputs, and uniformity in the parameters. Check tight constants at the endpoints of the claimed ranges without supposing any decision procedure actually exists.",
+      "exposure": "Reused CHECK session. Substantial prior exposure to the CLOCK layout, square compiler and scans, the prefix, rate, shell and related checks, and previous literature searches in this run. I know the use of size gaps, aggregated error, deadline padding and literal table counts. I cannot exclude prior exposure to fragments of this question. I do not recall independently verifying these particular three quantitative implications. Before freezing this assignment I used only the permitted opening texts and addressed show and claim."
+    },
+    "pin": {
+      "at": "2026-12-28T05:19:56Z",
+      "revision": "cd05a48079fd381b8d155aea9722578d464a61a5",
+      "files": {
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-point/Filter.lean": "32b7075f8e8173e58dd66631becee9ea09043558acb31f5504a89814435d5acd",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-point/Tail.lean": "f4d3f4b34ec1614f312d2c2333c483ee1f7438389603e07d497d71fe343fac5a",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-point/audit.md": "06551e0810710129346ad0fd9e4e70635e1326dfbd165205422c5c00972e4dc7",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-point/batch.md": "38225a037b2c6b8ea63db5c1d72915632fc71094a7332f14181341cd7e6ba2e0",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-point/point.md": "5ecfc6ab3def3c1d0aa168c2cfb283f5a2d58f712c72572cab8e41c5f15005cc",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-point/residue.md": "f0e032a4b57cb37197d6a19413631fa74554e0822d2e8900116d51e968b3a363",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-point/residue.py": "dc38828b1863aca3067fb6d682e4f73a8addc69cb3851d4dfe53552fe42e7a6c",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-point/tail.py": "054fe1685012649706b9814cd362b85dd6b47a6025707add0b36d4c41da8f2b0",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/results/l2-clock-point.json": "72f6fb18f6d6c54a7a0fe1e6a9efa6635c138f183227de54a85e736c31b0d454"
+      }
+    }
+  }
+}
