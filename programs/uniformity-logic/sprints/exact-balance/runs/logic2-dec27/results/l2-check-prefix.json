@@ -1,0 +1,56 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-check-prefix",
+  "question": "Let $B(n)$ be existence on one simple subcubic undirected graph of positive size $n$ of exactly half its vertices satisfying one fixed ordinary two-variable first-order sentence when a singleton marks each in turn. Reject zero. Assume the exact image $S(j)=2c(2j+4+(j+2)^d)^2$ for fixed positive integers $c,d$. For $j\\ge1$ with canonical binary numeral $1y$, $B(S(j))=U(y)$, and $B$ vanishes off these sizes. Write $p=2d$, $\\rho=1/(2p)$. Define $u(i)=1^i0$ and $P(z)=u(|z|)z$. A valid $y=P(e)P(w)1^a$ with $a\\ge0$ asks whether some branch of the explicit nondeterministic machine $e$ on binary word $w$ accepts in at most $2^a$ joint transitions, including an initial acceptance. Invalid encodings reject.\nAll table integers use $u$. The header lists state, tape, symbol and row counts $q,k,r,s$ respectively with $q,k\\ge1,r\\ge3,s\\ge0$. Exactly $s$ rows each give source and target states followed by a read, write and move triple per tape. Indices are in range starting at zero. Move indices encode left, stay, right in order. Tapes are one-sided, left exits illegal, simultaneous steps cost one. All heads start at zero. Tape one holds $w$ starting there and everything else is blank. Symbols zero through two are blank and the two input letters in order. State zero starts and state $q-1$ accepts with no outgoing rows. Duplicates permitted. No trailing table data.\nPut $C(N)=\\sum_{1\\le n\\le N}B(n)$. A single deterministic estimator given $1^X$ writes binary integers $H_X(N)$ for all $0\\le N<X$ in polynomial total time in $X$, including preparation, all sharing and output. No graph, witness or advice. Tables may vary with $X$. Are the following equivalent? (i) One deterministic polynomial unary decider for $B$ on all sizes. (ii) Some such estimator has mean absolute error $O(X^{\\rho-\\epsilon})$ for some fixed $\\epsilon>0$ for every sufficiently large $X=2^h$. (iii) Some such estimator has fewer than $X^{1-\\delta}$ entries with absolute error at least $X^{\\rho-\\epsilon}$ for fixed $\\epsilon,\\delta>0$ on all sufficiently large dyadic horizons.\nIf (i) fails, assess also this assertion. A single set $K$ of positive sizes is decidable in unary time $(n+2)^{O(1+\\log^* n)}$. For every deterministic partial machine sound whenever it returns a bit of $B$, and every polynomial bound, it returns a bit within that bound on only finitely many members of $K$. For each estimator there exist intervals of integer exponents $[u_s,v_s]$ with $u_s\\to\\infty$, $v_s/u_s\\to\\infty$. For each $h$ in each such interval, $X=2^h$, the set $K$ contains $S(j)=\\Theta(X)$ for an arithmetic progression of $X^{\\rho-o(1)}$ indices $j$ with one label throughout the interval. At least half of its exponents have at least $X^{1-o(1)}$ entries erring by at least $X^{\\rho-o(1)}$, with losses uniform within each interval. Both labels occur on such stretches, possibly for different estimators. For each estimator and fixed positive $\\epsilon,\\delta$, exponents violating the bound in (iii) have upper natural density at least one half. Freeze an independent adverse test and prior exposure before disclosure. Obtain the designated revision after freeze. Report verdicts separately with all cost assumptions and verification limits.",
+  "family": "CHECK",
+  "test": "Freeze an independent adverse test and prior exposure. Obtain and pin the designated revision after freeze. Record a separate verdict on each implication and its scope.",
+  "verifies": "l2-decide",
+  "summary": "Under the exact unary clock image, a power saving in mean or tail prefix error is equivalent to polynomial unary decision.",
+  "outcome": "confirmed",
+  "links": [
+    "reproduces=logic2-dec27/l2-decide"
+  ],
+  "subjects": [
+    "exact balance",
+    "complexity cores",
+    "approximate ranking"
+  ],
+  "significance": "If decision fails, one set recognizable in unary time $(n+2)^{O(1+\\log^{\\ast} n)}$ is eventually slow for each sound partial machine and each polynomial. Each estimator has stretches of progressions with one common label. For every fixed pair of savings the violating exponents have upper density at least $1/2$.",
+  "prior": "Hemachandra and Rudich (1990), Theorems 2.1 and 5.1, and Goldsmith, Ogihara and Rothe (2000), Theorem 4.2, treat ranks and exact lists. Orponen and Schöning (1986), Theorems 3.4 and 4.6, cover low-cost cores and padding. Here the same set contains progressions while raw prefix entries show large additive errors. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-prefix/review.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-prefix/checks.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-prefix/Delay.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-prefix/audit.py"
+  ],
+  "published": "2026-12-28T00:21:31Z",
+  "obligation": "decision",
+  "premises": "One fixed sentence with a common graph across marks at each size. Assume the exact image $S(j)=2c(2j+4+(j+2)^d)^2$ for positive integers $c,d$ and the stated unary table and word fields. Use $\\rho=1/(4d)$. One uniform deterministic estimator pays for all preparation, sharing and binary output in polynomial time on $1^X$. No advice or supplied witness. The simultaneous slow set and error stretches additionally assume failure of polynomial unary decision for this same predicate.",
+  "gap": "Neither side of the decision question is established. Instantiating the image requires a separate realization proof. The verdict concerns the given encoding and order. Lean verifies selected arithmetic and stage lemmas. Table construction, search termination, simulation costs and limiting arguments are checked by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-27T19:24:13Z",
+      "test": "Rival explanation: a table can spend every allowed error next to the sparse image points, or shift a common offset separately on each horizon, hiding the sign of a long constant-label run. Test two separated windows with independent baselines, adversarial spikes, and exact dyadic endpoints across varying prefix lengths. Count actual indices, spacings and total bad window cost at both threshold equalities, including the case d=1. Try to break the stretch claim with different labels on neighboring scales, a partial decider good at only one padded copy, and a machine that succeeds on one label only. Check uniformity of the same set K across machines, estimators and budgets, effective stage discovery, prefix simulation costs, alternation of labels and the order of all density and little-o quantifiers.",
+      "exposure": "Reused CHECK session. I previously reviewed the historical universal clock and its encoding and the subcubic assembly and radius-two arguments. I have read this program and sprint, prior state, controls and literature, including square spectra, the universal source, padding, Presburger obstruction and related index leads. I know the exact-image premise and general hardness and error amplification ideas. I do not recall reviewing this prefix-estimator or common hard-set proof. These earlier exposures precede the present statement-only freeze."
+    },
+    "pin": {
+      "at": "2026-12-27T19:24:31Z",
+      "revision": "9b415c08615df37e88165c6129bac9bae40ccdfd",
+      "files": {
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide/Pairs.lean": "da9a7998ee43be2e5b4b9f84b2148d43cee30ed94736018129316147ff565059",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide/addresses.py": "8a54ab29506378f890ec08dd78ce7992738c7f8496ab54efb6d1f0ab050ec6a1",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide/checks.md": "902dd21b1cea2a87320af3cb9adab3ea2ecaa3350e82a90b8c3801d5b247054d",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide/controls.md": "3e1822e3e0939b91513b503214e19a2a180ed4a6f882670abd13db7bea5d86e0",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide/controls.py": "b18bbd6691fd9c4f8b794c115ba43dd99fe7372d850c08c16cf5d1351e3b240b",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide/core.md": "22f1922ef4e470f4afdc1e79b07df0e877b8d8c5b1d90ab00bf76781859999f0",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide/fields.md": "d318f9aeb70ad7b0bbec89289c7f4718f7b533d52d69bdb1e5e5e07208269ecb",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide/fields.py": "285eb97041efc1cdf3dfe1865fe88612ecd38ff947ad2d9749290a0d05220553",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide/panels.py": "6fe2f3984f2eeb7c5c00c62ce7b1d41ea948cbed4c6972de8b83d9dc6057f973",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide/prefix.md": "b546ad6a95f344f7c7dd552da002ed264c4f0b35705c3cd7055d1cfddd57d533",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/results/l2-decide.json": "988ffa33bf5465bf0209da1756fb17999de69660a5f678dd95b3785a3b396af0"
+      }
+    }
+  }
+}
