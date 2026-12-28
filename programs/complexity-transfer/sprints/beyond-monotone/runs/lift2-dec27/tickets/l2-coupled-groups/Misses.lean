@@ -25,14 +25,15 @@ theorem someRow {V : Type} [DecidableEq V] (answers : I → V) (L : Finset V)
   exact (Nat.not_le.mpr size) hle
 
 /-- D counts misses of the row union by each column. R counts row holes
-inside the same union. A missing port used by a column belongs to K. -/
+inside the same union. A missing port used by a column belongs to K.
+The counts may be weighted. Each column misses weight at least a. -/
 theorem incidence (R : I → P → ℕ) (D : J → P → ℕ) (K : P → ℕ)
-    (l w : ℕ)
+    (l w a : ℕ)
     (rows : ∀ p, K p ≤ ∑ i, R i p)
     (cols : ∀ p, (∑ j, D j p) ≤ l * K p)
-    (hit : ∀ j, 1 ≤ ∑ p, D j p)
+    (hit : ∀ j, a ≤ ∑ p, D j p)
     (cut : ∀ i j, (∑ p, R i p) ≤ (∑ p, D j p) + w) :
-    Fintype.card J ≤ Fintype.card I * l * (w + 1) := by
+    Fintype.card J * a ≤ Fintype.card I * l * (a + w) := by
   let s := Fintype.card J
   let q := Fintype.card I
   let z := ∑ p, K p
@@ -44,8 +45,8 @@ theorem incidence (R : I → P → ℕ) (D : J → P → ℕ) (K : P → ℕ)
   have hR : z ≤ ∑ i, ∑ p, R i p := by
     rw [sum_comm]
     exact sum_le_sum fun p _ => rows p
-  have hs : s ≤ l * z := by
-    have h : (∑ _j : J, (1 : ℕ)) ≤ ∑ j, ∑ p, D j p :=
+  have hs : s * a ≤ l * z := by
+    have h : (∑ _j : J, a) ≤ ∑ j, ∑ p, D j p :=
       sum_le_sum fun j _ => hit j
     simpa [s] using h.trans hD
   have hbound : s * z ≤ q * (l * z + s * w) := by
@@ -57,14 +58,17 @@ theorem incidence (R : I → P → ℕ) (D : J → P → ℕ) (K : P → ℕ)
       _ = q * ((∑ j, ∑ p, D j p) + s * w) := by simp [q, s, sum_add_distrib]
       _ ≤ _ := Nat.mul_le_mul_left _ (Nat.add_le_add_right hD _)
   by_cases hz : z = 0
-  · have : s = 0 := Nat.eq_zero_of_le_zero (by simpa [hz] using hs)
-    change s ≤ _
-    exact this ▸ Nat.zero_le _
-  · change s ≤ q * l * (w + 1)
+  · have hzero : s * a = 0 := Nat.eq_zero_of_le_zero (by simpa [hz] using hs)
+    change s * a ≤ _
+    rw [hzero]
+    exact Nat.zero_le _
+  · change s * a ≤ q * l * (a + w)
     apply Nat.le_of_mul_le_mul_right _ (Nat.pos_of_ne_zero hz)
     calc
-      _ ≤ _ := hbound
-      _ ≤ q * (l * z + (l * z) * w) :=
+      _ = (s * z) * a := by ring
+      _ ≤ (q * (l * z + s * w)) * a := Nat.mul_le_mul_right a hbound
+      _ = q * (l * z * a + (s * a) * w) := by ring
+      _ ≤ q * (l * z * a + (l * z) * w) :=
           Nat.mul_le_mul_left q (Nat.add_le_add_left (Nat.mul_le_mul_right w hs) _)
       _ = _ := by ring
 
