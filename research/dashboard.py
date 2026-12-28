@@ -306,12 +306,27 @@ def atlas_script(script, data):
     )
     script = replace_once(
         script,
-        "const archived=treeModel.entries.filter(e=>!activeDirections.has(directionOf(e)));",
-        "const archived=treeModel.entries;",
+        "else if(h==='archive')archiveHome();",
+        """else if(h.split('?')[0]==='archive')archiveHome();
+ else if(view==='archive'&&['topics','program','sprint'].includes(id)){
+  archiveHome(id,suffix.join('/').split('?')[0]);
+ }""",
+    )
+    # The frozen atlas has a separate homepage for each generation of records.
+    # Reuse its detail readers, but send all records through the same index.
+    start = script.index("function archiveHome(){")
+    end = script.index("function proofPathsUI(){", start)
+    script = script[:start] + script[end:]
+    script = replace_once(
+        script, "function contextLink(e){return activeDirections.has(directionOf(e))?"
+        "link('Research tree','#tree'):link('Research archive','#archive')}",
+        "function contextLink(e){return archiveTrail('decision/'+e.id)}",
     )
     script = replace_once(
-        script, "searchRecords('treeq','treehits',archived);", "archiveIndex(archived);"
+        script, "link('Search all cases','#cases')+link(familyName(e.f),archiveDirectionHref(e.f))",
+        "archiveTrail('case/'+e.id)+link(familyName(e.f),archiveDirectionHref(e.f))",
     )
+    script = script.replace("Active continuations", "Later investigations")
     # Keep historical case bookmarks, including their original query parameters.
     # The case browser only needs its text search and clear button.
     script = replace_once(
@@ -337,7 +352,10 @@ def atlas_script(script, data):
     renderer = replace_once(
         renderer, "filter(key=>activeDirections.has(key))", "filter(key=>hubs.has(key))"
     )
-    extension = Path(__file__).with_name("dashboard.js").read_text()
+    extension = "\n".join(
+        Path(__file__).with_name(name).read_text()
+        for name in ("dashboard.js", "dashboard.archive.js")
+    )
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace(
         "<", "\\u003c"
     )
