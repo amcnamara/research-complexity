@@ -1,0 +1,64 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-check-contacts",
+  "question": "Fix any finite list of ordinary two-variable first-order sentences $\\theta_1,\\ldots,\\theta_d$ of quantifier rank at most four with equality, adjacency and one unary predicate, without counting quantifiers. At positive size $n$ range over all labelled simple undirected graphs of maximum degree at most three on $[n]$. For each graph $G$ let $b_i(G)$ be the number of vertices $v$ for which $\\theta_i$ holds in $G$ with the predicate interpreted as $\\{v\\}$. All these votes refer to the same graph. Can one deterministic algorithm per fixed list, on $1^n$ alone, output in polynomial total bit time the exact binary number of graphs for each vector of vote totals? Include the single-sentence middle coefficient for even $n$ and corresponding decision with zero and odd sizes rejected. No graph, structural promise or advice is given. Freeze an independent adverse test and disclose prior exposure before obtaining the designated revision. Return separate verdicts on the implications, dependencies, exact scope and verification limits.",
+  "family": "CHECK",
+  "test": "Record the independent test and prior exposure before disclosure. Evaluate the claim and its cost at the designated revision.",
+  "verifies": "l2-count-contacts",
+  "summary": "For any fixed list of ordinary two-variable sentences through rank four, exact joint singleton vote counts on labelled simple subcubic graphs take polynomial bit time in unary size. This includes the single-sentence middle coefficient.",
+  "outcome": "confirmed",
+  "links": [
+    "reproduces=logic2-dec27/l2-count-contacts",
+    "uses=logic2-dec27/l2-count-four",
+    "uses=logic2-dec27/l2-local-split",
+    "uses=logic2-dec27/l2-local-four",
+    "uses=logic2-dec27/l2-check-peel",
+    "uses=logic2-dec27/l2-check-split"
+  ],
+  "subjects": [
+    "rooted ball histograms",
+    "exact model counting"
+  ],
+  "significance": "The selector corrects varying fold multiplicities for every active subset. Unanchored components may even have signed incorrect weights. Labelled component extraction recovers joint histograms before assigning votes. Independent checks cover overlap cases, cut walks and direct labelled counts.",
+  "prior": "Bordenave and Coste, Theorem 3, concern universal covers. Kůla et al., Theorem 3.2, permit bounded-treewidth evidence. Kuang et al., Theorem 15, allow a component-count axiom. Sun et al., Theorem 2, handle modulo counting. Separate singleton counts would give only marginals. Priority is open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-contacts/review.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-contacts/checks.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-contacts/selector.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-contacts/Choice.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-contacts/overlaps.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-contacts/joint.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-contacts/folds.py"
+  ],
+  "published": "2026-12-28T02:41:36Z",
+  "obligation": "realization",
+  "premises": "Positive input $1^n$ alone. All singleton marks and sentence coordinates use one graph on $[n]$. Equality, adjacency and one moving unary singleton, no counting quantifiers. The five-step elimination is used with numbered ports and local factors. For each active list one auxiliary anchor normalizes its connected component. Extract true connected records before global scoring. A list of length $d$ has $(n+1)^d$ binary outputs. Test the middle for positivity only at positive even sizes.",
+  "gap": "The claim stops at the ordinary rank-four records. Exact third-layer populations, counting quantifiers, higher ranks and the unrestricted spectrum remain outside this check. Lean covers the predecessor rule and scalar recovery under their hypotheses. The full enumerator, inverse presentation argument and bit bounds were checked by hand.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T02:24:43Z",
+      "test": "Try to separate graphs that have the same coarse degree or neighborhood data but differ at a marked vertex because two neighbors reach the same vertex, a small component exhausts a color, or a nonneighbor disappears. Compute exact sets of adjacent and distinct nonadjacent types through the needed depths on small labelled subcubic graphs. Compare simultaneous histograms for several tests, including complements, repeated votes and a middle coefficient. Stress triangles, four-cycles, disjoint copies and isolated vertices. Check that an auxiliary description counts each labelled graph exactly once or corrects its multiplicity, and audit polynomial bit costs including dense output. Treat the unmarked counting step and the passage to decision separately.",
+      "exposure": "Reused CHECK session with substantial related exposure. I have seen the sprint, state, prior graph and logic work, rank-four local splitting, marked-type and small-size arguments, earlier checks including peeling, and related index or literature leads. I cannot exclude incidental exposure to this direction. I do not recall reviewing a proof of this exact joint enumeration claim. I reopened no sprint, state, evidence or search results for this ticket before freeze."
+    },
+    "pin": {
+      "at": "2026-12-28T02:25:02Z",
+      "revision": "439a7e3b4ee74f65fecf8a816d062b11bc5a0b4f",
+      "files": {
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-contacts/Anchor.lean": "cd2eb9371f183fa36ab7c160c8289ac48cd4a2e02b2fb2e89333954b1b2f3061",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-contacts/audit.py": "505a493ca383d02961b712f3251b4dd95d627465fe0d509bccf72072e1b15861",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-contacts/count.md": "7cd7058dc0954c7349bd6726f7e0e4aa106c177ccfac1ee7463d55e9e1446a70",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-contacts/evidence.md": "1bbce2d70188415adcb2c92f1f2974d8f4ea6d698edb12f13508db0eeac46db5",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-contacts/extract.py": "82d63c688e15c7cc3d0632634299ec7420263d553e8f959e3303fe54c8ffce81",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-contacts/patterns.py": "5bd10c6fae749e59aafd98e02615d9b4ab18640b91acd810cdf0251c37a67e62",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-contacts/records.md": "5182007d612cd45588b92e68ae2d2737afe2f3db1a3fb06053fc980976ea6655",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-contacts/records.py": "8839afb99b354be16551a5647370a9f335b2d81d273654137f213de82eeef98b",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-contacts/selector.md": "9cac090c33ae6c2705ee0b79a19920b16a80319e9c162668879098fdc0f92b56",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-contacts/transfer.md": "9e4a18fc3440c215ae7f4d93b8ed96d575b2bd5ceac5cc6ec8936cfd40282684",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-count-contacts/weights.py": "aad295739c00b8920b45c19603dad3308f5ef6bdecb785633a9724b70eddcbd1",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/results/l2-count-contacts.json": "a13cc868410db452cf1f410adef6c80498e9c4934daa24b58e0d51b4c97e3735"
+      }
+    }
+  }
+}
