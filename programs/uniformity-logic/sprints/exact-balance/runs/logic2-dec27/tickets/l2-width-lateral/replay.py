@@ -64,6 +64,39 @@ def compare_labels():
     print("direct pattern and cap comparisons", checked, "keys", len(known))
 
 
+def triangle_test():
+    # Expand one side of K_3,3 to triangles. Also test a degree-two
+    # junction controlling whether a first-layer branch has two children.
+    def example():
+        return edges(12, [(3*i+j, 3*i+(j+1)%3)
+                          for i in range(3) for j in range(3)] +
+                     [(3*i+j, 9+j) for i in range(3) for j in range(3)])
+
+    def focal(nchildren, pentagon):
+        # r,a,d,s,t,z,v,w = 0,...,7. Give every child an edge into
+        # layer three and use one lateral edge between branches.
+        pairs = [(0,1), (1,2), (2,0), (0,3), (1,4), (2,5), (3,6)]
+        if nchildren == 2:
+            pairs.append((3,7))
+            if pentagon:
+                pairs.append((5,7))
+        k = 6+nchildren
+        return edges(3*k-8, pairs+[(i, i+k-4) for i in range(4,k)]+[(k,k+2)]
+                     + [(i, i+k-4) for i in range(k,2*k-4)])
+
+    g = example()
+    for i in range(5):
+        tag = support(pad(g, i), 0)
+        assert all(support(pad(g, i), r) == tag and local_tests(g, r)[2]
+                   for r in range(9))
+        for nc in (1, 2):
+            h = focal(nc, False)
+            assert support(pad(h, i), 0) == tag and local_tests(h, 0)[2]
+        h = focal(2, True)
+        assert support(pad(h, i), 0) != tag and local_tests(h, 0)[2]
+    print("triangle majority", 9, len(g), "pentagon control distinguished")
+
+
 def split_test():
     # A hexagon and a heptagon have an edge in common.
     base = [(i, (i+1) % 6) for i in range(6)]
@@ -174,6 +207,7 @@ def trace_check():
 
 if __name__ == "__main__":
     compare_labels()
+    triangle_test()
     split_test()
     strip_check()
     trace_check()
