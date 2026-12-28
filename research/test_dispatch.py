@@ -6,6 +6,21 @@ from .test_board import Fixture
 
 
 class Scheduling(Fixture):
+    def test_elapsed_slots_across_midnight(self):
+        # Give the fixture an off-hour launch and the longer admission window.
+        start = 23 * 3600 + 49 * 60 + 40
+        with board.board(self.root, "one") as (db, config):
+            config.update(start=start, cutoff=start + 10 * 3600, review=start + 12 * 3600)
+            kinds = [
+                dispatch.due(db, config, start + i * 900)[1]
+                for i in range(49)
+            ]
+            self.assertIsNone(dispatch.due(db, config, start - 1))
+            self.assertIsNone(dispatch.due(db, config, config["review"] + 900))
+        self.assertEqual(kinds[:4], ["startup", "staffing", "alignment", "staffing"])
+        self.assertEqual(kinds[4:40], ["audit", "staffing", "alignment", "staffing"] * 9)
+        self.assertEqual(kinds[40:], ["cutoff"] + ["handbacks"] * 7 + ["closeout"])
+
     def test_parallel(self):
         sent = {}
 

@@ -12,6 +12,12 @@ Start at [the CLI](__main__.py). A program’s `program.json` and research notes
 
 The [supervisor standards](../skills/supervisor/STANDARDS.md) cover protected research and decisions to continue or stop. The [researcher standards](../skills/researcher/STANDARDS.md) cover evidence, comparisons and math notation. CHECK reads the standards after the [freeze](#independent-review).
 
+### Historical tools
+
+The [former single-window scheduler and its tests](https://github.com/amcnamara/research-complexity/tree/d27f426d35af5163930612aee2e0b325535e9bec/skills/supervisor/scripts) are preserved in Git. Named runs use `python3 -m research` and elapsed time from each launch. The [old ticket viewer](../skills/researcher/scripts/tickets.py) reads the original ledger for historical comparisons. The [focused calculation guard](../skills/researcher/scripts/during.py) belongs to that earlier protocol. Neither controls named runs.
+
+Keep `.tasks/research/` private. It holds the original ledger and the per-run databases, rosters and recovery records under `runs/`. The tracked plans elsewhere under `.tasks/` are historical references.
+
 ### Following one claim
 
 Suppose a researcher claims that a construction stays small for every choice of tree. The supervisor assigns a second agent to test that claim on a separate ticket linked to the first by `--verifies`. The harness records the reviewer’s test on the local board and publishes the verdict alongside the original evidence.
