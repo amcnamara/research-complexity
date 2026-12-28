@@ -18,8 +18,8 @@
   "cutoff": "2026-12-28T08:26:07Z",
   "review": "2026-12-28T10:26:07Z",
   "status": "accepting",
-  "as_of": "2026-12-28T07:04:46Z",
-  "catalog_revision": 206,
+  "as_of": "2026-12-28T07:17:44Z",
+  "catalog_revision": 208,
   "tickets": [
     {
       "id": "l2-clock",
@@ -2492,6 +2492,30 @@
       "claimed_at": null,
       "expires_at": null,
       "description": "Can an error allowance approaching one quarter per moving table still give a power saving for both forced replies and fractions?"
+    },
+    {
+      "id": "l2-check-distinct",
+      "question": "For positive integers $m,D$, let $v$ range over nonnegative integer vectors of length $m$ with at most $D$ distinct positive coordinate values. For $0\\lt\\epsilon\\lt1/4$, take real polynomials $Z,Y_1,\\ldots,Y_m$ with $Z(v)\\gt0$ and $|Y_i(v)/Z(v)-{\\bf1}_{v_i\\gt0}|\\le\\epsilon$ at all such vectors. Is the minimum of the maximum total degree exactly $\\min(m,D(D+1))$? Does the same degree hold on every sufficiently large initial finite box intersected with this domain for fixed $m,D,\\epsilon$? Assess also whether the lower bound applies to the denominator alone without a separate degree limit on the numerators. Use --obligation decision. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+      "family": "CHECK",
+      "test": "Separate upper, lower and finite-box statements.",
+      "verifies": "l2-decide-entries",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "How does the number of distinct positive entries affect the polynomial degree of support tests with one denominator?"
+    },
+    {
+      "id": "l2-check-unequal",
+      "question": "Use the literal one-sided CLOCK model. At $N=2^n$ with valid printed source $|e|\\le n/32$, a label $0\\le i\\lt N$ is high when at least two thirds of all words at length $r=N+i$ have a legal accepting history by inclusive tick $2^{\\lfloor(9/8)\\log_2(r+1)\\rfloor}$. Count each word once. Assume only at most one high and arbitrary fractions elsewhere. A fixed one-sided multitape routine sees binary $N,e,t$ without advice, preprocessing or the counted word, with $0\\le t\\lt2^{\\lceil3n/5\\rceil}$. Across actual terminal histories in slot $t$ let $m_{ti}$ count returns of $i$, ignoring failures and padding. Let $V_t=\\{i:m_{ti}\\gt0\\}$ and $p_t=\\sum_{i\\ne j}m_{ti}m_{tj}$. For fixed nonnegative $s,b,\\rho$ satisfying $s+2\\rho\\lt5/8$, $b+2\\rho\\lt1$, require time $O(N^{3/2})$, work cells including output $O(N^s)$ and binary choices $O(N^b)$ per branch. Can such a routine guarantee (a) every high occurs in some $V_t$ of size one and all the numbers $m_{ti},p_t$ together have $O(N^\\rho)$ distinct positive values, or separately (b) the union of the $V_t$ contains all highs and omits some label and the aggregate counts $\\sum_t m_{ti}$ have $O(N^\\rho)$ distinct positive values? All requirements apply only on every sufficiently large qualifying input. No guarantees otherwise. No unrestricted decision claim. Use --obligation decision. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+      "family": "CHECK",
+      "test": "Consider both packages separately at the stated costs.",
+      "verifies": "l2-decide-entries",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can entry generation guarantee a cover of one high label when there are few distinct positive history counts?"
     }
   ]
 }
