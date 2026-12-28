@@ -1,0 +1,58 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-check-shallow",
+  "question": "Fix integer $\\Delta\\ge3$, $q=2^{32784}$, $L=\\Delta+1$, $A=(4L+2)q^3$, $J=1000\\Delta$. For each sufficiently large $v$, take a simple skeleton on $N=\\lfloor v/(10A)\\rfloor$ vertices of degree at most $\\Delta$, such that for some fixed $h,\\rho\\gt0$, for every integer $\\lceil\\log_2 N\\rceil\\le t\\le N$ there are disjoint sets of size $t$ covering at least $\\rho N$ vertices, each inducing a graph with at least $h|S|$ edges leaving each subset $S$ of size at most $t/2$ within it. Replace vertices by cycles of $L$ sockets, one reserved per cycle. Assign incident edges to distinct other sockets as links. Make one vertex per tuple of $[q]$ entries on incident edges at each socket. For each cycle edge or link and each value join precisely the tuples at either endpoint with that value by a tree with these leaves and fresh trivalent interiors. At each reserved socket similarly join its tuples and one new anchor. Add at most four disjoint filler edges and any needed number of isolates to this graph so its order plus its total degree deficit from four equals $v$. For deficit $r$ form a disjoint cubic core from a simple skeleton with the same packing property at its own order and degree at most $\\Delta$ on $\\lfloor r/(J+1)\\rfloor$ vertices replaced by cycles of lengths between $J$ and $J+3$ totalling $r$, linking skeleton edges at distinct cycle positions and pairing remaining positions by chords within cycles. Match each deficit unit to a distinct core vertex by an edge. Require the completed graph to be connected, simple and four-regular. Fix all choices before budgets and charge only the first core vertex one. Write $P=16v$ and $\\ell=\\log_2 P$. Use one port per vertex and incident binary address tuple. Accept every superset of the tuple indicators given by one common binary edge assignment. A Bob word marks the tuples where the sum modulo two of addressed bits of common two-entry tables on edges equals the local charge. Reject every subset of any Bob word, with all other outputs arbitrary. Require exact deterministic separation. Count all physical binary AND and OR and unary NOT gates once, including input complements, with free wires, constants, inputs, depth and fan-out. At size at most $P^8$ let $k$ be the actual number of NOT gates. Fix an integer $H\\ge3$, $j=\\lceil H\\log_2\\ell\\rceil\\le k$ and a constant $D>0$. Suppose that in some topological order, for each of the first $j$ NOTs and every assignment of constants to all earlier NOT outputs, its input as a function of all ports has a positive unbounded fan-in AND and OR circuit description of depth at most $H$, with total description size over all these prefixes at most $P^D$. Later producers are unrestricted. Must $k\\ge\\ell-O(1)$ for all sufficiently large $v$ with the constant allowed to depend on the fixed family parameters, $D$ and $H$? State any required assumptions.",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze your independent first falsification test before consulting evidence.",
+  "verifies": "l2-shallow-front",
+  "summary": "Given the packing and both rational theorems, the specified shallow prefix with $H\\ge3$ forces $k\\ge\\log_2 P-O(1)$ at size $P^8$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "limited negation",
+    "shallow circuits",
+    "Tseitin"
+  ],
+  "significance": "A shallow prefix suffices to force the logarithmic NOT bound on the simultaneous family with arbitrary later producers. The restriction keeps both closures and charges no copies of physical gates.",
+  "prior": "Sheshadri v2 Theorem 17 uses disjoint OR and directed discrimination. Amireddy, Jayasurya and Sarma Theorem 4.3 gives the adaptive query perspective. Here a conjunction and a correlated restriction control the positive prefix at the physical cap. See the review for previous exposure, exact sources, searches and coverage. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-shallow/review.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-shallow/accounting.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-shallow/survival.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-shallow/Slices.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-shallow/Survival.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-shallow/exercise.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-shallow/weighted.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-shallow/closures.py"
+  ],
+  "published": "2026-12-28T02:15:55Z",
+  "obligation": "circuit",
+  "premises": "Every sufficiently large compliant fixed family and singleton charge with the stated induced packing. Both full closures, exact deterministic separation, $P=16v$, $\\ell=\\log_2 P$, physical binary AND and OR and unary NOT size at most $P^8$, all $k$ NOTs including input complements, free wires, inputs, constants, depth and reuse. For fixed $H\\ge3$ and $D>0$, the first $j=\\lceil H\\log_2\\ell\\rceil\\le k$ producers admit positive depth at most $H$ descriptions over all earlier assignments in one topological order, of total size at most $P^D$. One wire substitution preserves both closures and fixes the positive prefix. Assume the fixed-alphabet rational Index lifting at $q=2^{32784}$ and connected rational Tseitin degree exclusion. The given packing already supplies the auxiliary graph.",
+  "gap": "No missing implication found for the assigned second line of (2). The guard permits earlier negative mismatches. For unrestricted producers the first missing step is a comparable bound on positive certificate costs on a single large product. No verdict on depth below three, interleaving, upper constructions, general graph existence or priority. Lean covers selected lemmas. External declarations were checked at statement level.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T01:43:45Z",
+      "test": "First try to break the prefix simplification. A positive shallow OR or AND can depend on every region, and after fixing an earlier NOT even an apparently irrelevant branch can expose a different region. Test OR, AND, tribes, balanced addressing by earlier signs, and a second NOT that reuses the first producer. Require one restriction preserving a genuine hard full promise for both sides, including common tables across cut edges and all completions, on which the actual first j signs can be fixed in order. Distinguish typical insensitivity from constancy and bound the loss from adaptive prefix choices without charging all 2^j branches unnecessarily. Count actual physical NOTs and size on the residual circuit, and check exactly which logarithms survive at j=ceil(H log_2 ell), especially for unbounded bottom fan-in, ceilings and the smallest hard pieces. Isolate graph existence and every external hypothesis.",
+      "exposure": "This is a reused CHECK session with substantial exposure. I reviewed the historical game, edits, products, uniform hosts, weights, bases, caps, budget and transcript arguments, observations including simultaneous routing and prefix windows, one-witness restrictions and the rank ticket. I have seen earlier statements and arguments involving full promises, common edge tables, disjoint hard regions, NOT elimination, cost losses and related program summaries. I may have seen other leads. I have not opened fresh evidence for this ticket. I chose this test from its quantified statement."
+    },
+    "pin": {
+      "at": "2026-12-28T02:00:22Z",
+      "revision": "24b928064313c9f8e30e5e94afe55a916f64afd0",
+      "files": {
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-shallow-front/Mass.lean": "98f8c220b0d3c937ba73d805ec5c8573c4bbeed0b0bd164a390ff7103912d9bc",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-shallow-front/Prefix.lean": "3acea58f03d8784eba6722d5bf932ddbde31794d3402a1ee89ef04a7fbed73d8",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-shallow-front/checks.py": "73491d360e13c23fa3f8b270d8fb4aff18c8327c632567ef4a331329d791bb10",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-shallow-front/clamp.md": "dad9787a335d80eb24a32a7f0a336ca53c0a205ff8142c74b325edecffed28c5",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-shallow-front/count.md": "24266fe94dfa08c04b58285283dff1b0a4363af5089c292263fb5d5a4ef6de31",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-shallow-front/evidence.md": "c3d74770cee6ce83ae241efa58760c2c4babc9fa566135fbd200ba389438fe56",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-shallow-front/interleaved.md": "c5493a1afb293e13b5b3f7a20bb0139236670778daba58681fdcf73b4542e6b1",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-shallow-front/proof.md": "24c4245d7375241b346dc7ea6ea7286af328334a8e7ed0a5c215236a7b9ee42f",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-shallow-front/selector.py": "dcb92c2aa2290bd4a53785416e95e3273034270241b072f6a7a257f7b53fb807",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-shallow-front/trie.py": "c72fa042e6649cf200c2568108f0e5d0a93842c9c34a864c87e34742c4cbae8f",
+        "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/results/l2-shallow-front.json": "2276c0316c1d79f0de36a3cc9a59b39792f6d908a9f73fcca77df95c5829a461"
+      }
+    }
+  }
+}
