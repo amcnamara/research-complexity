@@ -1,0 +1,57 @@
+{
+  "program": "information-transport",
+  "sprint": "deterministic-continuation",
+  "run": "tape2-dec27",
+  "id": "tape2-check-draw",
+  "question": "Fix rational $0\\lt\\mu\\lt1/8$. For sufficiently large $n$ put $N=2^n$, $B=N/2$, $S=\\lfloor N^\\mu\\rfloor$, $Z=S\\lceil\\log_2 S\\rceil$, $Q=2^{\\lfloor(\\log_2 Z)/2\\rfloor-8}$, $t=\\lfloor Q/\\sqrt n\\rfloor$, $H=Q\\lfloor Q/t\\rfloor$. A YES is an entire binary truth table in increasing address order computed with at most $S$ binary AND, binary OR and unary NOT gates with free inputs, fan-out and output designation, and either free or unit-price constants. Fix any planting with first half zero and suffix rows of length $Q$. In a fixed polynomial basis for the field of size $Q$, the low bits give $x$ and the remaining suffix address bits, padded and grouped in a fixed order, give the coefficients of a polynomial $f$. The entry is $U_{x,f(x)}$ for a fixed array of $Q^2$ bits.\n\nFor each such planting is there a set of whole suffix rows totalling $32Z\\le M\\le33Z$ bits and a list of $2^H$ distinct genuine NO words obtained by XOR masks there with a common weight in each row across the list, with the following simultaneous property? Uniform sampling uses exactly $H$ extra fair bits. Comparisons range over all arrangements at the named weights, including YES words and arrangements outside the list, with zero mask elsewhere.\n\nTake any exact deterministic full-domain decider, at most $2^i$ control states and as many work symbols, $1\\le i\\le n$. One blank two-way work tape, one local work head, a separate pausable forward input and a permanent marker. A step writes only at the scanned work site and moves each head by at most one. There is one verdict and no advice, clock, position signal, length, feedback or reset. Drain early decisions without edits or work moves. For any integers $1\\le a\\le\\lfloor Q/n^2\\rfloor$, $0\\le p\\le H$, $h\\ge1$, allow an arbitrary rule assigning each comparison input up to $h$ actual configurations from marker arrival through halt. The rule may know the machine, planting, profile, list and comparison input. It is fixed before sampling. The machine receives nothing.\n\nA target chooses one of its points, a layout and up to $p$ true mask literals. Use disjoint length-$Q$ strips at work offsets relative to the head, each storing one named mask row in order or reversed with a separate pair of code symbols per site, zero to $a$ copies per row in any order with any gaps. All other cells are exterior. Each comparison word satisfying those literals must have one point in its own menu realizing the target state, relative placements, assignments, orientations and code pairs applied to its own mask, and the same initial exterior symbols on every exterior cell scanned by the target from its point. The point may depend on the target. No other constraints on comparisons. Count a target once if any valid witness leaves fewer than $ZQ/(2^{24}i)$ work moves through halt OR fewer than $Z/1024$ distinct physical edges crossed at least $Q/(2^{30}ia)$ times each after the chosen point. Are there strictly fewer than $16384ia\\,h\\,2^p$ such list members per rule, with fewer than $4096ia$ when $h=1,p=0$? Earlier work is unrestricted and paid.",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze an independent adverse test before source disclosure. Give a verdict confined to the stated assertions, with the uniformity and both cost tests explicit.",
+  "verifies": "tape2-layout-draw",
+  "summary": "Requiring one list for every decider of size at most $2^i$ defeats both bounds. Both hold for the pinned enumeration fixed before the list.",
+  "outcome": "refuted",
+  "links": [
+    "uses=tape2-dec27/tape2-layout-pool"
+  ],
+  "subjects": [
+    "one-tape MCSP",
+    "simultaneous sampling",
+    "finite control"
+  ],
+  "significance": "A list-aware rule is covered by the finite table count per machine. Allowing every size-bounded transition table defeats simultaneous avoidance even with $h=1$ and $p=0$. This leaves the parent’s indexed bounds intact.",
+  "prior": "Daciuk et al. describe prefix trees as finite automata. The earlier tape trie charged storage on the tape. Here a selected dictionary fits inside the permitted control. Earlier menu review and exposure disclosed. The indexed proof uses the pinned product synthesis bound.",
+  "evidence": [
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-draw/review.md",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-draw/Trie.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-draw/Opposite.lean",
+    "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-draw/draw.py"
+  ],
+  "published": "2026-12-28T01:35:39Z",
+  "obligation": "reuse",
+  "premises": "The literal statement requires one list for every full-domain decider within the size bound at that length. At $i=n$, a single finite program can contain a dictionary of $32768n$ selected NO masks from any proposed list for the zero planting. One reachable point, one copy and no pins give both failures. The published scope instead includes one machine per padded index. Its rules may know the list.",
+  "gap": "Refutation applies only to the broader frozen question. At the pin both strict bounds hold on the same list for the indexed family. Eventual inclusion for each fixed decider supplies no common starting length for all small descriptions. Lean covers finite scanning, both inequalities and a paired projection. One-tape compilation, replay and asymptotic counts are hand arguments. No converse or earlier movement assessed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T01:08:44Z",
+      "test": "Try overfitting the chosen list by selecting menu points after seeing every word, assigning hidden information to unbounded work positions or to one site per copy, or pinning different rare literals per target. Test whether many cheap targets force a single comparison input with too many incompatible simultaneous demands, even if it is positive or off list. Separate a move shortage from a shortage of frequently crossed edges by piling arbitrarily many crossings onto isolated seams. Look for a list construction or a counterexample using finite samples without replacement, tracking the full union over machines, shifts, patterns and repetitions while keeping one fixed row-weight profile and exact sample length. Check strict constants, especially the single-point no-pin case and vacuous large menus.",
+      "exposure": "Reused CHECK session. I have reviewed last-bit retention, intervals, choices, joint motion, shared negatives, tradeoff, guards, families, density, persistence, common edits and the absolute menu count. I know the field planting, catalogue bounds, coding, crossing and donor arguments, prefix-template synthesis, sampling and greedy agreement. I saw the opening pool statement, pinned filenames including edges, rates and law, and prior reports, literature and index titles. I did not read the separate selection, edges or rates proofs in the menu review. I have not opened the new evidence or searched for this draw assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-28T01:09:31Z",
+      "revision": "0cc3d29e6d1d54d4f7c02dbe363d51be991fb8bb",
+      "files": {
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-draw/Collision.lean": "f6bc9baa41e511fea70f82ec6e4ac4de1a1aa9cb5d22b3f4a8150362e7316262",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-draw/Projection.lean": "0950ea55358915b2abd9f3bf9335d9ff7da98a5a0ee19f93f512d99322a32d05",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-draw/Sampling.lean": "d75c05412bba4f29b7c145b6fdefe66564dc40039dd28c1d3dd24b8ecd2af1e4",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-draw/base.md": "10d75acc86321d8d02f0b6583511f939e558836effe022d77ac8a8d1b4752ba8",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-draw/formal.py": "90e2bb6d72559df4a6b76b7c37b394ea7f1f068e7a3e3e220ed7ac265d12e16b",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-draw/menus.md": "c63b1545cfce77f3656717cf9d4d446aab47b19f875af0e1dc5f11fc1bf6800e",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-draw/overlap.py": "b189b3dd05413d5abb725ce4366fa3ae7fa5343e704a8de74c7b1985905193dc",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-draw/pairs.md": "3536a6483f83bc35ff73b801cb61dac0703b2ff2411b043b5161ca77d50e4e71",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-draw/pairs.py": "8dd07c4497e96b8207a19fa6a794da5909a4cf5440f0700523102613da2af795",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-draw/prices.md": "891d22d6fa1926efea032b0481480ec0fef0db45a5afc7294b24195abf6d9211",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-draw/prices.py": "2dcff6ec89facd673aeba5e96a832a2eceac9a79b61883627f422b17c919245e",
+        "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-layout-draw/tables.md": "7ab1e0075cb3ac527f1ab1746c98583bf836803873d492bdfb6ba9d7c7cbc38a"
+      }
+    }
+  }
+}
