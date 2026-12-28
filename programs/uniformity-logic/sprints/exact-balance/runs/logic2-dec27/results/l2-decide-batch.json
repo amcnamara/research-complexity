@@ -1,0 +1,39 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-decide-batch",
+  "question": "Use the per-table shell bit premise of fe49b77c9 with fixed rational $\\eta,\\gamma>0$, allowing $\\eta+\\gamma<1$. For a target fixed source or short eligible table at a smaller deadline exponent, suppose at most $N^\\kappa$ lengths in $[N,2N)$ have fraction above $1/2$ (or above a fixed threshold strictly between $1/2$ and $2/3$). Can some $\\kappa>0$ suffice for eventual correctness at every promised length with a common $2^{O(N)}$ bound, no supplied set or exceptional list? Cover the case of unrelated half languages at all remaining lengths. Seek the tradeoff, including the ability to cover every fixed table under the stated sparsity promise with a single procedure. Distinguish eventual accuracy under the original premise from changing its deadline, and fixed source from uniformly logarithmic descriptions. This differs from direct copies and SYNTH's fixed linear deadline. Use --obligation decision. No implementation of acceptance search. This is a distinct scoped follow-up on the existing board. Checkpoint your prediction, starting revision and adverse case promptly. End by proof, decisive obstruction or 04:26:07 UTC Dec 28. Cutoff 08:26:07 UTC and soft review 10:26:07 UTC on that date. Structural only. No cryptanalysis, oracle work or solver development. Check relevant prior sources and exact evidence, follow scoped math and publication rules, and report to the supervisor only via the designated Codex queue if thread messaging is unavailable.",
+  "family": "DECIDE",
+  "test": "Test existential OR over groups of candidate lengths with pairwise separating families, repeated often enough to withstand the polynomial error budget for a fixed test table. Use the superlinear deadline slack for logarithmically many trials per guessed length. Verify actual tail probabilities with linear seed length, including dependence, by reviewing the short-walk method from e7cd199f and the finite threshold in d13218b81. Avoid a log-factor increase of the unary length. Count table bits, variable input widths, threshold generation and deterministic decoding. Show the first obstruction if low answers are masked by intermediate ones.",
+  "verifies": null,
+  "summary": "Under the per-table shell premise, common time $2^{O(N)}$ suffices for every promised bit at a smaller deadline exponent if at most $N^{\\min(\\gamma,1/2)}$ lengths exceed half. Extra table bits extend this range.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic2-dec27/l2-decide-shell",
+    "uses=logic2-dec27/l2-decide-bit",
+    "extends=logic2-dec27/l2-synth-gap",
+    "extends=logic2-dec27/l2-synth-center",
+    "uses=logic2-dec27/l2-clock"
+  ],
+  "subjects": [
+    "group testing",
+    "exceptional lengths",
+    "uniform time"
+  ],
+  "significance": "One procedure covers every fixed source eventually and all eligible varying sources uniformly on qualifying blocks. A positive-part moment bound around half suffices under this stronger premise without shared half sets. Two levels allow larger sparse sets by spending description bits. The result applies even for $\\eta+\\gamma\\lt1$.",
+  "prior": "Barg and Mazumdar II.B, Proposition 2 and the Kautz–Singleton map give the pairwise design. Ngo, Porat and Rudra, Corollary 19 treats error correction. Vadhan 4.23 gives the sample scale. SYNTH supplied the window increments and a finite logarithmic test for one extreme outlier. The present comparison prices the dependent threshold and per-table edits at linear unary query lengths. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-batch/batch.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-batch/table.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-batch/walk.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-batch/checks.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-batch/Count.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-batch/Pools.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-batch/controls.py"
+  ],
+  "published": "2026-12-28T02:47:31Z",
+  "obligation": "decision",
+  "premises": "Assume one deterministic procedure with common time $2^{O(L+1)}$ and at most $A W^{1-\\gamma}$ promised errors per valid table of length $\\le\\eta\\log_2 W$ over every large dyadic shell $W\\le L\\lt2W$. Count each word once if a path accepts from time zero through $D_\\eta(L)=2^{\\lfloor(1+\\eta)\\log_2(L+1)\\rfloor}$ inclusive. Require zero at fractions $\\le1/3$ and one at $\\ge2/3$. Target $D_\\xi$ with $0\\lt\\xi\\lt\\eta$, descriptions $\\le\\beta\\log_2 N$ and at most $N^{a+b}$ lengths above fixed $1/2\\le\\theta\\lt2/3$ in $[N,2N)$. Take $a\\ge0$, $0\\lt b\\le\\min(\\gamma,1/2)$, $a+b\\le1$ and $C(\\beta+2a)\\lt\\eta$ for an absolute description constant. Exponents are fixed rationals. At $b=\\gamma$ a fixed multiplier can depend on $A$.",
+  "gap": "The shell procedure is a premise. No conversion is given in general at equal deadlines or without sparsity. Counting only high lengths can mask every test at a low length. The matching one-collection exponent concerns fixed disjunctions on finite full or empty sets under arbitrary edits. Independent review of the walk, literal costs, deadline and decoding remains pending."
+}
