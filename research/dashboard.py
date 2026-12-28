@@ -246,6 +246,16 @@ def replace_once(text, marker, replacement):
 
 def atlas_script(script, data):
     # Keep the original evidence viewer, route names, old proof paths and SVG layout.
+    render_md = "element.innerHTML=markdown.renderer.render(tokens,markdown.options,env);"
+    script = replace_once(script, render_md, render_md + "\n linkMarkdownCommits(element);")
+    script = replace_once(script, "findingText(e.reason)", "prose(e.reason)")
+    for field in ("body", "e.note", "e.title"):
+        script = replace_once(script, f"esc(plain({field}))", f"prose(plain({field}))")
+    script = replace_once(
+        script, "link(env.revision.slice(0,12),source)",
+        "link(env.revision.slice(0,9),source)",
+    )
+    script = replace_once(script, "link(rev.slice(0,10),gitUrl(rev,p))", "commitLink(rev)")
     script = replace_once(
         script,
         "if(h==='tree')treeHome();",
@@ -359,6 +369,9 @@ def render(root, target, *, repo=None, live=None):
         '<a href="#tree">Research tree</a><a href="#sensor">Sensor example</a>',
         '<a href="#tree">Research graph</a><a href="#highlights">Research highlights</a>'
         '<a href="#proof-paths">Proof paths</a>',
+    )
+    header = replace_once(
+        header, "/blob/main/CONTENTS.md", "/blob/main/catalogue/CONTENTS.md"
     )
     header = replace_once(
         header,

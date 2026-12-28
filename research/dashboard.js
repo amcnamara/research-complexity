@@ -38,26 +38,55 @@ function earlierUI(id,part){
 const workHref=t=>'#work/'+t.key;
 const statusOf=t=>outcomeNames[t.warning||t.outcome||t.state]||t.outcome||t.state;
 const labelOf=t=>t.label||t.summary||t.description;
+function commitLink(id,url){
+ const external=!url&&Object.keys(library.externalCommits).find(full=>full.startsWith(id));
+ const revision=external||id;
+ const dest=url||(external?'https://github.com/'+library.externalCommits[external]+'/commit/'+external:gitUrl(id));
+ return '<a class="commit-id" href="'+esc(dest)+'" title="'+esc(revision)+
+  '" aria-label="GitHub commit '+esc(revision)+'">'+esc(revision.slice(0,9))+'</a>';
+}
 // Only link plain prose. Preserve URLs, filenames, math and numeric constants.
 function prose(value,href){
  const text=String(value??'');
  const part=s=>href&&s?link(s,href):esc(s);
- const tokens=/https?:\/\/\S+|\$\$[\s\S]*?\$\$|\$[^$]*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|(?<![\w/])([a-f0-9]{40}|[a-f0-9]{7,12})(?![\w/]|\.\w)/gi;
+ const tokens=/https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/commit\/([a-f0-9]{7,40})(?=$|[\s,;:.)])|https?:\/\/\S+|\$\$[\s\S]*?\$\$|\$[^$]*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|(?<![\w/])([a-f0-9]{40}|[a-f0-9]{7,12})(?![\w/]|\.\w)/gi;
  let html='',start=0;
  for(const match of text.matchAll(tokens)){
-  const id=match[1]?.toLowerCase();
-  if(!id||!/[0-9]/.test(id)||!/[a-f]/.test(id))continue;
-  const external=Object.keys(library.externalCommits).find(full=>full.startsWith(id));
-  const revision=external||id;
-  const url=external?'https://github.com/'+library.externalCommits[external]+'/commit/'+external:gitUrl(id);
-  html+=part(text.slice(start,match.index))+'<a class="commit-id" href="'+esc(url)+
-   '" title="'+revision+'" aria-label="GitHub commit '+revision+'">'+id.slice(0,10)+'</a>';
+  const id=(match[1]||match[2])?.toLowerCase();
+  if(!id||(!match[1]&&(!/[0-9]/.test(id)||!/[a-f]/.test(id))))continue;
+  html+=part(text.slice(start,match.index))+commitLink(id,match[1]&&match[0]);
   start=match.index+match[0].length;
  }
  return html+part(text.slice(start));
 }
+// Run after Markdown has resolved its links, before KaTeX. Never touch the
+// original source, code blocks, equations or the destinations of citations.
+function linkMarkdownCommits(element){
+ const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
+ const nodes=[];
+ for(let node;node=walker.nextNode();){
+  if(/[a-f0-9]{7}/i.test(node.data)&&!node.parentElement.closest('pre,[data-tex]'))nodes.push(node);
+ }
+ for(const node of nodes){
+  const parent=node.parentElement,anchor=parent.closest('a');
+  if(anchor){
+   const match=anchor.href.match(/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/commit\/([a-f0-9]{7,40})$/i);
+   if(match&&[match[1],anchor.href].includes(anchor.textContent)){
+    anchor.title=match[1];anchor.textContent=match[1].slice(0,9);
+    anchor.classList.add('commit-id');
+   }
+   continue;
+  }
+  if(parent.closest('code')&&!/^[a-f0-9]{7,12}$|^[a-f0-9]{40}$/i.test(node.data))continue;
+  const html=prose(node.data);
+  if(!html.includes('class="commit-id"'))continue;
+  const fragment=document.createElement('template');
+  fragment.innerHTML=html;
+  node.replaceWith(fragment.content);
+ }
+}
 // Commit links must be siblings of the card's main link, never nested anchors.
-function card(css,key,href,label,heading,body){
+function nodeCard(css,key,href,label,heading,body){
  const attrs=' class="'+esc(css)+'"'+(key?' data-node="'+esc(key)+'"':'');
  const target=' href="'+esc(href)+'"';
  if(!body.includes('class="commit-id"'))return '<a'+attrs+target+'>'+heading+body+'</a>';
@@ -80,7 +109,7 @@ function workNode(t,side='right'){
 }
 function graphNode(e){
  if(!e.href)return programRecord(e);
- return card('map-node '+e.status,e.id,e.href,e.title,'<small>'+esc(e.label)+'</small>',prose(e.title));
+ return nodeCard('map-node '+e.status,e.id,e.href,e.title,'<small>'+esc(e.label)+'</small>',prose(e.title));
 }
 function runGroups(run){
  const groups=new Map();
@@ -177,7 +206,7 @@ function reviewDetail(t){
  const freeze=review.freeze;
  return '<h2>Independent review</h2>'+warning+
   '<p>First test · '+prose(freeze.test)+' · '+esc(freeze.at)+'</p><p>Prior exposure · '+prose(freeze.exposure)+'</p>'+
-  (pin?'<p>Reviewed at '+link(pin.revision.slice(0,12),gitUrl(pin.revision))+'</p><ul>'+
+  (pin?'<p>Reviewed at '+commitLink(pin.revision)+'</p><ul>'+
     Object.keys(pin.files).map(path=>'<li>'+link(path,gitUrl(pin.revision,path))+'</li>').join('')+'</ul>':'');
 }
 function graphHeader(view){
@@ -205,7 +234,7 @@ function researchTree(){
   const recent=b.rows.filter(e=>e.title!==b.description||!b.sources.length).slice(-3);
   const heading='<h3>'+esc(b.title)+
    (b.run?' <small class="staffed">'+esc(b.role)+(b.active?' · In progress':'')+'</small>':'')+'</h3>';
-  return '<section class="map-group">'+card('map-heading',null,b.href,b.title,heading,
+  return '<section class="map-group">'+nodeCard('map-heading',null,b.href,b.title,heading,
    '<span aria-hidden="true" class="map-arrow">→</span><p class="map-objective">'+prose(b.description)+'</p>')+
    '<ul class="map-nodes">'+
    [...b.sources,...recent].map(e=>'<li>'+graphNode(e)+'</li>').join('')+'</ul></section>';
