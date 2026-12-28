@@ -1,6 +1,6 @@
 # How the research programs connect
 
-Ten programs study what happens when a short description has to do more work. A probability model must give consistent answers, a circuit must share intermediate values, and a proof must justify an answer on every input. The common question is **what happens to cost when one object has to work everywhere?**
+Eleven programs study what happens when a short description has to do more work. A probability model must give consistent answers, a circuit must share intermediate values, and a proof must justify an answer on every input. The common question is **what happens to cost when one object has to work everywhere?**
 
 [Research graph](https://amcnamara.github.io/research-complexity/#tree) · [Proof paths](https://amcnamara.github.io/research-complexity/#proof-paths) · [Shared archive](https://amcnamara.github.io/research-complexity/#archive) · [Sprint briefs and settings](../harness/programs/README.md) · [Running independent teams](../harness/README.md)
 
@@ -79,6 +79,12 @@ flowchart LR
 ```
 
 The [logic implication](uniformity-logic/STATE.md) needs failure of an unrestricted uniform checker. The [machine implication](information-transport/STATE.md) needs a time lower bound strong enough to contradict the conditional simulation. Each is a separate sufficient route to P different from NP. A lower bound on an individual proof or on the memory used at one cut does not meet either requirement. In particular, two readers on a comparison word and an input head with a separate writable tape have different capabilities.
+
+## Which costs survive a redesign?
+
+**11 · [Structural Barriers and Computational Necessity](structural-barriers/README.md)** tests whether different lower-bound arguments fail because they charge work an equivalent computation can skip. The [opening sprint](structural-barriers/sprints/necessary-information/SPRINT.md) compares two cheap summaries with the cost of using them in sequence. Its [literature review](structural-barriers/LITERATURE.md) identifies known separations and the narrower quantitative question. The [proof register](structural-barriers/OBLIGATIONS.md) tracks what would have to survive a change of model.
+
+The [December 28 closeout](structural-barriers/sprints/necessary-information/runs/sb-dec27/reports/2026-12-28-043551-closeout.md) records the reviewed communication bounds and the limits of transferring them to other models.
 
 ## The December 26 negation comparison
 

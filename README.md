@@ -22,6 +22,7 @@ The same question arises when several parts of a circuit need a shared answer, o
 | [Algebraic and Tensor Complexity](programs/algebraic-complexity/README.md) | When does the cost of a polynomial or tensor force a Boolean decision to be expensive? |
 | [Uniformity, Logic and Computational Self-Reference](programs/uniformity-logic/README.md) | Can one checker efficiently certify that a program gives the same answer under every ordering? |
 | [Information Transport and Machine Lower Bounds](programs/information-transport/README.md) | When does updating a compressed description require more time than its size suggests? |
+| [Structural Barriers and Computational Necessity](programs/structural-barriers/README.md) | Which costs survive every correct redesign of a computation? |
 
 The [program map](programs/README.md) shows how the teams can test each other’s results and what a circuit lower bound would have to establish to settle P versus NP. The repository contains mathematical arguments, executable experiments and formal proofs in Lean.
 
