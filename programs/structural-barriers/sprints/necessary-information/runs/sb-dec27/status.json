@@ -16,8 +16,8 @@
   "cutoff": "2026-12-28T02:35:51Z",
   "review": "2026-12-28T04:35:51Z",
   "status": "accepting",
-  "as_of": "2026-12-28T00:56:41Z",
-  "catalog_revision": 131,
+  "as_of": "2026-12-28T00:57:06Z",
+  "catalog_revision": 132,
   "tickets": [
     {
       "id": "sb-chain",
@@ -1544,8 +1544,7 @@
       "epoch": 2,
       "claimed_at": "2026-12-28T00:34:23Z",
       "expires_at": null,
-      "description": "With unrestricted horizontal access and a third short vertical read on at most $1/1000$ of random requests in the limit, can the report rate drop below $2^{-3000/3499}$?",
-      "checkpoint_at": "2026-12-28T00:52:36Z"
+      "description": "With unrestricted horizontal access and a third short vertical read on at most $1/1000$ of random requests in the limit, can the report rate drop below $2^{-3000/3499}$?"
     },
     {
       "id": "sb-anchor-price",
@@ -1597,6 +1596,18 @@
       "claimed_at": null,
       "expires_at": null,
       "description": "Does permitting a single address reread per actual execution lower the exact gate cost of full table coverage below order $h\\log_2 h$?"
+    },
+    {
+      "id": "sb-rare-full",
+      "question": "Use --obligation reuse. As primes $D$ grow put $h=D^3$. A supplier sends $h$ bits about an arbitrary word in $[h]^h$ on $\\mathbb F_D^3$ before demand. Requests are singletons, vertical lines and all lines of slopes $1,2,3$ in the horizontal layers. The observer knows the request and any binary table on letters. Allow full supplier access on horizontals and singletons, and at most two adaptive contiguous intervals of length at most $u=o(h)$ each on a vertical, followed optionally by disclosure of the entire supplier message to the observer. The decision to take full access and each interval address may depend only on the request, table, public tape and earlier replies. The reader receives only request, addressed letters, public tape and fixed $q$-bit report including control. Work and descriptions free. Each fixed word, table and request before independent public coins requires probability at least $2/3$ of at most $b=o(D)$ wrong answers jointly per line and none on a singleton. Let $\\theta_D$ be the probability of taking full vertical access under independent uniform word, table and vertical and the public tape. Suppose $\\limsup\\theta_D\\le1/1000$. Is $\\liminf q/h\\ge 2^{-3000/3499}$ still necessary, or can a redesign achieve a strictly smaller limiting rate? Bounded probe through 02:34 UTC Dec 28 or resolution. Structural only. No cryptanalysis or solver development.",
+      "family": "REUSE",
+      "test": "New decision for reuse. At 7fdcc85d38c78b96205fdda09ef84de84aaecdd6 only three short vertical reads were allowed. At 69086bf0aff6957cae2f5df7b1d9f4cda8e73323 horizontal access was capped on the lower side. Here both full permissions coexist. Test the loss of a small conditioning set on precisely the exceptional verticals. Distinguish a failure of a projected estimate from a protocol saving. Compare the calibrated construction and the full-message four-directions obstruction. Keep primary comparisons and project math conventions.",
+      "verifies": null,
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Does rare permission to read the entire supplier message buy more than one additional short vertical read?"
     }
   ]
 }
