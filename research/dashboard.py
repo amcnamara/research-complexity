@@ -123,6 +123,7 @@ def collect(root, live=None):
                     program=program["id"],
                     sprint=path.name,
                     title=spec["title"],
+                    progress=display.get("progress", {}).get(key),
                     brief=str((path / "SPRINT.md").relative_to(root)),
                     groups=spec.get("groups", {}),
                     directions=spec.get("directions", {}),
@@ -292,12 +293,18 @@ def atlas_script(script, data):
     script = replace_once(
         script,
         "if(h==='tree')treeHome();",
-        """if(h==='tree')researchTree();
+        """if(view==='tree')researchTree(id);
  else if(view==='highlights')researchHighlights(id);
  else if(view==='proof-paths')programPaths(id,suffix[0]);
  else if(view==='earlier')earlierUI(id,suffix[0]);
  else if(view==='work')workDetail(h.slice(5));
  else if(view==='investigation')investigation(h.slice(14));""",
+    )
+    script = replace_once(script, "if(h==='connections')connectionsHome();",
+                          "if(view==='connections')connectionsHome(id,suffix.join('/'));")
+    script = replace_once(
+        script, "if(g===gen)typesetProse(area);",
+        "if(g===gen){typesetProse(area);markPage(view)}",
     )
     script = replace_once(
         script,

@@ -97,6 +97,11 @@ class Portfolio(Fixture):
                     self.assertEqual(rows[key][field], text)
                     self.assertTrue(0 < len(text) <= 220)
                     self.assertEqual(len(text.splitlines()), 1)
+        by_run = {r["run"]: r for r in dashboard.collect(root)["runs"]}
+        for key, text in overrides["progress"].items():
+            self.assertEqual(by_run[key]["progress"], text)
+            self.assertTrue(any(p.endswith("-closeout.md") for p in by_run[key]["reports"]))
+            self.assertLessEqual(len(text), 220)
         example = rows["rep-dec25/cr-contrast-review"]
         self.assertIn(r"$P(x)=\sum_j f_j(x)^2$", example["description"])
         self.assertIn("$1+2^{-32}$", example["description"])
@@ -342,4 +347,4 @@ class Portfolio(Fixture):
         self.assertIn("Interactive sensor example", page)
         self.assertIn("sensorHome()", page)
         self.assertIn("Late null result", page)
-        self.assertEqual(page.count("<select"), 1)
+        self.assertIn('id="branch-picker"', page)

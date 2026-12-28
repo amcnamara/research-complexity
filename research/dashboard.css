@@ -111,3 +111,52 @@
  .resource-links{gap:8px 14px}
  .program-intro select{min-width:0;width:100%}
 }
+
+/* Program overview and focused connections */
+body>nav[aria-label="Atlas navigation"]{padding-block:14px;align-items:center;gap:10px 22px;font-size:15px}
+body>nav[aria-label="Atlas navigation"] strong{font-size:17px;letter-spacing:-.02em}
+body>nav[aria-label="Atlas navigation"] a{text-decoration:none;color:#d6e7e5}
+body>nav[aria-label="Atlas navigation"] a:hover,body>nav[aria-label="Atlas navigation"] a[aria-current]{color:white;text-decoration:underline;text-decoration-color:#a6e2cb;text-underline-offset:6px}
+body>nav[aria-label="Atlas navigation"] a[href^="https:"]:after{content:" ↗";font-size:.83em;color:#b3ceca}
+.program-tools .resource-links{margin:0}
+.portfolio .program-pick{min-width:0;max-width:100%;font-size:15px}
+.program-pick select{min-width:0;max-width:min(100%,395px);padding:9px;border-color:#bdcfca;background:#fff;color:#1b4d4b}
+.program-tabs a{font-size:14px}
+.focus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.focus-card.map-group{display:flex;flex-direction:column;padding:18px;background:#f8fbfa;min-width:0}
+.focus-card .map-heading{padding:13px 15px;gap:5px;min-height:108px;align-content:center}
+#content .focus-card h2,#content .archive-card h2{font-size:21px;margin:0;color:inherit;text-wrap:pretty}
+.focus-card .map-objective{font-weight:400}
+.progress-note{font-size:15px;line-height:1.48;color:#364e53;max-width:90ch;margin:13px 0 0}
+.progress-note a{white-space:nowrap;font-weight:500;text-underline-offset:3px}
+.card-stats{margin-top:auto;padding-top:16px;display:flex;gap:3px 15px;flex-wrap:wrap;justify-content:space-between;align-items:baseline;font-size:13px;color:#52636a}
+.card-stats strong{font-size:14px;color:#224c4b}
+.focus-card .map-nodes li{padding-top:7px}
+.focus-card .map-nodes li:after{top:25px}
+.focus-card .map-nodes li:last-child:before{height:26px}
+.focus-card .quick-branch{display:flex;align-items:baseline;gap:3px 12px;justify-content:space-between;flex-wrap:wrap;font-weight:600;padding:8px 10px}
+.focus-card .quick-branch small{margin:0}
+.focus-card .quick-branch span{font-size:14px}
+.focus-card .resource-links{margin:15px 0 0}
+.connection-heading{display:flex;align-items:baseline;gap:12px 24px;flex-wrap:wrap;justify-content:space-between}
+.connection-heading h2 a{color:inherit;text-decoration:none}
+.connection-heading h2 a:hover{text-decoration:underline}
+#links-graph .node-title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:940px){
+ .focus-grid{grid-template-columns:minmax(0,1fr)}
+ .focus-card .map-heading{min-height:auto}
+ #links-graph{min-width:0;grid-template-columns:minmax(0,1fr);gap:22px}
+ #links-graph svg{display:none}
+ #links-graph h2{margin-bottom:8px}
+ .program-tools{gap:12px}
+}
+@media(max-width:740px){
+ body>nav[aria-label="Atlas navigation"]{font-size:13px;padding:11px 13px;gap:10px 15px}
+ body>nav[aria-label="Atlas navigation"] strong{display:none}
+ body>nav[aria-label="Atlas navigation"] a[href^="https:"]:after{content:none}
+ .program-tabs a{padding:7px 9px}
+ .focus-card.map-group{padding:12px}
+ .focus-card .quick-branch{flex-direction:column}
+ .portfolio .program-pick,.proof-register .program-pick{display:grid;grid-template-columns:auto minmax(0,1fr);width:100%}
+ .program-pick select{max-width:100%;width:100%}
+}
