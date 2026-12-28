@@ -1,0 +1,47 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-balance-sparse",
+  "question": "Switch from hardness gadgets to a one-sided decision test. Take orders.md at 8cbbbe11213db46074a2997a0a4c9fb00403c590, arbitrary fixed allowed tolerance and the progressions with no compatible triple of $s\\ge P$ in (1). On each dyadic $[X,2X)$ can one deterministically construct in $O(X^{1-\\delta})$ total bit time, for explicit effective $\\delta>0$, a sorted union of integer intervals of total cardinality at most $O(X^{1-\\delta})$ covering every passing order, with no advice and without testing acceptance of a source? Include pure sums with any fixed allowed number of terms. Aim also for direct membership in a cover in time polynomial in $\\log X$ or identify the first obstruction. My prediction on the pure sums: among a geometric list of cutoffs in the two payload lengths choose a gap wide compared with the fixed number of summands. Enumerate only small payloads, enclosing all continuations of the first long unary field in a short interval before the area map. Distinguish a one-sided reduction of undecided sizes from actual solution on the cover. Price the same arithmetic test on easy all-accepting frames, and identify which parameters can carry all the hard sizes. Use --obligation decision. This is a distinct scoped follow-up on the existing board. Checkpoint your prediction, starting revision and adverse case promptly. End by proof, decisive obstruction or 04:26:07 UTC Dec 28. Cutoff 08:26:07 UTC and soft review 10:26:07 UTC on that date. Structural only. No cryptanalysis, oracle work or solver development. Check relevant prior sources and exact evidence, follow scoped math and publication rules, and report to the supervisor only via the designated Codex queue if thread messaging is unavailable.",
+  "family": "BALANCE",
+  "test": "Test machine length small but data length large, many summands on staggered length scales, exceptional bounded pieces and the mixed rectangle case just below $P$. Compare the qualitative density argument and the new all-honest obstruction of 72357104f. No additional hardness gadget.",
+  "verifies": null,
+  "summary": "With no compatible count $s\\ge P$, a uniform $O(X^{1-\\delta})$ test rejects all but that many sizes per block without source tests. The pure cover retains both answers of the known hard reductions.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic2-dec27/l2-balance-window",
+    "uses=logic2-dec27/l2-balance-many",
+    "uses=logic2-dec27/l2-balance-extra",
+    "uses=logic2-dec27/l2-balance-sums",
+    "uses=logic2-dec27/l2-balance-scale",
+    "uses=logic2-dec27/l2-clock",
+    "uses=logic2-dec27/l2-check-layout",
+    "uses=logic-dec27/logic-clock-squares",
+    "uses=logic-dec27/logic-check-squares"
+  ],
+  "subjects": [
+    "finite spectra"
+  ],
+  "significance": "The cover contains both answers of the inherited hard reductions already when no positive mixed count fits. Under those reductions polynomial unary decision on the retained promise is still equivalent to $\\mathrm E=\\mathrm{NE}$. Immediately accepting inputs already force many shifted square tests in the restricted model.",
+  "prior": "The parent gives density zero by compactness. This result uses a digit sum at a common scale to obtain a rate and direct inclusion. Compare Bell, Hare and Shallit, Theorem 1.1, on automatic additive bases, Dawar and Kopczyński, Theorem 2.4, on affine spectra with extra unary predicates, and Cilleruelo and Granville, Theorem 1, on progression intersections. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-sparse/result.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-sparse/cover.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-sparse/pure.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-sparse/mixed.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-sparse/evidence.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-sparse/cover.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-sparse/pure.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-sparse/test_cover.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-sparse/test_pure.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-sparse/test_selection.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-sparse/Gap.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-sparse/Digits.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-sparse/Selection.lean"
+  ],
+  "published": "2026-12-28T04:19:37Z",
+  "obligation": "decision",
+  "premises": "Fixed stretched sentence and $0\\le D\\le 2c-2$. One simple subcubic graph at $2N=2(cM+h)$, with the same edges for all singleton markings, must achieve $|2b-2N|\\le 2D$. Assume the parent ledger and piece bounds. Fix $M\\bmod g$ and $h$ with no compatible damaged rectangle count $s\\ge P=2d$. With $q=2D+1$ take $\\delta=1/(2(4P)^{2q+1})$. Sorted intervals for each dyadic block use deterministic $O(X^{1-\\delta})$ bit time and cover at most that many orders without advice or acceptance tests. Pure membership takes $O(1+\\log X)$ bit time.",
+  "gap": "Inside the cover the true answer remains open. A positive mixed count $S$ costs $X^{S/(2P)}$ times a polynomial in $\\log X$ per direct query by enumeration. The obstruction uses interval and residue states to choose translated squares before a hit. It leaves unrestricted arithmetic open even for $S=1$. No general unary time lower bound or decision for the excluded progressions follows. Independent review is pending."
+}
