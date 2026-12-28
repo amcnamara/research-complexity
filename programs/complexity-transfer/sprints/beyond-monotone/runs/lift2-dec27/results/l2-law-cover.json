@@ -1,0 +1,42 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "beyond-monotone",
+  "run": "lift2-dec27",
+  "id": "l2-law-cover",
+  "question": "Revised SUPPORT. Bounded probe through 01:42 UTC or decisive handback on 28 December, finish explicitly with --obligation circuit. In the exact mixed paired test of d8dc940097b3e7bdbfbdadd06d58b072a33b7612, $P=16v$, $g=\\lceil\\log_2\\log_2 P\\rceil$, suppose each admissible matrix and each law on its positive bases admits its own cover by at most $b(P)=P^{o(1)}$ positive-only blocks, with one test per block allowed to read signed inputs elsewhere. Use one exponent pair for all matrices, laws and blocks, size $O(P^\\sigma)$ and advantage $\\Omega(P^{-\\eta})$. Does this still imply a fully monotone polynomial weak bound? Seek vanishing exponent losses, or a precise obstruction to exchanging law and cover. Track the strict $\\sigma+2\\eta\\lt 6$ route through to the same ordered whole-link family with singleton charge, both full closures, fixed physical cap and exact final decisions. No redesign of the graph between budgets. Separate this implication from existence of the tests. Structural only. Cutoff 01:48:42 UTC, soft review 03:48:42 UTC.",
+  "family": "SUPPORT",
+  "test": "First try random placement of the smaller law across the routing slots before any cover is chosen. Audit whether one positive-only block can contain a whole embedded copy with enough mass, and control the signed advantage on the other placements. A limitation on that proof alone is a legitimate bounded return.",
+  "verifies": null,
+  "summary": "With $2\\le b=P^{o(1)}$ blocks chosen after the law, the exact mixed-test tradeoff for $0\\le\\sigma\\lt2$ is $\\eta\\ge\\max(1-\\sigma/2,1/2)$. A cover fixed before the law needs $\\Omega(P^2/\\log_2 P)$ gates in the worst case for inverse polynomial advantage.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-odd-test",
+    "uses=lift2-dec27/l2-basis-gap",
+    "uses=lift2-dec27/l2-check-uniform",
+    "uses=lift2-dec27/l2-uniform-host",
+    "uses=lift2-dec27/l2-check-cap"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "binary matroid bases",
+    "law-dependent covers"
+  ],
+  "significance": "A list of covers posted before the law needs $\\log_b(P/(g-1))+O(1)$ entries for some inverse polynomial advantage below quadratic size. A single auxiliary matrix controls every selectable gap and the degree variation of restricted inclusion edges. This separates uniformity of the cover from the cost of reading the inputs.",
+  "prior": "Extends the earlier fixed-cover and bilinear examples. The list bound uses the argument of Szörényi, Theorem 2. The matching exact computation on the adverse laws uses Lupanov's linear-form bound. Katona gives the separating-system terminology. See checks.md for pins, primary sources, limited citation coverage and formal scope. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-law-cover/result.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-law-cover/cover.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-law-cover/threshold.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-law-cover/matrix.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-law-cover/incidence.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-law-cover/checks.md",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-law-cover/Cover.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-law-cover/Pair.lean",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-law-cover/replay.py",
+    "programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-law-cover/replay.sh"
+  ],
+  "published": "2026-12-28T01:33:19Z",
+  "obligation": "circuit",
+  "premises": "Use the paired positive bases and their complements at $P=16v$, $g=\\lceil\\log_2\\log_2 P\\rceil$, with common size and advantage exponents. Tests are positive on their block, with signs elsewhere. Pay for every shared binary AND, OR and unary NOT including input complements once. The host comparison keeps the ordered whole-link four-regular family and singleton charge fixed across budgets, both full closures, arbitrary other answers and zero final error. The lower comparison retains simultaneous packing, fixed-alphabet Index lifting to rational polynomial calculus and the connected rational Tseitin degree bound.",
+  "gap": "Two complements already give the law-dependent premise at $(0,1)$. Exchanging the law and cover with vanishing losses in both exponents is impossible. Existence of a fully monotone polynomial bound, or one at $\\sigma+2\\eta\\lt6$, remains open. Preserving only the combined price is not excluded. No new numerical host saving follows."
+}
