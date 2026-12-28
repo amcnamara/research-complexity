@@ -1,7 +1,6 @@
-"""Finite controls for (1)-(14). Uses only arithmetic and Boolean test patterns."""
+"""Finite controls for (1)-(16). Uses only arithmetic and Boolean test patterns."""
 from fractions import Fraction as Q
 from itertools import combinations, product
-from math import isqrt
 from random import Random
 
 
@@ -211,9 +210,39 @@ def glue_and_split():
     return counts
 
 
+def escape_controls():
+    # Units of 1/(4*n). Vary both outside counts and both middle counts.
+    count = 0
+    for n in range(1, 9):
+        def guard(p, i):
+            return max(p, 3*n) if i else min(p, n)
+        def squash(q):
+            return 2*n if n < q < 3*n else q
+        for p in range(4*n):
+            assert squash(p) <= squash(p+1)
+            assert guard(p, 0) <= guard(p, 1)
+            for i in (0, 1):
+                assert guard(p, i) <= guard(p+1, i)
+        assert squash(n) != 2*n and squash(3*n) != 2*n
+        for layer in (-1, 0, 1):
+            e, g = int(layer >= 0), int(layer > 0)
+            for u, v, f in product(range(n+1), range(n+1), range(2)):
+                i = g or (e and f)
+                x = max(u, e*n) + min(u, g*n)
+                y = max(v, e*n) + min(v, g*n)
+                aa = range(2*n+1) if not layer else [2*n*g]
+                bb = range(1, 2*n) if not layer else [2*n*g]
+                for a, b in product(aa, bb):
+                    assert guard(x+a, i) == x + 2*n*i
+                    assert squash(y+b) == y + n*(e+g)
+                    count += 1
+    return count
+
+
 if __name__ == "__main__":
     print("Legal paired words on K5", check_port_copies())
     print("Weighted midpoint decisions with sufficient finite clearance", row_controls())
     print("Calibration patterns, successful and rejected weight vectors", calibrate())
     print("Independent index sets and fourth moment checks", seed_control())
     print("Bin obligations, falling splits and ordered leaf cases", glue_and_split())
+    print("Guarded score identities including endpoints", escape_controls())
