@@ -18,8 +18,8 @@
   "cutoff": "2026-12-28T08:26:07Z",
   "review": "2026-12-28T10:26:07Z",
   "status": "accepting",
-  "as_of": "2026-12-28T07:56:36Z",
-  "catalog_revision": 213,
+  "as_of": "2026-12-28T08:14:17Z",
+  "catalog_revision": 214,
   "tickets": [
     {
       "id": "l2-clock",
@@ -2576,6 +2576,18 @@
       "claimed_at": null,
       "expires_at": null,
       "description": "What interval width permits different payloads with identical ordered square-window counts?"
+    },
+    {
+      "id": "l2-check-spread",
+      "question": "Use the one-sided literal CLOCK model. At $N=2^n$ and valid printed source $|e|\\le n/32$, a label $0\\le i\\lt N$ is high when at least two thirds of the words at $r=N+i$ have an accepting history by inclusive tick $2^{\\lfloor(9/8)\\log_2(r+1)\\rfloor}$. Count each word once. Assume at most one high and arbitrary other fractions. A fixed multitape routine sees binary $N,e,t$ for one of $L=2^{\\lceil 3n/5\\rceil}$ slots, without advice, preprocessing or a counted word. Let $m_{ti}$ count actual terminal histories in slot $t$ returning label $i$ without failures, padding or extra multiplicity from unused choices. Put $m_i=\\sum_t m_{ti}$ and $p_t=\\sum_{i\\ne j}m_{ti}m_{tj}$. For $s,b,\\rho\\ge0$, $s+\\rho/2\\lt5/8$, $b+\\rho/2\\lt1$, require per branch time $O(N^{3/2})$, work cells including output $O(N^s)$ and binary choices $O(N^b)$. Do such routines exist in each case separately? (a) The union of returned labels is proper and covers every high. The ratio of largest to smallest positive aggregate $m_i$ is $O(N^\\rho)$. (b) Every high occurs in a slot with only that return value. The same ratio bound holds separately for the full vector of $m_{ti}$ and for that of $p_t$. All-zero vectors satisfy the ratio test. Also consider the following versions for rational $\\rho$, $R=2^{\\lceil\\rho n\\rceil}$. In each vector used, with $M$ the maximum including a constant one, require every entry $x$ to satisfy $Rx\\ge M$ or $1024Rx\\le M$, called large and small respectively. In (a) require large labels to cover the highs and omit one label. In (b) require fewer than $N$ pairs $(t,i)$ with large $m_{ti}$ and small $p_t$, covering every high. All requirements apply only on every sufficiently large qualifying input, with no conditions otherwise. Assess only these cover properties. Use --obligation decision. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+      "family": "CHECK",
+      "test": "Evaluate the two guarantees and their resource charges separately.",
+      "verifies": "l2-decide-entries",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can unsorted entries cover every high when the positive numbers of histories have a bounded ratio?"
     }
   ]
 }
