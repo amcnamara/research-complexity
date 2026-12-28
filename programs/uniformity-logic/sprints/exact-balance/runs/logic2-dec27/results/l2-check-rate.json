@@ -1,0 +1,56 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-check-rate",
+  "question": "Let $B(n)$ be existence on one simple subcubic undirected graph of positive size $n$ of exactly half its vertices satisfying one fixed ordinary two-variable first-order sentence when a singleton marks each in turn. Reject zero. Assume the exact image $S(j)=2c(2j+4+(j+2)^d)^2$ for fixed positive integers $c,d$. For $j\\ge1$ with canonical binary numeral $1y$, $B(S(j))=U(y)$, and $B$ vanishes off these sizes. Write $p=2d$, $\\rho=1/(2p)$. Define $u(i)=1^i0$ and $P(z)=u(|z|)z$. A valid $y=P(e)P(w)1^a$ with $a\\ge0$ asks whether some branch of the explicit nondeterministic machine $e$ on binary word $w$ accepts in at most $2^a$ joint transitions, including an initial acceptance. Invalid encodings reject.\nAll table integers use $u$. The header lists state, tape, symbol and row counts $q,k,r,s$ respectively with $q,k\\ge1,r\\ge3,s\\ge0$. Exactly $s$ rows each give source and target states followed by a read, write and move triple per tape. Indices are in range starting at zero. Move indices encode left, stay, right in order. Tapes are one-sided, left exits illegal, simultaneous steps cost one. All heads start at zero. Tape one holds $w$ starting there and everything else is blank. Symbols zero through two are blank and the two input letters in order. State zero starts and state $q-1$ accepts with no outgoing rows. Duplicates permitted. No trailing table data.\nPut $C(N)=\\sum_{1\\le n\\le N}B(n)$. A single deterministic estimator given $1^X$ writes binary integers $H_X(N)$ for all $0\\le N<X$ in polynomial total time in $X$, including preparation, all sharing and output. No graph, witness or advice. Tables may vary with $X$. For a valid table $e$ let $k=|e|$ and let $A_e(r,a)$ count binary words $w$ of length $r$ with positive answer at exponent $a$, each word once. Set $T_e(\\ell)=\\sum_{2k+2r+a+2=\\ell}A_e(r,a)$ over nonnegative integers. Numeric arguments are in unary before the table with separators. Each assertion uses one deterministic procedure with common cost constants and uniform onset, no advice and all work and output charged. Bounded scans with early answers outside required ranges are allowed. Are these assertions equivalent, allowing different positive exponents?\n(i) For some $\\delta>0$, the mean absolute error of the prefix estimates against $C(N)$ is at most $2^{\\rho h}h^{-1/2-\\delta}$ at every sufficiently large $X=2^h$.\n(ii) For some $\\beta>0$, estimate $T_e(\\ell)$ by a binary integer in time $2^{O(\\ell+1)}$ with error $O(2^{\\ell/2}\\ell^{-1/2-\\beta})$ for all sufficiently large $\\ell$ and all valid $e$, counting infeasible bins as zero.\n(iii) For some $\\epsilon>0$, in time $2^{O(r+1)}$ output a dyadic estimate of $A_e(r,a)/2^r$ to absolute error at most $(r+1)^{-\\epsilon}$ for all sufficiently large $r$, simultaneously for all valid $e$ with $k\\le\\epsilon\\log_2(r+1)$ and all $a\\ge0$ with $2^a\\le(r+1)^{1+\\epsilon}$.\nOnly the comparisons with (i) assume the exact graph image. Freeze your independent adverse test and prior exposure before receiving the revision. Report separate verdicts, dependencies and verification limits.",
+  "family": "CHECK",
+  "test": "Freeze the independent test and prior exposure before obtaining the proof. Check implications and resource guarantees separately at the designated revision.",
+  "verifies": "l2-decide-rate",
+  "summary": "Allowing smaller positive exponents, a uniform power improvement for mixed CLOCK counts is equivalent to fraction accuracy for logarithmic descriptions and, under the exact image, to a power improvement in log horizon for mean prefix error.",
+  "outcome": "confirmed",
+  "links": [
+    "reproduces=logic2-dec27/l2-decide-rate",
+    "uses=logic2-dec27/l2-decide-census",
+    "uses=logic2-dec27/l2-decide-scale",
+    "uses=logic2-dec27/l2-clock",
+    "uses=logic2-dec27/l2-decide"
+  ],
+  "subjects": [
+    "approximate census",
+    "uniformity"
+  ],
+  "significance": "Two disjoint windows charge the full prefix error at most once. Clipping controls long descriptions. Preserving legal row times with transformed lengths at most $C_0(k+\\sqrt{a+2})$ keeps a positive power saving when both the deadline and the table vary.",
+  "prior": "Goldsmith, Ogihara and Rothe, Theorems 3.4 and 3.5, treat exact censuses. Costa, Section 5.3, treats a clock indexed by input length. Here the deadline is in a growing unary table and all shorter populations must cancel under additive error. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-rate/review.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-rate/checks.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-rate/positions.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-rate/Window.lean"
+  ],
+  "published": "2026-12-28T02:21:50Z",
+  "obligation": "decision",
+  "premises": "Published unary CLOCK syntax, one vote per word, inclusive initial and last times. Each assertion has a single deterministic procedure, common cost and accuracy thresholds, no advice and all output charged. Mixed error is $O(2^{\\ell/2}\\ell^{-1/2-\\beta})$ in time $2^{O(\\ell+1)}$. With $R=r+1$, fraction error is at most $R^{-\\epsilon}$ simultaneously for $k\\le\\epsilon\\log_2 R$ and $2^a\\le R^{1+\\epsilon}$ in time $2^{O(r+1)}$. Only the batch transfers assume the exact image $S(j)=2c(2j+4+(j+2)^d)^2$, one graph shared by all marks, and zero elsewhere. Mean error is at most $2^{h/(4d)}h^{-1/2-\\delta}$ on all sufficiently large dyadic horizons in polynomial total time.",
+  "gap": "The exponents can shrink. No unconditional estimator, individual decision or lower bound follows. The graph image is assumed for prefix comparisons. Lean checks finite identities and inequalities. The table layout, implementation costs, uniform limits and rate calculations are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T02:07:52Z",
+      "test": "Try a prefix error concentrated on the two ends of a single shrinking description interval, allowing unrelated tables at distinct dyadic scales. Check whether averaging really recovers the bin when endpoint words hug a boundary, the last size is excluded, and the image is quadratic at the smallest exponent. In the other transfers test tables near the logarithmic length cap, many simultaneous descriptions, both length parities, deadlines at the last allowed tick, the smallest budgets and growing ratios. Audit description blowup against the polynomial saving, any assumption of a convergence rate, common onset and bit costs. Use independent inequalities and finite synthetic word populations, counting duplicates once. Separate the exact image premise from the inner comparisons.",
+      "exposure": "Reused CHECK session with substantial related exposure. I previously reviewed the exact CLOCK layout, a prefix comparison and the qualitative census comparison including delayed tables, dyadic scaling, the short-history charge and clipping. I have seen program and sprint material, graph reviews, related literature and a brief index lead about a rate question with varying descriptions. I cannot exclude incidental further exposure. I do not recall reviewing a proof of this quantitative equivalence. No sprint, program state, proof or search reopened here before freeze."
+    },
+    "pin": {
+      "at": "2026-12-28T02:08:16Z",
+      "revision": "ddd15b13c4e46fdd42beb96066d3bc0491b0c94a",
+      "files": {
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-rate/Columns.lean": "e2e30f615a934d88ef216e3129bb7ff5880275c621faa05ffa74b235d4b7c503",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-rate/Gate.lean": "7363101294de7ae6760ed4a2f03713c6981b98d677ba361250dcfb73f7389f98",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-rate/Weights.lean": "2b754e986f57f64f57bc65a8815ce10b5ba05bb21c2e01e46472baf3c65edbab",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-rate/arithmetic.py": "ee9df56b99d503d5026775df5b36695b7aedb277845e257f966b425a731bbac7",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-rate/checks.md": "8164530af82f91b662869c0d283fda2b9ae7ac87c36b83b3d09ebbacbcf18c35",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-rate/gate.md": "6ab0ea7844318144f91df04a8aba0394e08942f3eb4bc452cb3a530813fb12dd",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-rate/rates.md": "e43abd868b635a6f0c8c54db3e7feee5096d6c721795304cb308d17470b256d9",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/results/l2-decide-rate.json": "4083ff54461ad89343baaf180eb4705e1cc14564cf52bfba21557dd0543018bf"
+      }
+    }
+  }
+}
