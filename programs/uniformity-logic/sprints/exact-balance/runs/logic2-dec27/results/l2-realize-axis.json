@@ -1,0 +1,39 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-realize-axis",
+  "question": "Fix the implementation, integer inventories and named ball model of d7745b2c4b805ceb92a77621c98b0bb8ec7f7f42. At scheduled side $s=2j+4+(j+2)^d$ add just one annotation to the answer at each checked cell root. It is a row number in $\\mathbb Z/s\\mathbb Z$, equal across horizontal neighbours, increasing by one along the vertical successor and zero exactly at the vertical cut flag $Y$. Require consistency of these annotations on joint observations, with inventory still taken on the original unannotated types. No column numbers, ordered list of names or additional navigation are given. Does consistency through $\\min(n,C(j+1))$ names now imply existence of a balanced graph for an effective $C$? Give a proof or a separating construction. Compare the dual column-only version to the extent that it clarifies the first obstruction. Keep costs of coordinate recovery explicit. Use --obligation realization. This is a distinct scoped follow-up on the existing board. Checkpoint your prediction, starting revision and adverse case promptly. End by proof, decisive obstruction or 04:26:07 UTC Dec 28. Cutoff 08:26:07 UTC and soft review 10:26:07 UTC on that date. Structural only. No cryptanalysis, oracle work or solver development. Check relevant prior sources and exact evidence, follow scoped math and publication rules, and report to the supervisor only via the designated Codex queue if thread messaging is unavailable.",
+  "family": "REALIZE",
+  "test": "Test off-axis unmarked horizontal cycles, repeated cuts, and propagation of a unique head through the actual wait and End. Check that point laws on genuine yes graphs still fit. Do not assume a joint labelling outside the observation budget.",
+  "verifies": null,
+  "summary": "For the fixed universal scans with conditional integer inventories, row numbers suffice for existence of a balanced graph through $\\min(n,C(j+1))$ names for an effective $C$. Column numbers alone still admit false positives through $\\lfloor\\eta s\\rfloor$ names on sufficiently large rejected schedules.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic2-dec27/l2-realize-scans",
+    "extends=logic2-dec27/l2-realize-marginals",
+    "uses=logic2-dec27/l2-realize-upper",
+    "uses=logic2-dec27/l2-realize-inventory",
+    "uses=logic-dec27/logic-clock-squares",
+    "uses=logic-dec27/logic-check-squares",
+    "uses=logic2-dec27/l2-clock",
+    "uses=logic2-dec27/l2-check-layout"
+  ],
+  "subjects": [
+    "local consistency"
+  ],
+  "significance": "Time alone removes the ambiguity in the length of the wait at the fully indexed upper scale. Column numbers preserve the earlier counterexamples on the same implementation.",
+  "prior": "Scott Thm. 2, Nazarov and Peres Lemmas 2.1 and 2.2, Borwein, Erdélyi and Kós Thm. 3.5, Raghavendra and Tan p. 10, and Siefken (1) provide comparisons. The argument derives the short prefix and tail bounds from conditional named laws. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-axis/result.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-axis/order.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-axis/reading.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-axis/motion.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-axis/clock.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-axis/Reading.lean"
+  ],
+  "published": "2026-12-28T03:27:04Z",
+  "obligation": "realization",
+  "premises": "Use the fixed full-scan universal clock at $s=2j+4+(j+2)^d$, $n=2cs^2$, named induced balls, fixed winners and one isolate, with integer counts of unannotated types conditional on every positive annotated transcript through one fewer name. A common time residue per queried root and $O((p+1)\\log s)$ names per comparison of $p$ roots permit transport of short ordered counts. At most $j+1$ persistent choices force an accepting history in a single square.",
+  "gap": "Owner proof awaits independent review, especially the conditional prefix and pop identities and the physical scan space bound. Existence at the size leaves exact attainment of this inventory and a polynomial unary decision method open. The column claim uses the earlier two-order construction."
+}
