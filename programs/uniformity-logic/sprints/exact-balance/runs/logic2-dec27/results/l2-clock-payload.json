@@ -1,0 +1,43 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-clock-payload",
+  "question": "Rotate to decision after 9efbb1dca. At the literal unary syntax of bab9e693b, the addressed loader in 12054964f and e3d8d2959 pays an unspecified multiplicative constant in table bits. How large a rate $\\alpha$ is attainable for inserting an arbitrary $b$-bit address plus fixed interpreter into at most $b/\\alpha+o(b)$ table bits with polynomial-time listing and polynomial-in-$b$ initialization? Require an unambiguous successful load with no other continuation, keeping the input unchanged, and budget all state, row, tape and alphabet fields including use by the continuation. Give a nontrivial explicit sufficient constant, and if possible an information upper bound under the identical syntax. Translate the attainable rate into the relation on $\\eta,\\gamma$ for (14)–(15) of l2-decide-shell at fe49b77c9 under which pointwise recovery follows. Keep table bits for the shorter source and thresholds charged, and every exponent uniform over eligible sources. This is different from DECIDE's multi-collection overlap argument. Use --obligation decision. No acceptance search implementation. This is a distinct scoped follow-up on the existing board. Checkpoint your prediction, starting revision and adverse case promptly. End by proof, decisive obstruction or 04:26:07 UTC Dec 28. Cutoff 08:26:07 UTC and soft review 10:26:07 UTC on that date. Structural only. No cryptanalysis, oracle work or solver development. Check relevant prior sources and exact evidence, follow scoped math and publication rules, and report to the supervisor only via the designated Codex queue if thread messaging is unavailable.",
+  "family": "CLOCK",
+  "test": "Try addresses differing only by a leading zero, a tape permutation, reordered rows and an initial left exit. Check size, exact recoverability and physical time separately. Do not infer any cost for deciders that avoid these calls.",
+  "verifies": null,
+  "summary": "With $\\lambda=-\\log_2 x\\approx0.9238561$ for $x^3(1+x)=(1-x)^2$ in $(0,1)$, the sharp untouched-input rate is $\\lambda/3$. A seed split gives pointwise recovery from the per-table shell guarantee when $\\lambda\\eta+\\gamma\\gt1$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic2-dec27/l2-decide-shell",
+    "extends=logic2-dec27/l2-decide-bit",
+    "uses=logic2-dec27/l2-clock",
+    "uses=logic2-dec27/l2-decide-batch",
+    "uses=logic2-dec27/l2-decide"
+  ],
+  "subjects": [
+    "descriptional complexity",
+    "exceptional lengths",
+    "uniform time"
+  ],
+  "significance": "The optimal constant prices every field including the fixed continuation. Static reduction and ranking use at most $\\lambda k+O(\\log(k+2))$ bits for a $k$-bit source. With smaller exponents the per-table exceptional lengths can be removed throughout the stated parameter range, without sparsity or additional access to the source.",
+  "prior": "Shannon 1948 Theorem 1 gives the unequal-cost root method. Cover 1973 Propositions 1 and 2 give enumerative indexing. Aaronson Lemma 17 credits Ben-Amram and Petersen for introspective encoding measured in states. The DECIDE loader and threshold population are earlier work here. The unary field rates, successor code and split test have open priority.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-payload/shell.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-payload/capacity.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-payload/upper.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-payload/payload.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-payload/Guard.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-payload/source.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-payload/records.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-payload/Delete.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-payload/shell.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-payload/Margins.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-payload/audit.md"
+  ],
+  "published": "2026-12-28T03:18:46Z",
+  "obligation": "decision",
+  "premises": "Literal unary CLOCK tables, every initial word including empty, polynomial listing and initialization, exactly one path to the fixed continuation and the input unchanged throughout loading. A specified initial symbol gives rate $\\lambda$. The shell reduction invokes this loader on half the seeds and uses the same table for all repetitions at a threshold. It requires the stated common onset, time exponent and per-table error constant. The shorter source, threshold, internal deadline and all unary fields are charged.",
+  "gap": "The loader converse concerns exact recovery of an address. The direct-copy limitations depend on how slots are identified. No converse for arbitrary uses of replies, no construction of the shell procedure and no unrestricted decision bound follow. The source code preserves word predicates at every deadline and can lose path multiplicities. Lean verifies local steps and inequalities. The global proofs await independent review."
+}
