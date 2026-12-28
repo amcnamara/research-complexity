@@ -98,4 +98,4 @@ def verify(base,half,delta,targets):
 
 if __name__=='__main__':
     assert verify(160,False,66,(300,159,159,106,159,106))
-    assert verify(160,True,141,(130,195,195,130,195,130))
+    assert verify(160,True,154,(130,195,195,130,195,130))

@@ -18,7 +18,7 @@ Here $`c_{ab}`$ is the normalized covariance from [the rank expansion](pairs.md#
 +\sum_{i\lt j}\frac{n_i n_j}{3}\beta_{ij}\le1 . \qquad (1)
 ```
 
-One may also replace each maximum $M_m(J)$ by one for receivers outside the pair that occur later than **both** members of the pair in any fixed ordering. This follows by stopping the telescoping proof of the pair bound before extending the maxima. The resulting expression may be averaged over orderings.
+For any fixed ordering, one may replace $M_m(J)$ by the constant one for each receiver outside the pair that occurs later than **both** members of the pair. This follows by stopping the telescoping proof of the pair bound before extending the maxima. The resulting expression may be averaged over orderings.
 
 ## The distribution of the initial intersection
 
@@ -44,7 +44,7 @@ At fixed $j\le a,b$, the quantity $`2^a s_a c_{ab}(j)`$ is nondecreasing in $a$.
 2^{K-r-1+j}s(a-j,K-r-1),
 ```
 
-nondecreasing in $a$ even with infeasible counts. Subtract the earlier function from the later one and apply scalar covariance. Also $`c_{ab}(j)/j`$ is nondecreasing in $j\ge1$. Now $C(a,b)/a$ is $b/N$ times the mean of $`c_{ab}(I)/I`$ under the tilt by $I$. The observation for fixed $j and the stochastic order in $a$ prove the claim.
+nondecreasing in $a$ even with infeasible counts. Subtract the earlier function from the later one and apply scalar covariance. Also $`c_{ab}(j)/j`$ is nondecreasing in $j\ge1$. Now $C(a,b)/a$ is $b/N$ times the mean of $`c_{ab}(I)/I`$ under the tilt by $I$. The observation for fixed $j$ and the stochastic order in $a$ prove the claim.
 
 Consequently the density of the true pair count law relative to the product in (2), proportional to $2^{a+b}s_a s_b C(a,b)/(ab)$, increases in each count. Under independent counts it has nonpositive covariance with the conditional mean of $H$ by successive scalar covariance. This proves the replacement.
 

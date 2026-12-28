@@ -1,6 +1,6 @@
 # A contraction with one scalar parameter
 
-**Candidate extension.** For $160\le N\lt100000$, $K\ge6$ and $D=N-K\ge32$, the three-probability comparison holds. This proof uses the exact integer certificate [large.py](large.py) over boxes, including the full continuum of channel parameters in this range. We use the [independent pair reduction](size.md), keeping its notation. It suffices to check (1) there. All three remaining multiplicities may be assumed to be between three and $1200000000$ by [the finite reduction](absolute.md#an-explicit-finite-reduction).
+**Candidate extension.** For $160\le N\lt100000$, $K\ge6$ and $D=N-K\ge26$, the three-probability comparison holds. This proof uses the exact integer certificate [large.py](large.py) over boxes, including the full continuum of channel parameters in this range. We use the [independent pair reduction](size.md), keeping its notation. It suffices to check (1) there. All three remaining multiplicities may be assumed to be between three and $1200000000$ by [the finite reduction](absolute.md#an-explicit-finite-reduction).
 
 ## One transition
 
@@ -28,10 +28,10 @@ Indeed through $K$ the successive log increments are nondecreasing, and $\log M_
 
 ```math
 3m(b_m-1)\le\delta(N-m),
-\qquad \delta=\begin{cases}0.066&K\le N/2,\\[0pt]0.141&K\gt N/2.\end{cases} \qquad (1)
+\qquad \delta=\begin{cases}0.066&K\le N/2,\\[0pt]0.154&K\gt N/2.\end{cases} \qquad (1)
 ```
 
-To check this let $q=m-K$. Convexity bounds $b_m-1$ by $2^{-q}(b_K-1)$. Also $(m/K)D/(D-q)\le2^q$. For $q=1,2$ use $K\ge6,D\ge4$, and for $q\ge3$ use $(1+q/6)(1+q)\le2^q$ by induction. Finally $K(b_K-1)$ decreases with $K$, since both $K/(K-1)$ and $(e^x-1)/x$ at $x=1.27/(K-1)$ decrease. Its value at six is below $1.75$, and at eighty below $1.5$. For example sum through degree four and bound the remaining exponential terms by a geometric series with ratio $x/6$. Now $D\ge80$ in the first case and $D\ge32$ in the second.
+To check this let $q=m-K$. Convexity bounds $b_m-1$ by $2^{-q}(b_K-1)$. Also $(m/K)D/(D-q)\le2^q$. For $q=1,2$ use $K\ge6,D\ge4$, and for $q\ge3$ use $(1+q/6)(1+q)\le2^q$ by induction. Finally $K(b_K-1)$ decreases with $K$, since both $K/(K-1)$ and $(e^x-1)/x$ at $x=1.27/(K-1)$ decrease. Its value at six is below $1.75$, and at eighty below $4/3$. For example sum through degree four and bound the remaining exponential terms by a geometric series with ratio $x/6$. Now $D\ge80$ in the first case and $D\ge26$ in the second.
 
 For $\delta\le r\le1$, the pointwise bound on $M_m(x)$ gives
 
