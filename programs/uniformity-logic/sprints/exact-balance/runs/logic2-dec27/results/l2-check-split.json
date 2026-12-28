@@ -1,0 +1,55 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-check-split",
+  "question": "Consider any finite simple undirected graph $G$ of maximum degree three. Does a computable absolute integer $W$ exist so that some simple graph on exactly these vertices with the same degree at every vertex has all components of order at most $W$ and agrees with $G$ on every ordinary first-order sentence of quantifier rank at most four using only equality, adjacency, a single unary predicate and two reusable variable names, for every interpretation of the predicate as a singleton? Require the same graph for all vertices and all such sentences, with the mark on the same vertex. No counting quantifiers, order, extra labels or connectivity requirement. Also assess whether for each fixed such sentence the set of positive orders admitting one such subcubic graph with exactly half of its singleton choices satisfying the sentence is effectively ultimately periodic, meaning a computable threshold, positive period and exact membership rule. Freeze an independent adverse test and prior exposure before disclosure. Obtain the designated revision after freeze. Report verdicts by implication, dependencies, exact scope and verification limits.",
+  "family": "CHECK",
+  "test": "Record an independent falsification test and prior exposure before obtaining the proof. Check each conclusion and the resource accounting separately at the designated revision.",
+  "verifies": "l2-local-split",
+  "summary": "On simple subcubic graphs one bounded-component replacement preserves degrees and every singleton vote in two-variable logic through rank four. Exact-half spectra are effectively ultimately periodic.",
+  "outcome": "confirmed",
+  "links": [
+    "reproduces=logic2-dec27/l2-local-split",
+    "uses=logic2-dec27/l2-width-replace"
+  ],
+  "subjects": [
+    "two-variable locality",
+    "rooted graph realization"
+  ],
+  "significance": "The nine-file revision passes both checks. Independent four-round games detect all three omitted protections. A second derivation of periodicity caps component counts and uses a bounded imbalance automaton, keeping each component order paired with its vote contribution.",
+  "prior": "Bordenave and Coste, Theorem 3, treat finite-depth universal covers. Diestel et al., Lemma 4.2, treat ball preservation in covers. Here the proof must protect specific third-layer contacts while allowing other splits. Kopczyński and Tan, Theorem 2.1, concern ordinary spectra. Singleton votes here must balance on the same graph. Haase et al., Corollary 3.2, supplies effective arithmetic elimination. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-split/review.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-split/checks.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-split/games.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-split/Ports.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-split/Balance.lean"
+  ],
+  "published": "2026-12-28T01:09:39Z",
+  "obligation": "realization",
+  "premises": "Finite simple undirected graphs of maximum degree three, ordinary two-variable sentences of rank at most four with equality, adjacency and one moving singleton. One replacement keeps every vertex, degree and marked truth for all such sentences. The proof uses the five-step WIDTH projection on a simple quotient, finite port views and effective integer balancing. After a potentially enormous computable setup, a fixed sentence has a finite unary membership test.",
+  "gap": "Both assigned implications hold at the pin by hand. Lean checks selected port and reordering lemmas, and finite games test examples. The construction and full theorem have no end-to-end formal verification. This does not cover higher rank, connected witnesses, counting or unrestricted decision.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T00:38:54Z",
+      "test": "Rival explanation: a cut preserves a marked neighborhood or degree inventory but changes the availability of a different nonneighbor of a rare type, so a two-name formula distinguishes one mark even if aggregated counts match. Derive a four-round back-and-forth test using equality, adjacency and distinct nonadjacency for both pebbles and every marked vertex. Challenge it on short cycles, diamonds and bridges, long chains with isolated defects, saturated cubic regions, and a last partial repeat creating a parity or size obstruction. Check strict same-vertex degrees, simultaneous preservation and an effective uniform component bound. Separately try to break ultimate periodicity with a component whose marked truth depends on the rest of the union, small multiplicity thresholds, empty and odd orders, or an ineffective finiteness argument.",
+      "exposure": "Reused CHECK session. I have read this program, sprint, state, registers, prior controls, literature and index leads, and previously checked historical and unary clocks, subcubic assembly, radius-two finite arguments and a prefix theorem. I know the general bounded-component strategy, singleton statistics, graph replacement issues and Presburger implications. I may have seen related statements or index snippets. I do not recall reviewing a proof of this particular simultaneous rank-four splitting theorem. I have not opened evidence for this assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-28T00:39:31Z",
+      "revision": "315f4a8bfc2818c5d9633d9d0b3993ed5a604a38",
+      "files": {
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-split/Stars.lean": "a9fb3b6069732cbb894262aa3261408039bd59910bb1d4d2771a05c91e45d237",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-split/checks.py": "0aff9a10210bd8eeb0aa39a11311b2609363f96103189528ea51eab28e54cf15",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-split/evidence.md": "1ad56231568b75c420d27f94404046a991ded9f517389e725b23247e0e0b5927",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-split/families.py": "ca72ab202bd2a3ec713dc0e7d68dcf0c2e391a120cfd56b700a3d0e6955e96a4",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-split/projection.py": "c7829671e733008d307c5ce8703e70c36bccabe0a57010b15249430043e16773",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-split/replacement.md": "a9186c15a000643991b7bf8342eb16a68625261581be64fb0f2298ffd85f3ca3",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-split/shorten.md": "1af382316449e07291a0ec90af7e30ccf514dcb9e0e728a0ab0e3a2f8cb0aa7b",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-local-split/stars.md": "52ac71a2f1c22dc6e48445a848da2a713c518129360d40f315c6683f44446c20",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/results/l2-local-split.json": "491745488b7021d3c518034230b8f5010d7a5fdeadeec9701eea97435c9464aa"
+      }
+    }
+  }
+}
