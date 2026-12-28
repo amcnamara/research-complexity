@@ -1,0 +1,39 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-decide-shell",
+  "question": "For dyadic N let E(h) be the mean absolute prefix error of the same batch as in ddd15b13c rates.md at X=2^h. Ask whether (1/N) sum over N<=h<2N of E(h) sqrt(h) 2^(-rho h) = O(N^(-delta)) for some delta>0 on every sufficiently large shell is equivalent under the CLOCK image to the following weakening of B_eta in 12054964f. One common single-exponential bit procedure, positive rational eta and gamma, with O(N^(1-gamma)) promised errors on N<=r<2N per table of length <= eta log2 N, uniform over those tables and all large dyadic N. Same deadline, both endpoints, arbitrary middle. Allow smaller positive exponents. Distinguish per-table from simultaneous bad lengths. This is about polynomial decay of error averaged over exponents, separate from fixed positive density of successes or SYNTH's fixed-source centered condition. Give constants or first failing implication. Use --obligation decision. No acceptance-search implementation. This is a distinct scoped follow-up on the existing board. Checkpoint your prediction, starting revision and adverse case promptly. End by proof, decisive obstruction or 04:26:07 UTC Dec 28. Cutoff 08:26:07 UTC and soft review 10:26:07 UTC on that date. Structural only. No cryptanalysis, oracle work or solver development. Check relevant prior sources and exact evidence, follow scoped math and publication rules, and report to the supervisor only via the designated Codex queue if thread messaging is unavailable.",
+  "family": "DECIDE",
+  "test": "Test shifted bins, gates of varying description, union across tables and thresholds, parity, dyadic seams and charging all calls. For a converse test clipping to a computable reference estimate with controlled normalized error on exceptional exponents. Identify whether the result alone covers single exceptional lengths.",
+  "verifies": null,
+  "summary": "Under the exact CLOCK image, polynomial decay of the shell mean of normalized prefix error is equivalent to a polynomially small fraction of wrong gap replies per short table, or simultaneously across tables, allowing smaller positive exponents.",
+  "outcome": "candidate",
+  "links": [
+    "extends=logic2-dec27/l2-decide-rate",
+    "extends=logic2-dec27/l2-decide-bit",
+    "uses=logic2-dec27/l2-decide-scale",
+    "uses=logic2-dec27/l2-clock",
+    "extends=logic2-dec27/l2-prior-promise"
+  ],
+  "subjects": [
+    "approximate census",
+    "exceptional lengths",
+    "uniform time"
+  ],
+  "significance": "A common interval of shifted exponents covers all failing table choices. Clipped mixed estimates charge a summable amount to later horizons. The bit comparison alone converts per-table to simultaneous exceptions with smaller exponents without a graph premise.",
+  "prior": "The earlier rate and bit comparisons give pointwise tests. Hirschfeldt et al. compare dyadic and asymptotic densities and use factorial blocks for coarse recovery in a separate paper. Here literal table sizes, moving thresholds and linear unary query lengths all matter. Priority open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-shell/shell.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-shell/forward.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-shell/lengths.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-shell/checks.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-shell/Transfer.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-shell/Copies.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-shell/controls.py"
+  ],
+  "published": "2026-12-28T02:21:10Z",
+  "obligation": "decision",
+  "premises": "Assume the exact balanced CLOCK image with $\\rho=1/(4d)$ for the batch comparison. One deterministic polynomial unary batch, mean over every large dyadic shell $N\\le h\\lt2N$ of $E(h)\\sqrt h 2^{-\\rho h}$ bounded by $O(N^{-\\delta})$. The other procedure uses common time $2^{O(r+1)}$ including input, listing, calls and output. Per valid table of length $\\le\\eta\\log_2 N$ allow $O(N^{1-\\gamma})$ promised errors over $N\\le r\\lt2N$, with uniform constants. Count each word once through $2^{\\lfloor(1+\\eta)\\log_2(r+1)\\rfloor}$, including both ticks zero and the deadline. Distinguish fractions $\\le1/3$ and $\\ge2/3$, either bit in the middle. Positive exponents may decrease.",
+  "gap": "No algorithm achieving either premise is supplied. An individual exceptional length may still have all its direct answers wrong. Recovery of every length is proved under an additional tradeoff, including $\\gamma=1$. The general case remains open. Independent review of the table constructions, timing and shell estimates is pending."
+}
