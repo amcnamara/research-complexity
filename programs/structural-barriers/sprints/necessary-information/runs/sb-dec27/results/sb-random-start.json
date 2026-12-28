@@ -1,0 +1,35 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-random-start",
+  "question": "Use --obligation barrier. Keep the signed tasks and full profile at sb-movement-scale 7d9ba6c9d4a5cf60c7cb6aa63ce5cbf856fe2ac1 with $m=2^a$, $w=a^2$, $k=\\lfloor a/2-\\sqrt{a\\log_2 a}\\rfloor$. Both paid gate costs are linear. One member has a fixed exact reader with $O(m)$ moves. For the other allow a distribution on common initial work tape preparations including start state and origin chosen independently of the input. Its layout is arbitrary per size but fixed before randomization. Fixed deterministic control after preparation. Require pointwise error at most $1/3$ on each finite input, including malformed words, and count worst work moves through halt over inputs and preparations. Can a pair still force movement beyond $m(\\log a)^C$ for every fixed $C$ or is there a universal transfer? Bounded probe to 02:34 UTC Dec 28 or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "BARRIERS",
+  "test": "The exact window argument excludes spurious splices on all preparations. A two-sided guarantee need not exclude them on the preparation being described. Test one-sided rejection of all negatives as a control, then test whether a small family of preparations tolerates the false positives on the selected queries. A union bound over all weight-four words costs order $a$ samples and loses the separation. Preserve scope, nearest primary comparisons and project math conventions. Stop at a decisive example, transfer, or a quantified first failed condition.",
+  "verifies": null,
+  "summary": "Equal signed profiles transfer linear exact movement to $O(m(\\log a)^4)$ with three starts at pointwise error $1/3$. Two starts can fail.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-movement-scale",
+    "uses=sb-dec27/sb-critical-profile",
+    "uses=sb-dec27/sb-interleaving"
+  ],
+  "subjects": [
+    "Random initial preparations and common physical layouts",
+    "One-sided error and sampling of work intervals"
+  ],
+  "significance": "Three equiprobable starts suffice at error $1/3$. Requiring rejection of every negative almost surely permits matched examples with $\\Omega(m a^{1/1000000})$ movement despite unlimited support.",
+  "prior": "Yamakami Proposition 5.3 and Küçük, Say and Yakaryılmaz Theorem 10 study randomized advice. The latter uses constant support for equal counts. Neither gives the signed transfer. The sound lower argument extends the first-hit windows in sb-movement-scale with a bounded differences estimate. See comparison.md.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-start/transfer.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-start/sound.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-start/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-start/Starts.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-start/transfer.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-random-start/sound.py"
+  ],
+  "published": "2026-12-28T01:39:05Z",
+  "obligation": "barrier",
+  "premises": "Signed model with $m=2^a$, $w=a^2$ and $k=\\lfloor a/2-\\sqrt{a\\log_2 a}\\rfloor$. Same full profile and linear paid gates, exact linear source. The target chooses one arbitrary layout per size before the input-independent work preparation. Fixed deterministic control thereafter, pointwise error on all finite words and worst movement through halt over inputs and starts. Uses the aligned descriptions of sb-critical-profile.",
+  "gap": "Independent review and priority remain open. The separate one-sided lower bound allows any support and assumes no false positives. Smaller two-sided error with more than three preparations is unresolved here. Lean verifies finite implications, while the machine constructions and probability estimates are hand proofs."
+}
