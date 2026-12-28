@@ -8,7 +8,7 @@ Consider retaining only the estimates on **specified groups of labels** used for
 
 For each fixed $`k\ge2`$ and fixed rational $`\theta\in(1/2,1)`$ write $`b=\lceil k\theta\rceil`$. The alternate sampler has these properties as $N$ grows.
 
-* On **every** choice of up to $`d=\lfloor(J^2M)^{1/4}\rfloor`$ ordinary labels the ordered $k$ membership rows have exactly the independent law. Also any $`k-1`$ rows on **all** ordinary labels have exactly the independent law.
+* On **every** choice of up to $`d=\lfloor(J^2M)^{1/4}\rfloor`$ ordinary labels the ordered $k$ membership rows have exactly the independent law. Separately, any $`k-1`$ rows on **all** ordinary labels have exactly the independent law.
 * The chance that some ordinary label gets at least $b$ votes exceeds its independent counterpart by an amount bounded away from zero for that fixed $k$. One word at a time, all marginal laws are uniform.
 * Here $`d/J\to\infty`$ and $`d^2/M\to0`$. For $`j\gt d`$ the estimate $`E\sqrt{2^j-1}`$ used there already exceeds one eventually at every fixed walk power and $`k\ge2`$. Even counting the actual cells for $d$ distinct groups gives exponentially many in $d$ since each string on those groups has positive probability. Indeed a layer of size $`16d^2`$ occurs in the mixture, eventually between $d$ and $`M-d`$. Repetitions of a group never increase the number of distinct labels one must observe.
 
@@ -33,7 +33,7 @@ Interpolation gives $`\sum_x w_x q(x)=0`$ through degree $d$ by taking the coeff
 
 The total positive mass $Z$ equals the total negative magnitude and belongs to $`[1,19/15]`$ by $`\sum_{i\ge1}i^{-2}\le2`$. Clear all denominators and pay for the subsets themselves. Take $D$ the product over nodes of the reduced denominator of $`w_x`$ times $`\binom Mx`$, and $W$ the least power of two at least $DZ$. For sign $`s\in\{-1,1\}`$ let $`P_s`$ draw a size $x$ with probability $`\max(0,-sDw_x)/W`$ plus common probability $`1-DZ/W`$ on zero. Conditional on size choose a uniform subset of the $M$ groups. This uses exactly $`\log_2 W`$ fair bits because every corresponding layer count is divisible by its number of subsets.
 
-On any specified $`t\le d`$ labels a particular membership string with $j$ ones has conditional probability
+Merge duplicate labels first, rejecting any inconsistent prescription. On any $`t\le d`$ specified **distinct groups** a particular membership string with $j$ ones has conditional probability
 
 ```math
 \frac{(x)_j(M-x)_{t-j}}{(M)_t},
@@ -66,6 +66,8 @@ Relative to independent draws on the relevant prefixes of $k$ words, use density
 ```
 
 The perturbation has absolute value at most one. All factors are centered on their own words. Integrating out any one prefix leaves the independent law on the remaining prefixes. Conditional on other words, the projected first row on any $d$ labels has the same distribution for both signs by the matching property, also when its flag is full. This proves the assertions about projections. [Tilt.lean](Tilt.lean) checks cancellation for an arbitrary test whenever the signed mass sums to zero at each value of the projected row.
+
+The two projection assertions cannot be combined. Test that the whole first row is zero and one fixed group hits in each later row. In (2) the first signed expectation for this test is $`-(1-\alpha)\beta`$ and each later centered expectation is $`\alpha(1-\alpha)(1-\mathbb E_{\rm mix}x/M)`$, nonzero eventually. Thus even this joint view detects the perturbation.
 
 Let $C$ be the event of an ordinary crossing. Its probability change from independence equals
 
