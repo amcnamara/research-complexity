@@ -18,8 +18,8 @@
   "cutoff": "2026-12-28T08:26:07Z",
   "review": "2026-12-28T10:26:07Z",
   "status": "accepting",
-  "as_of": "2026-12-28T06:24:35Z",
-  "catalog_revision": 203,
+  "as_of": "2026-12-28T06:29:57Z",
+  "catalog_revision": 204,
   "tickets": [
     {
       "id": "l2-clock",
@@ -2370,9 +2370,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-28T05:50:49Z",
-      "expires_at": "2026-12-28T07:24:35Z",
+      "expires_at": "2026-12-28T07:28:34Z",
       "description": "Can two indexed choices enforce equality of a written and later read bit across a long nested excursion without naming the intervening slots?",
-      "checkpoint_at": "2026-12-28T06:24:35Z"
+      "checkpoint_at": "2026-12-28T06:28:34Z"
     },
     {
       "id": "l2-check-prune",
@@ -2457,6 +2457,18 @@
       "claimed_at": null,
       "expires_at": null,
       "description": "At what simultaneous observation level must a departing bit and its next read agree in a nested binary stream?"
+    },
+    {
+      "id": "l2-check-descent",
+      "question": "For $N=2^n$ and $0\\le i\\lt N$, a valid literal CLOCK source $|e|\\le n/32$ has fraction $p_i$ of words of length $r=N+i$ having some accepting history through inclusive tick $2^{\\lfloor(9/8)\\log_2(r+1)\\rfloor}$. Count each word once. Let $H=\\{i:p_i\\ge2/3\\}$ and assume only $|H|\\le1$. A fixed one-sided nondeterministic multitape routine sees binary $N,e,t$, $0\\le t\\lt 2^{\\lceil3n/5\\rceil}$, without advice, preprocessing or a counted word. Each branch may return one label, pad or fail. Require time $O(N^{3/2})$, work cells including output $O(N^s)$ and binary choices $O(N^b)$ per branch on qualifying inputs, for $0\\le s\\lt 5/8$ and $0\\le b\\lt 1$. Let $m_i$ count all actual terminal histories returning label $i$ over all slots, with no multiplicity for unused choices. For all sufficiently large qualifying inputs can such a routine guarantee (a) $\\sum_i m_i\\lt N$ and $i\\in H\\Rightarrow m_i>0$? Separately consider (b) the existence of a fixed additional predicate on $N,e$ under the same resource bounds with positive successful history count $\\lambda$ and nonnegative integers $v_i$ with $\\sum_i v_i\\lt N$, $i\\in H\\Rightarrow v_i\\ge1$ and $4\\sum_i|m_i-\\lambda v_i|\\le\\lambda$. The integers need not be supplied to the routine. No correctness or resource guarantees are made outside the promise. Evaluate (a) and (b) separately. Use --obligation decision. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+      "family": "CHECK",
+      "test": "Assess the two history-count restrictions and the uniform resource implications independently.",
+      "verifies": "l2-decide-entries",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Does a restriction on the numbers of returning histories allow a uniform cover of a single high label?"
     }
   ]
 }
