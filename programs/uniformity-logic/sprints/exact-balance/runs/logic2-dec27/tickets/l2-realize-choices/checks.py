@@ -123,6 +123,47 @@ def relay():
     print("relay ticks", ticks, "setup without End", sorted(reached))
 
 
+def counter():
+    # A nondeterministically early delimiter, exact physical advance costs
+    # and a finite register allowed to loop after a late delimiter.
+    from collections import deque
+    from math import inf
+    overflows = exits = 0
+    for j in range(1, 130):
+        size = 1 << ceiling_log2(j+2)
+        # Ready on a mark, in the increment, or ready on a delimiter.
+        start = ("mark", 0)
+        distance = {start: 0}
+        todo = deque([start])
+        edges = []
+        while todo:
+            src = todo.popleft()
+            state, v = src
+            if state == "mark":
+                steps = [(("adding", v), 0)]
+            elif state == "adding":
+                steps = [((out, (v+1) % size), 1) for out in ("mark", "end")]
+            else:
+                steps = []
+            for dest, cost in steps:
+                edges.append((src, dest, cost))
+                if distance[src]+cost < distance.get(dest, inf):
+                    distance[dest] = distance[src]+cost
+                    (todo.append if cost else todo.appendleft)(dest)
+        assert all(distance[y] <= distance[x]+c for x, y, c in edges)
+        assert distance["mark", j+1] == distance["end", j+1] == j+1
+        assert distance["end", 0] == size
+        overflows += 1
+        safe = {x for x in distance if distance[x] <= j}
+        for x, y, c in edges:
+            if x in safe and y in safe:
+                assert y[1]-x[1] == c
+        early = [v for state, v in safe if state == "end"]
+        assert len(early) == j and [v for v in early if v == j] == [j]
+        exits += len(early)
+    print("wrapped registers", overflows, "candidate exits before exact sum", exits)
+
+
 def moments(w, v, m):
     starts = [i for i in range(len(w)) if w.startswith(v, i)]
     n = len(starts)
@@ -177,4 +218,5 @@ def words():
 if __name__ == "__main__":
     timing()
     relay()
+    counter()
     words()
