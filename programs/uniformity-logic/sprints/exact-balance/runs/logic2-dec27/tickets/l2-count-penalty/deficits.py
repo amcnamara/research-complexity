@@ -3,7 +3,7 @@ from collections import Counter
 from dataclasses import replace
 from fractions import Fraction
 from hashlib import sha256
-from itertools import permutations
+from itertools import combinations, permutations
 from math import factorial, isqrt
 from pathlib import Path
 import sys
@@ -139,7 +139,36 @@ def budgets():
     print("integer recovery checked")
 
 
+def tiny_orders():
+    """All graphs fit below one cell, so only an isolated mark can win."""
+    letters=labels(2)
+    def unreachable(*args):
+        raise AssertionError("no checked cell fits")
+    for n in (2,4,6):
+        counts=Counter()
+        edges=list(combinations(range(n),2))
+        for mask in range(1<<len(edges)):
+            g=[set() for _ in range(n)]
+            for i,(x,y) in enumerate(edges):
+                if mask>>i&1:
+                    g[x].add(y)
+                    g[y].add(x)
+            if max(map(len,g))>3:
+                continue
+            hits=voters(g,letters,unreachable,1)
+            live=[x for x in range(n) if g[x]]
+            permitted=len(live)==n-1 and any(len(g[x])<len(live)-1 for x in live)
+            assert hits==(set(range(n))-set(live) if permitted else set())
+            counts[len(hits)]+=1
+        h=simple(n,192,3+8*(192+11))
+        raw=sum(pop<<(h*b) for b,pop in counts.items())
+        weighted=sum(Fraction(pop,1<<(h*(n//2-b))) for b,pop in counts.items())
+        assert Fraction(raw,factorial(n)<<(h*n//2))==weighted/factorial(n)<=Fraction(1,15)
+        print("all graphs",n,sorted(counts.items()))
+
+
 if __name__=="__main__":
     permutations_test()
     damaged_graphs()
     budgets()
+    tiny_orders()

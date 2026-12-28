@@ -39,7 +39,7 @@ Indeed the last expression is at least $-1$ and is even, so the signed deficit i
 
 Index the checked cells temporarily from one through $m$. Each voting cell certifies a checked neighbour at each of its four tips and the required checked destinations at every prefix of the rule's walks. Keep those joins, including the traversals from intermediate cells, in two tables for the horizontal and vertical forward maps. A reversed traversal specifies the forward entry in the opposite direction. All these entries are consistent partial injections. Each used tip has exactly one outside neighbour, each checked reverse tip agrees, and cells sharing a position are identical. This argument does not require undecoded tip partners elsewhere to be checked.
 
-Complete each partial injection to a permutation by any pairing of the unused sources and targets, obtaining $H,V$. For every voting cell $x$ we know
+Complete each partial injection to a permutation by any pairing of the unused sources and targets, obtaining $`H,V`$. For every voting cell $x$ we know
 
 ```math
  H V x=V H x .
@@ -57,7 +57,7 @@ The number of ordered permutation pairs on $m$ points with at most $t$ commutati
  \qquad (4)
 ```
 
-Take $p(0)=1$. Fix $H$. At most $t$ positions of $`VHV^{-1}`$ differ from $H$, by comparing at $Vx$. Choose a set of $t$ containing the changed positions, and permute the old values there. This gives at most $`\binom mt t!\le(m+1)^t`$ possibilities. For any possible conjugate the permutations $V$ form one coset of the centralizer of $H$, since $`V^{-1}V'`$ commutes with $H$ precisely when $V,V'$ give the same conjugate. Summing the centralizer sizes over the elements of one conjugacy class gives $m!$. The cycle types are partitions. This proves (4) without estimating the number of edits needed to make the permutations commute everywhere.
+Take $p(0)=1$. Fix $H$. At most $t$ positions of $`VHV^{-1}`$ differ from $H$, by comparing at $Vx$. Choose a set of $t$ containing the changed positions, and permute the old values there. This gives at most $`\binom mt t!\le(m+1)^t`$ possibilities. For any possible conjugate the permutations $V$ form one coset of the centralizer of $H$, since $`V^{-1}V'`$ commutes with $H$ precisely when $`V,V'`$ give the same conjugate. Summing the centralizer sizes over the elements of one conjugacy class gives $m!$. The cycle types are partitions. This proves (4) without estimating the number of edits needed to make the permutations commute everywhere.
 
 For $`m\ge1`$ take $`x=\exp(-1/\sqrt m)`$. Using natural logarithms in this display, the multiplicities of parts give
 
@@ -83,7 +83,7 @@ Suppose $`F(n,\delta)`$ upper bounds the log of the number of possible complete 
  \qquad (5)
 ```
 
-Choose $m,a,r,j,d,t$ in at most $`(n+1)^6`$ ways and the two indicated sets in at most $`(n+1)^{a+t}`$. Allow intersections. Use (4) and the letter bound. Assign the $n$ labels in at most $n!$ ways to the ordered cell positions, ordered junk and ordered isolates. Letters determine lengths, all internal edges and exactly which four tips are external. On a voting cell use the completed permutations for all four joins. Allow $`(n+1)^{4t+3r}`$ possibilities for the actual partners on the remaining tips and the lists of at most three neighbours of each junk vertex, using zero for padding. Contradictory codes can be discarded. Every code specifies at most one labelled graph.
+Choose $`m,a,r,j,d,t`$ in at most $`(n+1)^6`$ ways and the two indicated sets in at most $`(n+1)^{a+t}`$. Allow intersections. Use (4) and the letter bound. Assign the $n$ labels in at most $n!$ ways to the ordered cell positions, ordered junk and ordered isolates. Letters determine lengths, all internal edges and exactly which four tips are external. On a voting cell use the completed permutations for all four joins. Allow $`(n+1)^{4t+3r}`$ possibilities for the actual partners on the remaining tips and the lists of at most three neighbours of each junk vertex, using zero for padding. Contradictory codes can be discarded. Every code specifies at most one labelled graph.
 
 Conversely each contributing graph has at least $m!$ distinct codes at its parameters from the arbitrary cell indexing alone. Even identical components on disjoint label sets give different assignments to the ordered slots when exchanged. The $m!$ from (4) cancels. Dividing by $n!$ in (1) now leaves at most the partition factor, the letter factor and the remaining exponent
 
@@ -101,7 +101,7 @@ For any $K$ with $`F(n,\delta)\le K\delta`$, taking $`h\ge4+6U+32\ell(n)+K`$ giv
  \qquad (6)
 ```
 
-Using all $q^m$ words and $`(2c-1)m\le n`$ proves (2). This argument uses no width restriction or connectedness assumption.
+Using all $`q^m`$ words and $`(2c-1)m\le n`$ proves (2). This argument uses no width restriction or connectedness assumption.
 
 ## What loss one means
 
@@ -109,6 +109,8 @@ With $`\delta=1`$ and guards passing, $`d\le1\lt c-1`$ means every checked cell 
 
 * $`j=1,a=1,r=2`$, hence one full square, an isolated edge and the unique isolate,
 * $`j=1,a=3,r=0`$, allowing three cut squares and arbitrary legal identifications across cuts.
+
+To see the latter description, measure the steps back to the first encountered $X$ horizontally and $Y$ vertically, counting zero at a flag. They exist in each valid orbit. By commutation and transverse invariance each distance is constant along moves in the other direction. Undoing both distances gives a corner. Conversely, from a corner take coordinates up to but excluding the next flagged column and row. Every resulting point recovers these distances and this very corner. Thus these rectangles partition the system, and counting the sign zeros by rows and by columns makes each a square. The joins across their cuts must still give commuting permutations.
 
 The unrestricted cases without cells or without guards can contribute at loss one only at bounded orders. For the first type and any accepted side $w$, let $`n=2cw^2+2`$. At this size the second type is excluded modulo $2c$. The [original mass identity](https://github.com/amcnamara/research-complexity/blob/5effaeeb320312b3b11237d596c534cdbcafc388/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock-mass/mass.md) then gives exactly
 
