@@ -41,6 +41,16 @@ theorem regionSum (b d o w z : Nat)
     (balanced : b+d+o ≤ 2*w + 2) :
     b+d+o ≤ 17*(2+2*z) := by omega
 
+/-- The all-Q charge. p counts triple senders, z deficient sites and
+d reserved sites. e is the possible further dissent from NP-GS, PQ-GS. -/
+theorem charge (n m p z d w e : Nat)
+    (receipts : 4*m + p + z + d ≤ 2*n)
+    (nearby : m ≤ p + 42*z)
+    (reserved : d ≤ z)
+    (votes : 3*w ≤ 3*m + d + 3*e) :
+    n + 510*w ≤ 255*n + 510*e := by omega
+
+#print axioms charge
 #print axioms region
 #print axioms regionSum
 #print axioms density
