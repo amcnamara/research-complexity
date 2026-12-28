@@ -1,0 +1,47 @@
+# What the extra square changes
+
+[Decision](result.md) · [Graph proof](pair.md) · [Pair isolation](collision.md) · [Changing the remainder](shifts.md)
+
+**Realization obligation.** The graph proof classifies every qualifying witness at the new order on the padded family. It is a candidate for independent review. It uses the [original one-isolate compiler review](https://github.com/amcnamara/research-complexity/blob/fc49d11bdf3fbabbffe70ac59fdcfda44104bbb5/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-squares/review.md), [CLOCK layout review](https://github.com/amcnamara/research-complexity/blob/3d7716e17bb40eb0935bfe503e2a9d3b9e0b287c/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-layout/review.md), [rescaling](https://github.com/amcnamara/research-complexity/blob/589d3badbb4d5987639004314620ca7bb60839bd/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-scale/block.md) and [one-failure geometry](https://github.com/amcnamara/research-complexity/blob/8cbbbe11213db46074a2997a0a4c9fb00403c590/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-window/geometry.md). Those earlier reviews have their own stated scopes. The last geometry includes a finite certificate for an uncut orbit. The [mixed-sums result](https://github.com/amcnamara/research-complexity/blob/8cbbbe11213db46074a2997a0a4c9fb00403c590/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-window/supply.md) is used only in the separate comparison of remainders, to infer existence from a residue test.
+
+## Replay and adverse cases
+
+With the pinned dependencies available, run from the repository root.
+
+```sh
+d=programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-extra
+python3 -B "$d/checks.py"
+python3 -B "$d/../l2-balance-window/checks.py"
+python3 -B "$d/replay.py"
+node graph/github_math.cjs "$d"/*.md
+node --test graph/test_markdown_math.cjs
+cd lean
+export LEAN_PATH="$(find "$HOME/Workspace/math/.lake/packages" -type d -path '*/.lake/build/lib/lean' -prune | paste -sd: -)"
+"$HOME/.elan/bin/lean" -j1 -t0 -DwarningAsError=true -R "../$d" "../$d/Counts.lean"
+"$HOME/.elan/bin/lean" -j1 -t0 -DwarningAsError=true -R "../$d" "../$d/Shifts.lean"
+```
+
+Lean 4.19.0 with Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` reports the following axioms.
+
+| File and declarations | Checked inputs and conclusion | Report |
+|---|---|---|
+| [Extra.lean](Extra.lean) · `Extra.separate`, `Extra.framed` | Two smaller framed heights and a padded target imply that the rescaled areas cannot give the required equality. See [the temporary dependency build](collision.md#replay). | `propext`, `Classical.choice`, `Quot.sound` |
+| [Counts.lean](Counts.lean) · `ExtraCounts.ledger`, `gap`, `assembly` | Counting identities and the loss alternatives imply the remaining cell counts. The gap excludes corner shapes. The final equations account for both constructions. | `propext`, `Classical.choice`, `Quot.sound` |
+| [Shifts.lean](Shifts.lean) · `FixedShifts.down`, `up`, `next` | Implications between the finite residue tests and the single possible count at the next remainder. | `propext`, `Quot.sound` |
+
+The binary-to-frame interpretation, compiler and extraction premises, graph realizations, complexity analysis and analytic existence statement are outside the new Lean checks.
+
+[The executable controls](checks.py) import the [original clock tests](https://github.com/amcnamara/research-complexity/blob/bab9e693be0929557b1865c31e2ba1d4125ccc46/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-clock/controls.py) after checking their digest. They confirm the extra index and its initial halt, the one-transition endpoint, a dead start and malformed frames. There were 144 padding and area checks. The large lengths are handled symbolically. Concrete words at smaller lengths check inequalities and parsing. No exhaustive construction of the padded numeral, the universal graph or the summand set is claimed.
+
+The relaxed tests cover 409,720 count tuples, including both adjacent cell counts, superfluous isolates and a possible single unused nonisolate. Every surviving tuple meets the numerical alternatives. For the next higher remainder, finite arithmetic examples gave 52 misses and 76 hits, with 1,088 comparisons of entire sets of remainders. Another 5,472 cases check the choice of count for the common upper bound. These vary numerical parameters independently and test only the algebra. They do not determine the next residue of a specific implementation. The parent's [period certificate and local tests](https://github.com/amcnamara/research-complexity/blob/8cbbbe11213db46074a2997a0a4c9fb00403c590/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-window/checks.py) also passed on replay, including all 41 signed differences, 3,279 sign words, 45 rectangles and 3,843,072 count tuples.
+
+## Prior claims and scope
+
+* The [earlier offset argument](https://github.com/amcnamara/research-complexity/blob/7dd0aeb3ebb08e11392df2d8456c9b9c50000512/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance/squares.md) shifts the order while paying for unused vertices. The [rescaled parent](https://github.com/amcnamara/research-complexity/blob/8cbbbe11213db46074a2997a0a4c9fb00403c590/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-window/ledger.md) pays for one silent corner at the middle remainder. The new reduction adds a full accepted square while retaining that remainder. The [two-frame method](https://github.com/amcnamara/research-complexity/blob/02afaea362bc7ea1a7d1a7ff69cc16492eb2e79a/programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-balance-sums/separation.md) previously compared pure sums with a single unscaled target. Here the changed constant coefficient permits a final congruence after excluding proper roundings. The extra term would defeat a proof using only residues modulo the stretch.
+* Indeed no fixed modulus can by itself isolate this pair. With deadline exponent zero, the same accepting description and all words of length $m$ give $`2^m`$ consecutive accepted indices. For a chosen modulus no greater than that interval length and a sufficiently large $j$, take one smaller accepted index matching $j$ modulo the modulus, and the actual extra index for the other. Polynomial evaluation gives the required area congruence. The proof of [pair isolation](collision.md) obtains a much stronger divisibility condition from the hypothesized exact sum.
+* [Inclusive slack](https://github.com/amcnamara/research-complexity/blob/b4173980cd93c3cbe330ade64c3b9e4a1fb37823/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-synth-slack/result.md) allows a smaller order. [Sublinear minority](https://github.com/amcnamara/research-complexity/blob/99dcd500cdd93afb29bfef609abd23738844d0ed/programs/uniformity-logic/sprints/bounded-invariance/runs/logic-dec27/tickets/logic-check-degree/review.md) has a sublinear threshold for both signs. Neither supplies this fixed near-half test at the chosen order.
+* [Dawar and Kopczyński, Theorem 2.4](https://lmcs.episciences.org/4050/pdf#page=4) gives affine order changes for spectra of partial injections with a degree-three encoding and additional unary predicates. The [preprint, version 4](https://arxiv.org/pdf/1609.01789v4#page=4) has the same theorem number. The present question fixes the sentence and requires a count across markings on a single uncoloured graph. [Bell, Hare and Shallit, version 1, Theorem 1.1](https://arxiv.org/pdf/1710.08353v1#page=2) characterizes asymptotic additive bases among automatic sets. Here we need exclusion at a specific arity on a padded target family and have no automaticity premise for the accepted set.
+
+**Priority open.** I checked the shared lexical and semantic index, pinned prior proofs, the offline academic graph and the cited primary statements. Queries included accepted area pairs, isolating frames, one damaged rectangle, bounded degree spectra and automatic sets as additive bases. The local history vectors were stale and some shards were lexical only. The offline graph used S2AG CS v2 of 2026-11-10 with citing years from 2020, arXiv 316 through 2026-12-25 and Crossref to arXiv of 2026-07. Searches in both citation directions for `arXiv:1609.01789` and `10.23638/LMCS-13(4:6)2017` had two S2AG citing leads and no S2AG references. For `arXiv:1710.08353` there were eight S2AG citing leads and no references there. The published DOI `10.1090/bproc/37` had Crossref reference leads but no S2AG identifier. The comparison uses the preprint's statement. Citation and edition coverage is incomplete.
+
+**Independent test.** Check the two-term proof when one numeral is so short that its rounded height vanishes, the constant term at height zero, and whether the missing-cut bound applies at exactly the paid order. For the next vote distinguish $h=B$ from $h=B+1$. The latter needs to lose the isolate vote when two vertices remain. A further advance on unrestricted orders would need a detecting order family beyond the two families when all their remainders pass, or a general argument over other orders.
