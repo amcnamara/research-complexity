@@ -273,15 +273,15 @@ def render(items, bodies, evidence):
     for subject, nums in buckets.items():
         main.extend(["", f'<a name="subject-{subject}"></a>', "", "## " + SUBJECTS[subject], ""])
         for num in nums:
-            link = linked_title(f"{num}. {families[num][1]}", f"catalogue/results/{page_id(num)}.md#result-{num}")
+            link = linked_title(f"{num}. {families[num][1]}", f"results/{page_id(num)}.md#result-{num}")
             main.append(f"- {link}")
     for num in sorted(families, key=int):
         subject, title = families[num]
         page = pages[page_id(num)]
         if not page:
-            page.extend(["# Result families", "", "[All disciplines and families](../../CONTENTS.md)", ""])
+            page.extend(["# Result families", "", "[All disciplines and families](../CONTENTS.md)", ""])
         page.extend([f'<a name="result-{num}"></a>', "", f"## {num}. {label(title)}", "",
-                     f"[{SUBJECTS[subject]}](../../CONTENTS.md#subject-{subject})", ""])
+                     f"[{SUBJECTS[subject]}](../CONTENTS.md#subject-{subject})", ""])
         for heading in SECTIONS:
             rows = groups[num].get(heading, [])
             if not rows:
@@ -297,7 +297,7 @@ def render(items, bodies, evidence):
                 link = linked_title(f"{other}. {families[other][1]}", f"{page_id(other)}.md#result-{other}")
                 page.append(f"- {link}")
             page.append("")
-    result = {ROOT / "CONTENTS.md": main}
+    result = {CAT / "CONTENTS.md": main}
     result.update({CAT / "results" / (p + ".md"): lines for p, lines in pages.items()})
     return {p: "\n".join(lines).rstrip() + "\n" for p, lines in result.items()}
 

@@ -24,6 +24,7 @@ NAV = '<script type="application/json" id="archive-navigation">'
 # Publications themselves must not trigger an endless sequence of quiet-hour refreshes.
 PUBLICATION_FILES = {"graph/research-tree.html", "graph/research-tree.jsonl", "graph/search_checkpoint.py",
                      "graph/update_research_tree.py", ".github/workflows/research-graph-pages.yml"}
+# Retain former guide and catalogue paths when replaying the historical ledger.
 PUBLICATION_GUIDES = {"README.md", "SUPERVISOR.md", "RESEARCHER.md"}
 FAMILIES = set("WSJTDBGPAKFM")
 STATUSES = {"direction", "record", "open", "proved", "failure", "park", "barrier", "correction", "reopened"}

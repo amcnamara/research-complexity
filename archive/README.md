@@ -1,6 +1,6 @@
 # Research archive
 
-Reports are grouped by the mathematical question that drove the work. A report can include results from several lines of research. For the current questions, see the [research frontier](../FRONTIER.md). The [result catalogue](../CONTENTS.md) links individual proofs, programs and checks.
+Reports are grouped by the mathematical question that drove the work. A report can include results from several lines of research. The [original frontier](../FRONTIER.md) records questions from the earlier research windows. For current questions, start with the [program map](../programs/README.md). The [result catalogue](../catalogue/CONTENTS.md) links individual proofs, programs and checks.
 
 ## Two-bit sampling
 

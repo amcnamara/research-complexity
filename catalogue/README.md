@@ -1,6 +1,6 @@
 # Maintaining the mathematics result catalogue
 
-[Browse the catalogue](../CONTENTS.md). Each family has a permanent project number, a descriptive mathematical title and one primary discipline. OpenAI's overview supplies the 17 discipline names, identifiers and display order. Family numbers in the two repositories are independent. [Upstream taxonomy at the version used](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/overview.tex)
+[Browse the catalogue](CONTENTS.md). Each family has a permanent project number, a descriptive mathematical title and one primary discipline. OpenAI's overview supplies the 17 discipline names, identifiers and display order. Family numbers in the two repositories are independent. [Upstream taxonomy at the version used](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/overview.tex)
 
 ## Adding a result
 

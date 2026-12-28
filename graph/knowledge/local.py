@@ -104,7 +104,6 @@ def project_inputs():
         "graph/research-tree.html",
         "catalogue/*.tsv",
         ":(top,glob)*.md",
-        ":(top,exclude)CONTENTS.md",
     )
     h = hashlib.sha256(raw)
     for path in sorted(
@@ -627,7 +626,7 @@ def build_local():
         registry(g, items, model, labels, members, evidence, refs)
         index_files(g, items, bodies, members, labels, board, codes, pointers)
         for p in sorted(cat.git("ls-files", "--", "*.md").decode().splitlines()):
-            if p in items or p.startswith(("catalogue/", "graph/math/")) or p == "CONTENTS.md":
+            if p in items or p.startswith(("catalogue/", "graph/math/")):
                 continue
             if "/" in p and not p.startswith(("metrics/", "graph/index.md")):
                 continue

@@ -517,7 +517,7 @@ Admissions stop at 12:55:52 UTC. The soft target remains 14:55:52 UTC, with late
 
 ## 12:00 UTC · When the error tolerance changes the price
 
-**Reviewed from `0e68a4d2732f12e0b9cc2b42b0853f1471dc3950` through `0c991430bbb6393a96e04102f46ee86343a3ff04`**, on the same ancestry. The [research tree](../../graph/research-tree.html) adds 34 decisions across 64 commits and 212 changed files. The [search receipt](../search-checkpoints/rebuilds/2026-12-20T120000Z.json) records the reused Lean manifest and its digest. The [catalogue](../../CONTENTS.md) includes the 188 research files added in this interval. Later results below are identified separately.
+**Reviewed from `0e68a4d2732f12e0b9cc2b42b0853f1471dc3950` through `0c991430bbb6393a96e04102f46ee86343a3ff04`**, on the same ancestry. The [research tree](../../graph/research-tree.html) adds 34 decisions across 64 commits and 212 changed files. The [search receipt](../search-checkpoints/rebuilds/2026-12-20T120000Z.json) records the reused Lean manifest and its digest. The [catalogue](../../catalogue/CONTENTS.md) includes the 188 research files added in this interval. Later results below are identified separately.
 
 ### What changes when the first message moves?
 
@@ -588,7 +588,7 @@ At 12:06:53 UTC the board at revision 2147 showed a matching live lease and chec
 
 ## 13:00 UTC · Learning from original paths and the price of consistency
 
-**Reviewed from `0c991430bbb6393a96e04102f46ee86343a3ff04` through `9075e3db24fcd5ed7dca5e399e948b1b10078fb3`** on the same ancestry. The [offline tree](../../graph/research-tree.html) retains earlier decisions and adds 33 linked entries across 62 commits and 202 changed paths. The [catalogue](../../CONTENTS.md) adds 178 research files. The [Lean search rebuild](../search-checkpoints/rebuilds/2026-12-20T130000Z.json) records the reused manifest and SHA-256. Follow-ups after this pin appear separately below.
+**Reviewed from `0c991430bbb6393a96e04102f46ee86343a3ff04` through `9075e3db24fcd5ed7dca5e399e948b1b10078fb3`** on the same ancestry. The [offline tree](../../graph/research-tree.html) retains earlier decisions and adds 33 linked entries across 62 commits and 202 changed paths. The [catalogue](../../catalogue/CONTENTS.md) adds 178 research files. The [Lean search rebuild](../search-checkpoints/rebuilds/2026-12-20T130000Z.json) records the reused manifest and SHA-256. Follow-ups after this pin appear separately below.
 
 ### Which conditional samples suffice?
 
