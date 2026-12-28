@@ -1,8 +1,53 @@
+import base64
+import gzip
 import json
+import unittest
 from pathlib import Path
 
-from . import board, dashboard
+from . import board, dashboard, dashboard_history
 from .test_board import Fixture
+
+
+class Archive(unittest.TestCase):
+    def test_program_lifecycle_uses_the_actual_run_phase(self):
+        for status, expected in [("accepting", "active"), ("draining", "active"),
+                                 ("stopped", "paused"), ("ended", "paused")]:
+            runs = [{"status": status, "run": "trial"}]
+            self.assertEqual(dashboard.program_status({}, runs), expected)
+        self.assertEqual(dashboard.program_status({}, [{"status": "planned", "run": ""}]), "planned")
+        archived = {"status": "archived"}
+        self.assertEqual(dashboard.program_status(archived, runs), "archived")
+        self.assertEqual(dashboard.program_status(archived, runs + [{"status": "accepting"}]), "active")
+
+    def test_all_legacy_evidence_has_a_program_and_sprint(self):
+        root = Path(dashboard.__file__).resolve().parents[1]
+        packed = (root / "graph/research-tree.html").read_bytes().split(b'id="metapack">', 1)[1]
+        notes = [(str(f.relative_to(root)), "") for f in (root / "metrics").rglob("*.md")]
+        families = dashboard.catalogue(root)
+        history = dashboard_history.load_history(packed, families, notes)
+        sprints = {s["id"]: s for p in history for s in p["sprints"]}
+        meta = json.loads(gzip.decompress(base64.b64decode(packed.split(b"</script>", 1)[0])))
+        self.assertCountEqual([i for s in sprints.values() for i in s["cases"]],
+                              [case["id"] for case in meta["entries"]])
+        self.assertEqual({int(i.split(".")[0][1:]) for i in sprints["iterations"]["cases"]},
+                         set(range(1, 38)))
+        decisions = [i for s in sprints.values() for i in s["decisions"]]
+        self.assertEqual(len(decisions), len(set(decisions)))
+        self.assertEqual(len(decisions), 3543)
+        self.assertIn("physical-notebooks", sprints["physical-models"]["decisions"])
+        self.assertEqual({i for s in sprints.values() for i in s["families"]}, set(range(len(families))))
+        reports = [i for s in sprints.values() for i in s["notes"]]
+        self.assertEqual(len(reports), len(set(reports)))
+        self.assertTrue({p for p, _ in notes}.issubset(reports))
+        for sprint in sprints.values():
+            for path in sprint.get("reports", []):
+                self.assertIn(path, sprint["notes"])
+                self.assertTrue((root / path).is_file(), path)
+            for path in sprint.get("links", {}).values():
+                if path.startswith("#decision/"):
+                    self.assertIn(path.split("/")[1], decisions)
+                elif not path.startswith("#"):
+                    self.assertTrue((root / path).is_file(), path)
 
 
 class Portfolio(Fixture):

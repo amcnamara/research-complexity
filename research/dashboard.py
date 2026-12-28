@@ -9,13 +9,40 @@ from copy import deepcopy
 from pathlib import Path
 
 if __package__:
-    from . import register
+    from . import dashboard_history, register
 else:
+    import dashboard_history
     import register
 
 
 def read(path):
     return json.loads(path.read_text())
+
+
+def program_status(program, runs):
+    """The dashboard's editorial status never opens or closes a board."""
+    if any(r["status"] in ("accepting", "draining") for r in runs):
+        return "active"
+    if program.get("status") == "archived":
+        return "archived"
+    if any(r["run"] for r in runs):
+        return "paused"
+    return "planned"
+
+
+def report_title(path, run):
+    """Prefer a substantive heading. Many meeting notes only have a timestamp."""
+    suffix = re.sub(r"^\d{4}-\d\d-\d\d-\d{6}-", "", path.stem)
+    special = {"startup": "Opening questions", "cutoff": "Cutoff review", "closeout": "Final review"}
+    if suffix in special:
+        return special[suffix]
+    with path.open(encoding="utf-8") as source:
+        title = next((s[2:].strip() for s in source if s.startswith("# ")), "")
+    if run and run in title:
+        title = title.split(run, 1)[1].strip(" ·—:-")
+    if not title or re.match(r"^\d", title) or " UTC" in title:
+        title = suffix.replace("-", " ")
+    return title[:1].upper() + title[1:]
 
 
 def assignment_text(question, formulas):
@@ -105,6 +132,9 @@ def collect(root, live=None):
                         for p in sorted(base.glob("reports/*.md"))
                     ],
                 )
+                snapshot["reportTitles"] = {
+                    path: report_title(root / path, key) for path in snapshot["reports"]
+                }
                 for t in snapshot["tickets"]:
                     t["basis"] = spec.get("starting_points", {}).get(t["family"], {})
                     source = base / "results" / (t["id"] + ".json")
@@ -141,6 +171,9 @@ def collect(root, live=None):
                     if formulas := assignments.get(t["key"]):
                         t["displayQuestion"] = assignment_text(t["question"], formulas)
                 runs.append(snapshot)
+        program["status"] = program_status(
+            program, [r for r in runs if r["program"] == program["id"]]
+        )
     programs.sort(key=lambda program: program.get("order", 100))
     return {"programs": programs, "runs": runs, "externalCommits": display.get("externalCommits", {})}
 
@@ -362,6 +395,7 @@ def render(root, target, *, repo=None, live=None):
         b'<script type="text/plain" id="metapack">', 1
     )
     packed, script = packed.rsplit(b'<script>\n"use strict";', 1)
+    data["history"] = dashboard_history.load_history(packed, data["catalogue"], data["reports"])
     header = replace_once(
         start.decode().replace(
             "The computational value of information · Research atlas", "Research atlas"
