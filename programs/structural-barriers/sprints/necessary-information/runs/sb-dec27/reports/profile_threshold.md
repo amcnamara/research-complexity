@@ -1,6 +1,6 @@
 # When noisy reports still permit bounded chains
 
-**Alignment supplement, 28 December 2026. Candidate for the [chain obligation](../../../../../../OBLIGATIONS.md).** This extends the [one-bit unit-weight argument](https://github.com/amcnamara/research-complexity/blob/b10f7e1269673ec0bfad7e0d18aaa7f2cc4cec0b/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/proof.md). The changes are arbitrary fixed alphabet size, logarithmic cost in the inverse error gap, and two ways to handle overlapping rectangles at arbitrary fractional weight.
+**Alignment supplement, 28 December 2026. Candidate for the [chain obligation](../../../../../OBLIGATIONS.md).** This extends the [one-bit unit-weight argument](https://github.com/amcnamara/research-complexity/blob/b10f7e1269673ec0bfad7e0d18aaa7f2cc4cec0b/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/proof.md). The changes are arbitrary fixed alphabet size, logarithmic cost in the inverse error gap, and two ways to handle overlapping rectangles at arbitrary fractional weight.
 
 ## Statement
 
@@ -112,6 +112,39 @@ Averaging over tapes, pointwise accuracy requires at least $`k(1-2e)\gt k/3\gt\s
 
 Now retain one copy of each profile and transpose the matrix so these profiles are distinct columns. Both shattering dimensions are less than $`2^k`$. Indeed, all prefixes on an ordered set of that size would give the excluded threshold in one of the two orientations. Apply [Tomáš Hons, A Polynomial Ramsey Statement for Bounded VC-dimension, Theorem 3](https://arxiv.org/pdf/2502.20461#page=2). With $K$ distinct columns this supplies a square of side at least order $`K^{c}`$ for some $`c\gt0`$ depending only on $M$, constant separately above, on and below the diagonal, with at least two different entries among the three constants. Undoing the transpose preserves this property. If the off-diagonal constants differ, reversing both orders or complementing outputs as needed gives a threshold. Otherwise we have equality or its complement, so its side is at most $`1/((1+\lambda)\epsilon)`$ by (4). This proves (8). For no questions allow a single empty profile. The external theorem supplies the polynomial dependence. The elementary extraction in the one-bit proof only needs minor changes for mere finiteness.
 
+### An explicit bound when the alphabet grows
+
+The parallel [one-bit rate refinement](https://github.com/amcnamara/research-complexity/blob/d3c2f423ea7be0b2f8e8050a3473d01d38669921/programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/rate.md) proves the same logarithmic rate for two labels by a direct mistake-tree count. The following extension to $M$ labels proves (8) without a Ramsey theorem and gives uniform constants.
+
+Let $d$ be the largest depth of a complete binary question tree with every path realized by some profile. Choose a uniform path of $d$ bits and a realizing input for each path. A fixed tape and fixed message predict each next bit using only the preceding bits. Thus for that message the probability of any prescribed pattern of mistakes is $`2^{-d}`$, by successive conditioning. Write $`W_m`$ for its total mistakes. The message actually sent may depend on the entire path. Its average mistakes over paths and tapes are at most $`ed`$, since each path fixes its input and all questions before the tape is drawn. For $`t\gt0`$, Jensen and the bound of a maximum by a sum give
+
+```math
+\exp(-ted)\le\mathbb E\exp(-t W_{\rm sent})
+\le \sum_{m=1}^M\mathbb E\exp(-tW_m)
+=M\left(\frac{1+\exp(-t)}2\right)^d .
+```
+
+Take $`t=\ln((1-e)/e)`$, or the limit at zero error. With binary entropy $`H_2`$ and $`S=\lfloor1/((1+\lambda)\epsilon)\rfloor`$, this gives
+
+```math
+d\le\frac{\log_2 M}{1-H_2(e)},\qquad K\le(2S)^d .
+\qquad (9)
+```
+
+For the count, depth zero allows just one distinct row. At positive depth each question has a side of depth at most $`d-1`$ or an empty side, since otherwise one can put two depth $d$ trees below that question. Mark such a side, with at most $`B=(2S)^{d-1}`$ profiles by induction. At most one profile is never marked. For every other profile choose a question marking it and draw arcs to all others marked at that question. Every induced undirected graph obtained by ignoring the orientations has average degree at most $`2(B-1)`$. Repeatedly taking a minimum-degree vertex and deleting it and its neighbors loses at most $`2B-1`$ vertices per choice. The chosen profiles have distinct chosen questions, and on the selected profiles each such question marks only its own profile. Flipping the answers at columns with zero marked realizes equality. By (4) at most $S$ profiles can be chosen. Thus $`K\le1+(2B-1)S\le(2S)^d`$.
+
+Since $`E_M\le E_2\lt1/3`$, both $`1-H_2(e)`$ and $`1/3-E_M`$ are bounded below by absolute positive constants. Equations (9) and the protocols below give, with **absolute** implied constants, the two alternatives
+
+```math
+\begin{array}{ll}
+p=O(w+abL), & q=b,\\[0pt]
+p=O(a(\log_2(w+1)+bL)), & q=O(wb).
+\end{array}
+\qquad (10)
+```
+
+The dependence on growing $M$ here is an upper bound. The matching order in the statement fixes $M$.
+
 ## Two protocols on the same sample
 
 Write $`\gamma=1/3-E_M\gt0`$. Draw
@@ -144,4 +177,10 @@ Consequently $`p=aR`$ and $`q=n(1+b)`$. Choose a default for no hit. In both pro
 
 Run `python3 -B profile_threshold.py` from this directory. Exact integer comparisons test (3) on 65,754 ordered class counts with up to five labels and twenty symbols. Rational checks cover 1,161 finite mixtures for square alphabets. On a two-tile domain with one supplier on both tiles, all 1,024 Boolean tables and all votes off the legal domain give 5,120 cases. Every retained answer at a legal question agrees. Always choosing the first available untested representative makes 4,096 individual answer errors.
 
-These are finite controls. The proof is written, with the polynomial extraction imported. Independent review should test (3) for decoders that accept multiple classes, the shattering orientation, and whether selection leaks the fresh tape. Priority remains open. No class consequence is claimed.
+These are finite controls. Both proofs are written. The first profile count imports a polynomial extraction theorem. The second derives an explicit bound from the mistake tree. Independent review should test (3) for decoders that accept multiple classes, the depth and counting steps in (9), and whether selection leaks the fresh tape. Priority remains open. No class consequence is claimed.
+
+## Alignment record
+
+At 02:24:36 UTC on 28 December the board had eight active owners with matching checkpoints and 139 closed tickets. Elapsed wall time was 14 h 48 min 45 s and working time was 9 h 48 min 45 s after the 300-minute interruption. The missed 01:35:51 audit is covered by the working-hour-nine review. The revised cutoff is 02:35:51 UTC, with soft review at 04:35:51 UTC. The many-receiver review had frozen its test before pinning the 15 unchanged files at `a45e80db1d83e5301de6c5d34b55389c5f06ae89`. It does not cover this supplement.
+
+Checked 21 suggested matches at `d72a30fcea6d54cb47e1a882702664dce8a3ee89` after the blind freezes. No new dependency was accepted. One two-pass review carried a stale flag. The nearest delayed-selector example charges head movement on independent data, whereas the split disclosure experiment charges reads with a late matching label. The erasure comparison lets losses vary with each negative, whereas the receiver experiment uses independent uniform masks conditional on counts. Neither comparison transfers its bound.
