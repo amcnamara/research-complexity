@@ -37,6 +37,8 @@ class Scheduling(Fixture):
         self.assertEqual(set(sent), {"onelead", "twolead"})
         for run in ("one", "two"):
             prompt = sent[run + "lead"]
+            self.assertIn("harness/skills/supervisor/SKILL.md", prompt)
+            self.assertIn("harness/README.md", prompt)
             token = prompt.split(f"accept {run} ")[1].split(".")[0]
             with self.assertRaises(ValueError):
                 dispatch.acknowledge(self.root, run, "other", token, now=self.start)
@@ -92,9 +94,11 @@ class Scheduling(Fixture):
         )
         self.issue("one")
         with patch("time.time", return_value=self.start):
-            self.assertEqual(
-                dispatch.assign(self.root, "one", "onelead", "same", lambda r, t, p: t),
-                "onea",
-            )
+            def send(root, thread, prompt):
+                self.assertIn("harness/skills/researcher/SKILL.md", prompt)
+                self.assertIn("harness/README.md", prompt)
+                return thread
+
+            self.assertEqual(dispatch.assign(self.root, "one", "onelead", "same", send), "onea")
             with self.assertRaises(ValueError):
                 dispatch.assign(self.root, "one", "twolead", "same", fail)

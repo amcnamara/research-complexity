@@ -1,6 +1,6 @@
 # The complexity of consistent representations
 
-**Opening brief and run-specific priorities.** The previous [information window](../../../../.tasks/information-dec20b/README.md) has expired. This document authorizes no execution. The [program](../../../../PROGRAM.md) governs scope and the [shared workflow](../../../../research/README.md) governs operations.
+**Opening brief and run-specific priorities.** The previous [information window](../../../../.tasks/information-dec20b/README.md) has expired. This document authorizes no execution. The [program](../../../../PROGRAM.md) governs scope and the [shared workflow](../../../../harness/README.md) governs operations.
 
 ## rep-dec25 priorities
 
@@ -59,14 +59,14 @@ These are proposed responsibilities. Board families identify seats. Use fresh ID
 
 ### Independent review handoff
 
-The supervisor gives CHECK only the mathematical statement before the [first test is frozen](../../../../research/README.md#independent-review). After freeze, supply the matching source and revision below. Use a separate ticket, freeze and pin for each review. The parent identifies the receiving investigation. The verdict covers the pinned source alone.
+The supervisor gives CHECK only the mathematical statement before the [first test is frozen](../../../../harness/README.md#independent-review). After freeze, supply the matching source and revision below. Use a separate ticket, freeze and pin for each review. The parent identifies the receiving investigation. The verdict covers the pinned source alone.
 
 | Review | Parent | Obligation | Historical source | Full commit on main |
 |---|---|---|---|---|
 | Opening replication | MIX | partition | [Late disclosure](../../../../metrics/information-dec20b/j20-supervisor-report-check.md) | `d27f426d35af5163930612aee2e0b325535e9bec` |
 | Follow-up if justified before cutoff | RANK | robust | [Branching trees](../../../../metrics/2026-12-23-tree-comparison.md) | `3b73557dcd0525ad70d0f40f9d61cf5d6ac6f06f` |
 
-Use `pin` with `--source` for these historical comparisons. Check for later corrections. If the target changes, state the new claim and revision explicitly. At each review distinguish an accepted premise from its application to the larger question. Use the [decision report](../../../../research/REPORT.md) at closeout.
+Use `pin` with `--source` for these historical comparisons. Check for later corrections. If the target changes, state the new claim and revision explicitly. At each review distinguish an accepted premise from its application to the larger question. Use the [decision report](../../../../harness/REPORT.md) at closeout.
 
 ### A concrete consistency test
 

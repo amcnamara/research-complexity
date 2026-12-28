@@ -1,6 +1,6 @@
 # Which algebraic lower bounds survive Boolean evaluation?
 
-[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Research sources](../../LITERATURE.md) · [Roster template](sprint.json) · [Workflow](../../../../research/README.md)
+[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Research sources](../../LITERATURE.md) · [Roster template](sprint.json) · [Workflow](../../../../harness/README.md)
 
 **First priority** is an estimate in an actual Boolean circuit model. SHIFT and FACE start from the unrestricted shifted Hamming matrix. CONTEXT and GRID test whether Boolean evaluation preserves the formal obstruction with shared products. DEPTH and DECISION test the two alternative explanations, a restricted proof model or a change of output language. Verify the recent threshold and Booleanization deposits before investing in their stated regimes.
 

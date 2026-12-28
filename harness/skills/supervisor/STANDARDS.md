@@ -1,6 +1,6 @@
 # Supervisor research standards
 
-Use the [supervisor skill](SKILL.md) and [run workflow](../../research/README.md) for operations. The named sprint supplies the scientific decisions, admission period and review criteria. The run board records the assigned owners and deadlines.
+Use the [supervisor skill](SKILL.md) and [run workflow](../../README.md) for operations. The named sprint supplies the scientific decisions, admission period and review criteria. The run board records the assigned owners and deadlines.
 
 ## Allocating researchers across proof routes
 
@@ -10,7 +10,7 @@ Each research owner must have a distinct mathematical decision, even when using 
 
 ## Coordinating researchers
 
-Use the [run workflow](../../research/README.md) for scoped admission, addressed assignments, reservations, audit receipts, and delivery to main. Verify each lease against its first checkpoint. Only the assigned supervisor issues tickets. Preserve the original owner for late returns. Consult other programs through their published evidence. Their clocks and queues are independent.
+Use the [run workflow](../../README.md) for scoped admission, addressed assignments, reservations, audit receipts, and delivery to main. Verify each lease against its first checkpoint. Only the assigned supervisor issues tickets. Preserve the original owner for late returns. Consult other programs through their published evidence. Their clocks and queues are independent.
 
 ## Protected investigations
 
@@ -54,7 +54,7 @@ Use the [researcher convention](../researcher/STANDARDS.md#writing-math-in-markd
 
 ## Cumulative research tree
 
-At launch, at each hourly audit and at review, pin the revision and publish a separate dated report in this run. Compare every investigation with prior results. Record matching owner checkpoints, open reviews, competing explanations and independently checked changes. Reference related runs by stable result ID and link older evidence at its original path. Publication refreshes the shared index. The dashboard derives its views from these records. Keep the [historical graph](../../graph/research-tree.html) intact.
+At launch, at each hourly audit and at review, pin the revision and publish a separate dated report in this run. Compare every investigation with prior results. Record matching owner checkpoints, open reviews, competing explanations and independently checked changes. Reference related runs by stable result ID and link older evidence at its original path. Publication refreshes the shared index. The dashboard derives its views from these records. Keep the [historical graph](../../../graph/research-tree.html) intact.
 
 ## Publication
 

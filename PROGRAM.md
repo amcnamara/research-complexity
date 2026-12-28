@@ -2,7 +2,7 @@
 
 > Develop a general mathematical theory of computational representation and information conversion that identifies the structural invariants governing representation, simulation, learning and information costs, establishes quantitative laws for their composition, and predicts the possibilities and limitations of efficient conversion across distinct mathematical settings.
 
-This charter records the information objective and its original investigations. [Representation complexity](programs/representation-complexity/README.md) carries this work forward. The [program map](programs/README.md) links the other research questions. For assignments, use the [named sprint and run board](research/README.md#how-the-harness-works). A charter or a previous assignment cannot start a run.
+This charter records the information objective and its original investigations. [Representation complexity](programs/representation-complexity/README.md) carries this work forward. The [program map](programs/README.md) links the other research questions. For assignments, use the [named sprint and run board](harness/README.md#how-the-harness-works). A charter or a previous assignment cannot start a run.
 
 ## External standard for continuation
 
@@ -83,4 +83,4 @@ A proof, counterexample or prior resolution closes one question. Record the chan
 
 For the original [sprint priorities](https://github.com/amcnamara/research-complexity/blob/2c9d8f1c1e20f6acb5d8d0965ce2af1fc79aa38e/PROGRAM.md#priorities-for-the-remaining-sprint), [six investigations](https://github.com/amcnamara/research-complexity/blob/2c9d8f1c1e20f6acb5d8d0965ce2af1fc79aa38e/PROGRAM.md#six-investigations-with-different-decisions) and [independent roles](https://github.com/amcnamara/research-complexity/blob/2c9d8f1c1e20f6acb5d8d0965ce2af1fc79aa38e/PROGRAM.md#two-independent-roles), see the archived brief. The [opening representation sprint](programs/representation-complexity/sprints/consistent-representations/SPRINT.md) later used those roles for different decisions.
 
-[Supervisor](skills/supervisor/SKILL.md) · [Researcher](skills/researcher/SKILL.md) · [Current evidence](programs/representation-complexity/STATE.md) · [Strategy](programs/representation-complexity/STRATEGY.md) · [Frontier](programs/representation-complexity/FRONTIER.md) · [Proof obligations](programs/representation-complexity/OBLIGATIONS.md)
+[Supervisor](harness/skills/supervisor/SKILL.md) · [Researcher](harness/skills/researcher/SKILL.md) · [Current evidence](programs/representation-complexity/STATE.md) · [Strategy](programs/representation-complexity/STRATEGY.md) · [Frontier](programs/representation-complexity/FRONTIER.md) · [Proof obligations](programs/representation-complexity/OBLIGATIONS.md)

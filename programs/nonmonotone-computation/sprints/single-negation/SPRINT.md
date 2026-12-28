@@ -1,6 +1,6 @@
 # The complexity of a single negation
 
-[Nonmonotone computation](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Previous closeout](../negation-budgets/runs/neg-dec25/reports/2026-12-26-122058-closeout.md) · [Manifest](sprint.json) · [Workflow](../../../../research/README.md)
+[Nonmonotone computation](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Previous closeout](../negation-budgets/runs/neg-dec25/reports/2026-12-26-122058-closeout.md) · [Manifest](sprint.json) · [Workflow](../../../../harness/README.md)
 
 **Can removing one NOT force superpolynomial size for a single monotone Boolean output, even when the whole circuit may be redesigned?** The [two parallel programs](../../../negation-bounds.md) ask how many NOTs are necessary or sufficient. Here we ask how much circuit size changes when the allowance drops by exactly one.
 
@@ -65,7 +65,7 @@ Leave seed and graph lower bounds to [hardness preservation](../../../negation-l
 
 Check the [Cslib adjacent-budget transfer](https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Circuit/Boolean/NegationTransfer/Transfer.html), where the resulting function can be nonmonotone, and [Kardeş, sections 5–6](https://arxiv.org/pdf/2612.00464) on fixed savings and the separate class threshold. Keep attribution and mathematical review independent.
 
-This brief is dormant. Only a separately authorized launch supplies the new run ID and UTC clock. Reuse the shared scheduler. Each launch needs one dedicated supervisor and eight distinct researchers. All nine sessions use GPT-6.3-Astra with Max reasoning. Keep the roster private. Only the supervisor sends `[Nonmonotone computation]` events to the launching conversation when notifications are requested. Use the [scoped workflow](../../../../research/README.md) and [decision report](../../../../research/REPORT.md). Issue new tickets under `sn-`. Verify initial checkpoints against the roster, then check staffing every 15 minutes. Publish each result and hourly reports through the shared helper. Keep published and pending results distinct.
+This brief is dormant. Only a separately authorized launch supplies the new run ID and UTC clock. Reuse the shared scheduler. Each launch needs one dedicated supervisor and eight distinct researchers. All nine sessions use GPT-6.3-Astra with Max reasoning. Keep the roster private. Only the supervisor sends `[Nonmonotone computation]` events to the launching conversation when notifications are requested. Use the [scoped workflow](../../../../harness/README.md) and [decision report](../../../../harness/REPORT.md). Issue new tickets under `sn-`. Verify initial checkpoints against the roster, then check staffing every 15 minutes. Publish each result and hourly reports through the shared helper. Keep published and pending results distinct.
 
 | Elapsed | Supervisor decision |
 |---|---|

@@ -4,7 +4,7 @@
 
 [State](STATE.md) · [Strategy](STRATEGY.md) · [Frontier](FRONTIER.md) · [Proof obligations](OBLIGATIONS.md) · [Literature](LITERATURE.md) · [Search record](SEARCH.md) · [Opening sprint](sprints/necessary-information/SPRINT.md)
 
-**Program 11, prepared and unlaunched.** The opening sprint has one supervisor and eight roles. Its ten-hour admission period and twelve-hour review begin only with a separately authorized run. The [shared workflow](../../research/README.md) governs that run. No existing team, ticket or clock is inherited.
+**Program 11, prepared and unlaunched.** The opening sprint has one supervisor and eight roles. Its ten-hour admission period and twelve-hour review begin only with a separately authorized run. The [shared workflow](../../harness/README.md) governs that run. No existing team, ticket or clock is inherited.
 
 ## The first test
 

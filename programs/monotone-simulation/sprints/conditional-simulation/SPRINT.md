@@ -1,6 +1,6 @@
 # How far can a small source lower the required negation budget?
 
-[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Shared comparison](../../../negation-bounds.md) · [Roster template](sprint.json) · [Workflow](../../../../research/README.md)
+[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Shared comparison](../../../negation-bounds.md) · [Roster template](sprint.json) · [Workflow](../../../../harness/README.md)
 
 Lower the conditional upper budget for K3 assuming polynomial ordinary circuit size. Compare native HC separately. Seek one exponent that works for a growing saving. A proof on every monotone input would be stronger than required. Test which failures are specific to padding, rankings or a prescribed representation. Keep the existence hypothesis explicit in every report.
 

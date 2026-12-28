@@ -1,6 +1,6 @@
 # Can overlapping inputs preserve hardness near the negation limit?
 
-[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Shared comparison](../../../negation-bounds.md) · [Roster template](sprint.json) · [Workflow](../../../../research/README.md)
+[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Shared comparison](../../../negation-bounds.md) · [Roster template](sprint.json) · [Workflow](../../../../harness/README.md)
 
 Raise the lower budget on the fixed K3 family, or prove a barrier explaining why a whole class of restrictions cannot do so. Keep native HC separate. Every proposed lower bound must survive unlimited depth, sharing and redesign in the agreed gate basis. An easy family can falsify a method. It cannot replace the target.
 

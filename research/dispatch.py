@@ -79,7 +79,7 @@ def assign(root, run, owner, key, send=queue):
             else "Read the assigned SPRINT.md. "
         )
         prompt = (
-            f"Use $researcher and skills/researcher/SKILL.md in this checkout. "
+            "Follow harness/skills/researcher/SKILL.md and harness/README.md in this checkout. "
             f"Program {c['program']}, sprint {c['sprint']}, run {run}, role {role}, ticket {key}. "
             f"{reading}Check ownership with python3 -m research ticket {run} show {key}. "
             f"Claim only this ticket before {tickets.utc(c['cutoff'])}. If stale, stop. "
@@ -121,7 +121,7 @@ def dispatch(root, run, send=queue, now=None):
         )
         scope = f"{c['program']}/sprints/{c['sprint']}"
         prompt = (
-            f"Use $supervisor and skills/supervisor/SKILL.md in this checkout. "
+            "Follow harness/skills/supervisor/SKILL.md and harness/README.md in this checkout. "
             f"Run {run}, programs/{scope}/SPRINT.md. Scheduled {kind} at {tickets.utc(slot)}. "
             f"First run python3 -m research accept {run} {token}. If refused, stop. "
             f"Cutoff {tickets.utc(c['cutoff'])}, soft review {tickets.utc(c['review'])}. "

@@ -1,6 +1,6 @@
 # When does a proof lower bound survive shared computation?
 
-[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Research sources](../../LITERATURE.md) · [Roster template](sprint.json) · [Workflow](../../../../research/README.md)
+[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Research sources](../../LITERATURE.md) · [Roster template](sprint.json) · [Workflow](../../../../harness/README.md)
 
 **First priority** is the cost of replacing a growing index gadget by a small one while retaining a lower bound for arbitrary rectangle DAGs. Compare against the full-product case and a correlated control on the same refutation. Track resolution width separately from coefficient mass. The second priority is a costed embedding into a specific circuit game. Neither task assumes an unrestricted circuit consequence.
 

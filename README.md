@@ -31,7 +31,7 @@ A **program** defines a long-term question and tracks what remains to be proved.
 
 ### How teams work in parallel
 
-One [scheduler](research/dispatch.py) prompts each [supervisor](skills/supervisor/SKILL.md) according to the schedule for that run. The supervisor decides which questions to pursue. [Researchers](skills/researcher/SKILL.md) claim tickets and record progress on their [local board](research/board.py). At the cutoff, new assignments stop and researchers can finish work already in progress.
+One [scheduler](research/dispatch.py) prompts each [supervisor](harness/skills/supervisor/SKILL.md) according to the schedule for that run. The supervisor decides which questions to pursue. [Researchers](harness/skills/researcher/SKILL.md) claim tickets and record progress on their [local board](research/board.py). At the cutoff, new assignments stop and researchers can finish work already in progress.
 
 ```mermaid
 flowchart TD
@@ -87,9 +87,9 @@ sequenceDiagram
     end
 ```
 
-Each program’s [proof register](https://amcnamara.github.io/research-complexity/#proof-paths) separates each claim from the evidence for it and the next test it needs. In a [decision report](research/REPORT.md), the supervisor weighs the evidence and explains which questions to pursue, narrow or set aside. If a reviewed file changes, the dashboard and index flag the verdict for reassessment.
+Each program’s [proof register](https://amcnamara.github.io/research-complexity/#proof-paths) separates each claim from the evidence for it and the next test it needs. In a [decision report](harness/REPORT.md), the supervisor weighs the evidence and explains which questions to pursue, narrow or set aside. If a reviewed file changes, the dashboard and index flag the verdict for reassessment.
 
-The [harness guide](research/README.md#how-the-harness-works) covers the full workflow, including independent review, publication and recovery.
+The [harness guide](harness/README.md#how-the-harness-works) covers the full workflow, including independent review, publication and recovery.
 
 ## Which files to use
 
@@ -97,7 +97,7 @@ The [harness guide](research/README.md#how-the-harness-works) covers the full wo
 |---|---|
 | What is the project trying to prove? | [GOAL.md](GOAL.md) fixes the original success condition. [PROGRAM.md](PROGRAM.md) describes the information research objective. |
 | What is the current research question? | Open a [program](programs/README.md) and read its own `STATE.md`, `STRATEGY.md`, `FRONTIER.md` and `OBLIGATIONS.md`. |
-| Who can start or change a run? | [AGENTS.md](AGENTS.md) and the [harness guide](research/README.md) explain authorization, the sprint brief, the private board and the two roles. |
+| Who can start or change a run? | [AGENTS.md](AGENTS.md) and the [harness guide](harness/README.md) explain authorization, the sprint brief, the private board and the two roles. |
 | Where are the results? | Each sprint’s `runs/` directory holds published tickets, results and reports. The [catalogue](catalogue/CONTENTS.md) and [archive](archive/README.md) cover the earlier work. |
 
 The root [state](STATE.md), [strategy](STRATEGY.md), [frontier](FRONTIER.md) and [proof register](OBLIGATIONS.md) are historical. Their paths support [search by source line](graph/knowledge/README.md#research-history), [equation previews](graph/math/README.md) and citations in older proofs. Use them to trace a result back to its source. The [program records](programs/README.md) carry subsequent work.

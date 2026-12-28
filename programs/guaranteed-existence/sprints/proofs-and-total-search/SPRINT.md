@@ -1,6 +1,6 @@
 # The cost of certifying guaranteed answers
 
-**Opening brief and run-specific priorities.** [Program](../../README.md) · [Register](../../OBLIGATIONS.md) · [Roster template](sprint.json) · [Run workflow](../../../../research/README.md)
+**Opening brief and run-specific priorities.** [Program](../../README.md) · [Register](../../OBLIGATIONS.md) · [Roster template](sprint.json) · [Run workflow](../../../../harness/README.md)
 
 ## total-dec25 priorities
 

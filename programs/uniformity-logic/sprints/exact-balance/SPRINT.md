@@ -1,6 +1,6 @@
 # Can one graph size distinguish E from NE?
 
-[Program](../../README.md) · [Register](../../OBLIGATIONS.md) · [Evidence and controls](CONTROL.md) · [Literature](LITERATURE.md) · [Search record](SEARCH.md) · [Team](sprint.json) · [Workflow](../../../../research/README.md)
+[Program](../../README.md) · [Register](../../OBLIGATIONS.md) · [Evidence and controls](CONTROL.md) · [Literature](LITERATURE.md) · [Search record](SEARCH.md) · [Team](sprint.json) · [Workflow](../../../../harness/README.md)
 
 **Decision for this sprint.** Determine whether the number of successful markings can be tested without reconstructing a computation. Start with one fixed sentence on graphs of maximum degree three. Give priority to an algorithm for existence at one size, or to a necessary condition that applies to every deterministic size algorithm. Another hard encoding alone earns no extension.
 

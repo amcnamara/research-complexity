@@ -1,6 +1,6 @@
 # Lifting beyond monotone computation
 
-[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Previous closeout](../shared-computation/runs/lift-dec27/reports/2026-12-27-112445-closeout.md) · [Starting argument](CONTROL.md) · [Manifest](sprint.json) · [Workflow](../../../../research/README.md)
+[Program](../../README.md) · [Proof register](../../OBLIGATIONS.md) · [Previous closeout](../shared-computation/runs/lift-dec27/reports/2026-12-27-112445-closeout.md) · [Starting argument](CONTROL.md) · [Manifest](sprint.json) · [Workflow](../../../../harness/README.md)
 
 **First decision.** Can a single shared NOT, whose input can depend on the entire word, defeat the fixed-gadget lower bound after closing the promise under the monotone order? Price its producer, all uses and the complete circuit. A new lower bound or a cheap separator under exactly these rules would each change the next investment. In parallel, establish what the earlier expander result adds to the external benchmark and which reductions necessarily lose a logarithm.
 

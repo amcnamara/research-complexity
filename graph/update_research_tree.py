@@ -49,7 +49,8 @@ def publication_only(paths):
                 {"graph/ontology.py", "graph/evaluate_ontology.py", "graph/test_ontology.py",
                  "graph/test_literature.py", "graph/test_applicability.py", "graph/evaluate_literature.py"}}
     if ontology:
-        paths -= {".gitignore", "skills/supervisor/SKILL.md", "skills/researcher/SKILL.md"}
+        paths -= {".gitignore", "skills/supervisor/SKILL.md", "skills/researcher/SKILL.md",
+                  "harness/skills/supervisor/SKILL.md", "harness/skills/researcher/SKILL.md"}
         paths = {p for p in paths if not p.startswith("graph/math/")}
     publication = ontology | {p for p in paths if p in PUBLICATION_FILES or p.startswith(("catalogue/", "metrics/search-checkpoints/"))
                    or p in {"CONTENTS.md", "graph/result_catalogue.py", "graph/search_archive.py"}}

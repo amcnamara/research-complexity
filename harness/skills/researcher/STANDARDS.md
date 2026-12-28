@@ -1,6 +1,6 @@
 # Researcher standards
 
-**CHECK timing.** Defer these standards until after the [independent review freeze](../../research/README.md#independent-review). Use the [researcher skill](SKILL.md) for the initial steps.
+**CHECK timing.** Defer these standards until after the [independent review freeze](../../README.md#independent-review). Use the [researcher skill](SKILL.md) for the initial steps.
 
 The assigned program and sprint determine the question and the decision it informs. The run board records your role, ticket and cutoff. Preserve earlier evidence and use a separate ticket directory for new work.
 
@@ -8,11 +8,11 @@ The assigned program and sprint determine the question and the decision it infor
 
 Give the closest primary source and locator where available, the hypothesis or resource accounting that changes the answer, and the external consequence. Report any known implication immediately to the supervisor. If priority is unresolved, say so. Preserve the proof and distinguish deductions from published statements.
 
-For prior art, use the [offline academic graph](../../graph/knowledge/README.md#academic-graph) alongside semantic search. Search key terminology, check references and citing papers under both preprint and published identifiers, and inspect primary statements. Record the snapshot dates, unresolved editions and material coverage gaps. A local miss leaves priority open. Use current external sources for recent or missing work.
+For prior art, use the [offline academic graph](../../../graph/knowledge/README.md#academic-graph) alongside semantic search. Search key terminology, check references and citing papers under both preprint and published identifiers, and inspect primary statements. Record the snapshot dates, unresolved editions and material coverage gaps. A local miss leaves priority open. Use current external sources for recent or missing work.
 
-For a new [structural prediction](../../PROGRAM.md#testing-a-structural-prediction), record the invariant, allowed operations, composition rule and predicted outcome in a checkpoint before testing the receiving case. If you already know the result, identify it as retrospective. State which cost and approximation regime your evidence addresses. Continue the assigned scope.
+For a new [structural prediction](../../../PROGRAM.md#testing-a-structural-prediction), record the invariant, allowed operations, composition rule and predicted outcome in a checkpoint before testing the receiving case. If you already know the result, identify it as retrospective. State which cost and approximation regime your evidence addresses. Continue the assigned scope.
 
-When a result bears on [transfer across models](../../PROGRAM.md#transfer-across-computational-models), identify the shared structure and which guarantee survives the conversion. Report any change in observations, error, timing or resources. A failed implication is useful evidence. Continue your assigned investigation.
+When a result bears on [transfer across models](../../../PROGRAM.md#transfer-across-computational-models), identify the shared structure and which guarantee survives the conversion. Report any change in observations, error, timing or resources. A failed implication is useful evidence. Continue your assigned investigation.
 
 ## Choosing a research ticket
 
@@ -22,13 +22,13 @@ At your first checkpoint include the lease epoch, checkout, starting revision, p
 
 ## Compare the problem across fields
 
-Record the exact observations and their timing, permissible representation, free and paid randomness, message or component cost, error metric and order of quantifiers. State the family and the scale at which success would matter. Test the simplest adverse case. After any required review freeze, search the [program records and cumulative history](../../graph/knowledge/README.md#research-history) by operation and aliases. Check original proofs, later corrections and primary papers. Check theorem numbers, versions, guarantees and missing hypotheses. Give the recipient of any proposed transfer a reproducible test. Preserve literature priority separately from validity.
+Record the exact observations and their timing, permissible representation, free and paid randomness, message or component cost, error metric and order of quantifiers. State the family and the scale at which success would matter. Test the simplest adverse case. After any required review freeze, search the [program records and cumulative history](../../../graph/knowledge/README.md#research-history) by operation and aliases. Check original proofs, later corrections and primary papers. Check theorem numbers, versions, guarantees and missing hypotheses. Give the recipient of any proposed transfer a reproducible test. Preserve literature priority separately from validity.
 
 For CHECK name the linked parent, prior exposure and a distinct falsification method. For SYNTH record the other owner's planned test before the transfer, and their decision afterward. Neither role should silently become another coauthor of the same argument.
 
 ## Evidence and handback
 
-Put proofs and reproducible checks in dedicated files with stable paths. Record the precise statement, earlier guarantee, actual improvement or obstruction and the condition for reopening it. Distinguish derivation, numerical experiment, independent proof and formal coverage. Use the pinned Lean toolchain for a consequential lemma, report `#print axioms`, and identify all remaining premises. Follow [catalogue practice](../../catalogue/README.md). Send the supervisor your parent, related results and graph evidence.
+Put proofs and reproducible checks in dedicated files with stable paths. Record the precise statement, earlier guarantee, actual improvement or obstruction and the condition for reopening it. Distinguish derivation, numerical experiment, independent proof and formal coverage. Use the pinned Lean toolchain for a consequential lemma, report `#print axioms`, and identify all remaining premises. Follow [catalogue practice](../../../catalogue/README.md). Send the supervisor your parent, related results and graph evidence.
 
 Use `publish` for intermediate work and `finish` for each completed result. The helper verifies delivery to `origin/main` before closure. Release genuinely unfinished work with a resumable record. Report immediately to the supervisor. Before cutoff propose a distinct successor on evidence. A local success never ends other investigations. After cutoff finish issued work only. Late handbacks are permitted. A user stop takes precedence.
 

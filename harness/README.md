@@ -1,4 +1,4 @@
-# Concurrent research runs
+# Research harness
 
 A **program** owns a scientific question and its history. A **sprint** is a reusable brief. A **run** is one authorized execution of that brief, with a unique ID, roster and clock. Multiple runs can share the primary checkout on `main`, even when they use the same brief. Always address a run by ID.
 
@@ -6,13 +6,13 @@ The [program map](../programs/README.md) explains the scientific relationships. 
 
 ## How the harness works
 
-One [scheduler](dispatch.py) serves the checkout. It prompts each run’s supervisor at scheduled intervals. The [supervisor](../skills/supervisor/SKILL.md) decides which questions to assign, and each [researcher](../skills/researcher/SKILL.md) claims a ticket on that run’s [board](board.py). The board tracks ownership, lease renewals and handoffs. Only the supervisor can issue new tickets.
+One [scheduler](../research/dispatch.py) serves the checkout. It prompts each run’s supervisor at scheduled intervals. The [supervisor](skills/supervisor/SKILL.md) decides which questions to assign, and each [researcher](skills/researcher/SKILL.md) claims a ticket on that run’s [board](../research/board.py). The board tracks ownership, lease renewals and handoffs. Only the supervisor can issue new tickets.
 
-Start at [the CLI](__main__.py). A program’s `program.json` and research notes describe its scope. A sprint’s `SPRINT.md` sets the research questions and `sprint.json` supplies role and timing defaults. At launch the [board](board.py) records the actual roster and clock for that run. The [ticket logic](tickets.py) handles claims, renewals and recovery. The [review checks](reviews.py) protect independent tests and the [publisher](publish.py) verifies delivery before closing a ticket.
+Start at [the CLI](../research/__main__.py). A program’s `program.json` and research notes describe its scope. A sprint’s `SPRINT.md` sets the research questions and `sprint.json` supplies role and timing defaults. At launch the [board](../research/board.py) records the actual roster and clock for that run. The [ticket logic](../research/tickets.py) handles claims, renewals and recovery. The [review checks](../research/reviews.py) protect independent tests and the [publisher](../research/publish.py) verifies delivery before closing a ticket.
 
-The [supervisor standards](../skills/supervisor/STANDARDS.md) cover protected research and decisions to continue or stop. The [researcher standards](../skills/researcher/STANDARDS.md) cover evidence, comparisons and math notation. CHECK reads the standards after the [freeze](#independent-review).
+The [supervisor standards](skills/supervisor/STANDARDS.md) cover protected research and decisions to continue or stop. The [researcher standards](skills/researcher/STANDARDS.md) cover evidence, comparisons and math notation. CHECK reads the standards after the [freeze](#independent-review).
 
-The [read-only archive viewer](archive.py) supports historical comparisons with the original ledger. Use `python3 -m research.archive show ID` for an old ticket. Named runs use the [run CLI](__main__.py).
+The [read-only archive viewer](../research/archive.py) supports historical comparisons with the original ledger. Use `python3 -m research.archive show ID` for an old ticket. Named runs use the [run CLI](../research/__main__.py).
 
 Keep `.tasks/research/` private. It holds the original ledger and the per-run databases, rosters and recovery records under `runs/`. The tracked plans elsewhere under `.tasks/` are historical references.
 
@@ -41,18 +41,18 @@ sequenceDiagram
     S->>H: Publish the decision and remaining gap
 ```
 
-The reviewer might find that the size bound relies on a balanced tree. The supervisor can then record the narrower result in the [proof register](../programs/representation-complexity/OBLIGATIONS.md) and leave the arbitrary-tree question open. If a pinned file changes, the [dashboard and index](register.py) flag the review for reassessment.
+The reviewer might find that the size bound relies on a balanced tree. The supervisor can then record the narrower result in the [proof register](../programs/representation-complexity/OBLIGATIONS.md) and leave the arbitrary-tree question open. If a pinned file changes, the [dashboard and index](../research/register.py) flag the review for reassessment.
 
 ### What teams share
 
 | Component | Scope | What it records |
 |---|---|---|
-| [Run board](board.py) | One run, local SQLite | Roster, clock, tickets, checkpoints and scheduler receipts. Session IDs stay local. |
-| [Publication helper](publish.py) | All teams, one checkout | Serializes Git delivery. For a finished ticket it verifies the commit on `origin/main` before closing the local claim. |
-| [Review records](reviews.py) | One linked claim | The reviewer’s first test, prior exposure, exact source revision and file hashes accompany the published verdict. |
-| [Literature queue](corpus.py) | All teams, local | Combines duplicate requests, retains requesting roles and updates the shared academic index when drained. |
+| [Run board](../research/board.py) | One run, local SQLite | Roster, clock, tickets, checkpoints and scheduler receipts. Session IDs stay local. |
+| [Publication helper](../research/publish.py) | All teams, one checkout | Serializes Git delivery. For a finished ticket it verifies the commit on `origin/main` before closing the local claim. |
+| [Review records](../research/reviews.py) | One linked claim | The reviewer’s first test, prior exposure, exact source revision and file hashes accompany the published verdict. |
+| [Literature queue](../research/corpus.py) | All teams, local | Combines duplicate requests, retains requesting roles and updates the shared academic index when drained. |
 | [Program index](../graph/knowledge/programs.py) | All programs, local | Makes published work searchable across runs. A match is a lead until someone checks the hypotheses. |
-| [Dashboard](dashboard.py) | All programs, public | Builds the research graph, highlights, proof paths and archive from published records. The hosted view reflects the last deployment. |
+| [Dashboard](../research/dashboard.py) | All programs, public | Builds the research graph, highlights, proof paths and archive from published records. The hosted view reflects the last deployment. |
 
 A second team can find the tree construction in the index and cite its run and ticket with `--link uses=RUN/ID`. Its own supervisor decides whether the assumptions apply. That citation changes neither team’s clock nor the original verdict.
 
@@ -62,13 +62,13 @@ A second team can find the tree construction in the index and cite its run and t
 * [Proof paths](https://amcnamara.github.io/research-complexity/#proof-paths) starts with the most frequently investigated question in each program’s latest sprint. Search the full registers or select a program. Each question shows its standing, scope, remaining test, direct inputs and claims that use it. Findings, independent reviews and parked assignments can be viewed separately. A review applies to its linked revision and stated scope.
 * The [research archive](https://amcnamara.github.io/research-complexity/#archive) covers all programs. Search across them or choose a program and sprint first. Search by question, result, ticket ID, outcome or evidence path. For a run with reports, **Final review** opens the closeout when available and **All reports** includes the intermediate notes.
 
-The [physical experiments](https://amcnamara.github.io/research-complexity/#archive/program/physical-systems), [first 37 iterations](https://amcnamara.github.io/research-complexity/#archive/sprint/iterations), [historical proof paths](https://amcnamara.github.io/research-complexity/#proof-history) and [early information studies](https://amcnamara.github.io/research-complexity/#archive/program/value-of-information) retain their original records. The **Retrospective grouping** label identifies programs and sprints reconstructed for navigation. [The archive index](dashboard_history.py) uses the original iteration labels, evidence paths, board identifiers and dates from cited revisions to place records in [these groups](dashboard.history.json). A catalogue family may appear under several sprints. These groupings create no runs, tickets or review verdicts.
+The [physical experiments](https://amcnamara.github.io/research-complexity/#archive/program/physical-systems), [first 37 iterations](https://amcnamara.github.io/research-complexity/#archive/sprint/iterations), [historical proof paths](https://amcnamara.github.io/research-complexity/#proof-history) and [early information studies](https://amcnamara.github.io/research-complexity/#archive/program/value-of-information) retain their original records. The **Retrospective grouping** label identifies programs and sprints reconstructed for navigation. [The archive index](../research/dashboard_history.py) uses the original iteration labels, evidence paths, board identifiers and dates from cited revisions to place records in [these groups](../research/dashboard.history.json). A catalogue family may appear under several sprints. These groupings create no runs, tickets or review verdicts.
 
 ### Research highlights
 
 [Research highlights](https://amcnamara.github.io/research-complexity/#highlights) are selected by hand across programs. A highlight has an independent internal check, a clear statement of scope and a reason it matters beyond its investigation. Featured results address a published question or establish a broad theorem. Ticket counts and the amount of formal code do not determine either status.
 
-Give each entry in [dashboard.highlights.json](dashboard.highlights.json) a stable ID for `#highlights/ID`. Link one historical `decision` or a `ticket` in the form `RUN/TICKET`. Link proof notes and checks under `files`. Set `featured` when appropriate. Manuscript status is independent of that choice.
+Give each entry in [dashboard.highlights.json](../research/dashboard.highlights.json) a stable ID for `#highlights/ID`. Link one historical `decision` or a `ticket` in the form `RUN/TICKET`. Link proof notes and checks under `files`. Set `featured` when appropriate. Manuscript status is independent of that choice.
 
 | Manuscript status | Dashboard record |
 |---|---|
@@ -77,7 +77,7 @@ Give each entry in [dashboard.highlights.json](dashboard.highlights.json) a stab
 | Attribution pending | Link the PDF and set `draft` to `attribution`. Credit known prior work and specify what is still missing. |
 | Preprint available | Link the PDF, omit `draft`, and include a dedicated Markdown comparison under `files` with the label `Attribution review`. |
 
-Only PDFs belong in the tracked `preprints/` directory. The [December attribution review](dashboard.attribution.md) illustrates how to distinguish prior methods, new claims and unresolved overlap. An internal check or literature review does not establish priority.
+Only PDFs belong in the tracked `preprints/` directory. The [December attribution review](../research/dashboard.attribution.md) illustrates how to distinguish prior methods, new claims and unresolved overlap. An internal check or literature review does not establish priority.
 
 ### Updating the dashboard
 
@@ -85,7 +85,7 @@ Use `python3 -m research dashboard` for a local copy in `.research-cache/program
 
 A program is **Active** while a run is accepting work or draining. After its last run ends the program appears as **Paused**. To move a retired program into the archive, set `"status": "archived"` in its `program.json`. Active runs take precedence. Programs awaiting their first run appear as **Planned**. These labels only affect the dashboard.
 
-Optional `groups`, `directions` and `starting_points` in a sprint’s JSON supply graph headings and links to earlier work. Add a short, scoped closeout summary under `progress` by run ID in [dashboard.descriptions.json](dashboard.descriptions.json). The graph shows it alongside the published closeout.
+Optional `groups`, `directions` and `starting_points` in a sprint’s JSON supply graph headings and links to earlier work. Add a short, scoped closeout summary under `progress` by run ID in [dashboard.descriptions.json](../research/dashboard.descriptions.json). The graph shows it alongside the published closeout.
 
 Run `python3 -m unittest research.test_dashboard research.test_portfolio` to check the index and generated page. For an optional browser check, run `node --test research/test_dashboard.cjs` with Puppeteer available to Node. Set `CHROME_BIN` to use an existing Chrome executable. The browser test builds a temporary copy from public records.
 
@@ -97,13 +97,13 @@ The green heading asks one short question about the current or latest assignment
 * Researchers use the `finish` summary for a short finding on the linked result card. Put technical details in the evidence and scope fields.
 * Use inline LaTeX between single dollar signs for every formula. Quote shell arguments with single quotes, for example `--description 'Can $P(x)=\sum_j f_j(x)^2$ hold on one tree of polynomial size?'`. The dashboard escapes HTML and renders explicit math only.
 
-For old records, [dashboard.descriptions.json](dashboard.descriptions.json) supplies short questions and selected result labels by `RUN/ID`. Preserve the published questions, summaries and review pins. An assignment without display text can fall back to the proof register or sprint brief.
+For old records, [dashboard.descriptions.json](../research/dashboard.descriptions.json) supplies short questions and selected result labels by `RUN/ID`. Preserve the published questions, summaries and review pins. An assignment without display text can fall back to the proof register or sprint brief.
 
 ## Prepare a sprint
 
 Use [Representation complexity](../programs/representation-complexity/README.md) and its [first sprint](../programs/representation-complexity/sprints/consistent-representations/SPRINT.md) as examples. A new program needs a README and `program.json` with a title and repository-relative history paths. Under `programs/PROGRAM/sprints/SPRINT/` write the scientific brief in `SPRINT.md` and supply `sprint.json` with a title, positive integer `admission_hours`, later `review_hours` and distinct uppercase roles. Define one independent decision per role. Reserve CHECK for independent verification of a named ticket. Preserve earlier evidence at its original paths.
 
-Use Python 3.12 or newer from the repository root. The offline CLI uses the standard library. Live staffing and delivery use the running local Codex app server and `uv` for the pinned WebSocket client in [sessions.py](sessions.py). On a new machine, inspect `python3 -m research.wire`, then use `--apply` to route existing installed skills to this checkout. It retains a backup under the Codex home. The repository [supervisor](../skills/supervisor/SKILL.md) and [researcher](../skills/researcher/SKILL.md) files are authoritative. The previous board, host, rebuild receipts and research graph are historical.
+Use Python 3.12 or newer from the repository root. The offline CLI uses the standard library. Live staffing and delivery use the running local Codex app server and `uv` for the pinned WebSocket client in [sessions.py](../research/sessions.py). Dispatch names the [supervisor](skills/supervisor/SKILL.md) and [researcher](skills/researcher/SKILL.md) files in this checkout directly. To route manual invocations of installed skills here too, inspect `python3 -m research.wire`. Running it with `--apply` upgrades older routes and saves backups under the Codex home.
 
 ### Proof obligations
 

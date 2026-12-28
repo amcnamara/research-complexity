@@ -4,7 +4,7 @@ Use `lean` to find a current project declaration, `search` to discover connectio
 
 ## Research history
 
-Start with the assigned program’s short state, strategy, frontier and proof register. For CHECK defer those files and internal search until the [review freeze](../../research/README.md#independent-review).
+Start with the assigned program’s short state, strategy, frontier and proof register. For CHECK defer those files and internal search until the [review freeze](../../harness/README.md#independent-review).
 
 The local index retains the complete root [state](../../STATE.md), [strategy](../../STRATEGY.md) and [frontier](../../FRONTIER.md) as reports. It also indexes individual passages with source line numbers. These remain in ordinary search. Restrict to `--status legacy` to trace an old decision across those three files, or use `--source programs` for scoped research. An old plan, stopping rule or conjecture has no current authority. Check the linked evidence and later corrections.
 

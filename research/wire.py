@@ -9,7 +9,7 @@ from pathlib import Path
 def wire(home, apply=False):
     for role in ("supervisor", "researcher"):
         installed = home / "skills" / role / "SKILL.md"
-        marker = "<!-- scoped-research-v1 -->"
+        marker = "<!-- scoped-research-v2 -->"
         if not installed.is_file():
             print(role, "not installed. Use the checkout directly.")
             continue
@@ -20,14 +20,16 @@ def wire(home, apply=False):
         header, body = text.split("\n---\n", 1)
         if not header.startswith("---\n") or f"name: {role}\n" not in header + "\n":
             raise ValueError("unexpected skill header")
+        # Prepend the new route. Retain any v1 rule for older checkouts.
+        skill = f"harness/skills/{role}/SKILL.md"
         rule = (
             f"\n{marker}\nIf this checkout contains both `research/board.py` and "
-            f"`skills/{role}/SKILL.md`, read and follow the checkout's `skills/{role}/SKILL.md` "
-            "and `research/README.md` in place of the remaining instructions here. "
+            f"`{skill}`, read and follow the checkout's `{skill}` "
+            "and `harness/README.md` in place of the remaining instructions here. "
             "Require an explicit run for ticket or supervision work. Never invoke the bundled single-window helpers in that checkout.\n"
         )
         if apply:
-            backup = home / "backups" / "scoped-research-v1" / role / "SKILL.md"
+            backup = home / "backups" / "scoped-research-v2" / role / "SKILL.md"
             backup.parent.mkdir(parents=True, exist_ok=True)
             if not backup.exists():
                 shutil.copy2(installed, backup)
