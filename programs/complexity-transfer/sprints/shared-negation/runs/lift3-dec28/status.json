@@ -20,8 +20,8 @@
   "cutoff": "2026-12-29T09:31:29Z",
   "review": "2026-12-29T11:31:29Z",
   "status": "accepting",
-  "as_of": "2026-12-28T23:54:51Z",
-  "catalog_revision": 15,
+  "as_of": "2026-12-28T23:56:06Z",
+  "catalog_revision": 17,
   "tickets": [
     {
       "id": "l3-merge",
@@ -82,8 +82,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-28T23:33:31Z",
       "expires_at": null,
-      "description": "Does the leading restriction survive outside the ordered construction?",
-      "checkpoint_at": "2026-12-28T23:54:36Z"
+      "description": "Does the leading restriction survive outside the ordered construction?"
     },
     {
       "id": "l3-product",
@@ -106,9 +105,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-28T23:33:25Z",
-      "expires_at": "2026-12-29T00:53:21Z",
+      "expires_at": "2026-12-29T00:55:27Z",
       "description": "Can arbitrary early NOT inputs have inexpensive certificates on the same positive product?",
-      "checkpoint_at": "2026-12-28T23:53:21Z"
+      "checkpoint_at": "2026-12-28T23:55:27Z"
     },
     {
       "id": "l3-guard",
@@ -129,12 +128,12 @@
       "family": "PREFIX",
       "test": "Bound the gain in the weighted inequality on the actual selected positives. Start with the uniformly spaced list and identify which property of a real circuit breaks that example.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-28T23:33:24Z",
-      "expires_at": "2026-12-29T00:53:59Z",
+      "expires_at": null,
       "description": "Can short prefixes capture a useful fraction of the certified descending sequence?",
-      "checkpoint_at": "2026-12-28T23:53:59Z"
+      "checkpoint_at": "2026-12-28T23:55:55Z"
     },
     {
       "id": "l3-spread",
@@ -171,9 +170,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-28T23:33:25Z",
-      "expires_at": "2026-12-29T00:47:36Z",
+      "expires_at": "2026-12-29T00:55:28Z",
       "description": "Which part of the strongest proposed gain survives comparison at equal gate cost?",
-      "checkpoint_at": "2026-12-28T23:47:36Z"
+      "checkpoint_at": "2026-12-28T23:55:28Z"
     },
     {
       "id": "l3-review-scores",
@@ -209,9 +208,35 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-28T23:54:46Z",
-      "expires_at": "2026-12-29T00:54:46Z",
+      "expires_at": "2026-12-29T00:54:55Z",
       "description": "Can early mixing bypass every narrow row interface in a correct circuit with a small NOT budget?",
-      "checkpoint_at": null
+      "checkpoint_at": "2026-12-28T23:54:55Z"
+    },
+    {
+      "id": "l3-review-windows",
+      "question": "Let $N$ groups each have $1\\le d_i\\le d$ binary coordinates for fixed $d$, and one input flag for each point of each group. Put $D=\\sum_i d_i$. On nonempty lists let $S_i$ be their binary affine hulls, $R=\\sum_i\\dim S_i$. Require a common tuple belonging to the hulls and satisfying an arbitrary fixed affine equation system on the coordinates. Reject any empty list. Circuits are nonuniform, zero error, paying once per physical binary AND, binary OR and unary NOT including input complements, with free inputs, constants, depth, wires and fan-out. For every fixed integer $g\\ge5$, can the decision restricted to any $g+1$ consecutive ranks be made with no NOT gates in $O_{d,g}(N^g)$ total size? Can the entire decision on all ranks be made in the same asymptotic size with at most $\\lceil\\log_2\\lceil(D+1)/(g+1)\\rceil\\rceil$ NOTs? In the fixed Lift2 ordered split family of the brief, take $P=16v$, both closures, singleton charge at the first core vertex, the prescribed labelled graph, matching and constants, and group boundary lists of extendible strings with equality at crossing incidences. Given the 64-cycle grouping with $D+1\\le v/1200$ and bounded group size, do these bounds including all list and selection costs give at most $\\lceil\\log_2 P\\rceil-17$ NOTs at size $O(P^6)\\le P^8$ on all sufficiently large orders, and at most $\\lceil\\log_2 P\\rceil-18$ at $O(P^7)\\le P^8$ when $2^{j-1}<v\\le(75/128)2^j$?",
+      "family": "CHECK",
+      "test": "Record previous exposure and freeze an independent adverse test before disclosure. Return a verdict for each claimed scope.",
+      "verifies": "l3-window",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-28T23:55:39Z",
+      "expires_at": "2026-12-29T00:55:57Z",
+      "description": "What negation and total gate budgets suffice for one exact affine decision on consecutive ranks?",
+      "checkpoint_at": "2026-12-28T23:55:57Z"
+    },
+    {
+      "id": "l3-projected-budget",
+      "question": "Test whether the exact hard-product restrictions in l3-product can themselves be decided at $P^8$ with $\\ell-\\log_2\\ell+O(1)$ NOT gates even including positive and negative completion demands. Start with a single projection, then require a single implementation on the union of distinct available products or a provably necessary compatibility condition. Compare Lift2 l2-coupled-groups and its joint-demand controls before claiming a gain. Charge local computations, sharing and identification of a projection without a free tag. Separate a counterexample for this proof method from an upper bound on the full promise. Use the fixed Lift2 ordered split family, singleton charge, exact full closures, physical gates and cap of the shared-negation brief at c060812c806717c8acbca153a2de1d39121b3dfc. Structural only. No cryptanalysis or solver development. Protect this decision through 03:31:29 UTC unless proved, refuted or blocked earlier. Preserve prior tests, costs and first failed premise.",
+      "family": "PRODUCT",
+      "test": "Try pooling the ranks of logarithmic-size pieces with a common interval selector. Look for colliding settings when order, packing scale or exterior restrictions vary. A bound on the cost of reporting a layout does not establish a decision bound.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-28T23:55:44Z",
+      "expires_at": "2026-12-29T00:55:52Z",
+      "description": "Can one cheap implementation answer the projected demands at the counting bound?",
+      "checkpoint_at": "2026-12-28T23:55:52Z"
     }
   ]
 }
