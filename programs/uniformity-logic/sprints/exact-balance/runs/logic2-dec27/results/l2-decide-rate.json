@@ -1,0 +1,39 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-decide-rate",
+  "question": "Consider the actual published CLOCK, reports/census.md and l2-decide-census. Is the existence of a deterministic polynomial unary prefix batch with mean error at most $2^{h/(4d)}h^{-1/2-\\delta}$ for some fixed $\\delta>0$ at every sufficiently large $X=2^h$ equivalent, allowing loss of constants, to a single uniform $2^{O(r+1)}$ procedure estimating distinct accepted word fractions within $(r+1)^{-\\epsilon}$ for some $\\epsilon>0$ simultaneously over all valid descriptions of length at most $\\epsilon\\log_2(r+1)$ and all integer deadline exponents $a$ with $1\\le 2^a\\le(r+1)^{1+\\epsilon}$, at all sufficiently large $r$? Constants may shrink on either implication. Start with normalized uniform mixed totals and isolate the precise first loss in separating individual deadlines. Charge the unary row layout of every new table, including time-gating fields, the growing length of the description, short-deadline tail, clipping and actual output cost. Does the known exact delay require too much description, or can its scale be written compactly on a separate tape? Preserve all earlier deadlines in the subtraction. A precise obstruction or weaker quantitative equivalence is useful. This is a new uniform rate question, separate from density, constant gaps and advice. Keep the graph assumption explicit, use --obligation decision. No cryptanalysis, oracle work, solver development or acceptance search. Structural deductions and arithmetic controls only. Checkpoint prediction, revision and falsifier immediately, compare original evidence and closest sources. Return by proof, decisive gap or 04:26:07 UTC. Existing run only, cutoff 08:26:07 and soft review 10:26:07 Dec 28. Report only to supervisor via the designated Codex queue if thread messaging is unavailable.",
+  "family": "DECIDE",
+  "test": "Test exact subtraction at a varying scale with a table of logarithmic bit length, especially the last legal step, then account for all discarded bins and the single common time exponent.",
+  "verifies": null,
+  "summary": "Under the CLOCK image, an inverse-polynomial gain in log horizon over truncation is equivalent to uniform inverse-polynomial fraction accuracy for logarithmic descriptions and slightly superlinear deadlines, allowing smaller exponents.",
+  "outcome": "candidate",
+  "links": [
+    "uses=logic2-dec27/l2-clock",
+    "extends=logic2-dec27/l2-decide-census",
+    "uses=logic2-dec27/l2-decide-scale",
+    "uses=logic2-dec27/l2-decide",
+    "uses=logic2-dec27/l2-check-prefix"
+  ],
+  "subjects": [
+    "approximate census",
+    "exact timing",
+    "uniform precision"
+  ],
+  "significance": "Each new table costs $O(k+\\sqrt{a+2})$ bits and preserves every earlier deadline. Clipping the mixed counts absorbs the cost of extracting individual bins and summing over growing descriptions. The first rate loss in subtraction is explicit. Priority open.",
+  "prior": "Goldsmith, Ogihara and Rothe, Theorems 3.4 and 3.5, compare exact length censuses. Costa, Section 5 and Figure 12, clocks an exponential of the input length. The earlier CLOCK subtraction treats fixed scales. Here a separate initialization tape, merged blank tape columns and an exact timing credit bound both new unary descriptions.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-rate/rates.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-rate/gate.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-rate/checks.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-rate/Columns.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-rate/Gate.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-rate/Weights.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-rate/arithmetic.py"
+  ],
+  "published": "2026-12-28T01:29:28Z",
+  "obligation": "decision",
+  "premises": "Assume the exact CLOCK image with timer exponent $d$ for one fixed balanced sentence. One deterministic polynomial unary batch at every sufficiently large dyadic horizon $2^h$, mean error at most $2^{h/(4d)}h^{-1/2-\\delta}$ for some $\\delta>0$. Equivalently one deterministic $2^{O(r+1)}$ procedure estimates the fraction of words having a successful path by tick $2^a$ within $(r+1)^{-\\epsilon}$, simultaneously for all $k\\le\\epsilon\\log_2(r+1)$ and $2^a\\le(r+1)^{1+\\epsilon}$ at every sufficiently large $r$, for some $\\epsilon>0$. Include table access, compilation, calls and output.",
+  "gap": "No estimator or unrestricted lower bound is obtained. A power of the logarithm still permits error larger than one word. The graph image is assumed for the batch application. Literal table realization, common resource bounds and asymptotic interpolation await independent review."
+}
