@@ -19,8 +19,9 @@ from knowledge.store import DIMENSIONS, HERE, building, manifest, open_readonly
 
 class HistoryTests(unittest.TestCase):
     def test_workflow_is_not_a_manuscript(self):
-        for name in ("README", "REPORT"):
-            self.assertIsNone(result_catalogue.section(f"research/{name}.md"))
+        for path in (result_catalogue.ROOT / "research").glob("*.md"):
+            with self.subTest(path=path.name):
+                self.assertIsNone(result_catalogue.section(f"research/{path.name}"))
         self.assertEqual(result_catalogue.section("research/INDEX.md"), result_catalogue.SECTIONS[0])
 
     def test_legacy_sections_keep_source_and_line(self):
