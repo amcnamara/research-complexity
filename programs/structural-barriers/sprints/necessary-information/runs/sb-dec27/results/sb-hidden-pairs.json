@@ -1,0 +1,44 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-hidden-pairs",
+  "question": "Use --obligation prediction. Take even $n$, $0\\lt \\eta\\le1/20$, $B=\\lceil1/\\eta\\rceil$, $m=2nB$. Put an arbitrary binary word on $n$ disjoint open $2\\times B$ ladders. A read of an adjacent parity or upper left bit has fresh independent accuracy $3/4$. Repeats allowed. Per public tape fix a first list and a menu of at most $2^{\\lfloor m\\sqrt\\eta\\rfloor}$ second lists including stops. With first replies get one top endpoint XOR per ladder. A uniform perfect matching of the ladders is drawn independently of word, coins and read noise. The hints in each pair are flipped by one shared hidden bit of probability $\\eta^{1/10}/2$, independently across pairs. The matching is secret until the observer has committed to its second list. It then learns the matching, exact endpoint parities of both rows of every ladder and the second replies, all side information free. Only the observer sees hints, matching and observations. Reader sees public coins, one fixed report of at most $\\lfloor m(1-H_2(1/3)+\\eta)\\rfloor$ bits including control and a late site. Require pointwise error at most $1/3$ for each word and site fixed before coins, matching and noise. Descriptions and work free. What is the optimal maximum read count divided by $m\\log_3(1/\\eta)$ in the limit of even $n$ growing first and then $\\eta\\downarrow0$? Bounded probe through 02:34 UTC Dec 28 or resolution. Structural only. No cryptanalysis or solver development.",
+  "family": "SYNTH",
+  "test": "Before analyzing, freeze prior exposure, a numerical forecast and disconfirming test. Compare with the known-pair and independent prices at 15b4630b3f43ce363f7a0a2f74e4962d93e08242. Keep all marginal error rates and the time of exact parity disclosure fixed. The remaining decision is whether visibility of the correlation at scheduling is needed. Justify both the worst path budget and any conditioning on the eventual matching. Report to the supervisor as the receiving decision, keep primary comparisons and project math conventions.",
+  "verifies": null,
+  "summary": "With flip probability $\\eta^{1/10}/2$, a late site and a near-minimal report, hiding the uniform matching until the second list is fixed raises the ladder read coefficient from $4.0996537743\\ldots$ to $4.1724557697\\ldots$. The hidden and independent limits per site coincide at every fixed slack.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-shared-flip",
+    "uses=sb-dec27/sb-early-parity",
+    "uses=sb-dec27/sb-grid-rounds"
+  ],
+  "subjects": [
+    "noisy queries",
+    "side information",
+    "limited feedback",
+    "correlated noise",
+    "causal transport"
+  ],
+  "significance": "Shared errors can lower the cost when the observer can locate pairs before choosing its reads. The same coupling loses the entire saving when concealed until commitment. Even an early matching description of entropy $o(n\\ln n)$ cannot help. A conditional simulation converts the problem in either direction while preserving hard action, report and path budgets, with an error allowance vanishing at fixed slack.",
+  "prior": "Marton transport and Backhoff Veraguas et al., v2 Proposition 5.1, supply the coupling principles. Han and Niles-Weed, v3 Lemma 2.4, compare risk under permutation and independent priors. Lugo, Propositions 8.1–8.2, gives the overlay cycle law. Here the action must be committed before the matching and exact endpoint parities, every path is charged, and one report must support any late site. Priority open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-hidden-pairs/return.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-hidden-pairs/prediction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-hidden-pairs/transport.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-hidden-pairs/simulation.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-hidden-pairs/limits.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-hidden-pairs/visibility.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-hidden-pairs/control.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-hidden-pairs/cycles.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-hidden-pairs/HiddenPairs.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-hidden-pairs/formal.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-hidden-pairs/verification.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-hidden-pairs/sources.md"
+  ],
+  "published": "2026-12-28T01:32:03Z",
+  "obligation": "prediction",
+  "premises": "Even $n$, $0\\lt\\eta\\le1/20$, $B=\\lceil1/\\eta\\rceil$, $m=2Bn$. Arbitrary bits on disjoint open two-row ladders. Each adjacent parity or upper left read has fresh independent accuracy $3/4$. Per public tape fix one first list and at most $2^{\\lfloor m\\sqrt\\eta\\rfloor}$ second lists including stops. Top endpoint XORs arrive with first replies, with one common flip per pair in an independent uniform perfect matching, independently across pairs. Only after list choice the observer gets the matching, both exact endpoint parities per ladder and second replies. All side data, work and descriptions free. A single fixed report of at most $\\lfloor m(1-H_2(1/3)+\\eta)\\rfloor$ bits including control serves every site with the public coins. Error at most $1/3$ per word and site fixed before coins, matching and noise. Minimize maximum total reads over paths, normalized by $m\\log_3(1/\\eta)$ with even $n$ growing first, then $\\eta\\downarrow0$.",
+  "gap": "Independent review is pending for the two-stage simulation, the pointwise margin argument, the conditional cycle bound and the earlier independent and visible ladder prices at the assigned pin. Lean covers five finite steps only. Early labels from the matching alone with entropy $o(n\\ln n)$ cannot lower the fixed-slack limit. The bound does not determine the best cost for a positive fraction of the full matching entropy or for joint growth of width and ladder count. No unrestricted class consequence."
+}
