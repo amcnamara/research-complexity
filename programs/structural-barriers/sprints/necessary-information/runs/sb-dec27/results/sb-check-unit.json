@@ -1,0 +1,56 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-check-unit",
+  "question": "Use --obligation chain. For finite Boolean tasks on a nonempty domain exactly $P(x,z)\\land Q(y,z)$ let the minimum fractional weight covering every pair of $P$ to weight at least one by full rectangles inside $P$ equal one. Separate procedures $D_1(\\alpha(x),y,z)$ and $D_2(\\beta(x,y),z)$ use at most two bits at pointwise error $1/3$ and one bit at pointwise error $e$ respectively. Use only the displayed arguments and public fair randomness independent of any fixed input. Local work and descriptions are free. Let $C(e)$ be the supremum over such tasks of the least larger fixed binary maximum, counting all control, of a chain $D(B(A(x),y),z)$ at pointwise error at most $1/3$. For $E=(3+\\sqrt{2})/14$, decide these assertions separately. For each $0\\le e\\lt E$, $C(e)$ is finite and the upper guarantee can use one final bit. As $e$ increases to $E$, $C(e)=\\Theta(1+\\log_2(1/(E-e)))$ with that same one-bit upper restriction. At $e=E$ even total tasks have unbounded cost. Claim and freeze before reading broader material. Structural only. No cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Record exposure and a first independent test before disclosure. Report scope, limitations and verification separately.",
+  "verifies": "sb-unit-error",
+  "summary": "At unit cover weight, $C(e)$ is finite with a one-bit report below $E=(3+\\sqrt{2})/14$, grows as $\\Theta(1+\\log_2(1/(E-e)))$ as $e\\uparrow E$, and is unbounded at $E$ even for total tasks.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "communication",
+    "probability"
+  ],
+  "significance": "The finite-alphabet gain survives rounding to fair bits. Even with optimal redesign the worst chain cost diverges at a second error strictly below $1/3$, while one final bit suffices throughout the bounded range.",
+  "prior": "Jacobs et al., FSTTCS 2025, Theorem 30 and Corollary 32, control the sum of the two equality errors. Hons, arXiv 2502.20461v2, Theorems 2 and 3, gives polynomial extraction at bounded VC dimension. The total family is reused from sb-random-cover. Priority remains open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-unit/review.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-unit/profiles.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-unit/Profiles.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-unit/independent.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-unit/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-unit/Equality.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-unit/Tree.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-unit/verify.sh",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-check-unit/unit.py"
+  ],
+  "published": "2026-12-28T02:55:35Z",
+  "obligation": "chain",
+  "premises": "Finite Boolean tasks on a nonempty domain exactly $P(x,z)\\land Q(y,z)$ with minimum fractional rectangle cover weight one for $P$. The separate messages from $x$ and $(x,y)$ use at most two bits at error $1/3$ and one bit at error $e$ respectively. Pointwise errors use public fair coins independent of fixed inputs. The chain $D(B(A(x),y),z)$ pays fixed binary maxima including all control, with free local work and descriptions. $C(e)$ is the supremum of the least larger length at error $1/3$. One repeated first block identifies a profile on common legal questions, then fresh coins encode a representative. The gated total table forces the lower bound for any final length.",
+  "gap": "No gap found in the three assigned claims. Growing weight can destroy the common question set. No leading constant or broader cost result follows. Lean checks the equality inequalities, prediction and tree bounds and the profile count under the stated hypotheses. Protocol interpretations, sampling, the reporting lower bound and asymptotics rely on written proofs. Prior exposure to 23 earlier checks is recorded separately.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T02:34:30Z",
+      "test": "First reduce weight one to a rectangle on the active supplier and question supports. For a fixed observer, try growing lists of supplier answer rows that agree on a common core but have separate exceptional questions. Test a gated equality task where the observer holds a bit table and the answer requires a match to the reader and an enabled supplier index. Compute the best tradeoff of true and false positives for a one-bit public decoder by counting its two possible output columns on a fixed tape, including constant outputs and oriented biases. Compare this with the proposed threshold and with random access after any fixed supplier message. For the upper direction look for a failure when the observer knows a large class but cannot learn the supplier's entire row from fingerprints. Test whether a bound on distinct rows suffices with the exact fair-coin and padding conventions. Separate both sides of the logarithmic rate from the endpoint, paying attention to irrational probabilities at equality.",
+      "exposure": "Returning after 23 CHECK assignments in this run. I know the earlier product-domain arguments, deterministic and public-coin controls, the noisy-first/exact-second upper bound and its matching placement examples. I read the proof and separate price discussion in the prior upper pin. Earlier program records, the recovery summary and previous checks of noisy forecasts and rank tests inform my approach. I cannot claim an unexposed review. I have not opened new parent evidence, program records or search results for this assignment."
+    },
+    "pin": {
+      "at": "2026-12-28T02:48:13Z",
+      "revision": "8694b9a54be6af9001dc86414812f9cea306fa02",
+      "files": {
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/Prefix.lean": "dd6b77d6041c47342ee8cc3c47a291a47d75de7cb3da94e5fc20d9744c1ef706",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/Star.lean": "cb2da805e9dacd3f47c7474a8a6acef31b4d48b3318f614ac1ac090e763c1a17",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/comparison.md": "d25886cc8741a823f0cc4631b27c4cc047d5a1ccb5202bfb7fc2a745afb5b151",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/proof.md": "13b93fec750a14d942d830d0a52a697b4c05cd7e058796404fa1235accd83167",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/rate.md": "d3cd797247e86d7b0c8548d3f203f53e8d1bddcfbdc657fc4a8aa852e31f1b60",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/replay.py": "b4adbd433e330edefa9894fdc91c02892012679dacb19c1eb80ed24d65500111",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/verification.md": "084d166535ba174778e1dd83dc5efeecc048ce5d450e20bb5979806636a82f9e",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-unit-error/verify.sh": "1a309a8c522cb1f697c368d8bc8baca1ba596a6a0c5ac0fd0b3a83e7312528b5",
+        "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/results/sb-unit-error.json": "8d7681d325b6b14ec4f4710351d5d38a606ed81e10b3bdbd0c1779bf7b6f43c5"
+      }
+    }
+  }
+}
