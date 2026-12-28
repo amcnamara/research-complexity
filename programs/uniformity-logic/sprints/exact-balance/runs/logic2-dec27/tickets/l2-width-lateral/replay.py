@@ -97,6 +97,43 @@ def triangle_test():
     print("triangle majority", 9, len(g), "pentagon control distinguished")
 
 
+def maps():
+    # Enumerate ports of the four explicitly drawn configurations.
+    for label, paths, blocks, extra in [
+        ("separate", ["sABCt", "zDEFt"], ["AB", "sC", "Uwt", "zF", "DE"], []),
+        ("two", ["sApqt", "zDpqt"], ["swA", "UzpD", "tq"], []),
+        ("one", ["sABpt", "zDEpt"], ["Uszp", "AB", "DE", "wt"], []),
+        ("augmented", ["sABpt", "zDEpt"], ["tpB", "UszwADEx", "hk"],
+         ["AxD", "whkx"]),
+    ]:
+        words = ["UswzU", "Ut"] + paths + extra
+        g = {v: set() for v in ''.join(words)}
+        for word in words:
+            for u, v in zip(word, word[1:]):
+                g[u].add(v)
+                g[v].add(u)
+        f = {x: i for i, block in enumerate(blocks) for x in block}
+        assert f.keys() == g.keys() and sum(map(len, blocks)) == len(g)
+        def imgs(x):
+            return {f[v] for v in g[x] if f[v] != f[x]}
+        ports = []
+        adj = []
+        for i, block in enumerate(blocks):
+            adj.append(set().union(*(imgs(x) for x in block)))
+            ports.append(sum(3 - len(g[x]) for x in block))
+            assert len(adj[i]) + ports[i] <= 3
+        assert sum(map(len, adj)) == 2*(len(blocks)-1)
+        for x in g:
+            assert 2 <= len(g[x]) <= 3
+            if any(f[x] == f[v] for v in g[x]):
+                continue
+            if (label == "one" and x in "wt") or (label == "separate" and x in "sz"):
+                continue  # Separate terminal argument in paired.md.
+            i = f[x]
+            assert imgs(x) == adj[i] and 3-len(g[x]) == ports[i]
+        print("paired", label, len(f), "ports", ports)
+
+
 def split_test():
     # A hexagon and a heptagon have an edge in common.
     base = [(i, (i+1) % 6) for i in range(6)]
@@ -208,6 +245,7 @@ def trace_check():
 if __name__ == "__main__":
     compare_labels()
     triangle_test()
+    maps()
     split_test()
     strip_check()
     trace_check()
