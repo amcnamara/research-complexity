@@ -18,8 +18,8 @@
   "cutoff": "2026-12-28T08:26:07Z",
   "review": "2026-12-28T10:26:07Z",
   "status": "accepting",
-  "as_of": "2026-12-28T05:58:03Z",
-  "catalog_revision": 197,
+  "as_of": "2026-12-28T05:58:19Z",
+  "catalog_revision": 198,
   "tickets": [
     {
       "id": "l2-clock",
@@ -2236,12 +2236,12 @@
       "family": "BALANCE",
       "test": "Try many mutually inconsistent refinements of one rare order event and a replacement repeatedly revisiting the same parent. Track absolute discrepancies, including on events of zero parent mass. Separate any use of a full level at small sizes. Test the sparse rejected family and the arithmetic wait.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-28T05:33:34Z",
-      "expires_at": "2026-12-28T06:55:59Z",
+      "expires_at": null,
       "description": "How small must one-name restriction errors be for the ordered test to exclude every rejected schedule?",
-      "checkpoint_at": "2026-12-28T05:55:59Z"
+      "checkpoint_at": "2026-12-28T05:58:08Z"
     },
     {
       "id": "l2-check-panel",
@@ -2392,6 +2392,18 @@
       "claimed_at": null,
       "expires_at": null,
       "description": "How much mass can a single exponential list of named observations retain under approximate one-name deletion?"
+    },
+    {
+      "id": "l2-check-windows",
+      "question": "Define $u(i)=1^i0$ and $P(z)=u(|z|)z$. A valid $y=P(e)P(w)1^a$ with $a\\ge0$ asks whether some branch of the explicit nondeterministic machine $e$ on binary word $w$ accepts in at most $2^a$ joint transitions, including an initial acceptance. Invalid encodings reject.\nAll table integers use $u$. The header lists state, tape, symbol and row counts $q,k,r,s$ respectively with $q,k\\ge1,r\\ge3,s\\ge0$. Exactly $s$ rows each give source and target states followed by a read, write and move triple per tape. Indices are in range starting at zero. Move indices encode left, stay, right in order. Tapes are one-sided, left exits illegal, simultaneous steps cost one. All heads start at zero. Tape one holds $w$ starting there and everything else is blank. Symbols zero through two are blank and the two input letters in order. State zero starts and state $q-1$ accepts with no outgoing rows. Duplicates permitted. No trailing table data.\nAssume the fixed exact size image $S(i)=2c(2i+4+(i+2)^d)^2$, $p=2d$, for the sentence asking for one simple subcubic graph with exactly half its singleton markings successful. At $S(i)$ use the above acceptance rule on $y$ where $1y$ is the canonical binary numeral of $i\\ge1$. Reject elsewhere. Write $I_N=[N,2N)$ on integers, $N=2^n$. Fix rational $0<\\tau\\le1/128$, $b=\\lceil\\tau n\\rceil$. Assume one deterministic procedure listing in $2^{O(N)}$ time at every sufficiently large $N$ all dyadic estimates of the fraction of all length-$r$ words starting with a specified prefix and accepting under $e$ by $2^a$ inclusive. Mean absolute error over $r\\in I_N$ is at most $3/2^b$ for each fixed triple of a prefix and literal $e$ of at most $b$ bits each and $0\\le a\\le\\lfloor(1+\\tau)(n+1)\\rfloor$.\nOn unary $X$ write all $X$ integer estimates of the true inclusive prefix counts through $0\\le t<X$. Write $D_X(t)$ for the signed errors and $z_h=\\sqrt h\\,2^{-h/(2p)}\\max_{t<2^h}|D_{2^h}(t)|$. Can these estimates be prefixes of one sequence of bits supported on valid frames with total polynomial time in $X$ and $\\sum_{h\\in I_M} z_h=O(M^{1-\\delta})$ on all sufficiently large dyadic $M$, $\\delta=\\tau/60$?\nFor $0<\\sigma<2\\delta/3$, $k=|e|\\le\\sigma n$, $r\\in I_N$, $0\\le a\\le a_\\sigma(r)=\\lfloor(1+\\sigma)\\log_2(r+1)\\rfloor$, set $\\ell=2k+2r+a+2$, $J=2^\\ell$, $X=2^{p\\ell+h_0}>S(3J)$ for a fixed sufficiently large $h_0$. Use either of two sets of endpoints at offsets $0\\le s<Q$. First take $A$ the first index of the band $[J,2J)$ beginning $1P(e)$, $D=2^{\\ell-2k-1}$, $Q=DJ^{p-1}/4$, and $(x_0,x_1)=(S(A),S(A+D))$. Second take $U$ the first index beginning $1P(e)1^r0$ in that band, $Q=\\lfloor J^{p-1}/4\\rfloor$ and $(x_0,x_1)=(S(U+2^a-1)-Q,S(U+2^{r+a}-1))$. Let $L(e,r,a)$ be the offset average of $(|D_X(x_0+s)|+|D_X(x_1+s)|)/2^r$. Does the stated shell bound give $\\max_e N^{-1}\\sum_{r\\in I_N}\\max_a L(e,r,a)=O(N^{-\\delta+3\\sigma/2}\\log N)$ in each case? Does convergence to zero for the second test alone give a single $2^{O(r+1)}$ time gap procedure through $2^{a_\\sigma(r)}$ with $o(N)$ wrong forced replies per table uniformly over eligible $e$ (zero through fraction $1/3$, one from $2/3$, free otherwise)? Include charges for all calls, literals, queries and outputs. Use --obligation decision. Freeze an independent adverse test and prior exposure before disclosure. Request the designated revision after freezing. Assess implications and budgets separately.",
+      "family": "CHECK",
+      "test": "Assess the conditional prefix construction, both window guarantees and the individual converse independently.",
+      "verifies": "l2-clock-moving",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can estimates of word fractions give one consistent sequence of prefix counts with the stated shell accuracy, and what do its endpoint errors imply?"
     }
   ]
 }
