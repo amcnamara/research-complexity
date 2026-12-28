@@ -1,0 +1,59 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-check-bit",
+  "question": "Define $u(i)=1^i0$ and $P(z)=u(|z|)z$. A valid $y=P(e)P(w)1^a$ with $a\\ge0$ asks whether some branch of the explicit nondeterministic machine $e$ on binary word $w$ accepts in at most $2^a$ joint transitions, including an initial acceptance. Invalid encodings reject.\nAll table integers use $u$. The header lists state, tape, symbol and row counts $q,k,r,s$ respectively with $q,k\\ge1,r\\ge3,s\\ge0$. Exactly $s$ rows each give source and target states followed by a read, write and move triple per tape. Indices are in range starting at zero. Move indices encode left, stay, right in order. Tapes are one-sided, left exits illegal, simultaneous steps cost one. All heads start at zero. Tape one holds $w$ starting there and everything else is blank. Symbols zero through two are blank and the two input letters in order. State zero starts and state $q-1$ accepts with no outgoing rows. Duplicates permitted. No trailing table data.\nFor a valid table $e$ let $k=|e|$ and let $A_e(r,a)$ count binary words $w$ of length $r$ with positive answer at exponent $a$, each word once.  Write $R=r+1$. Are the following two statements equivalent? For each statement require one deterministic procedure in time $2^{O(R)}$ with common time constants, no advice and a simultaneous onset over eligible tables and deadlines. Charge every operation including construction, reading and output. Unary numeric fields precede the table, separated. Arbitrary answers by bounded scans are allowed outside the required range.\n(i) For some $\\epsilon>0$, on $(1^r,1^a,e)$ give a dyadic estimate of $A_e(r,a)/2^r$ to error at most $R^{-\\epsilon}$ at all sufficiently large $r$ for every valid $e$ with $k\\le\\epsilon\\log_2 R$ and every $a\\ge0$ with $2^a\\le R^{1+\\epsilon}$.\n(ii) For some positive rational $\\eta$, on $(1^r,e)$ use $a=\\lfloor(1+\\eta)\\log_2 R\\rfloor$. For every sufficiently large $r$ and every valid $e$ with $k\\le\\eta\\log_2 R$, output zero when the fraction is at most $1/3$ and one when it is at least $2/3$. Either bit is allowed otherwise, with no bound on how often that happens. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+  "family": "CHECK",
+  "test": "Freeze an independent test and prior exposure before obtaining the designated revision. Report separate verdicts with hypotheses and verification limits.",
+  "verifies": "l2-decide-bit",
+  "summary": "With a common onset, a gap bit at one deadline and inverse-polynomial fraction estimates across deadlines are equivalent for short CLOCK tables, allowing smaller exponents.",
+  "outcome": "confirmed",
+  "links": [
+    "reproduces=logic2-dec27/l2-decide-bit",
+    "uses=logic2-dec27/l2-decide-rate",
+    "uses=logic2-dec27/l2-clock",
+    "uses=logic2-dec27/l2-decide",
+    "uses=logic2-dec27/l2-check-prefix"
+  ],
+  "subjects": [
+    "approximate census",
+    "pairwise independence",
+    "uniform time"
+  ],
+  "significance": "An estimate gives the bit for any rational $0\\lt \\eta\\le\\epsilon$. Conversely take rational $\\epsilon\\gt 0$ with $2\\epsilon\\lt 1$, $3\\epsilon\\lt \\eta$ and $2C\\epsilon\\lt \\eta$ for the absolute listing constant $C$. Independent checks prove pair uniformity and that at most one threshold can lie in the gap for the actual common population.",
+  "prior": "Chor and Goldreich discuss sampling from two random points. Gurevich and Shelah, Section 3, Theorem 2, use a trace to compare machine models. The earlier project comparison fixes sample parameters for each accuracy. Here one growing grid must pay for every varying table and fit a rounded deadline simultaneously. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-bit/review.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-bit/tails.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-bit/Pairs.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-bit/Tails.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-bit/profiles.py",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-bit/charges.py"
+  ],
+  "published": "2026-12-28T02:56:48Z",
+  "obligation": "decision",
+  "premises": "Write $R=r+1$ and count each binary word once, including initial and last-tick acceptance. Use separated unary numbers before a valid unary CLOCK table of bit length $k$. Each assertion requires one deterministic procedure in $2^{O(R)}$ with common time constants, simultaneous onset, no advice and all work charged. For some $\\epsilon\\gt 0$ estimate the fraction to dyadic error $R^{-\\epsilon}$ for $k\\le\\epsilon\\log_2 R$ and $2^a\\le R^{1+\\epsilon}$. For some rational $\\eta\\gt 0$ distinguish fractions at most $1/3$ from those at least $2/3$ for $k\\le\\eta\\log_2 R$ at $a=\\lfloor(1+\\eta)\\log_2 R\\rfloor$. Either reply is allowed in the gap.",
+  "gap": "Existence of either procedure remains open. An onset depending on each fixed table would leave the growing list of queries uncovered. Listing, interpreter costs and asymptotic bounds were checked by hand. No verdict on the batch application or decision for individual words.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T02:43:27Z",
+      "test": "Try to keep two different fractions consistent with all bit outputs by assigning arbitrary, nonmonotone answers in the middle gap, including exact threshold cases. For any amplification check the actual distribution on distinct data words under reused sample bits, correlations or repeated successful histories, total seed length and threshold-description cost. Test empty, singleton, all and clustered synthetic populations. Audit the prescribed rounded-down deadline just below a jump against all source deadlines including the final legal tick. Charge construction, tape and unary row expansion, numeric parsing, dyadic output, all queries and uniform onset. Check the easy direction independently and keep tests structural.",
+      "exposure": "Reused CHECK session. I have reviewed the published CLOCK syntax, prefix and qualitative census comparisons and the quantitative rate comparison, including growing tables, deadline control and the fraction assertion in (i). I have also seen program and sprint material, graph work, literature and index leads. I cannot exclude incidental exposure to the bit question. I do not recall reviewing the proof of this equivalence. No state, sprint, evidence or search reopened on this assignment before freeze."
+    },
+    "pin": {
+      "at": "2026-12-28T02:43:54Z",
+      "revision": "12054964f629d2a5a9b703d48bc838e4cea8b589",
+      "files": {
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-bit/Projection.lean": "380bf0186741e09a3c15b4d16828fb626e819668ef15317e5cacf3f6104570ff",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-bit/Samples.lean": "28131fac9a9d669a29bc3f2753674f1d44a19a462877581278a373091e6df066",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-bit/Variance.lean": "124c79a028f7461043f398ae6685c74f358189da1cd26b797761e7a293e4c693",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-bit/bit.md": "ee164d0522f60112fd00026333c1a75b673e394b6945051c8ef7ba2d8706ba36",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-bit/checks.md": "3b9596085f80b57474fd1fab2063f80609735aa20c786342c9e4ba30883bf06b",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-bit/controls.py": "f9a179ca5b723822574006d082b41540668a00c40a23fda48f41e6c49696f7b8",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-decide-bit/table.md": "d0ff4309e3f557d6f9896e2a15814e4d07ba2ee77de22d82acaf8ff7ad3baa4f",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/results/l2-decide-bit.json": "feee199f4d74e3a7b2bc5e0f6fd002f9ed0aee8ef7c30695d931d98c07f6549c"
+      }
+    }
+  }
+}
