@@ -32,7 +32,7 @@ Here $`h_j`$ is the size of one child and $`c_j`$ the left count for that node o
 
 ## A single signed test
 
-Use the elementary product method of [Beigel, Reingold and Spielman as given by Fortnow and Reingold, `4, Lemma 4.1](https://lance.fortnow.com/papers/files/pptt.pdf#page=4), with the following explicit polynomial and charges. Set
+Use the elementary product method of [Beigel, Reingold and Spielman as given by Fortnow and Reingold, Section 4, Lemma 4.1](https://lance.fortnow.com/papers/files/pptt.pdf#page=4), with the following explicit polynomial and charges. Set
 
 ```math
  P(x)=\prod_{q=0}^n(x+2^q)^{2(n+1)},\qquad
