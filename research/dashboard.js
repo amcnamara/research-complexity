@@ -168,23 +168,15 @@ function wirePicker(view='tree'){
   const url=new URL(location.href);
   url.searchParams.delete('program');
   history.replaceState(null,'',url);
-  location.hash=view+(id?'/'+id:'');
+  const next='#'+view+(id?'/'+id:'');
+  if(location.hash===next)route();
+  else location.hash=next;
  };
 }
 function graphPrograms(){
  return library.programs.filter(p=>p.status==='active'||p.status==='paused').sort((a,b)=>
   Number(b.status==='active')-Number(a.status==='active')||
   (currentRuns(b)[0]?.as_of||'').localeCompare(currentRuns(a)[0]?.as_of||''));
-}
-function reviewDetail(t){
- const review=t.review, pin=review?.pin;
- const warning=t.warning?'<p class="review-warning">'+esc(statusOf(t))+' · Original verdict · '+esc(outcomeNames[t.outcome]||t.outcome)+'</p>':'';
- if(!review)return warning;
- const freeze=review.freeze;
- return '<h2>Independent review</h2>'+warning+
-  '<p>First test · '+prose(freeze.test)+' · '+esc(freeze.at)+'</p><p>Prior exposure · '+prose(freeze.exposure)+'</p>'+
-  (pin?'<p>Reviewed at '+commitLink(pin.revision)+'</p><ul>'+
-    Object.keys(pin.files).map(path=>'<li>'+link(path,gitUrl(pin.revision,path))+'</li>').join('')+'</ul>':'');
 }
 function graphHeader(view,p){
  const programs=graphPrograms();
@@ -279,22 +271,51 @@ function investigation(key){
    '<ul class="record-list">'+b.sources.map(node=>'<li>'+graphNode(node)+'</li>').join('')+'</ul></details>':'');
  workList($('investigation-work'),b.tickets);
 }
+function evidenceFiles(paths,href){
+ if(!paths.length)return '';
+ // Use leaf names unless two files need a directory to distinguish them.
+ const names=paths.map(path=>path.split('/').pop());
+ const rows=paths.map((path,i)=>{
+  const name=names.indexOf(names[i])===names.lastIndexOf(names[i])?names[i]:path;
+  return '<li><a href="'+esc(href(path))+'" title="'+esc(path)+'">'+esc(name)+'</a></li>';
+ });
+ const list=items=>'<ul class="evidence-files">'+items.join('')+'</ul>';
+ return list(rows.slice(0,6))+(rows.length>6?'<details><summary>Show '+(rows.length-6)+
+  ' more</summary>'+list(rows.slice(6))+'</details>':'');
+}
+function workSources(t){
+ const pin=t.review?.pin;
+ const paths=Object.entries(t.basis).map(([title,path])=>link(title,fileUrl(path)));
+ const claim=programsById.get(t.scope.program).claims[t.obligation];
+ return '<aside class="work-sources">'+
+  (t.obligation?'<h2>Proof path</h2>'+link(claim?.question||t.obligation,claimHref(t.scope.program,t.obligation)):'')+
+  (pin?'<h2>Reviewed sources</h2><p>Revision '+commitLink(pin.revision)+'</p>'+
+    evidenceFiles(Object.keys(pin.files),path=>gitUrl(pin.revision,path)):'')+
+  (t.evidence?.length?'<h2>Evidence ('+t.evidence.length+')</h2>'+evidenceFiles(t.evidence,fileUrl):'')+
+  '<h2>Background</h2><ul class="evidence-files">'+[link('Sprint brief',fileUrl(t.scope.brief)),...paths]
+   .map(a=>'<li>'+a+'</li>').join('')+'</ul></aside>';
+}
 function workDetail(key){
  const t=workByKey.get(key);
  if(!t){area.textContent='Unknown result.';return}
  const related=relationPairs(t).map(([rel,x])=>'<p>'+esc(rel)+' · '+prose(labelOf(x),workHref(x))+'</p>');
  const later=workRows.filter(x=>relationPairs(x).some(([,target])=>target===t));
- const paths=Object.entries(t.basis).map(([title,path])=>link(title,fileUrl(path)));
- for(const path of t.evidence||[])paths.push(link(path,fileUrl(path)));
+ const freeze=t.review?.freeze;
+ const section=(name,text)=>text?'<h2>'+name+'</h2><p>'+prose(text)+'</p>':'';
+ const stamp=t.published?'<time datetime="'+esc(t.published)+'" title="'+esc(t.published)+'">'+dateLabel(t.published)+'</time>':'';
  area.innerHTML='<div class="work-item"><p class="crumb">'+link('Research graph','#tree')+' '+link('Sprint archive',sprintArchive(t.scope))+' '+
-  link(t.scope.title+' · '+t.family,'#investigation/'+scopeOf(t.scope)+'/'+t.family)+'</p><span class="badge">'+esc(statusOf(t))+'</span>'+
-  '<h1>'+prose(t.description)+'</h1>'+fullAssignment(t)+
-  [t.summary,t.test,t.prior,t.significance].filter(Boolean).map(x=>'<p>'+prose(x)+'</p>').join('')+
-  (t.obligation?'<p>Proof obligation · '+link(t.obligation,claimHref(t.scope.program,t.obligation))+'</p>':'')+
-  (t.premises?'<p>Assumptions · '+prose(t.premises)+'</p>':'')+
-  (t.gap?'<p>Remaining test · '+prose(t.gap)+'</p>':'')+reviewDetail(t)+
-  (t.published?'<p>Published '+esc(t.published)+'</p>':'')+
-  '<h2>Evidence</h2><p>'+[link('Sprint brief',fileUrl(t.scope.brief)),...paths].join(' · ')+'</p>'+
+  link(t.scope.title+' · '+t.family,'#investigation/'+scopeOf(t.scope)+'/'+t.family)+'</p>'+
+  '<div class="section-meta">'+esc(key)+stamp+'<span class="claim-status">'+esc(statusOf(t))+'</span></div>'+
+  '<h1>'+prose(t.description)+'</h1>'+
+  (t.warning?'<p class="review-warning">'+esc(statusOf(t))+' · Original verdict · '+esc(outcomeNames[t.outcome]||t.outcome)+'</p>':'')+
+  '<div class="work-layout"><div class="work-text">'+
+  (t.summary?'<p class="work-summary">'+prose(t.summary)+'</p>':'')+
+  section('Significance',t.significance)+section('Assumptions',t.premises)+
+  section('Remaining test',t.gap)+section('Prior work',t.prior)+
+  (freeze?'<h2>Independent review</h2><p>First test recorded '+esc(freeze.at)+'</p><p>'+prose(freeze.test)+'</p>'+
+   section('Prior exposure',freeze.exposure):'')+
+  fullAssignment(t)+(t.test?'<details class="assignment"><summary>Assigned test</summary><p>'+prose(t.test)+'</p></details>':'')+
+  '</div>'+workSources(t)+'</div>'+
   (related.length?'<h2>Related work</h2>'+related.join(''):'')+
   (later.length?'<h2>Later investigations and reviews</h2>'+later.map(x=>graphNode(workNode(x))).join(''):'')+'</div>';
 }
