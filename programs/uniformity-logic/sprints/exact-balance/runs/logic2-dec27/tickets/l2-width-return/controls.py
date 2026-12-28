@@ -201,8 +201,53 @@ def holds():
     print(f"held reads {counts[0]} consistent and {counts[1]} disputed pairs of streams")
 
 
+def contrasts():
+    """Test the two decoupled controls in blocks.md with no floating point."""
+    cases = [0, 0, 0]
+    for p in range(2, 11):
+        h = p // 2
+        for prefix in product((0, 1), repeat=p):
+            for bit in (0, 1):
+                word = prefix + (bit,)
+                if all(word[:-d] != word[d:] for d in range(1, h + 1)):
+                    break
+            else:
+                raise AssertionError("both extensions have short periods")
+            for suffix in product((0, 1), repeat=h):
+                same = word + suffix
+                other = prefix + (1 - bit,) + suffix
+                assert all(same[d:d+p+1] != word for d in range(1, h + 1))
+                hits = [d for d in range(1, h + 1) if other[d:d+p+1] == word]
+                assert len(hits) <= 1
+                cases[0 if not hits else min(2, hits[0])] += 1
+    assert all(cases)
+    print(f"other extension (no hit, unit shift, later shift) {tuple(cases)}")
+
+    tested = 0
+    for n in range(2, 41):
+        b = (4 * n - 1).bit_length()
+        for h in range(1, n // 2 + 1):
+            r = 1
+            while r * r * h < 4 * n:
+                r += 1
+            total = Fraction(0)
+            for t in range(h + 1, n + 1):
+                z = 1 - Fraction(2 * t, n)
+                k0, k1 = 0, 1
+                for _ in range(1, r):
+                    k0, k1 = k1, 2 + 2 * z * k1 - k0
+                power = (Fraction(k1, r * r) ** 2) ** b
+                assert power <= Fraction(1, 16 ** b)
+                # Covers every possible nearby zero including t=1.
+                total += n * power
+            assert total < 1
+            tested += 1
+    print(f"powered separator {tested} exact tail bounds")
+
+
 if __name__ == "__main__":
     ordered_packets()
     gap_controls()
     windows()
     holds()
+    contrasts()
