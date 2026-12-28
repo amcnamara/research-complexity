@@ -4,7 +4,11 @@ How much of a proof lower bound survives when one computation can reuse an inter
 
 [Evidence](STATE.md) · [Strategy](STRATEGY.md) · [Frontier](FRONTIER.md) · [Proof register](OBLIGATIONS.md) · [Literature](LITERATURE.md) · [Program map](../README.md)
 
-## Follow-up sprint
+## Sharing negations
+
+[Lift3](sprints/shared-negation/SPRINT.md) asks whether one fixed polynomial size bound permits a growing saving in NOT gates. The team compares circuits on the same family and counts each physical gate once. The [Lift2 closeout](sprints/beyond-monotone/runs/lift2-dec27/reports/2026-12-28-034842-closeout.md) records the bounds and their assumptions.
+
+## First follow-up
 
 [Lifting beyond monotone computation](sprints/beyond-monotone/SPRINT.md) asks whether a single shared NOT defeats the lower bound on the order-closed promise. It also tests the external expander comparison and the cost of reducing the alphabet. One supervisor and eight researchers, with admissions through hour six and review at hour eight from a separate launch.
 
