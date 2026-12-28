@@ -1,0 +1,43 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-question-load",
+  "question": "Use --obligation cover. On the nonempty finite domain $P(x,z)\\land Q(y,z)$ suppose $f=D_1(y,z)=D_2(\\beta(x,y),z)$ for one bit $\\beta$. Let $w$ be the minimum fractional rectangle cover weight of $P$. Assume there exists a cover $L_i\\times R_i\\subseteq P$ of weight $\\sum_i\\lambda_i\\le2w$ with $\\lambda_i\\ge0$, covering every incident pair to weight at least one, and $\\sum_{i:z\\in R_i}\\lambda_i\\le2$ at every question $z$. Optimize both maps of an exact deterministic chain $D(B(A(x),y),z)$ with fixed binary lengths and $p=\\lfloor w^{3/4}\\rfloor$ first bits. Must $q=O(w^{1/4})$ report bits suffice or can the fully optimized ratio diverge? A reduction showing this restricted case equivalent to the unrestricted target also decides whether this restriction helps. Bounded probe through resolution or 02:34 UTC Dec 28. Structural only. No cryptanalysis or solver development.",
+  "family": "EQUIVALENCE",
+  "test": "Use sb-intermediate-weight 46e401492e71a9788f9373059a1e9f0fbdd8ea83 for the fixed-map obstruction and examples. Contrast sb-anchor-price e8437c472e6b0b5d53e2f2f47c2dff8dcd823b25 load.md, whose per-question sampling allows error. Test whether large overlaps among the terms serving each incidence give a common exact replacement without rounding all pairs. Control right load one, high supplier weight and a divergent integer gap. Charge all headers. Separate priority, verification and applicability. Use project math conventions.",
+  "verifies": null,
+  "summary": "At question load two, $O(w^{1/4})$ exact report bits suffice if incidences below a fixed overlap threshold lie in a subrelation of weight $O(w/(1+\\ln(1+\\ln w))^2)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-intermediate-weight",
+    "uses=sb-dec27/sb-anchor-price",
+    "uses=sb-dec27/sb-growing-labels"
+  ],
+  "subjects": [
+    "communication-complexity",
+    "combinatorics"
+  ],
+  "significance": "A partial exact report handles exceptions within the same question. The mixed cost tradeoff rules out one automatic route to small exceptions. A projection preserves the first budget even when the load constraint has a growing price.",
+  "prior": "The earlier intermediate-weight result gives a double logarithmic loss and a sufficient shared weight test. Per-question sampling in the anchor-price result allows error. Watts treats unconstrained fractional area, Pinto counts ordinary local bicliques and Hajiabolhassan and Moazami relate ordinary covers to cover-free families. Primary comparisons and graph coverage are in result.md. Priority and independent review are open.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-question-load/result.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-question-load/reduction.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-question-load/tradeoff.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-question-load/exceptions.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-question-load/controls.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-question-load/threshold.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-question-load/protected.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-question-load/controls.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-question-load/exceptions.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-question-load/threshold.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-question-load/protected.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-question-load/reduction.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-question-load/tradeoff.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-question-load/Slack.lean"
+  ],
+  "published": "2026-12-28T02:34:59Z",
+  "obligation": "cover",
+  "premises": "Finite nonempty domain $P(x,z)\\land Q(y,z)$ with Boolean $D_1(y,z)=D_2(\\beta(x,y),z)$ and one bit $\\beta$. Write $w$ for minimum fractional rectangle weight of $P$ and $W_2$ for the minimum with load at most two per question. Assume $W_2\\le2w$. Optimize the exact deterministic chain with $p=\\lfloor w^{3/4}\\rfloor$ first bits and one reader given only the question and report. Charge all labels, list names, modes, coordinates and padding. At fixed overlap threshold the bound uses full unit coverage of a subrelation containing the low overlap incidences.",
+  "gap": "The endpoint with linear exceptional weight remains open. Examples force linear residual cost even alongside any linear budget on ordinary rectangles and blocks, yet admit optimized reports of order $w^{1/4}$. The equivalence on all tasks allows a factor $W_2/w$ that can grow. A general exact report or a divergent lower bound after optimizing both maps is missing."
+}
