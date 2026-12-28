@@ -8,16 +8,16 @@ open Finset
 variable {I : Type} [DecidableEq I]
 
 /-- One small fiber per prospective projection can be deleted before using
-    the shattering lemma. All label patterns then have many representatives. -/
+    the shattering lemma. With loss budget m per pattern, every label has more than m representatives. -/
 theorem rich [Fintype I] (A : Finset (Finset I)) (d m : ℕ)
     (room : (∑ k ∈ range d, (Fintype.card I).choose k) +
       (Fintype.card I).choose d * m < A.card) :
-    ∃ s : Finset I, s.card = d ∧ ∀ t ⊆ s, m ≤ #{x ∈ A | s ∩ x = t} := by
+    ∃ s : Finset I, s.card = d ∧ ∀ t ⊆ s, m < #{x ∈ A | s ∩ x = t} := by
   classical
   let ss := (univ : Finset I).powersetCard d
   let lost := fun s t : Finset I => A.filter fun x => s ∩ x = t
   by_contra! no
-  have pick : ∀ s : Finset I, ∃ t, s ∈ ss → t ⊆ s ∧ (lost s t).card < m := by
+  have pick : ∀ s : Finset I, ∃ t, s ∈ ss → t ⊆ s ∧ (lost s t).card ≤ m := by
     intro s
     by_cases hs : s ∈ ss
     · obtain ⟨t, ht, h⟩ := no s (mem_powersetCard.mp hs).2
@@ -28,7 +28,7 @@ theorem rich [Fintype I] (A : Finset (Finset I)) (d m : ℕ)
   have loss : E.card ≤ (Fintype.card I).choose d * m := by
     refine card_biUnion_le.trans ?_
     calc
-      _ ≤ ∑ _s ∈ ss, m := sum_le_sum fun s hs => (hpat s hs).2.le
+      _ ≤ ∑ _s ∈ ss, m := sum_le_sum fun s hs => (hpat s hs).2
       _ = _ := by simp [ss, card_powersetCard]
   let B := A \ E
   have small : ∀ v ∈ B.shatterer, v.card < d := by
