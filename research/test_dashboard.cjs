@@ -68,6 +68,14 @@ test('follow public atlas bookmarks, short lists and evidence links', async t =>
   assert.equal(await count('#archive-rows li'), 3);
   await open('#decision/physical-computation', '.live-card');
   assert.equal(await count('.live-card a[href^="#decision/"]'), 6);
+  for (const [hash, selector] of [['#evidence/uniform-witness/0', '#passage'],
+                                  ['#evidence/split-receiver-window/1', '#full-evidence']]) {
+    await open(hash, selector);
+    const href = await page.$eval('#content .sub .commit-id', a => a.href);
+    const revision = href.split('/commit/')[1];
+    assert.match(revision, /^[a-f0-9]{40}$/);
+    assert.equal(await count('#content .sub a[href*="/blob/' + revision + '/"]'), 1);
+  }
   await open('#archive/sprint/information-timing', '.featured-directions');
   await page.click('.featured-directions summary');
   await page.click('.featured-directions a');

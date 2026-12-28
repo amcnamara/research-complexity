@@ -285,9 +285,19 @@ def atlas_script(script, data):
     script = replace_once(script, "findingText(e.reason)", "prose(e.reason)")
     for field in ("body", "e.note", "e.title"):
         script = replace_once(script, f"esc(plain({field}))", f"prose(plain({field}))")
+    # A commit always opens its GitHub revision. Give the original reader or
+    # source file its own link so deep links to individual passages still work.
     script = replace_once(
         script, "link(env.revision.slice(0,12),source)",
-        "link(env.revision.slice(0,9),source)",
+        "snapshotLinks(env.revision,report?null:source)",
+    )
+    script = replace_once(
+        script, "link('Snapshot at '+rev.slice(0,10),snapshot)",
+        "link('Read snapshot',snapshot)+' · '+commitLink(rev)",
+    )
+    script = replace_once(
+        script, "link(rev.slice(0,12),gitUrl(rev,path))",
+        "snapshotLinks(rev,gitUrl(rev,path))",
     )
     script = replace_once(script, "link(rev.slice(0,10),gitUrl(rev,p))", "commitLink(rev)")
     script = replace_once(

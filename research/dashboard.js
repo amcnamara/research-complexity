@@ -37,13 +37,11 @@ function earlierUI(id,part){
  }catch{area.textContent='Invalid earlier work link.';return}
  if(!Object.hasOwn(library.earlier,path)){area.textContent='Earlier work unavailable in this snapshot.';return}
  const revision=library.revision;
- const github=library.local?gitUrl(revision,path):sourceUrl(path);
  const related=library.highlights.filter(item=>Object.values(item.files).includes(path));
  const back=related.length===1?link(related[0].title,'#highlights/'+related[0].id):
   related.length?link('Research highlights','#highlights'):'';
  const crumb='<p class="crumb">'+(back?back+' ':'')+
-  link('Research graph','#tree')+' '+link('Linked results','#connections')+' '+
-  link('View on GitHub',github)+'</p>';
+  link('Research graph','#tree')+' '+link('Linked results','#connections')+'</p>';
  markdownUI(library.earlier[path],{path,revision,route:fileUrl(path)},reference,crumb,path);
 }
 const workHref=t=>'#work/'+t.key;
@@ -55,6 +53,10 @@ function commitLink(id,url){
  const dest=url||(external?'https://github.com/'+library.externalCommits[external]+'/commit/'+external:gitUrl(id));
  return '<a class="commit-id" href="'+esc(dest)+'" title="'+esc(revision)+
   '" aria-label="GitHub commit '+esc(revision)+'">'+esc(revision.slice(0,9))+'</a>';
+}
+function snapshotLinks(revision,source){
+ const ref=revision==='main'?link('main',repoWeb+'/tree/main'):commitLink(revision);
+ return ref+(source?' · '+link('View on GitHub',source):'');
 }
 // Only link plain prose. Preserve URLs, filenames, math and numeric constants.
 function prose(value,href){
