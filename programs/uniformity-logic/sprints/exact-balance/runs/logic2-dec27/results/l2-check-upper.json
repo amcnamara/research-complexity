@@ -1,0 +1,59 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "exact-balance",
+  "run": "logic2-dec27",
+  "id": "l2-check-upper",
+  "question": "Take a fixed one-sided blank nondeterministic multitape machine with accepting times counted in joint transitions including zero. Use its specific one-isolate square compiler in ordinary two-variable first-order logic with a moving singleton, on simple subcubic graphs. Assume the specified geometry and rule with $c$ positions off the tail per cell, maximum rule walk length $W$ including single steps and exact accepted orders $2c(t+1)^2$ for legal accepting times $t$. Fix even $n\\ge6$, $R=10c(W+5)$ and $s=\\max(1,\\lfloor\\sqrt{n/(2c)}\\rfloor)$. For each subset of at most $k$ centres in $[n]$ take probability laws agreeing on common restrictions. The answer at $x$ is its named induced closed $R$-ball with all boundary edges, no exterior degrees. Name one alone is isolated in the centre answers. Evaluate the compiler vote with its fixed guards. $T_x$ forgets names but keeps the root. No grid data are supplied. Take $k=\\min(n,200(R+W+5)s)$. Every positive tuple must extend jointly to some graph on $[n]$ as the observed balls. At the observed names the winners are precisely those in $[n/2]$. With one nonnegative integer vector $h$ of total $n$ require $\\sum_x\\Pr(T_x=T\\mid A)=h_T$ for every positive answer tuple $A$ at up to $k-1$ centres including the empty tuple. Is feasibility with $h$ existentially chosen equivalent to existence of a balanced graph of this size? If $h$ is given and feasible, must it belong to the convex hull of histograms of balanced graphs of this size with these winning names? Separately, on every sufficiently large accepted side, even fixing one corner name and answer, can a feasible vector fail to be attained by any balanced graph through $\\lfloor\\epsilon n\\rfloor$ names for a fixed $\\epsilon>0$? Can global realization of the laws fail through that many names with an attainable vector? These two questions allow different laws. The level counts simultaneous names only. Freeze an independent adverse test and your prior exposure before disclosure. Request the designated revision after freezing. Evaluate the implications and resource guarantees separately with verification limits.",
+  "family": "CHECK",
+  "test": "Freeze an independent test and prior exposure before obtaining the designated revision. Report separate verdicts with hypotheses and verification limits.",
+  "verifies": "l2-realize-upper",
+  "summary": "For the one-isolate compiler, consistency at a constant times the side suffices for existence and mean counts. Exact attainment and coupling can each fail even through a positive fraction of all names.",
+  "outcome": "confirmed",
+  "links": [
+    "reproduces=logic2-dec27/l2-realize-upper",
+    "uses=logic-dec27/logic-clock-squares",
+    "uses=logic-dec27/logic-symmetry-degree",
+    "uses=logic2-dec27/l2-realize-marginals",
+    "uses=logic2-dec27/l2-realize-inventory"
+  ],
+  "subjects": [
+    "local consistency",
+    "conditional counts",
+    "subcubic graphs"
+  ],
+  "significance": "A separate recount with two spare requests recovers conditional root and corner totals from fixed winners. Mixing over corner answers recovers the mean histogram. The two examples distinguish parity failure in the full histogram from incompatible correlations of moving names.",
+  "prior": "Aldous and Lyons, Definition 2.1, concern network laws. Siefken, Proposition 3, compares row averages. Wainwright and Jordan, Lemma 1, start with a hypertree. Raghavendra and Tan use conditional cardinalities within an SDP. Here the axes must first be recovered from individual named observations. Fractional bit counts must preserve every rooted coordinate integrally. Priority remains open.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-upper/review.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-upper/recount.md",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-upper/Experiments.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-upper/Glue.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-upper/Markers.lean",
+    "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-check-upper/controls.py"
+  ],
+  "published": "2026-12-28T03:17:00Z",
+  "obligation": "realization",
+  "premises": "Fixed one-sided blank machine with the specified geometry, digit and sign rules. For even $n\\ge6$ use $s=\\max(1,\\lfloor\\sqrt{n/(2c)}\\rfloor)$, $R=10c(W+5)$ and $k=\\min(n,200(R+W+5)s)$. The named induced balls retain all internal edges. Consistent laws have a joint graph extension per positive tuple, sole isolate at name one, winners exactly the first half and a fixed integer histogram in conditional expectation after up to $k-1$ names. Each separation uses its own laws on sufficiently large accepted sides with one corner answer fixed.",
+  "gap": "Neither exact attainment of a given histogram nor global coupling of given laws follows from the existential test. The bound charges simultaneous centres only. Geometry, traversal costs, full-radius supports and density are hand arguments. The optimal level and unary decision cost remain open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T02:59:50Z",
+      "test": "Try to splice incompatible partial grids with different origins, sizes or seam permutations that pass all small named queries. Track adaptively found centres, simultaneous retention and forgotten names. Test whether the exact conditional histogram can justify a common corner, conservation across strip transitions and convex weights without assuming a full law. Check edge visibility at distance R, tail and isolate defects, both near-square roundings and k=n. For the two linear-level separations attack integrality and parity in the full rooted-type vector, fixed corner, overlaps and joint graph extension, then test whether a lift could hide in a mixture of genuine graphs. Keep graph arguments structural.",
+      "exposure": "Reused CHECK session. Prior reviews included the square compiler and historical geometry, assembly, finite balls, CLOCK and prefix, rank and census, peel, contacts and the fraction-bit comparison. I have seen related program material, graph arguments, reports and index leads. I cannot rule out incidental exposure to candidate upper bounds or separations. I do not recall verifying these exact four claims together. No program state, sprint, evidence or searches reopened for this ticket before freezing."
+    },
+    "pin": {
+      "at": "2026-12-28T03:00:22Z",
+      "revision": "b291d19f5068e2a5bee202b845d6df31a5ffa0d4",
+      "files": {
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-upper/Names.lean": "0d580da148d1f85f1b3b3f27fa549e81eedd3c58769a241a68837a6575452db9",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-upper/Sites.lean": "4b6fe87556d7e1d7f4c97f6e88d34b387698b20d6a96125a9c04624b44a71496",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-upper/markers.md": "b51aed5528aefb976471d7b5bac9bd196d47f6d656c06073c74f90e695f9578c",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-upper/result.md": "646993ea5ccd600928c20ccb7236ac9566033b990b009ce0d8b66eb349493eaa",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-upper/returns.md": "d91ba9a3799d476d5b86733cfbf147187f376827a44c5c5a9cbebce3791c6187",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-upper/separation.md": "e463f6559be2d43c49b79759d42782ca3a98be8643465ebdeb63ca3b5036fb3e",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/tickets/l2-realize-upper/square.md": "92b0cbd294e0f718812a8912b9af438d977973a25a76fad91b9e28aab3268e5d",
+        "programs/uniformity-logic/sprints/exact-balance/runs/logic2-dec27/results/l2-realize-upper.json": "ac8aad650e8d732f8ac46c62324653e0ef3720a0e3fae8a66d5d4ea65774f2cd"
+      }
+    }
+  }
+}
