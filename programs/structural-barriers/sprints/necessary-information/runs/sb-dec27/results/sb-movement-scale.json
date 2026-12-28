@@ -1,0 +1,37 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-movement-scale",
+  "question": "Use --obligation barrier. In the exact signed model at sb-layout-count e3d79c2e9a8a14403bd77d9e9376c38f98975aac take $m=2^a$, $w=a^2$ and $k=\\lfloor a/2-\\sqrt{a\\log_2 a}\\rfloor$. Suppose two sequences have identical full profiles and both have linear paid gate cost. With arbitrary permutations on each side, if the first has an exact fixed reader with $O(m)$ work moves through halt, must the second admit $O(m(\\log a)^C)$ moves for an absolute $C$? Otherwise give a superpolylogarithmic ratio. Preserve common preparation, unrestricted changed columns and exact decisions on all finite inputs with fixed controls. Protect to 21:34 UTC or resolution as a bounded probe. Structural only. No cryptanalysis or solver development.",
+  "family": "BARRIERS",
+  "test": "The simultaneous lower example and transfer at fdfcca6e4b3243a5dc3a085b3365d7266c27a737 leave a gap between $\\log a$ and a power of $a$. Identify where the compact descriptions incur polynomial movement overhead and test whether another layout avoids it. Distinguish an obstruction for placement alone from a lower bound for every layout and control. Compare the primary sources and follow the project math convention.",
+  "verifies": null,
+  "summary": "Equal full profiles and linear gates permit $O(m)$ source movement while every fixed target reader needs $\\Omega(m a^{1/20000})$ moves in any layout.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-critical-profile",
+    "extends=sb-dec27/sb-layout-count",
+    "uses=sb-dec27/sb-profile-access",
+    "uses=sb-dec27/sb-interleaving"
+  ],
+  "subjects": [
+    "Exact work-head movement under arbitrary input permutations",
+    "Signed profiles and sampling of work intervals"
+  ],
+  "significance": "A polynomial movement loss can persist after optimizing both layouts, even with linear gates and the same full profile. Compact descriptions of the changed entries do not ensure polylogarithmic transfer.",
+  "prior": "Extends the logarithmic example in sb-critical-profile. Uses crossing-sequence splicing as in Pighizzini pp. 4–5 and sampling related to Panigrahy, Talwar and Wieder, Theorem 2.1. Neither supplies the common physical reports or the two-mask comparison. See comparison.md.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-movement-scale/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-movement-scale/separation.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-movement-scale/local.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-movement-scale/composition.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-movement-scale/Reports.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-movement-scale/checks.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-movement-scale/window.py"
+  ],
+  "published": "2026-12-28T01:13:41Z",
+  "obligation": "barrier",
+  "premises": "Exact signed model with $m=2^a$, $w=a^2$ and $k=\\lfloor a/2-\\sqrt{a\\log_2 a}\\rfloor$. Both members have linear paid gate cost. Arbitrary input permutation and common initial preparation per decision, one pausable input, one writable work head, fixed deterministic controls, exact on all finite inputs through halt. Existence by counting with the torus spectrum of Hoory, Linial and Wigderson, Theorem 8.2.",
+  "gap": "Independent verification and priority remain open. Lean covers the finite sign, counting and cancellation lemmas. Splicing, layout construction, expansion, joint sampling and asymptotic estimates are hand proofs. The sharp movement exponent is open."
+}
