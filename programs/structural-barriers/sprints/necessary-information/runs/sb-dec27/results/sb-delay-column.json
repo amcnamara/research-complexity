@@ -1,0 +1,38 @@
+{
+  "program": "structural-barriers",
+  "sprint": "necessary-information",
+  "run": "sb-dec27",
+  "id": "sb-delay-column",
+  "question": "Use --obligation barrier. Retain the exact full profile, fixed target layout, source hypothesis and quarter-error movement model at sb-quarter-start ccdb5df8f5ca645fbac0707a81541b4c6223580f. In the residual case from combined.md with both signed row pairs widely separated, can the delayed column event be implemented from the existing work trajectory with four starts and $O(m(\\log a)^{O(1)})$ moves? Isolate a concrete obstruction or give the transfer in that case. Claim only if still accepting before 02:35:51 UTC Dec 28. Bounded handback through soft review. Structural only. No cryptanalysis or solver development.",
+  "family": "BARRIERS",
+  "test": "Use a long gap on both column choices and check the profile distribution condition. A failure of the signal count alone gives no lower bound. Keep project math and verification conventions.",
+  "verifies": null,
+  "summary": "For equal full signed profiles with a linear exact source in any order, replay supplies delayed events. Four starts on one layout attain error $1/4$ in $O(m(\\log a)^4)$ moves with no false negatives.",
+  "outcome": "candidate",
+  "links": [
+    "extends=sb-dec27/sb-quarter-start",
+    "uses=sb-dec27/sb-movement-scale",
+    "uses=sb-dec27/sb-critical-profile",
+    "uses=sb-dec27/sb-interleaving"
+  ],
+  "subjects": [
+    "Delayed column events on one work tape",
+    "Movement under pointwise error"
+  ],
+  "significance": "Even widely separated copies satisfying the previous distribution test permit the transfer. The signed full profile therefore precludes a gap above all powers of $\\log a$ at quarter error from a linear exact source, subject to review.",
+  "prior": "Hennie Theorem 1 and Pighizzini pp. 4–5 splice crossing histories. Seiferas and Vitányi use an oblivious counter schedule. Küçük, Say and Yakaryılmaz Theorem 10 vary advice rates. Here sparse completions bound two projections of the actual writable trajectory, enabling both an exact count on success and the return trip.",
+  "evidence": [
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-delay-column/comparison.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-delay-column/clock.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-delay-column/transfer.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-delay-column/split.md",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-delay-column/Clock.lean",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-delay-column/clock.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-delay-column/timing.py",
+    "programs/structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-delay-column/profile.py"
+  ],
+  "published": "2026-12-28T03:09:04Z",
+  "obligation": "barrier",
+  "premises": "Signed selectors with exact mirrors, parity and rejection at all wrong lengths. Equal full profiles at $m=2^a$, $w=a^2$ and $k=\\lfloor a/2-\\sqrt{a\\log_2 a}\\rfloor$, linear paid gates and an exact fixed linear source in any slot order. The target fixes one permutation before sampling the initial prepared tape, origin and state. All movements through halt count on every word and every preparation.",
+  "gap": "Independent review is needed for the splice and exterior projections at marked moves, worst-case movement of the one-head replay and the inherited aligned records. Lean checks finite implications. A failed clock call rejects. The transfer allows false positives. No claim for an inexact source or a prescribed target order. Priority remains unresolved."
+}
