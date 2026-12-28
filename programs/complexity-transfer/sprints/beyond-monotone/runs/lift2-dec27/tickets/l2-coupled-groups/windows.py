@@ -5,6 +5,9 @@ from itertools import product, combinations
 
 def replay_selectors():
     tests = traces = 0
+    # A last bin may be empty on the projected cube. A higher
+    # target suffices for saturation on the full host.
+    assert (8-1)*((16+8)//8) > 16+1
     for k in range(1, 6):
         r = 1 << k
         for cap in range(1, 73):
@@ -16,6 +19,7 @@ def replay_selectors():
                     def threshold(j):
                         return base + (j*length+r-1)//r if balanced else j*L
 
+                    assert threshold(r-1) <= cap+r
                     for t in range(cap + 3):
                         rank = min(r-1, (max(0, t-base)*r//length if balanced else t//L))
                         parents = [1]
