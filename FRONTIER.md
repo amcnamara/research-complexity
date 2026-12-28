@@ -1,5 +1,5 @@
 # Research frontier
-
+> **Historical record through December 22, 2026.** See the [program map](programs/README.md) for current work. The [search index](graph/knowledge/README.md#research-history) and [reading copies](graph/math/README.md) use the original line numbers.
 ## December 22 UTC · 00:00 review
 
 The [December 22 midnight audit](metrics/information-dec20b/README.md#0000-utc--how-much-does-a-hidden-partition-cost) leaves early-disclosure exposure open. Check that the information bound precedes disclosure of the permutation and that padding keeps the bit-column experiment independent of other columns. The other five investigations retain their tests. Admissions remain closed.
@@ -144,11 +144,11 @@ The [09:00 UTC audit](metrics/information-dec20/README.md#0900-utc--three-genera
 
 ### At the change in priorities
 
-The [current questions](PROGRAM.md#priorities-for-the-remaining-sprint) supersede the 08:00 follow-ups. Which compatibility constraint separates efficiently realizable processes from the [rank-two obstruction](metrics/information-dec20/i20-check-two.md)? Can one operational cost predict both a coding rate and the penalty for committing before a question? Which local incompatibilities force a growing approximation cost when blocks interact?
+The [current questions](https://github.com/amcnamara/research-complexity/blob/2c9d8f1c1e20f6acb5d8d0965ce2af1fc79aa38e/PROGRAM.md#priorities-for-the-remaining-sprint) supersede the 08:00 follow-ups. Which compatibility constraint separates efficiently realizable processes from the [rank-two obstruction](metrics/information-dec20/i20-check-two.md)? Can one operational cost predict both a coding rate and the penalty for committing before a question? Which local incompatibilities force a growing approximation cost when blocks interact?
 
 ### Earlier assessment at 08:00 UTC
 
-The [08:00 UTC review](metrics/information-dec20/README.md#0800-utc--three-outcomes) moves beyond the [opening questions](PROGRAM.md#six-investigations-with-different-decisions). The two model comparisons ask about receiver cost near an entangled optimum and a stationary binary process with real Hankel PSD rank two. For report usefulness, test the fixed-error message remainder and highly intersecting nonexchangeable sensors. For mixture complexity, test the shrinking dense transition and the cost of bounded mean interaction with a finite number of components. [Assignments](https://github.com/amcnamara/research-complexity/blob/5f07b586917484394e100ccd319b1fa371b6fad0/SUPERVISOR.md#allocating-researchers-across-proof-routes) require a matching owner checkpoint.
+The [08:00 UTC review](metrics/information-dec20/README.md#0800-utc--three-outcomes) moves beyond the [opening questions](https://github.com/amcnamara/research-complexity/blob/2c9d8f1c1e20f6acb5d8d0965ce2af1fc79aa38e/PROGRAM.md#six-investigations-with-different-decisions). The two model comparisons ask about receiver cost near an entangled optimum and a stationary binary process with real Hankel PSD rank two. For report usefulness, test the fixed-error message remainder and highly intersecting nonexchangeable sensors. For mixture complexity, test the shrinking dense transition and the cost of bounded mean interaction with a finite number of components. [Assignments](https://github.com/amcnamara/research-complexity/blob/5f07b586917484394e100ccd319b1fa371b6fad0/SUPERVISOR.md#allocating-researchers-across-proof-routes) require a matching owner checkpoint.
 
 ## Earlier windows · Historical record
 

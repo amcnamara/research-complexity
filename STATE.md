@@ -1,5 +1,5 @@
 # Research state
-
+> **Historical record through December 22, 2026.** See the [program map](programs/README.md) for current work. The [search index](graph/knowledge/README.md#research-history) and [reading copies](graph/math/README.md) use the original line numbers.
 ## December 22 UTC · 00:00 review
 
 The [December 22 midnight audit](metrics/information-dec20b/README.md#0000-utc--how-much-does-a-hidden-partition-cost) reviewed through d02449f56. COINS matches measurement and storage bounds for hidden classes of bounded VC dimension. One balanced partition suffices for the converse. The hand proof awaits independent review.

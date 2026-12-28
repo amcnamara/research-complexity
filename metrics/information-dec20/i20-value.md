@@ -1,6 +1,6 @@
 # The worst reusable overlap has limiting exponent one half
 
-VALUE · `i20-value` · 20 December 2026 · seat 3 · parent [question-value](../../PROGRAM.md#how-much-useful-information-survives-value), opening revision `00598945b`. Related to [family 2246](../decision-comparison/dc-patterns.md) and the [proposed sign and product bounds](../2026-12-20-report-communication.md).
+VALUE · `i20-value` · 20 December 2026 · seat 3 · parent [question-value](https://github.com/amcnamara/research-complexity/blob/2c9d8f1c1e20f6acb5d8d0965ce2af1fc79aa38e/PROGRAM.md#how-much-useful-information-survives-value), opening revision `00598945b`. Related to [family 2246](../decision-comparison/dc-patterns.md) and the [proposed sign and product bounds](../2026-12-20-report-communication.md).
 
 ## Result and model
 

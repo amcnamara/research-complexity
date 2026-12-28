@@ -1,6 +1,6 @@
 # Research graph
 
-Use `lean` to find a current project declaration, `search` to discover connections and `compare` to inspect what a proposed transfer would require. The [program register](../../programs/representation-complexity/OBLIGATIONS.md) tracks current claims. The [original register](../../OBLIGATIONS.md) preserves the earlier class questions. Only a review of the argument can change that status.
+Use `lean` to find a current project declaration, `search` to discover connections and `compare` to inspect what a proposed transfer would require. Each [program](../../programs/README.md) tracks its own claims, as in the [representation register](../../programs/representation-complexity/OBLIGATIONS.md). The [original register](../../OBLIGATIONS.md) preserves the earlier class questions. Only a review of the argument can change that status.
 
 ## Research history
 

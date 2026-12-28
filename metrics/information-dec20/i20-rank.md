@@ -1,6 +1,6 @@
 # Four-dimensional prefix fits can require unbounded sequential quantum memory
 
-RANK · `i20-rank` · 20 December 2026 · starting revision `00598945b` · [program](../../PROGRAM.md#compatible-semidefinite-representations-rank) · [parent family 885](../../branches/approximate-psd-ranks-of-the-two-cubic-totals.md)
+RANK · `i20-rank` · 20 December 2026 · starting revision `00598945b` · [program](https://github.com/amcnamara/research-complexity/blob/2c9d8f1c1e20f6acb5d8d0965ce2af1fc79aa38e/PROGRAM.md#compatible-semidefinite-representations-rank) · [parent family 885](../../branches/approximate-psd-ranks-of-the-two-cubic-totals.md)
 
 **Result.** There is an explicit binary process whose length-$N$ law $`P_N`$ has real PSD rank at most four across every full prefix–suffix cut. For each fixed positive integer $d$ there is $`c_d\gt0`$ such that for all sufficiently large $N$, every sequential quantum generator of complex memory dimension at most $d$ has output law $Q$ satisfying
 

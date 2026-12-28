@@ -2,6 +2,8 @@
 
 [Browse the catalogue](CONTENTS.md). Each family has a permanent project number, a descriptive mathematical title and one primary discipline. OpenAI's overview supplies the 17 discipline names, identifiers and display order. Family numbers in the two repositories are independent. [Upstream taxonomy at the version used](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/overview.tex)
 
+This catalogue covers the original archive. Named runs publish through the [research harness](../research/README.md#publish-immediately-to-main). Their results appear in the [dashboard](https://amcnamara.github.io/research-complexity/#tree) and the programs search index.
+
 ## Adding a result
 
 1. Look for the mathematical question and the object under study in the catalogue. Group a principal result with companion arguments, consequences, controls, corrections and alternative proofs. Give an independent question its own number. Retain the author's manuscript title, precise hypotheses and verification status in the source.

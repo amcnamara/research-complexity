@@ -225,7 +225,7 @@ I ran all 54 Python scripts from the pinned snapshot, including the exploratory 
 
 ## 08:23 UTC · Three general questions
 
-The [remaining priorities](../../PROGRAM.md#priorities-for-the-remaining-sprint) at `583b42e1b` supersede the opening tests. The 08:00 audit through `cbbfd9b74` remains the hourly baseline. The interim tree indexes handbacks through `76f1d8fcb`. Indexing records an attempt and its evidence. It does not certify the mathematics.
+The [remaining priorities](https://github.com/amcnamara/research-complexity/blob/2c9d8f1c1e20f6acb5d8d0965ce2af1fc79aa38e/PROGRAM.md#priorities-for-the-remaining-sprint) at `583b42e1b` supersede the opening tests. The 08:00 audit through `cbbfd9b74` remains the hourly baseline. The interim tree indexes handbacks through `76f1d8fcb`. Indexing records an attempt and its evidence. It does not certify the mathematics.
 
 | Decision | Owner and test | Evidence that changes the test |
 |---|---|---|

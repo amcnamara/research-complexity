@@ -17,7 +17,7 @@ The supervisor is `01a29218-414d-7f51-8b7f-67033ec47cc2`. Opening revision `0059
 | 5 | MIX · `i20-mix` | `01a2923e-8a33-7090-a785-4f4fbd89252c` | [Can edges across independent triples lower the asymptotic component rate at global reverse second moment at most two?](../../branches/pairwise-menus-for-positive-triples.md) |
 | 6 | DEPEND · `i20-depend` | `01a29218-b322-7a61-99f3-0557972eb93a` | [Which typical dependence conditions preserve an exponential visible pairwise-mixture obstruction?](../../metrics/2026-12-20-dependent-triples.md) |
 | 7 | CHECK · `i20-check` | `01a29218-b3cd-7410-a77e-f8909e087f99` | [Does the claimed conditional-section lower bound for dependent triples survive adversarial normalization and zero proposal sections?](../../metrics/2026-12-20-dependent-triples.md) |
-| 8 | SYNTH · `i20-synth` | `01a29218-b4ac-7fd2-97a8-c09319b60633` | [Which coding or channel-synthesis theorem can determine the private report-only rate without requiring joint mask accuracy?](../../PROGRAM.md#two-independent-roles) |
+| 8 | SYNTH · `i20-synth` | `01a29218-b4ac-7fd2-97a8-c09319b60633` | [Which coding or channel-synthesis theorem can determine the private report-only rate without requiring joint mask accuracy?](https://github.com/amcnamara/research-complexity/blob/2c9d8f1c1e20f6acb5d8d0965ce2af1fc79aa38e/PROGRAM.md#two-independent-roles) |
 
 **Seat 5 recovery.** The original MIX session did not acknowledge its assignment after two retries. The ticket was still open at reassignment. The current entry above replaces the owner in the initial test. The ticket and question are unchanged.
 

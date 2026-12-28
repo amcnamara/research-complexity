@@ -1,6 +1,6 @@
 # The component rate with bounded groups of parity triples
 
-MIX · 20 December 2026 · i20-mix · Handwritten derivation. [Question](../../PROGRAM.md#cost-of-mixing-simple-models-mix) · [Envelope](../../branches/pairwise-menus-for-positive-triples.md) · [Dense obstruction](../../branches/four-coupled-words-for-dense-pairwise-mixtures.md). No class obligation changes.
+MIX · 20 December 2026 · i20-mix · Handwritten derivation. [Question](https://github.com/amcnamara/research-complexity/blob/2c9d8f1c1e20f6acb5d8d0965ce2af1fc79aa38e/PROGRAM.md#cost-of-mixing-simple-models-mix) · [Envelope](../../branches/pairwise-menus-for-positive-triples.md) · [Dense obstruction](../../branches/four-coupled-words-for-dense-pairwise-mixtures.md). No class obligation changes.
 
 Let $`p=(1+\rho)/2`$ lie strictly between one half and one. Each independent triple is even with probability $p$ and uniform within either parity. There are $n$ triples. A component is a product over a partition into groups of at most $k$ triples, with an arbitrary positive pairwise Gibbs law on the visible bits inside each group. Both the partition and parameters may change with the component. Mixture weights are unrestricted probabilities. Charge the log count of components in nats. No auxiliary sites are allowed.
 

@@ -42,13 +42,11 @@ Track four costs on the same task wherever possible.
 
 Start with the [shared decoder comparison](metrics/information-dec20b/j20-transfer.md), which transfers a mixture bound to one-way simulation and a single memory cut. Its learning control varies the unknown family while keeping the individual representation costs fixed. Look for a principle that also handles consistency across many cuts or questions. These are program-wide tests. The four collective-variable outcomes below remain benchmarks for new transfer claims.
 
-## Priorities for the remaining sprint
+## Three research questions
 
-These priorities and the roles below document the [December information window](.tasks/information-dec20b/README.md). The [opening representation sprint](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#eight-independent-assignments) later used the same role names with different tests.
-
-1. **When do efficient representations admit efficient sequential realization?** RANK should extract a condition on the representations at successive cuts that can be tested without already knowing a generator. Bound the memory and whole-sequence error it guarantees. Seek a converse or exhibit the missing parameter. Test both [positive transitions](metrics/information-dec20/i20-synth-rank.md) and the [rank-two obstruction](metrics/information-dec20/i20-check-two.md). Allow the competing instrument to change at every time and horizon. Charge persistent classical control.
-2. **What does it cost to convert question-specific information into reusable information?** Fix an experiment, a question family and an error test. Compare choosing an encoder after seeing the question with building a summary before it arrives. State whether answers must come from one common report and whether repeated questions are allowed. VALUE tests an operational measure and its behavior under composition. COINS seeks coding and converse bounds with explicit side information and seed budgets. TIMING tests what changes when communication can be delayed, pricing received information and wire traffic separately. Compare predictions on a common family, starting from [event simulation](metrics/information-dec20/i20-check-value.md) and [report coding](metrics/information-dec20/i20-check-private.md). A translation between their error criteria needs proof.
-3. **Collective-variable representations.** Develop a quantitative theory of collective-variable representations that characterizes when higher-order interactions can be compressed into simpler computational models, and when irreducible microscopic dependencies force exponential representation costs.
+1. Which efficient representations admit efficient sequential realization? A useful answer gives a memory bound, an error guarantee for the whole sequence and the observations needed to test the condition.
+2. What does it cost to turn question-specific information into a reusable report? Specify when the encoder learns the question and how the same report must perform across the family.
+3. When do collective variables give efficient representations of higher-order interactions? Account for the cost of the collective variables themselves.
 
 ## General representation theorem
 
@@ -67,8 +65,6 @@ Make the proposed quantities checkable from the family description or specified 
 
 The collective-variable theorem remains open. The opening test asked how much one mixture component can contribute across levels, with sequential realization and reusable information examined independently.
 
-CHECK challenges a consequential implication by a distinct method. SYNTH tests a primary theorem against another owner's missing hypothesis. At each review identify which class of models is newly covered, which proposed implication failed, and what remains open. Preserve an unfinished general argument across routine reviews. Admit a secondary term, logarithmic improvement, smaller example or special constant only when its outcome decides a named structural question. Record that implication before spending another ticket on the refinement.
-
 ## Starting evidence for the three outcomes
 
 | Outcome | Strongest starting evidence here | What would change our understanding |
@@ -81,41 +77,10 @@ The one-sixth theorem settles a finite extremum in the second row. The product c
 
 Study finite probability laws, communication protocols, restricted randomized models, decision problems, information inequalities and representation costs. Work on derandomization, algebraic certificates or semidefinite representations when it changes a precise guarantee in these questions. Keep previous class objectives, solver research, cryptography and transfers to them outside this program. [GOAL.md](GOAL.md) and the [historical class register](OBLIGATIONS.md) are preserved. Success here is measured by the three outcomes above.
 
-## Six investigations with different decisions
-
-These are the original starting tests. The [second window](.tasks/information-dec20b/README.md#roster) and [opening assignments](programs/representation-complexity/sprints/consistent-representations/SPRINT.md#eight-independent-assignments) use the same board families for different decisions.
-
-### Timing of a late question (TIMING)
-
-Compare the [receiver information lower bound](branches/information-received-after-a-late-cubic-parity-challenge.md) with the [achievable message cost](branches/the-entropy-of-the-messages-after-a-cubic-challenge.md) for a fresh linear question about a cubic statistic. Fix independent fair bits at ordered sites. Charge every crossed cut, including repeated sends, and compare at the same bias. Can dependent **columns** force asymptotically more cost than independent columns of the same rank? Start with each basis vector repeated in two distant runs. Compare the sum of cut ranks and the cost of collecting a sufficient summary. A matching bound on repetitions should lead to an arbitrary-layout criterion. A failure should isolate a second parameter. Keep [correlated input flags](branches/what-a-correlated-success-flag-costs-at-the-late-cubic-question.md) separate.
-
-### Shared and private randomness (COINS)
-
-In the [three-label erasure problem](metrics/2026-12-20-report-communication.md#one-message-to-repair-the-product-experiment) Alice sees the whole word and Bob alone sees the erasures. Price one fixed-length message with vanishing worst-input **report-only** TV. Does private randomness reach the shared rate, or incur a positive excess? Try correlating outputs with the mask while preserving each target row. Bound the resulting conditional entropy loss or construct a protocol that exploits it. Requiring joint mask accuracy silently strengthens the problem. If the rate is found, determine how it varies with a limited shared seed.
-
-### How much useful information survives? (VALUE)
-
-For $K$ reports let $`D_K`$ be the largest worst-state simulation error when every advance event is exactly reproducible. Examine [the proposed overlap bounds](metrics/2026-12-20-report-communication.md#a-general-bound-in-the-opposite-direction). Does $`-\log(1-D_K)/\log K`$ have a limit? Seek a nonproduct family improving the ternary exponent $`\log(6/5)/\log 3`$ or a universal overlap argument improving the power $`1/2`$. A small alphabet calculation earns follow-up if it changes an exponent or invalidates an attempted composition law. Compare products of distinct states with repeated measurements of one latent state.
-
-### Compatible semidefinite representations (RANK)
-
-The [archived rank argument](branches/approximate-psd-ranks-of-the-two-cubic-totals.md) permits unrelated approximations at each cut. Investigate whether individually small fits can be realized by a single sequential generator. On a finite string distribution, compare PSD rank of each **full** prefix–suffix probability matrix with the memory dimension of one sequence of quantum instruments generating that law without free shared randomness. Begin with three cuts and exact real factors. Check compatibility by requiring the same middle transition to transport all conditional states. Then ask whether a separation survives fixed TV error. Fitting only two partial totals loses data. A lower bound relying on rounded entries leaves the real-factor question open.
-
-### Cost of mixing simple models (MIX)
-
-Take identical positive triple laws $`p(t)=(1+\rho(-1)^{|t|})/8`$ with fixed $`0\lt\rho\lt1`$. For $r$ copies minimize the number of visible pairwise Gibbs components at $`\sum_x P(x)^2/Q(x)\le2`$. Do edges across triples improve the asymptotic log count per triple compared with mixtures whose components factor by block? The [one-law optimum](branches/optimal-pairwise-moment-on-triple-products.md) does not decide this. Test a two-block construction against the [envelope bound](branches/pairwise-menus-for-positive-triples.md). Track the error when taking powers. A fixed cost of two per block multiplies. A promising construction needs a global error guarantee or a repeatable pointwise envelope.
-
-### Dependence beyond product targets (DEPEND)
-
-Starting with the [conditional comparison](metrics/2026-12-20-dependent-triples.md), determine whether typical rather than worst-case dependence suffices for an exponential TV obstruction. Test a product with a bounded log tilt supported on a single rare configuration. It can make every worst-case mixed difference large, yet bounded reweighting preserves the exceptional-event estimate. Then allow the tilt to grow with size. Identify a sufficient tail bound or an explicit counterexample to a proposed average criterion. Keep the number of components, hidden variables, positivity and error metric visible.
-
-## Two independent roles
-
-- **CHECK** independently reconstructs the [hidden-partition bounds](metrics/information-dec20b/j20-supervisor-report-check.md) before rotating to another claim. Declare prior exposure, freeze a rival explanation and link the parent with `--verifies`.
-- **SYNTH** compares published results with the monotone simulation question and then with the disclosure experiment. Give the receiving owner an exact theorem or the first failed hypothesis and record the decision. Keep priority separate from correctness.
-
 ## Research depth
 
 A proof, counterexample or prior resolution closes one question. Record the change, follow its strongest implication and protect unrelated investigations. Keep a construction, an obstruction and a possible failure of the model under consideration across the program. Distinguish a better constant, a new range of inputs, a change of exponent and a theorem equating models. A proposed connection earns sustained work when its success or failure would change a named decision. No arbitrary number of small lemmas constitutes program completion.
+
+For the original [sprint priorities](https://github.com/amcnamara/research-complexity/blob/2c9d8f1c1e20f6acb5d8d0965ce2af1fc79aa38e/PROGRAM.md#priorities-for-the-remaining-sprint), [six investigations](https://github.com/amcnamara/research-complexity/blob/2c9d8f1c1e20f6acb5d8d0965ce2af1fc79aa38e/PROGRAM.md#six-investigations-with-different-decisions) and [independent roles](https://github.com/amcnamara/research-complexity/blob/2c9d8f1c1e20f6acb5d8d0965ce2af1fc79aa38e/PROGRAM.md#two-independent-roles), see the archived brief. The [opening representation sprint](programs/representation-complexity/sprints/consistent-representations/SPRINT.md) later used those roles for different decisions.
 
 [Supervisor](skills/supervisor/SKILL.md) · [Researcher](skills/researcher/SKILL.md) · [Current evidence](programs/representation-complexity/STATE.md) · [Strategy](programs/representation-complexity/STRATEGY.md) · [Frontier](programs/representation-complexity/FRONTIER.md) · [Proof obligations](programs/representation-complexity/OBLIGATIONS.md)

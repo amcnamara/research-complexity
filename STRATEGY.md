@@ -1,5 +1,5 @@
 # Research strategy
-
+> **Historical record through December 22, 2026.** See the [program map](programs/README.md) for current work. The [search index](graph/knowledge/README.md#research-history) and [reading copies](graph/math/README.md) use the original line numbers.
 ## December 22 UTC · 00:00 review
 
 The [December 22 midnight audit](metrics/information-dec20b/README.md#0000-utc--how-much-does-a-hidden-partition-cost) uses hidden permutations within blocks to keep the acquisition prior independent while aligning masses for later comparison. Paired cells test how much information a common report retains. Only COINS changes.
@@ -142,11 +142,11 @@ Use the [10:00 UTC audit](metrics/information-dec20/README.md#1000-utc--cut-spac
 
 Following the [09:00 UTC audit](metrics/information-dec20/README.md#0900-utc--three-general-questions), charge bad histories under the actual sampling law when learning transitions. For reusable answers, test the question schedule separately from the seed budget and score the requested marginal. For mixture lower bounds, separate loss of support from loss of stability under conditioning. Keep independent review on one falsifiable transfer at a time.
 
-Use the [remaining sprint priorities](PROGRAM.md#priorities-for-the-remaining-sprint) to select successors. Seek a checkable compatibility test, a common comparison between tailored answers and a reusable summary, and lower bounds across interaction orders and dependent laws. A refinement earns more time only if it decides a stated implication for a broader family.
+Use the [remaining sprint priorities](https://github.com/amcnamara/research-complexity/blob/2c9d8f1c1e20f6acb5d8d0965ce2af1fc79aa38e/PROGRAM.md#priorities-for-the-remaining-sprint) to select successors. Seek a checkable compatibility test, a common comparison between tailored answers and a reusable summary, and lower bounds across interaction orders and dependent laws. A refinement earns more time only if it decides a stated implication for a broader family.
 
 ### Earlier assessment at 08:00 UTC
 
-Protect the [six investigations](PROGRAM.md#six-investigations-with-different-decisions) through their stated reviews. The [08:00 UTC evidence](metrics/information-dec20/README.md#0800-utc--three-outcomes) makes three distinctions essential. Charge the receiver and the physical wire separately, preserve the report-only error test when conditioning on hidden masks, and distinguish a global moment cap from an asymptotic normalized divergence. Keep the nonexchangeable sensor construction and the dense mixture converse open alongside independent replication and targeted synthesis.
+Protect the [six investigations](https://github.com/amcnamara/research-complexity/blob/2c9d8f1c1e20f6acb5d8d0965ce2af1fc79aa38e/PROGRAM.md#six-investigations-with-different-decisions) through their stated reviews. The [08:00 UTC evidence](metrics/information-dec20/README.md#0800-utc--three-outcomes) makes three distinctions essential. Charge the receiver and the physical wire separately, preserve the report-only error test when conditioning on hidden masks, and distinguish a global moment cap from an asymptotic normalized divergence. Keep the nonexchangeable sensor construction and the dense mixture converse open alongside independent replication and targeted synthesis.
 
 ## Earlier windows · Historical record
 

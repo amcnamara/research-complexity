@@ -1,6 +1,6 @@
 # From full conditional discrepancies to mixture size by random reveal
 
-Coordinator derivation, 20 December 2026 UTC. This is a separate test for the [third sprint priority](../../PROGRAM.md#priorities-for-the-remaining-sprint). It works at every fixed interaction order and allows changing signs. It pays for influences in **both** laws. The [fixed-sign proof](i20-depend-orientation.md) allows unrestricted pairwise competitors. The [mean interaction tests](i20-depend-mean.md) also use a different budget. Independent verification and priority remain open. No class obligation changes.
+Coordinator derivation, 20 December 2026 UTC. This is a separate test for the [third sprint priority](https://github.com/amcnamara/research-complexity/blob/2c9d8f1c1e20f6acb5d8d0965ce2af1fc79aa38e/PROGRAM.md#priorities-for-the-remaining-sprint). It works at every fixed interaction order and allows changing signs. It pays for influences in **both** laws. The [fixed-sign proof](i20-depend-orientation.md) allows unrestricted pairwise competitors. The [mean interaction tests](i20-depend-mean.md) also use a different budget. Independent verification and priority remain open. No class obligation changes.
 
 ## A finite inequality
 

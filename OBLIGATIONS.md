@@ -1,6 +1,6 @@
 # What still separates the arguments from a proof
 
-**Historical class register.** The [current research program](PROGRAM.md) has independent mathematical objectives. No route below is assigned. The original success condition and claim grades are unchanged.
+**Historical class register.** Each [research program](programs/README.md) has its own proof register. The [historical search index](graph/knowledge/README.md#research-history) uses the claims and routes below. No route here is assigned. The original success condition and claim grades are unchanged.
 
 **December 17 UTC · Focused window.** The [intermediate comparison](metrics/2026-12-17-rp-gap.md) belongs to BIAS. Prove $`\mathrm{NP}=\mathrm{RP}`$ or $`\mathrm{NP}\ne\mathrm{RP}`$ via the genuine pair. The known smaller constant and the obstruction on formal pairs leave both alternatives open. The larger constant would suffice under the written extraction argument. No derandomization premise is included in this objective. This allocation changes no claim grade.
 
