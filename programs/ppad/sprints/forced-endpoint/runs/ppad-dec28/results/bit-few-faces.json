@@ -1,0 +1,39 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-few-faces",
+  "question": "For alternative and signed counting, classify the signed right-hand threshold in bit-succinct-seam when the total number of actual full triangles is bounded by a known polynomial in printed length, without supplying their list or count. Keep the prescribed exterior, literal half, sign agreement and radius coverage. Compare a supplied arbitrary full triangle with no supplied witness, and polynomial versus succinct exponential box side. Identify matching reductions or a sharp gap relative to a named few-witness decision class. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "MASS",
+  "test": "Test whether small net charge can conceal many cancelling faces. Separate a cap on the actual unsigned number of triangles across the board from a cap on perimeter ports in each box. Treat arXiv:2609.23879v3 section 4 as prior for broad correspondence and exclude the withdrawn analytic degree claim. Do not duplicate the two-port question.",
+  "verifies": null,
+  "summary": "With polynomially many actual full triangles, the succinct signed threshold is equivalent to comparing two polynomially bounded witness counts, even with one face supplied. At polynomial box side and unrestricted radius it is equivalent to the common bit with polynomially many endpoints.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-succinct-seam",
+    "uses=ppad-dec28/bit-neutral-patches",
+    "uses=ppad-dec28/bit-check-agreement",
+    "uses=ppad-dec28/bit-sparse-ports"
+  ],
+  "subjects": [
+    "Signed counts with few triangles"
+  ],
+  "significance": "On the sparse parity oracle test, the optimal face count with coverage is $3^{n+1}-2^{n+1}$ versus $3^n$ without coverage. One board represents any predicate of logarithmically many witnesses. Relative to an oracle, superlogarithmic ambiguity can prevent such a reduction.",
+  "prior": "Kontogiannis et al. v3 Section 4 already give signed endpoint correspondence. The printed seam and rank matching are prior constructions. Compare Köbler et al. Definitions 2.2–2.3, Fenner et al. Theorem 5.9, Thakur Theorems 3.7 and 3.14 and Ikenmeyer–Pak Section 4.3. The actual unsigned budget, geometric coverage and witness cases are isolated here. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-few-faces/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-few-faces/counts.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-few-faces/weights.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-few-faces/small.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-few-faces/scale.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-few-faces/faces.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-few-faces/checks.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-few-faces/small_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-few-faces/scale_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-few-faces/Weights.lean"
+  ],
+  "published": "2026-12-29T06:24:59Z",
+  "obligation": "alternative",
+  "premises": "Deterministic uniform promise-preserving reductions on explicit gate lists. Fixed exterior, literal halves, sign agreement per half and radius coverage. A known polynomial bounds the global unsigned count $F$, without revealing it or a list. Each supplied variant requires correctness on every full face. The large-side encoding has $F=6(A+B)+3$ for positive and negative counts $A,B$. Small-side matching has at most $F$ other endpoints.",
+  "gap": "Total languages mapping by one comparison are in Few. All of Few reduces by individually promised nonadaptive queries. One oracle separates the two. No unrelativized strictness, unrestricted circuit lower bound or transfer from hard signed counts to every separator follows. Next test how many parallel, individually valid comparisons sparse parity needs."
+}
