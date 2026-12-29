@@ -1,0 +1,39 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-gate-attribution",
+  "question": "For circuit and sharing, assess attribution independently of CHECK. Compare the explicit locality-two unique and common-colour printed families in bit-shared-crossings with earlier gate-elimination theorems including Paul and Blum and any sharper applicable successors. State the strongest immediate bound for arbitrary physical binary gates, free fan-out, free negation, free mixed values and all widths. Isolate the additional hypothesis or quantitative improvement required beyond direct application. Give exact versions and no priority claim. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 12:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "PRIOR",
+  "test": "Compare essential variables with simultaneously free variables. Test the cost of losing selectors, one-sided fields and padding when the width is just above a power of two. Avoid replicating CHECK's verification of the internal argument. Do not contact the reviewer.",
+  "verifies": null,
+  "summary": "With the Paul elimination step, switched conjunctions on unique paths give a candidate $(11/4-o(1))N$ physical gate bound.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-shared-crossings",
+    "uses=ppad-dec28/bit-observable"
+  ],
+  "subjects": [
+    "circuit",
+    "sharing"
+  ],
+  "significance": "A successor pin can switch both signs of a conjunction across either map on a single path of at most five edges. Counting both maps together would add $n/2$ gates to the earlier $5n-4r-2$ on the same layout, independently of the placement of any gate.",
+  "prior": "Paul (1977), Theorems 1–3, and Blum (1984), Theorem 3.1 and Lemmas 3.4 and 3.7, supply the local steps. The earlier programs give $(2-o(1))N$ by projections and $(5/2-o(1))N$ with a one-row adaptation. Every completion has large constant subcubes, obstructing direct disperser bounds. Priority is open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/attribution.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/sources.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/widths.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/switched.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/Guards.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/switches.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/price.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/Corner.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/Budget.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/Trees.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/corners.py"
+  ],
+  "published": "2026-12-29T09:37:31Z",
+  "obligation": "circuit",
+  "premises": "One exact nonuniform separator for unique or common-colour locality-two prints of length $N=2m(6+2\\ell)$ with one-based names. Charge arbitrary physical binary gates with free signs, fan-out, constants and mixed values. Use the specified first elimination step and simultaneous tests on $n$ low name bits per map at all sufficiently large widths.",
+  "gap": "Lean checks local guards, Boolean cases, disjoint tree charging and arithmetic. The wiring, elimination interface and derivation of the common producer in a collapsed branch remain hand arguments. The estimate is linear and gives no polynomial redesign theorem or independent review verdict."
+}
