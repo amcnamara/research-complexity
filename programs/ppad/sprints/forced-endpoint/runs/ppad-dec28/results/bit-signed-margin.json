@@ -1,0 +1,37 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-signed-margin",
+  "question": "For alternative, return to the signed vote of bit-relative-boundary. Give a computational classification when the absolute difference between the two vote counts divided by the actual number of full triangles is at least inverse polynomial in the printed length, with the fixed exterior and sign-times-side vote. Allow arbitrary interior cancellation, unlisted triangles and succinct exponential dimensions. Compare constant margin, polynomial geometric scale, an adversarially supplied witness and literal half agreement. Compare with the unrestricted seam threshold of bit-succinct-seam. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "DUAL",
+  "test": "Do not assume the number of full triangles or a sampler is supplied. Test a rare population with a large relative gap and a neutral pair fixed independently of the answer. Separate hardness, containment and dependence on the boundary.",
+  "verifies": null,
+  "summary": "An inverse-polynomial relative margin among all full triangles makes the printed signed vote Promise-PostBPP-complete, even with an adversarially supplied triangle.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-relative-boundary",
+    "uses=ppad-dec28/bit-succinct-seam"
+  ],
+  "subjects": [
+    "Signed triangle counts",
+    "Postselection",
+    "Boundary data"
+  ],
+  "significance": "Hardness holds for every fixed margin strictly between zero and one with a publicly known neutral pair. Polynomial height gives deterministic polynomial time. Requiring full-face density at least $1/576$ gives Promise-BPP completeness, and removing the margin gives PP completeness. The total languages mapping into the margin promise are exactly PostBPP.",
+  "prior": "Kontogiannis et al. v3 Section 4 gives earlier signed correspondence. Hayakawa v1 Section 2.2 and Proposition 1 treat postselected circuits and two states per retained word. The earlier PP seam construction uses every word. Here discarded words create no triangles and all three fixed votes are charged.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-signed-margin/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-signed-margin/controls.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-signed-margin/slots.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-signed-margin/Slots.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-signed-margin/Amplify.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-signed-margin/slots.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-signed-margin/margin.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-signed-margin/check.sh"
+  ],
+  "published": "2026-12-29T06:45:39Z",
+  "obligation": "alternative",
+  "premises": "Fixed exterior of total charge one, binary dimensions, printed bounded fan-in labeller and wiring. Full faces vote by side XOR negative orientation. Promise $\\lvert V_1-V_0\\rvert/T\\ge 1/P(N)$ for a fixed polynomial eventually at least two, with $T$ the actual full population and $N$ the printed length. Arbitrary cancellation, no count or sampler, and correctness for every supplied valid face if one is given. Deterministic polynomial-time promise-preserving many-one reductions.",
+  "gap": "An arbitrary triangle need not give the majority. Literal half agreement makes the address sufficient and forces margin $1/T$. A transfer from the margin decision to a polynomially verifiable all-answer readout would imply $\\mathrm{NP}=\\mathrm{coNP}$. No separation is inferred. Lean verifies finite counts and amplification inequalities. Uniform circuits, geometry, oracle and complexity implications are hand proofs. Review and priority remain open."
+}
