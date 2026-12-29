@@ -1,0 +1,59 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-ordered",
+  "question": "For each fixed integer $K\\ge1$ let $m=2^w$ and let $S,P$ map the $m$-bit cube to itself. A print consists of $w$ ones, a zero, and $m-1$ in $w$ bits, then all $S$ and then all $P$ records in coordinate order. Each record gives its arity $0\\le j\\le K$ in $\\lceil\\log_2(K+1)\\rceil$ bits, $j$ ordered distinct zero-based coordinate names in $w$ bits each, then its truth table in lexicographic order. Zero-pad names to $K$ slots and entries to $2^K$ bits. Thus $N=2w+1+2m(\\lceil\\log_2(K+1)\\rceil+Kw+2^K)$. Edges are exactly $x\\to y$ with $S(x)=y$ and $P(y)=x$. Require $P(0)=0$, $S(0)\\ne0$, $P(S(0))=0$, and no edges except one directed simple path from zero of length one or two. Require its last vertex's coordinate zero as output, exactly, with all other strings free. In nonuniform acyclic circuits with constants, complements and fan-out free and unit cost per physical binary gate, is it true that along an unbounded sequence of $w$ every correct circuit requires at least $(2-1/K-o(1))N$ gates when all binary Boolean functions are allowed and at least $(3-2/K-o(1))N$ gates when only AND and OR are allowed?",
+  "family": "CHECK",
+  "test": "Independent review of the assigned statement and its scope.",
+  "verifies": "bit-observable",
+  "summary": "For fixed $K$, ordered prints need at least $(2-1/K-o(1))N$ binary gates and $(3-2/K-o(1))N$ AND/OR gates on a common unbounded sequence of widths.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Ordered name bits"
+  ],
+  "significance": "Sensitivity of every name bit adds a cost even for positions fixed on the hard subcube. The two charges survive shared wires and unrestricted off-promise behavior.",
+  "prior": "The pinned wiring.md cites Schnorr (1974) on gate elimination. The ordered-name application is proved directly. This check uses an incoming-edge proof, a component count and a choice of variable after inspecting a child gate. Priority and other claims were outside scope.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-ordered/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-ordered/Names.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-ordered/Heads.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-ordered/Sections.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-ordered/prints.py"
+  ],
+  "published": "2026-12-29T05:00:27Z",
+  "obligation": "circuit",
+  "premises": "Fixed integer $K\\ge1$, zero-based ordered distinct names in fixed-width records, full length $N$ including padding. Exact last colour on all promised one- and two-edge paths, with other strings free. One nonuniform acyclic circuit per length, free constants, complements and fan-out, one charge per binary gate. Same widths for both bases.",
+  "gap": "No gap found for the pinned linear bounds. Lean verifies the graph and local gate lemmas under stated hypotheses. The encoding, global induction and asymptotic accounting remain hand arguments. A superpolynomial lower bound at one fixed locality remains open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T04:36:58Z",
+      "test": "First attack K=1 and K=2 at the level of prints. Check when flipping a single name bit creates a repeated name, changes a second field, or leaves the one-or-two-edge promise, especially through a self-loop or an unrelated mutual edge. For small admissible widths test the relevant restriction by decoding whole words and counting incoming fibers rather than tracing just the intended path. For larger widths require an all-vertices argument. For the constants count genuinely independent position bits in both maps against the full padded length and try to defeat any simultaneous gate charge with a gate joining two such bits, arbitrary affine gates, a wire observed at multiple children, or a restriction fixed off promise. Check both bases separately including arity one and the order of quantifiers in width and K.",
+      "exposure": "I previously checked the model, agreement, locality-two and shared parity-pool statements in this session. I know the sprint context on mutual edges, signed mass, and gate-elimination reasoning for parity with intermediate wires. I have seen the scoped register and sprint on earlier assignments. I have not reviewed the ordered-print argument or its tests."
+    },
+    "pin": {
+      "at": "2026-12-29T04:37:17Z",
+      "revision": "19540bf22b62739b79a662feea7b8b984505c299",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/GateCount.lean": "527a0d6ce25c48a892532bd11eb5eb7959693cfdac45bcd5d7d9a591c2f9703f",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/Probe.lean": "b6b8af8b2241a47098d06cc32cdba9c4ebb8bd3e19c808bf3df08a731202e548",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/Slice.lean": "dfc0d317eca8aaf203e8ef931bbd42400c6a8e71340c0c4ede2610da20f9924e",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/Wiring.lean": "bb78d2f1481142e9b7904d092e9975bb97e7c35ca0988cec5b7509a794813e4b",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/comparison.md": "a273c852ad226bd9221c7aa34e7870cc3d432ff5c44fc925fdb6fff4bee7a952",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/controls.md": "5d17423168dc821444f692c0202915bd46f16cdde1478122f3e0a320d15afe5f",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/controls.py": "5f9ea811ab2c59db6b2da5fbe9206dec1f94ea4ca849f9409023e253e87222fd",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/cover.md": "4a2b81163a8758889495f4c92de58f80e067e193af26b8307bde4332b1bb621c",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/lists.py": "8a5492846bf2d06c650ee6c4dece937027980c5f8b89227b678bc18de1b1c4cd",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/positions.md": "35c225bd85377558c9a19a4e913afcfbdeff038af772e3ea3eb15994f12b74d8",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/positions.py": "87399348144a2672f088fd9d83bc28fdae73197e416bf4844a5ce37137170b91",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/sensitivity.py": "be2f888ca4d3c3cbcbb36b6e36497051a971f9882c5c9dc9359be4ee13eaef51",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/slice.md": "af1cb594a4f07e4afd674d2a2bc6d0f3f95a5ec813a680512545a5965d5538f7",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/stronger.md": "020ed0ebd3b0e5af6c81f3328c4cb8d4c90a6bfbde9fb89bf828920e316cab54",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/wiring.md": "7675c4bc5d6d37897ea155fe52897812495fa2a1d6b6dbe0899d67d39329de12",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/wiring.py": "34bcdee15dc910c8cca9ea656838b3336b1b1b5a091b75061a4c79345b5ff9d9",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/results/bit-observable.json": "f5bdb4c98cab47cc6f34d0ab764731043da9aa5a2b653fd631773e8970ade0ab"
+      }
+    }
+  }
+}
