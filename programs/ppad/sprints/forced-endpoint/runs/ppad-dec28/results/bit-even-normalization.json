@@ -1,0 +1,42 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-even-normalization",
+  "question": "For mass, in bit-joint-cell allow any nonzero whole change in a selected first-link cell, with one scalar yielding one, retaining a fixed paired partition, shared selection with $K=\\lceil\\log_2 n\\rceil$ settings, and a single identity of absolute mass $O(S)$ after substitution. Determine whether the rank order $\\Theta(S/(K\\log_2 K))$ persists or exhibit a strictly cheaper construction. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 13:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "PROOF",
+  "test": "In a fiber permitting a forced change of two allow scalar $1/2$. Test whether many such choices can cover every assignment simultaneously with a single register and account for their actual shared gates and the cost of the substituted list. Separate an obstruction to the odd-cell proof from an improved upper bound.",
+  "verifies": null,
+  "summary": "Allowing any nonzero whole change in a fixed first-link cell preserves minimum affine rank $\\Theta(S/(K\\log_2 K))$ at mass $O(S)$ and $K=\\lceil\\log_2 n\\rceil$ shared settings, even when the register selects the cell and scalar together.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-joint-cell",
+    "uses=ppad-dec28/bit-even-violations",
+    "uses=ppad-dec28/bit-joint-helpers",
+    "uses=ppad-dec28/bit-logarithmic-helpers",
+    "uses=ppad-dec28/bit-affine-budget",
+    "uses=total-dec25/ge-unary-sparse-cost",
+    "uses=total-dec25/ge-check-seventeen"
+  ],
+  "subjects": [
+    "Signed subcube mass",
+    "Proof extensions"
+  ],
+  "significance": "Four identical target values and two complementary pairs have the same exterior binary columns but different integer counts. Linear cancellation across windows and a squared residual product give the sharp order even for polynomial-weight frozen sums of bounded-width first-link failures with unrelated coefficients.",
+  "prior": "The preceding proof required an odd chosen cell. The earlier activity parity estimate and complemented fold are reused. Compare Braulov, Filmus and Smal Definition 2.1 on weighted hitting, O’Donnell Proposition 3.12 on affine characters and Efremenko and Itsykson Theorem 7 on closure. Priority of this combination is open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-normalization/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-normalization/rank.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-normalization/windows.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-normalization/witness.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-normalization/Columns.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-normalization/Fiber.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-normalization/window_replay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-normalization/priority.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-normalization/stress.py"
+  ],
+  "published": "2026-12-29T10:13:18Z",
+  "obligation": "mass",
+  "premises": "For $S$ switches on the first link of the lifted count chain, fix a partition preserving comparison pairs. On every lifted assignment the affine readings and one deterministic register with $K=\\lceil\\log_2 n\\rceil$ joint settings choose a cell of any nonzero integer change and one scalar multiplying the whole change to one. The rank lower bound uses the earlier signed activity estimate and needs no printed mass bound. A single list has mass at most $8J+1024S+32M$ with $J=2^{\\lfloor\\log_2 K\\rfloor-1}$ eligible singleton switches and $M$ positions. All definitions use $O(S/\\log_2 K)$ binary gates and input incidences at logarithmic depth.",
+  "gap": "The stronger frozen-sum result assumes bounded ordinary width, polynomial weight per frozen sum and first-link failure sources. It leaves arbitrary refinements and sources in all links open at this order. No implication from promised colour agreement to a normalized single-source identity at controlled cost is supplied. No price is claimed for wrong gate rows or integer units. The signed law and new proof await independent review."
+}
