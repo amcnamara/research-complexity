@@ -1,0 +1,41 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-two-message-cut",
+  "question": "For sharing, in the locality-two map split of bit-efficient-cut allow one holder to send a summary, the other to send a reply using that summary and its own full print, and the first to decide the unique endpoint bit. Allow either fixed direction, free mixed values and arbitrary redesign. Is $O(m\\log\\log m)$ communication possible with polynomial local gate count, conditional on an ordinary polynomial separator, or does the bit itself force more? Seek a sharp tradeoff in the first message length. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 12:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "COMM",
+  "test": "Test both directions with a genuinely adaptive second message. A simultaneous or one-way lower bound does not settle this. Charge summary generation and decoding, count shared physical producers once, and avoid assumptions that a path position or a path statistic is produced.",
+  "verifies": null,
+  "summary": "The unique locality-two endpoint bit needs at least $(1/32-o(1))N$ bits in two deterministic messages, whichever holder starts.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-efficient-cut",
+    "extends=ppad-dec28/bit-private-wiring",
+    "uses=ppad-dec28/bit-shared-crossings",
+    "uses=ppad-dec28/bit-interaction-gap"
+  ],
+  "subjects": [
+    "communication"
+  ],
+  "significance": "One easy central family forces linear two-message communication and admits sublinear communication in three messages with polynomial gates. On arbitrary low-crossing placements, both sides require linearly many distinct gates that vary with either private input on promised pairs.",
+  "prior": "Grigni and Sipser §§4–6 and Loff and Mukhopadhyay Theorem 2 treat equality boundary search. The present bit proof uses a replier-chosen projection order or simultaneous equal-history pair tests. It does not require recovering a position. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-message-cut/decision.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-message-cut/order.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-message-cut/prints.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-message-cut/pairs.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-message-cut/tradeoff.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-message-cut/gates.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-message-cut/checks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-message-cut/Order.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-message-cut/Tests.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-message-cut/Weighted.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-message-cut/printed.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-message-cut/messages.py"
+  ],
+  "published": "2026-12-29T09:33:17Z",
+  "obligation": "sharing",
+  "premises": "Deterministic exact unique locality-two colour, entire printed successor versus predecessor records of total length $N$. Summary, adaptive reply, first speaker decides. Both directions charged, free off-promise answers, arbitrary sharing. The lower bound allows unlimited local work.",
+  "gap": "More turns can evade the bound on these same inputs. The full implication with unrestricted interaction and polynomial total gates stays open. The finer reply tradeoffs are on the stated products. Leading constants on the full domain are open."
+}
