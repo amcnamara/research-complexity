@@ -1,0 +1,50 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-seam",
+  "question": "Assess the following assertions separately. Let $S=36m$, $m\\ge 1$, $t\\ge 2$, $0\\le R\\lt t$ be integers and set $W=tS$. On the integer rectangle $[0,2W]\\times[0,W]$ every unit cell has its southwest to northeast diagonal. The exterior is coloured $2$ except for $(W-1,0),(W,0)$ coloured $0,1$ respectively. Interior colours are given by a printed Boolean circuit on binary coordinates with two outputs $(h,l)$ representing $2$ if $h=1$ and $l$ otherwise. Charge binary geometry, all coordinate bits, gates, tables, wire indices and any supplied address in the total input length $N$. A full triangle has all three colours and contributes $+1$ for counterclockwise cyclic order $012$, $-1$ otherwise. Other triangles contribute zero. Divide the cells from the origin into boxes of side $S$. In each half all nonzero box sums have one sign. In the same half as each box containing a full triangle there is a box of nonzero sum at Chebyshev distance at most $R$ in box indices. Decide $[d>0]$ for the sum $d$ on the right. Consider both the version with no supplied witness and the version with the address of any one full triangle promised valid. Use deterministic uniform polynomial-time many-one maps into the promise and arbitrary answers off promise. (i) A total language in $\\mathrm{PP}$ agrees on the promise, and every total language in $\\mathrm{PP}$ maps to it even with $t=2,R=0$ and a fixed choice of valid supplied face at each length in the supplied version. (ii) With the additional promise $d\\in\\{-1,2\\}$ the total languages mapping to the promise are exactly $\\mathrm{SPP}$. (iii) The same characterization of reducing total languages holds instead for $|d|\\le N^c$ for each fixed positive integer $c$. Give distinct scope and verdicts on these assertions.",
+  "family": "CHECK",
+  "test": "Record the independent test and exposure before reading any underlying evidence.",
+  "verifies": "bit-succinct-seam",
+  "summary": "Confirmed in both witness modes. The uncapped promise is $\\mathrm{PP}$-complete. For $d\\in\\{-1,2\\}$ or $|d|\\le N^c$ with fixed integer $c\\ge1$, exactly $\\mathrm{SPP}$ languages reduce into the restricted promise.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Signed threshold"
+  ],
+  "significance": "The fixed supplied triangle persists across opposite decisions. Integer finite differences and sorted signed witnesses verify the bounded classifications without assuming division of gaps. The extra bound is on the net sum, which permits many cancelling faces.",
+  "prior": "Fenner, Fortnow and Kurtz, Proposition 4.2, Definitions 5.1 and 5.2 and Theorem 5.9, cover positivity and bounded gaps. Friedl, Ivanyos, Santha and Verhoeven v1, Definition 8 and Theorems 1 and 2, cover oriented flow. Checked the promised images and printed costs separately.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-seam/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-seam/Boundary.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-seam/Signed.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-seam/boxes.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-seam/signed.py"
+  ],
+  "published": "2026-12-29T06:53:40Z",
+  "obligation": "alternative",
+  "premises": "Both witness modes use printed gates, charged binary geometry and deterministic uniform polynomial-time many-one maps landing in the promise on every source string. The common hard image has $t=2$, $R=0$, one nonzero box per half, right sum $d=3G-1$ for signed word sum $G$ and a fixed valid bottom face at each length. In the bounded versions the gap is restricted after composition with the map.",
+  "gap": "No gap found in the three assigned assertions. The two SPP conclusions classify total languages mapping into the respective promises. No total SPP extension on all board strings, transfer to common endpoint bits, class separation or priority is claimed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T06:17:57Z",
+      "test": "Attack the geometry by using the oriented boundary of each box and summing the right seam downwards, then compare both triangles directly at the two exceptional bottom vertices, at strip ends and on every box boundary. Try equal counts, gaps of one in either direction and extreme gaps to force a zero-sum box with a full face when $R=0$. Check that the same face stays valid for all inputs of one length and that the printer never learns a global count. For the small gaps challenge the division by three and any polynomial interpolation over GapP. Independently try integer finite differences on a shifted gap, realizing binomial coefficients by ordered signed lists with different rules for positive and negative terms. Check off-range inputs, polynomial list lengths under a many-one map, both witness modes and invalid encodings.",
+      "exposure": "Earlier in this session I reviewed the endpoint model, agreement, locality two, shared parity mass, ordered gate counts, unary mass and the three-to-one exchange bound. I have seen sprint and program context and related signed counting and locality arguments. I know oriented boundary cancellation, GapP and the usual PP and SPP definitions. I do not recall inspecting a proof of these three seam statements and have opened no parent evidence for this assignment."
+    },
+    "pin": {
+      "at": "2026-12-29T06:18:34Z",
+      "revision": "c0b6412568df691ae070706fa38f1510439fa803",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-seam/Ports.lean": "444399dcd468f5b92447abd14b34f3f0c182b17b6fba7600b6e4c9cc1148de48",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-seam/Seam.lean": "29c8cdcbf2168b8750906a567d065a0400efdcee0f20633b6e8ea584e9ef6095",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-seam/boxes.md": "4222af2801a88ad7e76721e39551fd15ab7c9b5614dfcdc42a012471edf8b3ff",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-seam/maps.md": "e9095c35e170beb522bc7923a1290549d20d4786706150f2b590f2acb4f7cb3a",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-seam/replay.py": "e95f3543a1d64fe5bd7c7e1d36f78fda98f97c9d252c08b5f5daab7076384c18",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-seam/result.md": "95efbf88aeaa9a1506e7f7ac2d4c22554f8caad550a4c2bf9f1da1b2900e6da6",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-seam/routing.py": "15dbd5c10483f0cbf5eaa827d10961baee1ef5576a242147a26a2fc9f91dd964",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/results/bit-succinct-seam.json": "21958d878c157b5fc8f99de4a59b815f3944aa5f5ac3029ed0e94ffcbe38b728"
+      }
+    }
+  }
+}
