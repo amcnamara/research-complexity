@@ -10,11 +10,13 @@ python3 -B "$d/residual.py"
 python3 -B "$d/switches.py"
 python3 -B "$d/counts.py"
 python3 -B "$d/branches.py"
+python3 -B "$d/packing.py"
 export LEAN_PATH="$(printf '%s:' "$HOME"/Workspace/math/.lake/packages/*/.lake/build/lib/lean)"
 (cd lean && "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/Support.lean")
 (cd lean && "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/Forced.lean")
 (cd lean && "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/Residual.lean")
 (cd lean && "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/Counts.lean")
+(cd lean && "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/Packing.lean")
 node graph/github_math.cjs "$d/"*.md
 node --test graph/test_markdown_math.cjs
 ```
@@ -57,3 +59,11 @@ The [range obstruction](range.md) and [joint tradeoff](fallback.md) are hand pro
 * [Counts.lean](Counts.lean) proves that a repeated bit in a product projection is fixed, a conflicting bit cannot return, a newly successful trial charges a score increment, these charges add along a chain, and two alternative payments give a joint bound. The first two print no axioms. The remaining four print `propext` and `Quot.sound`. The last two use integer scores and units. The real-valued tradeoff follows directly by summing the inequalities. The trial-cover hypothesis, geometric choices, sampling argument, physical maps and block hardness are not proved in Lean here.
 * [counts.py](counts.py) checks two ternary contacts on a triangle with two pendant paths. There are nine words, twelve one-symbol inclusions and 4,608 edge patterns. Odd witnesses realize exactly the allowed contact choices. All 98,496 pairs of labelled six-vertex trees and partitions into singletons and pairs have a connected cell fragment joining two boundary edges. The without-replacement upper bound passed 6,120 exact rational comparisons through 32 positions. On a separate nine-symbol cube one trial per level exposes both choices before that level, fixes open choices to zero there, then goes empty. Exhaustion of 19,683 words and 118,098 steps gives least nonnegative common score range 45 under the loss rule. This is a finite cost example.
 * [branches.py](branches.py) replaces the two large blocks by two short paths, each requiring both permissions to supply one, at a three-vertex core with one additional ternary attachment. Among 48 settings the OR succeeds on 21 and fails on 27. For each setting the script tests 1,024 address and slope patterns, including all three possible defect locations, the support needed for an individual response and the exact contact choices on failures. It also verifies the reverse comparison on 199,898 cases through six NOTs, allowing an arbitrary cut suffix and output at mismatch. These controls check neither the size lower bound on large blocks nor independence of layout choices at all orders.
+
+## Packing and joint counts
+
+[The trial bound](packing.md) uses the elementary distance and packing argument of [Hamming, 1950, pages 155–157](https://zoo.cs.yale.edu/classes/cs323/doc/Hamming.pdf#page=9). One ball suffices since every two assignments in it need different trials. The contribution here is the restriction giving these distances on the actual physical residual, including simultaneous control of the selected counts. Semantic searches in the program and historical indexes on binary ball packing and covering found distance matrices and covering density, with the staleness caveat above. I checked [the journal DOI](https://doi.org/10.1002/j.1538-7305.1950.tb00463.x) and the cited scan. The same academic snapshot lists two records at that DOI, 674 local citing edges and no resolved references. No separate preprint was identified. Priority remains open.
+
+* [Packing.lean](Packing.lean) checks the injection from any one ball to the trials given common predecessors, retention, persistence and the repeated-bit cell conditions. It also checks the simultaneous padding arithmetic. Both print `propext`, `Classical.choice` and `Quot.sound`.
+* [packing.py](packing.py) enumerates local boundary images on a triangle with three attached paths of order three and a free fourth incidence at each main vertex. All 27 ternary words, 54 activations and 1,296 group comparisons give the predicted four extra ports and dimension change. A separate test with five data and six padding positions checks all pairs of assignments across pairs of levels. It constructs 6,208 common predecessors, checks disjointness for 4,208 distant pairs and checks 672 ball sizes.
+* The fixed-host embeddings, preservation of the additional branch, counting asymptotics, short-tree cuts and selection of equal increments for many simultaneous sums are hand deductions. No test here verifies the three external lower premises.
