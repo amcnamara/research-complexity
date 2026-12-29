@@ -1,0 +1,48 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-random-depth",
+  "question": "For lift and promise, with the same joint use cap two and unique nonzero endpoint as bit-binary-uses, test the $\\Theta(m\\log m)$ worst-case probe cost for randomized adaptive map-bit observations at success at least $2/3$ per input. Include public arities and tables and account for any shared random setup. Seek a distribution giving a quantitative lower bound, or a control showing that the deterministic construction is insufficient. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 12:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "QUERIES",
+  "test": "A different hard pair for each random tape is insufficient. Permit arbitrary vertex probes and both colours, and price the same family under direct access to printed names. Keep any claim for bounded path lengths separate.",
+  "verifies": null,
+  "summary": "At success $2/3$ the two-use clock family needs $\\Theta(m)$ adaptive map-bit probes for either the colour or the full unique endpoint.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-binary-uses",
+    "uses=ppad-dec28/bit-bounded-unary"
+  ],
+  "subjects": [
+    "query complexity",
+    "forced endpoint",
+    "locality"
+  ],
+  "significance": "A fixed distribution gives linear map-bit cost. For the clock colour, $t$ whole observations have error $2^{-\\Theta(t^3)}$ for $1\\le t\\le k/6$ with unrestricted coins. Direct printed access costs $\\Theta(m)$ on that layout and $\\Theta(m\\log m)$ on the larger class.",
+  "prior": "Extends bit-binary-uses beyond its two masks for the colour. Uses bit-bounded-unary printed sensitivity. Compare Lalonde, Mande and de Wolf FSTTCS 2023 Theorems 5 and 6 on sampling public tapes, Bshouty and Costa v1 Lemma 2 on universal sets and Liao, Sotiraki and Zampetakis v1 Theorem 3.11 on exact search. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/decision.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/coverage.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/bits.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/whole.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/relabel.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/Pairs.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/Box.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/Loss.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/Lower.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/Mark.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/Seeds.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/replay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/finite.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/physical.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/relabel.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/Closure.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/peeling.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/Peeling.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-depth/peeling.py"
+  ],
+  "published": "2026-12-29T10:06:17Z",
+  "obligation": "lift",
+  "premises": "Binary maps, public arities and ordered tables, two joint uses counting every named input, one other endpoint. Adaptive one-output probes at arbitrary vertices, maximum over tapes and inputs, free computation. At each deletion keep positions with an essential input still present in both maps. For $\\ell=\\lceil\\log_2(m+1)\\rceil$ and at most $m/\\ell$ positions after two deletions, $\\log_2\\ell+O(1)$ fair bits are necessary and sufficient for linear cost at success $2/3$. Includes the clock family at $m=16n-1$ with $n=256\\cdot 2^{4k}$.",
+  "gap": "Across all two-use inputs the map-bit bounds remain $\\Omega(m)$ to $O(m\\log m)$ with unrestricted coins. Maximal cost needs linearly many surviving positions for logarithmically many rounds. No transfer forces unrestricted separators into cheaper trees. No lower bound for strictly multiple answers. Eight Lean modules check local lemmas, with hand assembly and no independent review."
+}
