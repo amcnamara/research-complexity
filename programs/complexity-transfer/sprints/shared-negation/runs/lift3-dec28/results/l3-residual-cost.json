@@ -1,0 +1,48 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-residual-cost",
+  "question": "For reuse, take the two one-sided decisions of l3-projected-budget and the remaining promise in supervisor report 650a92ed60cd5d5a827a8dcf55d6049786919779. Resolve whether that specific completion admits a gate bound $O(s)+o(P^8)$ with at most $\\max(k,k_0)+O(1)$ NOT gates for a remaining decision of size $s\\le P^8$ and $k\\le\\lceil\\ell\\rceil$ NOTs even if all its binary gates sit between NOTs. Give the literal slack needed, separately testing $s=o(P^8)$. Use the actual dependence on the local circuit's one shared weight selector to seek a reduction in replay cost. The residual circuit may be redesigned or discarded. Separate any failure of a fixed replay from an impossibility result. Use the fixed Lift2 ordered split family, singleton charge, exact full closures, physical gates and cap of the shared-negation brief at c060812c806717c8acbca153a2de1d39121b3dfc. Structural only. No cryptanalysis or solver development. Preserve tests and give the first failed premise. Protect this decision through 04:16:29 UTC unless proved, refuted or blocked earlier.",
+  "family": "MERGE",
+  "test": "First test a residual circuit whose large dependent cone is reused by every subsequent NOT and whose transcript saturates both sides of the weight intervals. Try discharging part of the local decision with only one orientation of each bit or taking its values only on the necessary part of the promise. A charge for preserving an optional report cannot obstruct the decision.",
+  "verifies": null,
+  "summary": "At $h=\\max(k,k_0)$ the full decision uses $h+3$ NOTs and $O(s\\log(h+2)+P^{7/2})$ gates. General linear cost remains open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift3-dec28/l3-merge",
+    "extends=lift3-dec28/l3-projected-budget",
+    "uses=lift3-dec28/l3-check",
+    "uses=lift3-dec28/l3-product",
+    "uses=lift3-dec28/l3-large-piece",
+    "uses=lift3-dec28/l3-review-windows",
+    "uses=lift2-dec27/l2-check-uniform"
+  ],
+  "subjects": [
+    "negation complexity",
+    "shared computation",
+    "monotone circuits"
+  ],
+  "significance": "The worst replay factor drops to $O(\\log(h+1))$. Bounded layer entropy or few changing inputs with small readouts permit linear cost. A single protected layer can feed every later NOT without copying. Choosing one opaque reply can require $\\ell-\\log_2\\ell-O(1)$ outside NOTs under the lifting premises.",
+  "prior": "Supervisor remaining-promise reduction at 650a92ed6 uses the checked historical comparison. The new weighted interval search settles a prefix permanently. Compare Fischer Theorems 4.1 and 4.3, Amireddy et al. Theorem 4.3, Kardeş v1 Lemma 5.1 and Sheshadri v2 Theorem 17. Mixed core paths adapt the PRODUCT activation test. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/decision.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/interval.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/price.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/adaptive.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/grid.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/paths.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/switch.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/reuse.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/Interval.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/Switch.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/replay.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/adapt.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/grid.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/switch.py"
+  ],
+  "published": "2026-12-29T01:03:03Z",
+  "obligation": "reuse",
+  "premises": "Fixed ordered split family, first-core singleton, $P=16v$, both exact closures, free gap. Raw-port nonuniform circuits, physical binary AND and OR and unary NOT including input complements, free fan-out, wires, constants and depth. Use the fixed-scale PRODUCT pair with one unary weight rank. Given any residual of size $s=u+k\\le P^8$ using $k\\le\\lceil\\ell\\rceil$ NOTs, let $h=\\max(k,k_0)$. Interval replay uses $h+3$ NOTs. The masked-face and early-choice lower tests additionally use induced packing, fixed-alphabet Index lifting and connected rational Tseitin degree.",
+  "gap": "The general $O(s)+o(P^8)$ implication remains open, even at $s=o(P^8)$. For this layout $P^8-s\\ge Q+B+E+2-k$ suffices. Many equally large adjacent layers with wide changing inputs can exceed it. The array assumes fresh prefix replay. The switch gives access to only one final reply. A different circuit may discard both records and change every NOT while sharing binary gates."
+}
