@@ -1,0 +1,40 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-growing-choice",
+  "question": "For sharing, in the explicit prints of bit-three-prefixes take at most $r(m)$ nonzero endpoints, including all smaller odd numbers. Compare minimum separator size on the common-colour promise and joint choice size on the full capped domain, even mixed. Is polynomial equivalence retained for $r(m)=O(\\log(m+1))$? If necessary isolate the quantitative limit of the transfer. Allow arbitrary sharing, redesign and free mixed answers. Charge actual print lengths, any change in the cap at the new width, all gates and advice. This is a structural circuit comparison, no implementation of search. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "SHARE",
+  "test": "Compare different answer counts consistent with the same label observations. Count every physical gate once. An obstacle to a restricted label protocol alone would leave unrestricted circuit equivalence open. Compare the fixed-three and unbounded cases.",
+  "verifies": null,
+  "summary": "With a nondecreasing cap $r(m)=O(\\log(m+1))$, polynomial colour circuits are equivalent to polynomial joint choice on all capped prints, including mixed rows.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-three-prefixes",
+    "uses=ppad-dec28/bit-agreement",
+    "uses=ppad-dec28/bit-prefix-loss",
+    "extends=ppad-dec28/bit-selection",
+    "uses=ppad-dec28/bit-joint-answers"
+  ],
+  "subjects": [
+    "sharing",
+    "bounded endpoint choice"
+  ],
+  "significance": "Averaging odd sums cancels every free mixed reply and exposes a word in a marked block for some linear map. At logarithmic cap a uniformly specified alternative also permits common-length logarithmic advice removal for clocked separators. Beyond this scale even adaptive label comparisons with polynomially many direct checks can require exponentially many replies in the number of hidden words.",
+  "prior": "The fixed-three comparison scans compatible triples. The common-rule and selection bounds do not price arbitrary finite label budgets. Guruswami and Sudan, conference Theorem 8, supplies the concatenated list theorem. The alignment note treats uniform advice at fixed three. Priority of the growing-count comparison remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-choice/transfer.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-choice/Odd.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-choice/signs_test.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-choice/limits.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-choice/blocks_test.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-choice/Common.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-choice/advice.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-choice/margin_test.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-choice/evidence.md"
+  ],
+  "published": "2026-12-29T06:52:28Z",
+  "obligation": "sharing",
+  "premises": "Explicit prints, fixed $K\\ge2$, exact unrestricted Boolean DAGs with physical reuse, free redesign and arbitrary mixed replies. The cap includes every smaller odd count. For numerical cap $R$ use $O(m^3R^5 16^R)$ separator copies with auxiliary cost polynomial in both print lengths and $2^R$. For $R=O(\\log(m+1))$ the width expansion can be linear, provided the cap there covers the old count.",
+  "gap": "An irregular cap can fall at every polynomially accessible larger width. Then only the shifted-cap comparison follows. Above logarithmic caps the lower bound applies only to Boolean label replies and limited side information. The adverse family has an easy source head. No unconditional superpolynomial circuit bound follows."
+}
