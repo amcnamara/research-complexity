@@ -1,0 +1,51 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-margin",
+  "question": "On the integer rectangle $[0,2W]\\times[0,H]$ with $W\\ge4,H\\ge6$, triangulate unit squares southwest to northeast except for one input bit choosing either diagonal at the cell with southwest corner $(W+2,2)$. Exterior labels are $2$ except at $(W-1,0),(W,0)$ with labels $0,1$ respectively. The input of length $N$ pays for binary dimensions, diagonal bit and the complete bounded fan-in circuit and wires producing two label bits on binary interior coordinates, interpreting $00,01,10,11$ as $0,1,2,2$. Full triangles have all three labels. Sign is positive for a cyclic order of $012$ counterclockwise, negative otherwise. Vote one for positive triangles in the half right of $x=W$ or negative triangles in the left half, zero otherwise. Write $V_i$ for actual vote counts with no cancellation before counting. Decide $V_1>V_0$ with $|V_1-V_0|/(V_1+V_0)\\ge1/P(N)$ for a fixed known positive polynomial eventually at least two, alternatively at least a fixed rational $\\gamma$ strictly between zero and one. No other interior promises. Consider both bare boards and inputs including an arbitrary valid full triangle by cell and index counted in $N$. Is each problem complete for Promise-PostBPP under uniform deterministic polynomial-time promise-preserving many-one reductions, with positive conditioning probability and conditional error at most $1/3$ on the promise? Are the total languages reducing into each exactly PostBPP? State separate verdicts and charge the full print in both directions.",
+  "family": "CHECK",
+  "test": "Record prior exposure and a first independent test before any deferred reading.",
+  "verifies": "bit-signed-margin",
+  "summary": "Confirmed Promise-PostBPP-completeness for both stated margins with or without a supplied full face. The total languages reducing into each are exactly PostBPP.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Signed triangle votes"
+  ],
+  "significance": "Even one surviving yes string meets the lower bound $(2C-1)/(2C+3)$ with equality for replication $C=2^t$. Each discarded tuple contributes zero faces, so exponentially rare conditioning remains possible without diluting the promised margin.",
+  "prior": "Hayakawa v1 Section 2.2 and Proposition 1 give the conditional circuit model and two states per selected word. Bremner, Jozsa and Shepherd Definition 3 gives the language convention. Friedl et al. Theorems 1 and 2 and Kontogiannis et al. v3 Lemma 4.5 cover signed geometry. This review counts the actual faces, including the fixed votes. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-margin/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-margin/Cells.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-margin/Bias.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-margin/Print.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-margin/census.py"
+  ],
+  "published": "2026-12-29T08:18:18Z",
+  "obligation": "alternative",
+  "premises": "With the specified fixed exterior, $N$ charges the binary dimensions, diagonal bit, two-bit label circuit, all wiring and any supplied valid face address. Count actual votes before cancellation. Require relative margin at least $1/P(N)$ for a fixed known positive polynomial eventually at least two, or at least a fixed rational $0\\lt\\gamma\\lt1$. Use deterministic polynomial-time promise-preserving many-one reductions and positive conditioning with error at most $1/3$ on the promise.",
+  "gap": "The four classifications hold under these promises. A supplied triangle may vote against the correct answer. The argument gives no conclusion about unconstrained margins or efficient uniform sampling. Lean verifies raw geometric counts and the margin from the agreement rule. The machine compilation and circuit interpretation remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T07:31:54Z",
+      "test": "Stress the reduction with a single surviving random string, all other branches unconditioned, and with near-unanimity required. A signed difference may survive while paired extra triangles dilute the actual margin. Independently enumerate the raw full triangles near the two boundary exceptions and around isolated opposite seam patterns, including the changed diagonal. Check the boundary residue, both signs, interfaces, a public witness and the no-survivor case. For membership check exact sampling on non-power-of-two dimensions and repeated conditioning with exponentially small mass. For hardness check constant-error amplification before encoding, the complete binary and wire print, finite small lengths, both witness conventions, and total-language pullback separately.",
+      "exposure": "In this session I checked the signed seam, the endpoint model, agreement and labelled traces, locality two, shared parity, ordered gates, unary mass, the three-to-one exchange and the joint choice comparison. I know the sprint context and have prior exposure to signed boundary cancellation and triangle counts. I do not recall reviewing a proof of these margin assertions."
+    },
+    "pin": {
+      "at": "2026-12-29T07:32:45Z",
+      "revision": "5bf8f43cb9dffb4d47a81bd7e34ef2726935e955",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-signed-margin/Amplify.lean": "6bb4cc789d6844fc402401142af3a0b07850b3d9f16e03512d146522331b0700",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-signed-margin/Slots.lean": "76cd9e78ea2a1f04d60739ac580a9ad10495eb6561fd89315c410abf1abe8d23",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-signed-margin/check.sh": "9d47fbc351e8b85383af6e520df387f7ba16059cd33ef806e7b1977ad4d70a8e",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-signed-margin/controls.md": "23f8235618d6af5162668d4fed5c1e9370186a087769baad1e677b6804096bb0",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-signed-margin/margin.py": "2afe9b292b310776c0f8acc2f2392f19356e928c19e44b3fb20dc3f3fb39bed3",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-signed-margin/result.md": "bd0d807a00268d95030fa08abce38096879ee6ea0a405413019f7fa82d84dd28",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-signed-margin/slots.md": "5999ea4178d3636d7911710d728d60dc7a0b8554e32c3c6b3068c1cfe6104c80",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-signed-margin/slots.py": "ac44dc07126e57a8411b070c3ce29207ccb4ea5088abe25ffdb1c105b1fc2a71",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/results/bit-signed-margin.json": "014d1595f4d16f47780d0a2ca1aa1912feebe0958d55f092368139dc6913bf30"
+      }
+    }
+  }
+}
