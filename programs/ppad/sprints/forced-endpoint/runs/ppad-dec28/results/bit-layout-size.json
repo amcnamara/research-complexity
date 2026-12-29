@@ -1,0 +1,36 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-layout-size",
+  "question": "For alternative, reduce the total print of bit-shallow-labels. At $K=2$ ask for a fixed, uniform, constant-depth AND/OR/NOT layout with arbitrary fan-out and one literal slot per original printed bit. Can $O(m^{2-\\epsilon})$ wires for some fixed $\\epsilon>0$ preserve the signed placement at every valid input, including mixed cases? If a new placement is needed, specify a fixed projection back from all witnesses and recheck the decision restriction on the live slots. This would change the formula comparison measured against the whole geometric print. State separately what can be achieved if depth grows. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 07:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "GEOMETRY",
+  "test": "Charge name decoding and both maps, even at inconsistent addresses. Repeated destinations can defeat a permutation argument. Check a layout where all queries use the same destination, and one where the queries jointly encode a permutation. A raw fan-out bound alone does not lower-bound arbitrary shared size.",
+  "verifies": null,
+  "summary": "At locality two, constant depth and one slot per input bit preserve the signed placement with $O_\\delta(m^{1+\\delta})$ wires for every fixed $\\delta>0$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-shallow-labels",
+    "uses=ppad-dec28/bit-simplex"
+  ],
+  "subjects": [
+    "geometry",
+    "circuits",
+    "formulas"
+  ],
+  "significance": "For each fixed exponent gap the decision formula bound is now nearly quadratic in the full geometric print. The earlier template only gave a linear bound in that measure.",
+  "prior": "Guruswami, Umans and Vadhan CCC 2007 Theorems 1.1 and 3.2 supply the explicit graph, also JACM 2009 Theorems 1.3 and 3.3. Compare Hagerup MPI-I-91-121 for PRAM compaction and Batcher 1968 for bitonic sorting. The deduction here packs requests and then row copies and charges all speculative gate wires.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-layout-size/size.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-layout-size/routing.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-layout-size/Packing.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-layout-size/grid.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-layout-size/routers.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-layout-size/expander.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-layout-size/checks.py"
+  ],
+  "published": "2026-12-29T04:31:47Z",
+  "obligation": "alternative",
+  "premises": "For every fixed $\\delta>0$ at $K=2$, the polynomial-time uniform AND, OR, NOT labeller uses $O_\\delta(m^{1+\\delta})$ wires and $O_\\delta(m^{1+\\delta}\\log(m+1))$ printed bits, with one literal slot per printed input bit and unrestricted gate fan-out. Two packing stages using published GUV expanders support arbitrary repeated names. Labels agree at every point on the parent grid, preserving every endpoint and sign including mixed cases. With growing depth, bitonic sorting uses $O(m\\log^3(m+1))$ wires.",
+  "gap": "For any fixed $0<\\sigma<1$ an appropriate depth gives $\\Omega(B^{2-\\sigma})$ live name leaves for deciding the unique half on the whole $B$-bit print. The argument permits no inference to unrestricted sharing or time. Test whether one fixed depth permits $m\\log^{O(1)}m$ wires for arbitrary simultaneous reads. Lean covers collision counts, allocation and return paths. Independent verification and priority remain open."
+}
