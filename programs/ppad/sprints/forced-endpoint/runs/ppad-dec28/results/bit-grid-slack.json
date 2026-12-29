@@ -1,0 +1,37 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-grid-slack",
+  "question": "For mass, on the selected locality-three faces of bit-output-grid keep the exact red and blue answers and the interval $[0,1]$ on mixed rows. Put $q=2^k$ and allow mixed outputs at distance at most $\\delta$ from the grid of step $2/q^2$. At what scale of $\\delta$ can polynomial mass in printed literal conjunctions first occur? Test a fixed fraction of a step and prove a robust lower bound or construct cheap perturbations. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 08:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "DUAL",
+  "test": "At half a step the rounding obstruction disappears. Test whether pointwise rounding on the rare restricted slices preserves the incidence divisibility argument without assuming low mass after rounding. Keep output error distinct from the coefficient precision.",
+  "verifies": null,
+  "summary": "On both selected locality-three families polynomial signed mass first becomes possible at grid tolerance of order $1/q^2$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-output-grid",
+    "uses=ppad-dec28/bit-rounding-gap"
+  ],
+  "subjects": [
+    "Signed subcube mass",
+    "Grid-valued completion",
+    "Approximate degree"
+  ],
+  "significance": "Every fixed fraction below $1/64$ of a step forces $2^{\\Omega(k^2/\\log k)}$ mass without charging the rounded table. A quadratic perturbation works just below half a step. When rounding depends only on the count, the lower bound extends to every fixed fraction below $1/6$.",
+  "prior": "Compare Aaronson et al. v1 Theorem 4 for Boolean functions, Amireddy et al. v1 Theorem 1.1 on support on slices and Liu v1 Lemma 3.1 on weighted restrictions. Here one controls the second moment of an approximant with a growing integer target, and propagates symmetry from a narrow band.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-grid-slack/slack.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-grid-slack/energy.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-grid-slack/Energy.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-grid-slack/Band.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-grid-slack/Round.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-grid-slack/energy.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-grid-slack/slack.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-grid-slack/check.sh"
+  ],
+  "published": "2026-12-29T05:09:36Z",
+  "obligation": "mass",
+  "premises": "One exact sum of printed literal conjunctions, unrestricted real coefficients and widths, free offset, absolute coefficient mass. Selected source-valid locality-three subcubes with $q=2^k$ and $2q-1$ blocks of $r$ pairs, for $q=4^r$ or fixed $r$. A block passes when every pair differs. Exact blue at zero passes and red at $q$. Joint mixed values in $[0,1]$ within $\\delta$ of the grid of step $2/q^2$. Polynomial cost measured in printed length.",
+  "gap": "The optimal constant is open for correlated answers, including $1/8$ of a step. The cheap perturbation is restricted to the selected subcubes. Lean verifies energy implications, propagation under local degree hypotheses and rounding identities. The norm estimates, approximating restrictions and assembly remain hand proofs. Independent review and priority open."
+}
