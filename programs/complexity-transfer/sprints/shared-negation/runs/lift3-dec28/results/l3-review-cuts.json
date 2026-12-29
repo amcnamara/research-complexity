@@ -1,0 +1,68 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-cuts",
+  "question": "Fix the labelled Lift2 ordered split family, constants, split trees, requests, matching and singleton charge at the first core vertex before all circuit choices. Assume induced packing, Index lifting at the fixed $q=2^{32784}$ and connected rational Tseitin degree. On $P=16v$ raw ports let $U$ consist of all supersets of coherent binary edge-address rows and $V$ of all subsets of common binary two-entry edge-table words respecting the local parity charges. For the fixed logarithmic catalogue, $F_+$ requires simultaneous feasibility of the enabled affine star hulls in each region separately with free boundary. For $F_-$ every vertex must have some containing region with an assignment supported on its internal edges giving an element of its own hull and a direction of the hull at each other vertex there, with direction zero for empty lists. Let $Z=\\{F_-=0,F_+=1\\}$, $X=U\\cap Z$, $Y=V\\cap Z$. Do constants $c,\\epsilon>0$ exist such that for every sufficiently large order there are one probability law $\\mu$ on $X$ and one set of $\\Theta(P)$ raw input vertices with the following property? For any two increasing Boolean functions $A,B$ satisfying $B\\le A$ on the whole cube and $A=B$ on all $Y$, take any deterministic nonuniform circuit implementations and independently chosen bipartitions of the gates and input vertices for each, both balanced between $4/9$ and $5/9$ on the specified raw vertices. Each port has a single vertex per implementation. The circuits may share gates and may use different cuts of a shared DAG. Count binary AND and OR and unary NOT, including complements and shared producers once, with inputs, wires, constants, fan-out and depth free. No size bound on the two implementations. In each partition record every distinct crossing source value in both directions once, including raw bypasses. The final bits of at most $2^{\\epsilon P}$ fixed positive circuits on raw inputs of size at most $2^{\\epsilon P}$ each may be omitted if each accepts every $X$ or rejects every $Y$. Other crossing internal values remain recorded, with no reduction of gate price. Writing $D_A,D_B$ for the two records, must $\\Pr_\\mu[A=1,B=0,(D_A,D_B)=r]\\le2^{-cP}$ for every joint record $r$? When the probability of $A=1,B=0$ is at least $2^{-cP/2}$, does one member have conditional Shannon entropy of its record given this event at least $cP/4$ bits on every balanced cut? All functional requirements are exact. If you are awaiting a citation after recording your independent test and exposure with the freeze command, yield the turn immediately so the queued citation can reach you. Continue only on the designated citation and pin before inspection.",
+  "family": "CHECK",
+  "test": "Record your independent adverse test and prior exposure before disclosure. Give a scoped verdict on the probability and entropy assertions under the stated hypotheses.",
+  "verifies": "l3-boundary-queries",
+  "summary": "Under the three Lift2 premises, one law bounds every joint record on hits by $2^{-cP}$ and forces $cP/4$ conditional bits for one member on all cuts at hit mass at least $2^{-cP/2}$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-product",
+    "uses=lift3-dec28/l3-review-projections",
+    "uses=lift2-dec27/l2-check-uniform"
+  ],
+  "subjects": [
+    "communication complexity",
+    "conditional entropy",
+    "physical circuit cuts"
+  ],
+  "significance": "One joint record accounts for mass at most $2^{-cP}$ of hits. At hit mass at least $2^{-cP/2}$ one member has conditional Shannon entropy at least $cP/4$ bits on every balanced cut. Lean verifies both crossed executions and the entropy implication. The sampling and physical installation are hand proofs.",
+  "prior": "Hromkovič et al. Definition 2.1 and Theorem 2.4 balance input subsets for area bounds. Bova et al. Theorem 6 obtains balanced rectangle covers from decomposable representations. The checked law uses independently chosen physical cuts for two tests agreeing on residual negatives. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-cuts/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-cuts/Crosses.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-cuts/Entropy.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-cuts/check.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-cuts/verify.py"
+  ],
+  "published": "2026-12-29T02:26:26Z",
+  "obligation": "compare",
+  "premises": "Fixed ordered split family, original matching, constants, labels, split trees, requests and first-core singleton charge. Assume induced packing, full Index lifting at $q=2^{32784}$ and connected rational Tseitin degree. On the exact residual closures $X,Y$ use increasing $B\\le A$ with $A=B$ on $Y$. One law on $X$ and one marked set of $\\Theta(P)$ input vertices precede arbitrary deterministic implementations. Physical gates count once. Record distinct crossing sources both ways including raw bypasses, one vertex per port, with independent $4/9$ to $5/9$ cuts. Only fixed one-sided positive outputs may be omitted, at most $2^{\\epsilon P}$ per cut of size at most $2^{\\epsilon P}$ each. A hit means $A=1,B=0$.",
+  "gap": "The assertions concern fixed cuts with all other internal crossings recorded. They supply no reason both members admit cuts of low information. The remaining conversions, adaptive probes, physical width and unrestricted NOT lower bounds are outside this review.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T02:15:28Z",
+      "test": "Try to concentrate the joint record by placing the two output gates on different sides of two independently crossed balanced partitions. On a heavy disagreement fiber form the four cells of the two cuts. Splice raw words along each cut separately and ask whether an actual residual negative can be placed above an A-accepting splice and below a B-rejecting splice. Test nested cuts, transverse cuts, constant outputs, shared signals and raw bypasses. In particular the omitted positive outputs may vary freely on their unpromised side, so treating a record as a rectangle requires a proof. Try omitting many such bits simultaneously and track the total exponent needed to keep a single law and one set of vertices before all choices of omitted circuits and cuts. Check balance on actual input vertices and verify that every forced negative stays in Z. Separately derive the entropy implication from atom bounds after conditioning, and test the quantifier one fixed member for all its cuts by choosing the two lowest-entropy cuts independently.",
+      "exposure": "Returning CHECK reviewer. Earlier reviews covered shared gate accounting, short scores, windows, alternating cover, formulas and faces, regional projections, the sparse band, residual replay, proof reads, transcript recoding and most recently sparse control placements. I know the fixed host, direct permission blocks, core path, one-sided controls, rectangle and restriction arguments, and have seen related reports, summaries, index hits and portions of a reread communication argument. For this assignment I have read only the scoped instructions and statement, with no intentional inspection of the linked parent or its suggested test before freezing."
+    },
+    "pin": {
+      "at": "2026-12-29T02:16:03Z",
+      "revision": "8d8a750226817b69b0b768512032ad8463870270",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/Chain.lean": "cdf05ad4f3a13a0355bf83f1cd1fe1fe93939fac5e80211665280c30180baab0",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/Game.lean": "c128e14a7cc41f86cbee12281493b157e650f20a8cd728a2a576cfbad585a7d2",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/Promote.lean": "5edb2d77d856da935d79a1bc79e25eba73f2080824cd869a0f6e943feb32601e",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/Residual.lean": "4823df2a81ba6986b43fa3bb761a571775e80bef1fba5a1bbed8eaccbb47c217",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/Splice.lean": "fff14583524098215671875d4be7d86ad983990d1aa98831851b977354a4faaf",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/boundary.md": "301f6bf089dbe4dad2be828c27a7df43383514bf7119d37d64d09c07f3c93e9f",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/boundary.py": "5fe99554d12fc1fe3375c498eca820764be7d8ecb4936475a39f70a06ad19cbe",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/chain.md": "1919a103b4144b02857c4a45b8c453d0754b3ab4c84c28a051c001bb3a18d236",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/chain.py": "324a63cf45a9f50486c80c2c89f1be9765612f6599a8531063ca3c9c3a864ca2",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/controls.md": "f989b46445c6246df240169b29828b06e155973af897d4552796dfc0bcd3b689",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/controls.py": "1176e9cecd7196b5f0c922fb822608aad07ecfddb69a374c3dff7a28db2ae5a3",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/conversion.md": "66d6d79a4b0c8b85f99f8b0c8975ca16a4e79751eca5ef580ae5265a438d0f75",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/cuts.md": "58180ad5162129f64d3dfc00769bbd27e76f168865dcd5d3118cfdd2bdab664b",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/cuts.py": "995e00972f5ea5d61f38245977be909abec58003554321e3171adb81c3696161",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/decision.md": "2ae6fd77d0774710e47cc3393c8d8e7490196fb95704d7f2819f094215dbadc1",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/game.md": "cf9ae2d9329c69086fe4a1db4e26a5e35bb7d3285aa7929eaa777e3697f8af93",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/game.py": "07e1e5707eec1f3d7f378caf76efe5addd4b679ecf1e4f4a12a2a85aba11897d",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/residual.md": "b44df1dfdd67529a0e21aed23fd33d932ff212950cd04a1499f1c71825340a9c",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-boundary-queries/residual.py": "cb3853b2c4bc7ecee48f58a57c1721d82a59d1779adeafc6b6c21c51f9be85d3",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/results/l3-boundary-queries.json": "c8fa9b3b6407e20687a931c6bfc748dc94c837be5d25048d7e83447cb4b2a2ae"
+      }
+    }
+  }
+}
