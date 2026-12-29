@@ -1,0 +1,40 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-joint-cell",
+  "question": "For mass, extend the restricted converse of bit-logarithmic-helpers to a shared register that may participate in cell selection as well as setting the scalar. Is affine rank $\\Omega(S/(K\\log K))$ still forced with $K=\\lceil\\log_2 n\\rceil$ settings and mass $O(S)$ under the fixed partition and whole signed change rule? Charge correlated uses, physical register definitions and all terms of one consistent substituted identity. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 12:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "PROOF",
+  "test": "Test different cell choices at the same affine bits and overlapping changes of both signs, with no independent copy of the register for each cell. If that converse fails, give a concrete counterexample and the exact selection rule excluding the former proof.",
+  "verifies": null,
+  "summary": "With $K=\\lceil\\log_2 n\\rceil$ shared settings and mass $O(S)$, the minimum affine rank is $\\Theta(S/(K\\log_2 K))$ even when the register helps select the odd cell of a fixed partition and normalize its whole signed change.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-logarithmic-helpers",
+    "uses=ppad-dec28/bit-joint-helpers",
+    "uses=ppad-dec28/bit-affine-budget",
+    "uses=ppad-dec28/bit-extensions",
+    "uses=total-dec25/ge-unary-sparse-cost",
+    "uses=total-dec25/ge-check-seventeen"
+  ],
+  "subjects": [
+    "Signed subcube mass",
+    "Proof extensions"
+  ],
+  "significance": "At fixed readings each setting offers one cell and one odd total. A simultaneous avoidance test makes small supports suffice for a parity certificate. A basis covers every unit witness and pays for all boundaries together. Two full assignments show a genuine change of chosen cell at identical affine readings.",
+  "prior": "The preceding converse required affine-only choice of the odd cell. Akbari et al. Theorem 16, Bradshaw et al. Theorems 1.4–1.6 and Deng and Zhu Proposition 14 concern list avoidance for freely orientable edges. Here an aligned Walsh coefficient survives all translates of one affine slice direction. Priority is open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-joint-cell/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-joint-cell/rank.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-joint-cell/avoidance.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-joint-cell/paired.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-joint-cell/Coefficient.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-joint-cell/Budget.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-joint-cell/menus.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-joint-cell/pair_replay.py"
+  ],
+  "published": "2026-12-29T09:42:45Z",
+  "obligation": "mass",
+  "premises": "On every lifted assignment of the switched chain, affine readings and one deterministic register with $K=\\lceil\\log_2 n\\rceil$ settings choose an odd cell in a fixed first-link partition preserving comparison pairs and multiply its whole integer change by one scalar to obtain one. The lower bound permits arbitrary functions and mass. The matching single list of lifted pattern refinements has absolute mass at most $1024S+32M$, with $S$ first-link switches and $M$ positions. All definitions use $O(S/\\log_2 K)$ binary gates and input incidences at depth $O(\\log n)$.",
+  "gap": "Oddness is used to discard offers and isolate one cell. The argument leaves open nonzero even normalization, different weights within a cell and general lists. Promised colour agreement by arbitrary separators gives no conversion to the whole-change identity on every lifted input with controlled rank and mass. No integer-unit or incorrect-helper-row bound is claimed."
+}
