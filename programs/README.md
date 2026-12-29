@@ -1,6 +1,6 @@
 # How the research programs connect
 
-Twelve programs study what happens when a short description has to do more work. A probability model must give consistent answers, a circuit must share intermediate values, and a proof must justify an answer on every input. The common question is **what happens to cost when one object has to work everywhere?**
+Thirteen programs study what happens when a short description has to do more work. A probability model must give consistent answers, a circuit must share intermediate values, and a proof must justify an answer on every input. The common question is **what happens to cost when one object has to work everywhere?**
 
 [Research graph](https://amcnamara.github.io/research-complexity/#tree) · [Proof paths](https://amcnamara.github.io/research-complexity/#proof-paths) · [Shared archive](https://amcnamara.github.io/research-complexity/#archive) · [Sprint briefs and settings](../harness/programs/README.md) · [Running independent teams](../harness/README.md)
 
@@ -89,6 +89,10 @@ The [December 28 closeout](structural-barriers/sprints/necessary-information/run
 ## How hard is one bit of a guaranteed answer?
 
 **12 · [PPAD and the cost of deciding one endpoint bit](ppad/README.md)** asks for the common colour of every endpoint other than a known source. The [opening sprint](ppad/sprints/forced-endpoint/SPRINT.md) tests which bounds from proof complexity and communication survive merging answers by colour and giving the algorithm access to the full circuit description. The [decision implication](ppad/CONTROL.md) explains why a polynomial-time lower bound on the promise would separate P from NP.
+
+## What can two linear programs express together?
+
+**13 · [Geometry and Topology of Computation](geometric-complexity/README.md)** asks whether the difference of two efficiently constructed linear optimization problems can encode the correlation polytope. The [opening sprint](geometric-complexity/sprints/cost-of-cancellation/SPRINT.md) tests what survives cancellation, changes of scale and arbitrary redesign. The [decision argument](geometric-complexity/CONTROL.md) gives the exact P versus NP implication and identifies its preprint dependencies. [Sprint settings](../harness/programs/geometric-complexity/sprints/cost-of-cancellation/sprint.json)
 
 ## The December 26 negation comparison
 
