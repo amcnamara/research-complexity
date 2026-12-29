@@ -1,0 +1,37 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-label-rereads",
+  "question": "For structure, on the two overlapping unary layers in bit-label-errors, permit a fixed access sequence with some repeated vertex coordinates and polynomial deterministic width. Count every read beyond the first, including repeated padded flags. How many repeats are necessary for exact recognition of all encoded endpoint labels with and without a bounded-locality relabelling and polynomial zero padding? Require rejection on inconsistent encodings. Seek a quantitative tradeoff between width and total repeated reads. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "SYMMETRY",
+  "test": "Two different complete orders can handle the two layers separately before combining their flags. For a lower bound, test concentrating repeats on a small separator or copying labels via a reversible padding map. Separate a fixed common sequence from data-dependent branching and keep the one-bit colour decision distinct.",
+  "verifies": null,
+  "summary": "After polynomial zero padding and a relabelling local in both directions, every polynomial-width fixed scan recognizing the exact unary endpoints must reread $\\Omega(m)$ distinct coordinates for original length $m$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-extra-labels",
+    "uses=ppad-dec28/bit-overlapping-layers",
+    "uses=ppad-dec28/bit-label-errors"
+  ],
+  "subjects": [
+    "Endpoint width"
+  ],
+  "significance": "A few high-use names cannot rescue a narrow exact label test. At polynomial width the original and copied coordinates cost $M-2n+o(n)$ repeats. With the same quadratic padding and cap four the optimal cost can have order $n$, $n^2/\\log n$ or $n^2$ at width $n^c$ for fixed positive $c$.",
+  "prior": "Krause, RAIRO 1992 Lemma 4.3, covers by segment states. Jukna, TCS 2008, gives linear replication thresholds on expander functions. Hong and Kung, STOC 1981 Theorem 3.1, partition a prescribed computation. Here exact acceptance forces a cover of essential labels for every fixed schedule. The plain incidence count also charges physical copies.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-label-rereads/rereads.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-label-rereads/Replay.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-label-rereads/plain.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-label-rereads/supports.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-label-rereads/Interval.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-label-rereads/aliases.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-label-rereads/padding.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-label-rereads/checks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-label-rereads/checks.py"
+  ],
+  "published": "2026-12-29T06:43:25Z",
+  "obligation": "structure",
+  "premises": "Original dimension $m=M+1$ with $M$ edges on two shores of size $n$, polynomial zero padding and one whole-cube bijection fixing zero and colour with fixed forward and inverse localities $a,b$. Exact acceptance on the enlarged cube. Count every extra read on a common deterministic sequence of width $w$. The number of distinct reread coordinates plus $(bM/B_0)\\log_2 w$ is $\\Omega_{a,b}(m)$, where $B_0$ has order $m^{1/(512ab)}$ on the printable construction and $m$ by existence. For memory $s=\\lfloor\\log_2 w\\rfloor$ from a constant through a small multiple of $B_0$, the optimal repeat count for each map is $\\Theta_{a,b}(sG_s)$, where $G_s$ covers both layers’ essential supports by sets of at most $s$ labels. Rewritten proposals have locality at most $ab$ and print $O_{a,b}(d\\log d)$ at enlarged dimension $d$.",
+  "gap": "The colour is always blue. There is no reason an unrestricted separator of descriptions must recover vertex membership. Value-dependent queries at identity permit zero rereads. The sharp leading coefficient for arbitrary local encodings is open. Lean checks replay, interval replacement and their counting steps. The graph, cover and asymptotic arguments are by hand. Priority and independent review remain open."
+}
