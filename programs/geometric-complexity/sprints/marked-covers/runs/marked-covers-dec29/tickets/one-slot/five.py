@@ -33,6 +33,9 @@ def replay():
             source = diagram
             assert len(source) == 128 and source[pos-1:pos+61] == [-7]+[8]*60+[7]
         assert diagram == source[:pos] + [8]*p + source[pos:]
+        unit = diagram[:pos+59] + [10] + [8]*(1+p) + [-10] + diagram[pos+60+p:]
+        assert len(unit) == 130+p
+        assert unit == source[:pos+59] + [10] + [8]*(1+p) + [-10] + source[pos+60:]
         counts, filled = Counter(), 0
         for c, b in product(colors, repeat=2):
             right = pairs(a, c, b)
@@ -48,6 +51,7 @@ def replay():
                 assert word == diagram
                 full = trace(top, word, first=4)
                 assert full and full[3] == mul(lam, t[3])
+                assert trace(top, unit, first=4) == full
                 if mul(a, power(full[3], 15)) == one:
                     assert transitive(top)
                     filled += 1

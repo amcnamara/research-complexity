@@ -69,7 +69,7 @@ def compare(k, rows):
         for count in (j, j+r):
             t = walk(u, fold(n, w, 2*count), (seam, count))
             assert t and t[0] == perm(k) and t[2] == -1-2*count
-        print("zero preferred longitude and paired corrected paths:", k, r, j, flush=True)
+        print("trivial preferred longitude and paired corrected paths:", k, r, j, flush=True)
     return w
 
 

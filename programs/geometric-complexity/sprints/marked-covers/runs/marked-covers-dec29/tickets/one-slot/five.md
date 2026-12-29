@@ -37,3 +37,13 @@ There are thirteen choices of $c$ for $b=a$, and twelve for each of the two dist
 Apply [the path calculation](../framed-period/sharp.md#the-color-test-and-the-missing-path-test) on the closing triples only. The writhe is $d+30$, even. Without the insertion the raw longitude is one and the path $T$ from $a$ to $b$ satisfies $T^{-1}aT=b$. Put $h=ab$ and $n=d/2$. The inserted paths are $a^n h^n,b^n h^n$ and the path on $c$ cancels. If $n$ is even then $h^n=1$ by closure and the possible orders, so both paths are trivial. If $n$ is odd and $h$ has odd order, then $h^n=1$ again and the total is $a T b T^{-1}=1$. When $n$ is odd and $h$ has order two the total is $b T a T^{-1}=a$ by the Klein four calculation there. Thus exactly $24[4\nmid P]$ triples give longitude $a$. Each replaces eight extensions by one. Dividing the total by eight proves the claim.
 
 Without the torus summand the same six-plat would give just $3[4\nmid P]$ classes. In particular the torus factor is essential to detecting the odd primes in this example.
+
+## Starting the distinguished exponent at one
+
+If desired, replace $R_2^{60+P}$ in the right summand by
+
+```math
+R_2^{59}R_4\,R_2^{1+P}\,R_4^{-1}.
+```
+
+The two separators commute with $R_2$ and cancel, including on paths. The initial diagram now has $130$ crossings with a maximal positive slot of exponent one. The same count formula holds. [five.py](five.py) compares the complete traces of the two joined versions on the closing tables.

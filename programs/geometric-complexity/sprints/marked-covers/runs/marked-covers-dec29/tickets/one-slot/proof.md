@@ -26,6 +26,8 @@ At five sheets use [the capped six-plat](five.md) with twelve strands and $128$ 
 
 This reaches its initial value of $169$ exactly for $60\mid P$, as required. The decrease for $P\equiv30\bmod60$ comes entirely from the preferred longitude.
 
+Two [commuting separators](five.md#starting-the-distinguished-exponent-at-one) allow $e=1$ also at five sheets, within the same overall bounds.
+
 ## Fixing the braid for larger degrees
 
 Let $k\ge6$. Take the highest power $r$ of each odd prime at most $k$ that fits in $k$, and the highest power of two that fits in $k-2$. Their least common multiple is $\exp(A_k)$ since every even cycle in an even permutation requires another even cycle and a disjoint swap suffices. Take one row for every such $r$ and every $1\le j\lt r$, giving $m=\sum_r(r-1)\le k^2$ rows.
@@ -55,7 +57,7 @@ K_0=J\mathbin{\#} L_0,\qquad K_P=J\mathbin{\#} L_P .
 
 For every possible meridian $M$ above, [the earlier cap lemma](../connected-period/proof.md#supplying-the-longitude-and-keeping-one-slot) gives an action on the very same $J$ with meridian and preferred longitude both $M$. Recall that a double swap on five active letters, or a four-cycle with a swap on six, factors as $uv$ with $u^3=v^5=1$. The torus generators $u^{-1},v^3$ have meridian $uv$ and preferred longitude $(uv)^{-15}=uv$. On complementary letters take the cyclic action with the remaining meridian and longitude one. For involutions use one active pair of swaps at a time with a fixed spare point. For a four-cycle use that cycle together with each swap in turn, repeating the first copy twice more if needed to make the number of occurrences one modulo four. This uses at most $k$ copies and cyclic actions pad the rest. The meridians agree and the preferred longitudes multiply to $M$.
 
-At the join, match basings and meridians. Preferred longitudes concatenate by the connected sum formula, so the exhibited action satisfies $M M^{15}=1$ since the order of $M$ divides four. It is transitive already on $L_P$. No mirror summands are needed.
+Here the [torus peripheral formula](https://arxiv.org/pdf/1810.07853v1#page=4) writes the two factors of the meridian in the opposite order. Conjugating by the first of those factors interchanges their order and leaves the central power unchanged. At the join, match basings and meridians. Preferred longitudes concatenate by the [connected sum formula](https://arxiv.org/pdf/0707.3895v1#page=6), so the exhibited action satisfies $M M^{15}=1$ since the order of $M$ divides four. It is transitive already on $L_P$. No mirror summands are needed.
 
 ## Why all old classes survive
 
