@@ -1,0 +1,76 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-cut",
+  "question": "Fix the labelled Lift2 ordered split family, constants, split trees, requests, matching and singleton charge at the first core vertex before all circuit choices. Assume induced packing, Index lifting at the fixed $q=2^{32784}$ and connected rational Tseitin degree. On $P=16v$ raw ports let $U$ consist of all supersets of coherent binary edge-address rows and $V$ of all subsets of common binary two-entry edge-table words respecting the local parity charges. For the fixed logarithmic catalogue, $F_+$ requires simultaneous feasibility of the enabled affine star hulls in each region separately with free boundary. For $F_-$ every vertex must have some containing region with an assignment supported on its internal edges giving an element of its own hull and a direction of the hull at each other vertex there, with direction zero for empty lists. Let $Z=\\{F_-=0,F_+=1\\}$, $X=U\\cap Z$, $Y=V\\cap Z$. Put $\\ell=\\log_2 P$. For fixed integers $d\\ge0$ and $B\\ge1$, choose $d$ partitions of the physical vertices into groups of size at most $B$, allowed to depend on the circuit and order. In partition $i$ let $R_i$ be the sum over groups of the binary affine dimensions of the lists of patterns on crossing incidences extendible to internally consistent enabled tuples within the group. Count an empty list as zero. Put $S=(|x|,R_1,\\dots,R_d)$. For an integer $1\\le\\lambda\\le\\ell$ consider any deterministic nonuniform circuit of at most $P^8$ physical binary AND and OR and unary NOT gates in total with zero error on $U,V$ and unrestricted behavior elsewhere. Count each gate once, including shared producers and complements. Inputs, constants, wires, depth and fan-out are free. Let $k$ count all its NOTs. Require every directed path from a raw input to the output to meet at least one of the following signals. First, a signal $D$ implemented without NOT ancestors or negation at that signal, satisfying $D(x)\\le D(y)$ whenever $x,y$ are in $X,Y$ in either order and $S(y)\\ge S(x)+\\lambda\\mathbf 1$ coordinatewise. Second, a positive signal computed without NOTs that rejects all $Y$ or accepts all $X$. Third, any of $r_j$ marked signals of group $j$, or the input or output of a NOT gate in $U_j$. Here there are polynomially many groups, $U_j$ is a set of $u_j$ physical NOTs containing every NOT ancestor of the marks of that group, including any marked NOT itself, and closed under NOT ancestors. Groups can overlap and be interleaved arbitrarily. No additional side information. Does every such circuit and choice of marks at every sufficiently large order satisfy $\\lambda 2^k+\\ell\\sum_j(r_j+1)2^{u_j}=\\Omega(P)$ with a constant independent of $\\lambda$, the circuit, partitions and marks for fixed family and fixed parameters? If you are awaiting a citation after recording your independent test and exposure with the freeze command, yield the turn immediately so the queued citation can reach you. Continue only on the designated citation and pin before inspection.",
+  "family": "CHECK",
+  "test": "Record the independent adverse test and prior exposure before disclosure. Return a scoped verdict on the stated statement.",
+  "verifies": "l3-active-fraction",
+  "summary": "Under the three Lift2 premises the assigned interleaved path condition forces $\\lambda 2^k+\\ell\\sum_j(r_j+1)2^{u_j}=\\Omega(P)$ uniformly for fixed $d,B$ at physical size $P^8$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-product",
+    "uses=lift3-dec28/l3-weak-guards",
+    "uses=lift3-dec28/l3-review-projections",
+    "uses=lift2-dec27/l2-check-uniform"
+  ],
+  "subjects": [
+    "inversion complexity",
+    "shared negations",
+    "affine rank"
+  ],
+  "significance": "Counting the union of physical NOTs first permits overlapping interleaved groups. A deterministic row choice and independent prefix corrections give one alternating list with all score gaps. Lean checks the physical count and the additive grid inequality. Finite controls expose the danger of combining whole-group words with the original NOT order.",
+  "prior": "Fischer Theorem 4.1 gives the Markov decrease count. Blais et al. Theorem 1.1 gives bounded alternation decomposition. Amireddy, Jayasurya and Sarma v1 Theorem 4.3 gives monotone decision tree height. Here one needs common ordered links across incomparable raw words with several physical ranks and overlapping signed groups. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-cut/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-cut/Physical.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-cut/Corners.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-cut/check.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-cut/verify.py"
+  ],
+  "published": "2026-12-29T05:29:55Z",
+  "obligation": "reuse",
+  "premises": "Fix the labelled Lift2 ordered split family, constants, split trees, requests, matching and first-core singleton charge before the circuit. Assume induced packing, Index lifting at $q=2^{32784}$ and connected rational Tseitin degree. Use the full closures $U,V$, fixed logarithmic catalogue and $P=16v$, $\\ell=\\log_2 P$. The deterministic nonuniform zero-error decision has at most $P^8$ physical binary AND, OR and unary NOT gates including complements and shared producers once. Wires, constants, inputs, depth and fan-out are free. Every raw path meets a positive signal ordered on opposite residual signs whenever raw weight and all $d$ crossing affine ranks rise by at least $\\lambda$, a positive filter rejecting $Y$ or accepting $X$, or a group mark or tap as assigned. Use $1\\le\\lambda\\le\\ell$ integral and fixed $d,B$, with arbitrary circuit-dependent vertex partitions of group size at most $B$. Empty lists count zero. Each of polynomially many groups has $r_j$ marks and $u_j$ ancestor-closed NOTs covering all marked cones. No additional information.",
+  "gap": "Only the assigned interleaved path statement is checked. An unrestricted decision need not have a known cut with both small lag and low marked cost. Matching examples, empirical refinements, other scores and law claims are outside this verdict. The DAG interpretation, placement, filters and row choices remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T04:56:46Z",
+      "test": "Try to defeat the bound with no partitions, a partition with flat crossing rank on a proposed restriction, or several adversarial bounded groups correlating different pieces. Seek one alternating sequence inside the residual with simultaneous raw and rank gaps in both label directions. Check whether the large changes required to cross a hard piece can be charged only at marked transitions rather than every step. Test the path condition by cutting at the last eligible signal on each route, including shared gates, constants, overlapping groups, marked NOTs, and interleaved ancestors. Bound decreases of the remaining output on ordered stretches and challenge any multiplication of the marked term by the full inversion cost. Check the endpoint widths and uniformity over circuit-dependent partitions, empty lists and one-sided signals.",
+      "exposure": "Returning CHECK reviewer. I reviewed earlier projections, scores and windows, crossing records, proof reads, mean and law comparisons, hidden raw support and physical affine excess. I know the residual installation, rank selectors, one-sided flags, transcript comparisons and packing arguments. Earlier incidental exposure includes program reports, historical and semantic matches, and the opening lines of a boundary-query decision note about linear information on balanced cuts. For this ticket I have used the scoped startup material and statement only and have not newly read the parent, supervisor test or other evidence."
+    },
+    "pin": {
+      "at": "2026-12-29T04:57:14Z",
+      "revision": "94143a0ad0f82e54083bf673324c23503ee436b6",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/Bypass.lean": "df4d361c08b60d1098893a4f4bf35a51d5d074839aa58970c43b9e91838a7c89",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/Grid.lean": "5e55cdc916b1d4f68717adf050cdc934f725a9c17b26546009693d08487638b9",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/Order.lean": "23f38dafad5c4cda70b7bce35b95d29c31b787f9fcd1b28fb774baadb2234587",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/Price.lean": "e7277ba70513578d31d0df9991f9b9a135c9146c7e9c77b2008fb977bd524a04",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/Ranks.lean": "6c36fe8fdc890eb19f26d7f95029672c557fa6cd67cf4655f7fe58dde52e942f",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/Toll.lean": "c770ec7cf073447079eac7b185be7ee1d9f64e088be0af6e8d9a2ed9007b8fde",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/Unequal.lean": "00e6373634fce645da46d2c20e2140a537b3d26a8a566b41b958b230ec0f6200",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/bypass.py": "3b297a89ba0d932dcb82d0e72eaaaf17457f4d8e3533c6575d81708d5c43540d",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/bypasses.md": "9d6390ca5b083b02276ac2c0bd9eeea6f874a68bda93cc8df04ccf867d9c70d4",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/checks.md": "dd9a3d5d6df993fcfa92a9ca3b1ad3e7163dd079858a00bba2401bb94e9fd86c",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/decision.md": "b8cce1eefc62c6e0a8ac71d3291cb7e0b7aed5d3940efb56d376276e27240c6c",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/dual.md": "cecf92399bbf060fe8215d1ff2683b2785caece91754e470df0a21a3f53b1d9b",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/escape.md": "2a5a4f20f30bfc3893a1037c5c0b598b25ad825199f6156902896e88bc7bec7e",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/grid.py": "faa0a685c8aeb9afa2fe32a214e32ec40d2c9f0bc4bd54a70119105f7f3961f1",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/order.md": "911a32dcc211a7be1463118a8fbae56b209d2de303fd989383c508b8b1f2d237",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/order.py": "85761d600cdc7accc52cefe33f63848cdccedf57a2070ab207ca0681a12d62f5",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/price.py": "71ff94f3317571fd8e5c0d69908689e712cd280e7b0196c52785e7bb9142d568",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/profiles.md": "9dc82ab0516db8f74a198c8d9bc58e1fc988c930ed7ab583f5ba98e84f3e00c7",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/ranks.md": "767a9d2fba89d8b0a08b12d228ff561a7944bb8e9a539f3d054fb0ef69faec75",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/ranks.py": "94e62efc29039eadddbeddc3b8abc44e9f39981c602ed6d90f17dd3b06b0e7fd",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/spread.md": "e7e72d85aa489e7de670466490b100b7133cba1d1c265078d389c268b63a0c73",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/tiles.md": "6ef62cf9811c464ce49d716290afedb41991347c8427322867e9fbed502456f1",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/toll.md": "88ce496dcf829bb8d7d65a80a7cd52bf765803ab653a1a505b6c8e44b8b1ffc9",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/toll.py": "1187a2cd54953b5979f98f0493eaec7a00ab9e02bec64778b968c9bc35fa708c",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/unequal.md": "1a54998afd2ca5b2dd58e2d2686187332694b26ea6afeb8661a19aa9582231f4",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-active-fraction/unequal.py": "8d50a5aca0c52b8d6d79471d3efe11a3543f0967da66e880d47ca4a15fca6d3d",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/results/l3-active-fraction.json": "6ab033a3b41d9685c320eb13ac8697ff5c47068e0d3763789def5c09898c2176"
+      }
+    }
+  }
+}
