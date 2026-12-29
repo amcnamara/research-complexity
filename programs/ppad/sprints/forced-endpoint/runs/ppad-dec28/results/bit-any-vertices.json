@@ -1,0 +1,45 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-any-vertices",
+  "question": "For mass and alternative, on the capped fixed-exterior square of bit-seam-samples replace seam queries by arbitrary vertex-label queries with the same budget. Determine whether the optimum transcript-wise degree with supplied signed faces changes, or give matching asymptotics through the transition near complete seam reading. Require an explicit labeller family and price its size. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 10:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "MODEL",
+  "test": "Test reads exposing a slot away from the seam, a fixed witness leaking placement information and a transcript biased toward one sign. Ensure that the remaining face coordinates cannot encode a high-degree function of the hidden choices. State separately any limits on the label circuit and the queries.",
+  "verifies": null,
+  "summary": "For $f=2n-1-t$ and $C=\\lceil2\\max(0,H-1-r)/3\\rceil$, arbitrary vertex probes leave signed-threshold degree between $\\min(\\max(0,\\lfloor f/2\\rfloor-1),C)$ and $\\min(f,C)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-seam-samples",
+    "uses=ppad-dec28/bit-boolean-range",
+    "uses=ppad-dec28/bit-relative-boundary"
+  ],
+  "subjects": [
+    "Geometric cancellation",
+    "Adaptive vertex labels",
+    "Signed counting"
+  ],
+  "significance": "Full degree $f$ survives $r+n+2\\le H/6$. The last drops equal $C$ even with whole rows when $C\\le\\lfloor f/2\\rfloor-1$. With $f\\ge4$ the seam optimum is within a factor of five throughout and $H-1$ probes are necessary for degree zero. The transition uses $O((n+\\log H)\\log H)$ gates. This concerns a prescribed threshold. The ordinary symmetric linear test on free mixed outputs stays at order $\\sqrt n$.",
+  "prior": "Crescenzi and Silvestri, Lemma 3.2 of the linked working copy, use an adaptive path for the admissibility versus tricoloured triangle problem. Friedl et al. Theorem 2 and Fact 3 give the flow. The signed endpoint correspondence is prior in arXiv:2609.23879v3 Section 4. The parent proves the seam formula but its slots leak votes off the seam. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-any-vertices/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-any-vertices/rows.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-any-vertices/route.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-any-vertices/pairs.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-any-vertices/turn.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-any-vertices/checks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-any-vertices/Rows.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-any-vertices/Route.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-any-vertices/Pairs.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-any-vertices/Turn.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-any-vertices/rows.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-any-vertices/route.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-any-vertices/pairs.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-any-vertices/turn.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-any-vertices/check.sh"
+  ],
+  "published": "2026-12-29T08:08:50Z",
+  "obligation": "alternative",
+  "premises": "Square of side $H=9L$, $8\\mid L$, $L\\ge128n$, fixed parent exterior and diagonal. At most $n$ positive full faces, any $t$ distinct full faces and signs supplied before at most $r$ adaptive vertex reads. Real multilinear degree in remaining labelled signed face indicators for exact positivity of the right signed count, including arbitrary cancellations. No printed circuit access.",
+  "gap": "Exact constants between regimes and whether a strict saving occurs remain open. In particular, can $H-2$ arbitrary probes suffice for one positive face alone? Any such strategy must spend a linear number of reads off the seam. Global adaptive arguments and size accounting are hand proofs. No conversion from unrestricted inspection of the printed instance with free mixed answers is proved."
+}
