@@ -128,7 +128,7 @@ class Action:
     writhe: int
 
 
-def tour(top, word, cuts, cut, port):
+def tour(top, word, cuts, cut, port, *, filled=True):
     """Direct verification of monodromy, including the raw path on each strand."""
     slots = len(top) * 2
     at = list(range(slots))
@@ -176,7 +176,8 @@ def tour(top, word, cuts, cut, port):
     m = retained[cut][port]
     assert m == conj(inverse(prefix), retained[0][anchor])
     lon = times(power(m, -writhe), conj(inverse(prefix), full))
-    assert times(m, power(lon, 15)) == ONE
+    if filled:
+        assert times(m, power(lon, 15)) == ONE
     return Action(top, tuple(retained), tuple(values), m, lon, writhe)
 
 
