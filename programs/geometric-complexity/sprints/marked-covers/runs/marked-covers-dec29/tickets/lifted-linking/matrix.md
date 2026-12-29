@@ -1,0 +1,83 @@
+# Which intersections survive upstairs?
+
+Keep the [seam convention and surface map](surface.md). Write $X$ for the exterior of $J$ in $W$, with meridian $`\mu`$ of linking $+1$ and preferred degree-one parallel $`\lambda`$. Take any connected covering $`W'\to W`$ with sheet set $D$. No deck group action is required. The inverse image of $X$ is $X'$. Label the components of the lifted knot by $`J_i`$, $`i\in D`$, as specified below. Write $`\mu_i,\lambda_i`$ for the lifts on the corresponding tori. Every $`J_i`$ and $`\lambda_i`$ contracts in $W'$.
+
+## Transport on the contact graph
+
+Realize each vertex of the contact graph $H$ by the barycenter of the selected edge. Realize each graph edge by the two segments from those barycenters to the tetrahedral center in the respective disks. The resulting map $`H\to W`$ is surjective on fundamental groups. Indeed each dual edge from one tetrahedral center to the next lies on the boundary of a selected disk, where it is homotopic rel endpoints to the two half-edges through that disk's barycenter. The dual 1-skeleton carries the fundamental group by the dual cell structure. Use a tetrahedral center as basepoint, subdividing graph edges there as necessary.
+
+Root the spanning tree $R$ of $H$ at a disk. Identify $D$ with the lifts of its center. Transport from there along $R$ to label every lifted disk. The seams for the two disks at a tree ball are together in the same lifted ball precisely for equal labels. At a non-tree ball $U$, order the two disks by colors $01,23$. Let $`\sigma_U(i)`$ be the label on the second disk in the same lifted ball as the first disk labeled $i$. This permutation is transport along a loop via the tree. Define the matrix $`P_U`$ by
+
+```math
+(P_U)_{ij}=\mathbf{1}_{j=\sigma_U(i)}.
+```
+
+The graph on $D$ with one directed edge $`i\to\sigma_U(i)`$ per non-tree ball and sheet is connected on forgetting directions. Indeed the pullback of $H$ is connected by the surjectivity just proved, and collapsing each copy of $R$ gives this graph. Loops and multiplicities are retained.
+
+The lift $`\Sigma_i`$ of the abstract spanning surface starting on root sheet $i$ uses the disks with label $i$ throughout. This follows by propagation along the incidence tree. Paths through a tree piece give the same transport as through its ball center because the ball is simply connected. Its boundary defines $`J_i`$. Thus in the lifted non-tree ball specified by $U,i$ the strings are parts of $`J_i`$ and $`J_{\sigma_U(i)}`$, respectively. In each lifted tree ball the two strings belong to one component.
+
+## The linking matrix
+
+Take oriented intersections after small transverse perturbations. Define $`A_{ij}=\Sigma_i\cdot\lambda_j`$ in $W'$. Since the parallel bounds in $W'$, this is independent of the spanning chain for $`J_i`$. The result is
+
+```math
+A=\sum_{U\notin R}\ell_U(P_U+P_U^{\mathsf T}-2I).
+\qquad (1)
+```
+
+For $`i\ne j`$, replace $`\lambda_j`$ by $`J_j`$ via an annulus disjoint from $`J_i`$. This preserves the intersection since $`\partial\Sigma_i=J_i`$. No intersection occurs along trimmed disks, intervening core segments or in tree balls. A lifted non-tree ball with distinct labels $i,j$ contributes $`\ell_U`$ in **each** of entries $ij$ and $ji$. Each of the two local surfaces meets the opposite string with precisely that signed intersection, by the specified seams. The orientation is the lifted orientation of $W$, and both local surfaces have the positive string in their boundary. This proves (1) off the diagonal, counting distinct balls even when they connect the same two labels.
+
+To fix the diagonal, intersect with the entire preimage of the preferred parallel. Projection gives
+
+```math
+\sum_j A_{ij}=\Sigma\cdot\lambda=0.
+```
+
+Indeed every transverse intersection on the abstract surface downstairs lifts once on its chosen lift, and $`\lambda`$ vanishes in $`H_1(X;\mathbb Z)`$. All counts are finite even in an infinite cover by compactness of the lifted surface and local finiteness. The right side of (1) already has zero row sums, including the cancellation at fixed points. This proves (1). In particular a change of local linking by $+1$ changes the matrix by $`P_U+P_U^{\mathsf T}-2I`$. The diagonal correction uses the **downstairs** preferred longitude recomputed after the change.
+
+## Filling
+
+Fill along $`\mu+q\lambda`$ for an integer $`q\gt8`$, obtaining $P$. Use the [common-exterior map](../uniform-slope/transfer.md) $`f:P\to W`$ extending inclusion on $X$. Its extension exists since the torus contracts in $W$ via the knot. The core of the attached solid torus also maps trivially on fundamental groups since the boundary generates its group. The pullback $P'$ of $W'$ therefore fills $X'$ once per sheet along $`\mu_i+q\lambda_i`$. Both $X'$ and $P'$ are connected by surjectivity from $`\pi_1 X`$ to $`\pi_1 W`$.
+
+Use ordinary integral homology. Restoring the meridional fillings gives a surjection $`H_1(X')\to H_1(W')`$ with kernel generated by the $`\mu_i`$. This follows by excision and the pair sequence, with direct sums over the tori. Intersection with the $`\Sigma_i`$ defines a retraction onto this free meridian group. The boundaries of the surfaces miss the exterior and the local meridian intersections are $`\delta_{ij}`$, as seen using tiny transverse disks. For infinitely many sheets the family of lifts of the compact surface is locally finite. For example subdivide the surface into finitely many patches mapping to evenly covered coordinate balls, and use small neighborhoods meeting only one copy per such patch. Hence the retraction takes values in the direct sum. In this splitting
+
+```math
+[\lambda_j]=\sum_i A_{ij}[\mu_i]\quad\text{in }H_1(X').
+```
+
+Indeed each $`\lambda_j`$ maps to zero in $W'$. Filling instead along the new slopes gives
+
+```math
+H_1(P')\simeq H_1(W')\oplus
+\mathrm{coker}\bigl(I+qA:\mathbb Z^{(D)}\longrightarrow\mathbb Z^{(D)}\bigr).
+\qquad (2)
+```
+
+The comparison induced by the lifted $f$ is projection, because it agrees on the common exterior which surjects on first homology. For finite $D$ the determinant is $1$ modulo $q$, so the extra summand is finite of order prime to $q$. If all $`\ell_U=0`$, (1) kills it for **every** $D$.
+
+## A competing choice with unavoidable torsion
+
+Now take $`\ell_U=-1`$ at every non-tree ball, by the same bounded modifications. For finite $`d=|D|\gt1`$ the result is a graph Laplacian. For real $x$ one has
+
+```math
+x^{\mathsf T}Ax=\sum_{U\notin R}\sum_{i\in D}(x_i-x_{\sigma_U(i)})^2.
+```
+
+Every oriented edge contributes one square. The kernel consists of the constants by connectivity, so $A$ has rank $d-1$. Deleting one row and the corresponding column gives a positive definite integral matrix, since a constant vector vanishing at the deleted index is zero. Its determinant is at least one. All smaller principal minors are nonnegative as well. Expanding by multilinearity in the columns yields
+
+```math
+\det(I+qA)=\sum_{S\subseteq D}q^{|S|}\det A_{S,S}
+\ \ge\ 1+dq^{d-1}.
+\qquad (3)
+```
+
+Here the empty minor is one and there are $d$ ways to delete one index. Thus the extra torsion occurs on **every** nontrivial connected finite pullback, for any choice of the spanning tree with this rule. For two sheets and $r$ transposing contacts, $`r\ge1`$ and
+
+```math
+A=2r\begin{pmatrix}1&-1\\[0pt]-1&1\end{pmatrix},
+\qquad \mathrm{coker}(I+qA)\simeq\mathbb Z/(1+4rq).
+```
+
+There are two distinct lifted balls for each transposition. The entries of the filled matrix have gcd one, giving the cyclic group. A concrete input is $`S^1\times S^2`$ with the double cover on the first factor, extended trivially over the two punctured padding summands. Its pulled-back padded first homology is $`\mathbb Z`$, and (2) adds the displayed nonzero torsion. A single switched linking already suffices here if chosen at any one transposing contact and all others normalized to zero.
+
+The original tree and endpoint prescription permits both uniform choices. A fixed template with additional conventions would have to be evaluated with its own $`\ell_U`$. The tree alone does not determine the answer.
