@@ -71,6 +71,14 @@ theorem charge (rank cutoff : ℕ → ℕ) (m ρ edits : ℕ)
   have := step m le_rfl
   omega
 
+/-- The high-rank member can be selected adversarially from an entire
+    hard negative band. Allow restored rank u before further deletions. -/
+theorem directRepair {old witness chosen next d span u : ℕ}
+    (loss : witness + d < old) (band : chosen / 7 ≤ witness / 7 + span)
+    (restore : next ≤ chosen + u) :
+    d - 5 - 7*span - u ≤ old - next := by omega
+
+#print axioms directRepair
 #print axioms join
 #print axioms near
 #print axioms changes
