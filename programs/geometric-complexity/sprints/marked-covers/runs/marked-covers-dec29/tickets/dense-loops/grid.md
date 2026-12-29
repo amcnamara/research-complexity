@@ -33,6 +33,8 @@ For word length $L$, put planar segment $h$ at height $y=h$ for $1\le h\le9L$, j
 
 Here $c\le60$, so one letter uses at most $2(59+3)+16=140$ planar unit edges. Including the two sets of $9L-1$ height edges and the two stems gives at most $158L$ grid edges. This charges even the return journeys. No path to a remote common point is printed or needed.
 
+More precisely a letter at local port $j$ costs $2(c+2)+16+18=16j+30$ edges, distributing the height and stem costs equally. The singleton uses ports $(1,2,4)$ with absolute multiplicities $(6,5,5)$. The extra inverse word for a pair uses $(1,5,6,8)$ with multiplicities $(46,93,51,48)$. Thus the grid lengths are exactly $1056$ and $27412$.
+
 ## Turn the grid into tetrahedra
 
 At each integer step in $y$ choose one active coordinate across the **whole** level, $z$ during a depth change and $x$ otherwise. On every unit cube cut the active coordinate versus $y$ square by **both** diagonals, extended parallel to the remaining coordinate. This gives four triangular prisms. Identical cuts match within a step, and both ends of every step retain whole unit squares. Each moving side of a tube lies either on a grid plane or on one of these diagonal cuts. The miter cuts are included in the cap levels. Hence the tube is a subcomplex, including all its transverse rims. Its lateral lines through the square corners and side midpoints are also unions of edges. Delete the tube interior.
@@ -99,7 +101,7 @@ The only identifications are matching external faces of the two balls, matching 
 \begin{aligned}
  \#\text{ tetrahedra} &\le 24\big(144N+9qm+(E+6q)mA\big),\\[0pt]
  \#\text{ tetrahedra per vertex} &\le 24\big(16\cdot72+6q+2(E+6q)A\big),\\[0pt]
- \text{edges per mark} &\le 2\cdot158\cdot254=80264 .
+ \text{edges per mark} &= 2112\ \text{for a singleton or }54824\ \text{for a pair}.
 \end{aligned}
 ```
 
