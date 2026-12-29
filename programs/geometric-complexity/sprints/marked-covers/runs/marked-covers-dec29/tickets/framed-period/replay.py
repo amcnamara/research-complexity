@@ -123,7 +123,8 @@ def trace(top, letters):
         colors[u] = frame(colors[u], power(y, s))
         at[i], at[i + 1] = at[i + 1], at[i]
         colors[i], colors[i + 1] = colors[i + 1], colors[i]
-    assert all(colors[i] == inv(colors[i ^ 1]) for i in range(n))
+    if any(colors[i] != inv(colors[i ^ 1]) for i in range(n)):
+        return None
     tour = {}
     i, direction = 0, 1
     while i not in tour:
@@ -183,6 +184,26 @@ def test_closure():
     print("six-plat writhe and all relabelings:", before[4], after[4], 120)
 
 
+def test_counts():
+    # Finite control for the closed formula at fixed first meridian.
+    doubles = [g for g in permutations(range(5)) if g == inv(g)
+               and sum(i == j for i, j in enumerate(g)) == 1]
+    assert len(doubles) == 15
+    for d in (0, 30):
+        for p in (1, 3, 5, 15):
+            for q in (1, 3, 5, 15):
+                letters = expand(six(d, p, q))
+                count = 0
+                for m in doubles:
+                    for b in doubles:
+                        result = trace(pairs(A, m, b), letters)
+                        if result is not None:
+                            count += mul(A, power(result[3], 15)) == ONE
+                terms = sum(p % i == q % j == 0 for i, j in ((3, 5), (5, 3), (5, 5)))
+                assert count == (8 * terms if d == 30 else 0)
+    print("six-plat fixed-meridian count checks:", 32)
+
+
 def test_reverse():
     # Four-plat with both middle strands traversed backward and order-three colors.
     x, y = perm((1, 2, 3)), perm((3, 4, 5))
@@ -239,6 +260,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("run without -O")
     test_closure()
+    test_counts()
     test_reverse()
     test_padding()
     test_reflections()
