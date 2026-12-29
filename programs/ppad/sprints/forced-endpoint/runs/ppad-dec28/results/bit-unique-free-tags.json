@@ -1,0 +1,36 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-unique-free-tags",
+  "question": "For promise, remove from bit-bounded-tags the requirement of preserving any net weights on either free case. Keep actual ordered pairs of nonzero endpoints with matching Boolean labels, their signs, one retained copy each and polynomially many polynomial-time accepted tags per pair. On each singleton-intersection input require total signed weight one with no rejected projection. Classify the remaining obstruction as the promised number of pairs ranges from one to three to unbounded. Require a genuine new bound or counterexample and separate tag costs from graph routing. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "PROMISE",
+  "test": "Check the unique positive and negative sign cases and the effect of one versus three with identical local data. Any impossibility must survive redesign of all off-promise values and distinguish uniform printed access from a black-box limit.",
+  "verifies": null,
+  "summary": "A unique pair needs at most three copies. Exactly three pairs already force a sharp quadratic tradeoff between passing tags on mixed inputs and raw query cost, even with every free weight unconstrained.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-bounded-tags",
+    "uses=ppad-dec28/bit-support-intersection"
+  ],
+  "subjects": [
+    "Free weights on mixed pairs"
+  ],
+  "significance": "The query exponent at fixed exact multiplicity $m\\ge2$ is one less than its largest prime power divisor. A cap of $m$ has exponent $m-1$. With unrestricted multiplicity some leaf needs all $N-1$ other raw addresses. In a shared oracle satisfying $\\mathsf{NP}\\subseteq\\mathsf{SPP}$, even the exact-three obligation forces exponentially many accepted tags on mixed inputs infinitely often.",
+  "prior": "Srinivasan and Venkitesh Theorem 1.5 already implies the single-layer modular degree obstruction. Liu studies approximate signed subcube costs. The preceding oracle argument fixed a free weight. Here a separate mixed-layer estimate counts accepting paths per pair while leaving every free weight open. Priority unresolved.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unique-free-tags/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unique-free-tags/three.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unique-free-tags/multiplicity.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unique-free-tags/printed.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unique-free-tags/oracle.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unique-free-tags/Five.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unique-free-tags/Weight.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unique-free-tags/Instance.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unique-free-tags/check.py"
+  ],
+  "published": "2026-12-29T06:39:54Z",
+  "obligation": "promise",
+  "premises": "Every tagged word gives a genuine equal-label pair with its label. Keep the product sign on a distinguished copy, normalize exactly on the specified singleton sizes and allow arbitrary free totals. Count all accepted tags per pair including on mixed inputs. The raw family has $N=2^n$ addresses. For a known marked pair charge $q$ other bit reads per candidate including hidden preprocessing. At three, $1\\le q\\le (N-1)/8$ implies $p q^2\\ge (N-1)(N-2)/1920$ for mean passing count $p$ on a doubly mixed slice.",
+  "gap": "The query family leaves the address row external. The uniform comparison uses explicit oracle gates in the labels or maps and the same oracle for the verifier. Whether ordinary $\\mathsf{NP}\\subseteq\\mathsf{SPP}$ suffices for bounded copies at three or unbounded multiplicity is unsettled here. No ordinary separation, graph routing or separator lower bound follows. Lean covers finite core lemmas."
+}
