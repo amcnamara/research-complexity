@@ -1,0 +1,70 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-width",
+  "question": "Let $n$ be a sufficiently large integer. For fixed constants $C,H>0$, take any fixed binary matrix $A$ with $n$ columns and at most $Cn$ rows and a fixed target vector $v$ of the same height. For integers $1\\le g\\le H\\log_2 n$ and $0\\le a\\le n+1-g$, let $X$ range over all subsets of the columns of size $a\\le|X|\\lt a+g$. Does the bit $[v\\in\\mathrm{span}_{\\mathbb F_2}(A_X)]$ have one positive binary AND/OR circuit of size at most $n^4 2^{g+O_{C,H}(\\sqrt{\\log_2 n})}$ with no rank or nullity restriction? The input consists solely of the $n$ permission bits in one polarity. Require zero error on both signs and arbitrary output outside the interval. Circuits are deterministic and nonuniform. Count each physical gate once. Inputs, constants, wires, depth and fan-out are free. Separately, fix all labels, split trees, requests, matching, constants and the singleton charge at the first core vertex of the exact Lift2 ordered split family before circuit choice. Let $P=16v_0$ be the number of raw star permissions at order $v_0$, $\\ell=\\log_2P$ and $L=\\log_2\\ell$. Require one deterministic nonuniform decision accepting all supersets of coherent binary edge-address rows and rejecting all subsets of words allowed by common two-entry edge tables satisfying the vertex parities, with zero error on both full closures and free gap. Count each physical binary AND, binary OR and unary NOT once, including complements of inputs and shared producers. The other conventions are unchanged. For every sufficiently large order and integer $16\\le g\\le\\ell$, can this be done with at most $\\lceil\\log_2(1+\\lfloor P/g\\rfloor)\\rceil$ NOTs and size at most $P^4 2^{g+O(\\sqrt{\\ell})}$? In particular for every fixed $b>4$, is $K_b(P)\\le\\ell-L+O_b(1)$ at total size at most $P^b$, including the literal $P^8$ cap? Finally, for that same fixed family let $C_k(P)$ be the minimum physical size of a full decision with at most $k$ NOTs. For all sufficiently large orders and every integer $k\\ge0$, putting $w=1+\\lfloor P/2^k\\rfloor$, does $\\log_2(2C_k(P)+1)\\le4\\ell+w+O(\\sqrt\\ell+\\log_2(1+w))$ hold with a uniform absolute implied constant? If you are awaiting a citation after recording your independent test and exposure with the freeze command, yield the turn immediately so the queued citation can reach you. Continue only on the designated citation and pin before inspection.",
+  "family": "CHECK",
+  "test": "Record your own competing explanation, independent adverse test and prior exposure with freeze before receiving the citation. Separate your assessment of each assertion, including the application, with exact scope and verification limits.",
+  "verifies": "l3-dual-images",
+  "summary": "Confirmed the $2^{g}$ width factor for interval span and both Lift2 closures, the caps for fixed $b>4$ and the uniform upper bound for every NOT budget.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-review-images",
+    "uses=lift3-dec28/l3-joined-weights",
+    "uses=lift3-dec28/l3-review-independent",
+    "uses=lift3-dec28/l3-interfaces",
+    "uses=lift2-dec27/l2-check-uniform"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "binary span programs",
+    "shared negations"
+  ],
+  "significance": "Changing a label one digit at a time with protected addresses avoids the second exponential loop. The proof keeps the width variable through the price of each record, so a single zero-padded call gives the uniform tradeoff even outside logarithmic widths.",
+  "prior": "The earlier image review gave coefficient two on the interval width and the same fixed-degree NOT endpoint. The independent-mask proof also uses affine sums and digit routing. Kardeş v1 Lemma 5.1 prices general functions with a width-dependent polynomial exponent. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-width/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-width/Stage.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-width/Transform.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-width/Signals.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-width/Budget.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-width/signals.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-width/verify.py"
+  ],
+  "published": "2026-12-29T07:58:23Z",
+  "obligation": "compare",
+  "premises": "For fixed $C,H>0$, every sufficiently large $n$, binary matrix of height at most $Cn$ and width $n$, target and integers $1\\le g\\le H\\log_2 n$, $0\\le a\\le n+1-g$, a single positive span bit on weights $a\\le |X|<a+g$ costs $n^4 2^{g+O_{C,H}(\\sqrt{\\log_2 n})}$ on the permissions alone, with unrestricted nullity. Fix the labelled Lift2 ordered split family, its constants, trees, requests, matching and first-core singleton charge. Put $P=16v_0$, $\\ell=\\log_2 P$, $L=\\log_2\\ell$. For $16\\le g\\le\\ell$ one full decision takes $P^4 2^{g+O(\\sqrt{\\ell})}$ gates and at most $\\lceil\\log_2(1+\\lfloor P/g\\rfloor)\\rceil$ NOTs. Thus $K_b(P)\\le\\ell-L+O_b(1)$ at every fixed $b>4$, including $b=8$. For every integer $k\\ge0$ and $w=1+\\lfloor P/2^k\\rfloor$, $\\log_2(2C_k(P)+1)\\le4\\ell+w+O(\\sqrt{\\ell}+\\log_2(1+w))$ with an absolute constant. The circuits are deterministic nonuniform, exact on both signs including both full closures, with free gap. Charge binary AND, OR and unary NOT once per physical gate including complements and shared producers. Inputs, constants, depth, wires and fan-out are free.",
+  "gap": "Only the assigned upper assertions are confirmed. No upper endpoint at degree four or independent lower comparison is proved. Formal coverage includes the two Boolean recursions, delivery under intermediate separation, vote implications and integer bounds. The identification of the linear spaces, whole induction, probabilistic existence and total cost are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T07:17:38Z",
+      "test": "My competing explanation is a hidden second exponential in the pairwise addition of label tables or in routing a label to a newly chosen map. Test both separately on sparse, underfilled and colliding rows. Challenge any shortcut that uses cancellation, reads a missing sign, assumes exact tables off the true path, or pays per pair through a replicated query. Recount the cost including every list, new label, repetition and gate under unrestricted nullity. Check a single padded span test and selector on the fixed family, both closures, the last block and strict slack for every degree. For the all-budget claim test zero NOTs, exact divisibility, very large budgets, widths below sixteen and widths exceeding logarithmic size. Require an absolute constant independent of the budget and a proof for growing widths beyond the interval theorem.",
+      "exposure": "Returning CHECK. I just reviewed the earlier coefficient-two interval theorem, the image and rank invariant, label joins and votes, and the full transfer by adding zero columns. I implemented compressed flag tests and proved local Lean lemmas there. A path-only change summary showed later filenames including fast.md and transfer.md, without their contents. I have also reviewed the bounded-nullity predecessor, windows and other related claims, and seen program reports, internal index results and prior literature. For this assignment I have opened only the scoped startup and statement before the freeze. I have not inspected a new proof, supervisor test or new search results."
+    },
+    "pin": {
+      "at": "2026-12-29T07:17:59Z",
+      "revision": "7a15697a0edb11ab287dd0b7770cfdbade5a993f",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/Affine.lean": "0dbc22c870eef6f9c9a21fdb7f499ea5dcc6e6900f6aeb597a3a4e9786a4449d",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/Coverage.lean": "1b82ae532ab598e12078f47ded2dde1f708c47bdbf19ea1b072f4e305e6f4d3f",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/Live.lean": "fe8c1e4d370f4dadc6bee74bea3ab20fad7cbd797eca5a92a03b731534be6ef0",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/Ranks.lean": "b2551e0727f1061d5743707a086d094b240990ac58aa9e12d45b16b6e2f488fa",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/adverse.md": "9c3039b457817d5fdeaad1809b046672962478d2b46dfa1b141d17599596bb31",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/control.py": "d205b26e12426ebda96a0004c55c9f69e45e23fd976c0714d11fa62cabd22501",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/dynamic.py": "650639078a0f8d7d153a69fed3775365a17afa016617f7f0fe8d7e61daef75cd",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/fast.md": "6e5f999a3a050b4a0d5ad6e855dd6d1aa344aac6fd45db4445372f6ca9cb65c3",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/images.md": "adb1261f239e5a5a0437175d6ed560a77cafd1ef000970243ee8f289f089caaa",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/masks.py": "f589eaa00abd024797da9b1b6cb79aa3ade3af9de21a70c9e4260d5a26ccabaa",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/result.md": "be16fa529d8094467fd329585ce3b8be362a7ebca33dff82e708ba3feb46532e",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/slots.md": "c5887adae9ccae4ccbbee3b0fab6a0ce9fd617cafc1cd8db7233548a83e48543",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/slots.py": "4f08461a8e59de5b4a620acd909f46e06d2c6709892e80e57508e5d266e2155d",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/sources.md": "e451a5b2b49b254e14117224deda572e70f36eb0f861395730850de558669151",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/transfer.md": "616b6af4887ea0ac6d1933a9f137dffb2e6b4bfaf0757217010f4c80d4767426",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/transform.py": "1de4a392101e011b8dffeb502b941b6f9e696df353b9678209aa6556ce8f024b",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/votes.py": "344337f1ac11ea4d9f46fdb5895c304d9bf582a2564e70045378339928842c1b",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/results/l3-dual-images.json": "c0ae2bf7c1a532b3ea907a05b173df6ca150825634e73717e94a069c5a00d7ef"
+      }
+    }
+  }
+}
