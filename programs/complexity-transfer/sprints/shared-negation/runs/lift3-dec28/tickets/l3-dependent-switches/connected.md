@@ -1,0 +1,54 @@
+# A linear factor with a linear critical range inside the residual
+
+Use the [fixed graph, costs and closures](laws.md). At every sufficiently large order there is a dependent switch family with the following properties for some fixed $`\delta\gt0`$.
+
+1. There are $`m=\Theta(P)`$ switches. For every feasible full parameter the projected permission tuples form a single connected affine factor on all $m$ vertices, of dimension $`\Theta(P)`$. It has exponentially many points.
+2. At **every** nonempty $S$ with $`|S|\le\delta P`$ the moving law makes every open switch necessary. There are full positive and full negative stationary laws. At the full set no switch is individually necessary under the moving law.
+3. The **one** [triple observer](triples.md) has zero changes on every fixed-sign chain through this range, simultaneously for all parameters, all prefix orders and all common address translations in the template. It costs $`O(P^5)`$ and suffices on the two full closures without side inputs. The entire test cube can be kept inside the reviewed pair's disagreement set.
+4. The [refined signed pair](refine.md) covers this range with one selected data weight and zero residual ambiguity allowance per fixed layout. On these tests and all other covered inputs it achieves $`\ell-L+O(1)`$ NOTs at $`O(P^5)`$ gates. This last saving concerns a restriction.
+
+Thus connectedness, linear dimension, linear support, and initial simultaneous necessity do not suffice to force even one fixed-sign change. This conclusion holds for a class of placements on the given host. It does not bound all possible dependent projections from above.
+
+## An outer space with no small stopped sets
+
+Take the [routed bipartite multigraph](routing.md) with $n$ vertices per part and degree $b$. Use an edge bit on each of its $`N=bn`$ edges. At each endpoint partition the $b$ incident positions into groups of sixteen in four ways. Require even parity on every group.
+
+The partitions can be fixed so that **every** subset of between one and $`2^{-14}b`$ positions meets some group in exactly one place. Indeed sample four independent uniform partitions. If a fixed $j$-set misses this property in one partition it fits inside $`h=\lfloor j/2\rfloor`$ groups. This is impossible for one position. Otherwise the probability is at most
+
+```math
+ \binom{b/16}{h}(16h/b)^j\le (8ej/b)^{j/2}.
+```
+
+Use $`h\le j/2`$ and the usual binomial bound. For four partitions, summing over the $j$-sets costs at most $`(e(8e)^2 j/b)^j`$. The base is below $`1/10`$ in this range. Summing this geometric majorant gives less than one. Fix one successful rule of the given degree at each vertex.
+
+There are $`2n\cdot4b/16=N/2`$ equations, so the homogeneous space has dimension at least $`N/2`$. For each equation on $`x_1,\ldots,x_{16}`$ add thirteen coordinates for the running parity of the first two through the first fourteen bits. Enforce the initial triple, each successive triple and the final triple with the last two bits. These coordinates are uniquely determined. Call the extended space $K_0$. Its length is less than $`8N`$ and its dimension is unchanged.
+
+Suppose that a nonempty subset of its coordinates is stopped for the triple tests. If a parity group contains just one affected edge, the known bits from each end determine all running parities up to the unknown bit from their respective sides. Formally, a triple equation cannot have exactly one position in a stopped set. Proceeding from the first triple up to the affected position and backwards from the last forces the adjacent sums out of the stopped set, then the edge itself. This also covers an affected edge in the first or last pair. A set of running parities alone cannot be stopped by the same forward argument.
+
+Consequently the affected edges are nonempty and at every vertex they touch, more than $`2^{-14}b`$ incident edges must be affected. If there were at most $`2^{-19}n`$ affected coordinates altogether, the touched set of vertices would have size at most $`2^{-18}n`$. Its internal average degree in the whole graph would exceed $`2^{-14}b`$, contrary to [the routed cut estimate](routing.md#expansion-and-powering). This excludes all such stopped sets. In particular it excludes supports of nonzero words of that size, since a direction supported there would violate any exposing functional dependence.
+
+Pass to a largest-dimension nonconstant Cartesian factor $K$ on whole coordinates, using the [component criterion](../l3-observation-height/components.md#find-the-factors-on-one-data-slice) at `128979c9f3766ebd265e26e2909f9d77a3f79d3b`. Each nonconstant factor supports a nonzero word and thus has length greater than $`2^{-19}n`$. There are at most $`8b2^{19}`$ such factors, a fixed constant. The selected one has dimension and length linear in $P$. Impose zero on all other coordinates and keep just the selected ones. The same stopping bound holds. Indeed a determining relation for a subset of the selected positions still determines the exposed coordinate when the other factors have been set to zero. Delete any such fixed coordinates from the test. This leaves a relation on at most three selected positions. The determining property is unchanged by translations. Since this is a nonconstant connected factor of length greater than one, every position varies.
+
+## Realization with dependent directions
+
+Start with the [independent base locations](routing.md#equal-numbers-of-marks-per-part). To each selected position of $K$ assign a separate available coordinate of the base, using the representative of the left endpoint for an edge and the representative of its owner for a running parity. At each common location the two copies together need at most $`b+2\cdot13\cdot4b/16\lt16b`$ positions. Let $\iota$ denote this coordinate injection and $U_0$ the base free contribution space, so all selected units and one more unit $`e_*`$ are independent modulo $U_0$.
+
+Permit the following extra homogeneous contributions on the same socket wiring. Put a free edge variable at its left endpoint and pass it by equality along its route to its right endpoint. Impose the above triples locally, including the zero requirements on discarded coordinates. Pass each selected coordinate to its assigned base receiver and add it in the local equation there. Thus the new free space in the parameter equations is exactly
+
+```math
+ U=U_0+\iota K.
+```
+
+Keep one permission leaf as before at each selected coordinate, with variable $z_i$. The required equations at the receivers now mean $`y+\iota z\in U`$. Independence of the selected units modulo $U_0$ gives $`\ker(z\mapsto\iota z+U)=K`$, and $`e_*\notin U+\mathop{\mathrm{im}}\iota`$. No new directions are given to the circuit for free. This is a choice of the auxiliary local linear equations in the dependent variant, not a claim that a random subset of the old unit directions has these dependencies.
+
+Here are wiring details. At each visited socket use separate transmission labels, local variables, bridge indices and equality or parity equations as in [the physical installation](../l3-observation-height/installation.md#on-the-actual-tuple-vertices). At a vertex housing both ends of a walk, a local equality suffices. An intermediate transmission needs at most two channel ends and one local equality per path visit. A location has fewer than $`16b`$ local coordinates and fewer than $`32b`$ new equations including the zeros and copy equations, apart from the channel ends and their equalities. Even allowing a hundred indices of each kind per route visit and per local coordinate or equation, these and the base's $`2^{60}`$ indices use fewer than $`2^{13400}`$ of each kind per socket. Reserve disjoint banks of $`2^{13500}`$ labels for each role at each end inside the fixed $`2^{32784}`$ labels. Retain label zero as dummy. A coefficient uses a **pair** of indices at its tuple, not another cell label. All paths are realized on the pre-existing trees in their given order. Every new designated tuple other than the permission leaves equates at least two incidences. The local detector still omits precisely those leaves. At a permission's other incidences the opposite ends still fix the dummy values.
+
+All added equations can be satisfied with the extra homogeneous variables zero. In particular the original local solvability argument with the switches closed works on every group of at most $`cP`$ vertices for some fixed positive $c$. One can restrict the base filling for those vertices, setting the new incidences to zero everywhere. If a group cuts a modified equation tree use the same base contributions with the added input zero. The original argument already fills the local systems touched by its trees. The parameter dependence remains confined to equal-weight parity interiors. The dual inclusion $`U^\perp\subseteq U_0^\perp`$ retains the base marginal independence. Switch activation is still one varying physical port per permission, and all lists are affine. This establishes the sign claims on the physical closures by [the parity certificate](laws.md#dependence-and-the-two-endpoints).
+
+Choose $`\delta\gt0`$ with $`\delta P\le 2^{-19}n`$ eventually. Apply [the early necessity criterion](laws.md#dependence-and-the-two-endpoints) and the triple observer. In particular no assumptions on the decoder or on the choice of a monotone flag are used to impose the zero-height conclusion on our example.
+
+## Inside the actual disagreement set
+
+Use [the two regional outputs](../l3-review-projections/review.md#what-the-raw-ports-certify) at `e19221cea2f5b9a84a12e56f9555f32cd008740c`. Free-boundary solvability holds for every logarithmic region as just shown, so $`F_+=1`$. At one core edge between two unused singleton vertices translate the common address by one. Fix that translation bit and allow arbitrary translations elsewhere. The edge exists since this construction uses only the socket network, leaving the cubic core idle. A response at either endpoint must set the bit on this edge to one. If the edge is not internal it is forced zero. If internal, at the other endpoint the singleton direction space is zero. Either way no response exists, so $`F_-=0`$. All original decisions survive this translation, since the same address swap occurs at both ends.
+
+Thus every input here is in the reviewed residual, including the moving and both fixed laws, with the public charge unchanged. A test which requires $`\Omega(P/\sqrt\ell)`$ changes, or even one, **on every** such installation is refuted by a polynomial monotone observer that works over the whole graph. The signed upper on its covered cases follows from [the common data weight](refine.md#scaling-and-a-limitation-of-this-extension). The emitting circuit may still have many other changing gates. These cases by themselves cannot force the target against arbitrary residual producers.
