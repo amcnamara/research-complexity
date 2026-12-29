@@ -107,7 +107,7 @@ def compare_cuts(top, slots, other):
     assert colors == new
 
 
-def trace(top, letters):
+def trace(top, letters, first=0):
     """Walk the plat using physical wiring. Determine directions from both caps."""
     n = len(top)
     assert all(top[i] == inv(top[i ^ 1]) for i in range(n))
@@ -126,14 +126,14 @@ def trace(top, letters):
     if any(colors[i] != inv(colors[i ^ 1]) for i in range(n)):
         return None
     tour = {}
-    i, direction = 0, 1
+    i, direction = first, 1
     while i not in tour:
         tour[i] = direction
         i = at[at.index(i) ^ 1] if direction == 1 else i ^ 1
         direction = -direction
-    assert (len(tour), i, direction) == (n, 0, 1)
-    raw = preferred = ONE
-    x = top[0]
+    assert (len(tour), i, direction) == (n, first, 1)
+    x = top[first]
+    raw = preferred = power(x, 0)
     writhe = 0
     for i, eps in tour.items():
         assert x == (top[i] if eps == 1 else inv(colors[at.index(i)]))
@@ -146,7 +146,7 @@ def trace(top, letters):
             raw = mul(raw, factor)
             x = frame(x, factor)
         assert x == (colors[at.index(i)] if eps == 1 else inv(top[i]))
-    assert x == top[0] and preferred == mul(power(x, -writhe), raw)
+    assert x == top[first] and preferred == mul(power(x, -writhe), raw)
     return tuple(at), tuple(tour.items()), raw, preferred, writhe
 
 
@@ -242,18 +242,50 @@ def test_padding():
     print("padding-only, crossings before and after:", len(expand(old)), len(expand(new)))
 
 
+def capped_example(x, y, r):
+    """Build the overlapping closed braids of degrees.md from right to left."""
+    fixed = x.index(0)
+    assert fixed == 0
+    edges = [(i, j) for i, j in enumerate(x) if i < j]
+    down = [x, y]
+    for t in range(0, len(edges), 2):
+        (i, k), (j, l) = edges[t:t + 2]
+        b = down[0]
+        assert b[i] == k and b[j] == l and b[fixed] == fixed
+        # The embedded triple A,M,B with the same cyclic coloring outside.
+        a, m = list(b), list(b)
+        a[i], a[j], a[k], a[l] = j, i, l, k
+        m[i], m[j], m[k], m[l], m[fixed] = j, i, fixed, l, k
+        down = [tuple(a), tuple(m)] + down
+    n = len(down)
+    comb = [i for j in range(n - 1) for i in range(j + 2, 2 * n - j)]
+    prefix = []
+    for k in range(1, n - 1, 2):
+        prefix += [-k] + [k + 1] * 30 + [k] * 4 + [k + 1] * 5
+
+    def closed(q):
+        return trace(pairs(*down), comb + prefix + [n - 1] * q + reverse(comb),
+                     first=2 * (n - 2))
+
+    p = next(i for i in range(3, r + 1, 2) if r % i == 0)
+    assert closed(r // p) is None
+    result = closed(r)
+    assert result[3] == x and mul(x, power(result[3], 15)) == power(x, 0)
+
+
 def test_reflections():
     for r in (3, 5, 7, 9, 11, 13, 25, 27, 49):
         swap = (r + 1, r) if r % 4 == 3 else ()
         x = tuple(-i % r for i in range(r)) + swap
         y = tuple((1 - i) % r for i in range(r)) + swap
+        capped_example(x, y, r)
         assert x == inv(x) and y == inv(y)
         assert sum(i != j for i, j in enumerate(x)) % 4 == 0
         a, b = x, y
         for t in range(1, r + 1):
             a, b = b, frame(a, b)
             assert ((a, b) == (x, y)) == (t == r)
-    print("nine reflection pairs with rotation orders between 3 and 49")
+    print("nine capped plats with rotation orders between 3 and 49")
 
 
 if __name__ == "__main__":
