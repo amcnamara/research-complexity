@@ -1,0 +1,46 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cancellation-boundary",
+  "run": "cancellation-boundary-dec29",
+  "id": "check-prices",
+  "question": "Let $g\\ge1$ and odd $k\\ge3$ be integers, $u=gk$, $n=u-g$, and $p$ a price vector with $g$ blocks of $k$ entries. Let $Q\\subset\\mathbb R^{1+u}$ be nonempty compact convex. Define $T(p)=h_Q(D,p)+\\sum_{i=1}^g\\max_{x\\in\\{0,1\\},y\\in\\{0,1\\}^k}(p_i\\cdot y-D\\sum_j|x-y_j|)$, where $h_Q$ denotes support at the concatenated direction. Take an outer maximum $G(p)$ over $L$ nonempty alternatives. Each uses a fixed finite loopless multigraph with $V_a$ vertices and any designated required-covered and required-uncovered sets. Maximize over matchings meeting these requirements. Prices sum an affine offset, arbitrary fixed signed real edge weights, arbitrary real linear forms in $p$ on all covered vertices, and arbitrary real linear forms on at most $t_a$ selected edges. Graphs and data may differ between alternatives but are fixed before $p$. Set $M=2^{k-1}$ and $B_a=(2V_a+1)^2 3^{t_a}$. Is $2^g\\le\\sum_{a=1}^L(1+\\min(M,B_a)/M)^g$ necessary in each of two cases? First require exact equality at every real $p$ for any fixed $D>0$. Second take any integer $H$ at least one plus the largest width of $Q$ on the last $u$ coordinate axes, $N=128nH$, $A=256ngH$, $D=4u(N+1)A$, and require $|G(p)-T(p)|\\le1/8$ for every integer $p$ of infinity norm at most $3D$. For $Q=\\{0\\}$ and unrestricted edge prices, can one bipartite perfect matching multigraph with $g(4k+8)$ vertices and $g(6k+7)$ edges realize this value exactly at all real prices, retaining a bijection with the displayed block choices and every tie, each edge using at most one price coordinate?",
+  "family": "CHECK",
+  "test": "Assess both quantified inequalities and the specified perfect matching comparison.",
+  "verifies": "shared-ports",
+  "summary": "Confirmed both price bounds when all priced edges in each graph count. Unrestricted edge prices realize every tie on one graph for $Q=\\{0\\}$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "If every $B_a\\le M/2$, the price bound forces $L\\ge(4/3)^g$. A doubled cycle with parallel choices preserves every tie when edge prices are unrestricted.",
+  "prior": "Murota Example 2.2 and Kazda, Kolmogorov and Rolínek Lemma 59 give related alternating exchanges. The present comparison also controls the optimized maximum after adding $h_Q$ with finite grid error. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-prices/review.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-prices/Decoder.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-prices/checks.py"
+  ],
+  "published": "2026-12-29T19:26:42Z",
+  "obligation": "third",
+  "premises": "For $g\\ge1$ blocks of odd size $k\\ge3$ and compact convex nonempty $Q$, fix all signed matching graphs and affine prices before $p$. Count all $t_a$ priced edges in graph $a$ and its $V_a$ vertices. Odd masks test the same $G$ and $T$ either exactly for real prices at fixed $D>0$ or within $1/8$ on every integer price in the stated box at the prescribed width-dependent scale.",
+  "gap": "A transfer to unrestricted formulations needs a bound on the distinct projected changes per block at the same error. Counting only edges in one matching fails already at $g=1$, $k=9$. The block control at $Q=\\{0\\}$ preserves ties and says nothing about all objectives of the mixed hull.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T19:14:11Z",
+      "test": "At each block choose an arbitrary odd subset of unsaturated coordinates at zero, split the rest equally between prices above and below the clipping range. Test independent corners of the resulting cube of ties. Try to falsify counting with a common summand whose subgradients move along the tie plane or whose large normal width gives mixed jumps. Compare two near-winning matchings by individual alternating component switches, including priced cycles and forced coverage. Test whether rank of their normal directions bounds the covered sign patterns even when no single jump lies on a block axis. Count by revealing independent pivot masks and test the integer case via local finite differences on tangent lattice directions, with small or narrow components and grid boundary errors. For the unrestricted control start with a cycle choosing the common bit, parallel choices per price, and check exact padding and all ties for the smallest odd size.",
+      "exposure": "I reviewed check-boundary and check-host. I saw the program notes, brief, historical EXPERIMENT.md including two-port signed matching, previous assignments and directory names, and shared Git summaries including shared nonlinear preprocessing of matching prices. I had the general obstruction and cancellation context but no known reading of the present price proof or code. This session has prior exposure to the surrounding work."
+    },
+    "pin": {
+      "at": "2026-12-29T19:14:28Z",
+      "revision": "bfeaf4c5b885cbd1e8a84aa80198a72831d23787",
+      "files": {
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/shared-ports/Charge.lean": "20468ff220e6ce077090cbfa5f1fc964989154eb311a2eae9135dc9b379285f6",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/shared-ports/exchange.md": "c3ef1c4bf92a2d17964968f551ea17b965fbc0f97803a52a1537b2927bddb9a6",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/shared-ports/exchange.py": "e1865631cff22d7611cd1477cb871afcd89f4baab33443ef2b7d86e0a5c728ad",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/shared-ports/prices.md": "1eefc7aef4cc1b07d499c566ec7638183e24def747dd0f9184af37728d533f9a",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/shared-ports/probes.py": "af9a332a9fd8229aa67d592bc22e8530510b9a46e38c04701afb2e0c727c7d33",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/shared-ports/slices.md": "ae855c4af01b08e63f86c5e57eea77ebed09b7c89a1ddb7fc04b437b2a8c8819"
+      }
+    }
+  }
+}
