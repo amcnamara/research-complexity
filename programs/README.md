@@ -94,6 +94,8 @@ The [December 28 closeout](structural-barriers/sprints/necessary-information/run
 
 **13 · [Geometry and Topology of Computation](geometric-complexity/README.md)** asks whether the difference of two efficiently constructed linear optimization problems can encode the correlation polytope. The [opening sprint](geometric-complexity/sprints/cost-of-cancellation/SPRINT.md) tests what survives cancellation, changes of scale and arbitrary redesign. The [decision argument](geometric-complexity/CONTROL.md) gives the exact P versus NP implication and identifies its preprint dependencies. [Sprint settings](../harness/programs/geometric-complexity/sprints/cost-of-cancellation/sprint.json) The [three-hour marked-cover spike](geometric-complexity/sprints/marked-covers/SPRINT.md) tests whether one hyperbolic space preserves all scores. [Spike settings](../harness/programs/geometric-complexity/sprints/marked-covers/sprint.json)
 
+The [three-hour cancellation spike](geometric-complexity/sprints/cancellation-boundary/SPRINT.md) compares the cost of two and three interactions per bit on one fixed family. [Sprint settings](../harness/programs/geometric-complexity/sprints/cancellation-boundary/sprint.json)
+
 ## The December 26 negation comparison
 
 [Hardness preservation](negation-lower-bounds/sprints/hardness-preservation/SPRINT.md) and [conditional simulation](monotone-simulation/sprints/conditional-simulation/SPRINT.md) compare the same monotone NP-complete families. The [opening scoreboard](negation-bounds.md) defines the two budgets, their assumptions and the input lengths on which the implications can meet. Each supervisor records its own evidence and compares published revisions. Neither run needs the other to start first.
