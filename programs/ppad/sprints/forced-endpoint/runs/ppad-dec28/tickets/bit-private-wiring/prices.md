@@ -4,7 +4,7 @@ Use the [same prices](https://github.com/amcnamara/research-complexity/blob/6579
 
 ## Field-valued completions
 
-For a field $\mathbb F$ minimize rank over matrices agreeing with the prescribed bit on every promised pair. Put $`q=2^n`$. On the new product the minimum $R_{\mathbb F}$ satisfies
+For a field $`\mathbb F`$ minimize rank over matrices agreeing with the prescribed bit on every promised pair. Put $`q=2^n`$. On the new product the minimum $`R_{\mathbb F}`$ satisfies
 
 ```math
  q\le R_{\mathbb F}\le pq+1.
@@ -16,7 +16,7 @@ Indeed the signed formula for red is
  A(X,Y)=\sum_{\substack{0\le j\le p\\ j\ {\rm odd}}}(E_j-E_{j+1}).
 ```
 
-Each difference is incoming minus outgoing at $`C_j`$. The sum over **all** $j$ telescopes to one. With a common colour all nonzero summands have indices of that parity, so the displayed sum gives the forced bit. Every variable equality matrix $E_j$ is the sum over $q$ symbols of the rectangle where both parties use the given symbol there. Each index appears at most once. For the lower bound, let position one range over both unrestricted alphabets and force every later comparison unequal with fixed symbols. This fully promised product has bit $`E_1`$, giving a $`q\times q`$ identity submatrix over every field.
+Each difference is incoming minus outgoing at $`C_j`$. The sum over **all** $j$ telescopes to one. With a common colour all nonzero summands have indices of that parity, so the displayed sum gives the forced bit. Every variable equality matrix $`E_j`$ is the sum over $q$ symbols of the rectangle where both parties use the given symbol there. Each index appears at most once. For the lower bound, let position one range over both unrestricted alphabets and force every later comparison unequal with fixed symbols. This fully promised product has bit $`E_1`$, giving a $`q\times q`$ identity submatrix over every field.
 
 For general descriptions, sum $`[S(u)=v][P(v)=u]`$ over ordered opposite-colour pairs, positively into red and negatively out. Same-colour edges cancel in the red degree sum and the source is blue. Thus the universal upper bound is $`2^{2m-1}`$ rank-one terms. Over the reals neither signed formula is required to be Boolean on mixed pairs. Over $`\mathbb F_2`$ it automatically is. No upper bound on minimum **Boolean** completion rank over the reals is inferred from this argument.
 
@@ -45,7 +45,7 @@ Run `python3 -B check.py` in this directory with assertions enabled. The test se
 | 3 | 1 | 0 | 139 | 64 | 32 | 0 | 32 |
 | 4 | 1 | 3 | 528 | 256 | 80 | 16 | 160 |
 
-The 131,072 raw tail cases at width 15 include all malformed vertices. These checks test the wiring. The communication estimate is asymptotic. The finite clocks and slots also admit generic Lean checks. From the repository root set `work="$PWD/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-private-wiring"` and use the pinned toolchain.
+The 131,072 raw tail cases at width 15 include all malformed vertices. These checks test the wiring. The communication estimate is asymptotic. Lean also checks the generic clock and slot lemmas. From the repository root set `work="$PWD/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-private-wiring"` and use the pinned toolchain.
 
 ```sh
 (cd lean && for name in Slots Clock

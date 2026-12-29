@@ -1,0 +1,37 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-private-wiring",
+  "question": "At $K=2$ keep the split in bit-partition between whole successor and predecessor records including names and tables. Determine whether the deterministic exact interactive cost of the common bit can exceed $O(m)$ as a function of vertex length $m$, or isolate the first quantitative barrier in a named model. Charge both message directions and keep all mixed answers free. Compare with total printed length. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 07:17:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "COMM",
+  "test": "Many distinct columns force only a one-way bound. Challenge a proposed interactive lower bound with short return messages selecting a wire, and account for the rank bound from signed expansion. Test a full promised product before weakening the domain.",
+  "verifies": null,
+  "summary": "At $K=2$, private wire names force $\\Omega(m\\log\\log m)$ bits of exact deterministic two-way communication for the common endpoint bit.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-partition"
+  ],
+  "subjects": [
+    "communication"
+  ],
+  "significance": "Private wiring raises the interactive cost above the unary $\\Theta(m)$ bound even with fixed truth tables. The logarithms of supported signed mass and minimum field completion rank stay $\\Theta(m)$. Lean verifies the binary protocol lower bound and key graph lemmas. The printed construction and its composition are hand-proved.",
+  "prior": "Grigni and Sipser, JCSS 1995, sections 4–6, already give the density restrictions. They adapt to parity on a prefix promise. Loff and Mukhopadhyay, STACS 2019, Theorem 2 reports a location bound. Babichenko and Rubinstein v2, Definitions 4.3 and 4.5, use a common first bit with indexed vertex data. Here separate locality-two maps encode comparisons in private names.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-private-wiring/decision.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-private-wiring/wiring.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-private-wiring/prefix.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-private-wiring/prices.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-private-wiring/formal.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-private-wiring/Density.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-private-wiring/Slots.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-private-wiring/Clock.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-private-wiring/Edges.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-private-wiring/prefix.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-private-wiring/check.py"
+  ],
+  "published": "2026-12-29T04:20:15Z",
+  "obligation": "lift",
+  "premises": "Alice holds all successor records and Bob all predecessor records at $K=2$. Public tables and arities suffice. Both directions pay in any deterministic binary tree, with unrestricted local work. The lower test uses a valid source and a unique other endpoint, leaving all mixed outputs free. At $p=\\Theta(\\log m)$ equality tests of $n=\\Theta(m)$ bits, the parity of the unique boundary transfers with no messages. Printed length is $N=2m(6+2\\lceil\\log_2(m+1)\\rceil)$.",
+  "gap": "The full bound lies between $\\Omega(N\\log\\log N/\\log N)$ and $N/2+1$. A central separator need not yield a protocol of cost $o(m\\log\\log m)$ at this split. The constructed family itself permits cheap central comparison. Independent review and priority are open."
+}
