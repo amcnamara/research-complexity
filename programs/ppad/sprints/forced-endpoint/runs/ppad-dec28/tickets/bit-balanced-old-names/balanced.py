@@ -169,13 +169,14 @@ def read(m,template):
     assert sorted(loads.values())==[4]*n
     for u in range(core,n,3):
         v,w=u+1,u+2
-        assert m[S][u]==m[S][v]==(u,w,AND)
-        assert m[P][u]==m[P][v]==(u,v,D)
-        assert m[S][w]==(v,w,AND)
-        assert m[P][w][0]<core and m[P][w][1:]==(v,AND)
+        f,g=(S,P) if m[S][u][2]==AND else (P,S)
+        assert m[f][u]==m[f][v]==(u,w,AND)
+        assert m[g][u]==m[g][v]==(u,v,D)
+        assert m[f][w]==(v,w,AND)
+        assert m[g][w][0]<core and m[g][w][1:]==(v,AND)
     return rules
 
-def edges(m,template,batch=False,witness=False):
+def edges(m,template,batch=False,witness=False,low_stop=26,ports=()):
     rules=read(m,template)
     n=len(m[0])
     def apply(h,x):
@@ -188,11 +189,12 @@ def edges(m,template,batch=False,witness=False):
     guessed=[(P,T),(P,Q)]+([(P,j) for j in range(bank,bank+4)] if batch else [])
     if witness:
         guessed.append((P,R))
+    guessed.extend(ports)
     known={(h,i) for h in (S,P) for i in range(core,n)}.union(guessed)
     for i in ordinary:
         for h in (S,P):
             a,b,op=m[h][i]
-            if low<=a<26 or (a==i-1 and (1-h,a) in known):
+            if low<=a<low_stop or (a==i-1 and (1-h,a) in known):
                 known.add((h,i))
     order=[]
     rest=[(h,i) for h in (S,P) for i in range(core) if (h,i) not in known]
