@@ -1,0 +1,58 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-total",
+  "question": "Fix the labelled Lift2 ordered split family, constants, split trees, requests, matching and singleton charge at the first core vertex before all circuit choices. Assume induced packing, Index lifting at the fixed $q=2^{32784}$ and connected rational Tseitin degree. On $P=16v$ raw ports let $U$ consist of all supersets of coherent binary edge-address rows and $V$ of all subsets of common binary two-entry edge-table words respecting the local parity charges. For the fixed logarithmic catalogue, $F_+$ requires simultaneous feasibility of the enabled affine star hulls in each region separately with free boundary. For $F_-$ every vertex must have some containing region with an assignment supported on its internal edges giving an element of its own hull and a direction of the hull at each other vertex there, with direction zero for empty lists. Let $Z=\\{F_-=0,F_+=1\\}$, $X=U\\cap Z$, $Y=V\\cap Z$. Fix $a\\ge 1$. At weights $4v\\le w<w+g\\le12v$ let the same deterministic nonuniform positive binary AND and OR circuit be exact on all $X$ and $Y$ of either weight, with unrestricted behavior elsewhere. It uses raw ports, constants, flags fixed identically throughout the two layers, and may read the individual regional and unit answers defined above. Its total physical size including any supplied computations is at most $P^a$, counting each binary AND and OR and unary NOT once including input complements and shared producers, with inputs, constants, wires, fan-out and depth free. Only observation outputs may be used as leaves in addition to constants and raw inputs. In a main accepting proof unfold both children of each AND and one successful child of each OR, counting leaf occurrences with multiplicity and stopping at the supplied answers. Put $n=4\\lfloor v^{1/4}/4\\rfloor$ and let $1\\le R\\le(\\log_2 n)/128$ be integral. For every set of $n$ host vertices and every input in $X$ at weight $w$, suppose some main accepting proof uses at most $Rn$ raw leaves in total among the ports of those vertices, with unrestricted reads elsewhere. Is $g=O_a(R^2)$ uniformly for sufficiently large orders? If you are awaiting a citation after recording your independent test and exposure with the freeze command, yield the turn immediately so the queued citation can reach you. Continue only on the designated citation and pin before inspection.",
+  "family": "CHECK",
+  "test": "Record your independent adverse test and prior exposure before disclosure. Give a scoped verdict on the stated implication.",
+  "verifies": "l3-total-reads",
+  "summary": "Under the fixed Lift2 premises, size at most $P^a$ with common flags and some proof using at most $Rn$ reads on each designated set for every lower positive implies $g=O_a(R^2)$ uniformly in the stated range.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-two-uses",
+    "uses=lift3-dec28/l3-shared-columns",
+    "uses=lift3-dec28/l3-review-projections",
+    "uses=lift3-dec28/l3-review-reads"
+  ],
+  "subjects": [
+    "total proof reads",
+    "residual decision",
+    "restricted intersections"
+  ],
+  "significance": "One fixed placement covers every lower test. Each odd one-sided difference would force acceptance of a residual negative after at most four extra ports per unit of difference. Lean verifies both the pinned rank bound and an independent projection count. The resulting quadratic estimate needs no per-vertex cap.",
+  "prior": "Jukna v3 Definition 2 bounds individual degrees for prime implicants. Ray-Chaudhuri and Wilson Theorem 3 concerns uniform families with restricted intersections. The common parity enforces even one-sided differences here. An independent proof counts each family by two complementary projections. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-total/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-total/Projection.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-total/check.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-total/verify.py"
+  ],
+  "published": "2026-12-29T02:51:28Z",
+  "obligation": "compare",
+  "premises": "Keep the fixed labelled Lift2 split family, constants, matching, trees, requests and first-core singleton charge. Assume induced packing, Index lifting at $q=2^{32784}$ and connected rational Tseitin degree. With $P=16v$, require the same deterministic positive binary AND/OR computation exact on the specified $X,Y$ at $4v\\le w\\lt w+g\\le12v$. Flags are fixed across both weights. Only raw ports, constants and the specified regional and unit answers are available. Total physical size at most $P^a$ for fixed $a\\ge1$ pays for supplied gates, unary NOTs and shared producers once. For every set of $n=4\\lfloor v^{1/4}/4\\rfloor$ vertices and each lower positive some accepting proof uses at most $Rn$ raw occurrences there, stopping at the answers. Other reads are free of this constraint. Integral $1\\le R\\le(\\log_2 n)/128$.",
+  "gap": "A physical size bound alone has not supplied the qualifying proofs. Varying observations would need a separate check on the mixed mask. This verdict excludes fractional coverage variants, extra tests, selector conversions and cap or unrestricted lower bounds. Routing, extraction, sampling and estimates remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T02:28:18Z",
+      "test": "Try to concentrate all Rn occurrences on a few selected vertices and allow a different cheap proof for every lower input and every set, with incompatible OR choices at shared gates. Fix the n physical vertices before selecting witnesses, keep all other reads and observation values honest, and test whether pruning a high-multiplicity subset or splitting a proof into pieces gives a count controlled by physical gate names rather than the size of an unfolding. Seek two different lower witnesses whose mixed raw requirements fit a genuine weight w+g residual negative with the needed regional and unit values. Account for the fixed flags, padding, repeated occurrences and the price of naming any exceptional vertices. Check explicitly that no uniform read cap per vertex or common proof is needed, and test the quadratic loss at R=1 and at the largest allowed R without an extra logarithmic factor.",
+      "exposure": "Returning CHECK reviewer. I reviewed earlier shared-gate, score, window, cover, formula, face, projection, band, residual replay, two-use weight-gap, transcript recoding, sparse control and balanced cut claims. I know the earlier proof-read argument, physical placements and crossing constructions, and have seen related reports and index matches. For this ticket I have used the scoped instructions and statement only, without deliberate inspection of the parent or its test before this freeze."
+    },
+    "pin": {
+      "at": "2026-12-29T02:28:48Z",
+      "revision": "0de95bbb9d30403197d2fb8cb1779d3749923e85",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-total-reads/Hub.lean": "292b8cb17a6d3ea3d64d3ddf65419d10328fc8b300fcee49979d09d77b57fcc5",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-total-reads/Intersection.lean": "a5d7170f525fad02640844e6dbc55ed705b670a8bd66f2405255df8418414aa3",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-total-reads/control.md": "f04c2ca1276fdf075076be1b716653262be6ae561986be5d7541b5cd356d1a9a",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-total-reads/controls.py": "5ae0be883a2e7e7f7813588ea879e29221d94ed28cb32fc2fd8439d3d4d8c4c6",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-total-reads/conversion.md": "ea4459ee06e4d8fa08b232f55a90c71b9fc0418f6890d2133ab46466cbde8f47",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-total-reads/record.md": "54feb1f3ded411e8a10d1092fbb61caf038dc08c0e16ae96d52337624a8a2215",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-total-reads/residual.md": "0a41b5a3d40ed3818d4b70443a32f1ee128c4ac2cc29a7c33883e4d6799fd2a2",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-total-reads/scaling.md": "82308160697b07a656fc2201bbcc8fbcda15a7b51ce2aa3d2aee546d01b3f41f",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-total-reads/splice.md": "61474888e3b07053e88fffb8601aad65100404f9df721e5c4f5f3731d0c782cf",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/results/l3-total-reads.json": "9981eb4516992e4345500c76aafd2a7ec0b505dd4b6a25590a108e2c85996f25"
+      }
+    }
+  }
+}

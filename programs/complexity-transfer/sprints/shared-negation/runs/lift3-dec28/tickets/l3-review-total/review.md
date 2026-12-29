@@ -1,0 +1,90 @@
+# Two weights with a total budget on proof leaves
+
+**Confirmed for the assigned statement.** For fixed $`a\ge1`$, uniformly over integral $`1\le R\le(\log_2 n)/128`$ at sufficiently large orders, the hypotheses imply $`g=O_a(R^2)`$. I checked the [quantitative decision](https://github.com/amcnamara/research-complexity/blob/0de95bbb9d30403197d2fb8cb1779d3749923e85/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-total-reads/record.md#quantitative-decision) of `l3-total-reads` at `0de95bbb9d30403197d2fb8cb1779d3749923e85` with full coverage on one placement. The nine ticket files and [result](https://github.com/amcnamara/research-complexity/blob/0de95bbb9d30403197d2fb8cb1779d3749923e85/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/results/l3-total-reads.json) are pinned. This verdict excludes fractional coverage, additional checks, selector conversions and cap claims.
+
+I had reviewed the [earlier two-use argument](https://github.com/amcnamara/research-complexity/blob/7ff3486b380f4f21f2da2ce67f0fdf502e53231c/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-reads/review.md) and related placements. Before seeing this proof I froze a test allowing concentrated reads, a different witness for every input and designation, and incompatible proofs of shared gates. I let both options through at every unprotected changed leaf, checked negativity by affine separation and counted collisions independently using two coordinate projections.
+
+## One placement before choosing proofs
+
+Keep the [labelled ordered split family](https://github.com/amcnamara/research-complexity/blob/c060812c806717c8acbca153a2de1d39121b3dfc/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/reports/2026-12-28-034842-closeout.md#one-experiment-for-both-bounds), constants, split trees, requests, matching and first-core singleton charge $c$ fixed. Retain the induced packing, Index lifting at $`q=2^{32784}`$ and connected rational Tseitin degree premises. The argument here uses the connected simple four-regular host with uniform positive expansion and odd charge. It needs no application of the three comparison bounds.
+
+Put $P=16v$, $`n=4\lfloor v^{1/4}/4\rfloor`$ and $`4v\le w\lt w+g\le12v`$. The same deterministic nonuniform positive binary AND/OR computation is exact on $`X=U\cap Z`$ and $`Y=V\cap Z`$ at these two weights. Flags are fixed across both. Apart from raw ports and constants, the only observations are the specified individual regional and unit answers. Unfold both AND children and one successful OR child per occurrence, stopping at those answers. The size $`s\le P^a`$ pays once per physical AND, OR and unary NOT including input complements, shared gates and supplied computations. Inputs, constants, wires, fan-out and depth are free. For each set of $n$ host vertices and each weight $w$ input in $X$, some accepting proof uses at most $Rn$ raw leaf occurrences in total on those rows, with unrestricted reads elsewhere.
+
+Use $`B=256R^2+1`$, $T=64B$. Fix the list of $T$ perfect matchings proved below before installing the [tests](https://github.com/amcnamara/research-complexity/blob/0de95bbb9d30403197d2fb8cb1779d3749923e85/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-total-reads/residual.md). Each of the $N=Tn/2$ edge occurrences has its own bit $`x_e`$, even for repeated pairs. Copy it by a trivalent equality tree to the XOR trees of its two endpoints and one common output. Thus the ordinary outputs are $`u_i(x)=\bigoplus_{e\ni i}x_e`$ and the common output is $`h(x)=\bigoplus_e x_e`$. Give each information and output leaf a private edge ending at a new vertex.
+
+I checked the [subdivision](https://github.com/amcnamara/research-complexity/blob/8ca6c8c7c21d59eb055601c5376cb350d1c1b347/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/placement.md#why-the-whole-graph-fits) with these extra leaves. Set $`J=\lceil v^{1/8}\rceil`$ and divide each guest edge into $J+4$ segments. There are $`M=O(TnJ)`$ segments. Place vertices independently uniformly and route by independent [conditional lazy walks](https://github.com/amcnamara/research-complexity/blob/9b9070f9270e96a698a3d57173fe22a429c68523/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-shared-columns/paths.md#obtaining-the-paths) given endpoints. Uniform expansion gives transition entries at least $1/(2v)$ after $`O(\log v)`$ steps. Each walk has density at most two relative to stationarity after averaging endpoints. Nonincident segments are independent. The probability of any unwanted meeting is $`O(M^2\log^2 v/v)=o(1)`$.
+
+Take the connected union of first segments at each vertex. The unions are disjoint. Trim each middle chain between its endpoint unions. Nonconsecutive segments cannot meet, so each of the $J+2$ middle segments contributes at least one edge. Inside each union join at most three contacts to their median in a spanning tree, using a contact for one or two. This gives internally disjoint paths on $o(v)$ rows. The $n$ ordinary terminals now specify one fixed set of physical host vertices.
+
+## Both signs inside the specified residual
+
+Use equality on ordinary relays and splitters, even triples at XORs and forced one along every private path, including both ends. A leaf permits one or both data bits. All unused coordinates on the placement are zero. Start every exterior row with zero enabled. The coherent singleton masks extend by tree evaluation and belong to the upward closure $U$. Their weight before padding is $v+o(v)$. Pad identically on the exterior to $w$. After doubling at most $g$ leaves we can retain every such exterior port and pad further to $w+g$, since the available maximum is $16v-o(v)$.
+
+For every such mask, choose allowed information bits and evaluate the trees. Where a chosen output differs, one can change values along its last path at an internal relay outside the region under test. Such a relay exists separately on each path since $`H\log_2 P\lt J`$ eventually for the fixed catalogue constant $H$. The resulting assignment on the region respects every enabled list with free boundary, hence every affine hull. Each regional answer is one.
+
+At a private path vertex, including either end, an incident private coordinate is one throughout the anchor hull. A boundary response must be zero there, and an internal neighbor's direction must be zero there too. Every such unit answer fails. Every other anchor admits the zero tuple and all directions contain zero, so its unit answers pass. This fixes the [entire observation vector](https://github.com/amcnamara/research-complexity/blob/8ca6c8c7c21d59eb055601c5376cb350d1c1b347/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-projections/review.md#what-the-raw-ports-certify) and gives $`Z=\{F_-=0,F_+=1\}`$. All lists here are nonempty.
+
+**Independent negative certificate.** Relax all exterior rows to full lists. The product of the remaining local menus and those full lists is affine over the binary field. Map each tuple selection to its vector of endpoint disagreements, adding the two bits on each edge. If the relaxed system is inconsistent, its affine image misses zero. A linear functional $s'$ vanishing on the direction space and taking value one on a representative therefore exists. At each vertex the local dot product with the incident slopes of $s'$ is constant, since that row can vary alone. Call these constants $b_i$. Their sum is one. The vector $b+c$ has even sum, so a spanning tree supplies edge offsets $p$ with these incidence sums by eliminating leaves. The two entries $`p_e+s'_e t`$ for $`t\in\{0,1\}`$ give a common table with the required charges on every enabled tuple. Thus the original mask belongs to the downward closure $V$ and hence to $Y$. This checks containment even with arbitrary additional exterior padding.
+
+Reversing one ordinary output on a singleton input makes that relaxed system inconsistent at weight $w$. Every accepting proof must therefore touch each ordinary terminal, since all other raw rows and observation answers persist. Now use the hypothesis for the fixed set of $n$ terminals and **each** lower singleton input in $X$. Choose one qualifying proof per word. This gives all $`2^N`$ words independently of each other.
+
+## Concentration and physical gate names
+
+Mark just the ordinary terminal occurrences. With $`\delta=1/(128R)`$ and $`t=\lceil\delta n/2\rceil\ge2`$, repeatedly cut out a deepest residual subtree of mass at least $t$, leaving a numbered hole of mass zero. Each removed piece has at most $`2(t-1)\lt\delta n`$ marks by binary fan-in. There are at most $`Rn/t\le B-1`$ removals. Keep the remainder even when it is a single hole.
+
+Record the count and, in removal order, each removed piece's parent number and root producer. The final piece is last. A removed root with at least two marks must be a physical gate. With $S=s+P+2$ there are at most $`B(BS)^{B-1}`$ patterns. With equal patterns every chosen parent carries its own holes labelled by child numbers. By induction each chosen child certifies the required producer wherever the parent placed that hole. Different occurrences of a shared OR can use different true children. Preserving all selected raw leaves and the observation values suffices. No unfolded address or exceptional row set must be recorded.
+
+Write $`A_i\subseteq[B]`$ for the pieces touching terminal $i$. These sets are nonempty, $`\sum_i|A_i|\le Rn`$, and each number occurs in at most $`\delta n`$ sets. At most $n/16$ sets exceed size $16R$. Call all others light and call a pair good when its sets are light and disjoint. In the first $n/4$ ordered pairs of a random permutation at least $n/2$ candidates remain at either draw. The first set is light with probability at least $7/8$. Given that, heaviness or intersection excludes at most $`n/16+16R\delta n=3n/16`$ second positions. Success has conditional probability at least $`(7/8)(5/8)\gt1/2`$.
+
+For the number $L$ of successes, conditioning successively gives
+
+```math
+\mathbb E 2^{-L}\le (3/4)^{n/4},\qquad
+\Pr[L\lt n/32]\le 2^{n/32}(3/4)^{n/4}\le e^{-n/32}.
+```
+
+For $T$ independent permutations, $`2^{Bn}e^{-Tn/32}\lt1`$ pays for every set assignment at once. This proves the promised list exists before any proof choice. For each proof use a successful matching and color the piece numbers independently red or blue. A good ordered pair has chance at least $`2^{-32R}`$ of seeing only red at its first endpoint and only blue at its second. Choose a coloring attaining at least the expectation and retain $`m=\lfloor n/(32\cdot 2^{32R})\rfloor`$ such pairs. The circuit uses no randomness.
+
+## The collision test
+
+For $`1\le k\le m`$ with $`4k\le g`$ take every $k$-subset $F$ of the retained pairs of $x$. Record the pattern, coloring, matching index and center $`z=x\oplus\mathbf{1}_F`$. If $`(y,D)`$ has the same record, the changed bits are exactly the matching edges in $`F\triangle D`$. Put $`l=|F\setminus D|=|D\setminus F|`$. The common outputs agree because $2l$ bits changed.
+
+Take red pieces from $x$ and blue pieces from $y$. On $`F\setminus D`$ select the endpoint entirely blue in the first proof. Only the second donor can contribute there, so pin its ordinary output to $`u_i(y)=u_i(z)`$. On $`D\setminus F`$ use the endpoint entirely red in the second proof and pin $`u_i(x)=u_i(z)`$. In each case the equality holds because no other incident bit can flip within this matching. This permits zero occurrences in the splice and arbitrarily many occurrences from the allowed donor.
+
+Double the information leaf and the other endpoint on **every** changed edge, even if unnecessary. Keep all remaining leaves at their common values. This spends exactly $`4l\le g`$ extra ports. After padding, the splice forces acceptance at $w+g$. But in any relaxed coherent choice each selected endpoint forces its changed bit to the center value, since the other incident bits are fixed. Thus the only possible word is $`z\oplus\mathbf{1}_{F\cap D}`$. Its common parity differs from $h(x)$ by $l$ modulo two. Odd $l$ gives the negative certificate above and contradicts exactness. For even $l$ this word actually completes our enlarged menus, so injectivity of the whole record would be unjustified.
+
+## An independent count
+
+A record determines the pair once $F$ is known. I checked the [parent rank calculation](https://github.com/amcnamara/research-complexity/blob/0de95bbb9d30403197d2fb8cb1779d3749923e85/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-total-reads/splice.md#counting-a-record-by-its-intersections). For $`r=\lfloor k/2\rfloor`$, the factors $`|F\cap D|-(k-2j)`$, $`1\le j\le r`$, annihilate every off-diagonal entry in their product and give diagonal $`2^r r!`$. Each factor is a sum of $1+n/2$ outer products. Expansion gives rank at most $`(1+n/2)^r`$, including the empty product.
+
+Here is a separate binary proof that loses only one bit. Any two incidence vectors in the record have dot product $k$ modulo two by the even difference property. Hence every difference is orthogonal to every difference. Choose a smallest set $I$ of matching coordinates distinguishing the members by restriction. Its complement also distinguishes them. Otherwise some distinct pair agrees off $I$ and differs at $`i\in I`$. By minimality another pair agrees on $`I\setminus\{i\}`$ and differs at $i$. The supports of the two differences intersect exactly at $i$, contradicting orthogonality.
+
+Keep the shorter projection, with a side bit. At most $r$ entries need storing, padded with a blank. [Projection.lean](Projection.lean) verifies this bound for either parity of $k$. Counting all pairs, cancelling the $`2^N`$ possible centers and using this weaker estimate gives
+
+```math
+\frac{\binom{m}{k}}{(1+n/2)^{\lfloor k/2\rfloor}}
+\le 2T\,2^B B(BS)^{B-1}.
+```
+
+Set $`k=\lceil20(a+3)B\rceil`$. Throughout the allowed range, $`2^{32R}\le n^{1/4}`$, so $`m\ge n^{3/4}/64`$ eventually. Both $B$ and $k$ are at most polylogarithmic and $`k\le m`$. The left side is at least $`(m/(k\sqrt n))^k\ge P^{k/20}`$, using $`\binom{m}{k}\ge(m/k)^k`$ and $`n^{1/4}=\Theta(P^{1/16})`$. The right side is at most $`P^{(a+2)B}`$ eventually since $`S\le 3P^a`$. This contradicts $`g\ge4k`$. The resulting $`g\lt4k`$ is uniform from $R=1$ through the upper endpoint.
+
+The first missing step for any broader size claim is to force a cheap proof on the chosen physical rows. Physical sharing alone supplies no such estimate here. A varying flag or an additional observation would also need its value checked on the mixed input.
+
+## Comparison and replay
+
+[Jukna, Definition 2 in v3](https://arxiv.org/pdf/2207.08701v3#page=8) limits individual degrees in a suitable monomial for each prime implicant, also described in the [journal abstract](https://doi.org/10.1016/j.dam.2024.09.023). Here the aggregate budget applies only on designated rows of the lower promise. [Ray-Chaudhuri and Wilson, Theorem 3](https://www.i-repository.net/contents/osakacu/sugaku/111F0000002-01203-15.pdf#page=6) addresses uniform families with restricted intersections. For even uniformity [Cherkashin and Prozorov, Theorem 1.1 in v1](https://arxiv.org/pdf/2608.06248v1#page=2) give a sharper extremal result for sufficiently large even ground size. The step to audit here is why a common physical record forces that restriction.
+
+I searched the program and historical indexes, semantic matches and academic graph for read bounds, uniform eventowns and self-orthogonality. The historical index indicated staleness. Reference and citation checks included the Jukna preprint, journal DOI and earlier title, the Osaka DOI, the 2016 uniform eventown paper and the recent preprint. Partial S2AG CS data were dated 2026-11-10 with citing years from 2020, arXiv snapshot 316 through 2026-12-25 and Crossref links through 2026-07. The Osaka DOI and recent eventown preprint lacked resolved S2AG identifiers. Priority remains open.
+
+Run from the checkout root with the sibling Mathlib build.
+
+```sh
+d=programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-total
+python3 -B "$d/verify.py"
+node graph/github_math.cjs "$d/review.md"
+node --test graph/test_markdown_math.cjs
+```
+
+[Replay](verify.py) uses the pinned parent bytes. Lean 4.19.0 with Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`, trust zero and fatal warnings checked the new count and the parent [pinning and parity implications](https://github.com/amcnamara/research-complexity/blob/0de95bbb9d30403197d2fb8cb1779d3749923e85/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-total-reads/Hub.lean) and [rank bound](https://github.com/amcnamara/research-complexity/blob/0de95bbb9d30403197d2fb8cb1779d3749923e85/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-total-reads/Intersection.lean). All six axiom reports use only `propext`, `Classical.choice` and `Quot.sound`. The routing, residual and table construction, extraction of pieces, common matching list, circuit application and asymptotic estimates remain hand proofs.
+
+With Python 3.14.0 the [independent controls](check.py) checked 992 recombinations in a shared circuit, including 136 root holes and 416 proofs outside the donor set. Repeated matchings with distinct information bits gave 12,288 odd contradictions and 1,536 even completions. All 2,944 minimum distinguishing sets in 424 nonempty admissible uniform families on six points passed the complementary projection test. The [parent controls](https://github.com/amcnamara/research-complexity/blob/0de95bbb9d30403197d2fb8cb1779d3749923e85/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-total-reads/controls.py) reproduced 2,682 local witnesses, 7,236 unit statuses, two odd masks, 55,296 splice cases and 74,724 matrix comparisons. These are finite tests.
