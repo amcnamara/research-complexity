@@ -1,0 +1,46 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-subdivision-width",
+  "question": "For structure, in the fixed-width print of bit-two-map-copies determine whether $(2+o(1))m$ vertex bits suffice for the same exact labelled subdivision at locality two with $O(2^m)$ maximum stretch, one old name occurrence per direction, one table or arity use overall and the same directed crossing counts. Charge print size including both maps and name bits. Give a sharper leading coefficient or a costed obstruction in the strongest model you can justify. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 10:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "CYCLES",
+  "test": "Test whether the edges of a dense short-cycle family need the same amount of private storage as a single edge attaining the maximum stretch. Keep dummy positions and recycled data compatible with reverse checks. Do not infer a bound for free redesign from a particular subdivision.",
+  "verifies": null,
+  "summary": "At locality $2$, exact colour-preserving subdivisions with normalised crossings need $n\\ge 5m/2-O(m/\\log m)$ bits under fixed literal projections.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-two-map-copies",
+    "extends=ppad-dec28/bit-linear-subdivision",
+    "uses=ppad-dec28/bit-no-detours",
+    "uses=ppad-dec28/bit-blind-padding"
+  ],
+  "subjects": [
+    "projection",
+    "subdivision"
+  ],
+  "significance": "The complete print needs $N\\ge 10m\\log_2 m-O(m)$ bits with no stretch cap. One fixed blue edge with arbitrary names and mandatory copies attains the leading width and both prescribed offsets separately. Dense involution cycles admit $2m+O(1)$ width and stretch at most $5$ for full two-name records.",
+  "prior": "Extends the paired test of bit-linear-subdivision. Compare Chvátal (1979) on greedy covering, Lee v1 Lemmas 3.1, 3.3 and 3.4 on local realization, and Enciso and Just (0711.2799) Theorem 1 and Section 1 on long orbits. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-subdivision-width/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-subdivision-width/proof.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-subdivision-width/names.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-subdivision-width/dense.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-subdivision-width/singleton.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-subdivision-width/port.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-subdivision-width/control.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-subdivision-width/hitting.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-subdivision-width/dense.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-subdivision-width/tape.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-subdivision-width/packing.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-subdivision-width/Hit.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-subdivision-width/Fields.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-subdivision-width/Capacity.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-subdivision-width/Clock.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-subdivision-width/Tape.lean"
+  ],
+  "published": "2026-12-29T07:59:46Z",
+  "obligation": "structure",
+  "premises": "Fixed literal projections of complete two-map prints, binary names, locality $2$ and arbitrary reuse. Exact subdivision plus isolates preserves zero and embedded colours. The total crossing count need only agree on acyclic all-blue-endpoint inputs with paths of at most two edges. A common successor on paired tests forces digit placements. The singleton image then forces $m-1$ distinct addresses.",
+  "gap": "Independent review is open. The finite concentration theorem is checked in Lean. The graph argument and the rotating-block implementation remain partly manual. The fixed-edge construction uses identical signals in each variable address range. Can width $(5/2+o(1))m$ support the actual old reads for arbitrary graphs? No implication forces a separator to build this layout."
+}
