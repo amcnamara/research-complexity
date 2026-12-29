@@ -4,7 +4,7 @@ Comparison for the [working draft](../../preprints/UniqueEndpoints.pdf), 29 Dece
 
 ## Claim to compare
 
-The quantitative claim is the inequality 4(p + 4q + e) ≥ 2^(k−2) + 1 on the exact-three agreeing promise, with no duties off that promise. The parameters charge setup, one whole target proposal and the decoder. The oracle assertion uses a common Boolean oracle, explicit gates and uniform machines.
+The quantitative claim is the inequality $4(p+4q+e)\ge 2^{k-2}+1$ on the exact-three agreeing promise, with no duties off that promise. The parameters charge setup, one whole target proposal and the decoder. The oracle assertion uses a common Boolean oracle, explicit gates and uniform machines.
 
 ## Closest sources
 
