@@ -1,0 +1,41 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-hidden-ports",
+  "question": "For alternative, on the signed grid at radius zero allow opposite directions in a box with at most three unlisted perimeter ports including the exterior. Keep coverage, literal halves and sign agreement of nonzero net box charges in each half. Classify the supplied-face problem with parity of the occupied box's port count, separately for succinct and polynomial side. Seek a uniform exact comparison or a costed counterexample to the earlier representation. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 10:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "TOPOLOGY",
+  "test": "Test one unknown minority port among three. The sign of a named port can disagree with the net sign. Price the cost of certifying that a second port of the same sign exists when the supplied parity is odd but the exact count is unknown. Do not assume a port list.",
+  "verifies": null,
+  "summary": "With three unlisted ports of either direction allowed per box, a supplied face and parity are equivalent to a graph with one optional correction per answer plus a majority of one or three tags for the same bit. A known count needs only one tagged witness.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-port-parity",
+    "extends=ppad-dec28/bit-sparse-ports",
+    "uses=ppad-dec28/bit-two-ports",
+    "uses=ppad-dec28/bit-succinct-seam",
+    "uses=ppad-dec28/bit-three-to-one",
+    "uses=ppad-dec28/bit-agreement",
+    "uses=ppad-dec28/bit-check-agreement"
+  ],
+  "subjects": [
+    "topology"
+  ],
+  "significance": "The two descriptions are separately necessary with limited access. On graphs with $\\Theta(m)$ vertices, even arbitrary decoding of at most $L$ accepted names needs $m\\le(20L-4)q$ for $q$ probes per test. A singleton zero certificate can require $\\Omega(S)$ vertex labels or $\\Omega(N)$ individual printed bits.",
+  "prior": "Kontogiannis et al., arXiv:2609.23879v3 Section 4, give the signed endpoint correspondence. The sparse-port example already flips a singleton with two new exits. Earlier subset copies and deletion arguments are reused. The optional correction, separate majority and symmetric switches with dissent address the changed box condition. Priority remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-hidden-ports/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-hidden-ports/seam.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-hidden-ports/minority.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-hidden-ports/access.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-hidden-ports/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-hidden-ports/Switch.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-hidden-ports/seam.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-hidden-ports/access.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-hidden-ports/printed.py"
+  ],
+  "published": "2026-12-29T07:27:20Z",
+  "obligation": "alternative",
+  "premises": "Radius zero, all occupied boxes charged, nonzero signs aligned in each half, exterior counted. Uniform deterministic maps charge the entire gate list and binary geometry. The graph has locality $12$ and a separate verifier for a unique opposing pair per answer. Coordinate width $a$ and $g$ label gates give $O(r\\log(r+1))$ bits for $r=a^2+g$. Each converse terminal has a separate seam row. A polynomial box side permits a direct scan with the supplied face.",
+  "gap": "Returning to the earlier unanimous representation is equivalent to doing so for zero versus one accepting word. That unrestricted reduction remains open and would collapse the polynomial hierarchy to level two. The oracle bounds and linear bit cost do not exclude a full polynomial-time pass. The maps, incidence premises and application of the formal counts await independent review."
+}
