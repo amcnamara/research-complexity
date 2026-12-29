@@ -1,0 +1,41 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-spread",
+  "question": "Can a correct separator spread its transcripts on every eligible projection? Distinguish arbitrary extra signals from signals needed for the output. Remove irrelevant gates and reoptimize. One circuit defeating only one preselected layout is a limited counterexample. Test failure of concentration for every admissible common product, at a stated scale and prefix depth on the fixed family. Give the quantifier order. Separate a single bad implementation from an obstruction surviving optimal redesign. Account for discarded and shared producers in the cap. Use the fixed Lift2 ordered split family, singleton charge, both closures, zero error and physical gate accounting of the shared-negation brief at c060812c806717c8acbca153a2de1d39121b3dfc. Separate the $P^8$ comparison from any changed degree or promise. Structural circuit analysis only. No cryptanalysis or solver development. Protect this question through the hour-three decision at 02:31:29 UTC unless proved, refuted or blocked earlier.",
+  "family": "SPREAD",
+  "test": "Distinguish arbitrary extra signals from signals needed for the output. Remove irrelevant gates and reoptimize. One circuit defeating only one preselected layout is a limited counterexample.",
+  "verifies": null,
+  "summary": "One separator limits every minimizing product to $O(P/\\log P+2^J)$ through depth $J$. This survives selector pruning with bounded extra NOTs under the lifting premises.",
+  "outcome": "candidate",
+  "links": [
+    "uses=lift2-dec27/l2-check-split",
+    "uses=lift2-dec27/l2-check-uniform",
+    "uses=lift2-dec27/l2-check-shallow",
+    "extends=lift3-dec28/l3-merge",
+    "extends=lift3-dec28/l3-cert",
+    "extends=lift3-dec28/l3-prefix",
+    "uses=lift3-dec28/l3-product"
+  ],
+  "subjects": [
+    "shared negations",
+    "monotone circuit complexity"
+  ],
+  "significance": "Short-prefix scoring on minimizing sequences cannot uniformly improve the packing bound, even under the stated pruning. Over fixed polynomial degrees any growing saving would survive re-encoding with this obstruction and at most one more NOT.",
+  "prior": "Lift2 split rank and guard, Kardeş v1 Lemma 5.1, Fischer section 4, ordered signs and MERGE. PREFIX, CERT and PRODUCT overlap on rank sampling. CERT overlaps on the extra-NOT shift. The omission argument, joint weight grid and endpoint test are candidate additions. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-spread/scope.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-spread/spread.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-spread/pruning.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-spread/Bypass.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-spread/replay.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-spread/grid.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-spread/Compare.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-spread/grid.py"
+  ],
+  "published": "2026-12-29T00:03:12Z",
+  "obligation": "reuse",
+  "premises": "Fixed ordered split host, singleton charge, both closures, zero error. One positive wire map per product, positive top and each block hard above the gate cap. Every fresh order and full-transcript minimum, including ties. Physical binary gates and NOTs counted once. Pruning uses the three Lift2 lower inputs. The grid transformation starts from any separator and costs $G(h)$ of (8).",
+  "gap": "Free redesign at exactly $K_8(P)$ requires both $D\\le 2^k$ and $G(k)\\le P^8$ for this sufficient test. Neither is guaranteed. Full size saturation gives only $O(P^8\\log P)$ for the conversion at $k\\le\\lceil\\log_2 P\\rceil$. Other selection rules are outside the obstruction."
+}
