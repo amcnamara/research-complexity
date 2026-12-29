@@ -136,4 +136,85 @@ theorem impossible (a₀ : A) (j₀ : J)
 #print axioms diagonal
 #print axioms two_choices
 #print axioms impossible
+
+-- The diagonal condition also classifies missing sets without thickness.
+def ByReply (i : J) : Prop :=
+  ∀ a j k, j ≠ i → k ≠ i → L a j i = L a k i
+
+def ByDirection (i : J) : Prop :=
+  ∀ a b j k, j ≠ i → k ≠ i → j ≠ k → L a j i ≠ L b k i
+
+include count pair sep line in
+theorem modes (two : SwapPlaces A J) (i : J) :
+    ByReply L i ∨ ByDirection L i := by
+  classical
+  by_cases u : ByReply L i
+  · exact Or.inl u
+  have vary : ∃ a j k, j ≠ i ∧ k ≠ i ∧ L a j i ≠ L a k i := by
+    apply Classical.byContradiction
+    intro no
+    exact u fun a j k hj hk => Classical.byContradiction fun bad => no ⟨a,j,k,hj,hk,bad⟩
+  obtain ⟨a₀,j₀,k₀,hj₀,hk₀,diff⟩ := vary
+  have same (b : A) (i' : J) (hi : i' ≠ i) : L b i' i = L a₀ i' i := by
+    by_cases eq : a₀ = b
+    · rw [eq]
+    have alt : ∃ k, k ≠ i ∧ L a₀ k i ≠ L a₀ i' i := by
+      by_cases test : L a₀ j₀ i = L a₀ i' i
+      · exact ⟨k₀, hk₀, fun bad => diff (test.trans bad.symm)⟩
+      · exact ⟨j₀, hj₀, test⟩
+    obtain ⟨k,ki,hk⟩ := alt
+    have jk : i' ≠ k := by rintro rfl; exact hk rfl
+    obtain ⟨d,e,pd,pe,da,db,ea,eb,rest⟩ := two i i' k hi ki jk a₀ b eq
+    obtain ⟨c,hc⟩ := diagonal H L count pair sep line pe (L a₀ i' i)
+    by_cases ca : c = a₀
+    · subst c
+      exact False.elim (hk (by simpa [ea] using hc))
+    by_cases cb : c = b
+    · subst c
+      simpa [eb] using hc
+    have eq' : L c (d c) i = L a₀ (d a₀) i := by rw [da,rest c ca cb]; exact hc
+    exact False.elim (ca (count _ (diagonal H L count pair sep line pd) c a₀ eq'))
+  right
+  intro a b j k hj hk neq equal
+  obtain ⟨c,ca⟩ := pair a
+  obtain ⟨d,_,pd,_,da,dc,_⟩ := two i j k hj hk neq a c (Ne.symm ca)
+  apply ca
+  apply count _ (diagonal H L count pair sep line pd)
+  change L c (d c) i = L a (d a) i
+  rw [dc, da, equal, same c k hk, same b k hk]
+
+-- A row differing in a reply-controlled column lies on that very line.
+include count pair sep line in
+theorem lies_on (one : Available A J) {i : J}
+    (mode : ByReply L i) (a : A) (x : J → A) (hx : H a x)
+    (l : J) (hl : l ≠ i) (miss : x i ≠ L a l i) :
+    ∀ j, j ≠ i → x j = L a i j := by
+  classical
+  let y (j : J) := if j = i then x i else L a i j
+  have hy : H a y := line a i _ fun j hj => by simp [y,hj]
+  intro j hj
+  obtain ⟨d,pd,da⟩ := one i j hj a
+  have h := two_choices H L count pair sep line pd a x hx
+  rw [da, mode a j l hj hl] at h
+  have out := (h.resolve_left miss) y hy (by simp [y])
+  simpa [y,hj] using out.symm
+
+include count pair sep line in
+theorem one_direction (one : Available A J) (a : A) {i j k : J}
+    (ij : i ≠ j) (ki : k ≠ i) (kj : k ≠ j)
+    (mi : ByDirection L i) (mj : ByDirection L j) : False := by
+  classical
+  let x := L a k
+  let y := fun z => if z = i then x i else L a i z
+  have hx : H a x := line a k _ fun _ _ => rfl
+  have hy : H a y := line a i _ fun z hz => by simp [y,hz]
+  obtain ⟨d,pd,da⟩ := one i j (Ne.symm ij) a
+  have h := two_choices H L count pair sep line pd a x hx
+  rw [da] at h
+  have out := (h.resolve_left (mi a a k j ki (Ne.symm ij) kj)) y hy (by simp [y])
+  exact mj a a i k ij kj (Ne.symm ki) (by simpa [y,x,Ne.symm ij] using out)
+
+#print axioms modes
+#print axioms lies_on
+#print axioms one_direction
 end GlobalLines
