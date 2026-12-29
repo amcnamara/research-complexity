@@ -32,8 +32,8 @@
   "cutoff": "2026-12-29T16:32:48Z",
   "review": "2026-12-29T18:32:48Z",
   "status": "accepting",
-  "as_of": "2026-12-29T10:15:53Z",
-  "catalog_revision": 221,
+  "as_of": "2026-12-29T10:16:21Z",
+  "catalog_revision": 223,
   "tickets": [
     {
       "id": "bit-model",
@@ -2629,9 +2629,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-29T10:04:48Z",
-      "expires_at": "2026-12-29T11:12:32Z",
+      "expires_at": "2026-12-29T11:16:16Z",
       "description": "Can an unsigned choice on sets of at most three members preserve the original winner on every triple?",
-      "checkpoint_at": "2026-12-29T10:12:32Z"
+      "checkpoint_at": "2026-12-29T10:16:16Z"
     },
     {
       "id": "bit-sparse-preparation",
@@ -2703,11 +2703,36 @@
       "family": "PROOF",
       "test": "Test whether a sparse long refinement can matter on every assignment remaining in a particular reading. Any truncation must control the product of residuals across all settings after restriction and include both literal polarities.",
       "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-29T10:16:02Z",
+      "expires_at": "2026-12-29T11:16:02Z",
+      "description": "Can arbitrary extra literals lower the required affine rank of a linear-mass first-link identity with $\\lceil\\log_2 n\\rceil$ settings?",
+      "checkpoint_at": "2026-12-29T10:16:02Z"
+    },
+    {
+      "id": "bit-validity-invariance",
+      "question": "For uniform, in bit-graph-invariance require each fixed test to agree on all eligible prints at the same length and name width with the same validity function and the same predicate on all names, even if both labelled maps change. Keep the ordinary graph convention, shared verifier, polynomial invalid-name bound, mixed inputs and one polynomial clock. Does every disjoint tally $\\Sigma_2^{\\mathrm P}$ failure pair still occur up to common padding, or can all failures be certified in tally $\\mathrm{NP}$? State the precise consequence for choosing an index versus separating the canonical pair. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 13:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+      "family": "UNIFORM",
+      "test": "One freed graph gate defeats the old construction. Compare equivalent graphs with tight lengths and charge the validity test itself. A short equivalent implementation need not have an efficiently checkable equivalence certificate.",
+      "verifies": null,
       "state": "open",
       "epoch": 0,
       "claimed_at": null,
       "expires_at": null,
-      "description": "Can arbitrary extra literals lower the required affine rank of a linear-mass first-link identity with $\\lceil\\log_2 n\\rceil$ settings?"
+      "description": "If the two tests depend only on the valid-name set and the predicate, which disjoint tally pairs can record their failures at exact lengths?"
+    },
+    {
+      "id": "bit-check-grid-budgets",
+      "question": "Fix integers $j\\ge1,b\\ge3$, $p(n)=\\lceil\\log_2(n+2)\\rceil$, and a nonnegative integer function $D(N)=\\Theta(p(N)^b)$ computable in time polynomial in $N$. Use $W=tS$, $S$ a positive multiple of $36$, $t\\ge2$, $0\\le R<t$, all integers. On the integer rectangle $[0,2W]\\times[0,W]$ triangulate unit cells southwest to northeast. Override all exterior labels by $2$ except at $(W-1,0),(W,0)$ with labels $0,1$. A triangle with all labels has sign $+1$ for cyclic $012$ counterclockwise and $-1$ otherwise. Its vote is the right-half indicator XOR its negative-sign indicator. Cells with lower left abscissa at least $W$ are right. In each half all nonzero sums of signs on aligned $S$ by $S$ boxes have the same sign. Each box with any full triangle has a box of nonzero sum in its own half within Chebyshev distance $R$ on box indices. Supply the cell and orientation of any full triangle. With $T$ full triangles and $e$ the smaller vote count require $2e/T\\le2^{-(N-D(N))/(6j)}$. Decide whether the sum of signs on the right is positive. Write $\\ell$ for binary length with $\\ell(0)=1$. Encode $S,t,R$ in binary each preceded by unary length and zero. Use $i=\\ell(2W)+\\ell(W)$ coordinate bits, horizontal then vertical, low first per field, two constants and $g$ binary truth-table gates in order. Counts $i,g$ are unary with terminators. Each gate has two earlier-wire indices of $w=\\lceil\\log_2(i+g+2)\\rceil$ bits and four table bits. Two output indices give label $2$ for high bit set and the low bit otherwise. The supplied address costs $i+1$ bits. Thus $N=2(\\ell(S)+\\ell(t)+\\ell(R))+3+2i+3+g(5+2w)+2w$. Let $T_k$ allow at most $k$ parallel NP questions in uniform deterministic polynomial time. On length $n$ define $H$ by a deterministic polynomial-time choice before querying between $T_{j-1}$ and at most $j$ parallel existential circuits each using $O(p(n)^{b-1})$ physical binary gates with only constants and existential inputs. Permit polynomial postprocessing with original input, no advice or error, and bounds on every input. Assess separately whether the promise has a total extension in $H$, whether every language of $H$ reduces by a uniform polynomial-time many-one map into this promise with $t=2,R=0$, and whether $H=T_j$ iff $T_{j-1}=T_j$. Off-promise replies are free. Structural only. No cryptanalysis or solver development.",
+      "family": "CHECK",
+      "test": "Give separate scope and verdicts on the three statements including printed size, uniform costs and promised images. Record prior exposure and the independent test before any deferred reading.",
+      "verifies": "bit-small-questions",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Which parallel question budgets characterize the signed right-half decision with one supplied full triangle and exponentially small vote deficit?"
     }
   ]
 }
