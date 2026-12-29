@@ -1,0 +1,39 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cancellation-boundary",
+  "run": "cancellation-boundary-dec29",
+  "id": "signed-control",
+  "question": "Give an explicit fixed-graph signed support circuit for the two-port control, including both signs and zero, parallel choices, ties, coefficient and bit growth, gate reuse and uniform resources apart from the priced external matching primitive. Improve scaling where it matters, e.g. avoid a dense completion blowup or charge the actual nonlinear score map. Identify the operation that fails at three with a growing family of counterexamples to that specific transfer. Compare its invariant under a common cheap summand and the product to XOR map. Separate values from witnesses and arbitrary lifts. Structural work only, superseding any broader stretch goal. No cryptanalysis, solver development, new algorithms for NP-hard or cryptographically hard problems, or unrestricted cheap formulations. Constructive comparisons only in known tractable regimes such as matching. At three interactions study faces, geometric transfers, representation lower bounds and counterexamples only. Keep this investigation through substantial tests until decisive proof, counterexample or handback by 21:51:16 UTC. Checkpoint within 20 minutes, include resource and prior-work comparisons. Handoffs only to this run’s supervisor.",
+  "family": "CANCEL",
+  "test": "Check a negative joint coefficient, forced joint exits competing with actual pairs, degeneracy, and all tied original choices. A smaller control must change a scaling or model comparison.",
+  "verifies": null,
+  "summary": "Adding a bit cube makes the two-port hull a projection of perfect matching, with all ties and $2m$ gates outside the matching circuit",
+  "outcome": "candidate",
+  "links": [
+    "extends=cancellation-boundary-dec29/check-boundary"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "On an even square with $m$ third ports, polynomially many polynomial-order graphs need $m(m-1)-O(m^{3/2}\\log m)$ measurements in some graph. A common addition costing $d$ inequalities can change this measure by at most $d-1$ and achieves $d-o(d)$ on both easy terms in the stated range. Test cube removal next.",
+  "prior": "Eppstein and Vazirani v2 Observation 16 and Lemma 17 treat three-terminal weight differences. V3 Theorem 1.1 and Corollary 1.3 supply the matching circuit. The opening value check, OBSTRUCT paths and supervisor contact and branch arguments are credited separately in the evidence. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/signed-control/result.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/signed-control/control.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/signed-control/control.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/signed-control/Ports.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/signed-control/directions.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/signed-control/directions.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/signed-control/menus.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/signed-control/prices.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/signed-control/budget.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/signed-control/pyramids.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/signed-control/endpoints.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/signed-control/endpoints.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/signed-control/selector.py"
+  ],
+  "published": "2026-12-29T19:27:11Z",
+  "obligation": "two",
+  "premises": "Fixed disjoint ports, $4\\mid m$, $m>0$, $9m/2$ rows and repeatable exits. For all real scores one simple graph with $O(m^{3/2})$ vertices and $O(m^2)$ edges copies inputs or zero. Its perfect matchings biject with configurations and $m$ independent extra bits. The correction costs $2m$ binary gates. Uniform polynomial matching circuits use V3. Measurement bounds use the shared contact argument at 6398d231d once, with fixed linear measurements, free vertex prices and exact equality.",
+  "gap": "The terminal bound needs a fixed linear readout of all exposed tied flags. General edge labels bypass it. A cheap bipartite summand can force nearly full measurement rank on both terms of the two-port control. No transfer to arbitrary lifts follows. The graph and counting arguments await independent review. Lean covers the local two-port choices and labels."
+}
