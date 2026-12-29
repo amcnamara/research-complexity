@@ -50,7 +50,7 @@ d=w_b=y_z=0,\quad c=c,\quad x_z=\ell_z c,\quad
 r_i=t_{\beta(\gamma(i))},\quad t_a=r_{\delta(\alpha(a))},\quad r_{\bot}=0 .
 ```
 
-Here the $d$ used inside $P$ is already zero in $`S(v)`$. Thus $`r_i=r_{h(i)}`$. An intact cycle forces one common bit, freely chosen. A broken cycle forces all these bits to zero since every orbit reaches the break. The $t$ bits are then determined even at indices unused by $`\beta`$. There are just two possible values of $c$, independent of this system.
+Here the $d$ used inside $P$ is already zero in $`S(v)`$. A dead successor wire reads the original $d$, forced to zero by the tail condition. Thus $`r_i=r_{h(i)}`$. An intact cycle forces one common bit, freely chosen. A broken cycle forces all these bits to zero since every orbit reaches the break. The $t$ bits are then determined even at indices unused by $`\beta`$. There are just two possible values of $c$, independent of this system.
 
 * In the broken case the tails are $0,U$. The entire nonisolated graph is $`0\to U\to U+R`$. Its only other endpoint is red.
 * In the intact case the tails are $`0,U,R,U+R`$. The entire nonisolated graph is
