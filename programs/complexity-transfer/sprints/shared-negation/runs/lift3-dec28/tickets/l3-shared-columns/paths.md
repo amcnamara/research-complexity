@@ -6,7 +6,7 @@ This placement will test a final decision even in the presence of extra checks. 
 
 ## Statement
 
-Fix $`\alpha,\lambda\gt0`$ with $`\alpha+2\lambda\lt1`$. Put $`L=\lceil v^\lambda\rceil`$. Consider any integer weight $`4v\le w\le12v`$ at the bottom of the tested interval $`[w,w+g]`$ inside the cube. Before the placement, specify any fixed polynomial number of sets of at least $L$ rows each. Call them the prescribed sets.
+Fix $`\alpha,\lambda\gt0`$ with $`\alpha+2\lambda\lt1`$. Put $`L=\lceil v^\lambda\rceil`$. Consider any integer weight $`4v\le w\le12v`$ at the bottom of the tested interval $`[w,w+g]`$ inside the cube. Before the placement, specify any fixed polynomial number of sets of at least $L$ rows each. Call them the prescribed sets. Each may also come with a partition into groups of size at most a fixed $K$, including the default of singleton groups.
 
 At every sufficiently large order we can use $`n=\Theta(v^\alpha)`$ terminal rows and a simple graph $J$ on them with degrees one to three. Every vertex cut with both sides of size at least $n/3$ has $`\Omega(n)`$ crossing edges. Only $o(n)$ vertices have degree below three. Each edge of $J$ is represented by a simple host path with at least $L+1$ internal vertices. Different paths share only their prescribed common endpoints. The union uses $o(v)$ vertices.
 
@@ -14,16 +14,18 @@ For every choice of one bit per edge of $J$ there is a positive mask at weight $
 
 1. If the two ends of one path insist on opposite bits, even allowing several tuples at either end, the mask is negative.
 2. Every observation of at most $L$ complete rows agrees with some positive of the **same** weight. This is true even of the negative masks just described.
-3. Every prescribed set includes a full row, fixed throughout the experiment.
+3. Every prescribed set includes at least one entire group of full rows, fixed throughout the experiment.
 
 ## Which checks can stay in the circuit?
 
 Permit the final decision to be the AND of a main answer and any number of checks, with arbitrary physical sharing. The main answer can also read their internal gates. All physical costs count. Every check individually has to accept the promised positives. On the experimental masks every check passes if, on rejection at the tested weight, it has either of the following explanations.
 
 * Values of at most $L$ rows that force rejection at that weight. The rows can depend on the input. This includes checks selected by adaptive inspection of that many rows.
-* Some prescribed set entirely devoid of full rows. The total list of such sets across the checks is polynomial.
+* Some prescribed set without an entirely full group. The total list of such sets across the checks is polynomial.
 
 For the first case use property 2 and for the second use property 3. This includes all row nonemptiness and all adjacent edge agreement checks, as well as arbitrary polynomial lists of the following global checks. For a fixed slope pattern $s$ require an even sum among possible row parities $`\sum_{e\ni i}s_e a_e`$ of the enabled tuples, with one choice per row. This passes on positives by cancellation. When there are no empty rows, a rejection needs all rows incident with the support of $s$ to have fixed local parity. If at most $L$ vertices are incident, they witness rejection. Otherwise prescribe this vertex set, since a full row there makes either parity possible. This also handles any list of fixed odd-cut clauses with these slopes and arbitrary odd demands. The quantifier is essential. A choice from *all* slopes, made by a computation reading many rows, need not pass.
+
+**Group checks.** The same conclusion covers the paired test of [the later WINDOW control](https://github.com/amcnamara/research-complexity/blob/85e695ffa6f0d166946bb62737eaeb487b90b001/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-coupled-windows/entries.md#what-escapes-even-the-whole-band). For each of polynomially many tests, partition vertices in advance into arbitrary groups of size at most $K$. Within each group take every possible choice of enabled tuples consistent on internal edges. Require that one choice per group gives even total for fixed binary slopes on the crossing edges. A coherent assignment passes. An infeasible group gives a local certificate of rejection. Otherwise only groups touching nonzero slopes matter. If their union has size at most $L$, these rows witness any rejection. If larger, prescribe their union with this partition. One entirely full touched group can toggle a crossing address without changing internal agreements. The parity test then passes. The partitions and slopes can differ across checks.
 
 ## Obtaining the paths
 
@@ -43,16 +45,16 @@ At each surviving original vertex take the connected union of the first segments
 
 ## Avoiding the prescribed sets
 
-Apply the following argument **before** deleting links. For any prescribed set $Z$ of size $`z\ge L`$, if at least half its vertices are visited by the segment walks, at least $`z/(2(t+1))`$ segments hit it. The subdivision graph has degree at most three. Greedy selection retains a matching of at least one fifth of the hitting segments. Thus for $`q=\lceil z/(10(t+1))\rceil`$ this event has probability at most
+Apply the following argument **before** deleting links. For any prescribed set $Z$ of size $`z\ge L`$, if at least $z/(2K)$ of its vertices are visited by the segment walks, at least $`z/(2K(t+1))`$ segments hit it. The subdivision graph has degree at most three. Greedy selection retains a matching of at least one fifth of the hitting segments. Thus for $`q=\lceil z/(10K(t+1))\rceil`$ this event has probability at most
 
 ```math
  \binom{M_0}{q}\left(2(t+1)z/v\right)^q
- \le\left(20 e M_0(t+1)^2/v\right)^q .
+ \le\left(20 e K M_0(t+1)^2/v\right)^q .
 ```
 
 Use zero on the left when $`q\gt M_0`$. The matching gives independence, and the single-segment density bound gives the hit estimate. The base tends to zero polynomially and $`q=\Omega(L/\log v)`$. A union over the prescribed sets still leaves probability tending to one. Fix a routing with both good properties. Trimming the paths preserves avoidance.
 
-At each internal path vertex keep the two tuples transmitting equal bits on its path, with other bits zero. Each terminal initially has its single tuple. Elsewhere start with the zero tuple. This costs $v+o(v)$ ports. Among vertices outside the paths and terminals choose $`\lfloor v/10\rfloor`$ uniformly without replacement to make full. Every prescribed set has at least half its vertices available and is missed with probability at most $`\exp(-z/22)`$ eventually, by multiplying the avoidance probabilities. Choose a successful set. The cost so far is below $4v$. Full padding of all exterior rows would give $16v-o(v)$ ports. Choose arbitrary additional exterior ports to reach $w$.
+At each internal path vertex keep the two tuples transmitting equal bits on its path, with other bits zero. Each terminal initially has its single tuple. Elsewhere start with the zero tuple. This costs $v+o(v)$ ports. Among vertices outside the paths and terminals make each row full independently with probability $1/20$. With probability at least half this uses at most $v/10$ full rows by Markov. A prescribed set of size $z$ initially has at least $z/K$ groups. Fewer than $`z/(2K)`$ groups can meet the paths. The remaining groups are disjoint within this set, so the probability none is made entirely full is at most $`\exp(-20^{-K}z/(2K))`$. A union over all prescribed sets costs $o(1)$. Choose a successful padding. The cost so far is below $4v$. Full padding of all exterior rows would give $16v-o(v)$ ports. Choose arbitrary additional exterior ports to reach $w$.
 
 ## Signs and simultaneous repairs
 
