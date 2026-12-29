@@ -1,0 +1,35 @@
+# Subdivision suffices, with exponential stretch
+
+**Candidate for structure.** For each fixed input locality $`K\ge1`$, a polynomial printed projection into two-input maps preserves the mutual graph by subdividing its edges and adding isolates. It keeps all endpoint signs and colours, maps the distinguished source to zero and produces a matching of crossings. No extra cycle or path component occurs, even on mixed inputs. In particular an acyclic input remains acyclic.
+
+For old width $m$, put $`h=2^{m-1}`$, $`s=h/2^{\min(K,m-1)}`$ and let $`\delta`$ be the old blue-to-red count minus the red-to-blue count. In that order the new counts are
+
+```math
+(h-s+\delta,\ h-s).
+```
+
+On promise $`\delta`$ is the forced bit. Each original description bit enters the universal printout just once, even with variable names. The worst necessary stretch has order $`\Theta_K(2^m)`$ although the printed length is only $`O_K(m^2\log^2(m+1))`$. The first edge carries all the extra colour changes. Every other edge needs only $`O_K(\log(m+1))`$ steps in this construction. The guaranteed edge out of zero is essential to this choice of where to attach them.
+
+## Evidence map
+
+- [Construction](construction.md) gives the projection, size, incidence proof, exact lengths and the unary input refinement of the lower bound. [blocks.py](blocks.py) checks the legal diagrams against complete old edge lists and tests corrupted rotation words. [Pulses.lean](Pulses.lean) verifies the rotations and counting identity.
+- [Occupancy](occupancy.md) removes the two blank loops left by the previous two-input construction. The forward map builds intervals at increasing lengths, and the inverse reads the same length one position ahead. [occupancy.py](occupancy.py) tests actual two-name printouts on four small interfaces. [Occupancy.lean](Occupancy.lean) proves the two-sided forcing and nonemptiness test.
+- [Stretch](stretch.md) compares one edge with many two-step paths and, separately, with one long alternating path. It proves optimality at the two promised differences for counts **affine in the difference over the entire domain**, keeping the colours of all embedded vertices. [stretch.py](stretch.py) checks the finite controls. [Stretch.lean](Stretch.lean) proves the packing and affine bounds.
+
+The files give replay commands. The proofs are by hand with the specified component lemmas in Lean 4.19.0. Finite replays cover the printed two-input stage and earlier legal diagrams separately. This is neither an end-to-end compiler formalisation nor an independent review.
+
+## Exposure, reuse and differences
+
+Starting revision `03d25d0838cdcc9e7f28333d13a195fb0ea7c096`. I wrote [bit-padding](../bit-padding/realization.md) at `c5dac19b9a617aac75e8936e5da1e9f6b2f37308` and [bit-blind-padding](../bit-blind-padding/result.md) at `098bfedf2764c27977cc3dcb255f67dc614680d4`. I knew the complement test, the detached four-cycles and the two empty loops before this assignment. The assignment suggested testing the first edge. Before comparisons I predicted that traversing all missing red exits on it could balance the counts with exponential stretch. I expected trouble with the empty location. The later independent predictions were the shifted interval check, batched evaluation for sharp stretch, then omission of a guaranteed zero subcube by using blue heads. The first guess that only one head was guaranteed unavailable missed the other heads fixed by the same input names at zero.
+
+[Bit-agreement](../bit-agreement/two.md) at `b986bfa61e7b6d0555982b68efde59e1a41b0185` and [bit-map-cost](../bit-map-cost/transfer.md) at `ac81f0bd320c741d73f37078f42ad467de25d822` are antecedents of the two-input stage reused here. An earlier [review](../bit-check-two/review.md) at `aa590aa95730184a9e502180db0488ef9d6131aa` permits a blank loop in the endpoint comparison. The [two-read obstruction](../bit-occurrence/two.md) at `35be748c1f539418f2a954ecfce889e1b1f267cc` concerns a different budget, joint use of each vertex bit across the maps. Its carry and return example inspired the clean alternating control. No bounded-use statement for vertex coordinates is asserted here. One-copy printing concerns the **input description**.
+
+## Literature and remaining question
+
+[Rubinstein, v2, 29 August 2016, Definition 5.1 and Theorem 5.2](https://arxiv.org/pdf/1606.04550v2#page=22) uses partially populated circuit records in a linear reduction to LocalEndOfALine. The local validity convention there permits outputs from failed neighbour validity. [Liao, Sotiraki and Zampetakis, v1, 8 December 2026, Definition 3.7 and Theorem 3.11](https://arxiv.org/pdf/2612.13413v1#page=10) give the exact endpoint comparison at constant locality. The [ITCS listing](https://itcs-conf.org/itcs27/itcs2027-accepted.html) identifies the conference work. I use the preprint numbering. These comparisons concern search with no common-colour promise.
+
+[Lee, version 1.0.0, 16 December 2026, Lemmas 3.1, 3.3, 3.4 and Theorem 4.1(1b)](https://zenodo.org/records/25293698/files/Main.pdf#page=9) supplies the three-bit rejection test, XOR conjugation, shifted gate evaluation and two-input slots. I inspected indexed primary pages 9–12 when the PDF URL was unavailable directly. The local rules used here are justified in the proof and its pinned antecedent. We require in addition a complete incidence classification with no spare loops and a prescribed crossing pattern. No general completeness or hardness claim is imported.
+
+On 29 December 2026 UTC I checked the program graph, historical lexical and semantic results and current public searches for exact endpoints, subdivision, acyclic paths, locality and empty slots. The historical graph flagged staleness. The offline academic graph used arXiv 316 through 25 December, S2AG CS of 10 November and Crossref-to-arXiv of July 2026. An initial broad academic lookup was incomplete. Targeted title checks found both the arXiv and Zenodo works. Citation and reference checks for arXiv 2612.13413, its DOI, and Lee's record and concept DOIs did not give a usable neighbourhood. The Rubinstein preprint and [SIGecom](https://doi.org/10.1145/3055589.3055596) records merge in the local graph with partial incoming coverage and missing references. The [FOCS](https://doi.org/10.1109/FOCS.2016.35) identifier did not resolve there. Older citations, recent deposits and editions remain gaps. Priority is open.
+
+A separator on the image still sees every printed bit. Pulling it back by the projection preserves the promise and allows arbitrary answers on mixed instances. The first missing lower-bound step is a cost constraint that binds every such separator even with arbitrary inspection and reuse of the description. The path length alone cannot impose it. A useful independent test is to try to produce a mutual pair with stale fields across an empty prefix, a disabled launch, or the very last rotation. A further structural question is whether the same order of stretch can be achieved at linear vertex width for arbitrary old wiring with a single copy of every name bit.

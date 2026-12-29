@@ -1,0 +1,40 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-no-detours",
+  "question": "For structure, remove detached padding from bit-blind-padding. Seek a uniform polynomial printed projection at locality two preserving the mutual graph up to edge subdivision and isolates, with no new cycles or paths, including on acyclic inputs. Keep both directed crossing counts determined by width and imbalance and all crossings a matching, preserving endpoint signs, colours and the source. Allow polynomial width and long subdivisions. Can this retain the normalization on every source-valid input, including mixed rows? Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 08:17:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "CYCLES",
+  "test": "Compare a single short path to a long alternating path and explicitly charge the required stretch. Try absorbing corrections on the distinguished edge, checking every auxiliary configuration for a spurious loop or detached path. Separate a failure for short subdivisions from an absolute failure.",
+  "verifies": null,
+  "summary": "A projection to locality $2$ normalises both crossing counts by subdivision alone, with optimal worst-case stretch $\\Theta_K(2^m)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-blind-padding",
+    "uses=ppad-dec28/bit-occurrence",
+    "uses=ppad-dec28/bit-agreement",
+    "uses=ppad-dec28/bit-map-cost"
+  ],
+  "subjects": [
+    "padding",
+    "subdivision"
+  ],
+  "significance": "All extra colour changes fit on the distinguished edge. No cycle or path component is added, so acyclic inputs remain acyclic. Worst stretch is sharply $\\Theta_K(2^m)$ even for unary original maps, and all other edges have stretch $O_K(\\log(m+1))$.",
+  "prior": "Extends bit-blind-padding with an activity test and batched corrections. Compare bit-occurrence on carry tokens, Rubinstein v2 Theorem 5.2, Liao, Sotiraki and Zampetakis v1 Theorem 3.11 and Lee v1.0.0 Lemmas 3.1 to 3.4 and Theorem 4.1. The exact subdivision, absence of spare loops and sharp stretch are proved here. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-no-detours/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-no-detours/construction.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-no-detours/occupancy.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-no-detours/stretch.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-no-detours/blocks.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-no-detours/occupancy.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-no-detours/stretch.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-no-detours/Pulses.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-no-detours/Occupancy.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-no-detours/Stretch.lean"
+  ],
+  "published": "2026-12-29T04:51:31Z",
+  "obligation": "structure",
+  "premises": "For each fixed input locality $K\\ge1$, preserve every source-valid mutual graph by edge subdivision and isolates, including mixed inputs. The output is a matching on crossings and keeps both endpoint signs, both colours and source zero. With $h=2^{m-1}$, $s=h/2^{\\min(K,m-1)}$ and old imbalance $\\delta$, the two counts are $(h-s+\\delta,h-s)$. Each old bit has a single positive copy. Variable wiring costs $O_K(m^2\\log^2(m+1))$ printed bits.",
+  "gap": "The affine count comparison assumes preservation of all embedded colours and affine dependence on the entire imbalance domain. The path length bound constrains subdivisions only. No reason is known that every separator must follow a path or compute these counts under arbitrary inspection and sharing. The compiler proof is by hand with component lemmas in Lean. Independent review is open."
+}
