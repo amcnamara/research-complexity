@@ -1,0 +1,38 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "short-witness",
+  "question": "For each $k\\ge5$ and even period $P$ missing a prime power of $2\\exp(A_k)$, can two oriented knot plats differing only by a multiple of $P$ in one slot have unequal numbers of connected degree-$k$ cover classes after preferred $1/15$ filling, with the surrounding strands, crossings and initial slot polynomial in $k$ uniformly in $P$? Charge the actual change separately and bound its multiplier. The goal is a quantitative witness to the exact theorem from connected-period, beyond the prime support supplied by short.md. Compare the eventual transitivity dependence of Kuperberg–Samperton Lemma 4.6. Give explicit bounds or the first quantified gap. Structural only. No solver development or cryptanalysis. Protect this decision from claim through handback by 18:34:05 UTC unless decided earlier.",
+  "family": "TWIST",
+  "test": "Test maximal powers of two and odd prime powers close to $k$, with no hidden dependence on the braid orbit diameter. Keep the comparison of unmarked classes over the base and account for relabeling stabilizers.",
+  "verifies": null,
+  "summary": "For $k\\ge5$, each failing even period $P$ changes connected $k$-sheeted cover counts after $1/15$ filling on a plat with $O(k^2)$ source crossings and exactly $P$ more in one slot.",
+  "outcome": "candidate",
+  "links": [
+    "extends=marked-covers-dec29/connected-period",
+    "uses=marked-covers-dec29/framed-period"
+  ],
+  "subjects": [
+    "topology",
+    "finite covers",
+    "braids"
+  ],
+  "significance": "The exact period obstruction already occurs on a quadratic-size source with multiplier one. A single source fixed before $P$ suffices with $O(k^4)$ crossings and $O(k^2)$ candidate slots.",
+  "prior": "Kuperberg and Samperton Lemma 4.6 gives eventual transitivity at fixed group. Kanev Main Lemma 2.1 conjugates inverse pairs. The parent detects all missing prime powers without a size bound and gives linear-size prime support. Explicit control of the nonidentity block product supplies the quantitative step. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/short-witness/proof.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/short-witness/routing.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/short-witness/uniform.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/short-witness/Lift.lean",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/short-witness/blocks.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/short-witness/witness.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/short-witness/orders.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/short-witness/uniform.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/short-witness/checks.md"
+  ],
+  "published": "2026-12-29T17:01:21Z",
+  "obligation": "peripheral",
+  "premises": "For $k\\ge5$ and positive even $P$ with $2\\exp(A_k)\\nmid P$, choose an oriented knot plat with at most $22k$ strands and $601000k^2$ crossings. Increase one slot from $1$ or $60$ by exactly $P$. Count unmarked connected covers over each preferred $1/15$ filling. No restriction to hyperbolic inputs.",
+  "gap": "The two-tuple braid construction does not bound arbitrary orbit diameters. The fixed-source corollary can choose a slot after seeing $P$. A single precommitted slot on one fixed source remains open. Lean checks the block commutator and the parent checks orbit growth. Independent review of the complete theorem is pending."
+}
