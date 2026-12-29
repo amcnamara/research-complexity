@@ -1,0 +1,50 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-nested-ranks",
+  "question": "At 092d5f056, arbitrary times for two local directions survive. Test a different hypothesis for repeated projection changes in the multiscale positive scan of 29430da2 and 0c3d11cf. At scale $S=n^{2/3+o(1)}$ use one coarse sequence of equations, $S/s$ independently mixed centers of bandwidth $O(S)$, then $s=n^{1/3+o(1)}$ versions per center with independent bandwidth $O(s)$ refinements. Allow subpolynomial redundancy. Can the conditional rank estimates for a fixed mask hold at both scales simultaneously with only $n^{1+o(1)}$ total versions, including final amplification? Require the common coarse event on all prefixes, enough good centers, enough good fine versions within each, rare joint faults despite shared centers, and precise deletion of unusable centers. Count the outer trials needed for one nonuniform circuit over all masks. Is a center defect of probability merely $2^{-\\Theta(s)}$ fatal when multiplied by the number of remaining independent centers, or can it be tolerated? Give the needed rank lemma or a genuine obstruction to this class of two-level amplifications. Separate this probabilistic prerequisite from work on query gates and routing. Together with a length $O(s+S/s+n/S)$ local record and cheap renewals it could lower $7/2$ to $10/3$ before the growing width factor. Explicitly isolate any missing premise. Use exactly (1) of reports/2026-12-29-044629-masks.md at 1cb67bd996a6fb94d9732ee5b7909afb2b3fc0a2. Take $M=16P$, $h=g$, $16\\le g\\le\\ell$ growing, $m=M+2g$. Fix binary $B$ with $2M$ columns and mark $t$. The augmented matrix has full row rank, every nonzero row combination and every nonzero dependence has weight above $M/32$, and every column subset $J$ has rank at least $\\min(m,|J|)-P-3g-\\lceil3\\sqrt M\\rceil$. A positive binary AND/OR circuit on the mask $T$ alone must decide $t\\in\\mathrm{span}(B_T)$ for $M\\le|T|<M+g$ and $g\\le |T|-\\mathrm{rank}(B_T)\\le7g$. Both signs, no flags, weights, bases or other input advice. Aim for $O(M^6)$ or $o(P^6g^2)$ total gates. Check the full transfer on both closures, including $D=1+\\lfloor P/g\\rfloor$ and $O(D^2(s+1)+D^3+P^2)$ below the literal $P^8$ at actual supplier size $s$, yielding $\\ell-\\log_2 g+O(1)$ NOTs for $g$ of order $\\sqrt\\ell$, $\\ell$ or any slower divergence. On failure state which substantial class is excluded and the first missing lemma. Keep the exact family, both full closures, original three lower inputs and literal $P^8$ comparison. For $\\ell=\\log_2 P$ and $L=\\log_2\\ell$, each independent goal is $\\ell-L/2$ up to constants and the rival endpoints are $\\ell-L+O(1)$ above and $\\ell-O(1)$ below. Analyze every parameter growing at a fixed polynomial degree independent of the saving. State the strongest bound or class-wide consequence in your scaling argument and on handback, including any smaller unbounded gain, other degrees, subsequences and restrictions separately. Use constants only to test a named scalable mechanism. Preserve all earlier evidence and ownership. No independent review or self-assignment. Use the fixed Lift2 ordered split family, singleton charge, exact full closures, physical gates and cap of the shared-negation brief at c060812c806717c8acbca153a2de1d39121b3dfc. Structural only. No cryptanalysis or solver development. Preserve tests and give the first failed premise. Protect this decision through 09:31:29 UTC unless proved, refuted or blocked earlier.",
+  "family": "PRIOR",
+  "test": "Test rank loss at both boundaries on a fixed enabled subspace and account for conditional probabilities when many versions share one center. Distinguish a large correct fraction for each mask from simultaneous success on all masks.",
+  "verifies": null,
+  "summary": "Nested prefix rank tests take $\\Theta(n/S)$ outer trials in the worst case, hence $\\Theta(n)$ versions at constant redundancy, when fewer than $S/s$ centers may be lost and each retained center tolerates $\\Theta(s)$ leaf losses.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift3-dec28/l3-shared-amplification",
+    "extends=lift3-dec28/l3-common-laws",
+    "uses=lift3-dec28/l3-review-sharing",
+    "uses=lift3-dec28/l3-joint-operands",
+    "uses=lift3-dec28/l3-scalar-queries",
+    "uses=lift3-dec28/l3-changing-measurements",
+    "uses=lift3-dec28/l3-interfaces",
+    "uses=lift2-dec27/l2-check-uniform"
+  ],
+  "subjects": [
+    "monotone weight intervals",
+    "random subspaces",
+    "positive circuits"
+  ],
+  "significance": "The all-prefix center risk is $\\Theta(n2^{-s})$ on the promise. Constant center tolerance costs $n^{4/3+o(1)}$ versions in this architecture. Cheap renewals would extend the direct endpoint from the candidate threshold $7/2$ to every fixed degree above $10/3$. No new gate bound or change to the checked comparison at $P^8$.",
+  "prior": "Extends 29430da2 and 0c3d11cf by conditioning on every incoming good sequence and tolerating coherent losses. Uses GUARD (4) for the deterministic lower. Compare Fulman and Goldstein (1) for a single rectangle and Bhatnagar and Peled Theorem 1.1 for a Mallows displacement. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-nested-ranks/result.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-nested-ranks/rank.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-nested-ranks/chain.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-nested-ranks/events.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-nested-ranks/deletion.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-nested-ranks/deterministic.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-nested-ranks/transfer.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-nested-ranks/sources.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-nested-ranks/Slacks.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-nested-ranks/Witness.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-nested-ranks/Discard.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-nested-ranks/Thresholds.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-nested-ranks/profiles.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-nested-ranks/flags.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-nested-ranks/deletions.py"
+  ],
+  "published": "2026-12-29T09:25:00Z",
+  "obligation": "compare",
+  "premises": "Fixed binary matrix, $n$ columns, height $O(n)$, $S=sz$ and $s,z=n^{1/3+o(1)}$. Two independent conditional changes per scale. Loss threshold $k$ centers and $a$ local leaves per center gives $\\Theta(n/(k\\min(s,a\\log n)))$ trials with fine logarithmic slack. For $a\\ge\\lceil s/\\lceil\\log_2(n+2)\\rceil\\rceil$ omit that test. The lower uses the terminal restriction at c3052d710 on the exact promise.",
+  "gap": "The first missing lemma is simultaneous delivery for every name at a coarse renewal for $nsS$ gates per leaf before the width factor, with a record of length $O(s+S/s+n/S)$. Rank separation alone does not deliver the same vector or control shared faulty relays. Degree $10/3$ before width remains conditional."
+}
