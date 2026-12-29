@@ -1,0 +1,43 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-formula-front",
+  "question": "For circuit, test a different sufficient hypothesis on the first $j$ producers in one topological order. After every setting of the previous NOTs allow arbitrary-depth monotone formula descriptions with at most $P^{2-\\epsilon}$ leaves per producer for fixed $\\epsilon>0$, with no restriction on implementation depth or remaining gates. Can $j=O_\\epsilon(\\log\\log P)$ give $k\\ge\\ell-O_\\epsilon(1)$ under the three Lift2 lower premises, or any unbounded gain over the baseline? Establish the best actual dependence on formula size and depth-free certificates. If needed restrict the description hypothesis and show it buys something beyond bounded depth. Use l3-cert socket recovery, l3-product pins and the reviewed Lift2 shallow construction. Count occurrences only in a stated description hypothesis, never as physical gate lower bounds. Use the fixed Lift2 ordered split family, singleton charge, exact full closures, physical gates and cap of the shared-negation brief at c060812c806717c8acbca153a2de1d39121b3dfc. Structural only. No cryptanalysis or solver development. Preserve tests and give the first failed premise. Protect this decision through 04:01:29 UTC unless proved, refuted or blocked earlier.",
+  "family": "CERT",
+  "test": "First test the usual small zero or one certificate alternative when a small zero certificate makes the selected factors infeasible. Try protecting positive completions with alternate witnesses or bypasses, paying for all lost factors and every transformed input. A shared threshold or repeated variable is an adverse case.",
+  "verifies": null,
+  "summary": "Under the three Lift2 lower premises, $k\\ge j+\\ell-\\log_2\\ell-O(1)$ if the first $j$ producers have monotone formulas whose leaf counts satisfy $\\sum_i\\sqrt{L_i}\\le\\delta P$ for sufficiently small fixed $\\delta>0$",
+  "outcome": "candidate",
+  "links": [
+    "uses=lift2-dec27/l2-check-shallow",
+    "uses=lift2-dec27/l2-check-split",
+    "extends=lift3-dec28/l3-product",
+    "extends=lift3-dec28/l3-cert",
+    "uses=lift3-dec28/l3-prefix"
+  ],
+  "subjects": [
+    "negation complexity",
+    "monotone formulas",
+    "certificate complexity"
+  ],
+  "significance": "Under the three lower premises, $j=\\lceil\\log_2\\ell\\rceil$ initial producers with arbitrary-depth descriptions of at most $P^{2-\\epsilon}$ leaves each give $k\\ge\\ell-O(1)$ at the unchanged cap. Any common $o(P^2)$ leaf bound on a growing prefix yields an unbounded gain.",
+  "prior": "Lift2 shallow review supplies the guard and the fixed-depth comparison. PRODUCT supplies component recovery, CERT charges overlapping pins, and PREFIX changes the choice of positive. Compare Sheshadri v2 Theorem 17 on a random OR sequence, Cruz Theorem 2 and Amireddy, Jayasurya and Sarma v1 Theorem 4.3. The simultaneous socket-face selection is the additional step. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/result.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/proof.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/sockets.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/boundary.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/Formula.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/Reached.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/Sampler.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/faces.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/sockets.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/examples.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/replay.py"
+  ],
+  "published": "2026-12-29T00:32:50Z",
+  "obligation": "circuit",
+  "premises": "Fixed Lift2 ordered split family with $P=16v$ and $\\ell=\\log_2 P$, singleton charge, both full closures, zero error, one physical $P^8$ circuit counting each binary gate and NOT once. Induced packing, fixed-alphabet Index lifting and connected rational Tseitin degree exclusion give auxiliary monotone hardness above $P^{14}$. One independently sampled coherent row per block works simultaneously for all allowed socket faces. For some order, on each reached positive path the sum of square roots of the first $j$ monotone formula leaf counts is at most $\\delta P$ for a small fixed family constant $\\delta>0$.",
+  "gap": "The selection counts certified changes on one positive cube. It need not use fresh minima. Formula occurrences describe a sufficient hypothesis only. The rank selector already requires $\\Omega(P^2)$ leaves by its second input. Obtaining a small face for every implementation promised an unbounded saving at the same cap remains open. No unrestricted conclusion for $K_8$."
+}
