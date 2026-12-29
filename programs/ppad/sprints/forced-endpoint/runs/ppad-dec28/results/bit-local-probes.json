@@ -1,0 +1,42 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-local-probes",
+  "question": "For circuit, replace the single common address set in bit-intrinsic-errors by a separate fixed set $B_x$ for each output row $x$. Keep the same locality-two ordered domain, equivariance, free completions and physical gate costs. Is $\\max_x |B_x|=\\Omega(m^2)$ still necessary when every row can be hit by a circuit of $o(N)$ gates but each such circuit hits only $2^{o(N)}$ rows? Alternatively give an equivariant rule below this cost, stating exactly which separator-size comparison survives. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 09:02:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "CIRCUIT",
+  "test": "Test a row that breaks most of the coordinate symmetry and a highly symmetric easy row. Charge all address selection, distinguish per-output from union size, and isolate whether BARRIER's easy padding controls can carry many simultaneous errors without changing the comparison. Record the independent prediction before consulting the paired controls.",
+  "verifies": null,
+  "summary": "The optimal per-output probe count is $\\Theta(m)$ under sparse simultaneous errors. The earlier separator comparisons survive.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-intrinsic-errors",
+    "uses=ppad-dec28/bit-succinct-models",
+    "uses=ppad-dec28/bit-free-names",
+    "uses=ppad-dec28/bit-optional-statistic"
+  ],
+  "subjects": [
+    "circuits",
+    "permutation symmetry",
+    "query complexity"
+  ],
+  "significance": "Exactly $18m+1$ other rows suffice and are necessary for reproducing the earlier generated traces. Thus $C_{N_0}\\le H_N\\le C_N\\le(10+o(1))H_N$ survives at $m=8m_0$. If one gate can spoil an exponential easy region the cost comparison can persist without sparse simultaneous errors.",
+  "prior": "Extends bit-intrinsic-errors at 166f70161. Pich (2024) after Problem 3.8 distinguishes generated errors from comparator cost. Anderson and Dawar v1 Theorem 21 treats gate supports. Kulkarni and Tal (2016) Section 4 uses transitivity. The matching, exact replay price and adaptive argument are author deductions. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-local-probes/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-local-probes/local.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-local-probes/sharp.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-local-probes/matching.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-local-probes/adaptive.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-local-probes/padding.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-local-probes/groups.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-local-probes/LastWrite.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-local-probes/TemplateReplay.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-local-probes/inspect_rows.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-local-probes/controls.py"
+  ],
+  "published": "2026-12-29T05:48:48Z",
+  "obligation": "circuit",
+  "premises": "Full ordered locality-two promise with $m=2^w$ coordinates. An equivariant law on Boolean columns has exact terminals and NOT. For $L=o(N)$ each row admits a local error within $L$ gates but each such DAG hits only $2^{o(N)}$ rows. Count distinct other rows per output. The directed witness is one physical DAG with free sharing, every order and free mixed answers.",
+  "gap": "The bounds price probes. A superpolynomial estimate for the actual forced labels remains open. The adaptive lower bound needs the gate to work on arbitrary operand pairs. Its certificate proof may fail under a promise of generated pairs only."
+}
