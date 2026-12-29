@@ -1,0 +1,37 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "linear-diagram",
+  "question": "For an arbitrary literal based oriented knot plat with $m$ cap pairs, $t$ letters and even $P>0$, prove or obstruct a uniform replacement of size $O(P(t+m))$ literal crossings. Keep the preferred $1/15$ filling hyperbolic and all retained ports and slot residues for the framed-period dictionary, with a polynomial construction independent of the marks. Drop the exact bridge and distance promises. Compare one-filling/scope.md and Futer–Purcell Theorem 1.4. If a linear bound fails for your construction class, give a quantitative obstruction and first failed hypothesis. This targets the diagram cost, separately from local triangulations. Structural only. No solver development or cryptanalysis. Protect this decision from claim through handback by 18:34:05 UTC unless decided earlier.",
+  "family": "METRIC",
+  "test": "Test long equal-index runs and separated connected sums for hidden two-edge cuts, twist mergers or quadratic padding. Prove the actual diagram meets the external hypotheses.",
+  "verifies": null,
+  "summary": "Three rows give a hyperbolic integral homology sphere by preferred $1/15$ filling with $O(P(t+m))$ crossings and every slot residue preserved.",
+  "outcome": "candidate",
+  "links": [
+    "extends=marked-covers-dec29/one-filling",
+    "uses=marked-covers-dec29/framed-period",
+    "uses=marked-covers-dec29/based-plat"
+  ],
+  "subjects": [
+    "topology"
+  ],
+  "significance": "The based family with $k$ torus summands costs exactly $(16P+10)k$ crossings, hence $970k$ at $P=60$ for the five-sheeted fillings. Worst-case order is sharp for same-width prime alternating replacements retaining each slot.",
+  "prior": "Samperton (2023), section 3.3, already makes disagreements alternating by periodic replacement. Three added rows avoid deleting or moving old slots. Futer–Purcell Theorem 1.4 requires twist lengths that fail in the seven-crossing example.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-diagram/proof.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-diagram/cost.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-diagram/linear.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-diagram/check.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-diagram/compose.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-diagram/checks.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-diagram/Cuts.lean",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-diagram/formal.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-diagram/scope.md"
+  ],
+  "published": "2026-12-29T16:31:05Z",
+  "obligation": "surgery",
+  "premises": "Literal based oriented knot plat with $m$ consecutive cap pairs, $t$ letters and positive even $P$. For $b=\\max(m,2)$ and $L=t+b-m$ the same diagram for all marks uses at most $P(3(b-1)+L/2)$ crossings. Menasco and Lackenby–Meyerhoff give the geometry. Action transport additionally uses the framed-period hypothesis.",
+  "gap": "Lean checks the cut bound for the paired columns. The projection interpretation and topology are hand arguments pending independent review. A general even $P$ guarantees slot residues alone for the dictionary. Bridge number, distance, triangulation locality and priority remain open here."
+}
