@@ -1,0 +1,39 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-uniform-padding",
+  "question": "For uniform, pursue the gap in bit-free-names between existence of a clean background at each length and a uniformly specified projection. At locality three keep the fixed print measure and the error bound $2^{-\\gamma m-m^\\epsilon}$ for fixed $0<\\epsilon<1$. Seek a checkable structural restriction on the bad backgrounds, for example a bound on how many data rows their membership depends on, guaranteeing that a polynomial-time printable list of polynomial size is clean on a majority of its copies for every smaller promised row. Quantify smaller dimension, errors and uniform description cost. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 08:47:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "BARRIER",
+  "test": "A single selected error can spoil one predetermined copy. Test an adversarial set hitting the entire proposed list and compare against the unrestricted existential counting bound. Keep this a structural statement about padded copies, with no solver construction.",
+  "verifies": null,
+  "summary": "At error $2^{-\\gamma m-m^\\epsilon}$, short row certificates plus $M$ sufficiently long exact exceptions per core allow a uniform list of $2M+1$ paddings with a clean majority at every core.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-free-names",
+    "extends=ppad-dec28/bit-dense-control"
+  ],
+  "subjects": [
+    "distributional complexity",
+    "certificate complexity"
+  ],
+  "significance": "The sufficient certificate bound and the adverse fixed-row example agree within $O(\\log m)$ bits in the error exponent for a prescribed polynomial list bound. With additional sparse restrictions a clean majority can depend on the core. A simultaneous obstruction covers all fixed polynomial exponents with $O(\\log^2 m)$ extra slack.",
+  "prior": "The parent counts clean copies existentially. Lund and Potukuchi, Theorem 5, give the Johnson bound used on selected rows. The additional steps are counting completions with asymmetric fixed outputs and counting promised prints to polynomial accuracy after planting a nonzero step. Priority remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-uniform-padding/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-uniform-padding/width.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-uniform-padding/majority.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-uniform-padding/quantifiers.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-uniform-padding/mass.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-uniform-padding/Drift.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-uniform-padding/Completion.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-uniform-padding/Palette.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-uniform-padding/plant.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-uniform-padding/completion.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-uniform-padding/lists.py"
+  ],
+  "published": "2026-12-29T05:45:28Z",
+  "obligation": "uniform",
+  "premises": "Use distinct locality-three promised prints in dimension $m$ and error fraction at most $2^{-\\gamma m-m^\\epsilon}$ for fixed $0\\lt\\epsilon\\lt1$. Take $n=s=\\lfloor m^\\epsilon/(12\\log_2 m)\\rfloor$. At each core every bad loop background has a positive certificate on at most $s$ printed output rows or lies in one of $M$ exceptional patterns fixing at least $D$ rows each. For polynomial $M$, take $D$ least positive with $q^D\\ge2M+1$ for the first prime $q$ above $2(m-n)$. One list of $2M+1$ masks is printable in polynomial time including wiring.",
+  "gap": "The fraction alone permits a single error family hitting every fixed uniform polynomial list printer eventually. There is no implication from running time to these error certificates or restrictions. A next test is allowing long terms on truth entries with unrestricted names by varying the functions while preserving the unique mutual loop. The uniform separation remains open."
+}
