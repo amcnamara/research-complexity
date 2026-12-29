@@ -1,0 +1,41 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-fixed-depth",
+  "question": "For alternative, take the locality-two layout of bit-layout-size. Determine whether some single fixed depth of unbounded fan-in AND, OR and NOT suffices for $m\\log^{O(1)}m$ wires and one slot per printed bit for the simultaneous arbitrary reads used by the signed placement. Require a uniform layout and all simultaneous outputs. Provide a bound with complete charges or a quantitative obstruction for the routing model. Separate arbitrary reads from the narrower geometry. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 08:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "GEOMETRY",
+  "test": "Test many-to-one demands together with injective requests, paying address decoding, failed trials and fan-out. Merely growing the depth with the input does not answer the question.",
+  "verifies": null,
+  "summary": "Fixed depth rules out $m\\log^{O(1)}m$ wires for simultaneous reads and the original tiles. Wider addresses permit that cost with signed endpoint decoding.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-layout-size",
+    "uses=ppad-dec28/bit-simplex",
+    "uses=ppad-dec28/bit-shallow-labels"
+  ],
+  "subjects": [
+    "geometry",
+    "circuits",
+    "locality"
+  ],
+  "significance": "The depth dependence in the parent routing construction is necessary for near-linear wires. A different placement retains signed decoding and forces $\\Omega(B^2/\\log^9 B)$ live name occurrences for decision formulas at the produced print lengths $B$.",
+  "prior": "Boppana 1997 Corollary 7 supplies the influence bound. Compare Li 2017 Theorem 70 and Section 3.5 on shifts and routing. Batcher 1968 supplies the sort. Rubinstein 2016 Theorem 5.2 and Liao, Sotiraki and Zampetakis v1 Theorem 4.8 precede the trace method. The deductions here use first controlling ports, literal restrictions and a fixed zero-source chain.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-fixed-depth/cuts.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-fixed-depth/Cut.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-fixed-depth/audit.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-fixed-depth/placement.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-fixed-depth/Probes.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-fixed-depth/probes.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-fixed-depth/expanded.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-fixed-depth/Prefix.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-fixed-depth/wider.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-fixed-depth/check_wider.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-fixed-depth/all_pairs.py"
+  ],
+  "published": "2026-12-29T05:25:46Z",
+  "obligation": "alternative",
+  "premises": "Exact simultaneous reads at depth $d\\ge2$ require $\\Omega_d(m^{1+1/(d-1)}/(\\log m)^{(d-2)/2})$ wires even for shifts, with arbitrary control encoding, sharing and signed wires. A separate comparison bound rules out near-linear wires for the original placement even on unique blue instances at $K=2$. Moving to $O(m\\log^3(m+1))$ address bits allows a polynomial-time uniform fixed-depth labeller with $O(m\\log^4(m+1))$ wires and $O(m\\log^5(m+1))$ printed bits. It uses one slot per input bit and projects the original endpoint from each signed triangle on every source-valid instance, including mixed ones.",
+  "gap": "The geometry lower bound uses predetermined candidate patches. For diagonal tiles with a fixed projection, test whether $\\ell=m+O(\\log m)$ address bits suffice at near-linear wire cost and fixed depth. The trace construction uses more space. No lower bound on unrestricted running time follows. Lean checks local cut, edge and trace lemmas. The influence input, counting and full geometry rely on published results and hand proofs. Independent review and priority remain open."
+}
