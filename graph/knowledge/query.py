@@ -42,6 +42,8 @@ def databases(uid):
         return ["lib-" + uid.split(":")[1]]
     if uid.startswith("arxiv:"):
         return ["papers"]
+    if uid.startswith("hexagon:"):
+        return ["reading"]
     if uid.startswith("doi:"):
         return ["doi"]
     if uid.startswith("artifact:"):

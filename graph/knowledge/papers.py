@@ -206,7 +206,19 @@ def build_reading(fetch=False):
     with building("reading") as g:
         g.info.update(documents={}, missing=[])
         for paper, value in items.items():
-            url = value if value.startswith("https://") else "https://arxiv.org/pdf/" + value
+            if paper.startswith("hexagon:"):
+                # Hexagon and arXiv can assign the same number to unrelated works.
+                if not re.fullmatch(r"hexagon:\d{4}\.\d{5}v[1-9]\d*", paper):
+                    raise ValueError(f"Expected a versioned Hexagon identifier: {paper}")
+                code = paper.split(":")[1]
+                url = "https://hexagonmath.org/pdf/" + code
+                g.node(
+                    paper, "paper", value["title"], " ".join(value["authors"]),
+                    locator="https://hexagonmath.org/" + code, status="metadata only",
+                    tags=paper, authors=value["authors"], issued=value["issued"], venue="Hexagon",
+                )
+            else:
+                url = value if value.startswith("https://") else "https://arxiv.org/pdf/" + value
             key = hashlib.sha256(url.encode()).hexdigest()[:24]
             path = archive / (key + ".pdf")
             if not path.is_file() and fetch:

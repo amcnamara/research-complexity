@@ -91,6 +91,28 @@ class SnapshotTests(unittest.TestCase):
             lint_local(g)
         self.path = store.snapshot("local")
 
+    def test_hexagon_and_arxiv_numbers_are_distinct(self):
+        import hashlib
+        from knowledge import papers
+
+        code = "2612.00451v1"
+        uid = "hexagon:" + code
+        item = {"title": "Two linear programs", "authors": ["Black"], "issued": [2026]}
+        (self.root / "reading.json").write_text(json.dumps({uid: item}))
+        url = "https://hexagonmath.org/pdf/" + code
+        key = hashlib.sha256(url.encode()).hexdigest()[:24]
+        (self.root / "pdf").mkdir()
+        (self.root / "pdf" / (key + ".pdf")).touch()
+        with (
+            patch.object(papers, "HERE", self.root),
+            patch.object(papers, "SOURCES", self.root),
+            patch.object(papers, "index_pages", return_value=1) as pages,
+        ):
+            papers.build_reading()
+        self.assertEqual(pages.call_args.args[2], url)
+        self.assertEqual(query.record(uid)["title"], item["title"])
+        self.assertIsNone(query.record("arxiv:2612.00451"))
+
     def test_atomic_read_only(self):
         with self.assertRaisesRegex(ValueError, "broken internal"):
             with building("local") as g:
