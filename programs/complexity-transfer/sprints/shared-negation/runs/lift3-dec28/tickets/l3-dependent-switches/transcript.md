@@ -6,7 +6,7 @@ Use [the selected weights and list guarantee](selection.md) with $`|\mathcal J|=
  k\le\lceil\ell\rceil-17,\qquad O_\delta(P^7)\ \text{physical gates}
 ```
 
-whose **actual word of NOT inputs followed by the answer** changes at most $`O_\delta(P/\ell)`$ times on every fixed-sign test there, simultaneously. This is the [reviewed all-orders NOT bound](../l3-review-windows/review.md#application-to-the-graph-fixed) at `2c23d94f3a833c4a7a95e687c65ae2d1b9a9d047`. The new feature is its behavior on a growing family of chains. It escapes an argument about mandatory changes even if the argument restricts its observations to ordered transcripts of actual signed designs within this budget.
+whose **actual word of NOT inputs followed by the answer** changes at most $`O_\delta(P/\ell)`$ times on every fixed-sign test there, simultaneously. This is the [reviewed all-orders NOT bound](../l3-review-windows/review.md#application-with-the-graph-fixed) at `2c23d94f3a833c4a7a95e687c65ae2d1b9a9d047`. The new feature is its behavior on a growing family of chains. It escapes an argument about mandatory changes even if the argument restricts its observations to ordered transcripts of actual signed designs within this budget.
 
 ## Suppress the fine search
 
