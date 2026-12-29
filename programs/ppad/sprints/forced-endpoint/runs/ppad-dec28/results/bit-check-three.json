@@ -1,0 +1,55 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-three",
+  "question": "Give separate verdicts on three assertions. For (i), let $k\\ge4$, $n=2^{k-2}$ and $S,P$ be proposals on $k$-bit vertices. Edges $u\\to v$ require $S(u)=v$ and $P(v)=u$. Require $P(0)=0$, $S(0)\\ne0$, $P(S(0))=0$. Exactly three nonzero vertices have precisely one incident direction and their first bits agree. Both maps at one named input vertex cost one probe. A deterministic transformation uses at most $p$ setup probes, determines a finite target width, supplies each whole target proposal for at most $q$ further probes, and decodes the common bit from any nonzero target endpoint for at most $e$ further probes. On every promised input require consistent target proposals satisfying the same source convention with exactly one nonzero endpoint. No correctness or cost condition off promise. Computation is free, with arbitrary adaptive probes and no input-dependent advice. Must $4(p+4q+e)\\ge n+1$? Include the quantifiers over off-promise inputs in the verdict.\n\nFor (ii) and (iii), full End-of-Line has $P(0)=0\\ne S(0)$ and asks for any $v$ with $P(S(v))\\ne v$ or with $v\\ne0$ and $S(P(v))\\ne v$. Unique-End-of-Line additionally promises exactly one solution. A deterministic promise-preserving many-one reduction must map each legal instance to a legal unique instance and decode any solution to a source solution. (ii) On tables of $2k2^k$ bits, is there no such reduction with target vertex width, individual target table bit decision-tree depth and decoder depth all polynomial in $k$, allowing nonuniform trees? (iii) Is there a single Boolean oracle relative to which no such polynomial-time reduction exists for explicitly encoded polynomial-size oracle circuits with explicit pins, where both reduction algorithms and all circuits may query that same oracle? Assess each statement in its own model.",
+  "family": "CHECK",
+  "test": "Independent statement-only review. Give a separate scope and verdict for each assertion.",
+  "verifies": "bit-three-to-one",
+  "summary": "Confirmed $4(p+4q+e)\\ge n+1$ without off-promise duties, no full-search table reduction with polynomial width and depths in $k$, and one separating Boolean oracle for explicit circuits.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Three to one"
+  ],
+  "significance": "A short accepting test must read the hidden sink even if the transformation can diverge elsewhere. Counting partial tables with a fixed first edge verifies the unit in the lower bound. Full-search totality and preservation of failures under longer oracle prefixes give separate consequences.",
+  "prior": "The pinned exchange argument links full search to Ghosh, Goldberg and Hollender v1, open problem 1 and Definitions 2.5, 2.7 and 2.8, and table depth to Göös et al. v3, Definition 4 with promise preservation. This review checks the assigned definitions and leaves attribution unverified.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-three/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-three/Replay.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-three/Directions.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-three/Stages.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-three/tables.py"
+  ],
+  "published": "2026-12-29T06:14:02Z",
+  "obligation": "promise",
+  "premises": "For $k\\ge4$ and $n=2^{k-2}$ a whole probe reveals both proposals. Each deterministic target vertex test pays setup $p$, up to four calls of cost $q$ and decoding $e$. Exact three agreeing endpoints suffice. Full search uses the disjunction including failed zero. Trees can be nonuniform with polynomial width and depths in $k$. The single Boolean oracle defeats uniform deterministic polynomial-time many-one pairs with explicit circuit pins.",
+  "gap": "No gap found in the three scoped assertions. Applying the probe obstruction to unrestricted printed access would require a bound on the cost of obtaining that information. Separate printed costs, ordinary class separations and priority are outside this check.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T05:45:51Z",
+      "test": "First try to defeat (i) using a setup tree whose width depends on replies and which never halts off promise. Check whether a global sum of unique-acceptance transcripts still exists by restricting to finitely many legal transcripts and testing overlaps. Check the integer or polynomial obstruction independently at k=4,5 and in general, especially the extra unit, four probe conversions and loops. For (ii) classify each local direction pattern on complete tables, including a broken source, isolated vertices and self-loops. Test whether filling or discarding a missing direction creates extra full solutions or changes decoder cost. For (iii) account for reading and evaluating explicit circuit outputs with many pins and arbitrary oracle queries. Challenge a diagonal stage with queries into future lengths, early illegal targets, nonuniform advice and a bound depending on the encoded rather than vertex length.",
+      "exposure": "In this session I checked the endpoint model, agreement, locality two, shared parity mass, ordered gate counts and unary mass. I have seen sprint context, mutual versus full End-of-Line conventions, isolated vertices, signed counting and character arguments. I have not inspected the evidence for these three assertions. I know the general ideas of decision-tree polynomials and oracle diagonalization."
+    },
+    "pin": {
+      "at": "2026-12-29T05:46:05Z",
+      "revision": "2b89cf0f1af9475c1a7ffc09e79913031baa5163",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/Cut.lean": "bef3724a5e0ced0c948ad412d5284c10159254ba0505764536a6957e303f9f1e",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/Exchange.lean": "79e1d0090e94f5fe81b853fd62cd3028f198d4775796a559828c35e956bee8c1",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/Transport.lean": "2f0ec520c7d01f642c47b56c8d9b601ba82fd511c5fb481a5b984dcbcc981c96",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/bits.md": "496297838abb06ecbbb4e79ec62a9ff2582f2256c27765943dbb6ab049bd4649",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/check_bits.py": "2efb911dcd31a50570b3c7a24e79fd1195f0985047ade95d2cf09c7bde2bb299",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/check_cut.py": "62912669d2a601a7d6b853fd31c3135ce708f70866802d936209673ef64a3867",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/check_exchange.py": "429051296c4dde86d95190af34e2763ef4ec795019ff0529c76533e93147319c",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/check_records.py": "f87711f8855914bac85a8b3621e250bebd157341fa93897c23eac07748458029",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/cut.md": "633f6b37c95d78613c8a9ba6df97d13c204f0ff4dbe3623b33d0b4d009139da7",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/evidence.md": "a911fa3f84d16d592e71b9033e5b563cee662b3748e23b48ab08aaac284a8e4e",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/exchange.md": "d09a58e83cc90b6c799d706b2b7b539347c1a6e6f39c37960a96ff1378cad33f",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/printed.md": "0f8380c1b4b4bcd24d75c3c8b05212311c9855d71a7bca269c6e3657d8c59d3e",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/results/bit-three-to-one.json": "b0328b81d19d963fc2b7dfec559fb88ea14c1550e319b0afb357d2370699ad1c"
+      }
+    }
+  }
+}
