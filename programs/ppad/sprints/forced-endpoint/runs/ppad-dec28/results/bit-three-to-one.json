@@ -1,0 +1,41 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-three-to-one",
+  "question": "Reverse the comparison in bit-multiplicity. Given exactly three other genuine endpoints with common colour, decide whether a structural transformation can enforce exactly one other endpoint of that colour at absolute fixed locality with polynomial printed length. Require uniformity, both colours, no chosen endpoint as advice and all-component correctness. If the general map resists, isolate a precise obstruction or a nontrivial sufficient hypothesis on transformations. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 07:17:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "UNIQUE",
+  "test": "An extra source certifies the colour uniquely but is not supplied. Try exchanging sinks on two detached long paths, and test for unmatched starts in missing or duplicated copies. Price any postulated witness selection.",
+  "verifies": null,
+  "summary": "At $K=2$, checking a guessed answer to a three-to-one reduction costs $\\Omega(N)$ bit probes in the worst case, including setup and decoding.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-multiplicity",
+    "uses=ppad-dec28/bit-map-cost",
+    "uses=ppad-dec28/bit-agreement"
+  ],
+  "subjects": [
+    "Unique End of Line",
+    "query complexity"
+  ],
+  "significance": "Exchanging a deleted permutation row gives a proposed deterministic black-box separation of End-of-Line from Unique-End-of-Line. The obstruction holds even for an arbitrary guessed target name and a common bit. A uniformly paired cut gives a sufficient condition for the reverse map.",
+  "prior": "Ghosh, Goldberg and Hollender (2026, v1), open problem 1 and Definitions 2.5, 2.7 and 2.8, ask about black-box separation. Goldberg and Hollender (2021), Theorem 14, supply all starting sources. Here the extra source is hidden. The ordered bit projection is from bit-map-cost. Priority remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/exchange.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/Exchange.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/check_exchange.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/printed.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/check_records.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/bits.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/Transport.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/check_bits.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/cut.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/Cut.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-to-one/check_cut.py"
+  ],
+  "published": "2026-12-29T04:33:46Z",
+  "obligation": "promise",
+  "premises": "Synthetic mutual graphs with a valid zero source, all three other endpoints of the same colour and no supplied witness. Count setup $p$, whole target pointer $q$ and decoding $e$ in input bit probes. At $K=2$ and infinitely many lengths, $p+4q+e=\\Omega(N)$ even with colour error $1/3$ if every seed yields a valid unique target. The printed bound uses the ordered projection. A direct locality-eight bound counts records.",
+  "gap": "One full read pays the bound. No exclusion of uniform polynomial-time transformations on explicit descriptions. The cut construction needs a region omitting an endpoint and circuits matching every crossing both ways. Independently check the deletion replay, the weighted overlap and the bit projection."
+}
