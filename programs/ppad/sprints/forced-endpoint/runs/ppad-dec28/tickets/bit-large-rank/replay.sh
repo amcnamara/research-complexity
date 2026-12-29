@@ -11,3 +11,5 @@ paths="$(env -u LEAN_PATH lake env printenv LEAN_PATH | tr ':' '\n' | grep '^\./
 export LEAN_PATH="$paths"
 lean --version
 lean -t 0 -DwarningAsError=true -j 2 --root="$work" "$work/Paths.lean"
+
+lean -t 0 -DwarningAsError=true -j 2 --root="$work" "$work/Moment.lean"
