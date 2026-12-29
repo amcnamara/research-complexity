@@ -1,6 +1,6 @@
 # Replay and evidence for the off-index constructions
 
-The [transport proof](transport.md) and the additional calculations for attainable indices are candidate hand arguments. The formal and finite controls have narrower scopes.
+The [transport proof](transport.md) and the [additional calculations for attainable indices](attained.md) are candidate hand arguments. The formal and finite controls have narrower scopes.
 
 ## Reproduction
 
@@ -9,6 +9,7 @@ Run from the repository root with Python 3 and Lean 4.19.0, using the sibling Ma
 ```sh
 d=programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-off-index
 python3 -B "$d/controls.py"
+python3 -B "$d/attained.py"
 export LEAN_PATH="$(printf '%s:' "$HOME"/Workspace/math/.lake/packages/*/.lake/build/lib/lean)"
 (cd lean && "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/OffIndex.lean")
 node graph/github_math.cjs "$d/"*.md
@@ -22,6 +23,10 @@ node --test graph/test_markdown_math.cjs
 For the variable index the replay takes each bottom rank from three through five and every possible upper rank through six. On this graph the two exterior groups at a singleton mask permit direct evaluation of every homogeneous direction. The simulated positive test is forced high above the certified range. Across 11,859 live interval evaluations, the decoded word contains the original, and agrees exactly in all 868 negative evaluations. On all 221,184 one-port increments at fixed flags, both the observed signs and decoded words were monotone. This tests the substitution conditions rather than assuming a particular choice of decision in the gap.
 
 On a cycle of order eight, 1,000 reproducible trials of total rank at most two compare a global check to connected sets of size at most six read through seven masks. There were 583 feasible and 417 infeasible trials. These controls are for the local identities. The asymptotic prices, the fixed-host family, the full computation on arbitrary orders and any claims about all monotone readouts rely on the proofs.
+
+[attained.py](attained.py) checks the two-group direction calculation against full homogeneous extension on 625 small cycle cases, with 260 successes and 365 failures. On an eight-cycle it tests 24,576 exclusions at slope-one edges, covering all nonempty choices of the slope mask with seeded extra restrictions, and 513 high-interval negative recoveries. It also verifies 268 matched subcube words, constructing both values of the designated pivot on coherent inputs. The dummy selection control assigns 49,088 distinct triples for eight anchors on a cycle of order 768. The first version of this control discarded a dummy pair permanently if it was incompatible with one request, eventually exhausting its enumeration. The corrected queue makes skipped pairs available to other requests. The proof counts unused pairs afresh at every step.
+
+These checks are on controls of the stated sizes. They do not assert that the earlier reviewed circuit is minimal, that the test graphs have the full host geometry or that witnesses for different signed entries can be chosen jointly. The last rank-zero comparison uses a separate matched subword per sign.
 
 ## What the comparison uses
 

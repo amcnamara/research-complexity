@@ -1,0 +1,36 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-off-index",
+  "question": "For circuit, decide whether translation invariance in l3-coupled-windows/entries.md can be dropped for a shared polynomial implementation. Give a conversion preserving the single required answer and coefficient comparisons at charged cost, or a construction using off-index information that evades the stated linear band limitation. Explicitly consider all legal inputs, unconstrained gap behavior and whether the readout can ignore the signed arrays entirely. Compare the cost over all ranks at the literal cap. Use the fixed Lift2 ordered split family, singleton charge, exact full closures, physical gates and cap of the shared-negation brief at c060812c806717c8acbca153a2de1d39121b3dfc. Structural only. No cryptanalysis or solver development. Preserve tests and give the first failed premise. Protect this decision through 04:31:29 UTC unless proved, refuted or blocked earlier.",
+  "family": "WINDOW",
+  "test": "Test whether an unused rank index can carry arbitrary positive data when its matched value is fixed, especially with dense parity tests in changed coordinates. If raw permission wires can be encoded at negligible cost, state and price the resulting reduction of the restricted question to ordinary monotone decisions on intervals.",
+  "verifies": null,
+  "summary": "Without coefficient translation invariance, signed projections can transmit raw ports. The incidence bound fails below $P^8$ even for indices attainable on the high intervals.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift3-dec28/l3-coupled-windows",
+    "uses=lift3-dec28/l3-review-windows",
+    "uses=lift3-dec28/l3-window"
+  ],
+  "subjects": [
+    "negation-limited circuits",
+    "affine projections",
+    "rank windows"
+  ],
+  "significance": "All ranks fit $o(P^8)$ for gap six with two active groups and for gap four with distinct triples and attainable high indices. At $g=\\lceil\\log_2\\log_2 P\\rceil$ a fixed polynomial is equivalent to ordinary monotone decisions on the same rank intervals. A flag covering rank zero and a band rank remains obstructed.",
+  "prior": "Lift3 supplied the matched recurrence and the count with translation invariance. Kardeş v1 Lemma 5.1 treats raw Hamming windows at width-dependent degree. Jukna v1 Theorem 1 requires a hazard condition absent here. The present positive substitutions transmit raw information even through coefficients varying on matched inputs. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-off-index/attained.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-off-index/transport.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-off-index/checks.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-off-index/OffIndex.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-off-index/controls.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-off-index/attained.py"
+  ],
+  "published": "2026-12-29T01:05:44Z",
+  "obligation": "circuit",
+  "premises": "Fixed Lift2 ordered split family, connected coarsening of the linear band, singleton charge, both full closures, zero error, physical gates. After rank selection all producer and readout gates are positive. Guarded reduced incidence arrays keep their matching obligations and pruning. Only off-index coefficient translation invariance is dropped. Rank-zero consistency tests cover low intervals.",
+  "gap": "The incidence inequality fails, including for attainable high indices. Actual coefficient values can change after translating exterior inputs without changing ranks or directions. The high-rank readout can bypass these entries at equality. It still needs off-index information. A growing saving at one degree for ordinary rank windows, or any unrestricted NOT lower bound, remains open. Test ordinary decisions independently of any requirement on intermediate reports."
+}
