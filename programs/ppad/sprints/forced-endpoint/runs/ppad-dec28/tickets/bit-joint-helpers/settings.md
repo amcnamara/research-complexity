@@ -9,26 +9,26 @@ Let $K$ be the number of available joint settings in the [exact substitution mod
 Take $`1\le d`$ and a fixed constant $`C\ge0`$. Suppose $`A\le S2^{Cd}`$ and
 
 ```math
-K^2(d+\log_2(K+1))=o(n).
+K(d+\log_2(K+1))=o(n).
 ```
 
-Set $`t=\lceil C' K^2(d+\log_2(K+1))\rceil`$ with $`C'`$ a sufficiently large constant depending only on $C$. Then $`t\ge8K^2`$ and the size condition $`4096N\le n`$ of [the finite estimate (10)](products.md#finite-bound) holds eventually. The window count satisfies
+Set $`t=\lceil C' K(d+\log_2(K+1))\rceil`$ with $`C'`$ a sufficiently large constant depending only on $C$. Then $`t\ge8K`$ and the size condition $`4096N\le n`$ of [the finite estimate (10)](products.md#finite-bound) holds eventually. The window count satisfies
 
 ```math
 W\ge \frac{S}{2^{49}t(39+\log_2 t)}
 ```
 
-since $`N\lt 2^{25}t`$, $`h\le39+\log_2 t`$, $`m\ge h`$ and $`S\lt512mM`$. The lower bound for $A$ in (10) would exceed $`S2^{Cd}`$. Indeed $`2^{t/(2K^2)-Cd}`$ exceeds $`2^{59}K t(39+\log_2 t)`$ uniformly by increasing $`C'`$. To see uniformity, write $`v=d+\log_2(K+1)\ge2`$. Then $`t\le 2C'K^2v`$, so the base-two logarithm of the latter expression is $`O(v+\log_2 C')`$ whereas the former has logarithm at least $`(C'/2-C)v`$.
+since $`N\lt 2^{25}t`$, $`h\le39+\log_2 t`$, $`m\ge h`$ and $`S\lt512mM`$. The lower bound for $A$ in (10) would exceed $`S2^{Cd}`$. Indeed $`2^{t/(2K)-Cd}`$ exceeds $`2^{59}K t(39+\log_2 t)`$ uniformly by increasing $`C'`$. To see uniformity, write $`v=d+\log_2(K+1)\ge2`$. Then $`t\le 2C'Kv`$, so the base-two logarithm of the latter expression is $`O(v+\log_2 C')`$ whereas the former has logarithm at least $`(C'/2-C)v`$.
 
-It follows that $`r\gt\delta W/64`$. In particular
+It follows that $`r\gt (W/64)\min\{1,t\delta\}`$. Equivalently up to constants, the denominator in the rank bound is $`\max\{t,1/\delta\}(39+\log_2 t)`$. Substituting $`\delta=2^{-80}/(K^2\lceil\log_2(K+1)\rceil^2)`$ yields
 
 ```math
 r=\Omega_C\!\left(
-\frac{S}{K^{10}(d+\log_2(K+1))\log_2(Kd+2)}
+\frac{S}{K\max\{d,K\log_2^2(K+1)\}\log_2(Kd+2)}
 \right). \qquad (15)
 ```
 
-For fixed $K$ and linear mass, set $`d=1`$. A bounded subsequence of available settings already rules out $`r=o(S)`$ along the full sequence. This conclusion needs no regularity of the budget as a function of $n$.
+At linear mass set $`d=1`$. The lower bound is $`\Omega(S/(K^2\log_2^3(K+1)))`$ for $`K\log_2(K+1)=o(n)`$, with the implied constant depending on the allowed mass multiple. A bounded subsequence of available settings already rules out $`r=o(S)`$ along the full sequence. This conclusion needs no regularity of the budget as a function of $n$.
 
 ## A single list attaining a reciprocal saving
 
@@ -39,7 +39,7 @@ A\le S\,2^{O(d)},\qquad r=O\!\left(\frac{S}{K d\log_2(d+2)}\right).
 \qquad (16)
 ```
 
-The exponents of $K$ in (15) and (16) leave a quantitative gap. For fixed $K$ they match in $n,d$. For growing $K$ the upper bound at $`d=1`$ proves the other direction of the threshold.
+For fixed $K$ these bounds match in $n,d$. They also match for growing $K$ when $`d\ge K\log_2^2(K+1)`$ and $`Kd=o(n)`$, since then $`\log_2(Kd+2)=\Theta(\log_2(d+2))`$. At $`d=1`$ the upper bound proves the other direction of the threshold, with a quantitative gap for growing $K$.
 
 ### Bits of the first link
 

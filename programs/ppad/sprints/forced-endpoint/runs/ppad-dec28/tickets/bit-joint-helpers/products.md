@@ -21,7 +21,7 @@ F_a(x)=\sum_{i:a\in A_i} c_i T_i(x),\qquad
 F_{z(x)}(x)=1\quad\text{for every }x.
 ```
 
-The ordinary cube $`C_i`$ fixes one complete forbidden lifted pattern **in any link**, with arbitrary further original literals. The factor $`H_i`$ is a conjunction of affine helper literals on consistent evaluation. Both polarities are allowed throughout. All their linear parts together span $`U\le\mathbb F_2^X`$ of rank $r$. Ordinary literals are separate from the rank. The allowed settings $`A_i`$ include those specified by fixing any subset of the unrestricted output bits. For the lower bound they may even be arbitrary subsets, and the construction uses ordinary literals. Only the declared outputs may be read as unrestricted functions. Evaluate definitions consistently, with no proof terms for wrong gate rows. No approximation, free randomness or input-dependent redesign of the list is allowed.
+The ordinary cube $`C_i`$ fixes one complete forbidden lifted pattern **in any link**, with arbitrary further original literals. The factor $`H_i`$ is a conjunction of affine helper literals on consistent evaluation. Both polarities are allowed throughout. All their linear parts together span $`U\le\mathbb F_2^X`$ of rank $r$. Ordinary literals are separate from the rank. The allowed settings $`A_i`$ include those specified by fixing any subset of the unrestricted output bits. For the lower bound they may even be arbitrary subsets, and the construction uses just equality tests on the output bits. Only the declared outputs may be read as unrestricted functions. Evaluate definitions consistently, with no proof terms for wrong gate rows. No approximation, free randomness or input-dependent redesign of the list is allowed.
 
 Pay real absolute mass $`A=\sum_i |c_i|`$ once for the common list, even when the same term occurs in many frozen sums. Definitions and occurrences are counted separately. For unrestricted choice of $z$, existence of such a choice is equivalent to
 
@@ -34,7 +34,7 @@ At each input one residual must vanish. The proof will use (9) without paying th
 
 ## Finite bound
 
-Use $`\epsilon=1/(128K^2)`$ and $`\delta=2^{-80}K^{-8}`$ as in [the distance lemma](diameter.md). For an integer $`t\ge8K^2`$, take $N$ the least power of two at least $`2^{24}t`$ and require $`4096N\le n`$. Define
+Use $`\epsilon=1/(128K)`$ and $`\delta=2^{-80}/(K^2\lceil\log_2(K+1)\rceil^2)`$ as in [the distance lemma](diameter.md). For an integer $`t\ge8K`$, take $N$ the least power of two at least $`2^{24}t`$ and require $`4096N\le n`$. Define
 
 ```math
 D_0=\lfloor N/(64\cdot4097)\rfloor,\quad q=\lfloor D_0/8\rfloor,\quad
@@ -45,8 +45,8 @@ W=\lfloor m/h\rfloor M/(16384N).
 Thus $`q\ge7t`$. We claim
 
 ```math
-r\le\delta W/64\quad\Longrightarrow\quad
-A\ge\frac{W}{1024K}\,2^{t/(2K^2)}. \qquad (10)
+r\le\frac{W}{64}\min\{1,t\delta\}\quad\Longrightarrow\quad
+A\ge\frac{W}{1024K}\,2^{t/(2K)}. \qquad (10)
 ```
 
 We use exactly the following facts from [the earlier folded windows](../bit-even-violations/fold.md) and [activity law](../bit-even-violations/activities.md), at `b769f6445c7f50a804bccb5646451211723359c2`.
@@ -66,10 +66,10 @@ H=\{\ell:\mu_\ell\le128KA/W\}.
 
 Since $`|D_i|\le2b_i`$ and $`2b\,2^{-b/(4K)}\le16K`$ for all $`b\ge0`$, the sum of incidences is at most $`16KA`$. Thus at most $`W/8`$ coordinates lie outside $H$.
 
-Apply (1) to $`U_0=U|_H`$ to get the larger space $V$ and its weights $`w_{p\ell}`$. Under the rank hypothesis $`D=\dim V\le W/32`$. Mark all bits outside $H$ and the supports of all words of $V$ of Hamming weight at most $6t$. A basis drawn from those short words covers their support union. The marked set $L$ has
+Apply (1) to $`U_0=U|_H`$ to get the larger space $V$ and its weights $`w_{p\ell}`$. Mark all bits outside $H$ and the supports of all words of $V$ of Hamming weight at most $6t$. By the short-word conclusion of the lemma and the rank hypothesis, the marked set $L$ has
 
 ```math
-|L|\le W/8+6tD.
+|L|\le W/8+4r\max\{1/\delta,12t\}\le W/8+3tW/4.
 ```
 
 Call a choice good if $`|P_j\cap L|\le q-t`$. By disjointness at least half are good.
@@ -97,7 +97,7 @@ A_j=\sum_i |c_i|p_{ji}.
 Disjointness bounds the first contributions to the sum of $`A_j`$ by $`16KA`$. Interchange the other sums and use the active incidence cap and (1). This gives
 
 ```math
-\sum_{j\ {\rm good}} A_j\le16KA+(128KA/W)(D/32)\le17KA.
+\sum_{j\ {\rm good}} A_j\le16KA+(128KA/W)(r/16)\le17KA.
 \qquad (11)
 ```
 
@@ -121,20 +121,14 @@ For any list of $`1\le s\le K`$ term indices $`i_1,\ldots,i_s`$, repetitions all
 
 ```math
 \left|\nu_j\left(\prod_{a=1}^s T_{i_a}\right)\right|
-\le 4\cdot 2^s\,2^{-t/(2K)}\prod_{a=1}^s p_{j i_a}. \qquad (13)
+\le 4\cdot 2^s\,2^{-t/2}\prod_{a=1}^s p_{j i_a}. \qquad (13)
 ```
 
-Expand all affine literals into character half-sums. Their combined absolute coefficient sum is at most one, and every resulting mask $u$ lies in $U$. It suffices to treat the ordinary cubes times $`\chi_u`$. Put $`d=\sum_a b_{i_a}`$.
+Expand all affine literals into character half-sums. Their combined absolute coefficient sum is at most one, and every resulting mask $u$ lies in $U$. It suffices to treat the ordinary cubes times $`\chi_u`$. Let $d$ count the **distinct sites** in the union of the ordinary supports. Even with repetitions we have $`\sum_a b_{i_a}\le Kd`$. All frequencies in this expansion differ from $u$ on at most $2d$ bits.
 
-**Small total support, $`d\le t`$.** Every frequency has $`\pi(w)+u|_H`$ supported on marked coordinates by the weight bound above. Thus $`G_j`$ is constant on the translated expansion. When it is one, $u$ touches at most $`q-t`$ sites in all chosen windows together. Then $`B_j`$ is one throughout the expansion as well. Evaluate under $`\rho_j`$. Any exterior factor forces zero. Otherwise independent lifts give a raw literal times a signed half at fully fixed pairs, a constant or sign times a signed half at partially fixed pairs, and zero or a sign or one elsewhere. This preserves each full failure. Contradictions vanish. The ordinary observations add at most $t$ per logical link, including activity literals. Unrestricted exterior signs are covered by the activity estimate. Hence a forced mismatch gives the price $`4\eta`$, which implies (13) since each term touches $`P_j`$ and $`\eta\le2^{-t}`$.
+**Small union, $`d\le t`$.** Every frequency has $`\pi(w)+u|_H`$ supported on marked coordinates by the weight bound above. Thus $`G_j`$ is constant on the translated expansion. When it is one, $u$ touches at most $`q-t`$ sites in all chosen windows together. Then $`B_j`$ is one throughout the expansion as well. Evaluate under $`\rho_j`$. Any exterior factor forces zero. Otherwise independent lifts give a raw literal times a signed half at fully fixed pairs, a constant or sign times a signed half at partially fixed pairs, and zero or a sign or one elsewhere. This preserves each full failure. Contradictions vanish. The ordinary observations add at most $t$ per logical link, including activity literals. Unrestricted exterior signs are covered by the activity estimate. Hence a forced mismatch gives the price $`4\eta`$, which implies (13) since each term touches $`P_j`$, $`\prod_a p_{j i_a}\ge2^{-d/4}`$ and $`\eta\le2^{-t}`$.
 
-**Large total support, $`d\gt t`$.** Expand each ordinary cube separately on its fixed coordinates. Index the expansion by independent choices of masks $`e_a`$ on $`D_{i_a}`$. The absolute coefficient weights are uniform and sum to one before collection. Write $`w=u+\sum_a e_a`$. At each occupied site, equality of its two bits in $w$ imposes one independent equation, since it involves a free bit of some mask at that site and the sites use disjoint variables. The union of the supports of the cubes occupies at least $`d/s`$ sites. The absolute weight with only full pairs in $w$ is thus at most
-
-```math
-2^{-d/s}\le 2^{-d/K}.
-```
-
-This counts a repeated physical site only once, even across several copies of one term.
+**Large union, $`d\gt t`$.** Expand each ordinary cube separately on its fixed coordinates. Index the expansion by independent choices of masks $`e_a`$ on $`D_{i_a}`$. The absolute coefficient weights are uniform and sum to one before collection. Write $`w=u+\sum_a e_a`$. At each occupied site, equality of its two bits in $w$ imposes one independent equation, since it involves a free bit of some mask at that site and the sites use disjoint variables. The absolute weight with only full pairs in $w$ is thus at most $`2^{-d}`$. This counts a repeated physical site only once, even across several copies of one term. The same union size bounds the distance moved, including at every partial sum of the masks.
 
 Let $E$ be the subset of factor positions that are exterior. Inside the expansion replace $`G_j(w)`$ by the mixed difference
 
@@ -151,14 +145,20 @@ If (14) is nonzero, for **every** $`a\in E`$ some edge in that direction must ch
 \prod_a\big({\bf1}\{D_{i_a}\cap P_j\ne\varnothing\}+\lambda_{j i_a}\big).
 ```
 
-The hard cutoff keeps all nonzero moments used here bounded by four. Combine the full-pair weight with $`\exp(12\epsilon s d)\le 2^{d/(4K)}`$ to obtain $`2^{-3d/(4K)}\le2^{-t/(2K)}2^{-d/(4K)}`$. This proves (13).
+The hard cutoff keeps all nonzero moments used here bounded by four. Combine the full-pair weight with $`\exp(12\epsilon s d)\le 2^{d/4}`$ to obtain
+
+```math
+2^{-3d/4}\le 2^{-t/2}\prod_a 2^{-b_{i_a}/(4K)}.
+```
+
+This proves (13).
 
 ## Sum over the common list
 
 Apply the one fixed normalized functional to (9). The sum of absolute weighted costs in any setting is at most $`A_j`$, since it uses a subset of the original list. Equation (13) gives
 
 ```math
-1\le4\,2^{-t/(2K)}\big((1+2A_j)^K-1\big).
+1\le4\,2^{-t/2}\big((1+2A_j)^K-1\big).
 ```
 
-Consequently $`1+2A_j\ge2^{t/(2K^2)-2/K}`$. For $`t\ge8K^2`$ this gives $`A_j\ge 2^{t/(2K^2)}/16`$. Substituting $`A_j\le64KA/W`$ proves (10).
+Consequently $`1+2A_j\ge2^{t/(2K)-2/K}`$. For $`t\ge8K`$ this gives $`A_j\ge 2^{t/(2K)}/16`$. Substituting $`A_j\le64KA/W`$ proves (10).

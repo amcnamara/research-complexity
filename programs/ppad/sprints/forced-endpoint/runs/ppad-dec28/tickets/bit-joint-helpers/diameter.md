@@ -5,7 +5,8 @@ The application needs a test that reacts to **each** factor of a long product. W
 Let $`K\ge1`$ be an integer. Put
 
 ```math
-\epsilon=\frac{1}{128 K^2},\qquad \delta=2^{-80} K^{-8}.
+\ell=\lceil\log_2(K+1)\rceil,\qquad
+\epsilon=\frac{1}{128 K},\qquad \delta=\frac{2^{-80}}{K^2\ell^2}.
 ```
 
 Let $H$ be any finite set of coordinates and $`U_0\le\mathbb F_2^H`$ have dimension at most $r$. We identify vectors with their supports and use addition modulo two. A **minimal support** is a nonempty support in a space with no strictly smaller nonempty support from that space contained in it.
@@ -14,12 +15,12 @@ Let $H$ be any finite set of coordinates and $`U_0\le\mathbb F_2^H`$ have dimens
 
 ```math
 D=\dim V\le 2r/\delta,\qquad
-\sum_{i\ne j}w_{ij}\le D/32,\qquad
+\sum_{i\ne j}w_{ij}\le r/16,\qquad
 w_{ij}\ge\exp(-\epsilon |T|)\quad(i,j\in T)
 \qquad (1)
 ```
 
-for every minimal support $T$ in $V$. The sum counts ordered pairs.
+for every minimal support $T$ in $V$. The sum counts ordered pairs. In addition, for any $`t\ge1`$ the union of supports of words of weight at most $`6t`$ in $V$ has size at most $`4r\max\{1/\delta,12t\}`$. Both costs use the original rank bound $r$.
 
 ## Enlarge the space
 
@@ -62,15 +63,34 @@ a\notin V\quad\Longrightarrow\quad
 \log R_\gamma^V(a)\le-\delta/2\qquad(\gamma\ge\delta). \qquad (3)
 ```
 
+## Pay for the enlarged space using the original rank
+
+For every $`0\lt\gamma\le\delta`$,
+
+```math
+\gamma|H|-\log Z(\gamma{\bf1})=D\log 2-\log Z_\gamma(V)\le2r .
+```
+
+Indeed the ratio calculation applies to every intermediate space $L$. Each adjunction at $`\delta`$ thus multiplies $`Z_\gamma`$ by at least $`1+\exp(-\delta/2)`$ even at the smaller field. Its cost in the displayed deficit is at most $`\delta/4`$ by the arithmetic and geometric mean inequality. The starting deficit is at most $`r\log 2`$. Now use $`D\le2r/\delta`$.
+
+Write $`f(\gamma)=\log Z(\gamma{\bf1})`$. Its derivative is the sum of the sign means and its second derivative is the variance of their underlying sum. Convexity and $`f(0)=0`$ imply
+
+```math
+\sum_i(1-m_i(\gamma{\bf1}))=|H|-f'(\gamma)\le 2r/\gamma
+\qquad (0\lt\gamma\le\delta).
+```
+
+Take $`\gamma=\min(\delta,1/(12t))`$. For any bit $i$ on a word of weight at most $`6t`$, translation by that word pairs each vector having bit zero with one having bit one. Their probability ratio is at most $`\exp(12t\gamma)\le e\lt3`$ in either direction. Thus $`1-m_i\ge1/2`$. The asserted union bound follows.
+
 ## Choose one field and a distance
 
 Choose $`\beta\in[\delta,2\delta]`$ so that the covariances at $`k=\beta{\bf1}`$ satisfy
 
 ```math
-\sum_{i,j} C_{ij}(k)\le D/\delta^2. \qquad (4)
+\sum_{i,j} C_{ij}(k)\le 2r/\delta^2. \qquad (4)
 ```
 
-To see this, $`f(\gamma)=\log Z(\gamma{\bf1})`$ is convex with derivative the sum of the means and second derivative the variance of the sum of signs. The zero vector gives $`f(\delta)\ge\delta|H|-D\log2`$, hence $`f'(\delta)\ge |H|-D/\delta`$. Since $`f'(2\delta)\le |H|`$, average the second derivative on the interval.
+Indeed $`f'(\delta)\ge |H|-2r/\delta`$ and $`f'(2\delta)\le |H|`$. Average the second derivative on the interval.
 
 Abbreviate $`C_{ij}=C_{ij}(k)`$. For distinct indices put $`w_{ij}=\beta^2 C_{ij}/128`$. Equation (4) proves the cost bound in (1). We claim
 
@@ -88,7 +108,7 @@ Q(z)=\langle XY(1+zP)\rangle_k(1+zm)
 
 We have $`a=C_{ij}`$ and $`mb-m^2a-c=C_{ip}C_{pj}`$ by expansion. By (2), $`(\cosh v)^2|Q(z)|\le a`$. Take $`s=\beta/4`$. All three nodes $`0,-s,-2s`$ are available since $`\tanh\beta\ge\beta/2`$ for $`0\le\beta\le1`$ by concavity there. Their first and second differences give $`|c|s^2\le2a`$ and $`|b|s\le4a`$. Hence $`C_{ip}C_{pj}\le7a/s^2\le128a/\beta^2`$, proving (5).
 
-Consequently $`d(i,j)=-\log w_{ij}`$, with value infinity when the weight vanishes, is a distance allowing disconnected components. All logarithms in this lemma are natural.
+Consequently $`d(i,j)=-\log w_{ij}`$, with value infinity when the weight vanishes, is a distance allowing disconnected components. Unsubscripted logarithms in this lemma are natural.
 
 ## A cut grown from the middle
 
@@ -120,13 +140,15 @@ Split at $c$ and order **on both sides by increasing distance from the cut**. Fo
 
 ```math
 \min\{4\beta^2,512\exp(-u/2)\}
-\le16\beta^{3/2}\exp(-u/8).
+\le 4\beta^2{\bf1}\{u\le8\log(1/\beta)\}
++512\beta^2\exp(-u/4).
 ```
 
-Use the geometric mean with weights three quarters and one quarter. By integrating (8) against $`\exp(-u/8)/8`$, the sum of $`\exp(-|x_i-c|/8)`$ is at most $`96/\epsilon`$. The sum of the mixed changes is therefore bounded in absolute value by
+For the tail, one factor $`\exp(-u/4)`$ is at most $`\beta^2`$. The near pairs use only indices within $`8\log(1/\beta)`$ of the cut. By integrating (8) against $`\exp(-u/4)/4`$, the sum of $`\exp(-|x_i-c|/4)`$ is at most $`48/\epsilon`$. The sum of the mixed changes is therefore bounded in absolute value by
 
 ```math
-16\beta^{3/2}(96/\epsilon)^2\lt\delta
+\frac{\beta^2}{\epsilon^2}
+\left(4(96\log(1/\beta))^2+512\cdot48^2\right)\lt\delta
 ```
 
-using $`\beta\le2\delta`$ and the specified constants. This contradicts (6). The diameter bound gives (1), including singleton supports by the diagonal convention.
+using $`\beta\le2\delta`$, $`\log(1/\beta)\le84\ell`$ and the specified constants. This contradicts (6). The diameter bound gives (1), including singleton supports by the diagonal convention.
