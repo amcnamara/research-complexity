@@ -1,0 +1,40 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-half-labels",
+  "question": "For local use the exact print and projection model of bit-unbalanced-lists with fixed readable coordinates, arbitrary literal reuse, valid zero, exact first bit, every nonzero endpoint of either orientation within $\\lfloor m/2\\rfloor$ errors of a valid old label, and three joint uses counting all names. Can a fixed one of the two lists have only $O(m)$ actual arguments in the worst case with the other list and width unrestricted? Count genuine reads per direction on the same print. Treat all inputs required by the parent including detached components. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 14:32:48 UTC unless proof or a decisive counterexample warrants earlier handback.",
+  "family": "LOCAL",
+  "test": "A two-word covering of all labels at this radius does not implement the required choice on a valid graph. Test first exits and opposite orientations, including mixed prints.",
+  "verifies": null,
+  "summary": "At half label error, exponential width permits $7m+79$ forward reads or $7m+71$ backward reads on every print.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-unbalanced-lists",
+    "uses=ppad-dec28/bit-approximate-labels",
+    "uses=ppad-dec28/bit-linear-uses",
+    "uses=ppad-dec28/bit-occurrence"
+  ],
+  "subjects": [
+    "locality",
+    "subdivision"
+  ],
+  "significance": "The separate superlinear lower bounds for fixed error fractions below one half stop at the half-radius boundary. Either fixed direction can be small, even with detached components and mixed colours. The construction can also preserve endpoint orientation.",
+  "prior": "The parent supplies a lookup control without a source. Lee, Lemma 3.1 and Theorem 4.1(1b), gives forbidden-predicate elimination and binary locality. The directional read accounting for full literal projections is separate. Priority unresolved.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-half-labels/verify.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-half-labels/device.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-half-labels/half.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-half-labels/oriented.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-half-labels/Bank.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-half-labels/Clock.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-half-labels/Labels.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-half-labels/Oriented.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-half-labels/rows.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-half-labels/orientation.py"
+  ],
+  "published": "2026-12-29T11:33:30Z",
+  "obligation": "local",
+  "premises": "Ordered locality-two literal projection with unrestricted old literal reuse, valid zero, fixed readable coordinates and at most three joint genuine uses per target coordinate. Every nonzero endpoint on every source-valid print has the exact first bit and at most $\\lfloor(m-1)/2\\rfloor$ errors relative to an old answer. Repeated and ignored names count. For old print length $L$ the opposite list uses $\\Theta(2^L)$ reads.",
+  "gap": "Unreviewed hand assembly with partial Lean proofs and reduced address fixtures. Exponential width and fully charged print length $\\Theta(L2^L)$. No polynomial-width construction, simultaneous linear bound or obstruction to an unrestricted separator."
+}
