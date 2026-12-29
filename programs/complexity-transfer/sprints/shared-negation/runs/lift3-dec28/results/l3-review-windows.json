@@ -1,0 +1,48 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-windows",
+  "question": "Let $N$ groups each have $1\\le d_i\\le d$ binary coordinates for fixed $d$, and one input flag for each point of each group. Put $D=\\sum_i d_i$. On nonempty lists let $S_i$ be their binary affine hulls, $R=\\sum_i\\dim S_i$. Require a common tuple belonging to the hulls and satisfying an arbitrary fixed affine equation system on the coordinates. Reject any empty list. Circuits are nonuniform, zero error, paying once per physical binary AND, binary OR and unary NOT including input complements, with free inputs, constants, depth, wires and fan-out. For every fixed integer $g\\ge5$, can the decision restricted to any $g+1$ consecutive ranks be made with no NOT gates in $O_{d,g}(N^g)$ total size? Can the entire decision on all ranks be made in the same asymptotic size with at most $\\lceil\\log_2\\lceil(D+1)/(g+1)\\rceil\\rceil$ NOTs? In the fixed Lift2 ordered split family of the brief, take $P=16v$, both closures, singleton charge at the first core vertex, the prescribed labelled graph, matching and constants, and group boundary lists of extendible strings with equality at crossing incidences. Given the 64-cycle grouping with $D+1\\le v/1200$ and bounded group size, do these bounds including all list and selection costs give at most $\\lceil\\log_2 P\\rceil-17$ NOTs at size $O(P^6)\\le P^8$ on all sufficiently large orders, and at most $\\lceil\\log_2 P\\rceil-18$ at $O(P^7)\\le P^8$ when $2^{j-1}<v\\le(75/128)2^j$?",
+  "family": "CHECK",
+  "test": "Record previous exposure and freeze an independent adverse test before disclosure. Return a verdict for each claimed scope.",
+  "verifies": "l3-window",
+  "summary": "Confirmed the affine window and full-rank bounds, saving 17 NOTs at $O(P^6)$ on every large split host and 18 at $O(P^7)$ on the stated subsequence",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift2-dec27/l2-check-split"
+  ],
+  "subjects": [
+    "affine rank windows",
+    "negation complexity"
+  ],
+  "significance": "Sharing the projected affine relations fits seven consecutive ranks at degree six and eight at degree seven. Both leave room under the literal eighth-power cap for all sufficiently large orders in their stated ranges.",
+  "prior": "Kardeş v1, Lemma 5.1 and Theorem 5.2, treat Hamming intervals and fixed savings. Lift2 supplied the grouped rank circuit and the cut. The reviewed sharing reduces the stated exponent from $g+3$ to $g$. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-windows/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-windows/Ceilings.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-windows/Sharing.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-windows/audit.py"
+  ],
+  "published": "2026-12-29T00:05:05Z",
+  "obligation": "circuit",
+  "premises": "Fixed $d$ and integer $g\\ge5$, $N$ groups of dimensions $1\\le d_i\\le d$, total $D$, arbitrary fixed binary affine equations. Exact nonuniform physical AND, OR and NOT counts, empty lists rejected. Width $g+1$ uses zero NOTs. All ranks use at most $\\lceil\\log_2\\lceil(D+1)/(g+1)\\rceil\\rceil$ at the same $O_{d,g}(N^g)$ size. Fixed ordered split host with $P=16v$, both closures and the supplied 64-cycle cut $1200(D+1)\\le v$.",
+  "gap": "Only the four pinned files. The eighteen saving at $O(P^7)$ uses $2^{j-1}\\lt v\\le(75/128)2^j$. The exponent varies with the width. No growing saving at fixed degree, optimality or verdict on the later supplement. Formal checks cover transfer, stage arithmetic and ceilings, with hand proofs of the gate realization.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-28T23:55:57Z",
+      "test": "Try to force an uncharged test per restriction. First specialize to one-bit groups, where each live list is fixed to either polarity or free. Choose arbitrary coupled affine constraints whose consistency changes under a single fixing and stress the extreme difference of g ranks. Then use higher-dimensional nested lists with equal hull, empty intersections, dependent rows and multi-rank drops. Check both promise directions including off-window use of internal wires. Recount gates for a single many-window decision at the threshold g=5, looking for a missing factor N in decoding, filtering, signed tests, endpoint guards or selecting a start. Recompute both host ceilings at exact powers and 75/128 with all list costs.",
+      "exposure": "Returning CHECK after the pair and score reviews. I know the brief, program register, the Lift2 ordered split estimates including 32 and 64 cycles, the earlier rank recursion with width w at degree w+2, the shared active-flag selector and the weight-window argument of Kardeş. I saw run titles, search snippets and parts of the startup report during these reviews. No deliberate reading of this window proof or its checks, and no prior independent verdict on it."
+    },
+    "pin": {
+      "at": "2026-12-28T23:58:47Z",
+      "revision": "eeb35dde75116c6810c5b5b0054146a5b5e6c319",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-window/Window.lean": "712e8813ebef4eee053ea2917c120bfa306145578f0373c8b80ec6cdacd7c7fc",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-window/checks.md": "4abe5eb076bd7849d257196fd9fc8dd1cf2dff1952c80245669643211cefd252",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-window/proof.md": "97ed3bc7e83967179cd72ec4358c684d061bad6dd0659ece16fe7dbe55d283e8",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-window/replay.py": "1bcd84e84d95f193839a3b7d8584d22b32138455eb8d2ae389914dcff105f412"
+      }
+    }
+  }
+}
