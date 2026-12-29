@@ -1,0 +1,41 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-radius-margin",
+  "question": "For alternative, with polynomial box side and adversarial supplied face in bit-box-margin, classify the signed vote at radius bounded by $2^{(\\log_2\\log_2 t)^2}$ for $t$ boxes across a half. Seek the uniform reverse comparison or a sharp quantitative consequence for the complexity of a promised common-bit separator if it existed. Track radius in terms of printed length, side, label cost and actual population. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 10:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "DUAL",
+  "test": "Test the transition from the supplied perimeter bound to the earlier padding construction. Charge each binary dimension and gate address. Avoid inserting superpolynomial padding into a polynomial reduction. Include the effect of a publicly fixed pair, exact unanimity, and unrestricted answers on mixed prints.",
+  "verifies": null,
+  "summary": "At polynomial box side, a supplied face with inverse-polynomial margin and $R\\le 2^{(\\log_2\\log_2 t)^2}$ gives exactly the common first bit with two-sided certificates of $O(\\log^2 n)$ bits.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-box-margin",
+    "extends=ppad-dec28/bit-two-ports",
+    "uses=ppad-dec28/bit-succinct-seam",
+    "uses=ppad-dec28/bit-neutral-patches",
+    "uses=ppad-dec28/bit-agreement",
+    "uses=ppad-dec28/bit-check-agreement",
+    "uses=ppad-dec28/bit-access"
+  ],
+  "subjects": [
+    "Signed box charges",
+    "Short certificates"
+  ],
+  "significance": "A polynomial reduction with output length $O(n^d)$ gives a common-bit separator in time $2^{d^2(\\log_2 n)^2+O(\\log n)}$. A polynomial separator for the capped grid alone gives time $2^{O(\\sqrt a)}\\mathrm{poly}(n)$ on graphs of width $a$ through a larger image. The latter construction matches the pointer lower bound in the leading exponent. Exact vote unanimity makes a supplied face decisive.",
+  "prior": "The box-margin construction already supplies tagged copies, and the two-port result uses an agreeing second description with one or two active words. Here the words are short and may have arbitrary multiplicity. Díaz and Torán treat bounded nondeterminism. Babichenko and Rubinstein v2 give a first-bit query obstruction. Kontogiannis, Panageas, Pollatos and Yan v3 Section 4 is prior for signed correspondence. No withdrawn analytic degree assertion is used.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-radius-margin/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-radius-margin/band.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-radius-margin/queries.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-radius-margin/Band.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-radius-margin/Pointer.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-radius-margin/band.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-radius-margin/prefix.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-radius-margin/check.sh"
+  ],
+  "published": "2026-12-29T08:19:51Z",
+  "obligation": "alternative",
+  "premises": "Explicit labeller and address, fixed exterior, same-sign nonzero box charges per half and same-half coverage of every occupied box. Require $S\\le N^c$, $R\\le 2^{(\\log_2\\log_2 t)^2}$ and a fixed or inverse-polynomial relative margin below unanimity. The supplied face is arbitrary. The common first bit at locality $12$ and a nonempty unanimously tagged set of witnesses of $O(\\log^2 n)$ bits must agree. The reverse uses one row per word, $J$ oriented copies of $E$ endpoints, $L$ active words and one public pair, giving exactly $JE+2L+2$ full faces. Uniform maps preserve both sides and leave mixed answers free.",
+  "gap": "A polynomial reverse for the unrestricted common bit is equivalent to the existence of both short tests on its printed descriptions. This remains open. With only pointer access to arbitrary tables, polynomial setup and per-label cost force $\\log_2 N\\ge\\sqrt a-O(1)$ for width $a$. This does not price inspection of local truth tables or sharing. Test whether the two offsets used for a charged box can be shortened to $\\lceil\\log_2(2R+1)\\rceil+O(\\log N)$ bits. The full reductions are hand arguments with finite checks and partial Lean coverage. Independent review and priority remain open."
+}
