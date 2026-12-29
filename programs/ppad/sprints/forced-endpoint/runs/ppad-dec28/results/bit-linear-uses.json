@@ -1,0 +1,39 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-linear-uses",
+  "question": "For local, close the vertex-width gap in bit-occurrence. For an arbitrary source-valid explicit pair of locality-two maps on $m$ bits, can a uniform transformation preserve the exact mutual graph by subdivision plus isolates and at most the one harmless extra loop of the earlier comparison at width $O(m)$ with output locality two and at most three total named uses of each vertex coordinate across both maps? Keep the zero source, orientations, first bit and a fixed readable copy of old endpoint labels. Charge all new names, tables and input repetitions. Separate variable print rewrites from projections. No crossing normalization or path-length result alone is requested. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "LOCAL",
+  "test": "Test maximally uneven fan-out, multiple components and a spare inconsistent intermediate state that could form an extra label. Compare the linear-width endpoint bijection with the existing larger subdivision, checking which requirement fails if composed.",
+  "verifies": null,
+  "summary": "Binary-local maps admit labelled subdivision at linear width and three joint reads per bit. Projecting variable wiring requires $\\Omega(m\\log m)$ vertex bits.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-occurrence",
+    "uses=ppad-dec28/bit-agreement"
+  ],
+  "subjects": [
+    "locality",
+    "subdivision"
+  ],
+  "significance": "Linear width and three physical reads coexist when the printer computes the routing. Even unlimited literal repetition in a projection on variable names needs $\\Omega(m\\log m)$ vertex bits already for the labels of unary blue matchings. Length alone gives neither conclusion.",
+  "prior": "Rubinstein v2 Theorem 5.2 uses membership tests. Liao, Sotiraki and Zampetakis v1 Theorem 3.11 treats exact search. Lee v1.0.0 Theorem 4.1(1b) gives a binary endpoint bijection with repeated control reads. The earlier three-use layout pays logarithmically many full traces. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-uses/verify.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-uses/interface.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-uses/compiler.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-uses/names.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-uses/tests.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-uses/Clock.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-uses/Links.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-uses/Names.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-uses/fixtures.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-uses/replay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-uses/rows.cpp"
+  ],
+  "published": "2026-12-29T06:56:42Z",
+  "obligation": "local",
+  "premises": "All source-valid explicit binary-local pairs on $m$ bits, including mixed inputs. The uniform rewrite computes the wiring and uses $M=O(m)$ bits, at most $3M$ genuine names, $8M$ truth bits and $O(m\\log(m+1))$ printed bits. Each old truth position feeds at most $20Q$ literal copies with $Q=O(1)$. Uniform subdivision preserves zero, orientation, first bit and the full label. Only isolates and one extra loop are added.",
+  "gap": "The physical compilation, inverse laws and label-family argument remain hand proofs. Lean covers the clock, abstract ports and deletion budget. Independent review pending. The projection bound requires fixed output fields and readable labels. A separator need not retain labels. A matching projection upper bound for variable wiring remains open here."
+}
