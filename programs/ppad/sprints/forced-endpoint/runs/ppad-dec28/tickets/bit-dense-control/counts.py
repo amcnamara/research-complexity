@@ -63,6 +63,37 @@ def exact(m):
     return one, two
 
 
+def omissions(m):
+    """Keep P(0)=0 on omitted coordinates. Test all sets for small m."""
+    words = range(1, 1 << m)
+    stats = literal(m) if m <= 3 else None
+    w = rows(m)
+    tested = 0
+    for omitted in range(1 << m):
+        r = omitted.bit_count()
+        mass = Counter()
+        for t, v in permutations(words, 2):
+            key = t.bit_count(), v.bit_count(), (t ^ v).bit_count()
+            eq, diff, p0, p1 = entry_counts(m, *key)
+            s = p = 1
+            for k in range(m):
+                x, y = (t >> k) & 1, (v >> k) & 1
+                if omitted >> k & 1:
+                    a, b = w, w//2
+                else:
+                    a, b = (eq if x == y else diff), (p1 if x else p0)
+                    if stats is not None:
+                        assert a == sum(n for f, n in stats.items() if (f[0], f[t]) == (x, y))
+                        assert b == sum(n for f, n in stats.items() if (f[0], f[t], f[v]) == (0, 0, x))
+                s *= a
+                p *= b
+            mass[key] += s*p
+        assert len(mass) <= (m+1)**3
+        assert all(4**m * num <= 8**r * w**(2*m) for num in mass.values())
+        tested += len(mass)
+    return tested
+
+
 def direct(m):
     # Coordinate 0 (the low bit in these integers) is the colour.
     stats = literal(m)
@@ -103,6 +134,7 @@ def direct(m):
 
 if __name__ == '__main__':
     print('Row triples by address:', sum(local(m) for m in range(2, 5)))
+    print('Omitted sets by joint type:', sum(omissions(m) for m in range(2, 7)))
     for m in [1, 2]:
         direct(m)
     for m in [4, 8, 16, 32, 64]:
