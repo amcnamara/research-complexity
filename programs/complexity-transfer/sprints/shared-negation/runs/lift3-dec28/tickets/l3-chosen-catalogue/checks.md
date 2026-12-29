@@ -1,0 +1,31 @@
+# Scope and reproducibility
+
+## Comparison
+
+* [The interleaved check](../l3-review-cut/review.md) at `3397c9fb6eec20c8c0f4a7fdfa69c361e50bf897` concerns the sufficient path condition. [The earlier moving test and dispatch](../l3-moving-corrections/decision.md) at `a15e2ee4b6cb92feb4a704ea1966c3cae4926585` used a small fixed catalogue in the counterexample. Here the proof first enlarges an agreeing failed substitute, then compares the actual loss of large-component ports with the change of the [split boundary rank](../../../../../beyond-monotone/runs/lift2-dec27/tickets/l2-check-split/review.md). The word can have many horizontal changes. The strict reversal directly tests the implication the paths would need. The sign of the enlarged failure uses the original direct equations. It needs no price theorem for balanced columns.
+* [Opposite certificates](../l3-opposite-cuts/branches.md) at `c4c7c884caa1dfde94abc12269b81dd32fcefef0` give the small regions, propagation and final selection. [Whole-guest normalization](../l3-hidden-slopes/whole.md) treats full logical support. Here the positive recognition of surviving roles and both signs of their connectivity is needed specifically for optional links, empty sockets and arbitrary padding. Counting whole components by rounded volume permits separate **large** unknown controls with different weight menus. The [net growth bound](../l3-row-mass/growth.md) at `4ed35bb023fe3aa656b474ed48f8cd1c4213c0a4` supplies the stated parameter extension.
+* [Certified windows](../l3-certified-windows/raw.md) at `b1ecab80017e7723e527e53c65800afd5c4cfe4a` supplies the bypass identity and uncovered-tail accounting. The contemporaneous [signed-support result](../l3-essential-contacts/bands.md) at `96b2fad82cf8f1cecb62d8471d8e338d3deafa71` already permits polynomial lists of arbitrary small substitutions after its circuit, including their one-sided closures. The polynomial enumeration case alone is weak evidence. The present comparison includes unmarked linear pieces, mixtures through an exponential family of distinct shapes, arbitrary masks on the selected slices and the moving-order reversal on the same cheapest-count implementation. There is no claim of arbitrary signed dependencies on those linear pieces. [Interleaved mixing](../l3-interleaved-mixing/grid.md) at `c47b654f70263732451a6ee809b05729428b7c35` studies the costs of joins in clamped prefixes. Here the comparisons avoid extracting those joins.
+* [Fischer, 1996 revision, Theorems 4.1 and 4.3](https://engineering.yale.edu/application/files/8117/3688/9867/tr1104.pdf#page=19) separates inversion count from the size of a realizing network. [Amireddy, Jayasurya and Sarma, v1, Theorem 4.3](https://arxiv.org/pdf/2301.00136v1#page=17) gives a monotone decision tree from a circuit with few negations. [Kardeş, v1, Lemma 5.1 and Theorem 5.2](https://arxiv.org/pdf/2612.00464v1#page=10) uses bounded Hamming windows for a fixed saving in polynomial size. Neither tree height alone nor increasing that constant gives the uniform degree and actual hard-interval control needed here. The permission tests, count and gate estimates in these notes are deductions for the particular fixed host.
+* I searched the offline graph by inversion complexity, negations, shared permission products and unmarked layouts, including semantic history search. I sampled both edge directions for `10.1145/320941.320945`, `10.1007/3-540-07407-4_9`, `2301.00136`, `10.1007/978-3-030-58150-3_23` and `2612.00464`. The graph reported S2AG CS v2 on November 10, 2026, citing years from 2020, Crossref mappings in July 2026, arXiv metadata through December 25 and a December 26 OpenAlex sample on the last preprint. The latter had no S2AG corpus match. The local graph and some semantic indices warned of staleness. I checked the linked paper statements and searched current sources for negation limits and monotone decision trees. The journal and preprint editions were not reconciled. Priority is open. This is original ticket work with no independent review.
+
+## Checks
+
+From the repository root with Lean 4.19.0 and sibling Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` run
+
+```sh
+run=programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28
+t="$PWD/$run/tickets/l3-chosen-catalogue"
+python3 -B "$t/fall.py"
+python3 -B "$t/census.py"
+export LEAN_PATH="$(printf '%s:' "$HOME"/Workspace/math/.lake/packages/*/.lake/build/lib/lean)"
+for name in Fall Census
+do
+    (cd lean && "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true --root="$t" "$t/$name.lean")
+done
+node graph/github_math.cjs "$t/"*.md
+node --test graph/test_markdown_math.cjs
+```
+
+* [Fall.lean](Fall.lean) checks the lower bound from nonempty fibers, the floor crossing and strict reversal even with arbitrary low digits. [Census.lean](Census.lean) checks the rounded union test and unary omission. Printed axiom sets are contained in `propext`, `Classical.choice` and `Quot.sound`. Neither file formalizes the physical placement, law or complexity estimates.
+* [fall.py](fall.py) checked 5,008 small parity tables, 9,728 pinned extensions of the two-socket type, 62,208 extremal rounding cases and the exact rational slack. [census.py](census.py) exhausted a shortened two-cycle syntax with zero, conflicting and mismatched roles. It checked 24,576 one-bit increases of the derived tests and 2,380 clean surviving roots. Below the required minimum size there were 142,944 missed complement probes, which is why the upper test explicitly passes on small shapes. The script also checked 17,472 coarse choices and 81,680 raw interval cases, allowing wrong off-index flags. These are structural controls, not simulations at the asymptotic alphabet.
+* Replayed `pins.py` and `dispatch.py` at the moving revision, `windows.py` at the raw revision, the previous opposite, hidden-slope and fork controls and the reviewed joint projection test. The latter counted 111,169 ANDs, 83,111 ORs and three NOTs on the toy instance. The [residual replay](../l3-review-residual/verify.py) verified all fifteen pinned digests, reran the earlier Boolean tests and checked the earlier Lean files. The price transfer in (14) uses their reviewed mechanism under its stated slack. No test here credits independent verification of the new arguments.
