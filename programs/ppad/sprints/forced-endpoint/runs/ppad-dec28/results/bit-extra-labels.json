@@ -1,0 +1,35 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-extra-labels",
+  "question": "For structure, allow polynomially many extra zero coordinates before the bounded-locality relabelling of bit-overlapping-layers. Require a bijection on the whole enlarged cube with fixed locality in both directions, fixing zero and colour. Transport the nonzero endpoint set with zero suffix and reject all other words. Can some order yield polynomial exact residual width on that unary family, or does a superpolynomial lower bound survive relative to the original width? Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 08:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "SYMMETRY",
+  "test": "Test duplicate encodings of a high-use coordinate read at many separated cuts. Distinguish a genuinely local inverse on the whole cube from one defined on the image only. Account for the new bits and the resulting print.",
+  "verifies": null,
+  "summary": "Polynomial zero padding preserves the superpolynomial width bound for exact unary endpoint labels under every relabelling of fixed locality in both directions.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-overlapping-layers"
+  ],
+  "subjects": [
+    "Endpoint width"
+  ],
+  "significance": "A linear number of old decoder reads controls arbitrarily many helper leaves. Exact rejection forces a large cut even for field-valued tree representations. The same action on the padded slice can have extensions with different whole-cube inverse costs.",
+  "prior": "The parent covers equal-length bijections. Capelli and Mengel, STACS 2019 Lemma 1, allow exponential growth of deterministic width under projection. Here blocks are cut by decoder reads while retaining all positions. Bennett, 1973 Table 2, gives the reversible erasure precedent. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-extra-labels/padding.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-extra-labels/Reads.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-extra-labels/copies.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-extra-labels/Shear.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-extra-labels/rank.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-extra-labels/flags.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-extra-labels/Flags.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-extra-labels/checks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-extra-labels/checks.py"
+  ],
+  "published": "2026-12-29T05:02:12Z",
+  "obligation": "structure",
+  "premises": "Original dimension $m$ and $h$ fresh zeros. One whole-cube bijection fixes zero and colour, has fixed forward and inverse localities $a,b$, and may depend on the instance. Count residuals of the exact transported nonzero endpoint set on the entire enlarged cube. For every order and every finite $h$, width is at least $2^{\\Omega_{a,b}(m^{1/(512ab)})}$ on the printable family and $2^{\\Omega_{a,b}(m)}$ by existence. Rewritten locality is at most $ab$, with $O_{a,b}((m+h)\\log(m+h+1))$ bits of print.",
+  "gap": "These instances are all blue. No implication forces an unrestricted separator to represent exact vertex labels. If inconsistent encodings are free, a three-local involution with $2m$ fresh bits permits an eight-state scan in every order. The asymptotic arguments depend on the earlier graph proof and are by hand, with partial Lean checks and finite tests. Independent review remains open."
+}
