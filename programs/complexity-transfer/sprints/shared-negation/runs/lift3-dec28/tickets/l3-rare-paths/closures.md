@@ -1,0 +1,33 @@
+# Closing the selected families under raw changes
+
+There are two different extensions of [the signed selector](selector.md). The first adds coverage to the two bounds on the **original full promise**. The second gives an exact signed decision on **both full closures of a restricted generator family**. Keep the difference in scope.
+
+## Comparable data changes inside the residual
+
+Choose a fixed collection of tuple vertices before seeing the input. On just these vertices replace each tuple flag by its AND with the two tests that the opposite endpoint of each of the two cycle incidences offers the same address on that edge. Each test is an OR of raw port flags. Call the resulting raw vector $x'$. The procedure uses $`O(P)`$ positive gates.
+
+Every coherent row in $x$ remains a coherent row in $x'$, and $`x'\le x`$ retains any negative cover. Thus, in addition to the raw selected-weight tests, one may run the same tests using $x'$ with its own selected detector weights. Keep the reviewed pair on **raw** input. The two sets of short records add in the one total of [the selector](selector.md#one-total-and-a-residual). Even on the unrestricted problem, one may now request $G$ only where every such test was uncovered and the raw pair disagreed. A constant number of these normalizations fits the same cost with $J$ counting selected weights across them.
+
+For a physical example use one tuple per socket with unused nonzero labels on both cycle edges, outside all the [reserved banks](../l3-dependent-switches/connected.md#realization-with-dependent-directions) and with any remaining labels unused. Both opposite trees fix their incidences to zero, or the corresponding translated values. Starting from the singleton at each chosen tuple vertex, allow arbitrary additional tuples there that change at least one of these two incidences. The normalization removes all added tuples. This is a linear number of independent sites since the alphabet and host constants are fixed. It works uniformly for installations avoiding the same reserved labels. No location of an actual change, switch or code is supplied to the circuit.
+
+The local affine hull of a modified list can be larger than its normalized hull. To ensure actual negatives as well as positives, for the following example add only tuples obtained by changing the two fixed incidences, leaving all others unchanged. Even the larger local hull then cannot extend the old solutions. The fixed opposite incidences force the original tuple. Thus the global hull system has the old answer, including on an infeasible mask, which gives a cover by [the parity argument](../l3-dependent-switches/laws.md#dependence-and-the-two-endpoints). Free boundary success persists under enlargement, and the [rigid core obstruction](../l3-dependent-switches/connected.md#inside-the-actual-disagreement-set) is untouched. In particular, adding at each site the tuple flipping both incidences, one site after another, gives $`\Theta(P)`$ distinct comparable detector weights inside $Z$ since the local distance-two flag rises at each site. All normalize to one weight. Both signs at every stage of that variation, with arbitrary payload masks of the hidden ranks, are covered at the endpoint. This is a set of physical inputs with a shared normalization, not a claim that all detector values admit such a reduction.
+
+## One data weight and the two generated closures
+
+Fix one normalization above, possibly identity, and one weight $j$ of its detector $B$. Take as generators the promised masks from any of the following cases with this weight.
+
+1. All data on which the tree elimination is complete.
+2. All data satisfying the [balanced decomposition and distance hypotheses](balanced.md#selecting-the-pieces-from-data) whenever the relevant branch is used, so that the short record decides for every list.
+3. All [hidden rank families](routing.md#one-projected-space-and-both-signs) and their variations just described, with their actual normalized encoded lists. This includes both estimates for hard ranks and all choices of basis complements. More generally one may use any such activated instance in which the projected decomposition after the encoded match is of type 2 for all remaining live lists.
+
+Set $`U_0`$ to **all raw supersets** of the positive generators, and $`V_0`$ to **all raw subsets** of the negative generators. One circuit decides $`(U_0,V_0)`$ at size $`O(P^{31/4})`$ and $`\ell-L+O(1)`$ NOTs. It needs no generator, comparison direction or placement as input. These closures include arbitrary changes to the detector, control positions and rigid core. Generators can be chosen inside $Z$, but the closures themselves need not be contained in $Z$.
+
+To prove this, use the selected tests at $j$. Wherever these or the reviewed pair already decide, the decisions are valid. Otherwise follow these rules.
+
+* Accept above weight $j$ and reject below. On equality the entire normalized detector is identical to that of any comparable generator, because it is monotone and has the same weight. All data-only choices are therefore identical too.
+* The first two generator types are covered at equality. For the third, reject if the necessary compressed lists are nonlive. On live input compare the number of pairs among encoded lists to the single prescribed number $b$ in [the activation rule](routing.md#a-common-escape-at-the-logarithmic-scale). Accept above and reject below. When equal, each encoded list has exactly the same contents as on the comparable generator. Indeed all lists move by inclusion, and their total size is the same.
+* Consequently on that match the projected system used by the activated short record is unchanged. The balanced bounds there hold on every choice of remaining live lists, including changes at the scalar $q$. If a remaining list is empty no positive witness exists. Thus the activated decision is available at equality. Outside these cases a free answer suffices.
+
+The bits needed for these rules already have both signs after the single search. The second comparison needs only the encoded brackets on a live match of the first. For the negative direction, losing live input can never force acceptance. For the positive direction, live input on a generator persists under enlargement. This proves the result. In particular it does not charge the weight of $B$ afresh for each possible change to other vertices.
+
+The last tie-breaking rules are justified only by comparability with a generator of this restricted family. Applying them to arbitrary remaining words of $Z$ would require a new argument. The separate use of normalization for full-promise coverage above does not use those rules.
