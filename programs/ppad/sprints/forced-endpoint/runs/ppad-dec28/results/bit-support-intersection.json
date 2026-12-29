@@ -1,0 +1,37 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-support-intersection",
+  "question": "For promise, take two source-valid exact graphs specified by binary circuits with Boolean labels. Let $C_1,C_2$ be the nonempty sets of labels on all answers. A promise is that $C_1\\cap C_2$ consists of exactly one bit. Neither factor is designated pure. Can a uniform polynomial-size reduction to a single fixed-locality graph force that bit at every other endpoint? Allow arbitrary output on two mixed supports or disjoint supports. Seek an all-components reduction or a sharp obstruction in a nontrivial named model that goes beyond fixed functions of two observed labels. Charge every wire and table. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 08:02:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "PROMISE",
+  "test": "One mixed factor can sit on either side. Test a shared observed pair with different required answers, and distinguish a direct product obstruction from one that also survives seeing the underlying descriptions. The previous tuple product takes independent witnesses. Compare it to the common-support promise, without presuming their equivalence.",
+  "verifies": null,
+  "summary": "Forcing the unique common label by a uniform polynomial-time graph map would imply $\\mathsf{NP}=\\mathsf{coNP}$ and $\\mathsf{NP}\\subseteq\\mathsf{SPP}$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-parallel-labels",
+    "uses=ppad-dec28/bit-agreement",
+    "extends=ppad-dec28/bit-free-completion"
+  ],
+  "subjects": [
+    "Common endpoint labels"
+  ],
+  "significance": "Two fixed matchings already encode xSAT. A witness on disjoint inputs suffices for both class consequences even without off-promise normalization. Requiring no witnesses there instead characterizes $\\mathsf{NP}\\subseteq\\mathsf{SPP}$ for signed verifiers.",
+  "prior": "Even, Selman and Yacobi, Theorem 4, via Goldreich Section 5.1, give xSAT. Megiddo and Papadimitriou, Theorem 2.1, give the total-search obstruction. The signed refinement uses the SPP definition of Fenner, Fortnow and Kurtz. The sharp cost uses Chevalley–Warning and the pinned clock construction. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-support-intersection/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-support-intersection/support.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-support-intersection/boundary.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-support-intersection/routing.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-support-intersection/price.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-support-intersection/Support.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-support-intersection/Routing.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-support-intersection/Degree.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-support-intersection/check.py"
+  ],
+  "published": "2026-12-29T04:48:26Z",
+  "obligation": "promise",
+  "premises": "Two source-valid exact binary circuit graphs with a unique common Boolean label. A deterministic polynomial-time writer sees both full descriptions. Every output endpoint must agree on promise. Invalid off-promise prints have a checkable fallback. With $L$ free name bits per matching, the sharp polynomial decision tree cost is $L$ total degree over $\\mathbb F_2$. At print degree cap $d$, set $q=\\lceil L/d\\rceil$. Locality two takes $\\Theta(q)$ printed bits with variable names or $\\Theta(q\\log(q+1))$ with fixed wiring on this family.",
+  "gap": "The class conditions characterize normalized signed verifiers. They do not supply a polynomially computable bijection and inverse with common interior words. No class separation or unrestricted reduction is proved. The degree bound is linear on the explicit family. Exponential probes require hidden predicates. Lean covers matching supports, certificate and signed inductions, partial bijections and the degree obstruction."
+}
