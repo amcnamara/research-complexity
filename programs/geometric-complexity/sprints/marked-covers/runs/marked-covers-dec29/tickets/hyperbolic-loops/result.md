@@ -1,0 +1,39 @@
+# Hyperbolic integral homology spheres with disjoint short readings
+
+**Author result for `sparse`.** The disjoint marked family in [local-loops](../local-loops/result.md) admits **one closed hyperbolic integral homology sphere** per input with the very same joint five-sheeted responses. For the specified deterministic graphs of order $N$ this takes $`\Theta(N)`$ tetrahedra, bounded vertex stars and $`\Theta(N)`$ pairwise disjoint simple edge loops of bounded length. The construction is deterministic, costs polynomial time and prints $`O(N\log(2N))`$ bits. The score and its coefficients play no part in the construction. The proof is a candidate for independent review.
+
+## General transfer
+
+[The transfer theorem and algorithms](transfer.md) work for any connected closed oriented simplicial PL 3-manifold $M$ with $n$ tetrahedra and at most $B$ incident tetrahedra per vertex. Fix an integer $`q\gt8`$. The output $P$ is hyperbolic, has $`O_{B,q}(n)`$ tetrahedra with bounded vertex stars, and contains a bounded subdivision of the **whole** input edge graph. A degree-one integral homology equivalence $`p:P\to M`$ fixes that graph. Pullback is a bijection on **all** based homomorphisms to each group of exponent dividing $q$, preserving the image and all simultaneous evaluations of based loops in that graph. The map and inverse on edge presentations for any fixed finite target are polynomial time. The theorem needs neither the sparse construction nor the preprint bound.
+
+The construction starts with the [startup report](../../reports/2026-12-29-153405-startup.md) at `6bfdbd66982430fca1f0c2d8984f2125106141f2`. Add two fixed hyperbolic homology spheres with trivial target actions by connected sum to force a nonhyperbolic meridional filling. In the drilled exterior the meridian is now exceptional, so distance $q$ certifies the **particular** $1/q$ filling by [Lackenby–Meyerhoff, Theorem 1.2](https://arxiv.org/pdf/0808.1176v1#page=1). The common-exterior equation $`\rho(\mu\lambda^q)=\rho(\mu)`$ handles the actions. Work directly on the triangulated input. No return to a surgery diagram is required.
+
+Two quantitative steps make this work for short disjoint marks.
+
+1. [Drill with a local chain](framing.md). In the second barycentric subdivision with $T$ tetrahedra, orient the boundaries of the dual disks of edges colored $01$ and $23$. Switch the two outgoing successors at each edge of a contact spanning tree. This retains all $4T$ signed half-edges and gives a single null-homotopic tour. Insert Myers's tangles with those port pairings. Local cones change the chain boundary to the actual knot. The signed intersections with a provisional parallel give a bounded framing correction **per interval** even when the total correction grows linearly. A [winding example](verification.md) shows why the choice of directions needs justification in the general theorem.
+2. [Fill with a rotating disk](cap.md). For $m=4T$ longitudinal intervals, use $q$ identical sectors, each triangulated from alternating ends. Identify the top disk with the bottom one sector backwards. The raw cap costs $9qm$ tetrahedra, or $540m$ at $q=60$. Its side lattice maps to the preferred longitude and meridian basis with columns $(q,1)$ and $(1,0)$. The distributed correction converts the first column to $(q,1-qk)$ in the provisional basis for linking number $k$. The integral homology relation is exactly the meridian. All overlays and collars cost $`O_{B,q}(m)`$ more tetrahedra with bounded stars. The tube and caps miss the old edge graph.
+
+## Specialization to the earlier family
+
+The input here is the [routing claim](../local-loops/routing.md) and [layout proof](../local-loops/family.md) at `2e5b175566e938b4b69abae7ea8fb992f900951a`. They supply the integral homology sphere, its simultaneous monodromies, and the short disjoint marks. More generally the same composition works whenever the routing claim supplies a host on $s$ vertices with fixed degree and earlier-path bounds. Its cost remains $O(s)$ tetrahedra. If a block construction uses a regular cell gluing, take its bounded local simplicial subdivision before applying the theorem.
+
+Set $q=60$, the least common multiple of the integers from one to five. Thus every permutation in $`S_5`$ has order dividing $q$. The bijection commutes with simultaneous relabeling and preserves transitivity, so it carries all connected covers up to isomorphism over their respective bases, in both directions. Take basing paths for the marked loops in the old edge graph, and subdivide these paths and the loops by the printed edge map. Every based permutation agrees. In particular no new conjugations between the two factors of a pair reading arise. Only the short simple loops themselves are marked. A root path used to evaluate a conjugacy-invariant trace need not be part of that loop.
+
+For $`d=(5-\mathrm{tr})/4`$ from the permutation trace, the simultaneous vectors on $P$ are therefore exactly
+
+```math
+\left\{\big((x_v)_{v\in V(G)},(x_v\oplus x_w)_{vw\in E(G)}\big):
+x\in\{0,1\}^{V(G)}\right\}.
+```
+
+This includes the zero vector. The same cover bijection works for all scores, so every maximizing orbit and every tie survives. For the deterministic hierarchy the previous host has $s=O(N)$. Bounded subdivisions preserve simplicity, disjointness and the length bound. The $N$ singleton marks already force a linear lower bound on tetrahedra since they have distinct vertices. Printing all the marked cycles still costs $`O(N\log(2N))`$ bits.
+
+Put $`x_v=d_v`$ and $`z_{vw}=(d_v+d_w-d_{vw})/2`$. At every response $`z_{vw}=x_vx_w`$. Maximizing $`-\sum_{vw\in E(G)} z_{vw}`$ gives zero, and a convex combination attains it exactly when all its positive-weight terms have independent support. Hence the exposed face is $`\{(x,0):x\in\mathrm{STAB}(G)\}`$, including the whole hull when there are no edges. This is the original graph face in the same coordinates.
+
+**Conditional formulation consequence.** The layout uses the deterministic construction of [Pelleriti and Pokutta v1, pp. 39–41 and Appendix E](https://arxiv.org/pdf/2612.35578v1#page=39). The separate **EXTERNAL-PREPRINT S1** premise is [Theorem B.1 and equation (B.1)](https://arxiv.org/pdf/2612.35578v1#page=38) for those graphs. With it, ordinary exact LP inequality count and real SDP order are $`\exp(\Omega(N))`$ by one face equation and projection, with equations free. The bound is exponential also in tetrahedra. The [earlier signed-score implication](../local-loops/family.md) survives verbatim for fixed $`\alpha\ge1`$ with a common feasible region, fixed exact representatives and the stated multiplicative upper bounds including the zero optimum. This uses equality of the entire response set. The new transfer makes no estimate for differences of formulations or for unrestricted computation. The [logarithmic overhead for arbitrary bounded-degree graphs](../local-loops/scope.md) in that routing class also survives. A universal linear host remains open.
+
+## Verification and decision
+
+[Reproduction commands, finite checks and formal scope](verification.md) include a singular disk construction, three dual complexes, twelve actual triangulated caps, 48 lattice checks and [Lean proofs](Slope.lean) of the signed lattice arithmetic. The topology and polynomial printing argument are proofs by construction. The executable checks cover selected pieces. No hyperbolic metric data, uniform metric length bound, or independent verdict is supplied.
+
+[Prior work and search limits](prior.md) distinguish established existence, degree and exponent results from the claimed size and marking guarantees. The next decision should be an independent review of the general theorem, especially the allowable Myers port maps, the signed intersection calculation and bounded incidence at the attaching seams. The sparse input needs its own review even if the transfer stands.

@@ -1,0 +1,35 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "hyperbolic-loops",
+  "question": "Can the disjoint-loop family in local-loops at 2e5b175566e938b4b69abae7ea8fb992f900951a be made hyperbolic while keeping $O(N)$ tetrahedra, uniformly bounded vertex stars, disjoint bounded simple marked edge loops, and the exact joint five-sheeted responses? Seek one uniform output with polynomial printing cost independent of scores, or a quantified obstruction to a construction class. Account for all changes to framing, marks and incidences. A general transfer on bounded-incidence triangulated integral homology spheres is welcome. Compare the startup report at 6bfdbd66982430fca1f0c2d8984f2125106141f2, Myers and the common-exterior equations. Distinguish any dependence on local-loops and S1 from the new geometric transfer. Structural only, no solver development or cryptanalysis. Protect this decision through 18:34:05 UTC unless decided earlier.",
+  "family": "SPARSE",
+  "test": "Try to break linearity with a large preferred framing or a high-valence solid torus. Supervisor conjecture to test: after barycentric coloring, select edges of color pairs $01,23$. Each face contains one. Can the boundaries of their dual disks be spliced into a single oriented dual tour with a bounded local filling chain after tangle replacements? Price the actual $1/60$ gluing. Keep any stronger alternative available.",
+  "verifies": null,
+  "summary": "The local-loops family admits hyperbolic integral homology spheres with $O(N)$ tetrahedra, bounded vertex stars and identical joint traces on disjoint short loops.",
+  "outcome": "candidate",
+  "links": [
+    "extends=marked-covers-dec29/local-loops"
+  ],
+  "subjects": [
+    "geometry",
+    "topology"
+  ],
+  "significance": "The same disjoint short marks preserve all joint connected five-sheeted responses and all ties on one hyperbolic integral homology sphere. The stable-set face survives with linear tetrahedron count.",
+  "prior": "The startup report supplies the common-exterior padding. Myers Lemma 5.1 and Theorem 6.1 give the drilling, Gilmer Proposition 2.8 the exponent invariant, and Baker, Boileau and Wang Propositions 2.3–2.4 related surgery maps. Compare Kegel et al. v2 Proposition 3.5. Priority for the marked linear construction remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/hyperbolic-loops/result.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/hyperbolic-loops/transfer.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/hyperbolic-loops/framing.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/hyperbolic-loops/cap.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/hyperbolic-loops/verification.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/hyperbolic-loops/Slope.lean",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/hyperbolic-loops/check.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/hyperbolic-loops/prior.md"
+  ],
+  "published": "2026-12-29T16:17:59Z",
+  "obligation": "sparse",
+  "premises": "For fixed $B$ and integer $q\\gt8$, one connected closed oriented simplicial PL $3$-manifold with $n$ tetrahedra and vertex stars bounded by $B$ yields one hyperbolic output with $O_{B,q}(n)$ tetrahedra and bounded stars. A degree-one integral homology equivalence fixes the subdivided edge graph and preserves all based actions of exponent dividing $q$ by pullback. At $q=60$ apply the pinned local-loops realization to the deterministic S1 layout. Printing costs polynomial time and $O(N\\log(2N))$ bits, independent of scores.",
+  "gap": "Author proof awaiting independent review of the Myers port choices, local framing and incidence after gluing. Lean covers signed lattice arithmetic. The sparse application uses local-loops. Exponential ordinary LP and SDP bounds additionally require Pelleriti and Pokutta v1, Theorem B.1 on that layout. No metric length bound or universal linear graph realization is inferred."
+}
