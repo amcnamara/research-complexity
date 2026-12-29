@@ -1,0 +1,39 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-correction-count",
+  "question": "For alternative, in the named possibly neutral box model of bit-neutral-location, determine whether the number of answers requiring correction can be bounded by $O(S)$ with $O(1)$ label probes per stage, instead of the quadratic bound from subset copies. Permit arbitrary graph redesign and a single shared correction word. Seek a strict improvement or an obstruction covering every redesigned graph. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 12:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "TOPOLOGY",
+  "test": "Require all-component correctness, including detached components. Count all physical answer copies, charge the source setup and correction verification, and distinguish the optional mixed triple from a guaranteed occupied candidate. Test a separate pure supplied face and no supplied face.",
+  "verifies": null,
+  "summary": "With constant label probes per stage, a named box that may be neutral forces $\\Theta(S^2)$ corrected answers in the worst case, even after arbitrary graph redesign. One word suffices, with or without a separate pure supplied face. Guaranteed occupation reduces the budget to one.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-neutral-location",
+    "uses=ppad-dec28/bit-minority-budget",
+    "uses=ppad-dec28/bit-port-parity",
+    "uses=ppad-dec28/bit-hidden-ports",
+    "uses=ppad-dec28/bit-two-ports",
+    "uses=ppad-dec28/bit-succinct-seam"
+  ],
+  "subjects": [
+    "topology"
+  ],
+  "significance": "Disjoint terminal regions force distinct observations. Many replay on one mixed board. Counting physical names gives a sharp bound even with a shared flip word and even if the total cancellation count is disclosed. One bit locating cancellation inside the named box suffices for at most one correction.",
+  "prior": "Kontogiannis et al. arXiv:2609.23879v3 Section 4 supplies the broad signed correspondence. Spakowski and Tripathi Lemma 3.1 supplies the singleton conflict method. The earlier named-box result gave a linear product. Priority for the area bound remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-correction-count/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-correction-count/geometry.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-correction-count/exact.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-correction-count/Area.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-correction-count/tiles.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-correction-count/bands.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-correction-count/overlay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-correction-count/evidence.md"
+  ],
+  "published": "2026-12-29T09:52:32Z",
+  "obligation": "alternative",
+  "premises": "Side $S$, at most three ports per box, nonzero charge in occupied boxes, sign agreement by half, optional mixing only at the named address. Count every non-source endpoint in all components. Exact deterministic label access includes setup, complete source or raw checks and each proposed flip test. Each answer admits at most one successful word. The lower bound holds at $t=2$ with fixed southwest colour and odd parity when supplied.",
+  "gap": "The bound concerns label access even on short circuits. It leaves unrestricted reading of wiring and the tradeoff at $O(\\log S)$ raw probes open. The two global count disclosures are separate. Lean verifies finite counting given the replay and hit conditions. The full argument awaits independent review."
+}
