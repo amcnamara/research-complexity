@@ -1,0 +1,54 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-unary",
+  "question": "Let $S,P:\\{0,1\\}^m\\to\\{0,1\\}^m$ have at most one input per output. Print their $2m$ records in order, each with one arity bit, a one-based name in $\\lceil\\log_2(m+1)\\rceil$ bits and two truth bits in lexicographic order. Zero-pad unused name and table positions. Thus $N=2m(3+\\lceil\\log_2(m+1)\\rceil)$. Edges are exactly $x\\to y$ with $S(x)=y$ and $P(y)=x$. Require $P(0)=0$, $S(0)\\ne0$, $P(S(0))=0$. All nonzero vertices with exactly one incident direction have the same first bit. Write $C_m(\\eta)$ for the least absolute coefficient sum of one finite real linear combination of indicators of affine systems over $\\mathbb F_2$ on the whole print, with pointwise absolute error at most $\\eta$ for that bit on all promised prints and no constraint elsewhere. Systems may differ without rank or width restrictions, with unrestricted real precision, no helpers and no randomness. In one variant count constants in the sum, in another allow one free real offset. For both variants as $m$ grows, do $\\log_2 C_m(0)=\\Theta(N)$ and $\\log_2 C_m(\\eta)=\\Theta_\\eta(\\sqrt{N\\log N})$ hold for each fixed $0<\\eta<1/2$?",
+  "family": "CHECK",
+  "test": "Independent review of the stated claim only.",
+  "verifies": "bit-affine-terms",
+  "summary": "For unary prints with either constant convention, $\\log_2 C_m(0)=\\Theta(N)$ and $\\log_2 C_m(\\eta)=\\Theta_\\eta(\\sqrt{N\\log N})$ for every fixed $0\\lt\\eta\\lt1/2$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Unary affine mass"
+  ],
+  "significance": "The drop at fixed positive error holds on the full unary promise for every sufficiently large dimension. Independent proofs use sampling in disjoint groups and interpolation at squared nodes for positive error, and projection on dead names for exact error.",
+  "prior": "The pin cites Nisan and Szegedy (1994), Example 3.11, for the Chebyshev construction and compares Eberhard, Manners and Mrazović, Theorem 4.1, on bijections. No external lower bound is needed. Priority and other localities are outside this check.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-unary/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-unary/Moments.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-unary/Select.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-unary/words.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-unary/duals.py"
+  ],
+  "published": "2026-12-29T05:44:04Z",
+  "obligation": "mass",
+  "premises": "One deterministic finite real sum of arbitrary affine-system indicators on the entire one-based unary print of length $N=2m(3+\\lceil\\log_2(m+1)\\rceil)$. No helpers. Pointwise on all promised words with other values free. The upper bounds pay for constants and both lower tests have total weight zero, allowing a free offset.",
+  "gap": "No gap found in the pinned unary statement. Lean checks signed bounds, sampling, norm and permutation lemmas. The graph, Fourier and approximation arguments and their assembly remain hand proofs. This is a coefficient cost. A transfer to computational hardness would need control of the mass of general implementations.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T05:04:06Z",
+      "test": "I will first test whether the unary promise forces a low-mass shortcut. Classify tails and heads as fixed sets of the two affine composites, check isolated points, loops and extraneous components by direct small enumeration, and compare with any proposed extension. For lower bounds I will restrict affine indicators including inconsistent and constant systems and use their character expansion. A free offset demands a zero-sum witness. At positive error I will stress the dual margin near one half and possible low-degree leakage, and independently bound coefficient growth on the upper construction. Test one-based address padding and m just across powers of two to distinguish all sizes from a subsequence and retain the logarithmic factor.",
+      "exposure": "In this session I checked the endpoint model, agreement, locality two, signed shared-pool parity and the ordered gate bound. I saw program and sprint context, unary sensitivity witnesses and the distinction between printed names and the coordinates they address. I know general Fourier and polynomial approximation methods. I have not examined the proof or checks for this unary mass statement."
+    },
+    "pin": {
+      "at": "2026-12-29T05:04:27Z",
+      "revision": "2a44339bfb25ac29635ad6ccbeab19d0ff4f74c2",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-affine-terms/Bounds.lean": "d1e3024e21b6a92f603c408341aa3e0f0a97612222ae1fdce246081dc1472848",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-affine-terms/Flags.lean": "b23f55b1aac0b9285882add094588346f726791d48f5a2d347639b7b431fefb0",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-affine-terms/Suffix.lean": "49ccfa8f9bf0c39cf13b1e73835eefd72c9861effeba5fdbe68183e8b2b6cd36",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-affine-terms/controls.py": "701b74947ccb6afb0c8241ff0a1766c29c46f89529f9da127bcc61dafdee469c",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-affine-terms/face.md": "5f9f8812cead8a428d8be0f558833b491c3a3396d39273b889aecad1b52f376d",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-affine-terms/flats.py": "51d67fc04054152a84b6e181d423c1fe32ea61e3e7d0cfcbc59207f36fa24ccf",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-affine-terms/lower.md": "b4ec97b45d697cd6ebd0729135ec5bd4a016ad4551cba8da4e4753b9e7658897",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-affine-terms/result.md": "ac49dd6389921c55a1e0562d573ec8072168624c4a5c5273eccf01a73525b420",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-affine-terms/unary.md": "458c49316cda637d65c420fcfa5d9eccdb4fc75a8bf6ea16a0ad3aef37187038",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-affine-terms/unary.py": "a1aed9358a233bd721dfaecaaa84c4f2403bfc189e639e72e584b62eee79270c",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-affine-terms/upper.md": "abe9539a79f4f4203c536712035e6b61a4504c65db9e790174c17681679acc67",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/results/bit-affine-terms.json": "3d10d931ecaa9b96cac2abd7ca32087eda155bc5480bb58af791bbf771bbe21c"
+      }
+    }
+  }
+}
