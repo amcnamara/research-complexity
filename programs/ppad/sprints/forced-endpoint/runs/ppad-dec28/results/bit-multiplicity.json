@@ -1,0 +1,30 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-multiplicity",
+  "question": "Compare unambiguous and bounded-multiplicity certificates for the same exact forced bit with exactly one versus exactly three other endpoints. Determine which inference in a lower-bound route needs uniqueness. Charge witness length and state the promise for each claim. Structural research on synthetic graphs only. No solver development or cryptanalysis. Record an independent prediction before comparisons. Protected from claim until 06:32:48 UTC, with early handback for a complete proof or decisive counterexample.",
+  "family": "UNIQUE",
+  "test": "Test whether a distinguished witness can be verified locally when a disconnected source and sink share its colour. Separate ambiguity of this verifier from lower bounds on any verifier.",
+  "verifies": null,
+  "summary": "The unique colour witness can switch from sink to extra source, and one endpoint reduces to three at unchanged locality $K\\ge2$",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "endpoint multiplicity"
+  ],
+  "significance": "Any lower bound for the one-endpoint bit would transfer to three at the same $K\\ge2$. An extra source suffices for the bit even when endpoint neighbourhoods fail to identify the distinguished sink.",
+  "prior": "The control gives endpoint tests. Ghosh, Goldberg and Hollender, Definitions 2.7–2.8, treat unique full search. Liao, Sotiraki and Zampetakis, Lemma 3.12, give the failed-test flip. Both preprints are v1. The exact multiplicity map and labelled neighbourhood controls are derived here. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-multiplicity/proof.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-multiplicity/Multiplicity.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-multiplicity/lift.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-multiplicity/Lift.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-multiplicity/neighbourhoods.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-multiplicity/neighbourhoods.py"
+  ],
+  "published": "2026-12-29T03:15:30Z",
+  "obligation": "promise",
+  "premises": "Use explicit mutual maps at fixed locality $K$, valid source zero, and exactly one or exactly three other endpoints of one colour. Each exact promise has an unambiguous $m$-bit vertex certificate per true bit. The uniform map from one to three has width $15m+4$, locality $\\max(K,2)$ and length $O_K(N)$. Only the neighbourhood tests restrict observation.",
+  "gap": "The path terminus and arbitrary coordinate projections need more than common colour. Local indistinguishability does not constrain a separator reading the whole description. No unrestricted time lower bound, reverse reduction or general unambiguity verdict for the untagged union follows."
+}

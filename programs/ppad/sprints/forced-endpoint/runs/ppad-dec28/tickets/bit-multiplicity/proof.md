@@ -2,7 +2,7 @@
 
 UNIQUE · [Promise obligation](../../../../../../OBLIGATIONS.md) · Candidate proof · [Lean](Multiplicity.lean)
 
-**Finding.** With exactly three other endpoints the extra source alone certifies the bit unambiguously. It is on the *other* path. In fact the decision problem with one other endpoint reduces to the one with three, with vertex width $`10m+2`$ and locality at most $K+2$. This gives a direction for transferring a lower bound. No such time bound is assumed or established.
+**Finding.** With exactly three other endpoints the extra source alone certifies the bit unambiguously. It is on the *other* path. In fact the decision problem with one other endpoint reduces to the one with three, with vertex width $`10m+2`$ and locality at most $K+2$. The [stronger construction](lift.md) keeps the same locality for $`K\ge2`$ at width $15m+4$. The [neighbourhood tests](neighbourhoods.md) isolate exactly what is lost for sink witnesses. No time lower bound is assumed or established.
 
 ## What the verifier counts
 
