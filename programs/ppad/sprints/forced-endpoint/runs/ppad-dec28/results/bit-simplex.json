@@ -1,0 +1,32 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-simplex",
+  "question": "Test an embedding in a specified fixed triangulation with explicit boundary labels. Account for all fully labelled simplices, orientation, decoding costs and description growth. Distinguish general circuits from fixed-locality output where relevant. Structural research on synthetic graphs only. No solver development or cryptanalysis. Record an independent prediction before comparisons. Protected from claim until 06:32:48 UTC, with early handback for a complete proof or decisive counterexample.",
+  "family": "GEOMETRY",
+  "test": "Check subdivision across a shared facet and the outer boundary for a fully labelled simplex decoding the wrong colour.",
+  "verifies": null,
+  "summary": "The common half of every full triangle is polynomially equivalent to the forced endpoint bit at locality four, preserving each witness and its sign.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "geometry",
+    "locality"
+  ],
+  "significance": "The fixed geometric promise and the locality-four endpoint promise have uniform exact reductions in both directions. Arbitrary midpoint labels can create a wrong-colour pair invisible to signed counts.",
+  "prior": "Chen and Deng TR06-037, Lemma 3 and Section 5, already decode any trichromatic triangle. Compare Rubinstein Theorem 5.2 and Liao, Sotiraki and Zampetakis v1 Theorems 3.11 and 4.8 on local traces and Exact-EOL. The signed bijection, literal half and four-input table derivation here carry no priority claim.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simplex/geometry.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simplex/reverse.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simplex/tiles.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simplex/reverse.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simplex/Filling.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simplex/Guards.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simplex/Clock.lean"
+  ],
+  "published": "2026-12-29T03:15:10Z",
+  "obligation": "alternative",
+  "premises": "Use the fixed triangular grid of side $64\\cdot 2^m$, the stated boundary, a general Boolean label circuit and the least horizontal coordinate of each full triangle. In both directions all noninitial witnesses correspond by bit and sign, even on mixed valid inputs. A labeller with $g$ gates gives $O(g+m)$ graph bits at locality four and $O((g+m)\\log(g+m+1))$ printed bits including wiring. The forward labeller need not have fixed locality.",
+  "gap": "The comparison preserves the promise. It supplies no lower bound against every polynomial-time separator with arbitrary mixed answers. Test that implication under full circuit inspection. Lean covers the filling, guards and clock identities only."
+}
