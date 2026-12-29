@@ -1,0 +1,35 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-width",
+  "question": "Fix an incidence width for local constraints defining mutuality and compare it to the graph on strings. Determine which width controls a proposed representation bound at fixed locality, including the cost of any decomposition. Structural research on synthetic graphs only. No solver development or cryptanalysis. Record an independent prediction before comparisons. Protected from claim until 06:32:48 UTC, with early handback for a complete proof or decisive counterexample.",
+  "family": "WIDTH",
+  "test": "Build a family with simple components and tangled local dependencies. Check whether redundant wires alone explain the gap.",
+  "verifies": null,
+  "summary": "A family of locality-two matchings has a one-entry colour rule but needs $\\log L=\\Theta(\\log m+k)$ for smooth decomposable Boolean circuits marking endpoints at incidence width $k$.",
+  "outcome": "candidate",
+  "links": [
+    "uses=rep-dec25/cr-amplify",
+    "uses=rep-dec25/cr-width"
+  ],
+  "subjects": [
+    "treewidth",
+    "decomposable circuits"
+  ],
+  "significance": "A matching of strings can force exponential cost for representing its labels, even on unrelated trees, with no corresponding cost for the forced bit on the family. The one-input case separates a joint layout from separate tests.",
+  "prior": "Robertson and Seymour (5.1), Amarilli et al. Lemma 7.18 and Theorem 8.3, and Korhonen Theorem 1.1 supply width precedents. Marosi sections 4 and 5 treat positive interaction laws. The earlier copy controls and conditional affinity bounds inform the support-with-zeros argument. The local matching constructions and bounds await independent review. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-width/width.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-width/Copies.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-width/selectors.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-width/Selectors.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-width/Moment.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-width/check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-width/checks.md"
+  ],
+  "published": "2026-12-29T03:18:25Z",
+  "obligation": "structure",
+  "premises": "Explicit fixed-locality tables and wires, full length $N$, valid blue source. On the two-input matching family of either colour, $m$ is word length and $k$ is treewidth of the graph of centres, within constant factors of essential incidence width. Charge layout acquisition. Smooth decomposable circuits on labelled words allow arbitrary reuse. Measure exact Boolean support or a nonnegative law within fixed total variation error below one of uniform on the support. Each tree term fixes its own layout before seeing the word.",
+  "gap": "A colour separator need not cover or sample the labelled endpoints. On this family $S_c(0)$ already gives the answer. To transfer, force coverage from correctness on the full promise despite free mixed answers and unrestricted sharing. Cross-cut signed cancellation is also uncontrolled."
+}
