@@ -1,0 +1,43 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-simultaneous-rows",
+  "question": "For local, take the surviving predecessor with one active XOR and one nonaffine binary row of bit-four-excess. The two binary proposals act on $M$ bits with a valid zero source, at most three joint printed uses of any bit and at most four bits used three times. Do the actual depth multiplicities and the second forward row force a polynomial source-path bound even for unbounded reduced delays? Alternatively produce a compatible family escaping the bound, distinguishing a long initial segment from a complete promised graph. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 09:02:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "LOCAL",
+  "test": "Test the simultaneous constraints on both forward rows and a terminal failure beyond the finite startup comparisons. A new obstruction must apply to arbitrarily large reduced delays, or force a scale bound from the physical reads. Preserve exact source conditions, components, print cost and the distinction between path length and colour complexity.",
+  "verifies": null,
+  "summary": "For two binary-local maps on $M$ bits with a valid zero source, at most three joint reads per bit and at most four third reads, the source path has fewer than $(100(M+1))^{16}$ edges, including the remaining XOR case.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-four-excess",
+    "uses=ppad-dec28/bit-width",
+    "uses=ppad-dec28/bit-conjugacy"
+  ],
+  "subjects": [
+    "locality",
+    "treewidth"
+  ],
+  "significance": "The two starting signals cannot sustain the remaining XOR branch at any delay scale. Two-use permutation padding can still force exponential labelled width at fixed path length and label count. For unary rows the two free partitions give a width criterion and a separate slot inequality prices paired copies.",
+  "prior": "Alcolei, Perrot and Sené v3 Theorem 3 treats asynchronous XOR reachability. Demongeot et al. v1 Theorem 6 covers periods of double circuits. Here both maps must agree on one finite path. The label comparison uses the earlier single-tree rank argument with two physical reads per padding bit. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-rows/verify.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-rows/runs.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-rows/window.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-rows/physical.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-rows/labels.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-rows/Runs.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-rows/Window.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-rows/Physical.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-rows/Transpose.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-rows/replay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-rows/samples.txt",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-rows/physical.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-rows/blocks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-rows/Exchange.lean"
+  ],
+  "published": "2026-12-29T06:04:14Z",
+  "obligation": "local",
+  "premises": "Two printed arity-at-most-two maps on $M$ bits, a valid zero source, at most three joint uses per input and at most four inputs with three uses. All components and both colour promises allowed. At most $2M+4$ names and $8M$ truth bits with $O(M\\log(M+1))$ total bits. Width means one exact tree tensor on the original endpoint labels.",
+  "gap": "The physical reduction and global counting argument remain paper steps. Lean checks the symbolic sample exclusions, selected local identities and the example stopping time. Independent review pending. The same length, label count and use vector allow very different labelled widths. No implication forces a colour separator to retain these labels."
+}
