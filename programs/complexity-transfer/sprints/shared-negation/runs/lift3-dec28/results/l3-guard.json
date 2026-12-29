@@ -1,0 +1,44 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-guard",
+  "question": "Can a guard handle a small set of exceptional prefix outcomes without a separate circuit per outcome? Prove the guard on every early mismatch with shared internal gates. Price a physical implementation and exhibit the smallest conflicting continuations if it fails. Determine when a common monotone comparison can absorb exceptional transcripts without enumerating their continuations. Allow early mismatches on negatives. Track the exact gate overhead and any increase in the required monotone hardness premise at the same scale. Use the fixed Lift2 ordered split family, singleton charge, both closures, zero error and physical gate accounting of the shared-negation brief at c060812c806717c8acbca153a2de1d39121b3dfc. Separate the $P^8$ comparison from any changed degree or promise. Structural circuit analysis only. No cryptanalysis or solver development. Protect this question through the hour-three decision at 02:31:29 UTC unless proved, refuted or blocked earlier.",
+  "family": "GUARD",
+  "test": "Prove the guard on every early mismatch with shared internal gates. Price a physical implementation and exhibit the smallest conflicting continuations if it fails.",
+  "verifies": null,
+  "summary": "One staged correction circuit of cost $T$ removes $j$ early NOTs at size $s+T+3j$, but the split selector forces many expensive corrections on every large hard product.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift2-dec27/l2-check-shallow",
+    "uses=lift2-dec27/l2-dependence",
+    "uses=lift2-dec27/l2-check-uniform",
+    "uses=lift2-dec27/l2-check-split",
+    "extends=lift3-dec28/l3-prefix"
+  ],
+  "subjects": [
+    "shared negation gates",
+    "monotone comparisons"
+  ],
+  "significance": "The guard handles early negative exits and keeps one copy of the continuation. On the full split selector even the root correction can cost exponential monotone size. The pair packing test identifies a missing input for a stronger same-family count.",
+  "prior": "Xie Lemma 17 after Cruz and Fathi Lemmas 7 and 8 and Theorem 9 cover fixed comparisons, clipping and addition. Lift2 supplies the scalar normalization, fixed-prefix guard and reviewed selector. PREFIX, PRODUCT and SPREAD overlap on rank coverage. This use forces actual matches through a second comparison. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-guard/result.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-guard/guard.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-guard/Guard.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-guard/replay.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-guard/staged.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-guard/Staged.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-guard/bands.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-guard/Bands.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-guard/selector.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-guard/selector.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-guard/matches.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-guard/Matches.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-guard/matches.py"
+  ],
+  "published": "2026-12-29T00:19:54Z",
+  "obligation": "reuse",
+  "premises": "Fixed ordered split circuit and NOT order, singleton charge, both closures, zero error and physical $s\\le P^8$. Positive staged tests of cost $T$ read only raw inputs and producer bits through the current stage. On one positive wire product the $P^8$ pair test comparison uses block cost above $4P^{10}$ at the same logarithmic scale under the three Lift2 lower premises. Literal $P^8$ block hardness gives a constant fraction of that pair budget on the selector.",
+  "gap": "A full width-four separator saving sixteen forces many costly reversed pairs on every large eligible product. Under a growing saving it remains open whether one product has few disjoint costly pairs and enough joint test budget. No new unrestricted lower bound or independent review."
+}
