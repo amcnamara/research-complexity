@@ -1,0 +1,43 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-approximate-labels",
+  "question": "For local, test the width obstruction of bit-variable-projection when every nonzero endpoint need only agree with the original sink in all but $\\lfloor m/100\\rfloor$ of the $m$ specified readable coordinates, with the first bit exact. Keep the ordered literal projection of the entire print, source zero, binary locality, three joint references and old inputs consisting of a two-edge source path and isolates. Allow arbitrary extra sources and sinks of either direction, provided all their labels meet the same requirement. Is $M=\\omega(m\\log(m+1))$ still necessary, under clearly stated external premises if needed? Seek a genuine quantitative robustness bound or a construction eliminating it. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 13:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "LOCAL",
+  "test": "Separate multiplicity from inexactness. For exact labels, test weighting all nonzero endpoint lifts by sink minus source instead of assuming uniqueness. For approximate labels allow different error locations at every lift. Require a charged simultaneous label comparison, even if some desired outputs are repeated or corrupted on every copy. Include the constant-colour control. Keep the earlier fixed-reservation argument conditional and leave its review separate.",
+  "verifies": null,
+  "summary": "Under the tensor premises, every fixed label error fraction below one forces $\\omega(m\\log m)$ joint reads and width even with extra endpoints of either direction.",
+  "outcome": "conditional",
+  "links": [
+    "extends=ppad-dec28/bit-variable-projection"
+  ],
+  "subjects": [
+    "locality",
+    "subdivision"
+  ],
+  "significance": "The peak simultaneous genuine read count is $\\Omega(m\\log m)$ unconditionally even at arbitrary width. The stronger conditional bound implies the same width obstruction under the joint cap. The old path has two edges, target length is free and preserving just blue takes two reads.",
+  "prior": "The parent used direction to force a unique lift with exact labels. Signed balance is prior. Here a signed expansion corrects different error sets at every lift, using at most $8N$ processed records for $N$ comparisons at one percent plus a single residual batch. General fixed fractions use Holmgren and Rothblum Corollary 19. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-labels/verify.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-labels/projection.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-labels/live.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-labels/correction.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-labels/routing.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-labels/physical.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-labels/restriction.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-labels/boundary.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-labels/Correction.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-labels/Live.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-labels/Peel.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-labels/Prune.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-labels/replay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-labels/live.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-labels/physical.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-labels/boundary.py"
+  ],
+  "published": "2026-12-29T10:39:41Z",
+  "obligation": "local",
+  "premises": "Full ordered binary literal projection, valid zero source and at most three genuine uses of any vertex coordinate jointly. Every nonzero endpoint of either orientation must have the exact first bit and at most $\\lfloor\\delta m\\rfloor$ errors on the specified label, for fixed $0\\le\\delta\\lt1$. The superlinear result uses Uniform destinations without ports, or Exact batches and the parent fixed-reservation property with ports. At one percent the conversion to exact products is elementary.",
+  "gap": "The parent fixed-reservation property remains conditional and its independent review separate. The external tensor theorems are inputs. Lean checks sublemmas. The total bound does not require superlinear use in each direction separately. No conclusion about an unrestricted colour separator follows from these blue examples."
+}
