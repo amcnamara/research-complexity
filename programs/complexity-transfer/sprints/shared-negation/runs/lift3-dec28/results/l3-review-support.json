@@ -1,0 +1,62 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-support",
+  "question": "Fix the labelled Lift2 ordered split family, constants, split trees, requests, matching and singleton charge at the first core vertex before all circuit choices. Assume induced packing, Index lifting at the fixed $q=2^{32784}$ and connected rational Tseitin degree. On $P=16v$ raw ports let $U$ consist of all supersets of coherent binary edge-address rows and $V$ of all subsets of common binary two-entry edge-table words respecting the local parity charges. For the fixed logarithmic catalogue, $F_+$ requires simultaneous feasibility of the enabled affine star hulls in each region separately with free boundary. For $F_-$ every vertex must have some containing region with an assignment supported on its internal edges giving an element of its own hull and a direction of the hull at each other vertex there, with direction zero for empty lists. Let $Z=\\{F_-=0,F_+=1\\}$, $X=U\\cap Z$, $Y=V\\cap Z$. Let $\\ell=\\log_2 P$. For every fixed real $a\\ge4$, is the following true for every sufficiently large order? There exist probability laws $\\mu,\\nu$ on $X,Y$ respectively and a constant $c_*>0$ independent of the order. Put $t=\\max_B(\\mathbb E_\\mu B-\\mathbb E_\\nu B)$ over positive circuits having at most $P^{a+1}$ binary AND and OR gates, $d_j=\\mathbb E_\\nu x_j-\\mathbb E_\\mu x_j$ and $c_j=t+d_j$. Require $0\\le t\\le P^{-2}$, $\\sum_j d_j=\\Theta(\\ell)$ and $0\\le c_j\\le O(\\ell/P)$ uniformly over ports. With $w=\\lfloor c_*\\ell\\rfloor$, every set $S$ of raw ports and every circuit $F$ of total size at most $P^a$ using raw inputs, constants, binary AND and OR and the complements of ports of $S$ alone satisfy $\\mathbb E_\\mu F-\\mathbb E_\\nu F\\le(\\sum_{j\\in S}d_j)/w+o(1)$ with uniform error over $S,F$. The circuits are deterministic and nonuniform, with no side information. Charge each physical binary gate and each input NOT once including shared producers, with all $|S|$ NOTs included in the total for $F$. Depth, wires, constants, inputs and fan-out are free. This is a distributional claim. If you are awaiting a citation after recording your independent test and exposure with the freeze command, yield the turn immediately so the queued citation can reach you. Continue only on the designated citation and pin before inspection.",
+  "family": "CHECK",
+  "test": "Record the independent adverse test and prior exposure before disclosure. Return a scoped verdict on the stated statement.",
+  "verifies": "l3-mean-gap",
+  "summary": "Under the three Lift2 premises one pair of residual laws bounds every allowed raw classifier by $\\mathbb E_\\mu F-\\mathbb E_\\nu F\\le d(S)/\\lfloor c_*\\ell\\rfloor+O(P^{-3/8}\\sqrt{\\ell})$ uniformly in $S,F$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-product",
+    "uses=lift3-dec28/l3-review-law",
+    "uses=lift3-dec28/l3-review-projections",
+    "uses=lift2-dec27/l2-check-uniform"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "distributional lower bounds",
+    "complemented inputs"
+  ],
+  "significance": "The same laws have $0\\le t\\le P^{-2}$, $\\sum_j d_j=\\Theta(\\ell)$ and $0\\le c_j\\le O(\\ell/P)$, so constant advantage requires $\\Omega(P)$ complemented raw inputs. Lean verifies the positive cut recurrence and an independent product calculation. Exhaustive small classifiers include negative signed sums.",
+  "prior": "Kardeş v1 Lemma 5.1 clips a monotone target on a weight interval. The present cuts test every cheaper extension of an erroneous classifier. Compare O’Donnell Theorem 8.35 on product laws, Koroth and Sarma Theorem 1 on depth and orientation and Jukna and Lingas Definition 1.2 on term width. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-support/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-support/Extensions.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-support/Contrast.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-support/check.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-support/verify.py"
+  ],
+  "published": "2026-12-29T04:25:00Z",
+  "obligation": "circuit",
+  "premises": "Fixed labelled Lift2 ordered split family with the original constants, requests, trees, matching and charge at the first core vertex. Assume induced packing, Index lifting at $q=2^{32784}$ and connected rational Tseitin degree. Use $P=16v$, $\\ell=\\log_2 P$, full closures and the specified logarithmic regional residual. For every fixed real $a\\ge4$ and all sufficiently large orders the laws on $X,Y$ precede all deterministic nonuniform choices of $S,F$. Positive tests have budget $P^{a+1}$. Classifiers cost at most $P^a$ for binary AND, OR and all $|S|$ raw NOTs, each physical gate once with free inputs, constants, wires, fan-out and depth. No side information.",
+  "gap": "Only the assigned raw complement assertion is checked. Computed complements, other weight regimes and an exact answer on the full promise remain separate. The physical installation, hardness application, distribution choice, gate accounting and asymptotics are hand arguments.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T03:48:09Z",
+      "test": "Try a singleton complement with a large positive marginal gap, a set concentrating all negative gaps, a sparse set detecting which physical piece is active, and the full support with an exact signed decision. Check whether mixing hard pieces genuinely spreads all ports while keeping the same laws, small directed advantage and logarithmic total drift on the residual. Test the normalized bound by converting a counterexample with arbitrary shared positive computation and complements on S into positive threshold or clipped tests, tracking the signed drift of S rather than its cardinality. Verify all recursions or averaging costs fit the one-power overhead, including the maximum support and tiny or zero drift. Check that the error and width constant are independent of S, the circuit and order.",
+      "exposure": "Returning CHECK reviewer. I reviewed earlier shared-negation claims including the projection and residual constructions, scores and windows, sparse controls, mean weight advantage and the two-law veto statement. I have seen related reports, the linear-data summary about light complemented inputs, the computed-input score discussion, weighted tests and historical search matches. I know the direct permission installation and finite minimax arguments. For this assignment I used only the statement and scoped startup material. I have not newly inspected the linked proof, evidence or supervisor test."
+    },
+    "pin": {
+      "at": "2026-12-29T03:48:27Z",
+      "revision": "42a097028f6d120fb27a2a6c2731abac35c61d17",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-mean-gap/Force.lean": "4d4abac7d18dc0b33fd580d425740876b0343b9baf31e36bf0d939980c6fedc2",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-mean-gap/Hidden.lean": "1aa2cb037c36220f127d4454ee5dfe9ad1124b37ac87d642f5d367e16adb4d17",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-mean-gap/Joint.lean": "2c65ce1c309210c17412490eb9819aa1d4701cc4b9b7078ebd98aa8cb42e644e",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-mean-gap/edits.md": "f4312c76efd236a5001fe1c4b306b23a06cfc345b8c8d0e3d24c7d375530a34c",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-mean-gap/edits.py": "f9c9d355580e32bdf4d533d84a8eacc13e68cc6dd3e36f5c46596414276719e8",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-mean-gap/force.md": "83ac6dd64fa3f22bbd5a1674cf2c84d9695d631a3093ad19a2b9fb410b87ced0",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-mean-gap/force.py": "a51bb3af0b9114676ebe34cc4c8d716d9f1edda26ff8ce261cf0e154704c23f8",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-mean-gap/hidden.md": "27516dde422533a3f50933f80b1e44f9ee0bc1fae9d8bc3d5bb0c60377a7f4a0",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-mean-gap/hidden.py": "04d953bb6384134ab6e792b6df71ae41e707a2fa4848db2b433445a1332bbd62",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-mean-gap/joint.py": "6fab25418d1a107554ebbbb0f29ade872314a70b7384d35a3a3972134df00cf4",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-mean-gap/record.md": "28cdc70961fb14d474d2151b0b6492cc79ba15a44481ac9349b8987897ac18b1",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-mean-gap/return.md": "edeb874314ca0c067f44dc81d84f40c560148e335549b77dd27335e624262454",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/results/l3-mean-gap.json": "2df93b99c5f21400981575ea61d919b7b8bece3b421f115c7c7239f85fd7b537"
+      }
+    }
+  }
+}
