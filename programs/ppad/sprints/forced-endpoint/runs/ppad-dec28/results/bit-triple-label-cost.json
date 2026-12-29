@@ -1,0 +1,36 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-triple-label-cost",
+  "question": "For alternative, replace the exponentially many answers of bit-global-symbols by an arbitrary hidden set of three distinct $n$-bit words, as realized by bit-three-prefixes. Charge one call for an arbitrary Boolean function of the word, answered by its value on some member of the set. The witness can change, identical queries agree, and no other input information is available except up to $n^2$ membership tests including final candidates. Determine whether adaptive worst-case deterministic cost can be $n+o(n)$ or must exceed $(1+\\delta)n$ for some fixed $\\delta>0$. If necessary isolate the strongest quantitative obstruction for nonadaptive calls. This concerns label information only. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 10:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "SELECTOR",
+  "test": "Compare the persistent-witness control and the disjoint-triple bound with replies shared by many intersecting triples that have no common word. Include adversarial verification failures and distinguish one witnessed bit from the full support of several coordinates. The growing-count circuit comparison is a different question.",
+  "verifies": null,
+  "summary": "With three hidden $n$-bit names and $n^2$ candidate tests, deterministic recovery needs at least $3n-6\\log_2 n-2$ adaptive witnessed Boolean calls in the worst case.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-three-prefixes",
+    "uses=ppad-dec28/bit-joint-answers",
+    "uses=ppad-dec28/bit-global-symbols"
+  ],
+  "subjects": [
+    "joint endpoint observations",
+    "three endpoints"
+  ],
+  "significance": "A persistent witness costs only $n-\\lfloor\\log_2(n^2)\\rfloor$ calls for $n\\ge5$. Changing witnesses forces at least three times the leading cost. Fixed questions require a leading coefficient above $4.0672$. A coefficient below $15.5727$ suffices.",
+  "prior": "Chung, Graham and Leighton, Guessing Secrets, pp. 1–3 and 23, give the game and majority obstruction. Alon, Guruswami, Kaufman and Sudan, Theorem 12, give linear fixed cost with a small hitting list. Propositions 13–14 require pairwise intersection among possible inputs. The present bounds charge only a list hit with interleaved tests. Priority is open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-label-cost/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-label-cost/pools.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-label-cost/Pools.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-label-cost/controls.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-label-cost/fixed.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-label-cost/constants.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-label-cost/upper.md"
+  ],
+  "published": "2026-12-29T07:09:41Z",
+  "obligation": "alternative",
+  "premises": "All triples of distinct hidden $n$-bit names. Each arbitrary Boolean question returns one witnessed bit. The witness can change and repeated questions agree. The deterministic strategy has no other observations except up to $n^2$ membership tests including final attempts. Require a hit for every triple and every legal total reply rule. Computation is free.",
+  "gap": "The optimal leading constants and any advantage from adaptivity remain open. In the synthetic graph the printed successor of the source already gives one name. Charging hidden bits does not charge arbitrary circuit access or gate reuse."
+}
