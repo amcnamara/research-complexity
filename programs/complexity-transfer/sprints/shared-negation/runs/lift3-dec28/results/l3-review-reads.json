@@ -1,0 +1,57 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-reads",
+  "question": "On the fixed Lift2 labelled ordered split family at all sufficiently large orders $v$, keep graph, labels, split trees, requests, matching and first-core singleton charge fixed before the circuit. Put $P=16v$. Let $4v\\le w<w+g\\le12v$. Consider one deterministic nonuniform positive circuit on the raw ports. At both weights it accepts every superset of a coherent binary edge-address row and rejects every subset of a column defined by common two-entry binary edge tables with the prescribed parity equations. All other values are free. Require zero error. Inputs, constants, wires, depth and fan-out are free, each physical binary AND or OR costs one including shared gates counted just once. For every inclusion-minimal true set of the function computed by this circuit on its whole cube assume there is an accepting proof at this set in which no raw input occurs more than twice. Such a proof unfolds one true child at each OR and both at each AND down to inputs and constants, counting repeated occurrences separately. At size at most $P^a$ for any fixed $a>0$, must $g$ be bounded by a constant depending only on $a$ and the fixed family? At size at most $P^8$, is $g\\ge10250$ impossible eventually? If you are awaiting a citation after recording your independent test and exposure with the freeze command, yield the turn immediately so the queued citation can reach you. Continue only on the designated citation and pin before inspection.",
+  "family": "CHECK",
+  "test": "Record independent prior exposure and your own adverse test before disclosure. Give a scoped verdict on the two bounds.",
+  "verifies": "l3-two-uses",
+  "summary": "With a read-twice proof per minterm, the gap $g$ is bounded at each fixed polynomial size and $g<10250$ eventually at size $P^8$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-shared-columns",
+    "uses=lift2-dec27/l2-check-uniform"
+  ],
+  "subjects": [
+    "semantic read bounds",
+    "monotone circuits",
+    "Hamming weight windows"
+  ],
+  "significance": "Up to 32 earlier physical wire names suffice even for proofs with different hole placements. At $P^8$ the label count grows at most as $P^{256}$, while $1025$ flipped blocks give exponent $1025/4$. A common table certifies rejection of the entire mixed mask, with no need to test intermediate weights.",
+  "prior": "Jukna v3 Definition 2 describes the semantic degree restriction. The earlier single-split argument handled one read. Xiao and Huang v1 Theorem 3 counts read-once accepting walks on a different function. Here an ordered list of physical roots suffices for branching proofs with repeated leaves. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-reads/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-reads/Pieces.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-reads/overlap.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-reads/tables.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-reads/verify.py"
+  ],
+  "published": "2026-12-29T01:46:54Z",
+  "obligation": "compare",
+  "premises": "Fixed labelled Lift2 ordered split host, uniform expansion, matched core, first-core singleton charge, $P=16v$. One deterministic nonuniform positive circuit on raw ports, exact on both full closures at the two integer weights $4v\\le w<w+g\\le12v$. Each whole-cube minterm admits one proof with at most two occurrences per raw input. Count each physical binary AND or OR once, with free constants, inputs, fan-out, wires and depth. For fixed $a>0$ use size at most $P^a$.",
+  "gap": "The sufficient threshold is not claimed sharp. Neither a total leaf budget nor arbitrary raw reuse guarantees a light opposing position by this argument. No verdict on filters, signal models, other read bounds or unrestricted NOT complexity.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T01:34:27Z",
+      "test": "Try a shared subcircuit used twice under one AND, with identical supports or different OR choices on its two occurrences. A balanced break in occurrence count can leave no private raw coordinates on either side. Check whether a mixed proof still yields a forbidden negative at a tested weight, even if the mixed proof reads some inputs more than twice. Stress any restriction by pinned ones, repeated raw coordinates and minterms outside the promise. Count physical gates versus proof occurrences and recompute rounding, available padding and the exponent at the two extreme weights and gap 10250.",
+      "exposure": "I previously reviewed this run’s two-output merge, scores, windows and cover, formula and face restrictions, projected decisions, band selector and residual replay. I know the ordered split host, two-weight questions, positive projections and related sharing issues. I have seen run reports, related search hits and file names in earlier work. I do not recall inspecting a proof of this specific read-twice gap or its numerical cutoff."
+    },
+    "pin": {
+      "at": "2026-12-29T01:35:18Z",
+      "revision": "ca6ac5be4f03fc6d57d92044363f26241c8da4f8",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/Dual.lean": "f8915e1e66cb8d8eeb8c7626e5c584bb20ce99509a053a1a9b33b5934ee860aa",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/Splice.lean": "1a0fc907d56df62908f24c43acd719d5b62d9e33bb1316b272d68c05867dc283",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/controls.py": "5d24e2d47e6b0a522cc504a13b2807753a656b173a16b2689fb36eef3f0cdb26",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/cuts.md": "0c0dab6754117c9d3737ce8f3ea3043febe4e42d986f309911cec61f49211eeb",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/filters.md": "8d03aab3701e44e142919552c67cbf74f837e2a4e98c4f14521d56887dc638e5",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/pieces.md": "9dd1a3bba46e953d4c26131a75a2eb28c448e0256da323a379ec24b9399643e1",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/placement.md": "2963aade924a185db2d78dbc50a423be66d92116756ad9f0e5c0154c2de16bec",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/record.md": "18f0ea86f011c0c0375f7d3028fbb65d7933a82f62fbc91b42a085f1eb943eca",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/signals.md": "22030c6aa070a5f5ea4869df758f570db01f2ef747bda045e3be85b7393c7dfa",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/results/l3-two-uses.json": "38a5844182ea5cfdd9fc83aa67c652ea829da017cce97596042dce8c87de31e6"
+      }
+    }
+  }
+}
