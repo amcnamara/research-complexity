@@ -156,9 +156,10 @@ class Mesh:
         self.fill(y, "yyxx", (5, -2, -2, 1))
         self.join(z, chart, "XyX"+"Y"*15, (0, 1, -1, 15))
 
-def ladder(width):
+def ladder(width, mesh=None):
     assert width >= 0
-    mesh = Mesh()
+    if mesh is None:
+        mesh = Mesh()
     # Two rails and every rung are marked. The rails and the initial rung
     # form the tree. The ith later rung closes a square on its predecessor.
     nodes = [(10*i+5, 5+10*j) for i in range(width+1) for j in range(2)]
