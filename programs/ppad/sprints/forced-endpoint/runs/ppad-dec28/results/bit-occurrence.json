@@ -1,0 +1,32 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-occurrence",
+  "question": "Test a structural normal form with constant input occurrence across the two printed maps. Prove or obstruct preservation of every genuine endpoint colour and the source in both promise cases. Price the new vertex length, locality, occurrence, tables and wiring separately. Structural research on synthetic graphs only. No solver development or cryptanalysis. Record an independent prediction before comparisons. Protected from claim until 06:32:48 UTC, with early handback for a complete proof or decisive counterexample.",
+  "family": "LOCAL",
+  "test": "Check inconsistent copies for a one-sided mutual edge and track all uses of any global validity flag.",
+  "verifies": null,
+  "summary": "Three input occurrences across both binary maps suffice to subdivide every edge and preserve all endpoint colours. Two force source paths on $M$ bits to have at most $3M$ edges.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "locality",
+    "subdivision"
+  ],
+  "significance": "The promised decision can be restricted to three joint occurrences and binary output arity. This is sharp for polynomial-width subdivisions even on a family with only blue endpoints.",
+  "prior": "Lee v1.0.0 Theorem 4.1 gives a binary-arity endpoint bijection with unbounded control reads. Liao, Sotiraki and Zampetakis v1 Theorem 3.11 treats exact search. The joint occurrence count, source rule and path bound are derived here. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-occurrence/proof.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-occurrence/two.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-occurrence/verify.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-occurrence/Local.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-occurrence/Two.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-occurrence/check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-occurrence/paths.py"
+  ],
+  "published": "2026-12-29T03:21:25Z",
+  "obligation": "local",
+  "premises": "Every source-valid synthetic mutual graph on $m$ bits with explicit arity at most fixed $K$. Exact deterministic embedding with $M=O_K(m\\log(m+1))$ bits, arity at most two, at most $3M$ names, $8M$ truth bits and $O(M\\log(M+1))$ wiring bits. The zero source and all endpoint orientations and first bits survive, including mixed inputs.",
+  "gap": "The obstruction at two occurrences covers subdivisions and other maps retaining source path length. A transformation preserving colours while shortening paths is unrestricted by this argument. No separator lower bound or priority claim. Lean covers the short-path bound and selected construction lemmas."
+}
