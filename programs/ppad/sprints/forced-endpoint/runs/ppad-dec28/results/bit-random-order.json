@@ -1,0 +1,39 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-random-order",
+  "question": "For structure and alternative, revisit the radius-nine membership task of bit-random-rim on the complete physical address, including both selectors and all eligible completions, with bounded two-way local address changes and no centre labels. One graph and address change precede the choice of a single truthful rim layout. Now allow shared randomness independent of the candidate, drawn after placement, to choose the entire read-once physical order and all width-bounded transitions jointly. Require error at most $1/3$ separately on every eligible candidate. Decide the minimum rim size at constant live width in the general bounded two-way case. If a smaller layout fails, quantify the forced width, distinguishing the three-input example from affine changes where relevant. Keep seed support, preparation size, probe counts and live state separate. Do not infer any colour-only obstruction from membership. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 14:02:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "SYMMETRY",
+  "test": "A hard input distribution depending on the realized order need not witness per-candidate error. Test whether a mixture of cheap scans can distribute its failures, or identify an obstruction that survives all orders jointly.",
+  "verifies": null,
+  "summary": "At radius nine, constant-width read-once membership still needs exactly sixteen truthful rim bits when shared coins choose the order and transitions under bounded two-way local changes.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-random-rim",
+    "uses=ppad-dec28/bit-recoded-rim",
+    "uses=ppad-dec28/bit-simplex"
+  ],
+  "subjects": [
+    "Face addresses",
+    "geometry"
+  ],
+  "significance": "A common distribution on induced matchings bounds every random order. At least $1/9$ of the probability must use exponential width on a missed comparison in the three-input example. For affine changes fourteen bits suffice and are necessary with shared coins. Below sixteen even the affine class requires linearly many expected probes in the worst case.",
+  "prior": "The parent fixes the order before coins. Bova and Slivovsky v1 Theorems 6–7 treat deterministic graph formulas. Bar-Yossef et al. Theorems 5.6 and 6.6 use disjointness and AND for a fixed input split. Sauerhoff v2 Theorems 1–2 treat classical mixed weighted sum and regular quantum disjointness. Kontogiannis et al. v3 Lemmas 4.3–4.5 give the signed correspondence.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-order/checks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-order/bias.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-order/Bias.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-order/bias.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-order/orders.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-order/Orders.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-order/orders.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-order/addresses.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-order/Probes.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-random-order/probes.py"
+  ],
+  "published": "2026-12-29T11:14:27Z",
+  "obligation": "structure",
+  "premises": "Full radius-nine address, both selectors and a single layout of true rim bits with no centre labels or duplicate coordinates. Bounded rows both ways and arbitrary occurrences. A graph and change precede placement. Independent coins then choose the whole physical order and transitions together. Error at most $1/3$ on each eligible candidate and completion. One eleven-local graph and a three-input involution realize every missed comparison. At zero repeats they force $\\mathbb E\\log_2 w=\\Omega(m)$ even with unbounded seed support and preparation. The exact upper bound uses at most $37b$ probes at inverse cap $b$.",
+  "gap": "Every adverse graph has only blue endpoints. An unrestricted colour separator need never verify these candidates. Input-dependent orders and the optimal affine seed support for varying orders remain open here. Lean covers conditional prediction, weighted aggregation and probe charges. Graph wiring, conditioning, geometry, physical reductions and preparation have hand proofs with finite tests. Independent review and priority are open."
+}
