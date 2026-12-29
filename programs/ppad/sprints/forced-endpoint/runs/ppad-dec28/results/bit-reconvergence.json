@@ -1,0 +1,34 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-reconvergence",
+  "question": "Propose a composition inequality for arbitrary reuse. Compare its cost on repeated diamonds with that on an equivalent redesign, separating physical gates, unfolded occurrences and generated terms. Decide which version could still underlie a separator bound. Structural research on synthetic graphs only. No solver development or cryptanalysis. Record an independent prediction before comparisons. Protected from claim until 06:32:48 UTC, with early handback for a complete proof or decisive counterexample.",
+  "family": "SHARE",
+  "test": "Let the same predicate feed both arms with opposite polarity and reconverge repeatedly. Check for double charging and free cancellation.",
+  "verifies": null,
+  "summary": "On a locality-two parity family, the exact signed mass reaches one at $3n-4$ shared AND/OR gates for $n\\ge 2$.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "sharing",
+    "signed-mass"
+  ],
+  "significance": "On $2p+1$ parity inputs, resetting $2p$ AND/OR helpers for each term understates the least mass with shared helpers by a factor $\\Theta(2^{p/3})$. Prefix deletion gives an equivalent test at polynomial scale, while unpriced endpoint grouping fails.",
+  "prior": "Schnorr (1974) prices one parity output. Chen and Kabanets (2015, Section 3.3 of the full report) bound single-output correlation. Basu et al. (v1, Theorem 6.5) price threshold conjunctions. Here the same helper pool must serve all literal products, with a weighted test selected for the pool. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/pool.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/diamonds.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/sharing.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/comparison.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/controls.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/prices.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/Path.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/Frontier.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/Mass.lean"
+  ],
+  "published": "2026-12-29T03:31:19Z",
+  "obligation": "sharing",
+  "premises": "Exact Boolean circuits on all visible printed bits, free fan-out and arbitrary off-promise completion. On a locality-two parity projection on $n$ independent bits use one shared pool of $r$ binary AND/OR gates with free negations. Charge real absolute coefficient mass over arbitrary products of signed literals on the inputs and every helper. For $r=3q+j$ with $0\\le j<3$ below $3n-4$, the optimum is $2^{n-1-q}(3/4)^{[j=2]}$, then one. The separate prefix comparison charges each AND, OR and NOT and optimizes all requested columns jointly.",
+  "gap": "The exact mass price concerns the parity family. The general logarithmic mass bound is at most the printed length $N$. For the full promise one still must force a superpolynomial loss on every single deletion from one group of disjoint masked prefixes against all redesigned joint circuits. Lean covers the base graph, gate propagation, local estimates and queue induction. The full structural argument has no independent review."
+}
