@@ -1,0 +1,36 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-mixed-menus",
+  "question": "For uniform, at one fixed locality test adaptive readers of the entire print with each reply either an arbitrary affine bit over $\\mathbb F_2$ or a polynomial-size AND/OR/NOT circuit of fixed depth. Allow arbitrary postprocessing and advice at a fixed length. Seek a quantitative tradeoff ruling out long menus of both types together, or an explicit failure of mixing the two lower bounds. Require both colours in one representation and separate zero error and distributional error. The single parity leak of bit-growing-menu must be addressed. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 08:02:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "UNIFORM",
+  "test": "Allow probes to alternate and to choose the next test after every reply. Compare the quadratic wiring face in bit-affine-terms after your prediction. It has many wiring variables on one promised cube. Test whether fixing parities destroys a switching argument and whether individual all-bit parity tests separate your proposed pairs.",
+  "verifies": null,
+  "summary": "At locality $2$, almost all points pair across colours with identical replies under $c_{d,a}N/(\\log N)^{d-1}$ adaptive affine and bounded-depth queries in any order.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-growing-menu",
+    "uses=ppad-dec28/bit-merged-terms"
+  ],
+  "subjects": [
+    "uniform"
+  ],
+  "significance": "Alternation and free decoding preserve a quantitative forced-colour obstruction despite the all-bit parity leak. Exact depth-two readers require $k+O_a(r\\sqrt{n\\log N})\\ge n$, improving to $k+O(r\\log N)\\ge\\Omega(n)$ for polynomial pools. The finite translation and counting lemmas are checked in Lean.",
+  "prior": "The published bit-affine-terms quadratic projection and bit-growing-menu ordered restriction bound are inputs. Chattopadhyay and Santhanam (2012) cover interactive compression of parity. Cohen and Shinkar (2016) price a union of affine systems. Riazanov, Sofronova and Sokolov (2026), Theorem 19, use invertible affine changes of basis. Priority remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-mixed-menus/mixed.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-mixed-menus/budgets.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-mixed-menus/split.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-mixed-menus/comparison.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-mixed-menus/Toggle.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-mixed-menus/Pins.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-mixed-menus/replay.sh",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-mixed-menus/audit.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-mixed-menus/split_check.py"
+  ],
+  "published": "2026-12-29T04:45:03Z",
+  "obligation": "uniform",
+  "premises": "At locality $2$ use the quadratic MASS wiring face with $n=\\Theta(N)$ disjoint pairs. At every large width a reader may alternate unrestricted affine replies of path rank $k$ and $r$ whole-print AND, OR, NOT tests of fixed depth $d\\ge1$ and size $N^a$. Choices, advice and decoding are arbitrary given previous replies and length. For $k+r\\le c_{d,a}N/(\\log N)^{d-1}$ disjoint equal-transcript pairs differ in at most $k+1$ bits and cover all but a $2^{-\\Omega_{d,a}(N/(\\log N)^{d-1})}$ fraction. Uniform error is at least half the covered fraction, also for independent coins.",
+  "gap": "Sharp total order on this image. The separate exact bounds for larger affine rank have weaker error guarantees. The optimal split for constant error beyond the total range remains open. A parity of computed pair products reads this family immediately. Arbitrary polynomial-time readers need not reduce to the charged queries."
+}

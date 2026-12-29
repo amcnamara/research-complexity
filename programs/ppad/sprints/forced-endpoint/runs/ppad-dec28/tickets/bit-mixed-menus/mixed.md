@@ -20,7 +20,7 @@ disjoint pairs cover at least a fraction $`1-2^{-\Omega_{d,a}(D)}`$ of this fami
 * For **zero error**, even one pair rules out a correct reader on the entire promise. This also rules out zero-error random mixtures with a common worst-case budget, by averaging the distributional bound.
 * For **distributional error**, take uniform free wiring bits on this cube. A decoder misses at least one point of each pair. Its error is at least $`(1-2^{-\Omega_{d,a}(D)})/2`$. This holds with arbitrary randomness independent of the input, even revealing those coins, by fixing them and averaging. A matching can depend on the fixed coins. The claim does not assert a single pair for all choices of coins or advice.
 
-The order of **total** replies is sharp on this family. The pure affine cost is larger for $`d\gt1`$. [Separate budgets and controls](budgets.md) give the exact affine cost, a stronger split at depth one and the scope of the upper bounds. No reduction of arbitrary clocked programs to these readers is known here.
+The order of **total** replies is sharp on this family. The pure affine cost is larger for $`d\gt1`$. [Separate budgets and controls](budgets.md) give the exact affine cost, a stronger split at depth one and the scope of the upper bounds. [Larger affine budgets](split.md) treats fresh depth-two tests at each node, finite pools at any fixed depth and pools that change with the history. [Comparisons and replay](comparison.md) gives the exposure record, verification boundaries and adverse examples. No reduction of arbitrary clocked programs to these readers is known here.
 
 ## The shared print
 

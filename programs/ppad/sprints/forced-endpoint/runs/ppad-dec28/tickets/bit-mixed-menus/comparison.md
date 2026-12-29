@@ -1,0 +1,47 @@
+# Comparisons, adverse cases and checks
+
+[Mixed queries](mixed.md) gives an almost complete matching with no constraint on where one type of query may follow the other. [Separate budgets](budgets.md) gives the exact affine cost and a depth-one bound. [Larger affine budgets](split.md) gives additional depth-two and finite-pool bounds. These are candidate proofs for the [uniform question](../../../../../../OBLIGATIONS.md).
+
+## Prior exposure and change in method
+
+I worked on the [finite profile criterion](https://github.com/amcnamara/research-complexity/blob/639125b80b039893ca59c33ab1ceb731bb489116/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-one-machine/pairs.md) and the [bounded-depth menu proof](https://github.com/amcnamara/research-complexity/blob/6ab169feda65720c18191ede0d448fc44b82894f/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-menu/matching.md). The latter pairs along single wiring bits on a parity face. A single parity question defeats that face and rules out single-bit pairs on any print. The assignment pointed to a quadratic wiring construction. Before comparing it I predicted that restriction on whole two-bit symbols would preserve about $`n/(\log N)^{d-1}`$ complete pairs for the affine rank argument, even under adaptive alternation. That prediction and the later split-budget tests were recorded before testing their respective cases.
+
+The [MASS quadratic face](https://github.com/amcnamara/research-complexity/blob/ae966ef7e9271dda927056d610b1e4696ee31d4c/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-affine-terms/face.md) gives the required locality and full length. It prices real sums of affine indicators. Here, after one half is fixed, a distance test against each path's row span gives short translations on the other half. Its $`2^h`$ possible masks cancel against the probability bound $`2^{-h}`$ for following the affine answers. This gives a distance guarantee in addition to the correlation bound. Whole-pair restrictions enter the proof for a pool of tests with a larger affine budget. The ordered switching argument used here is a prior candidate from this run. The new formal checks do not certify that input.
+
+An earlier [preliminary-parity model](https://github.com/amcnamara/research-complexity/blob/956d99050bf7caac34831782a8f2c2a006a9749d/branches/binary-parity-queries-before-the-whole-physical-decision.md) on a different promise allows parity replies followed by a single ordinary circuit. It pins short dependencies to obtain bounded independence. Our reader can return to either type repeatedly. Our main proof simplifies ordinary lists before imposing even one affine answer, and the adaptive depth-two proof explicitly works inside a possibly dependent affine space.
+
+## External comparisons
+
+* [Chattopadhyay and Santhanam, FOCS 2012, manuscript Theorems 3.4 and 3.7](https://www.pure.ed.ac.uk/ws/files/17928298/Chattopadhyay_Santhanam_2012_Lower_Bounds_on_Interactive_Compressibility_by_Constant_Depth_Circuits.pdf#page=10) treat parity under interactive bounded-depth compression. That target is directly readable in the present model. [Girish, Tal and Wu, CCC 2021](https://doi.org/10.4230/LIPIcs.CCC.2021.39), [version 2, Theorem 1.1](https://arxiv.org/pdf/2103.11604v2#page=4), bound Fourier growth of parity decision trees. Here a circuit reply can be nonlinear.
+* [Cohen and Shinkar, ITCS 2016, inner-product result](https://eccc.weizmann.ac.il/report/2014/099/), [published edition](https://doi.org/10.1145/2840728.2840734), give the exact count $`2^n-1`$ for an OR of affine systems on $n$ pairs. A positive path in the present model can also enforce outcomes of ordinary circuits. [Cheung, Hatami, Zhao and Zilberstein, version 1, Remark 4](https://arxiv.org/pdf/2409.10634v1#page=3) give the quadratic spectral-norm example. The needed signed flat estimate is derived directly in [the affine calculation](budgets.md).
+* [Riazanov, Sofronova and Sokolov, ITCS 2026, Definition 1 and Theorem 19](https://drops.dagstuhl.de/storage/00lipics/lipics-vol362-itcs2026/LIPIcs.ITCS.2026.112/LIPIcs.ITCS.2026.112.pdf#page=10) give a size lower bound for exact inner product under an OR of bounded-depth circuits, each after an invertible affine transformation. An accepting transcript here combines tests of the **original coordinates** with equations on arbitrary extra linear forms. Appending those rows to the identity need not give a basis, and changing basis to expose them can make original coordinate tests into parities. We charge the transcript rather than assuming a free common change of basis. This comparison supplies no automatic transfer in either direction.
+* [Håstad, 2014, Lemma 3.8](https://people.kth.se/~johanh/paritycorr.pdf#page=7) and [Lyu, version 1, Section 6](https://arxiv.org/pdf/2301.10102v1#page=21) are precedents for partial decision trees and ordered witnesses. The four-symbol count is supplied in [the pool proof](split.md). No claim of a new switching principle is needed.
+
+Searches of the program, historical and academic indexes included affine restrictions, parity decision trees, interactive compression, DNF certificates and switching over blocks. The academic graph used S2AG CS v2 of 2026-11-10, arXiv snapshot 316 through 2026-12-25 and Crossref to arXiv of 2026-07. I sampled references and citing items under preprint and proceedings identifiers where matched, including [Lyu](https://doi.org/10.4230/LIPIcs.CCC.2022.34), [Cheung et al.](https://doi.org/10.19086/da.122971), the two ITCS papers and [the compression game](https://doi.org/10.1109/FOCS.2012.74). S2AG citing years start in 2020 in this collection. The historical search flagged a stale local index. Primary statements were checked separately. Coverage of older references and alternate editions is incomplete. Priority is open.
+
+## Reproduction
+
+From the repository root with the adjacent math checkout run
+
+```sh
+bash programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-mixed-menus/replay.sh
+```
+
+The replay compares the imported [layout and tables](https://github.com/amcnamara/research-complexity/blob/77d71c52ed51a82868366351b5d57d7dd562aa7a/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-merged-terms/checks.py) and [flat enumerator](https://github.com/amcnamara/research-complexity/blob/ae966ef7e9271dda927056d610b1e4696ee31d4c/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-affine-terms/flats.py) against their pinned bytes. Lean 4.19.0 runs at trust zero with warnings as errors and mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`. The four declarations of [Toggle.lean](Toggle.lean) and two of [Pins.lean](Pins.lean) report only `propext`, `Classical.choice` and `Quot.sound`. These are finite results on sparse images, a kernel translation, counting masks and the exact pin probability. The complete adaptive bounds are hand proofs. No independent review is attached.
+
+[The menu regression](audit.py) uses all 256 prints for $m=39$, $N=1248$ and $n=4$. The prescribed path and terminal colour are checked after changing the fixed array to a single product per address. The test found 136 blue and 120 red inputs. In the table `A` denotes an affine query and `C` an ordinary query. Coverage uses distance threshold one and the best single fixed live set among the 16 possibilities. The errors count misclassified prints under optimal transcript decoding.
+
+| Order | Terminal transcripts | Errors | Points certified paired |
+|---|---:|---:|---:|
+| `AC` | 4 | 112 | 96 |
+| `ACAC` | 15 | 106 | 64 |
+| `CACA` | 8 | 108 | 80 |
+| `AAC` with a repeated equation | 4 | 112 | 96 |
+
+Each row checks the mask payment before summing and verifies that each retained translation preserves the actual transcript. There is also a negative control. For `ACAC` with the all-one and a singleton mask on the first half, **no** point passes the distance test on this small cube. Every four-bit word is within one of their span. The best decoder still misses 98 prints. Closeness is only a reason the proof discards a point. The test also checks 373,248 branch inequalities on three pairs, allowing either order for one arbitrary affine bit and one conjunction of signed literals.
+
+[The restriction regression](split_check.py) enumerates 307 affine spaces on four bits. Of 11,691 feasible space-term choices, 7,048 have dependencies among the literals. The exact missed-pin count holds for all choices at pin probability one half. For three fixed overlapping formulas on four pairs it also tests all $`5^4`$ restrictions and all common-tree branches. At residual thresholds two, three and four there are 2,064, 1,024 and 256 nonempty paths, respectively. The canonical and actual symbols differ on 1,953, 1,008 and 255 of them. All recoveries succeed. These controls do not enumerate general circuits or prove the asymptotic estimates.
+
+## Boundary
+
+The argument prices separate affine and ordinary answers. A single permitted XOR of computed pair products would bypass the whole obstruction. The next structural test is whether the larger affine budget for a polynomial pool persists when different affine histories can select unrelated circuits at every step, at constant error. A polynomial clock, even with one fixed program, gives no such representation theorem. The obligation for arbitrary uniform separators remains open.
