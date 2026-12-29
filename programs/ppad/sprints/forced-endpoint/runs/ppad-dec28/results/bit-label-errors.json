@@ -1,0 +1,35 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-label-errors",
+  "question": "For structure, move from exact recognition in bit-extra-labels to relative error. For its overlapping unary family with polynomial zero padding and bounded locality in both directions, write $F$ for the encoded nonzero endpoint set. Must every polynomial-width ordered deterministic scan in any order make at least $\\epsilon |F|$ errors on the entire enlarged cube for some fixed $\\epsilon>0$, or can one achieve $o(|F|)$ total errors? Count false positives and negatives in absolute numbers before dividing by $|F|$. Preserve zero, colour and polynomial print size. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 08:47:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "SYMMETRY",
+  "test": "Test whether many distinct mixtures force a proportional number of errors on at least one layer, or whether rejecting a small exceptional set lets the flag construction avoid large false-positive sets. Isolate any dependence on expansion, padding and fixed locality. Keep exact vertex labels distinct from the colour promise.",
+  "verifies": null,
+  "summary": "With fixed locality bounds $a,b$, polynomial-width ordered scans of padded unary endpoint labels have relative error with liminf at least $2^{-2ab}$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-extra-labels",
+    "uses=ppad-dec28/bit-overlapping-layers",
+    "uses=ppad-dec28/bit-signed-width"
+  ],
+  "subjects": [
+    "Endpoint width"
+  ],
+  "significance": "A scan cannot make the total number of errors negligible compared with the number of genuine labels. Enlarging the locality bounds reduces the attainable error, so no positive fraction works uniformly across all fixed bounds.",
+  "prior": "De Colnet and Mengel, IJCAI 2020 Definition 2 and Theorem 4, give strong approximation and exponential bounds for linear codes with fixed variable names. Here a slice of one of two overlapping layers witnesses a width cost after arbitrary local relabelling and padding. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-label-errors/errors.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-label-errors/Cross.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-label-errors/rank.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-label-errors/Moment.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-label-errors/phase.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-label-errors/checks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-label-errors/checks.py"
+  ],
+  "published": "2026-12-29T05:50:52Z",
+  "obligation": "structure",
+  "premises": "On the overlapping unary family, pad the original $m$ bits with polynomially many zeros. One whole-cube bijection fixes zero and colour with fixed forward and inverse locality bounds $a,b$. Both the map and the order may depend on the instance. Count all false positives and negatives on the enlarged cube and divide their sum by the number of true nonzero endpoints. If the number accepted per true endpoint is polynomially bounded, the larger fraction missed on the two layers has liminf at least $2^{1-2ab}$ at polynomial width. The proof uses real cut rank and squared mass. Rewritten proposals have locality at most $ab$ and $O_{a,b}(d\\log d)$ bits of print for $d$ enlarged coordinates.",
+  "gap": "The promised colour is always blue. No implication forces a separator of descriptions to retain accurate labels. The sharp limiting fraction for affine images is $1/2$. Locality four permits $1/4$ with no false positives. Optimal dependence when both caps are at least three and independent review remain open. Lean checks the crossing count and a matrix inequality. The asymptotic arguments are by hand."
+}
