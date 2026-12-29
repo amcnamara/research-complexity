@@ -39,3 +39,9 @@ Compare every signed slot and exponent with [the row generator](../one-filling/f
 | $3$ | $1011160$ | $1011256$ | $103960$ |
 
 These checks sample the large diagrams and do not establish hyperbolicity, the general framed period, or the global topology of the triangulation. They are tests by the author, separate from independent review.
+
+## Local subdivision
+
+Run `python3 -B mesh.py`. The [template check](mesh.py) gives integer coordinates in twelfths, triangulates the two kinds of unit cube and checks the absolute volumes, multiplicities of triangular faces, agreement at height cuts and absence of any prism straddling an integral tube or miter plane. Both templates have $72$ nondegenerate tetrahedra and identical four-triangle height faces.
+
+The cap and each sign of crossing are also built from the prisms. Delete interior faces and the port disks, and count the remaining polygons before fanning. In each case all edges occur twice except the prescribed eight-edge port rims. Each connected component has Euler characteristic zero. There are $320$ polygons for the cap with its two ports joined and $768$ per crossing box with its four ports joined in two transposed pairs. This checks local incidence and connectivity. The global preferred chart, disk attachment, collar overlay and final star counts are hand arguments in [grid.md](grid.md).
