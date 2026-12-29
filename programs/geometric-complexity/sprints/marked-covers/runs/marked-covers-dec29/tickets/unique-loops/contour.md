@@ -2,7 +2,7 @@
 
 Fix $D,L$. Take a simple graph $G$ on $`n\ge 1`$ specified vertices of a simple connected host $H$ on $s$ vertices of maximum degree at most $D$. Require $G$ to be a subgraph. Supply a spanning tree $T$ of $H$ and an order of its other edges $`e_i`$, each with a path $`P_i`$ joining its ends in at most $L$ steps using only the tree and earlier edges. Erase returns if given walks.
 
-**Claim for the source.** There is a single integral homology sphere with one connected five-sheeted cover class over the base for each **Claim for the source.** There is a single integral homology sphere with one connected five-sheeted cover class over the base for each a\in\{0,1\}^{V(G)}`$, including zero, and no others. It has disjoint embedded loops for the vertices and edges of $G$. For $d(g)=(5-\mathrm{tr}(g))/4$ with trace counting fixed sheets, the readings on that class are
+**Claim for the source.** There is a single integral homology sphere with one connected five-sheeted cover class over the base for each $`a\in\{0,1\}^{V(G)}`$, including zero, and no others. It has disjoint embedded loops for the vertices and edges of $G$. For $d(g)=(5-\mathrm{tr}(g))/4$ with trace counting fixed sheets, the readings on that class are
 
 ```math
           d_v=a_v,\qquad d_{vw}=a_v\oplus a_w.
