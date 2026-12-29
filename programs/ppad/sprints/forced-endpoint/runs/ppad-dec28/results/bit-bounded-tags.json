@@ -1,0 +1,35 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-bounded-tags",
+  "question": "For promise, in the singleton-intersection model of bit-free-disjoint, start with any polynomial-time list predicate of polynomial word length with nonempty correct output on both singleton sides. Retain a distinguished copy of each accepted word and its sign and label. Is $\\mathsf{NP}\\subseteq\\mathsf{SPP}$ sufficient to normalize the total signed weight to one on singleton inputs, preserve the old net weight above each word on both free cases, and keep only polynomially many accepted tagged copies above each word? Otherwise isolate the extra condition equivalent to a bounded-copy transformation. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:17:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "PROMISE",
+  "test": "Distinguish polynomially many accepted tags from an explicitly enumerable tag set. Compare a unique old word, exponential multiplicity and adversarial cancellation off promise. No new witness may project to a rejected word. Identify precisely which implication uses the free-input policy and keep graph routing separate.",
+  "verifies": null,
+  "summary": "Polynomially many accepted tags per word on all inputs are possible exactly when every NP indicator is a difference of two polynomially bounded $\\#\\mathsf P$ functions. This holds even as a criterion for the complete signed pair list with a unique common pair on each singleton side.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-free-disjoint",
+    "uses=ppad-dec28/bit-support-intersection"
+  ],
+  "subjects": [
+    "Accepted copies per common pair"
+  ],
+  "significance": "For the complete pair list with one actual pair per singleton input, limiting copies only there is equivalent to $\\mathsf{NP}\\subseteq\\mathsf{SPP}$ and three accepted tags suffice. In a shared oracle with that containment, enforcing this singleton bound forces more than $2^{\\lfloor n/7\\rfloor}$ tags over one explicit pair on mixed inputs infinitely often for raw arity $n$.",
+  "prior": "Fenner, Fortnow and Kurtz, Definitions 5.1 and 5.2 and Theorem 5.9, bound the gap in Gap-Few. Beigel separates accepting path bounds relative to oracles. The earlier common-label normalization permits unbounded cancellation. Priority of the joint oracle result remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-tags/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-tags/pairs.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-tags/counts.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-tags/oracle.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-tags/Pairs.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-tags/Counts.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-tags/Oracle.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-tags/check.py"
+  ],
+  "published": "2026-12-29T05:59:03Z",
+  "obligation": "promise",
+  "premises": "Uniform polynomial time per signed tag, polynomial word and tag lengths, a retained original, no rejected projection, exact singleton weight one and preservation per word on both free cases. Each negative or positive word uses at most four or two extra bounded lists. Even the full list of same-label endpoint pairs with product signs suffices for necessity on a family with exactly one pair on either singleton side, none on disjoint inputs and arbitrarily many cancelling pairs on mixed inputs.",
+  "gap": "Ordinary $\\mathsf{NP}\\subseteq\\mathsf{SPP}$ controls just the difference. Whether it implies the two bounded counts without an oracle remains unresolved here. The comparison uses one shared oracle including gates in label circuits. The oracle construction and class implications are written proofs with finite Lean lemmas. No graph routing or ordinary lower bound follows."
+}
