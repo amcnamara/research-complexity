@@ -1,0 +1,37 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-linear-witness",
+  "question": "For sharing use the linear witness setting in bit-permutation-library/feedback.md. Is there one binary subspace $H$ of $(x,z,w_1,\\ldots,w_t)$ with $x,z$ of length $k$, $t=O(k/\\log k)$ and each $w_j$ of length $q=O(\\log k)$, such that for every permutation $\\pi$ one can choose arbitrary subspaces $W_j(\\pi)$ and existentially imposing $H$ and $w_j\\in W_j(\\pi)$ gives exactly $z=P_\\pi x$ on all inputs? Seek construction or obstruction with sharp resources. Charge physical verification and describe exactly which conversion to the common library or unrestricted separators would remain missing. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 14:32:48 UTC unless proof or a decisive counterexample warrants earlier handback.",
+  "family": "WIDTH",
+  "test": "Fixed linear feedback can enforce joint information absent from individual exclusions. Test simultaneous compatibility of the shifted spaces against arbitrary choices rather than a single layout.",
+  "verifies": null,
+  "summary": "Under Euclidean tensor prices, exact linear permutation witnesses with arbitrary feedback require $tq\\log_2(q+1)=\\Omega(k\\sqrt{\\log_2 k})$, excluding $O(k/\\log k)$ blocks of logarithmic width.",
+  "outcome": "conditional",
+  "links": [
+    "extends=ppad-dec28/bit-permutation-library",
+    "uses=ppad-dec28/bit-phase-cost",
+    "uses=ppad-dec28/bit-shared-simulation"
+  ],
+  "subjects": [
+    "linear circuits",
+    "tensor geometry"
+  ],
+  "significance": "The bound holds without a common correction space. It also excludes small affine covers on the balanced slice, charging each physical nonlinear gate once. The synthetic prints still have an easy shared scan.",
+  "prior": "Wang and Wu, Lemma 3.2, supply the shift comparison. Nunley, Theorem 4, counts cheap permutations on bounded-degree graphs. Chessa considers hidden permutation prices. Here three controlled products test arbitrary varying low-rank errors with free dense mixing. Priority unresolved.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-witness/checks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-witness/witness.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-witness/exchange.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-witness/balanced.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-witness/coverage.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-witness/Exchange.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-witness/exchange.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-witness/balanced.py"
+  ],
+  "published": "2026-12-29T11:32:44Z",
+  "obligation": "sharing",
+  "premises": "OpenAI, Euclidean geometry in the asymptotic spectrum of tensors, 24 November 2026, Theorem 1.1. One fixed binary relation, arbitrary subspaces per permutation, exact existential projection, arbitrary dense feedback and sharing. The optional coverage count also assumes Lifshitz, Theorem 1.2.",
+  "gap": "Arbitrary libraries need not have small affine descriptions. No necessity for these witnesses or short phase schedules is established for unrestricted separators with free mixed answers. The exact optimum above the excluded orders and independent verification remain open."
+}
