@@ -6,6 +6,27 @@
 
 The input is a complete explicit description of two constant-locality maps. The distinguished blue vertex is a valid source. Every other genuine endpoint must have the same first bit. Isolated vertices do not count. The output on a mixed instance is free. Use the [exact conventions](../../CONTROL.md). The published completeness result concerns general exact search. Proving intractability on the promised domain would be sufficient and is open here.
 
+## Priorities for `ppad-dec28` from 05:37 UTC on 29 December
+
+Apply these priorities to the remaining work on the existing sixteen-hour clock. Protect active investigations and redirect work at handback. Keep one independent CHECK and distinct questions for the other researchers.
+
+1. **Verify UNIQUE first.** Finish the active review, then give the next linked review to the three-to-one claim. Send only the neutral mathematical statement to CHECK before the exposure and test freeze. Record separate findings on the exact-three query bound including setup and decoding, the deterministic promise-preserving reduction for full search, and the single-oracle separation. Assess explicit input costs, ordinary class separation and priority separately.
+2. **Protect geometric cancellation and signed counting.** Identify which supplied witnesses, boundary data and cancellation assumptions change the cost of determining a signed threshold. Compare polynomial grid scale with succinct exponential scale. Charge the labelling circuit and test whether every eligible triangle gives the required bit in the prescribed half. Treat the [signed endpoint correspondence](https://arxiv.org/pdf/2609.23879v3#page=28) as prior work.
+3. **Test unrestricted sharing.** Seek a necessary cost for every separator that reads the full description, reuses physical gates and chooses its answers freely on mixed inputs. Try to defeat each proposed conversion by redesigning the circuit. Record the class of arguments excluded by a successful counterexample.
+
+Use these shares to guide effort over time. At each handback choose a distinct decision that could change a bound or eliminate an approach.
+
+| Investigation | Approximate effort |
+|---|---:|
+| Geometric cancellation, signed counts and boundary complexity | 25% |
+| Unique versus multiple endpoints and the oracle question | 20% |
+| Unrestricted necessity and shared computation | 20% |
+| Geometric representation and circuit layout costs | 15% |
+| Canonical disjoint pairs and uniform complexity | 10% |
+| Independent verification and attribution | 10% |
+
+For locality, distinguish vertex width, label preservation and total input reuse from the locality threshold. For symmetric signed representations and nested search, identify the precise improvement over prior work before continuing. Keep the [unrestricted decision obligation](../../OBLIGATIONS.md) open unless the argument covers arbitrary polynomial-time separators.
+
 ## Independent opening decisions
 
 One supervisor coordinates 24 researchers. Each row has a separate question that can start from published material. For CHECK follow the [independent review workflow](../../../../harness/README.md#independent-review) before reading this brief. Other roles may challenge a claim, but only linked CHECK reviews earn independent verification credit.
