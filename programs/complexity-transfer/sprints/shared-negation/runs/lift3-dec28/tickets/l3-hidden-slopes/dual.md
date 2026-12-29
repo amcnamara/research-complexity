@@ -1,0 +1,45 @@
+# Sparse sites with a shared parity calculation
+
+**WINDOW · circuit · candidate.** The [excess codimension bound](deficit.md) can be turned around. Keep that full experiment and its more general graph with local binary affine hulls $`A_v`$, maximum degree $D$ fixed, including parallel edges. Assume these hulls come from enabled lists with increasing bounded-size membership tests. Reject empty lists separately. Put
+```math
+                   l^-=\sum_v\max(0,\dim A_v-1).
+```
+With a fixed cutoff $`M=O(P)`$ there is again a decision with $`O(P^3)`$ gates and at most $`\lceil\log_2(2+(D+1)M)\rceil`$ NOTs, exact when $`l^-\le M`$, with either default off the exact range. The price permits **arbitrarily many two-point sites**, simultaneous arbitrary larger lists on $`O(M)`$ unknown sites and all affine offsets. Directly adding a new contribution coordinate at each site to the linear equations would pay even for every line. Here paths propagate those contributions together.
+
+## Give each short generator its contribution
+
+An empty global intersection of the hull equations is equivalent to the following dual witness. At each vertex choose a slope $z$ constant as a functional on its local hull, and put $`p_v(z)=z\cdot a`$ for any $`a\in A_v`$. Require equal slopes along edges and odd total of these bits. Indeed the binary sum of local equations yielding inconsistency has exactly that form, by the same cancellation and separation argument as in the [core proof](detector.md#the-comparison-and-the-words). The domain $`B_v`$ of $`p_v`$ is the orthogonal complement of the direction space, so $`\dim B_v=d_v-\dim A_v`$. Each $`p_v`$ is linear there.
+
+Temporarily consider an increasing circuit on the **absent** tuple bits. A specified slope with a specified contribution is legal if all tuples violating that equation are absent. These are positive tests in the temporary variables. Construct the short-direction graph of the [first algorithm](deficit.md#remove-the-directions-generated-by-short-vectors) from the spaces $`B_v`$, now giving each unit or pair edge its bit $`p_v(z)`$. Keep parallel edges with different labels. Reachability with either specified total is positive. Use nodes $`(i,a)`$ with $`a\in\{0,1\}`$ and lift an edge $`ij`$ of label $b$ from $`(i,a)`$ to $`(j,a+b)`$ in both orientations. Include ground.
+
+An odd closed walk supplies a witness immediately. Add the short generators around it at their originating vertices. Each physical coordinate occurs evenly, so the two endpoint slopes agree, and linearity adds the labels to one. This test includes components disjoint from ground. In the absence of such a walk any two walks with the same endpoints have equal label sum by reversing one of them. Thus reachability gives both exact signs of the path parity whenever endpoints are known to be connected.
+
+## Decode only the exceptional sites
+
+Ignore labels for construction (2) in the first algorithm, with $`B_v`$ for the local direction spaces. A vertex is exceptional now if $`\dim A_v\ge2`$. Again the number $t$ of nongrounded components meeting exceptions is at most $`D l^-`$. Compute the same clipped count
+```math
+                       R^-=\max(0,(D+1)M+1-l^--t).
+```
+It is increasing in the temporary variables. Its positive values recover both signs of the status of every site and the exact $`B_v`$ at every exceptional site. For those sites also recover the contribution on each legal slope by the two local legality tests. There is precisely one valid bit since there is no empty list.
+
+At every coordinate **incident to an exceptional site**, there is exactly one usable terminal, either ground or a remaining representative. The first case means reachability to ground. In the second case the representative flags and ordinary reachability identify the node. One of the two path parity flags to that terminal must hold and in the absence of an odd walk they are exclusive. Compute their OR over the possible terminals separately for each parity. For an inactive incidence supply fixed defaults. There is no need to find signed paths in components missing all exceptions.
+
+Solve the following binary linear system, using the actual incident coordinate and one variable per endpoint occurrence where required.
+
+* At every exceptional site choose a legal slope and its contribution. The graph of $`p_v`$ on $`B_v`$ is a linear subspace, hence its equations are available by fixed lookups.
+* Require the sum of chosen incidences in each remaining representative's component to be zero. No such constraint is needed in the grounded component.
+* Require that the sum of the chosen contributions **plus** the sum of the path parities multiplied by the respective incidence bits be one. These path parities are known coefficients, not unknowns in the system.
+
+Again pad to a fixed system with $`O(P)`$ rows and columns. The table flags have both signs on the branch needing this calculation. OR feasibility with the odd walk test. To prove sufficiency use the paths to the terminals for every chosen one. This cancels each chosen occurrence. At a representative the even total cancels, and ground has no physical coordinate. The resulting global slopes therefore agree. Their labels sum to one by the last equation.
+
+Conversely, from a global witness retain its choices at exceptional sites. Every nonexceptional slope is a sum of short generators since its space is full or a hyperplane. Hence the retained choices have even incidence total on each remaining component, by agreement of the original slopes. The original short correction at nonexceptional sites and the terminal-path correction have the same boundary on all physical coordinates. Their difference has even degree there and hence at ground as well. Decompose the resulting multigraph into closed walks by following unused edges until return and repeating. With no odd walk the two corrections have the same contribution. This proves the last equation. If an odd walk exists, all possibly ambiguous answers of the remaining system are immaterial.
+
+## Physical signs and a joint selector
+
+The temporary count never requires physical negations at the inputs. Set $`K=(D+1)M`$ and select $`K+1-R^-`$, increasing in enabled ports. Its cuts are the complements of the reversed cuts of $`R^-`$, obtained by De Morgan duality on all gates and constants of the temporary computation. At a selected rank the complements of any required exact rank flags are ORs of the other flags. Dualize the postselection positive circuit too, with the rank flags treated as inputs. It returns the complement of witness existence, the required positive decision. Choose the opposite temporary default to obtain either desired physical default. Empty lists always reject using an AND of nonemptiness flags. All matrices and the two-sheet graph use $`O(P^3)`$ gates including the omission tables. Separate copies for every rank would again take $`O((M+1)P^3)`$ binary gates.
+
+Use this count also on the [reduced one-hot sockets](deficit.md#unknown-marked-whole-block-with-arbitrary-dependent-sockets). The positive raw normalization does not require negating its outputs. The dualized circuit takes the normalized bits **positively** before selection. In particular the single-tuple discrepancy missed by the dense default is now detected. With default one on both physical and logical versions we keep all positives, enlarging the covered negatives by the low-dimensional cases. On the whole block this includes every failure with at most two permitted tuples per socket outside $`O(P/w)`$ unknown sockets. These exceptions can be scattered, with the hidden tree placements and marked anchor still arbitrary.
+
+All fixed many applications here and in the dense computation share one selector. Form a binary tree of sums of the positive counts including the common grid for the reviewed pair and the guest regions. Compute all threshold tables forward by OR over splits. At each internal sum decode its two exact child indices from the known parent flag and the candidate lower cuts, using equality of the sum. The constant number of tables and decoders costs $`O(P^2)`$ gates even when each range is linear. This avoids enumerating tuples of all the indices. With $`M=O(P/w)`$ the total price is still $`O(P^{7/2})`$ gates and $`\ell-\log_2 w+O(1)`$ NOTs in the growing-width range, including the core guard, all producers, and one final decision. Independent selectors would add all their NOT counts.
+
+The union is not exhaustive. At each socket choose three distinct tuples with one label forced on an edge of a selected cycle, choosing contradictory labels at its two ends. There are enough other coordinates since the degree is at least two and the original alphabet is large. Each reduced hull has dimension two. At odd total the chosen edge marginals cannot agree. This gives a whole-block residual failure with both counts of order $P$ before clipping. The mismatch itself has a cheap positive compatibility test. The two rank guarantees alone cannot decide all the remaining words.
