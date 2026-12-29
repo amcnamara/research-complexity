@@ -1,0 +1,33 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-parallel-labels",
+  "question": "Test structural closure under parallel composition. Given a list of source-valid exact circuit graphs with Boolean labels, can one fixed-locality graph have its other endpoints in bijection with the Cartesian product of their other endpoints, with the first bit an arbitrary supplied Boolean function of their labels? Require a uniform polynomial bound in the total input, including when the list grows, and price the best width. Track orientation and each mixed case. This question concerns the product of answer sets, separately from consistency of repeated oracle calls. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 07:17:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "PROMISE",
+  "test": "Test two graphs with detached sources, missing ports and cycles. Check the sign balance and whether composition creates unmatched partial tuples, multiplies overhead per stage, or assumes a preselected endpoint.",
+  "verifies": null,
+  "summary": "Locality two is optimal for preserving every labelled endpoint tuple with its sign. Worst-case vertex width is linear in the total vertex bits and circuit gates.",
+  "outcome": "candidate",
+  "links": [
+    "uses=ppad-dec28/bit-agreement",
+    "extends=ppad-dec28/bit-partition"
+  ],
+  "subjects": [
+    "Parallel composition"
+  ],
+  "significance": "A single forced endpoint bit expresses any Boolean combination of independent agreeing labels. Signed and unsigned counts describe every mixed case. Even two factors with three blue answers each exclude unary bijections at every width.",
+  "prior": "Goldberg and Katzman (2023), Theorem 6, use reversed copies in query sequences. Buss and Johnson (2012), Theorem 6.1, give earlier closure. Lee v1.0.0, Theorem 4.1(1b), gives a quadratic-width locality-two bijection. Exact signs, simultaneous width accounting and the unary count obstruction are derived here. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-parallel-labels/product.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-parallel-labels/width.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-parallel-labels/Product.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-parallel-labels/Unary.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-parallel-labels/check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-parallel-labels/profiles.py"
+  ],
+  "published": "2026-12-29T04:02:54Z",
+  "obligation": "promise",
+  "premises": "Independent source-valid mutual graphs with acyclic fan-in-two circuits. For $R$ vertex bits plus gates including labels and the outer function, one deterministic construction has $O(R)$ width and $O(R\\log(R+1))$ printed bits. The projected tuple determines the sign product and the first bit even on mixed supports. The locality-two step uses the pinned bit-agreement proof.",
+  "gap": "Forced agreement requires constancy on the full product of label supports. Repeated mixed factors need not choose consistently. No separator time lower bound follows. The separate table counting bound assumes projection decoding. Lean checks the relational product and unary obstruction, leaving circuit realization and the locality conversion to the written proofs."
+}
