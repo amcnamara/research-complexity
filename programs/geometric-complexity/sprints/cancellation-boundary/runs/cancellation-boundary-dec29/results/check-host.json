@@ -1,0 +1,47 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cancellation-boundary",
+  "run": "cancellation-boundary-dec29",
+  "id": "check-host",
+  "question": "For even $n\\ge4$, form rows $i$ listing all $j\\ne i$ in increasing order. Use independent bits $a_{ij}$ and $s_{i,0},\\ldots,s_{i,n-1}$. Specify unordered pairs of reciprocal directed bits, successive directed bits in each row, and all pairs in each triple $(s_{i,t-1},a_{ij},s_{i,t})$ at position $t$ of that row. Is there a deterministic polynomial-time output from unary $n$, independent of scores, of one closed hyperbolic integral homology three-sphere with bounded vertex stars, $\\Theta(n^2)$ tetrahedra, $O(n^2\\log n)$ indexed bits and $13\\binom n2$ disjoint simple edge loops of bounded length, whose simultaneous moved-sheet counts divided by four on connected five-sheeted covers are exactly all assignments of the singles and their specified pair XORs? This is set equality and includes all tied reading vectors. No multiplicity requirement.",
+  "family": "CHECK",
+  "test": "Test the stated family, simultaneous measurements and size bounds.",
+  "verifies": "one-host",
+  "summary": "One quadratic hyperbolic homology sphere realizes all simultaneous bit and XOR readings on disjoint short loops",
+  "outcome": "confirmed",
+  "links": [
+    "uses=marked-covers-dec29/check-local",
+    "uses=marked-covers-dec29/check-hyperbolic"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The whole dictionary survives on one space including ties. The measurement graph alone also works and has optimal maximum earlier path length seven when no other edges or vertices are allowed.",
+  "prior": "The two reviewed marked-cover arguments give the component constructions. Myers supplies the knot and Lackenby and Meyerhoff the slope bound. Gilmer Proposition 2.8 gives related exponent invariance. Priority open. The reviewer had seen the proposed grid.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-host/review.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-host/ordering.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-host/routes.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-host/actions.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-host/Readings.lean"
+  ],
+  "published": "2026-12-29T19:12:40Z",
+  "obligation": "common",
+  "premises": "Even unary $n\\ge4$. One deterministic score-independent triangulation via the ordered-host theorem with degree nine and detours at most four, followed by graph-preserving hyperbolic filling at $q=60$. All connected five-sheeted covers, full simultaneous support counts divided by four. Bounded stars and loop lengths, $\\Theta(n^2)$ tetrahedra, $O(n^2\\log n)$ indexed bits.",
+  "gap": "Only the host and reading set under the two-file pin. Folded score coordinates and full endpoint face inverses require separate checks. No multiplicity, metric, or cancellation guarantee. The graph printer and formal action lemma leave the PL construction as a mathematical proof.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T19:03:19Z",
+      "test": "Independently count slots and pair incidences, and try an ordered graph certificate directly on measurement vertices by contracting each prefix chain to a routed row, then reopening it with bounded earlier detours. Test the smallest order and internal bends for nonlocal edges, repeated slots and congestion. A rival explanation is that local XOR words work separately but use incompatible conjugations or gain extra cover representations after hyperbolization. Track one common action through every connector, including mixed nonidentity, all-zero and auxiliary assignments. Audit the surgery/replacement interfaces for uniform output, integral homology, simultaneous surjectivity and soundness, bounded lengths and stars, and any hidden superquadratic cost.",
+      "exposure": "Prior exposure in check-boundary. I read the sprint brief, settings, program notes and register, and the full historical EXPERIMENT.md at 846a23e13ff2e9d4613fbddf7dd23eb4a43551f0, including its proposed grid, triples, endpoint faces and links to earlier geometric checks. I saw the run listing and names of working directories. I reviewed the mixed optimization assertions. No known prior reading of the current host proof or its implementation, or the linked local and hyperbolic proofs. This is an exposed review of the opening idea."
+    },
+    "pin": {
+      "at": "2026-12-29T19:03:43Z",
+      "revision": "eca5e7aa56541d42eb81ceb28dd0161524b70ca7",
+      "files": {
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/one-host/host.py": "fb3e500f799b697a586e716135ffaf4ec4bc621042d99b33603dfa0a283c6d9b",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/one-host/routing.md": "caa59d25a6bed095515f3d6b5eff57a87eddf3ea27c229cd73b3a44d96337abf"
+      }
+    }
+  }
+}
