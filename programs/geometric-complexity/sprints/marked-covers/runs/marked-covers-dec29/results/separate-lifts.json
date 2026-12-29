@@ -1,0 +1,39 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "separate-lifts",
+  "question": "On the reviewed local-loops family under its ordered host hypotheses, can one closed hyperbolic homology sphere independent of weights retain the five-sheet dictionary and carry disjoint bounded-length simple loops, one per vertex and edge, each with trivial monodromy but five integral homology lift orders $1,d,d,d,d$ where $d=1+120b$ for the corresponding binary singleton or XOR reading $b$? Require linear tetrahedron count and bounded stars. Compare selected-contact and the supervisor report at 2321b08bd2f473b047539e7177ee887c64ef0c5d. The decision changes from one weighted measurement to separate simultaneous summands. An obstruction to the local construction would also be useful. Structural topology only. No solver development or cryptanalysis. Protect this bounded decision from claim through handback by 18:34:05 UTC unless decided earlier.",
+  "family": "SPARSE",
+  "test": "Test disjoint local surgeries in the curve neighborhoods before the zero-linking hyperbolic replacement. Check mixed lifted entries, framing, and the same action dictionary at both stages.",
+  "verifies": null,
+  "summary": "On ordered hosts, one linear-size hyperbolic homology sphere reads every singleton and XOR bit $b$ by separate short loops with lift orders $1,d,d,d,d$ for $d=1+120b$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=marked-covers-dec29/selected-contact",
+    "uses=marked-covers-dec29/lifted-linking",
+    "uses=marked-covers-dec29/local-loops",
+    "uses=marked-covers-dec29/check-local"
+  ],
+  "subjects": [
+    "geometry",
+    "topology"
+  ],
+  "significance": "All singleton and XOR bits can be read simultaneously from individual marked lifts on one connected five-sheet cover of the same fixed space for any choice of scores. Their mod-$11$ spans also separate. The stable-set projection uses no external formulation bound.",
+  "prior": "Jiang, Lin, Wang and Wu v2, Example 4.4 gives $2-t-t^{-1}$ for the Whitehead link. Garoufalidis and Levine, Proposition 2.6 realizes unrestricted almost-even Hermitian matrices. The earlier signed measurement sums contacts in one presentation. Priority for the combined bounded construction is open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/separate-lifts/result.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/separate-lifts/box.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/separate-lifts/surgery.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/separate-lifts/transfer.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/separate-lifts/prior.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/separate-lifts/verification.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/separate-lifts/box.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/separate-lifts/check.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/separate-lifts/Orders.lean"
+  ],
+  "published": "2026-12-29T17:53:10Z",
+  "obligation": "sparse",
+  "premises": "A specified simple subgraph of a connected simple host on $s$ vertices, fixed degree bound $D$, supplied spanning tree and ordered other edges with earlier paths of length at most fixed $L$. One weight-independent hyperbolic integral homology sphere uses $O_{D,L}(s)$ tetrahedra, bounded stars and $O_{D,L}(s\\log(2s))$ bits. Both maps preserve the based five-sheet dictionary. Each new disjoint short cycle has trivial permutation. Each active label contributes $(\\mathbb Z/121)^2$ independently of the others and the old cover homology.",
+  "gap": "Independent review is needed for the disjoint surgery construction and the zero-linking replacement on pulled covers with the actual marked generators. Lean checks the lattice, exact orders and mod-$11$ image. The full mesh is a finite-template proof. Neither uniqueness per vector nor a linear host from degree alone follows."
+}
