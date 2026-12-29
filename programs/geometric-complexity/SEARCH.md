@@ -2,6 +2,8 @@
 
 [Sources and exclusions](LITERATURE.md) · [Opening state](STATE.md)
 
+[Second pass](SECOND-LOOK.md#search-and-local-coverage) adds five search filters, another citation pass, six published metadata records and 47 full texts. The counts below describe the original pass.
+
 ## What was searched
 
 * Read the PPAD closeout, linked review scopes and attribution records. Counted outcomes and obligations from the 252 result JSON files. Searched the program and archived ledgers, then the older `branches/` tree at `dae1677c07fd776ecf108039e296b6b70f97f5e2`. The wider search located [the odd-component comparison](../../branches/charged-cut-proofs.md). Searching just current programs would have missed it.

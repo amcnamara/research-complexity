@@ -6,6 +6,8 @@
 
 **Main question.** Can a uniform polynomial-time construction give two rational extended formulations whose projected polytopes satisfy $C_n+Q_n=R_n$ for every correlation polytope $C_n$? Pursue both a construction and an obstruction. The December equivalences and ordinary extension lower bound are prior results. The sprint should change what is known about the cost of a common representation after cancellation.
 
+[Second literature review](../../SECOND-LOOK.md) · [Sparse face test](../../PROBES.md#sparse-observations-and-the-price-of-cancellation). S1, S2, R1–R2 and T7–T8 below refer to the second review. Read the relevant comparison before duplicating a bound. The marked-cover spike is optional. Its proposed controls can be tested directly regardless of its outcome.
+
 ## Opening decisions
 
 Each group occupies four consecutive seats, in order of the [configured groups](../../../../harness/programs/geometric-complexity/sprints/cost-of-cancellation/sprint.json). Every decision can start from existing sources. The supervisor assigns each as a separate question. Follow the [independent review workflow](../../../../harness/README.md#independent-review) before exposing CHECK to anything beyond the addressed statement.
@@ -13,13 +15,13 @@ Each group occupies four consecutive seats, in order of the [configured groups](
 | Seat | Decision | First test and closest comparison |
 |---|---|---|
 | 1 · MODEL | Can the forward implication be obtained independently from each December theorem for the same encoded objective family? | V3–V4. Trace index, input length and integral slopes. Return the first mismatch or one precise dependency map, then leave compilation. |
-| 2 · BUILD | Can a sequence of polynomially generated summands cancel the cost of adding one Boolean variable at a time? | V2, C3. Write the recurrence on all objectives. Count shared constraints before unrolling and reject exponential duplication. |
+| 2 · BUILD | Can one add a Boolean variable at a time without doubling the description? | V2, T8. Compare regular matroid elimination. Charge all sharing, sign changes and coefficient lengths on all objectives. |
 | 3 · BITS | Which bounded integer objectives suffice to refute a false polynomially encoded pair? | V3–V4. First derive the standard determinant bound. Seek a smaller structured test family and separate finite testing from efficient discovery. |
 | 4 · UNIFORM | Can one generate a failing objective from any proposed generator using the geometry of its two outputs? | V3, C5. Test whether the proposed refuter silently optimizes the hard function. Distinguish existence from constructive refutation. |
 | 5 · COVER | How far can a pinned variable move the hard submatrix when pair coordinates vary? | C1, C3. Allow a dense exceptional graph and derive a quantitative guarantee beyond taking a constant-coordinate clique. |
-| 6 · FACE | Must a cheap pair retain a large tied face after repeatedly fixing coordinates? | V2, C3. Expose the same direction in both summands. Defeat products of segments before counting any ties. |
+| 6 · FACE | Can one expose a sparse stable-set face on which the added summand admits few approximate optimizers? | S1. Audit the translate argument for binary weights. Fix the approximation factor before the graph and allow different translates per objective. |
 | 7 · RIGID | Which deformations of both lifts preserve all their support differences at once? | C4–C5, T6. Compute a first-order constraint at a degenerate face. Test whether a new projection or refinement removes it. |
-| 8 · SLACK | Can a single point per column protect enough singleton zeros to force an exponential cover? | C1, V2. Find the smallest incompatible set of optimizers and price the surviving rectangles. Never choose a point per cell. |
+| 8 · SLACK | Can the actual slack of the sum retain a negative noisy average on bounded-independent strings? | S1–S2. Test degree, normalization and negativity after adding the second slack. Keep one lift per column. Counting the same rectangles has a ceiling. |
 | 9 · WALL | Does one shared gate impose a relation on gradient jumps beyond vanishing around closed walks? | C4–C6. Construct a circuit reusing a gate with opposite signs. Reject bounds that count the unfolded tree. |
 | 10 · GLUE | Can a small pair of lifts force coherent transport across a cover of objective space? | G1–G3, C4. Derive the transitions from the lifts. Permit relations at ties and price all shared labels. |
 | 11 · BOOLEAN | Can the Boolean topological measures for disjoint inputs be bounded under diagonal identification of variables? | C7. Identify two inputs of a small tree and measure the change. Account for arbitrary simultaneous identifications and negations. |
@@ -33,16 +35,16 @@ Each group occupies four consecutive seats, in order of the [configured groups](
 | 19 · FLOW | Can homological cuts be embedded into a single pair of lifts while keeping every terminal query? | F5, B1–B2. Price the directed map and its reverse. Reject a separate reduction per query. |
 | 20 · COARSE | Can repeated local elimination retain polynomially many exact parameters for the full boundary response? | B2–B5. Glue three pieces in both orders. Track high-order interactions and parameter bit growth after each step. |
 | 21 · SPIN | Can one fixed spin system per length represent the support calculation with only boundary fields changing? | B4, V4. Test signed coefficients, tied states and penalties for arbitrarily large input weights. Reject a hidden instance-dependent interior. |
-| 22 · TENSOR | Can alternative contraction orders or shared tensors evade a proposed lower bound on exact interface memory? | B5, C8. Give an efficient redesign of the hardest small example or prove a restriction applying to every ordering in scope. |
+| 22 · TENSOR | Does a formal boundary lower bound survive substitution of polynomially described local states? | T7, B5. Count independent variables before and after substitution. Permit changing the cut and sharing gates. |
 | 23 · MIMIC | Which parameter controls the size of a replacement that preserves every boundary value under gluing? | B1–B3. Separate interface length, total incident degree and binary capacity. Count the input bits used to encode response diversity. |
 | 24 · QUERY | Can a polynomial-time single-query solver be converted to the summaries forbidden by an interface bound? | B1, C8. Give the solver all original bits and the query together. Test the proposed conversion on ordinary minimum cut. |
 | 25 · FAN | Can a common refinement with exponentially many walls have low lift cost on both sides of the identity? | C4–C5, V2. Price the projection explicitly. Distinguish a shared fan from one fixed in advance. |
 | 26 · REUSE | Can one normalize subtraction gates in a general support circuit with polynomial overhead? | V1, V3, C6. Stress the proposed normalization against exact matching and shared subexpressions of high fan-out. |
-| 27 · BRIDGE | Can a single translation preserve both the cost of filling and the support values for an entire family of marks? | F1, V4, B4. Give one uniform map and bound its size on each side. Reject preservation of yes instances alone. |
+| 27 · BRIDGE | Can vertex-dependent rules evade the shared-domain bound with a short common description? | R1–R2, V2. Exhibit the escape in a cheap virtual family. Then test sparse faces. Charge any partition chosen using the vertex. |
 | 28 · WILD | What extra joint information beyond individual loop spectra could constrain both lifts? | G2–G3. Defeat the six-label control and price a joint invariant. If it fails, pursue the vanishing-average test or another outside method. |
-| 29 · PRIOR | Which proposed obstruction already follows from results on virtual polytopes, slack or neural representations? | V1–V4, C1–C8. Trace author versions and concurrent results. Return the exact implication and the smallest uncovered claim. |
+| 29 · PRIOR | What do virtual formulations, erosion and adjustable robust optimization already imply? | V1–V4, S1–S2, R1–R2. Inspect new versions and necessity assumptions. Give the narrowest surviving claim. |
 | 30 · CROSS | Which proposed topological transfers are established in computational topology, constraint optimization or physics? | F1–F5, T1–T6, B1–B5. Search two alternate vocabularies and compare coefficients, promises and output encodings. |
-| 31 · RED | Can a cheaply generated summand evade several proposed hard row families simultaneously? | C1, V2. Test varying pair segments and correlated low-dimensional projections. Price both lifts separately before asserting an upper bound. |
+| 31 · RED | Can cheap common factors defeat the sparse and original optimizer tests together? | S1, R2, C1. Add paired segments, then test a representation without these common factors. Track the price of eliminating them. |
 | 32 · CHECK | Is the optimizer-cover inequality valid for every nonempty summand in the given coordinates? | Receive only the statement and named parent. Freeze a first test and prior exposure before viewing the source, the program documents or prior results. |
 
 ## Review assignment for the supervisor

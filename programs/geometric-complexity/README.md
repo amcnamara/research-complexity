@@ -18,6 +18,8 @@ The program asks whether local optimizing faces fit together globally at low cos
 
 The [GLₙ comparison](GLN.md) turns one idea from the new Lean release into a finite test. Two systems can agree on the spectrum of every individual loop yet disagree about whether one choice works around all loops.
 
+The [three-hour spike](sprints/marked-covers/SPRINT.md) uses [five-sheeted covers](PROBES.md) to encode every pairwise score at once. It asks for a single hyperbolic space and a transfer of the earlier planted-cover problem. The [second literature review](SECOND-LOOK.md) adds sparse tests, affine containment certificates and the limits of circuit bounds for formal boundary data. Neither sprint depends on completion of the other.
+
 ## What would count
 
 1. A uniform construction or obstruction for the fixed family, with all integer input lengths accounted for.

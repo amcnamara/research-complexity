@@ -4,6 +4,8 @@
 
 These are proposed tests. Their novelty and feasibility remain open.
 
+The [second survey](SECOND-LOOK.md) adds two tests for the same pair. Try to approximate the extra summand on [sparse exposed faces](PROBES.md#sparse-observations-and-the-price-of-cancellation). Then ask how the lift supplies witnesses for every translation. One test uses a short list of points, the other uses affine rules on common pieces. A product of segments defeats naive lists. Matching defeats a universal claim about common rules. Find a dependency between the two tests that survives these controls.
+
 ## 1. Can all cheap summands hide the same hard family?
 
 For a direction $u$ let $F_K(u)$ be the exposed face of $K$. Then $F_R(u)=F_C(u)+F_Q(u)$. If $F_Q(u)$ is a point, $F_R(u)$ is a translate of $F_C(u)$. Taking a face and projecting does not increase extension complexity when equations are free. Thus a cheap $R$ forces every direction exposing a hard face of $C$ to tie on $Q$. The difficulty is that $Q=C$ passes this tie test while being expensive itself.

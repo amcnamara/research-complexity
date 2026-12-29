@@ -92,7 +92,7 @@ The [December 28 closeout](structural-barriers/sprints/necessary-information/run
 
 ## What can two linear programs express together?
 
-**13 · [Geometry and Topology of Computation](geometric-complexity/README.md)** asks whether the difference of two efficiently constructed linear optimization problems can encode the correlation polytope. The [opening sprint](geometric-complexity/sprints/cost-of-cancellation/SPRINT.md) tests what survives cancellation, changes of scale and arbitrary redesign. The [decision argument](geometric-complexity/CONTROL.md) gives the exact P versus NP implication and identifies its preprint dependencies. [Sprint settings](../harness/programs/geometric-complexity/sprints/cost-of-cancellation/sprint.json)
+**13 · [Geometry and Topology of Computation](geometric-complexity/README.md)** asks whether the difference of two efficiently constructed linear optimization problems can encode the correlation polytope. The [opening sprint](geometric-complexity/sprints/cost-of-cancellation/SPRINT.md) tests what survives cancellation, changes of scale and arbitrary redesign. The [decision argument](geometric-complexity/CONTROL.md) gives the exact P versus NP implication and identifies its preprint dependencies. [Sprint settings](../harness/programs/geometric-complexity/sprints/cost-of-cancellation/sprint.json) The [three-hour marked-cover spike](geometric-complexity/sprints/marked-covers/SPRINT.md) tests whether one hyperbolic space preserves all scores. [Spike settings](../harness/programs/geometric-complexity/sprints/marked-covers/sprint.json)
 
 ## The December 26 negation comparison
 

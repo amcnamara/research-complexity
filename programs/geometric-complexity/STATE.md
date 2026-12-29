@@ -4,6 +4,8 @@
 
 The geometry program is prepared. No run has been opened. The two geometric controls have author-level arguments and finite examples. They have no independent verdict or priority finding.
 
+**Additional preflight.** The [marked-cover control](PROBES.md) and [shared affine rule bound](SECOND-LOOK.md) are proposed deductions with no independent verdict. The translate bound depends on S1. The small [marked-covers sprint](sprints/marked-covers/SPRINT.md) and the larger [cost-of-cancellation sprint](sprints/cost-of-cancellation/SPRINT.md) have separate clocks when authorized. Neither has started.
+
 ## What the PPAD run established
 
 The [closeout at 13:17:48 UTC](../ppad/sprints/forced-endpoint/runs/ppad-dec28/reports/2026-12-29-131748-closeout.md) reviewed main at `7049e88b51962fe5b9aa141f5313eda84ad306c5`. Recounting the [published records](../ppad/sprints/forced-endpoint/runs/ppad-dec28/results) gives 252 returns, including 230 candidates, 19 scoped confirmations, two conditional and one inconclusive. The alternative route accounted for 54 returns and five confirmations. These are workflow labels. They cannot estimate a novelty rate. The remaining conditional work concerned approximate labels and linear witnesses. The inconclusive result concerned a final seam vertex.

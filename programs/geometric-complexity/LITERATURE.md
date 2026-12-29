@@ -2,6 +2,8 @@
 
 Literature review of 29 December 2026 · [Search and coverage](SEARCH.md) · [Decision](CONTROL.md) · [Sprint](sprints/cost-of-cancellation/SPRINT.md)
 
+[Second review](SECOND-LOOK.md) adds the S, R, H and T7–T8 comparisons. Check these before opening work on sparse formulations, robust containment, covers or boundary tensors.
+
 The most consequential prior work is **V4 §10.4**. It already spells out the lower-bound consequence for explicit binary families. V3 gives a second compilation theorem. Treat the connection as available infrastructure. The open work here is to construct the representations or find a geometric obstruction to both of them being cheap.
 
 For the new Lean release see [G1–G3, including the classical six-label counterexample](GLN.md). It motivates a test of the proposed transfer without entering the proof as a dependency.
