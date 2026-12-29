@@ -1,0 +1,62 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-gate-count",
+  "question": "Let $m$ tend to infinity over all vertex widths. Two maps $S,P$ on $m$ bits are printed as $2m$ ordered output records, each with two arity bits for arity at most two, two ordered one-based name fields of width $\\ell=\\lceil\\log_2(m+1)\\rceil$ and four truth bits, zero padding unused slots. Thus $N=2m(6+2\\ell)$. Require $P(0)=0$, $S(0)\\ne0$, $P(S(0))=0$. Exactly one nonzero $v$ has exactly one of $P(S(v))=v$ and $S(P(v))=v$. The output is its first bit. Outside this promise every answer is free. A nonuniform Boolean circuit can read every printed bit and use all binary Boolean tables, arbitrary redesign, free fan-out, free constants, free wiring and free negation. Count each physical genuinely binary gate once without any partition constraint. Does every such circuit require at least $(5/2-o(1))N$ gates? Does the same bound apply to separation under the common-first-bit promise allowing any number of nonzero endpoints? Give the scope for each verdict.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independent adverse test before deferred reading.",
+  "verifies": "bit-shared-crossings",
+  "summary": "Confirmed $(5/2-o(1))N$ unrestricted binary gates for unique endpoints and for the common-colour promise, across all growing widths in the stated print.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Binary gate count"
+  ],
+  "significance": "The two rates of elimination telescope across minimum circuits without charging a gate twice. Testing a third bit from one designated row suffices to rule out coinciding stops outside that row. The unique instances are contained in the common-colour domain.",
+  "prior": "Paul (1977), Theorems 1 and 3, and Blum (1984), Theorem 3.1 and Lemma 3.7, supply the classical elimination and splitting methods. This review tests simultaneous legal name restrictions and missing triples with the last first gate in topological order. Priority is open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-gate-count/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-gate-count/Hold.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-gate-count/Parity.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-gate-count/Bypass.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-gate-count/Meeting.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-gate-count/Fields.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-gate-count/adverse.py"
+  ],
+  "published": "2026-12-29T08:57:21Z",
+  "obligation": "sharing",
+  "premises": "For all sufficiently large vertex widths $m$, two printed locality-two maps have $N=2m(6+2\\ell)$ bits with $\\ell=\\lceil\\log_2(m+1)\\rceil$, ordered one-based names and zero padding. Valid source, exact first bit of the unique nonzero endpoint or common first bit of all nonzero endpoints. The circuit may inspect every input bit. Count each physical genuinely binary gate once, all tables allowed, with free signs, constants, wires, fan-out and arbitrary off-promise behaviour.",
+  "gap": "The result is linear in the specified print length. No claim about other encodings or superpolynomial growth. Lean covers the guards, parity substitution, path factorization, local contradiction, injection and length arithmetic. The full graph construction and its application to arbitrary minimum circuits remain hand arguments.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T08:20:43Z",
+      "test": "Try to defeat an unrestricted count by merging name-bit dependencies through parity or equality, reconverging uses of a common gate, repeated pins and free complements. Verify that the required restrictions can be imposed jointly on legal prints and preserve a unique endpoint on every tested assignment. Audit possible overlap of charged gates after fixing inputs, including XOR chains, shared parents and fan-out one, against a small reduced circuit. Test one-based ranges just below, at and just above powers of two. Recompute the surviving fraction of all N bits across both maps and both name fields for every growing width, and check which direction of promise inclusion transfers the bound.",
+      "exposure": "I have checked the baseline endpoint model, agreement and trace constructions, locality two, shared parity, the ordered gate count, unary mass, the three-to-one exchange, the signed seam, joint choice and relative margins in this session. I have seen sprint context and know the distinction between ordered and unrestricted gate counts, name padding and arbitrary off-promise completions. I do not recall checking the proof of this unrestricted gate-count claim."
+    },
+    "pin": {
+      "at": "2026-12-29T08:21:39Z",
+      "revision": "a88b85e1895c63454c88bb560c146370e79d0ade",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/Interval.lean": "4afc0248718701b33f6181eca5b0f3a788b00483812db7d773ce40345b270061",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/Rank.lean": "2d53f29229b1cdb34bc31577f0f22d0debfe212e7be4326047d7e96e8cce2517",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/Responses.lean": "29eff24c337bb79e4a44300d4fc5ee3949e69816120fe7f481824fa34ed91c6f",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/Selectors.lean": "d2a17a7937afe21189ef215e4d40e1241c6a7110a9e186a8f99445af4e236bea",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/counts.py": "42a1f91ff0d811d7cf20a0654c9e0248595bf351919d8187a93a2869a1e2823d",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/decision.md": "4bda35454c8530c978eb9b7d6a995f1fff685bbb0d1188d3269090648939a358",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/full.py": "292d4317843f98d58165ed6e4b611af129e7ffcff0fee25314487f43c7182dfd",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/opening.md": "b3246b03eba0d813350e6e2bffb7e37213e8631d5576a0bbbee6c49ca97139cf",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/pins.md": "f5b0ad5334d877c96416c9bc9daca3045ede86edb71f5e26203165e6136969d1",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/pins.py": "84c81d83deadc562df565c15d0c1431c093d415af5dce652e38b77506459713c",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/rank.md": "55e8bc448dca356cc9f754cb9ee092427242ab30e540072971445589ccd3de54",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/rank.py": "9727f6da62849f49b9d4b037687cbf9fcc98da1e92ad986123c3cfae8d49422c",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/responses.py": "9838153e1dab55bc61f813fa1016af010787a264bd685bcdd401318b6822cf75",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/sections.md": "1114a7ce274250a7865b5b31a2fb4b7f9f4c660fd981fc05ddd96604b09579e7",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/simulation.md": "1cd8d2531a74c4b3b7eaeefbb9fa802eed83647b20172af22d48f1541f66e4f3",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/size.md": "ceb04eeec9dc40165d95cb417aebe75adc93991043355e6990307ebea96b8bda",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/tradeoff.md": "b4001ce8ec171889a86fa41bbd2eb6d4f6a7c2dce0f04c94077a9f91a4d6add4",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/results/bit-shared-crossings.json": "bb23de91bbd5570b5eb6f3b9e67d886d23a2cf25a45a1f6a7bf8791e63232cc6"
+      }
+    }
+  }
+}
