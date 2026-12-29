@@ -1,0 +1,40 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-promised-copies",
+  "question": "For lift, remove all incidence and mixed-instance requirements in bit-two-copies. From the joint ordered circuit pairs of bit-map-cost to locality two, test whether the target can have printed length $O(L)$ with at most two occurrences of every source position while carrying the common first bit on every valid promised pair. Require source validity and full colour agreement on these images, with no decoder. Seek a projection or a superlinear obstruction for this weaker comparison. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 08:47:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "LIFT",
+  "test": "The earlier red sink argument always has a blue answer. Test a family where varying the hidden incidence forces every other endpoint to change colour, and count the freedom of any fixed projection to give arbitrary answers on mixed inputs. Compare the one-copy bound on a single path.",
+  "verifies": null,
+  "summary": "Preserving only the promised endpoint colour at locality $2$ with at most two copies per source bit requires $\\Omega(L\\log L)$ printed bits, even on single paths of at most three edges.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-two-copies",
+    "extends=ppad-dec28/bit-single-copy",
+    "uses=ppad-dec28/bit-map-cost"
+  ],
+  "subjects": [
+    "lift",
+    "projection",
+    "locality",
+    "communication"
+  ],
+  "significance": "The common colour alone forces at least three occurrences of all but $O(L/\\sqrt{\\log L})$ source positions at linear printed length. This rules out a two-copy transfer even with arbitrary behaviour on mixed inputs and no decoder or endpoint correspondence.",
+  "prior": "Extends bit-two-copies at 5ec85498ff1129683dca7d371d44de50a50c6653 by choosing between two requests per word and bounding hits on a single role with the others fixed. Bollig and Wegener TR95-042 Definition 4 and Theorem 1 concern decision diagrams. Lee Theorem 4.1(1b) gives an exact search comparison at locality two. Sherstov Proposition 2.2 and Jain–Yao Theorem 1 are related norm and rectangle results. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-promised-copies/promise.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-promised-copies/roles.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-promised-copies/Roles.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-promised-copies/Switch.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-promised-copies/Target.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-promised-copies/Bridge.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-promised-copies/replay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-promised-copies/role_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-promised-copies/switch_check.py"
+  ],
+  "published": "2026-12-29T05:44:59Z",
+  "obligation": "lift",
+  "premises": "Joint ordered circuits on $3$ inputs and $s=2^k$ wires with $L=(s-3)(2k+4)$ printed bits. Allow nonuniform signed projections to fixed-width locality-$2$ records on $m$ target bits. Require a valid source and full colour agreement on images of single paths from zero with one to three edges and isolated remaining vertices. Mixed images may even be invalid. A red mutual pair with one failed composition coordinate gives a witness of $O(m+t+k^2)$ bits for $t$ requested pairs. The number $U_2$ of source positions used at most twice satisfies $U_2=O(\\sqrt{s(m+s)k})$ with no cap on the rest.",
+  "gap": "Three joint read bits could reveal the entire table triple, so the least multiplicity at linear length remains open. With two copies, a logarithmic factor separates this bound from the earlier one-copy upper bound. No lower bound on unrestricted separators follows. Lean checks the switch, target implication, witness soundness and parts of the cover argument. Placement, spectral and asymptotic estimates are handwritten. Independent review pending."
+}
