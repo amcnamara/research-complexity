@@ -6,7 +6,7 @@ A short witness can select a successful test after seeing every data bit. Counti
 
 ## The comparison
 
-Let $`\pi_s(i)=i+s\bmod n`$ on positions $0$ through $n-1$. A single Boolean topology takes two data words $X,Y$ of $n$ bits and controls. For a fixed shift $s$ and a witness $w$, the controls are **arbitrary functions** of $s,w$ alone. The number of outputs is a fixed constant $b$. Every data port is wired to a fixed literal. No control-dependent rewiring is free. Signed wires, constants and unrestricted sharing are allowed. Depth $d\ge2$ counts AND and OR along the longest path. Each has unrestricted fan-in. Charging NOT gates too only restricts this model. Count all predecessor ports with multiplicity and the output ports in $W$. Free control computations may feed paid ports. There is no uniformity hypothesis.
+Let $`\pi_s(i)=(i+s)\bmod n`$ on positions $0$ through $n-1$. A single Boolean topology takes two data words $X,Y$ of $n$ bits and controls. For a fixed shift $s$ and a witness $w$, the controls are **arbitrary functions** of $s,w$ alone. The number of outputs is a fixed constant $b$. Every data port is wired to a fixed literal. No control-dependent rewiring is free. Signed wires, constants and unrestricted sharing are allowed. Depth $`d\ge2`$ counts AND and OR along the longest path. Each has unrestricted fan-in. Charging NOT gates too only restricts this model. Count all predecessor ports with multiplicity and the output ports in $W$. Free control computations may feed paid ports. There is no uniformity hypothesis.
 
 For every $s,z$ select a witness $`w=w(s,z)`$. For **that same witness** the output vector at
 
@@ -20,7 +20,7 @@ must differ from its value after any one flip in the first word. This follows if
 h=H(w\mid s)
 ```
 
-in bits for an independent uniform shift and word. Any choice among at most $`2^a`$ options has $h\le a$. Only the image of the finite set of matched inputs matters.
+in bits for an independent uniform shift and word. Any choice among at most $`2^a`$ options has $`h\le a`$. Only the image of the finite set of matched inputs matters.
 
 **Bound.** At each fixed $d$, either $`h=\Omega_d(n/\log^{d-1}n)`$ or the same wire bound as for [the earlier comparison without witnesses](../bit-fixed-depth/cuts.md#a-single-comparison-without-requesting-the-vector) holds. More precisely there is $`c_d\gt0`$ such that, if $`h\le c_dn/\log^{d-1}n`$, for all sufficiently large $n$,
 
@@ -72,7 +72,7 @@ Level means maximum depth from an input. Let $`k_l`$ be the number of marked gat
 
 **One record per level.** Fix a shift. At each marked gate record the first port at the controlling value, one at OR and zero at AND, in a fixed order. Use a null symbol if none. For a given matched input and its witness let $`R_l`$ be the tuple of these indices at level $l$. In (1) take $`J=(w,R_l)`$. For fixed $w,r$ the predicate on a variable diagonal word $x$ asks whether the level's tuple at $`(x,\pi_s x)`$ with this witness is $r$.
 
-This is a depth at most $l$ test. A specified first port requires its controlling value and non-controlling values at all earlier ports. Null requires all non-controlling. All requirements at this level form **one AND** of signed predecessors of levels at most $l-1$. Even an inconsistent record is harmless. The test uses a polynomial number of gates, with the witness and shift now constants. It is an analysis tool, absent from the circuit. A single sufficiently large absolute $C$ gives $`p^{-1}\le L^{l-1}`$ for $l\ge2$ by the stated theorem, using polynomial padding if needed. At level one use an absolute constant in place of $`L^0`$. Indeed a conjunction of literals is constant or is decided by the surviving literals if not killed. For $k$ distinct consistent literals, $`\mathbb E 2^D\le 1+((1-p)/2+2p)^k\le2`$ at $p=1/4$.
+This is a depth at most $l$ test. A specified first port requires its controlling value and non-controlling values at all earlier ports. Null requires all non-controlling. All requirements at this level form **one AND** of signed predecessors of levels at most $l-1$. Even an inconsistent record is harmless. The test uses a polynomial number of gates, with the witness and shift now constants. It is an analysis tool, absent from the circuit. A single sufficiently large absolute $C$ gives $`p^{-1}\le L^{l-1}`$ for $`l\ge2`$ by the stated theorem, using polynomial padding if needed. At level one use an absolute constant in place of $`L^0`$. Indeed a conjunction of literals is constant or is decided by the surviving literals if not killed. For $k$ distinct consistent literals, $`\mathbb E 2^D\le 1+((1-p)/2+2p)^k\le2`$ at $p=1/4$.
 
 At $z$ the test for its selected tuple is true. Its sensitivity counts the **union** of the directions changing any recorded index at that level with the original witness. A paired flip sends $A$ to the adjacent matched input $`C'=(z^{(j)},\pi_s z^{(j)})`$, where the superscript flips bit $j$. Since the tuple has at most $`(W+1)^{k_l}`$ possible values, (1), averaged over shifts and summed over levels, bounds the expected number of directions changing any marked index by
 
@@ -103,7 +103,7 @@ in expectation over words, summed over shifts. This uses neither independence of
 W T_l\left(\prod_{r=2}^{l-1}T_r\right)^2 .
 ```
 
-For $d\ge3$ the largest factor occurs at $l=d-1$. Divide the integrated cost by $n$ shifts and combine with (2). All $n$ directions must be covered, so
+For $`d\ge3`$ the largest factor occurs at $l=d-1$. Divide the integrated cost by $n$ shifts and combine with (2). All $n$ directions must be covered, so
 
 ```math
 n\le O\left(
@@ -116,7 +116,7 @@ Take $`t=(n/L^{(d-1)^2-2})^{1/(2d-4)}`$, eventually at least one. The last two t
 
 ## A second route at the logarithmic budget
 
-For at most $`n^K`$ possible witnesses, with $K$ any fixed constant, one can derive the same wire bound **without the large-tail criticality theorem**. Use the ordinary Håstad switching lemma in its canonical tree form, for example [Thapen, *Notes on switching lemmas*, arXiv v1, 11 February 2022, Lemma 1](https://arxiv.org/pdf/2202.05651v1#page=2). For an ordered DNF of width $r$ the canonical decision tree has depth at least $q$ under a random restriction with probability at most $`(9pr)^q`$ for $p\lt1/9$. This is the standard switching lemma, with the locator specifying the tree and constants.
+For at most $`n^K`$ possible witnesses, with $K$ any fixed constant, one can derive the same wire bound **without the large-tail criticality theorem**. Use the ordinary Håstad switching lemma in its canonical tree form, for example [Thapen, *Notes on switching lemmas*, arXiv v1, 11 February 2022, Lemma 1](https://arxiv.org/pdf/2202.05651v1#page=2). For an ordered DNF of width $r$ the canonical decision tree has depth at least $q$ under a random restriction with probability at most $`(9pr)^q`$ for $`p\lt1/9`$. This is the standard switching lemma, with the locator specifying the tree and constants.
 
 Fix a shift and a witness temporarily. Work on matched inputs. At the bottom, list the controlling literals of each gate in port order as single-literal terms. Under a restriction with free probability $1/18$, except with probability at most $`2^{-q}`$ per gate, the canonical tree has depth at most $q$. It gives the first controlling port or null as well as the value, because it tests terms in order and stops at the first true one. Take $`q=\lceil(K+10)\log_2(2n)\rceil`$.
 

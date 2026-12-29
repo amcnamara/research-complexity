@@ -1,0 +1,42 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-short-address",
+  "question": "For alternative, test whether the wider placement of bit-fixed-depth can use $\\ell=m+O(\\log m)$ at locality two, with a fixed projection to the old endpoint and one input slot per print bit. Require constant depth and $m\\log^{O(1)}m$ wires including outputs, uniform generation and exact signed correspondence for every endpoint on all source-valid inputs. Give an obstruction at that address budget or a positive construction. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "GEOMETRY",
+  "test": "Test arbitrary readdressing within the allowed projection rather than a designated old tile. Can a small disjunction over the extra coordinates recover the simultaneous-read obstruction without losing its exponent? Charge the full wiring and keep mixed answers in scope.",
+  "verifies": null,
+  "summary": "At locality two, fixed depth and near-linear wires exclude $m+O(\\log m)$ address bits for signed diagonal placement, even with arbitrary reassignment within the projection.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-fixed-depth",
+    "uses=ppad-dec28/bit-simplex",
+    "uses=ppad-dec28/bit-shallow-labels",
+    "uses=ppad-dec28/bit-layout-size",
+    "uses=ppad-dec28/bit-relative-boundary"
+  ],
+  "subjects": [
+    "geometry",
+    "circuits",
+    "locality"
+  ],
+  "significance": "A successful supplied address must carry information even after the endpoint is fixed. A joint record of controlling ports avoids paying a separate circuit for every candidate. This separates the cost of label generation from reading the literal colour of a valid triangle, even on an exponentially large implicit mesh.",
+  "prior": "Kontogiannis, Panageas, Pollatos and Yan, arXiv:2609.23879v3 Section 4, Lemmas 4.3 and 4.5, already give the broad signed correspondence. Only discrete geometry is used here. Impagliazzo, Matthews and Paturi SODA 2012 Theorem 1.2 supplies the subcube partition. Compare Rossman 2017 Theorem 6.1 and Aaronson, Ingram and Kretschmer v4 Lemma 43 for sensitivity. The logarithmic budget also follows using canonical switching alone.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-address/address.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-address/entropy.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-address/scales.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-address/Probe.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-address/Adaptive.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-address/Decoding.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-address/geometry.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-address/selection.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-address/cells.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-address/controls_test.py"
+  ],
+  "published": "2026-12-29T06:12:08Z",
+  "obligation": "alternative",
+  "premises": "At locality two, one literal slot per description bit, length-only wiring, fixed AND and OR depth $d\\ge2$, signed wires and $m\\log^{O(1)}m$ wires including all ports, a supplied address must have at least $m+\\Omega_d(m/(\\log\\log m)^{d-1})$ bits. The rule may make polylogarithmically many adaptive label or print queries, with every report sound and every endpoint covered. The parent uses a diagonal tile index and nine local bits. The obstruction permits arbitrary readdressing and even nonuniform templates. Unique sinks of a fixed colour suffice. The proof preserves the fixed-patch comparison exponent at logarithmic slack.",
+  "gap": "The parent trace has $O(m\\log^3(m+1))$ address bits. Test whether $O(m)$ suffice with exact signed projection. A separate unrestricted row pays for another coordinate and is outside the short address budget. A varying topology admits shorter addresses. Global signed cancellation alone does not give local soundness, and the result gives no unrestricted time lower bound. Lean covers probe edges, adaptive observations, free directions and the finite selection estimate. The partition application and path counts are hand proofs. Independent review and priority remain open."
+}
