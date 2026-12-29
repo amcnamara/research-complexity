@@ -1,0 +1,49 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-two",
+  "question": "For $n\\ge 1$ take arbitrary explicitly wired acyclic fan-in-two Boolean circuits $S,P,L$ with $n$ inputs and $n,n,1$ outputs respectively. Put $r=n$ plus their total number of gates. Assume $P(0)=0$, $S(0)\\ne 0$ and $P(S(0))=0$. Use exactly the edges $u\\to v$ with $S(u)=v$ and $P(v)=u$. Count loops in both directions. An answer is a nonzero vertex with exactly one incident direction. Is there a deterministic uniform polynomial-time transformation with zero error to explicit successor and predecessor truth tables, each output naming at most two inputs with unrestricted reuse, having $m=O(r)$ vertex bits and $O(r\\log(r+1))$ total printed bits including wiring, obeying the same source and edge conventions, for which the answers are in orientation-preserving bijection with the original answers and the first bit of every image equals $L$ on the corresponding original vertex? Require polynomial-time encoding and fixed coordinate projection decoding on answers, including mixed labels and all disconnected components.",
+  "family": "CHECK",
+  "test": "Verify the stated claim with all its costs. Protect to 07:32:48 UTC from claim unless a verified conclusion warrants earlier handback. Only structural review, no cryptanalysis or solver development.",
+  "verifies": "bit-agreement",
+  "summary": "With two inputs per table and linear vertex width, the construction preserves every oriented answer and label with a fixed projection inverse.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Endpoint agreement"
+  ],
+  "significance": "Independent unrestricted pair checks include both stages on a one-bit source. Dropping one backward marker row splits a hub into two spurious endpoints.",
+  "prior": "Pinned bit-agreement at b986bfa61e7b6d0555982b68efde59e1a41b0185. Prior review of the first stage and literature exposure are recorded in the freeze. The parent credits Lee for the slots and guard. No external theorem or priority claim is needed for this check.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-two/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-two/Diagram.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-two/raw_pairs.py"
+  ],
+  "published": "2026-12-29T03:54:24Z",
+  "obligation": "promise",
+  "premises": "Pinned locality-two comparison only. Explicit acyclic fan-in-two $S,P,L$ with $n\\ge1$ inputs, $r$ counting inputs and gates, valid zero source, mutual edges and loops counted both ways. Deterministic polynomial-time construction, $m=O(r)$ bits per vertex, $O(r\\log(r+1))$ bits printed including wiring, and at most two named coordinates per output with unrestricted reuse. Encoding is polynomial time. Bits $2,\\ldots,n+1$ can decode the original answer.",
+  "gap": "No failed premise in the assigned comparison. The physical edge classification, layout and costs are hand proofs. Lean verifies the boundary equations, oriented subdivisions and composition under the edge images. The map transports agreement only where every answer has the required label. No separate path modification, later result or lower bound is reviewed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T03:34:43Z",
+      "test": "Competing explanations: the two-input bound may hold only after restricting to valid words, or a partially updated set of gate copies may be reciprocal in only one direction and give a spurious answer. First force a nontrivial source label with a one-bit edge and repeated or complemented pins. Count distinct raw input coordinates for every output on the full cube, including branch selectors and error checks. Check the actual vectors at zero and quantify over arbitrary corrupt auxiliary words on each side of a mutual edge. Derive both directions of the typed answer correspondence, attempting to change an unused gate, a boundary phase or a detached source without changing the readout. Require a literal fixed projection after normalization and account for every copy and wire in the size bound.",
+      "exposure": "Same CHECK session as bit-check-model and bit-check-agreement. I previously read the program and sprint, CONTROL.md, parts of the Exact-EOL literature and the pinned constant-locality traces.md, including its mention of a planned reduction to two. I reviewed the hub and prefix construction, checked the three-bit guard and label shift, and tested small instances. No prior inspection of a proof, implementation or verdict for this two-input claim."
+    },
+    "pin": {
+      "at": "2026-12-29T03:35:09Z",
+      "revision": "b986bfa61e7b6d0555982b68efde59e1a41b0185",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/Pairs.lean": "f04c49ac503519bd0680d4af2cf2abfc0daa1f7883701064569d27a57f91bcfb",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/Splice.lean": "288e3ee81c9f472962bc7c6c002e7e1deed739509adb59321e4e844b31f56199",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/census.py": "6edd48d4e9306bc702937b85b52003ea0d61ebc3a4226bb86bf00ddd82fda9ee",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/evidence.md": "87a70ff0e72e59fc90b00cf86a57fc3a5d6a6005e5227c78da9f34d2731a2409",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/paths.md": "3b4915efc1d64b196dfaa1530263e006200a647dc4ee605be93d13a4c43008fe",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/paths.py": "e9b6eb96dc870ecb50a5341800adc4509859406641af069d36d29241ebf18980",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/traces.md": "dc9d793aea0cbf3224d59ceea92f14b7113cde4a8dc5fc8fd19e5a7bfb2808cc",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/two.md": "1b199b9f375231e8d7e7c4807a1b26fbca5c162d12f97504a8004f3a2080ac30",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/results/bit-agreement.json": "f51f841658ac0e2ceda279f43ea5001802440c90f30a05a9e2bfe32e1e034c7c"
+      }
+    }
+  }
+}
