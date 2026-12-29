@@ -1,0 +1,58 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-images",
+  "question": "Let $n$ be a sufficiently large integer. For fixed constants $C,H>0$, take any fixed binary matrix $A$ with $n$ columns and at most $Cn$ rows and a fixed target vector $v$ of the same height. For integers $1\\le g\\le H\\log_2 n$ and $0\\le a\\le n+1-g$, let $X$ range over all subsets of the columns of size $a\\le|X|\\lt a+g$. Does the bit $[v\\in\\mathrm{span}_{\\mathbb F_2}(A_X)]$ have one positive binary AND/OR circuit of size at most $n^4 2^{2g+O_{C,H}(\\sqrt{\\log_2 n})}$ with no rank or nullity restriction? The input consists solely of the $n$ permission bits in one polarity. Require zero error on both signs and arbitrary output outside the interval. Circuits are deterministic and nonuniform. Count each physical gate once. Inputs, constants, wires, depth and fan-out are free. As a separate implication of the interval statement, fix all labels, split trees, requests, matching, constants and the singleton charge at the first core vertex of the exact Lift2 ordered split family before circuit choice. Let $P=16v_0$ be the number of raw star permissions at order $v_0$, $\\ell=\\log_2P$ and $L=\\log_2\\ell$. Require one deterministic nonuniform decision accepting all supersets of coherent binary edge-address rows and rejecting all subsets of words allowed by common two-entry edge tables satisfying the vertex parities, with zero error on both full closures and free gap. Count each physical binary AND, binary OR and unary NOT once, including complements of inputs and shared producers. The other conventions are unchanged. For every sufficiently large order and integer $16\\le g\\le\\ell$, can this be done with at most $\\lceil\\log_2(1+\\lfloor P/g\\rfloor)\\rceil$ NOTs and size at most $P^4 2^{2g+O(\\sqrt{\\ell})}$? In particular for every fixed $b>4$, is $K_b(P)\\le\\ell-L+O_b(1)$ at total size at most $P^b$, including the literal $P^8$ cap? If you are awaiting a citation after recording your independent test and exposure with the freeze command, yield the turn immediately so the queued citation can reach you. Continue only on the designated citation and pin before inspection.",
+  "family": "CHECK",
+  "test": "Record your own competing explanation, independent adverse test and prior exposure with freeze before receiving the citation. Separate your assessment of each assertion, including the application, with exact scope and verification limits.",
+  "verifies": "l3-dual-images",
+  "summary": "Confirmed the unrestricted-nullity interval bound and its Lift2 implication $K_b(P)\\le\\ell-L+O_b(1)$ at every fixed $b>4$, including the literal $P^8$ cap.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-joined-weights",
+    "uses=lift3-dec28/l3-review-middle",
+    "uses=lift3-dec28/l3-review-independent",
+    "uses=lift3-dec28/l3-review-windows",
+    "uses=lift3-dec28/l3-interfaces",
+    "uses=lift2-dec27/l2-check-uniform"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "shared negations",
+    "binary span programs"
+  ],
+  "significance": "The single-list coverage check caps the rank before the next step. The compressed replay detects false positives from OR in place of a vote. Zero-column padding gives one call for all weights, including the final partial block.",
+  "prior": "The earlier bounded-nullity comparison has coefficient $37$ on the width and fifth power for the full application. Kardeş v1 Lemma 5.1 has an exponent growing with width for general monotone functions. SparseWindow uses a distance condition. The reviewed construction tracks images and certifies ranks. External priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-images/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-images/Combo.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-images/Cover.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-images/Padding.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-images/flags.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-images/verify.py"
+  ],
+  "published": "2026-12-29T07:14:30Z",
+  "obligation": "compare",
+  "premises": "For fixed $C,H>0$, every sufficiently large $n$, fixed binary $m$ by $n$ matrix with $m\\le Cn$ and target, and integers $1\\le g\\le H\\log_2 n$, $0\\le a\\le n+1-g$, a single positive circuit of size $n^4 2^{2g+O_{C,H}(\\sqrt{\\log_2 n})}$ decides span from positive permissions alone at $a\\le |X|<a+g$ with no rank or nullity promise. On the fixed labelled Lift2 ordered split host with its trees, requests, matching, constants and first-core singleton charge, put $P=16v_0$, $\\ell=\\log_2 P$, $L=\\log_2\\ell$. For $16\\le g\\le\\ell$ a single decision on both full closures uses at most $\\lceil\\log_2(1+\\lfloor P/g\\rfloor)\\rceil$ NOTs and $P^4 2^{2g+O(\\sqrt{\\ell})}$ total gates. Both circuits are deterministic nonuniform and exact on promise with arbitrary output elsewhere. Count each physical binary AND, binary OR and unary NOT once including input complements and shared gates. Inputs, constants, wires, depth and fan-out are free.",
+  "gap": "Scope is the six pinned files and the assigned upper consequences. The direct application uses one interval test with extra zero columns. No degree-four cap, new lower bound or priority claim follows. Lean checks individual implications. The linear interpretation, assembly, probability and gate accounting, and host parity argument remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T06:43:11Z",
+      "test": "Try to break the interval bound on masks of the same weight with radically different ranks and on comparable masks with many duplicate or zero columns, linear nullity, and a last column that first supplies the target. Check that any compressed state distinguishes actual target membership from separate coordinate witnesses, including collisions and dependent prefixes. Test the empty and full endpoints, width one and zero target. Demand both signs simultaneously for one fixed positive circuit without mask-dependent rank information. Recount every trial, label pair, rank guess, count selector and amplification against the fourth power and the coefficient two in the exponent. Independently test the full implication by padding to one interval, including the last partial block, checking singleton charge, both closures, shared inversions and strict degree slack.",
+      "exposure": "Returning CHECK reviewer. I just reviewed the bounded-nullity middle-weight circuit, prefix flags and label collisions, packing of guarded counts, joint repetitions, and its transfer to the labelled family. I previously reviewed the independent-mask conversion, earlier window selectors, projections and other Lift3 statements. Previous work included program reports, source papers on interval simulation and rank, and lexical and semantic index results. I know the earlier bounds and their proofs. For this assignment I have opened only the scoped startup and addressed statement before freezing, with no new parent proof, supervisor test or search results."
+    },
+    "pin": {
+      "at": "2026-12-29T06:43:51Z",
+      "revision": "6e1abb0bb3a03ff070c6455ee3ab43fa0442d89f",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/Live.lean": "fe8c1e4d370f4dadc6bee74bea3ab20fad7cbd797eca5a92a03b731534be6ef0",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/Ranks.lean": "b2551e0727f1061d5743707a086d094b240990ac58aa9e12d45b16b6e2f488fa",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/dynamic.py": "650639078a0f8d7d153a69fed3775365a17afa016617f7f0fe8d7e61daef75cd",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/images.md": "adb1261f239e5a5a0437175d6ed560a77cafd1ef000970243ee8f289f089caaa",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/slots.md": "c5887adae9ccae4ccbbee3b0fab6a0ce9fd617cafc1cd8db7233548a83e48543",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-dual-images/slots.py": "4f08461a8e59de5b4a620acd909f46e06d2c6709892e80e57508e5d266e2155d"
+      }
+    }
+  }
+}
