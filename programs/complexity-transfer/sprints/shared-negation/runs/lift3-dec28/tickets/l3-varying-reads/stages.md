@@ -10,7 +10,7 @@ Keep the [same gates, closures, residual and observations](chains.md#signals-and
  \left\lfloor |x|/w\right\rfloor,\qquad w=\lfloor c\ell\rfloor ,
 ```
 
-in any encoding constant on each rank interval. **The recorded NOT computations must still be positive in the raw ports and earlier recorded bits after the common substitutions, across the entire interval.** In particular, rank flags varying between the tests may go to the continuation, but cannot reset the recorded word. Output gates and suppliers must all be priced for an implementation claim. For a direct lower test this amounts to allowing extra information to the continuation.
+in any encoding constant on each rank interval. **The inputs of the recorded NOTs must still be positive in the raw ports and earlier recorded bits after the common substitutions, across the entire interval.** In particular, rank flags varying between the tests may go to the continuation, but cannot reset the recorded word. Output gates and suppliers must all be priced for an implementation claim. For a direct lower test this amounts to allowing extra information to the continuation.
 
 There are constants $`A_1,C`$ depending only on $a,b,c$ such that the following holds for all sufficiently large orders. Use any integer $`0\le p\le P^{1/16}`$ with
 
@@ -46,7 +46,7 @@ Choose a sufficiently large constant $A$ depending on $a,b,c$, then $`A_1`$ larg
 
 We have $`6k_*\le w-1`$, $`k_*=\Theta_c(\ell)`$, $`m_*\ge n_* /(64\cdot2^{32r})\ge k_*`$ and $`r\le(\log_2 n_*)/128`$ by the choices of constants. Use a single copy with $`n_*`$ ordinary positions, $T$ matchings and one common parity. With all other copies held fixed, start this copy at its coherent singleton base at the first weight of a full rank interval. Allow its leaves to double, keeping exterior padding unchanged through $w-1$ additions.
 
-Consider qualifying bases at which there is **no change** on any such enlargement by at most $`6k_*`$ leaves. Use [the record argument](chains.md#the-records-of-the-proofs) at the empty history, with this one copy and $`k_*`$ flips. The bound on occurrences lets us cut the joint proofs here without choosing among copies. The common upper mask of two grouped donors has at most $`6k_*`$ additional leaves and the mixed mask at most $`4k_*`$. Both are in the current rank interval. The same actual-word argument excludes odd one-sided differences. We can sharpen the rank bound here to
+Consider qualifying bases at which there is **no change** on any such enlargement by at most $`6k_*`$ leaves. Use [the record argument](chains.md#the-records-of-the-proofs) at the empty history, with this one copy and $`k_*`$ flips. The bound on occurrences lets us cut the joint proofs here without choosing among copies. The common upper mask of two grouped donors has at most $`6k_*`$ additional leaves and the mixed mask at most $`4k_*`$. Both are in the current rank interval. The same actual-word argument excludes odd one-sided differences. The rank is at most the following sum by a [squarefree expansion](Squarefree.lean).
 
 ```math
  \sum_{i=0}^{k_*/2}\binom{n_*/2}{i}
