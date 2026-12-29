@@ -234,8 +234,9 @@ def highlights(root, sources, *, ticket_keys=None):
                 ticket_keys = {t["key"] for r in collect(root)["runs"] for t in r["tickets"]}
             if row["ticket"] not in ticket_keys:
                 raise ValueError(f"Unknown ticket in highlight {key}")
-        if "featured" in row and not isinstance(row["featured"], bool):
-            raise ValueError(f"Invalid featured flag in highlight {key}")
+        for flag in ("featured", "starred"):
+            if flag in row and not isinstance(row[flag], bool):
+                raise ValueError(f"Invalid {flag} flag in highlight {key}")
         if "draft" in row and ("paper" not in row or row["draft"] not in
                                ("provisional", "attribution")):
             raise ValueError(f"Invalid draft status in highlight {key}")

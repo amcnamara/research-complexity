@@ -106,7 +106,21 @@ test('follow public atlas bookmarks, short lists and evidence links', async t =>
   await page.click('.featured-directions a');
   await page.waitForSelector('.crumb a[href="#archive/sprint/information-timing"]');
 
+  await page.setViewport({ width: 1280, height: 900 });
+  await open('#highlights', '.hl-grid');
+  assert.deepEqual(await page.$$eval('.highlights h2', headings => headings.map(h => h.textContent)),
+    ['Featured results']);
+  assert.equal(await count('.hl-feature .hl-star'), 3);
+  assert.ok(await count('.hl-card:not(.hl-feature) .hl-star') > 0);
+  assert.ok(await page.$eval('.hl-grid', grid => {
+    const cards = [...grid.children];
+    return cards.every((card, i) => i < 3 ? card.offsetWidth === grid.clientWidth :
+      card.offsetWidth < grid.clientWidth / 2 &&
+      (i % 2 || card.offsetTop === cards[i - 1].offsetTop));
+  }));
   await page.setViewport({ width: 390, height: 844 });
+  assert.ok(await page.$eval('.hl-grid', grid =>
+    [...grid.children].every(card => card.offsetWidth === grid.clientWidth)));
   await open('#proof-paths/uniformity-logic/decision', '.claim-focus');
   assert.equal(await count('.claim-rail[open]'), 0);
   assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));

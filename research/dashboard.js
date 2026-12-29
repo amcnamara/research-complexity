@@ -353,7 +353,6 @@ function connectionsHome(program,key){
 }
 function researchHighlights(id){
  const all=library.highlights;
- const featured=all.filter(h=>h.featured), other=all.filter(h=>!h.featured);
  const href=h=>'#highlights/'+h.id;
  function status(h){
   if(!h.paper)return '<span class="hl-status">Evidence only</span>';
@@ -362,27 +361,25 @@ function researchHighlights(id){
    '" target="_blank" rel="noopener" aria-label="'+esc(caption+' · PDF of '+h.title)+'">'+caption+' ↗</a>';
  }
  const title=h=>'<h3>'+link(h.title,href(h))+'</h3>';
- const field=h=>'<span class="hl-field">'+esc(h.field)+'</span>';
+ const star='<span class="hl-star" role="img" aria-label="Especially significant" title="Especially significant">★</span>';
+ const field=h=>'<span class="hl-field">'+(h.featured||h.starred?star+' ':'')+esc(h.field)+'</span>';
  const summary=h=>'<p>'+prose(h.result)+'</p>';
  const intro='<p class="crumb">'+link('All research highlights','#highlights')+'</p>';
- function feature(h){
-  return '<article class="hl-feature">'+field(h)+title(h)+summary(h)+
-   '<div class="hl-actions">'+link('Evidence and scope →',href(h))+status(h)+'</div></article>';
- }
- function row(h){
-  return '<article class="hl-row"><div>'+field(h)+title(h)+'</div>'+summary(h)+
+ function card(h){
+  return '<article class="hl-card'+(h.featured?' hl-feature':'')+'">'+field(h)+title(h)+summary(h)+
    '<div class="hl-actions">'+link('Evidence and scope →',href(h))+status(h)+'</div></article>';
  }
  if(!id){
+  const featured=all.filter(h=>h.featured).length;
   const countPapers=items=>new Set(items.filter(h=>h.paper).map(h=>h.paper)).size;
   const available=countPapers(all.filter(h=>!h.draft));
   const drafts=countPapers(all.filter(h=>h.draft));
   area.innerHTML='<div class="highlights"><header><h1>Research highlights</h1>'+
    '<p>Featured results address a published question or establish a broad theorem. Each highlight links to an independent internal check and its limits. “Preprint available” means the manuscript also has an attribution review. Priority remains open.</p>'+
-   '<div class="hl-counts">'+all.length+' findings <span>·</span> '+featured.length+' featured <span>·</span> '+
-   available+' preprints available'+(drafts?' <span>·</span> '+drafts+(drafts===1?' draft':' drafts')+' under review':'')+'</div></header>'+
-   '<h2>Featured results</h2><div class="hl-grid">'+featured.map(feature).join('')+'</div>'+
-   '<h2>Further research highlights</h2>'+other.map(row).join('')+'</div>';
+   '<div class="hl-counts"><span>'+all.length+' findings</span><span>'+featured+' featured</span>'+
+   '<span>'+available+' preprints available</span>'+(drafts?'<span>'+drafts+(drafts===1?' draft':' drafts')+' under review</span>':'')+
+   '<span><span class="hl-star" aria-hidden="true">★</span> Especially significant</span></div></header>'+
+   '<h2>Featured results</h2><div class="hl-grid">'+all.map(card).join('')+'</div></div>';
   return;
  }
  const h=all.find(item=>item.id===id);

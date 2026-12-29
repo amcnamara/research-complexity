@@ -159,7 +159,8 @@ class Portfolio(Fixture):
         root = Path(dashboard.__file__).resolve().parents[1]
         notes = {}
         rows = dashboard.highlights(root, notes)
-        self.assertTrue(rows)
+        self.assertEqual([i for i, row in enumerate(rows) if row.get("featured")], [0, 1, 2])
+        self.assertTrue(any(row.get("starred") for row in rows[3:]))
         model = read_model((root / "graph/research-tree.html").read_text())
         decisions = {e["id"] for e in model["entries"]}
         for row in rows:
@@ -193,6 +194,7 @@ class Portfolio(Fixture):
             [{**row, "draft": "provisional"}],
             [{**row, "ticket": "test/unknown"}],
             [{**row, "featured": "true"}],
+            [{**row, "starred": "true"}],
             [{**row, "question": ["Source", "javascript:void(0)"]}],
         ):
             path.write_text(json.dumps(rows))
