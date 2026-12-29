@@ -1,0 +1,53 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-eleven-quarters",
+  "question": "For integer $m\\ge64$ let $\\ell=\\lceil\\log_2(m+1)\\rceil$, $r=\\max(1,\\ell-\\lceil\\log_2\\ell\\rceil-4)$, $n=2r(m-24-8\\cdot2^r)$. Print maps $S,P$ on $m$ bits, each output given by a two-bit arity in $\\{0,1,2\\}$, two $\\ell$-bit one-based names in increasing order when used and a four-bit truth table with unused fields zero. The length is $N=2m(6+2\\ell)$. Require $P(0)=0$, $S(0)\\ne0$, $P(S(0))=0$. Edges are precisely $u\\to v$ with $S(u)=v$ and $P(v)=u$. Loops contribute two to total degree. An answer is a nonzero vertex of total degree one. Charge each physical binary gate once in an arbitrary nonuniform deterministic Boolean DAG, any binary tables, constants, signs and fan-out free. Outside each respective promise all answers are free. If the circuit outputs the first bit of the answer on every print with exactly one answer, must its gate count satisfy $G\\ge 11n/2-4r-2$? Does $G\\ge(11/4-o(1))N$ hold across all growing widths? Assess both bounds also for the promise that all answers have one common first bit. Give separate verdicts including any additional premise needed. Structural work only, without cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Freeze exposure and an independent test before deferred reading.",
+  "verifies": "bit-gate-attribution",
+  "summary": "Confirmed $G\\ge 11n/2-4r-2$ for every $m\\ge64$ and $G\\ge(11/4-o(1))N$ across growing widths for both unique and common-colour promises on the stated prints.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Binary gate count"
+  ],
+  "significance": "All switched tests lie in the unique promise. Consecutive minima pay for parity replacements. A common producer and a distinct changing input account for a collapsed branch, limiting the combined charge for exceptional pairs and nonlive marks.",
+  "prior": "Paul (1977), Theorem 3, Cases I–IV, and Blum (1984), Theorem 3.1 and Lemmas 3.3, 3.4 and 3.7, give the elimination and path comparisons for addressed functions. This review also checks the first stage imported from bit-shared-crossings against the surviving test cubes.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-eleven-quarters/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-eleven-quarters/Producer.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-eleven-quarters/Chains.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-eleven-quarters/profiles.py"
+  ],
+  "published": "2026-12-29T10:22:07Z",
+  "obligation": "circuit",
+  "premises": "For every integer $m\\ge64$, two ordered one-based locality-two prints with zero padding and a valid source have $\\ell=\\lceil\\log_2(m+1)\\rceil$, $r=\\max(1,\\ell-\\lceil\\log_2\\ell\\rceil-4)$, $n=2r(m-24-8\\cdot2^r)$ and $N=2m(6+2\\ell)$. Exact first bit under the unique or common-colour promise. Count each physical binary gate once in a deterministic nonuniform DAG with full input access, arbitrary tables and free constants, signs, wires and fan-out. Off-promise values are free.",
+  "gap": "No extra mathematical premise for these bounds. The full graph assembly, rewiring of minimum circuits and application of the cone and tree lemmas are hand arguments. The bound is linear for this print. Priority and other encodings remain outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T10:05:28Z",
+      "test": "An extra quarter per print bit could be an amortization error: two eliminations might spend the same physical gate after reconvergence, or one might need an invariant that fails for a newly minimized restricted circuit. Recompute every deletion and terminal charge with free signs, arbitrary binary tables, overlapping paths and reoptimization. Challenge low fan-out and common last stops, XOR cancellation, repeated row mates and partial assignments at the terminal size. Separately reconstruct the legal two-name restriction on both maps, testing independence, source, detached answers and arbitrary off-promise completions. Check the smallest widths, rounding at both logarithm jumps and the uniform limit. Distinguish exact from asymptotic and unique from common, and isolate any unproved extra premise.",
+      "exposure": "I previously reviewed the five-halves unrestricted binary gate bound on this print for both unique and common-colour promises. I know the simultaneous legal name restrictions, gate elimination and splitting, parity substitution, path factorization and first-meeting arguments and the Paul and Blum comparisons from that review. Earlier work in this session also covered ordered gates, shared parity, endpoint conventions, agreement and locality two, unary mass, three-to-one, signed seam and margin, joint choice, box side and reciprocal matching. I do not recall checking a proof of the exact eleven-quarters assertion. Significant overlap with prior work, not a fresh session."
+    },
+    "pin": {
+      "at": "2026-12-29T10:06:17Z",
+      "revision": "7fe83ce03f6b447a8bce4c8ccb583846b592e4ac",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/Budget.lean": "046a80de746f7612941615efaaf5edff3d9773994ef65056a538ef0f985330e0",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/Corner.lean": "4904a17d70a70cb4d3d3b8d96484e5b162ba39f5e1b124f99e68c834272c067a",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/Guards.lean": "36ea76b1263e85ef458235fa5010eccc57b87935d1916aadf69d59bc37f1649e",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/Trees.lean": "98bc2df206d326f5cd5c3d80c22120f5d88a52859da6bededa0d7343dc528080",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/attribution.md": "22ad40a0726f21a2e0a780e3f46b605e3567d0e71d09f45effdcf076a97b584d",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/corners.py": "1b3638bd0182de4c732e322f340b67538265c96db2ebf8c105085e85d594d3bf",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/price.md": "d16e0653b7207dd6c5feae2cd3561039318b7be807690903d3929b3ead56a618",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/sources.md": "6617cb921b241bd6ff39728810915d5e8f6c8f14346ce486d3ce68a7c7b4d47d",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/switched.md": "58973080c5c322f8428c146d3973d5b1c1851aec51e59bf068972ec55b37fb4f",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/switches.py": "4b67fea520fe57a3a1f51cd5bc4c7ce160859cae33c593a2539dba9f8b7c67e4",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-gate-attribution/widths.py": "14776fb1b41a7bd9780a807ff13024c6b3d78e21daf6321cacf009485256cf83",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/results/bit-gate-attribution.json": "6254e2717d1eac73b908526f1cec7b87121001ec6fbd1b53bb6c11c26623b515"
+      }
+    }
+  }
+}
