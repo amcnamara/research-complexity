@@ -1,0 +1,57 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cancellation-boundary",
+  "run": "cancellation-boundary-dec29",
+  "id": "check-depth",
+  "question": "For integers $n,B\\ge1$ let $C_n$ be the convex hull of the vectors $(x_i)_{i=1}^n\\oplus(x_i x_j)_{1\\le i\\lt j\\le n}$ of singles and unordered distinct pairs for binary $x$. Let nonempty real polytopes $Q,R$ in that space satisfy $C_n+Q=R$. Let $h_Q(w)=\\max_{y\\in Q}\\langle w,y\\rangle$ agree on every real input with the output of a finite acyclic network of arbitrary signed real affine combinations and nonempty finite maxima, with arbitrary reuse and biases. Let $d$ be the maximum number of maximum gates on any path, counting paths from constants as well. The sum of $\\binom{s}{2}$ over physical maximum gates of arity $s$, counting all input slots, is at most $B$. Put $\\ell=\\lceil\\log_2(2nB+1)\\rceil$. When $n-d\\ell\\ge1$, must every polyhedral lift projecting onto $R$ have at least $(3/2)^{n-d\\ell}$ inequalities, with equations free, arbitrary real coefficients and no restriction on lift dimension or boundedness? In particular must $d=\\Omega(n/\\log n)$ when $B$ and the number of inequalities are polynomial in $n$?",
+  "family": "CHECK",
+  "test": "Assess the stated finite inequality and its asymptotic implication under the given hypotheses.",
+  "verifies": "face-transfer",
+  "summary": "Confirmed the correlation depth bound for an exact added support network and an arbitrary lift of the sum, including paths that skip a layer.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Polynomial physical comparison cost and polynomial lift size force $d=\\Omega(n/\\log n)$ even with arbitrary real affine gates and reuse. The corrected path argument is checked in Lean.",
+  "prior": "Kaibel and Weltge Theorem 1 gives the final ordinary bound. Safran Theorem 1.1 restricts a network for numerical maximum. Hertrich and Loho Theorem 4.1 relates size to virtual extension complexity. The projected step preserves a common correlation sum. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-depth/review.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-depth/Heights.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-depth/Rays.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-depth/Walls.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-depth/controls.py"
+  ],
+  "published": "2026-12-29T19:43:13Z",
+  "obligation": "signed",
+  "premises": "Let $C_n+Q=R$ for nonempty real polytopes. One finite signed affine and maximum network computes $h_Q$ on all real directions with reuse, biases and maximum depth $d$ including constant paths. The physical slot-pair budget is $\\sum_g\\binom{s_g}{2}\\le B$. With $\\ell=\\lceil\\log_2(2nB+1)\\rceil$ and $n-d\\ell\\ge1$, every lift of $R$ has $b\\ge(3/2)^{n-d\\ell}$ inequalities, even with unbounded auxiliary variables and free equations.",
+  "gap": "A path can skip the first maxima. The corrected height induction proves the same depth drop. Extending the conclusion to unrestricted small pairs would require a shallow support representation for $Q$ or another restriction with comparable cost. The mixed-face reduction and finite-box variants are outside this review.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T19:29:46Z",
+      "test": "Try to defeat the loss of only logarithmically many bits per layer with a maximum comparing zero against every singleton or pair coordinate, then a second layer with signed cancellations, duplicated slots and nonzero biases. Simple coordinate fixing leaves ties on the free coordinates. Test instead a face encoding a weighted sum of the remaining bits in the sacrificed bits by a squared binary constraint. Check whether all comparison hyperplanes can be escaped at once, including those involving only the encoding bits, and whether this can be iterated without losing the old exposed face or the tied comparisons. Check the smallest residual dimension and unbounded lifts with equations against a direct disjointness slack count, looking for an extra constant in the inequality count.",
+      "exposure": "I reviewed the earlier boundary, host and price questions in this run. I saw program and sprint documents, the historical experiment, the six pinned price files, shared Git summaries and filenames, and general background on cancellation and the correlation polytope. I have prior exposure to this surrounding work. I do not recall reading a proof or code for this depth statement."
+    },
+    "pin": {
+      "at": "2026-12-29T19:32:10Z",
+      "revision": "d89cc794046f4455e8069670c14ac220c6a9e71b",
+      "files": {
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/Buckets.lean": "c5a9a8178a44cce1e941cac7d91455bfa1aca0dc5c89258973cd1b12e2a5ca68",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/Ports.lean": "1ac6189e4247bf676af4ccf9cbd53083e3cf2650d87066f984d755c436093a99",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/Projected.lean": "3eedeaa998c9f427d68dffd1fa19bdc40c9336b40c8c74130ab92caaacefaf61",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/Shifts.lean": "1317b6d320f9d5f96a00823bbb463a93d10ea796404a5c5f03f75d918420c7d3",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/boundary.md": "50e6f597a6a0dd3fc5333a4ba8447d8fac165c4905043193969e4e1941807735",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/controls.py": "986e965bbe6aea4809a451f04d78ed0c7e61e8b268d84e03c04fd51de82e635c",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/count.md": "9f5d601bb9b269c283fdd2b5ae0823863b0a8a18f58236f79f59a1bb73840ce6",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/directions.md": "675a10e24135aef6f536d8409d4d6ac4bfdfe19988dc7a6b39e7f2f0a0844ccf",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/paths.md": "d45f162407ea8c96ec0846a6d38677528a4e244837f817b1152e808cd6ab2fc6",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/paths.py": "34227444bb5fd4d3baed0adc4f38471326c96220ef9e416da5434b9473a8f420",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/projected.md": "e11abe4169a4751f72fc11f7b3a3b7d948d60de46e2242471530b479bcbc0917",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/projected.py": "e5b13119dc6830215feeda65dab0e9b9637f6a9912ece2f60bb77efee1e31c62",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/rank.md": "b62be885f782867ad03139463d0727d309433d78203f1ace7a0cd093c5794389",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/rank.py": "96e50569c09707c2b0aaf61f7de0d22adf6723fff5da17ba7cc3564615614558",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/shifts.py": "25fc3c9ee98ade94aeef2858efe3d581a494c69ffe4d09e42731772f200c6175"
+      }
+    }
+  }
+}
