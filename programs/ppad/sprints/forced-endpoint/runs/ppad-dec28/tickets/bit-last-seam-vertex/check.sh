@@ -5,13 +5,13 @@ ticket=programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-last-se
 (
     cd lean
     export LEAN_PATH="$(printf '%s:' "$PWD"/../../math/.lake/packages/*/.lake/build/lib/lean)"
-    for name in Cone Bridge Collar Gap Tilt Winding Overlap Anchor Middle Fans Ranked Split Pace Batch Exact Corners
+    for name in Cone Bridge Collar Gap Tilt Winding Overlap Anchor Middle Fans Ranked Split Pace Batch Exact Corners Pins
     do
         echo "$name.lean"
         "$HOME/.elan/bin/lean" --trust=0 -DwarningAsError=true "../$ticket/$name.lean"
     done
 )
-for name in cone bridge collar gap tilt rings overlap anchor middle fans ranked split pace batch exact corners
+for name in cone bridge collar gap tilt rings overlap anchor middle fans ranked split pace batch exact corners pins
 do
     echo "$name.py"
     python3 -B "$ticket/$name.py"
