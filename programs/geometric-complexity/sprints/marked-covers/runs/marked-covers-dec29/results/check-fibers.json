@@ -1,0 +1,41 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "check-fibers",
+  "question": "For $n\\ge1$ perform $1/15$ surgery on the connected sum of $n+1$ copies of $T(3,5)$. Use based preferred longitude words $l_i$ from the summands in the common meridian amalgam. In a connected five-sheeted action let $d(g)$ be one fourth the number of moved sheets. Put $x_i=d(l_i)$ and $z_{ij}=(x_i+x_j-d(l_i l_j^{-1}))/2$ for $1\\le i\\lt j\\le n$, with singles for every $i\\le n$. Are the resulting vectors exactly all binary singles and their pair products, with exactly $8^{w-1}$ isomorphism classes over the base per vector, where $w$ is the least odd integer at least the weight of $x$?",
+  "family": "CHECK",
+  "test": "Independently decide the statement for every specified vector and multiplicity.",
+  "verifies": "based-plat",
+  "summary": "On the composite $1/15$ filling the based readings give exactly all binary singles and pair products, with $8^{w-1}$ connected cover classes per vector.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "topology"
+  ],
+  "significance": "The padding-only response has one class, while $x=(1,1)$ has $64$. Both test whether a transport preserves the based readings and the full cover fibers.",
+  "prior": "Eisermann (2007), Proposition 2.5, Corollary 2.6 and Theorem 3.1 give the peripheral composition and Wirtinger rule. The archived filling argument gives the local counts. De Simone (1990) supplies the coordinate correspondence. This check derives the ordered fibers by a closed braid. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-fibers/review.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-fibers/braid.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-fibers/Fibers.lean"
+  ],
+  "published": "2026-12-29T15:47:25Z",
+  "obligation": "marks",
+  "premises": "For each $n\\ge 1$, use the common meridian amalgam for $1/15$ surgery on $n+1$ copies of $T(3,5)$. Read the singles and pair words in one transitive $S_5$ action and quotient by simultaneous sheet relabeling over the fixed base. Exact readings, no randomness. With $w$ the least odd integer at least the visible weight, the $15\\cdot8^w$ labeled actions per vector have free simultaneous conjugation.",
+  "gap": "No gap in the pinned fiber statement. Separate verification is needed for any plat substitution or hyperbolic transfer preserving based products and simultaneous orbits. No priority verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T15:35:42Z",
+      "test": "Competing explanations are a transitive glued action assembled from individually intransitive factors, a distinct longitude at the same meridian, or a stabilizer changing the orbit count. Independently enumerate the full symmetric group on five sheets for one summand by a braid/Wirtinger model, retaining all images at each based meridian. Impose the filling relation before testing joint transitivity, compare simultaneous conjugacy orbits for small $n$ (including zero visible weight and repeated active factors), then derive or break the general count by tracking subgroup, longitude and residual centralizer. Check the based peripheral conventions independently.",
+      "exposure": "No prior exposure to this claim, parent proof or project findings. I saw the dispatch, checkout instructions, GOAL, workflow, scoped skill and statement-only show and claim. I know standard knot group and permutation action methods."
+    },
+    "pin": {
+      "at": "2026-12-29T15:39:05Z",
+      "revision": "a5aaee55e9f1cfc20e8d7f804727ce1673a881d6",
+      "files": {
+        "programs/geometric-complexity/PROBES.md": "9835d0d9c51d3e7b4888c6aac04445851458facf42edb14e333b6cd676c2ae8e"
+      }
+    }
+  }
+}
