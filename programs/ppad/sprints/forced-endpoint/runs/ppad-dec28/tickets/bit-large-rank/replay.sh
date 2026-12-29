@@ -13,3 +13,5 @@ lean --version
 lean -t 0 -DwarningAsError=true -j 2 --root="$work" "$work/Paths.lean"
 
 lean -t 0 -DwarningAsError=true -j 2 --root="$work" "$work/Moment.lean"
+
+python3 -B "$work/checks.py"

@@ -1,0 +1,40 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-large-rank",
+  "question": "For uniform, on the quadratic locality-two wiring cube of bit-mixed-menus let $n$ count pairs. Give every path up to $\\lfloor n/2\\rfloor$ rank of adaptive affine questions, interleaved arbitrarily with unrelated depth-two AND, OR, NOT tests of polynomial size chosen from every earlier history. Under the uniform cube law does error at most $1/3$ still require $\\Omega(n/\\log n)$ ordinary replies? Give a stronger tradeoff or a counterexample to this extension. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 08:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "UNIFORM",
+  "test": "The current forcing of a single branch loses too much measure. Test a different ordinary query at each affine history, with no finite common pool bound. Account for the full distribution even on paths exposing atypical dependent literals. Distinguish correlation from exactness.",
+  "verifies": null,
+  "summary": "At affine rank $n/2$, error at most $1/3$ needs at least $n^{1-s/(2+\\log_2(5/2))-o(1)}$ adaptive depth-two replies of size $O(n^s)$ for $0\\lt s\\lt 2+\\log_2(5/2)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-mixed-menus",
+    "uses=ppad-dec28/bit-growing-menu",
+    "extends=ppad-dec28/bit-one-machine",
+    "uses=ppad-dec28/bit-source-scope"
+  ],
+  "subjects": [
+    "uniform"
+  ],
+  "significance": "An unconditional error tradeoff now covers cubic sizes at half rank without a common pool. Bounded average numbers of distinct positive match counts on reached supports suffice for $\\Omega(n/\\log n)$. One uniform bit machine can be calibrated per width on a public example. Simultaneous same-width collisions for all finite test menus would also exclude constant length advice. Lean checks the path and weighted moment inductions.",
+  "prior": "The mixed-menu projection, the growing-menu switching estimate and the published agreement reduction are inputs. Cheraghchi et al. (ICALP 2016, Lemma 4) use moment matching for exact inner product circuits. Huang, Ivanov and Viola (2022, Problem 7) ask about arbitrary unions of affine spaces. Pudlák (Definition 8, Lemma 5.5) supplies canonical pairs and witness pullback. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-large-rank/comparison.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-large-rank/tradeoff.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-large-rank/path.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-large-rank/canonical.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-large-rank/slices.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-large-rank/support.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-large-rank/limits.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-large-rank/Paths.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-large-rank/Moment.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-large-rank/checks.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-large-rank/replay.sh"
+  ],
+  "published": "2026-12-29T05:55:56Z",
+  "obligation": "uniform",
+  "premises": "Use the same locality-two quadratic face with $n=\\Theta(N)$ pairs under the uniform law on the wiring bits. Every path has affine rank at most $\\kappa n$ and at most $n^g$ ordinary replies on original literals. Allow arbitrary interleaving, history-dependent tests, length advice and free decoding. For fixed $0\\lt\\kappa,g\\lt1$ and $0\\lt s\\lt (1-g)(2+\\log_2(1/\\kappa+1/2))$, size $O(n^s)$ gives $\\lvert1-2e\\rvert\\le\\exp(-\\Omega(n^g))$ even for independent coins with common budgets.",
+  "gap": "The general $\\Omega(n/\\log n)$ reply bound at half rank remains open. It would follow from $2^{-\\Omega(n/\\log n)}$ signed mass for any polynomial CNF under any normalized affine law of codimension at most $n/2$. The proof still pays for the remaining clauses after restrictions. The uniform canonical-pair test must survive deleting the entire quadratic face and allow every polynomial clock. No restricted-reader conversion for arbitrary machines is proved."
+}
