@@ -1,0 +1,58 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-middle",
+  "question": "Write $P=16v$, $\\ell=\\log_2 P$, $L=\\log_2\\ell$. For every sufficiently large order and integer $16\\le g\\le\\ell$ let $M=16P$ and $m=M+2g$. Over the binary field fix any $m$ by $2M$ matrix $B$ and any further marked column $t$ of height $m$. The only input is a permission mask $T$ for the ordinary columns. On every mask with $M\\le |T|\\lt M+g$ and $0\\le |T|-\\mathrm{rank}(B_T)\\le 7g$, decide $[t\\in\\mathrm{span}(B_T)]$ with zero error on both signs. Outside the promise outputs are free. Is there a deterministic nonuniform positive binary AND/OR circuit of at most $M^5 2^{37g+O(\\sqrt{\\log_2 M})}$ physical gates for each such matrix and target, uniformly in the parameters, with no other mask-dependent inputs? This includes the restriction $g\\le |T|-\\mathrm{rank}(B_T)\\le7g$ and matrices $[B\\mid t]$ of full row rank having every nonzero row combination and every nonzero column dependence of weight above $M/32$ and rank at least $\\min(m,|J|)-P-3g-\\lceil3\\sqrt M\\rceil$ on every column set $J$. Also fix the exact labelled Lift2 ordered split graph, trees, matching, requests, constants and first-core singleton charge before choosing circuits. On $P$ raw star permissions accept every superset of a coherent binary edge-address row and reject every subset of a common binary two-entry edge-table word satisfying the local charges. Require one deterministic nonuniform decision with zero error on both full closures and free gap. Count physical binary AND, binary OR and unary NOT gates once, including input complements and shared producers. For both questions inputs, constants, wires, depth and fan-out are free. Does the full decision have at most $\\lceil\\log_2(1+\\lfloor P/g\\rfloor)\\rceil$ NOT gates and total size $P^7 2^{37g+O(\\sqrt{\\ell})}/g^2+O(P^3)$, in particular $K_8(P)\\le\\ell-L+O(1)$ at size at most $P^8$ for all sufficiently large orders? Separately, do the positive and full size bounds strengthen respectively to $M^4 2^{37g+O(\\sqrt{\\log_2 M})}$ and $P^5 2^{37g+O(\\sqrt\\ell)}/g^2+O(P^3)$ with the same NOT count, yielding $K_a(P)\\le\\ell-L+O_a(1)$ at every fixed degree $a>5$ for all sufficiently large orders? Keep induced packing, fixed-alphabet Index lifting at $2^{32784}$ and connected rational Tseitin degree as separate premises of the lower comparison. If you are awaiting a citation after recording your independent test and exposure with the freeze command, yield the turn immediately so the queued citation can reach you. Continue only on the designated citation and pin before inspection.",
+  "family": "CHECK",
+  "test": "Record an independent adverse test and prior exposure before disclosure. Give a separate scoped verdict on each statement.",
+  "verifies": "l3-joined-weights",
+  "summary": "The middle-weight positive test and both full constructions give $K_8(P)\\le\\ell-L+O(1)$ and $K_a(P)\\le\\ell-L+O_a(1)$ at every fixed $a>5$ for all sufficiently large orders.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-review-independent",
+    "uses=lift3-dec28/l3-review-windows",
+    "uses=lift3-dec28/l3-interfaces",
+    "uses=lift2-dec27/l2-check-uniform"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "shared negations",
+    "affine feasibility"
+  ],
+  "significance": "One fixed circuit handles every mask of its promise. Guarded residues save one factor of $P$ and conditioning before amplification saves another in the full circuit. Lean checks repeated joins, ballots, routing by residue, grid arithmetic and joint fixing. The adverse example shows how pooling lists before voting can admit a false bit.",
+  "prior": "The middle-mask report at 1cb67bd996a6fb94d9732ee5b7909afb2b3fc0a2 gives the grids. The reviewed selector uses one NOT per level. Kardeş v1 Lemma 5.1 and Theorem 5.2 give a width-dependent exponent and fixed savings. Forbes and Guruswami Lemma C.1 gives uniform restriction of random matrices. The checked change is a positive implementation on bounded-nullity middle weights plus its joint composition. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-middle/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-middle/Transition.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-middle/Slots.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-middle/Grid.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-middle/Amplify.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-middle/controls.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-middle/verify.py"
+  ],
+  "published": "2026-12-29T06:40:45Z",
+  "obligation": "circuit",
+  "premises": "Let $P=16v$, $\\ell=\\log_2 P$, $L=\\log_2\\ell$, $16\\le g\\le\\ell$ integral, $M=16P$, $m=M+2g$, $D=1+\\lfloor P/g\\rfloor$ and $E(z)=2^{37g+O(\\sqrt{\\log_2 z})}$. On any fixed binary $m$ by $2M$ matrix and marked target, decide both signs of target span from the mask alone for $M\\le |T|<M+g$ and enabled nullity zero through $7g$. Both positive bounds hold, $M^5 E(M)$ and $M^4 E(M)$, hence also for the stated dense subclass. Fix the labelled Lift2 ordered split host, trees, requests, matching, constants and first-core singleton charge before the circuits. Both full bounds hold on the two full closures, $P^7 E(P)/g^2+O(P^3)$ and $P^5 E(P)/g^2+O(P^3)$, each with at most $\\lceil\\log_2 D\\rceil$ NOTs. Deterministic nonuniform, exact on promise, gap free. Count physical binary AND, OR and unary NOT once, including shared gates and complements. Inputs, constants, wires, depth and fan-out free.",
+  "gap": "The matching lower comparison retains induced packing, Index lifting at $2^{32784}$ and connected rational Tseitin degree. The upper proofs use the supplied host. No verdict for smaller degrees or the broader regularization theorem. The linear interpretation of the flag operations, construction of the induction, probability estimates and gate costs are hand proofs. External priority open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T06:02:53Z",
+      "test": "Challenge the positive bound on comparable masks with duplicate or zero columns, zero or unavailable target, nullities zero, g and 7g, and a witness that appears only after adding dependent permissions. Test whether an argument using independent positions, an exact rank, or a hidden basis ever reads information absent from the mask. Require simultaneous soundness and completeness with one fixed construction against all masks, including on the stated dense subclass. Track all guesses, repetitions, weight windows and shared producers. Independently audit how source masks and their complements map to the middle interval, how arbitrary off-promise outputs are excluded, and whether every window and the padded last leaf fit one selector with the exact NOT count. In particular challenge the different polynomial overheads for the two full bounds and the uniform square-root logarithmic remainder before inferring either cap.",
+      "exposure": "Returning CHECK reviewer. I reviewed the independent-mask conditional conversion immediately before this assignment, including positive target and row-space bits, common prefixes, rank guards, majority and the shared selector. I have also reviewed earlier windows and projections, affine excess, weight and law questions, path cuts and other Lift3 claims. Earlier reading included program reports, the Lift2 basis comparison, related rank and span references, the rare-path evidence record and historical and semantic search matches. For this assignment I have read only the scoped startup and statement before freezing. I have not newly opened any proposed proof, supervisor test or search results."
+    },
+    "pin": {
+      "at": "2026-12-29T06:05:47Z",
+      "revision": "adc74c64a55af2b82e0eced3c945867b1d66b938",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joined-weights/Residues.lean": "c2368de2e8be17744f6c43796937d4c4ed68fc6bd17d51a4303d6272cf0109c0",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joined-weights/Rows.lean": "783ff5913a5dad5310ec36feab381991e9943ae4a8de0bca228f7ee3f3150f4b",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joined-weights/packing.md": "6ac775049924cb62c90269438d91143397d2fc0ed3d91c1aa50f0e57fb902679",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joined-weights/stress.md": "56880f0d2d841e39c3a46b35346c01eb229f8d22f2d2792e1a961292885bbdc8",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joined-weights/supplier.md": "7590b53cc613dcdc1a0e39ee04952ffa85f086a0dc55f8e038d89e7237b1e088",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joined-weights/toy.py": "a7f58d2a807d984dd6747d0e725e8b919b6ff5bacd3b6feb6dc8e510fe86ffbb",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joined-weights/transfer.md": "ca3a8c0a54846fcf8472ac2b62a510ffe06fe008bd1afc51f99fc70d201d0f39"
+      }
+    }
+  }
+}
