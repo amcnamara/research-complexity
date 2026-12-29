@@ -276,8 +276,14 @@ def emit(data, out):
     out.write("]}\n")
 
 
-def edge_table(page, group, geometric, *, normalize_tree=True):
-    """Update the raw parent dictionary at the replaced ball, then normalize."""
+def edge_table(page, group, geometric, *, normalize_tree=True, retain=None):
+    """Update the parent dictionary, optionally retaining just chosen raw edges.
+
+    A restriction to sorted edge keys only evaluates that subset. Use the
+    complete table for normalization or to check all shared edge incidences.
+    """
+    if retain is not None and normalize_tree:
+        raise ValueError("tree normalization needs all edges")
     ball = Ball(page)
     raw = transport.Transport(page, group, geometric)
     values = raw.sphere_values()
@@ -291,6 +297,8 @@ def edge_table(page, group, geometric, *, normalize_tree=True):
     def insert(tets, q):
         for t in tets:
             for x, y in combinations(sorted(t), 2):
+                if retain is not None and (x, y) not in retain:
+                    continue
                 g = group.mul(group.inv(q[x]), q[y])
                 old = table.setdefault((x, y), g)
                 if group is not transport.Words and old != g:

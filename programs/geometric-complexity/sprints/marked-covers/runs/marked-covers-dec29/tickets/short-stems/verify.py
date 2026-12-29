@@ -232,6 +232,23 @@ def slots():
                 assert routes.geometric(tag)[0] == routes.geometric(tag)[-1] == 5
                 tested += 1
     print("original cut readings, distinct active ends", tested, len(active))
+    # On the expanded plat retain only the raw edges used by either family
+    # of based loops. Cross-check their presence in the printed mesh as well.
+    page = mesh.Page(data)
+    needed = {key(e) for tag in page.ports for path in (routes.geometric, page.based)
+              for e in pairwise(path(tag))}
+    table = stems.edge_table(page, actions.Group, values, normalize_tree=False, retain=needed)
+    assert table.keys() == needed
+    assert stems.recover(routes, actions.Group, table) == values
+    assert transport.recover(page, actions.Group, table) == values
+    missing = needed.copy()
+    count = 0
+    for t in stems.tetrahedra(page):
+        count += 1
+        for e in combinations(sorted(t), 2):
+            missing.discard(e)
+    assert not missing
+    print("expanded tets, used edges, S5 port labels", count, len(needed), len(values))
 
 
 if __name__ == "__main__":
