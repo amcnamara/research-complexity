@@ -1,0 +1,31 @@
+# Replay and evidence for the off-index constructions
+
+The [transport proof](transport.md) and the additional calculations for attainable indices are candidate hand arguments. The formal and finite controls have narrower scopes.
+
+## Reproduction
+
+Run from the repository root with Python 3 and Lean 4.19.0, using the sibling Mathlib build at `c44e0c8ee63ca166450922a373c7409c5d26b00b`.
+
+```sh
+d=programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-off-index
+python3 -B "$d/controls.py"
+export LEAN_PATH="$(printf '%s:' "$HOME"/Workspace/math/.lake/packages/*/.lake/build/lib/lean)"
+(cd lean && "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/OffIndex.lean")
+node graph/github_math.cjs "$d/"*.md
+node --test graph/test_markdown_math.cjs
+```
+
+[OffIndex.lean](OffIndex.lean) verifies two-mask transport, behavior below and at the index, transmission on a strict excess, conjunction of all the unit tests, the active threshold and next-index inequalities, recovery with a blocking factor, exclusion of a unit by one parity equation and coverage of small supports by omitted singletons. The latter exclusion concerns the scalar binary sum. The identification of pivots, homogeneous solutions and exterior equations is by hand. Axiom output for `recover` is empty, for `below`, `matched` and `escapes` it lists `propext`, for `zeroIndex` and `covered` it adds `Quot.sound` and for the remaining four lemmas it also adds `Classical.choice`. There are no admitted lemmas.
+
+[controls.py](controls.py) exhausts the 4,096 words on a triangle with one group per vertex and four ports per group. It enumerates real common tables including offsets, tests coherence and independently eliminates augmented rows. There are 2,397 positives, 1,543 negatives and 156 gap words. The unit-direction comparison includes 1,620 tests with an inconsistent exterior. It checked 1,440 zero and 4,320 one exterior matches. Two-mask transport agrees on all 3,311 live positive-rank inputs. Full-group filling at ranks at least four was checked on 1,415 inputs, changing 1,276 of them without changing rank or violating the promise.
+
+For the variable index the replay takes each bottom rank from three through five and every possible upper rank through six. On this graph the two exterior groups at a singleton mask permit direct evaluation of every homogeneous direction. The simulated positive test is forced high above the certified range. Across 11,859 live interval evaluations, the decoded word contains the original, and agrees exactly in all 868 negative evaluations. On all 221,184 one-port increments at fixed flags, both the observed signs and decoded words were monotone. This tests the substitution conditions rather than assuming a particular choice of decision in the gap.
+
+On a cycle of order eight, 1,000 reproducible trials of total rank at most two compare a global check to connected sets of size at most six read through seven masks. There were 583 feasible and 417 infeasible trials. These controls are for the local identities. The asymptotic prices, the fixed-host family, the full computation on arbitrary orders and any claims about all monotone readouts rely on the proofs.
+
+## What the comparison uses
+
+* The [earlier direct count](https://github.com/amcnamara/research-complexity/blob/85e695ffa6f0d166946bb62737eaeb487b90b001/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-coupled-windows/entries.md#why-a-sign-must-have-a-large-mask) uses coefficient invariance at a strict surplus. Its own paired parity escape changes coordinates. Here the ordinary coordinates suffice. The [earlier raw-input replacement](https://github.com/amcnamara/research-complexity/blob/40cdfd0e51d172679391ac8538b1ddabe8a2018e/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-window/limit.md#what-raw-inputs-change) assumes that unmatched signals can simultaneously be overwritten. This assumption would destroy the transmitted value.
+* The [reviewed affine recurrence](https://github.com/amcnamara/research-complexity/blob/1f42985a23d9f3b842688c7f2759ab1c7040c197/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-windows/review.md) supplies the ordinary fixed-width circuits. The [sparse basis comparison](https://github.com/amcnamara/research-complexity/blob/b3c8fa95c74fdef8fd069aaaa712569ae5ebe260/programs/complexity-transfer/sprints/beyond-monotone/runs/lift2-dec27/tickets/l2-check-bases/review.md) concerns raw Hamming intervals. It does not require grouped ranks or this projection interface. No reverse reduction from grouped rank windows to those sparse basis inputs is invoked.
+* [Kardeş v1, Lemma 5.1 and Theorem 5.2, page 10](https://arxiv.org/pdf/2612.00464v1#page=10) treats Hamming windows by replacing negative literals and gives fixed savings with a polynomial depending on the chosen saving. An earlier [slice-function comparison](https://doi.org/10.1016/0304-3975%2885%2990209-9) concerns a function fixed below and above one weight. Here it is the unconstrained value of an internal signed entry at a different exterior score that permits the substitution. [Jukna v1, Theorem 1, page 6](https://arxiv.org/pdf/2012.10976v1#page=6) uses absence of zero hazards. Such a condition is not required of these positive gates.
+* Searched the shared program, semantic history and academic index for monotone extensions, slices, inversion on a promise, off-index signs and rank intervals. The history included the earlier inversion and common threshold arguments. The local graph and DOI vectors indicated staleness. Checked both citation directions under arXiv 2612.00464 and 2012.10976, journal DOI [10.1137/20M1355240](https://doi.org/10.1137/20M1355240) and the slice DOI above. The offline graph uses S2AG CS v2 of 10 November 2026, CS citing years from 2020, abstracts from 2018, Crossref to arXiv July 2026, arXiv changes through 25 December 2026 and selected updates. Kardeş had no resolved S2AG record. The older slice paper had sparse links and only its abstract was checked. The Kardeş and Jukna preprint statements were read, with no full journal-edition comparison. Priority remains open.
