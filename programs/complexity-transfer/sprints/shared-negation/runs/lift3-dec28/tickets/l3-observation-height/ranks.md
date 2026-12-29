@@ -1,6 +1,6 @@
 # A linear price in levels when threshold gates must be cheap
 
-Use the [same model, face and rank definition](decoder.md). The observer has no bypasses. Every new signal below is required by some pair of opposite host answers. The lower statement even concerns a rank allowed to see **all raw inputs**, to make extra changes where the observation stays fixed, and to respect changes on just one sign on the specified face. We do require its threshold circuits to be monotone, as would be needed before an inversion selector.
+Use the [same model, face and rank definition](decoder.md). The observer has no bypasses. Every new unary record threshold below is required by some pair of opposite host answers. The lower statement even concerns a rank allowed to see **all raw inputs**, to make extra changes where the observation stays fixed, and to respect changes on just one sign on the specified face. We do require its threshold circuits to be monotone, as would be needed before an inversion selector.
 
 ## Tradeoff
 
