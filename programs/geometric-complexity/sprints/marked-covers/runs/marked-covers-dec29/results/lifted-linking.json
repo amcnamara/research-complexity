@@ -1,0 +1,38 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "lifted-linking",
+  "question": "For the variable-$q$ construction at 1d4c576db0041e4fc56123ac29362e1a2c4da77e, prove or obstruct integral homology equivalence on all pulled-back finite covers while retaining $O_B(n+q)$ size, bounded stars, old-edge lengths and the action dictionary. You may refine the choice of drilling. For null-homotopic drilling the supervisor calculation gives kernel $\\mathrm{coker}(I+qA)$ on first homology, where $A$ is the linking matrix of the lifted knots and their downstairs-preferred parallels. This already preserves the rational and $p$-primary parts for $p\\mid q$. Determine if the actual tree of dual disks makes $A$ vanish, can be modified to do so, or exhibits a nonzero obstruction. Compare Baker–Boileau–Wang Propositions 2.3–2.4 and Garoufalidis–Levine Proposition 2.6. A general null-homotopic knot counterexample is already available. Focus on the particular controlled construction. Structural only. No solver development or cryptanalysis. Protect this decision from claim through handback by 18:34:05 UTC unless decided earlier.",
+  "family": "SPARSE",
+  "test": "Check whether non-tree contacts between disks produce translated intersections, even though the final knot contracts. Test local tangle switches and avoid imposing regularity on the covers. If using total null-homotopy, certify its neighborhood and costs.",
+  "verifies": null,
+  "summary": "Zeroing local linking preserves integral homology on every pulled cover in the $O_B(n+q)$ hyperbolic replacement, with bounded stars and the same marked actions.",
+  "outcome": "candidate",
+  "links": [
+    "extends=marked-covers-dec29/uniform-slope",
+    "uses=marked-covers-dec29/hyperbolic-loops",
+    "uses=marked-covers-dec29/local-loops"
+  ],
+  "subjects": [
+    "geometry",
+    "topology"
+  ],
+  "significance": "The matrix is computable from non-tree contacts without regularity. The competing choice of linking $-1$ at each contact adds first homology torsion of order at least $1+dq^{d-1}$ on every connected degree $d\\gt1$ pullback.",
+  "prior": "Baker, Boileau and Wang Propositions 2.3–2.4 transfer homology through towers using totally null-homotopic knots. Garoufalidis and Levine Proposition 2.6 realizes almost-even linking matrices. Auckly et al. Theorem A gives twisted invertible homology cobordism. The present local rule keeps the bounded Myers mesh and action dictionary. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/lifted-linking/result.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/lifted-linking/surface.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/lifted-linking/matrix.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/lifted-linking/criterion.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/lifted-linking/transfer.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/lifted-linking/prior.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/lifted-linking/verification.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/lifted-linking/check.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/lifted-linking/Contacts.lean"
+  ],
+  "published": "2026-12-29T17:08:54Z",
+  "obligation": "sparse",
+  "premises": "Start from a connected closed oriented simplicial PL $3$-manifold with $n$ tetrahedra, vertex star bound $B$ and integer $q\\gt8$ charged numerically. Set the mixed closure linking at every contact outside the tree to zero. One degree-one hyperbolic replacement fixes the graph, has $O_B(n+q)$ tetrahedra, uniformly bounded stars and old-edge lengths, and preserves all simultaneous based actions when $[G,G]$ has exponent dividing $q$. The homology claim holds for every local system pulled from the input.",
+  "gap": "Author proof pending independent review of local tangle identifications, lifted surface orientations and the topological inputs. Lean covers the contact algebra. The executable tests trace lifts on sample meshes. Arbitrary output covers need not descend. Total null-homotopy of the normalized knot is open here and unnecessary. The sparse formulation bound still uses external S1."
+}
