@@ -1,0 +1,36 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-approximate-cuts",
+  "question": "For structure, in bit-limited-cuts keep the marked balance convention, arbitrary real summands and a budget of two balanced partitions, on the locality-two selector matching family of treewidth $k$. Allow a nonnegative final probability law within total variation $1/10$ of the uniform endpoint law. Is exponential total rank still necessary? Prove a stable obstruction or a smaller approximation with charged cost. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 08:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "WIDTH",
+  "test": "Exact restrictions may have negligible probability. Test an approximation that discards atypical selector patterns, and compare an average over restrictions with the previous cap on mass outside valid labels. No requirement to represent labels follows from a cheap colour.",
+  "verifies": null,
+  "summary": "On the locality-two selector matchings of centre treewidth $k$, approximating the endpoint law within total variation $1/10$ on two marked balanced cuts still costs $2^{\\Theta(k)}$ minimum total rank, even with unlimited signed cancellation.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-limited-cuts",
+    "uses=ppad-dec28/bit-signed-width",
+    "uses=ppad-dec28/bit-width"
+  ],
+  "subjects": [
+    "treewidth",
+    "decomposable circuits",
+    "matrix rank"
+  ],
+  "significance": "Compare the final sum to a uniform diagonal separately on every selector and phase pattern. If each cut separates a matching of size $s$, the logarithm base two of total rank is at least $s/4-O(\\sqrt{s})$. Subexponential rank in growing $k$ forces error tending to one.",
+  "prior": "The three WIDTH parents give the matching, capped cancellation estimate and exact rank test. Fan and Hoffman Theorem 1.3 and Blaschke Section 10 give diagonal rank and permutation-block precedents. Alon, Kumar and Volk Proposition 2.4 gives rank rules. The common projections with two simultaneous imbalances and the averaged rank tradeoff are candidate contributions. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-cuts/proof.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-cuts/overlap.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-cuts/Overlap.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-cuts/TwoCuts.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-cuts/check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-approximate-cuts/checks.md"
+  ],
+  "published": "2026-12-29T05:14:14Z",
+  "obligation": "structure",
+  "premises": "Fix the data marks from bit-signed-width before the cuts. Allow up to two unordered balanced partitions chosen from the full description. Charge the sum of real matrix ranks on their own partitions. Only the final output must be a probability law. Either colour, with or without the source. The gate consequence limits distinct partitions at the marked descent stops.",
+  "gap": "The opposite-pair argument uses two cuts. More cuts under approximation need separate analysis. Logarithmic width allows polynomial cost. The forced colour here is a single table entry and need never be computed via a representation of the label law."
+}
