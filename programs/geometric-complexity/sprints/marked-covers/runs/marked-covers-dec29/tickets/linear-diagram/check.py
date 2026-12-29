@@ -169,6 +169,25 @@ def census():
     assert (knots, others) == (353, 3987)
 
 
+def sign_variants():
+    def alternating(tour):
+        return all(a != b for (_, a), (_, b) in zip(tour, tour[1:] + tour[:1]))
+
+    count = 0
+    for n in (4, 6, 8):
+        for length in range(1, 6):
+            for word in product(range(1, n), repeat=length):
+                if knot_tour(n, word, 1) is None:
+                    continue
+                variants = product(*[(i, -i) for i in word])
+                actual = {w for w in variants if alternating(knot_tour(n, w, 1)[0])}
+                expected = {tuple(d * i * (-1)**i for i in word) for d in (1, -1)}
+                assert actual == expected
+                count += 1
+    print("knot shadows with exactly two alternating signings", count)
+    assert count == 2435
+
+
 def stress():
     bare = {"strands": 2, "crossings": []}
     for p in (0, -2, 1, 3, 2.0):
@@ -200,3 +219,4 @@ if __name__ == "__main__":
         raise SystemExit("Run without -O")
     stress()
     census()
+    sign_variants()
