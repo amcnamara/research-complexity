@@ -1,0 +1,65 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-excess",
+  "question": "Fix the labelled Lift2 ordered split family, constants, split trees, requests, matching and singleton charge at the first core vertex before all circuit choices. Assume induced packing, Index lifting at the fixed $q=2^{32784}$ and connected rational Tseitin degree. On $P=16v$ raw ports let $U$ consist of all supersets of coherent binary edge-address rows and $V$ of all subsets of common binary two-entry edge-table words respecting the local parity charges. For the fixed logarithmic catalogue, $F_+$ requires simultaneous feasibility of the enabled affine star hulls in each region separately with free boundary. For $F_-$ every vertex must have some containing region with an assignment supported on its internal edges giving an element of its own hull and a direction of the hull at each other vertex there, with direction zero for empty lists. Let $Z=\\{F_-=0,F_+=1\\}$, $X=U\\cap Z$, $Y=V\\cap Z$. Write $\\ell=\\log_2 P$. At each physical vertex $i$ let $d_i$ be the number of incident binary coordinates. For a word with all enabled local lists nonempty let $j_i$ be the dimension of the affine hull over $\\mathbb F_2$ of its enabled strings. Put $E_+=\\sum_i\\max(0,d_i-1-j_i)$ and $E_-=\\sum_i\\max(0,j_i-1)$. Is the following assertion true? There is an absolute constant $c>0$ such that for every integer width $w=w(P)\\to\\infty$ with $w\\le c\\ell$ and every sufficiently large order there is one deterministic nonuniform Boolean circuit on the raw inputs alone. It accepts every word of $U$, rejects every word of $V\\setminus Z$, and rejects every word of $Y$ having an empty list or $\\min(E_+,E_-)\\le\\lfloor P/w\\rfloor$ when all lists are nonempty. Error is zero on these inputs. Behavior elsewhere is free. The total physical size is $O(P^{7/2})$ within $P^8$, with at most $\\ell-\\log_2 w+O(1)$ NOTs. Exponents and constants are independent of $w$. Count each binary AND or OR and unary NOT once, including input complements and shared gates. Raw inputs, constants, depth, wires and fan-out are free. If you are awaiting a citation after recording your independent test and exposure with the freeze command, yield the turn immediately so the queued citation can reach you. Continue only on the designated citation and pin before inspection.",
+  "family": "CHECK",
+  "test": "Record the independent adverse test and prior exposure before disclosure. Return a scoped verdict on the stated statement.",
+  "verifies": "l3-hidden-slopes",
+  "summary": "On the fixed Lift2 host, one zero-error circuit covers all positives and the assigned negatives under either physical excess bound with $O(P^{7/2})$ gates and at most $\\ell-\\log_2 w+O(1)$ NOTs uniformly for $1\\le w\\le\\ell$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-review-projections",
+    "uses=lift3-dec28/l3-projected-budget"
+  ],
+  "subjects": [
+    "affine feasibility",
+    "shared negations",
+    "signed graphs"
+  ],
+  "significance": "One shared sum selector permits $c=1$ with a fixed smaller regional width. Lean checks component correction, survival of the increasing flags and terminal substitution on signed paths. Finite controls show why the exceptional equations need common choices and path signs.",
+  "prior": "Harary balance as in Zaslavsky Theorem 2.1 explains path parities. Kardeş v1 Lemma 5.1 and Theorem 5.2 address monotone weight intervals with width-dependent size. Here positive tests identify the components that still touch exceptions and a shared rank selects the two physical calculations together with the regional test. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-excess/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-excess/Propagation.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-excess/Components.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-excess/Peeling.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-excess/check.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-excess/verify.py"
+  ],
+  "published": "2026-12-29T04:54:49Z",
+  "obligation": "circuit",
+  "premises": "Fixed labelled Lift2 ordered split family, constants, trees, requests, matching and singleton charge at the first core vertex. Assume induced packing, Index lifting at $q=2^{32784}$ and connected rational Tseitin degree. Use $P=16v$, $\\ell=\\log_2 P$, both full closures and the fixed logarithmic catalogue. One deterministic nonuniform raw-input circuit accepts $U$ and rejects $V\\setminus Z$ and every word of $Y$ with an empty list or $\\min(E_+,E_-)\\le\\lfloor P/w\\rfloor$ for nonempty lists. Zero error. Each physical binary AND, OR and unary NOT including input complements is counted once. Inputs, constants, depth, wires and fan-out are free.",
+  "gap": "Only the physical affine dimension statement is checked. Residual negatives with every list nonempty and both excesses above the cutoff need no answer here. No verdict on socket, placement, bank or lower claims. The embedding of the formal lemmas, regional tests, selector routing and costs are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T04:27:25Z",
+      "test": "Try to break either excess criterion separately by mixing full-dimensional stars with many hyperplanes or singletons with lines, holding the smaller excess at the integer cutoff. Test whether correlated choices of sublists of one common table can escape the proposed rejection while any coherent row survives arbitrary additions. Check empty lists, disconnected directions, missing boundary edges and words on which regional feasibility passes but global feasibility fails. Derive an independent check using affine constraints and their dual. Verify the two opposite dimension regimes, exterior residual and empty-list test really combine to one raw output, charging all selectors, shared inversions and any rank or elimination work only once, including endpoint widths and arbitrarily slow growth.",
+      "exposure": "Returning CHECK reviewer. I have reviewed the projected decisions, residual installations, early face and score arguments, controls, cuts, weight and law comparisons and the hidden-piece raw complement statement. I know the regional hull and direction tests, dimension counts, selector ideas, affine feasibility and table transport from earlier work. I have seen related reports and index matches in earlier assignments. For this assignment I read only the startup material and addressed statement and have not newly inspected the parent, evidence or broader results."
+    },
+    "pin": {
+      "at": "2026-12-29T04:27:43Z",
+      "revision": "19bde25d69ca3e17ee773ff0bf6461c13b6c589d",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-hidden-slopes/Detector.lean": "606e2c2ac41b685c2c9911b2b95f1ce3373cfb63542f30131142a686539ede82",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-hidden-slopes/Selector.lean": "206d34bda4c8397182272ca4d2b294c67b13d3ef5c3fcbd59a619d2e75f4584a",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-hidden-slopes/banks.md": "07ec21a5f62493d2c9d57e1093956e1623a994d0908325606a55dead5a9e786b",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-hidden-slopes/banks.py": "f86b3b5e3ea92783c1b298366690d2f646972190de000874a0da34786cc5bdd0",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-hidden-slopes/checks.md": "2198b6c9f9d6f811f44d109621e46fdc0ac58e0952531439d32a6056537e2221",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-hidden-slopes/deficit.md": "eec93b5bea45d7c47db2d4f8f1837d90006efe63e0c12a19f5fd0e6749c301ff",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-hidden-slopes/deficit.py": "b791c6eeb47e7c249710c419a4653750662930ec7a7bdcc338ca38aaccfe2e70",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-hidden-slopes/detector.md": "3c56d2d1c18d958f88debaea1a179a7f4e855af045ae156a34c22ff6e18c62ce",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-hidden-slopes/detector.py": "9ef85e1a31c0c009d6547abe1d1903292780d4eee953ea38195ef250585a218b",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-hidden-slopes/dual.md": "2802c0388cb682578b2ce3b1ed67e9821e5bc114ab706bac301f9ad1ac017325",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-hidden-slopes/dual.py": "399060271384a13caea66bcb311cd490800aa9e973d35de7db6861ef0f503610",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-hidden-slopes/global.md": "c9fd2ec219c9e59f7215356effb44bbd934cc339c3a18d53eddf944f9e7e8db6",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-hidden-slopes/guest.md": "2cb6e012b616ec3e4b98f239e337a85b359b36588fc9eaa1934cff55dfafee69",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-hidden-slopes/residue.md": "044e819e6eafcfda3de40d4aea4c49ce37bf3c4d1a2219918e9251c520c08343",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-hidden-slopes/result.md": "7582e553a89e382a20d97823659e73da0c805aa99efc09ab62cdbb9f9d7e69c4",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-hidden-slopes/whole.md": "43de666394f267895a7047fbde1ed9a8a19e3d9517c29063ce6af3a46136e362",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/results/l3-hidden-slopes.json": "a2191d76ff7cbc1ff6e32b6cdfcf815bb721bb0d3252c13b3a47b34e7c0e3b77"
+      }
+    }
+  }
+}
