@@ -68,19 +68,9 @@ def transitive(gens):
         orbit = larger
 
 
-def context(k, r):
+def make_plat(k, x, blocks, cap_u, test_u):
     one = perm(k)
     b = boundary(k)
-    m = (k - 1) // 4
-    size = m + 2 * (k - 1 - 4*m)
-    if r == b:
-        x, cap_u, test_u = long_cycle(k, r)
-        blocks = [one] * size
-    else:
-        x, blocks, test_u = bulk(k, r)
-        assert len(blocks) == size
-        cap_u = one
-    assert power(test_u, r) == one and frame(x, test_u) != x
     # Each braid has down lanes followed behind by its nested returns.
     components = [([one, v, power(v, 2)], [1, 2] * 5) for v in blocks]
     if b:
@@ -106,13 +96,29 @@ def context(k, r):
             comb = [i for j in range(n-1) for i in range(j+2, 2*n-j)]
             for t in comb + local + reverse(comb):
                 word.append(t + pos if t > 0 else t - pos)
-        assert len(joins + word) <= 45*k + abs(q)
+        assert len(top) <= 11*k and len(joins + word) <= 45*k + abs(q)
         result = trace(top, joins + word)
         if result is not None:
             assert transitive(top)
             assert mul(x, power(result[3], 15)) == one
         return result, top, joins + word
 
+    return plat
+
+
+def context(k, r):
+    one = perm(k)
+    m = (k - 1) // 4
+    size = m + 2 * (k - 1 - 4*m)
+    if r == boundary(k):
+        x, cap_u, test_u = long_cycle(k, r)
+        blocks = [one] * size
+    else:
+        x, blocks, test_u = bulk(k, r)
+        assert len(blocks) == size
+        cap_u = one
+    assert power(test_u, r) == one and frame(x, test_u) != x
+    plat = make_plat(k, x, blocks, cap_u, test_u)
     old, old_top, old_word = plat(1, False)
     assert old is not None and plat(1, True)[0] is None
     for q in (r, -r):
