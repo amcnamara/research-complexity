@@ -1,0 +1,56 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-unnamed-grid",
+  "question": "Fix integers $j\\ge1,b\\ge3$, $p(n)=\\lceil\\log_2(n+2)\\rceil$, and a nonnegative integer function $D(N)=\\Theta(p(N)^b)$ computable in time polynomial in $N$. Use $W=tS$, $S$ a positive multiple of $36$, $t\\ge2$, $0\\le R<t$, all integers. On the integer rectangle $[0,2W]\\times[0,W]$ triangulate unit cells southwest to northeast. Override all exterior labels by $2$ except at $(W-1,0),(W,0)$ with labels $0,1$. A triangle with all labels has sign $+1$ for cyclic $012$ counterclockwise and $-1$ otherwise. Its vote is the right-half indicator XOR its negative-sign indicator. Cells with lower left abscissa at least $W$ are right. In each half all nonzero sums of signs on aligned $S$ by $S$ boxes have the same sign. Each box with any full triangle has a box of nonzero sum in its own half within Chebyshev distance $R$ on box indices. No triangle or vote is supplied. With $T$ full triangles and $e$ the smaller vote count require $2e/T\\le2^{-(N-D(N))/(6j)}$. Decide whether the sum of signs on the right is positive. Write $\\ell$ for binary length with $\\ell(0)=1$. Encode $S,t,R$ in binary each preceded by unary length and zero. Use $i=\\ell(2W)+\\ell(W)$ coordinate bits, horizontal then vertical, low first per field, two constants and $g$ binary truth-table gates in order. Counts $i,g$ are unary with terminators. Each gate has two earlier-wire indices of $w=\\lceil\\log_2(i+g+2)\\rceil$ bits and four table bits. Two output indices give label $2$ for high bit set and the low bit otherwise. Use $N=2(\\ell(S)+\\ell(t)+\\ell(R))+3+i+2+g(5+2w)+2w$. Let $T_k$ allow at most $k$ parallel NP questions in uniform deterministic polynomial time. On length $n$ define $H$ by a deterministic polynomial-time choice before querying between $T_{j-1}$ and at most $j$ parallel existential circuits each using $O(p(n)^{b-1})$ physical binary gates with only constants and existential inputs. Permit polynomial postprocessing with original input, no advice or error, and bounds on every input. Let $G$ be the total languages with a uniform polynomial-time many-one reduction into this promise and $k=\\lfloor3j/2\\rfloor$. Consider one first bit of any nonzero endpoint of a graph given by binary circuits $A,B$ on $m$ bits, with $B(0)=B(A(0))=0\\ne A(0)$. Keep edges $u\\to v$ with $A(u)=v,B(v)=u$. Endpoints have total degree one, loops contribute two. Require a valid source on all inputs and the same correct final decision for all obtainable bits. A batch after the bit may depend on it. Charge $m$ plus graph gates and the size of each existential circuit at the selected scale. Assess whether $G$ equals the following class in both directions. For odd $j$ use the graph bit then up to $k$ ordinary parallel NP questions at polynomial scale. For even $j$ choose in polynomial time before the graph response between this model with $k-1$ ordinary questions and this model with $k$ short questions at scale $O(p(n)^{b-1})$ including the graph. Assess separately whether $G=H$ iff $T_j=T_{j-1}$. Off-promise grid replies are free. Structural only. No cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Record the blind test and prior exposure before deferred reading. Give distinct verdicts by parity and direction, with exact costs, inputs and scope.",
+  "verifies": "bit-unsupplied-vote",
+  "summary": "Confirmed both directions of the endpoint-bit budget without a supplied triangle, and $G=H$ exactly when $T_j=T_{j-1}$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "alternative",
+    "uniform"
+  ],
+  "significance": "For $k=\\lfloor3j/2\\rfloor$ the batch after one arbitrary endpoint bit has $k$ ordinary questions for odd $j$. For even $j$ choose $k-1$ ordinary or $k$ short questions before the bit, charging the graph at that scale. A six-gate grid shows why the initial bit alone can be wrong at every compact endpoint.",
+  "prior": "Friedl et al. Theorem 2 covers signed incidence. Beigel and Chang pp. 6–7 cover single-decoder mind changes. The supplied-triangle comparison charged both address fields. Here all reachable graph bits must work under the shorter print. Prior related reviews disclosed before pinning. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-unnamed-grid/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-unnamed-grid/Chains.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-unnamed-grid/Counts.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-unnamed-grid/Boundary.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-unnamed-grid/wrap.py"
+  ],
+  "published": "2026-12-29T12:09:02Z",
+  "obligation": "alternative",
+  "premises": "Total languages with uniform polynomial many-one reductions to the assigned signed grid without an address. Fixed $j\\ge1$, $b\\ge3$, $p(n)=\\lceil\\log_2(n+2)\\rceil$ and nonnegative polynomial-time $D(N)=\\Theta(p(N)^b)$ at the exact print length $N$. Select the scale before any response. Charge graph width and gates together and each existential circuit separately, polynomial or $O(p(n)^{b-1})$. Require one correct decision for every obtainable endpoint bit. No external complexity assumption.",
+  "gap": "No gap found in the assigned equalities. The collapse itself, priority, the optimal cost of removing the graph and separate location and oracle questions remain outside the verdict. The cover, circuit compilation, tile placement, asymptotics and class translations include hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T11:50:41Z",
+      "test": "Try to refute the classification first on the missing initial vote. Start from scratch with the oriented outer boundary, topological sign and the 0-to-1 incidence paths. Try to produce a spurious endpoint, a mixed-vote graph in which one feasible initial bit breaks the batch, and a graph-size overhead that exceeds the short branch. Demand a proof for every obtainable bit with the budget branch fixed before it. Stress zero-sum occupied boxes near a nonzero box, rare opposite votes, R=0 and R=t-1. Recalculate the threshold including all unary counts, wire-index widths and padding at powers of two. Test j=1,2 and the parity rounding at the last full and first short levels, nonmonotone D, and an output much shorter than the original input. In the reverse direction try to break uniformity by making the geometry require a witness, a negative oracle answer, or an uncharged circuit expansion. Check the collapse equivalence separately on total languages, especially whether a short branch can be promoted or removed without advice or assuming the very collapse being proved.",
+      "exposure": "I am reusing a session with substantial prior exposure to forced endpoint, unary and circuit arguments, oracle choice and signed grid classifications. I previously reviewed related grid margins, box-side and small-question budgets, including the supplied-triangle case, and saw the sprint wind-down note naming this future question. The presence or absence of the supplied witness and the relevant budget issues are familiar. I have not inspected the linked proof for this review in this assignment. This is not a fresh session."
+    },
+    "pin": {
+      "at": "2026-12-29T11:51:31Z",
+      "revision": "5e4f753c44b0ceb172685a32231e5afd7e53a303",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsupplied-vote/Budget.lean": "b4273dd5c2a56c51c48d811f6bbc9b5b9d63d9614eae04ede660214b065b2c45",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsupplied-vote/Levels.lean": "6b727fd55d81927d2c92df7aeccf2b664e50bf9994d45b9b28cbf8936b029f67",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsupplied-vote/Steps.lean": "21d13f1892045bf169e0b38566a786d46bceb709fc402033af6db6a1f0502212",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsupplied-vote/Stretch.lean": "9f0c4730ad97ba630f0b36e3f9bb149901ca40db5cd154450de4ee33814f194c",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsupplied-vote/charges.py": "3c738a8db3638c02a15ffa627c213c4c071dfd08f0e8488bfd8c209f66175b67",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsupplied-vote/comparison.md": "cc618a36c706b901b89112c68d20081cb0f4ce74f31253e639738e9f9c2d27c7",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsupplied-vote/grid.md": "0e23ad61a112f9a5baf48a84522e67115fbec19f0d5dd8e99eb4d7cd89e8a03f",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsupplied-vote/layers.py": "a0e31142f7201054ce7eefdc2d304add8f183decf179ef42e159339276951ffe",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsupplied-vote/levels.md": "21cd620962d3a64c222b228c18f63acbcec3c3dd231dce35ed67878bf4efe2bc",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsupplied-vote/lift.py": "4b531d37230fce87308506bbd858a9731ec65974747aa68d50bd1349115d89fe",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsupplied-vote/locations.md": "bdb11fc70f8c7699f558205c320069d3182817b8038407916b9e8d3e75ff03a4",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsupplied-vote/placement.py": "37beec19d72cfaeea83c75a4065ccbcd560a31be45a77b3d4f1d59c4bee53a34",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/results/bit-unsupplied-vote.json": "96ae6a736a7ede2fab1ff23611654fdf89a1eeaf61c396e172bba5f1dada77e7"
+      }
+    }
+  }
+}
