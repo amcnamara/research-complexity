@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 
 from simple import build, print_json
+from section import Section, project
 from network import edge
 
 # Reuse the published link and orientability checks.
@@ -73,6 +74,14 @@ def check(tets, walk, *, full=False, serial=False, wind=None):
         for a, b in combinations(mark.intersection(tet), 2):
             needed.discard(edge(a, b))
     assert not needed and proj.keys() == vertices
+    sec = Section(new, proj, root=cycle[0])
+    old_edges = {s for s in old if len(s) == 2}
+    assert set(sec.cross) == old_edges | {(b, a) for a, b in old_edges}
+    for a, b in old_edges:
+        assert project(proj, sec.lift([a, b])) == [a, b]
+    lifted = sec.lift(walk)
+    assert lifted[0] == lifted[-1] == cycle[0] and project(proj, lifted) == clean(walk)
+    del sec
     image = clean([proj[v] for v in cycle])
     w = clean(walk)
     if len(w) > 1:
