@@ -313,13 +313,18 @@ class Printer:
             yield tuple(map(self.attach_id, tet))
 
 
+def metadata(p):
+    """Linear-size path descriptors for the given Page."""
+    data = p.data
+    return dict(base=5, writhe=p.writhe, rims=p.rims, ports=p.ports, directions=p.travel,
+                lanes=p.lanes, front_parent=[p.front[i] for i in range(p.vertices)],
+                slot_cuts=data.get("slot_cuts"), source_start=data.get("source_start"),
+                source_count=data.get("source_count"), slope=[1, 15])
+
+
 def emit(data, out):
     p = Page(data)
-    header = dict(base=5, writhe=p.writhe, rims=p.rims, ports=p.ports, directions=p.travel,
-                  lanes=p.lanes, front_parent=[p.front[i] for i in range(p.vertices)],
-                  slot_cuts=data.get("slot_cuts"), source_start=data.get("source_start"),
-                  source_count=data.get("source_count"), slope=[1, 15])
-    out.write(json.dumps(header, separators=(",", ":"))[:-1] + ',"tetrahedra":[')
+    out.write(json.dumps(metadata(p), separators=(",", ":"))[:-1] + ',"tetrahedra":[')
     for j, (a, b, c, d) in enumerate(Printer(p).tetrahedra()):
         if j:
             out.write(",\n")
