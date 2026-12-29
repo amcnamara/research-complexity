@@ -1,0 +1,42 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-cert",
+  "question": "Can arbitrary early NOT inputs have inexpensive certificates on the same positive product? Replace the shallow bound with a charged description of the fixing process. Compare the cost on nested tests and a producer shared across all pieces. Try to force the first $j$ adaptive producers on the positives of one restriction without shallow descriptions. Bound lost independent copies including overlap, with no repeated charges to a shared gate. Give a reusable inequality or an actual obstruction to this fixing method and specify the interface with PRODUCT and PREFIX. Use the fixed Lift2 ordered split family, singleton charge, both closures, zero error and physical gate accounting of the shared-negation brief at c060812c806717c8acbca153a2de1d39121b3dfc. Separate the $P^8$ comparison from any changed degree or promise. Structural circuit analysis only. No cryptanalysis or solver development. Protect this question through the hour-three decision at 02:31:29 UTC unless proved, refuted or blocked earlier.",
+  "family": "CERT",
+  "test": "Replace the shallow bound with a charged description of the fixing process. Compare the cost on nested tests and a producer shared across all pieces.",
+  "verifies": null,
+  "summary": "A single hitting set prices overlapping fixes. With size slack, one extra NOT lets any separator limit common-prefix survival to $O(P/(2^j\\log_2 P))$ on every eligible product.",
+  "outcome": "candidate",
+  "links": [
+    "uses=lift2-dec27/l2-check-split",
+    "extends=lift2-dec27/l2-ambiguity",
+    "extends=lift2-dec27/l2-check-shallow",
+    "extends=lift3-dec28/l3-product",
+    "extends=lift3-dec28/l3-prefix"
+  ],
+  "subjects": [
+    "negation complexity",
+    "positive certificates"
+  ],
+  "significance": "One hard product can retain $\\lfloor M/2^j\\rfloor$ whole factors. Rewriting any separator with the stated slack can prevent an unbounded gain over $P/\\log_2 P$ from common fixing, even if a growing saving exists.",
+  "prior": "Sensitive-block transversals and random binary affine blocking are standard. Lift2 gave halving, rank selection and asymmetric addition. PRODUCT, PREFIX and SPREAD overlap on the rank obstruction. The redesign combines ordered sign segments with a coarse count and a different pivot lookup. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-cert/result.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-cert/fixing.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-cert/rank.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-cert/shift.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-cert/Fixing.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-cert/Witness.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-cert/Shift.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-cert/fixing.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-cert/affine.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-cert/shift.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-cert/sockets.py"
+  ],
+  "published": "2026-12-29T00:00:51Z",
+  "obligation": "circuit",
+  "premises": "Fixed ordered split host at $P=16v$, singleton charge, both closures, zero error. Count physical binary AND, OR and unary NOT gates once. One positive wire map, top-positive factors hard at $P^8$, every required completion. PRODUCT installation and recovery use the named packing and two rational premises. For redesign use $1\\le k\\le\\lceil\\log_2 P\\rceil$ and (9) for size.",
+  "gap": "The redesign can require one extra NOT and more gates. Without slack it gives $O(P^8\\log P)$ size. Common fixing and minimizing sequences leave other certified positive selections and optimal redesign open. No change to $K_8$ follows."
+}
