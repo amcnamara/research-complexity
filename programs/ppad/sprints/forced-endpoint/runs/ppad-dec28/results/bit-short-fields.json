@@ -1,0 +1,44 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-short-fields",
+  "question": "For alternative, in bit-log-address test the $O(m\\log(m+1))$ address target with short fields and shared verification, beyond separate checkpoints storing whole records. Seek an exact prefix certificate for arbitrary repeated reads with all return conditions at fixed depth, literal slots and $m\\log^{O(1)}m$ physical wires. If impossible in a specified larger model, price the obstruction and identify any implication for deciding just the signed threshold. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 11:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "GEOMETRY",
+  "test": "Test repeats spread across groups, identical truth data with different names, ambiguous or inconsistent auxiliary histories, and a different choice of the sorting route. Account for actual label fan-out. Distinguish preservation of every signed endpoint from the promised answer alone.",
+  "verifies": null,
+  "summary": "With bounded group activity, exact projection needs $\\Theta(m\\log^2 m/\\log\\log m)$ address bits at fixed depth and near-linear wires, even with short fields and a shared verifier.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-log-address",
+    "uses=ppad-dec28/bit-linear-address",
+    "uses=ppad-dec28/bit-short-address",
+    "uses=ppad-dec28/bit-fixed-depth",
+    "uses=ppad-dec28/bit-layout-size",
+    "uses=ppad-dec28/bit-shallow-labels",
+    "uses=ppad-dec28/bit-simplex"
+  ],
+  "subjects": [
+    "geometry",
+    "circuits",
+    "cancellation"
+  ],
+  "significance": "At $O(m\\log m)$ width bounded activity requires $m^{1+\\Omega(1)}$ wires. For any fixed $\\epsilon\\gt0$ staggered digit checks give that width and $O_\\epsilon(m^{1+\\epsilon})$ wires on every source-valid input, preserving every sign and literal half.",
+  "prior": "The broad discrete correspondence is prior in Kontogiannis, Panageas, Pollatos and Yan, arXiv:2609.23879v3 Section 4. No analytic degree claim is used. External inputs include Rossman Theorem 6.1, Huang Theorem 1.4, Midrijanis Theorem 4 and Holmgren and Rothblum Lemma 8. Wang and Yin Lemma 4 concerns static data certificates. Priority and independent verification remain open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-fields/cost.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-fields/reads.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-fields/layout.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-fields/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-fields/Rectangle.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-fields/Heads.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-fields/stagger.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-fields/read_tests.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-fields/endpoints.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-short-fields/recoding.py"
+  ],
+  "published": "2026-12-29T09:23:07Z",
+  "obligation": "alternative",
+  "premises": "Two-pin literal slots and length-only wiring. One successful encoding on the repeated-read family has bounded numbers of active high-address groups per auxiliary bit at each input, with a polylogarithmic global selector. Soundness covers every claimed history and all names. Charge the full verifier including any decoder. Uniform AKS supplies the asymptotic construction.",
+  "gap": "An unrestricted $O(m\\log m)$ address at $m\\log^{O(1)}m$ wires is open. A short certificate could mix many groups at once without an inexpensive expansion from local fields. The lower-bound family has constant colour, so deciding a signed threshold alone is also open at those costs."
+}
