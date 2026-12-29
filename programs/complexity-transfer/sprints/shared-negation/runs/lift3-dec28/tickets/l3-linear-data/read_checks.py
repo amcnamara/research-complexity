@@ -50,6 +50,10 @@ def mixtures():
         t = max(map(gap, ops))
         for i, j in combinations(range(len(ops)), 2):
             a, b = ops[i], ops[j]
+            if a and len(a) < len(cube):
+                support = [i for i in range(m)
+                           if any(x not in a and (x | (1 << i)) in a for x in cube)]
+                assert t-gap(a) <= sum(t-gap({x for x in cube if x >> i & 1}) for i in support)
             assert gap(a)+gap(b) == gap(a & b)+gap(a | b)
             assert t >= gap(a & b)
             count += 1
