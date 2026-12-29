@@ -1,0 +1,36 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "cover-products",
+  "question": "For literal input size $M$ and fixed $c>0$, take $k=\\max(5,\\lceil c\\log M\\rceil)$. On the preferred $1/15$ filling and one mark-independent hyperbolic output of polynomial literal cost, match all covers through degree $k$, their sheet maps and the planted cover. Determine if the cohomology rings over each $\\mathbb F_p$ for primes $p\\le k$ agree on each matched cover naturally for pullback along cover maps, with the oriented triple pairings preserved componentwise. You may enlarge the common period within that cost. Compare HD-TOWER in branches/high-distance-cover-transfer.md, Gilmer on weak congruence and arXiv 0711.2673 Theorem 2. State exactly what the comparison gives for the supplied cover and its alternatives, and the weakest unproved step if the stronger claim fails. Structural only. No solver development or cryptanalysis. Protect this decision from claim through handback by 18:34:05 UTC unless decided earlier.",
+  "family": "TRANSFER",
+  "test": "Test how the slopes and preferred framing lift to a nonregular cover. Check the even coefficient case and naturality under noninvertible sheet maps. Equality of dimensions alone leaves products open.",
+  "verifies": null,
+  "summary": "One polynomial hyperbolic $1/15$ filling preserves the planted cover and all covers through logarithmic degree $k$, with natural $\\mathbb F_p$ rings and oriented triples for every prime $p\\le k$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=marked-covers-dec29/planted-orbit",
+    "uses=marked-covers-dec29/one-filling",
+    "uses=marked-covers-dec29/framed-period",
+    "uses=marked-covers-dec29/check-fibers"
+  ],
+  "subjects": [
+    "topology",
+    "finite covers"
+  ],
+  "significance": "The supplied cover and each alternative keep their oriented products even along maps of degree zero in the field. On two identical summands an unmarked symmetry still exchanges the two classes.",
+  "prior": "HD-TOWER handles sheet maps and first Betti numbers on double branched covers. Gilmer, Theorem 2.7 and arXiv 0711.2673 Theorem 2, gives odd rings and reduced even triples for weak congruence. The local calculation here handles every binary class on each cover, including those that do not lift modulo four. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/cover-products/application.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/cover-products/comparison.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/cover-products/checks.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/cover-products/window.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/cover-products/cycles.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/cover-products/Lift.lean"
+  ],
+  "published": "2026-12-29T16:34:47Z",
+  "obligation": "planted",
+  "premises": "A based knot plat of literal unmarked size $M$, fixed $c>0$, and $k=\\max(5,\\lceil c\\log M\\rceil)$. For cutoff $h\\ge k$ of logarithmic size put $E=\\mathrm{lcm}(1,\\ldots,h)$ and $A=\\exp(A_h)$. The reflected printer at $P=2AE$ costs at most $24Pb(L+b)$ crossings on $b$ stabilized pairs and $L$ letters. Compare preferred $1/15$ fillings. Each matched cover through $k$ sheets uses the same top labels and all sheet maps, with natural rings over $\\mathbb Z/n$ for every $n\\ge 2$ dividing $E$. On the archived cap input the supplied tuple takes $7b$ bits. Its interpretation uses the cited compiler and longitude table.",
+  "gap": "The stated structural comparison is proved subject to the cited geometry and source inputs. Independent review of the common exterior, nonregular slope lifts and degree-two transfer is pending. Lean checks arithmetic and the abstract naturality deduction. Unmarked rings need not distinguish alternatives. No optimal period or realizing map of the bases is asserted."
+}
