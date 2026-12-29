@@ -1,0 +1,57 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-three-gates",
+  "question": "For all sufficiently large integers $m$ set $\\ell=\\lceil\\log_2(m+1)\\rceil$, $N=2m(6+2\\ell)$, $r=\\ell-2\\lceil\\log_2\\ell\\rceil$, $n=2r(m-80-11\\cdot2^r)$. Print two maps $S,P$ on $m$ bits, each output specified by two arity bits for arity at most two, two ordered one-based names of $\\ell$ bits each and four truth bits, zero padding unused fields. Keep $v\\to w$ iff $S(v)=w$ and $P(w)=v$. A loop counts both directions. Require $P(0)=P(S(0))=0\\ne S(0)$. Every nonzero vertex with exactly one incident direction is an answer. The decision is coordinate one of an answer. Assess separately the promise of exactly one answer and the promise of one common first coordinate of all answers. The print is the full input and all other outputs are free. Arbitrary exact nonuniform acyclic circuits with binary truth tables, free signs, constants, arbitrary fan-out and sharing are allowed. Count each physical gate once, with no restriction on placement, depth or order. Is $G\\ge6n-13=(3-o(1))N$ necessary in each case? Assess also the restriction to one path of at most four edges from zero and no other edges. Structural only. No cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Record an independent test and prior exposure before any deferred reading. Give a scope and verdict per promise, including widths, conventions and costs.",
+  "verifies": "bit-simultaneous-cuts",
+  "summary": "Confirmed $G\\ge 6n-13=(3-o(1))N$ physical binary gates for unique and common-colour promises, including a single path of at most four edges with no other edges.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "circuit",
+    "gate elimination",
+    "sharing"
+  ],
+  "significance": "The short paths alone force the coefficient three even with unrestricted sharing. A change of projected operand controls reconvergence through other entries.",
+  "prior": "Paul 1977 Theorem 3 and Blum 1984 Theorem 3.1 supply the elimination and path precedents. The addressed XOR tests differ from the joint first-failure lists. Blum p. 345 credits report A 81/05 to Blum and the objection to Wegener. The earlier local coefficients were $5/2$ and $11/4$.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-three-gates/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-three-gates/Trace.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-three-gates/records.py"
+  ],
+  "published": "2026-12-29T11:49:04Z",
+  "obligation": "circuit",
+  "premises": "For every $m\\ge 2^{14}$ use the full one-based print of length $N=2m(6+2\\ell)$ with $\\ell=\\lceil\\log_2(m+1)\\rceil$, $r=\\ell-2\\lceil\\log_2\\ell\\rceil$ and $n=2r(m-80-11\\cdot 2^r)$. Exact nonuniform acyclic circuits with any binary tables, free signs, constants, fan-out, unrestricted placement and arbitrary off-promise values. Count each gate once. The same $2n$ data pins support projections and all signed triples on unique paths. No external lower bound is assumed.",
+  "gap": "All four assigned cases are confirmed. Lean verifies change tracing and both marked-path arguments under the stated graph hypotheses. The general print, deletion, graph extraction and application remain hand proofs. A linear count allows a sequence saving only three gates per deletion. Superpolynomial growth, an extra cost for multiple endpoints and priority remain open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T11:31:32Z",
+      "test": "Try to falsify the coefficient three first by substituting the proposed hard function into the actual print bit by bit. Demand a single restriction to constants and signed literals valid on the whole source domain with no uncharged decoding or shared preprocessing. Force carries at one-based name boundaries, extremal all-zero and all-one addresses, repeated taps, padding, and non-power-of-two widths. Check both mutual tests on every possible image and preimage, not merely the traced orbit, looking for loops, predecessor-only vertices and stray edges even when they have the same colour. For any gate lower bound check the exact arity and input count, free signs, gate basis, cleanup of repeated or constant inputs, and adversarial reconvergence where a restriction that removes a gate for one use might be charged twice. Audit fixed additive loss separately from the limit ratio and test whether the four-edge restriction holds for both output values on every source instance.",
+      "exposure": "This session previously reviewed the forced endpoint model, locality, ordered and unrestricted gate counts, an eleven-quarters bound, projected width, reciprocal matching, and related choice and grid claims. I have substantial prior exposure to the sprint, the one-based print, small path encodings, unrestricted sharing and earlier gate-count techniques. I do not recall verifying this specific six-times-n minus thirteen bound with the given constants and path length. This is not a fresh session."
+    },
+    "pin": {
+      "at": "2026-12-29T11:33:49Z",
+      "revision": "ec1c2bdbbb16942a3734bf1dc8e7d7c615b67214",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/Budget.lean": "31e72681ea4aed226922861e8c093317dc2a33eb91de8fe997748d38d0c0505e",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/Merges.lean": "2f809a5cdd3348f270b939617fc5a49f2f454c4accd1c953e6151a19c0a80630",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/Projection.lean": "b1fa8121ad589ceec7b741334c845479f6c32edd0e09681f861d45e00b574e6d",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/lists.md": "a24a322616dfa609c521c3ce2619f1dc24a5a2f75249852be6b347cc40d88a46",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/lists.py": "3067b71eb7bd941a74c9119c44315c7ab8e21cd71c835d942445ad86ebfb5fa6",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/local.md": "b2a2c77f65c840e7d7cb01dcd0159a15d768f51e5e656dcd2dc43fb7ba918d20",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/overlap.md": "8a840dd52259fb8b0562124ad1dc88e77f646c8ed2eea025604a5eee2e99f0e1",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/overlap.py": "bcefec7d5ace92fcada3f1e7fa8a8010becc68af4bde5733025b9e945e5943ff",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/paths.md": "cc79161b11d88f9eec6f047c9c406820d5bd319cdcb3f9c76e1198b907be5e3d",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/projection.md": "fa239c193dbdca65142f476287939f5895745f72eaab75d17b82039449026a49",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/result.md": "630aa5652b067c6502bd0ebd17a4165441fa514cbc2e3bf53648451099e90f53",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/routes.py": "899a7382c160d5a9fd57839027adb21cd90c12b698e58ff0c3dd1e9a3ce13f01",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/triples.md": "cff6a0dda1c95ddf005a36f6a5064b7907f24548d2b5af93a83ac2abff37b01d",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/triples.py": "030e9ce9440d0da6d7ea03c9d08c9cdda1a2f257d1dc6e5812fc9d25440f1f0c",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/results/bit-simultaneous-cuts.json": "9836586c235537c3df65e7c77cac25a3014ab19a1eb06e3a7fb934e4202850d5"
+      }
+    }
+  }
+}
