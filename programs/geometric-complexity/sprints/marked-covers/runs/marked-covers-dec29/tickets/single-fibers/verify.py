@@ -109,14 +109,13 @@ def run():
             seen[bits] += 1
             orbit = {relabel(g, canonical(bits)) for g in sym}
             assert len(orbit) == 120 and top in orbit
-            if n:
-                verify_one(top, data, manifold(n))
+            verify_one(top, data, manifold(n))
         assert exterior == 1 + 8 * 2**n
         assert len(seen) == 2**n and set(seen.values()) == {8}
         print(f"n={n} tested={15**(n+2)} closed={exterior} "
               f"filled={sum(seen.values())} fixed_first_per_vector=8")
 
-    for n in (1, 2, 3, 4, 5):
+    for n in (0, 1, 2, 3, 4, 5):
         data, out = source(n), manifold(n)
         assert len(ordinary(n)) == 25*n + 10
         assert sum(a < 0 for a in ordinary(n)) == 12*n

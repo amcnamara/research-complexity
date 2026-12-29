@@ -1,6 +1,6 @@
 # A marked knot with one orbit per vector
 
-For $n\ge1$ we construct one closed hyperbolic integral homology sphere and $n+\binom n2$ based marks. Exactly $2^n$ connected five-sheeted cover classes over this base occur. There is **one** per binary vector, with simultaneous readings equal to its coordinates and pair products after the same linear conversion as in [the opening control](../../../../../../PROBES.md). This family uses a single generating triple and repeated [two-choice insertions](block.md). The earlier connected-sum family keeps its own multiplicities.
+For $n\ge0$ we construct one closed hyperbolic integral homology sphere and $n+\binom n2$ based marks. Exactly $2^n$ connected five-sheeted cover classes over this base occur. There is **one** per binary vector, with simultaneous readings equal to its coordinates and pair products after the same linear conversion as in [the opening control](../../../../../../PROBES.md). This family uses a single generating triple and repeated [two-choice insertions](block.md). The earlier connected-sum family keeps its own multiplicities.
 
 The [printer](family.py) uses $2401n+970$ signed crossings on $2(n+3)$ slots, slope $\mu+15\lambda$ with the preferred longitude and two top letters per reading. There are no weights, colors or representative choices in its input.
 
@@ -27,7 +27,7 @@ Thus $G_i$ is the three-strand insertion starting at $q$. The two crossings of $
                (D,X,z_n,Y,z_1,\ldots,z_{n-1}).
 ```
 
-Indeed every step sets the previous second moving strand aside on the left and takes the fresh input as its replacement. Undoing the shuffles moves the parked strands back to the right in their original order. The seed permutes the first three names to $(z_n,D,X)$. Thus the full braid sends each input to the next position cyclically and closes to one knot. For the auxiliary case $n=0$ just take the seed knot $T(3,5)$.
+Indeed every step sets the previous second moving strand aside on the left and takes the fresh input as its replacement. Undoing the shuffles moves the parked strands back to the right in their original order. The seed permutes the first three names to $(z_n,D,X)$. Thus the full braid sends each input to the next position cyclically and closes to one knot. For $n=0$ just take the seed knot $T(3,5)$.
 
 **Literal plat.** Turn each signed ordinary letter $\epsilon j$, with $j\gt0$ and $\epsilon=\pm1$, into
 
@@ -117,7 +117,7 @@ Every score on singles and pair products is therefore read exactly, including al
 
 ## One explicit hyperbolic output
 
-Use the following [linear diagram construction](../linear-diagram/proof.md) and [preferred period argument](../framed-period/period.md) at `99227fa4c09bfe7ecdf8caad4b58339b8cbc9523`, the revision also used for the earlier source references. Here $b=n+3\ge4$ so no stabilization is necessary.
+Use the following [linear diagram construction](../linear-diagram/proof.md) and [preferred period argument](../framed-period/period.md) at `99227fa4c09bfe7ecdf8caad4b58339b8cbc9523`, the revision also used for the earlier source references. Here $b=n+3\ge3$, above the linear construction's threshold of two, so no stabilization is necessary.
 
 Take a full row of even indices $2,4,\ldots,2b-2$, then a row of odd indices $1,3,\ldots,2b-3$, then the signed source plat word, then a second copy of the even row. Assign old exponent zero to each new slot. The sign at index $j$ is $s_j=(-1)^j$. Replace exponent zero by $60s_j$, an agreeing letter by itself and a disagreeing letter by $59s_j$. Expand literally and retain all slot boundaries.
 
@@ -133,4 +133,15 @@ Every slot has the original permutation and exponent modulo $60$. In both direct
 
 The $n+\binom n2$ probes use exactly $n(n+1)$ signed top letters. The generator lists, matching pairs, directions, cuts, words and indices use $O(n^2\log(n+2))$ bits and deterministic polynomial time in unary $n$. Omitting the probes leaves $O(n\log(n+2))$ bits. For an inverse on these connected classes, read equality of each $z_i$ with $Y$ or use the trace formula. For a forward witness take the representative triple and append the prescribed entries, then propagate at each literal crossing. No search over homomorphisms is needed for either map.
 
-**Dependence of the size claim.** The stronger linear crossing figure uses the linear diagram proof. The polynomial conclusion alone also follows from [the separately reviewed rectangular construction](../one-filling/proof.md) at the same period, with at most $1440(n+3)(76n+33)$ crossings, by its bound $24\cdot60 b(75n+30+b)$. This is a separate corollary. The printer always selects the one linear diagram above.
+**Dependence of the size claim.** The stronger linear crossing figure uses the linear diagram proof. For $n\ge1$ the polynomial conclusion alone also follows from [the separately reviewed rectangular construction](../one-filling/proof.md) at the same period, with at most $1440(n+3)(76n+33)$ crossings, by its bound $24\cdot60 b(75n+30+b)$. This is a separate corollary. The printer always selects the one linear diagram above.
+
+## Lower bounds in this description
+
+For any preferred $1/15$ filling on a knot in $S^3$ with $2^n$ connected five-sheeted classes, a nontrivial map again uses double transpositions at every meridian. Its image has trivial relabeling stabilizer by transitivity and the unique fixed sheet of one meridian. If a list of $s$ meridians generates, they admit at most $15^s$ such tuples. At least the $15$ constant tuples are excluded, since they generate cyclic groups. Hence
+
+```math
+       15^s-15\ge120\cdot2^n,\qquad
+       s\ge1+\left\lceil\log_{15}(1+8\cdot2^n)\right\rceil .
+```
+
+This applies to the down ports of a plat and to the Wirtinger arcs of any knot diagram. A diagram with crossings has one such arc per crossing, and the unknot gives no connected class. Thus the linear crossing order is necessary in this knot model. Also each signed meridian alone has constant moved-sheet reading $1$, and the empty word has constant reading zero. Every singleton and every requested exclusive-or reading varies, so two letters are individually optimal in this alphabet. These bounds concern literal diagrams and individual meridian words only.

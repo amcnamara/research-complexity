@@ -45,8 +45,8 @@ def probes(n):
 
 def manifold(n):
     """The three added rows and every old crossing expanded literally."""
-    if type(n) is not int or n < 1:
-        raise ValueError("expected a positive integer")
+    if type(n) is not int or n < 0:
+        raise ValueError("expected a nonnegative integer")
     data = source(n)
     old = data["crossings"]
     even = range(2, data["strands"], 2)
