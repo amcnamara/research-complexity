@@ -1,0 +1,31 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-one-machine",
+  "question": "Derive a testable cross-length consequence of a single all-input polynomial-time separator with unrestricted inspection and arbitrary fixed exponent at one fixed locality. Distinguish it from unrelated polynomial advice at each length. State the missing lower bound with the order of quantifiers. Structural research on synthetic graphs only. No solver development or cryptanalysis. Record an independent prediction before comparisons. Protected from claim until 06:32:48 UTC, with early handback for a complete proof or decisive counterexample.",
+  "family": "UNIFORM",
+  "test": "Allow free choices on all mixed inputs and sparse lengths with unrelated advice. Check whether the proposed consequence still distinguishes uniformity.",
+  "verifies": null,
+  "summary": "At fixed locality, a uniform polynomial-time separator exists exactly when a polynomial-time reader can answer $t$ successive promised bits with $t-1$ shared advice bits for some fixed $t\\ge 2$.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "uniform"
+  ],
+  "significance": "An exact test for unrestricted uniform time. Conditional on failure, even a sparse restriction with both colours per length and one advice bit per length defeats unaided readers despite full feedback. The conclusion changes if the last length funds earlier decisions.",
+  "prior": "Brandt and Walter (2013), Theorems 6.7 and 6.14, imply the qualitative profile obstruction. Böckenhauer et al., extended abstract, Lemma 2 and Theorem 2, give the known-history guessing bound. Here the present input is fully visible, with matched profiles across all earlier histories. Priority for the combination and sparse sequence remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-one-machine/pairs.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-one-machine/sparse.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-one-machine/comparison.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-one-machine/Profile.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-one-machine/Balance.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-one-machine/controls.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-one-machine/replay.sh"
+  ],
+  "published": "2026-12-29T03:23:46Z",
+  "obligation": "uniform",
+  "premises": "One fixed locality $K$, exact valid-source agreement across all non-source endpoints, total deterministic polynomial time in full printed length with arbitrary fixed exponent. Each successive answer precedes the next input. All earlier prints and labels are visible. One fixed-size advice tape may depend on the whole block. Mixed answers are free.",
+  "gap": "For one $K$ and every exponent and code budget, find a blue and a red print with identical answers from all codes within that budget and clock. No such all-budget family is proved. The sparse restriction with one bit per length assumes failure of uniform separation. No full-domain advice separation follows."
+}

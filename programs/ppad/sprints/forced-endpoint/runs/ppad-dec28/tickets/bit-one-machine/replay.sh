@@ -10,4 +10,6 @@ test -z "$(git -C .lake/packages/mathlib status --porcelain --untracked-files=no
 paths="$(env -u LEAN_PATH lake env printenv LEAN_PATH | tr ':' '\n' | grep '^\./\./\.lake/packages/' | paste -sd ':' -)"
 export LEAN_PATH="$paths"
 lean --version
-lean -t 0 -DwarningAsError=true -j 2 --root="$work" "$work/Profile.lean"
+for unit in Profile Balance; do
+  lean -t 0 -DwarningAsError=true -j 2 --root="$work" "$work/$unit.lean"
+done
