@@ -1,0 +1,35 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-boolean-degree",
+  "question": "For fixed locality and vertex length $m$, consider real multilinear polynomials of the individual nonzero source and sink indicators, with arbitrary coefficients depending on vertex names. Require the common colour exactly under agreement and either Boolean value on every other source-valid description. Does minimum degree grow without bound at some absolute fixed locality? Give a quantitative obstruction on realizable signatures or a counterexample to the proposed degree mechanism. Distinguish total Booleanity, unrestricted real extensions and the characteristic-two control. This is a structural test of the model, with no assumed conversion from wiring-access circuits. Record the new decision relative to bit-model and bit-free-completion, with an independent prediction before testing. Structural synthetic families only, no cryptanalysis or solver development. Protected from claim to 07:02:48 UTC, early handback for proof or decisive counterexample.",
+  "family": "MODEL",
+  "test": "The signed cut is linear on the promise. A lower bound restricted to symmetric polynomials of aggregate counts can fail when coefficients distinguish positions or when a fixed visible endpoint identifies the answer. Test arbitrary weights and both orientations. Account for disconnected components and realize the adverse signatures at fixed locality with explicit printed cost.",
+  "verifies": null,
+  "summary": "At $K=2$, every Boolean completion in labelled endpoint indicators has real degree at least $\\sqrt{\\lfloor m/2\\rfloor/2}$, even allowing interval answers on mixed inputs.",
+  "outcome": "candidate",
+  "links": [
+    "uses=ppad-dec28/bit-model",
+    "extends=ppad-dec28/bit-free-completion"
+  ],
+  "subjects": [
+    "Degree in endpoint indicators"
+  ],
+  "significance": "Separates degree-one unrestricted real and characteristic-two extensions from every bounded real completion in this basis. The interval order is sharp under a sink cap. Lean checks the guard, moment and scalar lemmas. Wiring and analytic bounds are proved by hand.",
+  "prior": "Nisan and Szegedy (1994) Lemma 3.2 and Theorems 3.3–3.4 supply the classical symmetrization and grid estimate. Compare Ben-David et al. (FOCS 2018) equation (7) and Definition 7. The new step realizes independent labelled pools at locality two and produces the formal zero without ever using a zero-sink graph. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-boolean-degree/proof.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-boolean-degree/matching.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-boolean-degree/range.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-boolean-degree/checks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-boolean-degree/Routing.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-boolean-degree/Moments.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-boolean-degree/tables.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-boolean-degree/moments.py"
+  ],
+  "published": "2026-12-29T03:34:58Z",
+  "obligation": "mass",
+  "premises": "For $m\\ge4$ and $K=2$, one real multilinear polynomial per width in all individually labelled nonzero source and sink indicators. Arbitrary coefficients, exact common colour on agreement, Boolean on every source-valid input. More generally mixed range $[-B,1+B]$ gives $\\lfloor m/2\\rfloor\\le 2(1+B)d^2$. Tables and names cost $\\Theta(m\\log m)$ printed bits. No wires or partner labels as polynomial variables.",
+  "gap": "The matching upper bound is for interval answers with at most $\\lfloor m/2\\rfloor$ sinks. The optimal Boolean degree is open. On these witnesses the printed successor colour is constant within each description, so the indicator lower bound supplies no unrestricted circuit or time bound."
+}
