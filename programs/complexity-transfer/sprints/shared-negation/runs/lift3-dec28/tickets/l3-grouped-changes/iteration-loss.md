@@ -1,0 +1,78 @@
+# One loss allowance for a full sequence
+
+Use [the fixed-depth schedules](iteration.md). A leaf address is a word of length $j$ at height $j$. Say an exceptional set has bound $z$ if it belongs to $`\mathcal E_j(z)`$ defined recursively. At height zero only the empty subset of the singleton address space is allowed. At height $`j\gt0`$ up to $z$ first digits may have arbitrary exceptions. At each remaining first digit use $`\mathcal E_{j-1}(z)`$ in the suffix. Real bounds mean integer counts at most the bound. Union adds the bounds by taking unions of exceptional first digits at every retained prefix. This is a bound on branching, not on the total proportion of errors.
+
+## Two counting facts
+
+* Given $K$ sets in $`\mathcal E_j(z)`$, the addresses in at least $`K/4`$ of them belong to a set in $`\mathcal E_j(4jz)`$ for $`j\ge1`$. In the describing trees mark each deleted child and no descendants of that child. Every address in question has a prefix marked by at least $`K/(4j)`$ trees. At each prefix at most $`4jz`$ children meet this threshold by counting marks. At height zero there are no exceptions.
+* For a coded array with arbitrary unreliable positions in $`\mathcal E_j(s)`$ the [positive flag decoder](paths.md#transport-inside-a-group) recovers the message. Decode first within each suffix of height $`j-1`$ and then along the first digit. At most $s$ first digits were arbitrary. At all others every recovered message flag is safe and at true indices exact. This proves the assertion inductively, even if the arbitrary positions claim both values. No simultaneous reliability across different receiver labels is needed for this decoding.
+
+Use the same list and digit graph at each height and every repetition. In (3) take instead
+```math
+ \begin{aligned}
+  A&=100(v+1),\qquad a=\left\lfloor\frac{s}{10^6 A^{v+1}(H+1)}\right\rfloor,
+      \qquad b=\left\lfloor\frac{as}{10^4\cdot4^{v+1}p(H+1)}\right\rfloor,\\[0pt]
+  K&=\text{least odd integer at least }8p/b,\qquad
+        m_v=0,\qquad m_{j-1}=32(v+1)(m_j+2a)\quad (1\le j\le v).
+ \end{aligned}                                                          \qquad (21)
+```
+Then $`b=\Theta_v(s/u^2)`$ and $`K=O_v(u^2)`$. The sampler proof is unchanged. We have $`m_j+2a\le2a A^{v-j}`$ and
+```math
+     (H+2)(m_0+2a)\le s/(8v).
+```
+The ample slack allows larger errors in a temporary switch than in a permanent scan.
+
+## What is grouped in the probability estimate
+
+For the proof alone gather the operations into sequences at each height. A sequence at height $j$ consists of bundles on the **same addresses**, their local gathers, and transitions from one bundle to the next. We allow the following transitions.
+
+* At the root the transitions between communication times are ordinary scan steps or changes of name coordinates performed separately at each leaf. They preserve its contract whenever its own structural tests pass.
+* A scale $`j+1`$ change, when present, is expanded into its schedule of height $j$ bundles and gathers. Between two adjacent bundles of that schedule are $p$ corresponding scale $j$ changes, one within each first digit. At $`j=0`$ a scale one change just uses the short calculation.
+
+Thus all scale $j$ changes **within the same first digit** over the entire sequence belong to one child sequence of height $`j-1`$. Include in it the child's own gathers, including the final suffix gathers in the parent. In contrast each directed list or butterfly occurrence **between** two first digits, including a stay, uses its own temporary scale $j$ change with fresh interior choices. Its communication steps never update the permanent tables until the requested outputs are attached. This partition is by calls in a fixed circuit. When the graph is used repeatedly a directed occurrence means a graph position with all its uses. One can generate a separate temporary interior at each use. Static endpoints and earlier random choices stay fixed. In particular all $`O_v(s)`$ successive links of an interpolation are charged in **one** sequence at the next lower height, even when their frames differ.
+
+## Structural events
+
+We give the probability induction explicitly. It concerns the systems, labels and routes alone. At height $j$ a supplied endpoint tree has the geometry of [the interface](iteration.md#scales-and-inputs), with the good fine systems of (1) at the leaves. It may have deleted children at any retained prefix. Over all supplied trees in one sequence require their **union** of geometric deletions to have at most $B$ children per retained prefix. The top itself must be good. Additional bundle trees generated inside a sequence use the following independent draws conditional on the higher choices.
+
+1. For a scale $`j+1`$ interpolation with $`j\ge1`$, a partial core with $`h'`$ random rows retains $`l_j-h'`$ onto rows of one endpoint. The parent frame separates the remaining supported kernel. Its dimension is $`\rho-l_j+h'`$. Unless $`l_j=0`$ the surplus over $`h'`$ is at least $`32R_j-d`$. Thus the common core fails with probability at most $`2^{-(32R_j-d)}`$, or zero when empty. Choose $`128R_j`$ fresh rows of frame by uniform combinations of the parent frame. The supported core kernel has dimension at most $`32R_j+g`$. On the ambient kernel the parent frame still has rank at least $`r-l_j+R_{j+1}`$ by subtracting the number of added core rows. Testing even the first $`r-l_j+R_j`$ random rows suffices for ambient rank, with failure at most $`2^{R_j-R_{j+1}}`$. The probability of failing separation is at most $`2^{32R_j+g-128R_j}`$. These estimates apply to every prescribed intermediate node.
+2. Descendants in a fresh interior tree are generated recursively. From height $j$ to $`j-1\ge1`$ append uniform combinations of the frame to the parent core up to rank $`l_{j-1}`$ and choose $`128R_{j-1}`$ new frame rows as above. The same estimates at $`j-1`$ hold conditional on good parent data. At height one choose the fine extension, auxiliary lists and labels as in [the interior system estimate](bridge.md#short-links-with-independent-fine-systems). At the root scan the hierarchical endpoint mixings are used in place of these interior draws. They have the [same needed conditional estimates](iteration-cost.md#nested-endpoints).
+3. Given the geometry down to height one, one fine leaf's entire collection of fresh fine systems, name conversions, ordinary routing when needed and short transitions between good endpoints must pass the estimates in [the local proof](section.md#a-common-block-of-rows). Treat **any** failure of such a collection as a failed leaf in its owning sequence. These estimates do not depend on computed flags, names or individual labels. In particular synthesis of temporary names also uses the same protected auxiliary and digit operations.
+
+For precision about the union sizes, a trial can share all random choices over physical times at corresponding positions, using rank-dependent constants where allowed. Even with fresh interior choices there are fewer than $`n^{12}`$ tests of any of the basic estimates eventually, counting matrices, stages and index choices but **not** enumerating labels. One way to count is to take $`O_v(n)`$ physical steps and $`O(n^2)`$ numerical count and rank choices. At each height each gather has $`O_v(p(K+H))`$ horizontal changes and $p$ suffix gathers. Each horizontal change has $`O_v(s)`$ node gathers and $`O_v(sp)`$ child changes. Inductively a height $j$ gather has at most $`s^{2j}u^{O_v(1)}`$ elementary short stages and nodes, and a scale $j$ change at most $`s^{2j-1}u^{O_v(1)}`$. Include $`O_v(p^v)`$ possible roots of subgathers per step and polynomial factors in $u$ for lists and maps. Even an extra $`2^{d+1}`$ for auxiliary guesses fits this bound. The differences at fixed guesses require no union over the names, labels or masks. The random map collision probability at a mixed address over **all** differences is bounded by $`q2^{q_0-7-q}\lt1/64`$ also for $`g\le s`$. The rank loss $`f/2`$ costs at most $`16\cdot2^{-64u}`$ and route or map majority failure at most $`2^{-2t}`$ per test. Thus at height zero the conditional probability of a failure of the whole collection is below $`n^{-10}`$.
+
+Now start at height $v$ with the fixed good common sequence and $`B=0`$. We claim a height $j$ operation on a sequence with supplied endpoint trees of allowance $B$ has, for $`j\ge1`$, failure at most
+```math
+                         2^{-\Omega_v(R_j/u^{2j})}.                     \qquad (22)
+```
+Its success certificate allows at most $`B+b`$ unusable children (including geometric defects), at most $b$ failed horizontal graph positions with usable endpoints, and the same child-sequence guarantee recursively with the given $B$. In particular the union of **geometric** defects of all its bundles, newly generated ones included, is covered by $`B+b`$ deletions per prefix. The supplied top geometry is a condition. For a child that was not supplied but drawn inside the construction, the chance its own top geometry fails must be included as well.
+
+To prove this, expose all shared top geometry of the expanded sequence, including intermediate top cores and frames. By Steps 1–2 or the endpoint estimates, any newly required top has total failure $`2^{-\Omega_v(R_j)}`$ over the polynomial list. With that information fixed, omit the at most $B$ unusable supplied first digits. For the others the fresh choices of all child sequences, including child top systems not already supplied, are independent **across first digits**. They have the induction bound for height $`j-1`$ or $`n^{-10}`$ at zero. The conditional argument applies even though supplied systems are reused. Count each first digit only once for all its chronological operations. Except for the claimed tail at most $b$ more fail.
+
+Expose these choices. On the remaining digits each horizontal change now has endpoints with combined allowance at most $`2(B+b)`$ at every suffix prefix, by the geometric part of the child guarantees. For the temporary sequence used by this change the same induction at height $`j-1`$ applies with this enlarged allowance. This induction includes the fresh interpolation between these given endpoints. It needs only their geometric hypotheses. The fresh choices are independent between horizontal graph positions given the child data. Each position can be tested over all its uses by union over the polynomial list, using the base estimate on the whole collection at height zero. Thus except for the stated tail at most $b$ such positions fail. No induction depends on whether any table has been computed successfully.
+
+Indeed $B$ goes to $B$ in a child or $`2(B+b)`$ in a temporary call, so all $`B+b`$ are below $`4^{v+1}b`$. For either list of at most $`p(K+2H)\le n^2`$ choices the exceptional probability is bounded by $`(n^2\delta)^b`$ where $`\delta=n^{-10}`$ at height zero and otherwise the lower-height bound after polynomial union. As $`b=\Theta_v(s/u^2)`$ this proves (22). This reasoning can equivalently expose the child top draws just inside their respective recursive calls. Conditional failures in a child do not enter any other child's choices.
+
+## Deterministic induction on protected addresses
+
+Fix these certificates. A sequence of height $j$ accepts arbitrary entrance damage contained in some $`I\in\mathcal E_j(m_j)`$. It has a **single** exceptional set for the whole sequence, contained in
+```math
+                          I\cup E,\qquad E\in\mathcal E_j(a).           \qquad (23)
+```
+Here one can take the declared entrance exceptions to be the whole chosen cover. Outside this set common data stay valid and every reliable traveler is preserved. Moreover a gather recovers the raw flags at every protected destination up to source exceptions in
+```math
+                    \mathcal E_j\big(s/2+j s/(8v)\big)                  \qquad (24)
+```
+in addition to any separately unreliable input flags. The additional source exceptions are the same for all fields of that gather at the destination. Raw gathering itself does not use the traveling bits for decisions. Hence the claim also applies to a bit reliable at just some addresses. At height zero the assertion follows from the short operation and the stipulated leaf steps.
+
+At positive height put the arbitrary first digits of $I$ into the starting set in [the stable graph argument](paths.md#a-deterministic-graph-lemma) and add unusable children. Use the union of the bad graph positions over the full sequence. For any proposed exceptional set of size at most $`s/4`$ at most $`B+3b`$ vertices are unavailable as switches. At most $`(B+4b)(H+1)p`$ paths are marked, so at most $`4(B+4b)(H+1)p/s`$ destinations have at least $`s/4`$ marked paths. This number plus $`B+b`$ is at most $a$ by (21). The increasing map therefore has one fixed set with at most $`m_j+a`$ first digits, adding at most $a$ to the initial damage. For each remaining digit use (23) on its **entire** child sequence with the corresponding suffix of $I$, permitted since $`m_j\le m_{j-1}`$. These sets give (23) at the parent by their construction. Consecutive vertical changes use the child sequence's same set. The only remaining question is whether every required gather really works on that set.
+
+At a switch that is available, fewer than $`K/8`$ list sources are in the fixed set. For each other incoming edge the common data are wrong on at most $`\mathcal E_{j-1}(m_j+a)`$ at entry. Its temporary sequence adds at most $`\mathcal E_{j-1}(a)`$. The first counting fact bounds the suffixes hit by at least $`K/4`$ such errors by $`\mathcal E_{j-1}(4(j-1)(m_j+2a))`$ (no losses at height zero). Outside this set the strict vote is safe even with silent honest flags and exact at true indices. Include structural defects of the receiving subtree by charging them on every good edge. The bound is within $`m_{j-1}`$. The new common fields can therefore serve a temporary outgoing change, even at a switch with unreliable local scan. Only rebuilt common fields control travel.
+
+For one source outside the fixed set and one unmarked path, a traveling bit initially reliable away from its source exceptions retains its guarantee except on a suffix set of bound
+```math
+                      m_j+a+H(m_{j-1}+a)\le s/(8v).
+```
+Indeed at every leg the outgoing change starts again from rebuilt common data. It can lose their exceptions and its own allowance $a$. Other absent or damaged travelers cannot affect this bit. Any further unreliable input positions are simply carried as extra exceptions for this particular bit. At a protected destination the final suffix gather adds (24) at height $`j-1`$. Together these meet (24) for that source's suffix. Entire first digits lost to an untrusted source or a marked path total at most $`m_j+a+s/4\le s/2`$. This proves (24) without taking a sum of suffix losses over all the first digits. Applying the second counting fact to coded inputs reliable on the protected addresses now yields every required literal. In this last application the initial source exceptions **were already counted** in the fixed first digits and $`m_j+a`$ suffix allowance.
+
+One may prove the assertions for a sequence by chronological induction on the operations, using the child statements on any prefix of their certified sequences. Each child statement holds on that same protected set for every prefix. A step that conditions future subcalls on a decoded group uses results of a completed gather. Neither its switch votes nor its path coefficients depend on the projected correctness of the next call. This proves (23) without any factor for the number of links.
