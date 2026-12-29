@@ -1,6 +1,6 @@
 # Width nine at the eighth power on the fixed split graph
 
-**PRIOR · compare · candidate.** Yes, with a new grouping and score on the same input graph. The [priced decision](price.md) on nine consecutive **weighted** affine ranks saves 17 NOTs on every sufficiently large order. Its leading coefficient is below $0.098$ against the literal $P^8$ gate cap. Choosing between it and a tightened width-eight count **before building the circuit** gives 18 whenever
+**PRIOR · compare · candidate.** Yes, with a new grouping and score on the same input graph. The [priced decision](price.md) on nine consecutive **weighted** affine ranks saves 17 NOTs on every sufficiently large order. The first padding bound has leading coefficient below $0.098$ against the literal $P^8$ gate cap. [Using actual dimensions](comparison.md) reduces this to below $0.0031$. Choosing between it and a tightened width-eight count **before building the circuit** gives 18 whenever
 
 ```math
  2^{j-1}\lt v\le (2443/4000)2^j.

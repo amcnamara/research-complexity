@@ -7,7 +7,7 @@ from random import Random
 def terminal_bound(d):
     m = 8*d+1
     h = 4*d+1
-    per = 6*m*m + 12 + 32*(m+2)*(h*(h+1)//4+1)
+    per = 6*m*m + 12 + 8*(m+2)*(h*(h+1)+4)
     return m * (1 << h) * per
 
 
@@ -54,18 +54,22 @@ class Gates:
 
         return route(row, other), route(other, row)
 
-    def match(self, bits, d, system):
+    def match(self, bits, d, system, dimensions=None):
         rec = []
-        m = 8*d+1
+        dims = dimensions or [d]*8
+        assert len(dims) == 8 and min(dims) > 0 and max(dims) <= d
+        m = sum(dims)+1
+        half = max(sum(dims[:4]), sum(dims[4:]))
         assert len(system) == m
         zero = self.given_pair(0)
         for side in (0, 1):
-            for xyz in product(range(1 << d), repeat=4):
-                word = sum(x << ((i + 4*side)*d) for i, x in enumerate(xyz))
+            sizes = dims[4*side:4*side+4]
+            for xyz in product(*(range(1 << size) for size in sizes)):
+                word = sum(x << sum(dims[:i + 4*side]) for i, x in enumerate(xyz))
                 key = []
                 for eq in system:
                     z = eq[-1] if side else zero
-                    for j in range(8*d):
+                    for j in range(m-1):
                         if word >> j & 1:
                             z = self.xor(z, eq[j])
                     key.append(z)
@@ -73,6 +77,7 @@ class Gates:
                 for i, x in enumerate(xyz):
                     hit = self.and2(hit, bits[i+4*side][x])
                 rec.append((key, 0 if side else hit, hit if side else 0))
+            rec.extend([rec[-1]] * ((1 << half) - (1 << sum(sizes))))
         step = 2
         while step <= len(rec):
             distance = step // 2

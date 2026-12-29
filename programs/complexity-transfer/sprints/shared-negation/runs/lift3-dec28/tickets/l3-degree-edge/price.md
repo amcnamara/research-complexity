@@ -20,7 +20,7 @@ where $S_i$ is the affine hull and the empty contribution is zero. The weight-tw
  \end{aligned}
 ```
 
-Here $N=O(P)$ and the lower-order constant may depend on the entire frozen group bound. The NOT count is $`\lceil\log_2\lceil(D+1)/9\rceil\rceil`$. If $`L\le v/13500,\ N\le v/13000,\ P=16v`$, the first two terms sum to less than $`0.098P^8`$. This leaves room for all fixed lower-order costs on every sufficiently large order. This is one compatible coefficient, with no optimality assertion.
+Here $N=O(P)$ and the lower-order constant may depend on the entire frozen group bound. The NOT count is $`\lceil\log_2\lceil(D+1)/9\rceil\rceil`$. If $`L\le v/13500,\ N\le v/13000,\ P=16v`$, the first two terms sum to less than $`0.098P^8`$. This leaves room for all fixed lower-order costs on every sufficiently large order. This is one compatible coefficient, with no optimality assertion. The [host count](host.md) supplies these bounds. The [sharper calculation](comparison.md) uses the sum of the light dimensions.
 
 ## Why the heavy groups stop one power earlier
 
