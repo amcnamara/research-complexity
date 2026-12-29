@@ -82,9 +82,36 @@ theorem rigid (B cap s i : ℕ) (c p : ℕ → ℕ)
   rw [show i + (B-1-i) = B-1 by omega] at post
   omega
 
+/-- On the embedded chains the permitted count is tight. The code starts
+at zero, and the free bit at the first word is forced by its permission.
+p and d count permitted and actual overlaps strictly before an index. -/
+theorem extract (B cap s : ℕ) (c p d : ℕ → ℕ) (marker out : Bool)
+    (many : 1 < B) (tight : cap+s = B)
+    (start : d 0 = 0)
+    (permit : p 1 + marker.toNat = 1)
+    (actual : d 1 + out.toNat = 1)
+    (step : ∀ j, j+1 < B → c j+d j+1 ≤ c (j+1)+d (j+1))
+    (sub : ∀ j, j+1 < B → d (j+1)+p j ≤ p (j+1)+d j)
+    (last : c (B-1) < cap)
+    (size : p (B-1) ≤ s) :
+    c 0 = 0 ∧ out = marker := by
+  have allowed (j : ℕ) (hj : j+1 < B) :
+      c j+p j+1 ≤ c (j+1)+p (j+1) := by
+    have := step j hj
+    have := sub j hj
+    omega
+  have zero := rigid B cap s 0 c p (by omega) tight allowed last size
+  have one := rigid B cap s 1 c p many tight allowed last size
+  have hs := step 0 many
+  have ha := sub 0 many
+  simp only [Nat.zero_add] at hs ha
+  have eq : out.toNat = marker.toNat := by omega
+  exact ⟨by omega, by cases out <;> cases marker <;> simp_all⟩
+
 #print axioms aggregate
 #print axioms irregular
 #print axioms lastBlock
 #print axioms boundary
 #print axioms rigid
+#print axioms extract
 end WindowGlue

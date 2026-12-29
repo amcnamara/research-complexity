@@ -1,12 +1,12 @@
 # How much overlap buys the last selector bit?
 
-**MERGE · reuse · conditional on [WINDOW at eeb35dde](https://github.com/amcnamara/research-complexity/blob/eeb35dde75116c6810c5b5b0054146a5b5e6c319/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-window/proof.md#a-monotone-test-on-one-window).** On the **original coarse** alternating cover, the least number of allowed double rejections per test chain that permits $k$ NOTs is exactly
+**MERGE · reuse · candidate using [WINDOW at eeb35dde](https://github.com/amcnamara/research-complexity/blob/eeb35dde75116c6810c5b5b0054146a5b5e6c319/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-window/proof.md#a-monotone-test-on-one-window).** On the **original coarse** alternating cover, the least number of allowed double rejections per test chain that permits $k$ NOTs is exactly
 
 ```math
  s=B-2^k .
 ```
 
-The cap is $`P^8`$, including the final AND. More generally, for every $`0\le b\le m`$ the minimum joint NOT count under an allowance of at most $b$ is $`\lceil\log_2(B-b)\rceil`$. The lower bound is unconditional even with no size restriction. The upper bound uses the pinned projection construction, whose correctness is taken as a premise here. No independent verdict is implied.
+The cap is $`P^8`$, including the final AND. More generally, for every $`0\le b\le m`$ the minimum joint NOT count under an allowance of at most $b$ is $`\lceil\log_2(B-b)\rceil`$. The lower bound is unconditional even with no size restriction. The initial calculation was conditional pending review of WINDOW. The [independent review](https://github.com/amcnamara/research-complexity/blob/1f42985a23d9f3b842688c7f2759ab1c7040c197/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-windows/review.md) has now confirmed the pinned projection construction for bounded coordinate groups. This use with 32-cycle groups and irregular anchors is a separate deduction. The review does not cover the overlap claims.
 
 A test chain chooses one live negative in each block in increasing order. Count only its first $B-1$ words. The two outputs must both accept every positive and each must reject its assigned negatives. Only the unassigned answer on a live negative may be suppressed, meaning changed from one to zero. On the gap no answer is required. The lower bound allows **any** redesign satisfying these conditions. The attaining pair has conjunction $F$ on the entire cube.
 
@@ -34,7 +34,7 @@ With $`t=k`$ and $b=s$ all slack disappears. On each chain the code at position 
 
 ## Attaining the bound
 
-Join any $b$ disjoint adjacent pairs of blocks, for example the first $b$ even-odd pairs. Leave all other blocks single. This is possible since $`1\le s\le m`$ for $`m\ge1`$, by $`m+1\le2^k\le2m`$. It gives $K=B-b$ intervals of width at most eight. Select the last start at or below the original rank with exactly $`\lceil\log_2 K\rceil`$ NOTs. The [gate ledger](price.md) implements the following, including the partial last interval.
+Join any $b$ disjoint adjacent pairs of blocks, for example the first $b$ even-odd pairs. Leave all other blocks single. Such joins exist for all $`0\le b\le m`$. In particular $`1\le s\le m`$ for $`m\ge1`$, by $`m+1\le2^k\le2m`$. It gives $K=B-b$ intervals of width at most eight. Select the last start at or below the original rank with exactly $`\lceil\log_2 K\rceil`$ NOTs. The [gate ledger](price.md) implements the following, including the partial last interval.
 
 1. Recover $F$ on live words with eight shared computations, one for each offset. The new input is the inner width-eight test of the pinned candidate, applied to the original bounded groups. No uniform spacing assumption is needed.
 2. Give each output a release threshold for each selected interval. On a singleton use $D+1$ for the assigned side and zero for the other. On a joined interval starting with block $j$, use $`a_{j+1}`$ for side $`j\bmod2`$ and $D+1$ for the other. For each side return $N$ AND the OR of the feasibility answer and its release test. Finish with one AND.
