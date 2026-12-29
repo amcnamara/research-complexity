@@ -339,6 +339,79 @@
     }
   },
   {
+    "id": "endpoint-gates",
+    "field": "Circuit complexity",
+    "title": "Three gates per printed bit for the endpoint colour",
+    "result": "Every exact circuit needs at least (3 − o(1))N binary gates on the N-bit print. A single path with at most four edges already suffices for the lower bound.",
+    "importance": "The circuit can inspect the complete input and share every intermediate computation. The count survives arbitrary redesign and applies to every completion of the promise.",
+    "scope": "Two one-based locality-two maps with explicit truth tables, arbitrary binary gates and free fan-out. The output is the first bit of the unique endpoint, or the common bit under agreement. The bound is linear.",
+    "review": "The review proves G ≥ 6n − 13 using the proof’s data parameter n, with no external hardness premise. It covers both promises and the path restrictions. The reviewer had seen the earlier gate bounds.",
+    "priority": "Paul and Blum provide gate-elimination precedents. Here the count handles both printed maps jointly. The earlier coefficients 5/2 and 11/4 concern the same format.",
+    "next": "Can a larger simultaneous family force a superlinear cost?",
+    "ticket": "ppad-dec28/bit-check-three-gates",
+    "files": {
+      "Independent review and precedents": "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-three-gates/review.md",
+      "Elimination argument": "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/result.md",
+      "Earlier coefficient": "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-eleven-quarters/review.md",
+      "Locality-two representation": "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-two/review.md"
+    }
+  },
+  {
+    "id": "simultaneous-readers",
+    "field": "Hardness magnification",
+    "title": "When the readers work simultaneously, almost every bit needs five readers",
+    "result": "Exact circuit-size decision on N = 2ⁿ table bits requires at least (5 − o(1))N input connections for fixed simultaneous one-bit readers. A separate construction with reusable answers uses at most (3 + o(1))N connections, including internal ones.",
+    "importance": "Even an unrestricted final decoder cannot substitute for sharing answers between readers. The obstruction counts how many distinct readers must see the same position.",
+    "scope": "The threshold is n² gates. Each reader has arity at most B = Θ(n⁴ log n) and there are O(N/B) readers. Simultaneous readers see only raw positions. The lower bound is specific to this architecture.",
+    "review": "Separate checks cover the five-reader necessity and the reusable construction. They do not show that five simultaneous readings suffice.",
+    "priority": "Chen, Li and Yang give an incidence detector. The placement, decision decoding and simultaneous lower bound require separate arguments.",
+    "next": "Is a leading coefficient of five attainable with simultaneous readers?",
+    "ticket": "mag-dec27/mag-check-five",
+    "files": {
+      "Necessity review": "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-five/review.md",
+      "Reusable answers review": "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-check-leading/review.md",
+      "Simultaneous proof": "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-oracle-simultaneous/five.md",
+      "Construction": "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-lists/upper.md",
+      "Detector comparison": "programs/hardness-magnification/sprints/locality-barrier/runs/mag-dec27/tickets/mag-synth-lists/sources.md"
+    }
+  },
+  {
+    "id": "paired-tape-edits",
+    "field": "Machine lower bounds",
+    "title": "Nearby yes and no inputs force the same later tape edits",
+    "result": "One distribution pairs genuine opposite decisions. For each fixed exact decider, both executions require Ω(B√S) work moves after a common B-bit zero prefix except on exponentially small seed mass.",
+    "importance": "If the yes execution reads in linear time, the two runs later make identical edits near stored differences in Ω(B) disjoint blocks of bounded length. The distribution is chosen before the machine.",
+    "scope": "Circuit-size decision on N-bit truth tables with B = N/2 and S = ⌊N^μ⌋ for fixed rational 0 < μ < 1/8. A deterministic machine has one work tape and a pausable forward input. The edit and the difference can occupy distinct sites in each block.",
+    "review": "The paired bound and edit statement were checked together. Constants and the exceptional seed set may depend on the machine. There is no improved unrestricted time exponent.",
+    "priority": "Thistlethwaite and Khanukov provide product, splicing and counting precedents. The comparison here couples actual changes after marker arrival across the two verdicts.",
+    "next": "Can rejection still be forced to take longer when the machine may recode the stored data?",
+    "ticket": "tape2-dec27/tape2-check-edits",
+    "files": {
+      "Common edits review": "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-edits/review.md",
+      "Read budgets": "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-trade/review.md",
+      "Seed accounting": "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-check-density/review.md",
+      "Paired construction": "programs/information-transport/sprints/deterministic-continuation/runs/tape2-dec27/tickets/tape2-motion-edits/edits.md"
+    }
+  },
+  {
+    "id": "measurement-timing",
+    "field": "Statistical decision theory",
+    "title": "When learning the partition early saves measurement time",
+    "result": "With d balanced cells at n sites and duration cap T, disclosure before the first measurement costs a vanishing fraction of late disclosure exactly when d = o(n) and T = o(n).",
+    "importance": "Late disclosure costs order dn³/T² in worst expected duration. For T ≥ 24 ln n the ratio of early to late cost has order max(d,T)/n. Adaptive feedback is allowed in both cases.",
+    "scope": "Fresh Poisson counts on both parts of each chosen bipartition, with bounded unknown efficiency and damping. Require simultaneous accuracy on all unions with probability at least 2/3. Fixed error in (0,1/4096], d = 10j for 1 ≤ j ≤ n/40960 and 3 ≤ T ≤ n.",
+    "review": "Separate reviews cover the bit experiment and the fresh Poisson experiment. The little-o criterion holds across short and long durations. The ratio formula above uses the long-duration regime.",
+    "priority": "Poisson divergence estimates are classical. The two disclosure times keep the measurement design and joint loss fixed. Equal means alone need not suffice for other observation models.",
+    "next": "What is the exact cost ratio for short durations?",
+    "ticket": "rep-dec25/cr-poisson-review",
+    "files": {
+      "Poisson review and comparisons": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-poisson-review/review.md",
+      "Poisson construction": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-poisson/README.md",
+      "Bit experiment": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-timing/review.md",
+      "Late disclosure": "programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-late/review.md"
+    }
+  },
+  {
     "id": "negation-hierarchy",
     "field": "Circuit complexity",
     "title": "The computational price of removing negations",
