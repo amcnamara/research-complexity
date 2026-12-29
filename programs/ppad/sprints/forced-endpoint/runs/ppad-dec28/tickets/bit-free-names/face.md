@@ -7,7 +7,7 @@ A face is robust if every real table within root mean square error $1/3$ of the 
 **Claim.** There is an absolute $`\lambda\gt0`$ such that on every robust face with $`r/\log m\to\infty`$, for all sufficiently large sizes, at least a fraction $`\lambda`$ of the prints pass one of the following tests. Neither test needs the mask of free positions. All logarithms are binary.
 
 * **Returns.** Write $`A_i,B_i`$ for the names in successor and predecessor rows $i$. Count the indices $i$ such that $`i\in B_i`$ or $`i\in A_j`$ for some $`j\in B_i`$. Call this count $F$. The test is $`F\ge ar`$.
-* **Possible edges.** For a subset $H$ of the $2m$ individual rows, let $Z_H$ count ordered vertex pairs $u,v$ satisfying $S(u)=v$ and $P(v)=u$ except for the equations in $H$. Keep loops. The test is $`Z_H\ge 2^{r/2048}`$ for some $`|H|\le r/4096`$.
+* **Possible edges.** For a subset $H$ of the $2m$ individual rows, let $`Z_H`$ count ordered vertex pairs $u,v$ satisfying $S(u)=v$ and $P(v)=u$ except for the equations in $H$. Keep loops. The test is $`Z_H\ge 2^{r/2048}`$ for some $`|H|\le r/4096`$.
 
 For definiteness take
 
@@ -62,9 +62,9 @@ D=\dim L\le \sum_{j=0}^d {r\choose j}\le 2^{h_2(\delta)r}\le 2^{18r/65536}.
 
 Here $`h_2`$ denotes binary entropy. The binomial bound follows by weighting with bias $`\delta`$, and $`h_2(\delta)\le\delta\log_2(e/\delta)`$.
 
-For fixed $y$ the value of $Z_H$ is independent of $x$, since its equations omit whole rows. Call $y$ bad if $`Z_H\ge2^{r/2048}`$. The fraction of such $y$ is below $`\lambda`$. Let $g$ be $f$ with all bad columns set to zero.
+For fixed $y$ the value of $`Z_H`$ is independent of $x$, since its equations omit whole rows. Call $y$ bad if $`Z_H\ge2^{r/2048}`$. The fraction of such $y$ is below $`\lambda`$. Let $g$ be $f$ with all bad columns set to zero.
 
-**Each column of $g$ has a short sum over whole heavy rows.** On a good column take all $Z_H$ pairs. Give pair $u,v$ the coefficient $`v_1-u_1`$ and multiply by the indicators of the missing equations, one factor per heavy row. With $u,v$ fixed every such factor depends on just the printed bits of its own row. The sum is the signed red divergence, hence $f$ by [the endpoint identity](../../../../../../CONTROL.md#signed-identity). This uses the promise on the entire column. Cycles and isolated vertices need no special treatment. At any cut respecting whole heavy rows the column has rank at most $`2^{r/2048}`$.
+**Each column of $g$ has a short sum over whole heavy rows.** On a good column take all $`Z_H`$ pairs. Give pair $u,v$ the coefficient $`v_1-u_1`$ and multiply by the indicators of the missing equations, one factor per heavy row. With $u,v$ fixed every such factor depends on just the printed bits of its own row. The sum is the signed red divergence, hence $f$ by [the endpoint identity](../../../../../../CONTROL.md#signed-identity). This uses the promise on the entire column. Cycles and isolated vertices need no special treatment. At any cut respecting whole heavy rows the column has rank at most $`2^{r/2048}`$.
 
 The light partition for one $x$ may be unrelated to the partition for another. We need a **single** table with small rank on one tree. Draw $M=100D$ independent uniform light assignments $`y_1,\ldots,y_M`$, shared for all $x$. Set
 

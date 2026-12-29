@@ -1,0 +1,43 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-free-names",
+  "question": "For uniform, in the print measure of bit-dense-control take growing multiples $r$ of $24$ with $r=\\Theta(m)$ and $r\\le m/100$. Fix arities but allow the $r$ free positions of each entirely promised face to include arbitrary bits of names as well as truth entries. Does the union of faces of approximate real tree width at least $2^{r/960}-1$ at uniform RMS error $1/3$ still have relative size $2^{-\\Theta(m\\log m)}$? Establish a density bound or a larger family and state what this changes for the easy control. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 08:17:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "BARRIER",
+  "test": "Test whether a free address can force feedback on each restriction without a fixed feedback row on the face. Charge valid distinct names, overlapping witnesses and the distribution after pins. After prediction compare the exceptional set needed for worst-case CIRCUIT claims.",
+  "verifies": null,
+  "summary": "With free names, the union of robust faces at linear dimension still occupies $2^{-\\Theta(m\\log m)}$ of promised prints. Padding embeds the full smaller problem outside that union.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-dense-control",
+    "uses=ppad-dec28/bit-optional-statistic",
+    "uses=ppad-dec28/bit-model",
+    "uses=ppad-dec28/bit-succinct-models"
+  ],
+  "subjects": [
+    "tensor rank",
+    "distributional complexity"
+  ],
+  "significance": "A few free names can hold many data bits. Sampling whole restricted columns retains a common low-width representation unless realized returns or possible edges are exceptionally numerous. Even arbitrary errors below the first-step rate by a stretched exponential factor would imply exact nonuniform circuits at smaller dimensions.",
+  "prior": "Extends the fixed-wiring and promoted-path controls. Samuelsson and Troein v3 equations (1)–(3) count cycle patterns. Marcus et al. v2 page 5 count paired configurations. Linial, Mansour and Nisan Section 4.1 sample Fourier coefficients. The conditional moment, moving-name partition, rank and padding arguments are author derivations. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-names/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-names/face.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-names/count.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-names/names.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-names/padding.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-names/copies.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-names/Sample.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-names/Moment.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-names/Padding.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-names/Trace.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-names/controls.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-names/moments.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-names/loops.py"
+  ],
+  "published": "2026-12-29T04:58:50Z",
+  "obligation": "uniform",
+  "premises": "Uniform distinct locality-three promised prints at each length. All assignments on the $r$ free name and truth bits must be promised with arities fixed. Take growing multiples of $24$ with $r=\\Theta(m)$ and $r\\le m/100$. Require real width at least $2^{r/960}-1$ on every subcubic tree under uniform root mean square error $1/3$. One $O(m^3)$ uniform circuit family covers the lower packing.",
+  "gap": "The width test is on restrictions. Deleting even all linear-dimensional high-width faces leaves a full smaller promise by uniform padding. For arbitrary small error sets the intact copy in the circuit comparison may depend on the circuit and length. Worst-case unrestricted time is open."
+}
