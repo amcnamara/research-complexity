@@ -1,0 +1,35 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-limited-cuts",
+  "question": "For structure, remove the magnitude restriction in bit-signed-width while limiting the number of distinct balanced partitions. On the locality-two selector matchings with increasing treewidth $k$, test a sum of real matrices on two unrelated balanced cuts, then a fixed number chosen after the description. Charge total rank on the respective cuts and require exact normalized endpoint indicators everywhere. Can unrestricted cancellation now make the total rank polynomial? State what the answer implies for shared decomposable circuits meeting the partition restriction. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 07:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "WIDTH",
+  "test": "Rank on either single cut can be arbitrarily misleading about a term on the other cut. Test crossing and nested pairs with complementary sets of copy groups, including huge cancellations concentrated on off-support entries. Keep the lower bound uniform over the choices of cuts.",
+  "verifies": null,
+  "summary": "On the locality-two selector matchings with centre graph treewidth $k$, the minimum total rank for the exact endpoint law is $2^{\\Theta_q(k)}$ for every fixed budget of $q$ balanced cuts, even with unrestricted signed cancellation.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-signed-width",
+    "uses=ppad-dec28/bit-width"
+  ],
+  "subjects": [
+    "treewidth",
+    "decomposable circuits",
+    "matrix rank"
+  ],
+  "significance": "A single triangular matrix tests all cuts at once. For two cuts crossing matchings of size $s$ force total rank at least $2^{\\lfloor s/2\\rfloor}$. With well-linked marks even a growing budget costs $2^{\\Omega(k/q)}$.",
+  "prior": "The two WIDTH parents supply the matching and gate accounting. Blaschke treats sums aligned with several variable trees on spanning-tree support. Ball Theorem 2′ strengthens the fractional step. Alon, Kumar and Volk Proposition 2.4 and Theorems 1.3 and 4.1 supply rank and unbalancing precedents. The alternating path pins and circulation argument are candidate contributions. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-limited-cuts/cuts.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-limited-cuts/routing.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-limited-cuts/Routing.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-limited-cuts/Bias.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-limited-cuts/check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-limited-cuts/checks.md"
+  ],
+  "published": "2026-12-29T04:39:30Z",
+  "obligation": "structure",
+  "premises": "Minimize the sum of ordinary ranks over at most $q$ partitions chosen after seeing the full description. Balance the marked data bits from bit-signed-width. Either colour, with or without the source. The lower bound only needs exact support on enabled tails. For shared smooth decomposable circuits count each physical gate once and limit the distinct cuts at the marked descent stops.",
+  "gap": "Many partitions with unrestricted cancellation and fixed-error approximation remain open. Exponential dependence on $k$ can still be polynomial in printed length for logarithmic width. No separator is forced to represent all labels, and a single table entry gives the colour on these examples."
+}
