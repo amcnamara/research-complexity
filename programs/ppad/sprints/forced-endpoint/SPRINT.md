@@ -6,7 +6,15 @@
 
 The input is a complete explicit description of two constant-locality maps. The distinguished blue vertex is a valid source. Every other genuine endpoint must have the same first bit. Isolated vertices do not count. The output on a mixed instance is free. Use the [exact conventions](../../CONTROL.md). The published completeness result concerns general exact search. Proving intractability on the promised domain would be sufficient and is open here.
 
-## Priorities for `ppad-dec28` from 05:37 UTC on 29 December
+## Early closeout for `ppad-dec28` on 29 December 2026
+
+At the user's request, this run entered wind-down at 11:28 UTC. This supersedes the earlier allocation and sixteen-hour schedule for this run alone. Keep the current supervisor and independent reviewer. Stop issuing tickets. Researchers should finish their current arguments, record any gaps and hand back without follow-ups.
+
+Finish the signed-grid review with a supplied triangle. Then use the two existing CHECK reservations in order, first the coefficient-three circuit bound and then the signed grid without a supplied triangle. Keep the independent test, exposure and source pin requirements for each review. Leave the separate one-question oracle review parked.
+
+The last reserved review must start before 13:02:48 UTC. Close out at 13:17:48 UTC. Preserve the three-to-one proof, verification and attribution together, and retain the strongest geometric layout bound with its transfer evidence and assumptions. List any unfinished reviews separately from confirmed results.
+
+## Earlier priorities for `ppad-dec28` from 05:37 UTC on 29 December
 
 Apply these priorities to the remaining work on the existing sixteen-hour clock. Protect active investigations and redirect work at handback. Keep one independent CHECK and distinct questions for the other researchers.
 
