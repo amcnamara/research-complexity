@@ -1,0 +1,54 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "check-local",
+  "question": "Fix $D,L$. Let a simple graph $G$ on $n\\ge1$ vertices be given as a subgraph of a connected simple graph $H$ with $s$ vertices and maximum degree $D$. Supply a spanning tree and an order of the other edges, each with a path of length at most $L$ between its endpoints using only tree edges and earlier edges. Can one deterministically print in polynomial time a closed oriented integral homology three-sphere with $O_{D,L}(s)$ tetrahedra, bounded vertex stars and $n+|E(G)|$ pairwise disjoint simple edge loops of bounded length, with bounds depending only on $D,L$? On each connected five-sheeted cover let $d$ be the number of sheets moved by a loop divided by four. Is the set of simultaneous readings on the vertex and edge loops exactly the vectors $(x_v,x_v\\oplus x_w)$ for all binary assignments, with the latter coordinates indexed by edges $vw$? With $z_{vw}=(x_v+x_w-d_{vw})/2$, does the face of the response hull with all $z_{vw}=0$ project exactly onto the stable-set polytope? Also consider bounded-degree $G$ mapped to the last of a sequence of bounded-degree graphs on $1,g,\\ldots,g^i$ vertices for fixed $g\\ge2$, each level after the first mapped to the preceding one. All maps are supplied, have bounded fibers and take adjacent vertices to points at bounded distance, and $g^i=O(n)$. Does the layout always exist here with $s=O(n)$ and constant $D,L$ depending only on those fixed bounds? For fixed $\\alpha\\ge1$, suppose ordinary LP or real SDP formulations of the stable-set scores $|I\\cap W|$ for all independent sets $I$ and vertex subsets $W$ with common representatives, exact scores there and maxima at most $\\alpha$ times the true maxima require exponential size in $n$. Does that bound transfer under the same formulation conventions to $\\sum_{v\\in W}x_v-\\sum_{vw\\in E(G)}z_{vw}$ on the responses? No hyperbolicity or metric-length condition.",
+  "family": "CHECK",
+  "test": "Independently decide the geometric and family claims with the stated scope and quantify any surviving restrictions on the application.",
+  "verifies": "local-loops",
+  "summary": "With bounded degree and supplied short earlier paths, one linear-size homology sphere realizes every joint XOR response and the stable-set face on disjoint short loops.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry",
+    "topology"
+  ],
+  "significance": "Both connectors must agree after identifying their ports. The ball exchange ensures this. For the signed objectives the formulation cost is between the stable-set cost and that cost plus $n+1$ in either model.",
+  "prior": "Compare the opening control, Cornwell v5 Section 5.1, Adiprasito et al. v1 Theorem 43 and Claim 52, Laurent et al. Section 4.2, and Braun, Pokutta and Roy v3 Theorem 3.2. The application uses Pelleriti and Pokutta v1 Appendices B and E. Priority for the geometric combination remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-local/review.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-local/mesh.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-local/ladder.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-local/actions.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-local/stress.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-local/Trace.lean"
+  ],
+  "published": "2026-12-29T17:17:53Z",
+  "obligation": "sparse",
+  "premises": "Fix $D,L$ and a connected simple host of order $s$ with degree at most $D$, a supplied spanning tree, and ordered remaining edges closing earlier paths of length at most $L$. One integral homology three-sphere with $O_{D,L}(s)$ tetrahedra, bounded stars and disjoint bounded edge loops realizes all simultaneous binary and XOR readings on connected five-sheeted covers. Printing is polynomial and independent of scores. Bounded fibers and bounded projected distances on the stated levels with $g^i=O(n)$ give $s=O(n)$. The transfer uses ordinary LP inequality count or real SDP order, common exact representatives and factor $\\alpha\\ge1$ for all weight subsets.",
+  "gap": "The exponential bound requires the stated lower bound for the same graph family, such as Pelleriti and Pokutta v1, Theorem B.1 for the deterministic layout. Degree alone supplies no linear host here. The closed mesh tests specialize to ladders and Lean covers group identities. No universal layout, hyperbolicity or bound for virtual formulations follows from this check.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T16:55:33Z",
+      "test": "Try to separate realizability from exclusion of extra readings. On a triangle with a pendant edge and on isolated vertices, vary local frames independently, including trivial restrictions and an all-zero assignment that must still be transitive. Check whether short words depend on relative conjugation, create nonbinary values, or silently require long paths to the basepoint. Build an adversarial ladder of short dependent shortcuts with unbounded tree stretch. Trace the integral relations, the heaviest routed edge, gluing data, framing and the local links there to test whether a global expansion is hidden in the linear cost or disjointness. Test collapsed and non-surjective level maps. Finally compare the penalized maximum with the true subset maximum even for empty subsets, ties and non-independent maximizing responses. Try to transfer common representatives without assuming access to an exact face of an approximate lift.",
+      "exposure": "I reviewed check-fibers, check-filling, check-period, check-planted and check-hyperbolic in this run. I have prior exposure to the program and sprint, five-sheeted group encodings, planted and sparse score arguments, earlier plat and filling work and index or dashboard snippets. In particular the last review identified local-loops as the sparse input, its stated conclusions and its relation to S1 and a downstream transfer. This is a new falsification test with substantial prior context, not a fresh-session blind review."
+    },
+    "pin": {
+      "at": "2026-12-29T16:55:56Z",
+      "revision": "2e5b175566e938b4b69abae7ea8fb992f900951a",
+      "files": {
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/local-loops/Elimination.lean": "2233d0e026d81135c1f26ae00dc757a5bf7242e039c55cf369490301e2975197",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/local-loops/Penalty.lean": "f3d0392ed1d935d9580eb67ab0f3a1d72e67d3790f63b7a258d634d6bf5d9f3c",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/local-loops/check.py": "2ec9c03c5d7f8e44ff749aec62d2631540c2f214f30e9875b6035954bc3b60d8",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/local-loops/family.md": "8ec750acc0e7c16fb472af8cd3d2cb19e8512cc3a0cc9a3094d9311447b46455",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/local-loops/formal.md": "3e420bda4e86e736a23ccef589716822c9077165c90d442562b4bd6ac7962738",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/local-loops/result.md": "3cb3f16863558982198fe42dbca8e961171d08f0bae18cf4cdfdfb1002a018c3",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/local-loops/routing.md": "3612c0b17bcd94f9d371cd3ecbc7243be08b359b86feb5cd81217e251cc84ce5",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/local-loops/scope.md": "6ec89f8288d0cd8203250f1e2c3e1b3345bb561f8500bfc7cbec60b4894d255d",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/local-loops/tests.md": "c822d5730fdbb17ab866bcda9532d3875b5c2bc46707199c986205bc50022b09",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/results/local-loops.json": "32c9726b208e5fb86d064888ad0399de896095290e5191d7d08069eb301606dc"
+      }
+    }
+  }
+}
