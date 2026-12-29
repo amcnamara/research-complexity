@@ -1,0 +1,39 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-prescribed-winner",
+  "question": "For promise, under exactly the bit-unsigned-choice primitive, require a single uniform deterministic polynomial-time test at a proposed member that selects exactly one genuine member on every printed predicate of size one, two or three and retains the original designated winner on all triples. Seek a transfer for arbitrary nested predicates under one clock and shared oracle, or one shared Boolean oracle showing a failure of this stronger requirement. Keep the ordinary case separate. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 13:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "PROMISE",
+  "test": "Permit arbitrary redesign including a different predicate representing the same set. On the smaller sets responses may depend on the syntax. Check both the singleton and pair requirements on every auxiliary description, and distinguish selecting some terminal word from preserving the original selection. Include all setup, nesting, oracle writes, membership checks and failures.",
+  "verifies": null,
+  "summary": "One oracle permits consistent polynomial time choice on exact triples, yet retaining those winners rules out polynomial time choice on singletons and separately on pairs.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-unsigned-choice",
+    "uses=ppad-dec28/bit-joint-small-tags",
+    "uses=ppad-dec28/bit-unique-free-tags"
+  ],
+  "subjects": [
+    "Preserving a prescribed triple winner"
+  ],
+  "significance": "Even accepting at least one old proposal conflicts with preserving the triple winner. Temporary parity answers preserve feasibility under successive restrictions. The resulting oracle also has $\\mathrm P^O\\subsetneq\\mathrm{UP}^O=\\mathrm{FewP}^O$ using the earlier bounded choice result for equality.",
+  "prior": "The earlier unsigned choice can change the winner. Beigel, Buhrman and Fortnow represent nested parity calls by low degree polynomials. Their oracle also permits detecting one witness. The coordinate lemma follows from Alon. Fenner, Fortnow, Naik and Rogers already give an oracle implying the class pattern alone. The additional question concerns a prescribed choice on the original words.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-prescribed-winner/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-prescribed-winner/oracle.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-prescribed-winner/finite.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-prescribed-winner/Difference.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-prescribed-winner/Replay.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-prescribed-winner/check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-prescribed-winner/two.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-prescribed-winner/Load.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-prescribed-winner/three.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-prescribed-winner/Batch.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-prescribed-winner/four.md"
+  ],
+  "published": "2026-12-29T11:25:42Z",
+  "obligation": "promise",
+  "premises": "One shared Boolean oracle implements one deterministic polynomial time bit test for all printed predicates. Exact triples of the same width share their designated winner across descriptions. Other sizes are unrestricted by the premise. The construction rejects nonmembers and picks nothing below three. Every proposed repair has one clock covering setup, arbitrary redesign, nested predicates, failed trials, membership and oracle writes. The comparison also works on explicit common pairs at either bit and either sign.",
+  "gap": "The ordinary implication remains open. Deterministic decision of zero versus one promised witness would suffice for repair. This distinguishes pair identity from a common colour and yields no graph routing or ordinary lower bound. Lean checks the algebraic and local replay steps. The full induction, costs and diagonalization are written arguments. Independent review and priority remain open."
+}
