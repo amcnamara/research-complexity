@@ -1,0 +1,34 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "one-filling",
+  "question": "Give a uniform transformation on based knot plats for any symbolic even period $P$ preserving each slot modulo $P$. Print one knot diagram and slope independent of the marked list, with size and time polynomial in literal plat size and $P$. Prove the filled manifold hyperbolic and an integral homology sphere. Check stabilization, caps, distance and exceptionality independently of the peripheral argument. Use downward geometric meridians with $R(a,b)=(b,b^{-1}ab)$ or state conversion. Address simultaneous logarithmic degree conditionally on period size. Structural research only. No cryptanalysis or solver development. Protect this question through handback by 18:34:05 UTC unless proved or refuted earlier.",
+  "family": "METRIC",
+  "test": "Test a narrow or empty input, signed idle rows, knot connectivity, actual bridge hypotheses, and the meridian against $1/15$. A theorem about a double branched cover alone misses the output.",
+  "verifies": null,
+  "summary": "Every positive even $P$ gives one hyperbolic integral homology sphere by $1/15$ filling with $O(Pb(L+b))$ literal crossings and all slot residues preserved.",
+  "outcome": "candidate",
+  "links": [
+    "uses=marked-covers-dec29/framed-period"
+  ],
+  "subjects": [
+    "topology"
+  ],
+  "significance": "The same knot and slope work before marks are read. With the framed-period argument this gives all five-sheeted filled actions at $P=60$, and a single polynomial diagram through logarithmic degree.",
+  "prior": "Samperton (2023), Propositions 8 and 10, already pads by a fixed period. Archived HD-PLAT uses a coprime auxiliary prime and a double branched cover. Here reflected slots and a full twist restore Fox colors globally at linear cost in numerical $P$ for a specified knot filling.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-filling/proof.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-filling/filling.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-filling/check.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-filling/integration.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-filling/checks.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-filling/Reversals.lean",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-filling/formal.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-filling/scope.md"
+  ],
+  "published": "2026-12-29T16:03:30Z",
+  "obligation": "surgery",
+  "premises": "Literal adjacent-cap based knot plat with $m$ pairs and $t$ letters, positive even $P$, $b=\\max(m,4)$, $L=t+b-m$. One deterministic mark-independent diagram with at most $24Pb(L+b)$ crossings, true bridge number $b$, distance $\\lceil 2(L+b)/(b-2)\\rceil$ and preferred slope $1/15$. Johnson–Moriah, Jang and Lackenby–Meyerhoff supply the geometry. Only the action specialization uses the separate peripheral result.",
+  "gap": "No geometric gap found. A general even $P$ alone gives no peripheral dictionary. The independent check covered proof.md at 0051039be and its conditional implication. Later code, Lean and the comparison to slotwise Fox identities have separate checks. Locality after triangulation and priority remain open."
+}
