@@ -1,0 +1,48 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-formulas",
+  "question": "Take every sufficiently large order of the labelled Lift2 ordered split graph in the brief, with the constants, split link trees, order of requests, matching and singleton charge at the first core vertex fixed before the circuit or budget. Let $P=16v$ and $\\ell=\\log_2 P$. Require acceptance on every superset of a coherent binary edge-address row and rejection on every subset of a common two-entry edge-table column obeying the specified local parity tests. Leave all other outputs free. Use deterministic nonuniform zero error, free constants, inputs, wires, fan-out and depth, and physical binary AND, binary OR and unary NOT gates each charged once including shared producers and input complements. Assume the simultaneous induced packing of the skeleton at every integer scale from its ceiling binary log to its order, the fixed alphabet $q=2^{32784}$ full-product Index lifting to rational degree at most $256\\lceil\\log_2(2S)\\rceil$ for $S$ rectangle nodes including sinks, and the connected rational Tseitin exclusion for odd charge at order at least four when each inclusive middle-third cut exceeds three times that degree. For any separator of size at most $P^8$ with $k$ NOT gates, take $0\\le j\\le k$. Suppose in one topological order, for every $1\\le i\\le j$ and every fixing of all earlier NOT outputs, the input of NOT $i$ has a monotone AND/OR formula on the full port cube with at most $L_i$ variable leaves, allowing repetitions, arbitrary depth, finite fan-in and constants. The formulas need not be implemented. Is there a fixed family constant $\\gamma>0$ giving $2^{k-j}\\ge 1+\\gamma P/\\ell-2\\sum_{i=1}^j\\lfloor\\sqrt{L_i}\\rfloor$ simultaneously for these choices? For $j=\\lceil\\log_2\\ell\\rceil$ and $L_i\\le P^{2-\\epsilon}$ for fixed $\\epsilon>0$ does this yield $k\\ge\\ell-O(1)$?",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze an independent adverse test before disclosure. Return a scoped verdict.",
+  "verifies": "l3-formula-front",
+  "summary": "Under the three Lift2 premises, a formula prefix forces $2^{k-j}\\ge 1+\\gamma P/\\ell-2\\sum_{i=1}^j\\lfloor\\sqrt{L_i}\\rfloor$ for a fixed $\\gamma>0$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-product",
+    "uses=lift2-dec27/l2-check-uniform",
+    "uses=lift2-dec27/l2-check-shallow"
+  ],
+  "subjects": [
+    "inversion complexity",
+    "monotone formulas"
+  ],
+  "significance": "One positive cube works even when the restriction is chosen after seeing every row. For $j=\\lceil\\log_2\\ell\\rceil$ and $L_i\\le P^{2-\\epsilon}$ with fixed $\\epsilon>0$, the loss from $\\ell$ is bounded independently of order.",
+  "prior": "Sheshadri v2 Theorem 17 compares transcripts on disjoint OR copies. Lift2 supplied the fixed host and a shallow prefix result. This check uses one positive cube for every restriction and counts leaves at arbitrary depth. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-formulas/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-formulas/Forcing.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-formulas/Top.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-formulas/test_faces.py"
+  ],
+  "published": "2026-12-29T00:33:27Z",
+  "obligation": "circuit",
+  "premises": "Assume simultaneous induced packing, fixed-alphabet Index lifting and the connected rational Tseitin exclusion on the fixed labelled Lift2 split host with the prescribed singleton charge. Require deterministic nonuniform zero error on both closures. Charge physical binary AND, OR and unary NOT including shared producers and input complements once, with size at most $P^8$. For every setting of earlier NOT outputs in one order, input $i$ for $1\\le i\\le j\\le k$ admits a full-cube monotone formula with at most $L_i$ variable leaves including repetitions. The descriptions are never installed.",
+  "gap": "The circuit size cap alone supplies no such leaf bound in this argument. No unrestricted improvement follows. Prior pins, later socket recovery and scattered inputs are outside the verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T00:19:45Z",
+      "test": "Try to break the coefficient two by pulling an arbitrary repeated-leaf formula back through the packed product. Test whether the smallest all-zero or all-one forcing set can be imposed simultaneously without contradicting earlier choices or corrupting a surviving hard block. Count touched blocks per original port, including constants and repeated variables. Challenge the remaining NOT count with extreme and inconsistent prefixes, zero leaves, no prefix, full prefix, negative right sides and the distinction between the number of changes and the number of words. Check rounding and whether the special choice of prefix is actually available.",
+      "exposure": "Returning CHECK. Earlier reviews covered the two-output bound, short scores, wider affine windows and the alternating cover. I know the brief, the supplied packing and lifting premises, the descending-chain and transcript ideas and the shallow early-producer comparison. I have seen CERT mentioned in assignments and report context. I know standard monotone formula forcing-set arguments. No deliberate prior reading of the proof or tests for this claim."
+    },
+    "pin": {
+      "at": "2026-12-29T00:28:38Z",
+      "revision": "69abc1771c4cc9967053ec15ec55f2b5eab2b547",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/faces.py": "cabc700e78f74c4662e735c919dc8825c7c4ea118bf4496ffee99571873c0f3c",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/proof.md": "9b9394637fb544d78d073bf30a90d871056a723d3c922d1c675a8aaf7d62580d"
+      }
+    }
+  }
+}
