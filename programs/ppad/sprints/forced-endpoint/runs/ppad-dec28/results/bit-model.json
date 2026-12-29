@@ -1,0 +1,31 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-model",
+  "question": "Reconstruct the exact mutual-edge model and the fixed-locality decision implication for model and implication. Cover all components and both existential witness languages. Separate malformed, invalid-source and mixed inputs. State which lower bound in total printed length would suffice for $P\\ne NP$. Structural research on synthetic graphs only. No solver development or cryptanalysis. Record an independent prediction before comparisons. Protected from claim until 06:32:48 UTC, with early handback for a complete proof or decisive counterexample.",
+  "family": "MODEL",
+  "test": "Test loss of each source condition and agreement on minimal graphs with loops, isolated vertices or extra sources. Distinguish sink counts from signed flow.",
+  "verifies": null,
+  "summary": "On promise the signed red cut and red endpoint parity equal the bit. At $K=2$ both witness languages are $\\mathrm{NP}$-complete via images where every promised answer is visible at the source.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "Endpoint agreement",
+    "Promise decision"
+  ],
+  "significance": "Resolves the two baseline derivations under their stated hypotheses and gives a locality-two counterexample to using these hardness reductions for the promise. Lean verifies the graph identity and exact active tails. Time bounds and complexity consequences are by hand.",
+  "prior": "Liao, Sotiraki and Zampetakis v1 Definition 3.7 matches the source and endpoint convention. Their Theorem 3.11 and Lee v1.0.0 Theorem 4.1 concern exact search. Karp item 11 supplies the completeness premise. No priority claim for the control or the local feedback construction.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-model/proof.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-model/mixed.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-model/checks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-model/Boundary.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-model/Switch.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-model/cases.py"
+  ],
+  "published": "2026-12-29T03:10:28Z",
+  "obligation": "model",
+  "premises": "For fixed $K\\ge 1$, explicit tables and wiring of total length $N$, a valid blue source, mutual edges, exact endpoints and one common colour away from zero. Each total language uses an $m$-bit witness. A single deterministic polynomial-time machine has full access and must halt on all inputs with zero error on promise. The separate mixed-input construction uses $K=2$ and the established completeness of three-literal satisfiability.",
+  "gap": "The implication to $\\mathrm P\\ne\\mathrm{NP}$ needs a lower bound against every polynomial at one fixed $K$ with all off-promise answers free. The locality-two reductions only add mixed endpoints. They force no opposite promised answers. Independent review and priority remain open."
+}
