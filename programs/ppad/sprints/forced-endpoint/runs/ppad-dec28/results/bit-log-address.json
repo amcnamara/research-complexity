@@ -1,0 +1,45 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-log-address",
+  "question": "For alternative, seek $O(m\\log(m+1))$ address bits in bit-linear-address for arbitrary simultaneous variable names at the same fixed depth, fixed literal slots and near-linear physical wires, retaining the signed threshold for every agreeing source. Also report whether the labels of all endpoints and their signs survive, including mixed and disconnected inputs. If blocked, strengthen the quantitative obstruction or isolate a necessary cost for a specified placement. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 10:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "GEOMETRY",
+  "test": "Price both directions of repeated name lookup and all routing controls including copied address bits. Test length-only wiring on a family combining colliding names, mixed orientations and many independent routing decisions. Keep the signed threshold and literal side decisions distinct.",
+  "verifies": null,
+  "summary": "Grouped sorting preserves every signed endpoint with $O(m\\log^2 m/\\log\\log m)$ address bits, optimal for separately verified sort prefixes storing only whole records and exchange flags.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-linear-address",
+    "extends=ppad-dec28/bit-fixed-depth",
+    "uses=ppad-dec28/bit-short-address",
+    "uses=ppad-dec28/bit-layout-size",
+    "uses=ppad-dec28/bit-shallow-labels",
+    "uses=ppad-dec28/bit-simplex",
+    "uses=ppad-dec28/bit-bad-seeds"
+  ],
+  "subjects": [
+    "geometry",
+    "circuits",
+    "cancellation"
+  ],
+  "significance": "The whole-record placement loses a factor of order $\\log m/\\log\\log m$ beyond the target, even with shared gates. At target length, exact projection on a permuted parity clock forces information into sensitive auxiliary bits beyond the endpoint itself. These restrictions leave the threshold-only problem open.",
+  "prior": "Kontogiannis, Panageas, Pollatos and Yan, arXiv:2609.23879v3 Section 4, give the broad discrete signed correspondence. No analytic degree premise is used. Holmgren and Rothblum, CCC 2024 Lemma 8, give the uniform AKS statement. Rossman 2017 Theorem 6.1 supplies restriction tails. Huang Theorem 1.4 and Midrijanis Theorem 4 supply the sensitivity extension. Priority and independent verification remain open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-log-address/address.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-log-address/paths.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-log-address/sensitivity.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-log-address/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-log-address/Cut.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-log-address/Switches.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-log-address/blocks.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-log-address/banks.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-log-address/clock_test.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-log-address/mesh.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-log-address/mixed.py"
+  ],
+  "published": "2026-12-29T08:16:16Z",
+  "obligation": "alternative",
+  "premises": "Locality two, one slot per printed bit, length-only wiring, fixed depth and $m\\log^{O(1)}m$ ports. The upper bound uses uniform AKS layers, exact decisions, two prefix tapes, a unary counter and a fixed projection. The lower bound charges whole-word checkpoints of one sound forward prefix with its single exchange flags and few other low-digit changes. The auxiliary information bound assumes exact endpoint projection.",
+  "gap": "The general $O(m\\log m)$ address question remains open even for a signed threshold. The restricted lower bounds use constant-colour controls and cannot rule out alternative encodings. The first missing tape step is an exact certificate for arbitrary repeated reads with shorter fields and shallow prefix checks including all return controls."
+}
