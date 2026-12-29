@@ -1,0 +1,45 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-linear-address",
+  "question": "For alternative, in the wider placement of bit-short-address, decide if $\\ell=O(m)$ tile address bits suffice at locality two with one literal slot per printed bit, fixed depth, length-only wiring and $m\\log^{O(1)}m$ total wires. Keep the original endpoint as a projection, preserve each sign and the literal half, and account for every full face, including mixed instances. Charge any auxiliary label, copying and address work. Seek a construction or superlinear obstruction and identify the first point requiring a larger representation. The broad signed correspondence is prior. Exclude the withdrawn analytic claim. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "GEOMETRY",
+  "test": "Compare the present bound $\\ell-m=\\Omega_d(m/(\\log\\log m)^{d-1})$ and the $O(m\\log^3(m+1))$ upper bound. Stress simultaneous rows with unrelated variable names and neutral components that could produce extra full faces. Arithmetic cancellation alone cannot certify the projection.",
+  "verifies": null,
+  "summary": "At locality two, fixed depth and near-linear wires in a fixed literal layout rule out linear address length even for the signed threshold on the right half.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-short-address",
+    "uses=ppad-dec28/bit-bad-seeds",
+    "uses=ppad-dec28/bit-free-completion",
+    "uses=ppad-dec28/bit-merged-terms",
+    "uses=ppad-dec28/bit-relative-boundary",
+    "uses=ppad-dec28/bit-simplex",
+    "uses=ppad-dec28/bit-shallow-labels",
+    "uses=ppad-dec28/bit-layout-size",
+    "uses=ppad-dec28/bit-fixed-depth"
+  ],
+  "subjects": [
+    "geometry",
+    "circuits",
+    "cancellation"
+  ],
+  "significance": "A seam with $2^{O(m)}$ edges cannot convey the signed threshold at those costs. Even a second free row of linear width fails. For linear addresses the depth lower bound has the correct leading growth rate on the parity examples.",
+  "prior": "Kontogiannis, Panageas, Pollatos and Yan, arXiv:2609.23879v3 Section 4, already give the broad discrete signed correspondence. Impagliazzo, Matthews and Paturi, SODA 2012 Theorem 1.3 and Section 2, give the parity correlation bound with gate density. Earlier parity clocks supply the varying colour, and the earlier two-step probe accepts arbitrary repeated names. No analytic degree premise is used.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-address/address.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-address/budget.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-address/tight.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-address/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-address/Budget.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-address/Seam.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-address/checks.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-address/compressed.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-address/control_test.py"
+  ],
+  "published": "2026-12-29T06:56:01Z",
+  "obligation": "alternative",
+  "premises": "At locality two, fix the grid by length, one input slot per description bit and near-linear wiring including all copies, address tests and outputs. At AND and OR depth $d\\ge2$ fixed, the width satisfies $\\ell=\\Omega_d(m\\log m/(\\log\\log m)^{d-1})$. The signed right threshold alone suffices, even with cancellation. Independently, for a fixed colour and specified endpoint the supplied address requires the same order with polylogarithmically many adaptive label or print observations. These are necessary on subclasses of the all-input problem. A restricted clock construction includes mixed, detached and unique answers with exact signs and projection.",
+  "gap": "The general upper bound is $O(m\\log^3(m+1))$ address bits. Test whether $O(m\\log m)$ suffice for arbitrary simultaneous names. The shorter control exploits parity banks and attains the leading minimum depth for linear addresses on those families only. The obstruction does not apply to description-dependent wiring or prove an unrestricted time bound. Lean checks the adaptive counting step and triangular cancellation. Circuit normalization, geometry, realizations and asymptotics are hand arguments or cited dependencies. Independent review and priority remain open."
+}
