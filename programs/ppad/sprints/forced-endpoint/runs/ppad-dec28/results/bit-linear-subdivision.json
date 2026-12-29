@@ -1,0 +1,35 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-linear-subdivision",
+  "question": "For structure, keep the exact subdivision and isolates of bit-no-detours on every valid locality-two input, variable old wiring and zero source. Preserve embedded colours, signs and matching crossings with the two directed counts determined by width and imbalance. Can a uniform projection to locality two use $O(m)$ vertex bits and one copy of each old description bit, while retaining worst-case stretch $O(2^m)$? Prove a construction or an obstruction for this stronger width requirement. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 08:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "CYCLES",
+  "test": "Test a single short edge next to an arbitrary choice of all old names, charging the reusable checks during a long correcting path. Compare the lower bound on single copies for ordered circuit pairs only if the source and copy budgets agree. Keep width, stretch and printed length separate.",
+  "verifies": null,
+  "summary": "Normalising crossings by exact subdivision at locality $2$ with one copy per input bit requires $\\Omega(m\\log m)$ vertex bits even at unrestricted stretch.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-no-detours",
+    "uses=ppad-dec28/bit-single-copy"
+  ],
+  "subjects": [
+    "projection",
+    "subdivision"
+  ],
+  "significance": "The obstruction holds for acyclic inputs with a constant blue answer. Printed length is $\\Omega(m\\log^2 m)$. With arbitrary repetitions, linear width requires all but $O(L/\\log\\log m)$ old positions to occur in both maps for input length $L$.",
+  "prior": "Extends bit-no-detours. The placement comparison in bit-single-copy uses ordered source circuits, so its lower bound does not transfer directly. Roughgarden Section 4.2 gives the equality fooling set method. Liao, Sotiraki and Zampetakis v1 Theorem 3.11 concerns search. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-subdivision/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-subdivision/bounds.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-subdivision/control.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-subdivision/placement.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-subdivision/control.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-subdivision/Mass.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-subdivision/Segments.lean"
+  ],
+  "published": "2026-12-29T05:29:16Z",
+  "obligation": "structure",
+  "premises": "Old and new locality $2$ with variable binary names in fixed records. A single layout per width uses constants and at most one literal per input bit. Every valid graph maps to an exact subdivision plus isolates preserving zero and embedded colours. Even a fixed total crossing count at imbalance $0$ suffices. The distinct terminal words on paired address assignments witness the cost.",
+  "gap": "Independent review is open. The upper width with one copy is $O(m^2\\log(m+1))$. Test whether one copy in each map permits width $O(m)$ and stretch $O(2^m)$. No implication forces a general separator to realise this transformation."
+}
