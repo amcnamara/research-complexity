@@ -175,7 +175,7 @@ def read(m,template):
         assert m[P][w][0]<core and m[P][w][1:]==(v,AND)
     return rules
 
-def edges(m,template,batch=False):
+def edges(m,template,batch=False,witness=False):
     rules=read(m,template)
     n=len(m[0])
     def apply(h,x):
@@ -186,6 +186,8 @@ def edges(m,template,batch=False):
     # All plug positions are forced zero on a mutual pair. The remaining
     # recurrence in the unchanged ordinary rows starts with positive zero.
     guessed=[(P,T),(P,Q)]+([(P,j) for j in range(bank,bank+4)] if batch else [])
+    if witness:
+        guessed.append((P,R))
     known={(h,i) for h in (S,P) for i in range(core,n)}.union(guessed)
     for i in ordinary:
         for h in (S,P):
