@@ -1,0 +1,46 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-validity-invariance",
+  "question": "For uniform, in bit-graph-invariance require each fixed test to agree on all eligible prints at the same length and name width with the same validity function and the same predicate on all names, even if both labelled maps change. Keep the ordinary graph convention, shared verifier, polynomial invalid-name bound, mixed inputs and one polynomial clock. Does every disjoint tally $\\Sigma_2^{\\mathrm P}$ failure pair still occur up to common padding, or can all failures be certified in tally $\\mathrm{NP}$? State the precise consequence for choosing an index versus separating the canonical pair. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 13:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "UNIFORM",
+  "test": "One freed graph gate defeats the old construction. Compare equivalent graphs with tight lengths and charge the validity test itself. A short equivalent implementation need not have an efficiently checkable equivalence certificate.",
+  "verifies": null,
+  "summary": "Validity-invariant tests realize every disjoint tally $\\mathrm{NP}$ pair and exact shared sparse circuit thresholds up to common padding. Those thresholds characterize failures on a face when replies are computable from explicit lists. The full classification remains open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-graph-invariance",
+    "uses=ppad-dec28/bit-length-space",
+    "uses=ppad-dec28/bit-shared-calibration"
+  ],
+  "subjects": [
+    "uniform"
+  ],
+  "significance": "Universal polynomial-time index choice implies separation of all disjoint tally $\\mathrm{NP}$ pairs and $\\mathrm E=\\mathrm{NE}\\cap\\mathrm{coNE}$. One machine already achieves agreement by a bounded scan on these inputs. Arbitrary separation of the unrestricted canonical pair remains open.",
+  "prior": "The parent loses a gate when maps may change. Ilango, Loff and Oliveira treat explicit multi-output truth tables. Hirahara treats partial tables. Here unlisted values are prescribed. Schnorr gives the two-point all-equal bound. Extension priority unresolved.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/handback.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/prior.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/diameter.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/joint.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/converse.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/sparse.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/limits.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/variation.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/reserve.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/decoding.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/Validity.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/Shift.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/Headers.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/audit.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/paths.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/decode.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/joint.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-validity-invariance/replay.sh"
+  ],
+  "published": "2026-12-29T11:34:31Z",
+  "obligation": "uniform",
+  "premises": "Require genuine paid verification in the ordinary binary print with polynomially many invalid names. Each test uses one deterministic polynomial clock on all eligible prints, including mixed inputs. Replies agree across maps at fixed length, width, validity and predicate. A good index works throughout each length.",
+  "gap": "The tally $\\Sigma_2^{\\mathrm P}$ upper bound and tally $\\mathrm{NP}$ lower realization leave a gap. A small circuit for a list has no demonstrated short certificate of exact agreement off the list. The converse needs a missed face representative and replies computable from explicit lists. General syntax and map normalization remain open."
+}
