@@ -8,10 +8,13 @@ python3 -B "$d/supports.py"
 python3 -B "$d/forced.py"
 python3 -B "$d/residual.py"
 python3 -B "$d/switches.py"
+python3 -B "$d/counts.py"
+python3 -B "$d/branches.py"
 export LEAN_PATH="$(printf '%s:' "$HOME"/Workspace/math/.lake/packages/*/.lake/build/lib/lean)"
 (cd lean && "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/Support.lean")
 (cd lean && "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/Forced.lean")
 (cd lean && "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/Residual.lean")
+(cd lean && "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/Counts.lean")
 node graph/github_math.cjs "$d/"*.md
 node --test graph/test_markdown_math.cjs
 ```
@@ -46,3 +49,11 @@ The printed cases take the second exterior list full and give the first list as 
 The [adaptive argument](residual.md) uses the first-difference principle in the [Markov comparison, Fischer revision, Theorem 4.1](https://engineering.yale.edu/application/files/8117/3688/9867/tr1104.pdf#page=16), also used in the [alternating-cover review](https://github.com/amcnamara/research-complexity/blob/4d8c25647e54707a799be429dff6e51895b758c2/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-cover/review.md). The outer chain here has constant required answer. The intervening input is incomparable in raw inclusion. Its observation inequalities are essential. The [adaptive probe test](https://github.com/amcnamara/research-complexity/blob/8d4425deedf43343a0c29b6b954e6a9be75ac714/programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-interfaces/result.md) concerns arbitrary monotone messages and charge for message changes. Our observation class and the charge on NOT inputs differ.
 
 For the [receiver](receiver.md), I searched both semantic indexes for random separation, product lists and affine labels, and searched the offline academic graph for the separation method. [Cai, Chan and Chan, IWPEC 2006](https://doi.org/10.1007/11847250_22) had 22 local S2AG citing records and zero resolved references under this identifier in the snapshot above. I consulted the [primary conference text](https://www.cse.cuhk.edu.hk/~lcai/papers/rndspr.pdf#page=4) and did not establish a separate preprint identifier. The fixed coloring trick is prior work. The joint guard, agreement test, switch comparison and size implications are deductions here. Priority is open.
+
+## Shared counts and additional rejection
+
+The [range obstruction](range.md) and [joint tradeoff](fallback.md) are hand proofs. A further semantic search in the program and history indexes for ternary faces and linear witnesses found the Lift2 cycle calculation. Its distinctions from this use of comparable choices are given in the range proof. The physical construction also uses the earlier direct and core installations by the pins in the tradeoff. No new lifting parameters or alphabet changes enter.
+
+* [Counts.lean](Counts.lean) proves that a repeated bit in a product projection is fixed, a conflicting bit cannot return, a newly successful trial charges a score increment, these charges add along a chain, and two alternative payments give a joint bound. The first two print no axioms. The remaining four print `propext` and `Quot.sound`. The last two use integer scores and units. The real-valued tradeoff follows directly by summing the inequalities. The trial-cover hypothesis, geometric choices, sampling argument, physical maps and block hardness are not proved in Lean here.
+* [counts.py](counts.py) checks two ternary contacts on a triangle with two pendant paths. There are nine words, twelve one-symbol inclusions and 4,608 edge patterns. Odd witnesses realize exactly the allowed contact choices. All 98,496 pairs of labelled six-vertex trees and partitions into singletons and pairs have a connected cell fragment joining two boundary edges. The without-replacement upper bound passed 6,120 exact rational comparisons through 32 positions. On a separate nine-symbol cube one trial per level exposes both choices before that level, fixes open choices to zero there, then goes empty. Exhaustion of 19,683 words and 118,098 steps gives least nonnegative common score range 45 under the loss rule. This is a finite cost example.
+* [branches.py](branches.py) replaces the two large blocks by two short paths, each requiring both permissions to supply one, at a three-vertex core with one additional ternary attachment. Among 48 settings the OR succeeds on 21 and fails on 27. For each setting the script tests 1,024 address and slope patterns, including all three possible defect locations, the support needed for an individual response and the exact contact choices on failures. It also verifies the reverse comparison on 199,898 cases through six NOTs, allowing an arbitrary cut suffix and output at mismatch. These controls check neither the size lower bound on large blocks nor independence of layout choices at all orders.
