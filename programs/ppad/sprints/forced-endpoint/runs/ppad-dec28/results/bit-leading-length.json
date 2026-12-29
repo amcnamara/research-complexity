@@ -1,0 +1,46 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-leading-length",
+  "question": "For lift, in the ordered circuit format of bit-three-copies, ask if locality two, three literal uses per source bit and total length $N=(3+o(1))L$ suffice at fixed three input wires and growing source size, preserving the exact answer bijection, directions and first bits for every source-valid pair. Include constants, names, truth tables, dummy positions and both maps. If the factor is unattainable seek a fixed positive gap or a lower bound for the strongest subcase with a genuine new constraint. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 10:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "LIFT",
+  "test": "Use the near-total three-use requirement of bit-promised-copies and test whether names can also carry all checks and reverse reads at this density. Separate physical input uses from the number of times a name is evaluated. No path-length test alone suffices.",
+  "verifies": null,
+  "summary": "At locality $2$, three-copy projections of ordered pairs require $N\\ge(7/2-o(1))L$ printed bits, even for colour alone on unique six-edge paths.",
+  "outcome": "candidate",
+  "links": [
+    "uses=ppad-dec28/bit-map-cost",
+    "extends=ppad-dec28/bit-two-copies",
+    "extends=ppad-dec28/bit-promised-copies",
+    "extends=ppad-dec28/bit-three-copies"
+  ],
+  "subjects": [
+    "lift",
+    "projection",
+    "locality",
+    "uniqueness",
+    "communication"
+  ],
+  "significance": "A factor of three in printed length is impossible even on unique-answer paths of exactly six edges. The label width satisfies $m\\ge(7/4-o(1))s$. With arbitrary repetition and $H$ positions used at least four times the same argument gives $N\\ge 7L/2+H/2-o(L)$. This is a structural restriction on a description map.",
+  "prior": "Bollig and Wegener TR95-042 Definition 4 and Theorem 1 study projection multiplicity. Liao, Sotiraki and Zampetakis v1 Theorem 3.11 and Lee Theorem 4.1(1b) treat local search. My earlier promise test at 191f8a425603db48e66d077b27dc1308cface816 forces three occurrences almost everywhere at linear length. The construction at 023f23f66f04a04a6d6143758b0dc901b6c93072 uses three argument copies at a larger constant. This proof additionally charges the space for opposite-map observations. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-leading-length/length.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-leading-length/multiplicity.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-leading-length/records.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-leading-length/bias.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-leading-length/six.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-leading-length/Erase.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-leading-length/Count.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-leading-length/Six.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-leading-length/Charge.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-leading-length/record_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-leading-length/bias_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-leading-length/selector_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-leading-length/six_check.py"
+  ],
+  "published": "2026-12-29T07:38:17Z",
+  "obligation": "lift",
+  "premises": "Three input bits, $s=2^k$ total ordered wires and $L=(s-3)(2k+4)$ source bits. A fixed signed literal layout prints both locality-two maps on $m$ bits with $N=2m(2\\lceil\\log_2 m\\rceil+4)$ including every dummy and constant. Exact endpoint, direction and colour preservation on all valid sources suffices. So does just promised colour on six-edge unique paths. The certificate uses a mutual pair and one failed composition. The proof uses the earlier signed rectangle estimates, distinct records, a common restriction and a count of opposite reads. Local Lean and finite checks cover parts of the proof.",
+  "gap": "The sharp constant remains open. At equality one weak name would have to cover almost a whole record carrying two arguments. Test whether this can work with arbitrary truth tables and reverse checks. No bound follows for arbitrary explicit separators or for reductions that compute new input bits. The asymptotic and rectangle arguments need independent review."
+}
