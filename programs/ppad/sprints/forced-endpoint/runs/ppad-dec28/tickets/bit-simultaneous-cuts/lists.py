@@ -26,7 +26,7 @@ def rule(i, j, table="0001"):
 class Print:
     # Internal vertex coordinates use zero-based indices. Names in the
     # actual print are one-based, including the aligned block starts.
-    def __init__(self, m, r, literals, answers):
+    def __init__(self, m, r, literals, answers, *, joint=False):
         self.m, self.r = m, r
         self.d, self.L = len(literals), len(answers)
         assert 1 <= self.d <= 5 and self.L == self.d+1
@@ -44,8 +44,13 @@ class Print:
         controls = [0]+list(range(1+self.L, self.L+len(masks)))
         self.idx = dict(zip([colour]+[j for j in masks if j != colour], controls))
         self.masks = masks
-        fields = sorted({self.vars[j][:2] for j, _ in self.lit})
-        self.by_row = sorted({i for i, _ in fields})
+        # By default the argument indexes P alone.
+        # In a joint list S comes first, followed by P.
+        if not joint:
+            self.lit = [(self.n+i, good) for i, good in self.lit]
+        self.both = [(side, *var) for side in range(2) for var in self.vars]
+        fields = sorted({self.both[j][:3] for j, _ in self.lit})
+        self.by_row = sorted({(side, i) for side, i, _ in fields})
         self.guards = list(range(75, 75+len(self.by_row)))
         self.active = {k: i+1 for i, k in enumerate(fields)}
         self.s, self.p = [zero]*m, [zero]*m
@@ -88,14 +93,19 @@ class Print:
             for offset in range(self.D):
                 w = self.base+block*self.D+offset-1
                 for j, (pin, good) in enumerate(self.lit, 1):
-                    row, slot, digit = self.vars[pin]
-                    if key == (row, slot) and (offset >> digit & 1) != good:
-                        self.s[w] = pins.copy(t[j-1])
-                        if j+2 <= self.L:
-                            self.p[w] = pins.copy(t[j+1])
+                    side, row, slot, digit = self.both[pin]
+                    if key == (side, row, slot) and (offset >> digit & 1) != good:
+                        if side:  # P reads at the head
+                            self.s[w] = pins.copy(t[j-1])
+                            if j+2 <= self.L:
+                                self.p[w] = pins.copy(t[j+1])
+                        else:  # S reads at the tail
+                            self.s[w] = one if j == 1 else pins.copy(t[j-2])
+                            self.p[w] = pins.copy(t[j])
                         break
-        for v, b in zip(self.guards, self.by_row):
-            self.s[v], self.p[v] = rule(b, v, "0010"), pins.copy(v)
+        for v, (side, b) in zip(self.guards, self.by_row):
+            test = rule(b, v, "0010")
+            self.s[v], self.p[v] = (test, pins.copy(v)) if side else (pins.copy(v), test)
 
     def word(self, bits):
         maps = [self.s.copy(), self.p.copy()]
@@ -104,7 +114,7 @@ class Print:
             for i in self.rows:
                 names = []
                 for slot in range(2):
-                    block = self.active.get((i, slot), 10*slot) if side else 10*slot
+                    block = self.active.get((side, i, slot), 10*slot)
                     offset = sum(next(values) << d for d in range(self.r))
                     names.append(self.base+self.D*block+offset-1)
                 assert names[0] < names[1]
@@ -142,7 +152,7 @@ class Print:
         start = [0]*self.m
         assert [pins.value(row, start) for row in p] == start
         stop = next((k for k, (i, good) in enumerate(self.lit, 1)
-                     if bits[self.n+i] != good), self.L)
+                     if bits[i] != good), self.L)
         previous = start
         for k, x, y in self.clocks(s, p):
             # These are the actual equations in dependency order.
@@ -187,7 +197,7 @@ if __name__ == "__main__":
     for trial in tests():
         n = trial.n
         baseline = trial.word([0]*(2*n))
-        selected = sorted({n+i for i, _ in trial.lit})
+        selected = sorted({i for i, _ in trial.lit})
         full = trial.m == 104
         if full:
             assert n == 4
