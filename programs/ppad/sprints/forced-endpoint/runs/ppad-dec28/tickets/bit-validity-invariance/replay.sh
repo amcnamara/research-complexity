@@ -13,3 +13,5 @@ lean --version
 lean -t 0 -DwarningAsError=true -j 2 --root="$work" "$work/Validity.lean"
 
 lean -t 0 -DwarningAsError=true -j 2 --root="$work" "$work/Shift.lean"
+
+lean -t 0 -DwarningAsError=true -j 2 --root="$work" "$work/Headers.lean"
