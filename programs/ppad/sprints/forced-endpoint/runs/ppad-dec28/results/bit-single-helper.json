@@ -1,0 +1,38 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-single-helper",
+  "question": "For mass, decide the last open substitution test in bit-linear-mass. Permit one arbitrary Boolean helper on the original variables, shared across all terms, in addition to the joint affine readings. At original absolute mass $O(S)$ on the same switched chain, must joint affine rank remain $\\Omega(S)$ or can it be $o(S)$? Keep forbidden-pattern coverage and a pointwise identity. Price the new helper separately if used as an actual circuit. Restrict any transfer to separators to its exact premises. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "PROOF",
+  "test": "The product eliminating two possible readings incurs quadratic mass. Demand an improvement over that bound's rank consequence or a construction that actually lowers rank at linear mass. Check correlated choices of helper value and count cancellations at both settings.",
+  "verifies": null,
+  "summary": "One shared arbitrary Boolean helper preserves minimum joint affine rank $\\Theta(S)$ at mass $O(S)$ on the switched chain with $S$ first-link switches under exact substitution.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-linear-mass",
+    "extends=ppad-dec28/bit-extensions",
+    "uses=ppad-dec28/bit-even-violations",
+    "uses=ppad-dec28/bit-affine-budget",
+    "uses=total-dec25/ge-check-seventeen",
+    "uses=total-dec25/ge-unary-sparse-cost"
+  ],
+  "subjects": [
+    "Signed subcube mass",
+    "Proof extensions"
+  ],
+  "significance": "A common clipped average over the affine span makes the two terms of a product pay their own local costs. This preserves the affine-only rank order even with an input-dependent choice between sums. The claim concerns the specified proof model.",
+  "prior": "The preceding affine bound requires a single sum, and the previous one-bit elimination gave only $\\Omega(S/(\\log n\\log\\log n))$ at linear starting mass. Braulov et al. Definition 2.1 supplies the weakening convention. Compare Abdesselam v2 (1) on coefficientwise GKS and Sokal and Starinets Appendix C.1. Priority of the application remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-single-helper/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-single-helper/selector.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-single-helper/correlation.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-single-helper/Comparison.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-single-helper/Interaction.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-single-helper/checks.py"
+  ],
+  "published": "2026-12-29T06:57:31Z",
+  "obligation": "mass",
+  "premises": "On the lifted switched count chain with $S$ first-link switches, one finite real list equals one on every input at consistent evaluation. Each term fixes an original forbidden pattern with arbitrary literal refinements. The helper tests read affine bits of joint rank $r$ and at most one shared arbitrary Boolean output. The lower bound uses absolute coefficient mass and allows any computation of that output. Substitution only. The matching binary upper list uses no nonlinear output.",
+  "gap": "Candidate proof using the earlier activity law and folded windows. Check the mixed difference and exterior subtractions in (6) and (11), especially overlapping refinements. No implication supplies such an exact single-source list of mass $O(S)$ and rank $o(S)$ from arbitrary promised colour separation. Four possible settings from two nonlinear outputs are outside the proof."
+}
