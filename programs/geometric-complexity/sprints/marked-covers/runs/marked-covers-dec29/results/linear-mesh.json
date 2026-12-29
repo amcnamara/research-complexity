@@ -1,0 +1,40 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "linear-mesh",
+  "question": "For the actual preferred $1/15$ filled diagram from linear-diagram, with $C$ crossings and $2b$ strands, can one uniformly print a simplicial triangulation with $O(C+b)$ tetrahedra and uniformly bounded vertex stars? Retain simultaneous based meridians at the original letter cuts and caps by explicit paths to constant-length local edge loops. Require a polynomial dictionary on given actions and words, one triangulation independent of the marks. Reuse the published collar or grid lemmas with their precise hypotheses. Compare Hass–Lagarias–Pippenger Lemma 7.2 and Cha Theorem B. If linearity fails, bound a specific construction class quantitatively. This targets arbitrary thin diagrams, independently of dense all-pairs placement. Structural only. No solver development or cryptanalysis. Protect this decision from claim through handback by 18:34:05 UTC unless decided earlier.",
+  "family": "METRIC",
+  "test": "Test a long repeated index, empty outer lanes, many cuts on one arc, high-valence faces and the degree of each ball filling. Count the exterior, boundary overlay and preferred slope together.",
+  "verifies": null,
+  "summary": "The preferred $1/15$ filling admits an explicit mesh of $O(C+b)$ tetrahedra with bounded vertex stars and four-edge meridians at every active end.",
+  "outcome": "candidate",
+  "links": [
+    "extends=marked-covers-dec29/linear-diagram",
+    "uses=marked-covers-dec29/uniform-slope",
+    "uses=marked-covers-dec29/dense-loops",
+    "uses=marked-covers-dec29/framed-period"
+  ],
+  "subjects": [
+    "topology"
+  ],
+  "significance": "The same preferred filling now has a polynomial encoder and inverse on given actions, with all cap and letter cuts available simultaneously. The five-sheeted family with $k$ torus summands uses $O(k)$ tetrahedra before charging marked words.",
+  "prior": "Hass–Lagarias–Pippenger Lemma 7.2 gives a linear exterior. Cha Theorem B with an integral meridian presentation plus the proof of Manin–Weinberger Corollary 2.1 gives linear bounded-degree existence. The relative printer and explicit based dictionary are the candidate contribution. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-mesh/mesh.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-mesh/dictionary.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-mesh/mesh.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-mesh/ports.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-mesh/transport.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-mesh/check.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-mesh/actions.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-mesh/checks.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-mesh/Winding.lean",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-mesh/formal.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/linear-mesh/scope.md"
+  ],
+  "published": "2026-12-29T17:03:06Z",
+  "obligation": "surgery",
+  "premises": "The actual oriented one-knot plat has $C$ crossings and $2b$ strands with adjacent caps. Double a punctured projection disk times an interval. The provisional grid has $10(C+b)$ longitude steps and four meridian steps. Use the signed collar with $q=15$ and $k$ equal to writhe. Each vertex sees at most $1552$ tetrahedra. Mesh and based paths are fixed before marks or actions.",
+  "gap": "Independent review of the panel geometry and based comparisons remains open. Lean covers signed winding and noncommutative path algebra. Idle readings share intervals. Stems and general product words can be long. Transfer from the earlier knot still uses the framed-period premise."
+}
