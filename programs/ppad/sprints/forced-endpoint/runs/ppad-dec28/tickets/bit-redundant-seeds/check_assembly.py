@@ -15,7 +15,7 @@ def main():
         env = dict(os.environ, LEAN_PATH=os.pathsep.join(paths))
         command = [BIN, "--trust=0", "-DwarningAsError=true", "-j2", f"--root={HERE}"]
         subprocess.run([BIN, "--version"], cwd=LEAN, env=env, check=True)
-        for name in ("Width", "Cancellation", "Boxes", "Assembly"):
+        for name in ("Width", "Cancellation", "Boxes", "Assembly", "Observation", "Fibres"):
             subprocess.run([*command, "-o", Path(scratch) / f"{name}.olean",
                             HERE / f"{name}.lean"], cwd=LEAN, env=env, check=True)
 

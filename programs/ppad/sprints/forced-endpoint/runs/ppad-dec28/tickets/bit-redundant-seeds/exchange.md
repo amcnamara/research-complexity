@@ -49,6 +49,22 @@ Now take the union of all accepting post-setup transcripts satisfying the chosen
 
 Average the comparison over the common leaf masses and the fixed outside filling. The event is a union throughout. This is why an unbounded number of transcripts at a bad input is harmless here.
 
+## Formal boundary for the filling comparison
+
+[Observation.lean](Observation.lean) and [Fibres.lean](Fibres.lean) connect the address premise to the [formal width estimate](width.md#checks-and-proof-boundary). Encode each row of the binary matrix by its set $R_j$ of ones. With $`\chi_R(y)=\prod_{i\in R}(-1)^{y_i}`$, the weight of a word $y$ before division by the size of the ambient cube is
+
+```math
+\prod_j (1+(-1)^{v_j}\chi_{R_j}(y)).
+```
+
+This weight is constant on the fibre for prescription $v$ and zero off it. A combination indexed by a nonempty set of rows acts with a minus sign on a column precisely when an odd number of those rows contain it. The condition `Address.full` for a set of observed bits says that each nonempty combination has such a column outside the set.
+
+* `Address.mass` proves equality of the total weight in any such cylinder to its ambient cardinality. It pairs terms in the product expansion using a flip in an unused column. `Address.replay` derives equal acceptance probabilities for a single adaptive tree with this condition on every accepting path. It permits repetitions and arbitrary cost on rejections.
+* After fixing setup, remove its observed columns by zeroing them, adjusting the right sides by the fixed contributions. Ignore the new dummy bits during all further tests. Uniformly filling these dummy bits multiplies every number of completions by the same factor. For a block diagonal matrix, any nonempty combination uses at least one field with nonempty row combination. This supplies a witness set of size at least $w$ on which the sign is minus and with fewer than $a$ positions observed. `Address.after_setup` gives `full` after any $2d$ further probes from this witness condition and $`a+2d\le w`$.
+* `Address.low` proves vanishing of a nonempty Walsh moment under `full` for that set of sites. `Address.names` applies `Assembly.discrepancy` to the event that **any** tree in a family accepts, provided each accepting path uses at most $s$ distinct sites and `full` holds for all sets of size at most $2d$. The name type need not be finite. `Address.error` concludes $1/48$ when the ratio above is at most $1/100$, for $`0\lt s\lt d`$.
+
+The block interpretation, adjustment of prescriptions, restriction of the name tests to the remaining variables, choice of thresholds and averaging over the setup are hand steps. The two additional files give 18 axiom reports using only `propext`, `Classical.choice` and `Quot.sound` on Lean 4.19 at trust zero. Run [check_assembly.py](check_assembly.py) for all six files in this chain.
+
 ## Two controls, two promised tables
 
 Use the active set $R$ of $n$ red vertices from the earlier printing, the blue source $s_0$, $n$ red spares and $2n-1$ blue spares. Take all derangements $f$ on $`R\cup\{s_0\}`$, a subfamily of the original controls. Put $`t=f^{-1}(s_0)`$. The control $I_f$ keeps all arrows but $`t\to s_0`$. Spares loop and missing ports are self. The sole nonzero answer is $t$. For each $`r\in R\setminus\{t\}`$ with $`u=f(r)\ne t`$, exchange rows $r,t$ to get $g$. We have $`g(t)=u`$ and $`g(r)=s_0`$, and $g$ is a derangement. The map $`(f,r)\mapsto(g,t)`$ is an involution. Each control admits at least $n-2$ choices.
@@ -90,7 +106,7 @@ As $`a=\Theta(k)`$ and $`h+1=\Omega(k/(\log k)^2)`$, this proves (1). The same m
 
 ## Checks and proof boundary
 
-[Exchange.lean](Exchange.lean) checks leaf averaging, merging two events under the common-name implication, the three probability comparisons, the sum of incidence charges and the last averaging and constant in (2). The graph involution, the cap of four per item, the hypotheses on matching names and all applications of uniformity are hand arguments. All five Lean 4.19.0 reports list `propext`, `Classical.choice` and `Quot.sound` at trust zero.
+[Exchange.lean](Exchange.lean) checks leaf averaging, merging two events under the common-name implication, the three probability comparisons, the sum of incidence charges and the last averaging and constant in (2). The graph involution, the cap of four per item, the hypotheses on matching names and the application to the specified graph layouts are hand arguments. All five Lean 4.19.0 reports list `propext`, `Classical.choice` and `Quot.sound` at trust zero.
 
 [check_exchange.py](check_exchange.py) enumerates 84,636 ordered choices for four through seven active red vertices, including auxiliary sizes that are not powers of two, with the original numbers of red and blue spares. It checks the changed rows, answer sets and charges including the reversed side. For [the coupling tests](coupling.md) it checks 819,200 pairs of addresses and destination prescriptions on adaptive toy trees, the exact deficits of three block selectors and 16,384 distinct positions in one last-field slice of the spare construction at $k=32$. The slice uses a legal direct sum matrix, exercising the stated minimum-weight hypothesis. The tests do not instantiate an exponential pointer table at that width.
 
