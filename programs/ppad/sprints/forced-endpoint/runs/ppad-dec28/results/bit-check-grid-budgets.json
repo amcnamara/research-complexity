@@ -1,0 +1,54 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-grid-budgets",
+  "question": "Fix integers $j\\ge1,b\\ge3$, $p(n)=\\lceil\\log_2(n+2)\\rceil$, and a nonnegative integer function $D(N)=\\Theta(p(N)^b)$ computable in time polynomial in $N$. Use $W=tS$, $S$ a positive multiple of $36$, $t\\ge2$, $0\\le R<t$, all integers. On the integer rectangle $[0,2W]\\times[0,W]$ triangulate unit cells southwest to northeast. Override all exterior labels by $2$ except at $(W-1,0),(W,0)$ with labels $0,1$. A triangle with all labels has sign $+1$ for cyclic $012$ counterclockwise and $-1$ otherwise. Its vote is the right-half indicator XOR its negative-sign indicator. Cells with lower left abscissa at least $W$ are right. In each half all nonzero sums of signs on aligned $S$ by $S$ boxes have the same sign. Each box with any full triangle has a box of nonzero sum in its own half within Chebyshev distance $R$ on box indices. Supply the cell and orientation of any full triangle. With $T$ full triangles and $e$ the smaller vote count require $2e/T\\le2^{-(N-D(N))/(6j)}$. Decide whether the sum of signs on the right is positive. Write $\\ell$ for binary length with $\\ell(0)=1$. Encode $S,t,R$ in binary each preceded by unary length and zero. Use $i=\\ell(2W)+\\ell(W)$ coordinate bits, horizontal then vertical, low first per field, two constants and $g$ binary truth-table gates in order. Counts $i,g$ are unary with terminators. Each gate has two earlier-wire indices of $w=\\lceil\\log_2(i+g+2)\\rceil$ bits and four table bits. Two output indices give label $2$ for high bit set and the low bit otherwise. The supplied address costs $i+1$ bits. Thus $N=2(\\ell(S)+\\ell(t)+\\ell(R))+3+2i+3+g(5+2w)+2w$. Let $T_k$ allow at most $k$ parallel NP questions in uniform deterministic polynomial time. On length $n$ define $H$ by a deterministic polynomial-time choice before querying between $T_{j-1}$ and at most $j$ parallel existential circuits each using $O(p(n)^{b-1})$ physical binary gates with only constants and existential inputs. Permit polynomial postprocessing with original input, no advice or error, and bounds on every input. Assess separately whether the promise has a total extension in $H$, whether every language of $H$ reduces by a uniform polynomial-time many-one map into this promise with $t=2,R=0$, and whether $H=T_j$ iff $T_{j-1}=T_j$. Off-promise replies are free. Structural only. No cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Give separate scope and verdicts on the three statements including printed size, uniform costs and promised images. Record prior exposure and the independent test before any deferred reading.",
+  "verifies": "bit-small-questions",
+  "summary": "With a supplied full triangle and $D(N)=\\Theta(p(N)^b)$, the grid decision extends to $H$ and every language in $H$ reduces to promised grids with $t=2,R=0$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Parallel NP queries",
+    "Signed grid votes"
+  ],
+  "significance": "The threshold tests fit the gate limit after balanced cancellation. The supplied face can lose while the final band still determines the signed bit. Compression of a whole short branch gives $H=T_j$ exactly when $T_{j-1}=T_j$.",
+  "prior": "Friedl et al., Theorem 2, give the oriented identity. Beigel and Chang explain single-oracle mind changes before Lemma 12. The sixth report provides the stripe placement. Earlier related exposure, including signed grids and margins, was disclosed at freeze. Priority remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-grid-budgets/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-grid-budgets/Axis.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-grid-budgets/Bands.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-grid-budgets/Levels.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-grid-budgets/stripe.py"
+  ],
+  "published": "2026-12-29T11:28:45Z",
+  "obligation": "alternative",
+  "premises": "Fix $j\\ge1,b\\ge3$, $p(n)=\\lceil\\log_2(n+2)\\rceil$ and polynomial-time computable nonnegative $D(N)=\\Theta(p(N)^b)$. Charge the entire indexed print and any supplied full cell and triangle index. Require $2e/T\\le 2^{-(N-D(N))/(6j)}$. Before querying, uniform polynomial time chooses at most $j-1$ ordinary parallel NP questions or at most $j$ existential circuits of $O(p(n)^{b-1})$ physical binary gates each. Charge all writing and decoding on every input. I checked the cited stripe placement and used standard uniform verifier compilation.",
+  "gap": "No additional complexity hypothesis is required. Lean and finite checks cover key steps. The complete gate translation, dyadic partition, geometric realization of the counts, uniform clocks and class simulations remain hand arguments. The proof uses the supplied vote and address length. Neither equality nor strictness of ordinary query levels follows. No common endpoint lower bound or priority claim.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T11:04:35Z",
+      "test": "Try to break the borderline using the actual encoded length. Recount the seam and exterior contributions with both triangle orientations, place a supplied minority witness and test whether the wrong vote can have as many disjoint low-cost copies as the proposed upper bound needs. Vary the box side and the number of boxes independently. Charge repeated fields, gate indices at powers of two and unused gates on every input. For the small-query branch try circuits reading very sparse widely separated coordinate bits, where copying a full comparison or address would exhaust the physical gate budget. For hardness test all truth patterns with multiple witnesses and arbitrary Boolean postprocessing, overlapping regions, the smallest j, oscillating D and the self-dependence of printed lengths. Demand an actual full supplied cell even in the empty pattern, signed box totals and the vote inequality for each case. For class equivalence attack the quantifiers by composing size reductions on inputs that switch branches, paying query arities, unpacking, uniformity and parallel rounds without advice.",
+      "exposure": "Related exposure in this same session includes forced-endpoint conventions, earlier grid box side and margin reviews, signed seam, gate counts, unary mass, ambiguity and choice, locality, projected width, reciprocal matching and the eleven-quarters bound. I have seen program and sprint material before this assignment. These earlier grid and counting questions may bear directly on this one. I do not recall checking the present three claims with this length-dependent deficit and these two query budgets. This is not a fresh session."
+    },
+    "pin": {
+      "at": "2026-12-29T11:06:30Z",
+      "revision": "df35a69cc019fb2419b18b548ba5caa7be1fcd77",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-small-questions/Routing.lean": "a0d7e13cf5d0bdbd086b1e2e48cf0ee5934158f22f4956161841a15bb4bf4a3a",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-small-questions/Selectors.lean": "87c38cc2b4fdc6bd84a0aea630bc8782afb367ec739c2586c87a64414c326ad3",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-small-questions/Walks.lean": "9a9215a3d819ca68725ec3c6831fccba1c0f29122321a8d5483120989a4d4ea4",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-small-questions/comparison.md": "6feeb3aa2d8fd81d3a7f4a33924faaada09a0c278f09734d406de4ddc9e07d78",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-small-questions/grid.md": "259608b86c3acf76574e09609a828870127d171a930471894bf6a5c83d147f26",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-small-questions/intervals.py": "3d81d6e5beb6f2469e623705bfe6e26bb294187e6b9628187f3a91ce743361cc",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-small-questions/lengths.py": "cc7a2b88235193ee4abe15673b717c0bfd87febd8e5cba9a7c3971544cfa6d82",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-small-questions/pack.py": "f9b31133c4f1bac5b9061e3e6d3280f62db3e2eb99316175fcd214592d2addd7",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-small-questions/projection.md": "f37d0acebb6d026273600f7c41b0e70938c8013f3b0ee254688db9d9eb144b22",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-small-questions/questions.md": "a20ca432b2dfa4686f1188e34e932634f980fbe9eae444bc36d5649becb2f065",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/results/bit-small-questions.json": "ef2dfc76c1ab5f168ab6426051138b82fcff0cc78e22f8a6addbba40778e7856"
+      }
+    }
+  }
+}
