@@ -1,0 +1,38 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-union-budget",
+  "question": "For lift and sharing, in bit-adaptive-savings keep the supplied common colour, $\\ell d-1$ print reads per execution, $n^2$ trials and $q=d+o(d)$ witnessed calls. Determine the minimum union $R$ of physically available print positions divided by $\\ell d$ asymptotically. Can two banks' worth suffice at that call rate, even with arbitrarily overlapping or fragmented subsets? Seek a sharp threshold or strictly narrow the interval. Price a single shared implementation for any upper bound. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 12:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "SELECTOR",
+  "test": "Allow paid setup, arbitrary redesign, changing witnesses with identical functions consistent, interleaving, and all agreeing compact prints. Count a position only once across all histories. Avoid assuming the expensive role is fixed before responses. Test both the signed clock and removal of the per-execution cap, where a directly wired bank might suffice. State separately why this does or does not constrain an arbitrary separator with free mixed answers.",
+  "verifies": null,
+  "summary": "With supplied colour, $\\ell d-1$ reads per execution and $d+o(d)$ witnessed calls, the minimum physical union is $(2+o(1))\\ell d$. Two banks suffice, and each execution reads at most one.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-adaptive-savings",
+    "uses=ppad-dec28/bit-printed-ambiguity"
+  ],
+  "subjects": [
+    "joint endpoint observations",
+    "printed bit access",
+    "shared wiring"
+  ],
+  "significance": "The sharp asymptotic minimum is $R/(\\ell d)=2+o(1)$. Any optimum has almost $d$ complete suffixes in each of two roles. One shared circuit can use $2\\ell(d+1-g)$ available positions and $d+O(\\sqrt{dg})$ calls for $2\\le g=o(d)$. Removing the execution cap lowers the minimum to $\\ell d$.",
+  "prior": "Chung, Graham and Leighton use disjoint edge deletion. Micciancio and Segerlind split classes and test disjointness. Alon et al. give a small hitting list. Polyanskiy and Verdú give a feedback converse. The new accounting transfers conditional prefixes with one charged question, bounds the union and constrains fragmentation. Priority remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-union-budget/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-union-budget/banks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-union-budget/rigidity.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-union-budget/refinement.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-union-budget/Cells.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-union-budget/Refine.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-union-budget/cells.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-union-budget/groups.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-union-budget/prices.py"
+  ],
+  "published": "2026-12-29T10:00:24Z",
+  "obligation": "lift",
+  "premises": "All agreeing locality-two compact prints and signed clocks. Supply the common colour. Require a full name deterministically on every print and every legal total rule. Each Boolean answer has an endpoint witness which may change. Repeats agree. Count $L=n^2$ ideal attempts including outputs. For private dimension $a$ put $d=a-\\lfloor\\log_2 L\\rfloor$. Allow $\\ell d-1$ printed bits per path, including setup and label dependencies. Count each available position only once over all histories. The call budget is $d+o(d)$.",
+  "gap": "The optimal additive excess in calls is open, even for two banks of $d-1$ suffixes. The implementation pays both input wires of each selector but uses selected reads and ideal primitives. No argument forces an unrestricted separator with free mixed answers to identify a name or respect the access caps."
+}
