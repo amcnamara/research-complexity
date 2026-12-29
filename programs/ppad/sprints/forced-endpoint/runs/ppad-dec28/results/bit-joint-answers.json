@@ -1,0 +1,36 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-joint-answers",
+  "question": "In the restricted observation model of bit-selection, replace a Boolean question by a function with up to $q$ answers, or a block of $k$ bits drawn from the same endpoint within a call. Different calls may use unrelated witnesses. Find the threshold for a common deterministic reply rule, and test how the exact list, side information or membership lower bounds change on an explicit fixed-locality family. Account for the cost of any realization as printed instances and distinguish this stronger observable from a single bit. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 07:17:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "SELECTOR",
+  "test": "Pairwise intersection need not give a common answer over three symbols. Test higher intersections, adaptive repeated calls, and an encoding exposing a cheap witness. No algorithm for general endpoint search is sought.",
+  "verifies": null,
+  "summary": "A common rule for $q$ jointly witnessed symbols is equivalent to $q$-wise intersection. At locality two, length-$n$ cycles require $n$ symbols or $n$ literal bits to break it.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-selection"
+  ],
+  "subjects": [
+    "joint endpoint observations",
+    "skirting sets"
+  ],
+  "significance": "At the first informative alphabet, returning one endpoint takes exactly $r$ calls without side access, even for adaptive functions on the entire label. The exact skirting cost for lists survives when each function sees at most $n$ complete blocks. A repeated failure defeats the slice proof at $n+1$ blocks.",
+  "prior": "Extends the Boolean bit-selection result. Adriaensen et al., arXiv 2602.01080v1, Lemma 2, identify the short skirting cost. Kuang and Wang, 2608.13252v1, Theorem 1.2, treat ternary covers. The bit-agreement trace construction handles general Boolean labels. Priority and independent verification remain open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-joint-answers/cycles.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-joint-answers/rule.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-joint-answers/slices.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-joint-answers/printed.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-joint-answers/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-joint-answers/Joint.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-joint-answers/Cycle.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-joint-answers/Printed.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-joint-answers/check.py"
+  ],
+  "published": "2026-12-29T03:56:43Z",
+  "obligation": "alternative",
+  "premises": "Deterministic zero-error decoding on unchanged endpoint sets. The whole reply must occur at one vertex per call. Different calls can use unrelated vertices. Local computation is free. Lists, membership tests, printed probes and arbitrary side bits have separate budgets. A circuit of $g$ gates with $d$ output bits on $r$ length-$n$ cycles prints in $O(W\\log(W+1))$ bits at locality two for $W=nr+g+d+1$.",
+  "gap": "Free mixed Boolean answers give no joint witness. Two successor evaluations already expose an endpoint on the full printed input. No unrestricted separator lower bound follows. For $n\\ge3$, the exact general list optimum with budgeted $n$-symbol calls seeing more than $n$ complete blocks remains open here."
+}

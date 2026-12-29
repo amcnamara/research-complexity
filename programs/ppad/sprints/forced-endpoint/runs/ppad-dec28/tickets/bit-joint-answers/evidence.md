@@ -1,0 +1,52 @@
+# Checks and comparisons for joint observations
+
+**Standing.** Candidate for [alternative](../../../../../../OBLIGATIONS.md). No independent review or priority claim. Every lower bound concerns deterministic exact decoding with access to the unchanged endpoint set through the stated questions and charged side information. A joint reply is one whole output of a function at one endpoint. Each later call may use a different endpoint. Computation and tree size are free. No randomness, distributional correctness or computational hardness assumption is used.
+
+## What changed
+
+* The [first delivery](https://github.com/amcnamara/research-complexity/commit/f9172038571d0da92d24b660eb0465f2f5f23186) gives the [common-rule theorem](rule.md). A $q$-symbol joint answer requires intersection for every subfamily of at most $q$ sets. Free disagreement still needs only pairwise intersection for $q\ge2$.
+* The [cycle construction](cycles.md) realizes every threshold $n\ge2$ at locality two. For $r$ blocks it takes exactly $r$ calls at the first informative alphabet to return a single endpoint without side access. Encoding an arbitrary function takes $`\lceil\log_2 n\rceil`$ joint bits at the threshold. An actual projection takes $n$ joint bits. The list and probe costs are exact for all literal budgets.
+* The [slice argument](slices.md) gives the exact list and printed-probe cost with $n$-symbol questions on up to $n$ completely visible blocks each, even with partial access to all other blocks. A repeated failure across $n+1$ blocks defeats the slice assertion. The singleton bound survives.
+* [Printing](printed.md) preserves all answers and jointly exposes the specified word at locality two. A free mixed separator need not supply such a word. The untransformed input already gives away a valid answer in two successor evaluations.
+
+I wrote the [earlier Boolean proof](https://github.com/amcnamara/research-complexity/blob/239b40ae67e14d37b9503d9173393baed1771451/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-selection/observations.md). I had already considered the higher intersection argument and one omission per block. Before further comparisons I recorded that exposure and predicted the intersection threshold, with a possible obstruction from fixed locality. The cycle prediction, projection repair, survival estimate, two-register print and boundary case for the slice test were recorded before their respective tests. The slice refinement came after the volume bound left a gap.
+
+## Reproduction
+
+From this directory run
+
+```sh
+python3 -B check.py --lean --slices
+```
+
+[check.py](check.py) uses the standard library for the direct enumerations. The optional flags use the checkout's Lean 4.19.0 and Z3 4.15.4 on the path, respectively. The Lean replay builds into a temporary directory from `lean/` with `--trust=0` and warnings as errors. It imports the earlier [Colour.lean](https://github.com/amcnamara/research-complexity/blob/239b40ae67e14d37b9503d9173393baed1771451/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-selection/Colour.lean) and [Observations.lean](https://github.com/amcnamara/research-complexity/blob/239b40ae67e14d37b9503d9173393baed1771451/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-selection/Observations.lean) from the sibling directory. The following declarations have `#print axioms` reports.
+
+| Source | Declarations | What they check |
+|---|---|---|
+| [Joint.lean](Joint.lean) | `rule_iff`, `project_iff`, `at_most_one_missing` | Equivalence for alphabet-indexed tuples, projected sets and the obstruction to missing two symbols |
+| [Cycle.lean](Cycle.lean) | `answers`, `intersection`, `common_criterion`, `partial_view` | Exact answers, arbitrary subfamily intersections, the tuple criterion on cycles and extension on hidden positions. The Lean parameter is the cycle length minus two |
+| [Printed.lean](Printed.lean) | `source`, `answers` | Distinguished source and complete endpoint test for arbitrary update and prefix maps with a designated fixed point |
+
+All nine reports give `propext`, `Classical.choice` and `Quot.sound` except `Printed.source`, which uses `propext` alone. The numerical thresholds from counting, adaptive arguments, slice proof, gate traces, locality, marker encoding, size and runtime estimates are hand deductions.
+
+**Finite tests.** For $`2\le n\le6`$ and $`1\le r\le\min(3,\lfloor9/n\rfloor)`$, enumerate all indices and vertices. Form mutual edges first, take the symmetric difference of their two endpoint projections and remove the source. Check the answer formula and size, the two-step witness, every missing-position vector, first-failure images and maximum hit count $`(n-1)^r`$. Separately enumerate every colouring of the $n$ single-failure representatives in one block by $n-1$ and $n$ symbols. Direct cover enumeration starting at length zero gives $`(1,2,4,8)`$, $`(1,2,3,5)`$ and $`(1,2,3)`$ for alphabets of size two, three and four respectively. For the printed expansion take a single length-three cycle, one extra two-input gate and two-bit prefixes. All three constraints and all 16 gate tables give 48 maps of 4,096 vertices each. Every map has the predicted seven answers, including the correct prefix and both registers.
+
+**Slice test.** Ask Z3 whether some colouring of the single-failure representatives lacks a legal colour on every whole slice. For each colour and each slice require some index on it to miss that colour on *all* avoiding representatives. Relabel colours so the all-zero representative gets colour zero. The result is unsatisfiable for $`(n,r)=(2,1),(3,2),(3,3)`$ and satisfiable for $`(2,2),(3,4)`$. Direct enumeration checks repeated failures for $`3\le n\le6`$ and $r=n+1$. These are small tests of the statements. They do not enumerate full adaptive trees, all endpoint colourings or serialized marked graphs.
+
+## Covering comparison
+
+Adriaensen, Ihringer, Martin and Villagrán, [*Skirting the n-tuples*, v1, Section 1 and Lemma 2, p. 2](https://arxiv.org/pdf/2602.01080v1#page=2), use $`f(u,n)=C_n(u)`$ for length $u$ and alphabet size $n$. For $u\lt n$ the value is $u+1$. Indeed, for any at most $u$ centres, a word can agree with each in its own assigned coordinate. Conversely $u+1$ different constant words suffice since one of their symbols is absent. The empty word case follows directly. This is total domination in a direct product of complete graphs for $u\ge1$. Each centre itself needs a neighbour. See also Vemuri, [v1, Section 1, p. 2](https://arxiv.org/pdf/1908.02445v1#page=2) and [journal record](https://doi.org/10.1016/j.dam.2020.06.015).
+
+For $n=3$, Kuang and Wang, [v1, 13 August 2026, Theorem 1.2, p. 2](https://arxiv.org/pdf/2608.13252v1#page=2), give $`C_3(u)\le 2(3/2)^u-1`$. This EXTERNAL-PREPRINT provides an optional upper estimate. The cost equivalences and lower bounds here use no outside estimate. The earlier Boolean family already realizes this ternary covering quantity with two payload bits per block. The cycle family covers all alphabet sizes and separates literal visibility from joint functions.
+
+## Related tests and limits of attribution
+
+* The [labelled trace construction](https://github.com/amcnamara/research-complexity/blob/b986bfa61e7b6d0555982b68efde59e1a41b0185/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/two.md) handles general circuit graphs and a Boolean label at locality two with linear vertex width. I had seen the [earlier trace idea](https://github.com/amcnamara/research-complexity/blob/b986bfa61e7b6d0555982b68efde59e1a41b0185/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/traces.md). The direct print here uses the fixed-point form specific to this family and checks the whole prefix. It needs no general compilation premise.
+* [Joint observations on parity groups](https://github.com/amcnamara/research-complexity/blob/35be748c1f539418f2a954ecfce889e1b1f267cc/programs/guaranteed-existence/sprints/proofs-and-total-search/runs/total-dec25/tickets/ge-parity-groups/README.md) charge probes to a signed residual and neighbouring labels. The current question allows arbitrary functions of an eligible vertex and charges information about the hidden instance separately.
+* The last three meetings in the equality case of the slice proof form a rainbow triangle in the incidence representation of the rows. See Ge, Shangguan and Wang, [v2, 20 August 2018, Definition 2.1, p. 6](https://arxiv.org/pdf/1707.01758v2#page=6) and [journal record](https://doi.org/10.1007/s11425-017-9378-y). Their [Theorem 3.4](https://arxiv.org/pdf/1707.01758v2#page=8) concerns a dense linear hypergraph at fixed uniformity and sufficiently large size. Here surjectivity in every omission class forces the meetings at exact dimension, with one row from each of three distinct classes. The proof is elementary and does not invoke that asymptotic result.
+
+On 29 December 2026 UTC, program and cumulative searches, including semantic search, covered endpoint observations, intersection criteria, ternary cubes and rainbow transversals. Academic searches included skirting, total domination of products, and separating families. Snapshots were S2AG CS v2 of 10 November 2026 with citing years since 2020, arXiv 316 through 25 December, and July 2026 Crossref links. The cumulative local index reported stale data. Citation and reference lookups by preprint and available journal identifiers gave no resolved local links for the two 2026 covering preprints. Vemuri had one local forward S2AG link. The 2018 comparison had six S2AG citations, no S2AG references, and one Crossref link in each direction. These counts measure local coverage. The comparisons use the linked preprint versions. Later versions, journal changes, missing references and priority remain unresolved.
+
+## Next decision
+
+The first open cost test is whether one arbitrary $n$-symbol question on $n+1$ complete blocks can always be answered so that its remaining indices still require $`C_n(n)`$ candidates. A whole slice would suffice and the repeated-failure example excludes that proof. For the sprint, transfer would require a polynomial-cost way to enforce a jointly witnessed word through free mixed Boolean calls, while accounting for every new endpoint and all access to the original description. This observation model supplies neither that transfer nor a lower bound for unrestricted separators.
