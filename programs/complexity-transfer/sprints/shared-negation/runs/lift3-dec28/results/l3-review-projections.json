@@ -1,0 +1,56 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-projections",
+  "question": "Take each sufficiently large order $v$ of the fixed labelled Lift2 ordered split family, including all constants, split link trees, request order, fillers and matching, with just the first core vertex charged. Let $P=16v$, $\\ell=\\log_2 P$. In the cube of physical tuple ports let $U$ be every superset of a coherent binary edge-address row and $V$ every subset of a column of two-entry binary edge tables common to the endpoints, enabling just tuples whose entries sum to the prescribed local charge modulo two. Write $\\Delta$ for the skeleton degree bound, $h$ for its positive piece expansion bound, $q=2^{32784}$, $L=\\Delta+1$, $A=(4L+2)q^3$, $n=\\lfloor v/(10A)\\rfloor$, $\\lambda=h/(3(1+(\\Delta+h)/2))$ and $T_0=\\max(4,\\lceil\\log_2 n\\rceil,1+\\lfloor768\\lceil\\log_2(4P^8+2)\\rceil/\\lambda\\rfloor)$. Fix a constant $C$ with $C\\ell\\ge 2T_0$ eventually.\n\nLet $Q$ be the union of the following sets of physical words. Choose arbitrary pairwise disjoint sets of skeleton owners, each of size between $T_0$ and $C\\ell$, each inducing edge expansion at least $h$. In each piece retain all its socket cycles and internal links and choose one reserved socket. For every tuple of incident retained $q$-ary labels at each socket, use its physical tuple vertex with omitted link coordinates padded by zero. Enable the zero star there, and independently allow or disallow the star with exactly the retained cell incidences one and also the unit incidence one at the chosen socket. Impose even parity at interior vertices of retained cell trees and the chosen unit tree, on tree edges only. Require one on the chosen anchor edge at its anchor. All unused incidences are zero, remaining vertices allow only the zero star. Allow all choices, all mixtures of piece sizes and every simultaneous permission assignment. Put $U_*=\\uparrow(Q\\cap U)$ and $V_*=\\downarrow(Q\\cap V)$ in the entire port cube.\n\nDoes one deterministic nonuniform circuit on raw ports have two outputs with the first accepting $U$ and rejecting $V_*$ and the second accepting $U_*$ and rejecting $V$, with zero error and unrestricted other answers, using at most $\\ell-\\log_2\\ell+O_C(1)$ unary NOT gates and total size $O_C(P^{7/2})$? Charge physical binary AND, OR and unary NOT once each including shared producers and input complements. Inputs, constants, wires, fan-out and depth are free. No annotations or geometry beyond the fixed host are input. Is this NOT count optimal up to an additive constant at total size $P^8$ even for just $(U_*,V_*)$, assuming simultaneous induced packing with fixed positive coverage at each integer size from $\\lceil\\log_2 n\\rceil$ to $n$, full-product Index lifting at $q$ to rational degree at most $256\\lceil\\log_2(2S)\\rceil$ for $S$ rectangle nodes including sinks, and the rational degree exclusion for connected odd charge of order at least four when every inclusive middle-third boundary exceeds three times that degree?",
+  "family": "CHECK",
+  "test": "Freeze your prior exposure and an independent adverse test before disclosure. Return a scoped verdict on the stated upper and lower questions.",
+  "verifies": "l3-projected-budget",
+  "summary": "Two outputs share $\\ell-\\log_2\\ell+O_C(1)$ NOTs and $O_C(P^{7/2})$ gates. Under the three premises the NOT count is optimal up to a constant at $P^8$ even on $(U_*,V_*)$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-product",
+    "uses=lift2-dec27/l2-hidden-layout",
+    "uses=lift2-dec27/l2-joint-cost",
+    "uses=lift2-dec27/l2-check-uniform"
+  ],
+  "subjects": [
+    "inversion complexity",
+    "monotone projections",
+    "affine hulls"
+  ],
+  "significance": "The same circuit meets all logarithmic direct image demands without knowing the placement. A stronger lower bound needs additional correctness requirements beyond either one-sided pair.",
+  "prior": "Kardeş v1 Lemma 5.1 gives clipped intervals. Lift2 supplies the covering sets, shared counts and free-boundary test. The other output combines individual responses over overlapping regions. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-projections/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-projections/Boundary.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-projections/Windows.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-projections/verify.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-projections/ports.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-projections/joint.py"
+  ],
+  "published": "2026-12-29T01:03:34Z",
+  "obligation": "circuit",
+  "premises": "Fixed labelled ordered split host and first-core singleton at all sufficiently large orders. Every direct packing with the given expansion and sizes from $T_0$ to $C\\ell$, for fixed $C$ with $C\\ell\\ge2T_0$ eventually. The two outputs on raw ports have zero error on $(U,V_*)$ and $(U_*,V)$ respectively. Charge binary AND, OR and unary NOT once per gate including shared producers and complements. Deterministic nonuniform, free depth and fan-out. Lower bound at $P^8$ on $(U_*,V_*)$ assumes simultaneous induced packing, full Index lifting and connected rational Tseitin exclusion as stated.",
+  "gap": "A single output handling both full sides at this saving must also decide cases outside each projected guarantee. No verdict on variable scales, larger pieces, subsequent reductions or the unrestricted promise.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T00:48:38Z",
+      "test": "Try to erase all geometry markers below a projected negative and to superpose incompatible installations above a positive, including adjacent pieces of unequal sizes, empty packings, unused incidences and stars with repeated labels. Check each output on these closures separately. Test whether a monotone local obstruction or certificate can survive arbitrary additions and deletions without enumerating all pieces or paying one inversion bank per output. Audit the scale of every count, internal complement and path to a binary gate. For the lower bound force the entire chain and the auxiliary negative images into the projected closures themselves, checking the exact threshold and the singleton transport.",
+      "exposure": "I checked the earlier two-output comparison, score and window and alternating-cover arguments, the whole-block formula claim and the positive socket face and reached-history claims. I know the Lift2 installation, the direct negative table and the product comparison to a top transcript, and have read public supervisor reports and related summaries during those reviews. The projection question overlaps those ingredients. I have not deliberately inspected a proof of this specific two-output raw-port statement before this freeze."
+    },
+    "pin": {
+      "at": "2026-12-29T00:56:11Z",
+      "revision": "812d6c58bf954295bbc902deddfc45780f44b82a",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-projected-budget/Responses.lean": "d86a8a1e7f57b654771b340f7d3036d1668dc46ad1568c80145615cfbb0ee67b",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-projected-budget/budget.md": "c4221d185ea9afd12c0baf8668f7f0b27f4ddf6962649f2c9481ad3264de1117",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-projected-budget/finite.py": "5334c6e77c19679b91a28453b7c6ea72fea1228f766cb99b8b42d023abeebbfe",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-projected-budget/scales.md": "f1a0d512ec2de5c52e836e7e370216c7667c9f1882b0e4bd0428c30119a0d035",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-projected-budget/scope.md": "72549dd1bea3e188c4b42551f512ae6c8536460103e3714d4c79172cd863b200",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/results/l3-projected-budget.json": "49973eb66170964268487c166c5a9b7cc2b0a791f4bcc8bd540c164af93ebc25"
+      }
+    }
+  }
+}
