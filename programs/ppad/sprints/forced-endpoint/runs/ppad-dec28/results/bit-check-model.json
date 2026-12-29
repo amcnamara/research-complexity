@@ -1,0 +1,41 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-model",
+  "question": "Fix any constant integer $K\\ge1$. For $m\\ge1$ let $S,P$ map $m$-bit strings to $m$-bit strings, each output given by an explicit truth table on at most $K$ named coordinates. Charge the full fixed-width description of length $N=O_K(m\\log(m+1))$ including wiring. Edges are precisely $u\\to v$ with $S(u)=v$ and $P(v)=u$, counting a loop once each way. Require $s=0^m$, $P(s)=s$, $S(s)\\ne s$, $P(S(s))=s$. Endpoints have exactly one of $P(S(v))=v$ and $S(P(v))=v$. Colour by first bit, with red set $R$ of bit one and blue set $B$ of bit zero. Is there always another endpoint? If all endpoints other than $s$ have common bit $b$, is $\\sum_{v\\in R}(\\deg^-(v)-\\deg^+(v))=\\#E(B,R)-\\#E(R,B)=b$ and is the number of red endpoints congruent to $b$ modulo two? For each colour does the language of well-formed source-valid descriptions admitting a non-distinguished endpoint of that colour belong to $\\mathrm{NP}$ with $m$-bit witnesses, with the red language agreeing exactly with $b$ on promise? Does nonexistence at one fixed $K$ of a single deterministic separator with unrestricted input access, zero error on promise, arbitrary answers elsewhere and polynomial time in $N$ on all inputs imply $\\mathrm{P}\\ne\\mathrm{NP}$?",
+  "family": "CHECK",
+  "test": "Independent statement review of precisely the assigned claims. Structural mathematics only. No solver development or cryptanalysis.",
+  "verifies": "bit-model",
+  "summary": "The promised bit equals net red inflow and red endpoint parity. Excluding all polynomial-time separators at one fixed $K$ would imply $\\mathrm{P}\\ne\\mathrm{NP}$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "forced endpoint bit"
+  ],
+  "significance": "Confirms the model and decision implication. Even correct signed flow and parity can occur together on a mixed instance.",
+  "prior": "The baseline at 2139d0d6124d90480ecb0406e0071046c1f85062 is the sole reviewed source. Liao, Sotiraki and Zampetakis, arXiv 2612.13413v1, Definition 3.7 and Theorem 3.11 concern exact endpoint search without colour agreement. No priority claim.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-model/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-model/Endpoint.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-model/enumerate.py"
+  ],
+  "published": "2026-12-29T03:03:13Z",
+  "obligation": "model",
+  "premises": "Pinned baseline only. For $m\\ge 1$ and fixed $K\\ge 1$, use explicit tables and wiring of total length $N$, mutual edges, a valid blue source and a common bit on all other endpoints. Each colour uses one $m$-bit endpoint witness. A separator is one deterministic machine with full input access, polynomial time on all strings, and zero error on promise.",
+  "gap": "The missing premise is exclusion of every polynomial-time separator at one fixed $K$ over all completions. Lean checks finite graph identities and the witness equivalence. Encoding costs and the implication are manual. Later MODEL work is outside the pin.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T02:34:36Z",
+      "test": "Potential failures: a one-sided pointer or a loop masquerades as an endpoint, extra sources off the distinguished path change the red flux, or the distinguished blue source witnesses blue on a red instance. Independently enumerate all map pairs on one and two bits (including the unary subfamily), form the edge relation by testing every ordered pair, and compare degrees to both composition flags. Test existence, signed red cut, parity and both non-source witness sets under each promise, plus mixed endpoints as a negative control. Prove the arbitrary-size statement by balancing sources and sinks over all components. Audit parsing before trusting a declared dimension, the witness length against actual description length, and whether a total red decider really yields a single all-input polynomial separator at the same fixed locality.",
+      "exposure": "No prior exposure to the parent, its proof or its result. I saw only the assignment, repository instructions, GOAL.md, scoped skill, workflow and statement-only show/claim. General background in directed degree balance, parity and NP certificates."
+    },
+    "pin": {
+      "at": "2026-12-29T02:39:11Z",
+      "revision": "2139d0d6124d90480ecb0406e0071046c1f85062",
+      "files": {
+        "programs/ppad/CONTROL.md": "1ec889ca5433fc750d6573a0541d428204b1f89b134cd54242bc19adb6fbdf24"
+      }
+    }
+  }
+}
