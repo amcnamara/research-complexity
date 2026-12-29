@@ -1,0 +1,42 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-box-margin",
+  "question": "For alternative, intersect the margin in bit-signed-margin with the signed box hypotheses in bit-succinct-seam. Require sign agreement per literal half on nonzero box charges and coverage of occupied boxes, with fixed exterior. Classify the decision for succinct and polynomial box side, contrasting radius zero with unrestricted legal radius and with versus without an adversarial supplied triangle. Use explicit labellers and quantify accumulated overhead and full population, including spare votes. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 10:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "DUAL",
+  "test": "Test whether enforcing box conditions keeps the ratio of net votes to actual full triangles large on rare postselection events. Price the population of connecting paths on polynomial boxes and check whether the threshold forces a bounded number of endpoints or short connections. Keep literal half agreement distinct from vote agreement.",
+  "verifies": null,
+  "summary": "With an inverse-polynomial relative margin, the signed box vote is Promise-PostBPP-complete for uncapped side. Polynomial side gives the common first bit without a witness or at unrestricted radius. A supplied face with polynomial side and radius permits direct extraction.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-signed-margin",
+    "extends=ppad-dec28/bit-succinct-seam",
+    "uses=ppad-dec28/bit-neutral-patches",
+    "uses=ppad-dec28/bit-relative-boundary",
+    "uses=ppad-dec28/bit-agreement",
+    "uses=ppad-dec28/bit-check-agreement"
+  ],
+  "subjects": [
+    "Signed triangle counts",
+    "Box coverage"
+  ],
+  "significance": "For box charges $z_B$, the actual full population satisfies $T\\le 2S^2\\min(t,2R+1)^2\\sum_B|z_B|$ with asymptotically sharp leading factor. Even unanimous votes allow exponentially long connections or exponentially many faces. Two gates can sustain one wrong vote close to the length threshold. Exact unanimity lets a supplied face decide, while the address-free problem is equivalent to the common first bit at either scale.",
+  "prior": "The signed-margin result already charges both occupied boxes in the postselection construction. The succinct-seam result gives rank pairing and the three-copy layout. Kontogiannis, Panageas, Pollatos and Yan v3 Section 4 give broad signed correspondence, Friedl et al. Definition 8 gives signed flow, and Hayakawa v1 Section 2.2 gives the postselection model. The new comparisons track all spare faces, coverage, radius, and the encoded threshold for dissent. No withdrawn degree claim is used.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/layout.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/coverage.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/slabs.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/Cover.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/Copies.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/coverage.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/copies.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/slabs.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/check.sh"
+  ],
+  "published": "2026-12-29T07:25:15Z",
+  "obligation": "alternative",
+  "premises": "Fixed exterior, explicit binary labeller and indexed wires of total input length $N$. Within each half nonzero box charges agree in sign, and each occupied box has same-half coverage within $R$. The absolute net vote divided by the actual full population is at least $1/P(N)$ for a fixed known polynomial eventually at least two, or at least a fixed $0\\lt\\gamma\\lt1$. Uniform maps preserve both sides with free answers elsewhere. The supplied full face is adversarial. For $S\\le N^c$ and any legal radius, perimeter pairing followed by the pinned trace at locality $12$ preserves $A=|2d-1|$ answers. The reverse layout uses $A$ faces or $JA+2$ after $J=2^h-1$ tagged copies and a public pair.",
+  "gap": "The common-bit equivalence for polynomial side uses no supplied address or allows the full radius range. With a supplied face the perimeter test costs at most $4S(2R+1)$ labels. The converse still works under $R\\le 2^{(\\log_2 t)^\\delta}$ for any fixed $\\delta\\gt0$ and $t$ boxes across one half. Test $R\\le 2^{(\\log_2\\log_2 t)^2}$ next. No necessity result for arbitrary shared separators or mixed completions follows. The geometry and reductions are hand proofs. Nine Lean declarations and finite checks cover parts only. Independent review and priority remain open."
+}
