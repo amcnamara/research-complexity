@@ -10,7 +10,7 @@ from itertools import combinations
 import json
 import sys
 
-from plat import reverse_word
+from plat import reverse_word, source
 
 
 def triple(i):
@@ -46,12 +46,22 @@ def probes(n, *, traces=False, edges=None):
         yield {"indices": [i, j], "word": single(i) + reverse_word(switch(anchor, j))}
 
 
+def compact(n, *, traces=False):
+    """The full dictionary with a quadratic mark list, built directly."""
+    data = source(n, include_probes=False)
+    data["probe_mode"] = "filled_S5_traces" if traces else "filled_S5_elements"
+    data["probes"] = list(probes(n, traces=traces))
+    return data
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("n", type=int)
     parser.add_argument("--traces", action="store_true")
+    parser.add_argument("--plat", action="store_true", help="include the full dictionary")
     args = parser.parse_args()
     if args.n < 1:
         parser.error("n must be positive")
-    json.dump(list(probes(args.n, traces=args.traces)), sys.stdout, separators=(",", ":"))
+    output = compact(args.n, traces=args.traces) if args.plat else list(probes(args.n, traces=args.traces))
+    json.dump(output, sys.stdout, separators=(",", ":"))
     print()

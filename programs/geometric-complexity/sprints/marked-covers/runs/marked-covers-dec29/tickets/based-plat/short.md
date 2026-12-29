@@ -55,7 +55,7 @@ The two lengths are $16$ and $254$. Retaining only edges of a simple graph of ma
 
 ## Replay and attribution
 
-From this directory run `python3 -B short.py 3` for the element list or `python3 -B short.py 3 --traces` for the second list. Both return a replacement for the `probes` field of [the exact printer](plat.py). The generator `probes(n, traces=True, edges=edges)` streams all singles and the requested pairs. The edge list consists of increasing one-based pairs in the desired output order. No tuple of colors is used to print either list.
+From this directory run `python3 -B short.py 3` for the element list or `python3 -B short.py 3 --traces` for the second list. Both return a replacement for the `probes` field of [the exact printer](plat.py). Add `--plat` to either command to print the complete dictionary with this field and a `probe_mode` label, skipping construction of the cubic list. The generator `probes(n, traces=True, edges=edges)` streams all singles and the requested pairs. The edge list consists of increasing one-based pairs in the desired output order. No tuple of colors is used to print either list.
 
 `python3 -B verify_short.py` checks all $15^3$ local candidate triples directly by braid closure. The $135$ accepted ones with $15$ anchor choices give $2,025$ checks. It also tries every chain of three closed triples at one fixed first meridian, then extends each by one triple of the required parity to test three visible bits. On $128$ of the $729$ extensions the pair $(2,3)$ changes its permutation in the trace version, always by the predicted conjugation. The test includes nonconsecutive supports and the excluded cyclic three-cycle example. The finite checks supplement the argument. The word formulas here have no Lean verdict.
 

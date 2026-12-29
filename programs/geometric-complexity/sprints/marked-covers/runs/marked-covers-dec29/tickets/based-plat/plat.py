@@ -19,7 +19,7 @@ def based(path, word):
     return path + word + reverse_word(path)
 
 
-def source(n):
+def source(n, *, include_probes=True):
     """Construct for unary size n, independent of weights, targets and actions."""
     if n < 1:
         raise ValueError("n must be positive")
@@ -52,11 +52,12 @@ def source(n):
     longitude = [d for p in products[:-1] for d in p * 4] + products[-1] * 5
     longitude.extend(d for p in reversed(products[:-1]) for d in p)
     longitude.extend([-1] * (15 * k))
-    for i in range(n):
-        probes.append({"indices": [i + 1], "word": local[i]})
-    for i, j in combinations(range(n), 2):
-        probes.append({"indices": [i + 1, j + 1],
-                       "word": local[i] + reverse_word(local[j])})
+    if include_probes:
+        for i in range(n):
+            probes.append({"indices": [i + 1], "word": local[i]})
+        for i, j in combinations(range(n), 2):
+            probes.append({"indices": [i + 1, j + 1],
+                           "word": local[i] + reverse_word(local[j])})
     return {
         "n": n, "strands": 2 * width, "start_down": 1,
         "top_caps": caps, "bottom_caps": caps,
