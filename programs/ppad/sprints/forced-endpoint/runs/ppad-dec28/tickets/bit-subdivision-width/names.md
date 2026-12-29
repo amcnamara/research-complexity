@@ -62,6 +62,8 @@ Thus the leading cost in (1) can be tight even with a large mutual graph. This e
 
 ## Verification
 
-[Hit.lean](Hit.lean) proves the disjointness test for tied maxima, the incidence average and the finite greedy covering assertion with its residual bound. Each uses only `propext`, `Classical.choice` and `Quot.sound` in its axiom report. The global assignment, summation and interpretation as an image bound are by hand.
+[Hit.lean](Hit.lean) proves the disjointness test for tied maxima, the incidence average and the finite greedy covering assertion with its residual bound. Each uses only `propext`, `Classical.choice` and `Quot.sound` in its axiom report.
+
+[Fields.lean](Fields.lean) imports that proof and establishes the full inequality in `FieldSelection.printed`. Its inputs are an arbitrary finite set of field indices, an optional digit per bit and a sign per bit. No hypothesis of independence between occurrences is needed. The proof uses a floor plus one instead of a ceiling for the interior-stage budget. This has the same upper bound. Its telescoping potential before stage $t$ is $`2^{w+1-t}(t^2+3t+4)`$. The final theorem and all intermediate axiom reports use at most `propext`, `Classical.choice` and `Quot.sound`. Connecting the fields to the target graph is a separate argument.
 
 [hitting.py](hitting.py) implements the grouping and assignment. It compares with all assignments on all 46,656 three-field prints of width two over two digits, both constants and both signs. It tests 175 larger prints of widths three through nine and seven examples with the two disjoint name ranges. These finite checks do not establish the asymptotic assertion.
