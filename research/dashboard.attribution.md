@@ -30,7 +30,7 @@ The [preprint](../preprints/AlgebraicProofMass.pdf) makes a qualified claim abou
 
 ## Draft awaiting further comparison
 
-- **Negation hierarchy.** The [circuit comparison](../metrics/2026-12-25-circuits/README.md) identifies Kardeş’s interval construction, Cruz’s disjoint-copy extraction, Fathi’s transcript and grouping arguments, and Artsemyeu’s HALF-CLIQUE transfer. The presented uniform family needs the explicit finite graph description as well as the separation. The [review](../programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-uniform/review.md) checks the implication under these premises. Reconcile the manuscript with the ongoing lower-bound and simulation investigations before finalizing it.
+- **Negation hierarchy.** The [circuit comparison](../metrics/2026-12-25-circuits/README.md) identifies Kardeş’s interval construction, Cruz’s disjoint-copy extraction, Fathi’s transcript and grouping arguments, and Artsemyeu’s HALF-CLIQUE transfer. The presented uniform family needs the explicit finite graph description as well as the separation. The [review](../programs/nonmonotone-computation/sprints/negation-budgets/runs/neg-dec25/tickets/neg-check-uniform/review.md) checks the implication under these premises. The [December 29 revision](../programs/nonmonotone-computation/attribution-negation-hierarchy.md) adds the one-deletion reduction and the conditional native clique comparison. The original finite description remains a premise. The manuscript is provisional.
 
 ## Limits of the search
 
