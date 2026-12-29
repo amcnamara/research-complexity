@@ -1,0 +1,39 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-two-ports",
+  "question": "For alternative, settle the remaining two-port case of bit-sparse-ports at radius $R=0$. Keep its full printed grid, binary geometry, sign agreement in each half, at most two actual ports per box counting exterior ports, and no supplied counts or list. Does the sign of the right sum admit a uniform polynomial-length reduction to a fixed-locality graph whose every other endpoint gives that bit? If a general construction fails, give a sharper structural criterion or obstruction for this case. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:17:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "TOPOLOGY",
+  "test": "In an occupied box the sign of any one port is certified, but the number of ports need not be known. Test both multiplicities, a neutral unoccupied box with opposite ports, and independent detached components. Explain whether the proposed label is preserved on every answer and charge all printed information. Distinguish an existential signed certificate from a reduction.",
+  "verifies": null,
+  "summary": "At $R=0$ with two unlisted ports allowed per box, the signed grid and common first bit are equivalent. Supplying a face requires a second representation of the same bit by one or two accepting words with unanimous tags.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-sparse-ports",
+    "extends=ppad-dec28/bit-succinct-seam",
+    "uses=ppad-dec28/bit-agreement",
+    "uses=ppad-dec28/bit-check-agreement"
+  ],
+  "subjects": [
+    "topology"
+  ],
+  "significance": "The construction avoids counting ports, even on exponentially long perimeters. Complete face addresses suffice through cancellation, while equal unoriented port positions can support opposite decisions. The supplied problem is easy at polynomial box side.",
+  "prior": "Kontogiannis, Panageas, Pollatos and Yan, arXiv:2609.23879v3 Section 4, already give the signed correspondence. Goldberg and Hollender v3 Theorem 14 combine given sources. The parent gave a certificate at this cap. The local joins, two-port layout, literal terminal colour and supplied-face classification are the narrower comparisons. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-ports/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-ports/copies.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-ports/refinement.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-ports/witness.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-ports/Copies.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-ports/Encoding.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-ports/copies.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-ports/circuit.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-ports/refine.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-ports/boundaries.py"
+  ],
+  "published": "2026-12-29T05:58:27Z",
+  "obligation": "alternative",
+  "premises": "Deterministic uniform many-one maps on printed circuits and binary geometry, counting exterior ports. Each occupied box is charged and nonzero signs agree in each half. Singleton copies and a reversed pair use seven vertex labels per word before trace conversion. With coordinate width $a$ and $g$ gates, $r=O(a^2+g)$ gives $O(r\\log(r+1))$ printed bits at $K=12$. Every endpoint carries a full triangle and a valid port. The converse uses literal southwest labels.",
+  "gap": "Whether the unrestricted common first bit itself has a representation by one or two accepting words with unanimous tags remains open. The fixed supplied face uses both representations jointly. Counting probes apply to labels only. Concrete routing, gate costs and application of the Lean lemmas await independent review. No separator lower bound is claimed."
+}
