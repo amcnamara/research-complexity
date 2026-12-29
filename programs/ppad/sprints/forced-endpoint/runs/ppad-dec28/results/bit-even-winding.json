@@ -1,0 +1,40 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-even-winding",
+  "question": "For mass and alternative, in bit-winding-cost forbid all odd winding orders in $C_i(B)C_j(F)C_l(W)$ over the binary field. Keep dyadic $q\\ge4$, cap $3q$, one supplied right negative, no seam reads, one-third margin and one extension for all populations. Determine the minimum total order between $3q+2$ and $7q/2$. Test whether two extra orders always suffice. Preserve free off-promise answers and distinguish this from gate or coefficient mass. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 14:02:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "PARITY",
+  "test": "At $q=4$ the bounds agree. Test growing scales and all feasible populations at a common supplied address. An expansion depending on the unknown population does not witness one extension.",
+  "verifies": null,
+  "summary": "Even winding orders cost exactly $3q+2$ at cap $3q$ with one right negative supplied, no seam reads and one-third margin for every dyadic $q\\ge4$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-winding-cost",
+    "uses=ppad-dec28/bit-gap-intervals",
+    "uses=ppad-dec28/bit-gap-degree"
+  ],
+  "subjects": [
+    "Geometric cancellation",
+    "Parity degree",
+    "Signed triangle counts"
+  ],
+  "significance": "For each dyadic $2\\le h\\lt q$ restricting winding orders to multiples of $h$ costs exactly $3q+h$ at caps $3q-h+1\\le n\\le3q$. The first retained digit selects a common expansion. Fixing the actual population to $3q$ costs only $2q$. This also addresses the alternative observable.",
+  "prior": "The eight-row lower bound is from bit-gap-intervals. The signed digit carry and truth table are from bit-winding-cost. Schroeppel in HAKMEM item 128 gives negabinary conversion. Sun et al., ICALP 2020, Theorem 3.1 gives Lucas. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-winding/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-winding/construction.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-winding/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-winding/Even.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-winding/Lower.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-winding/expand.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-winding/checks.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-winding/geometry.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-winding/check.sh",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-even-winding/replay.sh"
+  ],
+  "published": "2026-12-29T10:53:19Z",
+  "obligation": "mass",
+  "premises": "On the fixed square of side $9L$, $8\\mid L$, $L\\ge128n$, take $q\\ge4$ a power of two. Supply one right negative before choosing coefficients, with no seam reads. One binary expansion works across all placements and populations $k\\le n$ with $3|2D-1|\\ge2k-1$. Charge maximum $i+j+l$ in binomial bits on $B,F,W=D-1+4q$, with $l$ even and arbitrary $i,j$. Take the worst supplied address.",
+  "gap": "The order restriction is specific to these coordinates. No conclusion about coefficient mass, unrestricted labelled degree or access to printed gates follows from the restricted lower bound. The first cap where even winding needs more than $3q$ is open at larger scales."
+}
