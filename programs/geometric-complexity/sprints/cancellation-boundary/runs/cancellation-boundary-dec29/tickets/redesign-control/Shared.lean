@@ -1,4 +1,5 @@
 import Mathlib.Data.Matrix.Rank
+import Mathlib.Tactic.Linarith
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.BigOperators
@@ -76,6 +77,65 @@ theorem sharedCost {k : ℕ} {P : Type} [Fintype P] (f : P → ℕ)
     · simp
   simpa [I, Fintype.card_sigma] using features A B ok
 
+/-- An upper bound on an entire nonempty polyhedron forces the linear
+    part of an affine readout into the span of the constraint normals. -/
+lemma boundedReadout {E : Type} [AddCommGroup E] [Module ℝ E] {n : ℕ}
+    (A : Fin n → E →ₗ[ℝ] ℝ) (b : Fin n → ℝ)
+    (inhab : ∃ z, ∀ i, A i z ≤ b i)
+    (L : E →ₗ[ℝ] ℝ) (c : ℝ)
+    (bounded : ∀ z, (∀ i, A i z ≤ b i) → c + L z ≤ 1) :
+    ∃ a : Fin n → ℝ, ∀ z, ∑ i, a i * A i z = L z := by
+  obtain ⟨z, hz⟩ := inhab
+  have hker : (⨅ i, LinearMap.ker (A i)) ≤ LinearMap.ker L := by
+    intro v hv
+    have zero : ∀ i, A i v = 0 := fun i =>
+      LinearMap.mem_ker.mp ((Submodule.mem_iInf _).mp hv i)
+    apply LinearMap.mem_ker.mpr
+    by_contra hn
+    let t := (2 - c - L z) / L v
+    have eq : t * L v = 2 - c - L z := div_mul_cancel₀ _ hn
+    have h := bounded (z + t • v) (by
+      intro i
+      simpa [map_add, map_smul, zero] using hz i)
+    rw [map_add, map_smul, smul_eq_mul, eq] at h
+    linarith
+  obtain ⟨a, ha⟩ := (Submodule.mem_span_range_iff_exists_fun ℝ).mp
+    (mem_span_of_iInf_ker_le_ker hker)
+  refine ⟨a, fun z => ?_⟩
+  simpa [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply,
+    smul_eq_mul] using LinearMap.congr_fun ha z
+
+/-- Work on affine-hull coordinates of each domain. The selected point
+    for each column is shared, and the bounded affine rules vary by row.
+    No restriction is placed on the dimension of the lifted coordinate space. -/
+theorem polyhedralCost {k : ℕ} {P : Type} [Fintype P] (f : P → ℕ)
+    (E : P → Type) [∀ p, AddCommGroup (E p)] [∀ p, Module ℝ (E p)]
+    (A : ∀ p, Fin (f p) → E p →ₗ[ℝ] ℝ)
+    (b : ∀ p, Fin (f p) → ℝ)
+    (inhab : ∀ p, ∃ z, ∀ i, A p i z ≤ b p i)
+    (piece : Bits k → P) (point : ∀ s, E (piece s))
+    (L : Bits k → ∀ p, E p →ₗ[ℝ] ℝ) (c : Bits k → P → ℝ)
+    (bounded : ∀ x p z, (∀ i, A p i z ≤ b p i) → c x p + L x p z ≤ 1)
+    (fits : ∀ x s, c x (piece s) + L x (piece s) (point s) = signs k x s) :
+    2^k ≤ ∑ p, (f p + 1) := by
+  classical
+  have coeff := fun x p => boundedReadout (A p) (b p) (inhab p)
+    (L x p) (c x p) (bounded x p)
+  let a := fun x p => Classical.choose (coeff x p)
+  let col : ∀ s, Fin (f (piece s) + 1) → ℝ :=
+    fun s => Fin.cons (α := fun _ => ℝ) 1 (fun i => A (piece s) i (point s))
+  let rule : Bits k → ∀ p, Fin (f p + 1) → ℝ :=
+    fun x p => Fin.cons (α := fun _ => ℝ) (c x p) (a x p)
+  apply sharedCost f piece col rule
+  intro x s
+  rw [Fin.sum_univ_succ]
+  simp only [col, rule, Fin.cons_zero, Fin.cons_succ, mul_one]
+  rw [← fits x s]
+  exact congrArg (fun w => c x (piece s) + w)
+    (Classical.choose_spec (coeff x (piece s)) (point s))
+
+#print axioms SharedWitness.boundedReadout
+#print axioms SharedWitness.polyhedralCost
 #print axioms SharedWitness.gram
 #print axioms SharedWitness.features
 #print axioms SharedWitness.sharedCost

@@ -44,7 +44,7 @@ For example, suppose each witness is a convex combination of paths. A test objec
 
 ## Verification and comparison
 
-[Shared.lean](Shared.lean) proves the product Gram identity, the real feature bound and the exact count for an arbitrary selector of common pieces with $f_i+1$ features. It assumes the displayed factorization on the selected columns. The boundedness argument, path applications and error estimate are hand proofs. Lean 4.19.0 with matching Mathlib reported only `propext`, `Classical.choice` and `Quot.sound` for each theorem. Replay from the repository root with the sibling Mathlib build.
+[Shared.lean](Shared.lean) proves the product Gram identity, the real feature bound and the exact count for an arbitrary selector of common pieces with $f_i+1$ features. Its `boundedReadout` derives factorization through the inequality normals by testing lines in a nonempty polyhedron. The theorem `polyhedralCost` gives the count directly from nonempty systems of linear inequalities, one point per column and affine readouts bounded above by one on each system that attain the sign table at the selected points. It even allows those points outside the systems. The choice of affine-hull parameters, the forced path table and the approximation estimate are hand arguments. Lean 4.19.0 with matching Mathlib reported only `propext`, `Classical.choice` and `Quot.sound` for each theorem. Replay from the repository root with the sibling Mathlib build.
 
 ```sh
 d=programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/redesign-control
