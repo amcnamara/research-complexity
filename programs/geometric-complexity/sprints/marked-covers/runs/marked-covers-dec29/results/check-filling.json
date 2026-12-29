@@ -1,0 +1,41 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "check-filling",
+  "question": "For every literal oriented based plat of a knot in $S^3$ with $m\\ge1$ pairs, adjacent caps, $t$ signed braid letters, and positive even integer $P$, put $b=\\max(m,4)$ and $L=t+b-m$. Is there a uniform deterministic construction of one knot plat on $2b$ strands, with $4(L+b)-1$ rows and at most $24Pb(L+b)$ literal crossings, of bridge number $b$ and displayed bridge distance $\\lceil2(L+b)/(b-2)\\rceil$, whose preferred $1/15$ filling is a closed hyperbolic integral homology sphere? After right plat stabilization to $b$ pairs and insertion of zero slots, every original letter has its own slot with retained boundary ports, and all output slot exponents must agree modulo $P$ with their corresponding input exponents, including zero slots. The diagram is independent of all marks. Require exact output and time polynomial in the literal input length and the numerical value of $P$. If congruent slot replacements for a given finite permutation target preserve port labels and the based peripheral pair under an efficient relabeling-equivariant bijection with efficient inverse and unchanged image, does the construction then preserve all filled actions and simultaneous evaluations of any polynomial list of based diagram words via a polynomial literal translation?",
+  "family": "CHECK",
+  "test": "Independently assess the quantified geometric claim and the conditional implication within the stated scope.",
+  "verifies": "one-filling",
+  "summary": "The prescribed plat has the claimed bridge number and distance, and its $1/15$ filling is hyperbolic. The stated peripheral bijection suffices for every based word.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "topology"
+  ],
+  "significance": "Certifies one specific hyperbolic homology sphere for every input at linear cost in the period. The separate peripheral claim is needed for marked actions.",
+  "prior": "Johnson–Moriah Theorem 1.2, Jang Corollary 1.5 and Lackenby–Meyerhoff Theorem 1.2 supply the geometry. Samperton Propositions 8 and 10 and archived HD-PLAT give related padding. The independent reflection argument verifies the global auxiliary coloring certificate. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-filling/review.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-filling/Reflection.lean",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-filling/replay.py"
+  ],
+  "published": "2026-12-29T16:01:15Z",
+  "obligation": "surgery",
+  "premises": "For every oriented based knot plat in $S^3$ with $m$ adjacent cap pairs and $t$ literal letters, and every positive even $P$, put $b=\\max(m,4)$ and $L=t+b-m$. One mark-independent $2b$-plat has $4(L+b)-1$ rows, at most $24Pb(L+b)$ crossings, bridge number $b$ and displayed distance $\\lceil 2(L+b)/(b-2)\\rceil$. Polynomial in literal size and numerical $P$. Filled actions and based readings transfer assuming the stated efficient equivariant bijection preserving ports, peripheral pair and image.",
+  "gap": "No gap found for the pinned geometry or conditional implication. Even $P$ alone need not preserve port labels. A concrete peripheral period, its implementation and any later parent additions require separate verification.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T15:50:44Z",
+      "test": "Possible failures include a one-row offset or low-distance exception in the exact plat theorem, stabilization changing how a based arc is read, or applying an exceptional-slope bound before proving the exterior hyperbolic. Rebuild the parity schedule with a different placement rule, stress the smallest even modulus, rightmost generator, empty one-pair plat and long equal-parity runs, trace cap matchings and reverse port substitutions, and audit width, height, twisting signs, bridge minimality and slope coordinates against primary statements and corrections. Check if the proposed port hypothesis really covers the generators needed for arbitrary diagram words.",
+      "exposure": "Same session previously completed check-fibers. I saw the sprint, program records including the high-distance and exceptional-slope suggestions in PROBES and SECOND-LOOK, earlier board context, commit subjects about plat and twist transport and the one-filling ticket name. I know peripheral and covering conventions from that review and the general highly twisted plat strategy. I have not read the one-filling proof or code. This is a statement-first test on the present ticket with prior route exposure."
+    },
+    "pin": {
+      "at": "2026-12-29T15:51:05Z",
+      "revision": "0051039becb4fdd6ebca6909520c2a414ef57506",
+      "files": {
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-filling/proof.md": "c83b3e414d29d8a4fea1193118a3b838f39e3ab1126156da31c779f94f04f88a"
+      }
+    }
+  }
+}
