@@ -1,0 +1,32 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-free-disjoint",
+  "question": "For promise, take the two labelled instances of bit-support-intersection. A polynomial verifier supplies signed witnesses, every witness giving the unique common bit and sum of signs one whenever the intersection of endpoint label sets is a singleton. On disjoint and on doubly mixed pairs impose no condition, including on the existence of witnesses. Does this still imply $\\mathsf{NP}\\subseteq\\mathsf{SPP}$, or what weaker signed characterization is exact? This isolates whether the graph's off-promise totality is essential for the signed obstruction. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 08:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "PROMISE",
+  "test": "Allow the verifier to supply an arbitrary subset of witnesses on empty pairs, with cancellations of either sign. Test both the always-empty and always-covered extremes against a mixed policy. Keep class implications separate from graph realization and do not assume a class separation.",
+  "verifies": null,
+  "summary": "With disjoint and doubly mixed inputs unconstrained, signed verification of the common bit is equivalent to $\\mathsf{NP}\\subseteq\\mathsf{SPP}$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-support-intersection"
+  ],
+  "subjects": [
+    "Signed witnesses on free inputs"
+  ],
+  "significance": "The signed obstruction needs no off-promise totality. Even a scalar GapP function correct only on the two promised sides suffices. The policy criterion distinguishes prescribed partial coverage from a completely free choice.",
+  "prior": "Even, Selman and Yacobi via Goldreich Theorem 5.1 supply xSAT. Fenner, Fortnow and Kurtz Theorem 5.5 uses complementary gaps. Miloschewsky, Podder and Rudolph v1, Lemma 3.6, equation (5), already substitutes arbitrary integers off promise. The local two-child proof, converse and coverage analysis are given here. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-disjoint/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-disjoint/affine.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-disjoint/policy.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-disjoint/Affine.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-disjoint/Policy.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-disjoint/check.py"
+  ],
+  "published": "2026-12-29T05:18:06Z",
+  "obligation": "promise",
+  "premises": "Uniform polynomially balanced signed verifier on source-valid circuit pairs. Every term reports the common bit and the sum is one on singleton intersections. No constraint elsewhere. With $a$ the red signed sum, the weights $1-a,a$ give a polynomial-length signed transcript with one step per witness bit. Each step uses a pair of fixed matchings with $O(R\\log(R+1))$ printed bits for $R$ predicate gates and input wires.",
+  "gap": "The result concerns signed verifiers. It gives no graph routing or class separation. Tagged normalization retains projected words and their free-case net weights. It may increase the number of terms. The separate $\\mathsf{NP}=\\mathsf{coNP}$ argument needs coverage of dead restrictions. Lean checks finite transcript and tagged sums. Uniform and complexity-class implications are written proofs."
+}
