@@ -1,0 +1,38 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-two-copies",
+  "question": "For lift, use the full ordered paired circuit format and locality-two projection of bit-map-cost and bit-single-copy. Can a uniform positive projection of printed length $O(L)$ use at most two occurrences of every input position and still preserve the exact nonzero endpoints bijectively with their colour and incidence on every source-valid input, including mixed ones? Seek this bound or an obstruction even at multiplicity two. Decide if the proved repetition lower bound is attainable. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 08:17:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "LIFT",
+  "test": "Try to share a program trace across two incident steps while checking the detached components. As a rival, test the same gate name on three incompatible contexts. Count every name and truth bit and distinguish preservation of colour alone.",
+  "verifies": null,
+  "summary": "Preserving red sinks on all valid ordered pairs at locality $2$ requires $\\Omega(L\\log L)$ printed bits with at most two copies per source bit.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-single-copy",
+    "uses=ppad-dec28/bit-map-cost"
+  ],
+  "subjects": [
+    "lift",
+    "projection",
+    "locality",
+    "communication"
+  ],
+  "significance": "Even keeping a fixed positive fraction of positions at two uses or fewer costs $\\Omega(L\\log L)$ printed bits. At linear length all but $O(L/\\sqrt{\\log L})$ source positions must occur at least three times. A transfer sensitive to repeated input occurrences cannot rely on two copies for a general exact endpoint correspondence.",
+  "prior": "Extends bit-single-copy at 6070259f2c0cbedb3c290b356ac634733b23a7e6 under an exact incidence hypothesis. Bollig and Wegener TR95-042 Definition 4 and Theorem 1 treat multiplicity in decision diagrams. Lee Theorem 4.1(1b) gives locality two with a quadratic width guarantee. Sherstov Proposition 2.2 and Jain–Yao Theorem 1 are related spectral and direct product comparisons. The filtered rectangle obstruction and application to repeated printed names are proposed here. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-copies/two.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-copies/filter.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-copies/Filter.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-copies/Incidence.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-copies/Lists.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-copies/filter_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-copies/incidence_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-copies/layout_check.py"
+  ],
+  "published": "2026-12-29T04:59:35Z",
+  "obligation": "lift",
+  "premises": "Joint ordered circuit pairs with $n=3$, $s=2^k$ wires and $L=(s-3)(2k+4)$ bits. Require legal fixed-width locality-$2$ tables of width $m$ preserving red sink existence in both directions on all source-valid inputs, including mixed ones. Nonuniform projections with constants and either sign are allowed. A fixed mutual pair and one failed composition record give a witness of $O(m+t+k^2)$ bits for $t$ simultaneous three-bit demands. Counting all printed positions, $U_2$, the number used at most twice, satisfies $U_2=O(\\sqrt{s(m+s)k})$ even with unlimited repetition elsewhere.",
+  "gap": "The constructed family always has a blue answer, so promised colour alone at multiplicity two is open. At three copies the eight possible joint values defeat this rectangle test. The minimum maximum multiplicity at linear length remains open, as does a lower bound on unrestricted separators. Independent review pending. Lean verifies the incidence, list and signed-sum lemmas. Separation, counting, field selection and composition are handwritten."
+}
