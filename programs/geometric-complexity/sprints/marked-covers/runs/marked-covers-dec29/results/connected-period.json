@@ -1,0 +1,34 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "connected-period",
+  "question": "For all oriented knot plats and arbitrary changes in one signed slot by a common period preserving endpoint permutation, require only the number of isomorphism classes over the base of connected $j$-sheeted covers after preferred $1/15$ filling, simultaneously for $1\\le j\\le k$. Determine whether the least such universal period still has logarithm $\\Theta(k)$, or prove the strongest quantitative obstruction with a precise remaining gap. Build on framed-period/degrees.md. Remove both the fixed-meridian and disconnected hypotheses. Distinguish a single modulus for all plats from adaptive changes. This decides the literal cost boundary for the unmarked geometric promise. Structural only. No solver development or cryptanalysis. Protect this decision from claim through handback by 18:34:05 UTC unless decided earlier.",
+  "family": "TWIST",
+  "test": "The new connected class may be offset by losses in other meridian classes. Test counts with variable stabilizers, and cases where the earlier distinguishing action is disconnected.",
+  "verifies": null,
+  "summary": "For $k\\ge5$, the least universal period preserving wiring and unmarked connected $k$-sheeted cover counts of $1/15$ fillings is $2\\exp(A_k)$ half-twists.",
+  "outcome": "candidate",
+  "links": [
+    "extends=marked-covers-dec29/framed-period"
+  ],
+  "subjects": [
+    "topology",
+    "finite covers"
+  ],
+  "significance": "The common modulus costs $\\exp(\\Theta(k))$ literal crossings even at the top degree alone. On one linear-size source, all multiples from exponent $1$ require the primorial through $k$, while an individual safe positive change costs $\\Theta(k)$.",
+  "prior": "Kuperberg and Samperton Lemmas 4.3 and 4.6 give the braid action. Eisermann Proposition 2.5 and Al Fran and Tuffley Theorem 2.1 give the peripheral rules. The parent growing-degree lower bound fixed a meridian and allowed disconnected actions. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/connected-period/proof.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/connected-period/short.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/connected-period/Connected.lean",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/connected-period/examples.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/connected-period/short.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/connected-period/classes.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/connected-period/checks.md"
+  ],
+  "published": "2026-12-29T16:36:31Z",
+  "obligation": "peripheral",
+  "premises": "All oriented knot plats, endpoint permutation preserved, a single signed two-strand slot and all multiples of a common period. Preferred $1/15$ surgery. Exact counts of connected covers up to isomorphism over each base. No bound on the surrounding plat. The exact result uses eventual braid transitivity at fixed $A_k$.",
+  "gap": "The exact prime-power witnesses have no proved polynomial bound on the surrounding braid length in $k$. The lower bound does not apply to individual adaptive changes. Lean verifies the strict orbit comparison. The topology and general period proof await independent review."
+}
