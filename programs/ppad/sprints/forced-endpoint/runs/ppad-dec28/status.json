@@ -32,8 +32,8 @@
   "cutoff": "2026-12-29T16:32:48Z",
   "review": "2026-12-29T18:32:48Z",
   "status": "accepting",
-  "as_of": "2026-12-29T03:05:24Z",
-  "catalog_revision": 24,
+  "as_of": "2026-12-29T03:05:45Z",
+  "catalog_revision": 25,
   "tickets": [
     {
       "id": "bit-model",
@@ -95,9 +95,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-29T02:35:19Z",
-      "expires_at": "2026-12-29T04:05:11Z",
+      "expires_at": "2026-12-29T04:05:34Z",
       "description": "Does bounded input occurrence preserve the promised decision at fixed output locality?",
-      "checkpoint_at": "2026-12-29T03:05:11Z"
+      "checkpoint_at": "2026-12-29T03:05:34Z"
     },
     {
       "id": "bit-simplex",
@@ -345,6 +345,19 @@
       "expires_at": "2026-12-29T04:02:16Z",
       "description": "Which published locality, promise or nested search statement covers this exact decision?",
       "checkpoint_at": "2026-12-29T03:02:16Z"
+    },
+    {
+      "id": "bit-check-agreement",
+      "question": "For $n\\ge1$ let $S,P$ be acyclic Boolean circuits with fan-in at most two from $n$ bits to $n$ bits, and $L$ such a circuit with one output. Count $r$ as $n$ plus all their gates, with explicit gate lists and output references. Require $s=0^n$, $P(s)=s$, $S(s)\\ne s$, $P(S(s))=s$. An edge $u\\to v$ requires $S(u)=v$ and $P(v)=u$, with a loop counted both ways. An answer is any vertex other than the source with exactly one incident direction. Does a deterministic uniform polynomial-time transformation on these descriptions give two maps on $m=O(r)$ bits, each output an explicit table on at most an absolute constant $K$ named coordinates, in $O(r\\log(r+1))$ bits including wiring, satisfying the same source conditions at $0^m$, with a polynomial-time bijection in both directions between all answers preserving their source or sink type and making each image first bit equal to $L$ on its preimage? Require exact preservation without error, including disconnected components, mixed labels and arbitrary input occurrence. In particular, when all labels agree this would preserve both sides of the common-bit promise.",
+      "family": "CHECK",
+      "test": "Independent review of the stated map, scope, costs and all-answer guarantee. Structural only. No solver development or cryptanalysis.",
+      "verifies": "bit-agreement",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-29T03:05:44Z",
+      "expires_at": "2026-12-29T04:05:44Z",
+      "description": "Can a fixed-locality description preserve the label and direction of every exact circuit endpoint with linear vertex length?",
+      "checkpoint_at": null
     }
   ]
 }
