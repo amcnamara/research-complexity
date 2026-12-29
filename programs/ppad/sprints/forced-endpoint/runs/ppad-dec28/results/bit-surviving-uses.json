@@ -1,0 +1,50 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-surviving-uses",
+  "question": "For lift and promise, test whether a linear set surviving $\\Theta(\\log m)$ rounds of the deletions in bit-random-depth can carry a colour change forcing $\\Omega(m\\log m)$ adaptive map-bit observations at success $2/3$ per input, with unrestricted coins. Keep public binary tables and arities, at most two uses jointly and exactly one other endpoint. Seek a fixed distribution or prove a submaximal bound on this surviving regime. Account for all shared preparation on the current input and compare the explicit print. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 13:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "QUERIES",
+  "test": "Test arbitrary membership probes on hidden names. A disconnected set of copies can survive indefinitely while the colour is cheap. Isolate which positions influence a promised colour change and keep mixed answers free.",
+  "verifies": null,
+  "summary": "With two joint uses and a unique other endpoint, $o(m\\log m)$ adaptive map-bit probes suffice for the full answer at success $2/3$, even with linear survival.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-random-depth",
+    "uses=ppad-dec28/bit-binary-uses",
+    "uses=ppad-dec28/bit-occurrence",
+    "uses=ppad-dec28/bit-bounded-unary"
+  ],
+  "subjects": [
+    "query complexity",
+    "forced endpoint",
+    "locality"
+  ],
+  "significance": "Excludes maximal bounded-error depth even when linearly many positions change inside the trimmed path. A single-digit change on the clock control costs $\\Theta(m\\log m)$ printed probes versus $\\Theta(m)$ map bits or one whole observation for either output.",
+  "prior": "Extends bit-random-depth with restrictions of both maps, a disjoint-flip count and delayed recurrences. Uses bit-occurrence for path length, bit-binary-uses for clock links and bit-bounded-unary for the paired address control. Compare Fischer et al. v1 Theorem 3, Zhang v1 Theorem 6.1 and Liao et al. v1 Theorem 3.11. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/face.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/routing.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/verify.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/control.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/decision.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/coverage.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/Cube.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/Basin.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/Walk.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/Recurrence.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/Verify.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/Hits.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/Control.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/replay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/dense.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/small.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/Cut.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/clock.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-surviving-uses/clock.py"
+  ],
+  "published": "2026-12-29T10:40:54Z",
+  "obligation": "lift",
+  "premises": "Public binary tables and arities with distinct inputs per row. Each coordinate is named at most twice jointly, including ignored names. Unique nonzero endpoint, free computation, arbitrary vertex and output probes. Depth includes setup and is worst case over inputs and tapes. For $\\ell=\\lceil\\log_2(m+1)\\rceil$ and $B=\\Theta(\\sqrt{\\log_2\\ell})$, the upper bound is $O(m\\ell\\log_2(B)/B)$, even allowing arbitrary membership tests on individual names. One public list needs $O(\\log m)$ runtime fair bits.",
+  "gap": "The gap above $\\Omega(m)$ remains. The cycle count uses uniqueness of the source and cannot be inferred from colour agreement alone. No transfer puts unrestricted polynomial-time separators below the proved query lower bounds. Eight Lean modules verify components. Assembly and asymptotic costs are hand arguments without independent review."
+}
