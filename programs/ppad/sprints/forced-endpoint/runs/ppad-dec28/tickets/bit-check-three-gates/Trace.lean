@@ -179,4 +179,110 @@ theorem forcedPath (c o : V)
 #print axioms forcedPath
 
 end Network
+
+/-- In the cut graph every entry-reachable node is either live (there
+    is a route to the output) or hidden. Each hidden component has at
+    most one unmarked supplier. Control-only nodes need no label. -/
+structure Marking {V : Type} (edge : V → V → Prop) where
+  live : V → Prop
+  hidden : V → Prop
+  marked : V → Prop
+  group : V → V
+  apart : ∀ x, live x → ¬ hidden x
+  fromLive : ∀ x y, live x → edge x y → live y ∨ hidden y
+  trapped : ∀ x y, hidden x → edge x y → hidden y ∧ group x = group y
+  unique : ∀ x y u v, live x → live y → ¬ marked x → ¬ marked y →
+    edge x u → edge y v → hidden u → hidden v → group u = group v → x = y
+
+/-- A prefix before a stop. Only allowed successors are followed, so the
+    prefix may end just before a specified meeting or time. -/
+structure Arm {V : Type} {edge : V → V → Prop}
+    (M : Marking edge) (allow : V → Prop) (a : V) where
+  here : V → Prop
+  start : here a
+  free : ∀ x, here x → M.live x ∧ ¬ M.marked x
+  follow : ∀ x y, here x → edge x y → M.live y → allow y → here y
+
+namespace Arm
+variable {V : Type} {edge : V → V → Prop} {M : Marking edge}
+    {allow : V → Prop} {a b : V} (A : Arm M allow a)
+
+theorem lastSupplier {v : V} (p : Path edge allow a v) :
+    A.here v ∨ (M.hidden v ∧
+      ∃ x u, A.here x ∧ edge x u ∧ M.hidden u ∧ M.group u = M.group v) := by
+  induction p with
+  | start => exact .inl A.start
+  | @step w y _ e ok ih =>
+    rcases ih with onPath | ⟨hidden, x, u, first, step, inside, same⟩
+    · rcases M.fromLive w y (A.free w onPath).1 e with live | hidden
+      · exact .inl (A.follow w y onPath e live ok)
+      · exact .inr ⟨hidden, w, y, onPath, e, hidden, rfl⟩
+    · obtain ⟨hiddenY, group⟩ := M.trapped w y hidden e
+      exact .inr ⟨hiddenY, x, u, first, step, inside, same.trans group⟩
+
+theorem blocked {v : V} (live : M.live v) (away : ¬ A.here v) :
+    ¬ Path edge allow a v := by
+  intro p
+  rcases A.lastSupplier p with onPath | ⟨hidden, _⟩
+  · exact away onPath
+  · exact M.apart v live hidden
+
+/-- Two disjoint unmarked prefixes cannot both reach the same operand
+    along allowed paths, even when the paths end outside the live graph. -/
+theorem exclusive (B : Arm M allow b) (sep : ∀ v, A.here v → ¬ B.here v)
+    {v : V} (pa : Path edge allow a v) (pb : Path edge allow b v) : False := by
+  rcases A.lastSupplier pa with ha | ⟨h, x, u, hx, ex, hu, gu⟩ <;>
+    rcases B.lastSupplier pb with hb | ⟨k, y, w, hy, ey, hw, gw⟩
+  · exact sep v ha hb
+  · exact M.apart v (A.free v ha).1 k
+  · exact M.apart v (B.free v hb).1 h
+  · have eq := M.unique x y u w (A.free x hx).1 (B.free y hy).1
+      (A.free x hx).2 (B.free y hy).2 ex ey hu hw (gu.trans gw.symm)
+    exact sep y (eq ▸ hx) hy
+
+end Arm
+
+namespace Network
+variable {V : Type} (D : Network V)
+/-- Two actual control words with the projected position interchanged.
+    The physical wiring and the three entry locations are fixed. -/
+theorem bothOrders (c o : V) {M : Marking D.edge}
+    (A : Arm M (fun v => v ≠ c) D.i) (B : Arm M (fun v => v ≠ c) D.j)
+    (sep : ∀ v, A.here v → ¬ B.here v)
+    (live : M.live o) (awayA : ¬ A.here o) (awayB : ¬ B.here o)
+    (outside : ¬ D.reaches D.k c) (test : ∀ p, D.val p o = (p.x && (!p.k || p.y)))
+    (R : Network V) (wiring : R.edge = D.edge)
+    (ri : R.i = D.j) (rj : R.j = D.i) (rk : R.k = D.k)
+    (si : R.hi = D.hj) (sj : R.hj = D.hi) (sk : R.hk = D.hk)
+    (other : ∀ p, R.val p o = (p.x && (!p.k || p.y))) :
+    D.reaches D.k D.hi ∨ D.reaches D.k D.hj := by
+  have la := A.blocked live awayA
+  have lb := B.blocked live awayB
+  by_cases side : D.bypass c D.j D.hk
+  · have rev := R.forcedPath c o
+    simp only [bypass, reaches, wiring, ri, rj, rk, si, sj, sk] at rev
+    exact (rev lb la outside (fun p => A.exclusive B sep p side) other).symm
+  · exact D.forcedPath c o la lb outside side test
+
+theorem earlier {a h c : V} (path : D.reaches a h) (lt : D.rank h < D.rank c) :
+    Path D.edge (fun v => D.rank v < D.rank c) a h := by
+  induction path with
+  | start => exact .start lt
+  | step _ e _ ih => exact .step (ih (Nat.lt_trans (D.order _ _ e) lt)) e lt
+
+/-- The second use of the same marking rule. For a target earlier than c
+    it suffices that the outside prefixes are disjoint before c. -/
+theorem singlePort {a b h c : V} {M : Marking D.edge}
+    (A : Arm M (fun v => D.rank v < D.rank c) a)
+    (B : Arm M (fun v => D.rank v < D.rank c) b)
+    (sep : ∀ v, A.here v → ¬ B.here v)
+    (lt : D.rank h < D.rank c) (pa : D.reaches a h) (pb : D.reaches b h) : False :=
+  A.exclusive B sep (D.earlier pa lt) (D.earlier pb lt)
+
+#print axioms Arm.lastSupplier
+#print axioms Arm.exclusive
+#print axioms bothOrders
+#print axioms singlePort
+
+end Network
 end ThreeGates
