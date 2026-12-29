@@ -1,0 +1,41 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cancellation-boundary",
+  "run": "cancellation-boundary-dec29",
+  "id": "check-boundary",
+  "question": "Let $m$ be a positive multiple of four. Take $m$ independent bits and $9m/2$ labeled rows. For every bit $i$ designate three distinct rows $j(i,1),j(i,2),j(i,3)$ with no row designated twice. A configuration consists of the bits, a partial matching of the complete graph on the rows and, for each unmatched row $j$, exactly one choice of a bit index. Choices may repeat across rows. Write $y_{ji}$ for the indicator that row $j$ chooses index $i$, zero for matched rows. Coordinates are the bits, all row matching indicators, all $y_{ji}$ and the products $x_i y_{j(i,t),i}$ for $1\\le t\\le d$. An instance supplies unary $m$, signed binary coefficients on the entire fixed coordinate list and a signed binary threshold. For $d=2$, is maximum score computable in deterministic polynomial time? For $d=3$, does the hull have for every simple cubic graph on these $m$ labels a face projecting on the bits exactly to its stable-set polytope, with a polynomial-time printable integer exposing direction of polynomial bit length?",
+  "family": "CHECK",
+  "test": "Evaluate the two assertions under the stated hypotheses.",
+  "verifies": "face-transfer",
+  "summary": "Two products per bit admit exact polynomial-time signed optimization and three expose every cubic stable-set polytope by projection",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Two directions give the same five stable sets on $K_4$ with $96$ versus $8{,}975$ tight configurations. Test any claimed dependence on completion counts against both.",
+  "prior": "Duan, Pettie and Su v6 Theorem 4.3 supplies weighted matching. Multiple-choice Boolean quadric, conflict-pair and degree-set models differ in row coupling or permitted costs. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-boundary/review.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-boundary/Boundary.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-boundary/check.py"
+  ],
+  "published": "2026-12-29T19:00:23Z",
+  "obligation": "boundary",
+  "premises": "Public disjoint port triples, $4\\mid m$ with $m>0$, $9m/2$ rows, unrestricted repeatable exits, unary size and signed binary scores. At $d=2$ the independent graph has $O(m)$ vertices and $O(m^2)$ edges. At $d=3$ both directions have coefficient magnitudes at most three and project all maximizing configurations for every simple cubic graph.",
+  "gap": "Only the two mixed configuration claims in the historical experiment are checked. Counts of completions can change under a different exposure with identical projected bits. No price for a common pair of lifts follows. Later parent results require separate review.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T18:52:28Z",
+      "test": "For $d=2$ fix the row matching and maximize out each bit with its two rows. Test whether the four unmatched-status values have either sign of mixed difference. Try to break a matching simulation by opposite slopes, negative singleton payoffs, ties, and competition with the original edge on the same pair. Compare a bonus edge for intersection or a private capacity-one vertex for union against direct enumeration on four interacting rows. For $d=3$ try one spare row per cubic edge and a local linear penalty forcing a selected incidence to match and every unselected incidence to choose its own bit. Test both lift and exclusion on $K_4$, including empty selection, stray edges, wrong labels and unused spare rows. Check size, bit lengths and convex combinations.",
+      "exposure": "No prior exposure to this ticket, proof or program results in this session or known earlier work on them. Saw the assignment metadata, repository instructions, GOAL, scoped researcher skill, workflow and statement only. General familiarity with weighted matching and stable sets."
+    },
+    "pin": {
+      "at": "2026-12-29T18:56:51Z",
+      "revision": "846a23e13ff2e9d4613fbddf7dd23eb4a43551f0",
+      "files": {
+        "programs/geometric-complexity/sprints/cancellation-boundary/EXPERIMENT.md": "c2b450cdb984ca37662313840efc0ddfc9ba6557dce2b2b6d810504faa7b355c"
+      }
+    }
+  }
+}
