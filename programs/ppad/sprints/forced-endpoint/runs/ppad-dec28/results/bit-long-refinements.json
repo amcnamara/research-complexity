@@ -1,0 +1,44 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-long-refinements",
+  "question": "For mass, keep first-link sources in bit-even-normalization and one substituted signed list with absolute mass $O(S)$, $K=\\lceil\\log_2 n\\rceil$ joint settings and common affine readings of rank $r$. Allow an unbounded number of additional ordinary literals per term. Does $r=\\Omega(S/(K\\log_2 K))$ persist, or can a family beat this order? Count joint use of settings, actual register gates and the entire substituted list. State any missing necessary condition for an arbitrary separator on explicit descriptions. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 13:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "PROOF",
+  "test": "Test whether a sparse long refinement can matter on every assignment remaining in a particular reading. Any truncation must control the product of residuals across all settings after restriction and include both literal polarities.",
+  "verifies": null,
+  "summary": "One signed list of first-link failures at linear absolute mass and $K=\\lceil\\log_2 n\\rceil$ joint settings attains affine rank $\\Theta(S/(K(\\log_2 K)^2))$ using $O(\\log_2 K)$ ordinary bits per term, beating the bounded-width order.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-even-normalization",
+    "extends=ppad-dec28/bit-logarithmic-helpers",
+    "uses=ppad-dec28/bit-joint-helpers",
+    "uses=ppad-dec28/bit-affine-budget",
+    "uses=ppad-dec28/bit-joint-cell",
+    "uses=ppad-dec28/bit-even-violations",
+    "uses=ppad-dec28/bit-extensions",
+    "uses=total-dec25/ge-unary-sparse-cost",
+    "uses=total-dec25/ge-check-seventeen"
+  ],
+  "subjects": [
+    "Signed subcube mass",
+    "Proof extensions"
+  ],
+  "significance": "One setting covers several odd changes at the same affine reading. Sharing nonnegative masks for each elementary symmetric coefficient pays for extra ordinary factors and saves a factor of order $\\log_2 K$ in rank. A separate rare conjunction changes the full residual product on an entire reading if deleted.",
+  "prior": "The earlier whole-change rule fixes a scalar after conditioning. The singleton construction shares one reciprocal expansion. Compare Braulov, Filmus and Smal Definition 2.1, Filmus et al. Theorem 4.17 and Proposition 4.18, Broder et al. equation (4) and Venkitesh Theorem 1.5. Priority remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-long-refinements/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-long-refinements/intervals.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-long-refinements/list.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-long-refinements/width.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-long-refinements/Intervals.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-long-refinements/Masks.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-long-refinements/replay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-long-refinements/physical.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-long-refinements/fiber.py"
+  ],
+  "published": "2026-12-29T10:39:01Z",
+  "obligation": "mass",
+  "premises": "One deterministic joint register with at most $K=\\lceil\\log_2 n\\rceil$ settings and affine readings of common rank $r$. Every term contains a complete first-link failure on the lifted count chain. One rational list sums to one on every original assignment under consistent substitution. For $S$ first-link switches it pays absolute mass at most $2112S$, ordinary width $O(\\log_2 K)$, $O(S/\\log_2 K)$ binary definition gates and input incidences at logarithmic depth and $S^{1+o(1)}$ printed bits for large $n$.",
+  "gap": "The sharp rank for arbitrary ordinary width remains open. The matching range $8\\le w\\le\\lfloor\\log_2 K\\rfloor$ uses an earlier candidate signed activity estimate for its lower bound only. Wrong gate rows, integer units and independent review are outside the result. No implication forces an arbitrary separator on explicit descriptions, with free mixed answers and merged sources, to provide such an exact identity at controlled cost."
+}
