@@ -1,0 +1,53 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-unsigned",
+  "question": "Fix any shared Boolean oracle $O$, also considering no oracle. A predicate is an explicitly printed Boolean circuit of arity $m$ with any oracle gates using $O$, charging references, inputs and all oracle wires. One deterministic polynomial-time bit test with access to $O$ takes a predicate and proposed member. On each accepting set of size exactly three it picks exactly one member, identically over all descriptions at that arity accepting the same set. There is no requirement on replies at any other size. The premise covers arbitrary circuits including computations of the given test. Is there a deterministic polynomial-time test with the same oracle returning zero on all nonmembers and selecting exactly one accepting word on each predicate with one, two or three members? For $m\\ge1$ can this use at most $12m(16m^2+18m^3)$ direct calls per candidate to the original test, with all internally executed calls, nested descriptions, setup, writes, decoding and failures charged under one polynomial clock? Separately, given a positive unary bound $K$, is one test polynomial in the entire input length enough to select exactly one word at each size from one through $K$? Neither conclusion requires agreement across new descriptions or retaining the earlier designated member. Evaluate also whether the premise implies $\\mathrm{FewP}^{O}=\\mathrm{UP}^{O}$ and the ordinary analogue. Give separate scopes and verdicts. Structural work only, no cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Freeze first test and exposure before deferred reading.",
+  "verifies": "bit-unsigned-choice",
+  "summary": "A polynomial time test agreeing on triples gives one choice per nonempty predicate up to a unary bound and implies $\\mathrm{FewP}=\\mathrm{UP}$, also relative to the same oracle.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Unsigned choice on small sets"
+  ],
+  "significance": "The four views force discovery in at least one direction for each pair. The least member of a terminal component gives a unique choice per input. Unary isolation implies $\\mathrm{FewP}^{O}=\\mathrm{UP}^{O}$ under the shared-oracle premise and $\\mathrm{FewP}=\\mathrm{UP}$ under the ordinary premise.",
+  "prior": "Theorem 2.16 of Faliszewski and Hemaspaandra reports an increasing-count refinement criterion. It does not yield one output at several sizes. Beigel separates the ambiguity classes relative to an oracle, excluding this premise there. Earlier related work in this session was disclosed at freeze. Priority remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-unsigned/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-unsigned/Switch.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-unsigned/Isolation.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-unsigned/audit.py"
+  ],
+  "published": "2026-12-29T10:59:31Z",
+  "obligation": "promise",
+  "premises": "Fix a shared Boolean oracle $O$ or omit oracle gates. A uniform deterministic polynomial time test picks one member on every exact triple, consistently across descriptions of equal arity, including circuits containing compiled executions of the test. All other sizes allow arbitrary replies. For $m\\ge1$ the cap of three costs at most $12m(16m^2+18m^3)$ direct calls per candidate. The clock charges printed wires, oracle inputs, construction, decoding, failure and nested work. The extension charges the entire unary $K$.",
+  "gap": "The primitive remains an assumption in each model. No extra external hypothesis was needed. This checks a proposed word. It gives no initial member, retention of the original winner, agreement of the new test across equivalent descriptions or graph routing. Lean covers the semantic switch and finite-set isolation alongside the pinned lemmas. Field implementation, resource accounting and path encoding are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T10:45:35Z",
+      "test": "Attack the promised-size boundary. Let the canonical winner vary arbitrarily from triple to triple at a fixed arity, including cycles on overlapping triples. On every other size allow answers to depend on syntax and candidate, including selecting all or none. Check whether padded descriptions compared across candidates really have the same accepting set, whether dummy collisions or nonmembers can masquerade as winners, and whether any existence inference uses a reply outside the premise. Test empty, singleton, pair, triple, small arities and repeated or reordered witnesses. Count worst-case direct calls on losing candidates as well as winners. For unary K challenge uniformity by tracking actual bit lengths through nested tests, unreached branches, failure rules and shared-oracle simulation. For the class consequence demand a parsimonious encoding of each nondeterministic path, including paths of different lengths with the same output, and a single polynomial clock on all inputs.",
+      "exposure": "This session previously covered forced endpoint conventions, agreement, locality two, exact three and the Boolean oracle question, joint choice and consistency, unary mass, ordered and unrestricted gate counts, parity, signed seam and margin, box side, reciprocal matching and projected width. In particular I have related exposure to earlier choice, small ambiguity and query arguments, the explicit oracle cost convention and sprint material. I do not recall checking the present unsigned selector transfer with this call bound or the full unary bound. This is not a fresh session."
+    },
+    "pin": {
+      "at": "2026-12-29T10:46:31Z",
+      "revision": "390219167ba0be009429305fcb5c067df08b8cef",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsigned-choice/Pair.lean": "c49721326e8c7437f219a4f84d73371645e0a109d8747438f009f8a82e29c067",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsigned-choice/Terminal.lean": "9447bb9bb5c0787eebe97a008ce4711319357280f14c1cb49e1ca8ac48590dfe",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsigned-choice/Views.lean": "f692a9550c5f5d195330d4f22978f76ea6fb980d568962654cdfbfd85eb9b953",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsigned-choice/bounded.md": "c1e2ad8b244783ffedb0e995f7a85c780f9ae0d15b6e9f0d019fb572e3abf6ae",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsigned-choice/check.py": "9b96dc0b863944cb30f52ac51b0e92186614e94783dcbada992f4345f404c5e1",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsigned-choice/choice.md": "457236da4b9127b90cc1e5977801aa9dc7238f22c1cd96ed54bd46bc6805f4e1",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsigned-choice/control.py": "da3337fbe694b09916fa90e48d4c1bb520b6e134cfccd1a6e331641162749806",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsigned-choice/cost.md": "c59f63656275cc2b7b3991dbea04e030e4e1704f2412256a7d272e3391ccd75b",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsigned-choice/evidence.md": "f8ad64c4b0dbcf5473a463787d1b23bae34fdc7185c275580fe3b8839fba6732",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsigned-choice/verify.py": "3f297027111796af69fb4731f84de3048029214c2cade13c3d987613b02798ac",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unsigned-choice/views.md": "c86f433b2bdc1f8562bacf1585abbf5f36dd79a8f8830233abc0ead09e8d62e7",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/results/bit-unsigned-choice.json": "961e62f4bc243a6d1b6fe912694af3c65d18512ed67a5f8acb61dd3e21b55440"
+      }
+    }
+  }
+}
