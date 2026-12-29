@@ -1,0 +1,64 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-blocks",
+  "question": "For fixed $C\\gt0$, all sufficiently large $n$, $u=\\lceil\\log_2(n+2)\\rceil$, a binary matrix $A$ of $n$ columns and $m\\le Cn$ rows, and integers $0\\le a\\le n$ and $16\\le g\\le\\log_2 n$, take masks $X$ with $a\\le |X|\\lt a+g$. Write $F_v(X)=[v\\in\\mathrm{span}_{\\mathbb F_2}(A_X)]$ for $v\\in\\mathbb F_2^m$. Let $B_1=n^{7/2}2^{3g/2+O_C(u/\\log_2 u)}$ and $B_2=n^{11/3}2^{g+O_C(u/\\log_2 u)}$. For each $j\\in\\{1,2\\}$ is there a positive binary AND/OR producer of size at most $B_j$ fixed by $A,a,g$ before the choice of mark or laws, on the mask alone, with the following properties? A distribution of test indices independent of $v$ allows a private positive circuit per index and fixed $v$, of size at most $n2^{g+O_C(\\sqrt u)}$ on the producer outputs, with error below $1/4$ on every mask for each $v$, over that distribution. For every fixed $v$ and laws supported on the positive and negative masks respectively, some such test has acceptance probability on the first law minus that on the second at least $1/2$. One list of $O_C(n)$ indices independent of $v$ provides exact deterministic decisions for each fixed $v$ by majority at total size at most $B_j$, including the common cost, with extra cost at most $n^2 2^{g+O_C(\\sqrt u)}$ per additional specified mark. There is no rank or nullity restriction, advice or flag. Both signs are required, and answers outside the interval are free. Count each physical gate once, with free inputs, constants, wires, depth and fan-out. Separately, fix all labels, split trees, requests, matching, constants and the singleton charge at the first core vertex of the exact Lift2 ordered split family before circuit choice. Let $P=16v_0$ be the number of raw star permissions at order $v_0$, $\\ell=\\log_2P$ and $L=\\log_2\\ell$. Require one deterministic nonuniform decision accepting all supersets of coherent binary edge-address rows and rejecting all subsets of words allowed by common two-entry edge tables satisfying the vertex parities, with zero error on both full closures and free gap. Count each physical binary AND, binary OR and unary NOT once, including complements of inputs and shared producers. The other conventions are unchanged. For all sufficiently large orders and integers $16\\le g\\le\\ell$, are size bounds $P^{7/2}2^{3g/2+O(\\ell/L)}$ and $P^{11/3}2^{g+O(\\ell/L)}$ each achievable with at most $\\lceil\\log_2(1+\\lfloor P/g\\rfloor)\\rceil$ NOTs? Is $K_b(P)\\le\\ell-L+O_b(1)$ for every fixed $b\\gt7/2$ at total size at most $P^b$, including the literal $P^{15/4},P^4,P^8$ caps, where $K_b$ minimizes NOTs under the cap? If you are awaiting a citation after recording your independent test and exposure with the freeze command, yield the turn immediately so the queued citation can reach you. Continue only on the designated citation and pin before inspection.",
+  "family": "CHECK",
+  "test": "Record your own competing explanation, independent adverse test and prior exposure with freeze before receiving the citation. Separate your assessment of each assertion, including the application, with exact scope and verification limits.",
+  "verifies": "l3-common-laws",
+  "summary": "Confirmed both positive producer prices, a common exact list for all marks and the Lift2 bound $K_b(P)\\le\\ell-L+O_b(1)$ for every fixed $b>7/2$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-review-sharing",
+    "uses=lift3-dec28/l3-review-width",
+    "uses=lift3-dec28/l3-interfaces",
+    "uses=lift2-dec27/l2-check-uniform"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "binary span programs",
+    "shared negations",
+    "sampling"
+  ],
+  "significance": "Two groups of coordinates suffice through a block of rank changes. The exceptional trials may vary with the mark. A fixed common list survives that variation and tests each further specified mark at the incremental price.",
+  "prior": "The earlier shared scan used degree $15/4$ with a refresh at every permission. Lipton and Young Theorem 2 explains logarithmic support in the number of opponents. Kardeş v1 Lemma 5.1 gives a width-dependent exponent for general monotone functions. The block refresh and common terminal observations require separate arguments. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-blocks/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-blocks/Common.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-blocks/Terminal.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-blocks/menu.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-blocks/stride.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-blocks/verify.py"
+  ],
+  "published": "2026-12-29T09:18:49Z",
+  "obligation": "circuit",
+  "premises": "For fixed $C>0$, all sufficiently large $n$, binary $A$ with $n$ columns and $m\\le Cn$ rows, integer $0\\le a\\le n$, $16\\le g\\le\\log_2 n$ and $u=\\lceil\\log_2(n+2)\\rceil$, decide both signs of $v\\in\\mathrm{span}_{\\mathbb F_2}(A_X)$ on $a\\le|X|<a+g$ from permissions alone. No rank or nullity restriction. For each of $n^{7/2}2^{3g/2+O_C(u/\\log_2 u)}$ and $n^{11/3}2^{g+O_C(u/\\log_2 u)}$, one positive producer precedes all marks and laws. A common distribution of indices gives pointwise error below $1/4$ for each mark with private positive size $n2^{g+O_C(\\sqrt u)}$. Each pair of opposite laws admits advantage at least $1/2$. One list of $O_C(n)$ indices independent of the mark gives exact majority within each total, with $n^2 2^{g+O_C(\\sqrt u)}$ per further mark. Fix the labelled Lift2 ordered split family, trees, requests, matching, constants and first-core singleton. For $P=16v_0$, $\\ell=\\log_2P$, $L=\\log_2\\ell$, every large order and $16\\le g\\le\\ell$, both full closures have one exact decision with free gap at each of $P^{7/2}2^{3g/2+O(\\ell/L)}$ and $P^{11/3}2^{g+O(\\ell/L)}$ and at most $\\lceil\\log_2(1+\\lfloor P/g\\rfloor)\\rceil$ NOTs. Thus $K_b(P)\\le\\ell-L+O_b(1)$ at each fixed $b>7/2$, including the literal $P^{15/4},P^4,P^8$ caps. Deterministic nonuniform decisions. Charge each physical binary AND, binary OR and unary NOT once including shared producers and input complements, with inputs, constants, wires, fan-out and depth free.",
+  "gap": "The private bound assumes all common outputs are already paid. No literal degree $7/2$ conclusion, separate hidden-block or late-data verdict, or lower comparison. Lean proves sample counts under projection hypotheses and a single list from pointwise error. The complete scan, random construction and physical totals remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T08:38:52Z",
+      "test": "First try to separate correctness for one fixed mark from a producer fixed before every mark. At a single prefix use span members, outside marks that agree with members on a partial projection, and zero, on masks with repeated columns or a rank change at a boundary. Test whether a mark-dependent exceptional event, a silent or aliased reply, or conditioning on the selected wiring can invalidate the per-mask distribution guarantee. Check the order of the law, mark and index quantifiers and the cost of fixing one common list by counting all mask and mark pairs. Independently count gates that really have the same inputs across marks, index choices, blocks and projections, including dense queries, moving boundaries, routing and votes. Test both size estimates at both extremes of width, clipped intervals, and separately price the padded host selector, literal caps and strict exponent slack above seven halves.",
+      "exposure": "Returning CHECK. I reviewed the previous shared coded projection bound at degree fifteen quarters, including scalar and table transfers, auxiliary and rank guards, product decoding, width coefficients, direct padding and the named host. I saw its proposed shorter translation target of degree eleven thirds. I also reviewed the earlier image, width, weight and law claims and have seen older program records, search matches and prior literature. For this assignment I have opened only the scoped startup and statement, with no inspection of the new parent, supervisor test or new search results before freezing."
+    },
+    "pin": {
+      "at": "2026-12-29T08:39:29Z",
+      "revision": "0c3d11cfeba262dadb159f21d327160a1b84e977",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-common-laws/Hidden.lean": "89c8fe7d1cf5712523ba61587b288f428e70d80e46eb489b8b31bc09d25ed74f",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-common-laws/Read.lean": "0c88fcd86eda355ee44e5d4b5bdeeada00cc1fa1eea921ed6da73a09acc0c860",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-common-laws/blocks.md": "a3a7e8a383df78f20c9416081bb4e1aea386f4c34a7d4bf7d42a6a291adff374",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-common-laws/blocks.py": "1dd10b524540d46bd11edfb29427a8da1995eb83c4fc7ac493f0ba64991062a0",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-common-laws/extension.md": "dd441bfff507abb0e62d903f72f895380730c0ce0354ade8da541bb1f91a767e",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-common-laws/hidden.md": "ba21273e6bc8faf0612dcbf04d406e9dc3420ce2015101661dadefbc3e60b30f",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-common-laws/host.md": "2dcb959441a17e7270213e8353f591ea0cfaba2649b2074697c8fb87424bcd7e",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-common-laws/join.py": "f8ac5b72e50b9d58ac7b11dbcc9e32070368d279a6a73b30bf640cc18ce1c81c",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-common-laws/large.md": "f73d64fac92935e04ca0cdb113cdb74b171e75dc37f27a9744f31039d7311deb",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-common-laws/laws.md": "f2f48a47a8a7013c6532bcbbc1549db8a1ca28037be40bac15bc3ac8df946f50",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-common-laws/reads.py": "b586ddef3968dd257e52e93be5c6b5f9cfe86c76c08fea8d78c146369d768ee0",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-common-laws/record.md": "1a8130f4e07788324193e8890d6ecb1d63315a11dc4161641d292429456cf78f",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/results/l3-common-laws.json": "05fc67da4bad930e66dd5feae942a6232e9d1f59118977fc0c0fdf51fb089c49"
+      }
+    }
+  }
+}
