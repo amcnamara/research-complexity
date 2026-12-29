@@ -189,9 +189,35 @@ def counts():
     print("partial cover counts", checked)
 
 
+def whole_projection():
+    # Two paths of two positions each, a spare and two unrelated padding bits.
+    # Binary data predicate (x0 and x1) or x2. Try all nonempty intervals.
+    checked = 0
+    m, q = 3, 7
+    for start in range(m+q+1):
+        for end in range(start, m+q+1):
+            allowed = [(l, max(0, start-l), min(m, end-l))
+                       for l in range(q+1) if max(0, start-l) <= min(m, end-l)]
+            assert len(allowed) <= m + end - start + 1
+            for x in range(1 << m):
+                data = (x & 3 == 3) or bool(x & 4)
+                for y in range(1 << q):
+                    j = y.bit_count()
+                    if not start <= x.bit_count() + j <= end:
+                        continue
+                    path = (y & 3 == 3) or (y & 12 == 12)
+                    mapped = any(j >= l and (x.bit_count() > hi or
+                                             (x.bit_count() >= lo and data))
+                                 for l, lo, hi in allowed)
+                    assert (path and mapped) == (path and data)
+                    checked += 1
+    print("whole projection cases", checked)
+
+
 if __name__ == "__main__":
     selection()
     affine_cycle()
     clipped()
     paths()
     counts()
+    whole_projection()
