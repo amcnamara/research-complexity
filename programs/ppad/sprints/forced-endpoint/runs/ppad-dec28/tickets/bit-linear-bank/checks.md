@@ -1,0 +1,75 @@
+# What a shared linear bank must pay
+
+**Candidate for sharing.** On the [selectable-path prints](../bit-shared-transcripts/routing.md) a polynomial binary bond and $`t=o(r)`$ complete ternary answers require **at least** $`(1/(2H_2(1/3))-o(1))k`$ physical products on one history, where $`k=\lfloor r/3\rfloor`$ and $`H_2`$ is binary entropy. The constant is about $`0.5445`$ per crossing pair. This holds after arbitrary redesign within the model, even granting unlimited preprocessing depth and wires. A larger linear number of products might suffice. The unrestricted transfer remains open.
+
+The family has $r$ data positions among $`n=\Theta(r)`$ Boolean parameters, each printed once, on a fixed locality-two wiring with vertex length $`m=\Theta(r)`$ and full print length $`N=\Theta(r\log r)`$. Every parameter assignment is promised. A bounded fan-in Boolean circuit with $`O(r)`$ gates and wires computes the required bit. It can read the entire print and use any values on mixed instances. Recovering all labels of a path or a joint distribution is a stronger output requirement. None of the lower bounds places that requirement on the separator.
+
+## Which choices are free
+
+The controller is exact and deterministic. Only complete trits change its history. It may choose a different order, circuit, binary tree and filling at every history. A trit is an affine combination over $`\mathbb F_3`$ of inputs and products of two affine forms. Preprocessing wires are counted at their receivers, a physical product is counted once over the history, and the final mixing is free. With linear budgets the dense coefficient lists can still take $`O(nt)`$ trits per path. Controller unrolling and leaf descriptions are [separate costs](price.md#model-and-order-of-choices). A leaf over $`\mathbb F_2`$ has bond at most $D$ if its cut factorizations from the tree have widths at most $D$. Sums on the same tree use summed widths. Only reached promised entries are prescribed. Random choices below fix nonuniform circuits before evaluation and introduce no error.
+
+| Scope | Result | What remains free |
+|---|---|---|
+| [Every implementation](price.md) | At any cut on the history of the all-zero parameter input, a decomposition of all mixed matrices on opposite $k$-sets needs $`(1/H_2(1/3)-o(1))k`$ rank-one terms for $`k=\Theta(r)`$, $`t=o(r)`$ and polynomial $D$. A product gives at most two terms, a square at most one. | Arbitrary final reuse, cancellation, coefficients on the terms even nonlinear in frequency, and every completion. Inequality (3) prices a residual separately. |
+| [Any given linear-cost bank](squares.md) | The same trits have a linear-cost implementation using only dense, projectively distinct square operands forming a balanced code. Every answer can use every available square with nonzero weight. | The linear cost constant changes. The transformation preserves the actual reached sets even with causal adaptive choices. |
+| [A single list of observations](rectangles.md) | With $`O(r/\log\log r)`$ trits and linear physical cost, on **every** cut and at **every** response one side of each constant-transcript rectangle has size $`r^{o(1)}`$. | The claim gives no upper bound on actual completion rank. It excludes relying solely on one fully specified rectangle at a leaf. |
+| [A capacity test](control.md) | A shared code circuit meets capacity $k$ for every pair of disjoint $k$-sets on the same linear-size wiring. On all large blocks the numerical estimates (2) and (3) allow $`D=1`$. | The shorter list of $`O(\log r)`$ trits still forces $`\log_2 D=\Omega(\sqrt{r/\log r})`$. The numerical estimates can be loose. |
+| [All three tests together](joint.md) | On one member of the wiring family a single linear bank has full capacity, passes both numerical tests and leaves only tiny rectangles, yet $`\log_2 D=\Omega((\log_2 r)^{5/4})`$ for every tree and completion. | The baseline answers are fixed. They can be processed arbitrarily and supplemented by the limited additional adaptive queries specified in that proof. |
+
+The joint example has $`t=\Theta(r/\log\log r)`$. The rank witness chooses a routing **after** the tree, using several switch patterns with identical observations. Its filter uses all forced cross pairs, including pairs at different offsets in a subset. The low rank of the filter transfers the diagonal lower bound to every filling. An additional $`O(2^{2\lfloor(\log_2 r)^{3/4}\rfloor})=o(r)`$ trits could reveal the entire special region and remove this witness. That would still leave the rest of the family to be computed.
+
+**Ordinary separators.** For every Boolean circuit deciding the bit, one can pin paths between any two disjoint $k$-sets to reduce the scalar to equality. The [previous doubled-graph argument](../bit-shared-transcripts/capacity.md) gives capacity at least $k$ even after redesign. This allows many pairs to communicate without paying one wire per pair. The product price requires an observation scheme. No such scheme with the stated costs follows here from a general Boolean circuit.
+
+## Exposure and change from earlier work
+
+I produced the preceding common-tree, paired-feature, ternary-test, reached-rank and shared-transcript analyses. Before comparisons I predicted a high minimum rank even at linear budgets and failure of capacity alone to certify it. The adverse case was a deep shared encoder with dense products and few actual wires. The capacity prediction survives in the examples. The rank prediction for **every** linear constant is unsettled. The subsequent prediction that restricting to a good square code would leave the model unchanged was tested by the exact cancellation construction in [squares.md](squares.md).
+
+* The selectable masks, compilation, communication comparison, dense filter and shallow wire obstruction are from [bit-shared-transcripts](../bit-shared-transcripts/checks.md) at `7a930354fed7352b06bd7f8dafb15929da95c900`. Its fixed dense test bounded rectangles on the product used in its proof and used $`O(r\log\log r)`$ field operations for shared transforms. The joint construction here bounds rectangles on the **whole** parameter cube, with linear cost before mixing. Its bond lower bound is smaller. Its physical depth can grow. The earlier shallow obstruction remains applicable at its stated depths.
+* [Mask survival and the square induction](../bit-ternary-tests/proof.md) are used at `a34a57f52c2a23aeea7aa1a7c23c9fe5da57fadd`. The control with few responses reuses that induction. The [single-trit and common-subspace price](../bit-reached-rank/proof.md) at `e34a0292db91d516237b1c41cb8b847b8d03a2b4` remains useful even for a full-rank mixed matrix. The present product price has no common-subspace hypothesis.
+* The [simultaneous random trits](../bit-reached-rank/tests.md#no-large-fully-reached-rectangles-across-any-cut) at `dfb324f053c5abc5e8a2c25ee075e914b1bb98f7` used $`O(m/\log m)`$ trits for polynomial rectangle ceilings without a linear physical implementation. The new bank spends more trits and requires only linear wiring and products before the free mixing.
+
+## A tensor rank consequence for the fixed list
+
+The [polar map](rectangles.md#reduce-the-question-to-bilinear-maps) has output span of dimension $`L=\Omega(h\log h)`$ or more on every pair of $h$-spaces. Take two disjoint sets of $k$ parameter sites each, $`k\ge h`$, and form the $`k\times k`$ mixed matrix of each response. On any $h$-dimensional column space the images under all these matrices together span at least $`k-h+1`$ dimensions. Otherwise an $h$-dimensional annihilator would contradict the polar property. Thus [Dvir, Definition 1.1 and Theorem 1.2, version 2](https://arxiv.org/pdf/2511.02670v2#page=2) give tensor rank at least $`2k-2h+1`$.
+
+One can keep the full span guarantee here. Suppose $a$ rank-one matrices span the mixed slices. Choose an $h$-space of row directions annihilating the first $`k-h`$ left factors and an $h$-space of column directions annihilating the next $`k-h`$ right factors, using all remaining terms if either list is short. Restrictions to these two spaces have image span at most $`\max(0,a-2(k-h))`$, as each surviving term supplies at most one output direction. Consequently
+
+```math
+a\ge 2k-2h+L .
+```
+
+The mixed coefficients between disjoint sets are determined even on the Boolean cube by four-corner differences. A reimplementation of these exact observations therefore needs at least this many squares, or half as many general products. The same reasoning works with any two disjoint blocks of sizes $`k_1,k_2\ge h`$, replacing $`2k`$ by $`k_1+k_2`$. This prices a vector of specified observations. A separator can choose to compute just the bit.
+
+## Next decision
+
+Test the arbitrary common weight of [inequality (1)](price.md#a-common-weight-on-all-frequencies) on the selectable masks after discarding dependent off-diagonal square vectors as in [the normalization](squares.md#what-could-still-matter). In particular, for every remaining linear-size bank at sublinear depth, can one find a cut, a set of reached diagonals and a single unit-diagonal weight for which the sum of the actual frequency ranks is smaller than the diagonal count by a superpolynomial factor? A positive answer suffices for the obstruction. A negative answer for one bank would limit this filter method and still require a separate test of its completed scalar. Neither a new full-capacity graph nor a good code alone would resolve that decision.
+
+## Replay and verification scope
+
+Run from the checkout root with assertions enabled, the pinned Lean installation and sibling Mathlib.
+
+```sh
+ticket=programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-linear-bank
+python3 -B "$ticket/audit.py"
+node graph/github_math.cjs "$ticket"/*.md
+for part in rectangles price control joint squares; do
+  sed -n '/^```sh$/,/^```$/p' "$ticket/$part.md" | sed '1d;$d' | bash -e || exit 1
+done
+```
+
+The [finite audit](audit.py) gives the following producer checks.
+
+* All $`6{,}561`$ pairs of ternary two-by-two matrices pass the shifted character and three-rank tests. There are 27 scalar translation checks. All $`19{,}683`$ coefficient functions on the ternary plane give total charge at most 18 on its twelve lines, with equality attained.
+* A ternary projective code of length 40 and dimension four has 80 nonzero inputs. On each resulting support of size 27 the restricted encoder has full rank. The audit checks $`6{,}561`$ polarized differences.
+* On twelve sites it checks $`2{,}211`$ balanced cuts with left size four through six. The best matching always has at least three compatible two-pair subsets. Of $`103{,}366`$ checked cells, $`28{,}995`$ are free and get a sample filling. The filter identity holds. The four-marker example checks $`1{,}024`$ switch assignments, largest fiber five. A separate test uses 729 pairs of three-component vectors for the coefficient sum with multiplicity three.
+* For the square redesign, 81 scalar inputs with offsets and weights pass. On all 64 Boolean inputs an adaptive example gives first-reply counts 24, 18 and 22 and reproduces the second answer on each branch. It retains the original 48 squares while extending to 60 projectively distinct squares on each branch, every available coefficient nonzero. This tests the algebra and timing. The asymptotic concentration bounds are separate hand proofs.
+
+Lean 4.19.0 with Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` and `--trust=0 -DwarningAsError=true` checked [the pivot bound](Cross.lean), [weighted character filter](Phase.lean), [rank sum with an injective step](Line.lean), [all cross pairs and frozen coefficients](Joint.lean) and [the signed square identities](Sim.lean). The axiom reports for these seven statements and the imported [binary filter](../bit-shared-transcripts/Dense.lean) use only `propext`, `Classical.choice` and `Quot.sound`. The printed paths, graph and mask arguments, probability estimates, rank decompositions, asymptotics, physical costs and the applications with the indicated hypotheses are hand derivations. None of this constitutes independent review.
+
+## Comparison and search limits
+
+* [Forbes and Guruswami, Definition 4.1, November 2014](https://arxiv.org/pdf/1411.7455v1#page=11) give the two-source rank condenser formulation. See also the [conference record](https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2015.800). Here the map is a symmetric polarization with a stipulated linear wire and product budget before dense mixing. The [Dvir preprint](https://arxiv.org/pdf/2511.02670v2#page=2) of December 2025 is the comparison for dimension spreading above. A later published version was not resolved.
+* [Spielman, IEEE 1996, abstract](https://www.cs.yale.edu/homes/spielman/PAPERS/linearTimeIT.pdf#page=1) gives linear-size logarithmic-depth encoders. See the [conference record](https://doi.org/10.1145/225058.225165) and [journal record](https://doi.org/10.1109/18.556668). The ternary encoder proof here includes its distance and wire count. The [prime-alphabet comparison](squares.md#what-could-still-matter) uses [Jeronimo, Theorem 1](https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2023.60). The new simulation preserves prescribed probes with no requirement to decode.
+* [Kopparty, Lev, Saraf and Sudan, Theorem 8, March 2010](https://arxiv.org/pdf/1003.3736v1#page=5) and the [journal record](https://doi.org/10.1007/s10801-011-0274-8) are the comparison for the small-field entropy exponent. The translations here must work simultaneously for different slopes in different coordinates. [Lubetzky and Stav, Claim 2.5](https://arxiv.org/pdf/0806.1919v1#page=9) and the [journal record](https://doi.org/10.1109/TIT.2009.2023702) concern the rank product used after working in one field. The choice of a common multiplier in the characteristic-two character sum uses the freedom off the reached set.
+
+I searched the program and cumulative indices with semantic retrieval for terms including ternary linear forms, partial matrix rank, Kakeya, dimension spreading, balanced codes and square circuits. The local history index warned of staleness. The offline academic search included rank condensers, cross-characteristic rank and linear-time encoders. Its partial snapshots were arXiv 316 through 25 December 2026, S2AG CS from 10 November 2026 and Crossref-to-arXiv from July 2026. One broad search reached the temporary storage limit. Narrower title, identifier, reference and citing-paper searches and the primary texts above supplied the comparisons. Preprint and publication coverage differed for the coding and index-coding papers. There were gaps in the citation graph for the small-field Kakeya identifiers, the rank condenser conference DOI and the Spielman journal DOI. I found only the conference identifier for the prime-alphabet comparison in the local title search. Priority remains open. The new derivations use the indicated internal constructions and standard elementary estimates, with the dimension-spreading corollary also proved directly here.
