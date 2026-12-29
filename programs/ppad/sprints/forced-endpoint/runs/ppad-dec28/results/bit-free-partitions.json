@@ -1,0 +1,37 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-free-partitions",
+  "question": "For structure, replace the auxiliary endpoint law of bit-many-cuts by the final decision on actual printed fields, with every mixed answer free. Test a transfer from polynomial-size ordinary separators to polynomial-size decomposable Boolean circuits on the same inputs, allowing arbitrary redesign, unrestricted partitions and reuse of each physical gate. Seek a counterexample with easy colour on a source-valid subfamily and a superpolynomial bound on every completion there, or a simulation with explicit costs. Explain the exact reach to full separators. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "WIDTH",
+  "test": "Demand an actual forced bit that varies with the hard printed fields. Check both colours and account for redundant fields, repeated copies, any projections and nonuniform advice before using a balanced rectangle obstruction.",
+  "verifies": null,
+  "summary": "At $K=2$ a linear formula separates a two-edge family where even disjoint essential inputs at AND cost $2^{\\Omega(m)}$ gates in negation normal form, with mixed answers free.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-common-trees",
+    "uses=ppad-dec28/bit-many-cuts",
+    "uses=ppad-dec28/bit-width"
+  ],
+  "subjects": [
+    "decomposable circuits",
+    "Boolean circuits",
+    "matrix rectangles"
+  ],
+  "significance": "The full minimum is $2^{\\Theta_K(N/\\log N)}$ even with syntactic overlap on inessential variables. On a source-valid subfamily a single overlapping AND or a second bank of data bits suffices for linear size. Duplicating $o(m)$ sites fails. A physical-wire estimate also prices outside reads of any redesigned ordinary NNF.",
+  "prior": "bit-common-trees already gives the basic DNNF counterexample for fixed output polarity. Bova et al. give the graph-CNF and rectangle arguments. Jukna Theorem 3 and Lemmas 6 and 7 give the semantic reduction. The two-colour control, overlap and duplicate costs and repeated-site tests are candidate additions. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-partitions/proof.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-partitions/face.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-partitions/reads.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-partitions/Edges.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-partitions/Splice.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-partitions/check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-partitions/checks.md"
+  ],
+  "published": "2026-12-29T06:42:53Z",
+  "obligation": "structure",
+  "premises": "Fix $K\\ge2$ and the complete fixed-width print of length $N=\\Theta_K(m\\log m)$. Exact AND/OR circuits have literal or constant leaves, arbitrary partitions, shared physical gates and even a free output polarity by length. Each AND has disjoint essential inputs. Pin one occurrence per site on the two-path family. Every mixed output remains free. The graph can be fixed nonuniformly. The larger varying-order family also has a uniform polynomial ordinary formula.",
+  "gap": "The small ordinary rule is on a subfamily. A conversion for the full promise alone is equivalent here to excluding the ordinary full separator. Linear use of shared sites is affordable, even with one overlapping AND. In general NNF, forcing repeated selected reads on both sides without the alternative of many positive reads remains open. No claim for arbitrary internal NOT, signed cancellation or answer error."
+}
