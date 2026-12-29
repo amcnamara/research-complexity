@@ -1,0 +1,36 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-shallow-labels",
+  "question": "Starting from bit-simplex, require a fixed circuit layout for each length with the printed endpoint instance supplied as literal parameters and the two grid coordinates as inputs. Test whether polynomial-size constant-depth unbounded fan-in Boolean labelling, with bounded occurrences of the printed parameters or a quantified copying cost, still gives the signed all-triangle bijection. Identify the first obstruction under a smaller labelling model. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 07:17:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "GEOMETRY",
+  "test": "Test carry propagation, boundary overrides, unused columns and junctions of two active lanes. Compare depth on coordinate bits alone with depth including variable wiring names and charge the whole circuit print.",
+  "verifies": null,
+  "summary": "One literal per input bit suffices for constant-depth signed labelling with sharing. Preserving the same tile placement in trees requires $\\Omega(m^2)$ name leaves.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-simplex"
+  ],
+  "subjects": [
+    "geometry",
+    "locality",
+    "formulas"
+  ],
+  "significance": "A fixed constant-depth labeller realizes the signed embedding using each printed bit once. The matching depth tradeoff separates raw literal use from the cost of copying at internal gates.",
+  "prior": "Chen and Deng TR06-037 Section 5 already decode all triangles. Beame et al. arXiv:1608.01932v1 Lemma 2.5 and Proposition 8.1 give the classical address partition and formula method. Here the profiles occur in disjoint wiring fields with the entire mutual graph promised. Priority is open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shallow-labels/layout.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shallow-labels/layout.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shallow-labels/check_layout.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shallow-labels/obstruction.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shallow-labels/controls.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shallow-labels/check_print.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shallow-labels/Tags.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shallow-labels/Prefix.lean"
+  ],
+  "published": "2026-12-29T03:50:54Z",
+  "obligation": "alternative",
+  "premises": "Fixed $K\\ge1$, explicit wiring and tables, exact Boolean labels on the parent grid. The joint layout has depth at most $32$, one literal slot and one raw wire per input bit, and $O_K(m^2\\log(m+1))$ printed bits. All valid sources preserve every witness and sign. With fan-in $b$, fan-out $F$ and constant raw incidence, optimal placement-preserving depth is $\\Theta(1+\\log_b m+\\log_F m)$ even on unique blue instances. Label trees need $\\Omega(m^2)$ name leaves. At $K\\ge2$ deciding the unique bit needs $\\Omega(m^2\\log m)$ name leaves, also on the live slots of the geometric print.",
+  "gap": "The tree bounds count occurrences. Unrestricted sharing defeats their conversion to gate counts. The decision bound is linear in the full geometric print and gives no unrestricted time separation. Test whether regrouping the two mutuality checks tightens the tree bound for generating labels at $K=2$. Lean covers the active three-edge and prefix graphs. Placement, resource and counting arguments await independent review."
+}
