@@ -1,0 +1,50 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-pool",
+  "question": "Fix $n\\ge1$ independent Boolean inputs and either parity indicator on their full cube. A common acyclic pool has at most $r$ binary AND or OR gates, arbitrary depth, free constants, complements and fan-out. A term is a possibly empty conjunction of any literals on inputs and any intermediate or final pool outputs evaluated on the same row. Form a finite real linear combination of terms, exactly correct on every row, with arbitrary precision. Count the sum of absolute coefficients including any constant. Top products and addition consume no pool gates. Minimize over pools and combinations. For all integers $r\\ge0$, writing $r=3q+j$ with $j\\in\\{0,1,2\\}$, does the minimum equal $1$ for $n=1$ or $r\\ge3n-4$, and $2^{n-1-q}(3/4)^{[j=2]}$ otherwise? With up to $b\\ge0$ additional binary XOR gates also allowing free complements, is the minimum given by the same rule with $r$ replaced everywhere by $r+3b$?",
+  "family": "CHECK",
+  "test": "Check both bounds under all the given hypotheses and costs. Only structural review, no solver development or cryptanalysis. Protected from claim to 07:32:48 UTC unless a decisive verified conclusion warrants earlier handback.",
+  "verifies": "bit-reconvergence",
+  "summary": "Confirmed the exact shared-pool parity mass on the full cube, including the factor $3/4$ at remainder two below saturation and effective budget $r+3b$ with extra XOR gates.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Shared parity mass"
+  ],
+  "significance": "The same square weights control all products even with signed cancellation. One output per private gate preserves correlations at reconvergence. The comparison also covers unequal phase weights when only pairs remain.",
+  "prior": "The pinned pool.md credits Schnorr (1974) for gate elimination and distinguishes Chen and Kabanets, Section 3.3, on single-output correlation. Neither is needed as a premise. Priority and later revisions were outside this review.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-pool/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-pool/Check.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-pool/witnesses.py"
+  ],
+  "published": "2026-12-29T04:34:26Z",
+  "obligation": "sharing",
+  "premises": "Either parity indicator on the full independent cube, exact finite real sums with all coefficients charged, and one acyclic pool shared by every conjunction. Free complements, constants, fan-out and top products. After restriction, the same signed weights on each terminal pair handle all terms. Private contraction uses one output across all its uses.",
+  "gap": "No gap found in the pinned statement. Lean checks local and arithmetic lemmas. The DAG reduction and tensor argument remain hand proofs. A broader separator transfer needs control of both mass and shared gate count. Linear gate budgets already allow unit mass.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T03:58:13Z",
+      "test": "First target the fractional step at n=3 and r=2. Overlap two binary gates and also feed the first into the second while retaining both wires. Enumerate common pools up to complement, close the available truth sets under every intersection including the full cube, and test both parity targets against exact signed upper and dual certificates. A cheaper signed combination with cancellation, or a lower bound treating intermediate literals as independent inputs, could invalidate the formula. Audit the worst branching under variable restrictions with fan-out and reconvergence, both residues next to the mass-one threshold, and the two simulation directions for extra XOR gates.",
+      "exposure": "Same CHECK session as bit-check-model, bit-check-agreement and bit-check-two. I saw the sprint and program context on signed mass, parity and shared intermediates, and reviewed the endpoint model and labelled trace reductions. I know general parity and linear-programming arguments. No prior inspection of this pool proof, implementation or verdict."
+    },
+    "pin": {
+      "at": "2026-12-29T03:58:36Z",
+      "revision": "d717ca7da893cf804135af4d939a81f3362919b0",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/Frontier.lean": "1b3a987c04c73b02136416f19df59b85794c682f180a84f7420c4061157e40c2",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/Mass.lean": "e31185758d1cc22eeeb3c100438a2b5d295b5497ac9183127b3a709dc469e14b",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/Path.lean": "07dedb0209b9cb9064663f7fb0896bcb4980bd3924dab2ce475ddd17d9555edf",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/comparison.md": "50e3552cf3fb53a7f26791984ecdb3b424eb8cad9058c6250969add8905af0a7",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/controls.py": "d4acd81b3368fd43bc76d44cba5ab217a87d05aaa882ba7b27d381b5d720d3cc",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/diamonds.md": "f566476001cd9f8d5ded2cad62e8b56a4e44e374780dd5f8dc4f789ccd035eae",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/pool.md": "84c30512592af6de1e93d30b457dc5ccbb988c57921ef6ebcd23757ca65b8802",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/prices.py": "45a3179bbf130b41592088c946ef0a626ad659aaf76139b3efee1b20f15585fa",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reconvergence/sharing.md": "3b5289a7519412ae43f3a4d6ec0591233e93ee29c3e27cd259b2d41056c2682f",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/results/bit-reconvergence.json": "c05d7028771a3114292f1acd8f390daf8e6cc3e02d1218138c4162b896b9cfbc"
+      }
+    }
+  }
+}
