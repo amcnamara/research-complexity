@@ -1,0 +1,73 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-projected-width",
+  "question": "At width $m$, print two maps $S,P$ on $m$ bits, each output specified by a two-bit arity at most two, two ordered one-based binary names of width $\\lceil\\log_2(m+1)\\rceil$, and four truth bits, unused fields zero. Require $P(0)=0$, $S(0)\\ne0$, $P(S(0))=0$. Edges require both $S(u)=v$ and $P(v)=u$. An answer is a nonzero vertex of total degree one, with loops counted twice. For each width one nonuniform map prints a pair in the same format of width $M=M(m)$ by constants and possibly complemented individual old print bits, allowing arbitrary reuse in all headers, names and truth fields. On every source-valid input including mixed first bits the output must be source-valid. Each new vertex coordinate may be named at most three times jointly across the two target maps, counting every actual argument even when ignored. A fixed coordinate selection must map target answers bijectively onto old answers preserving source versus sink and first bit. Is $M=\\omega(m\\log(m+1))$ necessary? Does the lower bound still hold when correctness is required only on inputs whose mutual graph is a two-edge path from zero and isolated vertices? Separately, for $n=2^k$, must nonuniform Boolean circuits of fan-in two with arbitrary fan-out computing the entire vector $(X_{A_i})_{i=1}^{2n}$ on all $n$-bit tables and $2n$ independent $k$-bit addresses with collisions use $\\omega(n\\log n)$ physical gates? Give separate verdicts and state any additional premises. Structural work only. No cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Freeze exposure and an independent test before deferred reading.",
+  "verifies": "bit-variable-projection",
+  "summary": "Under four preprint inputs, confirmed $M=\\omega(m\\log(m+1))$ on all valid prints and already on two-edge paths, and $\\omega(n\\log n)$ gates for simultaneous bit lookup.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Projected width",
+    "Simultaneous lookup"
+  ],
+  "significance": "The unique sink checks simultaneous lookup even with unrestricted path length. Joint use bounds name supports. A separate direct reduction tests arbitrary sharing in a vector circuit. The two classes cancel placement costs per physical pair, and selector counts are bounded before scaling.",
+  "prior": "The pinned result extends bit-linear-uses. The November 24 OpenAI papers provide both branches of the spectral argument. Liao, Sotiraki and Zampetakis, Theorem 3.11, concerns fixed-locality search completeness. Holmgren and Rothblum, Lemma 8, counts comparators. Priority is open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-projected-width/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-projected-width/Names.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-projected-width/Equality.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-projected-width/Pattern.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-projected-width/labels.py"
+  ],
+  "published": "2026-12-29T10:42:11Z",
+  "obligation": "local",
+  "premises": "Scoped confirmation under the November 24, 2026 preprint inputs. Use Uniform destinations if the binary field lacks ports, and Curvature, Strict spectral comparison and Exact batches if it has ports. The nonuniform printer uses constants and old literals with arbitrary reuse in all fields, ordered one-based binary names and zero padding, valid source, joint cap three including ignored arguments, and a fixed coordinate selection preserving endpoint labels, orientation and first bit bijectively. The separate circuit claim uses fan-in two, free fan-out, all $n=2^k$ table bits and $2n$ independent labelled requests with collisions.",
+  "gap": "The preprint statements and hypotheses were checked, their proofs remain external. The example needs one-based labels $n,\\ldots,2n-1$ for literal address alignment. The full geometric, routing, control and iteration arguments are hand proofs. No additional premise found. The hard inputs have constant first bit and give no such obstruction for colour alone.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T10:24:28Z",
+      "test": "Try to falsify superlinear width by separating verification from computation. On a two-edge input the target sink could carry an implicit certificate or be reached after many steps. Test whether local reciprocal checks can share guesses without creating new sources, sinks, duplicate lifts or cycles that change the required bijection. Separately test an all-input construction on mixed endpoints, including vertices on no edge and loops. Account for direct projected bits in names as well as tables, collisions, strict name order, arity, ignored arguments and both maps in the occurrence budget. For the vector claim try batching by address partitions, retaining all output labels and full input-bit costs. Check whether any argument confuses arbitrary Boolean sharing with copying or routing, a linear lower bound in input length with little omega, or a single address or permutation with simultaneous independent repeated addresses. Test power-of-two boundaries and whether a construction or obstruction only works on a subsequence.",
+      "exposure": "I have already reviewed the same printed endpoint convention, locality two, two-edge restrictions, agreement, unary mass, shared parity, signed seam and margin, joint choice, three-to-one, box side, reciprocal matching, ordered gates, the five-halves bound and most recently the eleven-quarters gate bound in this session. I know the programming of free name bits, address and multiplexer comparisons, and differences between printed gates, pooled sharing and oracle costs. I have seen previous program and sprint context. I do not recall reviewing this particular combined projected width and repeated lookup claim. Substantial related exposure, not a fresh session."
+    },
+    "pin": {
+      "at": "2026-12-29T10:25:59Z",
+      "revision": "4e9f08f1586b19b95a745d1de8a4c23efeb4dd5b",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/Banks.lean": "872ca1c56a30f5afdc6fb83f830c4a30e6bcc8af9374119876bb00e812b5d3f2",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/Charge.lean": "6ad806a508d18fcf83674c18caee8225f3e741fe33841fbe76d8d60e7a082742",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/Fill.lean": "e2801a832b3e5a1e67fa638c659fe0be5709ca7e2f781fb923ef87e0d36d0cd8",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/Freeze.lean": "9423cc41a162746200cb8d6fd2722f0591f4a0f2cf6abc904d1e6a735a2e2e44",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/Group.lean": "b4f3e293cf6d0359c849cc37251c8fdd5aa3d7c8716adfe05ca47b4aa3af321f",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/Join.lean": "2c8972581be4bb37ca1633df9f18c02a119d0e491bb1f07b4a11640c58c02c22",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/Rigidity.lean": "f8d2d5f88a75e84a87eaafb51c11166699d38ad04dcdd94ca909cf9e0f51d094",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/arity.md": "bf70ce703ac58c5cac78db9c9ca135460517a053b18ea6f802fc178040acb11a",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/bank_tests.py": "9870094ee603def106381e13e219dd8e5e6b91c513d12e4f3a87061056155560",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/banks.md": "cce410357fffd8051d8ecd3bc601b8cec7c928f7668659837091e7e2bd92b87f",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/comparisons.md": "6c71f135668f12c1562a85f1171f49f4fb4cae70f9c230e93f76e853b0eb8386",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/compression.md": "091b954bf2d2fec441abc4001a6f68f9a40b11259f2876c83d52f9d9f1965a01",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/controls.py": "34431e2e740ddf488e7e96fac5a6b40a62505a1610ccf9e143939c3f9859d312",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/criterion.md": "abcb6475301f4c6830d3cb11b419b6f8a0b748b626f5d4bc9f34fa4a613b5f0e",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/destinations.md": "b00015d56650e7376c58bc75732b35b6a6c5919b4e78e2e57f37beb9f19d37f5",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/groups.md": "43353b7f45f55520bffef13c8b225b4fedd81ccc29315b9588fe661cfc3401ff",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/packets.md": "609bed5e13af9d8b90a231495b3f5968656c17b8cd6cec04822ecfb682f2b37a",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/packets.py": "a2a522b66fb2fd9e02a452db1a947aa394dc3b6f9c56fab591179708704503bf",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/packing.py": "4edbd1a4ec8386156e4256b12a6224c1d39f64187d022f4ff704cc10a10f1669",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/placement.md": "213d4cac14b451ca2ef4841fe36e6350ed35b28ee83302fb7b9ac32f2cdc59f7",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/ports.py": "75e0a6000016ab7836c440b19acb4a732ef07ce893b23308d189144c7072e029",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/reservations.md": "f73c501dcde0ef8b975954c5ca1688ed4efd752bf4c6f7c6984b347c7eeae7d7",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/restriction.md": "161efc8e5d2db123556887da92ef2b045270d840a51adf486a5385bf82079d4d",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/sink.md": "38c4e8a0abb3ad3b84b34072654ad19027875dd9849ec5c05428c38bbd3a961c",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/switches.md": "00f376d72fefa80cf2259f52a4ae999f804b6a88d5377a086bd2bad1e2b7d258",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/switches.py": "ab06a5bc9073e882a3eedc02a0dfc7cf2e9d2e7e81b242250b57a899bbd3ba34",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/upper.md": "aea4a47029659a0ad6bfcb2e2dd9906fb134e83567cd10fc3072f44f950524b8",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/verify.md": "9b2c18d7066e06c030b635bfeb82ebb32087135035803b7ec423510386f42d2d",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-variable-projection/wedge.md": "4133c41afecdcfcacfcf8071f543f12a9dca0a6f994aca841dca297edf7726b3",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/results/bit-variable-projection.json": "23142fba8e05f251d755b497d40c570b41af0ea056f1dd4c70807fa53420df3b"
+      }
+    }
+  }
+}
