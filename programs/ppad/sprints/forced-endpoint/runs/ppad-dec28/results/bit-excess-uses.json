@@ -1,0 +1,35 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-excess-uses",
+  "question": "Interpolate between the two incidence regimes in bit-occurrence. For two binary maps on $M$ bits, permit at most three uses of any input across both maps, with only $e$ coordinates used three times. Bound source-path length as a function of $M,e$, or realize long paths for bounded $e$. Keep the forced colour convention, every extra component and printed costs explicit. This tests the length obstruction only. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 07:17:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "LOCAL",
+  "test": "A spare use may be reused at different times by a long shift. Test a concentrated defect, including a single one, against the distance argument on an interior segment. Do not assume a bound on cycles from the source-path estimate.",
+  "verifies": null,
+  "summary": "With at most three reads per input across two binary maps on $M$ bits, the source path has at most $3M$ edges for $e\\le1$ and $6M^2+6M$ for $e\\le3$, where $e$ counts inputs read three times. At $e=17$ it can be exponential.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-occurrence"
+  ],
+  "subjects": [
+    "locality",
+    "subdivision"
+  ],
+  "significance": "A single third read breaks the distance argument on an interior segment while the linear bound survives. A constant number of such reads suffices for exponential length even with a constant blue answer.",
+  "prior": "Enciso and Just, Part I v2, Theorem 1 and section 1 use a circular tape for periods in one network. Noual v2, Proposition 1 bounds periods in double circuits. This proof accounts for transients, a second map, shared reads and genuine source and sink conditions. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-excess-uses/tape.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-excess-uses/tape.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-excess-uses/bounds.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-excess-uses/controls.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-excess-uses/Copies.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-excess-uses/Delays.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-excess-uses/Scan.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-excess-uses/verify.md"
+  ],
+  "published": "2026-12-29T04:03:31Z",
+  "obligation": "local",
+  "premises": "Explicit arity at most two, all input names charged jointly, a valid zero source and reciprocal edges. Upper bounds also hold off the colour promise. For $N\\ge2$ the all-blue example has $M=45N+10$, $15N2^N+6$ edges from the source, $4M+33$ truth bits and $2M+15$ wiring names. Red vertices are isolated.",
+  "gap": "The least fixed $e$ allowing superpolynomial source paths lies in $[4,17]$. Two nonaffine active rows in each direction escape the scalar argument at $e=4$. General cycles and transformations that shorten paths are outside the bound. No decision lower bound follows. Lean checks selected lemmas. Independent review is pending."
+}
