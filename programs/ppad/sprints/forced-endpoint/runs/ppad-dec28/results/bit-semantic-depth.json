@@ -1,0 +1,34 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-semantic-depth",
+  "question": "Address the logarithmic gap left in bit-access. Give a superlinear deterministic exact lower bound in vertex length $m$ for probes naming one map, one vertex and one output coordinate at a time, at a fixed locality with no printed access, or isolate a substantive obstruction to any such adversary. Distinguish adaptive and nonadaptive cases. Relate to the $O(m\\log m)$ information ceiling without claiming any time lower bound. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 07:17:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "QUERIES",
+  "test": "A fixed topological order can collapse the old path family to one query per gate. Test hidden layouts and arbitrary inconsistent query vertices, preserving both colours after each transcript. Avoid solver construction.",
+  "verifies": null,
+  "summary": "At locality three, a forced endpoint colour requires $\\Theta(m\\log m)$ single-coordinate probes for both adaptive trees and fixed lists.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-access"
+  ],
+  "subjects": [
+    "query complexity",
+    "forced endpoint"
+  ],
+  "significance": "The lower bound survives arbitrary inconsistent probes in both directions even with a unique other endpoint. On these graphs whole replies have depth $\\Theta(\\log m)$ and printed bits have depth $\\Theta(m)$.",
+  "prior": "Extends bit-access. Liao, Sotiraki and Zampetakis v1 Lemma 3.12 gives the guard. Bshouty and Costa v1 Lemma 2 gives the universal-set ceiling. Learning every map output and deciding a single endpoint colour have different requirements. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-semantic-depth/decision.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-semantic-depth/adaptive.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-semantic-depth/family.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-semantic-depth/family.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-semantic-depth/Adaptive.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-semantic-depth/Graph.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-semantic-depth/Locality.lean"
+  ],
+  "published": "2026-12-29T04:18:08Z",
+  "obligation": "lift",
+  "premises": "Deterministic exact worst-case depth, free computation, no printed access. Each probe chooses a map, arbitrary vertex and output position after previous replies. At $n=4^k$, $k\\ge11$, $m=6n+4$, two single-path instances agree through $n\\log_2(n)/16$ adaptive probes. Zero padding covers all sufficiently large $m$.",
+  "gap": "The ceiling is linear in printed length $N=\\Theta(m\\log m)$. On the same family $n$ arity bits suffice in the canonical encoding. No reduction from arbitrary polynomial-time separators to $o(m\\log m)$ semantic depth is proved."
+}
