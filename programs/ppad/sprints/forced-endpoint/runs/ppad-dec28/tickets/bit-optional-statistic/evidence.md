@@ -1,0 +1,37 @@
+# Evidence for the optional statistic test
+
+[Argument and costs](barrier.md) · [Printed controls](maps.md) · [Affine leaves](affine.md) · [Uniform obligation](../../../../../../OBLIGATIONS.md)
+
+The initial prediction was exponential exact real rank of an unsigned statistic of genuine endpoints at a fixed split, alongside a cheap separator on both sides. The first checkpoint preceded comparison with the source arguments. I had seen the sprint and run assignments. The single-path variant, change of one printed bit, all-tree test, adaptive probes and linear change of coordinates came later. After finding the quadratic change of variables, I predicted a cubic obstruction before looking up directional affine extractors. I used the published cubic example and its estimate for that refinement. These are author checks, with no independent verdict.
+
+## Comparisons
+
+* The [baseline controls](../../../../../../CONTROL.md) already separate balanced cycles from the bit. The [structural barriers closeout](../../../../../../../structural-barriers/sprints/necessary-information/runs/sb-dec27/reports/2026-12-28-043551-closeout.md) and [comparison of missing labels](../../../../../../../structural-barriers/sprints/necessary-information/runs/sb-dec27/tickets/sb-method/comparison.md) distinguish a priced report from a redesigned decision. The [shifted selector comparison](../../../../../../../complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-redesign/comparison.md) allows the same total function with different internal information. All three earlier investigations and the baseline were read at the scope of revision `42aa24a52fe90123a9fdf7eb7d71019900045588`. The present controls change actual endpoint multiplicity or a crossing on the unique path. They do not rely on a tape order, a hidden labelling, a NOT budget or a prescribed internal report.
+* See [the construction comparison](maps.md#checks-and-provenance) for the prior use of unary traces and the exact search theorem. I found no promise-bit conclusion in those statements. Their preprint status is separate from the derivations here.
+* Graph inner product is an established test against changing partitions. [Mengel, SAT 2022, Lemma 11](https://drops.dagstuhl.de/storage/00lipics/lipics-vol236-sat2022/LIPIcs.SAT.2022.17/LIPIcs.SAT.2022.17.pdf#page=8) bounds discrepancy using an induced matching. [Chattopadhyay, Ghosal and Mukhopadhyay, FSTTCS 2022, Claim 4.1](https://drops.dagstuhl.de/storage/00lipics/lipics-vol250-fsttcs2022/LIPIcs.FSTTCS.2022.12/LIPIcs.FSTTCS.2022.12.pdf#page=14) give exponentially small uniform discrepancy on all nearly balanced vertex partitions of an expander with vector inputs. The specific estimate here charges real rank times squared norm on each term's own cut.
+* [Van den Nest et al., v1, 7 August 2006, Theorem 3](https://arxiv.org/pdf/quant-ph/0608060v1#page=7) relate tree dimensions to Schmidt ranks on a supplied tree ([published version](https://doi.org/10.1103/PhysRevA.75.012337)). [De Colnet and Szeider, v2, 13 December 2026, Proposition 3.1](https://arxiv.org/pdf/2611.10842v2#page=6) give the minimal width formulation for Boolean functions. [Cam et al., v2, 1 December 2026, Theorem 2 and Proposition 3](https://arxiv.org/pdf/2606.07110v2#page=3) give polynomially constructible 5-regular graphs of rank-width at least $n/15$ for infinitely many $n$ and recall the exponential conversion from cut rank to Schmidt rank for graph states. These last two are preprint comparisons. The exact tree obstruction for quadratic signs has this prior explanation. [Alon, Lee, Shraibman and Vempala, STOC 2013, Theorem 1.2](https://web.math.princeton.edu/~nalon/PDFS/epsrankstoc3.pdf#page=2) give the $`(1-\epsilon^2)n`$ rank bound for Hadamard matrices at entrywise error $\epsilon$ ([publication](https://doi.org/10.1145/2488608.2488694)). Here row repetitions, transcript restrictions and mean square error are accounted for directly.
+* [The affine case](affine.md#directional-estimate-and-transfer) credits the published directional estimate and its preprint. The extension to a selected tree with redundant affine leaves is a deduction here. I checked both identifiers for references and citations.
+* The oracle constructions use classical ideas. [Baker, Gill and Solovay, 1975, Theorems 1–3](https://doi.org/10.1137/0204037) cover collapse and separation. Their [length-slice argument](https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=6) is the precedent for the last example. The distinction here is whether the oracle changes the proposals themselves.
+
+I used the program and legacy indexes, semantic paper search, the offline academic graph and primary texts. Queries included endpoint counts, implementation redesign, induced matchings, rank width, tree tensors, low-depth total search, graph inner product and relativization. I sampled references and citing records under the cited arXiv IDs, their available publication identifiers and the conference and journal DOIs. The S2AG CS subset is from 10 November 2026, with citing years from 2020. The arXiv 316 snapshot has changes through 25 December 2026. Crossref links are from July 2026. The legacy index warned of staleness. Several preprints had no resolved citation node, and the graph-width title changed between versions. Complete edition matching, newer citations and the separate [locality dichotomy lead](https://doi.org/10.5281/zenodo.25293697) remain unresolved. Priority is open. The main counterexamples are self-contained. The affine extension includes a derivation of the cited directional estimate.
+
+## Replay
+
+Run from the repository root. Lean 4.19.0 is pinned in `lean/lean-toolchain`. Only the second file needs Mathlib, checked with the sibling project at `c44e0c8ee63ca166450922a373c7409c5d26b00b`.
+
+```sh
+set -e
+D=programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-optional-statistic
+T="$PWD/$D"
+python3 -B "$D/controls.py"
+python3 -B "$D/cuts.py"
+(cd lean && "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true --root="$T" "$T/Mutual.lean")
+export LEAN_PATH="$(printf '%s:' "$HOME"/Workspace/math/.lake/packages/*/.lake/build/lib/lean)"
+(cd lean && "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true --root="$T" "$T/Budget.lean")
+node graph/github_math.cjs "$D/"*.md
+node --test graph/test_markdown_math.cjs
+```
+
+[Mutual.lean](Mutual.lean) and [controls.py](controls.py) have [separate coverage details](maps.md#checks-and-provenance). [Budget.lean](Budget.lean) proves the energy inequality used in (3) from individual squared correlation tests and verifies the disjoint case. Its sums are unnormalized, so for $n$ bits use price $`2^{n-n/480} k_j`$ and divide the conclusion by $`2^n`$. Both axiom reports give `propext`, `Classical.choice` and `Quot.sound`. [cuts.py](cuts.py) independently tests all 1,024 simple five-vertex graphs, 32,768 transformed inputs and 15,360 nontrivial cut spectra up to exchanging sides. The large graph existence proof, singular-value estimate, representation costs, oracle argument, general linear reparametrization and cubic extension are by hand.
+
+**Next decision.** Test any proposed polynomial extraction first on the paired cubes differing at entry $111$. Ask which additional full-domain constraint it uses to exclude the uniform evaluation available on these cubes. Large output rank alone also occurs on this easy family.
