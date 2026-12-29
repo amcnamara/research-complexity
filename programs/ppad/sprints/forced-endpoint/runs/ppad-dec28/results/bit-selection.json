@@ -1,0 +1,34 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-selection",
+  "question": "Test a proposed implication between selection of any valid non-source endpoint and the forced-bit decision with free mixed answers. Specify reductions, access, costs, and whether the choices in distinct calls must agree. State the separately justified PPAD consequence. Structural research on synthetic graphs only. No solver development or cryptanalysis. Record an independent prediction before comparisons. Protected from claim until 06:32:48 UTC, with early handback for a complete proof or decisive counterexample.",
+  "family": "SELECTOR",
+  "test": "Use several same-colour witnesses with incompatible remaining coordinates. Check when unrelated choices across calls first prevent a valid conclusion.",
+  "verifies": null,
+  "summary": "Coordinate swaps reconstruct an endpoint for every completion exactly under uniqueness. Full selection on either fixed-colour side retains exact search.",
+  "outcome": "candidate",
+  "links": [
+    "uses=sb-dec27/sb-residues"
+  ],
+  "subjects": [
+    "endpoint selection",
+    "ternary cube covers"
+  ],
+  "significance": "Full selection retains exact search on each fixed-colour side. An adaptive decoder with only endpoint observations and limited input access has an exact ternary covering cost. No unrestricted decision lower bound follows.",
+  "prior": "Liao, Sotiraki and Zampetakis v1 Theorem 3.11 and Lee v1.0.0 Theorem 4.1(1b) concern full exact search. Kuang and Wang v1 Theorem 1.2 bounds the covering number. The four-block check uses the earlier eight-box example. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-selection/selection.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-selection/colour.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-selection/observations.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-selection/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-selection/Colour.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-selection/Observations.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-selection/check.py"
+  ],
+  "published": "2026-12-29T03:19:08Z",
+  "obligation": "alternative",
+  "premises": "Exact mutual endpoints excluding the valid zero source. Fixed $K$, full printed tables and wiring, uniform polynomial time in $N$ for reductions. Mixed strings permit either answer from one deterministic separator. The separate finite decoder bound uses a two-local product family, arbitrary Boolean observations of unchanged endpoint labels, $b$ side bits, $v$ membership tests and a list of length $\\ell\\ge1$.",
+  "gap": "The two-local family exposes a valid suffix in the source successor. Full printed access and transformations that restrict the answer set remain available. It is open here whether a polynomial-cost transformation forces prefix extendibility for every endpoint."
+}
