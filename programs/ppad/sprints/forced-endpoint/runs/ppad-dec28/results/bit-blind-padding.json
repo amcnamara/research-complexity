@@ -1,0 +1,44 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-blind-padding",
+  "question": "Remove the supplied tuple in bit-padding. Seek one uniform printed transformation, with no counts, endpoints or answer supplied, retaining each genuine endpoint and colour while making the two directional counts depend only on length and forced bit. Require fixed locality and polynomial print. Determine which of variation or rank can also be normalized. Quantify direct dependence on old table bits, using a projection restriction where possible. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 07:17:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "CYCLES",
+  "test": "Balance a missing crossing by a detached component and check for new one-sided edges on malformed helpers. Compare pairs differing in one entry, allowing mixed inputs, and rule out hiding the answer in preprocessing.",
+  "verifies": null,
+  "summary": "A projection to locality $2$ preserves every endpoint and its colour and normalises both crossing counts, signed variation and rank without supplied statistics.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-padding",
+    "uses=ppad-dec28/bit-agreement",
+    "uses=ppad-dec28/bit-map-cost"
+  ],
+  "subjects": [
+    "padding",
+    "rank"
+  ],
+  "significance": "Detached cycles alone suffice at locality at most $K+24$ with two copies per truth bit, even making signed rank independent of the answer. One changed position per changed old table entry is impossible with canonical edge inclusion. On one locality-two wiring per width, a projection must duplicate at least $\\lfloor(m-3)/2\\rfloor$ distinct truth bits.",
+  "prior": "Extends the supplied-tuple result using the agreement and wiring constructions. Compare Rubinstein v2 Theorem 5.2, Liao, Sotiraki and Zampetakis v1 Definition 3.7 and Theorem 3.11, Lee v1.0.0 Lemmas 3.1 to 3.4 and Li and Yu v1 Lemmas 2.3 and 2.4. The complement counts, detached rank correction and duplication bounds are derived here. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-blind-padding/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-blind-padding/balance.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-blind-padding/two.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-blind-padding/detached.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-blind-padding/price.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-blind-padding/many.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-blind-padding/balance.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-blind-padding/slots.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-blind-padding/detached.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-blind-padding/pairs.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-blind-padding/many.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-blind-padding/Balance.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-blind-padding/Slots.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-blind-padding/Marks.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-blind-padding/OneBit.lean"
+  ],
+  "published": "2026-12-29T04:19:54Z",
+  "obligation": "structure",
+  "premises": "Explicit fixed-locality mutual maps with a valid blue source. Every other endpoint has bit $b$ on promise. With subdivision a two-input projection uses each truth bit once and gives $(h+b,h,2h+b,2h+b)$ for the directed counts, entrywise signed variation and rational signed rank, where $h=2^{m-1}$. It costs $O_K(m^2\\log(m+1))$ printed bits or $O_K(m\\log(m+1))$ with bounded reuse of names. Mixed inputs retain all endpoint colours too.",
+  "gap": "The lower bounds require preserving old edges with zeros appended on all source-valid inputs, with fixed arities and distinct output names. The linear duplication bound assumes a literal projection. No cost bound for arbitrary separators follows without a restriction on all completions under unrestricted inspection and sharing. Lean covers component lemmas. Compiler assembly is by hand and independent review is open."
+}
