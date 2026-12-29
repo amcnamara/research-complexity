@@ -1,0 +1,40 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-port-parity",
+  "question": "For alternative in bit-two-ports, allow up to three unlisted ports per box at radius zero, with all ports of any occupied box having the same sign. Supply an arbitrary full triangle and just the parity of the number of ports in its box. Classify the signed threshold by uniform reductions, including whether a unique tagged witness description for the same bit can replace the unknown odd multiplicity. Separate the graph requirement, literal label variant and polynomial versus succinct scale. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "TOPOLOGY",
+  "test": "Test one against three indistinguishable ports, including the exterior contribution. Retain the case of a known exact count as a control. If uniqueness does not follow, seek an obstruction in the stated access model and keep ordinary implications separate.",
+  "verifies": null,
+  "summary": "With at most three ports per box at radius zero, a supplied face and port parity give exactly a common endpoint graph plus one or three tagged words for the same bit. A known count gives one. With odd parity even two names require linearly many vertex probes in the box side.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-two-ports",
+    "uses=ppad-dec28/bit-three-to-one",
+    "uses=ppad-dec28/bit-agreement",
+    "uses=ppad-dec28/bit-check-agreement",
+    "uses=ppad-dec28/bit-succinct-seam"
+  ],
+  "subjects": [
+    "topology"
+  ],
+  "significance": "The count information needed for uniqueness changes even with a fixed detached triangle and a fixed southwest colour. Two explicit grids agree on every full address and every box parity yet have opposite signed answers. Ordinary polynomial-time separation remains open.",
+  "prior": "Kontogiannis et al., arXiv:2609.23879v3 Section 4, give the broad signed correspondence. The earlier two-port construction and three-to-one exchange supply the copy and address methods. Beigel (1989) gives relativized ambiguity separations. Here the graph, odd port count, cancelling faces and complement witnesses coexist. Priority remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-port-parity/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-port-parity/exchange.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-port-parity/printed.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-port-parity/layout.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-port-parity/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-port-parity/Exchange.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-port-parity/layout.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-port-parity/addresses.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-port-parity/literal.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-port-parity/checks.py"
+  ],
+  "published": "2026-12-29T06:47:12Z",
+  "obligation": "alternative",
+  "premises": "Occupied boxes are charged, their ports agree in sign and nonzero charges agree within each half. Count the exterior port. Deterministic uniform many-one maps charge all printed bits. The graph uses $K=12$ and $O(r\\log(r+1))$ bits for $r=a^2+g$ at coordinate width $a$ and $g$ label gates. The lower bounds charge all setup, verification and decoding per guessed name. At $t=2$ they give $\\Omega(S)$ label queries or, on a separate explicit family, $\\Omega(N)$ printed-bit queries. Lean checks the finite count under stated replay hypotheses.",
+  "gap": "An unrestricted polynomial-time reduction of the joint odd problem to unique tagged words remains open. The label probe and Boolean oracle obstructions do not cover reading the whole printed description. The geometric reductions, circuit costs and application of the formal count await independent review."
+}
