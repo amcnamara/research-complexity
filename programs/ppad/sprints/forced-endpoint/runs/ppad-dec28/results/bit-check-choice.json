@@ -1,0 +1,60 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-choice",
+  "question": "For fixed $K\\ge1$ and width $m\\ge3$, use two maps $S,P$ on $m$ bits with each output of arity at most $K$. The print includes $1^m0$ and records of arity width $\\lceil\\log_2(K+1)\\rceil$, $K$ ordered one-based names of width $\\lceil\\log_2(m+1)\\rceil$ and $2^K$ truth bits, with zero padding. Let $N$ be its length. Require $P(0)=0$, $S(0)\\ne0$ and $P(S(0))=0$. An edge requires both $S(u)=v$ and $P(v)=u$. Require exactly three nonzero vertices with exactly one incident direction. Every printed bit is accessible. Charge physical binary AND and OR and unary NOT gates in a nonuniform Boolean DAG. Constants, wires and fan-out are free and every optimum allows arbitrary redesign. Let $F_K(m)$ minimize size for the common first bit when all three first bits agree, with free outputs otherwise. Let $W_K(m)$ minimize size of one joint circuit returning all bits of one eligible vertex on every such three-answer print, including mixed triples. Is $F_K(m)\\le W_K(m)\\le O(m)F_2(c_Km)+N^{O_K(1)}$ for some fixed integer $c_K$, including all preparation, verification and decoding gates? Is polynomial size for either task equivalent to polynomial size for the other at each fixed $K\\ge2$? Give a separate verdict on the quantitative and polynomial assertions.",
+  "family": "CHECK",
+  "test": "Record independent exposure and test before inspecting supporting material.",
+  "verifies": "bit-three-prefixes",
+  "summary": "Confirmed $F_K(m)\\le W_K(m)\\le O(m)F_2(c_Km)+N^{O_K(1)}$ for fixed $K\\ge1$ and polynomial equivalence for fixed $K\\ge2$ with corrected rounding.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Three endpoints"
+  ],
+  "significance": "Even with inconsistent mixed replies, a linear number of parallel agreement circuits at linear width and polynomial extra gates can select all bits of one endpoint. Projecting the first bit gives the converse.",
+  "prior": "Sudan, Theorem 5 and Section 2, and Stinson and Zaverucha, Definition 1.2, supply the reconstruction guarantee and separation notion. The arity-two interface uses the trace construction of bit-agreement at b986bfa61e7b6d0555982b68efde59e1a41b0185. The review checks the transfer to actual printed circuits. Priority remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-choice/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-choice/Adverse.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-choice/controls.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-choice/Costs.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-choice/Layout.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-choice/Matches.lean"
+  ],
+  "published": "2026-12-29T07:29:21Z",
+  "obligation": "sharing",
+  "premises": "Fixed $K\\ge1$ and $m\\ge3$, full padded prints of length $N$, valid source and exactly three nonzero exclusive endpoints. Nonuniform Boolean DAGs pay for every binary AND, binary OR and unary NOT. Constants, wires and fan-out are free. Independent mixed replies suffice. Preparation, list construction, verification and the joint output selecting one endpoint are all charged.",
+  "gap": "In unrestricted.md the intermediate upper bound on the cited threshold can fail. Sudan rounds the square root before multiplying by $k$. The corrected threshold is still at most $28k$, below the guaranteed agreement. The comparisons need only polynomial preparation. No conclusion about sharper sharing, existential prefixes, deletion prices or unary-only sufficiency.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T06:56:35Z",
+      "test": "Try mixed triples whose coordinatewise majority is not an answer. Give every nonunanimous test independently adversarial replies. Check whether the same reply string can force incompatible choices on two triples, or on intersecting triples with no common vertex, and whether a short list plus physical endpoint verification rescues the bound. Test the reduction of each queried label down to arity two for all components, illegal encodings, duplicated names, isolated vertices and fixed points. Count exact target width and charged selection, preparation, verification and joint decoding gates. Check the inequality for small widths and $K=1$, and test the fixed-width cross-arity comparison without assuming monotonicity or circuit uniformity.",
+      "exposure": "In this session I checked the endpoint model, agreement and labelled traces, locality two, shared parity mass, ordered gates, unary mass, the three-to-one exchange bound and the signed seam. I know the conventions on genuine endpoints, off-promise behaviour, gate sharing and padding and have seen sprint context. I do not recall inspecting a proof of these choice assertions."
+    },
+    "pin": {
+      "at": "2026-12-29T07:03:48Z",
+      "revision": "424c4b7d9ae7bacd2ad66410c5ddf25f6c81867b",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-prefixes/Agreement.lean": "e50ce0f71f75f9a8c8bacbcecbe6465a6e6dce3435c4805f0b8375088a83b75c",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-prefixes/Miss.lean": "f1b87de54fc79861f0ff94b98cd59db02ae09750261bfecc4a003af65b6ac5a5",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-prefixes/Pivot.lean": "8aadc19d5154eb31e7dc90ebf86239162cd9a2237d6d40478df4c90a83b91a50",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-prefixes/blue_test.py": "983e54fe8e4f2548de65351370c40257bbc524e5c33aa0a4450d60c66fae2dc2",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-prefixes/chain_test.py": "50bf557116541076dbe1d0cf29324101c8c5f5365b46a33c609262788c18efe4",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-prefixes/completion.md": "21f5805b28873b159dfe1724b152b65056c2c219492172eea5b94231115837a1",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-prefixes/evidence.md": "883de34cf3f6e4604b62ae5976b65b135f6442c081611ca603c15929ae9cc934",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-prefixes/existence.md": "cfb4c7b692808d66f513a45229ba689b4ea8a09bac5f4571e9a9daa8d29d755f",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-prefixes/observations.md": "88418b4226f48cd3da272d0f2e9940cbd82f3da1a215fc399724ea49e41bc95a",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-prefixes/print_test.py": "e5b3d42b230cc685c020ce92ecddf405c726745de93f984675c9874a54d2b25a",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-prefixes/printing.md": "5127c67aea55ddcf916748a0aec7fc8eae55629794d9a73015997d59abe59d10",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-prefixes/refinements.md": "70e30b2abd8b6a19183b7099bdd63ed08ed47e8866532ad6b6cbaddc932f16bd",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-prefixes/sharing_test.py": "735faadb95dda0c849f4e4cfabb673adaaee1f8e581eb882fadad9aaa994263f",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-prefixes/supports_test.py": "b6344b16b2e96b625965266b2e432ecd03f0362b8e90891c55f7770752cf6002",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-prefixes/three.md": "b182511cfac6c8db1fc0b7c7f2bc4703656f2d9c643c63c19cb69b5ddd43e14a",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-prefixes/unrestricted.md": "72835ed9803606d8be6beb9a83d2217846f8722eb67f6972e7f67336e8b129fc",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/results/bit-three-prefixes.json": "1eabd39a6d1dea7a9f75f2f9f86a042e578c37f4525d035e4d7d8616954bee16"
+      }
+    }
+  }
+}
