@@ -1,0 +1,45 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-binary-uses",
+  "question": "For lift, take bit-binary-depth with exactly one other endpoint, public arities and tables. Bound named uses per coordinate over both maps, including unused dependencies. Determine the smallest fixed joint use cap permitting $\\Omega(m\\log m)$ adaptive deterministic map-output-bit depth, or prove a sublinear-in-print cost obstruction covering all constant caps. Require an explicit width and use count for any witness. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 11:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "QUERIES",
+  "test": "Allow arbitrary probes on inconsistent helper assignments and inspection of any output. Verify the promise at every completion and that sharing a copying circuit does not disclose hidden names. Contrast with printed access. No consequence for general Boolean size without a transfer.",
+  "verifies": null,
+  "summary": "Two joint uses per coordinate are necessary and sufficient for $\\Theta(m\\log m)$ adaptive deterministic bit depth with binary maps, public tables and one other endpoint.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-binary-depth",
+    "uses=ppad-dec28/bit-semantic-depth",
+    "uses=ppad-dec28/bit-occurrence",
+    "uses=ppad-dec28/bit-bounded-unary"
+  ],
+  "subjects": [
+    "query complexity",
+    "forced endpoint",
+    "locality"
+  ],
+  "significance": "At cap two a path bound $h\\ge2$ gives sharp adaptive cost $\\Theta(m\\min\\{h,\\log m\\})$ for the bit and full search. At one use two edges suffice. Fixed printed indicators already compute the hard family with $n-1$ binary gates.",
+  "prior": "Extends bit-binary-depth with joint use two. Uses the earlier bit-semantic-depth row estimates, bit-occurrence guard and distance lemmas and bit-bounded-unary sensitivity. Liao, Sotiraki and Zampetakis v1 Theorem 3.11 and Lee Theorem 4.1(1b) concern search. Bshouty and Costa v1 Lemma 2 gives the universal-set estimate. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-uses/decision.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-uses/maps.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-uses/depth.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-uses/coverage.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-uses/Choice.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-uses/Layers.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-uses/History.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-uses/Branch.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-uses/Links.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-uses/One.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-uses/replay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-uses/instances.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-uses/edges.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-uses/transcript.py"
+  ],
+  "published": "2026-12-29T09:02:39Z",
+  "obligation": "lift",
+  "premises": "Unique nonzero endpoint, locality two, public arities and tables, every named input charged jointly across both maps. Deterministic exact adaptive probes of one output bit on arbitrary vertices, free computation. At $n=256\\cdot2^{4k}$, width $m=16n-1$, every tree has two inputs with path lengths $2k+1$ and $k+1$ that agree through $kn/8$ probes. The budget is $2C-3L-2+9n$ names with $L=2k+1$ and $C=L(L+1)(L+2)/3$.",
+  "gap": "The clock family costs $\\Theta(\\log m)$ whole observations and exactly $n$ printed bits for the colour. No transfer forces unrestricted polynomial-time separators into $o(m\\log m)$ map-bit trees. Six Lean modules check the grouped history and local lemmas. Assembly and physical translation are hand proofs. Strictly multiple answers and bounded error require separate analysis."
+}
