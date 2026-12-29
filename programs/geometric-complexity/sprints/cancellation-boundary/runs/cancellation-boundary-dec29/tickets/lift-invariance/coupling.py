@@ -82,7 +82,14 @@ def check_slope(left, right):
                for j in (0, 1) for row in ordinary):
             surviving.append(choices)
     assert len(surviving) == 16
+    # A single unpaired map preserves all cyclic subgroups at once.
+    assert [x for x in range(MOD) if x*x % MOD == 1] == [1, 120]
     for u, v in product(UNITS, repeat=2):
+        s = v * pow(u, -1, MOD) % MOD
+        assert (s*s % MOD == 1) == (u == v)
+        for i, c in enumerate(cs[u]):
+            mapped = c[:left-1] + tuple(s * x % MOD for x in c[left-1:])
+            assert mapped == tuple((1 if i < left else s) * x % MOD for x in cs[v][i])
         for i in range(k):
             f = isometry(left, right, u, v, i)
             assert gram([f(x) for x in eye]) == gram(eye)
