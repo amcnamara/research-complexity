@@ -1,0 +1,35 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-bank-reversals",
+  "question": "For lift and sharing, fix $g=2$ and power-of-two lengths with $n^2$ ideal trials in bit-two-bank-excess. Require a full-name hit for every legal rule on the agreeing compact prints and signed clocks with supplied colour. Can $d+O(\\log d)$ witnessed calls suffice with one shared controller, a physical union of $2\\ell(d-1)$ positions and $\\ell(d-1)$ reads per execution, or must the excess be superlogarithmic? Include preparation and label dependencies, physical gates and arbitrary redesign. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 14:02:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "SELECTOR",
+  "test": "Test multiple reversals along one history after conditioning on previous replies. Give a new bound on the surviving fibers or an explicit reason that the single reversal estimate cannot be reused. Witnesses may change on fresh functions while repeats must agree.",
+  "verifies": null,
+  "summary": "At power-of-two lengths with supplied colour and $n^2$ trials, the optimal two-bank cost for $g=2$ is $d+\\Theta(\\log d)$ witnessed calls.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-two-bank-excess",
+    "uses=ppad-dec28/bit-union-budget",
+    "uses=ppad-dec28/bit-adaptive-savings",
+    "uses=ppad-dec28/bit-printed-ambiguity"
+  ],
+  "subjects": [
+    "joint endpoint observations",
+    "printed bit access",
+    "shared wiring"
+  ],
+  "significance": "Delayed certification reduces the upper excess from $O(\\sqrt d)$ to $O(\\log d)$, matching the prior lower bound under arbitrary redesign. One shared controller needs $O(d^3+dm+d\\ell+Lm)$ physical gates and pins outside the primitives at vertex width $m$. A first reversal can give positive subsequent marginal probabilities of opposition but zero joint probability.",
+  "prior": "Chung, Graham and Leighton and Micciancio and Segerlind use disjoint possibilities in guessing secrets. Ahlswede, Deppe and Lebedev reserve a deletion string for feedback. Here suppressing all markers propagates private exclusions across a graph of diameter three. Every public marker permanently deletes a cell, regardless of the number of changed replies. Priority remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bank-reversals/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bank-reversals/markers.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bank-reversals/Rounds.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bank-reversals/replay.py"
+  ],
+  "published": "2026-12-29T10:53:37Z",
+  "obligation": "lift",
+  "premises": "At power-of-two lengths supply the common colour on the agreeing compact prints or signed clocks. Put $L=n^2$ and $d=a-\\lfloor\\log_2 L\\rfloor$ for private dimension $a$. Require a deterministic full-name hit within $L$ ideal trials including outputs on every print and legal total rule. Witnesses may change on fresh Boolean labels. Repeated functions agree. Count $2\\ell(d-1)$ available positions and at most $\\ell(d-1)$ reads per execution including preparation, label dependencies and decoding.",
+  "gap": "The logarithmic coefficient and the optimal dependence on growing $g$ are open. The upper bound uses selected reads and ideal label and trial primitives. No conversion requires an unrestricted separator with free mixed reports to identify a name at these costs."
+}
