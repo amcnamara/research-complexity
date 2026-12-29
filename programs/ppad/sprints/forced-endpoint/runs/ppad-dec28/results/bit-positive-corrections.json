@@ -1,0 +1,37 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-positive-corrections",
+  "question": "For alternative, test the conditional step in bit-layer-gap. For the asymmetric two-board model with larger actual face cap $H$, decide whether a linear restriction, a product law with biases bounded away from zero and one and positive corrections with coefficient norm $H^{O(1)}$ can keep every required mixed fourth-to-first norm ratio at $H^{O(1)}$. Target the consequent $\\log H=\\Omega(n^{3/5})$ for parity or give a counterexample with precise scope. Retain both setup and inspection costs. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 11:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "MASS",
+  "test": "Allow the common restriction and rescaling to depend on the two boards, then choose the adverse exponent pair. Include the supplied-face and decoding quantifiers. Separate an obstruction for unrestricted sparse scores from one meeting the parity, activity and geometry hypotheses.",
+  "verifies": null,
+  "summary": "On valid two-board examples with vanishing parity error under uniform subinputs, every positive correction of polynomial norm leaves a mixed norm ratio at least $\\exp(\\Omega(n/\\log^{14}n))$ on every linear restriction with bounded product biases.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-layer-gap",
+    "uses=ppad-dec28/bit-few-faces"
+  ],
+  "subjects": [
+    "Positive corrections for asymmetric signed comparisons"
+  ],
+  "significance": "Even a single fourth-to-first ratio of total power $\\Omega(n/(\\lambda\\ln n))$ can require correction norm $H^{\\Omega(\\ln n)}$ to bring it below a polynomial in $H$. Any hypothetical cheap exact parity pair can be enlarged to defeat the proposed correction on every certified restriction while preserving both answers.",
+  "prior": "Compare Feinsilver and Kocik on symmetric sign polynomials, O’Donnell Theorem 9.21, Keevash et al. Theorem 1.3 and Kontogiannis et al. v3 Section 4. The truncated tilt, interpolation against arbitrary corrections and simultaneous cost obstruction are derived here. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-positive-corrections/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-positive-corrections/sample.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-positive-corrections/transfer.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-positive-corrections/boards.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-positive-corrections/price.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-positive-corrections/sample_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-positive-corrections/transfer_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-positive-corrections/boards_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-positive-corrections/price_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-positive-corrections/Correction.lean"
+  ],
+  "published": "2026-12-29T08:48:41Z",
+  "obligation": "alternative",
+  "premises": "At most $n$ marks among $4^n$ positions, two valid parallel threshold boards with actual unsigned face cap $H$ and $\\sqrt n\\le\\lambda\\le n^{3/5}$, $\\ln H=\\Theta(\\lambda)$. Charge setup, both prints, any supplied valid face, padded inspections and all decoder branches. Polynomial advice, unrestricted gate reuse. Allow every linear coordinate restriction, product biases bounded away from zero and one, minimum-one positive corrections and mixed powers chosen last.",
+  "gap": "The explicit pair misses every even size outside a chosen band despite vanishing parity error under uniform subinputs. A transformation of an exact pair assumes one already exists and permits nonuniform advice. The exact $\\ln H=\\Omega(n^{3/5})$ lower bound is open. Test minimum-cost sign representatives after redesign. No lower bound on arbitrary printed separators follows."
+}
