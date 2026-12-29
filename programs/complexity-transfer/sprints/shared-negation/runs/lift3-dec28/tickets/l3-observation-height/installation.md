@@ -1,0 +1,71 @@
+# Independent bits of a decision hidden from all small-group ranks
+
+Keep [the assigned host and costs](decoder.md) at `c060812c806717c8acbca153a2de1d39121b3dfc`. Here is a test for **any** allowed fixed packing constants on the ordered split host. The construction uses the expansion and wiring of the supplied graph. There is no additional packing, lifting or degree premise.
+
+There are $`n=\Theta(P)`$ parameter bits $y$, $`m=\Theta(P)`$ switches indexed by a set $S\subseteq[m]$, a subspace $`U\subseteq\mathbb F_2^n`$ and $`m+1`$ unit vectors $`e_1,\ldots,e_m,e_*`$ independent modulo $U$. One setting $`X(y,S)`$ of the original ports has these properties.
+
+1. It is positive exactly when $`y\in U+\langle e_i:i\in S\rangle`$, negative otherwise. All images belong to the two required closures.
+2. Each port is constant, a literal of one parameter bit, or a switch bit. Each switch occurs at **one** port of a distinct vertex. For fixed $S$, the ordinary weight and the separate affine dimensions of the feasible boundary lists of **every** group of at most $`cP`$ vertices are independent of $y$, for a fixed $`c\gt0`$. The lists are nonempty. The same holds for dimensions before projecting to the boundary.
+3. Uniform measure on any coset of $U$ is $`\lfloor cP\rfloor`$-wise independent, reducing $c$ if needed.
+
+The mapping is for analysis. The literals of $y$ need not be positive. Monotonicity in the switches is literal. The gate budgets still refer to the original circuit. The construction works with no exterior. It can also avoid any $`o(P)`$ specified vertices pinned to a coherent row, or the compatible exterior and pinned inner endpoints in [the earlier restriction](../l3-interfaces/restriction.md#the-test) at `8d4425deedf43343a0c29b6b954e6a9be75ac714`.
+
+## Obtaining uniform local capacity without changing the host
+
+Use the degree-at-most-three graph of sockets and links in the [Lift2 construction](../../../../../beyond-monotone/runs/lift2-dec27/tickets/l2-uniform-host/proof.md#split-the-degree-once), of order $`N=\Theta(P)`$ and some fixed positive edge expansion. A socket has two cycle edges and at most one link. The physical realization below needs only a universal constant number of channels per socket, smaller than the cell alphabet. To avoid any numerical assumption on the supplied expansion we first route a bounded-degree multigraph with a universal expansion bound. Compare the [earlier marked walk argument](../../../../../shared-computation/runs/lift-dec27/tickets/lift-linear/walks.md#lazy-walks-with-endpoints-among-the-marks) at `b5f6c28f16704a6ab23c3c4fcc9ca8603337ffdf`. We use stationary walks and delete collisions before connecting endpoints inside clusters.
+
+Let $L$ be a fixed length at which the lazy walk taking each neighbor with probability $`1/6`$ has operator norm on the mean-zero subspace at most $`1/32`$. Such a length follows by the median and edge expansion argument at the cited link. Pick an integer $`B\ge 2^{40}(L+1)^2`$. Partition into $r$ connected clusters of sizes between $B$ and $`4B`$. In a rooted spanning tree, repeatedly remove a deepest remaining vertex whose subtree has at least $B$ vertices, with its subtree. Each such part has size at most $`1+3(B-1)`$. Attach the final smaller remainder to a neighboring part if needed. Eventually $`r=\Theta(P)`$.
+
+Draw $`M=2^{14}r`$ independent stationary walks of length $L$. Their endpoints specify edges between clusters. For a cut with at least $`r/4`$ clusters on each side, the two socket densities $a,b$ are at least $`1/16`$. The directed crossing probability is at least
+
+```math
+ ab-\sqrt{ab}/32\ \ge\ ab/2\ \ge\ 1/512
+```
+
+by the mean-zero norm bound. The expected number of directed crossings is at least $`32r`$. By the binomial lower tail and a union bound over at most $`2^r`$ cuts, with probability tending to one each has at least $`16r`$ crossings.
+
+Delete both walks of each pair sharing a socket. Expected deletions are at most $`M^2(L+1)^2/N\le r/4096`$ by uniform marginals and independence between walks. Also delete walks incident to a cluster with more than $`2^{40}`$ endpoint occurrences. If $D$ counts endpoint occurrences of one cluster, bound the deleted incidences there by $`D(D-1)/2^{40}`$ on an overflow. Summed over clusters the expected numerator is at most $`2M+(2M)^2 4/r`$. The first term covers ordered pairs within a walk, the second uses that no cluster has mass greater than $`4/r`$. Thus with positive probability fewer than $r$ walks are deleted and all the crossing bounds hold. Discard loops.
+
+Route each retained edge to a representative of each endpoint cluster along simple paths in that cluster. Erase loops from the whole route. At most $`2^{40}+1`$ routes visit any socket, by the endpoint bound and the disjoint middle walks. To avoid pinned vertices, mark both endpoint sockets of any cell tree touched by a pin and the socket of any touched tuple. Unit trees are unused. This marks $`o(P)`$ sockets. Delete every route using a marked socket. At most $`o(r)`$ edges are lost, and the number crossing every balanced cut is still at least $`14r`$ eventually. A marked representative now has no incident routes.
+
+In the remaining multigraph, successively remove any set of at most half the current vertices having internal-to-current boundary less than its size. If the accumulated removals first reached $`r/4`$, their union would have size at most $`3r/4`$ and original boundary at most its size, contrary to the balanced cuts. This leaves a multigraph $G$ on $`R\gt3r/4`$ representatives with maximum degree $`2^{40}`$ and edge expansion at least one. Parallel edges have separate routes. No added physical edges are being assumed.
+
+## A subspace and its dual on the routes
+
+Adapt [Lift2's random local equations](../../../../../beyond-monotone/runs/lift2-dec27/tickets/l2-direct/simultaneous.md#one-linear-space-without-small-supported-variations) at `fbeae88f113c556000cfca2f6170ee53e00ff0aa`. Use $`b=2^{12}`$ binary coordinates per routed edge, $`n=b|E(G)|`$. At each representative $v$ take $`b\deg(v)/2-4`$ independent draws of a uniform binary linear form on the incident bits. The joint kernel has dimension at least $`4R`$ by counting equations. For a connected vertex set $J$ of size $`j\le R/2`$ the expected number of nonzero words whose support touches exactly those vertices is at most
+
+```math
+ 2^{b|E(J)|-\sum_{v\in J}(b\deg(v)/2-4)}
+ =2^{4j-b|\partial J|/2}\le2^{-2044j}.
+```
+
+A walk around a spanning tree bounds the number of connected sets by $`R(2^{40})^{2j-2}`$. The expected total is less than $`R/4`$. Fix one such choice and pin a nonzero bit of each of those words to zero by a local equation at an endpoint. The resulting space $C$ has dimension greater than $`3R`$. No nonzero word touches at most $`R/2`$ vertices, since a component of a disconnected support would give one of the excluded connected words. Its minimum nonzero weight thus exceeds $`R/4`$.
+
+Let $`U=C^\perp`$. Projection of $U$ onto any at most $`R/4`$ bit positions is onto, since otherwise a nonzero orthogonal word would be supported there. This gives uniform marginals on every coset. Choose $`m+1=R+1`$ unit vectors independent modulo $U$, possible because all unit vectors span the quotient.
+
+At representative $v$ choose a vector $`a_v`$ in the span of its local equation rows. Their sums on shared edge coordinates range exactly over $U$. For each coordinate $j$ of an edge $vw$ impose
+
+```math
+ a_{v,j}+a_{w,j}+z_j=y_j .
+```
+
+Here $`z_j`$ is zero except at the $m$ switch positions, where it can be either bit when enabled and zero otherwise. In particular $`e_*`$ has no switch. Orient each edge once. Place the equations at the receiving end and transmit the sending contribution on the route by equality. Feasibility is precisely condition 1. For any set of at most $`R/2`$ representatives, all equations local to them can be met with every switch closed and free exterior transmissions. In fact the coordinates of edges internal to this set admit arbitrary values of the summed contributions, since no nonzero word of $C$ is supported on those edges. Contributions outside the set are immaterial on internal edges. Incoming transmissions from outside can be chosen to satisfy the remaining local equations.
+
+## On the actual tuple vertices
+
+Use the [cell-tree wiring](../../../../../beyond-monotone/runs/lift2-dec27/tickets/l2-direct/zones.md#a-local-realization-on-the-existing-socket-cycles) at `c060812c806717c8acbca153a2de1d39121b3dfc` with the following socket-level modification. Every routed bit has a separate label on each used socket edge. At a socket, name a local variable for each incident channel end. Impose the passing equalities, the local linear constraints for $`a_v`$, and the displayed equations if it is a representative. Use separate local variables also for contributions and switches, equating transmitted values at senders. By the degree and route bounds fewer than $`2^{60}`$ variables and equations of each kind suffice, including a basis of the local orthogonal constraints. In particular no label budget depends on $B$ or $L$.
+
+On each cycle edge allocate disjoint nonzero label banks for transmissions and private uses of its two ends. At a socket reserve the **preceding** cycle edge for one private cell tree per variable, the **following** one for one private tree per equation and the bridges below. A link needs only transmission labels. Each bank can have $`2^{64}`$ labels within $`2^{32784}`$. Zero is reserved as a dummy label. Distinct designated leaves have distinct tuples by the banks and indices.
+
+* For a transmitted bit on the following edge or a link, use the leaf tuple with its channel label and the corresponding variable index on the preceding edge, zero elsewhere. Equate those two incidences.
+* For a channel on the preceding edge, give it a fresh following bridge index. Join its channel label and its variable index separately to that bridge by two equality tuples. Use equality on the bridge between these two leaves. Thus each channel tree needs just a path between its two designated endpoint leaves.
+* A coefficient one in a local equation uses the leaf with the variable and equation indices in those two cycle positions, with equality on them. A private variable tree copies to all designated leaves by equality on their minimal subtree. For a switch add a distinct leaf with the variable index and the other labels zero. Permit its variable incidence to be zero or the enabled switch value. This costs one varying port. Any unused local variable is discarded, and a singleton copy may be supplied by a free internal endpoint.
+* The private equation tree enforces even parity on tree incidences except at one chosen interior where the right side is imposed. Other leaves are zero. Summing gives necessity and elimination towards a root gives sufficiency. A parameter bit appears only at a parity interior where the two choices give equally many enabled ports. The port indicators there are literals of that bit or constants. All physical rows of the active network are affine.
+
+All unused incidences at active vertices are fixed to zero. A cell tree used privately may have leaves at the other socket. Such leaves must supply zero **on their tree incidence**, also when not part of the network. To ensure compatibility with pins, additionally exclude the sockets adjacent to the initially marked sockets before choosing the routes, still $`o(P)`$ exclusions. At unassigned vertices use the zero singleton. Pin all unused tree-incident addresses at tuple ends to zero as well. The extra unit trees, filler and core play no active role. This works on split link trees in the prescribed order.
+
+For a nonzero baseline translate addresses at both ends of each edge. The earlier exterior convention fixes a coherent extension off the active region, permitting a face on crossing coordinates at its inner endpoints. No active tree incidence meets such a pin. If a solution exists it extends with the baseline. Otherwise the active affine equations alone sum in some selection to $`0=1`$ by separating their right sides from the column space. The summed local slopes agree at each edge and local right sides sum to one. Their sum with the physical charge vector is even and hence realized by edge offsets on a spanning tree. The common two-entry tables with these slopes and offsets cover every enabled tuple, also outside. Thus the required answers have the claimed orientation on the original full closures.
+
+**Ranks of arbitrary small groups.** A set of $k$ physical vertices touches only $`O(k)`$ sockets, their incident used trees and $`O(k)`$ routed channels, with a universal constant after the routing step. Include the representative of each touched local system and both endpoints of every touched route. When a group cuts a tree, include its designated socket ends too. A private tree belongs to its one user, a transmission tree to its one channel. Each local system belongs to at most one representative. Thus the number of representatives needed is at most $`C_1 k`$ even if routes are long. Take $`C_1 k\le R/2`$. The local solvability above fills the selected representatives' systems. Extend their transmissions along the used routes, choosing consistent values along any other touched route. Passing and local systems sharing a socket use distinct variables except at actual route endpoints. A touched route without a touched endpoint system has a freely chosen bit if neither end was selected. This supplies an assignment on the group for every $y$, even with all switches closed.
+
+At fixed $S$ all homogeneous parts are fixed. In particular one may add the local solution for a change of right sides with all switches closed to translate the assignments bijectively between parameter settings. On the boundary use its restriction. This translation is zero at pinned outside incidences and preserves any inactive exterior constraints. Thus the projected sets have the same affine dimension, as do the internal assignment sets. Total weight is independent of $y$ by the equal counts at parity interiors. This proves all three properties for one common installation.
