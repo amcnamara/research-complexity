@@ -67,7 +67,7 @@ Conjugate both maps by flipping the $U$ activity. The source becomes zero with p
 
 Take $`M=K^2`$ fresh coordinates, so $`m=K+M`$. Given $`\theta\in\{0,\ldots,q-1\}^M`$, copy into coordinate $r$ **both** the $S$ and $P$ rows writing the $C$ pulse with index $`\theta_r`$, using the original names. No row reads a copy. For core word $x$, let $`w(x)`$ denote its chosen $C$ bits. The maps act by appending $`w(Sx)`$ and $`w(Px)`$, respectively, to the core proposals. Consequently every mutual pair is the unique extension of a core mutual pair with the right copies on both ends. All other strings are isolated. The source has zero copies. Both colour choices still give unique promised instances.
 
-Use $t$ for the sink index and $h,e,s$ for the first principal $H,B,E$ positions respectively. Counting the moves gives
+Use $t$ for the sink index and $`h,e,s`$ for the first principal $H,B,E$ positions respectively. Counting the moves gives
 
 ```math
 \begin{aligned}
