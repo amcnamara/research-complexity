@@ -1,0 +1,32 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-free-completion",
+  "question": "Derive a finite primal and dual for an explicitly priced basis on fixed-length descriptions under both a promise-only constraint and a fixed off-promise signed extension. Distinguish free real extension from Boolean completion. Identify conditions for a bound supported on the two promised sides. Structural research on synthetic graphs only. No solver development or cryptanalysis. Record an independent prediction before comparisons. Protected from claim until 06:32:48 UTC, with early handback for a complete proof or decisive counterexample.",
+  "family": "DUAL",
+  "test": "Use mixed inputs with different signed values to test for a spurious gap. Check feasibility and normalization on a small example.",
+  "verifies": null,
+  "summary": "At locality two, promised descriptions force $2^{\\Omega(N)}$ signed subcube mass for every completion along infinitely many binary description lengths.",
+  "outcome": "candidate",
+  "links": [
+    "uses=neg-dec25/neg-chain-profile"
+  ],
+  "subjects": [
+    "Signed subcube mass"
+  ],
+  "significance": "A dual confined to the two promise sides forces exponential coefficient mass in printed length. On seven graphs real, interval, Boolean and signed-flow costs are $3/2$, $8/5$, $7/4$ and $2$ respectively.",
+  "prior": "Liu v1 Theorem 2.5 treats signed subcube duals. Liao, Sotiraki and Zampetakis v1 Theorem 3.11 and Lee v1.0.0 Theorem 4.1 concern exact search. The earlier profile test uses the alternating functional. The new comparison varies binary names in promised rows. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-completion/completion.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-completion/examples.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-completion/wiring.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-completion/wiring.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-completion/Clock.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-free-completion/ParityMass.lean"
+  ],
+  "published": "2026-12-29T03:19:50Z",
+  "obligation": "mass",
+  "premises": "One exact real signed sum of conjunctions of printed bits per length, free constant, arbitrary width and precision, absolute coefficient cost. At $K=2$ and infinitely many binary fixed-width lengths $N$, only $d=(1/24+o(1))N$ name bits vary. Each setting has one other endpoint. The same dual works against all completions. The four distinct optima use a separate seven-row restriction at $K=8$.",
+  "gap": "A linear-size parity circuit suffices on the subcube. A transfer to general time needs a cost bound specific to separators correct on the full promise, including arbitrary sharing. Lean covers the path characterization and product inequality separately. The encoding, LPs and interaction tradeoff are hand proofs. Independent review is open."
+}
