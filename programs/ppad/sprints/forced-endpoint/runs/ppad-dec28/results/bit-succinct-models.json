@@ -1,0 +1,40 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-succinct-models",
+  "question": "For circuit, test a structural replacement for the failed VC dimension route of bit-observable. Consider approximation models on the full printed promise with high or unrestricted VC dimension but a short uniform specification of their gate operations. Determine when directing changes forces actual computation on a large subdomain despite deliberately excluding exact operations. Seek a quantitative gap between directed covers and separators, or extend the upper ceiling to a larger effective class using generated states. Exclude models that act exactly on all short circuits or on all gates on a hard subset as an immediate restatement. Price the rooted circuit, model and ordering quantifiers separately. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 07:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "CIRCUIT",
+  "test": "The exact Boolean model has maximal richness and no internal gate errors. Check all terminal and input conventions, and test a model whose high-complexity elements cannot be reached by short circuits. Preserve arbitrary fan-out and free mixed rows.",
+  "verifies": null,
+  "summary": "One uniform inexact model recovers the smaller separator cost within five gates, although every row can be hit by a sublinear circuit.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-observable"
+  ],
+  "subjects": [
+    "circuits"
+  ],
+  "significance": "One nonexact model can recover ordinary cost within five gates at a smaller length. A fixed number of rows closed under gate operations gives a polynomial ceiling even with arbitrarily many models and no immune rows. Separate witnesses for shifted models can cost one gate each while a shared witness needs linear size.",
+  "prior": "Extends bit-observable (19540bf22). Pich (2024), Section 3.1 after Problem 3.8, separates generated gate errors from comparator restrictions. We charge the answer and require directed changes in every order. Dourado et al. (2013), Theorem 2.3, gives the analogous binary closure count. The replay, printed controls and quantitative transfers are deductions here. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-models/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-models/permute.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-models/blocks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-models/replay.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-models/shifts.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-models/prefix.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-models/Assembly.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-models/Replay.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-models/Shift.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-models/Prefix.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-models/blocks.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-models/replay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-models/shift.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-models/prefix.py"
+  ],
+  "published": "2026-12-29T04:30:45Z",
+  "obligation": "circuit",
+  "premises": "Locality two, ordered printed names and the full promised sides. At vertex widths $m_0=2^{w_0}$ and $m=64m_0$ for large $w_0$, one rooted nonuniform AND/OR/NOT circuit with free fan-out must pass each row in every order. A single explicit model uses exact NOT and inexact symmetric binary operations on groups of $\\log_2 N-\\log_2\\log_2 N+O(1)$ rows, with polynomial work per row. Every row admits a local violation in $O(N/\\log N)$ gates. Each offending physical gate decodes at most one printed permutation. Thus $C_{N_0}\\le H_N\\le C_{N_0}+5$ at comparable lengths. Mixed rows remain free.",
+  "gap": "The directed test still needs $H_N>N^a$ for arbitrarily large lengths for each fixed positive integer $a$ on the actual endpoint labels. The five-gate comparison makes this as hard as a smaller unrestricted separator bound. Sharp fixed-group exponents for arbitrary labels do not supply it. The formal lemmas cover selected steps and the complete candidate awaits independent review."
+}
