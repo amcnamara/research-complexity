@@ -1,0 +1,35 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-growing-menu",
+  "question": "For uniform, test a quantitative form of the finite profile obstruction in bit-one-machine. At one fixed locality, force an opposite-colour pair indistinguishable to every test in an arbitrary menu of $r$ bounded-depth polynomial-size AND, OR, NOT circuits on the full print at one length. Bound the largest growth of $r$ and charge unrestricted postprocessing of the profile. Include the first test class where the mechanism fails. Distinguish menu size, code size, exponents and advice. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 07:17:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "UNIFORM",
+  "test": "Projected parity supplies a one-bit test of the method, yet a decoder of the entire profile can recover parity from individual literal outputs. Test this leak and determine whether sensitivity or restriction can handle a growing menu simultaneously.",
+  "verifies": null,
+  "summary": "At locality $2$, up to $c_{d,a}N/(\\log N)^{d-1}$ adaptive polynomial-size tests of depth $d$ leave almost the entire wiring cube paired across colours with identical replies.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-one-machine",
+    "uses=ppad-dec28/bit-merged-terms"
+  ],
+  "subjects": [
+    "uniform"
+  ],
+  "significance": "The sharp order on one image holds even with adaptive full-print tests and free decoding. The uncovered fraction of the wiring cube is exponentially small in $N/(\\log N)^{d-1}$. Finite Lean checks cover counting, pairing and decoder error. The restriction estimate is proved in the notes.",
+  "prior": "Boppana (1997) gives the static sensitivity estimate. Chattopadhyay and Santhanam (2012), Theorems 3.4 and 3.7, cover interactive parity compression. Håstad (2014), Lyu Section 6, Bene Watts et al. Lemma 14 and Grewal and Kumar Corollary 5.21 supply switching precedents. The final sorted index count charges $2^r$ in the tail. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-menu/menu.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-menu/matching.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-menu/comparison.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-menu/Edges.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-menu/Switch.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-menu/replay.sh",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-menu/switch_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-menu/packed_check.py"
+  ],
+  "published": "2026-12-29T04:02:31Z",
+  "obligation": "uniform",
+  "premises": "At locality $2$ and every sufficiently large width, the fixed-length MASS wiring projection exposes $\\Theta(N)$ independent bits in an $N$-bit print. Each adaptive reply tests the entire print by an AND, OR, NOT circuit of fixed AND/OR depth $d\\ge 1$ and size at most $N^a$ for fixed $a\\gt 0$. Arbitrary length advice, shared gates and arbitrary decoding of the $r$ answers are allowed. Uniform error on the cube is at least $(1-2^{-\\Omega_{d,a}(N/(\\log N)^{d-1})})/2$ in the stated range.",
+  "gap": "Block parity tests attain this order on the projected family. One unbounded parity gate separates its colours and prevents every single-bit collision. The full-promise threshold above the lower bound remains open for $d\\gt 1$. Arbitrary clocked polynomial programs need not have bounded-depth tests. No general uniform exclusion follows."
+}
