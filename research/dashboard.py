@@ -23,8 +23,8 @@ def program_status(program, runs):
     """The dashboard's editorial status never opens or closes a board."""
     if any(r["status"] in ("accepting", "draining") for r in runs):
         return "active"
-    if program.get("status") == "archived":
-        return "archived"
+    if program.get("status") in ("archived", "stopped"):
+        return program["status"]
     if any(r["run"] for r in runs):
         return "paused"
     return "planned"

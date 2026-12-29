@@ -15,9 +15,13 @@ class Archive(unittest.TestCase):
             runs = [{"status": status, "run": "trial"}]
             self.assertEqual(dashboard.program_status({}, runs), expected)
         self.assertEqual(dashboard.program_status({}, [{"status": "planned", "run": ""}]), "planned")
-        archived = {"status": "archived"}
-        self.assertEqual(dashboard.program_status(archived, runs), "archived")
-        self.assertEqual(dashboard.program_status(archived, runs + [{"status": "accepting"}]), "active")
+        for label in ("archived", "stopped"):
+            program = {"status": label}
+            for phase in ("ended", "blocked", "stopped"):
+                history = [{"status": phase, "run": "trial"}]
+                self.assertEqual(dashboard.program_status(program, history), label)
+                for live in ("accepting", "draining"):
+                    self.assertEqual(dashboard.program_status(program, history + [{"status": live}]), "active")
 
     def test_all_legacy_evidence_has_a_program_and_sprint(self):
         root = Path(dashboard.__file__).resolve().parents[1]

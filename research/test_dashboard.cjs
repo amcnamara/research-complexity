@@ -40,10 +40,16 @@ test('follow public atlas bookmarks, short lists and evidence links', async t =>
     const cards = [...document.querySelectorAll('.focus-card')];
     const live = cards.some(card => card.querySelector('.program-badge.active'));
     return cards.length && (live || cards.length <= 4) && cards.every(card =>
-      card.querySelector(live ? '.program-badge.active' : '.program-badge.paused, .run-blocked') &&
+      card.querySelector(live ? '.program-badge.active' : '.program-badge.paused') &&
       card.querySelectorAll('.quick-branch').length <= 5);
   }));
-  await page.select('#research-program', 'representation-complexity');
+  await open('#tree/all', '.focus-card .program-badge.stopped');
+  assert.equal(await count('.focus-card .program-badge.archived'), 0);
+  const stopped = await page.$$eval('.focus-card .program-badge.stopped', badges =>
+    badges.map(b => b.closest('.focus-card').querySelector('.map-heading').hash.split('/').pop()).sort());
+  assert.deepEqual(stopped, ['algebraic-complexity', 'ppad', 'uniformity-logic']);
+  assert.equal(await count('.focus-card:has(.program-badge.stopped) .run-blocked'), 1);
+  await page.select('#research-program', 'nonmonotone-computation');
   await page.waitForSelector('.branch-grid');
   assert.ok(await page.$$eval('.branch-grid ul', rows =>
     rows.length > 0 && rows.every(list => list.children.length <= 5)));
@@ -60,7 +66,14 @@ test('follow public atlas bookmarks, short lists and evidence links', async t =>
   await open('#proof-history', '.route-list');
   assert.equal(await count('.route-list li'), 5);
 
+  await open('#tree/representation-complexity', '.archive-page .program-badge.archived');
+  await open('#connections/representation-complexity', '.graph-hub');
+  assert.equal(await page.$eval('#research-program', e => e.value), 'representation-complexity');
   await open('#archive', '.archive-card');
+  assert.equal(await count('.archive-card .program-badge.stopped'), stopped.length);
+  for (const id of ['representation-complexity', 'information-transport', 'structural-barriers']) {
+    assert.equal(await count(`.archive-card:has(a[href="#archive/program/${id}"]) .program-badge.archived`), 1);
+  }
   await page.click('a[href="#archive?kind=Blocked&browse=1"]');
   await page.waitForSelector('#archive-rows a[href="#archive/sprint/dec19-rp-sampling"]');
   assert.equal(await count('#archive-rows a[href="#archive/sprint/logic3-dec28"]'), 1);
@@ -71,6 +84,7 @@ test('follow public atlas bookmarks, short lists and evidence links', async t =>
   assert.match(await page.$eval('.stop-details', e => e.textContent), /21:42:26 UTC/);
   assert.equal(await count('.branch-grid .map-node.park'), 12);
   await open('#tree/uniformity-logic', '.program-set .run-blocked');
+  assert.equal(await page.$eval('.program-set .program-badge', e => e.textContent), 'Stopped');
   await open('#archive', '.archive-card');
   await page.type('#treeq', 'cr-late');
   assert.equal(await count('#archive-rows a[href="#work/rep-dec25/cr-late"]'), 1);

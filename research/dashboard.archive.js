@@ -33,7 +33,7 @@ for(const r of library.runs)registerSprint(r,programsById.get(r.program));
 const programArchive=p=>'#archive/program/'+p.id;
 const sprintArchive=s=>'#archive/sprint/'+(s.key||scopeOf(s));
 const sprintsOf=p=>[...archiveSprints.values()].filter(s=>s.program===p).sort(recentFirst);
-const statusName=p=>({active:'Active',paused:'Paused',planned:'Planned',archived:'Archived'}[p.status]||'Archived');
+const statusName=p=>({active:'Active',paused:'Paused',stopped:'Stopped',planned:'Planned',archived:'Archived'}[p.status]||'Archived');
 const programBadge=p=>'<span class="program-badge '+(p.status||'archived')+'">'+statusName(p)+'</span>';
 const nLabel=(n,name)=>n.toLocaleString('en-US')+' '+name+(n===1?'':'s');
 const blockedRuns=[...archiveSprints.values()].filter(s=>s.status==='blocked').sort(recentFirst);
@@ -130,7 +130,7 @@ function archiveHome(page='',key=''){
  }
  const header=p?'<p class="crumb">'+link('Research archive','#archive')+
   (sprint?' '+link(p.title,programArchive(p)):'')+(reports?' '+link(sprint.title,sprintArchive(sprint)):'')+'</p>'+
-  '<div class="section-meta">'+(sprint&&runBadge(sprint)||programBadge(p))+(sprint?'<span>'+sprint.period+'</span>':'')+
+  '<div class="section-meta">'+programBadge(p)+(sprint?runBadge(sprint)+'<span>'+sprint.period+'</span>':'')+
   (p.sprints?'<span>Retrospective grouping</span>':'')+'</div>'+
   '<h1>'+esc(reports?'Sprint reports':sprint?.title||p.title)+'</h1>'+
   (sprint?stopDetails(sprint):'')+
@@ -146,7 +146,8 @@ function archiveHome(page='',key=''){
    link('Search cases','#cases')+link('Archived proof paths','#proof-history')+
    link('Sensor example','#sensor')+blockedLink()+'</div>'+
    shelf('Archived programs',all.filter(x=>statusName(x)==='Archived'))+
-   shelf('Research programs',all.filter(x=>statusName(x)!=='Archived'));
+   shelf('Stopped programs',all.filter(x=>x.status==='stopped'))+
+   shelf('Research programs',all.filter(x=>statusName(x)!=='Archived'&&x.status!=='stopped'));
  }else if(!sprint)browse=sprintList(p);
  else if(!reports&&sprint.tickets)browse=investigationGrid(sprint.groups);
  else if(!reports&&sprint.status==='blocked'){

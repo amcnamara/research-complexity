@@ -176,8 +176,9 @@ function wirePicker(view='tree'){
  };
 }
 function graphPrograms(){
- return library.programs.filter(p=>p.status==='active'||p.status==='paused').sort((a,b)=>
-  Number(b.status==='active')-Number(a.status==='active')||
+ const order=['active','paused','stopped'];
+ return library.programs.filter(p=>order.includes(p.status)).sort((a,b)=>
+  order.indexOf(a.status)-order.indexOf(b.status)||
   (currentRuns(b)[0]?.as_of||'').localeCompare(currentRuns(a)[0]?.as_of||''));
 }
 function graphHeader(view,p){
@@ -186,7 +187,7 @@ function graphHeader(view,p){
   [p?'connections/'+p.id:'connections','Linked results']];
  const map=library.local?gitUrl(library.revision,'programs/README.md'):sourceUrl('programs/README.md');
  return '<div class="program-intro"><div><h1>Research graph</h1></div>'+
-  programPicker(p?.id,programs,'Choose a program')+'</div>'+
+  programPicker(p?.id,p&&!programs.includes(p)?[...programs,p]:programs,'Choose a program')+'</div>'+
   '<div class="program-tools"><div class="program-tabs">'+tabs.map(([key,name])=>
   '<a href="#'+key+'" '+(view===key||view==='connections'&&key.startsWith('connections/')?'aria-current="page"':'')+'>'+name+'</a>').join('')+
   '</div><div class="resource-links">'+(library.programMap?link('How the programs connect',map):'')+
@@ -212,7 +213,7 @@ function runCard(run){
   return '<li><a class="map-node quick-branch '+style+'" href="'+esc(b.href)+'">'+
    '<span>'+esc(b.title)+'</span><small>'+esc(statusOf(t))+'</small></a></li>';
  });
- return '<section class="map-group focus-card"><div class="section-meta">'+(runBadge(run)||programBadge(p))+
+ return '<section class="map-group focus-card"><div class="section-meta">'+programBadge(p)+runBadge(run)+
   '<span>'+dateLabel(run.stopped_at||run.as_of)+'</span></div><a class="map-heading" href="'+href+'">'+
   '<h2>'+esc(p.title)+'</h2><span class="map-arrow" aria-hidden="true">→</span>'+
   '<p class="map-objective">'+esc(run.title)+'</p></a>'+progressLine(run,true)+
@@ -241,13 +242,13 @@ function researchTree(id){
  if(!p&&programsById.has(selected)){archiveHome('program',selected);return}
  const live=programs.filter(x=>x.status==='active');
  const all=selected==='all';
- const focus=all?programs:live.length?live:programs.slice(0,4);
+ const focus=all?programs:live.length?live:programs.filter(x=>x.status==='paused').slice(0,4);
  const intro=all?'Each program shows its latest sprint. Open a program to see every investigation.':
-  live.length?nLabel(live.length,'active program')+' · '+link('See paused programs','#tree/all'):
-  'No sprints are running. Showing the '+(focus.length===1?'most recently updated program.':focus.length+' most recently updated programs.');
+  live.length?nLabel(live.length,'active program')+' · '+link('See all programs','#tree/all'):
+  'No sprints are running. Showing the '+(focus.length===1?'most recently updated paused program.':focus.length+' most recently updated paused programs.');
  function programRun(run){
   const s=archiveSprints.get(run.run);
-  return '<section class="program-set"><div class="section-meta">'+(runBadge(run)||programBadge(p))+
+  return '<section class="program-set"><div class="section-meta">'+programBadge(p)+runBadge(run)+
    '<span>'+s.period+'</span>'+link('Sprint history',programArchive(p))+'</div><h2>'+esc(p.title)+'</h2>'+
    '<h3>'+esc(run.title)+'</h3>'+stopDetails(s)+progressLine(run)+sprintLinks(s)+investigationGrid(groupsByRun.get(run))+'</section>';
  }
@@ -325,8 +326,8 @@ function workDetail(key){
 
 let graphObserver;
 function connectionsHome(program,key){
- const programs=graphPrograms();
- const p=programs.find(x=>x.id===(program||selectedProgram()))||programs[0];
+ // Bookmarks for archived investigations still identify their original program.
+ const p=programsById.get(program||selectedProgram())||graphPrograms()[0];
  if(!p){researchTree();return}
  const branches=currentRuns(p).flatMap(r=>groupsByRun.get(r).flatMap(g=>g.branches));
  const branch=branches.find(b=>b.key===key)||branches.find(b=>b.active)||branches[0];
