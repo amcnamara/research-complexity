@@ -1,6 +1,6 @@
 # Closing sparse constraints with four-position guards
 
-Take $u$ positions with the [sparse hypotheses](base.md) using $U=u$. In addition, for every possible label $j$ assume at most $`O(u^2z^{-1800})`$ ordered pairs $a,d'$ of distinct positions have the following conflict:
+Take $u$ positions with the [sparse hypotheses](base.md) using $U=u$. In addition, for every possible label $j$ assume at most $`O(u^2z^{-1800})`$ ordered pairs $a,d'$ of distinct positions realize the conflict in (1) below.
 
 ```math
 (S_a\text{ slot 2}=j)\quad\text{with}\quad(P_{d'}\text{ slot 1}=a). \qquad (1)
