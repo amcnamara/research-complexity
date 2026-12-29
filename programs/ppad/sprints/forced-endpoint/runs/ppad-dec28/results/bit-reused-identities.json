@@ -1,0 +1,46 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-reused-identities",
+  "question": "For lift and sharing keep bit-sparse-preparation on the unique six-edge controls with every answer colour preserved, but allow $O(L)$ shared binary identity gates with free output fan-out. Charge raw inputs of all gates and direct raw pins together against $3L$, include every tap in the actual printed length $N$, and report physical gate and wire costs separately. Can $N/L$ beat $40/11$ by a fixed positive amount on a growing sequence, or does the same lower bound survive? Test the uncapped literal comparison and give the exact missing requirement for a transfer to an arbitrary separator. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 13:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "LIFT",
+  "test": "Substituting raw copies for all taps can exhaust the use budget. Test four appearances in three records and concentrations of taps on particular address digits. The identity gate itself may depend on only one raw bit.",
+  "verifies": null,
+  "summary": "Even with unlimited signed literal reuse, exact locality-two prints preserving every answer colour on ordered six-edge controls require $N\\ge(40/11-o(1))L$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-aggregate-uses",
+    "uses=ppad-dec28/bit-sparse-preparation",
+    "uses=ppad-dec28/bit-two-child-charge",
+    "uses=ppad-dec28/bit-packed-names",
+    "uses=ppad-dec28/bit-leading-length",
+    "uses=ppad-dec28/bit-three-copies"
+  ],
+  "subjects": [
+    "lift",
+    "sharing",
+    "projection",
+    "locality",
+    "uniqueness",
+    "communication"
+  ],
+  "significance": "Shared identities realize every uncapped signed print with at most $L$ gates and $L$ raw contacts. The candidate width bound is $m\\ge(20/11-o(1))s$. Joint tests cover a fourth occurrence restored by a partner. Lean checks inlining, preservation of a shared witness under stability hypotheses and the cost inequalities. No unrestricted circuit bound follows.",
+  "prior": "The aggregate bound at 511efbe4a1e339acc39bbea516fdce6ac18ecaee capped inlined uses. The sparse result at 0c0889c0eea83402fe851ff5a8928613049fd24f used a small common support. Bollig and Wegener TR95-042 Definition 4 and Theorem 1 concern projection multiplicity. Liao, Sotiraki and Zampetakis v1 Theorem 3.11 and Lee Theorem 4.1(1b) concern local search. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reused-identities/charge.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reused-identities/identities.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reused-identities/Identity.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reused-identities/identity_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reused-identities/observations.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reused-identities/Both.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reused-identities/both_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reused-identities/trials.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reused-identities/Cost.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-reused-identities/replay.py"
+  ],
+  "published": "2026-12-29T11:28:02Z",
+  "obligation": "lift",
+  "premises": "Three inputs, $s=2^k$ ordered wires and $L=(s-3)(2k+4)$. Require legal valid locality-two maps with every answer colour preserved on unique six-edge paths from zero with one isolated label. A red witness uses one mutual pair and a failed composition bit. Both lists, helpers and repeated taps cost $N=2m(2\\lceil\\log_2 m\\rceil+4)$. A fixed bank of $g=O(L)$ binary identities with free signs and fan-out has $2g$ input pins. Raw gate inputs and direct raw print pins together cost at most $3L$.",
+  "gap": "The common rectangle test, simultaneous selector trials and local incidence bounds need independent review. To use this constant against arbitrary separators one would need every separator of the proposed cost to force an exact signed print below the threshold. Given a computed decision, a $24$-bit image already suffices. A distinct next test permits shared XORs of two distinct positions under the same budget."
+}
