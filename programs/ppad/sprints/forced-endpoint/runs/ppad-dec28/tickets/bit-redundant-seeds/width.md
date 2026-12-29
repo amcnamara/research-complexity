@@ -116,13 +116,16 @@ In particular, (1) does not supply a constant discrepancy bound for $s$ a small 
 
 ## Checks and proof boundary
 
-[Width.lean](Width.lean) checks the finite orthogonal expansion, energy equality, Bessel inequality, the selected-set estimate and the final probability comparison. For the latter it uses $`2P-P^2\le1`$ on $B$ and $`2P-P^2\le2|P|`$ on $A$. [Cancellation.lean](Cancellation.lean) checks (4) by pairing subsets on a disagreeing site. It then expands the shift as a sum over subsets of the overlap and proves (5) before grouping by cardinality. The selected conjunction can be any separating set for this word. Orthogonality of the indicated characters, the cutoff and the assembly by orders are hand arguments. All ten printed Lean reports use only `propext`, `Classical.choice` and `Quot.sound` at trust zero.
+[Width.lean](Width.lean) checks the orthogonal expansion, energy, Bessel inequality, selected-set estimate and final probability comparison. Its last step uses $`2P-P^2\le1`$ on $B$ and $`2P-P^2\le2|P|`$ on $A$. [Cancellation.lean](Cancellation.lean) pairs subsets on a disagreeing site for (4), expands the shift, and reorders the sum in (5). [Boxes.lean](Boxes.lean) proves the cutoff support and difference bounds by telescoping. The signed difference in the code equals $`(-1)^j\nabla^j`$.
+
+[Assembly.lean](Assembly.lean) connects these lemmas. In `Assembly.discrepancy` the inputs are two probability laws on a finite space of sign words. It assumes vanishing nonempty Walsh moments through order $2d$ in each law and, at each covered word, a set of at most $s$ sites distinguishing it from every uncovered word. The conclusion is the first inequality in (1), including the rounded box lengths and the grouping by order in the proof. The lemma `Assembly.small_error` gives the numerical error $`1/48`$ for $`0\le\rho\le1/100`$. All 27 printed axiom reports use only `propext`, `Classical.choice` and `Quot.sound` on Lean 4.19.0 at trust zero. [The replay script](check_assembly.py) builds the imports in a new temporary directory.
+
+Uniform marginals give the stated vanishing moments by pairing opposite signs, and a satisfied term supplies the separating set. These interpretations, the general geometric series estimate, the asymptotic and size consequences and the application to [printed fibres](exchange.md) are hand deductions.
 
 [check_width.py](check_width.py) checks the exact rescaled sums on 340 ordered examples with 89,216 words, of which 44 examples have unequal coverage. It checks 88 cutoffs including the shift identity and support at the two ends. Small dimensions test the proof identities, even where the numerical bound itself is vacuous.
 
 ```sh
 d=programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-redundant-seeds
 python3 -B "$d/check_width.py"
-(cd lean && LEAN_PATH="$(printf '%s:' "$HOME"/Workspace/math/.lake/packages/*/.lake/build/lib/lean)" "$HOME/.elan/bin/lean" --trust=0 -DwarningAsError=true "../$d/Width.lean")
-(cd lean && LEAN_PATH="$(printf '%s:' "$HOME"/Workspace/math/.lake/packages/*/.lake/build/lib/lean)" "$HOME/.elan/bin/lean" --trust=0 -DwarningAsError=true "../$d/Cancellation.lean")
+python3 -B "$d/check_assembly.py"
 ```
