@@ -1,0 +1,59 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-faces",
+  "question": "Take every sufficiently large order of the labelled Lift2 ordered split graph in the brief, with the constants, split link trees, order of requests, matching and singleton charge at the first core vertex fixed before the circuit or budget. Let $P=16v$ and $\\ell=\\log_2 P$. Require acceptance on every superset of a coherent binary edge-address row and rejection on every subset of a common two-entry edge-table column obeying the specified local parity tests. Leave all other outputs free. Use deterministic nonuniform zero error, free constants, inputs, wires, fan-out and depth, and physical binary AND, binary OR and unary NOT gates each charged once including shared producers and input complements. Assume the simultaneous induced packing of the skeleton at every integer scale from its ceiling binary log to its order, the fixed alphabet $q=2^{32784}$ full-product Index lifting to rational degree at most $256\\lceil\\log_2(2S)\\rceil$ for $S$ rectangle nodes including sinks, and the connected rational Tseitin exclusion for odd charge at order at least four when each inclusive middle-third cut exceeds three times that degree. For every separator of size at most $P^8$ with $k$ NOTs in any one topological order, are there fixed family constants $a,\\delta>0$ such that both statements hold? (1) There is a map from a Boolean cube on $\\Theta(P)$ bits to the positives, each physical port reading a bit or a constant. On every face fixing at most $\\delta P$ of those bits, even chosen after seeing the map, some nested chain realizes at least $aP/\\ell$ distinct actual NOT-input words. (2) For $0\\le j\\le k$, let $h_i(x)$ be the first $i-1$ NOT inputs on positive $x$. For every reached positive history $h$ at $i\\le j$, suppose a monotone AND/OR formula of arbitrary depth and finite fan-in with constants and $L(h)$ variable leaves counted with multiplicity agrees with the next NOT input just on positives with that history. If $\\max_{x\\text{ positive}}\\sum_{i=1}^j\\lfloor\\sqrt{L(h_i(x))}\\rfloor\\le\\delta P$, must $2^{k-j}\\ge aP/\\ell$ hold?",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze an independent adverse test before disclosure. Give a scoped verdict on the two statements.",
+  "verifies": "l3-formula-front",
+  "summary": "Every allowed face contains a chain with at least $aP/\\ell$ NOT-input words. The reached-history budget therefore gives $2^{k-j}\\ge aP/\\ell$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-review-formulas",
+    "uses=lift3-dec28/l3-product",
+    "uses=lift2-dec27/l2-check-uniform"
+  ],
+  "subjects": [
+    "inversion complexity",
+    "monotone formulas"
+  ],
+  "significance": "One choice of rows works simultaneously even for faces selected after inspection. A single surviving positive pays all restriction costs, so incompatible histories need no joint budget.",
+  "prior": "Sheshadri v2 Theorem 17 treats disjoint OR copies with conditional discrimination. Prior whole-block sampling and PRODUCT component recovery contribute to the simultaneous socket estimate. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-faces/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-faces/Component.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-faces/History.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-faces/verify.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-faces/exterior.py"
+  ],
+  "published": "2026-12-29T00:45:52Z",
+  "obligation": "circuit",
+  "premises": "Fixed ordered Lift2 split family including the singleton charge. Assume simultaneous packing, full Index lifting and connected rational Tseitin exclusion as stated. Deterministic nonuniform zero error on both closures. At most $P^8$ physical binary AND, OR and unary NOT gates including complements and shared producers. For each separator and topological order one positive switch cube works on every face fixing at most $\\delta P$ switches. For the second statement each formula agrees on positives of its reached history and the maximum path sum of floored square roots of variable leaf counts is at most $\\delta P$.",
+  "gap": "The size cap alone supplies no such history budget in this argument. For an unrestricted lower bound one still needs to force few prefix values on an affordable face. No verdict here on the separate boundary examples, exact face optimization or scattered inputs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T00:35:30Z",
+      "test": "Pin one switch in every block, then scatter a linear number of both signs around all cuts. Check whether a surviving internal source still has a full independent row law after exposing the boundary, including missing links, a removed charge socket and rank loss at a disconnected exterior. Require a single positive wire cube before choosing any face. Recount distinct words on nested face chains including ties and compare the simultaneous failure exponent with the number of faces. Challenge a history-only formula using incompatible branch budgets, zero leaves and the last reached history, and check why one positive completion pays all pins.",
+      "exposure": "Returning CHECK with substantial overlap. I checked the original whole-block formula prefix, the generic pair bound, short scores, wider windows and the alternating cover. I know the full host and sampling method and derived a comparison to the top transcript and a formula forcing lemma. I saw the optional prior pins paragraph in the original prefix proof, and the supervisor interleaving report stating the socket estimate and application, including later file names. No deliberate reading of the socket proof, its tests or Lean files."
+    },
+    "pin": {
+      "at": "2026-12-29T00:42:14Z",
+      "revision": "d29805d74f4b3913b0f4c7e83f78a7610872bfb3",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/Formula.lean": "8787ec4de5acf31795ae890ea0d41c1d662a3af36f04a21d2822a60088857667",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/Reached.lean": "bdd132c9d21a17a5056467d2be41abeba070629bb6920774a4579009ce2580de",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/Sampler.lean": "0504fe47ba842c3944ecf8734d077f5f9733abd279972bc68e094c1ba4445384",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/boundary.md": "7a8119bb262c6d04db8cf08d52dc139c5a04e6d9845dc9a15c12aeaee275db02",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/examples.py": "f56eaecd5a6be5bc241cf1e82c24eb80b9859f02d4b9e1a31061981d1e5275fd",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/faces.py": "cabc700e78f74c4662e735c919dc8825c7c4ea118bf4496ffee99571873c0f3c",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/proof.md": "9b9394637fb544d78d073bf30a90d871056a723d3c922d1c675a8aaf7d62580d",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/replay.py": "94e9a6ba64c387365fb3b68a870570d866e7efec25c8e7097f8bbd5b065624b2",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/result.md": "5d4725fa32bf2f359e8537c827030147d47187d4409237f2abc283f953fc4392",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/sockets.md": "ac41d733a61d6def7af649d697f9bb42b6c21dff51643686817ecb53fbd04c58",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-formula-front/sockets.py": "0e4ef532b75bbaaa8fcd7b1cfe3f5dcc68fbe6d859b6e432e3f0fc07fb0215f9",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/results/l3-formula-front.json": "4efcd90d7753378a9af8190fb5aa5b498304dbf693e22b22bf2ea9e94f6fa49d"
+      }
+    }
+  }
+}
