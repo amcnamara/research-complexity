@@ -1,0 +1,41 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "joint-slot",
+  "question": "For input $K\\ge6$, can one polynomial-size based knot plat and one fixed slot, both independent of $k$ and $P$, have the following property after preferred $1/15$ filling? For every $6\\le k\\le K$ and positive even $P$, increasing that exponent by $P$ preserves the initial connected degree $k$ count exactly when $2\\exp(A_k)\\mid P$. Compare one-slot at dfabdeb70335d2ee19ddb76a19cef9f388fc77f9, which fixes the degree first. Test whether degree five can be included. A quantified obstruction for the common braid construction is useful. Bound literal size and account for relabeling stabilizers. Structural topology only. No solver development or cryptanalysis. Protect this bounded decision from claim through handback by 18:34:05 UTC unless decided earlier.",
+  "family": "TWIST",
+  "test": "Check whether unused branches admit constant labels without changing the preferred longitude in the smaller action. The opposite count change at degree five may obstruct using the same initial slot.",
+  "verifies": null,
+  "summary": "One polynomial-size plat and one fixed slot preserve the connected degree $k$ cover count after preferred $1/15$ filling exactly when $2\\exp(A_k)\\mid P$, simultaneously for $5\\le k\\le K$ and positive even increments $P$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=marked-covers-dec29/one-slot",
+    "uses=marked-covers-dec29/short-witness",
+    "uses=marked-covers-dec29/connected-period",
+    "uses=marked-covers-dec29/framed-period"
+  ],
+  "subjects": [
+    "topology",
+    "finite covers",
+    "braids"
+  ],
+  "significance": "One fixed local edit detects the exact obstruction for a growing interval of degrees, including the exceptional five-sheet framing change, with the same direction of strict inequality.",
+  "prior": "The one-slot result fixed the degree and used a decrease at five sheets. The earlier torus cap table, Kanev Main Lemma 2.1 and framed braid calculations are inputs. Kuperberg and Samperton Lemma 4.6 gives eventual control at fixed group. The present construction extends small supports, adds independent inverse pairs and couples a torus copy through the same slot. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/joint-slot/proof.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/joint-slot/rows.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/joint-slot/torus.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/joint-slot/checks.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/joint-slot/torus.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/joint-slot/caps.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/joint-slot/common.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/joint-slot/stress.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/joint-slot/replay.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/joint-slot/Joint.lean"
+  ],
+  "published": "2026-12-29T17:51:15Z",
+  "obligation": "peripheral",
+  "premises": "Fix $K\\ge6$ first. Use one based oriented knot plat of at most $23K^3$ strands and $830000K^6$ initial crossings and a single exponent $1$. Charge $P$ extra crossings for the edit. Compare unmarked connected cover classes over the base after preferred $1/15$ surgery. For $5\\le k\\le K$, every failing positive even increment strictly increases the count. The moving rows supply enough distinct tables to beat the old count even after allowing $k!$ relabelings. The exceptional five-sheet change uses a separate preferred longitude parity calculation.",
+  "gap": "The comparison is to the initial count. It need not preserve an individual old class for a failing edit, and neither manifold has a hyperbolicity guarantee. Whether one source and one site on the whole interval can use linear strand count and quadratic initial crossing count in $K$ remains open."
+}
