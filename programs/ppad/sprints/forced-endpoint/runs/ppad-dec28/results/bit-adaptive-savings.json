@@ -1,0 +1,39 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-adaptive-savings",
+  "question": "For lift, in bit-printed-ambiguity decide the deterministic leading cost of witnessed Boolean calls at one bit below the direct read threshold. Allow all promised prints in the compact family, adaptive setup, $n^2$ trials and arbitrary changes of witness subject to the original repeat rule. Determine whether adaptivity genuinely improves the fixed-position constant or prove a stronger common bound. Charge wiring and include the signed-clock control. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 11:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "SELECTOR",
+  "test": "Concentrating reads on one role can be used against a fixed adversary. Test interleaving many choices of read positions with previous labels and the converse conversion to one joint physical circuit. Keep identification of one verified name separate from the cost of the common first bit.",
+  "verifies": null,
+  "summary": "At $\\ell d-1$ print reads and $n^2$ ideal trials, adaptive positions need $d+O(1)$ witnessed calls for one name, while fixed positions need more than $3.1062d$ for large $d$. Choosing one of three roles after the labels suffices.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-printed-ambiguity",
+    "extends=ppad-dec28/bit-triple-label-cost"
+  ],
+  "subjects": [
+    "joint endpoint observations",
+    "printed bit access",
+    "three endpoints"
+  ],
+  "significance": "At $\\ell d-1$ printed reads the movable cost lies between $d+1$ and $d+12$ with supplied colour, with at most one extra call for unknown colour. Fixed availability costs at least $(1/\\log_2(5/4)-o(1))d$. At one bit below the higher direct threshold $\\ell(d+1)$ for unknown colour both costs are exactly one.",
+  "prior": "Chung, Graham and Leighton give the game and majority obstruction. Alon et al. give a short hitting list. Micciancio and Segerlind treat three secrets with an intersection guarantee. Polyanskiy and Verdú give a feedback converse. Here paid positions, choice of role after replies and restoration within digit fibers distinguish the model. Priority remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-adaptive-savings/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-adaptive-savings/adaptive.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-adaptive-savings/thresholds.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-adaptive-savings/count.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-adaptive-savings/channel.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-adaptive-savings/Slices.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-adaptive-savings/Dialogue.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-adaptive-savings/check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-adaptive-savings/rates.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-adaptive-savings/dialogue.py"
+  ],
+  "published": "2026-12-29T09:16:23Z",
+  "obligation": "lift",
+  "premises": "Locality two on the compact and signed-clock prints with three answers and common colour. Deterministic success for every print and every total reply rule. Each Boolean call has one endpoint witness, possibly different at each call. Equal functions agree. Count setup, wiring and all print dependencies. Allow $L=n^2$ ideal trials including outputs. Write $d=a-\\lfloor\\log_2 L\\rfloor$ for the private role dimension $a$ less the trial allowance and $\\ell$ for the bits per suffix.",
+  "gap": "The optimal fixed-position coefficient is open. An adaptive read limit only bounds positions used per execution. Wiring all three choices exceeds that limit. The common first bit alone costs one label. There is no conversion to a lower bound on unrestricted separators."
+}
