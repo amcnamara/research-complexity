@@ -1,0 +1,39 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-two-uses",
+  "question": "For compare, resolve the two-use case left by l3-shared-columns/record.md. Let each minimal accepting set admit a proof using each terminal at most twice. Can a fixed polynomial physical size cover an unbounded central range of weights in this model, or must some useful family of accepted inputs still have a small cut with few internal shared links? First decide the implication for balanced cuts and then its consequences for the actual decision and for receivers using shared positive signals. Explicitly handle redundancy elimination and the cost of any additional observations. Use the fixed Lift2 ordered split family, singleton charge, exact full closures, physical gates and cap of the shared-negation brief at c060812c806717c8acbca153a2de1d39121b3dfc. Structural only. No cryptanalysis or solver development. Preserve tests and give the first failed premise. Protect this decision through 05:01:29 UTC unless proved, refuted or blocked earlier.",
+  "family": "SPAN",
+  "test": "Challenge a proposed obstruction with a duplicated output conjunction, two different sparse proof decompositions using the same variables, and positive-sound local filters. Distinguish a property of one proof representation from one forced on every allowed implementation.",
+  "verifies": null,
+  "summary": "Two uses per raw terminal can hide a balanced cut, yet any common positive decision with such proofs at fixed polynomial size covers only bounded gaps between central weights.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift3-dec28/l3-shared-columns",
+    "uses=lift3-dec28/l3-review-windows",
+    "uses=lift2-dec27/l2-check-shallow"
+  ],
+  "subjects": [
+    "semantic read bounds",
+    "shared positive permissions",
+    "Hamming weight windows"
+  ],
+  "significance": "The bound survives arbitrary redesign within the proof class. A positive filter tailored to one placement has linear size but exponential semantic read-two size on its terminal restriction, whose dual has a linear read-once circuit. The unrestricted NOT comparison stays open.",
+  "prior": "Jukna v3 Definition 2, Lemma 8 and Problems 1–3 concern degrees of proof monomials and duals. Xiao and Huang v1 Theorem 3 counts read-once accepting walks. Here a common partition and two parity equations handle repeated reads in different proof trees. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/record.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/cuts.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/placement.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/pieces.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/signals.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/filters.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/Splice.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/Dual.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-two-uses/controls.py"
+  ],
+  "published": "2026-12-29T01:33:23Z",
+  "obligation": "compare",
+  "premises": "Fixed ordered split host with singleton charge and exact full closures. At two central weights use the same positive main gates on raw ports with some proof per minimal true set reading each terminal at most twice. Local and prescribed grouped checks are allowed. Charge all physical gates and any shared observations. At $P^8$ a distance of $10250$ already fails eventually.",
+  "gap": "Two essential path filters defeat the balanced-cut implication but miss a doubled negative. A general positive signal may already compute the answer. Neither bounded raw evidence nor one NOT configuration per Hamming weight follows for unrestricted gates. It remains to test whether a bound on total reads suffices."
+}
