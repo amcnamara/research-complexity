@@ -99,8 +99,8 @@ d=programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-
 python3 -B "$d/test_width.py"
 (
   cd lean
-  export LEAN_PATH="$`(printf '%s:' "`$PWD"/../../math/.lake/packages/*/.lake/build/lib/lean)"
-  "$`HOME/.elan/bin/lean" --trust=0 -DwarningAsError=true "../`$d/Ties.lean"
+  export LEAN_PATH="$(printf '%s:' "$PWD"/../../math/.lake/packages/*/.lake/build/lib/lean)"
+  "$HOME/.elan/bin/lean" --trust=0 -DwarningAsError=true "../$d/Ties.lean"
 )
 ```
 
