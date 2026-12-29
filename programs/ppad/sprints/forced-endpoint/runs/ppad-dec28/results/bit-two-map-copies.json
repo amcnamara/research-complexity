@@ -1,0 +1,43 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-two-map-copies",
+  "question": "For structure, relax bit-linear-subdivision to at most one occurrence of each old printed bit in each of the two new maps. Keep locality two, constants and literal copies at fixed positions. Can $O(m)$ vertex bits and $O(2^m)$ stretch suffice for exact subdivision plus isolates, preserving zero and embedded colours and fixing the two crossing counts by width and imbalance? Otherwise identify the first surviving width or stretch obstruction. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "CYCLES",
+  "test": "Test both ends of the same path when paired address bits occur on both sides. Arbitrary cycles cannot absorb spare crossings. Check disjoint components, new sources, printed length and whether the construction changes the exact subdivision requirement.",
+  "verifies": null,
+  "summary": "With one copy per map, exact subdivision normalises crossings at locality $2$ with $O(m)$ vertex bits and $O(2^m)$ stretch.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-linear-subdivision",
+    "extends=ppad-dec28/bit-no-detours",
+    "uses=ppad-dec28/bit-blind-padding"
+  ],
+  "subjects": [
+    "projection",
+    "subdivision"
+  ],
+  "significance": "Full print length is $O(m\\log(m+1))$. With bit-linear-subdivision this places the linear-width copy threshold at two. The directed counts are $(2^{m-1}+\\delta,2^{m-1})$ for signed imbalance $\\delta$. A variant recovers the smaller offset of bit-no-detours.",
+  "prior": "Extends the slot and occupancy constructions of bit-blind-padding and bit-no-detours. Compare Lee v1 Lemmas 3.1, 3.3 and 3.4 and Theorem 4.1(1b). The ordered-source bound in bit-two-copies has a different input format. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-map-copies/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-map-copies/construction.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-map-copies/compiler.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-map-copies/groups.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-map-copies/offset.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-map-copies/partition.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-map-copies/lanes.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-map-copies/switch.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-map-copies/paired.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-map-copies/printed.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-map-copies/offset.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-map-copies/Groups.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-map-copies/Owners.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-map-copies/Switch.lean"
+  ],
+  "published": "2026-12-29T06:48:02Z",
+  "obligation": "structure",
+  "premises": "Uniform positive projection of complete fixed-position locality-$2$ tables with variable binary names. On all source-valid inputs the image is exactly a directed subdivision plus isolates, preserving zero, embedded colours and signs. Private middle edges form a matching. Each old name bit is copied once per direction and each old table bit once overall. Two stored operand arrays and a partition of the blue heads certify the bound.",
+  "gap": "Independent review is open. The graph and composition proof is by hand with partial Lean coverage. Test vertex width $(2+o(1))m$ at the same copy and stretch limits. No argument forces a general separator to construct or traverse this layout."
+}
