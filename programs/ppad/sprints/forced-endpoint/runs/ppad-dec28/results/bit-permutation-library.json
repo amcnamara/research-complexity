@@ -1,0 +1,41 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-permutation-library",
+  "question": "For sharing, in bit-phase-cost let one library of $k^{O(1)}$ arbitrary predicates on permutations of $k$ positions serve every balanced pair $(X,Z)$. Can the exact set $\\{\\pi:\\pi X=Z\\}$ always be covered by sound intersections of $O(k/\\log k)$ library predicates, without bounding the number of intersections offered? Seek a superlinear-in-$k/\\log k$ obstruction, or one common library with the stated orders. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 13:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "WIDTH",
+  "test": "Do not add row costs that can merge. Keep all perfect matchings and controls with independently chosen lists for all positive cases. If the abstract library exists, specify which costs of selecting and verifying the predicates remain in a single acyclic implementation with actual physical reuse and the whole print.",
+  "verifies": null,
+  "summary": "A common polynomial library achieves $O(k/\\log\\log k)$ tests per image. Empty rectangles with arbitrary overlaps and scattered masks with bounded degrees and ordered overlaps each need $\\Omega(k\\log\\log k/\\log k)$ tests. The unrestricted target remains open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-phase-cost",
+    "uses=ppad-dec28/bit-shared-simulation"
+  ],
+  "subjects": [
+    "data structures",
+    "communication complexity"
+  ],
+  "significance": "A short list of arbitrary predicates typically forces $\\Omega(\\sqrt k)$ bits at many vertices of any fixed local description of a sound graph relaxation. Two grids attain the description scale alone. Linear witnesses with feedback would require nearly factorially many correction space choices, which need not be separately paid.",
+  "prior": "Wang and Yin, Definition 1 and Lemmas 4 and 7, give the static certificate comparison. Beneš and Zhang and Zhang supply routing precedents. The feedback count adapts the shifts of Wang and Wu, Lemma 3.2, using triangular degree and two pivot orders with dense fixed mixing. Priority unresolved.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-permutation-library/checks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-permutation-library/entropy.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-permutation-library/rectangles.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-permutation-library/endpoints.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-permutation-library/scattered.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-permutation-library/routing.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-permutation-library/feedback.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-permutation-library/Threshold.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-permutation-library/filters.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-permutation-library/switches.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-permutation-library/grids.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-permutation-library/swaps.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-permutation-library/feedback.py"
+  ],
+  "published": "2026-12-29T11:02:01Z",
+  "obligation": "sharing",
+  "premises": "One polynomial library on all permutations of $k$ sites, exact zero error, arbitrarily many lists and arbitrary separate witnesses per positive. The exclusion bounds allow all perfect matching implications. Actual implementation must pay for physical vertices, arcs, verified literal reads, path length and consistent choices. Mixed answers remain free per print.",
+  "gap": "Whether arbitrary predicates can attain $O(k/\\log k)$ tests is open. Individual edge exclusions need not capture joint consequences. Sharp local descriptions lack cheap verification. No short-phase requirement for general polynomial separators follows."
+}
