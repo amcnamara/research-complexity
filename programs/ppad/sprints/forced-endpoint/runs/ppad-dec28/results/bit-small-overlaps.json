@@ -1,0 +1,34 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-small-overlaps",
+  "question": "For structure, on the printed two-edge family of bit-free-partitions with every mixed answer free, allow each binary AND up to h common essential inputs of its child functions, arbitrary partitions, OR and reuse. Determine whether constant h suffices for polynomial size, or prove a growing necessary overlap in this model. Track depth and count each physical gate once. Seek a quantitative conversion for arbitrary redesigned separators or an explicit counterexample to one. Give the exact reach to the full promise. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 10:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "WIDTH",
+  "test": "One unrestricted AND works but can it be replaced by many tiny overlaps without paying for their joint settings? Test arbitrary free output polarity, occurrence-dependent traces, and conditioning only on shared positions. Compare with duplication of input records and with a shared gate used under different contexts.",
+  "verifies": null,
+  "summary": "On the fixed two-edge family, one shared input per AND suffices. At polynomial size the optimal depth with overlap $1\\le h\\le n$ is $\\Theta(\\log n+n/h)$ for $n$ data sites.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-free-partitions"
+  ],
+  "subjects": [
+    "decomposable circuits",
+    "Boolean circuits",
+    "circuit depth"
+  ],
+  "significance": "At polynomial size the minimum allowance is one, with $\\Theta(n/h)$ overlapping physical ANDs and $\\Theta(n)$ total intersection cost optimal simultaneously with depth. For $h=o(n)$ a binary circuit has a path of $\\Omega(n/(h+1))$ consecutive gates each with exponentially many different entry functions under conditioning. Every full separator restricts to the same test.",
+  "prior": "Balaji, Krebs and Limaye Lemma 17 gives the skew CNF prefix. Friesen and Domingos Algorithm 2 gives the product split. Jukna Theorem 3 underlies the parent semantic bound. The matching tradeoffs and distribution of residual functions under redesign are candidate additions. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-small-overlaps/proof.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-small-overlaps/conversion.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-small-overlaps/contexts.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-small-overlaps/Pin.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-small-overlaps/check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-small-overlaps/checks.md"
+  ],
+  "published": "2026-12-29T07:19:39Z",
+  "obligation": "structure",
+  "premises": "Use the fixed alternating paths of bit-free-partitions at $K=2$, with $n$ single-slot data sites, $m=5n-1$ label bits and every mixed answer free. Charge physical nodes of a negation normal form with arbitrary reuse, unrestricted OR, a free final polarity by length and at most $h$ common essential positions per binary AND. Lower bounds apply to size $2^{o(n)}$ and use the parent semantic disjointness bound. Matching binary circuits use $O(n)$ nodes for $1\\le h\\le n$.",
+  "gap": "The ordinary upper bound is on a subfamily. The joint cost charges a conditioning conversion and need not be paid by a deep ordinary separator. No full ordinary or overlap-one polynomial upper bound is inferred. For varying path orders binary depth at $h=1$ lies between $\\Omega(n)$ and $O(n\\log n)$. Arbitrary internal NOT makes an AND-only restriction vacuous."
+}
