@@ -1,0 +1,54 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-box-side",
+  "question": "Use the integer grid $[0,2W]\\times[0,W]$, $W=tS$, $t\\ge2$, $S$ a positive multiple of 36. Split every unit cell from southwest to northeast. Exterior labels are 2 except for 0 and 1 respectively at $(W-1,0),(W,0)$. A printed binary circuit labels interior vertices. Full triangles have all three labels. Give sign $+1$ to cyclic $012$ counterclockwise and $-1$ to the reverse. Aligned boxes of $S$ by $S$ cells have charge the sum of signs. Require sign agreement of all nonzero box charges within each half and, for every box containing a full triangle, a nonzero-charge box in its half at Chebyshev box distance at most $R$. Let $T$ count all full triangles and $d$ be the right charge. Decide $d>0$ with $|2d-1|/T\\ge1/2$. Require $S\\le N^c$ for fixed positive integer $c$. The full length $N$ counts binary $S,t,R$ each prefixed by unary length and zero, unary input and gate counts with terminators, two indices and four table bits per binary gate, two output indices, and when supplied any valid full triangle by cell and index. Use binary lengths of $2W,W$ for coordinates. Two constants are available, index width is the ceiling log of inputs plus gates plus two and labels $00,01,10,11$ mean $0,1,2,2$. Compare the common first bit for printed maps $F,G$ on $m$ bits, each output a truth table on at most 12 named inputs with all wiring charged. Require $G(0)=0,F(0)\\ne0,G(F(0))=0$. The nonzero words satisfying exactly one of $G(F(v))=v,F(G(v))=v$ have a common first bit. All other cases are free. For no supplied triangle with $R=0$, no supplied triangle with $R=t-1$, and a supplied triangle with $R=t-1$, are the two decisions equivalent by uniform deterministic polynomial-time promise-preserving many-one maps in both directions? With a supplied triangle and $R=0$ is the grid decision in deterministic polynomial time? Give separate verdicts charging the whole print.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independent test before deferred reading.",
+  "verifies": "bit-box-margin",
+  "summary": "For $S\\le N^c$ and margin at least $1/2$, $R=t-1$ with or without a face and $R=0$ without one are equivalent to the common bit at locality $12$. Supplied $R=0$ is in $\\mathrm P$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Signed triangle counts",
+    "Box coverage"
+  ],
+  "significance": "All surviving ports decode by half and charge sign, even on detached components. Three tagged copies plus the supplied pair give margin at least $3/5$. At $R=0$ the supplied box needs at most $4S$ perimeter labels, even when the individual triangle votes incorrectly.",
+  "prior": "Friedl et al. v1 Definition 8 and Theorems 1–2 give signed flow. Kontogiannis et al. v3 Section 4 gives signed endpoint correspondence. The earlier seam and agreement work supplies perimeter pairing, triple placement and the trace. Prior exposure is recorded. This check covers only the pinned intersection at the stated margin and radii.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-box-side/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-box-side/Flux.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-box-side/Tags.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-box-side/fixtures.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-box-side/tiles.py"
+  ],
+  "published": "2026-12-29T09:39:28Z",
+  "obligation": "alternative",
+  "premises": "Fixed exterior and diagonal, $S\\le N^c$ for fixed positive integer $c$, $|2d-1|/T\\ge1/2$, sign agreement for nonzero charges within each half and same-half coverage within $R$. Charge the entire print of the labeller or both maps of locality $12$ with valid zero and agreement on all other exact endpoints. A supplied address can name any full face. The uniform deterministic polynomial-time many-one maps preserve both promised sides, with free answers elsewhere.",
+  "gap": "Only the four assigned cases. A neutral supplied box can occur at $R=t-1$, so the single-box argument stops there. The supplied $R=0$ verdict is an upper bound. Lean checks flux, the charged-box rule, the tagged proposals and conditional counts. Routing, the trace conversion and complexity bounds are hand proofs. No separation or priority claim.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T09:01:24Z",
+      "test": "A full triangle can sit in a neutral box or have sign opposite to its box. Even a nonzero box in the opposite half might create wrong-bit endpoints. Write a four-case table. Derive the total charge directly from oriented edges. For the reverse direction test whether locally pairing opposite signs inside each box leaves unmatched signs in both halves and whether the sign and half together then give a unique bit. Stress source, free states and locality after compilation. Test a supplied neutral pair at maximum radius against sign agreement, margin including equality, and every possible supplied triangle at radius zero. For forward maps check for stray full triangles at borders, crossings and tile boundaries, multiple endpoints of opposite orientation and charge cancellation. Count the complete print with binary dimensions, indices, tables, padding and witness for the smallest exponent, and rule out dependence polynomial in the number of boxes.",
+      "exposure": "Same session as earlier checks on the endpoint model, agreement and labelled traces, locality two, shared parity, ordered gates, unary mass, three-to-one exchange, signed seam, joint choice, signed relative margin and unrestricted binary gate count. In particular I know the binary grid, signed boundary cancellation, charge promises, hard images and the small versus large box issue from seam and relative-margin work. An earlier search surfaced a box-margin lead about intersecting promises. I have no recollection of checking the proof for this precise four-case question. This is a new test with relevant prior exposure, not a fresh session."
+    },
+    "pin": {
+      "at": "2026-12-29T09:02:07Z",
+      "revision": "84410d92d6aa57ff6c74a4feb996102fef47bfd8",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/Copies.lean": "f3b5215cc7b65fc5a0d59e5678fc1508f2b28ccd98d8fbb7299091e488ec2db1",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/Cover.lean": "0d86e12b681b4f21274b66795797d792c27278acb5acc4a20c557d5fe5f7fc88",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/check.sh": "e2c846f41306c8497c6db54bb7e58e6efbc03ba3d70efa64f9e109d8c531f511",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/copies.py": "07f693f307de57a6431ffc30518c9279dcb699cc5d26019e8d9ba4c266f67817",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/coverage.md": "0d3e5c49a7a7bd10fcc0ab77ecc4bc2dafc4a39c2593be5dfcc21015298d767e",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/coverage.py": "eb839731bfbfbd7df850ebad766b85d054d9446373cd853d5ac60326d1132d05",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/layout.md": "d7b6dda89db0034fce31265006ac1a0f5f068a38cc2a2bdad9f9a9abab0a5eb7",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/result.md": "929de2b900ff8e2dc6c065d7176ca953437563799331281c133563b9bc0fee0a",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/slabs.md": "4f02b94c1dc3b3d1d62a90b3be12f915c734de743b0e6a2362878f1520713d10",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-margin/slabs.py": "ad06952a259b95e673f9585c7990b85fc748b2b5424c0b5585e9f494a621b65f",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/results/bit-box-margin.json": "4f7cd42014161455c014af5b359c64b1a469614cb8ca2b074a74eb1429a31f11"
+      }
+    }
+  }
+}
