@@ -1,0 +1,55 @@
+# A guard can serve every use of one signal and still cost linear overhead
+
+**Candidate for [circuit](../../../../../../OBLIGATIONS.md).** The [previous raw copies](https://github.com/amcnamara/research-complexity/blob/02e2a825b48e84a37b6d01fa855d61b54dd5764c/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-generated-probes/comparison.md#first-failed-implication-under-redesign) do not extend to every sparse, equivariant replacement with constantly many probes on generated operands. There is a counterexample even if newly added hidden gates are allowed to err. For a separator required to produce only the forced colour, the same operation admits a cheaper repair than protecting every wire in the superlinear regime.
+
+Use all promised ordered locality-two prints, $`m=2^w`$, $`N=2w+1+2m(2w+6)`$. One physical DAG with arbitrary fan-out must pass simultaneous tests for all promised inputs and all topological orders. AND, OR and NOT cost one each. Inputs and constants are free. Mixed answers are free, including after a redesign. Each prefix freezes its gates to their approximate values and recomputes the other gates ordinarily. We observe preservation off the same control set $`T'`$ as in the parent. Every binary still errs on one fixed control row, so even the last binary of a nontrivial root could not remain stable through every prefix there.
+
+## Main findings
+
+* [Common errors on a real print](law.md). With at most 54 fixed additional rows per output on jointly generated operands, every print admits a hit within a common $`o(N)`$ budget. Any one sublinear DAG hits at most $`(11+o(1))m^2`$ rows. The total replacements are equivariant on arbitrary columns. The short implementation may make numerical choices. An unguarded copy of a raw token is harmless off the controls at that step. Making the identical copy of its binary result hits every row of $E$. The labels on $E$ alone need at least $`4(m-2)w-1`$ ordinary binary gates.
+* [Exact cost for all wires](guards.md). If all physical wires must retain their ordinary values at every prefix, the optimum for the forced bit is the minimum of $`2b+v-1`$ over all ordinary separators with $b$ binary gates and $v$ NOTs. The additive loss over ordinary size is at least $`(2-o(1))N`$ using the prior binary lower bound. One guard after each nonfinal binary suffices. This charge allows unlimited reuse of each guard. It survives enlarging the exempt set by any rows answerable there with a stand-alone $`o(N)`$ circuit. Exempting arbitrary polynomially many rows for free breaks the conclusion.
+* [Specified ordinary signals only](observations.md). For $`K=(1/3-o(1))N`$ disjoint triples of raw positions the ordinary cost of all their ANDs is $`2K`$. Preserving just these functions costs exactly $`3K`$, even with arbitrary new hidden gates and sharing. The last binary before each output exposes a hit. After fixing at most one literal per triple, all outputs factor through guarded values and can still take all $`2^K`$ combinations.
+* [Root alone](comparison.md). Every ordinary separator can keep its root stable at every prefix off $`T'`$ at additive $`O(N)`$ cost, retaining its original truth table on **all strings**. This uses the small raw guard family and a separate protected correction. Directional acceptance alone costs no overhead starting from an ordinary separator.
+* [Delayed marks](delay.md). Reusing the validation rows to require $`\lceil\sqrt w\rceil`$ gates per mark preserves the counterexample, read budget and sparsity. For this variant the minimum directed cost $`H_N`$, ordinary size $`C_N`$ and minimum stable root cost $`U_N`$ obey
+
+```math
+(2-o(1))N\le H_N\le C_N\le U_N\le C_N+O(N),\qquad C_N\le(1+o(1))H_N+(2+o(1))N .
+```
+
+The last estimate shares name-bit ORs with ordinary point corrections. Thus $`C_N\le(2+o(1))H_N`$, with asymptotic equality of all three costs if $`C_N/N\to\infty`$. This is a comparison of minima over all completions. It assumes no particular growth of the forced-bit complexity.
+
+## First failed transfer and next decision
+
+A run-time error can change an intermediate column while leaving the output correct. On the projection giving the independent triple signals the forced answer is constant. The output obligation supplies no reason to generate those signals. Moreover the directed test merely requires a correct-to-wrong transition if the final answer is wrong, and an ordinary separator already meets that test. Neither expensive guards nor expensive hits imply superpolynomial ordinary cost. The new obstruction concerns simultaneous **preservation**.
+
+A separate decision is whether $`U_N\le C_N+o(N)`$ always holds for the basic operation when **only** the forced root must stay stable. Permit the correction to borrow any physical wire of a redesigned circuit. The stand-alone price on $E$ cannot rule this out. A useful first test is to reuse ordinary signals already carrying the name digits for the two opposite-label templates. This question is meaningful even at linear ordinary size.
+
+## Exposure, provenance and priority
+
+I authored the [generated-pair construction](https://github.com/amcnamara/research-complexity/blob/02e2a825b48e84a37b6d01fa855d61b54dd5764c/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-generated-probes/result.md), the earlier [local probe work](https://github.com/amcnamara/research-complexity/blob/38a241f76b3908bf314ba7fba5c45795e14b4ed2/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-local-probes/result.md), [intrinsic error law](https://github.com/amcnamara/research-complexity/blob/166f70161083fa02389c381a32c7529a979a3090/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-intrinsic-errors/law.md), [directed test](https://github.com/amcnamara/research-complexity/blob/7e595592ac8f3ae760acfc939a8a265b3f60adaa/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-models/replay.md) and preceding sensitivity arguments. Before comparisons I predicted failure of a uniform sublinear additive guarantee for insertions at input ports, with a guard shared at the common predecessor as the adverse test. The counterexample charges distinct predecessors after arbitrary redesign. I subsequently tested the monitored version and separately predicted the delay comparison. The proofs are author deductions. No independent review is claimed.
+
+* [Pich, June 2024 manuscript, pp. 17–18 after Problem 1](https://users.ox.ac.uk/~coml0742/papers/approxj.pdf#page=17) asks about approximation errors generated by a circuit and distinguishes imposing a size bound on the comparator. Compare [the journal record](https://doi.org/10.1007/s00037-024-00257-0) and [the 2022 preprint](https://arxiv.org/abs/2212.09285). Here a single paid circuit generates the errors and supplies a designated root, and the extra protection conditions concern intermediate prefixes. This does not settle the question for the comparator in that manuscript.
+* [Ikenmeyer et al., v2, Definition 1.1](https://arxiv.org/pdf/1711.01904v2#page=2) studies unstable ternary inputs with all Boolean resolutions agreeing, and [Theorem 1.3](https://arxiv.org/pdf/1711.01904v2#page=3) identifies hazard-free cost with monotone cost for monotone functions. Our tests use Boolean inputs throughout. Replacements read other rows of the operand columns during generation. The triple lower bound already applies to monotone ANDs under this different requirement. See the [journal](https://doi.org/10.1145/3320123) and [conference](https://doi.org/10.1145/3188745.3188912) records.
+* The [batch correction history](https://github.com/amcnamara/research-complexity/blob/166f70161083fa02389c381a32c7529a979a3090/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-intrinsic-errors/cost.md#correcting-the-exceptional-rows) records the earlier sources on grouping inputs by patterns. Here the added digit categories let the point tests also recover selected names on the larger exceptional slice.
+
+Local semantic and lexical searches covered equivariant generated gates, shared guards, physical reuse, hazards and approximation. The local graph reported staleness. I checked academic titles and both citations and references for the two comparisons under their arXiv and published identifiers. The snapshot reports S2AG CS v2 dated 2026-11-10, citing years from 2020, arXiv 316 with changes through 2026-12-25 and Crossref links through 2026-07. The hazard-free records returned empty reference lists and the two venue records overlap. The Crossref link results were empty for these checks. I used the linked primary PDFs for the exact statements and checked current public search results. Edition equivalence and priority remain open.
+
+## Checks
+
+* [Charge.lean](Charge.lean) verifies the guard injection from the two port hypotheses and the constant-input Boolean contraction. [Monitored.lean](Monitored.lean) verifies the shared-vector count from ordinary factorization and the forcing property of each optional raw input. [MarkDelay.lean](MarkDelay.lean) checks the timer invariant and agreement of a single deletion with all deletions. On Lean 4.19.0 with Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`, `contract` has no axioms and `charge`, `guard_count`, `oneStep` and `full` report `propext`, `Classical.choice` and `Quot.sound`. The physical DAG interpretations, construction of the law, reductions, cost accounting outside these lemmas and asymptotics are hand arguments.
+* [cases.py](cases.py) checks actual printed graphs, arity and digit positions, generator permutations, both slot orders, and seven-probe coverage. For $`m=4,8`$ the common sets have 42 and 266 prints, with 16 and 72 sensitive positions witnessed respectively. [traces.py](traces.py) checks eight DAGs, all 13 orders and every prefix on 1038 prints at $`m=4`$. It exercises the reset, sign, shared guard and common override paths. The combined prefetch on the parent test rows is at most 52 here.
+* [checks.py](checks.py) checks 83 timer ages over all delays for $`w=2,\ldots,7`$. From a written base at $`m=4`$ the two delays recover 696 eligible match rows and 153 outside targets in the parent sample. Each noncolour mark is also omitted in turn. The same script checks grouped indicators at four batch sizes, including zero, and eight name ORs on the templates. These tests reuse pinned parent fixtures and exercise separate parts of the rule. They do not exhaust the entire promise or prove the asymptotic comparison.
+
+```sh
+here=programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-guards
+pkgs="$HOME/Workspace/math/.lake/packages"
+export LEAN_PATH="$(find "$pkgs" -type d -path '*/.lake/build/lib/lean' -prune | paste -sd: -)"
+for f in Charge Monitored MarkDelay
+do
+  "$HOME/.elan/bin/lean" +"$(cat lean/lean-toolchain)" -j 2 --trust=0 -DwarningAsError=true "$here/$f.lean" || exit 1
+done
+for f in cases traces checks
+do
+  python3 -B "$here/$f.py" || exit 1
+done
+```

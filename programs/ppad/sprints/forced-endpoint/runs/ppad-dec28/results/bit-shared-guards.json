@@ -1,0 +1,43 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-shared-guards",
+  "question": "For circuit, test whether the cheap physical guards of bit-generated-probes extend to all sparse equivariant gate replacements implementable by constantly many probes on jointly generated operands. Work on the full explicit locality-two promise with free mixed answers and arbitrary physical reuse. Seek a generic conversion preserving ordinary signals at additive $O(m)$ or $o(N)$ cost independent of circuit size, or an explicit counterexample under a precise notion of preservation. State any further implication for arbitrary redesign of a separator computing only the forced bit. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 10:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "CIRCUIT",
+  "test": "Try a replacement family with interaction first visible after copying an intermediate value rather than a raw token. Price every guard once and require simultaneous validity under all relevant freezing orders. Distinguish a lower bound on preserving a prescribed set of signals from one on a redesigned circuit.",
+  "verifies": null,
+  "summary": "A sparse $54$-probe rule raises the cost of preserving $K$ disjoint triple ANDs from $2K$ to $3K$ for $K=\\Theta(N)$, even with arbitrary sharing and errors at hidden gates.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-generated-probes",
+    "uses=ppad-dec28/bit-intrinsic-errors",
+    "uses=ppad-dec28/bit-succinct-models",
+    "uses=ppad-dec28/bit-observable"
+  ],
+  "subjects": [
+    "circuits",
+    "permutation symmetry",
+    "approximation method"
+  ],
+  "significance": "All-wire clean size equals the minimum of $2b+v-1$ over ordinary separators with $b$ binary gates and $v$ NOTs. Preserving only the root costs at most $O(N)$ extra. With delayed marking the ordinary and directed minima agree up to relative $o(1)$ if ordinary size is superlinear.",
+  "prior": "Extends the generated cube construction at 02e2a825b. Pich, June 2024 manuscript after Problem 1, on structured errors and comparator cost. Ikenmeyer et al. v2, Definition 1.1 and Theorem 1.3, on ternary hazards. This prefix model and the guard and delay deductions are author work. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-guards/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-guards/law.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-guards/guards.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-guards/observations.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-guards/delay.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-guards/comparison.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-guards/Charge.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-guards/Monitored.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-guards/MarkDelay.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-guards/cases.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-guards/traces.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-guards/checks.py"
+  ],
+  "published": "2026-12-29T07:34:53Z",
+  "obligation": "circuit",
+  "premises": "Ordered locality-two prints, $m=2^w$, full length $N$, free mixed answers. One arbitrary physical AND, OR, NOT DAG with free fan-out. Total equivariant replacements take $54$ fixed other rows per output on jointly generated operands. Every row is reachable with $o(N)$ gates and each sublinear DAG hits at most $(11+o(1))m^2$ rows. Require ordinary correctness on the promise and preservation at every freezing prefix off the original control rows.",
+  "gap": "The forced colour is constant on the projection making the monitored ANDs independent. An arbitrary separator may discard them. Only a stand-alone correction is proved expensive on the common error set. A repair borrowing any signals for the root could cost $o(N)$. No superpolynomial ordinary lower bound follows."
+}
