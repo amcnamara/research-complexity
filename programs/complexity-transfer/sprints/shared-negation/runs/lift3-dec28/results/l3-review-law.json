@@ -1,0 +1,58 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-law",
+  "question": "Fix the labelled Lift2 ordered split family, constants, split trees, requests, matching and singleton charge at the first core vertex before all circuit choices. Assume induced packing, Index lifting at the fixed $q=2^{32784}$ and connected rational Tseitin degree. On $P=16v$ raw ports let $U$ consist of all supersets of coherent binary edge-address rows and $V$ of all subsets of common binary two-entry edge-table words respecting the local parity charges. For the fixed logarithmic catalogue, $F_+$ requires simultaneous feasibility of the enabled affine star hulls in each region separately with free boundary. For $F_-$ every vertex must have some containing region with an assignment supported on its internal edges giving an element of its own hull and a direction of the hull at each other vertex there, with direction zero for empty lists. Let $Z=\\{F_-=0,F_+=1\\}$, $X=U\\cap Z$, $Y=V\\cap Z$. Is the following statement true for some constants $\\eta,c>0$ at all sufficiently large orders? There are probability laws $\\mu,\\nu$ supported on $X,Y$ respectively such that for every acyclic network $H$ on raw inputs and constants with at most $2^{\\eta P}$ nodes, using positive binary AND and OR and arbitrary increasing predicates of at most $\\lfloor\\eta P\\rfloor$ arguments each, $\\mathbb E_\\mu H-\\mathbb E_\\nu H\\le 2^{-cP}$. Predicates may use computed wires, cost one node each irrespective of their internal cost, and are increasing on their formal input cubes. In addition, for the same laws there exist increasing bits $B\\le A$ on the raw cube produced jointly by $O(P)$ physical binary AND and OR gates such that $A-B=1$ with probability one under $\\mu$ and $A-B=0$ on every word of $V$. In both models count every physical node once, allow free wiring, fan-out, inputs, constants and depth, and no extra side information. The circuits are deterministic and nonuniform. Require the stated guarantees exactly, without error. If you are awaiting a citation after recording your independent test and exposure with the freeze command, yield the turn immediately so the queued citation can reach you. Continue only on the designated citation and pin before inspection.",
+  "family": "CHECK",
+  "test": "Record the independent adverse test and prior exposure before disclosure. Return a scoped verdict on the stated statement.",
+  "verifies": "l3-weak-guards",
+  "summary": "Under the three Lift2 premises, one pair of residual laws bounds every allowed network at advantage $2^{-cP}$ while increasing $B\\le A$ costing $O(P)$ gates together give $A-B=1$ on the positive support and zero everywhere on $V$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-product",
+    "uses=lift3-dec28/l3-review-mean",
+    "uses=lift3-dec28/l3-review-projections",
+    "uses=lift2-dec27/l2-check-uniform"
+  ],
+  "subjects": [
+    "directed discrimination",
+    "increasing predicates",
+    "shared veto"
+  ],
+  "significance": "The exact threshold obstruction gives common laws against arbitrary allowed shared producers. Every veto-free hit contains a coherent row even off the support. Lean verifies the finite law transfer and an alternative veto based on conflicting labels. Direct edge tables and small physical examples check the signs.",
+  "prior": "Lipton and Young Theorem 2 gives small uniform strategies in finite games. Sheshadri v2 Theorem 17 uses directed discrimination in a disjunction lower bound. Krajíček and Oliveira study local oracle inputs. The scope here is increasing predicates on bounded lists of computed wires, with one chosen residual support and an actual linear veto. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-law/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-law/HardLaws.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-law/Veto.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-law/check.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-law/verify.py"
+  ],
+  "published": "2026-12-29T03:45:14Z",
+  "obligation": "reuse",
+  "premises": "Fixed labelled Lift2 ordered split family with original matching, requests, constants, trees and first-core singleton charge. Assume induced packing, Index lifting at $q=2^{32784}$ and connected rational Tseitin degree. For $P=16v$ use the specified full closures and logarithmic regional residual $X=U\\cap Z$, $Y=V\\cap Z$. For fixed $\\eta,c>0$ the same laws precede every deterministic nonuniform acyclic network of at most $2^{\\eta P}$ positive binary gates and increasing predicates on at most $\\lfloor\\eta P\\rfloor$ incoming wires per predicate, including computed signals. Each physical node costs one. The increasing outputs $B\\le A$ use binary AND and OR only, on raw inputs and constants. Wires, fan-out and depth are free. No side information.",
+  "gap": "The bound controls only positive-minus-negative advantage. It gives no absolute discrimination bound or lower bound for arbitrary signed gates. The linear veto need not cover a different law. Sweep, cut and pooling claims are outside this review. The installation, physical prices and lower-bound application are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T03:28:35Z",
+      "test": "Try to contradict the common laws by testing A and B separately. Derive the forced joint behavior on both signs and check whether any positive composition can exploit the difference without a complement. Look for a global negative word with the same positive local requirements as a supported input, especially on unused, padded or empty rows. Check the exact residual signs on both supports. Independently translate failure of the uniform law promise into one exact separator by amplification with signed orientation and explicit costs. Stress exponentially small margins, unequal weights, computed predicate arguments with arbitrary sharing, monotone truth-table expansion once per physical node, and whether the same constants leave room under the assumed lower bound.",
+      "exposure": "Returning CHECK reviewer of the earlier regional pair, projections, residual, cuts, score, proof-read and mean-advantage claims. In the preceding mean review I saw the record referencing an exponential hard-law claim for computed inputs and its weight consequences, and portions of the two-law report including the relative comparison and discussion of a cheap escape. I know related installation and hardness arguments and have seen index matches. For this assignment I used the statement and scoped startup instructions only. I have not newly inspected the linked proof, supervisor test or evidence before this freeze."
+    },
+    "pin": {
+      "at": "2026-12-29T03:28:56Z",
+      "revision": "f66132a6eb37430e34608bad61d558f500c8b1bb",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-weak-guards/Scores.lean": "1d94a6a2654324e32dc955be90862f901b90c96bdb06a6718bb96b01d4e31a11",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-weak-guards/TwoLaws.lean": "d076bcce59605fb6d3258e6203e7a4f0821251104a30fceafe6a3e211e5f5238",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-weak-guards/computed.md": "082543b22e01451d1ffe222cbaddf89b653e34bf6dd46943a843e70255530f71",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-weak-guards/cuts.md": "136371b78466ab0acfe9fa46c0439d9a699d176416ba26bab3ecdf32be8b0b63",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-weak-guards/law.md": "0974df3b387bb4d9a242d403e3ec8d14884d6f52825974d12e581339301b27fd",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-weak-guards/result.md": "04c3b80c246284a629c528fb0abb769af379353981a66e4dfac15b29283c1b10",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-weak-guards/scores.py": "9869ed8b7f2c42a276552581c14ccc50192206b81070d33f0f9810c116c5c1ee",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-weak-guards/two_laws.py": "b5919fbea159f7b1cf50e778bd94bc74a625fa712c3aa4051edb9d33beb57707",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/results/l3-weak-guards.json": "2efcdab0eb559e9c8212bfa2fa853c273c7dfe87d1ec02ddf1bf819531f9dd0e"
+      }
+    }
+  }
+}
