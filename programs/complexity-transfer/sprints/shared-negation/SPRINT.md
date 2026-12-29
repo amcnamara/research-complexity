@@ -4,13 +4,15 @@
 
 **Lift3 · Sharing negations.** Determine whether a polynomial-size circuit can save a growing number of NOT gates when it is free to redesign and share all computations. Extract a statement that another lower-bound argument can use.
 
+For `lift3-dec28` use the [revised targets and assignment criteria](#remaining-work-in-lift3-dec28) for the remainder of the run.
+
 [Logic3](https://amcnamara.github.io/research-complexity/#archive/sprint/logic3-dec28) stopped during startup. Record the proposed comparison as unavailable. No mathematical result from Logic3 is a premise here.
 
 ## One fixed comparison
 
 Use Lift2’s [ordered split family](../beyond-monotone/runs/lift2-dec27/reports/2026-12-28-034842-closeout.md#one-experiment-for-both-bounds). Freeze the labelled four-regular graph, split link trees, request order, matching, constants and first-core-vertex singleton charge at every sufficiently large order $v$ before any circuit or budget. With $P=16v$ ports accept every superset of a coherent global binary edge-address assignment and reject every subset of a word from common two-entry edge tables satisfying the prescribed local parity tests. Other answers are free. Require zero error on both closures. Count physical binary AND, OR and unary NOT gates once, including input complements and shared producers. Inputs, constants, wires, fan-out and depth are free. Circuits are nonuniform.
 
-Write $`\ell=\log_2 P`$ and let $K_a(P)$ minimize NOTs subject to size at most $P^a$, with infinity if infeasible. At this same family and cap the reviewed comparison is
+Write $`\ell=\log_2 P`$ and let $K_a(P)$ minimize NOTs subject to size at most $P^a$, with infinity if infeasible. At launch the reviewed Lift2 comparison was
 
 ```math
  \ell-\log_2\ell-O(1)\le K_8(P)\le\lceil\ell\rceil-16.
@@ -25,6 +27,44 @@ Retain the [induced packing, fixed-alphabet Index lifting and rational Tseitin d
 3. **Transfer.** State the resource charged on every correct implementation. Check a second problem chosen before reading its outcome. The present promise has polynomial-size unrestricted solutions. A lower bound here alone yields no separation of P from NP or E from NE.
 
 The new [partial agreement test](CONTROL.md) counts distinct NOT-input transcripts on one descending sequence extracted from a single hard product. With $m$ copies and a nonnegative score of uniform word mean $W$, a selected-sequence average of at least $\alpha\gt0$ gives $`2^k\ge\alpha(m+1)/W`$. The central question is whether the map and score can be justified together, for every proposed cheap separator. On the upper side, try a common monotone decision circuit on an increasing number of consecutive Hamming weights. Require the complete host, every required answer and all gate costs in the same calculation.
+
+## Remaining work in `lift3-dec28`
+
+From 01:31 UTC on 29 December 2026, prioritize unbounded gains at one fixed polynomial degree. Write $`L=\log_2\ell`$. The [reviewed window construction](runs/lift3-dec28/tickets/l3-review-windows/review.md) improves the Lift2 upper bound for every sufficiently large order. On the same family, with the same three lower-bound premises, the current interval is
+
+```math
+ \ell-L-O(1)\le K_8(P)\le\lceil\ell\rceil-17.
+```
+
+Challenge each side to halve the leading gap. Pursue matching bounds up to an additive constant wherever plausible. The two endpoints below are competing possibilities.
+
+| Direction | Halfway target | Matching endpoint |
+|---|---|---|
+| Upper | $`K_8(P)\le\ell-\tfrac12 L+O(1)`$ | $`K_8(P)\le\ell-L+O(1)`$ |
+| Lower | $`K_8(P)\ge\ell-\tfrac12 L-O(1)`$ | $`K_8(P)\ge\ell-O(1)`$ |
+
+Count even a gain of order $`\log_2\log_2\log_2 P`$. Report other fixed exponents, subsequences and restricted hypotheses separately. Keep the graph, charge, zero error on both closures and all physical gate costs fixed throughout.
+
+### One decision on both closures
+
+Concentrate substantial effort on the residual decision. [PRODUCT's reviewed circuit](runs/lift3-dec28/tickets/l3-review-projections/review.md) computes two outputs together with $`O(P^{7/2})`$ gates and $`k_0=\ell-L+O(1)`$ NOTs. It guarantees $`F_+=1`$ on all positives and $`F_-=0`$ on all negatives. The two outputs already decide every promised word on which they agree.
+
+* **Construction.** Build a raw-input circuit $G$ correct on both closures inside $`Z=\{x:(F_-(x),F_+(x))=(0,1)\}`$. The answer $`F_-\lor(F_+\land G)`$ is then correct on the full promise. Under [MERGE's reviewed assumptions](runs/lift3-dec28/tickets/l3-review-residual/review.md), a residual circuit of size $`s=o(P^8/L)`$ with $`k\le\lceil\ell\rceil`$ NOTs suffices for the literal cap and at most $`\max(k,k_0)+3`$ NOTs. This transfers either upper target for $k$. Supplying $G$ remains open. Other constructions can qualify by pricing the complete circuit directly.
+* **Growing widths.** Price the entire construction as the width $w$ grows. For example, if selection and all other work together use at most $`\log_2(P/w)+O(1)`$ NOTs within the gate cap, then $`w=\Theta(\sqrt{\ell})`$ reaches halfway and $`w=\Theta(\ell)`$ reaches the upper endpoint. The reviewed fixed-width proof has a degree that grows with width. Include selection, overlap, shared producers and every required output in a new size estimate.
+* **Adversarial research.** Keep a distinct group testing whether the residual cases prevent the saving. Any full separator restricts to $Z$ at the same cost. A lower bound there transfers if it covers arbitrary shared producers and redesign at the full cap. Identify exactly which restrictions remain if an attack only excludes a class of constructions. Keep CHECK independent of both groups.
+
+### Assignment and review decisions
+
+For every new assignment or follow-up, state the bound implied by success or the substantial class of arguments it would eliminate and why. Analyze new constructions as the relevant parameter grows, with the degree independent of the desired saving. Accept constant gains only as diagnostics for a named mechanism that could yield unbounded improvement. Prefer a serious attempt at a stronger theorem and a precise account of its failure over a sequence of constant refinements. Record the stakes of a CHECK assignment on the supervisor side so the reviewer receives only the neutral statement before freezing.
+
+Apply these decisions at the existing scheduled reviews. Keep the original milestones below, including verification, admission cutoff and closeout.
+
+| Elapsed | Decision for this run |
+|---|---|
+| Hour 3 | Require explicit scaling arguments and identify the strongest two or three approaches. |
+| Hour 4 | Concentrate most researchers on those approaches, with distinct questions for each owner. |
+| Hour 6 | Retain at most two approaches. State each unresolved lemma, the resulting bound and the strongest counterevidence. |
+| Hours 6–10 | Attempt the strongest bounds, challenge the proofs independently and send consequential claims for linked review before cutoff. |
 
 ## Opening assignments
 
