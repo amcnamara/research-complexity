@@ -1,0 +1,39 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-unary-accuracy",
+  "question": "For mass, take the full unary promise with the fixed-width names and real affine indicators of bit-affine-terms, free real offset, mixed rows free and no helpers. Determine the scale of $\\log_2 C_{1,m}(\\eta)$ as $\\eta$ decreases from $1/3$ to zero with printed length $N$. In particular locate the first $2^{\\Omega(N)}$ mass regime. This tests whether finite precision can recover the exact-price obstruction. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 08:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "MASS",
+  "test": "Test whether a small error amplified by the signed correction defeats the exact argument. Compare against a uniformly truncated upper bound and, after prediction, the fully promised PARITY setting. Keep pointwise error separate from probability of a Boolean error.",
+  "verifies": null,
+  "summary": "For the full unary promise, $\\log_2 C_{1,m}(\\eta)=\\Theta(\\sqrt{mL}\\log(m+1))$ with $L=\\min(m,\\ln(1/\\eta))$ and $L=m$ at zero error. Affine mass reaches $2^{\\Omega(N)}$ precisely at $\\ln(1/\\eta)=\\Omega(m)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-affine-terms",
+    "uses=ppad-dec28/bit-partition",
+    "uses=ppad-dec28/bit-total-unary"
+  ],
+  "subjects": [
+    "Unary affine mass"
+  ],
+  "significance": "Locates the threshold at order $N/\\log N$ bits of pointwise output accuracy. It does not price coefficient precision, Boolean error probability alone or running time.",
+  "prior": "Extends the fixed-error and exact unary comparison. Compare de Wolf v1 Theorem 1 on small-error degree and Eberhard, Manners and Mrazović v1 Theorem 4.1 on bijection coefficients. Here random order controls signed variation and projection on a single cycle controls repeated frequencies. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unary-accuracy/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unary-accuracy/upper.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unary-accuracy/order.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unary-accuracy/sampling.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unary-accuracy/cycles.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unary-accuracy/transition.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unary-accuracy/filters.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unary-accuracy/order_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unary-accuracy/cycle_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unary-accuracy/Order.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-unary-accuracy/Join.lean"
+  ],
+  "published": "2026-12-29T05:41:47Z",
+  "obligation": "mass",
+  "premises": "One deterministic real sum of arbitrary affine indicators over the printed bits with free offset, no helpers and pointwise error $0\\le\\eta\\le1/3$ on every promised description. Mixed values are free. Fixed-width names give $N=2m(3+\\lceil\\log_2(m+1)\\rceil)$. The joined test charges error only on promised support. The upper bound pays for literal products including the constant.",
+  "gap": "The unary bit already has a polynomial-time computation. A transfer must force cheap mass on a harder promise despite gate sharing and arbitrary completions, excluding this example. The estimates for cycles and their instantiation need independent review. Test separately whether a single entirely promised unary literal image can reach $2^{\\Omega(N)}$ exact affine mass without a parity budget."
+}
