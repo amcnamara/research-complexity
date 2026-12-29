@@ -1,0 +1,40 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-overlapping-ports",
+  "question": "For alternative, keep the four-port geometry, supplied arbitrary full face, signed box and margin conditions, and schedules of bit-majority-inspection. Let $q=\\lfloor N/2\\rfloor$ with $\\log R/\\log N\\to\\infty$. Can a family with shared physical bits for terminal placement and turns force, for a fixed proposed side and every preliminary inspection of $p\\le q-4-4S$ printed bits and labels combined, some transcript with at least $(q-p-4-4S)/2+2\\log_2 R-O(\\log N)$ bits of distinct remaining port assignments? Or exhibit a universal inspection beating this threshold. Charge all layout and labelling gates, wire indices, header and supply. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 14:02:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "DUAL",
+  "test": "A large count may coexist with one common witness. Require legal geometric boards rather than an abstract distribution of strings. Distinguish the necessary count from a certificate lower bound and from actual unrestricted time.",
+  "verifies": null,
+  "summary": "On either fixed side, every adaptive $p\\le\\lfloor N/2\\rfloor$ probe tree leaves a transcript with at least $0.49N-p/2$ bits of distinct terminal sets.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-majority-inspection",
+    "uses=ppad-dec28/bit-offset-fraction",
+    "uses=ppad-dec28/bit-succinct-seam"
+  ],
+  "subjects": [
+    "Signed box charges",
+    "Short certificates"
+  ],
+  "significance": "The necessary count survives even when a cheap inspection leaves a shared witness. Can a family force a list of at least $R^2/N^c$ boxes to hit the charged sets at some leaf of every tree of $\\lfloor N/2\\rfloor-4S$ probes, for a fixed constant $c$?",
+  "prior": "Rao and Yehudayoff, draft Theorem 1.7, use protocol rectangles. Bhaskar, v4 Theorem 4.1, bounds paths in binary trees. We record the first successful membership tests and replay the less inspected array. Section 4 of arXiv:2609.23879v3 is prior for signed correspondence. Priority is open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-overlapping-ports/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-overlapping-ports/inspection.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-overlapping-ports/layout.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-overlapping-ports/lists.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-overlapping-ports/Inspection.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-overlapping-ports/Lists.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-overlapping-ports/inspection.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-overlapping-ports/geometry.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-overlapping-ports/printed.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-overlapping-ports/budget.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-overlapping-ports/check.sh"
+  ],
+  "published": "2026-12-29T11:00:07Z",
+  "obligation": "alternative",
+  "premises": "Use the previous side, radius and margin schedules with any supplied full face. Count every printed bit and vertex label, including all preprocessing. Two permutation arrays share each gate and jointly determine both terminals and bends. Even with offsets fixed, either array and the terminal set recover the other. The maximum remaining log count matches within $O(N/\\log N)$ by reading complete groups.",
+  "gap": "With a fixed neutral supply, naming a charged box needs $2\\log R-O(\\log N)$ combined guess bits and probes, yet a zero-word branch using the printed shifts and a perimeter audit fits at half inspection. It is sound on all promised boards and complete on the family. A bit certificate lower bound on other families and unrestricted time remain open."
+}
