@@ -1,0 +1,32 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-agreement",
+  "question": "Choose a named combinatorial decision or promise family and test a polynomial description map to the two colours at fixed $K$. Specify source conventions, both image sides, cost in printed bits and all-output decoding. Determine how far the comparison goes beyond a distinguished path. Structural research on synthetic graphs only. No solver development or cryptanalysis. Record an independent prediction before comparisons. Protected from claim until 06:32:48 UTC, with early handback for a complete proof or decisive counterexample.",
+  "family": "PROMISE",
+  "test": "Try a disconnected path with opposite colour and inconsistent auxiliary coordinates. Keep a smallest failing output or a complete all-components proof.",
+  "verifies": null,
+  "summary": "At $K=2$, linear vertex width preserves every labelled circuit endpoint. Short detached paths may disagree if they are closed into cycles first.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "Endpoint agreement"
+  ],
+  "significance": "A specified bit of Unique-End-of-Line and the restricted terminal label both map to the same fixed locality. The reduction preserves multiplicities of surviving answers, including mixed instances.",
+  "prior": "Rubinstein v2 Thm 5.2 uses shared traces. Liao, Sotiraki and Zampetakis v1 Thm 3.11 treat exact search. Lee v1.0.0 Thm 4.1(1b) gives a quadratic-width bijection at locality two. The linear width follows here by compiling individual local tests by depth. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/traces.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/two.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/paths.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/Pairs.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/Splice.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/census.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/paths.py"
+  ],
+  "published": "2026-12-29T03:21:08Z",
+  "obligation": "promise",
+  "premises": "On exact synthetic circuit End-of-Line with a valid zero source, $r$ counts inputs and gates including a label. Projection recovers every answer and its label at $K=2$ with $O(r\\log(r+1))$ printed bits. For unary $k$, substitute $(k+1)r$ to allow arbitrary colours on detached paths of length at most $k$. Uniform, deterministic, exact on both sides.",
+  "gap": "Agreement is still required at both ends of every longer detached path. A four-vertex example defeats direct transfer from the reachable terminal alone. No unrestricted separator lower bound or priority claim. Lean covers guard, prefix, abstract transfer and splice lemmas only."
+}
