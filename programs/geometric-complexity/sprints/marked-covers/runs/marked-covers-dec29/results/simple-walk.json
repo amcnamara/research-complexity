@@ -1,0 +1,43 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "simple-walk",
+  "question": "Given a closed oriented simplicial three-manifold with $N$ tetrahedra, vertex stars bounded by $B$, and one closed edge walk of $W$ steps with arbitrary repeats, can a deterministic polynomial construction in the same PL manifold exhibit a simple edge cycle in that free homotopy class with bounded stars and $O_B(N+W\\log(2+W))$ tetrahedra? Count also its length. The mesh may now depend on the walk. This is a different endpoint from short-stems at 8653f9fe9d766dafb5e8075e119a4738a7906ba0. The purpose is to turn one table walk in the alignment report into an admissible single contact loop. A quantified obstruction to a proposed routing scheme or a weaker effective bound with precise lost factor is useful. Check local-loops/scope.md and the PL hypotheses of its sources. Structural topology only. No solver development or cryptanalysis. Protect this bounded decision from claim through handback by 18:34:05 UTC unless decided earlier.",
+  "family": "METRIC",
+  "test": "Try many revisits to one vertex with an arbitrary pairing of the parallel tracks on all entering faces. Charge the relative triangulation of the routing ball and all tube interfaces, and prove the claimed homotopy.",
+  "verifies": null,
+  "summary": "One repeated walk becomes a simple cycle in the same free homotopy class on the same PL manifold with bounded stars and $O_B(N+W)$ tetrahedra.",
+  "outcome": "candidate",
+  "links": [
+    "extends=marked-covers-dec29/local-loops",
+    "uses=marked-covers-dec29/short-stems",
+    "uses=marked-covers-dec29/selected-contact",
+    "uses=marked-covers-dec29/single-fibers"
+  ],
+  "subjects": [
+    "topology"
+  ],
+  "significance": "Under the alignment and short-stem premises, one explicit table on $2^n$ representatives now gives an admissible single contact loop on the same filling with $O(2^n)$ tetrahedra and edges.",
+  "prior": "Local-loops supplies ordered chord surgery and a universal permutation host. Adiprasito, Lackenby, Souto and Yashfe give PL thickenings of bounded-degree two-complexes. The candidate improvement uses a different tree for the interface and a common time order for the proof path, with an explicit relative ball and projection. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/simple-walk/construction.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/simple-walk/blocks.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/simple-walk/scope.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/simple-walk/checks.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/simple-walk/simple.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/simple-walk/network.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/simple-walk/routeball.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/simple-walk/cells.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/simple-walk/section.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/simple-walk/down.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/simple-walk/verify.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/simple-walk/stress.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/simple-walk/Intervals.lean",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/simple-walk/Walk.lean"
+  ],
+  "published": "2026-12-29T18:10:56Z",
+  "obligation": "surgery",
+  "premises": "One closed edge walk of $W$ moving steps using $E$ distinct unoriented edges on a closed oriented simplicial PL three-manifold with $N$ tetrahedra and at most $B$ at each vertex. The mesh may depend on the walk. Ordering both ends by traversal time gives $O_B(N+W)$ tetrahedra, bounded stars and a simple cycle of $8W-2E$ edges for $W>0$, or three edges for a stationary walk. A simplicial projection homotopic to the PL identification recovers the moving walk. Both based word substitutions are polynomial.",
+  "gap": "The PL ball cancellation, lifted disk gluings and incidence proof await independent review. Lean checks interval and path arithmetic from local hypotheses. The mesh need not preserve the old one-skeleton. The table and contact consequences require the cited separate premises. Template constants are large."
+}
