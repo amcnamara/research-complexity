@@ -53,6 +53,24 @@ Concentrate substantial effort on the residual decision. [PRODUCT's reviewed cir
 * **Growing widths.** Price the entire construction as the width $w$ grows. For example, if selection and all other work together use at most $`\log_2(P/w)+O(1)`$ NOTs within the gate cap, then $`w=\Theta(\sqrt{\ell})`$ reaches halfway and $`w=\Theta(\ell)`$ reaches the upper endpoint. The reviewed fixed-width proof has a degree that grows with width. Include selection, overlap, shared producers and every required output in a new size estimate.
 * **Adversarial research.** Keep a distinct group testing whether the residual cases prevent the saving. Any full separator restricts to $Z$ at the same cost. A lower bound there transfers if it covers arbitrary shared producers and redesign at the full cap. Identify exactly which restrictions remain if an attack only excludes a class of constructions. Keep CHECK independent of both groups.
 
+### Hour six focus for `lift3-dec28`
+
+From 05:37 UTC on 29 December, concentrate the constructive work on the **positive span test** in [the proposed reduction, equations (1) and (2)](runs/lift3-dec28/reports/2026-12-29-044629-masks.md#the-sufficient-statement). The reduction awaits independent verification. The test remains open.
+
+Set $M=16P$ and $h=g$, with $g$ growing through $\ell$. For every fixed binary matrix $[B\mid t]$ satisfying all three hypotheses there, build one binary AND/OR circuit on the mask $T$ of ordinary columns. It must decide both signs of
+
+```math
+ t\in\mathrm{span}_{\mathbb F_2}(B_T)
+ \quad\text{for}\quad M\le |T|\lt M+g,\qquad
+ g\le |T|-\mathrm{rank}(B_T)\le 7g.
+```
+
+The circuit receives no validity flag, rank or witness. Seek $O(M^6)$ gates per test, or more generally $o(P^6g^2)$ at a fixed polynomial degree. With $D=1+\lfloor P/g\rfloor$, the proposed reduction charges $O(D^2(s+1)+D^3+P^2)$ gates for tests of size $s$. At $s=O(M^6)$ this is $O(P^8/g^2)$, leaving room under the literal cap for growing $g$. Verify the full conversion to both closures before crediting the saving $\log_2 g-O(1)$. Try $g$ of order $\sqrt{\ell}$ and $\ell$ while preserving any slower unbounded gain.
+
+PRODUCT tests advantage for every pair of required input distributions. GUARD tests deletion and counting. MERGE combines decisions across nullities. CERT seeks shared bases after contraction. WINDOW tests one circuit across adjacent weights. PRIOR studies the space of dual witnesses. STRESS challenges coverage separately.
+
+Keep the second approach on the lower midpoint. PREFIX, SPREAD, SPAN and REDESIGN seek $\Omega(P/\sqrt{\ell})$ disjoint hard intervals on the actual NOT inputs of one circuit, allowing arbitrary bypasses and reindexing. CHECK retains independent review. Keep the existing family, charge, clocks and review milestones.
+
 ### Assignment and review decisions
 
 For every new assignment or follow-up, state the bound implied by success or the substantial class of arguments it would eliminate and why. Analyze new constructions as the relevant parameter grows, with the degree independent of the desired saving. Accept constant gains only as diagnostics for a named mechanism that could yield unbounded improvement. Prefer a serious attempt at a stronger theorem and a precise account of its failure over a sequence of constant refinements. Record the stakes of a CHECK assignment on the supervisor side so the reviewer receives only the neutral statement before freezing.
