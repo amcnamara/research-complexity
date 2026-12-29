@@ -90,6 +90,16 @@ theorem short (rs : Finset R) (u : R → Finset X) (v : R → Finset Y)
   rw [← mul_sum, ← mul_sum, sum_add_distrib] at h
   nlinarith only [h, mul_le_mul_of_nonneg_left (add_le_add hx hy) (mul_nonneg hm hb)]
 
+/-- Half the negative law tests a sweep. Interpolate its additive cost
+    with a loss measured relative to the positive hit event. -/
+theorem sweepTransfer (u vs vp r e σ : ℝ)
+    (nonneg : 0 ≤ vs) (hr : 0 ≤ r) (cap : r ≤ 1)
+    (sweep : u - vs ≤ σ) (localLoss : u - vp ≤ r*u + e) :
+    u - vs - vp ≤ e + r*σ := by
+  linarith only [localLoss, mul_le_mul_of_nonneg_left sweep hr,
+    mul_le_mul_of_nonneg_right cap nonneg]
+
+#print axioms sweepTransfer
 #print axioms localBound
 #print axioms short
 #print axioms opposite

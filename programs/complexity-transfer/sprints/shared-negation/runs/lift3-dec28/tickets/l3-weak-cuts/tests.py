@@ -159,7 +159,34 @@ def adverse():
     return tests, slices, rare
 
 
+def median():
+    # Include ties at the median and strictly one-sided unsuccessful trials.
+    def visit(left, right):
+        m = sorted(left)[len(left)//2]
+        retry = []
+        resolved = 0
+        for i, j in product((-1, 0, 1), repeat=2):
+            u = [x for x in left if (x > m) - (x < m) == i]
+            v = [y for y in right if (y > m) - (y < m) == j]
+            if i == j != 0:
+                if u and v:
+                    retry.append((u, v))
+            else:
+                assert all((x >= y) == (i >= j) for x in u for y in v)
+                resolved += len(u)*len(v)
+        assert 2*resolved >= len(left)*len(right)
+        return resolved + sum(visit(u, v) for u, v in retry)
+
+    cases = 0
+    for left in product(range(4), repeat=4):
+        for right in product(range(4), repeat=3):
+            assert visit(left, right) == 12
+            cases += 1
+    return cases
+
+
 if __name__ == "__main__":
+    print("median tests", median())
     print("terminal settings", terminals())
     print("cell counts", cells())
     print("signed rectangles, skew", *rectangle_checks())
