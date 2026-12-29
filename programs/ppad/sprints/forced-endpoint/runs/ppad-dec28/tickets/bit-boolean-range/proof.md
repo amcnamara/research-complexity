@@ -63,4 +63,4 @@ On **all** graphs under the cap, truncate inclusion-exclusion for the existence 
 
 Without any sink cap the Boolean **lower** bound $`\Omega(m)`$ still holds by restriction. For $`N=\Theta(m\log m)`$ printed bits this is $`\Omega(N/\log N)`$. The [signature-count ceiling](https://github.com/amcnamara/research-complexity/blob/d9e8c96b346244a2c02eeb9e41f99de25ce0ff90/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-boolean-degree/proof.md#what-changes-with-the-requirement) gives $`O(m\log m)`$ even for arbitrary Boolean assignments on realizable signatures. The interval lower bound $`\Omega(\sqrt m)`$ also survives, and the same Boolean ceiling is available. The capped upper bounds do not settle either unrestricted optimum. The free real formula still works, as does degree one over the field of two elements by red endpoint parity. The real obstruction uses real polynomial degree. It supplies no unrestricted time or printed-circuit bound.
 
-[Verification, comparisons and smaller families](checks.md)
+[Verification, comparisons and smaller families](checks.md) · [Ordinary signed weights, geometric cancellation and exact thresholds](signed.md)
