@@ -2,7 +2,7 @@
 
 **CIRCUIT · candidate for the [circuit obligation](../../../../../../OBLIGATIONS.md).** A separator of size $s$ gives one circuit with at most $s$ gates whose local errors cover the required changes of colour. The same circuit works across models, rows and orders of replacing its gates. Even demanding an actual output change in the right direction in **every** order has a limitation. When the sum of the VC dimensions of the models is polynomial, a polynomial-size circuit passes this test for *any* assignment of colours. Its actual answer can be wrong.
 
-The [wire restrictions](wiring.md) give a linear lower bound for Boolean separators. Below, one model makes the cover test itself have exactly linear order on the full promise. The [comparison](comparison.md) quantifies the loss when one fixed model with a freely chosen comparison function is used for all targets. The [controls](controls.md) examine cancellations and completion choices separately.
+The [wire restrictions](wiring.md) and [fixed-input count](stronger.md) give linear lower bounds for every separator. The [fixed successor comparison](slice.md) limits how far independent predecessor records can take this argument. Below, one model makes the cover test itself have exactly linear order on the full promise. The [comparison](comparison.md) quantifies the loss when one fixed model with a freely chosen comparison function is used for all targets. The [controls](controls.md) examine cancellations and completion choices separately.
 
 ## An observable on the promised rows
 

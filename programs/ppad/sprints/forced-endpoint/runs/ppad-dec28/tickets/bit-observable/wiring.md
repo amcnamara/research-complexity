@@ -2,7 +2,7 @@
 
 **CIRCUIT · candidate.** Fix locality $K=2$. At an infinite sequence of printed lengths $N$, every Boolean completion of the forced endpoint bit needs at least $`(1-o(1))N`$ genuinely binary gates, even with **all** two-input functions allowed. Counting only AND and OR in a De Morgan circuit, the bound is $`(3/2-o(1))N`$. Fan-out, constants and negations are free in both counts. The coefficients refer to the fixed-width format below. The two bounds use different subcubes of the same promise. Both have just one other endpoint and paths of length at most two.
 
-These are linear bounds. The restrictions themselves have linear-size circuits. The proof measures what any implementation must do with individual **printed bits**, without charging for finding, recognizing or counting endpoints. It gives no lower bound beyond linear size on the full problem.
+The [additive gate count](stronger.md) improves both coefficients by charging for fixed inputs. These are linear bounds. The restrictions themselves have linear-size circuits. The proof measures what any implementation must do with individual **printed bits**, without charging for finding, recognizing or counting endpoints. It gives no lower bound beyond linear size on the full problem.
 
 ## A subcube with two independent names per flag
 

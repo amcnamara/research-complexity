@@ -1,0 +1,40 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-observable",
+  "question": "Seek a necessary condition on the two promised sides via a gate-by-gate implication for a complete Boolean basis with free fan-out. State an explicit cost bound in total description length and physical size for every completion. Identify the first missing inequality for a superpolynomial conclusion. Structural research on synthetic graphs only. No solver development or cryptanalysis. Record an independent prediction before comparisons. Protected from claim until 06:32:48 UTC, with early handback for a complete proof or decisive counterexample.",
+  "family": "CIRCUIT",
+  "test": "Challenge the bound with a circuit sharing one global predicate, exact cancellation and the cheapest alternative mixed-input completion.",
+  "verifies": null,
+  "summary": "Every completion needs $(2-1/K-o(1))N$ binary gates in the ordered format along a subsequence. Polynomial total VC dimension permits small directed covers for any labels.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "circuits"
+  ],
+  "significance": "For fixed locality the printed restrictions force linear cost for all completions. Low total VC dimension admits polynomial directed covers for any labels. On independent Boolean predecessor records with a fixed successor the possible answers are exactly one-variable decision lists, realized already at locality two. Test higher-dimensional models on short interval circuits before attempting a larger bound.",
+  "prior": "Pich (2024), Section 3.1 after Problem 3.8, asks about structured gate-error covers. We require one rooted circuit with directed changes in every order and give a separate minimax bound for one model with a free comparator across all targets and budgets. Schnorr-style elimination is applied to disjoint blocks of printed bits. See comparison.md and stronger.md for source versions, prior comparisons and formal coverage. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/cover.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/stronger.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/wiring.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/comparison.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/controls.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/slice.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/positions.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/Wiring.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/Probe.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/GateCount.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/Slice.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/wiring.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/controls.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/sensitivity.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/lists.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-observable/positions.py"
+  ],
+  "published": "2026-12-29T03:34:18Z",
+  "obligation": "circuit",
+  "premises": "At fixed $K$ and length $N$ use the two promised sides only. An exact size-$s$ AND/OR/NOT circuit with free fan-out witnesses the directed output changes for every model and order in one rooted DAG, so $H_D\\le s$ and $H_D\\le 2^{14}N^2\\sum_i\\max(1,\\mathrm{VCdim}(M_i|_D))$. Arbitrary binary gates cost at most five in that basis. The separate lower bounds use ordered zero-based names, an infinite sequence of lengths, free negations and paths of one or two edges with a unique other endpoint.",
+  "gap": "For one fixed $K$ and every $a\\ge1$, a superpolynomial argument via this test still needs $H_D>N^a$ at arbitrarily large $N$ for the actual endpoint labels. Polynomial total VC dimension cannot do this. Fixed successors admit polynomial circuits. No lower bound beyond linear, no efficiency claim for constructing models or lists, and no independent verification."
+}
