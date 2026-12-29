@@ -1,0 +1,51 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-band",
+  "question": "At every sufficiently large order take a connected induced expanding piece of a fixed positive fraction of the skeleton owners in the fixed labelled Lift2 ordered split construction. Use a fixed positive expansion constant. Its socket graph $G$ has all owner cycles and internal links and $J$ vertices. On each edge use the alphabet $q=2^{32784}$. There are $M=\\sum_{u}q^{\\deg_G(u)}$ independent permission bits, one per vertex and incident label tuple. Define the total bit $F_G$ by feasibility over the binary field of coefficients supported on permitted tuples with equal marginal sums at the ends of each edge for each edge label and sum one at a specified socket. Let $S_G(a,w)$ be the minimum monotone gate count computing this bit at every weight in $[a,a+w-1]$, allowing all other answers. Fix $\\delta>0$ with $J+\\delta M\\le a\\le a+w-1\\le M-\\delta M$. Let $H(n,w)$ be the worst minimum monotone gate count for binary target span membership using $n$ fixed binary columns with one independent permission per column, over all finite dimensions, targets and intervals of at most $w$ consecutive weights anywhere. In $H_h(n,w)$ restrict to at most $h$ ones in the column matrix. Is there a fixed $c>0$ such that $S_G(a,w)\\le H_{4M}(M,w)$, $H_h(n,w)\\le S_G(a,w)$ if $n+h\\le cM/\\log_2^2 M$, and $H(n,w)\\le S_G(a,w)$ if $n^2/\\log_2(2n)\\le cM/\\log_2^2 M$?\n\nOn a receiving order $v$ of the same fixed labelled family take $P=16v$, with graph, constants, split link trees, requests, ordering, matching and first-core singleton charge fixed before the circuit. Accept every superset of a coherent binary edge-address row and reject every subset of a column of common two-entry binary edge tables with the specified local charge parities. All other answers are free. Use $1\\le w\\le P$ and supplying order with $M=\\Theta(P\\log_2^2 P)$ of sufficiently large constant factor. Put $R=\\lceil(P-v+1)/w\\rceil$, $k=\\lceil\\log_2 R\\rceil$, $K=2^k$. Can one implement this receiving decision with at most $k$ NOTs and total size at most $S_G(a,w)+P(P+1)+4(K-1)+k+1$? All computations are deterministic, nonuniform and zero error on their stated domains. A monotone computation uses physical binary AND and OR gates. Signed computations may also use unary NOT. Charge each gate once including input complements and shared producers. Inputs, constants, wires, depth and fan-out are free. Distinguish a fixed polynomial degree from the literal receiving cap $P^8$.",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze your own independent adverse test before disclosure. Give a scoped verdict on the finite inequalities and the receiving bound.",
+  "verifies": "l3-short-bands",
+  "summary": "All three span inequalities hold. One supplier copy suffices with $k$ NOTs and total size at most $S_G(a,w)+P(P+1)+4(K-1)+k+1$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift2-dec27/l2-direct",
+    "uses=lift2-dec27/l2-parallel",
+    "uses=lift2-dec27/l2-bin-phases",
+    "uses=lift3-dec28/l3-product"
+  ],
+  "subjects": [
+    "binary span membership",
+    "inversion complexity",
+    "monotone projections"
+  ],
+  "significance": "A single total decision on one interior permission band can be reused across all raw receiving weights by changing only padding wires. No copy per weight or separate source tag is needed.",
+  "prior": "Lift2 used affine occurrence trees, bounded-length routing and rank selection. The new comparison reserves enough free positions inside one connected permission instance to align every interval. The dense count uses the classical Lupanov construction. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-band/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-band/placement.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-band/Marginal.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-band/Selector.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-band/control.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-band/verify.py"
+  ],
+  "published": "2026-12-29T01:18:22Z",
+  "obligation": "circuit",
+  "premises": "One connected expanding induced piece on a fixed positive fraction of skeleton owners, fixed alphabet, $J+\\delta M\\le a\\le a+w-1\\le M-\\delta M$. Exact monotone binary gates on every permission word of that band. Independent binary span inputs with one permission per column. Receiving ordered split host with first-core singleton, both full closures, $1\\le w\\le P$ and $M=\\Theta(P\\log_2^2 P)$ at sufficiently large fixed factor. Deterministic nonuniform, count physical AND, OR and unary NOT once including complements and shared producers.",
+  "gap": "No common fixed exponent for a growing supplying width is established. At the receiving cap $P^8$ the supplying size plus the stated gate overhead must fit. A bound $O(M^8)$ alone does not ensure this. Only (1) and (2) of the original band proof are reviewed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T01:05:28Z",
+      "test": "Challenge exact gate preservation by tracking the preimage of one permission at a time, especially zero and duplicate columns, dense target and unconstrained coordinates. For the reverse transfer test whether routed crossings or unused alphabet labels create spurious linear dependencies, whether each input spends exactly one unit of weight, and whether one can fill every offset including the two band endpoints while keeping forced reference parities. Audit graph capacity at fixed degree and the dense logarithmic saving. For the receiver count a single invoked circuit and all binary flags for a truncated last band, R=1, weights below v, and complemented selectors. Check literal P^8 separately from polynomial growth.",
+      "exposure": "I previously reviewed the pair, scores, windows, alternating cover, formulas, socket faces and projected budgets. I know the direct block parity system, linear span formulation, shared selectors, clipped windows, and the Lift2 discussion of the two transfers for span bands. I have seen supervisor summaries and titles concerning interior weights and large pieces while reviewing those tickets. I have not deliberately read a proof of these specific sparse and dense reverse inequalities or their receiving gate ledger."
+    },
+    "pin": {
+      "at": "2026-12-29T01:14:33Z",
+      "revision": "38dd1c475a467c036bfe4e2268965a4fefaed5c4",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-short-bands/band.md": "7920db8bad554d505208b57136290d967aca40f5f9ed4b166bbc72ebfef3eaab"
+      }
+    }
+  }
+}
