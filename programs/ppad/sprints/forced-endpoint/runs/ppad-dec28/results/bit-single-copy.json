@@ -1,0 +1,34 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-single-copy",
+  "question": "For lift, remove the bounded duplication of source bits in the bit-map-cost transfer. For arbitrary ordered circuit pairs with the specified source promises, require a uniform projection with constants and at most one occurrence of each uncomplemented source bit in the entire target description. Keep $K=2$, linear printed length, all endpoints with direction and first bit even for mixed instances. Price an unavoidable relaxation if needed. The goal is a literal restriction for resources sensitive to repeated reads. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 07:17:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "LIFT",
+  "test": "The single-path restriction already has no repetition. Test independent forward and backward validity on a detached component when one truth-table or variable wiring bit influences several evaluations of the circuit. Do not read an instance-dependent helper for free.",
+  "verifies": null,
+  "summary": "For ordered circuit pairs, one copy per bit at locality $2$ requires $\\Omega(L\\log L)$ printed bits. All endpoints can be preserved in $O(L\\log^2 L)$ bits.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-map-cost"
+  ],
+  "subjects": [
+    "lift",
+    "locality",
+    "projection"
+  ],
+  "significance": "At linear printed length, all but $O(L\\log\\log L/\\log L)$ positions must repeat on this family. Even keeping a fixed positive fraction at most once costs $\\Omega(L\\log L)$ bits. This rules out a direct linear-length restriction for measures sensitive to repeated inputs while retaining a longer literal restriction.",
+  "prior": "Extends bit-map-cost at ac81f0bd320c741d73f37078f42ad467de25d822. Bollig and Wegener TR95-042 Theorem 1 and Definition 4 treat repetition in decision diagrams. Lee Theorem 4.1 (16 December 2026) gives locality-two endpoint correspondence with input-dependent normalization. Holmgren and Rothblum CCC 2024 Lemma 8 supplies uniform sorting. The forced-colour projection obstruction and guarded register construction are proposed here. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-single-copy/lower.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-single-copy/upper.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-single-copy/Collision.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-single-copy/Memory.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-single-copy/replay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-single-copy/register.py"
+  ],
+  "published": "2026-12-29T04:09:12Z",
+  "obligation": "lift",
+  "premises": "Ordered joint arrays of $s=2^k$ wires on $n$ inputs, $s\\ge3n$, earlier arguments, $L=(s-n)(2k+4)$, $G(0)=G(F(0))=0$ and $F(0)\\ne0$. The lower family has $n=3$ and just two mutual edges. Even nonuniform projections allowing complements must preserve the promised colour on it. Partition rank and a three-index cancellation bound the number of positions used at most once by $192m+O(s\\log k)$ for width $m\\le sk$. The log-space uniform positive construction uses the earlier paired transfer and uniform sorting. It prints every input once, preserves incidence and first bit on all answers even when mixed, and costs $O(L\\log^2 L)$ bits including wiring.",
+  "gap": "The lower and upper one-copy lengths differ by one logarithm. A uniformly ordered $O(s\\log s)$ circuit for $2s$ simultaneous bit lookups would close the gap by this method. The least maximum repetition at linear length is open. Lean covers cancellation, graph controls and the register interface. Counting, the slot hypotheses and composition remain handwritten. Independent review pending. No lower bound on unrestricted separators follows."
+}
