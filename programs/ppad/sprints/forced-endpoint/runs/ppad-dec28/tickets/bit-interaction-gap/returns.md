@@ -6,13 +6,13 @@ Use the [path protocol](checkpoints.md) with $`b=m`$. Fix the full catalogue of 
 
 Reserve the first bit for colour. Both maps output constant zero there. Take any ordering of the other $`m-1`$ positions. The successor shifts along that order, inserting one at the beginning. The predecessor shifts back, inserting zero at the end, using the order with the second and third positions exchanged. Take $`m\ge4`$.
 
-The proposed vertex $x_j$ has just the first $j$ positions of the original order on, for $`0\le j\le m-1`$. The source conditions hold. The predecessor applied to $x_2$ produces the singleton at the original third position, so the real path already ends at $x_1$. For $`3\le j\le m-1`$ the set of the first $j$ positions is unchanged by the swap. Hence $`P^j(x_j)=s`$ with first arrival exactly at $j$. The reverse path differs at level two. All vertices with a nonzero incidence have colour zero, since each end of a mutual edge is an output of one of these two maps. The instance satisfies the full promise. Colour is trivial here.
+The proposed vertex $`x_j`$ has just the first $j$ positions of the original order on, for $`0\le j\le m-1`$. The source conditions hold. The predecessor applied to $`x_2`$ produces the singleton at the original third position, so the real path already ends at $`x_1`$. For $`3\le j\le m-1`$ the set of the first $j$ positions is unchanged by the swap. Hence $`P^j(x_j)=s`$ with first arrival exactly at $j$. The reverse path differs at level two. All vertices with a nonzero incidence have colour zero, since each end of a mutual edge is an output of one of these two maps. The instance satisfies the full promise. Colour is trivial here.
 
 ## Why many positions are selected
 
-Write $C_j$ for the catalogue count agreeing through time $j$. By permuting the noncolour coordinates the $`(m-1)!`$ orders have equal counts at time $`m-1`$, and the corresponding prefixes are disjoint. Therefore $`C_0/C_{m-1}\ge(m-1)!`$. To infer many checkpoints one must also bound overshoot of the threshold.
+Write $`C_j`$ for the catalogue count agreeing through time $j$. By permuting the noncolour coordinates the $`(m-1)!`$ orders have equal counts at time $`m-1`$, and the corresponding prefixes are disjoint. Therefore $`C_0/C_{m-1}\ge(m-1)!`$. To infer many checkpoints one must also bound overshoot of the threshold.
 
-For a fixed history, each prescribed output at each time tests a single record on a fixed input vertex. Thus $C_j$ is a product of per-output counts. One record has $`2+4m+16m(m-1)`$ possibilities. At the first step exactly half survive independently in each row. At a subsequent step $`2\le j\le m-1`$:
+For a fixed history, each prescribed output at each time tests a single record on a fixed input vertex. Thus $`C_j`$ is a product of per-output counts. One record has $`2+4m+16m(m-1)`$ possibilities. At the first step exactly half survive independently in each row. At a subsequent step $`2\le j\le m-1`$ there are three cases.
 
 * One row switches to one. A genuine record survives, so the ratio of old to new count in that row is $`O(m^2)`$.
 * For a constant history including the new value, at least $`m(m-1)`$ records survive by using constant binary tables. To be lost now a record has to read the input bit newly switched on between the last two tests. Only $`O(m)`$ records do.

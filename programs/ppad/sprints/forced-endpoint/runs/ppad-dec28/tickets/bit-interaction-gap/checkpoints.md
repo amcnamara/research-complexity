@@ -10,7 +10,7 @@ Alice's input is one of at most $`2^a`$ possibilities. Each gives a public deter
  2^b C(x_{\le j})\le C(x_{\le i}).
 ```
 
-Here $i$ is the last index taken. If none remains, stop. Append $`p+1`$ unconditionally as a sentinel. Write $`i_0,\ldots,i_L`$ for the resulting sequence. For each actual drop the count shrinks by a factor at least $`2^b`$ and stays positive. Thus $`1\le L\le 1+\lfloor a/b\rfloor`$. For every consecutive pair $`i=i_k,j=i_{k+1}`$:
+Here $i$ is the last index taken. If none remains, stop. Append $`p+1`$ unconditionally as a sentinel. Write $`i_0,\ldots,i_L`$ for the resulting sequence. For each actual drop the count shrinks by a factor at least $`2^b`$ and stays positive. Thus $`1\le L\le 1+\lfloor a/b\rfloor`$. For each consecutive pair $`i=i_k,j=i_{k+1}`$ the parties use the following rule.
 
 * Given $`x_{\le i}`$, one can specify $`x_{\le j-1}`$ using $b$ bits. Among extensions of this prefix to length $`j-1`$, rank the ones whose counts exceed $`2^{-b}C(x_{\le i})`$ in a public order. They are disjoint classes of inputs. There are fewer than $`2^b`$, and the actual extension is on the list.
 * A single symbol can cause an arbitrarily large drop. Transmit $`x_j`$ separately if needed. An interval may have no interior positions.
@@ -19,7 +19,7 @@ This is a conditional dictionary. In particular the rank is **not** a claim that
 
 ## Arbitrarily correlated equality tests
 
-For local words $x,y$, suppose $`x_j=y_j`$ precisely for $`1\le j\le t`$, and the answer is any publicly known function of $t$. The parties can learn $t$ itself. Charge every bit of both directions in a deterministic binary tree with a public leaf output and no coins. Everything outside the promise is free.
+For local words $`x,y`$, suppose $`x_j=y_j`$ precisely for $`1\le j\le t`$, and the answer is any publicly known function of $t$. The parties can learn $t$ itself. Charge every bit of both directions in a deterministic binary tree with a public leaf output and no coins. Everything outside the promise is free.
 
 Send $L$ using $`c=\lceil\log_2(1+\lfloor a/b\rfloor)\rceil`$ bits by transmitting $`L-1`$. Binary search **in the list by ordinal**, with agreement at zero and disagreement at the sentinel. For each midpoint ordinal Alice sends its actual position and symbol. Bob returns the equality bit. The final lower position $i$ satisfies $`i\le t`$, so Bob knows Alice's exact prefix there from his own input. The next position $j$ satisfies $`t\lt j`$. Alice sends both positions and the rank above. Bob decodes, compares through $`j-1`$ and sends $t$ back. With $`u=\lceil\log_2(p+2)\rceil`$ this costs at most
 
@@ -37,7 +37,7 @@ Let $t$ be the largest length of an initial run of true mutual edges on this orb
 
 For a checkpoint $i$ on the orbit, Alice sends $`i,x_i`$. Call the reply positive when iterating $P$ from $`x_i`$ first hits $s$ after exactly $i$ steps, with zero accepted by convention. Every $`i\le t`$ tests positive. In this case Bob recovers the entire correct prefix for free from these two fields by reversing the predecessor list. A later positive test is a **false return**. Merely arriving after $i$ steps without checking the first hit would ignore padding by $`P(s)=s`$.
 
-Number the candidate intervals from zero to $`L-1`$ and let $J$ be the one containing $t$, using left-closed, right-open intervals. For a trial at $k$ with ends $i,j$:
+Number the candidate intervals from zero to $`L-1`$ and let $J$ be the one containing $t$, using left-closed, right-open intervals. A trial at $k$ with ends $`i,j`$ proceeds as follows.
 
 1. Alice sends $`i,j,x_i`$, the rank of the extension through $`j-1`$ and the symbol $`x_j`$ if real. Bob tries to decode from the reverse prefix. If the reverse test fails, the prefix has zero count or the rank is invalid, the trial fails.
 2. Starting at $i$, Bob checks the predecessor on the proposed edges through $j$, omitting the sentinel. On the first failure he proposes its tail $v$. With no failure the trial fails.
@@ -51,7 +51,7 @@ Let $h$ count positive tests at actual checkpoint ordinals strictly above $J$, e
 
 Maintain surviving candidates with weight initially one. If any has at least one quarter of the total, try it. On failure remove it. Otherwise choose a previously untested internal cut $k$ with at least one quarter of the mass on each side, left indices $`\lt k`$ and right indices $`\ge k`$. Test at $`i_k`$. For a negative reply discard the right side. For a positive reply halve the left weights. A cut is tested only once by this rule, regardless of the extra information revealed by trials.
 
-**Existence of the cut.** Normalize the weights to total one. Let $l$ be the first candidate at which cumulative weight reaches $`1/4`$, and $r$ the first at which it exceeds $`3/4`$. Without a heavy candidate $`l\lt r`$. All cuts $`l+1,\ldots,r`$ are balanced. If all were tested, they must all have replied positively since $r$ survives. Across any two successive surviving candidates from $l$ through $r$, at least one such cut halves the earlier weight and leaves the later unchanged. All other updates preserve this inequality or strengthen it. Thus their sum is less than twice the weight at $r$, hence less than $`1/2`$. But by the definitions of $l,r$ their sum exceeds $`1/2`$.
+**Existence of the cut.** Normalize the weights to total one. Let $l$ be the first candidate at which cumulative weight reaches $`1/4`$, and $r$ the first at which it exceeds $`3/4`$. Without a heavy candidate $`l\lt r`$. All cuts $`l+1,\ldots,r`$ are balanced. If all were tested, they must all have replied positively since $r$ survives. Across any two successive surviving candidates from $l$ through $r$, at least one such cut halves the earlier weight and leaves the later unchanged. All other updates preserve this inequality or strengthen it. Thus their sum is less than twice the weight at $r$, hence less than $`1/2`$. But by the definitions of $`l,r`$ their sum exceeds $`1/2`$.
 
 **Charge.** Every unsuccessful operation multiplies total mass by at most $`7/8`$. The true candidate survives at weight at least $`2^{-h}`$. If $f$ operations have failed, $`2^{-h}\le L(7/8)^f`$. With a position field of $`u=\lceil\log_2(p+2)\rceil`$, a test costs $`u+m+1`$ and a trial at most $`2u+5m+b+2`$. The ordinal and choice of operation are public from the transcript, breaking ties by least index. Sending $L$ first, a bound on the cost is
 
