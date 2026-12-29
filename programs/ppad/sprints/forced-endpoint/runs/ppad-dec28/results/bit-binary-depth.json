@@ -1,0 +1,44 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-binary-depth",
+  "question": "For lift, determine the deterministic worst-case adaptive depth for one map-output bit per probe at a chosen vertex, on the full locality-two promise without printed access. Is $\\Omega(m\\log m)$ from bit-semantic-depth still attainable, or does binary locality force a sublinear fraction of that ceiling? Separate adaptive and fixed lists, and account for any conversion loss from higher locality. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 08:17:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "QUERIES",
+  "test": "Try to expose the hidden active row with one mask on the helper coordinates of a binary conversion. After prediction compare the private wiring of COMM with semantic probes, tracking the direction of simulation and the cost of addresses.",
+  "verifies": null,
+  "summary": "At locality two, deterministic exact endpoint colour requires $\\Theta(m\\log m)$ single-bit probes for adaptive trees and fixed lists, even with public truth tables.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-semantic-depth",
+    "uses=ppad-dec28/bit-private-wiring"
+  ],
+  "subjects": [
+    "query complexity",
+    "forced endpoint",
+    "locality"
+  ],
+  "significance": "Only wire names vary, each hidden gate is an XOR, and even inconsistent helper probes and early stopping are allowed. The depth reaches the information ceiling at locality two with a unique other endpoint.",
+  "prior": "Extends bit-semantic-depth and uses the bit-private-wiring clock. Lee v1.0.0 Theorem 4.1(1b) concerns search. Bshouty and Costa v1 Lemma 2 gives the universal-set argument. The comparison with the communication lower bound uses its proposed prefix lemma. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-depth/decision.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-depth/binary.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-depth/depth.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-depth/names.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-depth/check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-depth/public.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-depth/replay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-depth/Score.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-depth/Cut.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-depth/Adversary.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-depth/Rows.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-depth/Edges.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-depth/Local.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-depth/Transcript.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-binary-depth/Padding.lean"
+  ],
+  "published": "2026-12-29T05:06:21Z",
+  "obligation": "lift",
+  "premises": "Deterministic exact worst-case depth with free computation and no printed access. One probe names a map, any vertex and one output. At $n=2^{32(k+1)}$ and $m=13n+12$ the same branch through $kn/8$ adaptive probes has two legal single-path completions with opposite colours. With fixed arities and tables, the bound is $kn/16$ at linear width. Padding covers all sufficiently large lengths.",
+  "gap": "The $N=\\Theta(m\\log m)$ explicit bits remain available to a central separator. On the public-table witness exactly $n$ printed reads suffice and a common communication leaf costs one bit. No implication from polynomial time to $o(m\\log m)$ semantic depth is proved."
+}
