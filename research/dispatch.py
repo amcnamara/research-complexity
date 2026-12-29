@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from . import board, sessions
 from .board import tickets
 
-STEP = 900
+STEP = board.SLOT_SECONDS
 LEASE = 20 * 60
 
 
@@ -65,9 +65,9 @@ def assign(root, run, owner, key, send=queue):
     with board.board(root, run) as (db, c):
         board.supervisor(c, owner)
         item = tickets.ticket(db, key)
-        if (
-            item["state"] != "open"
-            or board.phase(db, c, int(time.time())) != "accepting"
+        now = int(time.time())
+        if item["state"] != "open" or not board.open_allowed(
+            c, board.phase(db, c, now), item, now
         ):
             raise ValueError("only dispatch an open ticket before cutoff")
         role = item["family"]

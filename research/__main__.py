@@ -6,9 +6,17 @@ import os
 import sqlite3
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from . import board, corpus, dashboard, dispatch, publish, reviews, sessions
+
+
+def deadline(value):
+    instant = datetime.fromisoformat(value)
+    if instant.utcoffset() is None or instant.microsecond:
+        raise argparse.ArgumentTypeError("supply whole seconds with a UTC offset")
+    return int(instant.timestamp())
 
 
 def main():
@@ -37,6 +45,18 @@ def main():
         help="request program-prefixed supervisor updates here",
     )
     commands.add_parser("status").add_argument("run")
+    wind = commands.add_parser(
+        "wind-down", help="stop new work and move one run's closeout earlier"
+    )
+    wind.add_argument("run")
+    wind.add_argument(
+        "--cutoff",
+        required=True,
+        type=deadline,
+        help="last claim deadline for retained reviews",
+    )
+    wind.add_argument("--review", required=True, type=deadline, help="earlier closeout time")
+    wind.add_argument("--keep-review", action="append", default=[], metavar="ID")
     stop = commands.add_parser("stop")
     stop.add_argument("run")
     stop.add_argument("reason", type=board.tickets.nonempty)
@@ -152,6 +172,10 @@ def main():
         return [board.status(root, run) for run in board.runs(root)]
     if args.action == "status":
         return board.status(root, args.run)
+    if args.action == "wind-down":
+        return board.wind_down(
+            root, args.run, args.owner, args.cutoff, args.review, args.keep_review
+        )
     if args.action == "prepare":
         return sessions.prepare(root, args.program, args.sprint, args.run)
     if args.action == "launch":

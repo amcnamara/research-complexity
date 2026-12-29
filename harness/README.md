@@ -140,6 +140,14 @@ python3 -m research serve
 
 Launch fixes start, cutoff and review in UTC. The host uses elapsed quarter hours, with staffing, alignment and hourly review. The cutoff prompts handback only. There is one closeout slot, no recurring work after review and a 15-minute delivery grace for that slot. It skips missed slots. Restarting the host preserves the clock. Duplicate deliveries have one usable token. Check `slots RUN` for missed receipts. A silent queue gets a replacement token after five minutes. A running slot holds ordinary dispatch for up to 20 minutes. Closeout and cutoff take precedence. Resolve failed deliveries by verifying session state. Use `stop RUN REASON` as supervisor on an explicit stop. Stop disables dispatch and admissions immediately. Owners may preserve existing work.
 
+For an authorized early closeout, the supervisor or the initiating session registered with `--notify` can shorten an accepting run once.
+
+```sh
+python3 -m research wind-down RUN --cutoff TIME --review TIME [--keep-review ID ...]
+```
+
+Give both times as ISO 8601 timestamps with a UTC offset on quarter-hour slots measured from launch. The cutoff must be in the future and no later than the original cutoff. Closeout must follow the cutoff and precede the original review. The board immediately rejects new tickets. Repeat `--keep-review ID` for each open linked CHECK that may still start before the revised cutoff. All other open tickets are parked. Active owners keep their claims, checkpoints and review pins for handback. Check the effective deadlines and retained reviews with `status RUN`. The host picks up the new schedule without a restart.
+
 Launch verifies the full roster before starting the clock. The host and supervisors recheck recipients before each `codex queue` delivery. Idle threads with drifted settings are corrected. Launch or delivery fails if the settings cannot be verified. Inspect the reported problem before retrying. Use `--notify` in a Codex conversation to request program-prefixed supervisor events there. Omit it when no updates are requested. Researchers send handoffs only to their supervisor.
 
 ## Issue, claim and recover

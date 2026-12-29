@@ -11,6 +11,7 @@ from contextlib import closing, contextmanager
 from . import register, sessions, tickets
 
 CLOSEOUT_GRACE = 15 * 60
+SLOT_SECONDS = 15 * 60
 
 
 def slug(value):
@@ -85,13 +86,25 @@ def phase(db, config, now):
         return "blocked" if config.get("blocker") else "stopped"
     if now >= config["review"]:
         return "ended"
-    return "draining" if now >= config["cutoff"] else "accepting"
+    return "draining" if "wind_down" in config or now >= config["cutoff"] else "accepting"
+
+
+def open_allowed(config, status, item, now):
+    """Only explicitly retained, already linked reviews may start in wind-down."""
+    return status == "accepting" or (
+        status == "draining"
+        and now < config["cutoff"]
+        and item["family"] == "CHECK"
+        and item["id"] in config.get("wind_down", {}).get("reviews", ())
+    )
 
 
 def snapshot(db, config, now):
     status = phase(db, config, now)
     result = {k: config[k] for k in ("program", "sprint", "run", "roles")}
     result.update({k: tickets.utc(config[k]) for k in ("start", "cutoff", "review")})
+    if "wind_down" in config:
+        result["wind_down"] = config["wind_down"]
     if status in ("stopped", "blocked"):
         result["stopped_at"] = tickets.utc(db.execute("SELECT stopped FROM manifest").fetchone()[0])
         if status == "blocked":
@@ -117,7 +130,7 @@ def snapshot(db, config, now):
             row["checkpoint_at"] = tickets.utc(last) if last is not None else None
         row.pop("owner")
         row.pop("handoff")
-        if status != "accepting" and row["state"] == "open":
+        if row["state"] == "open" and not open_allowed(config, status, row, now):
             row["state"] = "parked"
         rows.append(row)
     return dict(
@@ -247,6 +260,43 @@ def supervisor(config, owner):
         raise ValueError("wrong supervisor for this run")
 
 
+def wind_down(root, run, owner, cutoff, review, keep_reviews, now=None):
+    """Shorten one run. Keep its fixed launch limits and all active leases intact."""
+    with board(root, run, True) as (db, config):
+        now = int(time.time()) if now is None else now
+        if not owner or owner not in (config["roster"]["supervisor"], config.get("notify")):
+            raise ValueError("only the supervisor or initiating session may wind down a run")
+        if phase(db, config, now) != "accepting":
+            raise ValueError("wind-down requires an accepting run")
+        if not (now < cutoff <= config["cutoff"] and cutoff < review < config["review"]):
+            raise ValueError(
+                "expected a future cutoff within the current limit and an earlier closeout"
+            )
+        if any((t - config["start"]) % SLOT_SECONDS for t in (cutoff, review)):
+            raise ValueError("use quarter-hour slots relative to the run start")
+
+        pending = db.execute("SELECT * FROM tickets WHERE state='open'").fetchall()
+        eligible = {r["id"] for r in pending if r["family"] == "CHECK" and r["verifies"]}
+        if not set(keep_reviews) <= eligible:
+            raise ValueError("only open linked CHECK reservations may be retained")
+        for row in pending:
+            if row["id"] not in keep_reviews:
+                tickets.event(db, row, now, "park", owner, "User requested early closeout")
+                db.execute("UPDATE tickets SET state='parked' WHERE id=?", (row["id"],))
+
+        # The running host reads the effective deadlines from this manifest each tick.
+        # The original research_windows row remains the immutable outer limit.
+        config["wind_down"] = {
+            "at": tickets.utc(now),
+            "original_cutoff": tickets.utc(config["cutoff"]),
+            "original_review": tickets.utc(config["review"]),
+            "reviews": list(keep_reviews),
+        }
+        config.update(cutoff=cutoff, review=review)
+        db.execute("UPDATE manifest SET config=?", (json.dumps(config),))
+        return snapshot(db, config, now)
+
+
 def stop(root, run, owner, reason):
     with board(root, run, True) as (db, config):
         supervisor(config, owner)
@@ -291,7 +341,8 @@ def operate(root, run, owner, argv, now=None, *, capture=None):
     write = args.action not in ("list", "show", "resume")
     with board(root, run, write) as (db, config):
         now = int(time.time()) if now is None else now
-        accepting = phase(db, config, now) == "accepting"
+        status = phase(db, config, now)
+        accepting = status == "accepting"
         pending = state(root) / "delivery.json"
         if write and pending.is_file():
             try:
@@ -318,7 +369,7 @@ def operate(root, run, owner, argv, now=None, *, capture=None):
                 raise ValueError("wrong assigned session")
             if (
                 args.action == "claim"
-                and not accepting
+                and not open_allowed(config, status, item, now)
                 and (item["state"] != "active" or item["owner"] != owner)
             ):
                 raise ValueError("admissions closed, existing owners only")
@@ -365,7 +416,9 @@ def operate(root, run, owner, argv, now=None, *, capture=None):
                 )
         if not accepting:
             for row in result.get("tickets", [result]):
-                if row.get("state") == "open":
+                if row.get("state") == "open" and (
+                    args.action == "release" or not open_allowed(config, status, row, now)
+                ):
                     row["state"] = "parked"
             if args.action == "release":
                 db.execute("UPDATE tickets SET state='parked' WHERE id=?", (args.id,))
