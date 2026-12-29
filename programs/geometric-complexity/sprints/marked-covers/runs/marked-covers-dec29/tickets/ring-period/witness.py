@@ -116,7 +116,7 @@ def dot(x, y):
 def defect_at(rows, p):
     """Unit elimination mod p². Remaining rows divided by p impose the obstruction."""
     a = [list(r) for r in rows]
-    for j in EDGES:
+    for j in range(len(rows[0])):
         i = next((i for i, r in enumerate(a) if r[j] % p), None)
         if i is None:
             continue
