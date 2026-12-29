@@ -1,0 +1,35 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-two-bank-excess",
+  "question": "For lift and sharing, in bit-union-budget with supplied colour and $n^2$ trials, fix $R=2\\ell(d+1-g)$ available positions and at most $\\ell(d+1-g)$ per execution for $2\\le g=o(d)$. Can one shared control circuit attain $d+O(g)$ witnessed calls on all compact prints and signed clocks? Target the $g=2$ case first, or prove a growing excess for some $g$ with arbitrary redesign, repeated functions consistent and witnesses free to change. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 13:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "SELECTOR",
+  "test": "A leading coefficient of one is known. Aim for a strict quantitative improvement on the square-root overhead or eliminate a precise additive conversion. Charge all setup, shared wiring of physical positions and label dependencies. Test asymmetric allocations, late choice of bank, failed conditional transfers, and the separate cost of the common bit alone.",
+  "verifies": null,
+  "summary": "With supplied colour and $n^2$ trials at power-of-two lengths, two banks require $d+\\Omega(\\log d)$ witnessed calls already at $g=2$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-union-budget",
+    "uses=ppad-dec28/bit-adaptive-savings",
+    "uses=ppad-dec28/bit-printed-ambiguity"
+  ],
+  "subjects": [
+    "joint endpoint observations",
+    "printed bit access",
+    "shared wiring"
+  ],
+  "significance": "The proposed $d+O(g)$ conversion fails under arbitrary redesign. With $1-L2^{p-a}\\ge1/2$ the lower bound is $d+\\Omega(g+\\log d)$, including every signed clock and every compact length for $g\\ge3$. At $g=2$ three banks allow $d+12$ at the same execution cap. The supplied bit does not identify a unique name.",
+  "prior": "The one-lie count in Osthus and Watkinson, Proposition 3, and the feedback list bound of Gupta and Zhang, Theorem 1, concern one message. Guessing secrets allows changing witnesses. Here both helpers must support enough single reversals despite adaptive direct reads, and their simultaneous hits share one budget. Priority remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-bank-excess/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-bank-excess/proof.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-bank-excess/Packing.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-bank-excess/Window.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-two-bank-excess/flips.py"
+  ],
+  "published": "2026-12-29T10:30:06Z",
+  "obligation": "lift",
+  "premises": "Supply the common colour on agreeing compact prints and signed clocks. With $L=n^2$ ideal trials including outputs, put $d=a-\\lfloor\\log_2 L\\rfloor$ for private dimension $a$, $p=d+1-g$ and $2\\le g=o(d)$. Charge $2\\ell p$ available positions across all histories and at most $\\ell p$ reads per execution including setup and label dependencies. Require a deterministic full-name hit for every print and legal total rule. Witnesses can change on fresh Boolean functions and identical functions agree.",
+  "gap": "The upper excess is $O(\\sqrt{dg})$. Whether $O(\\log d)$ suffices at $g=2$ is open. For compact lengths with $g=2$ and $L$ just below a power of two, the finite estimate depends on trial slack. The proof does not turn an unrestricted separator with free mixed reports into a name selector preserving both budgets."
+}
