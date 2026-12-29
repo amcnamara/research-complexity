@@ -2,6 +2,7 @@
 from ast import literal_eval
 from itertools import product
 from pathlib import Path
+from runpy import run_path
 import subprocess
 import sys
 
@@ -9,7 +10,8 @@ BASE = 'bc0d2b9b7b74a50442873a4890338c38ac7cb78e'
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[7]
 OLD = HERE.parent / 'bit-partial-shell'
-for path in [OLD/'views.py', OLD.parent/'bit-face-reads'/'tiles.py']:
+ORIGINAL = OLD.parent/'bit-simplex'/'tiles.py'
+for path in [OLD/'views.py', OLD.parent/'bit-face-reads'/'tiles.py', ORIGINAL]:
     assert path.read_bytes() == subprocess.check_output(
         ['git', 'show', BASE+':'+str(path.relative_to(ROOT))], cwd=ROOT)
 sys.dont_write_bytecode = True
@@ -17,7 +19,7 @@ sys.path.insert(0, str(OLD))
 from views import SITES, code, minimal, numbered, ports, ring, sets, windows  # noqa: E402
 
 RING = ring(9)
-FULL = (1 << 144)-1
+base_tile = run_path(str(ORIGINAL))['tile']
 
 
 def differences(k):
@@ -65,6 +67,31 @@ def exterior(k):
     return out
 
 
+def first_row(k, i, end):
+    # At Y=8 all on-array probes are in the CLOSED bottom tile row.
+    # It sees only the route from 0 to end, even at the top seam.
+    a, b, _ = SITES[k]
+    assert b == 7 and end > 0
+    def at(dx, dy):
+        col, u = divmod(a+dx, 16)
+        h, y = i+col, b+dy
+        if y < -1:
+            return 3
+        if y == -1:
+            return 1 if 16*h+u <= 7 else 2
+        assert 0 <= y <= 16
+        if h == 0:
+            ports0 = (1, -1, 0, 0)
+        elif 0 < h < end:
+            ports0 = (0, -1, 0, 1)
+        elif h == end:
+            ports0 = (0, 0, -1, 1)
+        else:
+            ports0 = (0, 0, 0, 0)
+        return base_tile(ports0)[u, y]
+    return sum(at(x, y) << (2*r) for r, (x, y) in enumerate(RING))
+
+
 def verify():
     for k in range(4):
         pos, _ = sets(9, k)
@@ -72,8 +99,13 @@ def verify():
         assert all(map(contains, diffs))
         lost = [x for x in pos if not contains(~x & outside(k))]
         if k in (1, 3):
-            bottom = {x ^ y for x in pos for y in exterior(k)}
+            near = {first_row(k, 0, end) for end in (1, 2)}
+            assert len(near) == (2 if k == 1 else 1)
+            far = {first_row(k, 4, end) for end in range(2, 7)}
+            assert far == exterior(k)
+            bottom = {x ^ y for x in pos for y in near | far}
             assert len(lost) == 3 and all(map(contains, bottom))
+            print('BRTL'[k], 'bottom words at source', len(near), 'elsewhere', len(far))
         else:
             assert not lost
         print('BRTL'[k], 'yes', len(pos), 'distinct differences', len(diffs),

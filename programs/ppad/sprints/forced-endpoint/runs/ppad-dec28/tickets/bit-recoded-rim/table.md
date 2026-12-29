@@ -46,11 +46,20 @@ The inclusion-minimal supports in the union are exactly the 26 rows. [The enumer
 
 For $`Y\lt9`$ the possible heights in type order are $`1,8,0,8`$. All are no cases. For $B$ and $T$ every yes word misses a whole row of ones among positions forced on by outside markers. For $R$ and $L$ that argument fails for three yes words each.
 
-At height eight, $`j=0`$ and $`i\equiv0\pmod4`$. For $`i\ge4`$ take the ordered patterns with the column interval on the right. Disallow row $-1$ and columns from below row $-1$. Row $-1$ has no route into this window, and remote columns cannot come from below the board. The special source entry is far to the left. At absolute height zero impose label two since even the leftmost site is right of $`A+7`$. Below zero impose outside. This leaves four possible words per type, and every difference from a yes word again contains a row. These checks are included in [cover.py](cover.py).
+At height eight, $`j=0`$ and $`i\equiv0\pmod4`$. Every observed point above the base has absolute height from one through seventeen. That entire strip belongs to the **closed** bottom tile row, including its top seam. Only the route $`0\to d_0`$ for $`d_0\gt0`$ can visit this row. The known source has no nonloop incoming edge, all other ordinary routes have both ends above the row, and seams agree. Thus the four possible port words in columns $h$ are
 
-For $`i=0`$ there are only two exceptional addresses, both at the balanced source. Compute their entire true input words and apply $H$ to each in advance. Maintain two equality flags against these constants during the physical scan and reject either equality. Injectivity makes this exact.
+```math
+\begin{aligned}
+h=0 &\quad (1,-1,0,0)\\[0pt]
+0\lt h\lt d_0 &\quad (0,-1,0,1)\\[0pt]
+h=d_0 &\quad (0,0,-1,1)\\[0pt]
+\text{elsewhere} &\quad (0,0,0,0).
+\end{aligned}
+```
 
-In particular the scan never has to decide whether $`Y\lt9`$. Read each position once in any one order. Store the union of inverse supports of the selected observations and the at most 21 filter bits, costing at most $`b(|S|+21)`$ bits of state in addition to the two flags. Apply the decoded filter, projected yes lookup and exceptional rejections at the end. All tables are constant in $m$ apart from printing the step-dependent bits and names. This handles arbitrary forward occurrences. The sign, if wanted, follows from the type.
+Use label one through horizontal coordinate $`A+7`$ and two thereafter on the base, and outside below it. At $`i=0`$ the two destinations $`d_0=1,2`$ represent every case, since only columns $`-1,0,1`$ can occur. This gives two distinct words for $R$ and one for $L$. At $`i\ge4`$ the base label is always two in the window. Use $`i=4`$ and $`2\le d_0\le6`$ to represent destinations before, within and after the three columns. This gives four distinct words for each type. [The replay](cover.py) uses [the original filling](https://github.com/amcnamara/research-complexity/blob/bc0d2b9b7b74a50442873a4890338c38ac7cb78e/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simplex/tiles.py) for these eleven words and checks every difference from a yes word contains a row. It also matches the far sets against the ordered enumeration restricted at the base.
+
+Thus no recognition of the source address or of $`Y\lt9`$ is needed. Read the union of inverse supports of the selected observations and the at most 21 filter bits. This takes at most $`b(|S|+21)`$ distinct physical positions. Apply the filter and projected yes lookup. Ignore any remaining positions if the entire word must be scanned. This gives constant width and zero repeats with arbitrary forward occurrences. The sign, if wanted, follows from the type.
 
 ## Minimum for these comparisons
 
@@ -62,4 +71,4 @@ The first sixteen rows are disjoint pairs. An example meeting all rows with one 
 
 Among choices of one per pair, rows 16, 17, 22 and 23 force $`9,137,33,113`$ respectively. Rows 18 and 19 leave $`(69,77)`$ or $`(70,74)`$. Rows 20 and 21 each forbid one of eight choices on disjoint triples of pairs. The last two rows are then met. Four pairs remain free, giving $`2\cdot7^2\cdot2^4=1568`$ optimal placements. For whole sites project by $`r=\lfloor j/2\rfloor`$ on bit indices $j$. After deleting redundant supersets there are twelve independent edges and two disjoint paths of length two centred at 19 and 53. Thus fourteen sites (28 bits) suffice and are necessary for these comparisons, with $`2^{12}`$ choices.
 
-[Cover.lean](Cover.lean) proves disjointness, the bit minimum for the given table, separation under the difference premise and the union bound for inverse supports. The finite enumeration, routing, exceptional words and scan implementation are separate arguments. A comparison lower bound by itself does not establish a scan lower bound, since the scan also receives the full address.
+[Cover.lean](Cover.lean) proves disjointness, the bit minimum for the given table, separation under the difference premise and the union bound for inverse supports. The finite enumeration, routing, bottom words and scan implementation are separate arguments. A comparison lower bound by itself does not establish a scan lower bound, since the scan also receives the full address.
