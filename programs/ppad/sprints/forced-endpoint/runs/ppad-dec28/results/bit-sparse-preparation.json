@@ -1,0 +1,42 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-sparse-preparation",
+  "question": "For lift and sharing, in bit-aggregate-uses keep the ordered source, locality-two target and every-answer colour requirement. Allow one nonuniform preprocessing DAG with $o(L)$ arbitrary binary gates on source print positions and free signs, constants and fan-out. Every target print position may now be any raw literal, constant or gate output, with signed direct occurrences of source literals at target pins totaling at most $3L$. Count gate inputs, output repetitions, both lists and helper costs separately. Does $N\\ge(40/11-o(1))L$ still hold, or can shared preparation achieve a strict asymptotic improvement? Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 13:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "LIFT",
+  "test": "All computed bits can depend on only $o(L)$ original positions, but those can include every previously distinguished control and feed arbitrarily many records. Require one restriction across both directions, test concentration on a single digit of each old address, and allow validity to fail outside promise. Identify a precise counterexample to the restriction step if the cost question stays open.",
+  "verifies": null,
+  "summary": "The bound $N\\ge(40/11-o(1))L$ survives $o(L)$ shared binary gates and $3L$ raw pins for ordered locality-two prints preserving every answer colour on unique six-edge paths.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-aggregate-uses",
+    "uses=ppad-dec28/bit-two-child-charge",
+    "uses=ppad-dec28/bit-packed-names",
+    "uses=ppad-dec28/bit-unbalanced-selectors",
+    "uses=ppad-dec28/bit-leading-length",
+    "uses=ppad-dec28/bit-three-copies"
+  ],
+  "subjects": [
+    "lift",
+    "sharing",
+    "projection",
+    "locality",
+    "uniqueness",
+    "communication"
+  ],
+  "significance": "For any common preparation support of $o(L)$ positions, counting raw pins outside it by $U_0$ gives $33N+32U_0\\ge(216-o(1))L$. Under the cap, label width is at least $(20/11-o(1))s$ and a fixed improvement would require $\\Omega(L)$ physical binary gates. Lean checks finite support, transport and cost steps. The ordered fixture holds all preparation inputs fixed on 144 paths after moving all 24 old controls.",
+  "prior": "The author aggregate-use bound at 511efbe4a1e339acc39bbea516fdce6ac18ecaee allows only literals and constants. Bollig and Wegener TR95-042 Definition 4 and Theorem 1 concern projection multiplicity. Liao, Sotiraki and Zampetakis v1 Theorem 3.11 and Lee Theorem 4.1(1b) concern local exact search. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-sparse-preparation/preparation.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-sparse-preparation/switching.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-sparse-preparation/Switch.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-sparse-preparation/Support.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-sparse-preparation/switch_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-sparse-preparation/replay.py"
+  ],
+  "published": "2026-12-29T10:25:03Z",
+  "obligation": "lift",
+  "premises": "Three inputs and $s=2^k$ ordered wires with $L=(s-3)(2k+4)$. Require a legal valid target preserving every answer colour on six-edge paths from zero with one isolated label. The same restriction serves both directions. A red witness uses a mutual edge and failed composition bit. Charge both lists and helpers in $N=2m(2\\lceil\\log_2 m\\rceil+4)$, every signed raw pin and repeated tap, and separately $2g$ inputs of $g=o(L)$ arbitrary binary gates with free signs and fan-out.",
+  "gap": "The completed rectangle tests, reversible changes within fixed patterns and the row argument require independent review. Can a linear number of identity gates with raw contacts charged once permit a strict improvement by repeated outputs alone? An arbitrary separator on explicit inputs need never print the two maps. No unrestricted circuit lower bound follows."
+}
