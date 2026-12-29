@@ -1,0 +1,45 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-wide-feedback",
+  "question": "For sharing, in bit-three-messages put the successor holder first with a middle message of $\\omega(m)$ bits. On the full unique locality-two split, can the exact worst-case total drop to $o(m\\sqrt{\\log_2 m})$? Permit arbitrary local work, redesign and free replies off promise. Compare the corresponding physical crossing producers, allowing shared binary gates and unrestricted fan-out. Price each producer once, give the gate count or its necessary premise, and specify what applies without an order restriction. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 13:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "COMM",
+  "test": "Both current control families admit smaller totals. Test a family in which the middle message cannot choose a cheap interval before a genuine interior vertex is known. Do not assume a particular witness or batch interface.",
+  "verifies": null,
+  "summary": "Three messages with the successor first cost $\\Theta(m\\sqrt{\\log m})$ bits even with unrestricted feedback",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-three-messages",
+    "uses=ppad-dec28/bit-two-message-cut",
+    "uses=ppad-dec28/bit-private-wiring",
+    "uses=ppad-dec28/bit-shared-crossings",
+    "uses=ppad-dec28/bit-efficient-cut",
+    "uses=ppad-dec28/bit-interaction-gap"
+  ],
+  "subjects": [
+    "communication"
+  ],
+  "significance": "For maximum first-two length $A$ and last length $C$, $(m+A)(m+C)=\\Omega(mN)$ even on one short family. This closes the unrestricted feedback gap. With $c=o(m\\sqrt{\\log m})$ crossing producers in any order, $\\Omega(mN/(m+c))$ distinct gate pairs feed a successor crossing and a downstream return.",
+  "prior": "Manurangsi and Raghavendra, Lemma 26, and Jain, Koehler and Mossel, Theorem 3.2, give correlation rounding. Miltersen, Nisan, Safra and Wigderson, Lemmas 13 and 14, eliminate a short indexed message with error. Here a two-column moment estimate realizes independent targets inside explicit prints, permitting an exact parity lower bound with a wide reply. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-wide-feedback/decision.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-wide-feedback/game.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-wide-feedback/array.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-wide-feedback/prints.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-wide-feedback/prices.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-wide-feedback/gates.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-wide-feedback/checks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-wide-feedback/Coverage.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-wide-feedback/Guard.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-wide-feedback/Game.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-wide-feedback/Cut.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-wide-feedback/arraycheck.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-wide-feedback/wiring.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-wide-feedback/projection.py"
+  ],
+  "published": "2026-12-29T10:53:01Z",
+  "obligation": "sharing",
+  "premises": "Full unique locality-two split with $m$-bit vertices and $N$ total print bits. The successor holder speaks first and third, the predecessor holder decides. Exact worst-case bits with unlimited local computation and free off-promise answers. One predecessor print enforces independent targets on many marker blocks. The same crossing price holds for fixed three-block order, counting each physical producer once. The upper uses $O((T+1)N^6)$ gates at path horizon $T$. For polynomial full-horizon size $\\mathsf{PSPACE}\\subseteq\\mathsf{P/poly}$ suffices.",
+  "gap": "With arbitrary order the crossing optimum at unrestricted size is $\\Theta(m\\log\\log m)$. Paired paths can merge. Does an ordinary polynomial separator imply polynomial size with sublinear crossings after arbitrary redesign? A separate test is whether four messages with the successor first and deciding beat $m\\sqrt{\\log m}$."
+}
