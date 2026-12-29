@@ -1,0 +1,44 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-phase-cost",
+  "question": "For sharing, on all alternating two-edge orders of bit-shared-simulation, determine whether a single polynomial-size nondeterministic branching program with free mixed completion can give every positive print a witness using $O(n/\\log n)$ data and wiring phases. Seek a matching implementation or a stronger obstruction with arbitrary interleaving, arbitrary redesign and no read limit. Price the explicit wiring and the physical states. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 11:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "WIDTH",
+  "test": "Permit a different accepting path on every legal print, both varying orders simultaneously and arbitrary sharing of return addresses. A bound on a prescribed traversal alone is insufficient. If optimal phases are possible, test simultaneous path length $O(N)$ for print length $N$.",
+  "verifies": null,
+  "summary": "On a hard positive matching, nearly every occupied row needs $\\Omega(n/\\log n)$ wiring phases to certify it from the switch states of any $O(n/\\log n)$-phase witness. Rows can share the same tests. The all-orders phase target remains open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-shared-simulation",
+    "uses=ppad-dec28/bit-free-partitions"
+  ],
+  "subjects": [
+    "branching programs",
+    "communication complexity"
+  ],
+  "significance": "The two-array matching projection preserves both costs. With $S$ vertices some positive forces $\\Omega(n/\\log(1+S/n))$ phases and $\\Omega(N)$ distinct name tests. On a separate matching restriction any fixed number of endpoint lists per datum costs $n^{2-o(1)}$ phases. Cyclic checks disprove adding overlapping deductions as physical work.",
+  "prior": "Wang and Yin, Definition 1 and Lemmas 4 and 7, cover static certificates. Arunachalam and Podder, Definition 3.1, measure deterministic memoryless messages. Grolmusz and Tardos bound multiplicity per pair. The tests here charge separate consequences of one intersection and alternatives needed across an entire data row. Priority unresolved.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-phase-cost/checks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-phase-cost/cost.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-phase-cost/local.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-phase-cost/reuse.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-phase-cost/swaps.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-phase-cost/alternatives.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-phase-cost/selection.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-phase-cost/matching.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-phase-cost/packets.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-phase-cost/saturation.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-phase-cost/Blocks.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-phase-cost/Counts.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-phase-cost/Alternatives.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-phase-cost/saturation.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-phase-cost/matching.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-phase-cost/tuples.py"
+  ],
+  "published": "2026-12-29T09:53:14Z",
+  "obligation": "sharing",
+  "premises": "Count physical vertices and arcs of one polynomial-size acyclic nondeterministic branching program, which may reread the entire print of $N=\\Theta(n\\log n)$ bits with arbitrary interleaving. Both alternating orders vary. Each positive needs one passing path. Mixed answers are free independently. The lower tests pin both colours on promised examples. The near-quadratic lower bound assumes a fixed bound on how many lists of wiring endpoints suffice across all positive wirings of each datum.",
+  "gap": "Individual row proofs can share the same phases and distinct lists can merge at physical states. On all orders the gap between $\\Omega(n/\\log n)$ and $O(n)$ phases remains, also with $O(N)$ length. Test whether a polynomial library of permutation predicates can cover each balanced image constraint by arbitrarily many sound intersections of $O(n/\\log n)$ predicates. A positive library result would still need a shared graph and explicit wiring costs. No general separator size conclusion follows."
+}
