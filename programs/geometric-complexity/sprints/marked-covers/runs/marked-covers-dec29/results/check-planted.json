@@ -1,0 +1,50 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "check-planted",
+  "question": "Let $K$ be an oriented knot given by a literal braid $\\beta$ on $2q$ strands, $q\\ge1$, with adjacent top caps and bottom pairs $(2,3),(4,5),\\ldots,(2q,1)$ using the outside return. Let $X$ be preferred $1/15$ surgery on $K\\#T(3,5)$ with common based meridian $m$. Among connected five-sheeted actions of $X$, is there exactly one class over the base whose $K$ meridians have constant image, with a uniformly printable representative? Does every labelled nonconstant $K$ exterior action with double-transposition meridian admit exactly eight connected labelled extensions for trivial preferred longitude and one otherwise, exhausting the other actions? If all such nonconstant restrictions surject onto $A_5$, and $a,b$ count their relabeling classes with longitude trivial and nontrivial respectively, is the connected class count $1+8a+b$? Put $h=q+2$, $t=|\\beta|+2q-1+30$, $B=\\max(4,h)$ and $L=t+B-h$. Is there a deterministic construction of a single knot plat with adjacent caps on $2B$ strands and $C\\le1440B(L+B)$ literal crossings whose preferred $1/15$ filling is a closed hyperbolic integral homology sphere, carrying all $S_5$ actions of $X$ by mutually inverse relabeling-equivariant maps that preserve image, transitivity, the supplied orbit, equivalence over each base and simultaneous evaluations of any list of based diagram words via printed marks? Require a mark-independent diagram, exact maps polynomial in the literal input and word list, and $7B$ witness bits per output cover given that diagram.",
+  "family": "CHECK",
+  "test": "Independently decide the claims on labelled actions, classes and literal costs under the stated hypotheses.",
+  "verifies": "planted-orbit",
+  "summary": "Confirmed that one hyperbolic $1/15$ filling preserves the supplied five-sheeted cover, every alternative and all based word evaluations.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "topology",
+    "finite covers"
+  ],
+  "significance": "The supplied class and every alternative survive the same printed diagram. Independent tests agreed on all $64125$ output tuples at a fixed meridian in five cases, including a seam color absent from all old top labels.",
+  "prior": "The archived cap calculation and Eisermann Proposition 2.5 and Theorem 3.1 give the original surgery and longitude rules. Kuperberg and Samperton treat cover and knot inputs, Samperton gives periodic plat inflation, and Gilmer Propositions 2.8 and 2.12 explain the unmarked quotient. Priority of the pointed construction remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-planted/review.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-planted/fibers.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-planted/seam.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-planted/Orbit.lean"
+  ],
+  "published": "2026-12-29T16:35:54Z",
+  "obligation": "planted",
+  "premises": "Use a literal oriented shifted plat with all strands and caps charged, a common based meridian, the $T(3,5)$ summand and preferred $1/15$ surgery. Exactly one connected class has constant old restriction. Each nonconstant double-transposition restriction gives eight labelled extensions for longitude $1$ and one for longitude $m$. Surjectivity gives $1+8a+b$ classes. The same upper tuple with forced stabilization preserves image, simultaneous based words and equivalence in both directions. With $B,L$ as assigned, at most $1440B(L+B)$ literal crossings and $7B$ bits per action suffice.",
+  "gap": "No missing implication for this statement. With proper images, an intransitive nonconstant old restriction has a two-element stabilizer and contributes four classes for trivial longitude. Lean checks the orbit factor. The peripheral, topological and literal cost arguments are human proofs. The separate compiler and short-trace criteria are outside the verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T16:23:07Z",
+      "test": "Try to force a nontrivial $K$ longitude in the wrong part of the meridian centralizer, and test whether nonsurjective restrictions and relabeling stabilizers break the labelled or class counts. Check the torus extensions by direct braid propagation with a fixed meridian, then independently trace closed examples including the unknot, a proper-image restriction and a nontrivial longitude. Verify the outside return, seam and basings at narrow width and in both orientations, count literal crossings and top bits, and check that one diagram handles inverse maps and all marks including alternatives without collapsing orbits.",
+      "exposure": "I previously completed check-fibers, check-filling and check-period in this run. I know the sprint strategy, the composite source cap and longitude filters, the $T(3,5)$ padding idea, the geometric construction and the signed word transport theorem. I have seen search snippets and dashboard or ticket descriptions around the transfer. I have not deliberately reviewed the planted parent argument. This is a distinct test with substantial prior exposure."
+    },
+    "pin": {
+      "at": "2026-12-29T16:23:28Z",
+      "revision": "f292bed5d71d7bc09ded8f9fc13ea1a0b175c131",
+      "files": {
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/planted-orbit/ShortTraces.lean": "437036b29d8ccde1d213ca3be4254162d49f26af1403097fc444c0a4f86ebbab",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/planted-orbit/applications.md": "a644ebbdc1817e9eee06122ab5b8bc7c6a17640c5366127756ae0090481f0d65",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/planted-orbit/compose.py": "8fd8ee62487a03587b8da1a611a5839d219b938df8f64a87f81b8721d410d344",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/planted-orbit/dictionary.md": "7802f27b4967491274ecf5277a10ef9bc6e8ed406db4310b03e02a3641d713d0",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/planted-orbit/source.md": "a18322f9dc360c90188a1868114e5f9babfd1c439dff5e147925776503105928",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/planted-orbit/trace_check.py": "2319f55f082035f4ea16e35ddf5461b6873b89af17bb4492b2fb9bfcd6a8ff4c",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/planted-orbit/transport.py": "2c9e606e56b5c65e52e2563919519df2e07fce7e243415caedd35f0ff169286d",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/results/planted-orbit.json": "41a348f86aca1439dbad10e440ed86e7933ae35debe72483555b953dd6403300"
+      }
+    }
+  }
+}
