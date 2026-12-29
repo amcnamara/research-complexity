@@ -1,0 +1,35 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-succinct-seam",
+  "question": "For alternative, remove the cap on $S(R+1)$ in the printed geometry of bit-neutral-patches. Classify the exact signed threshold as a decision on explicit gate lists. Test a reduction from majority of a Boolean circuit on all input words when $R=0$ and $t$ is fixed, retaining the exterior source, agreement of nonzero box signs per half and coverage of every occupied box. Give both directions with exact size, including ties and arbitrary supplied full triangles when applicable. Compare the resulting target with common first bit at fixed locality. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 07:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "TOPOLOGY",
+  "test": "On a long central seam, can the traversal of a short labelled segment contribute either sign independently for each word? Test cancellation when the sum is zero or one, crossings at box corners and unintended full triangles in uncharged boxes. Separate the decision from extraction using just label queries.",
+  "verifies": null,
+  "summary": "The printed signed threshold is PP-complete even at $t=2$, $R=0$ with a fixed answer. With polynomial box side and unrestricted radius it is equivalent to the common first bit at locality $12$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-neutral-patches",
+    "uses=ppad-dec28/bit-agreement",
+    "uses=ppad-dec28/bit-check-agreement"
+  ],
+  "subjects": [
+    "topology"
+  ],
+  "significance": "Three seam pairs per input and one bias pair encode strict majority while preserving the geometric promise at ties. Matching crossings inside boxes changes the search graph and removes the radius cost for polynomial box side. Total languages reducing into the polynomially bounded signed-count promise are exactly SPP.",
+  "prior": "Fenner, Fortnow and Kurtz (1994), Proposition 4.2 and Theorem 5.9, give positive and bounded gap tests. Friedl et al. v1 give the signed flow. Chen and Deng TR06-037 route directed leaves. The particular box restrictions, fixed answer and printed costs are tested here. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-seam/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-seam/maps.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-seam/boxes.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-seam/Seam.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-seam/Ports.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-seam/replay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-succinct-seam/routing.py"
+  ],
+  "published": "2026-12-29T04:36:25Z",
+  "obligation": "alternative",
+  "premises": "Exact uniform promise reductions on explicit gate lists. With $S=36m$ and half-width $W=tS$, charged boxes agree in sign within each half and every occupied box has a same-half charge within $R$ boxes. The upper map for $S\\le N^c$ pairs perimeter crossings and uses the reviewed labelled trace comparison. Its converses use $S=36$, radius zero without a supplied face or $R=t-1$ with a fixed face.",
+  "gap": "A map from the uncapped threshold to the common first bit would imply $\\mathrm{PP}=\\mathrm{SPP}=\\mathrm{NP}=\\mathrm{coNP}$. An extractor correct on every original face would imply $\\mathrm{P}=\\mathrm{PP}$. Neither collapse nor a separator lower bound is proved. The geometric routing and gate counts await independent review."
+}
