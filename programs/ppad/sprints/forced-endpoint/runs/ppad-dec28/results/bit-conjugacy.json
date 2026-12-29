@@ -1,0 +1,34 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-conjugacy",
+  "question": "Compare coordinate permutations and a broader class of conjugations. State conditions on both directions, price printed wiring, and test whether a statistic relying on a privileged order is necessary. Structural research on synthetic graphs only. No solver development or cryptanalysis. Record an independent prediction before comparisons. Protected from claim until 06:32:48 UTC, with early handback for a complete proof or decisive counterexample.",
+  "family": "SYMMETRY",
+  "test": "Use an invertible relabelling with an expensive inverse or a changed colour on a disconnected endpoint. Check source normalization separately.",
+  "verifies": null,
+  "summary": "Only colour-fixing coordinate permutations preserve both sides and the same cap $K\\lt m$ universally. A two-input involution can make every endpoint order expensive while the colour stays visible.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-width"
+  ],
+  "subjects": [
+    "Vertex conjugation and endpoint width"
+  ],
+  "significance": "Separates the cost of reprinting both proposals from the cost of the forced bit, even when every order is allowed for the endpoint predicate.",
+  "prior": "Mo and Bassler v2 Theorem 4 fixes a shared target pattern. Günther and Drechsler report exponential savings under linear transformations. WIDTH independently treats unary copy layers and the red bound. The sharp variable-support cap and simultaneous endpoint rewrites are candidates, priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-conjugacy/conjugacy.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-conjugacy/orders.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-conjugacy/comparison.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-conjugacy/Transport.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-conjugacy/Cut.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-conjugacy/Faces.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-conjugacy/probes.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-conjugacy/orders.py"
+  ],
+  "published": "2026-12-29T03:32:22Z",
+  "obligation": "structure",
+  "premises": "Exact simultaneous conjugation on $m$ bits fixing zero and colour, paid truth tables and names. For $2\\le K\\le m$ the least worst-case cap beyond coordinate permutations is $\\min(m,2K+1)$, and for $K=1$ it is two when $m\\ge2$. Width counts residuals of the nonzero endpoint predicate. Both colours occur at cap two in the width control. The separate WIDTH selector rewrite allows cap eight and repeated phase reads.",
+  "gap": "The width example defeats a family-wise conversion from cheap colour access. A general separator can discard the predicate. Simplification of unary loci without a separating phase remains open here."
+}
