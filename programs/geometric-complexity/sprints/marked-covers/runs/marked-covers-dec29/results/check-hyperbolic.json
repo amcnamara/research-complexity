@@ -1,0 +1,51 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "check-hyperbolic",
+  "question": "Fix integers $q>8$ and $B\\ge1$. Let $M$ be a connected closed oriented PL three-manifold with a simplicial triangulation of $n$ tetrahedra and at most $B$ tetrahedra at a vertex. Is there a deterministic polynomial-time construction of one closed hyperbolic three-manifold $P$ with $O_{B,q}(n)$ tetrahedra, vertex stars bounded in $B,q$, and the entire old edge graph embedded with at most a constant depending on $B,q$ subdividing each edge? Require a degree-one map $P\\to M$ restricting to the original identification on that graph, inducing an integral homology isomorphism, and giving by pullback an exact bijection on based homomorphisms to every group of exponent dividing $q$, natural in the group and preserving images and simultaneous edge-word evaluations. For fixed finite targets require polynomial maps both ways on given actions in the triangulation presentations. The triangulation must be independent of any marks and keep disjoint simple marked edge loops disjoint and simple with only constant length increase as a factor. No bound on metric lengths is required.",
+  "family": "CHECK",
+  "test": "Independently decide all clauses of the stated general comparison with the specified quantifiers and cost.",
+  "verifies": "hyperbolic-loops",
+  "summary": "For fixed $B$ and $q\\gt8$, the tree construction preserves the old graph, integral homology and actions of exponent dividing $q$ in one linear-size hyperbolic manifold.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "topology",
+    "geometry"
+  ],
+  "significance": "The same hyperbolic manifold preserves all based actions and all old edge words at once. A commutator example separates the homotopy requirement from the chain calculation.",
+  "prior": "Myers Lemma 5.1 and Theorem 6.1 permit the chosen ports. Lackenby and Meyerhoff Theorem 1.2 applies twice. Compare Boileau and Wang Proposition 4.2, Gilmer Proposition 2.8, Kegel et al. Proposition 3.5 and the startup report. Priority for the combined quantitative guarantee remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-hyperbolic/review.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-hyperbolic/tour.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-hyperbolic/overlay.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-hyperbolic/Comparison.lean"
+  ],
+  "published": "2026-12-29T16:53:24Z",
+  "obligation": "sparse",
+  "premises": "Fix $B$ and integer $q\\gt 8$. A connected closed oriented simplicial PL three-manifold with $n$ tetrahedra and vertex stars bounded by $B$ gets one hyperbolic output independent of marks. Use both padding summands, the spanning-tree switches and the preferred framing. The graph survives with $O_{B,q}(1)$ segments per edge and bounded stars in $O_{B,q}(n)$ tetrahedra. The degree-one integral homology equivalence realizes the natural bijection for every group of exponent dividing $q$. Construction and both action maps for fixed finite targets take polynomial time.",
+  "gap": "The general transfer is confirmed. An arbitrary directed tour can fail the contraction needed for the map. The sparse application still requires the separate input family and any formulation premises. Lean covers the quotient comparison and parent slope arithmetic. The tests do not implement a full manifold printer or bound metric lengths.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T16:37:29Z",
+      "test": "Try reducible $M$ with positive first Betti number and torsion. Compare both slope quotients as actual based presentations, including the reverse map on arbitrary exponent targets, and check whether the claimed map extends over attached pieces with local degree one and fixes the old graph. Audit each use of hyperbolization, especially multiple cusps, size of a spanning or null-homology witness, and the exceptional slope for the specific knot. Trace a full local gluing near a busy edge and the end of any long connecting path. Seek a vertex with unbounded valence, an edge with unbounded subdivision, an uncontrolled attaching curve, or a collapse changing integral homology. Test both small and large inputs without using marks to choose the construction.",
+      "exposure": "I completed check-fibers, check-filling, check-period and check-planted in this run. I know the program, the earlier plat and slope constructions, exponent quotient arguments, the sparse goal and some dashboard or search snippets. In particular I saw part of a prior-work note mentioning fixed summands, Myers drilling, the figure-eight and an exceptional-slope comparison for the actual filling. I have not audited the proposed general PL construction or its code. This is a new test with route exposure."
+    },
+    "pin": {
+      "at": "2026-12-29T16:37:52Z",
+      "revision": "16cd85328599ac402bc801c2a307602262507ed1",
+      "files": {
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/hyperbolic-loops/Slope.lean": "4c75b845bab0d3df539809f1ffc3dc8f6ca0cac862969f00b9fcd9f2f12cf419",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/hyperbolic-loops/cap.md": "ee059b0b9ba608f2275b70e11b2c197887c317e08659c186c5f560c0c2e7e1ea",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/hyperbolic-loops/check.py": "8a8cafd3978d6659f455db1f6479c02bb213c8b735d5bfaf49e9915c0be38db7",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/hyperbolic-loops/framing.md": "ae59061d12a15eb1113b5506b83dd0fa2dad42ca72f4fe4b70494d358bf2a289",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/hyperbolic-loops/prior.md": "7fc260c9a954164517b0174f31d242b7cba9fb3f7bc8c0f5dc31003d6a5881df",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/hyperbolic-loops/result.md": "464047f44e8fb1bd7ce731bb4454d1df7072e33d6ac264b97e84fee5acae0a55",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/hyperbolic-loops/transfer.md": "d767bddaf97e559b38266d2597396d1a551233f8fa35fb4a3c3c60a335493745",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/hyperbolic-loops/verification.md": "0b70d2e913608c5ab5f49ab37f91c16c93fb36df52c1919a08c4e148be1fb29a",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/results/hyperbolic-loops.json": "faa3fa22476a59c2e45619a76c787b0838dec31fef12c9e7875f7fc542da9734"
+      }
+    }
+  }
+}
