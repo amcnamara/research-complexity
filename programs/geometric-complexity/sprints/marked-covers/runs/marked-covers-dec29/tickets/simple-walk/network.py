@@ -79,34 +79,37 @@ def host(n, wanted):
     return slim, term
 
 
-def on_arms(arms, idx, wanted):
-    """Cheap direct trial. Enforce a degree limit even on failed inputs."""
-    g = routing.Host()
-    root = {}
-    for w in sorted(arms):
-        first = idx[arms[w][0]]
-        prev = 0
-        for k in arms[w]:
-            prev = g.child(prev)
-            assert idx[k] == prev
-            root[prev] = first
-    budget = 4*len(g.parent)
-    for a, b in sorted(wanted):
-        if (a, b) in g.edges:
-            continue
-        if root[a] == root[b]:
-            route = list(range(a, b+1))
-        else:
-            route = list(range(a, root[a]-1, -1))+[0]+list(range(root[b], b+1))
-        budget -= len(route)-1
-        if budget < 0:
-            return None
-        g.chords(route)
-    limit = max(6, len(arms)+3)
-    if max(Counter(x for e in g.edges for x in e).values()) > limit:
+def chronological(arms, turns, idx, wanted):
+    """Linear construction for the registers of a single closed walk.
+
+    Rank all local ends by global step number. Within each arm, consecutive
+    pairs now cut disjoint intervals from a common path. Every turn already
+    joins consecutive ranks except possibly the closing turn.
+    """
+    r = len(idx)
+    time = {x: i for i, x in enumerate(sorted(idx), 1)}
+    if any(a >= b for row in arms.values() for a, b in pairwise(row)):
         return None
-    g.audit(wanted, 2, limit)
-    return g, list(range(len(g.parent)))
+    if any(abs(time[i]-time[j]) not in (1, r-1) for i, j in turns):
+        return None
+    g = routing.Host()
+    for i in range(r):
+        g.child(i)
+    for i, j in turns:
+        if edge(time[i], time[j]) not in g.edges:
+            g.chords(list(range(1, r+1)))
+    for w in sorted(arms):
+        lo = 0
+        for k in arms[w]:
+            hi = time[k]
+            g.chords(list(range(lo, hi+1)))
+            lo = hi
+    labels = [0]*(r+1)
+    for k, i in idx.items():
+        labels[i] = time[k]
+    g.audit({edge(labels[a], labels[b]) for a, b in wanted}, 2, 4*len(arms)+4)
+    assert len(g.paths) <= (len(arms)+1)*r
+    return g, labels
 
 
 class Router:
@@ -121,7 +124,7 @@ class Router:
         want = {edge(idx[i], idx[j]) for i, j in turns}
         for arm in arms.values():
             want.update(edge(a, b) for a, b in pairwise([0]+[idx[k] for k in arm]))
-        trial = None if force_network else on_arms(arms, idx, want)
+        trial = None if force_network else chronological(arms, turns, idx, want)
         self.graph, labels = trial or host(len(order)+1, want)
         self.hub = labels[0]
         self.station = {k: labels[idx[k]] for k in order}

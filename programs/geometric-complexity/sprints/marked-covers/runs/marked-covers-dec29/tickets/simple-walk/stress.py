@@ -2,7 +2,7 @@
 
 from array import array
 from collections import Counter
-from itertools import combinations, groupby
+from itertools import combinations, groupby, product
 
 from network import Router, compile_walk, edge
 from simple import build
@@ -59,6 +59,40 @@ def plans():
                   w, u, *check(Router(a[u], t[u], force_network=True)))
 
 
+def timeline(walk):
+    steps, arms, turns = compile_walk(walk)
+    total, paths, degree = 0, 0, 0
+    for v in arms:
+        r = Router(arms[v], turns[v])
+        n, b, d, _, _ = check(r)
+        assert n == 1+2*len(turns[v])
+        assert d <= 4*len(arms[v])+4
+        assert b <= (1+len(arms[v]))*(n-1)
+        assert all(len(p) == 3 for p in r.graph.paths)
+        total += n
+        paths += b
+        degree = max(degree, d)
+    assert total == 2*len(steps)+len(arms)
+    return len(steps), total, paths, degree
+
+
+def timelines():
+    total = 0
+    for k in range(8):
+        for ids in product(range(3), repeat=k):
+            walk = [0]
+            for i in ids:
+                walk.append((walk[-1]+i+1) % 4)
+            if walk[-1]:
+                walk.append(0)
+            timeline(walk)
+            total += 1
+    print("small time orders", total)
+    for walk in ([0, 1]*10000+[0], [0,1,2,0,3,1,0,2,1,3]*333+[0],
+                 [0,1,0,3,0,2,0,3,0,4,0,2,0,1,0,4,0]):
+        print("W, vertices, chords, max degree", *timeline(walk))
+
+
 class Ledger:
     """Track every vertex incidence and image without keeping the emitted list."""
     def __init__(self):
@@ -90,6 +124,7 @@ def stream(force):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O")
+    timelines()
     plans()
     stream(False)
     stream(True)

@@ -4,7 +4,7 @@
 
 ```math
 \begin{aligned}
-\#\text{tetrahedra of }K'&=O_B\big(N+W\log(2+W)\big),\\[0pt]
+\#\text{tetrahedra of }K'&=O_B(N+W),\\[0pt]
 \max_{x\in K'^{(0)}}\#\text{tetrahedra at }x&=O_B(1),\\[0pt]
 |J|&=8W-2E\quad (W\gt 0).
 \end{aligned}
@@ -28,7 +28,23 @@ For each used edge put one station per traversal, ordered by time in the walk **
 
 Suppose there are $r$ stations over $d$ used incident edges. Form a tree $S$ with one hub and $d$ arms, each consisting of the corresponding nonempty list of stations in order. Join every matched pair by an edge. Allow a matching edge to use an existing tree edge, recording both roles. The underlying graph $G$ is simple of degree at most $`\delta=\max(d,3)`$, where $`d\le3B`$.
 
-We use the following particular consequence of [local-loops, section 2](../local-loops/scope.md#2-every-bounded-degree-graph-with-a-logarithmic-overhead) at `3d808acbe9b1b955a665953ad40fc398df369b07`. Give $G$ as an actual subgraph of a connected simple graph $H$ of degree at most $`9+4\delta`$ and size $`O((1+r)\log(2+r))`$. The data include a spanning tree $T$ of $H$ and a list of remaining edges $`e_i`$. Each $`e_i`$ closes a simple path $`P_i`$ of length two or three in $T$ and earlier edges. Importantly, **the marked tree $S$ need not lie in $T$**.
+The [earlier-path idea](../local-loops/scope.md) at `3d808acbe9b1b955a665953ad40fc398df369b07` asks for $G$ as an actual subgraph of a simple host $H$ of bounded degree. Supply a spanning tree $T$ of $H$ and a list of remaining edges $`e_i`$. Each $`e_i`$ must close a simple path $`P_i`$ of bounded length in the tree and earlier edges. Importantly, **the marked tree $S$ need not lie in $T$**.
+
+### Linear construction by time order
+
+There is a choice the general pairing problem does not supply. At every edge we are free to order the parallel tracks by the global step number. At each vertex order its $r$ stations by these same numbers, skipping all nonincident steps. Use the path from the hub through the resulting ranks $1,\ldots,r$ as $T$. Its hub has rank zero. These are the only host vertices.
+
+* A turn from step $i-1$ into step $i$ has consecutive ranks in this local order. Thus it is a tree edge, regardless of which arms are involved. The turn from the last step to the first at the walk's starting vertex is the only possible exception. Request the chord between the last and first ranks there.
+* For any requested interval on the path, shorten the interval alternately from the left and right until one edge remains. Restore the intervals in reverse order, adding each missing endpoint edge via the next shorter edge and the released path edge. Every added edge closes a two-edge earlier path. A given rank appears as endpoint of at most two of the intervals being restored, since after being exposed it is removed within two peels. This includes the outer endpoints. Reuse any edges already present.
+* On an arm write the ranks in order, starting with rank zero at the hub. The list is strictly increasing. Request each interval between consecutive entries using the same rule. These intervals have disjoint interiors. Their total length is at most $r$, and a rank belongs to at most two closed intervals of this arm.
+
+Thus at most $`(d+1)r`$ path steps are charged for all arms and the possible closing interval. A host vertex sees at most two path edges, two additional edges from the closing interval and four from each arm. The degree is at most $4d+4$ and every earlier path has length two. [Intervals.lean](Intervals.lean) verifies the incidence and work estimates for the alternating rule. The actual tree and chords are computed by `chronological` in [network.py](network.py). Even when the walk runs backwards on an edge its position in both arm lists is fixed by the same global number. The construction never has to reverse the chronological order on one end to account for this change of direction.
+
+The two roles of the host are essential. The time path makes the matching and its one closing edge cheap. The arm edges ensure that the ports for each tube form one disk in section 3. Only the matching edge itself is used for the eventual turn. Its earlier justification may be discarded after the construction.
+
+### Arbitrary pairings as a separate control
+
+For a perfect matching unrelated to the order of the stations, the linear argument need not apply. One still gets a local ball of cost $`O_d((1+r)\log(2+r))`$ and the same four-edge turns. We include this stronger interface test from [local-loops, section 2](../local-loops/scope.md#2-every-bounded-degree-graph-with-a-logarithmic-overhead) at the revision above. The extra network is unnecessary on actual walks.
 
 Here are the details used by [network.py](network.py). With $`h=\lceil\log_2(1+r)\rceil`$, use stages zero through $2h$ on each level $`t=0,\ldots,h`$. Each stage on level $t$ has all $t$-bit labels. At level zero use the stage path. At all other levels join each label down to its prefix at the same stage. This gives $T$. Within each level join consecutive stages by keeping the label or flipping the designated bit if present. The bit numbers in order are
 
@@ -40,14 +56,7 @@ Also return from the final to the first stage with label fixed. Close the level-
 
 Place the vertices of $G$ at distinct top-level inputs. Greedy edge coloring uses at most $`2\delta-1`$ matchings. For each matching exchange the two ends of each pair in a permutation fixing unused inputs. Route the permutation disjointly through the top stages. Indeed pair the inputs and the outputs by forgetting bit one. The bipartite graph of requests between pairs is two-regular, so alternate two colors along each even cycle, including parallel pairs. Set the first bit to that color in the first stage, route recursively on the remaining bits within each color, then restore the output bit. Use only one direction of each requested pair and append the return edge. Those paths within a matching are vertex-disjoint, including at the ends.
 
-On a path, shorten the interval between its endpoints alternately from the left and right until one edge remains. Restore the intervals in reverse order, adding each missing endpoint edge via the next shorter edge and one path edge. This makes the requested edge available at length one. At most two such chords touch one vertex per matching. Three vertical and four horizontal incidences, the level-zero chords and these matching chords suffice for the degree bound.
-
-Only the **matching edge itself** is used for the eventual turn. The long network route is used to construct the ambient space. The next step is why it can be discarded.
-
-Two implementation choices reduce the constants.
-
-* First try $T=S$ and close requested edges along the unique arm-tree paths by the interval rule. The default trial allows at most $4(r+1)$ total path steps on requests not already present and maximum resulting degree $`\max(6,d+3)`$. A failed trial is discarded. When all trials succeed the bound improves to $O_B(N+W)$.
-* In the network construction retain $G$ and recursively the earlier paths of its retained chords. Do this in one backwards scan of the chord list. The result stays connected, since every new retained path joins existing endpoints. Deleting its retained chords from last to first would preserve that connectivity. The retained tree edges therefore give a subtree spanning the retained vertices, and the earlier-path proof still works. The oldest vertex in that subtree is its root under the inherited parent order.
+Use the alternating interval rule on these paths, reusing present edges. Three vertical incidences and four horizontal incidences, the level-zero chords and at most two added chords per matching at any vertex fit the bound $`9+4\delta`$. Each earlier path has length at most three. The host can be pruned. Retain $G$ and recursively the earlier paths of its retained chords by scanning the list backwards. This preserves connectivity of the selected subgraph, since each additional path joins existing endpoints. Deleting the retained chords in reverse order would preserve that connectivity. Thus the retained tree edges already span the retained vertices. No cost increases.
 
 ## 3. A relative PL ball for the matching
 
@@ -114,11 +123,12 @@ Let $D$ bound the degree of $H$ and put $`A=D(1+D+D^2+D^3)+3`$. We may take $`D=
 
 No vertex accumulates unbounded incidence under gluing. A graph aperture meets one partner, the apertures of a block are disjoint, and the closed slot disks are disjoint. A vertex of a surgery torus or of a marked interface meets only the bounded collection of blocks at that interface. Different arm disks are disjoint, and in a disk at most two consecutive stations meet at any vertex. Each new inside wall uses fresh vertices or the specified two rims. On the old side, at most $B$ old tetrahedra and $3B$ incident edges per vertex contribute local data. A whole link-to-hub product costs $O_B(1)$, since neither end includes any long arm. All large-region statements concern sums of bounded blocks. The printer never cones the full boundary of a large routing ball or an edge tube with many stations.
 
-Writing $`r_a`$ for the station count at $a$, the cost above the old pieces is bounded by a constant depending on $B$ times
+Writing $`r_a`$ for the station count at $a$, the time-order construction charges at most a constant depending on $B$ times
 
 ```math
-\sum_{a:r_a\gt0}(1+r_a)\log(2+r_a)
-\le 4W\log(2+2W).
+\sum_{a:r_a\gt0}(1+r_a) \le 4W .
 ```
 
-The vertex names, tetrahedra, projection and loop use $`O_B((N+W\log(2+W))\log(2+N+W))`$ bits with ordinary consecutive input indices. The construction uses graph searches, sorting, fixed grid operations, subdivisions and lists with polynomially bounded sizes. In fact the local bounds above are polynomial even in $B$ and the link-to-hub contour uses one refinement. There is no recognition or simplification algorithm for a three-manifold hidden in the printer.
+This gives the linear total. The independently prescribed matching control would instead have an additional factor $`O(\log(2+W))`$ on this sum.
+
+The vertex names, tetrahedra, projection and loop use $`O_B((N+W)\log(2+N+W))`$ bits with ordinary consecutive input indices. The construction uses graph searches, sorting, fixed grid operations, subdivisions and lists with polynomially bounded sizes. In fact the local bounds above are polynomial even in $B$ and the link-to-hub contour uses one refinement. There is no recognition or simplification algorithm for a three-manifold hidden in the printer.
