@@ -1,5 +1,7 @@
 # Charge a bank bit by its overlap inside one later test
 
+The global positive coverage hypotheses in this calculation are excluded by the three lower inputs. [Signed controls](control.md) give the revised test and its application. The simulation and the restricted example below do not need global coverage.
+
 **Conditional upper transfer.** Use the [same physical model and residual](closed.md#experiment-and-claim). A single weighted count suffices when the **sum of maximum local multiplicities** below is small. Individual later arguments may depend on large sets, and one later test may depend on the entire earlier bank. There is no hypothesis that the later count can be approximated from the earlier one.
 
 ## Convert two layers
