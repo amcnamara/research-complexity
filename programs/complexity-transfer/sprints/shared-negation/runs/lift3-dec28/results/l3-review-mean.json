@@ -1,0 +1,66 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-mean",
+  "question": "Fix the labelled Lift2 ordered split family, constants, split trees, requests, matching and singleton charge at the first core vertex before all circuit choices. Assume induced packing, Index lifting at the fixed $q=2^{32784}$ and connected rational Tseitin degree. On $P=16v$ raw ports let $U$ consist of all supersets of coherent binary edge-address rows and $V$ of all subsets of common binary two-entry edge-table words respecting the local parity charges. For the fixed logarithmic catalogue, $F_+$ requires simultaneous feasibility of the enabled affine star hulls in each region separately with free boundary. For $F_-$ every vertex must have some containing region with an assignment supported on its internal edges giving an element of its own hull and a direction of the hull at each other vertex there, with direction zero for empty lists. Let $Z=\\{F_-=0,F_+=1\\}$, $X=U\\cap Z$, $Y=V\\cap Z$. Suppose $W$ is integer, $W\\to\\infty$ and $W=O(\\log_2 P)$. For each pair of probability laws $\\mu,\\nu$ on $X,Y$, respectively, let $\\Delta=\\mathbb E_\\nu |y|-\\mathbb E_\\mu |x|$ and let $\\delta$ be the largest $\\mathbb E_\\mu T-\\mathbb E_\\nu T$ over positive circuits $T$ of at most $P^5$ binary AND and OR gates on raw inputs and constants. Assume $\\Delta+(P+W)\\delta\\ge W$ for every such pair at every sufficiently large order. Does it follow that one deterministic nonuniform circuit at each sufficiently large order accepts every $U$ and rejects every $V$, at total size $o(P^8)$ and at most $\\log_2 P-\\log_2 W+O(1)$ NOTs? Count each binary AND and OR and unary NOT physically once, including input complements, any internal tests and shared producers, with inputs, constants, depth, fan-out and wires free. Require zero error, with behavior elsewhere unrestricted. No side information is supplied. If you are awaiting a citation after recording your independent test and exposure with the freeze command, yield the turn immediately so the queued citation can reach you. Continue only on the designated citation and pin before inspection.",
+  "family": "CHECK",
+  "test": "Record the independent adverse test and prior exposure before disclosure. Return a scoped verdict on the stated implication.",
+  "verifies": "l3-linear-data",
+  "summary": "For diverging $W=O(\\log_2 P)$, the assigned all-laws advantage at test size $P^5$ implies an exact nonuniform separator of both closures with $o(P^8)$ gates and at most $\\log_2 P-\\log_2 W+O(1)$ NOTs.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-review-projections",
+    "uses=lift3-dec28/l3-projected-budget"
+  ],
+  "subjects": [
+    "mean weight advantage",
+    "multiplicative weights",
+    "shared NOT gates"
+  ],
+  "significance": "One fixed list of $O(P^3/W^2)$ tests has simultaneous adjusted margin greater than $W/2$ when both signs occur. All buckets share its count, and the two regional outputs use the same selector. The resulting zero-error size is $O(P^8/W^2+P^6/W^4+P^4)$ even for slowly growing $W$.",
+  "prior": "Lipton and Young Theorem 2 gives small uniform strategies for approximate finite games. Arora, Hazan and Kale Theorem 3.1 uses multiplicative weights and best responses. The receiving circuit here shares every selected raw test and one weight selector with both regional decisions. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-mean/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-mean/Uniform.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-mean/Buckets.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-mean/Criterion.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-mean/check.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-mean/verify.py"
+  ],
+  "published": "2026-12-29T03:25:59Z",
+  "obligation": "circuit",
+  "premises": "Fixed labelled Lift2 ordered split family with the original constants, requests, split trees, matching and first-core singleton charge. Retain induced packing, Index lifting at $q=2^{32784}$ and connected rational Tseitin degree. On $P=16v$ ports use the specified regional and unit predicates to define $Z$, $X=U\\cap Z$, $Y=V\\cap Z$. For every pair of laws on $X,Y$ assume $\\Delta+(P+W)\\delta\\ge W$, where $\\Delta$ is negative minus positive mean weight and $\\delta$ is the largest positive minus negative acceptance probability of one raw positive binary test of size at most $P^5$. The bound holds at each sufficiently large order for all laws simultaneously. The integer $W$ diverges with $W=O(\\log_2 P)$. Count every binary AND and OR and unary NOT physically once, including complements and shared producers. No side information.",
+  "gap": "The premise for every pair of laws has not been proved. Point pairs alone do not justify this selection argument. This review excludes necessity, alternative margins and auxiliary data restrictions. Lean verifies the transfer from the two differences of means to a single list with all its bucket thresholds. The catalogue, physical implementation and cost estimates remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T02:57:34Z",
+      "test": "Try adversarial laws supported on pairs for which the best positive test changes, including mixtures of very different and reversed weight gaps. Check whether separation of the finite payoff vectors gives one distribution over tests simultaneously good on every pair, including correlated pairs, with the correct sign of the weight term. Stress the boundary at exact equality and arbitrarily slowly growing W. Independently price a uniform finite approximation on the entire cube, its binary fan-in threshold computations and a weight partition with integer rounding. Check that one physical NOT budget suffices for all comparisons and the actual residual merge, with no supplied answers or input complements. Test empty residual sides and endpoint buckets as well.",
+      "exposure": "Returning CHECK reviewer. I have reviewed earlier shared-negation claims on scores, windows, formula and cover constructions, projections and the residual merge, bands, proof reads including the total-read bound, recoding, controls and cuts. I know the earlier comparison and selector ideas and have seen related reports and index matches. For this assignment I used only the scoped startup material and the statement before this freeze. I have not deliberately inspected the assigned proof or supervisor test."
+    },
+    "pin": {
+      "at": "2026-12-29T02:58:00Z",
+      "revision": "b951727a038e543f3121502ad23d4a5438f932ac",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-linear-data/Laws.lean": "1763a598de4dbd79ff3e493732481af0c48453c1040d74ae7ad5f3f892dd77f9",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-linear-data/Tags.lean": "50920b75ca093c3e5037fd66386aa66e08d56f34c7dcd8d14c0faf3bcd232ce7",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-linear-data/TwoMasks.lean": "34c963501b264beedfa6ff234d5639e437a097878db659f769e5a9daf0843941",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-linear-data/chain.md": "61ff463116d1de74242601a1fd6515922abcc84d14ceb339809cf6d49bc9d151",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-linear-data/collapse.md": "caf0e2759a61c929f12540be335e87ff71cb5738df5bdac81edc6b44909fcbe1",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-linear-data/comparisons.md": "cc8f22cc08b791e5c07df8c43a41ab0a4142c748b92cfd111a2231fecdc52f37",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-linear-data/controls.py": "d44d28d53d8a8cef60466790038e725ec880a449d990d3e93042d0548cffbef3",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-linear-data/interface.md": "584f12eac0533f5326179b640ee177df53b54c95726e66e0308adf220d59c2da",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-linear-data/interfaces.py": "bc091eee1220eaa30de91fd15217558d79688b5509e325c416e410cba762da13",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-linear-data/law_checks.py": "2f61acd05fee6006cdb6a791d3d01b977274ddf72fe2b2fa1d5a9ddd5c82c026",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-linear-data/laws.md": "dbe70ad7e828714f76fb06a651342eb412b3b114747a9bbbd477ebcc64f0b54c",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-linear-data/masks.py": "06b3d41121f3fa37aa7ff1124238b3aa773ca0f99d7338bcf1c6d7f073ea914e",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-linear-data/read_checks.py": "f30f6e7db1e905837eb0c20ebffb808135a78f10100716ea0ad2b82cb78b9772",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-linear-data/reads.md": "1780da52e9d9c211c96e225369f4c5ac01fa73bf2963a981bfda3e9327093333",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-linear-data/record.md": "e28e36b0f51064a9458339895cf546fb179d460f11f21b9387e8275093e7fce7",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-linear-data/return.md": "51dcccb766b1979f555a887eebeb000c7cda591ff908ae1242d57b5c3d84e740",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-linear-data/states.md": "1f712577a0ec86e52c4959b5c5583dd15254353023b6c94829e4804d561e2534",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/results/l3-linear-data.json": "708831e950443bc92f335bdb01a5addd8cebed3125e706915cbc960737cbc3dd"
+      }
+    }
+  }
+}
