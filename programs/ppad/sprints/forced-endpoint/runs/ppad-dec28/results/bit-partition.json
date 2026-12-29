@@ -1,0 +1,35 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-partition",
+  "question": "Choose a partition before choosing the protocol. Test an exact communication lower bound on both promise sides under colour grouping. Charge decoding, all messages and the printed lengths. Compare the one-label rectangle restriction to the actual allowed rectangles. Structural research on synthetic graphs only. No solver development or cryptanalysis. Record an independent prediction before comparisons. Protected from claim until 06:32:48 UTC, with early handback for a complete proof or decisive counterexample.",
+  "family": "COMM",
+  "test": "Check a rectangle on which the correct colour is constant but no one output label works everywhere, with mixed descriptions free.",
+  "verifies": null,
+  "summary": "With unary maps split by direction, the common bit costs $\\Theta(m)$ interactively and $\\Theta(m\\log m)$ if only the predecessor holder sends.",
+  "outcome": "candidate",
+  "links": [
+    "uses=total-dec25/ge-check-eleven"
+  ],
+  "subjects": [
+    "communication"
+  ],
+  "significance": "An explicit colour rectangle can save exponentially many vertex labels. On the full promise the logarithm of optimal signed mass is still $\\Theta(m)$ at every fixed locality. The communication result alone gives no time separation.",
+  "prior": "Babichenko and Rubinstein v2, Definitions 4.3 and 4.5, already ask for a common first bit on indexed vertex inputs. The reviewed one-label argument motivates the support test. Here disjointness and probe rows are realized by separate unary maps. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-partition/decision.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-partition/partition.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-partition/rectangles.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-partition/wires.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-partition/Cycle.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-partition/Affine.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-partition/Binary.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-partition/Wires.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-partition/check.py"
+  ],
+  "published": "2026-12-29T03:19:30Z",
+  "obligation": "lift",
+  "premises": "Fix $K$ and public $m$ with total printed length $N=\\Theta_K(m\\log(m+1))$. Alice owns all $S$ records and Bob all $P$ records. Count every bit of a deterministic protocol, common answer for interaction and receiver output for one message. Require exact agreement with every nonzero endpoint on the promise only. Signed terms need one legal colour throughout their promised support.",
+  "gap": "The affine closure argument fails at $K=2$. One-way column counts do not force extra interaction. No implication gives $o(m)$ communication from every polynomial-time separator with full access. The whole half costs $N/2$ bits."
+}
