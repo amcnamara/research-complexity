@@ -1,0 +1,38 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-coupled-windows",
+  "question": "For circuit, keep the exact rank-indexed affine projection residuals of l3-window but abandon the assumption that off-index answers may be set independently. Seek a monotone implementation for $g=\\lceil\\log_2\\log_2 P\\rceil$ consecutive excess ranks using the actual off-index behavior, possibly by correlating many tests on large overlapping sets. Give an explicit recurrence including total gates and shared parents, or a barrier that still applies to the correlated signals themselves, with its first escape after redundancy is removed. Preserve the all-orders test at one fixed degree and price eight separately. Compare the Lift2 basis reduction and the raw-wire escape in your limit.md before concluding. Use the fixed Lift2 ordered split family, singleton charge, exact full closures, physical gates and cap of the shared-negation brief at c060812c806717c8acbca153a2de1d39121b3dfc. Structural only. No cryptanalysis or solver development. Preserve tests and give the first failed premise. Protect this decision through 04:01:29 UTC unless proved, refuted or blocked earlier.",
+  "family": "WINDOW",
+  "test": "At a positive and a competing negative, pin the signed equations on matched projections and compute what both rails do on the nearest unmatched ranks. Test whether simultaneous consistency forces a useful common answer, or permits deleting every such signal at polynomial cost. Try a cheap raw test defeating a single conflict edge.",
+  "verifies": null,
+  "summary": "Guarded affine projections with small active sets force a constant saving limit for rank selectors, even with joint access to signed entries under coefficient translation invariance.",
+  "outcome": "candidate",
+  "links": [
+    "extends=lift3-dec28/l3-window",
+    "uses=lift3-dec28/l3-review-windows",
+    "uses=lift2-dec27/l2-check-split",
+    "uses=lift2-dec27/l2-check-bases"
+  ],
+  "subjects": [
+    "negation-limited circuits",
+    "rank windows",
+    "affine projections"
+  ],
+  "significance": "A linear rank band forces $\\lceil\\log_2 P\\rceil-O_{a,\\epsilon}(1)$ NOTs at fixed degree in this readout. At $P^8$ no two ranks separated by more than $8/\\epsilon$ can share flags eventually. In particular this blocks $g=\\lceil\\log_2\\log_2 P\\rceil$. The paired change of basis retains the all-orders saving of seventeen in $O(P^6)$.",
+  "prior": "Lift3 supplied matched projections and a count using independent replacements. Lift2 supplied the grouped rank method and the separate sparse basis decision. Theorems 1.3 of Ikenmeyer et al. v2 and 1 of Jukna v1 concern hazard conditions absent here. The new comparison forces simultaneous actual signs from matched subwords. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-coupled-windows/entries.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-coupled-windows/coupled.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-coupled-windows/checks.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-coupled-windows/Entries.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-coupled-windows/Coupled.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-coupled-windows/entries.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-coupled-windows/rails.py"
+  ],
+  "published": "2026-12-29T00:38:27Z",
+  "obligation": "circuit",
+  "premises": "Fixed ordered split host, singleton charge and both full closures, physical gates, zero error. For the band use fixed bounded coarsening and rank-only selection, guarded reduced projections with active sets of at most $P^{1-\\epsilon}$ groups, plus scores and the specified global tests. Joint access to individual signs requires translation-invariant coefficient wires, simplified constants and the local pin test. The terminal count uses actual decisions and needs no such invariance.",
+  "gap": "Unrestricted $K_a(P)$ remains open. Combining the endpoints of uncertain edges and changing one basis coordinate defeats all these pairs, with no redundant equation. Test whether normalizing coefficient wires can preserve an arbitrary single decision at polynomial cost. Larger active sets and selectors depending on more than rank also escape the count."
+}
