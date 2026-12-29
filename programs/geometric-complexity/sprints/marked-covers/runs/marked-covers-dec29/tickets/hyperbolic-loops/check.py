@@ -17,7 +17,49 @@ def subdivide(tetrahedra):
     return result
 
 
-def tour_test(name, source):
+def product_source():
+    """Three ordered copies of the tetrahedral sphere times an interval."""
+    for slab in range(3):
+        for face in combinations(range(4), 3):
+            for i in range(3):
+                yield (tuple(4 * slab + x for x in face[:i+1]) +
+                       tuple(4 * ((slab+1) % 3) + x for x in face[i:]))
+
+
+def winding_control(edges):
+    """For the S1 x S2 example, measure signed crossings of the 2/0 seam."""
+    def winding(tour):
+        block = 12 * 24**2
+        return sum({(2, 0): 1, (0, 2): -1}.get((i // block, j // block), 0)
+                   for i, j in tour)
+
+    assert winding(edges) == 0
+    neighbors = defaultdict(set)
+    for i, j in edges:
+        neighbors[i].add(j)
+        neighbors[j].add(i)
+    # Ordinary undirected Hierholzer tour. Always take the smallest neighbor.
+    stack = [0]
+    walk = []
+    while stack:
+        i = stack[-1]
+        if neighbors[i]:
+            j = min(neighbors[i])
+            neighbors[i].remove(j)
+            neighbors[j].remove(i)
+            stack.append(j)
+        else:
+            walk.append(stack.pop())
+    walk.reverse()
+    assert walk[0] == walk[-1] and len(walk) == len(edges) + 1
+    ordinary = list(zip(walk, walk[1:]))
+    assert {tuple(sorted(e)) for e in ordinary} == {tuple(sorted(e)) for e in edges}
+    w = winding(ordinary)
+    print(f"S1 x S2 winding: disk-oriented=0 ordinary={w}")
+    assert w == -14
+
+
+def tour_test(name, source, check_winding=False):
     tetra = subdivide(subdivide(source))
     n = len(tetra)
     assert n == 24**2 * len(source)
@@ -34,17 +76,19 @@ def tour_test(name, source):
     # Independently recover the links of the selected edges. Each face
     # provides a dual edge in one link, with two incident chain flags.
     links = defaultdict(lambda: defaultdict(list))
-    undirected = set()
-    for (i, e), (j, other) in flags.values():
+    face_of = {}
+    for f, ((i, e), (j, other)) in flags.items():
         assert e == other and i != j
         links[e][i].append(j)
         links[e][j].append(i)
-        undirected.add(tuple(sorted((i, j))))
-    assert len(undirected) == 2 * n
+        face_of[tuple(sorted((i, j)))] = f
+    assert len(face_of) == 2 * n
     assert sum(len(adj) for link in links.values() for adj in link.values()) == 4 * n
 
     successor = {}
     incoming = defaultdict(dict)
+    boundary = Counter()
+    expected = Counter()
     for edge, link in links.items():
         start = min(link)
         prev, cur = min(link[start]), start
@@ -56,6 +100,14 @@ def tour_test(name, source):
             nxt = left if right == prev else right
             incoming[cur][edge] = (prev, cur)
             successor[prev, cur] = (cur, nxt)
+            # The dual edge cur -> f -> nxt comes from a negative flag
+            # [edge,f,tetra[cur]] and a positive flag [edge,f,tetra[nxt]].
+            f = face_of[tuple(sorted((cur, nxt)))]
+            for i, sign in ((cur, -1), (nxt, 1)):
+                boundary[f, tetra[i]] += sign
+                boundary[edge, tetra[i]] -= sign
+                boundary[edge, f] += sign
+                expected[f, tetra[i]] = sign
             prev, cur = cur, nxt
         assert cur == start and prev == min(link[start]) and visited == link.keys()
 
@@ -77,7 +129,9 @@ def tour_test(name, source):
         return sizes
 
     assert len(cycles(successor)) == len(links)
-    assert {tuple(sorted(e)) for e in successor} == undirected
+    assert {key: c for key, c in boundary.items() if c} == dict(expected)
+    assert len(expected) == 4 * n
+    assert {tuple(sorted(e)) for e in successor} == face_of.keys()
     for order in (range(n), reversed(range(n))):
         parent = {e: e for e in links}
 
@@ -101,6 +155,8 @@ def tour_test(name, source):
         assert succ.keys() == successor.keys() and cycles(succ) == [2 * n]
     print(f"{name}: tetra={n} flags={4*n} disks={len(links)} "
           f"switches={switches} one tour of length {2*n} in both orders")
+    if check_winding:
+        winding_control(succ.keys())
 
 
 def disk(q, m):
@@ -198,6 +254,7 @@ if __name__ == "__main__":
         raise RuntimeError("Assertions must be enabled")
     tour_test("boundary of 4-simplex", list(combinations(range(5), 4)))
     tour_test("boundary of 4-cross-polytope", list(product(*[(2*i, 2*i+1) for i in range(4)])))
+    tour_test("S1 x S2", list(product_source()), check_winding=True)
     for q in (9, 60):
         for m in (1, 2, 3, 7, 31, 128):
             cap_test(q, m)
