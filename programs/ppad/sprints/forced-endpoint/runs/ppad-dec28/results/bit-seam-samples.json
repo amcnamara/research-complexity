@@ -1,0 +1,40 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-seam-samples",
+  "question": "For alternative, extend the exact signed threshold in bit-boolean-range/signed.md with up to $r$ adaptively chosen seam vertex labels in addition to any $t$ supplied full faces, addresses and signs. Measure the remaining worst-case real degree in labelled signed face indicators, allowing a separate polynomial at each transcript. Determine a quantitative bound or a matching threshold where the degree drops. Preserve the exterior and the literal half, compare polynomial and succinct scales and price the labelling circuit. Treat the broad signed correspondence as prior and exclude the withdrawn analytic claim. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "MODEL",
+  "test": "Test whether sampling sparse seam locations can capture many votes simultaneously under the actual routing. Compare a complete seam, a hidden vote placement, arbitrary neutral pairs and the case of no cancellation. Charge all adaptive reads before specializing a polynomial.",
+  "verifies": null,
+  "summary": "With at most $n$ positive faces, $t$ supplied signed faces and $U$ interior seam labels left unread, exact signed-threshold degree is $\\min(2n-1-t,\\lceil2U/3\\rceil)$ even for adaptive reads.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-boolean-range",
+    "uses=ppad-dec28/bit-relative-boundary"
+  ],
+  "subjects": [
+    "Geometric cancellation",
+    "Adaptive seam labels"
+  ],
+  "significance": "Consecutive seam reads are optimal. The worst degree stays at $2n-1-t$ until all but $O(n)$ interior sites are read, even with succinct labels. For $p=\\lceil\\log_2(H+1)\\rceil$, $O((n+p)p)$ bounded fan-in gates suffice. Without opposite signs in either half one supplied face determines the threshold.",
+  "prior": "Friedl et al. (2005) Theorem 2 and Fact 3 give the boundary flow. Kontogiannis et al., arXiv:2609.23879v3 Section 4, give the signed endpoint correspondence. On the earlier public-slot staircase, each read can recover one vote. The new adaptive argument preserves many votes on one transcript using bounded-height completions. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-seam-samples/proof.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-seam-samples/gaps.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-seam-samples/compact.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-seam-samples/checks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-seam-samples/Gaps.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-seam-samples/Compact.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-seam-samples/Strip.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-seam-samples/gaps.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-seam-samples/compact.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-seam-samples/grid.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-seam-samples/staircase.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-seam-samples/check.sh"
+  ],
+  "published": "2026-12-29T06:46:40Z",
+  "obligation": "alternative",
+  "premises": "Square of side $H=9L$ with $8\\mid L$, $L\\ge128n$, the parent exterior and fixed diagonal. At most $n$ positive full faces. Any $t$ distinct signed full faces supplied. Up to $r$ adaptive seam vertex reads, then any real polynomial in the remaining labelled signed face indicators per transcript. Exact positivity of the right signed count, including arbitrary cancellations. The reader has no printed circuit access.",
+  "gap": "No lower bound on arbitrary inspection of the label circuit. The fixed slots can also be probed away from the seam. The next test is to relocate them under queries to arbitrary vertices. Lean verifies local arithmetic and strip lemmas. Global adaptive invariants, placements and size accounting are hand proofs."
+}
