@@ -1,0 +1,44 @@
+# A linear jump one print bit below the direct threshold
+
+**Candidate for [lift and promise](../../../../../../OBLIGATIONS.md).** Consider [the two-input prints](compact.md), even restricted to one publicly fixed common colour. The goal is to hit an endpoint other than zero. Allow an exact deterministic strategy, possibly nonuniform, to interleave the following operations in any order.
+
+* Inspect one bit at any position of the entire binary print. Charge all positions accessed during setup, choice of question, computation of auxiliary circuits and decoding to a budget $r$. Only the format, length and public family are given in advance.
+* Name any Boolean function on one full $m$-bit vertex. Pay one call toward $q$. Its answer equals the value at **some** genuine answer. The witness may change. An identical function always gives the same answer. Every legal total reply rule must work. On disagreement either answer is permitted. A question may depend on the history, including the read bits. Its input is a vertex. It has no additional private access to the print.
+* Test a full candidate for membership among the three answers. The budget $L$ includes every test and every final candidate. A hit terminates. Grant even an ideal membership test with no further print charge, as in the [hidden-name comparison](https://github.com/amcnamara/research-complexity/blob/dfcfcd45f2115dfb6df8ee44776ba98907f8ded1/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-label-cost/pools.md). If implemented by reading the actual maps, those reads count as well.
+
+We allow unlimited computation on the observations in the lower bound. This relaxes any gate, storage or time charges. In particular, a data-dependent gate fed by unread print coordinates does not return a bit for free. There is no unit-price evaluation of an entire map, a variable address or an arbitrary function of the print.
+
+Put $`1\le L\lt 2^n`$, $`d=n-\lfloor\log_2 L\rfloor`$ and $`p=\lfloor r/\ell\rfloor`$, with $n$ independent data digits per role and $\ell$ wiring bits per digit. Then
+
+```math
+\begin{aligned}
+q&\ge 3(d-p)-2,\\[0pt]
+q&\ge d-\lfloor p/2\rfloor\qquad\text{if }p\lt d .
+\end{aligned}
+```
+
+The two inequalities use **different** legal adversaries. In the ideal test model, $`r=\ell d`$ is the exact threshold for zero calls. One fewer physical read forces $`q\ge\lfloor d/2\rfloor+1`$. The same lower bounds hold on the entire family with independent colours, where one may replace $n$ by $n+1$ and include the colour as an independent data coordinate of each role.
+
+For $`L=n^2`$, $`m=n+o(n)`$ and $`N\sim4n\log_2 n`$ as in [the construction](compact.md#cost-of-a-digit), the direct threshold is $`(1/4+o(1))N`$ on each fixed colour. Any $`o(N)`$ print reads retain a $`(3-o(1))m`$ call lower bound. For *every* smaller-than-threshold budget the call cost has linear order, even if the strategy can save its last print reads until after seeing all labels.
+
+## Two adversaries
+
+By [completion of partial addresses](compact.md#cost-of-a-digit), each physical strategy has a simulation with at most $p$ individual digit reads and the same label calls and trials. The three roles have disjoint sets of names, even if their words coincide. Start each role with the whole set of $`2^n`$ words. Maintain a nonempty pool of possibilities for each. On a digit query retain a largest part in its role and give the corresponding bit, settling ties deterministically. A repeat of a previously exposed digit preserves the entire pool. Reject all candidate tests for now and keep the list, including any final guesses.
+
+**One witness per call.** For each fresh label select one role round-robin, give the majority value there and retain just the words in that role giving the reply. On a repeat give the recorded answer without a cut. Each pool is cut at most $`p+\lceil q/3\rceil`$ times. If this is strictly less than $d$ then every pool has more than $L$ words. Pick one untested word per role. This triple satisfies every digit, label and failed test. Therefore $`p+\lceil q/3\rceil\ge d`$, the first bound.
+
+**Two witnesses per call.** For each fresh label take its majority value *separately* on each of the three current pools. Return the majority of those three bits. Retain each pool's own majority side, including in a dissenting role. This shrinks each pool by at most a factor of two. Each answer is now witnessed by every surviving word in at least two roles. Later restrictions and repetition of recorded answers preserve that guarantee.
+
+Write $`p_i`$ for the digit reads in role $i$. At the end choose a role $j$ with largest $`p_j`$. Each other role has $`p_i\le\lfloor p/2\rfloor`$. If $`q+\lfloor p/2\rfloor\lt d`$, its pool contains more than $L$ words. In role $j$ discard **all restrictions from labels**, retaining every exposed digit. These digits are consistent because the pool stayed nonempty. Their fiber has at least $`2^{n-p_j}`$ words, more than $L$ when $`p\lt d`$. Choose an untested word in each of the resulting sets. Dropping role $j$ from the label obligations still leaves at least one witness to every answer. This proves the second inequality.
+
+In either proof use the recorded replies on all queried functions, and a fixed true member on unqueried functions. Complete all the unfinished addresses. This gives **one fixed print and one total legal reply rule** reproducing the exact path. Tentatively following negative test branches is sound because the same argument works at every prefix. Bounds promised only on legal histories suffice. No need arises to recognize or predict a future tested word. The two-witness proof works unchanged if digit fibers are correlated *within* a role, provided every nonempty fiber of $a$ probes contains at least $`2^{n-a}`$ words and the roles can be chosen independently.
+
+## Upper bounds and costs
+
+With $`r=\ell d`$ read $d$ chosen data digits in one role. The remaining $`2^{n-d}\le L`$ names are the trial list. This strategy uses $`d(\ell-1)`$ binary XOR gates for the known positions, plus wiring and the cost of listing or testing the candidates. It proves exactness with ideal tests. With no ideal tests and just one output, $L=1$ gives exactly $`n\ell`$ reads at zero calls. The strategy then needs only the XOR gates and public output constants. When the colour is also unknown and independent, add one digit to the dimension.
+
+For $`L\ge 3`$, $`O(m)`$ fixed label calls suffice even with zero print reads and ideal tests. For clarity, choose independent random binary linear forms on the augmented vectors $`(1,v,\{v_i v_j\}_{i\lt j},\ldots)`$ of all square-free monomials of degree at most five. Any six distinct vertices give six linearly independent rows over the field of two elements. For each of the six, multiply five literals that distinguish it from each of the others. This yields a polynomial of degree at most five evaluating to its unit column. Thus each random question separates a particular disjoint pair of triples by opposite constant values with probability $1/32$. Fewer than $`2^{6m}`$ pairs exist. More than $`6m/\log_2(32/31)`$ questions with independent coefficient lists suffice by the union bound. Fix a successful list once for the length. This is an existence proof with deterministic replies allowed to be adversarial.
+
+For any reply string the consistent triples intersect pairwise. One consistent triple is therefore a list hitting the truth. This is the usual [separation criterion](https://fanchung.ucsd.edu/ron/papers/01_06_guessing_long.pdf#page=3). Repeated questions do not impair it. Each label has a direct circuit with $`O(m^5)`$ binary gates and coefficient bits. Printing all its indexed wires costs $`O(m^5\log m)`$ bits per question in a straightforward format. An exhaustive decoder over triples would cost $`2^{3m}\mathop{\mathrm{poly}}(m)`$ gates. The call estimate alone does not justify cheap decoding. The prior [linear-call comparison with polynomial circuits](https://github.com/amcnamara/research-complexity/blob/424c4b7d9ae7bacd2ad66410c5ddf25f6c81867b/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-prefixes/unrestricted.md) addresses a different implementation cost. The upper bounds above use this ticket's vertex-label interface. Compiling such a call by a circuit on the original print would require accounting for every bit it accesses.
+
+The ordinary common-colour question is already known when the colour is fixed. On the union of both fixed-colour slices of this compact family its print cost is just $\ell$, and a witnessed call asking the first bit also suffices. There is no analogous guarantee for a chosen sequence of different label functions. Rejecting a transfer from a name lower bound to a colour lower bound is necessary even with exactly three endpoints.
