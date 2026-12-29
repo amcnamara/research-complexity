@@ -1,0 +1,37 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-shared-calibration",
+  "question": "For uniform, replace terminal monomial support in bit-two-orientations by physical size with fresh computed wires, allowing joint use of a correctly answered auxiliary predicate and arbitrary mixing across witness tuples. Determine whether a polynomial-size checkable certificate of an incorrect orientation always follows, or give a precise obstruction to that proposed transfer on ordinary printed predicates. Distinguish existence of a certificate from finding and checking it with one polynomial clock. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 11:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "UNIFORM",
+  "test": "The earlier affine lower bound vanishes if an auxiliary word supplies complements. Test arbitrary inlining and gate reuse, and whether an orientation predicate sharing the original verifier makes the support argument vacuous. A certificate that needs to decide all witnesses first would not establish the uniform implication.",
+  "verifies": null,
+  "summary": "Shared verifier gates always give a small separator for a failed transcript. Short sound proofs of all specified failures exist exactly if $\\mathrm{NP}=\\mathrm{coNP}$. For two fixed tests, choosing a correct coordinate for each whole length can encode any disjoint tally $\\Sigma_2^{\\mathrm P}$ pair.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-two-orientations",
+    "uses=ppad-dec28/bit-pair-advice",
+    "uses=ppad-dec28/bit-source-scope"
+  ],
+  "subjects": [
+    "uniform"
+  ],
+  "significance": "Checking a submitted separator remains $\\mathrm{coNP}$-complete on a known forced miss. Deterministic finding and checking for all specified misses is equivalent to $\\mathrm P=\\mathrm{NP}$. Extensional tests with room for lists and polynomially many invalid names instead realize exactly disjoint tally $\\mathrm{NP}$ pairs up to padding.",
+  "prior": "Pudlák Definition 8 gives the pair. Cook and Reckhow Proposition 1.4 gives the proof criterion. Beyersdorff and Sadowski Theorem 8.1 encode length violations with a tally oracle. Here a miss already quantifies over all witnesses and both disjoint failure sets are realized. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-calibration/handback.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-calibration/local.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-calibration/length.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-calibration/proofs.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-calibration/invariance.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-calibration/comparison.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-calibration/Failure.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-calibration/replay.sh",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-calibration/checks.py"
+  ],
+  "published": "2026-12-29T08:42:16Z",
+  "obligation": "uniform",
+  "premises": "All printed predicates are allowed. Share witnesses within a query and use independent tuples across distinct queries. One coordinate works throughout each length. Both tests have fixed polynomial clocks. The unconditional realization uses ordinary graphs with every nonzero word valid, exact printing and common increasing polynomial padding.",
+  "gap": "Uniform orientation for every fixed menu would imply $\\mathrm E=\\mathrm{NE}$ even on easy graphs. The full equivalence assumes nonempty full menus. Answering a forced input need not orient the supplied tests. For evaluation access the positive proof needs same-length room to print the invalid exceptions. General uniform separation stays open."
+}
