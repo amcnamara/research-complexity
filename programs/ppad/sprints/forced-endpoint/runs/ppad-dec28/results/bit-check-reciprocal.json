@@ -1,0 +1,55 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-reciprocal",
+  "question": "For fixed $K\\ge2$, width $m\\ge2$, print two maps $S,P$ of $m$ bits by a unary width header, arities at most $K$, ordered one-based names and truth tables, with unused slots zero. Write $N_K(m)=m+1+2m(\\lceil\\log_2(K+1)\\rceil+K\\lceil\\log_2(m+1)\\rceil+2^K)$. Require $P(0)=0,S(0)\\ne0,P(S(0))=0$. Edges require $S(u)=v,P(v)=u$. An answer is a nonzero vertex of total degree one, with a loop contributing two. Cost counts physical binary AND, OR and unary NOT gates in nonuniform Boolean DAGs on the entire print with free constants, wires and fan-out. Off each respective promise either behaviour is free. Let $W_K(m)$ be minimum size to output all bits of one answer on every valid input including mixed colours. Let $F_2(m,L)$ price its first bit at locality two when there are at most $L$ answers, all with that bit. Fix any nondecreasing positive integer schedule $r(m)=O(\\log(m+1))$, and put $R=r(m)$. For each original name $v$ including zero add a disjoint edge $a_v\\to b_v$. Project all three names to $v$. On every source-valid print, one DAG given the print and a tagged name proposes partners in both directions between sinks and sources excluding the distinguished source. Count only opposite-role reciprocal pairs. At most $R$ endpoints other than the distinguished source may be unpaired, each projecting to an original answer. Let $C_r(m)$ be minimum joint size, charging preparation. Is polynomial $W_K(m)$ equivalent to polynomial $F_2(m,r(m))$ and polynomial $C_r(m)$ together? Separately assess $C_r(m)\\le C_1(m)\\le W_K(m)+O_K(m^2+N_K(m))$ and $W_K(m)\\le O(m^3R^5 16^R)F_2(M,R)+(N_K(m)+N_2(M)+C_r(m)+2^R)^{O_{K,r}(1)}$ for some $m\\le M=O_{K,r}(m+C_r(m))$, with multiplier $m$ sufficient at $R=1$. Give scopes and verdicts on both directions and costs. Keep the work structural with no cryptanalysis or solver development.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independent test before deferred reading.",
+  "verifies": "bit-paired-agreement",
+  "summary": "For nondecreasing logarithmic $r$, polynomial joint choice is equivalent to polynomial capped colour at locality two together with polynomial reciprocal matching on the fixed enlargement.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Reciprocal matching and common colour"
+  ],
+  "significance": "The forward price is $C_r(m)\\le C_1(m)\\le W_K(m)+O_K(m^2+N_K(m))$. At one width $m\\le M=O_{K,r}(m+C_r(m))$, the reverse price is at most $O(m^3R^5 16^R)F_2(M,R)+(N_K(m)+N_2(M)+C_r(m)+2^R)^{O_{K,r}(1)}$ with multiplier $m$ sufficient at $R=1$. Repeated projections leave the physical cap unchanged.",
+  "prior": "The port and two-input conversions are from bit-agreement. The growing-cap comparison supplies the encoding. I checked Guruswami and Sudan, conference Theorem 8 and full Theorem 7, for the list radius. Compare Buss and Johnson pp. 8–9 and Göös et al. v3 Lemma 5 for inverse and matching conventions. Prior exposure recorded.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-reciprocal/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-reciprocal/Splice.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-reciprocal/Columns.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-reciprocal/Copies.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-reciprocal/checks.py"
+  ],
+  "published": "2026-12-29T10:03:32Z",
+  "obligation": "sharing",
+  "premises": "Fixed $K\\ge2$, $m\\ge2$ and $R=r(m)$ for a positive nondecreasing integer schedule $r(m)=O(\\log(m+1))$. Count physical AND, OR and NOT gates on full explicit prints in nonuniform DAGs. One joint selector must handle all valid rows, including mixed colours. One charged DAG proposes reciprocal opposite-role partners on the fixed enlargement including the zero pair. Exclude the distinguished source. At most $R$ unmatched physical endpoints remain, all projecting to genuine answers.",
+  "gap": "The common-bit hypothesis alone does not supply the reciprocal maps in this proof. Neither a per-instance hardwired answer nor checking a proposed pair establishes a common charged producer. Lean covers the splice, cancellation and multiplier arithmetic. List-theorem application, locality compilation and physical costs are hand arguments. No uniformity, priority or lower bound claim.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T09:41:53Z",
+      "test": "A full answer could be a detached source, leaving an imbalance if the construction simply removes it. Check the two orientations separately by matching incidence counts through the auxiliary edges including zero, and check mutuality on loops and isolated names. In reverse take several unpaired projections with mixed bits and duplicate projections. Treat each off-promise first-bit circuit as adversarial and try to force a spurious stitched word. Require a simultaneous guarantee for at least one complete valid candidate, testing nonreciprocal and wrong-role proposals and every new endpoint. Count actual physical copies and all preparation and print costs, especially the locality-two width with variable names, the choice of one common padded width and the singleton multiplier. Check monotonicity at the changed width and distinguish numerical bounds from mere polynomial equivalence.",
+      "exposure": "Same session as prior checks of the endpoint model, agreement and labelled traces, locality two, shared parity, ordered gates, unary mass, three-to-one exchange, signed seam and box side, joint choice, relative margin and unrestricted binary gates. In particular I have prior exposure to all-output trace compilation, consistent choice issues, pairing and cancellation, locality and printed cost accounting. I do not recall inspecting a proof of these exact reciprocal and logarithmic schedule bounds. This is a new test with that prior exposure."
+    },
+    "pin": {
+      "at": "2026-12-29T09:43:00Z",
+      "revision": "ec4bed5d04b931fa4f0b88ee57220096652af982",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-paired-agreement/Bank.lean": "54a02fd8d2aa53570574b42db403ef84303dd76fe028fe625f3aca6b2d8ac447",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-paired-agreement/Blocks.lean": "d81223d2b395b62525c650c8bcbe94e7b4c21e552c9261f6a6edd090cb3fd59c",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-paired-agreement/Fibre.lean": "a29c1b7f10458cfd2f64ff0711818b3e6f7a128e4bdb2f3065d57e77ac2c714d",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-paired-agreement/arrays.md": "d97b0bbc16824f7728ec6439c2981c3eef9b421166c37bbdfe5ef1ea2c0f3ddd",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-paired-agreement/bank.md": "43ca2fdd446f8c0d32126996c2030ee9f20ad1fb57f255f65aecee2e750c1ed1",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-paired-agreement/evidence.md": "a7c2a8c2075ae2c7238541e11619b6741dbac2f93bd79f17a24d77a00e8696ff",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-paired-agreement/partial.md": "d724fd36298da1aba2bcf879fecfd3fb36b54f38ea694c1ca4661219c5ef6f99",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-paired-agreement/test_counts.py": "02491ead1c048a9b0cf7f6da84b10d5a20f8b928ef8e63332fb132471d8ab64f",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-paired-agreement/test_prints.py": "47549b3d443709a69b84064a53f0097b4a2e790466d40a73a24a7c6a2b146c7f",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-paired-agreement/transfer.md": "6b06a15a6e894eb1bd4854939526c1d8d6429bee5871c6b0a3fce2e37edfd6e9",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-paired-agreement/verification.md": "3390a80cfb10b2fded15706600682311d86e3bb5f5492ee4e865a995b79e0b60",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-paired-agreement/wires.md": "9a7f81577d0885201805ceefa60be79da6abd447009f9cbe4280cd365f79502c",
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/results/bit-paired-agreement.json": "d0779913006746fcf23cfb61581536d6f0403c1a632867ec028c7b902012ee83"
+      }
+    }
+  }
+}
