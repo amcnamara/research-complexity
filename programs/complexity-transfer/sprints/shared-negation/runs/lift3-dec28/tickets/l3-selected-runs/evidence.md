@@ -1,0 +1,42 @@
+# Selected runs on an adaptive product
+
+**Decision for the circuit obligation.** Use the [shared-negation experiment](../../../../SPRINT.md) and [score](../../../../CONTROL.md) at `c060812c806717c8acbca153a2de1d39121b3dfc`. One circuit first, one choice of map and score afterwards, one fresh block per step. The saved positive maximizes the actual NOT-input word strictly below the negative maximum. All conclusions about hard pieces retain the Lift2 induced packing, fixed-alphabet Index lifting and rational Tseitin degree premises. All are candidates pending independent review.
+
+| Scope | What follows |
+|---|---|
+| Any capped separator under the test [in (2)](comparison.md) at `1d70969bf7302a25727958663195553d42afd944` | Compare erasing one repair with imposing $d$ pins elsewhere. Win probability $`\delta`$ gives one run with $`\alpha=1`$, $`W=2^{-j}`$ and $`(m+1)2^j\ge\delta\lfloor N/d\rfloor`$ for $`N=\Theta(P)`$ and $`j=\log_2\ell+O(1)`$ when $`2^k\le2P`$. Matching within bins also handles sparse wins. |
+| [Width four and seven](rank.md) at `d551c87926de79b7ca25c774ff29217f1905976a` | Full score $`2^k`$ on a single bin of unit jumps. This survives the menu construction and a monotone filter accepting every positive, subject to the given gate accounting. The clipped weight test (12) extends the mean bound. |
+| Any proposed $`K=2^k=o(P)`$ implementation at $`P^8`$ | [Failure cost](filters.md) at `f2449d46778af62890a731e346e8b93980333b17` and [hard ties](ties.md) at `a54615ddcad9b046c791bd4360e601ddef82b4e4` force exponentially hard inverted label classes stable on $`\Omega(P/K)`$ exterior pins, with linearly many common absent ports each sufficient to repair every selected negative on a linear-size piece. |
+| Every individual jump bounded by $`H=2^{\lfloor\log_2\ell\rfloor}`$ | [The inserted digit](holes.md) at `a34e88184a4822277a6a484c7008500a7143e3d3` limits any such descending run to $H$ words for one extra NOT and $`2(k-1)`$ binary gates. It leaves short scores unchanged. The conditional low-NOT version needs that slack at eight or accepts a larger degree. |
+
+Here $`\ell=\log_2 P`$. The original product already gives $`M=\Theta(P/\ell)`$ steps by the guard. Taking the largest eligible word still gives a strict drop each time. For $`K=o(P)`$ its mean jump is at most $`(K-1)/M=o(\ell)`$. This alone gives no improved prefix count. Equations (3) and (9) give a checkable stronger premise. The first missing step is proving sufficient wins, or finding inexpensive monotone tests for failed comparisons, on arbitrary shared producers. A universal constant-density bound at constant $d$ would exclude the hypothetical saving. The known rank controls have $`K=\Theta(P)`$. No unconditional improvement on the NOT count is claimed.
+
+## Antecedents and coverage
+
+* [The earlier choice of positive](../l3-prefix/switch.md) at `86776e03576e6c0ac760925189493f018671a5f0` already has unit jumps on one width-four selector. [Its menu converse](../l3-prefix/menu.md) at `ddaa00813d6ea76f65071e01ae413d937232889c` puts the map first. [CHECK](../l3-review-scores/review.md) at `e8713b59ef213d360fcd3c6f27811af71c4006ab` confirmed the **minimum** obstruction. Here the same map must realize the matched targets in order. The general construction uses designated partial promises, with an identical-copy option. The unit-jump controls also use [PRODUCT's total installation](../l3-product/product.md) at `86682b0a0c758623998ecc4f32f4378a58c4789a` in a separate variant.
+* [GUARD](../l3-guard/bands.md) at `63a2cf5948f84dd0ea86a9c6bf23b2703041d148` gives a hard reversed label pair at a fixed exterior. The added conclusion concerns simultaneous ties and common repair ports. [SPREAD](../l3-grid-order/rows.md) at `37d531a4b0f389045b688b7e6fd998960110dee1` pairs ranks for an ordered count with extra observations. The present matches give actual successive block choices. [CERT](../l3-cert/shift.md) at `038ef2040fb81a9752f2a1f5005bf0b9f6d09a6c` and [the grid transformation](../l3-spread/grid.md) at `f7c8aa470d11cd1dd699d990f23a11284ce563eb` can obstruct minima after re-encoding. The redundant digit here obstructs a pointwise jump bound only.
+* [Blais, Canonne, Oliveira, Servedio and Tan v1, Lemma 2.2, Appendix A.1, p. 14](https://arxiv.org/pdf/1410.8420v1#page=14) use a random chain to average uniform edges at different weight levels. [Amireddy, Jayasurya and Sarma v1, Theorem 4.3, p. 17](https://arxiv.org/pdf/2301.00136v1#page=17) convert $k$ negations to monotone decision tree height at most $k+1$. Neither chain averaging nor query height pays for the matching to distinct probes or for the hard projection. [Xie, Lemma 17 and Theorem 4, pp. 11–12](https://zenodo.org/records/25224353/files/monotone_span_programs.pdf#page=11), after [Cruz, Theorem 2](https://eccc.weizmann.ac.il/report/2026/361/download/#page=2), gives the ordered comparison for independent OR copies. See the [earlier primary-source record](../l3-prefix/evidence.md) at `cc89ed82428717b2515e429577f3a736cdc7328f` and [PRIOR](../l3-prior/sources.md) at `95936cd9c54e2411219628f3c54511442cc9fa6c`. The exact-cost guard is the Lift2 input.
+* I searched the shared index, including program and history semantic matches, for prefix concentration, rank jumps, chain variation, monotone queries and inversion complexity. I checked the primary arXiv texts above and both citation directions for `1410.8420`, `2301.00136`, their arXiv DOIs, `10.4230/LIPIcs.APPROX-RANDOM.2015.512`, `10.1007/978-3-030-58150-3_23` and `10.1145/320941.320945`. S2AG CS v2 is dated 10 November 2026, covering citing years from 2020, Crossref links through July and arXiv metadata through 25 December. The two preprints returned respectively 12/0 and 1/23 citing/reference counts in S2AG. The Blais proceedings ID was unresolved there. One broad local full-text query exhausted its temporary storage budget. Title searches and direct sources worked. Recent Zenodo coverage remains incomplete. Priority is open.
+
+## Checks and limits
+
+From the repository root with Lean 4.19.0 and Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` run
+
+```sh
+s=programs/complexity-transfer/sprints/shared-negation
+b=$s/runs/lift3-dec28/tickets
+t=$b/l3-selected-runs
+python3 -B "$s/control.py"
+for file in check switch menu; do python3 -B "$b/l3-prefix/$file.py"; done
+python3 -B "$t/check.py"
+export LEAN_PATH="$(printf '%s:' "$HOME"/Workspace/math/.lake/packages/*/.lake/build/lib/lean)"
+(cd lean && for file in Runs Failures Votes; do "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$t/$file.lean" || exit 1; done)
+node graph/github_math.cjs "$t"/*.md
+node --test graph/test_markdown_math.cjs
+```
+
+[Runs.lean](Runs.lean) checks the rotation count, distinct assignment, skipped rows, predecessor, span and inserted-digit arithmetic. [Failures.lean](Failures.lean) checks the per-repair budget, double count conditional on a surviving column and the single-conjunction inequality. [Votes.lean](Votes.lean) checks how often many repairs may be unstable, the vote threshold and stability inside an interval. Axiom reports use subsets of `propext`, `Classical.choice` and `Quot.sound`. Hardness, physical wiring, the probabilistic selections, class partitions and asymptotic gate costs remain hand proofs.
+
+[The replay](check.py) covers 65,536 win matrices, 23,292 chain and probe arrays with 794 retained transitions including 298 bundled gaps, 34,580 failure arrays, 289,734 encoded word pairs, 82,944 conjunction incidences and 18 mixed-group dimension checks. On the square of a 203-cycle with singleton groups it checks all 16 assignments of each active block in three exteriors per width. There are nine coherent rows and 39 covering table witnesses per width. With an edge filter and overlapping conjunctions the four retained words start at 199 and 115 respectively and descend by one. The toy uses a one-bit factor in place of hardness and evaluates the selector, without implementing the full recursive decision. The earlier Python controls also passed.
+
+**Next decision.** Test for an inexpensive monotone separator of the two stable classes in [the tie theorem](ties.md) exploiting the common repairs. Every shared repair port is zero on **both** sides. Merely checking whether one is enabled leaves the entire hard comparison intact. An independent review should isolate the vote and the class count before using the exponential-cost conclusion.
