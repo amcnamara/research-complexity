@@ -1,0 +1,52 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-cover",
+  "question": "Take the fixed labelled ordered split graph, trees, requests, matching, constants and first-core-vertex singleton charge of the Lift2 family in the brief, $P=16v$ binary tuple ports, for every sufficiently large order. Use the given bounded groups of 32 consecutive core cycles with the prescribed owners and fillers. Let $D\\le 9v/10000$ be their total crossing incidences, $N$ the bit that every group's list of boundary strings extendible to enabled internal assignments is nonempty, and $r$ the sum of the binary affine dimensions of these lists, counting an empty list as zero. Let $F$ require $N=1$ and an assignment of one bit per crossing edge belonging locally to every list's affine hull. Define $m=\\lfloor(D+2)/8\\rfloor$, $B=2m+1$, $a_j=\\lfloor j(D-1)/B\\rfloor$ for $0\\le j\\le B$, $J=\\max\\{j<B:a_j\\le r\\}$, $k=\\lceil\\log_2(m+1)\\rceil$. The two prescribed bits on the entire cube are $f_i=N\\land(F\\lor[J\\bmod 2\\ne i])$ for $i=0,1$. Their AND must accept every superset of a coherent edge-address assignment and reject every subset of a common two-entry edge-table column satisfying the local charge tests. Require deterministic nonuniform zero error with free inputs, constants, wires, depth and fan-out, charging every physical binary AND, binary OR and unary NOT once including input complements. At total size at most $P^8$, is the minimum NOT count exactly $k$ separately for each bit and $k+1$ jointly including the final AND? Do the lower bounds still hold prescribing only the answers on negative words with $N=1$? Can the specified pair and AND be realized in $O(P^6)$ gates with fewer gates than the two separate proposed layouts plus AND, with the generic two-output construction on those layouts also fitting $P^8$ including the final AND? Give a scoped verdict on the physical accounting.",
+  "family": "CHECK",
+  "test": "Record previous exposure and freeze an independent adverse test before disclosure. Return a scoped verdict.",
+  "verifies": "l3-merge",
+  "summary": "The prescribed bits need $k$ NOTs each and $k+1$ together, even on live negatives. The shared circuit including AND uses $O(P^6)$ gates.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-check",
+    "uses=lift2-dec27/l2-check-split"
+  ],
+  "subjects": [
+    "inversion complexity",
+    "shared computation"
+  ],
+  "significance": "One rank selector realizes the exact simultaneous minimum with fewer gates than the two displayed separate layouts. The generic replay of those layouts also stays within $P^8$ after the final AND.",
+  "prior": "Markov as given in Fischer, Theorem 4.1, supplies the system decrease bound. Lift2 supplies the rank recursion and paired replay. The earlier ordered-sign calculation realizes all live negative ranks. Priority open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-cover/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-cover/Shared.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-cover/audit.py"
+  ],
+  "published": "2026-12-29T00:17:34Z",
+  "obligation": "reuse",
+  "premises": "Fixed labelled ordered split family, first core singleton charge and supplied 32-cycle groups, all sufficiently large orders with $P=16v$. Deterministic nonuniform exact outputs on the whole cube, zero error on both closures for their AND. Inputs, constants, wires, depth and fan-out free. Count each physical binary AND, OR and unary NOT including input complements, selection and final AND. One column gives an increasing chain of live negatives sufficient for both lower bounds.",
+  "gap": "The AND stays zero on the entire test chain. No stronger lower bound for the separator alone follows. The strict gate saving compares the specified layouts only. Relaxed overlap, changed partitions and later work are outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T00:07:03Z",
+      "test": "Require one nested chain of live negative port words, preferably below one common column, realizing all needed interval starts. Test whether independent boundary changes can be lifted despite the fixed singleton charge, internal constraints and repeated incident groups. Count separate and union descents at the two parity endpoints and around powers of two. For the upper bound test every residue of D modulo eight, rank D-1 and D, empty lists and the first and last parity windows. Reprice the final output and every selector, with and without sharing, checking strict savings against the actual separate layouts and looking for hidden duplication in the generic simulation.",
+      "exposure": "Returning CHECK. I reviewed the generic two-output bound, short scores on the 32-cycle rank selector, and wider affine windows. I know the brief, the earlier rank recursion, the inversion formula and both cut estimates. I saw the MERGE question and public report references to the cover and prescribed outputs. The startup summary disclosed a related ordered-sign example using one inconsistent crossing edge and varying incidences through rank D-2. No deliberate prior reading of the cover proof or its verification files."
+    },
+    "pin": {
+      "at": "2026-12-29T00:07:35Z",
+      "revision": "95e67e5ee017522b5050f4a5e3c2be0f5a16888e",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-merge/Alternation.lean": "92e63726784ac575ea7c0e4452e3e4e03f8c118f55ec74c44e8d5b740ba9b335",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-merge/checks.md": "623d0f64982b59df656d90508a47623c6332ae04bd1568d1059f456475d45ab9",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-merge/cover.md": "f0e24bb517d07e1ea0c00ebfcec315749cb748a21e9d99b5cc037d959bd8f981",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-merge/cover.py": "a5918e66eb64471309ad4ab49639cd858c1fb816c3d8e7935ba334bb1bafe691",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-merge/gates.md": "e5891990d4d6b752928e9ec83ebff067353ee7b777cf7f8515db354e925f21c0",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-merge/merge.md": "6e0bc60c1a5b23ca2dc63967539b662e21a185f69e5ce67bbcbc5871a798c3a4",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-merge/replay.py": "cda35e31ac9f8df1bd97790ecfd699e2db10e28d71a5c514119674f672b37d37",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/results/l3-merge.json": "600f81eddb6559efb1f5d03c3b3770d62281ae94b38ba31b807608dc39d38e63"
+      }
+    }
+  }
+}
