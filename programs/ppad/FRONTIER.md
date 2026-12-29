@@ -1,0 +1,9 @@
+# Decisions in priority order
+
+1. **What does the promise preserve?** Find reductions from a named decision problem or a restricted search problem into the two colours. Price the description and prove agreement for every endpoint. Treat uniqueness and many endpoints separately. If the map only controls the endpoint reachable from zero, retain the failing component.
+2. **Can the decision avoid the counts?** Compare signed mass with parity, bounded interaction width and unrestricted completion of mixed inputs. Preserve an example separating the cost of a proposed statistic from the cost of the answer. Such an example rules out the corresponding necessity argument.
+3. **What survives unrestricted inspection?** Give a necessary property of an arbitrary uniform separator. Test it on a description with one redundant wire exposing the answer, and a presentation in which checking a candidate endpoint is easy. Document the premise allowing each test.
+4. **Can a restricted lower bound transfer?** Compare directed certificates with merged labels and physically shared nodes. Continue beyond the first restricted theorem only with an explicit larger model, improved quantitative cost or a precise failed conversion.
+5. **What if colour loses too much?** Explore a fixed alternative observable common to all valid answers, or a direct lower bound on selectors returning any valid endpoint. Keep new targets separate, with a fresh proof of the implication to ordinary PPAD. Do not assume promise hardness from search completeness.
+
+Protect a promising proof through routine reviews while its missing operation remains live. Track independent failures across changes of notation. An unconditional separation requires one fixed target that defeats every polynomial bound. An easy special case, a broken transfer or a conditional theorem belongs in the record at its actual scope.
