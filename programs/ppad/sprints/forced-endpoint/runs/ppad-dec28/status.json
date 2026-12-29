@@ -32,8 +32,8 @@
   "cutoff": "2026-12-29T16:32:48Z",
   "review": "2026-12-29T18:32:48Z",
   "status": "accepting",
-  "as_of": "2026-12-29T07:30:48Z",
-  "catalog_revision": 150,
+  "as_of": "2026-12-29T07:31:14Z",
+  "catalog_revision": 151,
   "tickets": [
     {
       "id": "bit-model",
@@ -1326,10 +1326,10 @@
       "family": "COMM",
       "test": "In bit-interaction-gap the communication upper bound permits free local work. Trace any local work that might be too costly to share under an explicit polynomial gate budget. Compare with the simultaneous bounds for the midpoint family and a full-read control.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-29T05:52:45Z",
-      "expires_at": "2026-12-29T08:17:45Z",
+      "expires_at": null,
       "description": "Can the best interaction cost at one endpoint coexist with a small circuit on the full unique-answer promise?",
       "checkpoint_at": "2026-12-29T07:17:45Z"
     },
@@ -1558,9 +1558,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-29T06:44:10Z",
-      "expires_at": "2026-12-29T08:22:47Z",
+      "expires_at": "2026-12-29T08:31:06Z",
       "description": "Can a three-copy binary projection preserve all endpoint labels and directions at asymptotic print length $3L$?",
-      "checkpoint_at": "2026-12-29T07:22:47Z"
+      "checkpoint_at": "2026-12-29T07:31:06Z"
     },
     {
       "id": "bit-joint-small-tags",
@@ -1857,6 +1857,18 @@
       "expires_at": "2026-12-29T08:30:20Z",
       "description": "How many cancelling ports in the supplied box are needed to lose the unanimous tagged-word comparison?",
       "checkpoint_at": "2026-12-29T07:30:20Z"
+    },
+    {
+      "id": "bit-check-margin",
+      "question": "On the integer rectangle $[0,2W]\\times[0,H]$ with $W\\ge4,H\\ge6$, triangulate unit squares southwest to northeast except for one input bit choosing either diagonal at the cell with southwest corner $(W+2,2)$. Exterior labels are $2$ except at $(W-1,0),(W,0)$ with labels $0,1$ respectively. The input of length $N$ pays for binary dimensions, diagonal bit and the complete bounded fan-in circuit and wires producing two label bits on binary interior coordinates, interpreting $00,01,10,11$ as $0,1,2,2$. Full triangles have all three labels. Sign is positive for a cyclic order of $012$ counterclockwise, negative otherwise. Vote one for positive triangles in the half right of $x=W$ or negative triangles in the left half, zero otherwise. Write $V_i$ for actual vote counts with no cancellation before counting. Decide $V_1>V_0$ with $|V_1-V_0|/(V_1+V_0)\\ge1/P(N)$ for a fixed known positive polynomial eventually at least two, alternatively at least a fixed rational $\\gamma$ strictly between zero and one. No other interior promises. Consider both bare boards and inputs including an arbitrary valid full triangle by cell and index counted in $N$. Is each problem complete for Promise-PostBPP under uniform deterministic polynomial-time promise-preserving many-one reductions, with positive conditioning probability and conditional error at most $1/3$ on the promise? Are the total languages reducing into each exactly PostBPP? State separate verdicts and charge the full print in both directions.",
+      "family": "CHECK",
+      "test": "Record prior exposure and a first independent test before any deferred reading.",
+      "verifies": "bit-signed-margin",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Which promise decision class describes a signed triangle vote with a guaranteed relative margin?"
     }
   ]
 }

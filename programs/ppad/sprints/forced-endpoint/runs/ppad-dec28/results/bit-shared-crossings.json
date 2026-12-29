@@ -1,0 +1,45 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-shared-crossings",
+  "question": "For sharing, on full locality-two descriptions with exactly one other endpoint, test whether a polynomial-size ordinary separator implies a polynomial-size separator with $O(m\\log\\log m)$ distinct communicated gate values under some assignment of physical gates to the two map holders. Allow redesign, arbitrary fan-out and mixed answers free. Is there a quantitative simulation or an explicit easy family separating small total size from the best achievable interaction at that size? Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "COMM",
+  "test": "In bit-interaction-gap the communication upper bound permits free local work. Trace any local work that might be too costly to share under an explicit polynomial gate budget. Compare with the simultaneous bounds for the midpoint family and a full-read control.",
+  "verifies": null,
+  "summary": "A unique-path family forces linear crossings at every fixed size factor below $5/4$. Full locality-two separation needs $(5/2-o(1))N$ binary gates.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-interaction-gap",
+    "uses=ppad-dec28/bit-private-wiring",
+    "extends=ppad-dec28/bit-observable"
+  ],
+  "subjects": [
+    "communication"
+  ],
+  "significance": "The fixed-budget implication fails even with redesign and free completion. The crossing cost at every fixed factor below $5/4$ is $\\Omega(N)$, while at the larger linear budget it is logarithmic. The full size bound survives central access and arbitrary sharing. Short crossing transcripts alone leave local gate costs uncontrolled.",
+  "prior": "Paul (1977), Theorems 1 and 3, and Blum (1984), Theorem 3.1, give gate elimination and splitting. The present restriction permits missing triples in two rows. Compare bit-observable on ordered prints. Harsha et al. (2007), Theorem 3.16, use a sparse oracle. Goles et al. v1, Lemma 9, covers iteration. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/decision.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/pins.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/pins.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/tradeoff.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/Responses.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/responses.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/rank.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/Rank.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/rank.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/simulation.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/opening.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/counts.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/Interval.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/sections.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/size.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/full.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-shared-crossings/Selectors.lean"
+  ],
+  "published": "2026-12-29T07:31:14Z",
+  "obligation": "sharing",
+  "premises": "Exact nonuniform circuits on printed locality-two maps with one other endpoint. Alice owns $S$, Bob owns $P$. Each physical binary gate costs once, with free fan-out and free off-promise answers. Charge $c$ distinct crossing producers including pins. For a family with $n=\\Theta(N)$ testable pins on each side, $G_{\\min}=2n-1$ and $10n\\le4(G+1)+3c$ under every redesign. At $4n+O(\\log^2 n)$ gates the crossing optimum is $\\lceil\\log_2(n+1)\\rceil$. Separate full-input restrictions expose $N-o(N)$ free name bits and charge two elimination rates to one circuit.",
+  "gap": "It remains open whether an ordinary polynomial-size separator implies one with polynomial size and $O(m\\log\\log m)$ crossings. Paths of length at most $T$ allow size $O((T+1)N^6)$ at that crossing cost. On unrestricted lengths $\\mathsf{PSPACE}\\subseteq\\mathsf{P/poly}$ suffices and is necessary for a specified opening bit only. The full total gate bound is linear. Independent verification remains open."
+}
