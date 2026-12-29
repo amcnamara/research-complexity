@@ -1,0 +1,46 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-simultaneous-cuts",
+  "question": "For circuit, combine the two-message cut condition in bit-two-message-cut with the full binary gate estimate in bit-check-gate-count on the same locality-two print. For every fixed placement with $o(N)$ distinct producers crossing between the maps in arbitrary order, does the full unique promise require $(5/2+\\epsilon)N$ gates for some constant $\\epsilon>0$? Allow all binary tables, free signs, physical sharing and arbitrary redesign and mixed replies. Seek a strict improvement or eliminate a specific additive inference by one implementation on a joint family retaining the two lower bounds. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 13:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "CIRCUIT",
+  "test": "Test whether the gates charged for distinct paths depending on both inputs can also be removed in the original gate elimination. Require actual shared gates, identical input convention and common promised controls for any claimed simultaneous saving. A linear number of crossing wires is distinct from that many distinct producers. Price the stronger common-colour domain separately.",
+  "verifies": null,
+  "summary": "The unique and common-colour locality-two prints require $(3-o(1))N$ physical binary gates even with unrestricted sharing and no crossing limit.",
+  "outcome": "candidate",
+  "links": [
+    "uses=ppad-dec28/bit-check-gate-count",
+    "extends=ppad-dec28/bit-shared-crossings",
+    "uses=ppad-dec28/bit-two-message-cut",
+    "extends=ppad-dec28/bit-gate-attribution"
+  ],
+  "subjects": [
+    "circuit",
+    "sharing",
+    "gate elimination",
+    "communication complexity"
+  ],
+  "significance": "The gain holds without a small cut. The same gates can bear both the two-message dependence charge and the original elimination charge, so the proof counts branches before their first split or marked access to another entry.",
+  "prior": "Paul 1977, Theorem 3 and Blum 1984, Theorem 3.1 supply the elimination and path methods. The checked print gives $(5/2-o(1))N$. The related $11/4$ candidate marks components outside the output paths. Here the third bit may come from either map, and the controls project whichever leg can feed its operand. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/projection.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/triples.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/Projection.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/routes.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/triples.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/lists.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/local.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/paths.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/Budget.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/Merges.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/lists.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/overlap.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-simultaneous-cuts/overlap.py"
+  ],
+  "published": "2026-12-29T10:19:22Z",
+  "obligation": "circuit",
+  "premises": "Exact nonuniform circuits on the full one-based locality-two print of length $N$ at every large width, with any binary tables, free signs, constants, unrestricted fan-out, redesign and mixed answers. Each gate costs once. The same $2n=N-o(N)$ low digits admit all projections and signed $A\\land(\\neg K\\lor B)$ settings on unique paths. The proof gives $G\\ge6n-13$ for every placement. A separate overlap test counts crossing producers once at arbitrary times.",
+  "gap": "The deletion, marked paths into entry operands and joint print are hand arguments awaiting review. A larger coefficient would require more savings on long sequences of three-gate deletions or a reason such sequences cannot leave one survivor. No superpolynomial lower bound or extra price for the common-colour domain follows."
+}
