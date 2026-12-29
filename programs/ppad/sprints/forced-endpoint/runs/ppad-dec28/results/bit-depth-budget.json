@@ -1,0 +1,35 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-depth-budget",
+  "question": "For promise, compare the closest nested PPAD definitions to bit-shared-keys at input-dependent depth. Use canonical typed keys and full consistent replies. Distinguish an explicit polynomial bound on every reachable complete verification transcript from a bound on final certificate lengths alone. Which bound suffices for polynomial-size structural composition preserving the entire exact endpoint bijection at fixed locality? Identify any additional promise about partial histories that is actually needed. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 08:47:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "PRIOR",
+  "test": "Check a chain with a unique successful short transcript but potentially much longer rejected branches. Price the verification record, sibling replay, zero source and padding. If a prior theorem settles the question, give its exact hypotheses and locator and test their match on this chain. No search procedure is requested.",
+  "verifies": null,
+  "summary": "A polynomial bound through the first failed child suffices for a locality-two bijection at variable depth with shared exact replies.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-shared-keys",
+    "uses=ppad-dec28/bit-agreement"
+  ],
+  "subjects": [
+    "Nested PPAD",
+    "Endpoint agreement"
+  ],
+  "significance": "An ordinary verification can cover the same pending keys as a signed trial in a different row order. A five-bit answer can hide an exponential pending stack when transport padding is omitted. Even polynomial terminal budgets can require nearly quadratic space for literal signed lists.",
+  "prior": "Hajiaghayi v1 Theorems 1 and 3 and Section 7 fix the depth or inner reduction. The formal companion quantifies over fixed levels. The present argument reuses the signed history method, changing trial centres to bound input-dependent depth under a full verification budget. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-depth-budget/composition.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-depth-budget/budgets.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-depth-budget/comparison.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-depth-budget/Budget.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-depth-budget/Incidences.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-depth-budget/charges.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-depth-budget/nested.py"
+  ],
+  "published": "2026-12-29T05:49:43Z",
+  "obligation": "promise",
+  "premises": "Ranked explicit rows or uniformly polynomial templates with canonical full replies, one table per verification and strict sources for every choice. Charge $T$ for every terminal run including zero and the first failed child. At most $T(T+1)/2$ unsigned trial bits suffice. For public resource bound $R$ in composition.md the uniform printer uses $O(R^4\\log(R+1))$ bits at $K=2$. Only final labels must agree.",
+  "gap": "A local bound after filling all gates with legal replies needs a bound on simultaneous pending calls for these lists. Mandatory recorded slots provide one automatically. With variable records the short-answer counterexample leaves other graph designs open. Lean checks budget and incidence lemmas. The full composition needs independent review. No separator lower bound."
+}
