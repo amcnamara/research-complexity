@@ -1,0 +1,42 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-box-offsets",
+  "question": "For alternative, in bit-radius-margin determine whether $\\lceil\\log_2(2R+1)\\rceil+O(\\log N)$ certificate bits suffice instead of two offsets for both answers with a uniform polynomial verifier. Require the same printed inputs, polynomial box side, radius cap, agreement, coverage, margin and arbitrary supplied face. Seek a matching obstruction with explicit scope if the full printed claim resists. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 11:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "DUAL",
+  "test": "Account for how a certificate identifies a sign without indexing every charged box. Vary the mass over all rows and columns and let the supplied face be in a neutral box. Distinguish sparse support and a short rank with efficient verification. Allow arbitrary inspection of the explicit labeller before drawing any printed conclusion.",
+  "verifies": null,
+  "summary": "Two offsets are necessary up to $O(\\log N)$ bits with $\\Theta(N/\\log^6 N)$ combined print and label probes. The one-offset question for full polynomial-time verification stays open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-radius-margin",
+    "extends=ppad-dec28/bit-neutral-patches",
+    "uses=ppad-dec28/bit-box-margin",
+    "uses=ppad-dec28/bit-succinct-seam",
+    "uses=ppad-dec28/bit-agreement",
+    "uses=ppad-dec28/bit-check-agreement"
+  ],
+  "subjects": [
+    "Signed box charges",
+    "Short certificates"
+  ],
+  "significance": "Efficient signed interval sums suffice for one offset. With arbitrary print access the question is equivalent to certifying a common graph bit accompanied by a square of agreeing integer charges. Even with the print hidden, unlimited computation needs only $O(NS)$ label probes without a word. A distinct test is whether the lower bound survives a fixed positive fraction of all print bits as the combined probe budget.",
+  "prior": "The radius result gives the two-offset test and a perimeter count. The neutral patch test rules out inferring the vote from one fixed component. Gerbner et al. retain connected possible ends, Göös and Pitassi move parity violations, and Littlestone gives the halving argument. Here integer shifts compare prefix probabilities across all words. Kontogiannis, Panageas, Pollatos and Yan v3 Section 4 is prior for broad signed correspondence. No withdrawn analytic degree claim is used.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-offsets/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-offsets/currents.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-offsets/tiles.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-offsets/print.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-offsets/Counting.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-offsets/Adaptive.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-offsets/currents.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-offsets/tiles.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-offsets/packing.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-box-offsets/check.sh"
+  ],
+  "published": "2026-12-29T09:15:05Z",
+  "obligation": "alternative",
+  "premises": "Ordinary indexed gate lists of length $N$ including geometry and supplied face. Impose the radius cap, $S\\le N^c$, sign agreement within each half, coverage and relative margin below unanimity. Each word gets a deterministic adaptive tree, paying for all setup, individual print bits and vertex labels. Soundness is exact on the opposite side. Mixed answers are free. At $n=2^j$, $R=2^{j^2}$ and $N=\\Theta(nj^6)$ the family with a fixed neutral pair has $2J+3$ full faces and one dissent. At most $n$ probes force at least $2j^2-7j-45$ bits per fixed-length word budget.",
+  "gap": "The complete gate list can reveal the bit on this family. The proof does not decide whether a uniform polynomial-time verifier reading everything can use $\\lceil\\log(2R+1)\\rceil+O(\\log N)$ bits on every legal input. A short rank alone gives no efficient test. The current comparison, tile construction and gate accounting require hand arguments. Independent review and priority are open."
+}
