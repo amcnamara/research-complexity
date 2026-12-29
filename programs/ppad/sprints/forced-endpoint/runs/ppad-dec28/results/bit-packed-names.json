@@ -1,0 +1,42 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-packed-names",
+  "question": "For lift, sharpen the leading factor in bit-leading-length on the same fixed three inputs and ordered pairs with growing size, retaining the complete locality-two print, three literal copies, true direction and endpoint labels on all valid inputs. Either attain $N=(7/2+o(1))L$ or prove a strict improvement over that constant, naming any weaker preservation sufficient for a lower bound. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 11:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "LIFT",
+  "test": "Test the apparent extremal case where a name with few occurrences carries both arguments of a whole record. Vary its truth data and reverse checks independently, charging dummy positions too. Separate the fixed literal projection from any computation of new bits.",
+  "verifies": null,
+  "summary": "With at most three literal copies per input bit, locality-two projections require $N\\ge(32/9-o(1))L$ printed bits even for colour on unique six-edge paths.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-leading-length",
+    "uses=ppad-dec28/bit-three-copies",
+    "uses=ppad-dec28/bit-promised-copies",
+    "uses=ppad-dec28/bit-two-copies"
+  ],
+  "subjects": [
+    "lift",
+    "projection",
+    "locality",
+    "uniqueness",
+    "communication"
+  ],
+  "significance": "Rules out the $7/2$ factor by $1/18$ even with fixed length and a unique answer. The target label width satisfies $m\\ge(16/9-o(1))s$. With sufficient late selectors of both majority orientations, the length factor rises to $18/5$. Lean verifies local substitutions, the two-selector cases and the final arithmetic.",
+  "prior": "The earlier author bound at 0d67d8af482c7374ab8a398fc4af8a05fabf7211 gives $7/2$ by charging one full output per reverse read. The new proof tests that output together with its reader after concentrating both maps. Bollig and Wegener TR95-042 Definition 4 and Theorem 1 study projection multiplicity. Liao, Sotiraki and Zampetakis v1 Theorem 3.11 and Lee Theorem 4.1(1b) concern local search. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-packed-names/gap.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-packed-names/packing.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-packed-names/joint.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-packed-names/Fold.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-packed-names/Packing.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-packed-names/Cost.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-packed-names/joint_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-packed-names/packing_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-packed-names/replay.py"
+  ],
+  "published": "2026-12-29T08:25:21Z",
+  "obligation": "lift",
+  "premises": "Fix three source input bits, $s=2^k$ ordered wires and $L=(s-3)(2k+4)$. A fixed signed literal layout uses each source position at most three times. Both locality-two maps, all constants, dummy names and truth entries cost $N=2m(2\\lceil\\log_2 m\\rceil+4)$. It suffices to give a valid target with all answers of the unique source colour on six-edge paths plus an isolated label. A mutual pair and one failed composition witness the red sink. Coupled gates force six bits against five joint tests when two occurrences share an observation.",
+  "gap": "The optimal leading constant remains open. To reach $18/5$ by this count, recover the paired bound for the second direction when few late selectors have that majority. No claim for arbitrary computations of new bits, unbounded repetition or arbitrary separators of explicit inputs. Independent review of the sampling and signed rectangle arguments remains necessary."
+}
