@@ -1,0 +1,37 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-output-grid",
+  "question": "For mass, interpolate between Boolean and interval answers in the selected locality-three family of bit-rounding-gap. Require every mixed output on that family to lie on the grid $\\{0,1/2^b,\\ldots,1\\}$, preserving exact promised answers. Give a quantitative dependence on $b$ and the block parameters. Locate the first scale of $b$ at which polynomial absolute coefficient mass is possible, or isolate a serious obstruction. Coefficients remain arbitrary reals. Keep the family and full-promise claims distinct. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 07:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "DUAL",
+  "test": "The earlier parity test need not survive clearing denominators. Test one fractional bit with no symmetry assumption, and compare with the exact denominator used by the bounded polynomial on the number of passing blocks.",
+  "verifies": null,
+  "summary": "For $q=2^k$ on both selected locality-three families, polynomial signed mass first becomes possible at $2k$ fractional bits.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-rounding-gap"
+  ],
+  "subjects": [
+    "Signed subcube mass",
+    "Grid-valued completion",
+    "Polynomial degree"
+  ],
+  "significance": "One fractional bit still costs exponential mass in the independent bits. Even at $b=2k-1$ the minimum is superpolynomial. Bounded integer gaps on the pass cube force degree $\\Omega(k^2)$ below the dyadic cutoff, even for asymmetric answers.",
+  "prior": "De Graaf and Valiant Lemma 3 supplies a digit method for coarse grids. Compare Liu v1 Lemma 3.1 on restrictions and Filmus v2 Theorem 1.2 on slice juntas for a fixed alphabet. The near-threshold argument uses a growing integer range, small means near the red layer and a shared finite list of quadratics.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-output-grid/grid.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-output-grid/degree.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-output-grid/Incidence.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-output-grid/Projection.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-output-grid/Quadratic.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-output-grid/Difference.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-output-grid/blocks.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-output-grid/slices.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-output-grid/check.sh"
+  ],
+  "published": "2026-12-29T04:37:11Z",
+  "obligation": "mass",
+  "premises": "Selected source-valid $K=3$ description subcubes with $q=2^k$, $2q-1$ blocks of $r$ bit pairs, and either $q=4^r$ or fixed $r$ as $k$ grows. A block passes iff every pair differs. Blue at zero passes and red at $q$. One exact real combination of printed literal conjunctions, unrestricted width and precision, free constant, absolute coefficient mass. Every joint assignment of mixed values in $\\{0,1/2^b,\\ldots,1\\}$ is allowed. Polynomial cost is measured in full printed length.",
+  "gap": "The quadratic upper bound only covers these selected subcubes. The full promise and unrestricted circuits remain separate questions. Intermediate grid costs are bounded without matching all exponents. Lean checks incidence divisibility, adaptive pricing, long-step differences and the end of the degree proof. The matching estimate, restrictions and assembly are hand proofs. Independent review and priority are open."
+}

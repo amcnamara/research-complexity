@@ -32,8 +32,8 @@
   "cutoff": "2026-12-29T16:32:48Z",
   "review": "2026-12-29T18:32:48Z",
   "status": "accepting",
-  "as_of": "2026-12-29T04:36:25Z",
-  "catalog_revision": 71,
+  "as_of": "2026-12-29T04:37:11Z",
+  "catalog_revision": 75,
   "tickets": [
     {
       "id": "bit-model",
@@ -654,10 +654,10 @@
       "family": "DUAL",
       "test": "The earlier parity test need not survive clearing denominators. Test one fractional bit with no symmetry assumption, and compare with the exact denominator used by the bounded polynomial on the number of passing blocks.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-29T03:54:43Z",
-      "expires_at": "2026-12-29T05:23:00Z",
+      "expires_at": null,
       "description": "How many fractional bits on mixed inputs suffice to remove the exponential signed mass cost?",
       "checkpoint_at": "2026-12-29T04:23:00Z"
     },
@@ -671,8 +671,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-29T03:55:17Z",
       "expires_at": null,
-      "description": "How powerful is the signed seam threshold when the box perimeter is exponentially long in its address?",
-      "checkpoint_at": "2026-12-29T04:21:40Z"
+      "description": "How powerful is the signed seam threshold when the box perimeter is exponentially long in its address?"
     },
     {
       "id": "bit-check-pool",
@@ -773,9 +772,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-29T04:22:10Z",
-      "expires_at": "2026-12-29T05:35:19Z",
+      "expires_at": "2026-12-29T05:37:10Z",
       "description": "Can fully promised unary descriptions have exponential real mass in their minimum number of parity terms?",
-      "checkpoint_at": "2026-12-29T04:35:19Z"
+      "checkpoint_at": "2026-12-29T04:37:10Z"
     },
     {
       "id": "bit-free-names",
@@ -874,11 +873,12 @@
       "family": "CIRCUIT",
       "test": "Try a highly symmetric promised print with many indistinguishable unused coordinates. Require valid induced permutations of names, all orders, unrestricted sharing and free mixed rows. After prediction compare BARRIER's easy subfamilies with worst-case coverage.",
       "verifies": null,
-      "state": "open",
-      "epoch": 0,
-      "claimed_at": null,
-      "expires_at": null,
-      "description": "Can a gate error rule invariant under renaming coordinates recover separator cost without dedicated tag positions?"
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-29T04:37:01Z",
+      "expires_at": "2026-12-29T05:37:10Z",
+      "description": "Can a gate error rule invariant under renaming coordinates recover separator cost without dedicated tag positions?",
+      "checkpoint_at": "2026-12-29T04:37:10Z"
     },
     {
       "id": "bit-shared-keys",
@@ -905,6 +905,58 @@
       "expires_at": "2026-12-29T05:36:00Z",
       "description": "Can a single constant depth route all simultaneous reads for the signed placement with nearly linear wiring?",
       "checkpoint_at": "2026-12-29T04:36:00Z"
+    },
+    {
+      "id": "bit-check-ordered",
+      "question": "For each fixed integer $K\\ge1$ let $m=2^w$ and let $S,P$ map the $m$-bit cube to itself. A print consists of $w$ ones, a zero, and $m-1$ in $w$ bits, then all $S$ and then all $P$ records in coordinate order. Each record gives its arity $0\\le j\\le K$ in $\\lceil\\log_2(K+1)\\rceil$ bits, $j$ ordered distinct zero-based coordinate names in $w$ bits each, then its truth table in lexicographic order. Zero-pad names to $K$ slots and entries to $2^K$ bits. Thus $N=2w+1+2m(\\lceil\\log_2(K+1)\\rceil+Kw+2^K)$. Edges are exactly $x\\to y$ with $S(x)=y$ and $P(y)=x$. Require $P(0)=0$, $S(0)\\ne0$, $P(S(0))=0$, and no edges except one directed simple path from zero of length one or two. Require its last vertex's coordinate zero as output, exactly, with all other strings free. In nonuniform acyclic circuits with constants, complements and fan-out free and unit cost per physical binary gate, is it true that along an unbounded sequence of $w$ every correct circuit requires at least $(2-1/K-o(1))N$ gates when all binary Boolean functions are allowed and at least $(3-2/K-o(1))N$ gates when only AND and OR are allowed?",
+      "family": "CHECK",
+      "test": "Independent review of the assigned statement and its scope.",
+      "verifies": "bit-observable",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-29T04:36:44Z",
+      "expires_at": "2026-12-29T05:36:58Z",
+      "description": "What exact linear lower bounds hold for binary gate counts on ordered prints with a unique short path?",
+      "checkpoint_at": "2026-12-29T04:36:58Z"
+    },
+    {
+      "id": "bit-unary-accuracy",
+      "question": "For mass, take the full unary promise with the fixed-width names and real affine indicators of bit-affine-terms, free real offset, mixed rows free and no helpers. Determine the scale of $\\log_2 C_{1,m}(\\eta)$ as $\\eta$ decreases from $1/3$ to zero with printed length $N$. In particular locate the first $2^{\\Omega(N)}$ mass regime. This tests whether finite precision can recover the exact-price obstruction. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 08:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+      "family": "MASS",
+      "test": "Test whether a small error amplified by the signed correction defeats the exact argument. Compare against a uniformly truncated upper bound and, after prediction, the fully promised PARITY setting. Keep pointwise error separate from probability of a Boolean error.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-29T04:36:53Z",
+      "expires_at": "2026-12-29T05:37:05Z",
+      "description": "At what vanishing pointwise error does unary affine mass become exponential in printed length?",
+      "checkpoint_at": "2026-12-29T04:37:05Z"
+    },
+    {
+      "id": "bit-bad-seeds",
+      "question": "For promise, keep exact-three same-colour inputs and the locality-two bit access model of bit-three-to-one. Require a source-valid target on each seed but allow up to $1/3$ failure probability per input, with no bound on multiplicity or colours on those bad seeds. Successful seeds must give one nonzero endpoint of the right colour. Does $p+4q+e=\\Omega(N)$ still follow in worst-case probes, or can a small exceptional set defeat that checking obstruction? Keep total printed length polynomial when claiming a transformation. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 08:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+      "family": "UNIQUE",
+      "test": "Weighting every endpoint can give enormous mass on rare bad seeds. Test a deletion exchange with truncated counts and a family where distinct missing rows concentrate all failures on the same seed. Separate the check bound from an unrestricted separation.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-29T04:37:00Z",
+      "expires_at": "2026-12-29T05:37:08Z",
+      "description": "Does the linear probe bound for reducing three endpoints to one survive rare seeds with unbounded extra endpoints?",
+      "checkpoint_at": "2026-12-29T04:37:08Z"
+    },
+    {
+      "id": "bit-extra-labels",
+      "question": "For structure, allow polynomially many extra zero coordinates before the bounded-locality relabelling of bit-overlapping-layers. Require a bijection on the whole enlarged cube with fixed locality in both directions, fixing zero and colour. Transport the nonzero endpoint set with zero suffix and reject all other words. Can some order yield polynomial exact residual width on that unary family, or does a superpolynomial lower bound survive relative to the original width? Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 08:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+      "family": "SYMMETRY",
+      "test": "Test duplicate encodings of a high-use coordinate read at many separated cuts. Distinguish a genuinely local inverse on the whole cube from one defined on the image only. Account for the new bits and the resulting print.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-29T04:36:59Z",
+      "expires_at": "2026-12-29T05:37:05Z",
+      "description": "Can extra vertex bits remove the endpoint width obstruction under a locally reversible relabelling?",
+      "checkpoint_at": "2026-12-29T04:37:05Z"
     }
   ]
 }
