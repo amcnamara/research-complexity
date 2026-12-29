@@ -1,10 +1,16 @@
-# Opening state · 29 December 2026
+# Geometry and Topology of Computation · 29 December 2026
 
-[Overview](README.md) · [Control](CONTROL.md) · [Questions](FRONTIER.md) · [Prior art](LITERATURE.md)
+[Overview](README.md) · [Control](CONTROL.md) · [Questions](FRONTIER.md) · [Prior art](LITERATURE.md) · [Proof register](OBLIGATIONS.md)
 
-The geometry program is prepared. No run has been opened. The two geometric controls have author-level arguments and finite examples. They have no independent verdict or priority finding.
+## Marked covers at closeout
 
-**Additional preflight.** The [marked-cover control](PROBES.md) and [shared affine rule bound](SECOND-LOOK.md) are proposed deductions with no independent verdict. The translate bound depends on S1. The small [marked-covers sprint](sprints/marked-covers/SPRINT.md) and the larger [cost-of-cancellation sprint](sprints/cost-of-cancellation/SPRINT.md) have separate clocks when authorized. Neither has started.
+The [final review](sprints/marked-covers/runs/marked-covers-dec29/reports/2026-12-29-183405-closeout.md) records seven scoped confirmations. For each length, one hyperbolic integral homology sphere realizes every binary vector exactly once among its connected five-sheeted cover classes. Simultaneous two-letter readings on each class recover all pairwise scores, including ties. The independent [one-class check](sprints/marked-covers/runs/marked-covers-dec29/tickets/check-unique/review.md) stops at the words. The [disjoint triangles](sprints/marked-covers/runs/marked-covers-dec29/tickets/dense-unique/result.md) still need a geometric check.
+
+The preferred-filling dictionary also transfers the supplied class and its alternatives. The decision application retains the archived source assumptions. For sparse marks the [ordered host](sprints/marked-covers/runs/marked-covers-dec29/tickets/check-local/review.md) and [hyperbolic replacement](sprints/marked-covers/runs/marked-covers-dec29/tickets/check-hyperbolic/review.md) give linear size with bounded stars and short disjoint loops. The ordinary formulation consequence depends on preprint S1. [Cancellation](CONTROL.md) remains open, as does priority for these combinations.
+
+## Before the marked-cover run
+
+The two geometric controls began with author arguments and finite examples. The [marked-cover control](PROBES.md) and the [shared affine rule bound](SECOND-LOOK.md) were preflight deductions. The former now has a [scoped review](sprints/marked-covers/runs/marked-covers-dec29/tickets/check-fibers/review.md). The latter still depends on S1. The [marked-covers sprint](sprints/marked-covers/SPRINT.md) and [cost-of-cancellation sprint](sprints/cost-of-cancellation/SPRINT.md) have separate clocks and authorizations.
 
 ## What the PPAD run established
 
